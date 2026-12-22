@@ -273,11 +273,29 @@ export function removeClip(track: Track, clipId: string): void {
   if (index >= 0) track.clips.splice(index, 1);
 }
 
-/** Empties a range on one track, trimming or splitting whatever crosses it. This is what "overwrite" means. */
-export function clearRange(track: Track, start: number, end: number, fps: number, newId: () => string, keep: ReadonlySet<string> = new Set()): void {
+/** The first clip that ends after a frame. Clips on a track are in order and never overlap. */
+function firstAfter(track: Track, frame: number): number {
+  let lo = 0;
+  let hi = track.clips.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (clipEnd(track.clips[mid]!) <= frame) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/**
+ * Empties a range on one track, trimming or splitting whatever crosses it. This is what "overwrite" means. `keep` names clips that are on their way
+ * to a new place and may lie over others for now; without them only the clips inside the range are looked at, because an hour of captions has thousands.
+ */
+export function clearRange(track: Track, start: number, end: number, fps: number, newId: () => string, keep?: ReadonlySet<string>): void {
   if (end <= start) return;
-  for (const clip of [...track.clips]) {
-    if (keep.has(clip.id) || clipEnd(clip) <= start || clip.start >= end) continue;
+  const touched: Clip[] = [];
+  if (keep) touched.push(...track.clips);
+  else for (let i = firstAfter(track, start); i < track.clips.length && track.clips[i]!.start < end; i++) touched.push(track.clips[i]!);
+  for (const clip of touched) {
+    if (keep?.has(clip.id) || clipEnd(clip) <= start || clip.start >= end) continue;
     if (clip.start >= start && clipEnd(clip) <= end) removeClip(track, clip.id);
     else if (clip.start < start && clipEnd(clip) > end) {
       const right = splitClip(track, clip, end, fps, newId)!;
@@ -286,7 +304,7 @@ export function clearRange(track: Track, start: number, end: number, fps: number
     } else if (clip.start < start) trimTail(clip, start - clipEnd(clip), fps);
     else trimHead(clip, end - clip.start, fps);
   }
-  sortTrack(track);
+  if (keep) sortTrack(track);
 }
 
 /** Opens a gap: everything at or after `at` moves right, and clips crossing `at` are split. */
@@ -316,11 +334,16 @@ export function closeGap(tracks: Track[], from: number, length: number): Track[]
   return blocked;
 }
 
-/** Cuts a time range out of the given tracks and closes up behind it ("extract"). */
-export function extractRange(tracks: Track[], start: number, end: number, fps: number, newId: () => string): void {
+/** Cuts time ranges out of the given tracks and closes up behind them ("extract"). The ranges are in order and apart from each other. */
+export function extractRanges(tracks: Track[], ranges: readonly (readonly [start: number, end: number])[], fps: number, newId: () => string): void {
   for (const track of tracks) {
-    clearRange(track, start, end, fps, newId);
-    for (const clip of track.clips) if (clip.start >= end) clip.start -= end - start;
+    for (const [start, end] of ranges) clearRange(track, start, end, fps, newId);
+    let passed = 0;
+    let removed = 0;
+    for (const clip of track.clips) {
+      for (; passed < ranges.length && ranges[passed]![1] <= clip.start; passed++) removed += ranges[passed]![1] - ranges[passed]![0];
+      if (removed) clip.start -= removed;
+    }
   }
 }
 

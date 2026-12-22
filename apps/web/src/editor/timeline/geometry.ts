@@ -2,7 +2,8 @@ import { allClips, clipEnd, exactFps, frameOfSourceTime, sequenceDuration, type 
 
 export const HEADER = 172;
 export const RULER = 26;
-export const MIN_ZOOM = 0.5;
+/** Pixels per second. Three hours fit into the window at the smallest. */
+export const MIN_ZOOM = 0.1;
 export const MAX_ZOOM = 900;
 
 export const pxPerFrame = (zoom: number, fps: number): number => zoom / exactFps(fps);

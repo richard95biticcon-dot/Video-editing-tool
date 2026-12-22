@@ -9,6 +9,7 @@ import { ServerError } from './contracts';
 import { longSide, type Converter, type Size, type Source } from './convert';
 import type { EventHub } from './events';
 import { toServerError } from './errors';
+import type { RunOptions } from './ffmpeg';
 import { moveInto, tempPath } from './files';
 import { withTiles } from './heif';
 import { isFinished, type JobQueue } from './jobs';
@@ -277,13 +278,13 @@ export class Importer implements MediaCare {
   }
 
   /** Makes a file under a temporary name, so that a half-written one is never used. */
-  private async make<T>({ projectId, assetId, signal, progress }: Run, step: Step, name: string, seconds: number, work: (out: string, options: { signal: AbortSignal; onTime(t: number): void }) => Promise<T>): Promise<T> {
+  private async make<T>({ projectId, assetId, signal, progress }: Run, step: Step, name: string, seconds: number, work: (out: string, options: RunOptions) => Promise<T>): Promise<T> {
     const target = join(this.library.folder(projectId, assetId), name);
     const temp = tempPath(target);
     try {
       return await this.pool.run(async () => {
         progress(step, 0);
-        const result = await work(temp, { signal, onTime: (t) => progress(step, seconds > 0 ? Math.min(0.99, t / seconds) : 0) });
+        const result = await work(temp, { signal, behind: step !== 'poster', onTime: (t) => progress(step, seconds > 0 ? Math.min(0.99, t / seconds) : 0) });
         await moveInto(temp, target);
         return result;
       }, { priority: PRIORITY[step], signal });

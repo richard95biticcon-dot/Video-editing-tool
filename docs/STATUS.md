@@ -22,7 +22,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Timeline, preview, shortcuts, menus | `apps/web/src/editor` | |
 | Inspector | `apps/web/src/editor/inspector` | Lip sync, clean voice, restyle and sharpen with a real result |
 | Media, text, elements, effects, transitions, audio, script and captions panels, brand kit | `apps/web/src/editor/panels`, `brandkit` | The microphone |
-| Clips studio | `apps/web/src/studios/clips` | A recording longer than five minutes |
+| Clips studio | `apps/web/src/studios/clips` | A real conversation of an hour. An hour of test picture with 8,665 words went well, see below |
 | Ads studio | `apps/web/src/studios/ads` | AI presenters and AI video in the storyboard. AI pictures for the cards are always 9:16 |
 | Copilot, generating, the price question | `apps/web/src/ai` | The real Claude. It was tried with scripted replies. The first message of a conversation costs about 12 cents, later ones much less |
 | Other assistants (MCP): Claude Code or the Claude app work in the open project | `scripts/mcp.mjs`, `apps/server/src/outside`, `apps/web/src/ai/agent/outside.ts` | Claude Code connects. A whole conversation with it, and the Claude app, were not tried |
@@ -34,7 +34,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
    the Mac's own `say`, ffmpeg can use the Mac's video chip, and the preview and export use its graphics card.
 2. **Each service once, with its cheapest model**, starting with Claude, then ElevenLabs, then fal. Tick them off in the table "What makes what" in
    `docs/SCOPE.md`. A wrong field shows up as a failed task with the service's own message; the requests are in `apps/server/src/ai/vendors`.
-3. **A real recording of an hour** through the Clips studio, and **a real product** through the Ads studio.
+3. **A real recording of an hour** through the Clips studio (a test picture of an hour went well), and **a real product** through the Ads studio.
 4. The features marked "Partly" and "must" in `docs/FEATURES.md`, then phase 9 in `docs/SCOPE.md`.
 5. Post texts per platform and a results table for ads: started, not connected, in `docs/drafts/ads`.
 
@@ -45,6 +45,9 @@ On Linux, without a graphics card and without real keys:
 - Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
 - Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
 - With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
+- One hour, 1080p, 5.9 GB, 8,665 words: 24 moments in half a second, four clips, and a clip from minute 47 that is exact to the frame. With the whole hour
+  on the timeline, 578 cuts and 3,849 captions, every action answers at once. What made it slow before: styles without a place and `inherit`, see
+  `highlight.css` and `timeline.module.css`. The small copy took 13 minutes here; one can work while it is made.
 - Free transcription: 88 of 88 words. transformers.js 4.3 gives words the time of the next one; `onTime` in `apps/web/src/local/speech.ts` corrects it.
 
 ## Known gaps

@@ -4,6 +4,7 @@
  */
 import { execFile, spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { constants, setPriority } from 'node:os';
 import { dirname } from 'node:path';
 import type { Writable } from 'node:stream';
 import { ServerError } from './contracts';
@@ -55,6 +56,8 @@ export interface RunOptions {
   cwd?: string;
   /** Total time allowed. A run that makes no progress at all is stopped much earlier. */
   limitMs?: number;
+  /** Lets everything else on the computer go first. For long work that nobody sits and waits for. */
+  behind?: boolean;
 }
 
 interface Running {
@@ -161,12 +164,13 @@ export class Ffmpeg {
     }
   }
 
-  private launch(program: string, args: string[], { signal, cwd, limitMs = DEFAULT_LIMIT_MS }: RunOptions, stdin = false): Running {
+  private launch(program: string, args: string[], { signal, cwd, limitMs = DEFAULT_LIMIT_MS, behind }: RunOptions, stdin = false): Running {
     if (!program) throw missing();
     signal?.throwIfAborted();
     // Its own process group, so that Ctrl+C in the terminal reaches only the server, which then stops these in order.
     const child = spawn(program, args, { stdio: [stdin ? 'pipe' : 'ignore', 'pipe', 'pipe'], detached: !WINDOWS, windowsHide: true, cwd, env: ENV });
     this.track(child);
+    if (behind) letOthersFirst(child);
     let stderr = '';
     child.stderr!.setEncoding('utf8').on('data', (text: string) => (stderr = (stderr + text).slice(-20_000)));
     child.stdin?.on('error', () => {}); // reported by the exit code
@@ -208,6 +212,15 @@ export class Ffmpeg {
     } catch {
       // Only costs the clean-up after a crash; a full disk must not stop the server.
     }
+  }
+}
+
+/** Right after the start: on Linux only the threads that begin later take it over. */
+function letOthersFirst({ pid }: ChildProcess): void {
+  try {
+    if (pid) setPriority(pid, constants.priority.PRIORITY_BELOW_NORMAL);
+  } catch {
+    // It has ended already, or the system does not allow it. Then it runs like any other program.
   }
 }
 

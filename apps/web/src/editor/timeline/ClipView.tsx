@@ -35,9 +35,13 @@ function label(clip: Clip, nested: Sequence | undefined): string {
   return nested?.name ?? clip.name;
 }
 
+/** Pixels. Below this there is nothing to see in a clip and no edge to take hold of, and an hour has thousands of such clips in view. */
+const NARROW = 6;
+
 export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps, ppf, height, from, to, selected, lead }: Props) {
   const width = clip.duration * ppf;
   const inner = height - 4;
+  const narrow = width < NARROW;
   const slim = height < 40 || !asset;
   const look = clipLook(clip, track);
   const hasSound = !!asset?.hasAudio && clip.speed !== 0;
@@ -61,7 +65,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       style={{ left: clip.start * ppf, width: Math.max(2, width), '--c': `var(--clip-${look})` } as CSSProperties}
       onPointerDown={(e) => pressClip(e, clip, track)}
     >
-      {asset && !offline && inner > 10 && to > from && <ClipPicture clip={clip} asset={asset} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
+      {asset && !offline && !narrow && inner > 10 && to > from && <ClipPicture clip={clip} asset={asset} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
       {width - lead > 26 && (
         <div className={css.title} style={from > 0 || lead > 0 ? { left: Math.max(from, lead) } : undefined}>
           {clip.origin === 'ai' && <Sparkles size={11} className={css.made} aria-label="Made by AI" />}
@@ -81,8 +85,8 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       )}
       {showLevel && <Level clip={clip} width={width} height={inner} ppf={ppf} />}
       {selected && keys.flatMap(([path, list]) => (path === 'audio.volume' && showLevel ? [] : list.map((k) => <i key={`${path}${k.t}`} className={css.keys} style={{ left: k.t * ppf }} />)))}
-      <div className={css.edge} data-part="start" onPointerDown={(e) => pressEdge(e, clip, track, 'start')} />
-      <div className={css.edge} data-part="end" onPointerDown={(e) => pressEdge(e, clip, track, 'end')} />
+      {!narrow && <div className={css.edge} data-part="start" onPointerDown={(e) => pressEdge(e, clip, track, 'start')} />}
+      {!narrow && <div className={css.edge} data-part="end" onPointerDown={(e) => pressEdge(e, clip, track, 'end')} />}
     </div>
   );
 });

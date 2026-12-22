@@ -172,6 +172,8 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
   const ghost = useDragUi((s) => (s.ghost?.trackId === track.id ? s.ghost : null));
   const chosen = useMemo(() => new Set(selection), [selection]);
   const windows = useMemo(() => transitionWindows(track), [track]);
+  /** Where the transition into a clip ends. */
+  const opened = useMemo(() => new Map(windows.flatMap(({ to, end }) => (to ? [[to.id, end]] : []))), [windows]);
   const to = from + width;
   return (
     <div
@@ -203,7 +205,7 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
               from={Math.max(0, Math.floor((from - x) / STEP) * STEP)}
               to={Math.min(Math.ceil(w), Math.ceil((to - x) / STEP) * STEP)}
               selected={chosen.has(clip.id)}
-              lead={Math.max(0, ((windows.find((t) => t.to?.id === clip.id)?.end ?? clip.start) - clip.start) * ppf)}
+              lead={Math.max(0, ((opened.get(clip.id) ?? clip.start) - clip.start) * ppf)}
             />
           );
         })}

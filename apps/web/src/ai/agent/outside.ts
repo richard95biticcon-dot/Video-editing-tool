@@ -12,7 +12,7 @@ import { onServerEvent, tellServer } from '../../lib/events';
 import { go, projectPath, type Mode } from '../../lib/router';
 import { getProject, runByName, undoGroup, useProjectStore } from '../../state/project';
 import type { PriceLine } from '../generate';
-import { editorBlock, outsideGuide, seeNow, timelineNews, type Seen } from './prompt';
+import { editorBlock, outsideGuide, readsAll, seeNow, timelineNews, type Seen } from './prompt';
 import { inSentences, planFirst, type Answer, type Hands } from './tool';
 import { call, outsideTools, titleOf } from './toolbox';
 
@@ -183,7 +183,7 @@ async function perform(callId: string, client: string, name: string, input: unkn
     startOver: () => undoGroup(group),
   };
   const result = await call(name, input, hands);
-  if (name === 'get_timeline' && !(input as { sequenceId?: string } | null)?.sequenceId) seen = seeNow();
+  if (readsAll(name, input)) seen = seeNow();
   if (!seen) return result;
   // An edit may have moved other clips. It is told what is different, so that it does not have to ask.
   const news = timelineNews(seen);

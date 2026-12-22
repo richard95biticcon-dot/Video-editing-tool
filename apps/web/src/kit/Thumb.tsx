@@ -12,7 +12,7 @@ export interface ThumbProps {
   className?: string | undefined;
   /** Moving the pointer across a video plays through it. */
   scrub?: boolean;
-  /** Seconds into the video to show while nobody points at it. Left out: the poster. */
+  /** Seconds into the video to show while nobody points at it, for a moment or a clip. The import of the file is then not shown here. Left out: the poster. */
   at?: number;
   /** Length in the corner. */
   badge?: boolean;
@@ -35,7 +35,7 @@ export function Thumb({ asset, className, scrub = true, at, badge = true, fit = 
     <span className={cx(css.thumb, asset?.hasAlpha && css.checker, className)} data-fit={fit} onPointerMove={move} onPointerLeave={() => setTime(null)}>
       {!asset ? null : asset.kind === 'audio' ? <Wave asset={asset} /> : asset.kind === 'lut' ? <Palette /> : asset.kind === 'font' ? <FileType /> : poster ? <img src={poster} alt="" draggable={false} loading="lazy" /> : null}
       {asset && isVideo && shown !== null && <Frame asset={asset} time={shown} fit={fit} />}
-      {asset && <State asset={asset} />}
+      {asset && !(poster && at !== undefined && isBusy(asset)) && <State asset={asset} />}
       {badge && asset && asset.duration > 0 && asset.status === 'ready' && <small className={css.length}>{time === null ? clock(asset.duration) : clock(time)}</small>}
       {time !== null && asset && <i className={css.scrubLine} style={{ left: `${(time / asset.duration) * 100}%` }} />}
       {children}
@@ -43,8 +43,10 @@ export function Thumb({ asset, className, scrub = true, at, badge = true, fit = 
   );
 }
 
+const isBusy = (asset: Asset): boolean => asset.status === 'processing' || asset.status === 'uploading';
+
 function State({ asset }: { asset: Asset }) {
-  const working = asset.status === 'processing' || asset.status === 'uploading';
+  const working = isBusy(asset);
   const progress = useApp((s) => (working ? (Object.values(s.jobs).find((j) => j.assetId === asset.id && j.status === 'running')?.progress ?? null) : null));
   if (asset.status === 'ready') return null;
   if (working) return <span className={css.state}><Spinner size={16} />{progress !== null && <small>{Math.round(progress * 100)}%</small>}</span>;

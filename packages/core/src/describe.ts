@@ -60,25 +60,31 @@ function clipLine(clip: Clip, seq: Sequence, project: Project): string {
   return [...parts, ...lookOf(clip)].join(' ');
 }
 
-/** The open sequence, track by track, top layer first. */
-export function describeSequence(project: Project, seq: Sequence, opts: { captions?: boolean } = {}): string {
+/** A sequence, track by track, top layer first. `from` and `to` are seconds and leave out the clips that lie outside. */
+export function describeSequence(project: Project, seq: Sequence, opts: { captions?: boolean; from?: number; to?: number } = {}): string {
+  const { from = 0, to = Infinity } = opts;
+  const inside = (clip: Clip) => clipEnd(clip) > from * exactFps(seq.fps) && clip.start < to * exactFps(seq.fps);
   const lines = [`${seq.id} ${quote(seq.name)} ${aspectOf(seq.width, seq.height)} ${seq.width}x${seq.height} ${seq.fps}fps length ${num(sequenceDuration(seq) / exactFps(seq.fps))}s`];
   const audio = seq.tracks.filter((t) => t.kind === 'audio');
   const video = seq.tracks.filter((t) => t.kind === 'video').reverse();
   for (const track of [...video, ...audio]) {
     const flags = [track.role, track.locked && 'LOCKED', track.aiLocked && 'PROTECTED FROM AI', track.muted && 'muted', track.hidden && 'hidden', track.solo && 'solo', track.volume ? `${num(track.volume, 1)}dB` : '', track.duck.enabled && 'ducks under speech'].filter(Boolean);
     if (track.role === 'captions' && !opts.captions) {
-      const text = track.clips.map((c) => c.name).join(' | ');
+      const text = track.clips.filter(inside).map((c) => c.name).join(' | ');
       lines.push(`${track.id} "${track.name}" (${flags.join(', ')}${track.captionStyle ? `, style ${track.captionStyle.preset}, y ${num(track.captionStyle.y)}` : ''}): ${track.clips.length ? `${track.clips.length} captions: ${quote(text, 300)}` : 'empty'}`);
       continue;
     }
     lines.push(`${track.id} "${track.name}" (${[track.kind, ...flags.filter((f) => f !== track.kind)].join(', ')})${track.clips.length ? '' : ': empty'}`);
     let cursor = 0;
+    let left = 0;
     for (const clip of track.clips) {
-      if (track.role === 'main' && clip.start > cursor) lines.push(`  (gap ${num(cursor / exactFps(seq.fps))}-${num(clip.start / exactFps(seq.fps))})`);
-      lines.push(clipLine(clip, seq, project));
+      if (inside(clip)) {
+        if (track.role === 'main' && clip.start > cursor) lines.push(`  (gap ${num(cursor / exactFps(seq.fps))}-${num(clip.start / exactFps(seq.fps))})`);
+        lines.push(clipLine(clip, seq, project));
+      } else left++;
       cursor = clipEnd(clip);
     }
+    if (left) lines.push(`  (${left} more outside this stretch)`);
   }
   if (seq.markers.length) lines.push(`markers: ${seq.markers.map((m) => `${m.id} ${num(m.at / exactFps(seq.fps))}s ${m.kind} ${quote(m.name, 50)}`).join('; ')}`);
   return lines.join('\n');

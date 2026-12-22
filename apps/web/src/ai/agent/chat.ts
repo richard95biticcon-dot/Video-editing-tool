@@ -14,7 +14,7 @@ import { getProject, getSequence, runByName, undoGroup, useProjectStore } from '
 import { useView } from '../../state/view';
 import { streamClaude } from '../claude';
 import type { PriceLine } from '../generate';
-import { editorBlock, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
+import { editorBlock, readsAll, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
 import { describeFile } from './reading';
 import { inSentences, planFirst, short, type Hands, type Plan } from './tool';
 import { call, titleOf, toolbox } from './toolbox';
@@ -429,7 +429,7 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
     try {
       const { text, pictures = [], clipIds, at } = await call(name, input, hands);
       const images = await Promise.all(pictures.map(picture));
-      if (name === 'get_timeline' && !(input as { sequenceId?: string }).sequenceId) mind!.seen = seeNow();
+      if (readsAll(name, input)) mind!.seen = seeNow();
       results.push({ type: 'tool_result', tool_use_id, content: [{ type: 'text', text }, ...images] });
       change(step, {
         state: 'ok', sequenceId: getSequence().id,

@@ -102,6 +102,12 @@ export interface Seen {
 
 export const seeNow = (): Seen => ({ seq: getSequence(), text: describeSequence(getProject(), getSequence()) });
 
+/** Whether a call showed Claude the whole open timeline, and not another one or a part. */
+export function readsAll(name: string, input: unknown): boolean {
+  const { sequenceId, from, to } = (input ?? {}) as { sequenceId?: string; from?: number; to?: number };
+  return name === 'get_timeline' && sequenceId === undefined && from === undefined && to === undefined;
+}
+
 /** The open timeline for Claude: all of it the first time, afterwards only what is different, and nothing when nothing is. */
 export function timelineNews(seen: Seen | null): { seen: Seen; text: string } {
   if (seen?.seq === getSequence()) return { seen, text: '' };
@@ -109,7 +115,7 @@ export function timelineNews(seen: Seen | null): { seen: Seen; text: string } {
   const changes = seen && seen.seq.id === now.seq.id ? describeChanges(seen.text, now.text) : null;
   if (changes === '') return { seen: now, text: '' };
   if (changes && changes.length <= TIMELINE_LIMIT) return { seen: now, text: `<timeline_changes>\nNew or different since you last saw the timeline. The rest is as it was.\n${changes}\n</timeline_changes>` };
-  const text = now.text.length <= TIMELINE_LIMIT ? now.text : `${now.text.slice(0, TIMELINE_LIMIT)}\n… cut off here; read the rest with get_timeline.`;
+  const text = now.text.length <= TIMELINE_LIMIT ? now.text : `${now.text.slice(0, TIMELINE_LIMIT)}\n… cut off here; read the rest with get_timeline, a long one in stretches.`;
   return { seen: now, text: `<timeline>\n${text}\n</timeline>` };
 }
 

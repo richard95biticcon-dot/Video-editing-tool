@@ -4,7 +4,7 @@ import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { motionPreset } from '../motion';
 import { RAMPS } from '../properties';
 import {
-  clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRange, freeTrack, handles, insertClip, isFree,
+  clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, freeTrack, handles, insertClip, isFree,
   openGap, removeClip, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, withPartners,
 } from '../timeline';
 import { soundRole } from '../sounds';
@@ -110,12 +110,9 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
   }
   if (!merged.length) throw new CommandError('None of the ranges has any length.', 'Each range needs end greater than start by at least one frame.');
   const tracks = ctx.editableTracks().filter((t) => includeMusic || t.role !== 'music');
-  let removed = 0;
-  for (const [start, end] of merged.reverse()) {
-    if (close) extractRange(tracks, start, end, ctx.fps, ctx.clipId);
-    else for (const t of tracks) clearRange(t, start, end, ctx.fps, ctx.clipId);
-    removed += end - start;
-  }
+  if (close) extractRanges(tracks, merged, ctx.fps, ctx.clipId);
+  else for (const t of tracks) for (const [start, end] of merged) clearRange(t, start, end, ctx.fps, ctx.clipId);
+  const removed = merged.reduce((sum, [start, end]) => sum + end - start, 0);
   const end = Math.max(0, ...tracks.flatMap((t) => t.clips.map(clipEnd)));
   // Music was cut to the length of the edit; keep it that way instead of letting it run on over black.
   if (close && !includeMusic && end > 0) for (const t of ctx.editableTracks()) if (t.role === 'music') clearRange(t, end, Number.MAX_SAFE_INTEGER, ctx.fps, ctx.clipId);

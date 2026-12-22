@@ -58,10 +58,10 @@ export interface Form {
   impossible: string | null;
 }
 
-/** Nested sequences are parts of others. They can still be chosen by opening them. */
+/** What can go out: not the parts of others, and nothing empty. Those can still be chosen by opening them. */
 export const wholeSequences = (project: Project): Sequence[] => {
   const nested = new Set(Object.values(project.sequences).flatMap((s) => s.tracks.flatMap((t) => t.clips.flatMap((c) => c.sequenceId ?? []))));
-  return Object.values(project.sequences).filter((s) => !nested.has(s.id));
+  return Object.values(project.sequences).filter((s) => !nested.has(s.id) && s.tracks.some((t) => t.clips.length > 0));
 };
 
 /** "Launch film 9x16" in 4:5 is "Launch film 4x5". */

@@ -89,6 +89,9 @@ function craft({ topic, mode = getProject().kind === 'clip' ? 'clip' : 'ad', awa
 
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** Characters. What was read once is sent along, and paid for, with every later message. */
+const LONGEST = 60_000;
+
 export const readingTools = [
   tool({
     name: 'get_timeline',
@@ -96,12 +99,15 @@ export const readingTools = [
     input: z.object({
       sequenceId: id.optional().describe('Leave out for the open one.'),
       captions: z.boolean().default(false).describe('List every caption with its id, to edit single ones.'),
+      from: z.number().min(0).optional().describe('Seconds. Only the clips between from and to, for long timelines.'),
+      to: z.number().min(0).optional(),
     }),
     title: () => 'Reading the timeline',
-    run({ sequenceId, captions }) {
+    run({ sequenceId, captions, from, to }) {
       const project = getProject();
       const seq = sequenceId ? (project.sequences[sequenceId] ?? nothing(`There is no sequence "${sequenceId}".`, `Sequences: ${Object.values(project.sequences).map((s) => `${s.id} (${s.name})`).join(', ')}.`)) : getSequence();
-      return describeSequence(project, seq, { captions });
+      const text = describeSequence(project, seq, { captions, ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) });
+      return text.length <= LONGEST ? text : `${text.slice(0, text.lastIndexOf('\n', LONGEST))}\n… cut off here. Read the rest in stretches, with from and to.`;
     },
   }),
 
