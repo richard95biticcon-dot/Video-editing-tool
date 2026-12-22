@@ -159,8 +159,10 @@ export interface FaceBox {
 export interface FaceTrack {
   /** Seconds between samples. */
   interval: number;
-  /** One entry per sample: largest-first boxes, centre x/y and size as fractions of the frame. */
+  /** One entry per sample: largest-first boxes, centre x/y and size as fractions of the frame. Empty where nobody looked. */
   samples: FaceBox[][];
+  /** The parts that were looked at, in seconds of the file. Left out: all of it. */
+  ranges?: { start: number; end: number }[];
 }
 
 export interface Bin {

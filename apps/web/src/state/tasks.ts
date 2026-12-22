@@ -19,6 +19,8 @@ interface Running {
 }
 
 const here = new Map<string, Running>();
+/** Jobs whose result shows up in front of the person anyway, so that no message has to say that it is ready. */
+export const quietJobs = new Set<string>();
 let nextId = 1;
 
 /** One after the other: each of these wants the whole graphics card. */

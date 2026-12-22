@@ -1,4 +1,4 @@
-import type { Asset } from '@cutroom/core';
+import type { Asset, ModelInfo } from '@cutroom/core';
 import { Mic, Pause, Play, Square, Upload, Volume2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
@@ -9,7 +9,7 @@ import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../s
 import { Button, IconButton, Row, SliderNumber, Spinner, Tip } from '../../../ui';
 import { useAd } from '../state';
 import { follow, setCard, type Card } from './card';
-import { voiceRequest } from './requests';
+import { voiceIn, voiceRequest } from './requests';
 import { canSpeak, speak } from './speech';
 import css from './media.module.css';
 
@@ -19,7 +19,7 @@ export function VoiceTake({ card }: { card: Card }) {
   const asset = useProject((p) => (card.voAssetId ? p.assets[card.voAssetId] : undefined));
   const model = useModel('voiceover', ad.voice.model || null);
   const words = card.vo.trim();
-  const request = words && model ? { ...voiceRequest(words, `${card.name}: ${words}`, ad.voice), modelId: model.id } : null;
+  const request = words && model ? voiceRequest(words, `${card.name}: ${words}`, model) : null;
   const take = (asset: Asset) => {
     setCard(card, { voAssetId: asset.id });
     // Captions and the timing of the picture come from the words in the recording.
@@ -48,6 +48,12 @@ export function VoiceTake({ card }: { card: Card }) {
   );
 }
 
+/** Who speaks in the ads. Shows the voice a line would really get, also before one is chosen. */
+export function AdVoice({ model }: { model: ModelInfo }) {
+  useAd();
+  return <VoicePicker provider={model.provider} modelId={model.id} value={voiceIn(model)} onChange={(v) => run('set_ad_settings', { voice: { provider: v.provider, voiceId: v.id } })} />;
+}
+
 /** The voice of the whole ad. Every line made from now on uses it. */
 export function VoiceChoice() {
   const { voice } = useAd();
@@ -56,7 +62,7 @@ export function VoiceChoice() {
   if (!model) return null;
   return (
     <div className={css.choice}>
-      <Row label="Voice"><VoicePicker provider={model.provider} value={voice.voiceId || null} onChange={(v) => run('set_ad_settings', { voice: { provider: v.provider, voiceId: v.id } })} /></Row>
+      <Row label="Voice"><AdVoice model={model} /></Row>
       {speed && <Row label="Speed" changed={voice.speed !== 1} onReset={() => run('set_ad_settings', { voice: { speed: 1 } })}><SliderNumber label="Speed" min={speed.min ?? 0.7} max={speed.max ?? 1.2} step={0.05} digits={2} unit="×" value={voice.speed} onChange={(value) => liveEdit('voice speed', [{ name: 'set_ad_settings', input: { voice: { speed: value } } }])} onDone={endLive} /></Row>}
     </div>
   );

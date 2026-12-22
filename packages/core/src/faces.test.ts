@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { addFaces, facesKnown, momentRanges, unseen } from './faces';
+import type { Asset, FaceBox, FaceTrack } from './types';
+
+const face: FaceBox = { x: 0.5, y: 0.5, w: 0.1, h: 0.1 };
+const film = (faces?: FaceTrack) => ({ kind: 'video', duration: 100, ...(faces ? { faces } : {}) }) as Asset;
+/** A track of 100 seconds in which somebody is seen in these parts. */
+const track = (...ranges: { start: number; end: number }[]): FaceTrack => ({ interval: 1, ranges, samples: Array.from({ length: 100 }, (_, i) => (ranges.some((r) => i >= r.start && i <= r.end) ? [face] : [])) });
+
+describe('unseen', () => {
+  it('asks for everything that is needed while nothing is known, inside the file', () => {
+    expect(unseen(film(), [{ start: 90, end: 120 }, { start: -2, end: 5 }, { start: 4, end: 8 }])).toEqual([{ start: 0, end: 8 }, { start: 90, end: 100 }]);
+  });
+  it('leaves out what was looked at, and gaps shorter than a sample', () => {
+    expect(unseen(film(track({ start: 10, end: 20 })), [{ start: 5, end: 25 }])).toEqual([{ start: 5, end: 10 }, { start: 20, end: 25 }]);
+    expect(unseen(film(track({ start: 10, end: 20 })), [{ start: 9.5, end: 20.4 }])).toEqual([]);
+  });
+  it('knows it all when the whole file was searched', () => expect(facesKnown(film({ interval: 1, samples: [[face]] }), [{ start: 0, end: 100 }])).toBe(true));
+  it('does not call a file known that nobody has looked at', () => expect(facesKnown(film(), [])).toBe(false));
+});
+
+describe('addFaces', () => {
+  it('keeps what was known and adds what is new', () => {
+    const both = addFaces(track({ start: 10, end: 20 }), track({ start: 40, end: 50 }), 100);
+    expect(both.ranges).toEqual([{ start: 10, end: 20 }, { start: 40, end: 50 }]);
+    expect([15, 30, 45].map((i) => both.samples[i]!.length)).toEqual([1, 0, 1]);
+  });
+  it('needs no ranges any more once everything was searched', () => {
+    expect(addFaces(track({ start: 0, end: 50 }), track({ start: 50, end: 100 }), 100).ranges).toBeUndefined();
+  });
+});
+
+it('gives a moment and its teaser a little room', () => {
+  const [teaser, moment] = momentRanges({ start: 10, end: 20, opening: { start: 15, end: 17 } });
+  expect([teaser!.start, teaser!.end, moment!.start, moment!.end].map((v) => Math.round(v * 100) / 100)).toEqual([14.96, 17.1, 9.94, 20.18]);
+});

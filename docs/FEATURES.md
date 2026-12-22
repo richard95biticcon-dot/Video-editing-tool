@@ -48,7 +48,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Smart bins, saved searches | Folders that fill themselves by rule | Filters for kind, use, role, favourites, made with AI, needs attention. Saved searches are not there |  | should | Partly |
 | Metadata, color labels, ratings | Sort and filter takes | Roles, tags, notes and favourites. Colours are not | Tags and describes what it sees | should | Partly |
 | Automatic transcription with word times | Text for every spoken file | Read what is said, or drop an .srt file | Five services, or a free model in the browser | must | Built |
-| Speaker identification | Labels who is talking | Names of speakers can be changed | With ElevenLabs, which tells speakers apart | must | Partly |
+| Speaker identification | Labels who is talking | The script shows who speaks. Names cannot be changed yet | With ElevenLabs, which tells speakers apart | must | Partly |
 | Search footage by content | Find "hands opening the box" or a spoken phrase | Search by name, tag, description and spoken words | The copilot looks at footage and finds what fits a description | should | Partly |
 | People bins | Groups footage by face |  |  | could | Not yet |
 | Shot detection | Splits a long file at its existing cuts | Automatic; cut points show in the source viewer |  | must | Built |

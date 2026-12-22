@@ -1,6 +1,6 @@
 /** Looks for faces in a still or, five times a second, in a video, and watches the mouths when there are several people. */
 import { FaceDetector, FaceLandmarker } from '@mediapipe/tasks-vision';
-import type { FaceTrack } from '@cutroom/core';
+import type { FaceTrack, Range } from '@cutroom/core';
 import { CanvasSink } from 'mediabunny';
 import { Refusal, serve, type Tell } from './calls';
 import { fastest, files, modelAt } from './mediapipe';
@@ -71,8 +71,8 @@ const jobs = {
     return { interval: 1, samples: trackFaces([look(frame)], []) };
   },
 
-  /** `scenes` holds the cuts the server found, in seconds. */
-  film: async (tell: Tell, url: string, duration: number, scenes: readonly number[]): Promise<FaceTrack> => {
+  /** `scenes` holds the cuts the server found, `ranges` the parts to look at, in order and apart from each other. Both in seconds. */
+  film: async (tell: Tell, url: string, duration: number, scenes: readonly number[], ranges: Range[]): Promise<FaceTrack> => {
     const film = await openFilm(url);
     const look = await start(tell);
     const count = Math.max(1, Math.ceil(duration / EVERY));
@@ -81,14 +81,22 @@ const jobs = {
     const sink = new CanvasSink(film.track, { width: Math.round(width * scale), height: Math.round(height * scale), fit: 'fill', poolSize: 1 });
     const cuts = new Set(scenes.map((at) => Math.ceil(at / EVERY)));
     const finder = new CutFinder();
-    const samples: Face[][] = [];
-    const times = Array.from({ length: count }, (_, i) => Math.min(film.end - 0.001, film.start + i * EVERY));
+    const samples: Face[][] = Array.from({ length: count }, () => []);
+    const places = [...new Set(ranges.flatMap(({ start, end }) => {
+      const [first, last] = [Math.max(0, Math.floor(start / EVERY)), Math.min(count - 1, Math.ceil(end / EVERY))];
+      // Nobody walks from one part into the next.
+      cuts.add(first).add(last + 1);
+      return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+    }))];
+    const times = places.map((i) => Math.min(film.end - 0.001, film.start + i * EVERY));
+    let done = 0;
     for await (const shot of sink.canvasesAtTimestamps(times)) {
-      if (shot && finder.isCut(shot.canvas)) cuts.add(samples.length);
-      samples.push(shot ? look(shot.canvas as OffscreenCanvas) : []);
-      tell.progress(samples.length / count, 'Looking for faces');
+      const place = places[done++]!;
+      if (shot && finder.isCut(shot.canvas)) cuts.add(place);
+      if (shot) samples[place] = look(shot.canvas as OffscreenCanvas);
+      tell.progress(done / places.length, 'Looking for faces');
     }
-    return { interval: EVERY, samples: trackFaces(samples, [...cuts]) };
+    return { interval: EVERY, samples: trackFaces(samples, [...cuts]), ranges };
   },
 };
 

@@ -4,6 +4,7 @@
  */
 import { z } from 'zod';
 import { ASPECTS, makeSequence } from '../defaults';
+import { clipSource, facesKnown, momentRanges } from '../faces';
 import { keepSafe, safeArea, targetPlatforms } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
@@ -96,7 +97,7 @@ function placeVideo(ctx: CommandContext, asset: Asset, beat: ScriptBeat, at: num
     clip.beat = beat.role;
     clip.audio.muted = muted || !asset.hasAudio;
   }
-  if (asset.faces && Math.abs(Math.log((asset.width / asset.height) / (ctx.seq.width / ctx.seq.height))) > 0.05) run(ctx, 'auto_reframe', { clipIds: made.map((c) => c.id) });
+  if (facesKnown(asset, made.map((c) => clipSource(c, ctx.fps))) && Math.abs(Math.log((asset.width / asset.height) / (ctx.seq.width / ctx.seq.height))) > 0.05) run(ctx, 'auto_reframe', { clipIds: made.map((c) => c.id) });
 }
 
 const CAMERA = ['push-in', 'pan-right', 'pull-out', 'pan-left'];
@@ -286,11 +287,9 @@ export const buildCommands = [
         if (!candidate) throw new CommandError(`No clip suggestion "${id}".`, `Suggestions: ${studio.candidates.map((c) => c.id).join(', ') || 'none yet; use add_candidates'}.`);
         const asset = ctx.asset(candidate.assetId);
         const seq = openSequence(ctx, candidate.title || 'Clip', recipe.aspect);
-        const { opening } = candidate;
-        // The teaser first, then the moment from its beginning.
-        const ranges = [...(opening ? [[opening.start - 0.04, opening.end + 0.1]] : []), [candidate.start - 0.06, candidate.end + 0.18]] as [number, number][];
-        const clips = ranges.map(([from, to], i) => {
-          const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, from: Math.max(0, from), to: Math.min(asset.duration, to), role: 'main', fit: 'cover', ...(i ? { mode: 'append' } : { at: 0, mode: 'overwrite' }) }));
+        const ranges = momentRanges(candidate);
+        const clips = ranges.map(({ start, end }, i) => {
+          const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, from: Math.max(0, start), to: Math.min(asset.duration, end), role: 'main', fit: 'cover', ...(i ? { mode: 'append' } : { at: 0, mode: 'overwrite' }) }));
           clip.audio.compress = 0.35;
           return clip;
         });
@@ -310,7 +309,7 @@ export const buildCommands = [
         if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && Boolean(ctx.transcripts[asset.id]) });
         if (recipe.punchIns && layout !== 'split' && asset.hasAudio && asset.kind === 'video') run(ctx, 'punch_ins', { splitSentences: Boolean(ctx.transcripts[asset.id]), strength: layout === 'follow' || layout === 'fill' ? 0.8 : 0.5 });
         if (layout === 'follow' && asset.kind === 'video') {
-          if (asset.faces) run(ctx, 'auto_reframe', {});
+          if (facesKnown(asset, ranges)) run(ctx, 'auto_reframe', {});
           else ctx.note(`"${candidate.title}": faces have not been located in this video yet, so the crop is centred.`);
         }
         const seconds = sequenceDuration(seq) / exactFps(seq.fps);

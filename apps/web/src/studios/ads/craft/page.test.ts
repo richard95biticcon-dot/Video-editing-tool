@@ -30,6 +30,11 @@ it('copes with a page that says nothing', () => {
   expect(empty).toMatchObject({ price: '', proof: [], benefits: [], features: [], competitors: [] });
 });
 
+it('does not take a rating for something the product does', () => {
+  const lamp = readPage({ ...page, description: '', reviews: [], rating: '4.7 out of 5, 812 reviews', text: 'Dims by itself\n4.7 out of 5, 812 reviews\n★ 4.7/5' });
+  expect(lamp).toMatchObject({ benefits: ['Dims by itself'], proof: [{ kind: 'stat', text: '4.7 out of 5 from 812 reviews' }] });
+});
+
 it('finds what the page compares itself with', () => {
   expect(rivalsIn('Lighter than cast iron. Better than ever. Instead of plastic bags, use this. Faster than you think.')).toEqual(['cast iron', 'plastic bags']);
 });

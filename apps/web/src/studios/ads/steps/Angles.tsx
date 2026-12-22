@@ -8,6 +8,7 @@ import { run } from '../../../state/project';
 import { Button, IconButton, Popover, Select, Tag, Tip } from '../../../ui';
 import { fitAngle, fitAngles, premiseFor, STAGES, type AngleFit, type CheckedNeed } from '../craft/angles';
 import { FAMILY_NAMES } from '../craft/patterns';
+import { upper } from '../craft/wording';
 import { pickFit, thinkOfAngles, writeMoreHooks } from '../flow';
 import { EditText, typing } from '../parts/EditText';
 import { StageDots, StageScale } from '../parts/Stage';
@@ -87,7 +88,7 @@ function Audience() {
         <h2>Who are you talking to?</h2>
         {product.audiences.length > 1
           ? <Select label="Who the ads are for" value={person!.id} options={product.audiences.map((a) => ({ value: a.id, label: a.name || 'Unnamed group' }))} onChange={choose} />
-          : <p>{person?.name || 'Everyone who needs one.'} <button type="button" onClick={() => goToField('audiences')}>{person ? 'Change' : 'Describe them'}</button></p>}
+          : <p>{person?.name ? upper(person.name) : 'Everyone who needs one.'} <button type="button" onClick={() => goToField('audiences')}>{person ? 'Change' : 'Describe them'}</button></p>}
       </div>
       <StageScale value={stage} onChange={(awareness) => run('set_product', { audiences: person ? product.audiences.map((a, i) => (i ? a : { ...a, awareness })) : [{ ...EVERYONE, awareness }] })} />
       <div className={css.think}>

@@ -151,7 +151,7 @@ const PREMISES: Record<string, string[]> = {
   'myth-bust': ['Most of what people believe about {pain} is wrong, and that is why nothing has worked so far.', 'Something everyone believes about this is wrong, and that is why nothing has worked so far.'],
   'ritual-upgrade': ['They do this every day anyway. With {product} it becomes the good part of the day.'],
   'gift-worthy': ['It settles who to buy for and what to buy in one go, for {price}.', 'It settles who to buy for and what to buy in one go.'],
-  'safe-to-try': ['The worst that can happen: {guarantee}. So the only way to find out is to try it.', 'Take the risk off them, and say exactly what happens if they do not like it.'],
+  'safe-to-try': ['{guarantee}. So the only way to find out is to try it.', 'Take the risk off them, and say exactly what happens if they do not like it.'],
   newness: ['Something has changed since they last looked: {offer}.', 'Something has changed since they last looked, and it is the thing people kept asking for.'],
   'real-scarcity': ['There is a true limit, and a reason for it: {offer}.', 'There is a true limit. Say what it is and why it exists.'],
   'same-spec-less-money': ['{product} matches the expensive one where it matters, for {price}, and anyone can check.', '{product} matches the expensive one where it matters, and anyone can check.'],

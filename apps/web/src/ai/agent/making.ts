@@ -274,7 +274,7 @@ export const makingTools = [
 
   tool({
     name: 'analyze_media',
-    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), loudness, beats (musical beats and tempo), people (where faces are, needed for auto_reframe).',
+    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), loudness, beats (musical beats and tempo), people (where faces are, needed for auto_reframe; in a long recording only the parts used on the open sequence or in clip candidates, so choose those first).',
     input: z.object({ assetId: id, what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'people'])).min(1) }),
     title: ({ assetId, what }) => `Measuring ${what.join(', ')} in "${short(getProject().assets[assetId]?.name ?? 'a file', 28)}"`,
     async run({ assetId, what }, { signal }) {
@@ -289,9 +289,11 @@ export const makingTools = [
       if (what.includes('loudness')) out.push(`Loudness: ${asset.loudness === undefined ? 'no sound' : `${asset.loudness.toFixed(1)} LUFS`}`);
       if (what.includes('beats')) out.push(asset.beats?.length ? `${Math.round(asset.bpm ?? 0)} beats a minute, at ${times(asset.beats)}` : 'No steady beat found.');
       if (what.includes('people')) {
-        const samples = asset.faces?.samples ?? [];
+        const { samples = [], ranges, interval = 1 } = asset.faces ?? {};
         const seen = samples.filter((s) => s.length);
-        out.push(seen.length ? `Faces in ${Math.round((seen.length / samples.length) * 100)}% of the file, at most ${Math.max(...seen.map((s) => s.length))} at once. auto_reframe can follow them.` : 'No faces found.');
+        const looked = ranges ? ranges.reduce((sum, r) => sum + r.end - r.start, 0) / interval : samples.length;
+        const where = ranges ? `the parts looked at (${ranges.map((r) => `${r.start.toFixed(0)}-${r.end.toFixed(0)} s`).join(', ')})` : 'the file';
+        out.push(seen.length ? `Faces in ${Math.min(100, Math.round((seen.length / looked) * 100))}% of ${where}, at most ${Math.max(...seen.map((s) => s.length))} at once. auto_reframe can follow them.` : `No faces found in ${where}.`);
       }
       return out.join('\n');
     },

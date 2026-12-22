@@ -2,7 +2,7 @@ import { CAPTION_PRESETS, type AdScript, type AdWorkspace } from '@cutroom/core'
 import { Clapperboard, Film, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, X } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { make } from '../../../ai/generate';
-import { pickAsset, Thumb, useModel, VoicePicker } from '../../../kit';
+import { pickAsset, Thumb, useModel } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { showError, toast, useApp } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
@@ -10,10 +10,10 @@ import { Button, Empty, IconButton, Popover, Segmented, Select, Spinner, Tip } f
 import { SOURCE_NAMES } from '../craft/script';
 import { beatTimes, totalSeconds } from '../craft/timing';
 import { findPictures, makePictures, makeVoices, openCards, silentCards, writeNewScript } from '../flow';
-import { cardOfBeat, cardOfHook, waitingFor, type Card } from '../media/card';
+import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
 import { MOODS, musicRequest, type Mood } from '../media/requests';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
-import { PlayAsset, VoiceTake } from '../media/VoiceTake';
+import { AdVoice, PlayAsset, VoiceTake } from '../media/VoiceTake';
 import { TONES } from '../parts/BeatBar';
 import { goTo, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { ScriptTabs } from './Script';
@@ -50,6 +50,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const [playing, setPlaying] = useState<string | null>(null);
   const onTime = useCallback((seconds: number) => setPlaying(times.find((t) => seconds >= t.start && seconds < t.start + t.seconds)?.id ?? null), [times]);
   const [tab, setTab] = useState<'picture' | 'voice'>('picture');
+  useApp((s) => s.jobs);
   const missing = openCards(ad, script).length;
   const painter = useModel('text-to-image', null);
   const show = (c: Card) => {
@@ -63,9 +64,9 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
         <header className={css.head}>
           <ScriptTabs script={script} />
           {finding && <span className={css.finding}><Spinner size={12} />{finding.label}<button type="button" onClick={finding.stop}><Square size={9} fill="currentColor" />Stop</button></span>}
-          <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>From my footage</Button></Tip>
+          <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture, or one is on its way'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>From my footage</Button></Tip>
           {claude && <Tip label="Claude reads the names, tags and words of your footage and chooses"><Button size="sm" variant="aiSoft" disabled={!missing || !!finding} icon={<Sparkles size={13} />} onClick={() => look('claude')}>Let Claude choose</Button></Tip>}
-          {painter && <Tip label="One picture for every open card, for one price that you confirm first"><Button size="sm" variant="aiSoft" disabled={!missing} icon={<ImagePlus size={13} />} onClick={() => void makePictures()}>{missing ? `Make ${plural(missing, 'picture')}` : 'Make pictures'}</Button></Tip>}
+          {painter && <Tip label="One picture for every open card, for one price"><Button size="sm" variant="aiSoft" disabled={!missing} icon={<ImagePlus size={13} />} onClick={() => void makePictures()}>{missing ? `Make ${plural(missing, 'picture')}` : 'Make pictures'}</Button></Tip>}
         </header>
         <Sound ad={ad} script={script} seconds={totalSeconds(times)} />
         <div className={css.board}>
@@ -95,7 +96,7 @@ function Shelf({ title, about, cards, open, playing, onOpen }: { title: string; 
 
 function StoryCard({ card, open, playing, onOpen }: { card: Card; open: boolean; playing: boolean; onOpen: () => void }) {
   const asset = useProject((p) => (card.assetId ? p.assets[card.assetId] : undefined));
-  const waiting = waitingFor(card, useApp((s) => s.jobs));
+  const waiting = useWaiting(card);
   return (
     <li className={css.card} data-open={open || undefined} data-playing={playing || undefined} data-tone={TONES[card.role]}>
       <button type="button" onClick={onOpen} aria-label={`${card.name}: ${card.vo || card.visual}`}>
@@ -117,20 +118,22 @@ function StoryCard({ card, open, playing, onOpen }: { card: Card; open: boolean;
 
 function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; seconds: number }) {
   const speaker = useModel('voiceover', ad.voice.model || null);
+  // Jobs decide which lines still wait for a voice.
+  useApp((s) => s.jobs);
   const silent = silentCards(ad, script).length;
   const [busy, setBusy] = useState(false);
   const speak = () => {
     if (!speaker) return;
     setBusy(true);
-    void makeVoices(speaker.id).finally(() => setBusy(false));
+    void makeVoices(speaker).finally(() => setBusy(false));
   };
   return (
     <div className={css.sound}>
       <div>
         <span>Voice</span>
         {speaker
-          ? <><div className={css.voice}><VoicePicker provider={speaker.provider} value={ad.voice.voiceId || null} onChange={(v) => run('set_ad_settings', { voice: { provider: v.provider, voiceId: v.id } })} /></div>
-            <Tip label={silent ? 'One price for all of them, which you confirm first. The pictures then follow the length of each line.' : 'Every line has a voice'}><Button size="sm" variant="ai" busy={busy} disabled={!silent} icon={<Sparkles size={13} />} onClick={speak}>{silent ? `Make ${plural(silent, 'voice')}` : 'All made'}</Button></Tip></>
+          ? <><div className={css.voice}><AdVoice model={speaker} /></div>
+            <Tip label={silent ? 'One price for all of them. The pictures then follow the length of each line.' : 'Every line has a voice, or one is on its way'}><Button size="sm" variant="ai" busy={busy} disabled={!silent} icon={<Sparkles size={13} />} onClick={speak}>{silent ? `Make ${plural(silent, 'voice')}` : 'Voices made'}</Button></Tip></>
           : <small>Record or upload each line, or add a key for ElevenLabs or OpenAI.</small>}
       </div>
       <MusicChoice ad={ad} seconds={seconds} />
@@ -156,7 +159,7 @@ function MusicChoice({ ad, seconds }: { ad: AdWorkspace; seconds: number }) {
     setBusy(`${mood} ${modelId}`);
     try {
       const { id } = getProject();
-      const made = await make(musicRequest(mood, seconds + 1, modelId));
+      const made = await make(musicRequest(mood, seconds + 1, modelId), { quiet: true });
       if (!made) return;
       const track = await made.done;
       if (getProject().id === id) set(track.id);

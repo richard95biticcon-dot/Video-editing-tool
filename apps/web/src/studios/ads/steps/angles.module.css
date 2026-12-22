@@ -265,6 +265,8 @@ span.premise {
 }
 
 .about {
+  max-height: calc(var(--radix-popover-content-available-height) - 24px);
+  overflow: auto;
   display: grid;
   gap: 8px;
   line-height: 1.45;

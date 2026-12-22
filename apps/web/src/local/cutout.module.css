@@ -1,0 +1,20 @@
+.body { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 16px; }
+.stage { display: grid; place-items: center; height: min(62vh, 620px); min-width: 0; container-type: size; }
+.picture { position: relative; width: min(100cqw, 100cqh * var(--shape)); border-radius: var(--radius); overflow: hidden; }
+.picture canvas { position: relative; display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+.checker { background: repeating-conic-gradient(var(--bg-3) 0 25%, var(--bg-2) 0 50%) 0 0 / 14px 14px; }
+.black { background: #000; }
+.white { background: #fff; }
+.color { background: #2f9e6b; }
+.ghost { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; user-select: none; transition: opacity 0.15s; }
+.picture:hover .ghost { opacity: 0.22; }
+.picture .untouched { opacity: 1 !important; }
+.point { position: absolute; width: 11px; height: 11px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; background: var(--danger); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6); pointer-events: none; }
+.point[data-keep] { background: var(--accent); }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tools { display: flex; gap: 4px; }
+.hint { margin: 0; color: var(--text-2); line-height: 1.45; }
+.state { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; color: var(--text-2); }
+.state > span { flex: none; max-width: 100%; }
+.state > [role='progressbar'] { flex: 1; max-width: 260px; }
+.state .failure { flex: 1; color: var(--danger); }

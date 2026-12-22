@@ -82,6 +82,9 @@ function claimsOf(sentence: string): string[] {
   return parts.filter((p) => /^\w+s\b/.test(p) && !/^(?:is|was|has|this|its)\b/i.test(p) && countWords(p) <= 9).map((p) => upper(p));
 }
 
+/** "4.8 out of 5, 2,140 reviews" is proof, which is read from the rating. It is not something the product does. */
+const RATING = /\d\s*(?:\/\s*5\b|out of 5\b|stars?\b)|\d\s*(?:reviews?|ratings?)\b/i;
+
 export function readPage(page: ProductPage): Found {
   const source = hostOf(page.url);
   const name = page.title.split(/\s[|–—]\s/)[0]!.trim();
@@ -89,7 +92,7 @@ export function readPage(page: ProductPage): Found {
   const all = claims(`${page.text}\n${page.description}`).filter((c) => overlap(c, name) < 0.99 && !reviews.some((r) => sameLine(r) === sameLine(c)) && sameLine(c) !== sameLine(name));
   const guarantee = all.filter((c) => GUARANTEE.test(c)).slice(0, 2);
   const offers = all.filter((c) => OFFER.test(c) && !guarantee.includes(c));
-  const rest = all.filter((c) => !guarantee.includes(c) && !offers.includes(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c));
+  const rest = all.filter((c) => !guarantee.includes(c) && !offers.includes(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c));
   const features = rest.filter((c) => MEASURE.test(c) || MADE.test(c)).slice(0, 8);
   const benefits = [...new Set([...page.description.split(/(?<=[.!?])\s+/).flatMap(claimsOf), ...rest.filter((c) => !features.includes(c) && !claimsOf(c).length && countWords(c) <= 9)])].slice(0, 8);
   const rating = page.rating.trim();

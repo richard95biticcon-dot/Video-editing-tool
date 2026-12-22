@@ -19,6 +19,7 @@ export * from './layout';
 export * from './safe';
 export * from './transcripts';
 export * from './reframe';
+export * from './faces';
 export * from './history';
 export * from './commands';
 export * from './describe';

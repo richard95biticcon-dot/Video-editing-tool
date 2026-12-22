@@ -1,0 +1,35 @@
+/** Which parts of a video were searched for faces. Long recordings are only searched where somebody needs it. All times are seconds of the file. */
+import { sourceSpan } from './timeline';
+import { mergeRanges, subtractRanges, type Range } from './transcripts';
+import type { Asset, Clip, ClipCandidate, FaceTrack } from './types';
+
+/** What a clip shows of its file. */
+export const clipSource = (clip: Clip, fps: number): Range => ({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, fps) });
+
+/** What a clip made from this moment shows of the recording: the teaser first, then the moment, each with a little room around the words. */
+export const momentRanges = ({ start, end, opening }: Pick<ClipCandidate, 'start' | 'end' | 'opening'>): Range[] =>
+  [...(opening ? [{ start: opening.start - 0.04, end: opening.end + 0.1 }] : []), { start: start - 0.06, end: end + 0.18 }];
+
+/** The parts of these ranges nobody has looked at yet. */
+export function unseen({ kind, duration, faces }: Pick<Asset, 'kind' | 'duration' | 'faces'>, needed: readonly Range[]): Range[] {
+  const wanted = mergeRanges(needed.map(({ start, end }) => ({ start: Math.max(0, start), end: Math.min(duration, end) })));
+  if (!faces) return wanted;
+  if (kind === 'image' || !faces.ranges) return [];
+  return subtractRanges(wanted, faces.ranges).filter((r) => r.end - r.start > faces.interval);
+}
+
+export const facesKnown = (asset: Asset, needed: readonly Range[]): boolean => asset.faces !== undefined && !unseen(asset, needed).length;
+
+/** Puts what was found now together with what is known already. */
+export function addFaces(known: FaceTrack | undefined, found: FaceTrack, duration: number): FaceTrack {
+  const { interval, ranges } = found;
+  if (!ranges) return found;
+  const before = known?.interval === interval ? known : undefined;
+  if (before && !before.ranges) return before;
+  const all = mergeRanges([...(before?.ranges ?? []), ...ranges]);
+  const looked = (at: number) => ranges.some((r) => at >= r.start - interval && at <= r.end + interval);
+  const samples = Array.from({ length: Math.max(before?.samples.length ?? 0, found.samples.length) }, (_, i) =>
+    (looked(i * interval) && found.samples[i]?.length ? found.samples[i] : before?.samples[i]) ?? []);
+  const everything = all.length === 1 && all[0]!.start <= interval && all[0]!.end >= duration - interval;
+  return { interval, samples, ...(everything ? {} : { ranges: all }) };
+}

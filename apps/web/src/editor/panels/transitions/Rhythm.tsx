@@ -60,7 +60,7 @@ function Beat() {
     <Section title="On the beat" about="Moves cuts to the nearest beat of the music, so the picture changes with it.">
       <ul className={css.music}>{music.map((asset) => <Tune key={asset.id} id={asset.id} name={asset.name} bpm={asset.bpm} known={!!asset.beats?.length} />)}</ul>
       {tracks.length > 1 && <Row label="Cuts on"><Select label="Track whose cuts move" value={track?.id ?? null} options={tracks.map((t) => ({ value: t.id, label: t.name, about: plural(cutsOf(t).length, 'cut') }))} onChange={(id) => setCuts({ beatTrack: id })} /></Row>}
-      <Row label="To"><Segmented label="Which beats count" value={every} onChange={(value) => setCuts({ every: value })} options={[{ value: '1', label: 'Every beat' }, { value: '2', label: '2nd' }, { value: '4', label: '4th' }]} /></Row>
+      <Row label="Beats"><Segmented label="Which beats count" value={every} onChange={(value) => setCuts({ every: value })} options={[{ value: '1', label: 'Every', title: 'To any beat' }, { value: '2', label: '2nd', title: 'Only to every second beat' }, { value: '4', label: '4th', title: 'Only to every fourth beat, where a bar usually begins' }]} /></Row>
       <Row label="At most" title="How far a cut may move"><SliderNumber label="How far a cut may move" value={within} min={0.05} max={1.5} step={0.05} digits={2} unit="s" onChange={(value) => setCuts({ within: value })} /></Row>
       {talks && <p className={css.warn}><TriangleAlert size={13} />People talk on this track. Moving its cuts can clip a word.</p>}
       <div className={css.go}>
@@ -82,14 +82,18 @@ function Tune({ id, name, bpm, known }: { id: string; name: string; bpm: number 
   );
 }
 
-const NONE: string[] = [];
 function PunchIns() {
   const { strength, sentences } = useCuts();
   const [busy, setBusy] = useState(false);
   const seq = useSequence((s) => s);
   const assets = useProject((p) => p.assets);
   const selection = useProjectStore((s) => s.selection);
-  const talking = useMemo(() => audibleClips({ assets }, seq).filter(({ clip, track }) => clip.kind === 'video' && !track.locked).map((c) => c.clip), [assets, seq]);
+  const talking = useMemo(() => {
+    const heard = audibleClips({ assets }, seq).filter(({ clip, track }) => clip.kind === 'video' && !track.locked);
+    // Sound of the b-roll is no voice, and a shot in between would break the change from far to near.
+    const story = heard.filter((c) => c.track.role === 'main');
+    return (story.length ? story : heard).map((c) => c.clip);
+  }, [assets, seq]);
   const chosen = talking.filter((c) => selection.includes(c.id));
   const clips = chosen.length > 1 || (sentences && chosen.length) ? chosen : talking;
   const punched = useMemo(() => talking.filter((c) => c.motionLoop?.id === 'punch-in').map((c) => c.id), [talking]);
@@ -100,8 +104,7 @@ function PunchIns() {
     try {
       if (sentences && !(await ensureTranscripts([...new Set(clips.map((c) => c.assetId!))]))) return;
       // Listening takes a while, and the clips may have changed since.
-      const ids = clips === chosen ? stillThere(clips) : NONE;
-      const done = run('punch_ins', { strength, splitSentences: sentences, ...(ids.length ? { clipIds: ids } : {}) });
+      const done = run('punch_ins', { strength, splitSentences: sentences, clipIds: stillThere(clips) });
       if (done && !done.output.punchedIn) toast('There was no second clip to go closer on.', { detail: 'Turn on "New sentences too", so that there are cuts to do it at.' });
     } catch (error) {
       showError(error);

@@ -17,10 +17,8 @@ interface ClipsView {
   chosen: string | null;
   show: Show;
   sort: Sort;
-  /** The finished clip being looked at. */
-  clipId: string | null;
 }
-export const useClips = create<ClipsView>(() => ({ chosen: null, show: 'open', sort: 'score', clipId: null }));
+export const useClips = create<ClipsView>(() => ({ chosen: null, show: 'open', sort: 'score' }));
 export const setClips = useClips.setState;
 
 export const goTo = (step: Step): void => void run('set_clip_settings', { step });

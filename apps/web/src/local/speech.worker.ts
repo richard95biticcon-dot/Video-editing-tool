@@ -21,8 +21,10 @@ async function whisper(size: WhisperSize, tell: Tell): Promise<Listener> {
   const { env, pipeline, Tensor } = await import('@huggingface/transformers');
   env.cacheKey = MODEL_CACHE;
   env.allowLocalModels = false;
+  env.useWasmCache = false;
   // Without this the library fetches its engine from a public server. Ours comes with the app.
-  env.backends.onnx.wasm!.wasmPaths = { mjs: wasmLoader, wasm };
+  const here = (path: string) => new URL(path, location.href).href;
+  env.backends.onnx.wasm!.wasmPaths = { mjs: here(wasmLoader), wasm: here(wasm) };
   const gpu = !!(await (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu?.requestAdapter().catch(() => null));
   const parts = new Map<string, [number, number]>();
   const listen = await pipeline('automatic-speech-recognition', `onnx-community/whisper-${size}_timestamped`, {
@@ -31,10 +33,12 @@ async function whisper(size: WhisperSize, tell: Tell): Promise<Listener> {
       if (event.status !== 'progress') return;
       parts.set(event.file, [event.loaded, event.total]);
       const [loaded, total] = [...parts.values()].reduce(([a, b], [c, d]) => [a + c, b + d], [0, 0]);
-      tell.progress(null, `Downloading the model for transcribing, once: ${Math.round(loaded / MB)} of ${Math.round(total / MB)} MB`);
+      // Files that are already here are reported as complete at once.
+      const waiting = loaded < total;
+      tell.progress(waiting ? loaded / total : null, waiting ? `Downloading the model for transcribing, only once: ${Math.round(loaded / MB)} of ${Math.round(total / MB)} MB` : 'Getting the model ready');
     },
   }).catch((error: Error) => {
-    throw /fetch|network|locate|load|40\d|50\d/i.test(error.message)
+    throw /failed to fetch|networkerror|load failed|(to|load|locate) file/i.test(error.message)
       ? new Refusal('The model for transcribing could not be downloaded from huggingface.co.', 'Check the internet connection and try again, or connect a transcription service under Settings. The model is only needed once, after that this works offline.', 'offline')
       : error;
   });

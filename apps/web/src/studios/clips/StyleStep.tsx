@@ -42,13 +42,13 @@ export function StyleStep() {
   const step = (by: 1 | -1) => setChosen(list[(list.indexOf(moment) + by + list.length) % list.length]!.id);
   return (
     <div className={css.style}>
-      <Recipe asset={asset} moment={moment} />
+      <Recipe asset={asset} moment={moment} moments={list} />
       <Stage moment={moment} place={list.indexOf(moment) + 1} of={list.length} onStep={step} />
     </div>
   );
 }
 
-function Recipe({ asset, moment }: { asset: Asset; moment: ClipCandidate }) {
+function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidate; moments: ClipCandidate[] }) {
   const recipe = useProject((p) => p.clip.recipe);
   const { aspect, layout, captions, captionPreset, headline, removeSilences, silenceSeconds, removeFillers, punchIns, progressBar } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
@@ -71,7 +71,7 @@ function Recipe({ asset, moment }: { asset: Asset; moment: ClipCandidate }) {
           ))}
         </div>
         <p className={css.note}>{LAYOUTS.find((l) => l.value === layout)!.about}.</p>
-        <People asset={asset} />
+        <People asset={asset} moments={moments} />
       </Part>
       <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
         {captions && <PresetGrid value={captionPreset} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']} onChange={(id) => set({ captionPreset: id })} />}
@@ -118,8 +118,8 @@ function Framing({ layout }: { layout: ClipRecipe['layout'] }) {
   );
 }
 
-function People({ asset }: { asset: Asset }) {
-  const missing = useProject((p) => needsFaces(p, asset.id));
+function People({ asset, moments }: { asset: Asset; moments: ClipCandidate[] }) {
+  const missing = useProject((p) => moments.some((m) => needsFaces(p, m)));
   const job = useApp((s) => Object.values(s.jobs).find((j) => j.assetId === asset.id && j.kind === 'analyze' && (j.status === 'running' || j.status === 'queued') && j.provider === 'local'));
   const [busy, setBusy] = useState(false);
   if (!missing) return null;
@@ -130,7 +130,7 @@ function People({ asset }: { asset: Asset }) {
       {job ? <Progress value={job.progress} tone="ai" /> : (
         <Button size="sm" busy={busy} onClick={() => {
           setBusy(true);
-          void findPeople([asset.id]).catch(() => {}).finally(() => setBusy(false));
+          void findPeople(moments).catch(() => {}).finally(() => setBusy(false));
         }}>Find people</Button>
       )}
     </div>

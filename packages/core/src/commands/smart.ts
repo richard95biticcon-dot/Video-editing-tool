@@ -1,5 +1,6 @@
 /** Edits that would take a person many small steps. They are still plain edits: visible, undoable and adjustable afterwards. */
 import { z } from 'zod';
+import { clipSource, facesKnown } from '../faces';
 import { reframe } from '../reframe';
 import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
 import { audibleClips, fillerRanges, mergeRanges, pauseRanges, sentences, timelineWords } from '../transcripts';
@@ -66,7 +67,7 @@ export const smartCommands = [
       for (const { clip } of targets) {
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!asset || clip.kind !== 'video') continue;
-        if (!asset.faces) { missing.add(`${asset.id} (${asset.name})`); continue; }
+        if (!facesKnown(asset, [clipSource(clip, ctx.fps)])) { missing.add(`${asset.id} (${asset.name})`); continue; }
         const keys = reframe(clip, asset, ctx.seq, { subject: input.subject, zoom: input.zoom });
         clip.fit = 'cover';
         clip.transform.scale = input.zoom;

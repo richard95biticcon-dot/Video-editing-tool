@@ -47,6 +47,8 @@ function clauseOf(text: string): Clause | null {
   const words = text.split(' ');
   for (let i = 1; i < Math.min(words.length, 5); i++) {
     const word = words[i]!;
+    // "Serums that sit on the skin" is a thing already, and the verb only describes it.
+    if (/^(?:that|which|who|whose|where)$/i.test(word)) return null;
     const be = /^(?:is|are|was|were)$/i.test(word);
     const before = words[i - 1]!.toLowerCase();
     // "a way to clean", "the slow drip": a verb after one of these is not the verb of the sentence.
@@ -121,6 +123,9 @@ function singular(thing: string): string {
   return thing.replace(/ies$/, 'y').replace(/(ss|sh|ch|x|z)es$/, '$1').replace(/([^s])s$/, '$1');
 }
 
+/** What comes by the pound or the litre takes no article: "I used to sell cast iron". */
+const SUBSTANCES = /\b(?:iron|steel|plastic|paper|cardboard|wood|leather|cotton|wool|foil|coffee|tea|water|milk|juice|wine|beer|food|bread|sugar|salt|butter|oil|gas|soap|shampoo|conditioner|detergent|powder|cream|lotion|gel|foam|wax|glue|tape|toothpaste|deodorant|perfume|sunscreen|makeup|medicine|software|equipment|furniture|clothing|takeout|takeaway|delivery|therapy)$/;
+
 /** What they use today, as the templates name it: "Nonstick pans" becomes "the nonstick pan". Brands come back as null: naming a rival is a legal question, not a wording one. */
 export function asRival(typed: string): string | null {
   const text = tidy(typed).replace(/^(?:a|an|the|my|your|their|our|using|buying)\s+/i, '');
@@ -128,7 +133,8 @@ export function asRival(typed: string): string | null {
   const [head, ...rest] = text.split(' ');
   const named = (word: string) => /^[A-Z][a-z]|^[a-z]+[A-Z]/.test(word);
   if (rest.some(named) || (!rest.length && /^[A-Z]/.test(head!))) return null;
-  return `the ${singular(lower(text))}`;
+  const thing = singular(lower(text));
+  return SUBSTANCES.test(thing) ? thing : `the ${thing}`;
 }
 export const isPlural = (thing: string): boolean => PAIRS.test(thing);
 

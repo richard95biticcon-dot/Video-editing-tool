@@ -70,7 +70,7 @@
   background: var(--accent);
   color: var(--accent-ink);
 }
-.path span {
+.path li span {
   min-width: 0;
   display: grid;
 }

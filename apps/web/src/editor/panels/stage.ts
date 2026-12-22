@@ -2,7 +2,7 @@
  * The little pictures in the panels are drawn by the engine that draws the video, so none of them can promise something
  * the timeline does not keep. One hidden canvas serves all cards: each is drawn there in turn and copied over.
  */
-import { makeAsset, makeProject, makeSequence, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { makeAsset, makeProject, makeSequence, type Asset, type Project, type Sequence, type Track } from '@cutroom/core';
 import { createCompositor, type Compositor, type Lut, type PictureSource } from '@cutroom/engine';
 
 export type Still = ImageBitmap | OffscreenCanvas;
@@ -44,8 +44,6 @@ export function sceneOf(tracks: Track[], stills: Record<string, Still>, look: { 
     },
   };
 }
-
-export const secondsOf = (clips: Pick<Clip, 'start' | 'duration'>[]): number => Math.max(...clips.map((c) => c.start + c.duration)) / RATE;
 
 let compositor: Compositor | null = null;
 /** Set once the browser has refused a drawing context, so it is not asked again for every card. */

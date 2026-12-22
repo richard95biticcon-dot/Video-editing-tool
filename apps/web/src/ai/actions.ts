@@ -2,7 +2,7 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { audibleClips, exactFps, findClip, sourceSpan, type AnalysisKind, type Asset, type Clip, type CommandInput } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, sourceSpan, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Range } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
@@ -39,13 +39,38 @@ export async function ensureTranscripts(assetIds: string[], { modelId, language,
   return true;
 }
 
-/** Makes sure people have been located in these videos, for reframing. Runs in this browser and costs nothing. */
-export async function ensureFaces(assetIds: string[], signal?: AbortSignal): Promise<void> {
-  const missing = [...new Set(assetIds)].map(assetOf).filter((a) => !a.faces && (a.kind === 'video' || a.kind === 'image'));
-  await Promise.all(missing.map((asset) => runTask({ title: `Finding people in ${asset.name}`, kind: 'analyze', assetId: asset.id, ...(signal ? { signal } : {}) }, async (work) => {
-    const faces = await findFaces(asset, work);
-    mergeAsset((await api.saveFaces(getProject().id, asset.id, faces)).asset);
-  }).done));
+/** Below this many seconds a video is searched as a whole, because it is quick and nobody has to wait a second time. */
+const SHORT = 60;
+
+/**
+ * Finds out where faces are, so that the frame can follow them. Free: it runs in this browser. `needed` says which parts of
+ * a long recording matter. Without it: those that are used in clips, or chosen for them.
+ */
+export async function ensureFaces(assetIds: string[], signal?: AbortSignal, needed: (assetId: string) => Range[] = inUse): Promise<void> {
+  await Promise.all([...new Set(assetIds)].map(async (id) => {
+    const asset = assetOf(id);
+    if (asset.kind !== 'video' && asset.kind !== 'image') return;
+    const all: Range[] = [{ start: 0, end: asset.duration }];
+    const wanted = needed(id);
+    const missing = unseen(asset, asset.duration < SHORT || !wanted.length ? all : wanted);
+    if (asset.faces && !missing.length) return;
+    // A little more than needed, so that moving an edge does not start another search.
+    const parts = unseen(asset, missing.map(({ start, end }) => ({ start: start - 1, end: end + 1 })));
+    await runTask({ title: `Finding people in ${asset.name}`, kind: 'analyze', assetId: id, ...(signal ? { signal } : {}) }, async (work) => {
+      const found = await findFaces(asset, work, parts);
+      mergeAsset((await api.saveFaces(getProject().id, id, addFaces(assetOf(id).faces, found, asset.duration))).asset);
+    }).done;
+  }));
+}
+
+/** The parts of a recording that are on the open sequence or in a moment that may become a clip. */
+function inUse(assetId: string): Range[] {
+  const { clip } = getProject();
+  const seq = getSequence();
+  return [
+    ...allClips(seq).filter((c) => c.clip.assetId === assetId && c.clip.kind === 'video').map((c) => clipSource(c.clip, seq.fps)),
+    ...clip.candidates.filter((c) => c.assetId === assetId && c.status !== 'rejected').flatMap(momentRanges),
+  ];
 }
 
 /** Measures sound or picture on the server: pauses, scene cuts, loudness, musical beats. Free. */
@@ -76,7 +101,8 @@ export async function tightenSpeech(input: CommandInput<'tighten_speech'> = {}, 
 /** Keeps people in the picture by panning with them. Without clip ids: every video on the open sequence. */
 export async function followPeople(input: CommandInput<'auto_reframe'> = {}, { run: how, signal }: Extra = {}): Promise<boolean> {
   const clips = getSequence().tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'video' && c.assetId && (!input.clipIds || input.clipIds.includes(c.id)));
-  await ensureFaces(clips.map((c) => c.assetId!), signal);
+  const { fps } = getSequence();
+  await ensureFaces(clips.map((c) => c.assetId!), signal, (id) => clips.filter((c) => c.assetId === id).map((c) => clipSource(c, fps)));
   return run('auto_reframe', input, how) !== null;
 }
 
@@ -103,7 +129,7 @@ export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inp
   if (!clip || !asset) throw new ApiFailure('invalid', 'Pick a clip with a video, picture or sound first.', undefined, 422);
   const { from, to } = sourceRange(clip, seq.fps);
   const slot = asset.kind === 'image' ? 'image' : asset.kind === 'audio' || request.capability === 'clean-voice' ? 'audio' : 'video';
-  const made = await make({ ...request, inputs: { [slot]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from, to }), ...request.params } }, options);
+  const made = await make({ ...request, inputs: { [slot]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from, to }), ...request.params } }, { ...options, quiet: true });
   if (!made) return null;
   const result = await made.done;
   const now = findClip(getSequence(), clipId)?.clip;

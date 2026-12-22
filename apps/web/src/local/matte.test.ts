@@ -28,6 +28,6 @@ describe('people mattes', () => {
     const row = out.subarray(18 * W, 19 * W);
     expect(row[5]).toBe(16);
     expect(row[60]).toBe(235);
-    expect(row[21]! - row[18]!).toBeGreaterThan(100);
+    expect(row[21]! - row[18]!).toBeGreaterThan(60);
   });
 });

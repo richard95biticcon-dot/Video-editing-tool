@@ -628,7 +628,7 @@
   background: var(--accent);
   border-color: var(--accent);
 }
-.fact > span {
+.fact > span:first-of-type {
   flex: 1;
   min-width: 0;
   display: grid;

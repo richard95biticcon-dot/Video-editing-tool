@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { ago, bytes, money } from '../lib/format';
 import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
-import { cancelJob, dismissJob, retryJob } from '../state/tasks';
+import { cancelJob, dismissJob, quietJobs, retryJob } from '../state/tasks';
 import { dismissUpload, useUploads } from '../state/uploads';
 import { openLeft } from '../state/view';
 import { IconButton, Popover, Progress, Tag } from '../ui';
@@ -89,7 +89,7 @@ function useNews(jobs: Job[]): void {
       seen.current.set(job.id, job.status);
       if (!before || before === job.status) continue;
       if (job.status === 'failed' || job.status === 'unknown') toast(`${job.title} did not finish.`, { tone: 'error', detail: [job.error?.message, job.error?.hint].filter(Boolean).join(' ') });
-      else if (job.status === 'done' && job.kind === 'generate') toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
+      else if (job.status === 'done' && job.kind === 'generate' && !quietJobs.has(job.id)) toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
     }
   }, [jobs]);
 }

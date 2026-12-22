@@ -47,7 +47,7 @@ function otherText(verbal: string, facts: Facts): string {
   return options.find((text): text is string => !!text && !verbal.toLowerCase().includes(text.toLowerCase())) ?? '';
 }
 
-const showProduct = (visual: string, facts: Facts): string => (facts.slots.product.length ? visual.replace(/\bthe product\b/gi, (match, at: number) => (at === 0 ? upper(facts.product) : facts.product)) : visual);
+const showProduct = (visual: string, facts: Facts): string => (facts.slots.product.length ? visual.replace(/\bthe product\b/gi, (_, at: number) => (at === 0 ? upper(facts.product) : facts.product)) : visual);
 
 /** One line of a pattern with the facts in it, or null when a fact it needs is not known. */
 export function fillLine(pattern: HookPattern, line: number, facts: Facts, turn = 0): HookDraft | null {

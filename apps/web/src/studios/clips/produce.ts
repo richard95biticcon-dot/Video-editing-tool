@@ -1,5 +1,5 @@
 /** From kept moments to finished clips: fetches what is missing, then builds. */
-import { runCommand, type ClipCandidate, type CommandOutput, type Project, type Transcripts } from '@cutroom/core';
+import { facesKnown, momentRanges, runCommand, type ClipCandidate, type CommandOutput, type Project, type Transcripts } from '@cutroom/core';
 import { create } from 'zustand';
 import { ensureFaces, ensureTranscripts } from '../../ai/actions';
 import { plural } from '../../lib/format';
@@ -11,17 +11,19 @@ import { goTo } from './state';
 /** What is being done right now, in words, and a way to stop it. */
 export const useProducing = create<{ now: { doing: string; stop: () => void } | null }>(() => ({ now: null }));
 
-/** Following a face needs to know where the faces are. */
-export const needsFaces = ({ clip, assets }: Pick<Project, 'clip' | 'assets'>, assetId: string): boolean =>
-  (clip.recipe.layout === 'follow' || clip.recipe.layout === 'split') && assets[assetId]?.kind === 'video' && !assets[assetId].faces;
+/** Following a face needs to know where the faces are in this moment. */
+export function needsFaces({ clip, assets }: Pick<Project, 'clip' | 'assets'>, moment: ClipCandidate): boolean {
+  const asset = assets[moment.assetId];
+  return (clip.recipe.layout === 'follow' || clip.recipe.layout === 'split') && asset?.kind === 'video' && !facesKnown(asset, momentRanges(moment));
+}
 
 /** What could not be done, out of the notes of `build_clips`: those begin with the name of the clip. The others only say what was done. */
 export const shortfalls = (notes: string[]): string[] => [...new Set(notes.flatMap((note) => /^".*?": (.+)$/s.exec(note)?.[1]?.replace(/^./, (c) => c.toUpperCase()) ?? []))];
 
-/** Locates people in these recordings. False when that did not work, which the task list has announced. */
-export async function findPeople(assetIds: string[], signal?: AbortSignal): Promise<boolean> {
+/** Locates people in these moments. False when that did not work, which the task list has announced. */
+export async function findPeople(moments: ClipCandidate[], signal?: AbortSignal): Promise<boolean> {
   try {
-    await ensureFaces(assetIds, signal);
+    await ensureFaces(moments.map((m) => m.assetId), signal, (id) => moments.filter((m) => m.assetId === id).flatMap(momentRanges));
     return true;
   } catch (error) {
     if ((error as Error).name === 'AbortError') throw error;
@@ -43,7 +45,7 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
       say('Listening to the recording');
       if (!(await ensureTranscripts(assetIds, { signal: control.signal }))) return;
     }
-    const unseen = assetIds.filter((id) => needsFaces(getProject(), id));
+    const unseen = chosen.filter((moment) => needsFaces(getProject(), moment));
     if (unseen.length) {
       say('Finding people in the picture');
       await findPeople(unseen, control.signal);

@@ -6,14 +6,14 @@ import { make, useModels, type MakeRequest } from '../../../ai/generate';
 import { MakeButton, ModelSelect, NeedsKey, pickAsset, PresenterPicker, Thumb, useDrop, useModel, type Settings } from '../../../kit';
 import { api, type ApiFailure } from '../../../lib/api';
 import { clock, cx } from '../../../lib/format';
-import { showError, useApp } from '../../../state/app';
+import { showError } from '../../../state/app';
 import { endLive, getProject, importAssets, liveEdit, useProject, useProjectStore } from '../../../state/project';
 import { openGenerate } from '../../../state/view';
 import { Button, IconButton, Input, Row, Segmented, Select, SliderNumber, Spinner, Tip } from '../../../ui';
-import { matchFootage } from '../craft/match';
+import { matchFootage, sourceOf } from '../craft/match';
 import { EditText, typing } from '../parts/EditText';
 import { factsFor, useAd } from '../state';
-import { follow, givePicture, setCard, waitingFor, type Card } from './card';
+import { dismissFailure, follow, givePicture, setCard, useWaiting, type Card } from './card';
 import { pictureRequest, videoRequest, type Wish } from './requests';
 import css from './media.module.css';
 
@@ -24,7 +24,7 @@ export function ShotPicker({ card, aspect }: { card: Card; aspect: string }) {
   const assets = useProject((p) => p.assets);
   const [way, setWay] = useState<Way>('own');
   const asset = card.assetId ? assets[card.assetId] : undefined;
-  const { over, target } = useDrop({ kinds: ['video', 'image'], onAssets: (ids) => ids[0] && givePicture(card, ids[0], 0, 'footage') });
+  const { over, target } = useDrop({ kinds: ['video', 'image'], onAssets: (ids) => ids[0] && givePicture(card, ids[0], 0, sourceOf(getProject().assets[ids[0]]!)) });
   const words = typing(`visual ${card.id}`, (visual) => [card.scriptId ? { name: 'set_beat', input: { scriptId: card.scriptId, beatId: card.id, visual } } : { name: 'set_hook', input: { hookId: card.id, visual } }]);
   return (
     <div className={cx(css.picker, over && css.over)} {...target}>
@@ -68,7 +68,7 @@ function Current({ card, asset }: { card: Card; asset: Asset }) {
 
 /** What is still being made, or why it was not. */
 export function Trouble({ card, small }: { card: Card; small?: boolean }) {
-  const waiting = waitingFor(card, useApp((s) => s.jobs));
+  const waiting = useWaiting(card);
   const [busy, setBusy] = useState(false);
   if (!waiting) return null;
   const { job, failed } = waiting;
@@ -77,7 +77,7 @@ export function Trouble({ card, small }: { card: Card; small?: boolean }) {
   const again = () => {
     if (!capability) return;
     setBusy(true);
-    make({ capability, ...(modelId ? { modelId } : {}), ...(prompt ? { prompt } : {}), ...(inputs ? { inputs } : {}), ...(params ? { params } : {}), ...(name ? { name } : {}), ...(role ? { role } : {}), ...(tags ? { tags } : {}) })
+    make({ capability, ...(modelId ? { modelId } : {}), ...(prompt ? { prompt } : {}), ...(inputs ? { inputs } : {}), ...(params ? { params } : {}), ...(name ? { name } : {}), ...(role ? { role } : {}), ...(tags ? { tags } : {}) }, { quiet: true })
       .then((made) => made && follow(card.id, made, capability === 'voiceover' ? 'voice' : (card.source ?? 'ai-image')))
       .catch(showError).finally(() => setBusy(false));
   };
@@ -85,7 +85,7 @@ export function Trouble({ card, small }: { card: Card; small?: boolean }) {
     <div className={css.failed} role="alert">
       <p><b>{job.status === 'cancelled' ? 'Stopped.' : (job.error?.message ?? 'This did not work.')}</b> {!small && job.error?.hint}</p>
       <Button size="sm" busy={busy} icon={<RotateCcw size={13} />} onClick={again}>Try again</Button>
-      <IconButton size="sm" label="Dismiss" icon={<X size={13} />} onClick={() => setCard(card, { jobId: null })} />
+      <IconButton size="sm" label="Dismiss" icon={<X size={13} />} onClick={() => dismissFailure(card)} />
     </div>
   );
 }
@@ -97,14 +97,13 @@ function Own({ card }: { card: Card }) {
   const assets = useProject((p) => p.assets);
   const transcripts = useProjectStore((s) => s.transcripts);
   const matches = useMemo(() => matchFootage({ role: card.role, visual: card.visual, vo: card.vo, shotId: card.shotId, seconds: card.seconds }, { assets }, transcripts).filter((m) => m.asset.id !== card.assetId || Math.abs(m.sourceIn - card.sourceIn) > 0.5).slice(0, 6), [assets, transcripts, card.visual, card.vo, card.shotId, card.assetId, card.sourceIn]);
-  const isProduct = (a: Asset) => a.role === 'product' || a.role === 'cutout';
-  const choose = () => void pickAsset({ title: `Picture for "${card.name}"`, about: card.visual, kinds: ['video', 'image'] }).then((id) => id && givePicture(card, id, 0, isProduct(getProject().assets[id]!) ? 'product' : 'footage'));
+  const choose = () => void pickAsset({ title: `Picture for "${card.name}"`, about: card.visual, kinds: ['video', 'image'] }).then((id) => id && givePicture(card, id, 0, sourceOf(getProject().assets[id]!)));
   return (
     <>
       {matches.length > 0 && (
         <div className={css.matches}>
           {matches.map((m) => (
-            <button key={`${m.asset.id} ${m.sourceIn}`} type="button" onClick={() => givePicture(card, m.asset.id, m.sourceIn, isProduct(m.asset) ? 'product' : 'footage')} aria-label={`Use ${m.asset.name}`} title={m.asset.name}>
+            <button key={`${m.asset.id} ${m.sourceIn}`} type="button" onClick={() => givePicture(card, m.asset.id, m.sourceIn, sourceOf(m.asset))} aria-label={`Use ${m.asset.name}`} title={m.asset.name}>
               <Thumb asset={m.asset} at={m.sourceIn} badge={false} className={css.matchThumb}>{m.sourceIn > 0 && <small>{clock(m.sourceIn)}</small>}</Thumb>
               <span>{m.reason}</span>
             </button>

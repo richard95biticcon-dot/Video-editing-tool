@@ -1,6 +1,6 @@
 import { LocateFixed } from 'lucide-react';
 import {
-  Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent, type Ref,
+  Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type Ref,
 } from 'react';
 import { cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
@@ -159,6 +159,12 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
     head.current = position;
     onWord(position);
   };
+  /** The word a pause comes after. */
+  const pauseAt = (chip: Element): number => {
+    const block = chip.closest('[data-paragraph]')!;
+    const pauses = paragraphs[[...sheet.current!.children].indexOf(block)]!.parts.filter((p): p is Pause => !isRun(p));
+    return pauses[[...block.querySelectorAll('[data-pause]')].indexOf(chip)]!.after;
+  };
   const press = (down: PointerEvent<HTMLDivElement>) => {
     if (down.button !== 0 || (down.target as Element).closest('button, input, [data-over]')) return;
     const at = near(down.clientX, down.clientY);
@@ -172,7 +178,10 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
     dragPointer(down, {
       click: () => {
         onSelect(null);
-        go(at);
+        // The drag holds the pointer, so the page sends the click to the whole text instead of to the pause.
+        const chip = onPause && (down.target as Element).closest('[data-pause]');
+        if (chip) onPause(pauseAt(chip));
+        else go(at);
       },
       move: ({ x, y }) => {
         head.current = near(x, y);
@@ -182,15 +191,6 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
       threshold: 4,
     });
   };
-  const pressPause = (event: ReactMouseEvent) => {
-    const chip = (event.target as Element).closest('[data-pause]');
-    if (!chip || !onPause) return;
-    const block = chip.closest('[data-paragraph]')!;
-    const pauses = paragraphs[[...sheet.current!.children].indexOf(block)]?.parts.filter((p): p is Pause => !isRun(p));
-    const pause = pauses?.[[...block.querySelectorAll('[data-pause]')].indexOf(chip)];
-    if (pause) onPause(pause.after);
-  };
-
   const startFixing = (span: Span) => {
     if (!fix || !sheet.current) return;
     const area = sheet.current.getBoundingClientRect();
@@ -262,7 +262,6 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
         aria-label={label}
         onKeyDown={onKeyDown}
         onPointerDown={press}
-        onClick={pressPause}
         onDoubleClick={(e) => {
           if ((e.target as Element).closest('button, input, [data-over]')) return;
           const at = near(e.clientX, e.clientY);

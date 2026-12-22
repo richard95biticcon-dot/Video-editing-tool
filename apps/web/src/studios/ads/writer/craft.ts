@@ -1,9 +1,8 @@
 /** The marketing library in the words Claude reads. Built once: this is the part of every request that never changes. */
 import type { BeatSource, Project } from '@cutroom/core';
-import { ANGLES, COMPLIANCE, getStructure, PLAYBOOK, SHOTS, STRUCTURES, type AdStructure } from '@cutroom/core/marketing';
+import { ANGLES, COMPLIANCE, PLAYBOOK, SHOTS, type AdStructure } from '@cutroom/core/marketing';
 import { material } from '../../../ai/claude';
 import { stageOf } from '../craft/angles';
-import { NEEDS_REAL } from '../craft/lines';
 import { FAMILY_NAMES, PATTERNS, ruleOfPattern } from '../craft/patterns';
 
 export const PATTERN_LIST = PATTERNS.map((p) => `- ${p.id} [${FAMILY_NAMES[p.family]}] ${p.name}. ${p.why} Example: ${p.example} Not when: ${p.avoidWhen}${ruleOfPattern(p.id) ? ` Truth: ${ruleOfPattern(p.id)}` : ''}`).join('\n');

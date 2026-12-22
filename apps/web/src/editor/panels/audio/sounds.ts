@@ -52,7 +52,7 @@ async function fileOf({ model, value, label }: BuiltIn): Promise<Asset | null> {
   if (made) return whenUsable(made.id);
   useMaking.setState({ [value]: true });
   try {
-    return await makeAndWait({ capability: 'sound-effect', modelId: model.id, params: { sound: value }, name: label, role: 'sfx', tags: [`built-in ${value}`] }, { approvedUsd: 0 });
+    return await makeAndWait({ capability: 'sound-effect', modelId: model.id, params: { sound: value }, name: label, role: 'sfx', tags: [`built-in ${value}`] }, { approvedUsd: 0, quiet: true });
   } finally {
     useMaking.setState({ [value]: false });
   }
@@ -91,7 +91,7 @@ export async function addMusic(model: ModelInfo, mood: string, label: string): P
   const { id } = getProject();
   const length = sequenceDuration(getSequence()) / exactFps(getSequence().fps);
   try {
-    const asset = await makeAndWait({ capability: 'music', modelId: model.id, params: { mood, seconds: Math.min(300, Math.max(10, Math.round(length || 30))) }, name: `${label} music`, role: 'music' }, { approvedUsd: 0 });
+    const asset = await makeAndWait({ capability: 'music', modelId: model.id, params: { mood, seconds: Math.min(300, Math.max(10, Math.round(length || 30))) }, name: `${label} music`, role: 'music' }, { approvedUsd: 0, quiet: true });
     if (!asset || getProject().id !== id) return;
     const done = run('add_clip', { assetId: asset.id, role: 'music', at: 0 });
     if (done) toast(`${label} music is under the video.`, { tone: 'ok', detail: 'It goes down by itself when somebody talks. Change that in the mixer.' });

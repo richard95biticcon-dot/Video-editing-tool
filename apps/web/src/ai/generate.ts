@@ -9,7 +9,7 @@ import { api, ApiFailure } from '../lib/api';
 import { cutOutFlat, cutOutObject, mattePerson, transcribeHere, type CutPoint, type WhisperSize } from '../local';
 import { jobDone, setJobs, useApp } from '../state/app';
 import { fetchTranscript, getProject, importAssets, run } from '../state/project';
-import { runTask, type Work } from '../state/tasks';
+import { quietJobs, runTask, type Work } from '../state/tasks';
 import { importFiles, whenUsable } from '../state/uploads';
 
 export type MakeRequest = Omit<GenerateRequest, 'projectId' | 'approvedUsd'>;
@@ -105,6 +105,8 @@ export interface MakeOptions {
   /** The price on the button that was pressed. Skips the question unless the real price turned out noticeably higher. */
   approvedUsd?: number;
   signal?: AbortSignal;
+  /** The result is put to use right away, or whoever started this says so when it is ready. */
+  quiet?: boolean;
   /** Asks in another way than with the dialog. The copilot asks inside the chat. */
   approve?: (title: string, lines: PriceLine[]) => Promise<boolean>;
 }
@@ -139,7 +141,7 @@ async function agree(title: string, requests: MakeRequest[], { approvedUsd, sign
 /** Starts one generation. Null when the person said no to the price. Throws when it cannot start. */
 export async function make(request: MakeRequest, options: MakeOptions = {}): Promise<Made | null> {
   const quotes = await agree(titleOf(request), [request], options);
-  return quotes && start(request, quotes[0]!, options.signal);
+  return quotes && start(request, quotes[0]!, options);
 }
 
 /**
@@ -148,16 +150,17 @@ export async function make(request: MakeRequest, options: MakeOptions = {}): Pro
  */
 export async function makeMany(title: string, requests: MakeRequest[], options: MakeOptions = {}): Promise<PromiseSettledResult<Made>[] | null> {
   const quotes = await agree(title, requests, options);
-  return quotes && Promise.allSettled(requests.map((request, i) => start(request, quotes[i]!, options.signal)));
+  return quotes && Promise.allSettled(requests.map((request, i) => start(request, quotes[i]!, options)));
 }
 
-async function start(request: MakeRequest, quote: Estimate, signal: AbortSignal | undefined): Promise<Made> {
+async function start(request: MakeRequest, quote: Estimate, { signal, quiet }: MakeOptions): Promise<Made> {
   const { model, usd } = quote;
   const full: MakeRequest = { ...request, modelId: model.id };
   if (model.inBrowser) return { ...makeHere(model.id, full, titleOf(request), signal), asset: null, estimate: quote };
 
   const projectId = getProject().id;
   const { job, asset } = await api.generate({ ...full, projectId, ...(usd === null ? {} : { approvedUsd: usd }) });
+  if (quiet) quietJobs.add(job.id);
   setJobs([job]);
   importAssets([asset], []);
   const done = jobDone(job.id, signal).then(async () => {

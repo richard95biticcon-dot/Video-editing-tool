@@ -1,9 +1,10 @@
 /** What to ask of the picture, video, voice and music models. The craft of the shot library goes into every request. */
-import type { AdWorkspace, Asset, BrandKit } from '@cutroom/core';
+import type { AdWorkspace, Asset, BrandKit, ModelInfo } from '@cutroom/core';
 import { getShot } from '@cutroom/core/marketing';
+import { fittingSettings } from '../../../ai/fitting';
 import type { MakeRequest } from '../../../ai/generate';
 import type { Facts } from '../craft/facts';
-import { countWords, lower } from '../craft/wording';
+import { lower } from '../craft/wording';
 
 /** Models change a product when they are not told not to. */
 const KEEP = 'The product is the one in the reference picture. Keep its shape, proportions, colour, material and any writing on it exactly as they are there.';
@@ -58,12 +59,11 @@ export function videoRequest(wish: Wish, ad: AdWorkspace, facts: Facts, assets: 
   return { ...base, capability: 'text-to-video', ...(seen.length ? { inputs: { references: seen } } : {}) };
 }
 
-export function voiceRequest(text: string, name: string, voice: AdWorkspace['voice']): MakeRequest {
-  return {
-    capability: 'voiceover', name: short(name), prompt: text.trim(), role: 'voiceover', tags: ['ad'],
-    ...(voice.model ? { modelId: voice.model } : {}), params: { ...(voice.voiceId ? { voiceId: voice.voiceId } : {}), ...(voice.speed && voice.speed !== 1 ? { speed: voice.speed } : {}) },
-  };
-}
+export const voiceRequest = (text: string, name: string, model: ModelInfo): MakeRequest =>
+  ({ capability: 'voiceover', name: short(name), prompt: text.trim(), role: 'voiceover', tags: ['ad'], modelId: model.id, params: fittingSettings(model) });
+
+/** The voice a line gets when nothing else is said: the one chosen for the ads, the brand's, or the model's own. */
+export const voiceIn = (model: ModelInfo): string | null => String(fittingSettings(model).voiceId ?? model.params.find((p) => p.key === 'voiceId')?.default ?? '') || null;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Pictures of the product itself

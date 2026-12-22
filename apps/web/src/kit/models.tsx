@@ -42,7 +42,7 @@ export function ModelSelect({ capability, value, onChange, id }: { capability: C
       value={value ?? models.find((m) => m.available)?.id ?? null}
       placeholder="Needs a key"
       onChange={onChange}
-      options={models.map((m) => ({ value: m.id, label: m.name, about: m.available ? `${m.about}. ${priceTag(m)}.` : `${m.about}. Needs a ${providerName(m.provider)} key.`, disabled: !m.available }))}
+      options={models.map((m) => ({ value: m.id, label: m.name, about: `${m.about.replace(/\.$/, '')}. ${m.available ? priceTag(m) : `Needs a ${providerName(m.provider)} key`}.`, disabled: !m.available }))}
     />
   );
 }
@@ -56,7 +56,7 @@ export function ModelSettings({ model, values, onChange, omit = [] }: { model: M
 function Setting({ param: p, model, value, onChange }: { param: ModelParam; model: ModelInfo; value: string | number | boolean; onChange: (value: string | number | boolean) => void }) {
   const title = p.about ? { title: p.about } : {};
   if (p.key === 'avatarId') return <Row label={p.label} {...title}><PresenterPicker value={String(value)} onChange={(someone) => onChange(someone.id)} /></Row>;
-  if (p.key === 'voiceId') return <Row label={p.label} {...title}><VoicePicker provider={model.provider} value={String(value)} onChange={(v) => onChange(v.id)} /></Row>;
+  if (p.key === 'voiceId') return <Row label={p.label} {...title}><VoicePicker provider={model.provider} modelId={model.id} value={String(value)} onChange={(v) => onChange(v.id)} /></Row>;
   if (p.type === 'toggle') return <Toggle label={p.label} {...(p.about ? { about: p.about } : {})} checked={value === true} onChange={onChange} />;
   if (p.type === 'number') {
     const { min = 0, max = 100, step = 1 } = p;
@@ -101,8 +101,9 @@ export const reloadVoices = (): void => useVoiceLists.setState((s) => ({ round: 
 let player: HTMLAudioElement | null = null;
 
 /** Choose a voice by listening to it. */
-export function VoicePicker({ provider, value, onChange }: { provider?: ProviderId; value: string | null; onChange: (voice: Voice) => void }) {
-  const voices = useVoices(provider);
+export function VoicePicker({ provider, modelId, value, onChange }: { provider?: ProviderId; modelId?: string; value: string | null; onChange: (voice: Voice) => void }) {
+  // Some vendors have a set of voices per model, and refuse the others.
+  const voices = useVoices(provider)?.filter((v) => !modelId || !v.labels.model || v.labels.model === modelId) ?? null;
   const error = useVoiceLists((s) => s.error);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');

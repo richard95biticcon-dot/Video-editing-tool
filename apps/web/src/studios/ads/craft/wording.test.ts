@@ -15,6 +15,7 @@ describe('asPain', () => {
     ['Coffee stains', 'coffee stains'],
     ['the charger cable breaks after a month', 'the charger cable breaking after a month'],
     ['scrubbing every night', 'scrubbing every night'],
+    ['Serums that sit on the skin and feel sticky', 'serums that sit on the skin and feel sticky'],
   ])('%s', (typed, thing) => expect(asPain(typed)).toBe(thing));
   it.each(['too heavy', 'it sticks', 'expensive', 'Why does it rust?', ''])('leaves out what cannot be a thing: %s', (typed) => expect(asPain(typed)).toBeNull());
 });
@@ -26,6 +27,7 @@ describe('asOutcome', () => {
     ['a pan for life', 'a pan for life'],
     ['calm mornings', 'calm mornings'],
     ['I want to cook without oil', 'a way to cook without oil'],
+    ['Skin that looks awake without makeup', 'skin that looks awake without makeup'],
   ])('%s', (typed, thing) => expect(asOutcome(typed)).toBe(thing));
   it.each(['Naturally non-stick', 'Oven safe', 'lightweight', 'Half the weight of cast iron'])('leaves out %s', (typed) => expect(asOutcome(typed)).toBeNull());
 });
@@ -34,7 +36,8 @@ it('names what they use today, one of it, and refuses brands', () => {
   expect(asRival('Nonstick pans')).toBe('the nonstick pan');
   expect(asRival('toothbrushes')).toBe('the toothbrush');
   expect(asRival('cheap headphones')).toBe('the cheap headphones');
-  expect(asRival('Cast iron')).toBe('the cast iron');
+  expect(asRival('Cast iron')).toBe('cast iron');
+  expect(asRival('instant coffee')).toBe('instant coffee');
   expect(asRival('a cast iron skillet')).toBe('the cast iron skillet');
   expect(asRival('Tefal')).toBeNull();
   expect(asRival('old Le Creuset')).toBeNull();

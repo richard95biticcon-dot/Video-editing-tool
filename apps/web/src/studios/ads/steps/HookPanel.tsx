@@ -8,7 +8,7 @@ import { openSettings } from '../../../state/app';
 import { run, useProject, useProjectStore } from '../../../state/project';
 import { Button, IconButton, Segmented, Spinner, Switch, Tip } from '../../../ui';
 import type { Direction, HookDraft } from '../craft/hooks';
-import { matchFootage } from '../craft/match';
+import { matchFootage, sourceOf } from '../craft/match';
 import { patternOf } from '../craft/patterns';
 import { familyName } from '../craft/plan';
 import { hookCondition, PARTS, scoreHook, type HookScore } from '../craft/score';
@@ -96,7 +96,7 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
         {stand && (
           <div className={css.stand}>
             <Thumb asset={stand.asset} at={stand.sourceIn} badge={false} className={css.standThumb} />
-            <p>Stand-in from your library. <button type="button" onClick={() => givePicture(card, stand.asset.id, stand.sourceIn, 'footage')}>Use it</button></p>
+            <p>Stand-in from your library. <button type="button" onClick={() => givePicture(card, stand.asset.id, stand.sourceIn, sourceOf(stand.asset))}>Use it</button></p>
           </div>
         )}
         {!picture && !stand && !card.jobId && <button type="button" className={css.need} onClick={() => setOpen({ tab: 'picture' })}><Plus size={13} />Opening shot</button>}
@@ -117,6 +117,7 @@ function ScoreTab({ hook, score }: { hook: AdHook; score: HookScore }) {
   const angle = angleOf(ad, hook.angleId);
   const pattern = patternOf(hook.patternId);
   const condition = hookCondition(hook, contextFor(ad, angle).facts);
+  const long = score.fix?.part === 'spoken';
   return (
     <div className={css.why}>
       <p className={css.reason}>{score.reason}</p>
@@ -133,7 +134,7 @@ function ScoreTab({ hook, score }: { hook: AdHook; score: HookScore }) {
           );
         })}
       </ul>
-      {score.fix && <p className={css.fix}><Lightbulb size={14} /><span><b>Would help most: </b>{score.fix.text} <button type="button" onClick={() => { setOpen({ tab: 'vary' }); void varyHook(hook, 'sharper'); }}>Show sharper ones</button></span></p>}
+      {score.fix && <p className={css.fix}><Lightbulb size={14} /><span><b>Would help most: </b>{score.fix.text} <button type="button" onClick={() => { setOpen({ tab: 'vary' }); void varyHook(hook, long ? 'shorter' : 'sharper'); }}>Show {long ? 'shorter' : 'sharper'} ones</button></span></p>}
       {score.issues.map((issue) => (
         <div key={`${issue.where} ${issue.index} ${issue.ruleId}`} className={css.problem} data-block={issue.severity === 'block' || undefined}>
           {issue.severity === 'block' ? <OctagonAlert size={14} /> : <TriangleAlert size={14} />}

@@ -13,13 +13,15 @@ function stepsOf(ad: AdWorkspace): { id: Step; label: string; state: string; don
   const { product, angles, hooks, scripts, variants } = ad;
   const [picked, test] = [pickedAngles(ad), pickedHooks(ad)];
   const beats = scripts[0]?.beats ?? [];
-  const pictured = beats.filter((b) => b.assetId || b.source === 'text').length;
+  // The hooks of the test take the place of the first beat.
+  const cards = [...test, ...beats.slice(test.length ? 1 : 0)];
+  const pictured = cards.filter((c) => c.assetId || ('source' in c && c.source === 'text')).length;
   return [
     { id: 'product', label: 'Product', state: product.name || 'What you sell', done: !!product.name },
     { id: 'angles', label: 'Angles', state: picked.length ? (picked.length === 1 ? picked[0]!.title : plural(picked.length, 'angle')) : angles.length ? `${angles.length} to choose from` : 'The argument', done: picked.length > 0 },
     { id: 'hooks', label: 'Hooks', state: hooks.length ? `${test.length} of ${hooks.length} for the test` : 'The first seconds', done: test.length > 0 },
     { id: 'script', label: 'Script', state: scripts.length ? `${Math.round(beats.reduce((n, b) => n + b.seconds, 0))} s, ${plural(beats.length, 'beat')}` : 'What is said', done: scripts.length > 0 },
-    { id: 'storyboard', label: 'Storyboard', state: beats.length ? `${pictured} of ${beats.length} pictured` : 'Picture and voice', done: beats.length > 0 && pictured === beats.length },
+    { id: 'storyboard', label: 'Storyboard', state: beats.length ? `${pictured} of ${cards.length} pictured` : 'Picture and voice', done: beats.length > 0 && pictured === cards.length },
     { id: 'variants', label: 'Ads', state: variants.length ? `${variants.length} built` : 'Build and test', done: variants.length > 0 },
   ];
 }

@@ -88,6 +88,13 @@ export interface Filled {
  * One picture for each of these, best matches first over all of them together, so the only close-up goes to the beat that
  * needs it most. A video may be used twice at different moments, a still only where it is the product.
  */
+/** What a card says about a picture from the library. */
+export function sourceOf({ ai, kind, rights, role }: Pick<Asset, 'ai' | 'kind' | 'rights' | 'role'>): BeatSource {
+  if (role === 'product' || role === 'cutout') return 'product';
+  if (ai) return ai.capability === 'avatar' ? 'avatar' : kind === 'image' ? 'ai-image' : 'ai-video';
+  return /^(?:pexels|pixabay)\b/i.test(rights?.source ?? '') ? 'stock' : 'footage';
+}
+
 export function fillPictures(wanted: (Wanted & { id: string })[], project: Pick<Project, 'assets'>, transcripts: Transcripts): Filled[] {
   const open = new Map(wanted.map((w) => [w.id, w]));
   const used = new Map<string, number>();
@@ -98,14 +105,14 @@ export function fillPictures(wanted: (Wanted & { id: string })[], project: Pick<
     const next = all.filter(({ w }) => open.has(w.id)).sort((a, b) => worth(b) - worth(a))[0];
     if (!next || worth(next) < 10) break;
     const { w, match } = next;
-    const isProduct = match.asset.role === 'product' || match.asset.role === 'cutout';
+    const source = sourceOf(match.asset);
     const times = used.get(match.asset.id) ?? 0;
     used.set(match.asset.id, times + 1);
     open.delete(w.id);
     // The second time, start somewhere else in the same recording.
     const sourceIn = times && !match.sourceIn && match.asset.kind === 'video' ? Math.round(Math.min(times * w.seconds * 1.2, Math.max(0, match.asset.duration - w.seconds)) * 100) / 100 : match.sourceIn;
-    if (isProduct && !PICTURED.has(w.role) && times > 1) continue;
-    chosen.push({ id: w.id, match: { ...match, sourceIn }, source: isProduct ? 'product' : 'footage' });
+    if (source === 'product' && !PICTURED.has(w.role) && times > 1) continue;
+    chosen.push({ id: w.id, match: { ...match, sourceIn }, source });
   }
   return chosen;
 }

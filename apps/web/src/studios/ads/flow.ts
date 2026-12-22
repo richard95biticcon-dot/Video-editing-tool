@@ -1,5 +1,5 @@
 /** What the main button of each step does, with the library of this app or with Claude. */
-import type { AdAngle, AdHook, AdScript, AdWorkspace, BeatSource, ScriptBeat } from '@cutroom/core';
+import type { AdAngle, AdHook, AdScript, AdWorkspace, BeatSource, ModelInfo, ScriptBeat } from '@cutroom/core';
 import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import { makeMany, type MakeRequest } from '../../ai/generate';
@@ -10,7 +10,8 @@ import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
 import { fillPictures, type Wanted } from './craft/match';
 import { fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
-import { cardOfBeat, cardOfHook, follow, type Card as StoryCard } from './media/card';
+import { cardOfBeat, cardOfHook, follow, isMaking, type Card as StoryCard } from './media/card';
+import { silentCaptions } from './media/draft';
 import { pictureRequest, voiceRequest } from './media/requests';
 import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By } from './state';
 import { askForAngles } from './writer/angles';
@@ -296,8 +297,8 @@ interface OpenCard extends Wanted {
 
 /** The cards that have no picture yet: the beats of a script and the hooks of the test. */
 export function openCards(ad: AdWorkspace, script: AdScript | null): OpenCard[] {
-  const beats = (script?.beats ?? []).filter((b, i) => !b.assetId && !b.jobId && b.source !== 'text' && !(i === 0 && pickedHooks(ad).length));
-  const hooks = pickedHooks(ad).filter((h) => !h.assetId && !h.jobId);
+  const beats = (script?.beats ?? []).filter((b, i) => !b.assetId && !isMaking(b) && b.source !== 'text' && !(i === 0 && pickedHooks(ad).length));
+  const hooks = pickedHooks(ad).filter((h) => !h.assetId && !isMaking(h));
   return [
     ...hooks.map((h): OpenCard => ({ id: h.id, role: 'hook', visual: h.visual, vo: h.verbal, shotId: h.shotId, seconds: 3 })),
     ...beats.map((b): OpenCard => ({ id: b.id, role: b.role, visual: b.visual, vo: b.vo, shotId: b.shotId, seconds: b.seconds })),
@@ -347,14 +348,14 @@ export async function findPictures({ by = 'library' }: { by?: By } = {}): Promis
 export function silentCards(ad: AdWorkspace, script: AdScript | null): StoryCard[] {
   const hooks = pickedHooks(ad);
   const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0);
-  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => c.vo.trim() && !c.voAssetId);
+  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => c.vo.trim() && !c.voAssetId && !isMaking(c));
 }
 
 /** One price for all of them. A card that fails says so itself, and can be tried again on its own. */
 async function makeForCards(title: string, cards: StoryCard[], request: (card: StoryCard) => MakeRequest, as: (card: StoryCard) => BeatSource | 'voice'): Promise<void> {
   if (!cards.length) return;
   try {
-    const made = await makeMany(title, cards.map(request));
+    const made = await makeMany(title, cards.map(request), { quiet: true });
     made?.forEach((result, i) => {
       if (result.status === 'fulfilled') follow(cards[i]!.id, result.value, as(cards[i]!));
     });
@@ -365,9 +366,9 @@ async function makeForCards(title: string, cards: StoryCard[], request: (card: S
   }
 }
 
-export function makeVoices(modelId: string): Promise<void> {
+export function makeVoices(model: ModelInfo): Promise<void> {
   const ad = getAd();
-  return makeForCards('Voices', silentCards(ad, openScript(ad, useOpen.getState().scriptId)), (c) => ({ ...voiceRequest(c.vo, `${c.name}: ${c.vo}`, ad.voice), modelId }), () => 'voice');
+  return makeForCards('Voices', silentCards(ad, openScript(ad, useOpen.getState().scriptId)), (c) => voiceRequest(c.vo, `${c.name}: ${c.vo}`, model), () => 'voice');
 }
 
 /** AI pictures for whatever is still without one and says what should be seen. */
@@ -388,13 +389,25 @@ export interface Plan {
   aspects: string[];
 }
 
-/** Builds one ad for every combination. The sequence that was open stays open. */
-export function buildAds({ scriptIds, hookIds, aspects }: Plan): string[] {
+/** Builds one ad for every combination, in place of `replaced` when that is given. A sequence that was being worked on stays open. */
+export function buildAds({ scriptIds, hookIds, aspects }: Plan, replaced?: string): string[] {
   const { activeSequenceId } = getProject();
   const step = oneStep('Build ads');
   const made = run('build_ads', { scriptIds, hookIds, aspects }, step);
   if (!made) return [];
-  if (getProject().sequences[activeSequenceId]) run('activate_sequence', { sequenceId: activeSequenceId }, step);
+  const project = getProject();
+  for (const { sequenceId } of made.output.sequences) {
+    const variant = project.ad.variants.find((v) => v.sequenceId === sequenceId);
+    const script = project.ad.scripts.find((s) => s.id === variant?.scriptId);
+    const captions = script && silentCaptions(project, script, project.ad.hooks.find((h) => h.id === variant?.hookId) ?? null);
+    if (!captions) continue;
+    run('activate_sequence', { sequenceId }, step);
+    run('write_captions', captions, step);
+  }
+  if (replaced) run('delete_sequence', { sequenceId: replaced }, step);
+  // Whoever goes to the editor next should see an ad, not the empty sequence every project starts with.
+  const inUse = getProject().sequences[activeSequenceId]?.tracks.some((t) => t.clips.length);
+  run('activate_sequence', { sequenceId: inUse ? activeSequenceId : made.output.sequences[0]!.sequenceId }, step);
   const missing = made.output.sequences.reduce((n, s) => n + s.shotsNeeded, 0);
   toast(`${plural(made.output.sequences.length, 'ad')} built.`, { tone: 'ok', detail: missing ? 'Some shots are still missing. Those places say what to film.' : 'Look at each one before it goes out.' });
   return made.output.sequences.map((s) => s.sequenceId);

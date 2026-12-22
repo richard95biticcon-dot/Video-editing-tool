@@ -1,12 +1,12 @@
 /** Hooks written, varied and judged by Claude. */
 import type { AdAngle, AdHook, Project } from '@cutroom/core';
-import type { Awareness } from '@cutroom/core/marketing';
+import { getShot, type Awareness } from '@cutroom/core/marketing';
 import { z } from 'zod';
 import { ask, material } from '../../../ai/claude';
 import type { Direction, HookDraft } from '../craft/hooks';
 import { patternOf } from '../craft/patterns';
 import { packNote, PARTS } from '../craft/score';
-import { countWords, sameLine } from '../craft/wording';
+import { sameLine } from '../craft/wording';
 import { angleText, factSheet, hookCraft, PATTERN_LIST, RULE_LIST, SHOT_LIST, stageText } from './craft';
 
 const SYSTEM = `You write the opening of performance ads: what is heard, read and seen in the first two seconds. Most people never get further, so the hook decides what the rest of the ad is worth.
@@ -56,7 +56,7 @@ export function readHook(item: unknown): HookDraft | null {
   const pattern = patternOf(data.pattern_id.trim());
   return {
     patternId: pattern?.id ?? null, verbal: data.spoken.trim().replace(/^"(.*)"$/s, '$1').slice(0, 600), onScreen: data.on_screen.trim().replace(/\.$/, '').slice(0, 200),
-    visual: data.first_frame.trim().slice(0, 1000), shotId: data.shot_id.trim() || pattern?.shot || null,
+    visual: data.first_frame.trim().slice(0, 1000), shotId: getShot(data.shot_id.trim())?.id ?? pattern?.shot ?? null,
   };
 }
 

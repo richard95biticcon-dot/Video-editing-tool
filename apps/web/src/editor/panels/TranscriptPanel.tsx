@@ -111,7 +111,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
     <Panel>
       <div className={css.head}>
         <FindBar {...find} placeholder="Find in the script" />
-        <CleanUp project={project} words={words} maxPause={maxPause} setMaxPause={setMaxPause} />
+        {!find.query && <CleanUp project={project} words={words} maxPause={maxPause} setMaxPause={setMaxPause} />}
       </div>
       {missing.length > 0 && <details className={css.missing}><summary>{plural(missing.length, 'file')} without words</summary><GetTimelineWords assets={missing} /></details>}
       <RightClick entries={entries}>

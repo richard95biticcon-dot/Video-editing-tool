@@ -55,7 +55,7 @@ export function ReadDialog() {
     >
       <div className={css.found}>
         <div className={css.facts}>
-          {claude ? <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p> : hasClaude && <p className={css.reading}><Button size="sm" variant="ai" icon={<Sparkles size={13} />} onClick={() => void readWithClaude()}>Read it for me</Button>Claude also finds doubts, what people use instead and their own words.</p>}
+          {claude ? <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p> : hasClaude && !people.length && !facts.some((f) => f.by === 'claude') && <p className={css.reading}><Button size="sm" variant="ai" icon={<Sparkles size={13} />} onClick={() => void readWithClaude()}>Read it for me</Button>Claude also finds doubts, what people use instead and their own words.</p>}
           {groups.map((group) => (
             <section key={group.title}>
               <h3>{group.title}</h3>

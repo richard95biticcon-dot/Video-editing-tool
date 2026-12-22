@@ -360,9 +360,6 @@
   background: var(--bg-3);
   color: var(--text);
 }
-.more[data-ai] {
-  color: var(--ai);
-}
 .waiting {
   height: 66px;
   border-bottom: 1px solid var(--line);

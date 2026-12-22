@@ -1,5 +1,5 @@
 /** Everything about one finished clip that does not need the timeline. */
-import { allClips, ASPECTS, aspectOf, captionPreset, exactFps, sequenceDuration, wordsText, type Clip, type Sequence } from '@cutroom/core';
+import { allClips, ASPECTS, aspectOf, captionPreset, clipSource, exactFps, facesKnown, sequenceDuration, wordsText, type Clip, type Sequence } from '@cutroom/core';
 import { CLIP_CTAS, getCta } from '@cutroom/core/marketing';
 import { Captions, Copy, MoreHorizontal, RefreshCw, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -135,8 +135,8 @@ function reshape(seq: Sequence, name: string, aspect: '9:16' | '4:5' | '1:1' | '
     run('duplicate_sequence', { sequenceId: seq.id, aspect, name: `${name} ${aspect}` }, o);
     // Whoever is speaking sits somewhere else in a frame of another shape.
     const { assets } = getProject();
-    const people = allClips(seq).filter(({ clip, track }) => track.role === 'main' && clip.fit === 'cover' && assets[clip.assetId ?? '']?.faces);
-    if (people.length) run('auto_reframe', {}, o);
+    const people = allClips(seq).some(({ clip, track }) => track.role === 'main' && clip.fit === 'cover' && clip.assetId && facesKnown(assets[clip.assetId]!, [clipSource(clip, seq.fps)]));
+    if (people) run('auto_reframe', {}, o);
   });
   if (done && split) toast('The two pictures were cut for the old shape.', { detail: `Check how they sit in ${width} x ${height}, and change their crop in the editor.` });
 }

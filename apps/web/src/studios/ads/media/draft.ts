@@ -1,5 +1,5 @@
 /** What an ad would look like if it were built now. It is made on a copy, with the same command that builds the real one, so what is shown is what comes out. */
-import { captionPreset, runCommand, speakingSeconds, type AdHook, type AdScript, type Project, type Transcripts } from '@cutroom/core';
+import { captionPreset, runCommand, speakingSeconds, type AdHook, type AdScript, type CommandInput, type Project, type Transcripts } from '@cutroom/core';
 import { beatTimes } from '../craft/timing';
 
 export interface Draft {
@@ -36,17 +36,22 @@ function onCopy(project: Project, transcripts: Transcripts, work: (step: (name: 
 }
 
 /**
- * The whole ad with one hook in front. Lines without a voice get their captions from the text at speaking pace, so that
- * it can be read and timed before a cent has been spent on voices.
+ * Captions for the lines nobody has spoken yet, from the text at speaking pace, so that an ad can be read and timed before a cent has been spent on
+ * voices. Null when every line has its voice.
  */
-export function adDraft(project: Project, transcripts: Transcripts, script: AdScript, hook: AdHook | null, aspect = '9:16'): Draft | null {
-  const { ad, assets } = project;
+export function silentCaptions({ ad, assets }: Pick<Project, 'ad' | 'assets'>, script: AdScript, hook: AdHook | null): CommandInput<'write_captions'> | null {
   const most = captionPreset(ad.captionPreset).maxWords;
+  const times = beatTimes(ad, assets, script, hook);
+  const lines = times.filter((t) => t.vo.trim() && !t.voAssetId).flatMap((t) => pages(t.vo, t.start, Math.min(t.seconds, speakingSeconds(t.vo, ad.voice.speed)), most));
+  return lines.length ? { lines, preset: ad.captionPreset, replace: times.every((t) => !t.voAssetId) } : null;
+}
+
+/** The whole ad with one hook in front. */
+export function adDraft(project: Project, transcripts: Transcripts, script: AdScript, hook: AdHook | null, aspect = '9:16'): Draft | null {
   return onCopy(project, transcripts, (step) => {
     const built = step('build_ads', { scriptIds: [script.id], hookIds: hook ? [hook.id] : [], aspects: [aspect] }) as { sequences: { sequenceId: string }[] };
-    const times = beatTimes(ad, assets, script, hook);
-    const lines = times.filter((t) => t.vo.trim() && !t.voAssetId).flatMap((t) => pages(t.vo, t.start, Math.min(t.seconds, speakingSeconds(t.vo, ad.voice.speed)), most));
-    if (lines.length) step('write_captions', { lines, preset: ad.captionPreset, replace: times.every((t) => !t.voAssetId) });
+    const captions = silentCaptions(project, script, hook);
+    if (captions) step('write_captions', captions);
     return built.sequences[0]!.sequenceId;
   });
 }

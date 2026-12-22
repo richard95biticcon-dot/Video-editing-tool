@@ -6,14 +6,16 @@ import { openShorter } from '../../../editor/shorter/ShorterDialog';
 import { plural } from '../../../lib/format';
 import { go, projectPath } from '../../../lib/router';
 import { ReviewButton, useReviews } from '../../../review';
+import { useApp } from '../../../state/app';
 import { getProject, run, runTogether, useProject } from '../../../state/project';
 import { openExport } from '../../../state/view';
 import { Button, Empty, IconButton, Menu, Tag, Tip } from '../../../ui';
 import { judgePlan, LESSONS, familyName, familyOf, shapesFor } from '../craft/plan';
 import { buildAds } from '../flow';
+import { isMaking } from '../media/card';
 import { usePoster } from '../media/posters';
 import { Screen } from '../parts/Screen';
-import { goTo, hookNumber, oneStep, pickedHooks, scoreIn, useAd } from '../state';
+import { goTo, hookNumber, pickedHooks, scoreIn, useAd } from '../state';
 import css from './variants.module.css';
 
 const toggled = <T,>(list: T[], item: T): T[] => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
@@ -51,7 +53,11 @@ function Planner({ ad, onBuilt }: { ad: AdWorkspace; onBuilt: (sequenceIds: stri
   const front = hooks.filter((h) => !without.includes(h.id));
   const scripts = ad.scripts.filter((s) => scriptIds.includes(s.id));
   const count = Math.max(1, front.length) * scripts.length * chosen.length;
-  const advice = judgePlan(front, scripts.length, chosen.length);
+  useApp((s) => s.jobs);
+  const making = [...front, ...scripts.flatMap((s) => s.beats)].filter(isMaking).length;
+  const advice = making
+    ? { tone: 'warn', title: `${plural(making, 'picture or voice', 'pictures or voices')} still on the way.`, text: 'Ads that are built now go without. Wait for a moment, or build them again later.' }
+    : judgePlan(front, scripts.length, chosen.length);
   const reason = !ad.scripts.length ? 'Write a script first' : !scripts.length ? 'Pick a script' : !chosen.length ? 'Pick a shape' : count > 60 ? 'That is over 60 ads. Pick fewer.' : null;
   const build = () => {
     const made = buildAds({ scriptIds: scripts.map((s) => s.id), hookIds: front.map((h) => h.id), aspects: chosen });
@@ -143,13 +149,7 @@ function AdCard({ variant, open, marked, wrong, onOpen, onMark }: { variant: AdV
   const hook = ad.hooks.find((h) => h.id === variant.hookId);
   const missing = seq.markers.filter((m) => m.kind === 'todo').length;
   const possible = ad.scripts.some((s) => s.id === variant.scriptId) && (!variant.hookId || !!hook);
-  const again = () => {
-    const step = oneStep('Build an ad again');
-    runTogether('Build an ad again', () => {
-      const made = run('build_ads', { scriptIds: [variant.scriptId], hookIds: variant.hookId ? [variant.hookId] : [], aspects: [variant.aspect] }, step);
-      if (made) run('delete_sequence', { sequenceId: variant.sequenceId }, step);
-    });
-  };
+  const again = () => void buildAds({ scriptIds: [variant.scriptId], hookIds: variant.hookId ? [variant.hookId] : [], aspects: [variant.aspect] }, variant.sequenceId);
   return (
     <li className={css.ad} data-open={open || undefined}>
       <button type="button" className={css.poster} style={{ aspectRatio: `${seq.width} / ${seq.height}` }} aria-label={`Show ${seq.name}`} onClick={onOpen}>{poster && <img src={poster} alt="" />}</button>

@@ -1,9 +1,10 @@
 /** A place in an ad that needs a picture and a voice: a beat of the script, or a hook that goes in front of it. */
 import type { AdHook, AdScript, AdWorkspace, BeatSource, Job, Project, ScriptBeat } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
+import { create } from 'zustand';
 import type { Made } from '../../../ai/generate';
 import { useApp } from '../../../state/app';
-import { getProject, run, runTogether, type RunOptions } from '../../../state/project';
+import { getProject, run, type RunOptions } from '../../../state/project';
 import { ROLE_NAMES } from '../craft/script';
 import { getAd, hookNumber } from '../state';
 
@@ -55,36 +56,49 @@ export function setCard({ id, scriptId }: Pick<Card, 'id' | 'scriptId'>, { sourc
 /** Puts a picture on the card and forgets an earlier try. */
 export const givePicture = (card: Card, assetId: string, sourceIn: number, source: BeatSource, options?: RunOptions): void => setCard(card, { assetId, sourceIn, source, jobId: null }, options);
 
+/** Jobs of cards that keep the picture or voice they have until the new one is there. */
+const useMaking = create<Record<string, string | null>>(() => ({}));
+
+const runs = (job: Job | undefined): boolean => job?.status === 'queued' || job?.status === 'running';
+/** Whether something is being made for it right now. */
+export const isMaking = ({ id, jobId }: Pick<Card, 'id' | 'jobId'>): boolean => runs(useApp.getState().jobs[useMaking.getState()[id] ?? jobId ?? '']);
+
 /**
- * Ties a generation to its card. The project then puts the result in place by itself, even after closing the window.
- * A card remembers one job, so when it is waiting for something else already, this window waits instead.
+ * Puts what is being made on the card once it is there. An empty card remembers the job in the project, so it is served even after a restart. A card
+ * that has something keeps it until then, and undo brings it back.
  */
 export function follow(cardId: string, made: Made, source: BeatSource | 'voice'): void {
   const card = findCard(cardId);
   if (!card) return;
   const isVoice = source === 'voice';
-  const busy = card.jobId && ['queued', 'running'].includes(useApp.getState().jobs[card.jobId]?.status ?? '');
-  if (!busy) setCard(card, { jobId: made.jobId, ...(isVoice ? {} : { source }) }, { actor: 'ai' });
+  const stored = !(isVoice ? card.voAssetId : card.assetId) && !isMaking(card);
+  if (stored) setCard(card, { jobId: made.jobId, ...(isVoice ? {} : { source }) }, { actor: 'ai' });
+  useMaking.setState({ [cardId]: stored ? null : made.jobId });
   const { id } = getProject();
   made.done.then((asset) => {
+    if (useMaking.getState()[cardId] === made.jobId) useMaking.setState({ [cardId]: null });
     const now = getProject().id === id ? findCard(cardId) : null;
+    // Already put there by the project itself, or taken back by the person in the meantime.
+    if (!now || (stored && now.jobId !== made.jobId)) return;
     // The words may have changed while the voice was being made.
-    if (!now || (isVoice ? now.voAssetId === asset.id || now.vo !== card.vo : now.assetId === asset.id)) return;
-    setCard(now, isVoice ? { voAssetId: asset.id, ...(now.jobId === made.jobId ? { jobId: null } : {}) } : { assetId: asset.id, sourceIn: 0, jobId: null, source }, { actor: 'ai' });
+    if (isVoice && now.vo !== card.vo) return;
+    const settled = stored || !isMaking(now) ? { jobId: null } : {};
+    setCard(now, isVoice ? { voAssetId: asset.id, ...settled } : { assetId: asset.id, sourceIn: 0, source, ...settled }, { actor: 'ai' });
   }).catch(() => {
     // The card shows why, with a way to try again.
   });
 }
 
-export interface Waiting {
-  job: Job;
-  failed: boolean;
-}
 /** What the card is waiting for, or what went wrong with it. */
-export function waitingFor(card: Card, jobs: Record<string, Job>): Waiting | null {
-  const job = card.jobId ? jobs[card.jobId] : undefined;
-  if (!job || job.status === 'done') return null;
-  return { job, failed: job.status === 'failed' || job.status === 'cancelled' || job.status === 'unknown' };
+export function useWaiting(card: Card): { job: Job; failed: boolean } | null {
+  const making = useMaking((s) => s[card.id]);
+  const job = useApp((s) => s.jobs[making ?? card.jobId ?? '']);
+  return job && job.status !== 'done' ? { job, failed: !runs(job) } : null;
+}
+
+export function dismissFailure(card: Card): void {
+  useMaking.setState({ [card.id]: null });
+  if (card.jobId) setCard(card, { jobId: null });
 }
 
 export const usableAsset = (assets: Project['assets'], id: string | null) => {

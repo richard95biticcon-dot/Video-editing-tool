@@ -1,5 +1,5 @@
 /** Models that run in this browser: free, private, no key. Each one downloads its model the first time it is used. */
-import type { Asset, FaceTrack, Transcript } from '@cutroom/core';
+import type { Asset, FaceTrack, Range, Transcript } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import type { Work } from '../state/tasks';
 import { faces, filmOf, matte, once, pictures, speech, stillOf } from './run';
@@ -55,9 +55,11 @@ export async function mattePerson(asset: Asset, work: Work): Promise<Blob> {
   return once(matte(), work, ({ call }) => call('matte', [full, proxy], work.progress));
 }
 
-/** Where faces are and how much each mouth moves, for reframing that follows whoever speaks. Works on videos and stills. */
-export async function findFaces(asset: Asset, work: Work): Promise<FaceTrack> {
+/** Where faces are and how much each mouth moves, for reframing that follows whoever speaks. In a video only these parts are looked at. */
+export async function findFaces(asset: Asset, work: Work, parts: Range[]): Promise<FaceTrack> {
   if (asset.kind === 'image') return once(faces(), work, ({ call }) => call('still', [stillOf(asset)], work.progress));
   const { full, proxy } = filmOf(asset);
-  return once(faces(), work, ({ call }) => call('film', [proxy ?? full, asset.duration, asset.scenes ?? []], work.progress));
+  return once(faces(), work, ({ call }) => call('film', [proxy ?? full, asset.duration, asset.scenes ?? [], parts], work.progress));
 }
+
+export { CutOutDialog, CutOutHost, openCutOut } from './cutout';
