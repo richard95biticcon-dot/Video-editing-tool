@@ -8,7 +8,7 @@ import { plural } from '../../lib/format';
 import { showError, useApp } from '../../state/app';
 import { activeSequence, getProject, select, useProject, useProjectStore } from '../../state/project';
 import { importFiles, pickAndImport, reportImport } from '../../state/uploads';
-import { useDraft } from '../../state/view';
+import { setView, useDraft, useView } from '../../state/view';
 import { IconButton, Menu } from '../../ui';
 import { send, stopWork, useChat } from '../agent/chat';
 import css from './chat.module.css';
@@ -141,18 +141,21 @@ const EFFORTS: { value: Settings['copilotEffort']; label: string }[] = [{ value:
 function Brain() {
   const model = useApp((s) => s.settings?.claudeModel);
   const effort = useApp((s) => s.settings?.copilotEffort);
+  const planFirst = useView((s) => s.planFirst);
   if (!model) return null;
   const set = (patch: SettingsPatch) => void api.saveSettings(patch).then((settings) => useApp.setState({ settings })).catch(showError);
   return (
     <Menu
       side="top"
-      trigger={<button type="button" className={css.brain} aria-label="Model and effort">{CLAUDE_MODELS.find((m) => m.id === model)?.name ?? model} <i>{EFFORTS.find((e) => e.value === effort)?.label}</i> <ChevronDown size={11} /></button>}
+      trigger={<button type="button" className={css.brain} aria-label="Model and effort">{CLAUDE_MODELS.find((m) => m.id === model)?.name ?? model} <i>{EFFORTS.find((e) => e.value === effort)?.label}{planFirst && ', plan first'}</i> <ChevronDown size={11} /></button>}
       entries={[
         { heading: 'Model' },
         ...CLAUDE_MODELS.map((m) => ({ label: `${m.name} · ${m.about}`, checked: m.id === model, run: () => set({ claudeModel: m.id }) })),
         'line',
         { heading: 'How long it thinks' },
         ...EFFORTS.map((e) => ({ label: e.label, checked: e.value === effort, run: () => set({ copilotEffort: e.value }) })),
+        'line',
+        { label: 'Show me a plan first', checked: planFirst, run: () => setView({ planFirst: !planFirst }) },
       ]}
     />
   );

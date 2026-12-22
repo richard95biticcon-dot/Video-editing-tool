@@ -125,6 +125,7 @@ const jobLine = (job: Job): string => {
 export const makingTools = [
   tool({
     name: 'generate',
+    changes: true,
     description:
       'Makes new media with AI: pictures, video, presenters, voiceover, music, sound effects, and changed versions of existing media. Put everything you need into one call, because the person is asked about the price once for all of it. With `place` it goes on the timeline: at once as a placeholder that fills itself when ready, or, with wait, once it exists. Use wait when the next step depends on the result, such as the length of a voice line; otherwise go on working.',
     input: z.object({
@@ -234,6 +235,7 @@ export const makingTools = [
 
   tool({
     name: 'remove_background',
+    changes: true,
     description: 'Cuts a person, product or object out of a picture or video. With clipId the clip on the timeline shows the cut-out version; with assetId the cut-out is only added to the library. The original is kept. For a flat green or blue screen that is already on the timeline, set_clip with `key` is quicker.',
     input: z.object({ clipId: id.optional(), assetId: id.optional(), modelId: z.string().optional(), params: params.optional() }),
     title: () => 'Removing a background',
@@ -251,6 +253,7 @@ export const makingTools = [
 
   tool({
     name: 'remake_clip',
+    changes: true,
     description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, or make lips match a new voice line (lipsync, with audio).',
     input: z.object({
       clipId: id,
@@ -310,6 +313,7 @@ export const makingTools = [
 
   tool({
     name: 'import_stock',
+    changes: true,
     description: 'Brings stock found with search_stock into the library, credited to its author.',
     input: z.object({ ids: z.array(z.string()).min(1).max(12), role: role.default('broll'), tags: z.array(z.string().max(40)).max(10).optional() }),
     title: ({ ids }) => `Importing ${plural(ids.length, 'stock file')}`,
@@ -345,6 +349,7 @@ export const makingTools = [
 
   tool({
     name: 'import_from_web',
+    changes: true,
     description: 'Downloads files from the web into the library, such as the product pictures found with read_web_page. Only for material the person owns or may use.',
     input: z.object({ files: z.array(z.object({ url: z.string().url().max(4000), name: z.string().max(200).optional() })).min(1).max(20), role: role.optional() }),
     title: ({ files }) => `Downloading ${plural(files.length, 'file')}`,

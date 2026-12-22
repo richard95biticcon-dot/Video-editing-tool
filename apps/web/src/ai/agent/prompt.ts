@@ -103,7 +103,7 @@ export function timelineNews(seen: Seen | null): { seen: Seen; text: string } {
 const SCREENS = { edit: 'the timeline editor', ads: 'the Ads studio', clips: 'the Clips studio' };
 
 /** Where the person is and what they have, at the moment they press send. */
-export function editorBlock({ timeline, stopped }: { timeline: string; stopped: boolean }): string {
+export function editorBlock({ timeline, stopped, planFirst }: { timeline: string; stopped: boolean; planFirst: boolean }): string {
   const project = getProject();
   const seq = getSequence();
   const { selection } = useProjectStore.getState();
@@ -122,6 +122,7 @@ export function editorBlock({ timeline, stopped }: { timeline: string; stopped: 
     `Library: ${assets.length ? `${kinds.map(([n, kind]) => plural(n, kind === 'audio' ? 'sound' : kind)).join(', ')}, ${plural(assets.filter((a) => a.hasTranscript).length, 'transcript')}` : 'empty'}.`,
     describeAbilities(),
     settings?.askAbove ? `Anything up to $${settings.askAbove} starts without asking them.` : 'They are asked before anything that costs money.',
+    planFirst ? 'They want a plan first: when this message asks for changes, read and look as much as you need, then call propose_plan. No edit runs before they agree. A question needs no plan.' : '',
     '</editor>',
     timeline,
   ].filter(Boolean).join('\n');

@@ -9,7 +9,7 @@ import { getProject, getSequence, redo, run, select, undo, useProject, useProjec
 import { seek, seekSeconds } from '../../state/transport';
 import { showInLibrary } from '../../state/view';
 import { Button, Dialog, Spinner } from '../../ui';
-import { answerPrice, newChat, resume, type Item } from '../agent/chat';
+import { answerPlan, answerPrice, newChat, resume, type Item } from '../agent/chat';
 import css from './chat.module.css';
 import { Words } from './Words';
 
@@ -33,6 +33,7 @@ export const ItemView = memo(function ItemView({ item, last }: { item: Exclude<I
     case 'text': return <Words text={item.text} />;
     case 'note': return <p className={css.note}>{item.text}</p>;
     case 'price': return <Price item={item} />;
+    case 'plan': return <PlanCard item={item} />;
     case 'trouble': return <Trouble item={item} last={last} />;
     case 'pause': return last ? <Pause /> : null;
     case 'changes': return <Changes group={item.group} />;
@@ -127,6 +128,26 @@ export const Steps = memo(
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What it needs from the person
+
+function PlanCard({ item: { plan: { title, steps, cost }, answer } }: { item: Of<'plan'> }) {
+  const open = answer === 'open';
+  return (
+    <section className={css.card} data-tone={open ? 'ai' : undefined} aria-label="Plan">
+      <h4>{title}</h4>
+      <ol className={css.plan}>{steps.map((step, i) => <li key={i}><Words text={step} /></li>)}</ol>
+      {cost && <p className={css.hint}>{cost}</p>}
+      {open ? (
+        <>
+          <div className={css.actions}>
+            <Button variant="ai" icon={<Sparkles size={13} />} onClick={() => answerPlan(true)}>Go ahead</Button>
+            <Button onClick={() => answerPlan(false)}>Not now</Button>
+          </div>
+          <p className={css.hint}>Or write what should be different.</p>
+        </>
+      ) : <p className={css.settled}>{answer === 'yes' ? <Check size={12} /> : <X size={12} />}<span>{answer === 'yes' ? 'You agreed' : answer === 'changed' ? 'You asked for changes' : 'Not done'}</span></p>}
+    </section>
+  );
+}
 
 function Price({ item: { id, title, lines, answer } }: { item: Of<'price'> }) {
   const total = lines.reduce((sum, line) => sum + (line.usd ?? 0), 0);

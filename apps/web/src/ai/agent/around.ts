@@ -1,4 +1,4 @@
-/** Tools for getting around: showing the person something, switching screens, taking everything back. */
+/** Tools between Claude and the person: a plan to agree on, showing something, switching screens, taking everything back. */
 import { findClip, secondsToFrames } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
@@ -6,9 +6,25 @@ import { go, projectPath } from '../../lib/router';
 import { getProject, getSequence, run, select } from '../../state/project';
 import { seek } from '../../state/transport';
 import { openExport, showInLibrary } from '../../state/view';
-import { id, tool } from './tool';
+import { id, tool, type Plan } from './tool';
 
 export const aroundTools = [
+  tool({
+    name: 'propose_plan',
+    description: 'Shows the person a short plan and waits for their yes. Call it when the <editor> block says they want a plan first, once you have read and looked enough to be specific. Also call it before work that would throw away much of what they made. Otherwise just do what was asked.',
+    input: z.object({
+      title: z.string().min(1).max(80).describe('What they will have at the end, e.g. "A 20 second version with a stronger opening".'),
+      steps: z.array(z.string().min(1).max(240)).min(1).max(12).describe('What you will change, in order, one plain sentence each. Name moments as [12.4s] and say what goes, what stays and what you make.'),
+      cost: z.string().max(120).optional().describe('What generated media will roughly cost, if there is any.'),
+    }),
+    title: () => 'Showing you the plan',
+    async run(plan, { propose }) {
+      const { yes, wish } = await propose(plan as Plan);
+      if (yes) return 'They agreed. Carry out the plan now.';
+      return wish ? `They have not agreed yet. They answered:\n${wish}` : 'They said no to this plan. Change nothing. Ask in one sentence what they would like instead, and end your reply.';
+    },
+  }),
+
   tool({
     name: 'show',
     description: 'Shows the person something in the app: moves the playhead, selects clips, opens a sequence, points out a file in the library, or switches between the timeline (edit) and the studios (ads, clips). Changes nothing in the video.',

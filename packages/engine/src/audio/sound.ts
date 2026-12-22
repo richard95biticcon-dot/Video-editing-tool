@@ -90,7 +90,7 @@ class WavSound implements Sound {
 /** The sound of one asset. While it cannot be read it is silent. */
 class AssetSound implements Sound {
   private wav: WavSound | null = null;
-  private opening: Promise<void> | null = null;
+  private opening: Promise<WavSound> | null = null;
   private failedAt = -Infinity;
   private error: MediaError | null = null;
 
@@ -107,9 +107,9 @@ class AssetSound implements Sound {
     if (this.error && (this.error.permanent || performance.now() - this.failedAt < RETRY_AFTER_MS)) return null;
     if (this.wav) return this.guard(this.wav.load(from, to));
     this.opening ??= WavSound.open(this.url, this.cache)
-      .then((wav) => void (this.wav = wav))
+      .then((wav) => (this.wav = wav))
       .finally(() => (this.opening = null));
-    return this.guard(this.opening);
+    return this.guard(this.opening.then((wav) => wav.load(from, to)));
   }
 
   read(from: number, count: number, out: Stereo): void {

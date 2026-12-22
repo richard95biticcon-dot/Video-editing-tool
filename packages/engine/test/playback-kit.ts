@@ -21,7 +21,9 @@ export interface Manifest {
 }
 
 export const media = (name: string): string => `/media/${name}`;
-export const manifest: Manifest = await (await fetch(media('manifest.json'))).json();
+const list = await fetch(media('manifest.json'));
+if (!list.ok) throw new Error('The test clips are missing. Make them first: node packages/engine/test/make-media.mjs');
+export const manifest: Manifest = await list.json();
 export const facts = (name: string): VideoFacts => manifest.videos[name]!;
 
 export const mediaUrl = (asset: Asset, file: MediaFile): string | null => asset.files[file] ?? null;

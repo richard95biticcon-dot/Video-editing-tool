@@ -1,5 +1,5 @@
 /** Mixes a sequence: clips into tracks, tracks into the master, with nested sequences as sounds of their own. */
-import { clipEnd, transitionWindows, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { clipEnd, heardTracks, transitionWindows, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
 import { Ducker, type Talker } from './duck';
 import { stereo, type Sound, type SoundLibrary, type Stereo } from './sound';
 import { amplitude, frameToSample, Gains, POINTS, QUANTUM, Voice, type Edge } from './voice';
@@ -32,12 +32,7 @@ function talks(track: Track, asset: Asset | undefined): boolean {
   return track.role === 'voice' || track.role === 'main';
 }
 
-/** Tracks that can be heard. A soloed sound track silences everything else, a soloed picture only the other pictures. */
-function audibleTracks(seq: Sequence): Track[] {
-  const audio = seq.tracks.some((t) => t.solo && t.kind === 'audio');
-  const video = seq.tracks.some((t) => t.solo && t.kind === 'video');
-  return seq.tracks.filter((t) => !t.muted && amplitude(t.volume) > 0 && (t.solo || !(audio || (video && t.kind === 'video'))));
-}
+const audibleTracks = (seq: Sequence): Track[] => heardTracks(seq).filter((t) => amplitude(t.volume) > 0);
 
 /** Where each clip's sound comes in and goes out: along its transitions, and in a hairline crossfade at every other cut. */
 function edgesOf(track: Track, sounds: ReadonlyMap<Clip, Sound>, fps: number): Map<Clip, { in: Edge; out: Edge }> {

@@ -9,7 +9,7 @@ import { checkingTools } from './checking';
 import { lookingTools } from './looking';
 import { makingTools } from './making';
 import { readingTools } from './reading';
-import { short, type Answer, type CopilotTool, type Hands } from './tool';
+import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
 const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...aroundTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
@@ -19,7 +19,7 @@ const EDITS = commandTools();
  * on the kind of project, so it stays the same for a whole conversation.
  */
 const ALWAYS = [
-  'get_timeline', 'get_clip', 'get_library', 'get_transcript', 'look', 'check_video', 'get_craft', 'generate', 'wait_for_media', 'get_models', 'transcribe', 'remove_background', 'show',
+  'get_timeline', 'get_clip', 'get_library', 'get_transcript', 'look', 'check_video', 'get_craft', 'generate', 'wait_for_media', 'get_models', 'transcribe', 'remove_background', 'propose_plan', 'show',
   'add_clip', 'trim_clip', 'split_clip', 'move_clips', 'delete_clips', 'delete_ranges', 'cut_words', 'tighten_speech', 'set_clip', 'set_audio', 'add_text', 'set_text', 'add_captions', 'create_sequence', 'duplicate_sequence',
 ];
 const STUDIO: Record<ProjectKind, string[]> = {
@@ -80,6 +80,7 @@ const CLIP_ID = /\bclp_[A-Za-z0-9]+/g;
 export async function call(name: string, input: unknown, hands: Hands): Promise<Answer> {
   const own = OWN.get(name);
   if (own) {
+    if (own.changes && hands.held()) throw planFirst();
     const checked = own.input.safeParse(input ?? {});
     if (!checked.success) throw new ApiFailure('invalid', checked.error.issues.slice(0, 6).map((i) => `${i.path.join('.') || 'input'}: ${i.message}`).join('; '), 'Fix those fields and call it again.', 422);
     const answer = await own.run(checked.data, hands);

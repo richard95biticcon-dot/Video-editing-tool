@@ -84,9 +84,9 @@ export function play(): void {
   const end = sequenceDuration(seq);
   if (!end || !player) return;
   if (useTransport.getState().rate !== 1) player.setRate(1);
-  const { frame, loop } = useTransport.getState();
-  const from = loop && seq.inPoint !== null ? seq.inPoint : frame >= end - 1 ? 0 : frame;
-  player.play(loop ? { from, to: seq.outPoint ?? end } : { from });
+  // A loop runs from the in point to the out point, or over the whole sequence. The player sees to that.
+  const { frame } = useTransport.getState();
+  player.play({ from: frame >= end - 1 ? 0 : frame });
 }
 
 export const pause = (): void => player?.pause();

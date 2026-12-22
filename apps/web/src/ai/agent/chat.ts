@@ -10,11 +10,12 @@ import { create } from 'zustand';
 import { api, ApiFailure } from '../../lib/api';
 import { useApp } from '../../state/app';
 import { getProject, getSequence, runByName, undo, useProjectStore } from '../../state/project';
+import { useView } from '../../state/view';
 import { streamClaude } from '../claude';
 import type { PriceLine } from '../generate';
 import { editorBlock, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
 import { describeFile } from './reading';
-import { short, type Hands } from './tool';
+import { planFirst, short, type Hands, type Plan } from './tool';
 import { call, titleOf, toolbox } from './toolbox';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -27,6 +28,8 @@ export type Item = { id: number } & (
   | { type: 'note'; text: string }
   | { type: 'step'; title: string; state: 'waiting' | 'busy' | 'ok' | 'failed' | 'stopped'; problem?: string; sequenceId?: string; clipIds?: string[]; at?: number; pictures?: string[] }
   | { type: 'price'; title: string; lines: PriceLine[]; answer: 'open' | 'yes' | 'no' }
+  /** `changed`: the person wrote what should be different instead of agreeing. */
+  | { type: 'plan'; plan: Plan; answer: 'open' | 'yes' | 'no' | 'changed' }
   | { type: 'trouble'; code: string; message: string; hint?: string }
   /** It has worked for a long time and waits for a go. */
   | { type: 'pause' }
@@ -55,7 +58,7 @@ function add(item: Fields<Item>): number {
   set((s) => ({ items: [...s.items, { ...item, id } as Item] }));
   return id;
 }
-const change = (id: number, fields: Partial<Fields<Extract<Item, { type: 'step' }>>> | { text: string } | { waiting: boolean } | { answer: 'yes' | 'no' }): void =>
+const change = (id: number, fields: Partial<Fields<Extract<Item, { type: 'step' }>>> | { text: string } | { waiting: boolean } | { answer: 'yes' | 'no' | 'changed' }): void =>
   set((s) => ({ items: s.items.map((item) => (item.id === id ? ({ ...item, ...fields } as Item) : item)) }));
 const remove = (ids: Iterable<number>): void => {
   const gone = new Set(ids);
@@ -75,7 +78,7 @@ function keep(): void {
       const { pictures: _, ...rest } = item;
       return { ...rest, state: item.state === 'busy' || item.state === 'waiting' ? 'stopped' : item.state };
     }
-    return item.type === 'price' && item.answer === 'open' ? { ...item, answer: 'no' } : item;
+    return (item.type === 'price' || item.type === 'plan') && item.answer === 'open' ? { ...item, answer: 'no' } : item;
   });
   try {
     if (lines.length) localStorage.setItem(keyOf(projectId), JSON.stringify({ startedAt, items: lines }));
@@ -100,6 +103,7 @@ function earlier(items: Item[]): string {
   const lines = items.flatMap((item) => {
     if (item.type === 'person') return [`Person: ${item.text}`];
     if (item.type === 'text') return [`You: ${item.text}`];
+    if (item.type === 'plan') return [`(Your plan, ${item.answer === 'yes' ? 'agreed' : 'not agreed'}: ${item.plan.title}. ${item.plan.steps.join(' ')})`];
     return item.type === 'step' && item.state === 'ok' ? [`(You did: ${item.title})`] : [];
   });
   const text = lines.join('\n');
@@ -135,7 +139,7 @@ function tell(messages: Message[], before: Item[]): void {
   const { kind } = getProject();
   mind ??= { system: systemPrompt(kind), tools: toolbox(kind), messages: [], seen: null, bytes: 0, stopped: false };
   const { seen, text: timeline } = timelineNews(mind.seen);
-  const context = editorBlock({ timeline, stopped: mind.stopped });
+  const context = editorBlock({ timeline, stopped: mind.stopped, planFirst: useView.getState().planFirst });
   mind.seen = seen;
   mind.stopped = false;
   const parts = [context, first ? earlier(before) : '', ...messages.map(words)].filter(Boolean);
@@ -156,9 +160,19 @@ const prices = new Map<number, (yes: boolean) => void>();
 
 export const answerPrice = (id: number, yes: boolean): void => prices.get(id)?.(yes);
 
+/** The plan that waits for an answer. */
+let plan: ((yes: boolean, wish?: string) => void) | null = null;
+export const answerPlan = (yes: boolean): void => plan?.(yes);
+
 export function send(text: string, assetIds: string[] = []): void {
   const message = { text: text.trim(), assetIds };
   if (!message.text && !assetIds.length) return;
+  if (plan) {
+    // Whatever is written while a plan is open is about the plan.
+    add({ type: 'person', ...message });
+    plan(false, words(message));
+    return;
+  }
   if (get().busy) {
     queue.push({ ...message, itemId: add({ type: 'person', ...message, waiting: true }) });
     return;
@@ -208,10 +222,20 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
   const group = `ai${Date.now()}`;
   const how = { actor: 'ai' as const, group, groupTitle: short(messages[0]?.text ?? 'Copilot', 60), strict: true };
   set({ busy: true, doing: 'Thinking' });
+  let held = useView.getState().planFirst;
   const hands: Hands = {
     signal, how,
-    edit: (name, input) => runByName(name, input, how),
+    edit(name, input) {
+      if (held) throw planFirst();
+      return runByName(name, input, how);
+    },
     approve: (title, lines) => askInChat(title, lines, signal),
+    held: () => held,
+    async propose(proposal) {
+      const answer = await showPlan(proposal, signal);
+      if (answer.yes) held = false;
+      return answer;
+    },
     startOver() {
       const newest = () => useProjectStore.getState().history.past.at(-1)?.group === group;
       if (!newest()) return false;
@@ -259,6 +283,24 @@ function askInChat(title: string, lines: PriceLine[], signal: AbortSignal): Prom
       resolve(yes);
     };
     prices.set(id, settle);
+    signal.addEventListener('abort', no, { once: true });
+    set({ doing: 'Waiting for your answer' });
+  });
+}
+
+function showPlan(proposal: Plan, signal: AbortSignal): Promise<{ yes: boolean; wish?: string }> {
+  return new Promise((resolve) => {
+    const { doing } = get();
+    const id = add({ type: 'plan', plan: proposal, answer: 'open' });
+    const no = () => settle(false);
+    const settle = (yes: boolean, wish?: string) => {
+      signal.removeEventListener('abort', no);
+      plan = null;
+      change(id, { answer: yes ? 'yes' : wish ? 'changed' : 'no' });
+      set({ doing });
+      resolve({ yes, ...(wish ? { wish } : {}) });
+    };
+    plan = settle;
     signal.addEventListener('abort', no, { once: true });
     set({ doing: 'Waiting for your answer' });
   });

@@ -35,6 +35,13 @@ export function findClip(seq: Sequence, clipId: string): ClipLocation | null {
   return null;
 }
 
+/** Tracks whose sound is on. A soloed sound track silences everything else, a soloed picture only the other pictures. */
+export function heardTracks(seq: Pick<Sequence, 'tracks'>): Track[] {
+  const audio = seq.tracks.some((t) => t.solo && t.kind === 'audio');
+  const video = seq.tracks.some((t) => t.solo && t.kind === 'video');
+  return seq.tracks.filter((t) => !t.muted && (t.solo || !(audio || (video && t.kind === 'video'))));
+}
+
 export const findTrack = (seq: Sequence, trackId: string): Track | undefined => seq.tracks.find((t) => t.id === trackId);
 
 export function allClips(seq: Sequence): ClipLocation[] {

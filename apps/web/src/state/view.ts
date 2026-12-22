@@ -29,13 +29,15 @@ interface ViewState {
   overlay: 'transform' | 'crop' | 'mask' | 'pick';
   /** Preview detail relative to the space it has. */
   quality: 1 | 0.5 | 0.25;
+  /** The copilot shows its plan and waits for a yes before it changes anything. */
+  planFirst: boolean;
 }
 
 export const useView = create<ViewState>()(
   persist(
     (): ViewState => ({
       leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, copilotWidth: 380, rightWidth: 330, timelineHeight: 340,
-      zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1,
+      zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1, planFirst: false,
     }),
     { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, overlay: _overlay, ...rest }) => rest },
   ),

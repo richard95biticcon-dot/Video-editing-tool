@@ -2,7 +2,7 @@
 import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { exactFps } from './time';
-import { clipEnd, positionOfSourceTime, sourceSpan } from './timeline';
+import { clipEnd, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
 import type { Asset, Clip, Project, Sequence, Spelling, Track, TranscriptWord } from './types';
 
 export interface TimelineWord extends TranscriptWord {
@@ -75,9 +75,8 @@ const MUSICAL: ReadonlySet<string> = new Set(['music', 'sfx']);
 
 /** Clips whose sound a viewer actually hears as speech: not muted, not music, not faded out of existence. */
 export function audibleClips(project: Pick<Project, 'assets'>, seq: Sequence, trackIds?: string[]): { clip: Clip; track: Track; asset: Asset }[] {
-  const solo = seq.tracks.some((t) => t.solo && t.kind === 'audio');
-  return seq.tracks.flatMap((track) => {
-    if (trackIds ? !trackIds.includes(track.id) : track.muted || (track.role && MUSICAL.has(track.role)) || (solo && track.kind === 'audio' && !track.solo)) return [];
+  const tracks = trackIds ? seq.tracks.filter((t) => trackIds.includes(t.id)) : heardTracks(seq).filter((t) => !t.role || !MUSICAL.has(t.role));
+  return tracks.flatMap((track) => {
     return track.clips.flatMap((clip) => {
       const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
       if (!asset?.hasAudio || !clip.enabled || clip.audio.muted || clip.audio.volume <= -40 || clip.speed === 0 || clip.reversed) return [];

@@ -5,7 +5,7 @@ import { Editor } from './commands/testing';
 import { reframe, speakers } from './reframe';
 import { captionHeight, keepSafe, safeArea } from './safe';
 import { clipEnd } from './timeline';
-import { correctedWords, respell, snapToSentences } from './transcripts';
+import { audibleClips, correctedWords, respell, snapToSentences } from './transcripts';
 import type { FaceBox, TranscriptWord } from './types';
 
 const words = (text: string, step = 0.4): TranscriptWord[] => text.split(' ').map((t, i) => ({ text: t, start: i * step, end: i * step + step * 0.8 }));
@@ -131,5 +131,27 @@ describe('captions', () => {
     e.run('add_captions', { preset: 'clean' });
     const captions = e.seq.tracks.find((t) => t.role === 'captions')!;
     expect(clipEnd(captions.clips.at(-1)!)).toBe(clipEnd(e.track('main').clips.at(-1)!));
+  });
+});
+
+describe('what can be heard', () => {
+  it('follows mute and solo the way the sound does', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide' });
+    e.run('add_clip', { assetId: 'ast_voice' });
+    e.run('add_clip', { assetId: 'ast_music' });
+    const heard = () => audibleClips(e.project, e.seq).map((c) => c.track.role);
+    const solo = (role: string, on: boolean) => e.run('set_track', { trackId: e.track(role).id, solo: on });
+    expect(heard()).toEqual(['main', 'voice']);
+    // A soloed sound track is heard alone, so words spoken in the picture must not become captions.
+    solo('voice', true);
+    expect(heard()).toEqual(['voice']);
+    solo('voice', false);
+    // Soloing one picture only turns off the other pictures.
+    solo('broll', true);
+    expect(heard()).toEqual(['voice']);
+    solo('broll', false);
+    e.run('set_track', { trackId: e.track('main').id, muted: true });
+    expect(heard()).toEqual(['voice']);
   });
 });

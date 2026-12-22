@@ -345,6 +345,16 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.plan {
+  display: grid;
+  gap: 7px;
+  padding-left: 18px;
+  list-style: decimal;
+}
+.plan li::marker {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
 .settled {
   display: flex;
   align-items: center;

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ApiFailure } from '../../lib/api';
 import type { RunOptions } from '../../state/project';
 import type { PriceLine } from '../generate';
 
@@ -11,6 +12,12 @@ export interface Answer {
   at?: number;
 }
 
+export interface Plan {
+  title: string;
+  steps: string[];
+  cost?: string;
+}
+
 /** What a tool may use while a reply is being worked on. */
 export interface Hands {
   signal: AbortSignal;
@@ -20,6 +27,10 @@ export interface Hands {
   how: RunOptions;
   /** Asks about a price inside the chat. */
   approve: (title: string, lines: PriceLine[]) => Promise<boolean>;
+  /** Shows a plan inside the chat and waits. `wish` is what the person wrote instead of agreeing. */
+  propose: (plan: Plan) => Promise<{ yes: boolean; wish?: string }>;
+  /** True while the person wants to see a plan first and has not agreed to one. */
+  held: () => boolean;
   /** Takes back everything this reply changed. False when somebody has edited since. */
   startOver: () => boolean;
 }
@@ -28,12 +39,16 @@ export interface CopilotTool<S extends z.ZodObject = z.ZodObject> {
   name: string;
   description: string;
   input: S;
+  /** It adds to the project or spends money, so it waits for the plan when the person wants to see one. */
+  changes?: boolean;
   /** Shown in the chat while it runs and afterwards. */
   title: (input: z.output<S>) => string;
   run: (input: z.output<S>, hands: Hands) => Answer | string | Promise<Answer | string>;
 }
 
 export const tool = <S extends z.ZodObject>(definition: CopilotTool<S>): CopilotTool => ({ ...definition, input: definition.input.strict() }) as unknown as CopilotTool;
+
+export const planFirst = (): ApiFailure => new ApiFailure('plan_first', 'Not done yet: the person wants to see a plan before anything changes.', 'Call propose_plan. When they agree, make this call again.', 409);
 
 /** Media ids, clip ids and so on. */
 export const id = z.string().min(1);

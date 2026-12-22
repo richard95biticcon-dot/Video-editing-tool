@@ -64,7 +64,8 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
     case 'mp4': {
       const aac = ['-c:a', 'aac', '-b:a', SOUND[quality]];
       const container = ['-movflags', '+faststart', '-f', 'mp4'];
-      if (transport === 'h264') return { needs: {}, picture: null, finish: join(['-f', 'h264', '-framerate', fps.join('/')], aac, '-bsf:v', DESCRIBE, ...container) };
+      // With -framerate, ffmpeg 6 gives raw H.264 the wrong speed; -r times every frame.
+      if (transport === 'h264') return { needs: {}, picture: null, finish: join(['-f', 'h264', '-r', fps.join('/')], aac, '-bsf:v', DESCRIBE, ...container) };
       if (request.codec === 'h265') {
         const [preset, crf, cap] = H265[quality];
         return {
@@ -105,7 +106,7 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
         // Kept without loss first: a good palette can only be chosen when all frames are known.
         picture: { file: 'picture.nut', args: [...input, '-vf', `${alpha ? '' : 'scale=in_color_matrix=bt709:in_range=tv,'}format=bgra`, '-c:v', 'ffv1', '-level', '3', '-slices', '4', '-f', 'nut'] },
         finish: ({ picture, folder, out }) => [
-          [...fromUs(picture), '-vf', `palettegen=max_colors=${colours}:stats_mode=diff:reserve_transparent=1`, '-frames:v', '1', '-f', 'image2', '-update', '1', `${folder}/palette.png`],
+          [...fromUs(picture), '-vf', `palettegen=max_colors=${colours}:stats_mode=full:reserve_transparent=1`, '-frames:v', '1', '-f', 'image2', '-update', '1', `${folder}/palette.png`],
           [...fromUs(picture), ...fromUs(`${folder}/palette.png`), '-lavfi', `paletteuse=dither=${dither}:diff_mode=rectangle:alpha_threshold=128`, '-loop', '0', '-f', 'gif', out],
         ],
       };
