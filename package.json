@@ -18,7 +18,9 @@
     "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/engine --noEmit && tsc -p apps/server --noEmit && tsc -p apps/web --noEmit",
     "test": "vitest run",
     "doctor": "node scripts/doctor.mjs",
-    "test:browser": "node packages/engine/test/run.mjs smoke compositor playback"
+    "test:browser": "node packages/engine/test/run.mjs smoke compositor playback",
+    "standin": "tsx tools/standin/start.ts",
+    "look": "tsx tools/standin/look.ts"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -11,3 +11,4 @@ coverage/
 test-results/
 packages/engine/test/media/
 .vite-test-*/
+tools/standin/.work/

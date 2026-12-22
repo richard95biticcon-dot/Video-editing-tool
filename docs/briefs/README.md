@@ -1,0 +1,16 @@
+# Briefs
+
+How the first build was split between specialists. Each file says what its part must do, which files belong to it, and how to check it. They are
+kept because they are the most exact description of parts that are not finished yet: to finish or redo one, read `common.md`, then `ui.md` for
+anything on screen, then the part itself. `docs/STATUS.md` says which parts are done.
+
+| File | Part |
+| - | - |
+| common.md | Rules for everybody |
+| ui.md | Rules for everything on screen |
+| inspector.md | Inspector: settings of the selected clip |
+| panels.md | Left panels (media, text, elements, effects, transitions, audio) and the brand kit |
+| clips.md | Clips studio, transcript and captions panels |
+| ads.md | Ads studio |
+| settings-export.md | Settings, export window, check before export |
+| local.md | AI that runs free in the browser |

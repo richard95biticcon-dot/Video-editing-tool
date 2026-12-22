@@ -1,1 +1,44 @@
-# Video-editing-tool
+# Cutroom (working title)
+
+An AI-driven video editor for two jobs: short clips cut from long recordings, and ads. Everything you can do by hand on the timeline, the AI can do
+too, and you can take over at any point. It runs on your own computer, with your own API keys.
+
+It is being built. `docs/STATUS.md` says what works today.
+
+## Set up on a Mac
+
+You need [Node](https://nodejs.org) 20.19 or newer.
+
+```bash
+git clone https://github.com/richard95biticcon-dot/video-editing-tool.git
+```
+
+```bash
+cd video-editing-tool && npm install
+```
+
+```bash
+npm start
+```
+
+Then open http://127.0.0.1:4317 in Chrome. ffmpeg is included; if you have Homebrew, `brew install ffmpeg` gives a newer one, which is used when present.
+
+## Keys
+
+Without any key you can edit, caption, cut out backgrounds, use the built-in sounds and music, and export. Keys add the rest. Enter them in the app under
+Settings; they stay on your computer. Before anything is paid for, the app shows the price.
+
+| Key | What it adds |
+| - | - |
+| Claude | The copilot, hooks, scripts, finding the best moments |
+| ElevenLabs | Voiceovers, transcripts, music, sound effects |
+| fal | AI video, pictures, lip sync |
+| OpenAI, Google | Pictures, video, transcripts |
+| HeyGen, Hedra | Presenters who speak your script |
+| Pexels, Pixabay | Free stock footage |
+
+For Claude you can also use a sign-in instead of a key: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
+
+## Building on it
+
+`CLAUDE.md` is the guide to the code, and Claude Code reads it by itself. `npm run dev` starts everything with live reload.
