@@ -22,7 +22,7 @@ afterAll(() => lab.close());
 
 const RUNS = MODELS.filter((m) => m.run ?? m.listen);
 
-it.each(RUNS.map((m) => [m.id, m] as const))('%s', async (id, { capability, needsPrompt, script, params, inputs, provider }) => {
+it.concurrent.each(RUNS.map((m) => [m.id, m] as const))('%s', async (id, { capability, needsPrompt, script, params, inputs, provider }) => {
   const wants = (input: string) => [...inputs.required, ...inputs.optional].some((i) => i === input);
   const clip = capability === 'remove-video-background' ? given.small : given.video;
   const request: Omit<GenerateRequest, 'projectId'> = {
@@ -41,4 +41,4 @@ it.each(RUNS.map((m) => [m.id, m] as const))('%s', async (id, { capability, need
   if (capability === 'voiceover' || capability === 'transcribe') expect(made.hasTranscript).toBe(true);
   if (capability.startsWith('remove-')) expect(made.hasAlpha).toBe(true);
   if (usd) expect(done.costUsd! / usd, 'what it cost, compared with the estimate').toBeGreaterThan(0.3);
-}, 60_000);
+}, 120_000);

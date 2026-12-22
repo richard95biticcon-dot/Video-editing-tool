@@ -143,9 +143,14 @@ export interface Pickable {
   picked: boolean;
 }
 
+/** Below this a hook costs a place in the test and teaches nothing. */
+const WORTH_TESTING = 50;
+
 /** Which hooks to test first: the strongest from different families. Own lines without a pattern each count as their own kind. */
 export function suggestTest<T extends Pickable>(hooks: readonly T[], score: (hook: T) => number, size = 5): string[] {
-  const ranked = [...hooks].filter((h) => h.verbal.trim()).sort((a, b) => score(b) - score(a));
+  const all = [...hooks].filter((h) => h.verbal.trim()).sort((a, b) => score(b) - score(a));
+  const good = all.filter((h) => score(h) >= WORTH_TESTING);
+  const ranked = good.length ? good : all;
   const families = new Set<string>();
   const first = ranked.filter((h) => {
     const family = patternOf(h.patternId)?.family ?? h.id;

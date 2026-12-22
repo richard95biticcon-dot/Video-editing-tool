@@ -4,7 +4,7 @@ import { PLATFORMS } from '@cutroom/core/marketing';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { followPeople } from '../../ai/actions';
-import { clock, cx, plural } from '../../lib/format';
+import { clock, plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
@@ -110,7 +110,7 @@ function SoundSection({ seq }: { seq: Sequence }) {
   return (
     <Section id="seq.sound" title="Sound" words="loudness master volume" summary={`${loudness} LUFS`} changed={loudness !== -14 || masterVolume !== 0} onReset={() => run('set_sequence', { loudness: -14, masterVolume: 0 })}>
       <ChoiceRow label="Made for" words="loudness target" options={LEVELS} property={plain<string>(LEVELS.find((l) => Number(l.value) === loudness)?.value ?? null, (value) => run('set_sequence', { loudness: Number(value) }), settled)} />
-      <SliderRow label="Loudness" words="target lufs normalise" title="The finished file is brought to this loudness" neutral={-14} min={-24} max={-9} limits={[-30, -6]} step={0.5} digits={1} unit="LUFS" property={plain<number>(loudness, (value) => live('loudness', { loudness: value }))} />
+      <SliderRow label="Loudness" words="target lufs normalise" title="The finished file is brought to this loudness, in LUFS" neutral={-14} min={-24} max={-9} limits={[-30, -6]} step={0.5} digits={1} property={plain<number>(loudness, (value) => live('loudness', { loudness: value }))} />
       <SliderRow label="Volume" words="master level output" title="How loud everything plays together, before the loudness is matched" neutral={0} min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" property={plain<number>(masterVolume, (value) => live('master', { masterVolume: value }))} />
     </Section>
   );
@@ -188,7 +188,7 @@ function VersionSection({ seq }: { seq: Sequence }) {
     <Section id="seq.versions" title="Versions" words="variant duplicate format hook angle" summary={others.length ? plural(others.length, 'other') : undefined}>
       {facts.map(([label, text]) => <Part key={label} words={`${label} ${text}`}><p className={css.told}><b>{label}</b><span title={text}>{text}</span></p></Part>)}
       {others.length > 0 && (
-        <Part words={others.map((s) => s.name).join(' ')} className={cx(css.list)}>
+        <Part words={others.map((s) => s.name).join(' ')} className={css.list}>
           {others.map((s) => <div key={s.id}><button type="button" title={`Open "${s.name}"`} onClick={() => run('activate_sequence', { sequenceId: s.id })}><span>{s.name}</span><small>{shapeOf(s) ?? `${s.width} × ${s.height}`}, {clock(Math.max(0, ...s.tracks.flatMap((t) => t.clips.map(clipEnd))) / exactFps(s.fps))}</small></button></div>)}
         </Part>
       )}

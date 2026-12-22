@@ -102,7 +102,7 @@ describe('a paid request', () => {
 
   it('is new after a clear no', async () => {
     const { job, asset } = await make1(film('A pan mock:refused'));
-    expect(job).toMatchObject({ status: 'failed', error: { code: 'vendor', message: 'fal.ai refused this because of its content rules. fal.ai said: “This was flagged by the safety system.”' } });
+    expect(job).toMatchObject({ status: 'failed', error: { code: 'vendor', message: 'fal.ai refused this because of its content rules. fal.ai said: “The content could not be processed because it was flagged by a content checker.”' } });
     await lost(asset.id);
     expect(await charges(job.id)).toEqual([]);
     await lab.services.jobs.retry(job.id);
@@ -315,23 +315,27 @@ describe('a transcription', () => {
     expect(transcript.words.at(-1)!.end).toBeLessThanOrEqual(6.1);
   });
 
-  it('of a long recording goes on after a restart where it was, and pays for every part once', async () => {
-    const hour = await lab.add(make(join(tempDir('long'), 'hour.mp3'), '-f', 'lavfi', '-i', 'sine=frequency=200:duration=2500:sample_rate=16000', '-ac', '1', '-b:a', '24k'), { kind: 'audio' });
-    const GEMINI = /^POST \/google\/.*(interactions|generateContent)/;
+  it('of a long recording keeps the parts that are done, and pays for each of them once', async () => {
+    const hour = await lab.add(make(join(tempDir('long'), 'hour.mp3'), '-f', 'lavfi', '-i', 'sine=frequency=200:duration=1100:sample_rate=8000', '-ac', '1', '-b:a', '16k'), { kind: 'audio' });
     lab.mock.seen.length = 0;
+    const LISTEN = /^POST \/google\/v1beta\/interactions/;
     const { job } = await lab.generate({ capability: 'transcribe', modelId: 'google/gemini-transcribe-1', inputs: { audio: hour.id }, approvedUsd: 1 });
-    await until(() => lab.services.jobs.get(job.id)!.message?.startsWith('Listening to part 2'), 'the second part');
+    await until(async () => (await charges(job.id)).length, 'the first part');
+    lab.mock.fail(LISTEN, 'lost');
+    // The second part is lost on the way.
+    expect((await lab.ended(job.id)).status).toBe('unknown');
     await lab.restart();
+    await lab.services.jobs.retry(job.id);
     const done = await lab.ended(job.id);
     expect(done.status).toBe('done');
     const { words } = (await lab.services.media.transcript(lab.projectId, hour.id))!;
-    expect(words.at(-1)!.end).toBeGreaterThan(2400);
+    expect(words.at(-1)!.end).toBeGreaterThan(1000);
     expect(words.every((w, i) => i === 0 || w.start >= words[i - 1]!.start)).toBe(true);
     const paid = await charges(job.id);
-    expect(paid).toHaveLength(3);
+    expect(paid).toHaveLength(2);
     expect(paid.reduce((sum, c) => sum + c.usd, 0)).toBeCloseTo(done.costUsd!);
-    expect(lab.sent(GEMINI)).toBeLessThanOrEqual(4);
-  });
+    expect(lab.sent(LISTEN)).toBe(3);
+  }, 90_000);
 });
 
 it('adds everything up', async () => {

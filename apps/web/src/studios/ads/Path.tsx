@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { plural } from '../../lib/format';
 import { Button, Tip } from '../../ui';
 import { fitAngles } from './craft/angles';
-import { writeMoreHooks } from './flow';
+import { findPictures, writeMoreHooks, writeNewScript } from './flow';
 import { factsFor, goTo, pickedAngles, pickedHooks, useAd, useDoing, type Step } from './state';
 import css from './studio.module.css';
 
@@ -46,20 +46,31 @@ export function Path() {
 
 /** One button that always does the next sensible thing. */
 function Next({ ad }: { ad: AdWorkspace }) {
-  const working = useDoing((s) => s.hooks ?? s.script ?? s.storyboard);
+  const working = !!useDoing((s) => s.hooks ?? s.script ?? s.storyboard);
   const facts = factsFor(ad);
   const best = useMemo(() => fitAngles(facts, ad.product)[0], [facts, ad.product]);
+  const next = (label: string, press: () => void, tip: string, disabled = false) => <Tip label={tip}><span><Button variant="primary" busy={working} disabled={disabled} onClick={press}>{label}</Button></span></Tip>;
   switch (ad.step) {
     case 'product':
-      return <Button variant="primary" onClick={() => goTo('angles')}>Choose angles</Button>;
-    case 'angles': {
-      const none = !pickedAngles(ad).length;
-      const press = () => {
+      return next('Choose angles', () => goTo('angles'), ad.product.name ? 'What the ads could argue, sorted by the proof you have' : 'Works without a product too, only less precisely');
+    case 'angles':
+      return next(ad.hooks.length ? 'On to the hooks' : 'Write hooks', () => {
         goTo('hooks');
         if (!ad.hooks.length) void writeMoreHooks();
-      };
-      return <Tip label={none && best?.ready ? `Starts with "${best.pattern.name}", because none is picked` : ad.hooks.length ? 'To the hooks' : 'Eight for every picked angle'}><Button variant="primary" busy={!!working} onClick={press}>{ad.hooks.length ? 'On to the hooks' : 'Write hooks'}</Button></Tip>;
-    }
+      }, !pickedAngles(ad).length && best?.ready ? `Starts with "${best.pattern.name}", because none is picked` : ad.hooks.length ? 'To the hooks' : 'Eight for every picked angle');
+    case 'hooks':
+      return next(ad.scripts.length ? 'On to the script' : 'Write the script', () => {
+        goTo('script');
+        if (!ad.scripts.length) void writeNewScript();
+      }, ad.scripts.length ? 'To the script' : 'One script that works behind every hook of the test', !ad.hooks.length);
+    case 'script':
+      return next(ad.scripts.length ? 'On to the storyboard' : 'Write the script', () => {
+        if (!ad.scripts.length) return void writeNewScript();
+        goTo('storyboard');
+        void findPictures();
+      }, ad.scripts.length ? 'Finds a picture for every beat in what you have' : 'With the structure that suits your angle best');
+    case 'storyboard':
+      return next('Plan the ads', () => goTo('variants'), 'Choose which hooks and shapes to build', !ad.scripts.length);
     default:
       return null;
   }

@@ -35,3 +35,82 @@
 .sample {
   max-width: 100%;
 }
+.note {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.covered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--warn);
+}
+.count {
+  flex: none;
+  padding: 8px 14px;
+  font-size: 11px;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--line);
+}
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  margin: 0;
+  padding: 6px 6px 40px;
+  list-style: none;
+}
+.list > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32px;
+  border-radius: 6px;
+}
+.line {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  text-align: left;
+  color: var(--text-2);
+}
+.line time {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.line > span {
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.list > li:hover {
+  background: var(--bg-2);
+}
+.list > li[data-now] {
+  background: var(--bg-2);
+}
+.list > li[data-now] .line {
+  color: var(--text);
+}
+.line [data-strong] {
+  color: var(--accent);
+}
+.line [data-unsure] {
+  text-decoration: underline wavy var(--warn) 1px;
+}
+.list > .open {
+  display: grid;
+  gap: 6px;
+  padding: 7px;
+  margin: 3px 0;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.open > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  align-items: center;
+  gap: 5px;
+}

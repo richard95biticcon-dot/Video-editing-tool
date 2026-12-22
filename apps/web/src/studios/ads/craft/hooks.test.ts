@@ -108,6 +108,12 @@ describe('picking and varying', () => {
     expect(picked).toHaveLength(5);
     expect(new Set(picked.map((id) => patternOf(lines.find((l) => l.id === id)!.patternId)!.family)).size).toBe(5);
   });
+  it('leaves weak hooks out of the test, unless there is nothing better', () => {
+    const hook = (id: string) => ({ id, patternId: null, verbal: 'Look at this pan.', picked: false });
+    const points: Record<string, number> = { a: 80, b: 28, c: 61 };
+    expect(suggestTest(['a', 'b', 'c'].map(hook), (h) => points[h.id]!)).toEqual(['a', 'c']);
+    expect(suggestTest([hook('b')], (h) => points[h.id]!)).toEqual(['b']);
+  });
   it('takes a line apart to make it shorter', () => {
     expect(new Set(trims('Okay, so I bought both. And one of them went back.'))).toEqual(new Set(['So I bought both. And one of them went back.', 'So I bought both.', 'And one of them went back.']));
     for (const t of trims('Honestly, I nearly sent it back, because it looked too plain.')) expect(countWords(t)).toBeLessThan(11);

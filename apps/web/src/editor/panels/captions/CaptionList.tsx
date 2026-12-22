@@ -1,0 +1,109 @@
+import { clipEnd, exactFps, wordsText, type Clip, type Track } from '@cutroom/core';
+import { Merge, Trash2 } from 'lucide-react';
+import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { clock, plural } from '../../../lib/format';
+import { endLive, getSequence, liveEdit, redo, run, select, undo, useProjectStore, useSequence } from '../../../state/project';
+import { seek, useTransport } from '../../../state/transport';
+import { IconButton, NumberField, TextArea } from '../../../ui';
+import { lastAtOrBelow } from '../transcript/text';
+import css from './captions.module.css';
+
+/** All captions with their times. The one that is selected on the timeline is open for editing here, and the other way round. */
+export function CaptionList({ track }: { track: Track }) {
+  const { clips } = track;
+  const fps = useSequence((s) => exactFps(s.fps));
+  const open = useProjectStore((s) => (s.selection.length === 1 ? s.selection[0] : null));
+  const now = useTransport((s) => {
+    const clip = clips[lastAtOrBelow(clips, s.frame, (c) => c.start)];
+    return clip && clipEnd(clip) > s.frame ? clip.id : null;
+  });
+  const list = useRef<HTMLOListElement>(null);
+  /** The caption whose text should get the keyboard once it is open. Selecting one on the timeline must not steal it. */
+  const typing = useRef<{ id: string; at: 'start' | 'end' } | null>(null);
+  useEffect(() => {
+    list.current?.querySelector(`[data-id="${open ?? now}"]`)?.scrollIntoView({ block: 'nearest' });
+  }, [open, now]);
+
+  const show = (clip: Clip | undefined, at: 'start' | 'end' = 'end') => {
+    if (!clip) return;
+    typing.current = { id: clip.id, at };
+    select([clip.id]);
+    seek(clip.start);
+  };
+  return (
+    <>
+      <p className={css.count}>{plural(clips.length, 'caption')}. Enter splits one at the cursor.</p>
+      <ol ref={list} className={css.list}>
+        {clips.map((clip, i) => clip.id === open
+          ? <Open key={clip.id} clip={clip} previous={clips[i - 1]} next={clips[i + 1]} fps={fps} focus={typing.current?.id === clip.id ? typing.current.at : null} onShow={show} />
+          : <Line key={clip.id} clip={clip} fps={fps} on={clip.id === now} onOpen={show} />)}
+      </ol>
+    </>
+  );
+}
+
+const Line = memo(function Line({ clip, fps, on, onOpen }: { clip: Clip; fps: number; on: boolean; onOpen: (clip: Clip) => void }) {
+  return (
+    <li data-id={clip.id} data-now={on || undefined}>
+      <button type="button" className={css.line} onClick={() => onOpen(clip)}>
+        <time>{clock(Math.floor(clip.start / fps))}</time>
+        <span>{clip.caption!.words.map((w, i) => <span key={i} data-strong={w.emphasis} data-unsure={w.unsure}>{w.text} </span>)}</span>
+      </button>
+    </li>
+  );
+}, (a, b) => a.clip === b.clip && a.on === b.on && a.fps === b.fps);
+
+function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previous: Clip | undefined; next: Clip | undefined; fps: number; focus: 'start' | 'end' | null; onShow: (clip: Clip | undefined, at?: 'start' | 'end') => void }) {
+  const text = wordsText(clip.caption!.words);
+  const [draft, setDraft] = useState<string | null>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (!focus || !box.current) return;
+    box.current.focus({ preventScroll: true });
+    const at = focus === 'end' ? box.current.value.length : 0;
+    box.current.setSelectionRange(at, at);
+  }, [clip.id]);
+  const write = (value: string) => {
+    setDraft(value);
+    if (value.trim()) liveEdit(`caption words ${clip.id}`, [{ name: 'edit_caption', input: { clipId: clip.id, text: value.replace(/\s+/g, ' ').trim() } }]);
+  };
+  const finish = () => {
+    endLive();
+    setDraft(null);
+  };
+  const track = () => getSequence().tracks.find((t) => t.clips.some((c) => c.id === clip.id));
+  const join = (first: Clip, second: Clip) => {
+    finish();
+    if (run('merge_captions', { clipIds: [first.id, second.id] })) onShow(track()?.clips.find((c) => c.id === first.id) ?? first);
+  };
+  const split = (cursor: number) => {
+    finish();
+    const before = (draft ?? text).slice(0, cursor).trim().split(/\s+/).filter(Boolean).length;
+    const word = getSequence().tracks.flatMap((t) => t.clips).find((c) => c.id === clip.id)?.caption?.words[before];
+    if (!before || !word) return onShow(next);
+    const at = clip.start + Math.round(word.start * fps);
+    if (run('split_clip', { at: at / fps, clipIds: [clip.id] })) onShow(track()?.clips.find((c) => c.start === at), 'start');
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    const { selectionStart, selectionEnd } = e.currentTarget;
+    // Until something is typed there is nothing for the browser to undo, so the last edit is what is meant.
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && draft === null) (e.shiftKey ? redo : undo)();
+    else if (e.key === 'Enter') split(selectionStart);
+    else if (e.key === 'Backspace' && previous && selectionStart === 0 && selectionEnd === 0) join(previous, clip);
+    else if (e.key === 'Escape') e.currentTarget.blur();
+    else return;
+    e.preventDefault();
+  };
+  const time = (edge: 'start' | 'end', seconds: number) => run('trim_clip', { clipId: clip.id, [edge]: seconds, ripple: 'none' });
+  return (
+    <li data-id={clip.id} className={css.open}>
+      <TextArea ref={box} rows={2} aria-label="Text of this caption" value={draft ?? text} onChange={(e) => write(e.target.value)} onBlur={finish} onKeyDown={onKeyDown} />
+      <div>
+        <NumberField label="Starts at" value={clip.start / fps} min={0} step={0.1} digits={2} unit="s" onChange={(s) => time('start', s)} />
+        <NumberField label="Ends at" value={clipEnd(clip) / fps} min={0} step={0.1} digits={2} unit="s" onChange={(s) => time('end', s)} />
+        <IconButton size="sm" label="Join with the next caption" icon={<Merge size={13} />} disabled={!next} onClick={() => next && join(clip, next)} />
+        <IconButton size="sm" label="Delete this caption" icon={<Trash2 size={13} />} onClick={() => run('delete_clips', { clipIds: [clip.id], ripple: 'none' }) && onShow(next ?? previous)} />
+      </div>
+    </li>
+  );
+}

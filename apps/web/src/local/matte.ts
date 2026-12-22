@@ -20,24 +20,28 @@ export function settle(before: Float32Array, now: Float32Array): Float32Array {
   });
 }
 
-/** The part of the frame around everything that belongs to a person, with room to move, or the whole frame. */
+/**
+ * The part of the frame around everything that belongs to a person, with room to move, or null for the whole frame. It always
+ * reaches down to the lower edge, because a body that is cut off there looks complete to the model.
+ */
 export function windowAround(mask: Float32Array, width: number, height: number, last: Window | null): Window | null {
-  let [left, top, right, bottom] = [width, height, -1, -1];
+  let [left, top, right] = [width, height, -1];
   for (let y = 0; y < height; y += 2) {
     for (let x = 0; x < width; x += 2) {
       if (mask[y * width + x]! < 0.5) continue;
       left = Math.min(left, x);
       right = Math.max(right, x);
       top = Math.min(top, y);
-      bottom = Math.max(bottom, y);
     }
   }
   if (right < 0) return null;
-  const roomX = (right - left) * 0.2 + width * 0.04;
-  const roomY = (bottom - top) * 0.15 + height * 0.04;
-  const x = Math.max(0, left - roomX) / width;
-  const y = Math.max(0, top - roomY) / height;
-  const wanted = { x, y, w: Math.min(1, (right + roomX) / width) - x, h: Math.min(1, (bottom + roomY) / height) - y };
+  // Somebody who reaches the rim of what was looked at goes on beyond it.
+  const rim = 3;
+  if (last && ((last.x > 0 && left < last.x * width + rim) || (last.y > 0 && top < last.y * height + rim) || (last.x + last.w < 1 && right > (last.x + last.w) * width - rim))) return null;
+  const room = (right - left) * 0.2 + width * 0.04;
+  const x = Math.max(0, left - room) / width;
+  const y = Math.max(0, top - (height - top) * 0.15 - height * 0.04) / height;
+  const wanted = { x, y, w: Math.min(1, (right + room) / width) - x, h: 1 - y };
   if (wanted.w * wanted.h > 0.8) return null;
   if (!last) return wanted;
   // The view of the model moves gently, or its answer would jump with it.

@@ -236,6 +236,61 @@
   color: var(--text-2);
   user-select: text;
 }
+/* Markers and versions */
+.list > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: -6px;
+  border-radius: var(--radius-s);
+}
+.list > div:hover {
+  background: var(--bg-3);
+}
+.list button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 6px;
+  text-align: left;
+}
+.list i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.list span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.list small {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.told {
+  display: flex;
+  gap: 8px;
+}
+.told > b {
+  flex: none;
+  width: 88px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+.told > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .body .wideInput {
   flex: 1;
   min-width: 0;

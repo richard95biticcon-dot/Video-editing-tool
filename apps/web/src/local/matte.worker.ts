@@ -14,6 +14,12 @@ const SMALL = 480;
 const SHORTEST = 1080;
 const WHOLE: Window = { x: 0, y: 0, w: 1, h: 1 };
 
+/** The first one is better at hair, hands and what people hold, but without a graphics card it is twenty times slower. */
+const MODELS = {
+  GPU: 'image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite',
+  CPU: 'image_segmenter/selfie_segmenter/float16/1/selfie_segmenter.tflite',
+};
+
 const even = (v: number): number => Math.max(2, Math.round(v / 2) * 2);
 
 const jobs = {
@@ -27,8 +33,9 @@ const jobs = {
       // The server compares with its preview copy. A camera file may hold frames that no player shows.
       if (packetCount !== frames) [film, frames] = [copy, packetCount];
     }
+    const delegate = fastest();
     const segmenter = await ImageSegmenter.createFromOptions(files, {
-      baseOptions: { modelAssetBuffer: await loadModel(modelAt('image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite'), 'separating people', tell), delegate: fastest() },
+      baseOptions: { modelAssetBuffer: await loadModel(modelAt(MODELS[delegate]), 'separating people', tell), delegate },
       runningMode: 'IMAGE',
       outputConfidenceMasks: true,
       outputCategoryMask: false,
@@ -52,8 +59,9 @@ const jobs = {
     const people = (window: Window): Float32Array => {
       view.drawImage(small.canvas, window.x * w, window.y * h, window.w * w, window.h * h, 0, 0, VIEW, VIEW);
       const { confidenceMasks } = segmenter.segment(view.canvas);
-      // The first class is the background. Hair, skin, clothes and the rest all belong to somebody.
-      const background = confidenceMasks![0]!.getAsFloat32Array();
+      // With several classes the first one is the background. Hair, skin, clothes and the rest all belong to somebody.
+      const first = confidenceMasks![0]!.getAsFloat32Array();
+      const person = confidenceMasks!.length > 1 ? first.map((v) => 1 - v) : first;
       const mask = new Float32Array(w * h);
       for (let y = 0; y < h; y++) {
         const v = (((y + 0.5) / h - window.y) / window.h) * VIEW - 0.5;
@@ -66,7 +74,7 @@ const jobs = {
           const x0 = Math.max(0, Math.min(VIEW - 2, Math.floor(u)));
           const tx = Math.min(1, Math.max(0, u - x0));
           const i = y0 * VIEW + x0;
-          mask[y * w + x] = 1 - ((background[i]! * (1 - tx) + background[i + 1]! * tx) * (1 - ty) + (background[i + VIEW]! * (1 - tx) + background[i + VIEW + 1]! * tx) * ty);
+          mask[y * w + x] = (person[i]! * (1 - tx) + person[i + 1]! * tx) * (1 - ty) + (person[i + VIEW]! * (1 - tx) + person[i + VIEW + 1]! * tx) * ty;
         }
       }
       for (const one of confidenceMasks!) one.close();

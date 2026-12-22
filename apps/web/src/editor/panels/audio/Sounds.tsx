@@ -1,0 +1,45 @@
+import { AudioLines, Play, Scissors, Sparkles, Upload } from 'lucide-react';
+import { endDrag, startDrag } from '../../../lib/drag';
+import { useProject } from '../../../state/project';
+import { pickAndImport, reportImport } from '../../../state/uploads';
+import { openGenerate } from '../../../state/view';
+import { Button, IconButton, Spinner } from '../../../ui';
+import { PanelBody, Section } from '../parts';
+import css from './audio.module.css';
+import { SoundRow } from './SoundRow';
+import { hear, put, putBuiltInOnCuts, putOnCuts, soundsOf, useBuiltIn, useMaking } from './sounds';
+
+export function Sounds() {
+  const { model, choices } = useBuiltIn('sound-effect', 'sound');
+  const making = useMaking();
+  // The built-in ones have their own buttons above.
+  const own = soundsOf(useProject((p) => p.assets), 'sfx').filter((a) => !a.tags.some((tag) => tag.startsWith('built-in ')));
+  return (
+    <PanelBody>
+      {model && (
+        <Section title="Built in" about="Free. Click one to put it at the playhead, or drag it to where it belongs.">
+          <ul className={css.builtIn}>
+            {choices.map(({ value, label }) => {
+              const sound = { model, value, label };
+              return (
+                <li key={value}>
+                  <button type="button" disabled={making[value]} title={`Put ${label.toLowerCase()} at the playhead`} draggable onClick={() => put(sound)} onDragStart={(e) => startDrag(e, { type: 'build', kind: 'audio', seconds: 1, build: (place) => put(sound, place) }, label)} onDragEnd={endDrag}>
+                    {making[value] ? <Spinner size={13} /> : <AudioLines size={13} />}<span>{label}</span>
+                  </button>
+                  <IconButton size="sm" label={`Listen to ${label.toLowerCase()}`} icon={<Play size={12} fill="currentColor" />} disabled={!!making[value]} onClick={() => hear(sound)} />
+                  <IconButton size="sm" label={`${label} on every cut`} icon={<Scissors size={12} />} disabled={!!making[value]} onClick={() => putBuiltInOnCuts(sound)} />
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+      )}
+      <Section title="In your library" count={own.length} action={<Button size="sm" icon={<Upload size={12} />} onClick={() => void pickAndImport({ accept: 'audio/*', role: 'sfx' }).catch(reportImport)}>Add a file</Button>}>
+        {own.length ? <ul className={css.sounds}>{own.map((asset) => <SoundRow key={asset.id} asset={asset}><IconButton size="sm" label="On every cut" icon={<Scissors size={12} />} disabled={!asset.duration} onClick={() => putOnCuts(asset)} /></SoundRow>)}</ul> : <p className={css.none}>No sounds of your own yet.</p>}
+      </Section>
+      <Section title="Any other sound" about="Describe it, for example a can that opens or rain on a window. The price is shown first.">
+        <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => openGenerate({ capability: 'sound-effect' })}>Make a sound with AI</Button>
+      </Section>
+    </PanelBody>
+  );
+}

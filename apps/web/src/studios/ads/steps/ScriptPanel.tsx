@@ -7,7 +7,7 @@ import { useProject, useProjectStore } from '../../../state/project';
 import { Button, IconButton, Segmented, Select, Spinner, Tag } from '../../../ui';
 import { nameOf, type Concern } from '../craft/check';
 import { endings, paceOf, secondsFor } from '../craft/script';
-import type { BeatTime } from '../craft/timing';
+import { totalSeconds, type BeatTime } from '../craft/timing';
 import { rewriteBeat, takeVersion, useVersions } from '../flow';
 import { adDraft } from '../media/draft';
 import { speak } from '../media/speech';
@@ -49,14 +49,14 @@ export function AdPhone({ script, hook, from, times, onTime }: { script: AdScrip
   return <Screen draft={draft} subject={`${script.id}-${hook?.id ?? ''}`} from={from} zones={zones} bar onTime={time} onPlaying={playing} />;
 }
 
-/** The hook to show in front, and what the apps cover. */
-export function PhoneTools({ seconds }: { seconds: number }) {
+/** The hook to show in front, and what the apps cover. `own` offers the opening the script was written with. */
+export function PhoneTools({ seconds, hook, own, onHook }: { seconds: number; hook: AdHook | null; own?: boolean; onHook: (hookId: string | null) => void }) {
   const ad = useAd();
-  const { hookId, zones } = useFront();
+  const { zones } = useFront();
   const hooks = pickedHooks(ad);
   return (
     <div className={css.front}>
-      {hooks.length > 0 && <Select label="Hook in front" value={frontHook(hooks, hookId) ? hookId : 'own'} options={[{ value: 'own', label: "The script's own opening" }, ...hooks.map((h) => ({ value: h.id, label: `${hookNumber(ad, h.id)} ${h.verbal}` }))]} onChange={(v) => useFront.setState({ hookId: v === 'own' ? null : v })} />}
+      {hooks.length > 0 && <Select label="Hook in front" value={hook?.id ?? 'own'} options={[...(own ? [{ value: 'own', label: "The script's own opening" }] : []), ...hooks.map((h) => ({ value: h.id, label: `${hookNumber(ad, h.id)} ${h.verbal}` }))]} onChange={(v) => onHook(v === 'own' ? null : v)} />}
       <span>{seconds.toFixed(1)} s</span>
       <IconButton size="sm" on={zones} label="Show what the apps cover" icon={<Frame size={14} />} onClick={() => useFront.setState({ zones: !zones })} />
     </div>
@@ -67,12 +67,12 @@ export function PhoneTools({ seconds }: { seconds: number }) {
 
 export function ScriptPanel({ script, beat, concerns, times, onTime }: { script: AdScript; beat: ScriptBeat; concerns: Concern[]; times: BeatTime[]; onTime: (seconds: number) => void }) {
   const ad = useAd();
-  const { hookId } = useFront();
+  const hook = frontHook(ad.hooks, useFront((s) => s.hookId));
   const [tab, setTab] = useState<'beat' | 'check'>('beat');
   return (
     <aside className={css.panel}>
-      <div className={css.phone}><AdPhone script={script} hook={frontHook(ad.hooks, hookId)} from={times.find((t) => t.id === beat.id)?.start ?? 0} times={times} onTime={onTime} /></div>
-      <PhoneTools seconds={times.reduce((n, t) => n + t.seconds, 0)} />
+      <div className={css.phone}><AdPhone script={script} hook={hook} from={times.find((t) => t.id === beat.id)?.start ?? 0} times={times} onTime={onTime} /></div>
+      <PhoneTools own seconds={totalSeconds(times)} hook={hook} onHook={(hookId) => useFront.setState({ hookId })} />
       <Segmented label="Beat or check" className={css.tabs} value={tab} onChange={setTab} options={[{ value: 'beat', label: nameOf(beat) }, { value: 'check', label: concerns.length ? `Check ${concerns.length}` : 'Check' }]} />
       <div className={css.tabBody}>
         {tab === 'beat' ? <BeatHelp key={beat.id} script={script} beat={beat} /> : <Checks script={script} concerns={concerns} />}

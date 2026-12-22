@@ -1,0 +1,182 @@
+.strips {
+  display: grid;
+}
+.strip {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.strip header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.strip b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.strip header button {
+  width: 22px;
+  height: 20px;
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 650;
+}
+.strip header button:hover {
+  color: var(--text);
+}
+.strip header button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.strip header button[data-tone='mute'][aria-pressed='true'] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.muted .level {
+  opacity: 0.35;
+}
+.level {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-3);
+}
+.level i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--ok) 70%, var(--warn) 85%, var(--danger) 98%);
+  clip-path: inset(0 var(--off, 100%) 0 0);
+}
+.lines {
+  display: grid;
+  gap: 4px;
+  /* These lines keep room for a keyframe button, which a track does not have. */
+  margin-left: -16px;
+}
+
+.booth {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 132px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.booth[data-phase='recording'] {
+  background: var(--danger-soft);
+}
+.booth .level {
+  width: 100%;
+  margin: 0;
+}
+.count,
+.elapsed {
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1;
+  color: var(--text);
+}
+.count {
+  animation: var(--fade) 160ms var(--ease);
+}
+.buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.sounds {
+  display: grid;
+  gap: 1px;
+  margin: 0 -6px;
+}
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 4px;
+  border-radius: var(--radius-s);
+}
+.sound:hover {
+  background: var(--bg-2);
+}
+.sound > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sound small {
+  flex: none;
+  margin: 0 4px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.ai {
+  flex: none;
+  color: var(--ai);
+}
+.none {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.bed {
+  display: flex;
+  gap: 6px;
+}
+.bed > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.builtIn {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+  gap: 4px;
+}
+.builtIn li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: var(--radius-s);
+  background: var(--bg-2);
+}
+.builtIn li:hover {
+  background: var(--bg-3);
+}
+.builtIn li > button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 0 0 8px;
+  text-align: left;
+}
+.builtIn span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.builtIn svg {
+  flex: none;
+  color: var(--text-3);
+}

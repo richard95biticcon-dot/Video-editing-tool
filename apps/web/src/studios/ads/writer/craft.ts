@@ -9,12 +9,10 @@ import { FAMILY_NAMES, PATTERNS, ruleOfPattern } from '../craft/patterns';
 export const PATTERN_LIST = PATTERNS.map((p) => `- ${p.id} [${FAMILY_NAMES[p.family]}] ${p.name}. ${p.why} Example: ${p.example} Not when: ${p.avoidWhen}${ruleOfPattern(p.id) ? ` Truth: ${ruleOfPattern(p.id)}` : ''}`).join('\n');
 export const SHOT_LIST = SHOTS.map((s) => `- ${s.id}: ${s.description}`).join('\n');
 export const ANGLE_LIST = ANGLES.map((a) => `- ${a.id}: ${a.name}. ${a.idea} When: ${a.when} Stands on: ${a.proof.join('; ')}`).join('\n');
-export const STRUCTURE_LIST = STRUCTURES.map((s) => `- ${s.id}: ${s.name}, ${s.seconds[0]} to ${s.seconds[1]} s. ${s.summary}${NEEDS_REAL[s.id] ? ` Needs: ${NEEDS_REAL[s.id]}` : ''}`).join('\n');
 /** What gets ads rejected, as short as it can be said. */
 export const RULE_LIST = COMPLIANCE.filter((r) => r.severity === 'block').map((r) => `- ${r.why} Instead: ${r.fix}`).join('\n');
 
 export const structureText = (s: AdStructure): string => s.beats.map((b, i) => `${i + 1}. ${b.role} "${b.name}" (${Math.round(b.share * 100)}% of the time). Job: ${b.goal} Voice: ${b.vo} Text: ${b.overlay} Shots: ${b.shots.join(', ')}`).join('\n');
-export const structureById = (id: string): AdStructure | undefined => getStructure(id);
 
 export const SOURCE_LIST: Record<BeatSource, string> = {
   footage: 'filmed on a phone: people, hands, the product in use, anything that has to be believed',

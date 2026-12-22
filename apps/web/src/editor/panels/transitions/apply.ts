@@ -5,18 +5,20 @@ import { toast } from '../../../state/app';
 import { getSequence, liveEdit, run, runEdits, runTogether, setFocus, useProjectStore, useSequence, type Edit } from '../../../state/project';
 import { currentFrame, getPlayer, seek, useTransport } from '../../../state/transport';
 import { currentCut, cutsOf, edgeOf, joined, picturesOf, sameCut, selectedCuts, transitionOf, type Cut } from './cuts';
-import { setCuts, type Scope } from './store';
+import { setCuts, useCuts, type Scope } from './store';
 
 /** The cut that is meant right now. While the video plays the answer stays what it was. */
 export function useCurrentCut(): Cut | null {
   const seq = useSequence((s) => s);
   const focus = useProjectStore((s) => s.focus);
   const selection = useProjectStore((s) => s.selection);
+  const stepped = useCuts((s) => s.stepped);
   const held = useRef('');
   // In words, so that the panel is not drawn again with every step of the playhead.
   const key = useTransport(({ playing, frame }) => {
     if (playing && held.current) return held.current;
-    const cut = currentCut(seq, focus, selection, frame);
+    const stays = stepped && !focus && stepped.at === frame && selection.length === 1 && selection[0] === stepped.clipId;
+    const cut = stays ? stepped : currentCut(seq, focus, selection, frame);
     held.current = cut ? `${cut.clipId} ${cut.where}` : '';
     return held.current;
   });

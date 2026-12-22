@@ -1,4 +1,4 @@
-import { audibleClips, clipEnd, exactFps, fillerRanges, pauseRanges, timelineWords, type Project, type Range } from '@cutroom/core';
+import { clipEnd, exactFps, fillerRanges, pauseRanges, timelineWords, type Project, type Range } from '@cutroom/core';
 import { Ellipsis, Eraser, Play, TextSelect, X } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { plural } from '../../lib/format';
@@ -15,6 +15,7 @@ import { cutOf, pauseOf, secondsOf } from './transcript/cut';
 import { FindBar, useFind } from './transcript/Find';
 import { saveFix } from './transcript/fixes';
 import { GetTimelineWords } from './transcript/GetTimelineWords';
+import { useHeard } from './transcript/heard';
 import css from './transcript/script.module.css';
 import { doubtsIn, fillersIn, placeText, sameElsewhere, textOf, type Span, type SpokenWord } from './transcript/text';
 import { Words, type Clock, type WordsHandle } from './transcript/Words';
@@ -41,13 +42,12 @@ export function TranscriptPanel() {
   const transcripts = useProjectStore((s) => s.transcripts);
   const seq = project.sequences[project.activeSequenceId]!;
   const words = useSteady(useMemo(() => timelineWords(project, seq, transcripts), [project.assets, project.fixes, project.brand.spellings, seq, transcripts]));
-  const heard = useMemo(() => [...new Map(audibleClips(project, seq).map((c) => [c.asset.id, c.asset])).values()], [project.assets, seq]);
-  const missing = heard.filter((a) => !transcripts[a.id] && !a.hasTranscript);
+  const { missing, loading } = useHeard();
   if (!words.length) {
     return (
       <Panel>
         {missing.length ? <div className={css.first}><h3>Edit the video by editing its text</h3><GetTimelineWords assets={missing} /></div>
-          : heard.some((a) => !transcripts[a.id]) ? <Empty title="Loading the words…" />
+          : loading ? <Empty title="Loading the words…" />
           : <Empty icon={<TextSelect size={22} strokeWidth={1.6} />} title="Nobody speaks on the timeline yet." actions={<Button onClick={() => openLeft('media')}>Go to the media</Button>}>Put a video with speech on it. Its words appear here, and cutting a word cuts the video.</Empty>}
       </Panel>
     );

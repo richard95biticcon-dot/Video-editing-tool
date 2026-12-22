@@ -87,9 +87,6 @@ export function waitingFor(card: Card, jobs: Record<string, Job>): Waiting | nul
   return { job, failed: job.status === 'failed' || job.status === 'cancelled' || job.status === 'unknown' };
 }
 
-/** Several cards at once, as one undo step. */
-export const setCards = (title: string, cards: { card: Card; patch: CardPatch }[]): boolean => runTogether(title, (o) => cards.forEach(({ card, patch }) => setCard(card, patch, o)));
-
 export const usableAsset = (assets: Project['assets'], id: string | null) => {
   const asset = id ? assets[id] : undefined;
   return asset && asset.status !== 'error' && asset.status !== 'offline' ? asset : null;

@@ -89,7 +89,7 @@ export function goToField(field: string): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Work that takes a while. It belongs to the project, not to a screen, so changing steps does not stop it.
 
-export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'script' | 'beat' | 'storyboard' | 'voices' | 'pictures' | 'posts' | 'build';
+export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'script' | 'beat' | 'storyboard' | 'pictures';
 
 export interface Doing {
   label: string;

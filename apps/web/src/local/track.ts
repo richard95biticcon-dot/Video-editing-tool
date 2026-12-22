@@ -11,20 +11,13 @@ export interface Face {
   open?: number;
 }
 
-/** Two boxes are the same face when they cover each other by this much of both. */
-const SAME = 0.35;
-
-export function overlap(a: Face, b: Face): number {
-  const w = Math.min(a.x + a.w / 2, b.x + b.w / 2) - Math.max(a.x - a.w / 2, b.x - b.w / 2);
-  const h = Math.min(a.y + a.h / 2, b.y + b.h / 2) - Math.max(a.y - a.h / 2, b.y - b.h / 2);
-  const shared = Math.max(0, w) * Math.max(0, h);
-  return shared / (a.w * a.h + b.w * b.h - shared || 1);
-}
+/** How far apart two faces are, in widths and heights of a face. */
+const apart = (a: Face, b: Face): number => Math.hypot((a.x - b.x) / Math.max(a.w, b.w), (a.y - b.y) / Math.max(a.h, b.h));
 
 /** The same face is often found in the whole frame and again in a part of it. The surest find of each stays. */
 export function distinct(faces: readonly Face[]): Face[] {
   const kept: Face[] = [];
-  for (const face of [...faces].sort((a, b) => b.score - a.score)) if (kept.every((other) => overlap(face, other) < SAME)) kept.push(face);
+  for (const face of [...faces].sort((a, b) => b.score - a.score)) if (kept.every((other) => apart(face, other) > 0.65)) kept.push(face);
   return kept;
 }
 
@@ -45,8 +38,8 @@ function follow(samples: readonly Face[][], from: number, to: number): Person[] 
     const near = people
       .filter((p) => i - p.last <= PATIENCE)
       .flatMap((person) => {
-        const { x, y, w, h } = person.faces.get(person.last)!;
-        return [...free].map((face) => ({ person, face, off: Math.hypot((face.x - x) / Math.max(w, face.w), (face.y - y) / Math.max(h, face.h)) + Math.abs(Math.log(face.w / w)) }));
+        const seen = person.faces.get(person.last)!;
+        return [...free].map((face) => ({ person, face, off: apart(face, seen) + Math.abs(Math.log(face.w / seen.w)) }));
       })
       .filter(({ off }) => off < 1.2)
       .sort((a, b) => a.off - b.off);

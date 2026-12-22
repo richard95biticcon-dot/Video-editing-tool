@@ -178,6 +178,3 @@ export async function askForVerdicts({ project, angle, awareness }: Pick<HookWis
   const reply = await ask({ purpose: 'ads-judge', system: JUDGE, prompt, schema: verdicts, signal, effort: 'low', onItems: take });
   take(reply.verdicts);
 }
-
-/** Too long to say in two seconds. */
-export const isLong = (verbal: string): boolean => countWords(verbal) > 14;

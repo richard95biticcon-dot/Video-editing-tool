@@ -120,6 +120,3 @@ export function musicRequest(mood: Mood, seconds: number, modelId: string | unde
     params: { mood, seconds: Math.max(10, Math.min(120, Math.ceil(seconds))) },
   };
 }
-
-/** Too long for one breath, and most voices rush it. */
-export const isLongLine = (text: string): boolean => countWords(text) > 45;

@@ -87,6 +87,8 @@ export interface HookOrder {
   wish?: string;
 }
 
+const marks = (): string => pickedHooks(getAd()).map((h) => h.id).join();
+
 export async function writeMoreHooks({ by = bestWriter(), count = 8, angleId, wish }: HookOrder = {}): Promise<void> {
   const step = oneStep('Write hooks', by);
   const picked = settleAngles(step);
@@ -102,6 +104,7 @@ export async function writeMoreHooks({ by = bestWriter(), count = 8, angleId, wi
     return;
   }
   const fresh: string[] = [];
+  const untouched = !pickedHooks(getAd()).length;
   const wrote = await doing('hooks', 'Claude is writing hooks', async ({ signal, count: tell }) => {
     let warm = () => {};
     const started = new Promise<void>((resolve) => { warm = resolve; });
@@ -122,7 +125,11 @@ export async function writeMoreHooks({ by = bestWriter(), count = 8, angleId, wi
     await Promise.all([first, ...angles.slice(1).map(write)]);
   });
   suggestHooks(step);
-  if (wrote && fresh.length) await judgeHooks(fresh, step);
+  if (!wrote || !fresh.length) return;
+  const suggested = marks();
+  await judgeHooks(fresh, step);
+  // The first suggestion went by rules alone. A choice the person has made since then stands.
+  if (untouched && marks() === suggested) suggestHooks(step, true);
 }
 
 /** Lets Claude score hooks, one angle at a time so that they are compared with their own kind. */

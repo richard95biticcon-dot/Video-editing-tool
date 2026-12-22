@@ -1,0 +1,190 @@
+import { CAPTION_PRESETS, type AdScript, type AdWorkspace } from '@cutroom/core';
+import { Clapperboard, Film, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, X } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { make } from '../../../ai/generate';
+import { pickAsset, Thumb, useModel, VoicePicker } from '../../../kit';
+import { plural } from '../../../lib/format';
+import { showError, toast, useApp } from '../../../state/app';
+import { getProject, run, useProject } from '../../../state/project';
+import { Button, Empty, IconButton, Popover, Segmented, Select, Spinner, Tip } from '../../../ui';
+import { SOURCE_NAMES } from '../craft/script';
+import { beatTimes, totalSeconds } from '../craft/timing';
+import { findPictures, makePictures, makeVoices, openCards, silentCards, writeNewScript } from '../flow';
+import { cardOfBeat, cardOfHook, waitingFor, type Card } from '../media/card';
+import { MOODS, musicRequest, type Mood } from '../media/requests';
+import { ShotPicker, Trouble } from '../media/ShotPicker';
+import { PlayAsset, VoiceTake } from '../media/VoiceTake';
+import { TONES } from '../parts/BeatBar';
+import { goTo, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
+import { ScriptTabs } from './Script';
+import { AdPhone, frontHook, PhoneTools, useFront } from './ScriptPanel';
+import css from './storyboard.module.css';
+
+export function StoryboardStep() {
+  const ad = useAd();
+  const script = openScript(ad, useOpen((s) => s.scriptId));
+  if (script) return <Board ad={ad} script={script} />;
+  return (
+    <div className={css.none}>
+      <Empty icon={<Clapperboard size={24} />} title="The storyboard needs a script." actions={<><Button variant="primary" onClick={() => void writeNewScript({ by: 'library' })}>Write one from the library</Button><Button onClick={() => goTo('script')}>Go to the script</Button></>}>
+        Every beat of the script becomes a card here, with its picture and its voice.
+      </Empty>
+    </div>
+  );
+}
+
+function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
+  const assets = useProject((p) => p.assets);
+  const cardId = useOpen((s) => s.cardId);
+  const { hookId } = useFront();
+  const finding = useDoing((s) => s.storyboard);
+  const claude = useClaude();
+  const hooks = pickedHooks(ad);
+  const hookCards = hooks.map((h) => cardOfHook(ad, h));
+  const beatCards = script.beats.map((b) => cardOfBeat(script, b));
+  const cards = [...hookCards, ...beatCards];
+  // With hooks in the test, the script's own opening never runs.
+  const card = cards.find((c) => c.id === cardId) ?? hookCards[0] ?? beatCards[0]!;
+  const front = frontHook(ad.hooks, card.scriptId ? hookId : card.id) ?? hooks[0] ?? null;
+  const times = useMemo(() => beatTimes(ad, assets, script, front), [ad, assets, script, front]);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const onTime = useCallback((seconds: number) => setPlaying(times.find((t) => seconds >= t.start && seconds < t.start + t.seconds)?.id ?? null), [times]);
+  const [tab, setTab] = useState<'picture' | 'voice'>('picture');
+  const missing = openCards(ad, script).length;
+  const painter = useModel('text-to-image', null);
+  const show = (c: Card) => {
+    setOpen({ cardId: c.id });
+    if (!c.scriptId) useFront.setState({ hookId: c.id });
+  };
+  const look = (by: 'claude' | 'library') => void findPictures({ by }).then((n) => toast(n ? `${plural(n, 'card')} got a picture from your library.` : 'Nothing in the library fits the open cards.', n ? { tone: by === 'claude' ? 'ai' : 'ok', detail: 'Check each one, and swap what does not fit.' } : { detail: 'Add footage, or make pictures with AI.' }));
+  return (
+    <div className={css.page}>
+      <section className={css.main}>
+        <header className={css.head}>
+          <ScriptTabs script={script} />
+          {finding && <span className={css.finding}><Spinner size={12} />{finding.label}<button type="button" onClick={finding.stop}><Square size={9} fill="currentColor" />Stop</button></span>}
+          <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>From my footage</Button></Tip>
+          {claude && <Tip label="Claude reads the names, tags and words of your footage and chooses"><Button size="sm" variant="aiSoft" disabled={!missing || !!finding} icon={<Sparkles size={13} />} onClick={() => look('claude')}>Let Claude choose</Button></Tip>}
+          {painter && <Tip label="One picture for every open card, for one price that you confirm first"><Button size="sm" variant="aiSoft" disabled={!missing} icon={<ImagePlus size={13} />} onClick={() => void makePictures()}>{missing ? `Make ${plural(missing, 'picture')}` : 'Make pictures'}</Button></Tip>}
+        </header>
+        <Sound ad={ad} script={script} seconds={totalSeconds(times)} />
+        <div className={css.board}>
+          {hookCards.length > 0 && <Shelf title="Hooks in the test" about="Each opens one of the ads." cards={hookCards} open={card} playing={front && playing === script.beats[0]?.id ? front.id : null} onOpen={show} />}
+          <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'} cards={hookCards.length ? beatCards.slice(1) : beatCards} open={card} playing={playing} onOpen={show} />
+        </div>
+      </section>
+      <aside className={css.panel}>
+        <div className={css.phone}><AdPhone script={script} hook={front} from={times.find((t) => t.id === card.id)?.start ?? 0} times={times} onTime={onTime} /></div>
+        <PhoneTools seconds={totalSeconds(times)} hook={front} onHook={(hookId) => { useFront.setState({ hookId }); if (!card.scriptId) setOpen({ cardId: hookId }); }} />
+        <div className={css.line}><b>{card.name}</b>{card.vo ? <p>{card.vo}</p> : <p>No spoken line</p>}</div>
+        <Segmented label="Picture or voice" className={css.tabs} value={tab} onChange={setTab} options={[{ value: 'picture', label: 'Picture' }, { value: 'voice', label: 'Voice' }]} />
+        <div key={card.id} className={css.tabBody}>{tab === 'picture' ? <ShotPicker card={card} aspect="9:16" /> : <VoiceTake card={card} />}</div>
+      </aside>
+    </div>
+  );
+}
+
+function Shelf({ title, about, cards, open, playing, onOpen }: { title: string; about: string; cards: Card[]; open: Card; playing: string | null; onOpen: (card: Card) => void }) {
+  return (
+    <section className={css.shelf}>
+      <h2>{title}<small>{about}</small></h2>
+      <ul>{cards.map((c) => <StoryCard key={c.id} card={c} open={c.id === open.id} playing={c.id === playing} onOpen={() => onOpen(c)} />)}</ul>
+    </section>
+  );
+}
+
+function StoryCard({ card, open, playing, onOpen }: { card: Card; open: boolean; playing: boolean; onOpen: () => void }) {
+  const asset = useProject((p) => (card.assetId ? p.assets[card.assetId] : undefined));
+  const waiting = waitingFor(card, useApp((s) => s.jobs));
+  return (
+    <li className={css.card} data-open={open || undefined} data-playing={playing || undefined} data-tone={TONES[card.role]}>
+      <button type="button" onClick={onOpen} aria-label={`${card.name}: ${card.vo || card.visual}`}>
+        <span className={css.picture}>
+          {asset ? <Thumb asset={asset} at={card.sourceIn} badge={false} className={css.thumb} /> : <span className={css.open}>{card.source === 'text' ? <Type size={16} /> : <Clapperboard size={16} />}<span>{card.source === 'text' ? card.overlay || 'Text card' : card.visual || 'No picture yet'}</span></span>}
+          {card.overlay && asset && <em>{card.overlay}</em>}
+          {card.voAssetId && <i aria-label="Has a voice"><Mic size={11} /></i>}
+        </span>
+        <span className={css.name}><b>{card.name}</b><small>{asset && card.source ? SOURCE_NAMES[card.source] : asset ? '' : card.source === 'text' ? 'Text card' : 'Shot needed'}</small></span>
+        <span className={css.words}>{card.vo || 'No spoken line'}</span>
+      </button>
+      {waiting && <Trouble card={card} small />}
+    </li>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Voice, music and captions of the whole ad
+
+function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; seconds: number }) {
+  const speaker = useModel('voiceover', ad.voice.model || null);
+  const silent = silentCards(ad, script).length;
+  const [busy, setBusy] = useState(false);
+  const speak = () => {
+    if (!speaker) return;
+    setBusy(true);
+    void makeVoices(speaker.id).finally(() => setBusy(false));
+  };
+  return (
+    <div className={css.sound}>
+      <div>
+        <span>Voice</span>
+        {speaker
+          ? <><div className={css.voice}><VoicePicker provider={speaker.provider} value={ad.voice.voiceId || null} onChange={(v) => run('set_ad_settings', { voice: { provider: v.provider, voiceId: v.id } })} /></div>
+            <Tip label={silent ? 'One price for all of them, which you confirm first. The pictures then follow the length of each line.' : 'Every line has a voice'}><Button size="sm" variant="ai" busy={busy} disabled={!silent} icon={<Sparkles size={13} />} onClick={speak}>{silent ? `Make ${plural(silent, 'voice')}` : 'All made'}</Button></Tip></>
+          : <small>Record or upload each line, or add a key for ElevenLabs or OpenAI.</small>}
+      </div>
+      <MusicChoice ad={ad} seconds={seconds} />
+      <div>
+        <span>Captions</span>
+        <Select className={css.captions!} label="Caption style" value={ad.captionPreset} options={CAPTION_PRESETS.map((p) => ({ value: p.id, label: p.name, about: p.use }))} onChange={(captionPreset) => run('set_ad_settings', { captionPreset })} />
+      </div>
+    </div>
+  );
+}
+
+function MusicChoice({ ad, seconds }: { ad: AdWorkspace; seconds: number }) {
+  const asset = useProject((p) => (ad.musicAssetId ? p.assets[ad.musicAssetId] : undefined));
+  const free = useModel('music', 'local/music');
+  const composer = useModel('music', null);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const set = (musicAssetId: string | null) => {
+    run('set_ad_settings', { musicAssetId });
+    setOpen(false);
+  };
+  const compose = async (mood: Mood, modelId: string) => {
+    setBusy(`${mood} ${modelId}`);
+    try {
+      const { id } = getProject();
+      const made = await make(musicRequest(mood, seconds + 1, modelId));
+      if (!made) return;
+      const track = await made.done;
+      if (getProject().id === id) set(track.id);
+    } catch (error) {
+      showError(error);
+    } finally {
+      setBusy(null);
+    }
+  };
+  const row = (mood: (typeof MOODS)[number]) => (
+    <li key={mood.id}>
+      <div><b>{mood.name}</b><small>{mood.about}</small></div>
+      {free && <Button size="sm" busy={busy === `${mood.id} ${free.id}`} disabled={!!busy} onClick={() => void compose(mood.id, free.id)}>Built in</Button>}
+      {composer && composer.id !== free?.id && <Button size="sm" variant="aiSoft" busy={busy === `${mood.id} ${composer.id}`} disabled={!!busy} onClick={() => void compose(mood.id, composer.id)}>Compose</Button>}
+    </li>
+  );
+  return (
+    <div>
+      <span>Music</span>
+      {asset && <PlayAsset asset={asset} />}
+      <Popover open={open} onOpenChange={setOpen} width={380} trigger={<button type="button" className={css.music}><Music size={13} /><span>{asset?.name ?? 'None'}</span></button>}>
+        <div className={css.moods}>
+          <ul>{MOODS.map(row)}</ul>
+          <Button size="sm" icon={<LibraryBig size={13} />} onClick={() => void pickAsset({ title: 'Music for the ads', kinds: ['audio'], role: 'music' }).then((id) => id && set(id))}>Library or upload</Button>
+          <p>Only use music you may advertise with. Songs from the apps' own libraries are not cleared for ads.</p>
+        </div>
+      </Popover>
+      {asset && <IconButton size="sm" label="No music" icon={<X size={13} />} onClick={() => set(null)} />}
+    </div>
+  );
+}

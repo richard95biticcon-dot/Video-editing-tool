@@ -82,7 +82,7 @@ function Editor({ ad, script, onWrite }: { ad: AdWorkspace; script: AdScript; on
   const times = useMemo(() => beatTimes(ad, assets, script, frontHook(ad.hooks, hookId)), [ad, assets, script, hookId]);
   const [playing, setPlaying] = useState<string | null>(null);
   const onTime = useCallback((seconds: number) => setPlaying(times.find((t) => seconds >= t.start && seconds < t.start + t.seconds)?.id ?? null), [times]);
-  useEffect(() => document.querySelector(`[data-beat="${cardId}"]`)?.scrollIntoView({ block: 'nearest' }), [cardId]);
+  useEffect(() => void document.querySelector(`[data-beat="${cardId}"]`)?.scrollIntoView({ block: 'nearest' }), [cardId]);
   const words = script.beats.reduce((n, b) => n + countWords(b.vo), 0);
   const total = totalSeconds(times);
   const target = LENGTHS.reduce((best: number, l) => (Math.abs(l - total) < Math.abs(best - total) ? l : best), 30);

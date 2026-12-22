@@ -1,0 +1,191 @@
+import type { AdVariant, AdWorkspace } from '@cutroom/core';
+import { PLATFORMS } from '@cutroom/core/marketing';
+import { Check, Download, Info, MoreHorizontal, PenLine, RefreshCw, Scissors, Trash2, TriangleAlert } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { openShorter } from '../../../editor/shorter/ShorterDialog';
+import { plural } from '../../../lib/format';
+import { go, projectPath } from '../../../lib/router';
+import { ReviewButton, useReviews } from '../../../review';
+import { getProject, run, runTogether, useProject } from '../../../state/project';
+import { openExport } from '../../../state/view';
+import { Button, Empty, IconButton, Menu, Tag, Tip } from '../../../ui';
+import { judgePlan, LESSONS, familyName, familyOf, shapesFor } from '../craft/plan';
+import { buildAds } from '../flow';
+import { usePoster } from '../media/posters';
+import { Screen } from '../parts/Screen';
+import { goTo, hookNumber, oneStep, pickedHooks, scoreIn, useAd } from '../state';
+import css from './variants.module.css';
+
+const toggled = <T,>(list: T[], item: T): T[] => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
+
+export function VariantsStep() {
+  const ad = useAd();
+  const sequences = useProject((p) => p.sequences);
+  // Sequences can be deleted in the editor.
+  const built = ad.variants.filter((v) => sequences[v.sequenceId]);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [marked, setMarked] = useState<string[]>([]);
+  const open = built.find((v) => v.id === openId) ?? built[0];
+  return (
+    <div className={css.page} data-built={built.length > 0 || undefined}>
+      <section className={css.main}>
+        <Planner ad={ad} onBuilt={(ids) => setOpenId(getProject().ad.variants.find((v) => v.sequenceId === ids[0])?.id ?? null)} />
+        {built.length > 0
+          ? <Built built={built} open={open!} marked={marked.filter((id) => built.some((v) => v.id === id))} onOpen={setOpenId} onMark={(id) => setMarked((m) => toggled(m, id))} />
+          : <div className={css.none}><Empty title="No ads yet.">{ad.scripts.length ? 'Every ad becomes a timeline of its own, with captions, music and your logo. You can change everything in it afterwards.' : 'Write a script first. The hooks go in front of it.'}</Empty></div>}
+      </section>
+      {open && <Preview variant={open} />}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What to build
+
+function Planner({ ad, onBuilt }: { ad: AdWorkspace; onBuilt: (sequenceIds: string[]) => void }) {
+  const hooks = pickedHooks(ad);
+  const [without, setWithout] = useState<string[]>([]);
+  const [scriptIds, setScriptIds] = useState<string[]>(() => ad.scripts.slice(0, 1).map((s) => s.id));
+  const shapes = useMemo(() => shapesFor(ad.platforms), [ad.platforms]);
+  const [chosen, setChosen] = useState<string[]>(['9:16']);
+  const front = hooks.filter((h) => !without.includes(h.id));
+  const scripts = ad.scripts.filter((s) => scriptIds.includes(s.id));
+  const count = Math.max(1, front.length) * scripts.length * chosen.length;
+  const advice = judgePlan(front, scripts.length, chosen.length);
+  const reason = !ad.scripts.length ? 'Write a script first' : !scripts.length ? 'Pick a script' : !chosen.length ? 'Pick a shape' : count > 60 ? 'That is over 60 ads. Pick fewer.' : null;
+  const build = () => {
+    const made = buildAds({ scriptIds: scripts.map((s) => s.id), hookIds: front.map((h) => h.id), aspects: chosen });
+    if (made.length) onBuilt(made);
+  };
+  const platform = (id: string) => {
+    const platforms = toggled(ad.platforms, id);
+    if (platforms.length) run('set_ad_settings', { platforms });
+  };
+  return (
+    <div className={css.plan}>
+      <div className={css.choices}>
+        <fieldset>
+          <legend>Hooks <small>{front.length} of {hooks.length}</small></legend>
+          {hooks.map((h) => (
+            <Pick key={h.id} on={!without.includes(h.id)} onChange={() => setWithout(toggled(without, h.id))} label={h.verbal}>
+              <b>{hookNumber(ad, h.id)}</b><span>{h.verbal}</span><Tip label={`If it wins: ${familyOf(h) ? LESSONS[familyOf(h)!].wins : 'your own line beats the patterns.'}`}><small>{familyName(h)} · {scoreIn(ad, h).total}</small></Tip>
+            </Pick>
+          ))}
+          {!hooks.length && <p>No hook is in the test, so the script keeps its own opening. <button type="button" onClick={() => goTo('hooks')}>Pick hooks</button></p>}
+        </fieldset>
+        <div>
+          <fieldset>
+            <legend>Scripts</legend>
+            {ad.scripts.map((s) => <Pick key={s.id} on={scriptIds.includes(s.id)} onChange={() => setScriptIds(toggled(scriptIds, s.id))} label={s.title}><span>{s.title}</span><small>{Math.round(s.seconds)} s</small></Pick>)}
+            {!ad.scripts.length && <p>There is no script yet. <button type="button" onClick={() => goTo('script')}>Write one</button></p>}
+          </fieldset>
+          <fieldset>
+            <legend>Runs on</legend>
+            <div className={css.platforms}>{PLATFORMS.map((p) => <button key={p.id} type="button" aria-pressed={ad.platforms.includes(p.id)} onClick={() => platform(p.id)}>{p.name}</button>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Shapes</legend>
+            {shapes.map((s) => <Pick key={s.aspect} on={chosen.includes(s.aspect)} onChange={() => setChosen(toggled(chosen, s.aspect))} label={s.label}><b>{s.aspect}</b><span>{s.places.length ? s.places.join(', ') : 'None of the chosen platforms needs it'}</span></Pick>)}
+          </fieldset>
+        </div>
+      </div>
+      <div className={css.advice} data-tone={advice.tone}>
+        {advice.tone === 'good' ? <Check size={15} /> : <Info size={15} />}
+        <p><b>{advice.title}</b> {advice.text}</p>
+        <Tip label={reason ?? 'Each one becomes a timeline that you can edit'}><span><Button variant="primary" disabled={!!reason} onClick={build}>{reason ? 'Build the ads' : `Build ${plural(count, 'ad')}`}</Button></span></Tip>
+      </div>
+    </div>
+  );
+}
+
+function Pick({ on, label, onChange, children }: { on: boolean; label: string; onChange: () => void; children: React.ReactNode }) {
+  return <button type="button" role="checkbox" className={css.pick} aria-checked={on} aria-label={label} onClick={onChange}><i>{on && <Check size={11} strokeWidth={3} />}</i>{children}</button>;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What was built
+
+function Built({ built, open, marked, onOpen, onMark }: { built: AdVariant[]; open: AdVariant; marked: string[]; onOpen: (id: string) => void; onMark: (id: string) => void }) {
+  const ids = built.map((v) => v.sequenceId);
+  const reviews = useReviews(ids);
+  const some = built.filter((v) => marked.includes(v.id));
+  const chosen = some.length ? some : built;
+  return (
+    <div className={css.built}>
+      <header>
+        <h2>{plural(built.length, 'ad')}</h2>
+        <span>{some.length ? `${some.length} marked` : 'Mark some to export only those'}</span>
+        <Button variant="secondary" icon={<Download size={14} />} onClick={() => openExport(chosen.map((v) => v.sequenceId))}>{some.length ? `Export ${some.length}` : 'Export all'}</Button>
+      </header>
+      <ul>{built.map((v) => <AdCard key={v.id} variant={v} open={v === open} marked={marked.includes(v.id)} wrong={reviews.get(v.sequenceId)?.open.filter((f) => f.severity !== 'tip').length ?? 0} onOpen={() => onOpen(v.id)} onMark={() => onMark(v.id)} />)}</ul>
+    </div>
+  );
+}
+
+const edit = (sequenceId: string): void => {
+  run('activate_sequence', { sequenceId });
+  go(projectPath(getProject().id, 'edit'));
+};
+
+function remove({ sequenceId }: AdVariant): void {
+  runTogether('Remove an ad', (o) => {
+    // A project keeps at least one timeline.
+    if (Object.keys(getProject().sequences).length === 1) run('create_sequence', { name: 'Sequence 1' }, o);
+    run('delete_sequence', { sequenceId }, o);
+  });
+}
+
+function AdCard({ variant, open, marked, wrong, onOpen, onMark }: { variant: AdVariant; open: boolean; marked: boolean; wrong: number; onOpen: () => void; onMark: () => void }) {
+  const ad = useAd();
+  const seq = useProject((p) => p.sequences[variant.sequenceId]);
+  const poster = usePoster(variant.sequenceId, seq?.tracks);
+  if (!seq) return null;
+  const hook = ad.hooks.find((h) => h.id === variant.hookId);
+  const missing = seq.markers.filter((m) => m.kind === 'todo').length;
+  const possible = ad.scripts.some((s) => s.id === variant.scriptId) && (!variant.hookId || !!hook);
+  const again = () => {
+    const step = oneStep('Build an ad again');
+    runTogether('Build an ad again', () => {
+      const made = run('build_ads', { scriptIds: [variant.scriptId], hookIds: variant.hookId ? [variant.hookId] : [], aspects: [variant.aspect] }, step);
+      if (made) run('delete_sequence', { sequenceId: variant.sequenceId }, step);
+    });
+  };
+  return (
+    <li className={css.ad} data-open={open || undefined}>
+      <button type="button" className={css.poster} style={{ aspectRatio: `${seq.width} / ${seq.height}` }} aria-label={`Show ${seq.name}`} onClick={onOpen}>{poster && <img src={poster} alt="" />}</button>
+      <button type="button" role="checkbox" className={css.mark} aria-checked={marked} aria-label={`Mark ${seq.name}`} onClick={onMark}>{marked && <Check size={12} strokeWidth={3} />}</button>
+      <p title={seq.name}><b>{hook ? `${hookNumber(ad, hook.id)} ` : ''}{variant.aspect}</b>{hook?.verbal ?? seq.name}</p>
+      <div>
+        {missing > 0 && <Tag tone="warn" title="The ad says what to film in these places">{plural(missing, 'shot')} missing</Tag>}
+        {wrong > 0 && !missing && <Tag tone="warn" title="Open the ad and look at the check"><TriangleAlert size={10} /> {wrong} to check</Tag>}
+        <span />
+        <IconButton size="sm" label="Open in the editor" icon={<PenLine size={13} />} onClick={() => edit(variant.sequenceId)} />
+        <Menu align="end" trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} entries={[
+          { label: 'Export this one', icon: <Download size={14} />, run: () => openExport([variant.sequenceId]) },
+          { label: 'Make a shorter version', icon: <Scissors size={14} />, run: () => { run('activate_sequence', { sequenceId: variant.sequenceId }); openShorter(); } },
+          { label: possible ? 'Build it again' : 'Its hook or script is gone', icon: <RefreshCw size={14} />, disabled: !possible, run: again },
+          'line',
+          { label: 'Remove', icon: <Trash2 size={14} />, tone: 'danger', run: () => remove(variant) },
+        ]} />
+      </div>
+    </li>
+  );
+}
+
+function Preview({ variant }: { variant: AdVariant }) {
+  const project = useProject((p) => p);
+  const seq = project.sequences[variant.sequenceId];
+  const draft = useMemo(() => ({ project, sequenceId: variant.sequenceId }), [project, variant.sequenceId]);
+  if (!seq) return null;
+  return (
+    <aside className={css.panel}>
+      <div className={css.phone}><Screen draft={draft} subject={variant.sequenceId} bar /></div>
+      <h3>{seq.name}</h3>
+      <div className={css.actions}>
+        <Button variant="secondary" icon={<PenLine size={14} />} onClick={() => edit(variant.sequenceId)}>Open in the editor</Button>
+        <ReviewButton sequenceId={variant.sequenceId} />
+        <Button variant="secondary" icon={<Download size={14} />} onClick={() => openExport([variant.sequenceId])}>Export</Button>
+      </div>
+    </aside>
+  );
+}

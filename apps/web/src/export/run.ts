@@ -127,7 +127,7 @@ class FrameLine implements ExportSink {
   private constructor(private readonly socket: WebSocket) {
     socket.onmessage = ({ data }) => {
       const { error } = JSON.parse(data as string) as ExportAck;
-      if (error) this.fail(new ApiFailure(error.code, error.message, error.hint, 0));
+      if (error) this.fail(error.code === 'closing' ? offline() : new ApiFailure(error.code, error.message, error.hint, 0));
       this.unanswered--;
       this.wake();
     };

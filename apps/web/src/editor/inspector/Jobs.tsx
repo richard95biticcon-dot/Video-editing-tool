@@ -107,7 +107,11 @@ function Beat({ why }: { why: string | undefined }) {
   const [within, reach] = useSetting<number>(0.4);
   const work = async () => {
     for (const id of musicOf(getSequence())) if (!getProject().assets[id]?.beats) await measure(id, ['beats']);
-    run('snap_cuts_to_beat', { every: Number(every), within });
+    const done = run('snap_cuts_to_beat', { every: Number(every), within });
+    if (!done) return;
+    const { moved } = done.output;
+    if (moved) toast(`${plural(moved, 'cut')} moved onto the beat.`, { tone: 'ai', action: { label: 'Undo', run: undo } });
+    else toast('No cut had to move.', { detail: `Only places where two clips touch can move, and at most ${within} seconds.` });
   };
   return (
     <QuickJob id="jobs.beat" title="Cut on the beat" words="music rhythm snap cuts" summary="Free" why={why ?? (music ? undefined : 'Put music on the music track first.')} action="Move the cuts" work={work} about="Moves the cuts of the b-roll onto the beat of the music. The voice stays where it is.">

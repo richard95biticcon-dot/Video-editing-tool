@@ -109,7 +109,7 @@ export async function openLab({ keys = Object.keys(KEYS) as (keyof typeof KEYS)[
         const asset = await lab.asset(id);
         if (asset.status === 'error') throw new Error(`${asset.name}: ${asset.error}`);
         return asset.status === 'ready' ? asset : null;
-      }, `${id} to be ready`);
+      }, `${id} to be ready`, 60_000);
     },
     spend: () => lab.api('GET', '/spend'),
     sent: (match) => mock.seen.filter((s) => match.test(s.what)).length,

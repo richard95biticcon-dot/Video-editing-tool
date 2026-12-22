@@ -1,8 +1,8 @@
 import { TRANSITIONS, exactFps, transitionDef, type TransitionDef } from '@cutroom/core';
-import { ArrowRight, ChevronLeft, ChevronRight, Play, Slash, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Play, Sparkles } from 'lucide-react';
 import { useMemo } from 'react';
 import { clock, plural } from '../../../lib/format';
-import { select, setFocus, useProject, useSequence } from '../../../state/project';
+import { select, setFocus, useSequence } from '../../../state/project';
 import { seek, useTransport } from '../../../state/transport';
 import { askCopilot } from '../../../state/view';
 import { Button, IconButton, Segmented } from '../../../ui';
@@ -95,6 +95,7 @@ function Aim({ scope, cut, cuts }: { scope: Scope; cut: Cut | null; cuts: Cut[] 
     const next = places[index + by]!;
     if (transitionOf(next)) setFocus({ type: 'transition', clipId: next.clipId, where: next.where });
     else select([next.clipId]);
+    setCuts({ stepped: { clipId: next.clipId, where: next.where, at: next.at } });
     seek(next.at);
   };
   const names = cut.before && cut.after ? <>{cut.before.name}<ArrowRight size={11} />{cut.after.name}</> : cut.where === 'start' ? `Start of ${cut.after!.name}` : `End of ${cut.before!.name}`;

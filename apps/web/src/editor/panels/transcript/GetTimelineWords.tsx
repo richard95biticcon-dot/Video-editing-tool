@@ -10,7 +10,7 @@ import { Button, Progress, Row, Spinner } from '../../../ui';
 import css from './script.module.css';
 
 /** Transcribes what is on the timeline and has no words yet. For several files the price of all of them is asked first. */
-export function GetTimelineWords({ assets }: { assets: Asset[] }) {
+export function GetTimelineWords({ assets, action = 'Get the words', onReady }: { assets: Asset[]; action?: string; onReady?: () => void }) {
   const [modelId, setModelId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const model = useModel('transcribe', modelId);
@@ -21,7 +21,8 @@ export function GetTimelineWords({ assets }: { assets: Asset[] }) {
   const start = async () => {
     setBusy(true);
     try {
-      await ensureTranscripts(assets.map((a) => a.id), { ...(model ? { modelId: model.id } : {}), ...(typeof usd === 'number' ? { approvedUsd: usd } : {}) });
+      const done = await ensureTranscripts(assets.map((a) => a.id), { ...(model ? { modelId: model.id } : {}), ...(typeof usd === 'number' ? { approvedUsd: usd } : {}) });
+      if (done) onReady?.();
     } catch (e) {
       showError(e);
     } finally {
@@ -34,7 +35,7 @@ export function GetTimelineWords({ assets }: { assets: Asset[] }) {
       <p>{one ? `"${one.name}" has no transcript yet.` : `${plural(assets.length, 'file')} on the timeline have no transcript yet.`}</p>
       <Row label="Listen with"><ModelSelect capability="transcribe" value={model?.id ?? null} onChange={setModelId} /></Row>
       <Button variant="ai" block disabled={!model || !!error} icon={<Sparkles size={14} />} onClick={() => void start()}>
-        Get the words{typeof usd === 'number' && <span className={css.price}>{usd === 0 ? 'free' : money(usd)}</span>}
+        {action}{typeof usd === 'number' && <span className={css.price}>{usd === 0 ? 'free' : money(usd)}</span>}
       </Button>
       {error && <small>{error.message}</small>}
     </div>
