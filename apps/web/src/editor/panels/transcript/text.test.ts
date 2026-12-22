@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { corrections, doubtsIn, fillersIn, isRun, layOut, nextSentence, sameElsewhere, search, spanOf, speakerName, textOf, wordAt, type SpokenWord } from './text';
+import { corrections, doubtsIn, fillersIn, isRun, layOut, nextSentence, sameElsewhere, search, spanOf, textOf, wordAt, type SpokenWord } from './text';
 
 /** "a b | c" : one word every 0.4 s, `|` adds a second of silence, "Name:" changes the speaker. */
 function say(script: string, assetId = 'a'): SpokenWord[] {
@@ -24,6 +24,13 @@ describe('layOut', () => {
   it('starts a paragraph with every speaker and shows long pauses', () => {
     const words = say('Maya: How did it start? Tom: With a loan. | Then nothing.');
     expect(shown(words, words)).toEqual(['How did it start?', 'With a loan. (1.1) Then nothing.']);
+  });
+
+  it('follows a person who says that somebody else speaks, though the recording was heard as one voice', () => {
+    const heard = say('It began with a loan. Whose loan? My aunt lent it to me.');
+    const words = heard.map((w): SpokenWord => ({ ...w, speaker: w.index === 5 || w.index === 6 ? 'Tom' : 'Maya' }));
+    expect(shown(words, heard)).toEqual(['It began with a loan.', 'Whose loan?', 'My aunt lent it to me.']);
+    expect(new Set(layOut(words, { a: { words: heard } }, 0.7).map((p) => p.key)).size).toBe(3);
   });
 
   it('remembers where each word begins in its run', () => {
@@ -103,8 +110,4 @@ describe('corrections', () => {
     expect(sameElsewhere(more, { from: 0, to: 1 })).toEqual([{ from: 3, to: 4 }, { from: 6, to: 7 }]);
     expect(textOf(more, { from: 3, to: 4 })).toBe('led julie,');
   });
-});
-
-it('names speakers', () => {
-  expect(['speaker_0', 'SPEAKER_01', 'A', 'Maya'].map(speakerName)).toEqual(['Speaker 1', 'Speaker 2', 'Speaker A', 'Maya']);
 });

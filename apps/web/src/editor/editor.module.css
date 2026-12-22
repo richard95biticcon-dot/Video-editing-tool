@@ -100,4 +100,9 @@
 .bottom {
   flex: none;
   min-height: 0;
+  display: flex;
+}
+.line {
+  flex: 1;
+  min-width: 0;
 }

@@ -3,7 +3,7 @@
  * listener is hearing, and leaves frames out when it cannot keep up.
  */
 import { exactFps, mediaNeeds, sequenceDuration, type MediaNeed, type Project, type Sequence } from '@cutroom/core';
-import type { Compositor, DrawnLayer, Levels, MediaUrl, Player, PlayerEvents, PlayerState, StillOptions } from './contract';
+import type { Compositor, DrawnLayer, Levels, MediaUrl, Player, PlayerEvents, PlayerState, Sampled, StillOptions } from './contract';
 import { LiveSound, type Run } from './audio/live';
 import { RATE } from './audio/sound';
 import { frameToSample } from './audio/voice';
@@ -35,6 +35,16 @@ const RESUME_MS = 180;
 const sameLayers = (a: DrawnLayer[], b: DrawnLayer[]): boolean =>
   a.length === b.length && a.every((x, i) => x.clipId === b[i]!.clipId && (Object.keys(x.box) as (keyof DrawnLayer['box'])[]).every((k) => x.box[k] === b[i]!.box[k]));
 
+/** Someone who wants to know what is on screen, but not all the time. */
+interface Watcher {
+  width: number;
+  /** Milliseconds between two reports. */
+  every: number;
+  listener: (sampled: Sampled) => void;
+  next: number;
+  late: ReturnType<typeof setTimeout> | undefined;
+}
+
 class ScreenPlayer implements Player {
   private project: Project | null = null;
   private seq: Sequence | null = null;
@@ -46,6 +56,7 @@ class ScreenPlayer implements Player {
   private readonly needs = new Map<number, MediaNeed[]>();
   private status: PlayerState = { playing: false, waiting: false, rate: 1, loop: false };
   private bypass: ReadonlySet<string> = new Set();
+  private readonly watchers = new Set<Watcher>();
   private layers: DrawnLayer[] = [];
 
   /** Where the playhead is. */
@@ -184,6 +195,16 @@ class ScreenPlayer implements Player {
     return () => void list.delete(listener);
   }
 
+  watch(width: number, perSecond: number, listener: (sampled: Sampled) => void): () => void {
+    const watcher: Watcher = { width, every: 1000 / perSecond, listener, next: 0, late: undefined };
+    this.watchers.add(watcher);
+    this.redraw();
+    return () => {
+      clearTimeout(watcher.late);
+      this.watchers.delete(watcher);
+    };
+  }
+
   async stills(frames: number[], options: StillOptions, sequenceId = this.sequenceId): Promise<Blob[]> {
     if (!this.project) return [];
     return renderStills({ project: this.project, sequenceId, mediaUrl: this.mediaUrl, frames, ...options });
@@ -194,6 +215,8 @@ class ScreenPlayer implements Player {
     clearTimeout(this.roughTimer);
     clearTimeout(this.resumeTimer);
     this.listeners.clear();
+    for (const { late } of this.watchers) clearTimeout(late);
+    this.watchers.clear();
     this.project = null;
     this.seq = null;
     this.run = null;
@@ -271,9 +294,27 @@ class ScreenPlayer implements Player {
     this.pictures.loose = rough;
     const { layers } = this.compositor.render(this.project!, this.sequenceId, frame, this.pictures, { bypass: this.bypass });
     this.shown = { frame, exact: !rough };
+    for (const watcher of this.watchers) this.report(watcher, frame);
     if (sameLayers(layers, this.layers)) return;
     this.layers = layers;
     this.emit('layers', layers);
+  }
+
+  /** Hands pixels of the frame just drawn to whoever watches, unless it had some a moment ago. */
+  private report(watcher: Watcher, frame: number): void {
+    const now = performance.now();
+    if (now < watcher.next) {
+      // What is on screen when things come to rest must not be missed. It has to be drawn again to be read.
+      if (!this.run) watcher.late ??= setTimeout(this.redraw, watcher.next - now);
+      return;
+    }
+    clearTimeout(watcher.late);
+    watcher.late = undefined;
+    watcher.next = now + watcher.every;
+    const { width: w, height: h } = this.compositor;
+    const [width, height] = [Math.min(watcher.width, w), Math.max(1, Math.min(h, Math.round((watcher.width * h) / w)))];
+    // A frame that got lost on the way is of no interest any more.
+    this.compositor.sample(width, height).then((data) => this.watchers.has(watcher) && watcher.listener({ frame, width, height, data }), () => {});
   }
 
   // -------------------------------------------------------------------------------------------------------------------

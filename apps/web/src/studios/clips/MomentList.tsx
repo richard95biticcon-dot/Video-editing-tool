@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { placeText } from '../../editor/panels/transcript/text';
 import { Thumb } from '../../kit';
 import { cx, plural } from '../../lib/format';
+import { withKeys } from '../../lib/shortcuts';
 import { hasKey, openSettings, useApp } from '../../state/app';
 import { Button, Empty, IconButton, Input, Menu, Progress, Segmented, Tip, type MenuEntry } from '../../ui';
 import { findMoments, useSearch, type Finder, type Look } from './find';
@@ -64,8 +65,8 @@ export function MomentList({ asset, all, shown }: { asset: Asset; all: ClipCandi
         {now && <li className={css.ghost} aria-hidden />}
         {!shown.length && !now && (
           <li className={css.none}>
-            {show === 'kept' ? <Empty icon={<Check size={20} />} title="Nothing kept yet.">Press K on a moment you like. Only kept moments become clips.</Empty>
-              : show === 'rejected' ? <Empty title="Nothing rejected.">Moments you reject with X land here, so you can get them back.</Empty>
+            {show === 'kept' ? <Empty icon={<Check size={20} />} title="Nothing kept yet.">Keep the moments you like{withKeys('moments.keep')}. Only they become clips.</Empty>
+              : show === 'rejected' ? <Empty title="Nothing rejected.">Moments you reject{withKeys('moments.reject')} land here, so you can get them back.</Empty>
                 : <Empty icon={<ScanText size={20} />} title="No moments yet.">Search for them, or select words in the transcript to mark one yourself.</Empty>}
           </li>
         )}

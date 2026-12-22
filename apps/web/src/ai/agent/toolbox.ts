@@ -10,9 +10,13 @@ import { fileTools } from './files';
 import { lookingTools } from './looking';
 import { makingTools } from './making';
 import { readingTools } from './reading';
+import { recordingTools } from './recording';
+import { resultTools } from './results';
+import { shelfTools } from './shelf';
+import { soundTools } from './sound';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...fileTools, ...aroundTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...aroundTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**
@@ -46,7 +50,7 @@ export function toolbox(kind: ProjectKind): BetaToolUnion[] {
 /** They have their own way of showing plans, and write files themselves. */
 const NOT_OUTSIDE = ['propose_plan', 'open_export'];
 /** Of the tools in this folder, those that leave no trace. */
-const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'start_over'].includes(name);
+const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'save_to_shelf', 'save_version', 'read_ad_results', 'start_over'].includes(name);
 
 /** The same tools for assistants outside of the app. */
 export function outsideTools(): OfferedTool[] {
@@ -57,7 +61,7 @@ export function outsideTools(): OfferedTool[] {
 const titleFor = (name: string): string => name.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
 
 const GROUPS: Record<CommandGroup, string> = {
-  edit: 'Cutting and timing', clip: 'Look and movement of clips', text: 'Titles, shapes and captions', track: 'Tracks', sequence: 'Sequences, markers and settings', library: 'Library and brand', ads: 'Ads studio', clips: 'Clips studio',
+  edit: 'Cutting and timing', clip: 'Look and movement of clips', text: 'Titles, shapes, ready-made graphics and captions', track: 'Tracks', sequence: 'Sequences, markers and settings', library: 'Library and brand', ads: 'Ads studio', clips: 'Clips studio',
 };
 
 /** The tools Claude has to search for, by name, for the prompt. */

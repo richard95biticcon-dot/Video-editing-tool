@@ -1,80 +1,105 @@
+/** What each key action does. Which keys those are, and what they are called, is in keys/catalog.ts. */
 import { sequenceDuration } from '@cutroom/core';
 import type { Shortcut } from '../lib/shortcuts';
-import { useApp } from '../state/app';
+import { toggleSearch } from '../search/store';
+import { openSettings, useApp } from '../state/app';
 import { getSequence, redo, saveNow, select, undo } from '../state/project';
 import { currentFrame, jumpToEdit, pause, seek, setLoop, shuttle, step, togglePlay, useTransport } from '../state/transport';
-import { setView, useView } from '../state/view';
-import { addMarker, addTransition, copy, cut, duplicate, freeze, markRange, nudge, paste, pasteAttributes, remove, selectAll, slip, split, toggleEnabled, toggleMuted, trimToPlayhead, zoomToFit } from './actions';
-import { TOOLS } from './timeline/Toolbar';
+import { openExport, setView, useView } from '../state/view';
+import {
+  addMarker, addTransition, copy, cut, detachAudio, duplicate, extendToPlayhead, freeze, goToMark, markRange, nudge, paste, pasteAttributes, remove, selectAll, selectFromPlayhead,
+  slip, split, toggleClosedUp, toggleEnabled, toggleMuted, trimToPlayhead, zoomToFit,
+} from './actions';
+import { findOnTimeline } from './goTo';
+import { matchBack, matchFrame } from './sourceLink';
 import { zoomTo } from './timeline/view';
 
 const flip = (key: 'snapping' | 'rippleTrim' | 'safeZones' | 'guides') => () => setView((s) => ({ [key]: !s[key] }));
 
 export const EDITOR_SHORTCUTS: Shortcut[] = [
-  { group: 'Play', keys: 'space', label: 'Play or pause', run: togglePlay },
-  { group: 'Play', keys: 'j', label: 'Play backwards; again for faster', run: () => shuttle(-1) },
-  { group: 'Play', keys: 'k', label: 'Pause', run: pause },
-  { group: 'Play', keys: 'l', label: 'Play forwards; again for faster', run: () => shuttle(1) },
-  { group: 'Play', keys: 'left', label: 'One frame back', run: () => step(-1) },
-  { group: 'Play', keys: 'right', label: 'One frame forward', run: () => step(1) },
-  { group: 'Play', keys: 'shift+left', label: 'Ten frames back', run: () => step(-10) },
-  { group: 'Play', keys: 'shift+right', label: 'Ten frames forward', run: () => step(10) },
-  { group: 'Play', keys: 'up', label: 'Previous cut', run: () => jumpToEdit(-1) },
-  { group: 'Play', keys: 'down', label: 'Next cut', run: () => jumpToEdit(1) },
-  { group: 'Play', keys: 'home', label: 'Go to the start', run: () => seek(0) },
-  { group: 'Play', keys: 'end', label: 'Go to the end', run: () => seek(sequenceDuration(getSequence())) },
-  { group: 'Play', keys: 'shift+l', label: 'Loop on or off', run: () => setLoop(!useTransport.getState().loop) },
+  { id: 'edit.play', run: togglePlay },
+  { id: 'edit.backwards', run: () => shuttle(-1) },
+  { id: 'edit.pause', run: pause },
+  { id: 'edit.forwards', run: () => shuttle(1) },
+  { id: 'edit.frame-back', run: () => step(-1) },
+  { id: 'edit.frame-on', run: () => step(1) },
+  { id: 'edit.frames-back', run: () => step(-10) },
+  { id: 'edit.frames-on', run: () => step(10) },
+  { id: 'edit.cut-back', run: () => jumpToEdit(-1) },
+  { id: 'edit.cut-on', run: () => jumpToEdit(1) },
+  { id: 'edit.start', run: () => seek(0) },
+  { id: 'edit.end', run: () => seek(sequenceDuration(getSequence())) },
+  { id: 'edit.loop', run: () => setLoop(!useTransport.getState().loop) },
 
-  { group: 'Cut', keys: 's', also: ['mod+k', 'c'], label: 'Split at the playhead', run: () => split() },
-  { group: 'Cut', keys: 'mod+shift+k', label: 'Split every track', run: () => split(true) },
-  { group: 'Cut', keys: '[', label: 'Cut away everything before the playhead', run: () => trimToPlayhead('start') },
-  { group: 'Cut', keys: ']', label: 'Cut away everything after the playhead', run: () => trimToPlayhead('end') },
-  { group: 'Cut', keys: 'del', label: 'Delete', run: () => remove(false) },
-  { group: 'Cut', keys: 'shift+del', label: 'Delete and close the gap', run: () => remove(true) },
-  { group: 'Cut', keys: 't', also: ['mod+t'], label: 'Add a dissolve at the nearest cut', run: () => addTransition() },
-  { group: 'Cut', keys: 'shift+f', label: 'Freeze this frame', run: freeze },
+  { id: 'edit.split', run: () => split() },
+  { id: 'edit.split-all', run: () => split(true) },
+  { id: 'edit.trim-start', run: () => trimToPlayhead('start') },
+  { id: 'edit.trim-end', run: () => trimToPlayhead('end') },
+  { id: 'edit.extend', run: extendToPlayhead },
+  { id: 'edit.delete', run: () => remove(false) },
+  { id: 'edit.ripple-delete', run: () => remove(true) },
+  { id: 'edit.transition', run: () => addTransition() },
+  { id: 'edit.freeze', run: freeze },
 
-  { group: 'Clips', keys: 'mod+c', label: 'Copy', run: () => copy() },
-  { group: 'Clips', keys: 'mod+x', label: 'Cut', run: cut },
-  { group: 'Clips', keys: 'mod+v', label: 'Paste at the playhead', run: () => paste() },
-  { group: 'Clips', keys: 'mod+alt+v', label: 'Paste and push later clips along', run: () => paste('insert') },
-  { group: 'Clips', keys: 'mod+shift+v', label: 'Paste the look onto the selection', run: () => pasteAttributes() },
-  { group: 'Clips', keys: 'mod+d', label: 'Duplicate', run: duplicate },
-  { group: 'Clips', keys: 'mod+a', label: 'Select everything', run: selectAll },
-  { group: 'Clips', keys: 'esc', label: 'Select nothing', run: () => select([]) },
-  { group: 'Clips', keys: 'alt+left', label: 'Move one frame earlier', run: () => nudge(-1) },
-  { group: 'Clips', keys: 'alt+right', label: 'Move one frame later', run: () => nudge(1) },
-  { group: 'Clips', keys: 'alt+shift+left', label: 'Move ten frames earlier', run: () => nudge(-10) },
-  { group: 'Clips', keys: 'alt+shift+right', label: 'Move ten frames later', run: () => nudge(10) },
-  { group: 'Clips', keys: ',', label: 'Slip one frame earlier in the source', run: () => slip(-1) },
-  { group: 'Clips', keys: '.', label: 'Slip one frame later in the source', run: () => slip(1) },
-  { group: 'Clips', keys: 'shift+e', label: 'Turn clips on or off', run: toggleEnabled },
-  { group: 'Clips', keys: 'shift+m', label: 'Mute or unmute', run: toggleMuted },
+  { id: 'edit.copy', run: () => copy() },
+  { id: 'edit.cut', run: cut },
+  { id: 'edit.paste', run: () => paste() },
+  { id: 'edit.paste-insert', run: () => paste('insert') },
+  { id: 'edit.paste-look', run: () => pasteAttributes() },
+  { id: 'edit.duplicate', run: duplicate },
+  { id: 'edit.select-all', run: selectAll },
+  { id: 'edit.select-on', run: selectFromPlayhead },
+  { id: 'edit.select-none', run: () => select([]) },
+  { id: 'edit.clips', run: findOnTimeline },
+  { id: 'edit.match', run: matchFrame },
+  { id: 'edit.match-back', run: matchBack },
+  { id: 'edit.nudge-back', run: () => nudge(-1) },
+  { id: 'edit.nudge-on', run: () => nudge(1) },
+  { id: 'edit.nudge-back-ten', run: () => nudge(-10) },
+  { id: 'edit.nudge-on-ten', run: () => nudge(10) },
+  { id: 'edit.slip-back', run: () => slip(-1) },
+  { id: 'edit.slip-on', run: () => slip(1) },
+  { id: 'edit.enable', run: toggleEnabled },
+  { id: 'edit.mute', run: toggleMuted },
+  { id: 'edit.detach', run: detachAudio },
 
-  ...TOOLS.map((t): Shortcut => ({ group: 'Tools', keys: t.shortcut.toLowerCase(), label: `${t.label}: ${t.about.toLowerCase()}`, run: () => setView({ tool: t.id }) })),
-  { group: 'Tools', keys: 'shift+s', label: 'Snapping on or off', run: flip('snapping') },
-  { group: 'Tools', keys: 'q', label: 'Later clips follow when trimming', run: flip('rippleTrim') },
+  { id: 'edit.tool-select', run: () => setView({ tool: 'select' }) },
+  { id: 'edit.tool-blade', run: () => setView({ tool: 'blade' }) },
+  { id: 'edit.tool-forward', run: () => setView({ tool: 'forward' }) },
+  { id: 'edit.tool-roll', run: () => setView({ tool: 'roll' }) },
+  { id: 'edit.tool-slip', run: () => setView({ tool: 'slip' }) },
+  { id: 'edit.tool-slide', run: () => setView({ tool: 'slide' }) },
+  { id: 'edit.tool-stretch', run: () => setView({ tool: 'stretch' }) },
+  { id: 'edit.snapping', run: flip('snapping') },
+  { id: 'edit.ripple', run: flip('rippleTrim') },
+  { id: 'edit.closed-up', run: toggleClosedUp },
 
-  { group: 'Marks', keys: 'm', label: 'Add a marker', run: addMarker },
-  { group: 'Marks', keys: 'i', label: 'Set the in point', run: () => markRange('in') },
-  { group: 'Marks', keys: 'o', label: 'Set the out point', run: () => markRange('out') },
-  { group: 'Marks', keys: 'x', label: 'Mark the clip', run: () => markRange('clip') },
-  { group: 'Marks', keys: 'shift+x', label: 'Clear in and out', run: () => markRange('clear') },
+  { id: 'edit.marker', run: addMarker },
+  { id: 'edit.mark-in', run: () => markRange('in') },
+  { id: 'edit.mark-out', run: () => markRange('out') },
+  { id: 'edit.mark-clip', run: () => markRange('clip') },
+  { id: 'edit.mark-clear', run: () => markRange('clear') },
+  { id: 'edit.go-in', run: () => goToMark('in') },
+  { id: 'edit.go-out', run: () => goToMark('out') },
 
-  { group: 'View', keys: '=', also: ['+', 'mod+='], label: 'Zoom in', run: () => zoomTo(useView.getState().zoom * 1.4, undefined, currentFrame()) },
-  { group: 'View', keys: '-', also: ['mod+-'], label: 'Zoom out', run: () => zoomTo(useView.getState().zoom / 1.4, undefined, currentFrame()) },
-  { group: 'View', keys: 'shift+z', label: 'Fit everything', run: zoomToFit },
-  { group: 'View', keys: 'g', label: 'Safe zones on or off', run: flip('safeZones') },
-  { group: 'View', keys: "'", label: 'Centre guides on or off', run: flip('guides') },
+  { id: 'edit.zoom-in', run: () => zoomTo(useView.getState().zoom * 1.4, undefined, currentFrame()) },
+  { id: 'edit.zoom-out', run: () => zoomTo(useView.getState().zoom / 1.4, undefined, currentFrame()) },
+  { id: 'edit.zoom-fit', run: zoomToFit },
+  { id: 'edit.safe-zones', run: flip('safeZones') },
+  { id: 'edit.guides', run: flip('guides') },
 ];
 
 export const APP_SHORTCUTS: Shortcut[] = [
-  { group: 'App', keys: 'mod+z', label: 'Undo', run: undo },
-  { group: 'App', keys: 'mod+shift+z', also: ['mod+y'], label: 'Redo', run: redo },
-  { group: 'App', keys: 'mod+s', label: 'Save now (it also saves by itself)', always: true, run: () => void saveNow() },
-  { group: 'App', keys: 'mod+j', label: 'Ask the AI', always: true, run: () => {
+  { id: 'app.search', run: toggleSearch },
+  { id: 'app.ask', run: () => {
     setView({ rightTab: 'copilot', copilotOpen: true });
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-copilot-input]')?.focus());
   } },
-  { group: 'App', keys: '?', label: 'Show these shortcuts', run: () => useApp.setState({ shortcutsOpen: true }) },
+  { id: 'app.undo', run: undo },
+  { id: 'app.redo', run: redo },
+  { id: 'app.save', run: () => void saveNow() },
+  { id: 'app.export', run: () => openExport() },
+  { id: 'app.settings', run: () => openSettings('general') },
+  { id: 'app.keys', run: () => useApp.setState({ shortcutsOpen: true }) },
+  { id: 'app.change-keys', run: () => openSettings('shortcuts') },
 ];

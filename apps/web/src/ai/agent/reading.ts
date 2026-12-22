@@ -24,6 +24,16 @@ function candidateLine(c: ClipCandidate): string {
   return `${c.id} ${c.status.toUpperCase()} ${c.score}/100 [${c.start.toFixed(1)}-${c.end.toFixed(1)}] ${c.assetId} "${c.title}" headline "${c.headline}"${opening}${c.warnings.length ? ` CHECK: ${c.warnings.join('; ')}` : ''}${c.sequenceId ? ` made as ${c.sequenceId}` : ''}`;
 }
 
+/** What stands beside the videos. The ads of a script mostly share it, so every text is given once. */
+function describePosts({ sequences }: Project): string[] {
+  const groups = new Map<string, string[]>();
+  for (const { id, posts = {} } of Object.values(sequences)) {
+    const texts = Object.entries(posts).flatMap(([place, { title, text }]) => ((title + text).trim() ? [`  ${place}: ${[title, text].filter(Boolean).map((t) => JSON.stringify(t)).join(' / ')}`] : [])).join('\n');
+    if (texts) groups.set(texts, [...(groups.get(texts) ?? []), id]);
+  }
+  return [...groups].map(([texts, ids]) => `Post texts of ${ids.join(', ')}:\n${texts}`);
+}
+
 export function describeStudio(project: Project): string {
   const { ad, clip } = project;
   if (project.kind === 'clip') {
@@ -31,6 +41,7 @@ export function describeStudio(project: Project): string {
       `Step: ${clip.step}. Source: ${clip.sourceAssetId ?? 'none yet'}.${clip.topic ? ` Looking for: ${clip.topic}.` : ''}`,
       `Recipe: ${JSON.stringify(clip.recipe)}`,
       clip.candidates.length ? `Moments, best first:\n${clip.candidates.map(candidateLine).join('\n')}` : 'No moments suggested yet.',
+      ...describePosts(project),
     ].join('\n');
   }
   const variants = ad.variants.map((v) => `${v.id} "${v.name}" ${v.aspect} ${v.sequenceId} (script ${v.scriptId}, hook ${v.hookId ?? "the script's own"})`);
@@ -38,6 +49,8 @@ export function describeStudio(project: Project): string {
     `Step: ${ad.step}. Runs on: ${ad.platforms.join(', ') || 'not chosen'}. Voice: ${ad.voice.voiceId ? `${ad.voice.provider} ${ad.voice.voiceId}, speed ${ad.voice.speed}` : 'not chosen'}. Music: ${ad.musicAssetId ?? 'none'}. Caption style: ${ad.captionPreset}.`,
     describeProduct(project),
     variants.length ? `Ads built:\n${variants.join('\n')}` : 'No ads built yet.',
+    ...(ad.results ? [`Results are in for ${new Set(ad.results.rows.map((row) => row.sequenceId).filter(Boolean)).size} of them: read_ad_results.`] : []),
+    ...describePosts(project),
   ].join('\n');
 }
 

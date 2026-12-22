@@ -1,0 +1,75 @@
+/** What a table does to a timeline, row by row, before anything is made. Everything here works on copies. */
+import { clipEnd, CommandError, fieldKey, isAddress, pictureNamed, runCommand, type Clip, type Field, type Project, type Sequence } from '@cutroom/core';
+
+type Cells = Record<string, string>;
+
+export interface Match {
+  field: Field;
+  /** The column that fills it, "" when it stays empty on purpose, null while nobody knows. */
+  column: string | null;
+}
+
+/** Finds a column for every field: by hand, by the same name, or by the only name that holds it, such as "Price (USD)" for {price}. */
+export function matchFields(fields: readonly Field[], columns: readonly string[], byHand: Readonly<Record<string, string>>): Match[] {
+  return fields.map((field) => {
+    const key = fieldKey(field.name);
+    const wanted = byHand[key];
+    if (wanted === '' || (wanted !== undefined && columns.includes(wanted))) return { field, column: wanted };
+    const same = columns.find((c) => c === field.name) ?? columns.find((c) => fieldKey(c) === key);
+    const near = columns.filter((c) => fieldKey(c).includes(key) || key.includes(fieldKey(c)));
+    return { field, column: same ?? (near.length === 1 && key.length > 2 && fieldKey(near[0]!).length > 2 ? near[0]! : null) };
+  });
+}
+
+/** The way the edit `fill_table` wants to be told about columns. */
+export const columnsOf = (matches: readonly Match[]): Record<string, string> => Object.fromEntries(matches.flatMap(({ field, column }) => (column === null ? [] : [[field.name, column]])));
+
+export interface Filled {
+  /** Place in the table, from 0. */
+  index: number;
+  name: string;
+  /** The project as it would be, for drawing it. Null when this row cannot be made. */
+  paper: { project: Project; sequenceId: string } | null;
+  /** What the row lacks, e.g. `has no price, so "Only {price}" is left out`. */
+  gaps: string[];
+  problem: string | null;
+  /** Made earlier, with the same values. */
+  there: boolean;
+}
+
+/** The same ids every time, so that a picture is only drawn again when something in it has changed. */
+function paperIds(): () => string {
+  let n = 0;
+  return () => `paper_${++n}`;
+}
+
+export function fillRow(project: Project, seq: Sequence, cells: Cells, index: number, matches: readonly Match[], name: string): Filled {
+  const nothing = { index, name: Object.values(cells).find(Boolean) ?? '', paper: null, gaps: [], there: false };
+  if (!matches.some(({ column }) => column && cells[column])) return { ...nothing, problem: 'has nothing that goes into this one' };
+  try {
+    const { project: next, output } = runCommand(project, 'fill_table', { sequenceId: seq.id, rows: [cells], columns: columnsOf(matches), ...(name.trim() ? { name: name.trim() } : {}) }, { newId: paperIds(), now: 0 });
+    const [made] = (output as { sequences: { sequenceId: string; name: string; gaps?: string[] }[] }).sequences;
+    const row = JSON.stringify(next.sequences[made!.sequenceId]!.row);
+    const there = Object.values(project.sequences).some((s) => s.madeFrom === seq.id && JSON.stringify(s.row) === row);
+    return { index, name: made!.name, paper: { project: next, sequenceId: made!.sequenceId }, gaps: made!.gaps ?? [], problem: null, there };
+  } catch (error) {
+    if (!(error instanceof CommandError)) throw error;
+    return { ...nothing, problem: `cannot be made. ${error.message.replace(/^Row 1: /, '')}` };
+  }
+}
+
+/** Pictures the table asks for and the library does not have. */
+export function missingPictures({ assets }: Pick<Project, 'assets'>, rows: readonly Cells[], matches: readonly Match[]): { files: string[]; addresses: string[] } {
+  const wanted = matches.flatMap(({ field, column }) => (field.kind === 'picture' && column ? rows.map((r) => r[column] ?? '') : []));
+  const missing = [...new Set(wanted)].filter((value) => value && !pictureNamed(assets, value));
+  return { files: missing.filter((v) => !isAddress(v)), addresses: missing.filter(isAddress) };
+}
+
+/** The frame that shows the most of what the table fills: the middle of a clip, when nothing moves in or out. */
+export function bestFrame({ tracks }: Pick<Sequence, 'tracks'>, fields: readonly Field[]): number {
+  const ids = new Set(fields.flatMap((f) => f.clipIds));
+  const clips = tracks.flatMap((t) => t.clips).filter((c) => ids.has(c.id));
+  const middle = (clip: Clip) => Math.floor((clip.start + clipEnd(clip)) / 2);
+  const seen = (frame: number) => clips.filter((c) => c.start <= frame && clipEnd(c) > frame).length;
+  return clips.map(middle).sort((a, b) => seen(b) - seen(a) || a - b)[0] ?? 0;
+}

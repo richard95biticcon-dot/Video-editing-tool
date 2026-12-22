@@ -42,7 +42,7 @@ function Path({ step }: { step: Step }) {
   const steps: { id: Step; label: string; state: string; done: boolean }[] = [
     { id: 'source', label: 'Source', state: source ? `${source.name.replace(/\.[^.]+$/, '')}, ${clock(source.duration)}` : 'Pick a long video', done: !!source?.hasTranscript },
     { id: 'moments', label: 'Moments', state: [count(found.length, 'found'), count(kept, 'kept')].filter(Boolean).join(', ') || 'What is worth posting', done: kept + made > 0 },
-    { id: 'style', label: 'Style', state: `${aspect}, ${LAYOUT[layout]}`, done: made > 0 },
+    { id: 'style', label: 'Style', state: `${aspect}, ${source?.kind === 'audio' ? 'sound only' : LAYOUT[layout]}`, done: made > 0 },
     { id: 'review', label: 'Clips', state: made ? `${made} made` : 'Finished clips', done: false },
   ];
   return (

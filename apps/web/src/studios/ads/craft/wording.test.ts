@@ -50,6 +50,8 @@ it('names people and prices', () => {
   expect(asPrice('$79.00')).toBe('$79');
   expect(asPrice('From €29/mo')).toBe('€29 a month');
   expect(asPrice('$1,299.50')).toBe('$1,299.50');
+  expect(asPrice('only 49 euros')).toBe('49 euros');
+  expect(asPrice('49 EUR per month')).toBe('49 EUR a month');
   expect(asPrice('on request')).toBeNull();
 });
 

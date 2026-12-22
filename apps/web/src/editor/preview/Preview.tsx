@@ -14,8 +14,11 @@ import { finishPick, setView, useView } from '../../state/view';
 import { addToTimeline } from '../actions';
 import { dropFiles } from '../timeline/drop';
 import { Handles } from './handles';
+import { Marker } from './Marker';
 import { makePlayer } from './player';
+import { SCOPES, SCOPE_KINDS } from './plots';
 import css from './preview.module.css';
+import { Scopes, toggleScope } from './Scopes';
 import { saveStill } from './still';
 
 export function Preview() {
@@ -32,6 +35,7 @@ export function Preview() {
   const safeZones = useView((s) => s.safeZones);
   const empty = useSequence((s) => sequenceDuration(s) === 0);
   const waiting = useTransport((s) => s.waiting);
+  const scopes = useView((s) => s.scopes.length > 0);
 
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setRoom({ width: entry!.contentRect.width - 32, height: entry!.contentRect.height - 32 }));
@@ -86,8 +90,9 @@ export function Preview() {
           <canvas ref={canvas} aria-label="Video preview" />
           {guides && <div className={css.guides} />}
           {safeZones && <SafeZones />}
-          {shown.width > 0 && overlay !== 'pick' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={setEditing} />}
+          {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={setEditing} />}
           {overlay === 'pick' && <Picker canvas={canvas} />}
+          {shown.width > 0 && overlay === 'mark' && <Marker width={shown.width} height={shown.height} />}
           {editing && <TextEditor clipId={editing} onClose={() => setEditing(null)} />}
           {empty && <div className={css.empty}>Your video appears here</div>}
         </div>
@@ -97,6 +102,7 @@ export function Preview() {
           </div>
         )}
       </div>
+      {player && scopes && <Scopes player={player} />}
       <TransportBar player={player} />
     </section>
   );
@@ -203,6 +209,7 @@ function TransportBar({ player }: { player: Player | null }) {
   const quality = useView((s) => s.quality);
   const guides = useView((s) => s.guides);
   const safeZones = useView((s) => s.safeZones);
+  const scopes = useView((s) => s.scopes);
   const seq = useSequence((s) => s);
   const selection = useProjectStore((s) => s.selection);
   const [bypass, setBypass] = useState(false);
@@ -222,16 +229,16 @@ function TransportBar({ player }: { player: Player | null }) {
         <span className={css.length}>/ {timecode(length, seq.fps)}</span>
       </div>
       <div>
-        <IconButton label="Go to the start" shortcut="home" icon={<ChevronFirst size={16} />} onClick={() => seek(0)} side="top" />
-        <IconButton label="Previous cut" shortcut="up" icon={<SkipBack size={14} />} onClick={() => jumpToEdit(-1)} side="top" />
-        <IconButton label="One frame back" shortcut="left" icon={<StepBack size={14} />} onClick={() => step(-1)} side="top" />
+        <IconButton label="Go to the start" shortcut="edit.start" icon={<ChevronFirst size={16} />} onClick={() => seek(0)} side="top" />
+        <IconButton label="Previous cut" shortcut="edit.cut-back" icon={<SkipBack size={14} />} onClick={() => jumpToEdit(-1)} side="top" />
+        <IconButton label="One frame back" shortcut="edit.frame-back" icon={<StepBack size={14} />} onClick={() => step(-1)} side="top" />
         <button type="button" className={css.play} onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>
           {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" style={{ marginLeft: 2 }} />}
         </button>
-        <IconButton label="One frame forward" shortcut="right" icon={<StepForward size={14} />} onClick={() => step(1)} side="top" />
-        <IconButton label="Next cut" shortcut="down" icon={<SkipForward size={14} />} onClick={() => jumpToEdit(1)} side="top" />
-        <IconButton label="Go to the end" shortcut="end" icon={<ChevronLast size={16} />} onClick={() => seek(length)} side="top" />
-        <IconButton label="Loop" shortcut="shift+l" icon={<Repeat size={14} />} on={loop} onClick={() => setLoop(!loop)} side="top" />
+        <IconButton label="One frame forward" shortcut="edit.frame-on" icon={<StepForward size={14} />} onClick={() => step(1)} side="top" />
+        <IconButton label="Next cut" shortcut="edit.cut-on" icon={<SkipForward size={14} />} onClick={() => jumpToEdit(1)} side="top" />
+        <IconButton label="Go to the end" shortcut="edit.end" icon={<ChevronLast size={16} />} onClick={() => seek(length)} side="top" />
+        <IconButton label="Loop" shortcut="edit.loop" icon={<Repeat size={14} />} on={loop} onClick={() => setLoop(!loop)} side="top" />
       </div>
       <div>
         <Meter player={player} />
@@ -246,11 +253,11 @@ function TransportBar({ player }: { player: Player | null }) {
           side="top"
         />
         <Menu
-          trigger={<IconButton label="View" icon={<Eye size={15} />} on={safeZones || guides || bypass} side="top" />}
+          trigger={<IconButton label="View" icon={<Eye size={15} />} on={safeZones || guides || bypass || scopes.length > 0} side="top" />}
           align="end"
           side="top"
           entries={() => [
-            { label: 'Show what the app covers', shortcut: 'g', checked: safeZones, run: () => setView({ safeZones: !safeZones }) },
+            { label: 'Show what the app covers', shortcut: 'edit.safe-zones', checked: safeZones, run: () => setView({ safeZones: !safeZones }) },
             { label: `Covered by: ${placement?.name ?? 'everywhere it will run'}`, items: [
               { label: 'Everywhere it will run', checked: !seq.placement, run: () => {
                 if (seq.placement) run('set_sequence', { placement: null });
@@ -261,8 +268,9 @@ function TransportBar({ player }: { player: Player | null }) {
                 setView({ safeZones: true });
               } })),
             ] },
-            { label: 'Guides', shortcut: "'", checked: guides, run: () => setView({ guides: !guides }) },
+            { label: 'Guides', shortcut: 'edit.guides', checked: guides, run: () => setView({ guides: !guides }) },
             { label: 'Without colour and effects', checked: bypass, run: () => setBypass(!bypass) },
+            { label: 'Scopes', items: SCOPE_KINDS.map((kind) => ({ label: SCOPES[kind].name, checked: scopes.includes(kind), run: () => toggleScope(kind) })) },
             'line',
             { heading: 'Preview detail (exports are always full)' },
             ...([1, 0.5, 0.25] as const).map((q) => ({ label: { 1: 'Full', 0.5: 'Half', 0.25: 'Quarter' }[q], checked: quality === q, run: () => setView({ quality: q }) })),

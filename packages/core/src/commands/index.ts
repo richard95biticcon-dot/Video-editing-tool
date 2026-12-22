@@ -1,21 +1,34 @@
 import { enablePatches, produceWithPatches, type Patch } from 'immer';
 import { z } from 'zod';
+import { closeUp } from '../closed';
 import { makeId, type IdPrefix } from '../ids';
-import { checkSequence } from '../timeline';
+import { checkSequence, findClip } from '../timeline';
 import type { Project } from '../types';
 import { buildCommands } from './build';
+import { cardCommands } from './cards';
 import { closest, CommandContext, CommandError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
 import { editCommands } from './edit';
 import { graphicsCommands } from './graphics';
 import { libraryCommands } from './library';
 import { lookCommands } from './look';
+import { recordCommands } from './record';
+import { shelfCommands } from './shelf';
 import { smartCommands } from './smart';
 import { structureCommands } from './structure';
 import { studioCommands } from './studio';
+import { toolCommands } from './tools';
+import { fillCommands } from './fill';
+import { resultCommands } from './results';
+import { versionCommands } from './versions';
+import { seeingCommands } from './seeing';
+import { paperCommands } from './paper';
+import { wordCommands } from './words';
+import { soundCommands } from './sound';
+import { cameraCommands } from './cameras';
 
 enablePatches();
 
-const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...smartCommands, ...libraryCommands, ...studioCommands, ...buildCommands] as const;
+const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...smartCommands, ...libraryCommands, ...studioCommands, ...buildCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...cameraCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
@@ -44,6 +57,8 @@ export interface RunOptions {
   newId?: (prefix: IdPrefix) => string;
   now?: number;
 }
+
+const isPlace = (output: unknown): output is ReturnType<CommandContext['describe']> => typeof output === 'object' && output !== null && 'clipId' in output && 'start' in output && 'end' in output;
 
 /** Turns zod's error tree into one line a model or a person can act on. */
 function explain(error: z.ZodError): string {
@@ -77,6 +92,9 @@ export function runCommand(project: Project, name: string, input: unknown, optio
   const [next, patches, inverse] = produceWithPatches(project, (draft) => {
     const ctx = new CommandContext(draft as Project, actor, newId, now, transcripts);
     output = def.run(ctx, parsed.data);
+    for (const seq of Object.values(ctx.project.sequences)) if (seq.closedUp) closeUp(seq, project.sequences[seq.id], (track) => ctx.canEdit(track));
+    // Closing up can move the clip that was just described.
+    if (ctx.seq.closedUp && isPlace(output) && findClip(ctx.seq, output.clipId)) Object.assign(output, ctx.describe(output.clipId));
     notes = [...new Set(ctx.notes)];
     draft.updatedAt = now;
   });

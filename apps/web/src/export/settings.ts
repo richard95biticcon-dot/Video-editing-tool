@@ -1,5 +1,5 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { aspectOf, captionCues, exactFps, fpsRational, runCommand, secondsToFrames, sequenceDuration, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type Track } from '@cutroom/core';
+import { aspectOf, captionCues, exactFps, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type Track } from '@cutroom/core';
 import { aiShare } from '../review/made';
 
 export type FormatId = 'mp4' | 'hevc' | 'prores' | 'webm' | 'gif' | 'png' | 'jpg' | 'mp3' | 'wav' | 'srt' | 'vtt' | 'txt' | 'xml';
@@ -63,6 +63,8 @@ export interface ExportSettings {
   /** Leave the background see-through instead of filling it. */
   clear: boolean;
   captions: 'picture' | 'file' | 'both' | 'none';
+  /** What a sound file holds: the whole mix, or only one part of it. "apart" asks for a file of each part. */
+  sound: 'all' | 'apart' | SoundGroup;
   /** Say inside the file that it was made with AI, when it was. */
   aiNote: boolean;
   range: 'all' | 'marked';
@@ -70,7 +72,7 @@ export interface ExportSettings {
   at: number;
 }
 
-export const DEFAULTS: ExportSettings = { format: 'mp4', quality: 'high', side: null, fps: null, every: 1, clear: false, captions: 'picture', aiNote: true, range: 'all', at: 0 };
+export const DEFAULTS: ExportSettings = { format: 'mp4', quality: 'high', side: null, fps: null, every: 1, clear: false, captions: 'picture', sound: 'all', aiNote: true, range: 'all', at: 0 };
 
 /** Sides a picture may be exported with. The largest is what the server and most graphics cards still take. */
 export const SIDES = [360, 480, 540, 720, 1080, 1440, 2160];
@@ -100,9 +102,29 @@ const inside = (project: Project, seq: Sequence, seen = new Set<string>()): Sequ
   return [seq, ...seq.tracks.flatMap((t) => t.clips.flatMap((c) => (c.sequenceId && project.sequences[c.sequenceId] ? inside(project, project.sequences[c.sequenceId]!, seen) : [])))];
 };
 
+/** The kinds of sound in it: voice, music, effects. */
+export function soundsIn(project: Project, seq: Sequence): SoundGroup[] {
+  const heard = new Set(inside(project, seq).flatMap((s) => s.tracks.filter((t) => !t.muted).flatMap((t) => t.clips.flatMap((c) => {
+    const asset = c.enabled && !c.audio.muted && c.assetId ? project.assets[c.assetId] : undefined;
+    return asset?.hasAudio ? [soundGroup(t, asset)] : [];
+  }))));
+  return SOUND_GROUPS.filter((group) => heard.has(group));
+}
+
 /** Whether anything in it can make a sound. */
-export const hasSound = (project: Project, seq: Sequence): boolean =>
-  inside(project, seq).some((s) => s.tracks.some((t) => !t.muted && t.clips.some((c) => c.enabled && !c.audio.muted && !!c.assetId && !!project.assets[c.assetId]?.hasAudio)));
+export const hasSound = (project: Project, seq: Sequence): boolean => soundsIn(project, seq).length > 0;
+
+/** The files that one choice makes out of a sequence: a single one, or one for every kind of sound in it. */
+export function partsOf(project: Project, seq: Sequence, name: string, settings: ExportSettings): { name: string; settings: ExportSettings }[] {
+  const apart = settings.sound === 'apart' && formatOf(settings.format).part === 'sound' ? soundsIn(project, seq) : [];
+  return apart.length ? apart.map((sound) => ({ name: `${name} ${sound}`, settings: { ...settings, sound } })) : [{ name, settings }];
+}
+
+/** The part of the mix a file holds, in the words of the engine. */
+export function onlyIn({ sound }: ExportSettings): { only?: SoundGroup } {
+  const only = SOUND_GROUPS.find((group) => group === sound);
+  return only ? { only } : {};
+}
 
 export const hasCaptions = (seq: Sequence): boolean => captionCues(seq).length > 0;
 
@@ -131,10 +153,10 @@ export function aiIn(project: Project, seq: Sequence, { format, range, at }: Exp
 }
 
 /** Captions of a stretch, counted from its beginning. */
-export function cuesOf(seq: Sequence, { from, to }: Stretch): Cue[] {
+export function cuesOf({ bleep }: Pick<Project, 'bleep'>, seq: Sequence, { from, to }: Stretch): Cue[] {
   const rate = exactFps(seq.fps);
   const [start, end] = [from / rate, to / rate];
-  return captionCues(seq).filter((c) => c.end > start && c.start < end).map((c) => ({ ...c, start: Math.max(0, c.start - start), end: Math.min(end, c.end) - start }));
+  return captionCues(seq, bleep).filter((c) => c.end > start && c.start < end).map((c) => ({ ...c, start: Math.max(0, c.start - start), end: Math.min(end, c.end) - start }));
 }
 
 /** The project as it should look in the file: without captions in the picture, or at another frame rate. */
@@ -168,7 +190,7 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
   const every = settings.format === 'gif' ? settings.every : 1;
   const original = project.sequences[sequenceId]!;
   const madeWithAi = settings.aiNote ? aiIn(project, original, settings) : null;
-  const beside = part === 'video' && settings.format !== 'gif' && (settings.captions === 'file' || settings.captions === 'both') ? cuesOf(original, stretchOf(original, settings.range)) : [];
+  const beside = part === 'video' && settings.format !== 'gif' && (settings.captions === 'file' || settings.captions === 'both') ? cuesOf(project, original, stretchOf(original, settings.range)) : [];
   return {
     project: ready, stretch, every,
     request: {

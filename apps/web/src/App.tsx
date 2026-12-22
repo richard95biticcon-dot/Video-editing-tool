@@ -6,9 +6,15 @@ import { APP_NAME } from './brand';
 import { Home } from './home/Home';
 import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
+import { CamerasHost } from './editor/cameras/CamerasDialog';
+import { PaperHost } from './editor/paper/PaperDialog';
 import { ShorterHost } from './editor/shorter/ShorterDialog';
+import { TableHost } from './editor/table/TableDialog';
+import { VersionsHost } from './editor/versions/VersionsDialog';
 import { AssetPicker } from './kit';
 import { CutOutHost } from './local/cutout';
+import { RecordHost } from './record';
+import { ShelfWindows } from './shelf';
 import { ErrorBoundary } from './shell/ErrorBoundary';
 import { ShortcutsDialog } from './shell/ShortcutsDialog';
 import { TopBar } from './shell/TopBar';
@@ -37,6 +43,7 @@ export function App() {
         )}
         <ShortcutsDialog />
         <PriceDialog />
+        <ShelfWindows />
         <Outside />
       </ErrorBoundary>
       <Toasts />
@@ -86,7 +93,12 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <Conflict />
       <AssetPicker />
       <ShorterHost />
+      <PaperHost />
+      <CamerasHost />
+      <VersionsHost />
+      <TableHost />
       <CutOutHost />
+      <RecordHost />
     </div>
   );
 }

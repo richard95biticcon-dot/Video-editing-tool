@@ -3,7 +3,7 @@ import { exactFps, toXmeml, withAiNote, type Asset, type ExportAck, type ExportR
 import type { ExportSink } from '@cutroom/engine';
 import { api, ApiFailure, mediaUrl, offline, socketUrl } from '../lib/api';
 import type { Work } from '../state/tasks';
-import { cuesOf, formatOf, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Quality } from './settings';
+import { cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Quality } from './settings';
 
 export interface Order {
   /** As it was when the person asked for the file, so editing can go on. */
@@ -64,7 +64,7 @@ async function onServer(order: Order, { signal, progress }: Work): Promise<Made>
   let loudness: Made['loudness'];
   if (request.hasAudio) {
     progress(null, 'Mixing the sound');
-    const mix = await engine.renderMix(base);
+    const mix = await engine.renderMix({ ...base, ...onlyIn(settings) });
     loudness = engine.measureLoudness(mix);
     wav = engine.encodeWav(mix, settings.quality === 'high' ? 24 : 16);
   }
@@ -197,7 +197,7 @@ async function sound(order: Order, { signal, progress }: Work): Promise<Made> {
   const { project, stretch, request } = planOf(order.project, order.sequenceId, order.name, order.settings);
   const { renderMix, measureLoudness, encodeWav } = await loadEngine();
   progress(null, 'Mixing the sound');
-  const mix = await renderMix({ project, sequenceId: order.sequenceId, mediaUrl, signal, ...stretch });
+  const mix = await renderMix({ project, sequenceId: order.sequenceId, mediaUrl, signal, ...stretch, ...onlyIn(order.settings) });
   const file = new Blob([encodeWav(mix, request.quality === 'high' ? 24 : 16)], { type: 'audio/wav' });
   return { ...save(file, `${order.name}.wav`), seconds: mix.duration, loudness: measureLoudness(mix) };
 }
@@ -221,7 +221,7 @@ async function still({ project: original, sequenceId, name, settings }: Order, {
 async function captions({ project, sequenceId, name, settings }: Order): Promise<Made> {
   const seq = project.sequences[sequenceId]!;
   const { ext } = formatOf(settings.format);
-  return save(new Blob([toFile(cuesOf(seq, stretchOf(seq, settings.range)), settings.format)], { type: 'text/plain' }), `${name}.${ext}`);
+  return save(new Blob([toFile(cuesOf(project, seq, stretchOf(seq, settings.range)), settings.format)], { type: 'text/plain' }), `${name}.${ext}`);
 }
 
 /** Address of a media file on this computer, the way other editors want it. */

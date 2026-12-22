@@ -1,10 +1,10 @@
 /** Facts about clips that several sections need. */
-import { STILL, clipAtFrame, clipSize, croppedBox, layerBox, refScale, type Asset, type Box, type Clip, type Project, type Sequence, type Size } from '@cutroom/core';
+import { STILL, cardSize, clipAtFrame, clipSize, croppedBox, layerBox, refScale, type Asset, type Box, type Clip, type Project, type Sequence, type Size } from '@cutroom/core';
 import { useTransport } from '../../state/transport';
 import { localFrame } from '../properties';
 
 export const KIND_NAMES: Record<Clip['kind'], string> = {
-  video: 'Video', image: 'Image', audio: 'Sound', text: 'Title', shape: 'Shape', solid: 'Colour card', adjustment: 'Adjustment layer', caption: 'Caption', sequence: 'Nested sequence',
+  video: 'Video', image: 'Image', audio: 'Sound', text: 'Title', shape: 'Shape', solid: 'Colour card', adjustment: 'Adjustment layer', caption: 'Caption', sequence: 'Nested sequence', card: 'Graphic',
 };
 
 export const assetOf = (project: Project, clip: Clip): Asset | undefined => (clip.assetId ? project.assets[clip.assetId] : undefined);
@@ -33,12 +33,12 @@ export function restingBox(project: Project, seq: Sequence, clip: Clip): Box | n
   const now = clipAtFrame(clip, localFrame(clip));
   const { transform: t, crop } = now;
   let size: Size;
-  if (clip.kind === 'text') {
+  if (clip.kind === 'text' || clip.kind === 'card') {
     const canvas = document.querySelector<HTMLCanvasElement>('[data-stage] canvas');
     const drawn = useTransport.getState().layers.find((layer) => layer.clipId === clip.id)?.box;
     const k = canvas && drawn ? seq.width / canvas.width : 0;
     const [sx, sy] = [Math.abs(t.scale * t.scaleX), Math.abs(t.scale * t.scaleY)];
-    size = k && sx && sy ? { width: (drawn!.width * k) / sx, height: (drawn!.height * k) / sy } : titleSize(clip, seq);
+    size = k && sx && sy ? { width: (drawn!.width * k) / sx, height: (drawn!.height * k) / sy } : clip.card ? cardSize(clip.card, seq) : titleSize(clip, seq);
   } else {
     const source = clip.kind === 'sequence' ? project.sequences[clip.sequenceId ?? ''] : assetOf(project, clip);
     size = clipSize(now, source ? { width: source.width, height: source.height } : null, seq);

@@ -1,8 +1,10 @@
-import { type Track, type TrackRole } from '@cutroom/core';
-import { Eye, EyeOff, Lock, LockOpen, MoreHorizontal, Volume2, VolumeX } from 'lucide-react';
+import { mainTrack, type Track, type TrackRole } from '@cutroom/core';
+import { Eye, EyeOff, Inbox, Lock, LockOpen, MoreHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { memo, useState, type CSSProperties } from 'react';
 import { getSequence, run } from '../../state/project';
-import { IconButton, Menu, type MenuEntry } from '../../ui';
+import { IconButton, Menu, Tip, type MenuEntry } from '../../ui';
+import { toggleClosedUp } from '../actions';
+import { HEADER } from './geometry';
 import { resizeTrack } from './gestures';
 import css from './timeline.module.css';
 
@@ -18,8 +20,12 @@ const ROLES: { value: TrackRole; label: string; kind: Track['kind'] }[] = [
   { value: 'sfx', label: 'Sound effects', kind: 'audio' },
 ];
 
+const receive = (track: Track): void => void run('set_target', { trackId: track.id, on: !track.target });
+const LOCKED = 'This track is locked.';
+
 export function trackMenu(track: Track, rename: () => void): MenuEntry[] {
-  const same = getSequence().tracks.filter((t) => t.kind === track.kind);
+  const seq = getSequence();
+  const same = seq.tracks.filter((t) => t.kind === track.kind);
   const index = same.indexOf(track);
   // On screen, sound tracks run downward while picture tracks stack upward.
   const up = track.kind === 'video' ? 1 : -1;
@@ -27,18 +33,21 @@ export function trackMenu(track: Track, rename: () => void): MenuEntry[] {
   return [
     { label: 'Rename', run: rename },
     { label: 'Used for', items: ROLES.filter((r) => r.kind === track.kind).map((r) => ({ label: r.label, checked: track.role === r.value, run: () => void set({ role: track.role === r.value ? null : r.value }) })) },
+    // Captions stand where their words are heard, so nothing else is sent to their track.
+    track.role !== 'captions' && { label: 'Receives new clips', checked: Boolean(track.target), run: () => receive(track) },
+    mainTrack(seq)?.id === track.id && { label: 'Without gaps', shortcut: 'edit.closed-up', checked: Boolean(seq.closedUp), disabled: track.locked, why: LOCKED, run: toggleClosedUp },
     'line',
     { label: 'Protect from AI', checked: track.aiLocked, run: () => void set({ aiLocked: !track.aiLocked }) },
     { label: 'Lock', checked: track.locked, run: () => void set({ locked: !track.locked }) },
     track.kind === 'audio' && { label: 'Solo', checked: track.solo, run: () => void set({ solo: !track.solo }) },
     track.kind === 'audio' && { label: 'Lower under speech', checked: track.duck.enabled, run: () => void set({ duck: { enabled: !track.duck.enabled } }) },
     'line',
-    { label: 'Close gaps', disabled: !track.clips.length || track.locked, run: () => void run('close_gaps', { trackId: track.id }) },
-    { label: 'Move up', disabled: !same[index + up], run: () => void run('move_track', { trackId: track.id, index: index + up }) },
-    { label: 'Move down', disabled: !same[index - up], run: () => void run('move_track', { trackId: track.id, index: index - up }) },
+    { label: 'Close gaps', disabled: !track.clips.length || track.locked, why: track.locked ? LOCKED : 'This track is empty.', run: () => void run('close_gaps', { trackId: track.id }) },
+    { label: 'Move up', disabled: !same[index + up], why: 'It is the top one already.', run: () => void run('move_track', { trackId: track.id, index: index + up }) },
+    { label: 'Move down', disabled: !same[index - up], why: 'It is the bottom one already.', run: () => void run('move_track', { trackId: track.id, index: index - up }) },
     { label: track.kind === 'video' ? 'Add video track above' : 'Add audio track below', run: () => void run('add_track', { kind: track.kind, index: index + 1 }) },
     'line',
-    { label: track.clips.length ? 'Delete track and its clips' : 'Delete track', tone: 'danger', disabled: track.locked, run: () => void run('remove_track', { trackId: track.id }) },
+    { label: track.clips.length ? 'Delete track and its clips' : 'Delete track', tone: 'danger', disabled: track.locked, why: LOCKED, run: () => void run('remove_track', { trackId: track.id }) },
   ];
 }
 
@@ -47,7 +56,12 @@ export const TrackHeader = memo(function TrackHeader({ track }: { track: Track }
   const silent = track.kind === 'audio';
   const set = (fields: Omit<Parameters<typeof run<'set_track'>>[1], 'trackId'>) => run('set_track', { trackId: track.id, ...fields });
   return (
-    <div className={css.header} data-track-header={track.id} style={{ width: 172, '--c': `var(--clip-${track.role ? COLORS[track.role] : silent ? 'audio' : 'video'})` } as CSSProperties}>
+    <div className={css.header} data-track-header={track.id} style={{ width: HEADER, '--c': `var(--clip-${track.role ? COLORS[track.role] : silent ? 'audio' : 'video'})` } as CSSProperties}>
+      {track.role === 'captions' ? <span className={css.receive} /> : (
+        <Tip label={track.target ? 'New clips go to this track. Click to let the app choose' : `Send new ${silent ? 'sounds' : 'clips'} to this track`}>
+          <button type="button" className={css.receive} aria-pressed={Boolean(track.target)} aria-label={`${track.name} receives new clips`} data-quiet={track.target ? undefined : ''} onClick={() => receive(track)}><Inbox size={12} /></button>
+        </Tip>
+      )}
       <div className={css.name} onDoubleClick={() => setRenaming(true)} title={track.aiLocked ? `${track.name} (protected from AI)` : track.name}>
         {renaming ? (
           <input

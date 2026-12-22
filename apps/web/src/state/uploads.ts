@@ -1,8 +1,9 @@
 /** Getting files and whole folders into the project. */
 import type { Asset, AssetRole } from '@cutroom/core';
 import { create } from 'zustand';
-import { api, type ApiFailure } from '../lib/api';
+import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
+import { isPack } from '../pack/open';
 import { showError, toast } from './app';
 import { getProject, importAssets, useProjectStore } from './project';
 
@@ -67,6 +68,12 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
         if (abort.signal.aborted) return;
         patch(id, { status: 'sending', progress: 0 });
         try {
+          if (await isPack(file)) {
+            skipped.push({ name: file.name, reason: 'It is a whole project. Go to the start page and open it there.' });
+            dismissUpload(id);
+            resolve([]);
+            return;
+          }
           const result = await api.upload(projectId, file, file.name, {
             ...options, ...(path ? { path } : {}), signal: abort.signal,
             onProgress: (progress) => patch(id, { progress }),
@@ -108,8 +115,20 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
   return results.flat();
 }
 
+/** Loads one file from the web into the library. Its address is kept with it, so that a table can call for it by that. */
+export async function importFromWeb({ url, name }: { url: string; name?: string }, { role, signal }: { role?: AssetRole; signal?: AbortSignal } = {}): Promise<Asset> {
+  const projectId = getProject().id;
+  const { assets: [asset], bins, skipped } = await api.importUrl(projectId, { url, ...(name ? { name } : {}), ...(role ? { role } : {}) });
+  if (useProjectStore.getState().project?.id !== projectId) throw new DOMException('The project was closed', 'AbortError');
+  if (!asset) throw new ApiFailure('vendor', skipped[0]?.reason ?? 'It could not be imported.', undefined, 0);
+  importAssets([{ ...asset, rights: { source: new URL(url).hostname.replace(/^www\./, ''), url, ...asset.rights } }], bins);
+  return whenUsable(asset.id, signal);
+}
+
+const hasLength = ({ kind, duration, width }: Asset): boolean => duration > 0 || (kind === 'image' && width > 0);
+
 /** Resolves once media can go on the timeline: its length is known. Rejects when the file turns out to be unusable. */
-export function whenUsable(assetId: string, signal?: AbortSignal): Promise<Asset> {
+export function whenUsable(assetId: string, signal?: AbortSignal, ready = hasLength): Promise<Asset> {
   return new Promise((resolve, reject) => {
     const check = (): boolean => {
       const asset = useProjectStore.getState().project?.assets[assetId];
@@ -119,7 +138,7 @@ export function whenUsable(assetId: string, signal?: AbortSignal): Promise<Asset
         reject(new Error(asset.error ?? `"${asset.name}" could not be read.`));
         return true;
       }
-      if (asset.duration <= 0 && !(asset.kind === 'image' && asset.width > 0)) return false;
+      if (!ready(asset)) return false;
       stop();
       resolve(asset);
       return true;

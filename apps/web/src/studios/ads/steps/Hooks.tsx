@@ -3,7 +3,9 @@ import type { HookFamily } from '@cutroom/core/marketing';
 import { ArrowDownWideNarrow, BookOpen, Combine, Pencil, Sparkles, Square, Wand2 } from 'lucide-react';
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { create } from 'zustand';
+import { actionAt } from '../../../keys/store';
 import { plural } from '../../../lib/format';
+import { comboOf } from '../../../lib/shortcuts';
 import { openSettings } from '../../../state/app';
 import { run } from '../../../state/project';
 import { Button, Empty, IconButton, Menu, Segmented, Select, Spinner, Tip } from '../../../ui';
@@ -66,11 +68,11 @@ export function HooksStep() {
   const keys = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('textarea, input') || !open) return;
     const at = shown.indexOf(open);
-    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-    const next = step ? shown[at + step] : undefined;
+    const action = actionAt('hooks', comboOf(e.nativeEvent));
+    const next = action === 'hooks.next' ? shown[at + 1] : action === 'hooks.previous' ? shown[at - 1] : undefined;
     if (next) setOpen({ hookId: next.id });
-    else if (e.key === 'Delete' || e.key === 'Backspace') run('remove_ideas', { ids: [open.id] });
-    else if (e.key === 't') run('set_hook', { hookId: open.id, picked: !open.picked });
+    else if (action === 'hooks.remove') run('remove_ideas', { ids: [open.id] });
+    else if (action === 'hooks.pick') run('set_hook', { hookId: open.id, picked: !open.picked });
     else return;
     e.preventDefault();
     if (next) list.current?.querySelector(`[data-hook="${next.id}"]`)?.scrollIntoView({ block: 'nearest' });

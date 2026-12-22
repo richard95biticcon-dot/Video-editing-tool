@@ -8,8 +8,8 @@ import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { ServerError } from './contracts';
 import { notFound } from './errors';
-import { linkOrCopy, Lock, writeAtomic } from './files';
-import type { AssetRecord, Library } from './library';
+import { exists, Lock, moveInto, readJson, tempPath, writeAtomic } from './files';
+import { copyMedia, type AssetRecord, type Library } from './library';
 import type { Paths } from './paths';
 
 interface Saved {
@@ -28,7 +28,27 @@ export interface MediaCare {
   dropJobs(projectId: string): Promise<void>;
 }
 
+/** What a new project starts with instead of nothing. */
+export interface Beginning {
+  project: Project;
+  /** Puts the media into its folder. */
+  bring(projectId: string): Promise<void>;
+}
+
+interface Label {
+  name: string;
+  note?: string;
+}
+
+export interface NamedVersion extends Label {
+  id: string;
+  project: Project;
+}
+
 const DOCUMENT = 'project.json';
+/** Versions the app keeps by itself and thins out, and the ones a person gave a name. Two folders, so that no mistake in the thinning can reach the second. */
+const HISTORY = 'history';
+const VERSIONS = 'versions';
 const BACKUP_EVERY_MS = 2 * 60_000;
 const KEEP_BACKUPS = 20;
 const KEEP_LOADED = 4;
@@ -38,6 +58,8 @@ export const KEEP_TRASH_MS = 7 * DAY_MS;
 
 const backupId = ({ savedAt, rev }: Pick<Saved, 'savedAt' | 'rev'>): string => `${savedAt}-${rev}`;
 const isBackupId = (id: string): boolean => /^\d{10,16}-\d{1,9}$/.test(id);
+const revOf = (id: string): string => id.split('-')[1]!;
+const byAge = (a: ProjectBackup, b: ProjectBackup): number => b.id.localeCompare(a.id, 'en', { numeric: true }); // by time, then by revision: two saves can fall into the same millisecond
 
 export class Projects {
   private readonly loaded = new Map<string, Saved>();
@@ -46,6 +68,8 @@ export class Projects {
   private readonly lock = new Lock();
   private readonly summaries = new Map<string, { stamp: string; summary: ProjectSummary }>();
   private lastWarning = '';
+  /** Set by the shelf: a template, or the standard brand kit. */
+  beginWith: (body: CreateProjectBody) => Promise<Beginning | null> = async () => null;
 
   constructor(private readonly paths: Paths, private readonly library: Library, private readonly care: MediaCare) {}
 
@@ -55,10 +79,46 @@ export class Projects {
     return all.filter((s) => s !== null).sort((a, b) => b.updatedAt - a.updatedAt);
   }
 
-  async create({ name, kind }: CreateProjectBody): Promise<OpenProject> {
-    const project = makeProject(name.trim() || 'Untitled', kind);
+  async create(body: CreateProjectBody): Promise<OpenProject> {
+    const start = await this.beginWith(body);
+    const now = Date.now();
+    const project: Project = { ...(start?.project ?? makeProject('', body.kind)), id: makeId('prj'), name: body.name.trim() || 'Untitled', createdAt: now, updatedAt: now };
+    return this.begin(project, async () => start?.bring(project.id));
+  }
+
+  /** Takes in a project from somewhere else, with the versions that were saved of it. */
+  async adopt(source: Project, versions: NamedVersion[], bring: (projectId: string) => Promise<void>): Promise<OpenProject> {
+    checkShape(source);
+    const taken = new Set((await this.list()).map((p) => p.name));
+    let { name } = source;
+    for (let n = 2; taken.has(name); n++) name = `${source.name} ${n}`;
+    const project = { ...source, id: makeId('prj'), name, updatedAt: Date.now() };
+    return this.begin(project, async () => {
+      await bring(project.id);
+      await mkdir(this.paths.project(project.id, VERSIONS));
+      for (const { id, project: then, ...label } of versions) {
+        const earlier = { ...then, id: project.id };
+        checkShape(earlier);
+        const [savedAt, rev] = id.split('-').map(Number) as [number, number];
+        const path = this.paths.project(project.id, VERSIONS, `${id}.json`);
+        await writeAtomic(path, JSON.stringify({ rev, savedAt, project: earlier } satisfies Saved));
+        await this.label(project.id, id, label, path);
+      }
+    });
+  }
+
+  /** Stores a new project once its media is there. When that fails, nothing of it stays behind. */
+  private async begin(project: Project, bring: () => Promise<void>): Promise<OpenProject> {
     await mkdir(this.paths.project(project.id), { recursive: true });
-    await this.write({ rev: 1, savedAt: Date.now(), project });
+    try {
+      checkShape(project);
+      await bring();
+      await this.write({ rev: 1, savedAt: project.updatedAt, project: await this.merge(project, false) });
+    } catch (error) {
+      this.library.forget(project.id);
+      await rm(this.paths.project(project.id), { recursive: true, force: true });
+      throw error;
+    }
     return this.open(project.id);
   }
 
@@ -99,22 +159,44 @@ export class Projects {
     });
   }
 
+  /** Every earlier state there is to go back to. One that has a name is not listed a second time as one the app kept. */
   async backups(projectId: string): Promise<ProjectBackup[]> {
-    const names = await readdir(this.paths.project(projectId, 'history')).catch(() => []);
-    const list = await Promise.all(names.flatMap((name) => {
-      const id = name.replace(/\.json$/, '');
-      return isBackupId(id) ? [stat(this.backup(projectId, id)).then(({ size }) => ({ id, savedAt: Number(id.split('-')[0]), sizeBytes: size }), () => null)] : [];
-    }));
-    // By time, then by revision: two saves can fall into the same millisecond.
-    return list.filter((b) => b !== null).sort((a, b) => b.id.localeCompare(a.id, 'en', { numeric: true }));
+    const named = await this.versions(projectId);
+    const known = new Set(named.map((v) => revOf(v.id)));
+    return [...named, ...(await this.kept(projectId, HISTORY)).filter((b) => !known.has(revOf(b.id)))].sort(byAge);
+  }
+
+  /** Keeps the project as it was last saved. */
+  saveVersion(projectId: string, label: Label): Promise<ProjectBackup> {
+    return this.lock.run(projectId, async () => {
+      const { rev } = await this.read(projectId);
+      return this.label(projectId, backupId({ savedAt: Date.now(), rev }), label, this.paths.project(projectId, DOCUMENT));
+    });
+  }
+
+  /** Gives a version another name. One that the app kept by itself gets its first, and stays from then on. */
+  nameVersion(projectId: string, id: string, label: Label): Promise<ProjectBackup> {
+    return this.lock.run(projectId, async () => this.label(projectId, id, label, await this.version(projectId, id)));
+  }
+
+  async deleteVersion(projectId: string, id: string): Promise<void> {
+    await this.lock.run(projectId, async () => {
+      if (!(await this.versions(projectId)).some((v) => v.id === id)) throw notFound('That version', 'It may have been deleted already.');
+      for (const file of [`${id}.json`, `${id}.name.json`]) await rm(this.paths.project(projectId, VERSIONS, file), { force: true });
+    });
+  }
+
+  /** An earlier state with the newest facts about its media, to look at or to copy. Only what belongs to it is in it. */
+  async look(projectId: string, id: string): Promise<Project> {
+    const { project } = await this.earlier(projectId, id);
+    const merged = await this.merge(project, false);
+    return { ...merged, assets: Object.fromEntries(Object.entries(merged.assets).filter(([assetId]) => assetId in project.assets)) };
   }
 
   async restore(projectId: string, id: string): Promise<OpenProject> {
-    if (!isBackupId(id)) throw notFound('That version');
     await this.lock.run(projectId, async () => {
       const before = await this.read(projectId);
-      const chosen = await this.parse(this.backup(projectId, id)).catch(() => null);
-      if (!chosen) throw notFound('That version', 'It may have been cleaned up. Choose another one.');
+      const chosen = await this.earlier(projectId, id);
       await this.backUp(before, true);
       for (const assetId of Object.keys(chosen.project.assets)) await this.setTrashed(projectId, assetId, false);
       await this.write({ rev: before.rev + 1, savedAt: Date.now(), project: chosen.project });
@@ -122,26 +204,22 @@ export class Projects {
     return this.open(projectId);
   }
 
-  /** Files are shared between the copies where the disk allows it, so this is quick and takes hardly any space. */
-  async duplicate(projectId: string): Promise<OpenProject> {
-    const source = await this.current(projectId);
+  /** Files are shared between the copies where the disk allows it, so this is quick and takes hardly any space. With `backup` it is a copy of that version. */
+  async duplicate(projectId: string, backup?: string): Promise<OpenProject> {
+    const current = await this.current(projectId);
+    const source = backup ? await this.look(projectId, backup) : current;
+    const label = backup ? (await this.versions(projectId)).find((v) => v.id === backup)?.name : undefined;
     const now = Date.now();
-    const project: Project = { ...source, id: makeId('prj'), name: `${source.name} copy`, createdAt: now, updatedAt: now };
-    for (const record of (await this.library.all(projectId)).values()) {
-      const { id } = record.asset;
-      if (!(id in project.assets)) continue;
-      const [from, to] = [this.paths.asset(projectId, id), this.paths.asset(project.id, id)];
-      await mkdir(to, { recursive: true });
-      for (const name of [...Object.entries(record.files).flatMap(([file, name]) => (file === 'original' && record.linked ? [] : [name])), 'transcript.json']) {
-        await linkOrCopy(join(from, name), join(to, name)).catch((error: NodeJS.ErrnoException) => {
-          if (error.code !== 'ENOENT') throw error;
-        });
+    const project: Project = { ...source, id: makeId('prj'), name: `${current.name} ${label ? `(${label})` : 'copy'}`, createdAt: now, updatedAt: now };
+    return this.begin(project, async () => {
+      for (const { trashedAt: _trashed, ...record } of (await this.library.all(projectId)).values()) {
+        const { id } = record.asset;
+        if (!(id in project.assets)) continue;
+        const [from, to] = [this.paths.asset(projectId, id), this.paths.asset(project.id, id)];
+        await copyMedia(record, from, to);
+        await writeAtomic(join(to, 'asset.json'), JSON.stringify(record));
       }
-      await writeAtomic(join(to, 'asset.json'), JSON.stringify(record));
-    }
-    await mkdir(this.paths.project(project.id), { recursive: true });
-    await this.write({ rev: 1, savedAt: now, project: await this.merge(project, false) });
-    return this.open(project.id);
+    });
   }
 
   async remove(projectId: string): Promise<void> {
@@ -160,7 +238,7 @@ export class Projects {
     await this.emptyTrash();
   }
 
-  /** Deletes removed projects, and media that was removed more than a week ago and that no version of the last week uses. */
+  /** Deletes removed projects, and media that was removed more than a week ago and that no version of the last week and none with a name uses. */
   async purge(now = Date.now()): Promise<void> {
     await this.emptyTrash();
     for (const projectId of (await readdir(this.paths.projects).catch(() => [])).filter((id) => isId(id, 'prj'))) {
@@ -171,7 +249,8 @@ export class Projects {
   private async purgeProject(projectId: string, now: number): Promise<void> {
     const old = [...(await this.library.all(projectId)).values()].filter((r) => r.trashedAt && now - r.trashedAt > KEEP_TRASH_MS);
     if (!old.length) return;
-    const versions = (await this.backups(projectId)).filter((b) => now - b.savedAt <= KEEP_TRASH_MS).map((b) => this.backup(projectId, b.id));
+    const recent = (await this.backups(projectId)).filter((b) => b.name !== undefined || now - b.savedAt <= KEEP_TRASH_MS);
+    const versions = await Promise.all(recent.map((b) => this.version(projectId, b.id)));
     const used = new Set<string>();
     for (const path of [this.paths.project(projectId, DOCUMENT), ...versions]) {
       // A version that cannot be read might use anything, so nothing is deleted then.
@@ -239,8 +318,47 @@ export class Projects {
   // -------------------------------------------------------------------------------------------------------------------
   // Files
 
-  private backup(projectId: string, id: string): string {
-    return this.paths.project(projectId, 'history', `${id}.json`);
+  private async kept(projectId: string, folder: string): Promise<ProjectBackup[]> {
+    const ids = (await readdir(this.paths.project(projectId, folder)).catch(() => [])).map((name) => name.replace(/\.json$/, '')).filter(isBackupId);
+    const list = await Promise.all(ids.map((id) => stat(this.paths.project(projectId, folder, `${id}.json`)).then(({ size }) => ({ id, savedAt: Number(id.split('-')[0]), sizeBytes: size }), () => null)));
+    return list.filter((b) => b !== null).sort(byAge);
+  }
+
+  private async versions(projectId: string): Promise<ProjectBackup[]> {
+    const list = await this.kept(projectId, VERSIONS);
+    // The folder alone says that it stays. A name that got lost costs the name, not the version.
+    return Promise.all(list.map(async (version) => ({ ...version, name: 'Saved version', ...(await readJson<Label>(this.paths.project(projectId, VERSIONS, `${version.id}.name.json`))) })));
+  }
+
+  /** Where a version is stored. */
+  private async version(projectId: string, id: string): Promise<string> {
+    if (!isBackupId(id)) throw notFound('That version');
+    for (const folder of [VERSIONS, HISTORY]) {
+      const path = this.paths.project(projectId, folder, `${id}.json`);
+      if (await exists(path)) return path;
+    }
+    throw notFound('That version', 'It may have been cleaned up. Choose another one.');
+  }
+
+  private async earlier(projectId: string, id: string): Promise<Saved> {
+    const path = await this.version(projectId, id);
+    return this.parse(path).catch((error) => {
+      if (error instanceof ServerError && error.code === 'newer') throw error;
+      throw new ServerError('damaged', 'This version cannot be read any more.', `Choose another one. The file is ${path}.`, 500);
+    });
+  }
+
+  private async label(projectId: string, id: string, { name, note }: Label, from: string): Promise<ProjectBackup> {
+    const to = this.paths.project(projectId, VERSIONS, `${id}.json`);
+    await mkdir(this.paths.project(projectId, VERSIONS), { recursive: true });
+    if (from !== to) {
+      // A copy of its own, not a second name for the same file: it has to be fine when the document gets damaged.
+      const temp = tempPath(to);
+      await copyFile(from, temp);
+      await moveInto(temp, to);
+    }
+    await writeAtomic(this.paths.project(projectId, VERSIONS, `${id}.name.json`), JSON.stringify({ name, ...(note ? { note } : {}) }));
+    return (await this.versions(projectId)).find((v) => v.id === id)!;
   }
 
   private async write(saved: Saved): Promise<void> {
@@ -285,7 +403,7 @@ export class Projects {
   /** The document is damaged or gone: keeps it aside for a closer look and goes back to the newest version that is fine. */
   private async recover(projectId: string, path: string): Promise<Saved> {
     for (const { id, savedAt } of await this.backups(projectId)) {
-      const saved = await this.parse(this.backup(projectId, id)).catch(() => null);
+      const saved = await this.parse(await this.version(projectId, id)).catch(() => null);
       if (!saved) continue;
       console.warn(`${path} is damaged. Continuing with the version saved at ${new Date(savedAt).toLocaleString()}.`);
       await rename(path, `${path}.damaged-${Date.now()}`).catch(() => {});
@@ -299,16 +417,17 @@ export class Projects {
   /** Keeps the version on disk before it is replaced: one every two minutes, and always the last one before a break. */
   private async backUp(before: Saved, always = false): Promise<void> {
     const { id } = before.project;
-    const list = await this.backups(id);
+    const list = await this.kept(id, HISTORY);
     const keep = always || !list[0] || Math.max(before.savedAt - list[0].savedAt, Date.now() - before.savedAt) >= BACKUP_EVERY_MS;
     if (!keep) return;
-    await mkdir(this.paths.project(id, 'history'), { recursive: true });
-    const [from, to] = [this.paths.project(id, DOCUMENT), this.backup(id, backupId(before))];
+    await mkdir(this.paths.project(id, HISTORY), { recursive: true });
+    const file = (backup: string) => this.paths.project(id, HISTORY, `${backup}.json`);
+    const [from, to] = [this.paths.project(id, DOCUMENT), file(backupId(before))];
     // The document is always replaced as a whole, never changed in place, so a second name for it is a full backup.
     await link(from, to).catch((error: NodeJS.ErrnoException) => {
       if (error.code !== 'EEXIST') return copyFile(from, to);
     });
-    for (const old of thin([{ id: backupId(before), savedAt: before.savedAt, sizeBytes: 0 }, ...list])) await rm(this.backup(id, old.id), { force: true });
+    for (const old of thin([{ id: backupId(before), savedAt: before.savedAt, sizeBytes: 0 }, ...list])) await rm(file(old.id), { force: true });
   }
 
   private async summary(projectId: string): Promise<ProjectSummary> {

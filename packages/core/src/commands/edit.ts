@@ -1,6 +1,9 @@
 /** Cutting: placing, splitting, trimming, moving, removing and retiming clips. */
 import { z } from 'zod';
+import { isKeptClosed, openedBy, reorder, rippleFor } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
+import { clipAtFrame } from '../evaluate';
+import { keepOnFilm } from '../follow';
 import { motionPreset } from '../motion';
 import { RAMPS } from '../properties';
 import {
@@ -30,7 +33,7 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
   const preferred = opts.track ?? seq.tracks.find((t) => t.kind === kind && t.role === opts.role && ctx.canEdit(t)) ?? seq.tracks.find((t) => t.kind === kind && t.role !== 'captions' && ctx.canEdit(t));
   let track = preferred;
   if (track && opts.mode === 'append') clip.start = track.clips.length ? clipEnd(track.clips[track.clips.length - 1]!) : 0;
-  else if (track && opts.mode === 'insert') openGap(ctx.editableTracks(), clip.start, clip.duration, ctx.fps, ctx.clipId);
+  else if (track && opts.mode === 'insert') openGap(openedBy(seq, [track], ctx.editableTracks()), clip.start, clip.duration, ctx.fps, ctx.clipId);
   else if (track && opts.mode === 'overwrite') clearRange(track, clip.start, clipEnd(clip), ctx.fps, ctx.clipId);
   else if (!track || !isFree(track, clip.start, clipEnd(clip))) {
     const lane = opts.track ? opts.track.role : opts.role;
@@ -45,7 +48,8 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
     else {
       const own = seq.tracks.findLastIndex((t) => t.kind === kind && role !== undefined && t.role === role);
       const highest = seq.tracks.findLastIndex((t) => t.kind === kind && t.role !== 'captions');
-      const index = kind === 'audio' ? seq.tracks.length : (own >= 0 || preferred ? Math.max(own, row(preferred)) : highest) + 1;
+      // Titles stand in front of every picture, also where no track for them is left.
+      const index = kind === 'audio' ? seq.tracks.length : (own >= 0 || (preferred && role !== 'overlay') ? Math.max(own, row(preferred)) : highest) + 1;
       seq.tracks.splice(index, 0, ctx.newTrack(kind, role ? { role } : {}));
       track = seq.tracks[index]!;
     }
@@ -70,7 +74,7 @@ function destinations(ctx: CommandContext, clips: readonly { clip: Clip; track: 
 }
 
 /** Seconds of source for a new clip, held inside the media that exists. */
-function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number; to?: number; duration?: number }): { from: number; seconds: number } {
+export function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number | undefined; to?: number | undefined; duration?: number | undefined }): { from: number; seconds: number } {
   if (asset.kind === 'image') return { from: 0, seconds: input.duration ?? 3 };
   if (!asset.duration) throw new CommandError(`"${asset.name}" has no known length yet.`, asset.status === 'processing' ? 'It is still importing; try again in a moment.' : 'The file may be damaged. Try importing it again.');
   const from = Math.min(input.from ?? 0, Math.max(0, asset.duration - 1 / exactFps(ctx.fps)));
@@ -81,7 +85,7 @@ function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number; 
   return { from, seconds };
 }
 
-function clipFromAsset(ctx: CommandContext, asset: Asset, start: number, range: { from: number; seconds: number }, part: 'both' | 'picture' | 'sound' = 'both'): Clip {
+export function clipFromAsset(ctx: CommandContext, asset: Asset, start: number, range: { from: number; seconds: number }, part: 'both' | 'picture' | 'sound' = 'both'): Clip {
   if (asset.kind === 'lut' || asset.kind === 'font') throw new CommandError(`"${asset.name}" is a ${asset.kind} file, not footage.`, asset.kind === 'lut' ? 'Apply it with set_color { lut: assetId }.' : '');
   if (asset.status === 'error' || asset.status === 'offline') throw new CommandError(`"${asset.name}" cannot be used: ${asset.error ?? asset.status}.`, 'Import the file again or pick other media.');
   if (part === 'sound' && !asset.hasAudio) throw new CommandError(`"${asset.name}" has no sound.`);
@@ -119,10 +123,16 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
   return { cuts: merged.length, removedSeconds: ctx.seconds(removed) };
 }
 
-const laneFor = (asset: Asset): TrackRole | undefined => {
+export const laneFor = (asset: Asset): TrackRole | undefined => {
   const role = asset.role ?? soundRole(asset);
   return role && ROLE_FOR_ASSET[role];
 };
+
+/** The track that was chosen to receive new clips, unless the caller names a place itself. */
+export function receiver(ctx: CommandContext, clip: Clip, named: { trackId?: string | undefined; role?: TrackRole | undefined }): { track?: Track } {
+  const track = named.trackId ? ctx.track(named.trackId) : named.role ? undefined : ctx.seq.tracks.find((t) => t.target && trackAccepts(t, clip) && ctx.canEdit(t));
+  return track ? { track } : {};
+}
 
 /** Music laid under a finished cut stops with it. */
 function endWithPicture(ctx: CommandContext, clip: Clip): void {
@@ -142,7 +152,7 @@ export const editCommands = [
       at: at.optional(),
       mode: placeMode.default('place'),
       trackId: z.string().optional(),
-      role: trackRole.optional().describe('Which lane to prefer when trackId is not given.'),
+      role: trackRole.optional().describe('Which lane to prefer when trackId is not given. Without either it goes to the track marked "receives", if there is one.'),
       from: z.number().min(0).optional(),
       to: z.number().min(0).optional(),
       duration: z.number().min(0.03).optional(),
@@ -163,7 +173,7 @@ export const editCommands = [
       if (input.motion) clip.motionLoop = { id: input.motion.id, duration: ctx.frames(input.motion.seconds ?? motionPreset(input.motion.id)!.seconds) || clip.duration, strength: input.motion.strength ?? 1 };
       const role = input.role ?? laneFor(asset) ?? (clip.kind === 'audio' ? 'voice' : 'main');
       if (role === 'music' && input.to === undefined && input.duration === undefined) endWithPicture(ctx, clip);
-      putClip(ctx, clip, { role, mode: input.at === undefined && input.mode === 'place' ? 'append' : input.mode, ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
+      putClip(ctx, clip, { role, mode: input.at === undefined && input.mode === 'place' ? 'append' : input.mode, ...receiver(ctx, clip, input) });
       return ctx.describe(clip.id);
     },
   }),
@@ -250,13 +260,14 @@ export const editCommands = [
       const headWanted = input.start === undefined ? ctx.frames(input.startBy ?? 0) : ctx.frames(input.start) - main.clip.start;
       const tailWanted = input.end === undefined ? ctx.frames(input.endBy ?? 0) : ctx.frames(input.end) - clipEnd(main.clip);
       const partners = [...withPartners(ctx.seq, [input.clipId], false)].map((id) => ctx.clip(id));
+      const mode = rippleFor(ctx.seq, partners.map((p) => p.track), input.ripple);
       let head = headWanted;
       let tail = tailWanted;
       for (const { clip, track, index } of partners) {
         const room = handles(clip, clip.assetId ? ctx.project.assets[clip.assetId] : undefined, ctx.fps);
         head = Math.max(head, -room.head);
         tail = Math.min(tail, room.tail);
-        if (input.ripple === 'none') {
+        if (mode === 'none') {
           const previous = track.clips[index - 1];
           const next = track.clips[index + 1];
           head = Math.max(head, (previous ? clipEnd(previous) : 0) - clip.start);
@@ -279,15 +290,15 @@ export const editCommands = [
         const own = partners.filter((p) => p.track.id === track.id).sort((x, y) => y.clip.start - x.clip.start);
         for (const { clip } of own) {
           const end = clipEnd(clip);
-          if (input.ripple !== 'none' && growth > 0) shift(track, end);
+          if (mode !== 'none' && growth > 0) shift(track, end);
           trimHead(clip, head, ctx.fps);
           trimTail(clip, tail, ctx.fps);
-          if (input.ripple !== 'none') {
+          if (mode !== 'none') {
             clip.start -= head;
             if (growth < 0) shift(track, end);
           }
         }
-        if (!own.length && input.ripple === 'all') shift(track, oldEnd);
+        if (!own.length && mode === 'all') shift(track, oldEnd);
         sortTrack(track);
       }
       return ctx.describe(input.clipId);
@@ -318,6 +329,12 @@ export const editCommands = [
         ctx.assertEditable(dest);
         return { from: track, dest, clip: clone(clip) };
       });
+      const home = plan.find((m) => isKeptClosed(seq, m.dest))?.dest;
+      if (home) {
+        // Linked sound and titles stay out of it: they go along with the clip they lie over.
+        reorder(home, plan.filter((m) => m.dest === home), delta);
+        return ctx.describe(input.clipIds[0]!);
+      }
       for (const { from, clip } of plan) removeClip(from, clip.id);
 
       if (input.mode === 'insert') {
@@ -357,7 +374,9 @@ export const editCommands = [
         if (!asset || asset.kind === 'image') throw new CommandError('Only video and audio clips can be slipped.');
         const limit = Math.max(0, asset.duration - sourceSpan(clip, ctx.fps));
         const wanted = clip.sourceIn + input.by;
+        const before = clone(clip);
         clip.sourceIn = Math.min(limit, Math.max(0, wanted));
+        keepOnFilm(ctx, clip, before);
         if (Math.abs(clip.sourceIn - wanted) > 0.02) ctx.note('Reached the end of the source media.');
       }
       return { ...ctx.describe(input.clipId), sourceIn: ctx.clip(input.clipId).clip.sourceIn };
@@ -408,9 +427,10 @@ export const editCommands = [
       const ids = withPartners(ctx.seq, input.clipIds);
       const doomed = [...ids].map((id) => ctx.clip(id)).map(({ clip, track }) => ({ id: clip.id, start: clip.start, end: clipEnd(clip), track }));
       for (const d of doomed) removeClip(d.track, d.id);
-      if (input.ripple === 'track') {
+      const mode = rippleFor(ctx.seq, doomed.map((d) => d.track), input.ripple);
+      if (mode === 'track') {
         for (const d of doomed.sort((a, b) => b.start - a.start)) closeGap([d.track], d.end, d.end - d.start);
-      } else if (input.ripple === 'all') {
+      } else if (mode === 'all') {
         // Merge what was removed into time ranges first, so a picture and its sound close one gap, not two.
         const ranges: [number, number][] = [];
         for (const d of doomed.sort((a, b) => a.start - b.start)) {
@@ -465,7 +485,7 @@ export const editCommands = [
       const end = Math.max(...sources.map((s) => clipEnd(s.clip)));
       const target = input.at !== undefined ? ctx.frames(input.at) : end;
       const copies = sources.map(({ clip, track }) => ({ track: destination(track), clip: clone(clip) }));
-      if (input.mode === 'insert') openGap(ctx.editableTracks(), target, end - start, ctx.fps, ctx.clipId);
+      if (input.mode === 'insert') openGap(openedBy(ctx.seq, copies.map((c) => c.track), ctx.editableTracks()), target, end - start, ctx.fps, ctx.clipId);
       const links = new Map<string, string>();
       for (const { clip, track } of copies) {
         clip.id = ctx.clipId();
@@ -529,6 +549,7 @@ export const editCommands = [
       if (clip.kind !== 'video' && clip.kind !== 'audio' && clip.kind !== 'sequence') throw new CommandError(`A ${clip.kind} clip has no speed.`, 'Change its length with trim_clip.');
       const oldSpan = sourceSpan(clip, ctx.fps);
       const oldEnd = clipEnd(clip);
+      const before = clone(clip);
       if (input.reversed !== undefined) clip.reversed = input.reversed;
       if (input.preservePitch !== undefined) clip.preservePitch = input.preservePitch;
       if (input.speed !== undefined) {
@@ -537,24 +558,29 @@ export const editCommands = [
       }
       if (input.ramp === null) delete clip.ramp;
       else if (input.ramp !== undefined) clip.ramp = typeof input.ramp === 'string' ? clone(RAMPS.find((r) => r.id === input.ramp)!.points) : [...input.ramp].sort((a, b) => a.t - b.t);
-      if (input.speed === undefined && input.ramp === undefined) return ctx.describe(clip.id);
+      if (input.speed === undefined && input.ramp === undefined) {
+        keepOnFilm(ctx, clip, before);
+        return ctx.describe(clip.id);
+      }
 
       const perFrame = consumed(clip, clip.duration, ctx.fps) / clip.duration;
       let duration = input.keep === 'content' ? Math.max(1, Math.round(oldSpan / perFrame)) : clip.duration;
       const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
       if (asset?.duration) duration = Math.min(duration, Math.max(1, Math.floor((asset.duration - clip.sourceIn) / perFrame + 1e-3)));
       const next = track.clips[index + 1];
-      if (input.ripple === 'none' && next && clip.start + duration > next.start) {
+      const mode = rippleFor(ctx.seq, [track], input.ripple);
+      if (mode === 'none' && next && clip.start + duration > next.start) {
         duration = next.start - clip.start;
         ctx.note('Cut short by the next clip. Use ripple "track" to push it along.');
       }
       const change = duration - clip.duration;
-      if (input.ripple !== 'none' && change) {
-        const tracks = input.ripple === 'all' ? ctx.editableTracks() : [track];
+      if (mode !== 'none' && change) {
+        const tracks = mode === 'all' ? ctx.editableTracks() : [track];
         if (change > 0) for (const t of tracks) for (const c of t.clips) if (c.start >= oldEnd) c.start += change;
         clip.duration = duration;
         if (change < 0) closeGap(tracks, oldEnd, -change);
       } else clip.duration = duration;
+      keepOnFilm(ctx, clip, before);
       return ctx.describe(clip.id);
     },
   }),
@@ -570,8 +596,9 @@ export const editCommands = [
       if (frame < clip.start || frame >= clipEnd(clip)) throw new CommandError(`${input.at}s is not inside that clip.`, `It runs ${ctx.seconds(clip.start)}s to ${ctx.seconds(clipEnd(clip))}s.`);
       const time = sourceTimeAt(clip, frame - clip.start, ctx.fps);
       const length = Math.max(1, ctx.frames(input.seconds));
-      const still = clone(clip);
-      openGap(ctx.editableTracks(), frame, length, ctx.fps, ctx.clipId);
+      // Everything that was moving stops where it is.
+      const still = clone(clipAtFrame(clip, frame - clip.start));
+      openGap(openedBy(ctx.seq, [track], ctx.editableTracks()), frame, length, ctx.fps, ctx.clipId);
       Object.assign(still, { id: ctx.clipId(), name: `${clip.name} (freeze)`, start: frame, duration: length, sourceIn: time, speed: 0, reversed: false, keyframes: {}, origin: ctx.actor });
       for (const key of ['ramp', 'linkId', 'transitionIn', 'transitionOut', 'motionIn', 'motionOut'] as const) delete still[key];
       still.audio.muted = true;

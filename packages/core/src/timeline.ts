@@ -192,7 +192,8 @@ function rebase(clip: Clip, frames: number, fps: number): void {
   }
 }
 
-function fitExtras(clip: Clip): void {
+/** Keeps the animations and fades of a clip that got shorter inside it. */
+export function fitExtras(clip: Clip): void {
   for (const motion of [clip.motionIn, clip.motionOut]) if (motion) motion.duration = Math.max(1, Math.min(motion.duration, clip.duration));
   clip.audio.fadeIn = Math.min(clip.audio.fadeIn, clip.duration);
   clip.audio.fadeOut = Math.min(clip.audio.fadeOut, clip.duration - Math.min(clip.audio.fadeIn, clip.duration));

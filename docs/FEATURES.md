@@ -26,7 +26,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [AI assist](#ai-assist) | 22 | 8 | 1 | 0 |
 | [Generative](#generative) | 14 | 4 | 2 | 0 |
 | [Export and delivery](#export-and-delivery) | 13 | 3 | 4 | 1 |
-| [Project and workflow](#project-and-workflow) | 5 | 8 | 7 | 0 |
+| [Project and workflow](#project-and-workflow) | 6 | 8 | 6 | 0 |
 | [Shortcuts](#shortcuts) | 4 | 0 | 5 | 0 |
 | **All 345** | **195** | **70** | **67** | **13** |
 
@@ -434,7 +434,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Roles and permissions | Viewer, editor, admin |  |  | could | Not yet |
 | Client workspaces | Keeps brands apart | One brand kit per project |  | should | Partly |
 | Works on local files | No upload needed to start | Nothing is uploaded |  | should | Built |
-| Archive, collect files | Packs a project for storage | The project is one folder in data/ that can be copied |  | could | Not yet |
+| Archive, collect files | Packs a project for storage | "Save as one file": timelines, named versions and all media, linked files too, in one .cutroom file, with or without the working copies. Opens on the start page of any computer. It is a TAR archive that other programs can unpack |  | could | Built |
 | Panel layouts | Arrange the workspace | Every panel can be resized or closed |  | should | Partly |
 | Open other editors' projects | Start from a Premiere or Resolve timeline |  |  | could | Not yet |
 | Smooth playback | Real time with captions and effects on | Smooth copies and a lower preview quality. Not measured on a real graphics card |  | must | Partly |

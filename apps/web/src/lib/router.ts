@@ -1,6 +1,9 @@
+import type { ProjectKind } from '@cutroom/core';
 import { useSyncExternalStore } from 'react';
 
 export type Mode = 'edit' | 'ads' | 'clips';
+/** Where a project of each kind opens. */
+export const FIRST_MODE: Record<ProjectKind, Mode> = { ad: 'ads', clip: 'clips', edit: 'edit' };
 export type Route = { page: 'home' } | { page: 'project'; id: string; mode: Mode };
 
 function parse(path: string): Route {

@@ -1,5 +1,5 @@
 /** How long every beat lasts once an ad is built, so that lengths can be shown before building. */
-import { speakingSeconds, type AdHook, type AdScript, type AdWorkspace, type Asset } from '@cutroom/core';
+import { speakingSeconds, spokenSeconds, spokenShot, type AdHook, type AdScript, type AdWorkspace, type Asset } from '@cutroom/core';
 
 export interface BeatTime {
   id: string;
@@ -14,7 +14,7 @@ export interface BeatTime {
 const usable = (asset: Asset | undefined): asset is Asset => !!asset && (asset.status === 'ready' || asset.status === 'processing') && asset.duration > 0;
 
 /** Follows the builder: a recording decides, a hook without one gets the time it takes to say, everything else is as planned. */
-export function beatTimes(ad: Pick<AdWorkspace, 'voice'>, assets: Record<string, Asset>, script: Pick<AdScript, 'beats'>, hook: Pick<AdHook, 'verbal' | 'voAssetId'> | null): BeatTime[] {
+export function beatTimes(ad: Pick<AdWorkspace, 'voice'>, assets: Record<string, Asset>, script: Pick<AdScript, 'beats'>, hook: Pick<AdHook, 'verbal' | 'assetId' | 'sourceIn' | 'sourceOut' | 'voAssetId'> | null): BeatTime[] {
   let at = 0;
   return script.beats.map((beat, i) => {
     const swap = i === 0 && hook;
@@ -22,7 +22,9 @@ export function beatTimes(ad: Pick<AdWorkspace, 'voice'>, assets: Record<string,
     const voice = assets[(swap ? hook.voAssetId : beat.voAssetId) ?? ''];
     const heard = usable(voice);
     const planned = swap ? Math.max(beat.seconds, speakingSeconds(vo, ad.voice.speed) + 0.3) : beat.seconds;
-    const seconds = Math.max(heard ? voice.duration + (i === script.beats.length - 1 ? 0.6 : 0.1) : planned, beat.role === 'cta' ? 1.8 : 0.5);
+    const [tail, least] = [i === script.beats.length - 1 ? 0.6 : 0.1, beat.role === 'cta' ? 1.8 : 0.5];
+    const shot = spokenShot(swap || beat, assets);
+    const seconds = shot ? spokenSeconds(swap || beat, shot, tail, least) : Math.max(heard ? voice.duration + tail : planned, least);
     const start = at;
     at += seconds;
     return { id: beat.id, start, seconds, vo, voAssetId: heard ? voice.id : null };

@@ -1,0 +1,204 @@
+/**
+ * The cut on paper: from lines somebody marked in the scripts of the recordings to the stretches of footage that get used, and which other
+ * footage goes over them.
+ */
+import { isFiller } from './captions';
+import type { Transcripts } from './commands/define';
+import { essence, judgeTakes, restartsIn, TO_THE_CREW, type Take, type TakeWord } from './takes';
+import { correctedWords, sentences, type Range } from './transcripts';
+import type { Asset, PaperLine, Project, TranscriptWord } from './types';
+
+type Spoken = Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>;
+
+/** A recording's script, line by line. */
+export const linesIn = (project: Spoken, assetId: string, words: TranscriptWord[]): Take[] => sentences(correctedWords(project, assetId, words)).map((line) => ({ ...line, assetId }));
+
+/** The words that belong to a stretch of a recording: those whose middle lies in it. */
+export const wordsWithin = <W extends TranscriptWord>(words: readonly W[], { start, end }: { start: number; end: number }): W[] => words.filter((w) => { const middle = (w.start + w.end) / 2; return middle >= start && middle < end; });
+
+export interface Piece {
+  assetId: string;
+  /** Seconds in the file. */
+  start: number;
+  end: number;
+  /** Ids of the lines it carries. */
+  lines: string[];
+}
+
+export interface Trim {
+  /** Pauses longer than this are cut, seconds. Null keeps every pause. */
+  maxPause: number | null;
+  /** Leaves out "um" and the first go of a phrase that was started twice. */
+  stumbles: boolean;
+}
+
+/** Breath left before and after a cut. A word fades out more slowly than it begins. */
+const BEFORE = 0.08;
+const AFTER = 0.14;
+
+/** What is used of each line, in order. Lines that follow each other in the recording stay in one piece, so that nothing is cut for nothing. */
+export function piecesOf(project: Spoken, transcripts: Transcripts, lines: readonly PaperLine[], { maxPause, stumbles }: Trim): Piece[] {
+  const scripts = new Map<string, TakeWord[]>();
+  const scriptOf = (assetId: string): TakeWord[] => {
+    let words = scripts.get(assetId);
+    if (!words) scripts.set(assetId, (words = correctedWords(project, assetId, transcripts[assetId]?.words ?? [])));
+    return words;
+  };
+  const out: (Piece & { last: number })[] = [];
+  for (const line of lines) {
+    if (line.out !== undefined) continue;
+    const script = scriptOf(line.assetId);
+    const words = wordsWithin(script, line);
+    if (!words.length) {
+      out.push({ assetId: line.assetId, start: line.start, end: line.end, lines: [line.id], last: -2 });
+      continue;
+    }
+    const base = script.indexOf(words[0]!);
+    const restarts = stumbles ? restartsIn(words) : [];
+    words.forEach((word, i) => {
+      if (stumbles && (isFiller(word.text) || restarts.some((r) => i >= r.from && i <= r.to))) return;
+      const at = base + i;
+      const [before, after] = [script[at - 1], script[at + 1]];
+      const previous = out[out.length - 1];
+      const start = Math.max(before?.end ?? 0, word.start - BEFORE);
+      const end = Math.max(word.end, Math.min(after?.start ?? Infinity, word.end + AFTER));
+      if (previous?.assetId === line.assetId && previous.last === at - 1 && word.start - before!.end <= (maxPause ?? Infinity)) {
+        Object.assign(previous, { end, last: at });
+        if (!previous.lines.includes(line.id)) previous.lines.push(line.id);
+      } else out.push({ assetId: line.assetId, start: Math.min(start, word.start), end, lines: [line.id], last: at });
+    });
+  }
+  return out.map(({ last: _, ...piece }) => piece);
+}
+
+/** A line as it lies on the new timeline, in seconds. */
+export interface Placed {
+  start: number;
+  end: number;
+  words: Pick<TranscriptWord, 'text'>[];
+  /** Media somebody chose for it. */
+  over?: string;
+}
+
+export interface Cutaway {
+  assetId: string;
+  at: number;
+  seconds: number;
+}
+
+/** The first seconds belong to the face that says them, and so does the last word. */
+const OPENING = 2.5;
+const ENDING = 1.5;
+/** Seconds of the speaker between two cutaways, so that it stays clear who is talking. */
+const BETWEEN = 3;
+const LONGEST = 4;
+const SHORTEST = 1.4;
+
+/** Words that say nothing about what a file shows. */
+const EMPTY = new Set(['the', 'and', 'for', 'with', 'from', 'this', 'that', 'are', 'our', 'you', 'your', 'has', 'have', 'its', 'into', 'over', 'clip', 'video', 'footage', 'broll', 'roll', 'shot', 'take', 'final', 'edit', 'export', 'copy', 'new', 'img', 'mov', 'dsc', 'vid', 'cam', 'camera', 'someone', 'somebody', 'person', 'show', 'showing', 'not']);
+const telling = (words: Pick<TranscriptWord, 'text'>[]): Set<string> => new Set(essence(words).filter((w) => w.length > 2 && !EMPTY.has(w) && !/^\d+$/.test(w)).map((w) => w.replace(/s$/, '')));
+const wordsAbout = (asset: Asset): Set<string> => telling([asset.name.replace(/\.[^.]+$/, ''), ...asset.tags, asset.description ?? ''].join(' ').split(/[\s_\-./]+/).map((text) => ({ text })));
+
+/**
+ * Where other footage goes: over the lines it was chosen for, then over lines that mention what it shows, and what is left over the longest
+ * stretches of one and the same picture. `bare` says that the recording has no picture, so that all of it needs covering.
+ */
+export function cutaways(lines: readonly Placed[], media: readonly Asset[], total: number, bare = false): Cutaway[] {
+  const out: Cutaway[] = [];
+  const longest = (asset: Asset, wanted: number): number => (asset.kind === 'image' ? wanted : Math.min(wanted, asset.duration));
+  const free = (at: number, end: number, space: number): boolean => out.every((c) => c.at + c.seconds + space <= at || c.at >= end + space);
+  const add = (asset: Asset, at: number, wanted: number): void => { out.push({ assetId: asset.id, at, seconds: longest(asset, wanted) }); };
+  const byId = new Map(media.map((a) => [a.id, a]));
+
+  lines.forEach((line, i) => {
+    const asset = line.over ? byId.get(line.over) : undefined;
+    // Up to the next line, so that the speaker does not flash up in the breath between two.
+    const next = i + 1 < lines.length ? lines[i + 1]!.start : total;
+    if (asset) add(asset, line.start, (next - line.end < 0.6 ? Math.max(next, line.end) : line.end) - line.start);
+  });
+  const rest = media.filter((a) => !lines.some((l) => l.over === a.id));
+  if (bare) {
+    let at = 0;
+    for (let i = 0; rest.length && at < total - 0.1; i++) {
+      const taken = out.find((c) => c.at <= at + 0.05 && c.at + c.seconds > at + 0.05);
+      if (taken) { at = taken.at + taken.seconds; continue; }
+      const next = Math.min(total, ...out.filter((c) => c.at > at).map((c) => c.at));
+      const asset = rest[i % rest.length]!;
+      const seconds = longest(asset, Math.min(LONGEST, next - at));
+      add(asset, at, seconds);
+      at += Math.max(0.2, seconds);
+    }
+    return out.sort((a, b) => a.at - b.at);
+  }
+
+  /** The room for a cutaway that begins with this line. */
+  const roomAt = (line: Placed): number => Math.min(LONGEST, total - ENDING - line.start);
+  const fits = (line: Placed, asset: Asset): boolean => {
+    const seconds = longest(asset, roomAt(line));
+    return line.start >= OPENING && seconds >= SHORTEST && free(line.start, line.start + seconds, BETWEEN);
+  };
+  const left: Asset[] = [];
+  for (const asset of rest) {
+    const about = wordsAbout(asset);
+    const scored = lines.map((line) => ({ line, score: [...telling(line.words)].filter((w) => about.has(w)).length })).filter(({ line, score }) => score > 0 && fits(line, asset));
+    const best = scored.sort((a, b) => b.score - a.score)[0]?.line;
+    if (best) add(asset, best.start, Math.min(roomAt(best), Math.max(2, best.end - best.start)));
+    else left.push(asset);
+  }
+  for (const asset of left) {
+    // The line nearest the middle of the longest stretch without a change of picture.
+    const covered = [...out].sort((a, b) => a.at - b.at);
+    const edges = [0, ...covered.flatMap((c) => [c.at, c.at + c.seconds]), total];
+    const stretches = Array.from({ length: edges.length / 2 }, (_, i) => ({ start: edges[i * 2]!, end: edges[i * 2 + 1]! })).sort((a, b) => b.end - b.start - (a.end - a.start));
+    const line = stretches.filter((s) => s.end - s.start >= BETWEEN * 2 + 1).flatMap((s) => lines.filter((l) => l.start >= s.start && l.start < s.end && fits(l, asset)).sort((a, b) => Math.abs(a.start - (s.start + s.end) / 2) - Math.abs(b.start - (s.start + s.end) / 2)))[0];
+    if (line) add(asset, line.start, Math.min(roomAt(line), Math.max(2.5, Math.min(LONGEST, line.end - line.start))));
+  }
+  return out.sort((a, b) => a.at - b.at);
+}
+
+/** Where in a file to begin: past the moment in which somebody presses the button and lowers the camera. */
+export const goodStart = (asset: Asset, seconds: number): number => (asset.kind === 'image' ? 0 : Math.max(0, Math.min(asset.duration - seconds, asset.duration * 0.15)));
+
+/** A silence up to this long goes together with the words next to it. A longer one is something happening on screen. */
+const BREATH = 2;
+/** Left in front of the next word, so that its first sound is whole. */
+const LEAD = 0.06;
+
+/** The time that goes with words cut out of the timeline. `clips` says where each clip lies, so that no silent remains of an emptied one stay behind. */
+export function cutOf(words: readonly { clipId?: string; start: number; end: number }[], { from, to }: { from: number; to: number }, clips: ReadonlyMap<string, Range>): Range {
+  const first = words[from]!;
+  const last = words[to]!;
+  const before = words[from - 1];
+  const after = words[to + 1];
+  const said = words.slice(from, to + 1).reduce((end, w) => Math.max(end, w.end), 0);
+  const head = before?.clipId === first.clipId ? Math.max(before!.end, first.start - LEAD) : Math.max(clips.get(first.clipId!)?.start ?? first.start, before?.end ?? 0);
+  const tail = after && after.clipId === last.clipId ? after.start - LEAD : Math.min(clips.get(last.clipId!)?.end ?? said, after?.start ?? Infinity);
+  return {
+    start: head < first.start && first.start - head <= BREATH ? head : first.start,
+    end: tail > said && tail - said <= BREATH ? tail : said,
+  };
+}
+
+export const STUMBLE = 'Said twice in a row';
+
+/** Lines on the timeline that were said again, only begun or doubled: positions of their first and last word, with the reason. */
+export function repeatsIn<W extends Take['words'][number] & { assetId: string }>(words: readonly W[]): { from: number; to: number; why: string }[] {
+  let at = 0;
+  const takes = sentences([...words]).map((line): Take & { from: number } => {
+    const from = at;
+    at += line.words.length;
+    return { ...line, assetId: line.words[0]!.assetId, from };
+  });
+  const judged = judgeTakes(takes);
+  // A filler alone is not a repeat; there is another edit for those.
+  const goes = judged.map((line) => line.out !== undefined && line.instead !== undefined);
+  // "Sorry, once more" goes with the take it is about. Anywhere else it may be part of a conversation.
+  const crew = (i: number, beside: number) => { if (judged[i]!.out === TO_THE_CREW && goes[beside]) goes[i] = true; };
+  judged.forEach((_, i) => crew(i, i - 1));
+  judged.forEach((_, i) => crew(judged.length - 1 - i, judged.length - i));
+  return judged.flatMap((line, i) => {
+    const { from } = takes[i]!;
+    if (goes[i]) return [{ from, to: from + line.words.length - 1, why: line.out! }];
+    return line.out === undefined ? restartsIn(line.words).map((r) => ({ from: from + r.from, to: from + r.to, why: STUMBLE })) : [];
+  });
+}

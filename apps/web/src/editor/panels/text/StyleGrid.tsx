@@ -1,6 +1,7 @@
 import { TITLE_PRESETS, type TitlePreset } from '@cutroom/core';
 import { Paintbrush } from 'lucide-react';
 import { useDeferredValue } from 'react';
+import { YourTitles } from '../../../shelf';
 import { useProject } from '../../../state/project';
 import { TextArea, Tip } from '../../../ui';
 import { useSelectedClips } from '../../properties';
@@ -25,6 +26,7 @@ export function StyleGrid() {
         <TextArea rows={2} value={words} aria-label="Your words" placeholder="Your words, to see them in every style" onChange={(e) => setText({ words: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
         {words && <p>Stars colour a word: *like this*</p>}
       </div>
+      <YourTitles words={shown} titles={titles} />
       {Object.entries(GROUPS).map(([group, title]) => (
         <Section key={group} title={title} fold={`text ${group}`}>
           <Cards least={110} ratio="16 / 10">

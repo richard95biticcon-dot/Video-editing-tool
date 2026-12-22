@@ -1,11 +1,11 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { describeAsset, type Asset, type AssetRole, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
+import { describeAsset, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { jobDone, useApp } from '../../state/app';
 import { getProject, getSequence, importAssets, settleJob, useProjectStore } from '../../state/project';
-import { whenUsable } from '../../state/uploads';
+import { importFromWeb, whenUsable } from '../../state/uploads';
 import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, spokenAssets } from '../actions';
 import { material } from '../claude';
 import { expectedSeconds, fittingSettings } from '../fitting';
@@ -356,13 +356,7 @@ export const makingTools = [
     input: z.object({ files: z.array(z.object({ url: z.string().url().max(4000), name: z.string().max(200).optional() })).min(1).max(20), role: role.optional() }),
     title: ({ files }) => `Downloading ${plural(files.length, 'file')}`,
     async run({ files, role }, { signal }) {
-      const { id: projectId } = getProject();
-      const results = await Promise.allSettled(files.map(async (f) => {
-        const result = await api.importUrl(projectId, { ...f, ...(role ? { role } : {}) } as { url: string; name?: string; role?: AssetRole });
-        importAssets(result.assets, result.bins);
-        if (!result.assets[0]) throw new ApiFailure('vendor', result.skipped[0]?.reason ?? 'It could not be imported.', undefined, 0);
-        return whenUsable(result.assets[0].id, signal);
-      }));
+      const results = await Promise.allSettled(files.map((f) => importFromWeb(f as { url: string; name?: string }, { signal, ...(role ? { role } : {}) })));
       signal.throwIfAborted();
       return results.map((r, i) => (r.status === 'fulfilled' ? describeAsset(getProject().assets[r.value.id]!) : `${files[i]!.url}: ${failure(r.reason)}`)).join('\n');
     },

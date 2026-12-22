@@ -1,0 +1,5 @@
+{
+  "cut": [{ "line": 3, "over": null }, { "line": 1, "over": null }, { "line": 5, "over": "ast_tall" }],
+  "leftOut": [{ "from": 2, "to": 2, "why": "Says nothing new" }, { "from": 4, "to": 4, "why": "Announces what comes anyway" }],
+  "why": "It opens on the result, goes back to the slow way and ends on what the app does. The announcement in the middle is gone, because the next line shows it anyway."
+}

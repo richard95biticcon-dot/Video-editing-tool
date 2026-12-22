@@ -3,7 +3,7 @@
  * same size. Sizes arrive in reference pixels and are turned into picture pixels here, so an effect looks the same in a
  * small preview and in a 4K export. All randomness comes from the frame number.
  */
-import { defaultParams, sanitizeParams, type Effect, type Size } from '@cutroom/core';
+import { applyMap, defaultParams, sanitizeParams, type Effect, type PlaneMap, type Size } from '@cutroom/core';
 import { blur, blurSmall, halvings, SMOOTH_GLSL, streak } from './blur';
 import { parseColor } from './color';
 import { NOISE_GLSL, SURFACE_GLSL } from './glsl';
@@ -15,6 +15,8 @@ export interface Fx {
   gpu: Gpu;
   /** The clip's frame in the picture, in picture pixels. */
   frame: Rect;
+  /** From fractions of the picture as it was filmed to picture pixels, for effects that belong to something in it. */
+  picture: PlaneMap;
   /** Sides where the picture really ends. On the others it runs on past the canvas. */
   ends: Sides;
   /** Picture pixels per reference pixel at the clip's own scale. */
@@ -263,6 +265,47 @@ void main() {
   paper *= mix(vec3(1.0), vec3(1.0, 0.89, 0.08), dot_(ink.b, 0.0));
   paper *= mix(vec3(1.0), vec3(0.09, 0.08, 0.1), dot_(black, 45.0));
   outColor = dithered(vec4(mix(bare(c), paper, uAmount) * c.a, c.a));
+}`);
+
+const CELLS = shader('cells', `
+uniform vec2 uMiddle, uAcross, uDown, uCount;
+// Each pixel here is the average of one cell of the place that is hidden.
+void main() {
+  vec4 sum = vec4(0.0);
+  for (int y = 0; y < 12; y++) {
+    for (int x = 0; x < 12; x++) {
+      vec2 p = (floor(vPos) + (vec2(x, y) + 0.5) / 12.0) / uCount - 0.5;
+      sum += at(uMiddle + p.x * uAcross + p.y * uDown);
+    }
+  }
+  outColor = sum / 144.0;
+}`);
+
+const SPOT = shader('spot', `
+uniform sampler2D uCells;
+uniform vec2 uMiddle, uAcross, uDown, uCount, uHalf;
+uniform float uFade;
+uniform bool uOval, uBlocks, uSolid;
+uniform vec3 uColor;
+${SMOOTH_GLSL}
+void main() {
+  vec4 c = at(vPos);
+  vec2 d = vPos - uMiddle;
+  vec2 p = vec2(dot(d, uAcross) / dot(uAcross, uAcross), dot(d, uDown) / dot(uDown, uDown));
+  vec2 q = abs(p) * vec2(length(uAcross), length(uDown));
+  vec2 past = q - uHalf;
+  float box = length(max(past, 0.0)) + min(max(past.x, past.y), 0.0);
+  // The gradient of the ellipse turns "how many times too far out" into pixels.
+  float r = length(q / uHalf), slope = length(q / (uHalf * uHalf));
+  float oval = r > 1e-4 ? (r - 1.0) * r / slope : -min(uHalf.x, uHalf.y);
+  // All of the place is hidden; the soft edge lies outside of it.
+  float hide = 1.0 - smoothstep(0.0, uFade, uOval ? oval : box);
+  if (hide > 0.0) {
+    vec2 cell = clamp((p + 0.5) * uCount, vec2(0.0), uCount - 0.01);
+    vec3 instead = uSolid ? uColor : bare(uBlocks ? texelFetch(uCells, ivec2(cell), 0) : smoothRead(uCells, cell, uCount));
+    c.rgb = mix(c.rgb, instead * c.a, hide);
+  }
+  outColor = dithered(c);
 }`);
 
 const PIXELATE = shader('pixelate', `
@@ -568,6 +611,39 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
     },
   },
   sharpen: simple(SHARPEN),
+  spot: {
+    run: (fx, source, p) => {
+      const { gpu, picture } = fx;
+      const { x: [a, b], y: [d, e] } = picture;
+      const [perWidth, perHeight] = [Math.hypot(a, d), Math.hypot(b, e)];
+      const [cos, sin] = turn(p('turn'));
+      const across = [(cos * a) / perWidth + (sin * b) / perHeight, (cos * d) / perWidth + (sin * e) / perHeight] as const;
+      const down = [(cos * b) / perHeight - (sin * a) / perWidth, (cos * e) / perHeight - (sin * d) / perWidth] as const;
+      const half = [(p('width') * perWidth) / 2, (p('height') * perHeight) / 2] as const;
+      const short = Math.min(...half) * 2;
+      const fade = Math.max(1.5, p('softness') * 0.35 * short);
+      // Measured by the thing itself: a face far away needs as few blocks as one close by to be nobody's.
+      const block = short / (11 * (3 / 11) ** p('strength'));
+      const blocks = p.text('style') === 'pixels';
+      const spread = block * 0.8;
+      const cell = Math.max(blocks ? block : spread / 2.5, (Math.max(...half) + fade) / 48);
+      const count = half.map((h) => 2 * Math.ceil((h + fade) / cell));
+      const uniforms = {
+        uMiddle: applyMap(picture, p('x'), p('y')), uAcross: across.map((v) => v * count[0]! * cell), uDown: down.map((v) => v * count[1]! * cell), uCount: count,
+        uHalf: half, uFade: fade, uOval: p.text('shape') !== 'box', uBlocks: blocks, uSolid: p.text('style') === 'solid', uColor: rgb(p.text('color')),
+      };
+      let cells = gpu.acquire(count[0]!, count[1]!);
+      gpu.draw(CELLS, cells, { ...uniforms, uTex: source, uSize: [source.width, source.height], uEnds: fx.ends });
+      if (!blocks) {
+        const soft = blurSmall(gpu, cells.texture, spread / cell, 0);
+        gpu.release(cells);
+        cells = soft;
+      }
+      const out = pass(fx, SPOT, source, { ...uniforms, uCells: cells.texture });
+      gpu.release(cells);
+      return out;
+    },
+  },
 
   glow: {
     reach: (p) => p('radius') * 3.5,
@@ -662,7 +738,8 @@ export function stepsOf(effects: readonly Effect[]): Step[] {
   return effects.flatMap(({ type, enabled, params }) => {
     const program = EFFECT_PROGRAMS[type];
     const all = { ...defaultParams(type), ...sanitizeParams(type, params) };
-    if (!enabled || !program || all.amount === 0) return [];
+    const gone = all.amount === 0 || (type === 'spot' && !(Number(all.width) > 0 && Number(all.height) > 0));
+    if (!enabled || !program || gone) return [];
     return [{ program, values: Object.assign((key: string) => Number(all[key]) || 0, { text: (key: string) => String(all[key] ?? '') }) }];
   });
 }

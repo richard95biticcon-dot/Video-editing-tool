@@ -8,7 +8,8 @@ import { z } from 'zod';
 import { ServerError } from './contracts';
 import { notFound } from './errors';
 import { MEDIA_POLICY } from './guard';
-import { sendFile } from './serve';
+import { transcriptShape, type AssetRecord } from './library';
+import { sendFile, sendMade } from './serve';
 import type { MediaServices } from './services';
 
 type Env = { Bindings: HttpBindings };
@@ -21,20 +22,17 @@ const binId = z.string().max(40).nullable();
 const seconds = z.number().min(0);
 const share = z.number().min(-10).max(10);
 
-const newProject = z.object({ name: z.string().max(300), kind: z.enum(['ad', 'clip', 'edit']) });
+const newProject = z.object({ name: z.string().max(300), kind: z.enum(['ad', 'clip', 'edit']), template: z.string().max(40).optional() });
+const label = z.object({ name: z.string().trim().min(1).max(120), note: z.string().trim().max(2000).optional() });
 const savedProject = z.object({ rev: z.number().int(), project: z.looseObject({}) });
 const download = z.object({ url: z.string().max(8000), name: z.string().max(1000).optional(), role: role.optional(), binId: binId.optional() });
 const analysis = z.object({ what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats'] satisfies AnalysisKind[])).min(1) });
 const faces = z.object({ interval: z.number().positive(), ranges: z.array(z.object({ start: seconds, end: seconds })).max(1000).optional(), samples: z.array(z.array(z.object({ x: share, y: share, w: share, h: share, talk: z.number().optional() }))) });
-const transcript = z.object({
-  assetId: z.string(), language: z.string().max(40), provider: z.string().max(100),
-  words: z.array(z.object({ text: z.string().max(1000), start: seconds, end: seconds, speaker: z.string().max(200).optional(), confidence: z.number().optional() })),
-});
 
 const TYPES: Record<string, string> = { mp4: 'video/mp4', wav: 'audio/wav', jpg: 'image/jpeg', png: 'image/png', bin: 'application/octet-stream' };
 const LARGE = new Set<MediaFile>(['original', 'proxy', 'mezzanine', 'audio', 'matte']);
 
-async function read<T>(c: Context, shape: z.ZodType<T>): Promise<T> {
+export async function read<T>(c: Context, shape: z.ZodType<T>): Promise<T> {
   let body: unknown;
   try {
     body = await c.req.json();
@@ -53,7 +51,7 @@ async function heard<T>(body: Readable, work: Promise<T>): Promise<T> {
   }
 }
 
-export function apiRoutes({ projects, media, intake, importer, analyzer, exporter, jobs, library, config }: MediaServices): Hono<Env> {
+export function apiRoutes({ projects, packer, media, intake, importer, analyzer, exporter, jobs, library, config }: MediaServices): Hono<Env> {
   const app = new Hono<Env>();
   const one = '/projects/:id/assets/:assetId';
   const ids = (c: Context): [projectId: string, assetId: string] => [c.req.param('id')!, c.req.param('assetId')!];
@@ -62,6 +60,7 @@ export function apiRoutes({ projects, media, intake, importer, analyzer, exporte
 
   app.get('/projects', async (c) => c.json(await projects.list()));
   app.post('/projects', async (c) => c.json(await projects.create(await read(c, newProject))));
+  app.post('/projects/open', async (c) => c.json(await heard(c.env.incoming, packer.open(c.env.incoming))));
   app.get('/projects/:id', async (c) => c.json(await projects.open(c.req.param('id'))));
   app.put('/projects/:id', async (c) => {
     const { rev, project } = await read(c, savedProject);
@@ -71,8 +70,20 @@ export function apiRoutes({ projects, media, intake, importer, analyzer, exporte
     await projects.remove(c.req.param('id'));
     return c.json({ ok: true });
   });
-  app.post('/projects/:id/duplicate', async (c) => c.json(await projects.duplicate(c.req.param('id'))));
+  app.post('/projects/:id/duplicate', async (c) => c.json(await projects.duplicate(c.req.param('id'), (await read(c, z.object({ backup: z.string().optional() }))).backup)));
+  app.get('/projects/:id/pack', async (c) => c.json(await packer.look(c.req.param('id'))));
+  app.get('/projects/:id/pack/file', async (c) => {
+    const { name, ...made } = await packer.write(c.req.param('id'), c.req.query('small') === '1');
+    return sendMade({ ...made, saveAs: name });
+  });
   app.get('/projects/:id/backups', async (c) => c.json(await projects.backups(c.req.param('id'))));
+  app.post('/projects/:id/backups', async (c) => c.json(await projects.saveVersion(c.req.param('id'), await read(c, label))));
+  app.get('/projects/:id/backups/:backup', async (c) => c.json({ project: await projects.look(c.req.param('id'), c.req.param('backup')) }));
+  app.put('/projects/:id/backups/:backup', async (c) => c.json(await projects.nameVersion(c.req.param('id'), c.req.param('backup'), await read(c, label))));
+  app.delete('/projects/:id/backups/:backup', async (c) => {
+    await projects.deleteVersion(c.req.param('id'), c.req.param('backup'));
+    return c.json({ ok: true });
+  });
   app.post('/projects/:id/restore', async (c) => c.json(await projects.restore(c.req.param('id'), (await read(c, z.object({ backup: z.string() }))).backup)));
 
   app.post('/projects/:id/assets', async (c) => {
@@ -92,7 +103,7 @@ export function apiRoutes({ projects, media, intake, importer, analyzer, exporte
     if (!found) throw notFound('A transcript of this media', 'Transcribe it first.');
     return c.json(found);
   });
-  app.put(`${one}/transcript`, async (c) => c.json({ asset: await media.setTranscript(...ids(c), await read(c, transcript)) }));
+  app.put(`${one}/transcript`, async (c) => c.json({ asset: await media.setTranscript(...ids(c), await read(c, transcriptShape)) }));
   app.post(`${one}/retry`, async (c) => c.json({ asset: await importer.retry(...ids(c)) }));
   app.post(`${one}/cutout`, async (c) => c.json(await heard(c.env.incoming, intake.cutout(...ids(c), c.env.incoming, c.req.query('name')))));
 
@@ -124,11 +135,15 @@ export function fileRoutes({ library }: MediaServices): Hono<Env> {
   return new Hono<Env>().get('/:projectId/:assetId/:file', async (c) => {
     const { projectId, assetId, file } = c.req.param();
     const record = await library.find(projectId, assetId);
-    // Only names from our own list are opened; what was asked for never becomes part of a path.
-    const known = (Object.entries(record.files) as [MediaFile, string][]).find(([kind, name]) => file === name || file === kind);
-    const path = known && library.path(projectId, record, known[0]);
-    if (!known || !path) throw notFound('That file');
-    const mime = known[0] === 'original' ? record.asset.mime : TYPES[known[1].split('.').at(-1)!];
-    return sendFile(c, { path, mime: mime || 'application/octet-stream', cache: LARGE.has(known[0]) ? 'no-store' : 'no-cache', headers: { 'content-security-policy': MEDIA_POLICY } });
+    return sendMedia(c, record, file, (kind) => library.path(projectId, record, kind));
   });
+}
+
+/** Sends one of the files of a piece of media. Only names from our own list are opened; what was asked for never becomes part of a path. */
+export function sendMedia(c: Context, { asset, files }: AssetRecord, wanted: string, pathOf: (kind: MediaFile, name: string) => string | null): Promise<Response> {
+  const known = (Object.entries(files) as [MediaFile, string][]).find(([kind, name]) => wanted === name || wanted === kind);
+  const path = known && pathOf(...known);
+  if (!known || !path) throw notFound('That file');
+  const mime = known[0] === 'original' ? asset.mime : TYPES[known[1].split('.').at(-1)!];
+  return sendFile(c, { path, mime: mime || 'application/octet-stream', cache: LARGE.has(known[0]) ? 'no-store' : 'no-cache', headers: { 'content-security-policy': MEDIA_POLICY } });
 }

@@ -1,0 +1,203 @@
+import { piecesOf, type CommandInput, type PaperLine } from '@cutroom/core';
+import { KeyRound, ListChecks, Sparkles, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { create } from 'zustand';
+import { ensureTranscripts, spokenAssets } from '../../ai/actions';
+import { keysOf } from '../../keys/store';
+import { pickAssets } from '../../kit';
+import { clock, plural } from '../../lib/format';
+import { comboOf } from '../../lib/shortcuts';
+import { openSettings, showError, toast, useApp } from '../../state/app';
+import { getProject, redo, run, undo, useProject, useProjectStore } from '../../state/project';
+import { seek } from '../../state/transport';
+import { Button, Dialog, IconButton, Input, NumberField, Select, Spinner, Toggle } from '../../ui';
+import { byName } from '../panels/media/listing';
+import { voicesIn } from '../panels/transcript/voices';
+import { chooseLines } from './choose';
+import { Cut } from './Cut';
+import { hasPicture, heardIn, isUsed, mayTalk, rowsOf, scriptOf, type Entry } from './lines';
+import { hear, stopHearing } from './listening';
+import css from './paper.module.css';
+import { Said } from './Said';
+
+const usePaper = create<{ open: { ids: string[] } | null }>(() => ({ open: null }));
+
+/** Lines from the recordings, put in order, before there is a timeline. With files it begins with a first cut of them. */
+export const openPaper = (ids: string[] = []): void => usePaper.setState({ open: { ids } });
+const close = () => usePaper.setState({ open: null });
+
+export function PaperHost() {
+  const open = usePaper((s) => s.open);
+  return open && <PaperDialog ids={open.ids} />;
+}
+
+const NONE: PaperLine[] = [];
+const LENGTHS = [{ value: 'free', label: 'Any length' }, ...[15, 30, 60, 90, 180, 300, 600].map((n) => ({ value: String(n), label: n < 120 ? `About ${n} s` : `About ${n / 60} min` }))];
+
+/** Which files are recordings of people, and which are pictures to lay over them. */
+function tellApart(ids: string[]): { recordings: string[]; footage: string[] } {
+  const files = ids.flatMap((id) => getProject().assets[id] ?? []).sort(byName);
+  return { recordings: files.filter(mayTalk).map((a) => a.id), footage: files.filter((a) => !mayTalk(a) && hasPicture(a)).map((a) => a.id) };
+}
+
+/** Whether the last edit was about the list. Undo must not reach past it, to things that this window covers. */
+const aboutPaper = (patches: { path: (string | number)[] }[] | undefined): boolean => Boolean(patches?.length) && patches!.every(({ path }) => path[0] === 'paper' || path[0] === 'updatedAt');
+
+function PaperDialog({ ids }: { ids: string[] }) {
+  const project = useProject((p) => p);
+  const history = useProjectStore((s) => s.history);
+  const transcripts = useProjectStore((s) => s.transcripts);
+  const ready = useApp((s) => s.settings?.providers.some((p) => p.id === 'anthropic' && p.hasKey) ?? false);
+  const { assets, fixes, people, voices, brand } = project;
+  const paper = useMemo(() => (project.paper ?? NONE).filter((l) => assets[l.assetId]), [project.paper, assets]);
+  const [files, setFiles] = useState(() => tellApart(ids.length ? ids : spokenAssets()));
+  const footage = files.footage.flatMap((id) => assets[id] ?? []);
+  const shown = [...new Set([...files.recordings, ...paper.map((l) => l.assetId)])].filter((id) => assets[id]).join(' ');
+  const scripts = useMemo(() => shown.split(' ').flatMap((id) => scriptOf(project, id, transcripts) ?? []), [shown, assets, fixes, people, voices, brand.spellings, transcripts]);
+  const colors = useMemo(() => new Map(voicesIn(project, scripts.flatMap(({ asset, words }) => words.map((w) => ({ ...w, assetId: asset.id })))).map((v) => [v.name, v.color])), [scripts, people]);
+  const unread = scripts.filter((s) => !s.read);
+  const used = paper.filter(isUsed);
+
+  const [chosen, setAfter] = useState<string | null>(null);
+  /** New lines go behind this one. Null: to the end. */
+  const after = used.some((l) => l.id === chosen) ? chosen : null;
+  const [how, setHow] = useState({ maxPause: 0.5, stumbles: true, captions: false });
+  const [wish, setWish] = useState('');
+  const [length, setLength] = useState('free');
+  const [note, setNote] = useState<{ text: string; ai?: boolean } | null>(null);
+  const [work, setWork] = useState<'words' | 'claude' | null>(null);
+  const stop = useRef<AbortController | null>(null);
+  const pieces = useMemo(() => piecesOf(project, transcripts, paper, how), [paper, transcripts, fixes, brand.spellings, how.maxPause, how.stumbles]);
+  const seconds = pieces.reduce((sum, p) => sum + p.end - p.start, 0);
+  const heard = useMemo(() => heardIn(pieces, paper), [pieces, paper]);
+  const rows = useMemo(() => rowsOf(paper, scripts, heard), [paper, scripts, heard]);
+  const lines = scripts.reduce((n, s) => n + s.lines.length, 0);
+
+  const write = (entries: Entry[]) => run('set_paper_cut', { lines: entries });
+  /** From the left list. Lines that are added one after the other follow each other, also behind a chosen one. */
+  const choose = (entries: Entry[]) => {
+    const known = new Set(paper.map((l) => l.id));
+    const done = write(entries);
+    const fresh = done?.output.lines.filter((id) => !known.has(id)) ?? [];
+    if (after && fresh.length) setAfter(fresh.at(-1)!);
+  };
+  const suggest = (from = scripts) => {
+    const done = run('first_cut', { assetIds: from.filter((s) => s.lines.length).map((s) => s.asset.id), build: false });
+    if (!done) return;
+    const { lines: used, dropped } = done.output;
+    const silent = scripts.filter((s) => s.read && !s.lines.length && hasPicture(s.asset)).map((s) => s.asset.id);
+    setAfter(null);
+    setFiles((f) => ({ recordings: f.recordings.filter((id) => !silent.includes(id)), footage: [...new Set([...f.footage, ...silent])] }));
+    setNote({ text: `${plural(used, 'line')} in the order they were recorded. ${dropped.length ? `${plural(dropped.length, 'line')} left out, with the reason. Take back what you need.` : 'Nothing was said twice.'}${paper.length ? ' Undo brings back the list you had before.' : ''}` });
+  };
+
+  const begin = async (kind: 'words' | 'claude', job: (signal: AbortSignal) => Promise<void>) => {
+    const mine = (stop.current = new AbortController());
+    setWork(kind);
+    try {
+      await job(mine.signal);
+    } catch (error) {
+      if (!mine.signal.aborted) showError(error, 'That did not work.');
+    }
+    if (stop.current === mine) setWork(null);
+  };
+  const read = () => begin('words', async (signal) => void (await ensureTranscripts(unread.map((s) => s.asset.id), { signal })));
+  const askClaude = () => begin('claude', async (signal) => {
+    const made = await chooseLines(scripts.filter((s) => s.lines.length), footage, { wish: wish.trim(), seconds: length === 'free' ? null : Number(length) }, signal);
+    if (signal.aborted || !write(made.entries)) return;
+    setAfter(null);
+    setNote({ text: made.why, ai: true });
+  });
+
+  // Opened with files, it is a first cut of these that somebody asked for. It comes as soon as all of them can be read.
+  const asked = useRef(ids.length > 0);
+  useEffect(() => {
+    const these = scripts.filter((s) => files.recordings.includes(s.asset.id));
+    if (!asked.current || unread.length || !these.some((s) => s.lines.length)) return;
+    asked.current = false;
+    suggest(these);
+  }, [unread.length, lines]);
+  useEffect(() => () => {
+    stop.current?.abort();
+    stopHearing();
+  }, []);
+  const back = aboutPaper(history.past.at(-1)?.patches);
+  const forth = aboutPaper(history.future.at(-1)?.patches);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      // Text fields undo their own typing, and a window on top of this one has nothing to do with the list.
+      if (event.defaultPrevented || event.target instanceof HTMLInputElement || document.querySelectorAll('[role="dialog"][data-state="open"]').length > 1) return;
+      const combo = comboOf(event);
+      const step = keysOf('app.undo').includes(combo) ? back && undo : keysOf('app.redo').includes(combo) ? forth && redo : null;
+      if (step === null) return;
+      event.preventDefault();
+      if (step) step();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [back, forth]);
+
+  const addRecordings = async () => {
+    const more = await pickAssets({ title: 'Add recordings', about: 'Files in which somebody speaks.', kinds: ['video', 'audio'], multiple: true, fits: (a) => a.hasAudio && a.role !== 'music' && a.role !== 'sfx' && !shown.includes(a.id) });
+    setFiles((f) => ({ recordings: [...new Set([...f.recordings, ...more])], footage: f.footage.filter((id) => !more.includes(id)) }));
+  };
+  const addFootage = async () => {
+    const more = await pickAssets({ title: 'Add other footage', about: 'It goes over the longer stretches, and over lines that mention what it shows.', kinds: ['video', 'image'], multiple: true, fits: (a) => hasPicture(a) && !files.footage.includes(a.id) });
+    setFiles((f) => ({ ...f, footage: [...new Set([...f.footage, ...more])] }));
+  };
+  const make = () => {
+    const input: CommandInput<'build_paper_cut'> = { ...how, footage: files.footage };
+    const done = run('build_paper_cut', input);
+    if (!done) return;
+    const { name, clips, cutaways } = done.output;
+    close();
+    seek(0);
+    toast(`"${name}" is open.`, { tone: 'ok', detail: `${clock(done.output.seconds)} long: ${plural(clips, 'clip')}${cutaways ? `, with ${plural(cutaways, 'piece')} of other footage over them` : ''}. The list stays, so you can change it and build again.`, action: { label: 'Undo', run: undo } });
+  };
+
+  return (
+    <Dialog
+      open onClose={close} width={1120} title="Cut on paper" about="Choose lines on the left, put them in order on the right, and get a timeline from them."
+      footer={
+        <>
+          <div className={css.how}>
+            <Toggle checked={how.stumbles} onChange={(stumbles) => setHow({ ...how, stumbles })} label={'Leave out "um" and doubled words'} />
+            <Toggle checked={how.captions} onChange={(captions) => setHow({ ...how, captions })} label="Add captions" />
+            <span>Pauses up to <NumberField label="Longest pause that stays" value={how.maxPause} min={0.1} max={5} step={0.1} unit="s" onChange={(maxPause) => setHow({ ...how, maxPause })} /></span>
+          </div>
+          <Button onClick={close}>Close</Button>
+          <Button variant="primary" disabled={!used.length || Boolean(work)} title={used.length ? undefined : 'Choose a line first'} onClick={make}>Make the timeline</Button>
+        </>
+      }
+    >
+      <div className={css.top}>
+        <Button icon={<ListChecks size={14} />} disabled={!lines || Boolean(work)} title="By simple rules, for free: everything that was said, without repeats and false starts" onClick={() => suggest()}>Suggest a first cut</Button>
+        {ready ? (
+          <>
+            <Input value={wish} aria-label="What the video should be about" placeholder="What should it be about, and for whom?" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !work && lines) void askClaude(); }} />
+            <Select label="Length" className={css.length} value={length} options={LENGTHS} onChange={setLength} />
+            {work === 'claude' ? <Button onClick={() => stop.current?.abort()}>Stop</Button> : <Button variant="ai" icon={<Sparkles size={14} />} disabled={!lines || Boolean(work)} onClick={() => void askClaude()}>Let Claude choose</Button>}
+          </>
+        ) : <p>Rules only know what was said twice. Claude reads for the meaning. <Button size="sm" icon={<KeyRound size={13} />} onClick={() => openSettings('keys')}>Connect Claude</Button></p>}
+      </div>
+      <div className={css.desk} inert={work === 'claude'}>
+        <Said
+          scripts={scripts} paper={paper} colors={colors} after={after} reading={work === 'words'} onWrite={choose} onRecordings={() => void addRecordings()} onForget={(id) => setFiles((f) => ({ ...f, recordings: f.recordings.filter((r) => r !== id) }))}
+          notice={unread.length > 0 && (
+            <p className={css.notice}>
+              <span>{work === 'words' ? 'Listening. This can take a while; the lines appear here.' : `What is said in ${unread.length === 1 ? `"${unread[0]!.asset.name}"` : plural(unread.length, 'recording')} has not been read yet.`}</span>
+              <Button size="sm" busy={work === 'words'} disabled={Boolean(work)} onClick={() => void read()}>Read what is said</Button>
+            </p>
+          )}
+        />
+        <Cut
+          paper={paper} rows={rows} colors={colors} seconds={seconds} after={after} footage={footage} back={back} forth={forth}
+          onAfter={setAfter} onWrite={write} onSuggest={lines ? () => suggest() : null} onListen={() => hear(heard.map(({ assetId, ...line }) => ({ ...line, asset: assets[assetId]! })))}
+          onFootage={() => void addFootage()} onForget={(id) => setFiles((f) => ({ ...f, footage: f.footage.filter((x) => x !== id) }))}
+          note={work === 'claude' ? <p className={css.notice} data-ai><Spinner size={12} /><span>Claude is reading {plural(lines, 'line')}</span></p>
+            : note && <p className={css.notice} data-ai={note.ai}>{note.ai && <Sparkles size={13} />}<span>{note.text}</span><IconButton size="sm" label="Hide this" icon={<X size={12} />} onClick={() => setNote(null)} /></p>}
+        />
+      </div>
+    </Dialog>
+  );
+}

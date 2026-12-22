@@ -17,7 +17,7 @@
 }
 .sound {
   position: absolute;
-  inset: 0;
+  inset: 0 0 50%;
   margin: auto;
   color: var(--text-3);
 }

@@ -29,6 +29,19 @@ describe('beatTimes', () => {
     expect(planned[0]).toBeGreaterThan(planned[1]!);
   });
 
+  it('gives the same lengths when lines were filmed with their sound', () => {
+    const { project: before, scriptId, hookIds } = sample();
+    const film: Asset = { ...voice('ast_film', 9), kind: 'video', hasVideo: true, width: 1080, height: 1920 };
+    let project: Project = { ...before, assets: { ...before.assets, ast_film: film } };
+    const beats = project.ad.scripts[0]!.beats;
+    const take = (sourceIn: number, sourceOut: number) => ({ assetId: 'ast_film', voAssetId: 'ast_film', sourceIn, sourceOut });
+    for (const [name, input] of [['set_hook', { hookId: hookIds[0], ...take(0.4, 5.2) }], ['set_beat', { scriptId, beatId: beats[1]!.id, ...take(1, 2.6) }], ['set_beat', { scriptId, beatId: beats[3]!.id, ...take(7, 8.9) }]] as const) project = runCommand(project, name, input).project;
+    const built = runCommand(project, 'build_ads', { scriptIds: [scriptId], hookIds: [hookIds[0]], aspects: ['9:16'] }).output as { sequences: { seconds: number }[] };
+    const times = beatTimes(project.ad, project.assets, project.ad.scripts[0]!, project.ad.hooks.find((h) => h.id === hookIds[0])!);
+    expect(totalSeconds(times)).toBeCloseTo(built.sequences[0]!.seconds, 1);
+    expect(times.map((t) => Number(t.seconds.toFixed(2)))).toEqual([4.9, 1.7, 4, 2]);
+  });
+
   it('starts every beat where the one before it ends', () => {
     const { project } = sample();
     const times = beatTimes(project.ad, project.assets, project.ad.scripts[0]!, null);

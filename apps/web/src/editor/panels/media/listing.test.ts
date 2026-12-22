@@ -50,6 +50,8 @@ describe('searching', () => {
     expect(look(project, { query: 'kitchen' }).files).toEqual(['ast_2', 'ast_1']);
     expect(look(project, { query: 'pan TAKE' }).files).toEqual(['ast_1']);
     expect(look(project, { query: 'egg' }).files).toEqual(['ast_2']);
+    project.assets.ast_1!.subclips = [{ id: 'sub_1', name: 'Best smile', in: 1, out: 2 }];
+    expect(look(project, { query: 'smile' }).files).toEqual(['ast_1']);
     expect(look(project, { query: 'kitchen', binId: 'bin_b' }).files).toEqual(['ast_2']);
     expect(look(project, { query: 'day' }).folders).toEqual(['bin_b', 'bin_c']);
   });
@@ -81,5 +83,8 @@ describe('where media is used', () => {
     expect(summariseUses(uses)).toEqual([`2 clips in "${project.sequences[project.activeSequenceId]!.name}"`, 'Logo in Brand kit']);
     expect(usesOf(project, new Set(['ast_2']))).toEqual([]);
     expect(usedKey(project)).toBe('ast_1');
+    ({ project } = runCommand(project, 'add_card', { template: 'review', at: 0, fields: { picture: 'ast_3' } }));
+    expect(summariseUses(usesOf(project, new Set(['ast_3'])))).toEqual([`The picture on 1 graphic in "${project.sequences[project.activeSequenceId]!.name}"`, 'Logo in Brand kit']);
+    expect(usedKey(project)).toBe('ast_1 ast_3');
   });
 });

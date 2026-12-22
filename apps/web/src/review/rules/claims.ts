@@ -1,12 +1,12 @@
 /** Wording that platforms reject or that has to be true. */
-import { sentences, wordsText } from '@cutroom/core';
+import { cardFields, sentences, wordsText } from '@cutroom/core';
 import { checkCompliance, type ComplianceFinding } from '@cutroom/core/marketing';
 import { clock } from '../../lib/format';
 import type { Context, Rule } from '../context';
 import type { Finding } from '../finding';
-import { listed, quote } from '../say';
+import { listed, plain, quote } from '../say';
 import { shownPeople } from './rights';
-import { onScreenText } from './titles';
+import { blankIn, onScreenText } from './titles';
 
 interface Said {
   text: string;
@@ -69,4 +69,21 @@ const claims: Rule = (c) => {
   });
 };
 
-export const claimRules: Rule[] = [claims];
+/** Graphics that show what somebody else wrote. */
+const QUOTED: Record<string, string> = { review: 'review', comment: 'comment' };
+
+const unsourced: Rule = (c) => c.shown.flatMap(({ clip, track }): Finding[] => {
+  const what = QUOTED[clip.card?.template ?? ''];
+  if (!clip.card || !what) return [];
+  const card = cardFields(clip.card);
+  const said = card.text('text');
+  if (!said || blankIn(said) || card.text('source')) return [];
+  const known = c.project.ad.product.proof.find((p) => p.kind === 'testimonial' && p.source.trim() && plain(p.text) === plain(said))?.source;
+  return [{
+    id: `unsourced:${clip.id}`, severity: c.project.kind === 'ad' ? 'problem' : 'tip', area: 'claims', title: `A ${what} without a source`, at: c.seconds(clip.start), clipIds: [clip.id],
+    detail: `${quote(said)} is shown as something a real person wrote. Note where it is from in the Inspector, for example a link or an order number. If nobody wrote it, take it out: the FTC and the EU ban invented reviews.`,
+    ...(known ? c.fix('Fill in the source', [{ name: 'set_card', input: { clipIds: [clip.id], fields: { source: known } } }], [track]) : {}),
+  }];
+});
+
+export const claimRules: Rule[] = [claims, unsourced];

@@ -1,0 +1,122 @@
+import { isNumbered, sameName, SPEAKER_COLORS } from '@cutroom/core';
+import { ChevronDown, Users, X } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { clock, cx, plural } from '../../../lib/format';
+import { toast } from '../../../state/app';
+import { run, runTogether, select, undo, useProject, useSequence } from '../../../state/project';
+import { Button, Field, IconButton, Input, Popover, Toggle } from '../../../ui';
+import { captionTrack } from '../captions/lines';
+import css from './script.module.css';
+import type { Span, SpokenWord } from './text';
+import { namelessIn, refsOf, voicesIn, type Voice } from './voices';
+
+const undoing = { action: { label: 'Undo', run: undo } };
+
+/** Who can be heard, with their names, colours and labels. */
+export function Speakers({ words }: { words: SpokenWord[] }) {
+  const project = useProject((p) => p);
+  const captions = useSequence(captionTrack);
+  const [open, setOpen] = useState(false);
+  /** The one whose form is unfolded: a name, or the id of a recording in which nobody has one. */
+  const [chosen, setChosen] = useState<string | null>(null);
+  const voices = open ? voicesIn(project, words) : [];
+  const nameless = open ? namelessIn(words) : [];
+  const named = voices.filter((v) => !isNumbered(v.name));
+  const flip = (id: string) => setChosen(id === chosen ? null : id);
+  const label = () => {
+    const done = run('add_name_labels', {});
+    if (!done?.output.labels.length) return;
+    setOpen(false);
+    select(done.output.labels.map((l) => l.clipId));
+    toast(`${plural(done.output.labels.length, 'name label')} added.`, { tone: 'ok', detail: 'They are ordinary titles. Move or change them on the timeline.', ...undoing });
+  };
+  return (
+    <Popover open={open} onOpenChange={(now) => { setOpen(now); setChosen(null); }} width={290} trigger={<Button size="sm" variant="ghost" icon={<Users size={13} />}>Speakers</Button>}>
+      <div className={css.form}>
+        <ul className={css.voices}>
+          {voices.map((voice) => (
+            <li key={voice.name}>
+              <button type="button" aria-expanded={chosen === voice.name} onClick={() => flip(voice.name)}>
+                <Dot color={voice.color} /><b>{voice.name}</b><small>{clock(voice.seconds)}</small><ChevronDown size={13} />
+              </button>
+              {chosen === voice.name && <SpeakerForm voice={voice} others={voices.filter((v) => v !== voice)} onDone={() => setChosen(null)} />}
+            </li>
+          ))}
+          {nameless.map((id) => (
+            <li key={id}>
+              <button type="button" aria-expanded={chosen === id} onClick={() => flip(id)}>
+                <Dot /><b>Who speaks in "{project.assets[id]?.name}"?</b><ChevronDown size={13} />
+              </button>
+              {chosen === id && <SpeakerForm assetId={id} others={voices} onDone={() => setChosen(null)} />}
+            </li>
+          ))}
+        </ul>
+        <small>Several people in one recording and only one name? Select what one of them says and choose "Who says this".</small>
+        {captions?.clips.length ? <Toggle checked={captions.captionStyle?.speakerColors ?? false} onChange={(on) => void run('color_captions_by_speaker', { on })} label="Captions in these colours" /> : null}
+        <Button block disabled={!named.length} title={named.length ? undefined : 'Give somebody a name first'} onClick={label}>Add name labels</Button>
+      </div>
+    </Popover>
+  );
+}
+
+const Dot = ({ color }: { color?: string }) => <i className={cx(css.dot, !color && css.nobody)} style={color ? { '--c': color } as CSSProperties : undefined} />;
+
+/** Name, line and colour of one person. Without a voice it says who speaks in a whole recording. `assetId` is the recording it was opened from. */
+export function SpeakerForm({ voice, assetId, others, onDone }: { voice?: Voice; assetId?: string; others: Voice[]; onDone: () => void }) {
+  const file = useProject((p) => (assetId ? p.assets[assetId]?.name : undefined));
+  const [name, setName] = useState(voice && !isNumbered(voice.name) ? voice.name : '');
+  const [about, setAbout] = useState(voice?.about ?? '');
+  const [color, setColor] = useState(voice?.color ?? null);
+  const [onlyHere, setOnlyHere] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => form.current?.querySelector('input')?.select(), []);
+  const typed = name.trim() || voice?.name || '';
+  const joins = others.find((v) => sameName(v.name, typed));
+  const save = () => {
+    if (!typed) return;
+    const renamed = typed !== voice?.name;
+    const done = runTogether(voice ? `Speaker: ${typed}` : `${typed} speaks`, (o) => {
+      if (!voice) run('set_speaker', { words: [{ assetId: assetId! }], name: typed }, o);
+      else if (renamed) run('name_speaker', { speaker: voice.name, name: typed, ...(onlyHere && assetId ? { assetId } : {}) }, o);
+      // Somebody who was there before keeps their own colour and line.
+      if (!joins) run('style_speaker', { speaker: typed, ...(color ? { color } : {}), about: about.trim() }, o);
+    });
+    if (!done) return;
+    if (voice && joins && !onlyHere) toast(`${voice.name} and ${joins.name} are one person now.`, { tone: 'ok', ...undoing });
+    onDone();
+  };
+  return (
+    <form ref={form} className={css.person} aria-label={voice ? `Change ${voice.name}` : 'Say who speaks'} onSubmit={(e) => { e.preventDefault(); save(); }}>
+      <Field label="Name" hint={joins ? `Becomes one person with ${joins.name}.` : undefined}>
+        {(id) => <Input id={id} value={name} maxLength={80} placeholder={voice?.name ?? 'Maya Chen'} onChange={(e) => setName(e.target.value)} />}
+      </Field>
+      {others.length > 0 && (
+        <p className={css.same}>The same person as {others.slice(0, 12).map((v) => <button key={v.name} type="button" aria-pressed={joins === v} onClick={() => setName(v.name)}><Dot color={v.color} />{v.name}</button>)}</p>
+      )}
+      {!joins && (
+        <>
+          <Field label="Line under the name">{(id) => <Input id={id} value={about} maxLength={120} placeholder="Dermatologist, 14 years" onChange={(e) => setAbout(e.target.value)} />}</Field>
+          <div className={css.colors} role="radiogroup" aria-label="Colour">
+            {[...new Set([...SPEAKER_COLORS, ...(color ? [color] : [])])].map((c, i) => <button key={c} type="button" role="radio" aria-checked={c === color} aria-label={`Colour ${i + 1}`} style={{ '--c': c } as CSSProperties} onClick={() => setColor(c)} />)}
+          </div>
+        </>
+      )}
+      {voice && assetId && voice.files.length > 1 && <Toggle checked={onlyHere} onChange={setOnlyHere} label={`Only in "${file}"`} about="When the same number is somebody else in another recording." />}
+      <footer><Button size="sm" variant="ghost" onClick={onDone}>Cancel</Button><Button size="sm" type="submit" variant="primary" disabled={!typed}>Save</Button></footer>
+    </form>
+  );
+}
+
+export const saysThis = (words: SpokenWord[], span: Span, name: string): boolean => run('set_speaker', { words: refsOf(words, span), name }) !== null;
+
+/** Asks for the name of somebody who is not on the list yet. */
+export function AskWho({ onName, onClose }: { onName: (name: string) => void; onClose: () => void }) {
+  const [name, setName] = useState('');
+  return (
+    <form className={css.who} onSubmit={(e) => { e.preventDefault(); if (name.trim()) onName(name.trim()); }} onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
+      <Input autoFocus value={name} maxLength={80} aria-label="Who says this" placeholder="Who says this?" onChange={(e) => setName(e.target.value)} />
+      <Button type="submit" variant="primary" disabled={!name.trim()}>Set</Button>
+      <IconButton label="Cancel" shortcut="esc" icon={<X size={13} />} onClick={onClose} />
+    </form>
+  );
+}

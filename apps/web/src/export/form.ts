@@ -11,7 +11,7 @@ import { currentSeconds } from '../state/transport';
 import { whyNot } from './facts';
 import { presetOf, type Preset } from './presets';
 import { useKept } from './queue';
-import { aiIn, estimate, fileName, formatOf, kindOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
+import { aiIn, estimate, fileName, formatOf, kindOf, partsOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
 
 interface Choice {
   preset: string;
@@ -31,6 +31,8 @@ export function pickPreset(preset: string): void {
 export interface OutFile {
   seq: Sequence;
   name: string;
+  /** Those of the form, narrowed down to what this file holds. */
+  settings: ExportSettings;
   plan: Plan;
   expected: Estimate | null;
   /** Why it cannot be made, or null. */
@@ -93,13 +95,16 @@ export function useForm(wanted: string[] | undefined): Form {
     const date = new Date();
     const taken = new Map<string, number>();
     const sequences = chosen.flatMap((id) => project.sequences[id] ?? []);
-    return sequences.map((seq, i): OutFile => {
+    return sequences.flatMap((seq, i): OutFile[] => {
       const wish = fileName(name ?? '{sequence}', { project, seq, settings, index: i + 1, count: sequences.length, now: date });
       const times = (taken.get(wish.toLowerCase()) ?? 0) + 1;
       taken.set(wish.toLowerCase(), times);
       const title = times > 1 ? `${wish} ${times}` : wish;
-      const plan = planOf(project, seq.id, title, settings, encoders);
-      return { seq, name: title, plan, expected: estimate(plan, settings, experience[kindOf(settings)]), stop: whyNot(project, seq, format, settings.range, reviews.get(seq.id)?.open ?? []), ai: aiIn(project, seq, settings) };
+      const stop = whyNot(project, seq, format, settings.range, reviews.get(seq.id)?.open ?? []);
+      return partsOf(project, seq, title, settings).map((part) => {
+        const plan = planOf(project, seq.id, part.name, part.settings, encoders);
+        return { seq, ...part, plan, expected: estimate(plan, settings, experience[kindOf(settings)]), stop, ai: aiIn(project, seq, settings) };
+      });
     });
   }, [project, chosen, settings, name, encoders, experience, format, reviews]);
 

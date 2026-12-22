@@ -1,5 +1,5 @@
 /** Finished clips, each with the other versions there are of it. */
-import { mergeRanges, sourceSpan, type ClipCandidate, type Project, type Range, type Sequence } from '@cutroom/core';
+import { mergeRanges, sourceSpan, type ClipCandidate, type Project, type Range, type Sequence, type TrackRole } from '@cutroom/core';
 import { rangesOf } from './moments';
 
 export interface Made {
@@ -9,23 +9,25 @@ export interface Made {
   versions: Sequence[];
 }
 
-const shots = (seq: Sequence): (Range & { assetId: string | undefined })[] =>
-  seq.tracks.filter((t) => t.role === 'main').flatMap((t) => t.clips).map((c) => ({ assetId: c.assetId, start: c.sourceIn, end: c.sourceIn + sourceSpan(c, seq.fps) }));
+const shots = (seq: Sequence, role: TrackRole): (Range & { assetId: string | undefined })[] =>
+  seq.tracks.filter((t) => t.role === role).flatMap((t) => t.clips).map((c) => ({ assetId: c.assetId, start: c.sourceIn, end: c.sourceIn + sourceSpan(c, seq.fps) }));
 
-/** How much of a sequence's picture is also in a finished clip, or in the moment it came from, 0 to 1. */
+/** How much of a sequence's recording is also in a finished clip, or in the moment it came from, 0 to 1. */
 function share(seq: Sequence, { moment, sequence }: Made): number {
+  // A recording that is only sound lies with the voices, and what is on the main track says nothing about it.
+  const role = shots(sequence, 'voice').some((s) => s.assetId === moment.assetId) ? 'voice' : 'main';
   // The moment counts too: it is where the pauses are that the clip left out. Clips reach a breath past the words at both ends.
-  const known = mergeRanges([...rangesOf(moment).map((r) => ({ start: r.start - 0.3, end: r.end + 0.3 })), ...shots(sequence).filter((s) => s.assetId === moment.assetId)]);
+  const known = mergeRanges([...rangesOf(moment).map((r) => ({ start: r.start - 0.3, end: r.end + 0.3 })), ...shots(sequence, role).filter((s) => s.assetId === moment.assetId)]);
   let inside = 0;
   let total = 0;
-  for (const { assetId, start, end } of shots(seq)) {
+  for (const { assetId, start, end } of shots(seq, role)) {
     total += end - start;
     if (assetId === moment.assetId) inside += known.reduce((sum, r) => sum + Math.max(0, Math.min(r.end, end) - Math.max(r.start, start)), 0);
   }
   return total ? inside / total : 0;
 }
 
-/** A copy is not marked as one, so it is recognised by its picture: that works for copies made anywhere in the app. */
+/** A copy is not marked as one, so it is recognised by what it shows or says: that works for copies made anywhere in the app. */
 export function madeClips({ clip, sequences }: Pick<Project, 'clip' | 'sequences'>): Made[] {
   const made = clip.candidates.flatMap((moment): Made[] => {
     const sequence = moment.sequenceId ? sequences[moment.sequenceId] : undefined;

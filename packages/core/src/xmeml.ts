@@ -60,8 +60,8 @@ export function toXmeml(project: Project, seq: Sequence, pathOf: (asset: Asset) 
 
   const trackXml = (track: Track, kind: 'video' | 'audio'): string => {
     const items = track.clips.map((clip) => {
-      if (clip.kind === 'text' || clip.kind === 'caption' || clip.kind === 'shape' || clip.kind === 'solid' || clip.kind === 'adjustment' || clip.kind === 'sequence') {
-        lost.add(clip.kind === 'caption' ? 'captions (export the .srt as well)' : `${clip.kind} layers`);
+      if (clip.kind === 'text' || clip.kind === 'caption' || clip.kind === 'shape' || clip.kind === 'solid' || clip.kind === 'adjustment' || clip.kind === 'sequence' || clip.kind === 'card') {
+        lost.add(clip.kind === 'caption' ? 'captions (export the .srt as well)' : clip.kind === 'card' ? 'graphics' : `${clip.kind} layers`);
         return '';
       }
       if (kind === 'audio' && (clip.audio.muted || !project.assets[clip.assetId ?? '']?.hasAudio)) return '';
@@ -74,6 +74,7 @@ export function toXmeml(project: Project, seq: Sequence, pathOf: (asset: Asset) 
 
   const video = seq.tracks.filter((t) => t.kind === 'video').map((t) => trackXml(t, 'video')).join('');
   const audio = seq.tracks.map((t) => trackXml(t, 'audio')).join('');
+  if (project.bleep?.on && project.bleep.words.some((w) => seen.has(w.assetId))) lost.add('bleeps (the words can be heard there)');
   const markers = seq.markers.map((m) => `<marker><name>${esc(m.name || m.kind)}</name><in>${m.at}</in><out>${m.duration ? m.at + m.duration : -1}</out></marker>`).join('');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE xmeml>\n<xmeml version="5"><sequence id="${seq.id}"><name>${esc(seq.name)}</name><duration>${sequenceDuration(seq)}</duration>${rate}<timecode>${rate}<string>00:00:00:00</string><frame>0</frame><displayformat>NDF</displayformat></timecode><media><video><format><samplecharacteristics>${rate}<width>${seq.width}</width><height>${seq.height}</height><pixelaspectratio>square</pixelaspectratio></samplecharacteristics></format>${video}</video><audio><format><samplecharacteristics><depth>16</depth><samplerate>48000</samplerate></samplecharacteristics></format>${audio}</audio></media>${markers}</sequence></xmeml>\n`;
   return { xml, lost: [...lost] };

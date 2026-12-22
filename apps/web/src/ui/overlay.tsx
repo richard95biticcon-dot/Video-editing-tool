@@ -1,11 +1,17 @@
 import { Check, ChevronDown, CircleAlert, CircleCheck, Info, Sparkles, X } from 'lucide-react';
 import { ContextMenu, Dialog as RDialog, DropdownMenu, Popover as RPopover, Select as RSelect, Tooltip } from 'radix-ui';
 import { useState, type ReactElement, type ReactNode } from 'react';
+import { useShownKey } from '../keys/store';
 import { printCombo } from '../lib/shortcuts';
 import { closeToast, useApp } from '../state/app';
 import css from './overlay.module.css';
 
-/** `shortcut` is written as in the shortcut tables, e.g. "mod+shift+z". */
+function Key({ of }: { of: string }) {
+  const key = useShownKey(of);
+  return key && <kbd>{printCombo(key)}</kbd>;
+}
+
+/** `shortcut` is an action of keys/catalog.ts, whose key a person can change, or a combination that never changes, e.g. "enter". */
 export function Tip({ label, shortcut, side = 'bottom', children }: { label: ReactNode; shortcut?: string; side?: 'top' | 'bottom' | 'left' | 'right'; children: ReactElement }) {
   return (
     <Tooltip.Root>
@@ -13,20 +19,22 @@ export function Tip({ label, shortcut, side = 'bottom', children }: { label: Rea
       <Tooltip.Portal>
         <Tooltip.Content className={css.tip} side={side} sideOffset={6} collisionPadding={8}>
           {label}
-          {shortcut && <kbd>{printCombo(shortcut)}</kbd>}
+          {shortcut && <Key of={shortcut} />}
         </Tooltip.Content>
       </Tooltip.Portal>
     </Tooltip.Root>
   );
 }
 
-export function Dialog({ open, onClose, title, about, width = 520, footer, children }: { open: boolean; onClose: () => void; title: string; about?: ReactNode; width?: number; footer?: ReactNode; children: ReactNode }) {
+/** A `width` of "full" takes the whole page and leaves no margin around what is inside. With `bare`, the title is only read out and the window sits near the top. */
+export function Dialog({ open, onClose, title, about, width = 520, bare, footer, children }: { open: boolean; onClose: () => void; title: string; about?: ReactNode; width?: number | 'full'; bare?: boolean; footer?: ReactNode; children: ReactNode }) {
+  const full = width === 'full';
   return (
     <RDialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <RDialog.Portal>
         <RDialog.Overlay className={css.scrim} />
         {/* Without a field that takes the focus, the window itself does, not its close button. */}
-        <RDialog.Content className={css.dialog} style={{ maxWidth: width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} {...(about ? {} : { 'aria-describedby': undefined })}>
+        <RDialog.Content className={css.dialog} data-full={full || undefined} data-bare={bare || undefined} style={full ? undefined : { maxWidth: width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} {...(about ? {} : { 'aria-describedby': undefined })}>
           <header>
             <div>
               <RDialog.Title asChild>
@@ -64,7 +72,8 @@ export function Popover({ trigger, children, side = 'bottom', align = 'start', w
 }
 
 export type MenuEntry =
-  | { label: string; icon?: ReactNode; shortcut?: string; tone?: 'danger' | 'ai'; disabled?: boolean; checked?: boolean; run: () => void }
+  /** `why` says what is missing while it is disabled. */
+  | { label: string; icon?: ReactNode; shortcut?: string; tone?: 'danger' | 'ai'; disabled?: boolean; why?: string; checked?: boolean; run: () => void }
   | { label: string; icon?: ReactNode; items: MenuEntry[]; disabled?: boolean }
   | { heading: string }
   | 'line'
@@ -94,10 +103,10 @@ function renderEntries(entries: MenuEntry[], M: typeof DropdownMenu | typeof Con
       );
     }
     return (
-      <M.Item key={i} className={css.item} data-tone={entry.tone} disabled={entry.disabled} onSelect={entry.run}>
+      <M.Item key={i} className={css.item} data-tone={entry.tone} disabled={entry.disabled} title={entry.disabled ? entry.why : undefined} onSelect={entry.run}>
         {entry.checked !== undefined ? entry.checked ? <Check size={14} /> : <i style={{ width: 14 }} /> : entry.icon}
         <span>{entry.label}</span>
-        {entry.shortcut && <kbd>{printCombo(entry.shortcut)}</kbd>}
+        {entry.shortcut && <Key of={entry.shortcut} />}
       </M.Item>
     );
   });

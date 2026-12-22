@@ -18,9 +18,9 @@ it('finds each moment a new picture comes once, and no titles', () => {
 });
 
 it('starts a sound on the cut and does not put it there twice', () => {
-  expect(cues(seq, { id: 'pop', duration: 0.2 })).toEqual([{ at: 1, from: 0 }, { at: 2, from: 0 }]);
+  expect(cues(seq, { id: 'pop' })).toEqual([{ at: 1, from: 0 }, { at: 2, from: 0 }]);
 });
 
 it('lets a riser end on the cut, without its beginning where there is no room', () => {
-  expect(cues(seq, { id: 'riser', duration: 2 }, 'riser')).toEqual([{ at: 0, from: 1 }, { at: 0, from: 0 }, { at: 1, from: 0 }]);
+  expect(cues(seq, { id: 'riser' }, 2)).toEqual([{ at: 0, from: 1 }, { at: 0, from: 0 }, { at: 1, from: 0 }]);
 });

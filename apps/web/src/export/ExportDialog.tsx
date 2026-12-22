@@ -31,7 +31,7 @@ function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string
   const start = () => {
     const ready = form.files.filter((f) => !f.stop);
     if (!ready.length || form.impossible) return;
-    startExports(ready.map(({ seq, name }) => ({ sequenceId: seq.id, name, settings: form.settings })));
+    startExports(ready.map(({ seq, name, settings }) => ({ sequenceId: seq.id, name, settings })));
     go('files');
   };
   return (

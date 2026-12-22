@@ -3,11 +3,13 @@
  * the records of opened projects stay in memory.
  */
 import { isId, type Asset, type Bin, type MediaFile } from '@cutroom/core';
-import { mkdir, readdir, rename, rm } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { copyFile, mkdir, readdir, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
+import { z } from 'zod';
 import type { EventHub } from './events';
 import { notFound } from './errors';
-import { exists, Lock, readJson, TEMP_SUFFIX, writeAtomic } from './files';
+import { exists, linkOrCopy, Lock, readJson, TEMP_SUFFIX, writeAtomic } from './files';
 import type { Paths } from './paths';
 import type { Facts } from './probe';
 
@@ -24,6 +26,8 @@ export interface AssetRecord {
   facts?: Facts;
   /** Whether any pixel is see-through. Undefined until it was looked at. */
   clear?: boolean;
+  /** It came with a project from another computer. What it is has to be found out here first. */
+  unseen?: boolean;
   problems?: Partial<Record<Step, string>>;
   /** Folders it was imported with, to rebuild them when the browser was closed before it could save them. */
   bins?: Bin[];
@@ -35,6 +39,33 @@ export interface AssetRecord {
 }
 
 const FILE = 'asset.json';
+export const TRANSCRIPT = 'transcript.json';
+const seconds = z.number().min(0);
+export const transcriptShape = z.object({
+  assetId: z.string(), language: z.string().max(40), provider: z.string().max(100),
+  words: z.array(z.object({ text: z.string().max(1000), start: seconds, end: seconds, speaker: z.string().max(200).optional(), confidence: z.number().optional() })),
+});
+
+/** The asset with the addresses of its files, which are found under `base`. */
+export function addressed({ asset, files, edition }: AssetRecord, base: string): Asset {
+  const version = edition ? `?v=${edition}` : '';
+  return structuredClone({ ...asset, files: Object.fromEntries(Object.entries(files).map(([file, name]) => [file, `${base}/${asset.id}/${encodeURIComponent(name)}${version}`])) });
+}
+
+/**
+ * Copies everything stored about a piece of media into another folder, where the disk allows it without taking extra space. A linked
+ * original stays where it is unless it is wanted too: then the copy no longer needs the file it was linked to.
+ */
+export async function copyMedia({ files, linked }: AssetRecord, from: string, to: string, withLinked = false): Promise<void> {
+  await mkdir(to, { recursive: true });
+  for (const name of [...Object.entries(files).flatMap(([file, name]) => (file === 'original' && linked ? [] : [name])), TRANSCRIPT]) {
+    await linkOrCopy(join(from, name), join(to, name)).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+  }
+  // A real copy, because other programs may change that file in place.
+  if (linked && withLinked) await copyFile(linked.path, join(to, files.original!), constants.COPYFILE_FICLONE);
+}
 
 export class Library {
   private readonly projects = new Map<string, Promise<Map<string, AssetRecord>>>();
@@ -74,9 +105,8 @@ export class Library {
   }
 
   /** The asset as the browser sees it. */
-  asset(projectId: string, { asset, files, edition }: AssetRecord): Asset {
-    const version = edition ? `?v=${edition}` : '';
-    return structuredClone({ ...asset, files: Object.fromEntries(Object.entries(files).map(([file, name]) => [file, `/media/${projectId}/${asset.id}/${encodeURIComponent(name)}${version}`])) });
+  asset(projectId: string, record: AssetRecord): Asset {
+    return addressed(record, `/media/${projectId}`);
   }
 
   /** Where a file is on this computer, or null when there is none. Linked originals stay where they are. */

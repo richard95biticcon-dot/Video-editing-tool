@@ -1,7 +1,9 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
 import { CAPTION_PRESETS, captionFixes, captionPreset, inkOn, pageWords, retimeWords, wordsText } from '../captions';
+import { changeCard, rewriteCard } from '../cards';
 import { makeClip } from '../defaults';
+import { dresser, keepEmoji } from '../dress';
 import { nearestWeight } from '../fonts';
 import { refScale } from '../layout';
 import { motionPreset } from '../motion';
@@ -46,7 +48,7 @@ const captionPresetId = z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...s
 const presetList = TITLE_PRESETS.map((p) => `${p.id} (${p.group.toLowerCase()}, e.g. "${p.sample.replace(/\n/g, ' / ')}")`).join('; ');
 const captionList = CAPTION_PRESETS.map((p) => `${p.id}: ${p.use}`).join('; ');
 
-function motions(ctx: CommandContext, clip: Clip, input: { in?: z.output<typeof motionIn> | null | undefined; out?: z.output<typeof motionIn> | null | undefined; loop?: z.output<typeof motionLoop> | null | undefined }): void {
+export function motions(ctx: CommandContext, clip: Clip, input: { in?: z.output<typeof motionIn> | null | undefined; out?: z.output<typeof motionIn> | null | undefined; loop?: z.output<typeof motionLoop> | null | undefined }): void {
   for (const [key, value] of [['motionIn', input.in], ['motionOut', input.out], ['motionLoop', input.loop]] as const) {
     if (value === null) delete clip[key];
     if (!value) continue;
@@ -68,6 +70,7 @@ function setTrackPreset(track: Track, id: string): void {
   const next = captionPreset(id);
   // Someone who has moved the captions out of the way of a face does not want them to jump back with a new font.
   track.captionStyle = old && old.preset !== id && old.y !== captionPreset(old.preset).y ? { ...next, y: old.y } : next;
+  if (old?.speakerColors) track.captionStyle.speakerColors = true;
 }
 
 /** Lifts captions that the app would cover with its own buttons. */
@@ -98,6 +101,7 @@ export function layCaptions(ctx: CommandContext, track: Track, words: (Transcrip
   // A page stays up a moment after its last word, but never past everything else: that would end the video on black.
   const last = Math.max(0, ...ctx.seq.tracks.filter((t) => t !== track).flatMap((t) => t.clips.map(clipEnd))) || Infinity;
   let cursor = 0;
+  const dress = dresser(ctx.project, ctx.transcripts);
   for (const page of pageWords(words, { maxWords, maxChars: Math.max(8, maxChars) })) {
     const start = Math.max(cursor, ctx.frames(page.start));
     const end = Math.max(start + 1, Math.min(ctx.frames(page.end), last));
@@ -112,6 +116,7 @@ export function layCaptions(ctx: CommandContext, track: Track, words: (Transcrip
         style: {},
       },
     });
+    dress(clip.caption!);
     clearRange(track, start, end, ctx.fps, ctx.clipId);
     insertClip(track, clip);
     ids.push(clip.id);
@@ -277,8 +282,10 @@ export const graphicsCommands = [
       const track = captionTrack(ctx);
       const style = styleCaptions(ctx, track, input.preset);
       if (input.maxWords) style.maxWords = input.maxWords;
+      const giveBack = keepEmoji(track);
       track.clips = [];
       const ids = layCaptions(ctx, track, words, style.maxWords);
+      giveBack();
       if (input.emphasize?.length) {
         const wanted = new Set(input.emphasize.flatMap((w) => w.toLowerCase().split(/\s+/)).map((w) => w.replace(/[^\p{L}\p{N}%$€£]/gu, '')).filter(Boolean));
         for (const clip of track.clips) for (const word of clip.caption!.words) if (wanted.has(word.text.toLowerCase().replace(/[^\p{L}\p{N}%$€£]/gu, ''))) word.emphasis = true;
@@ -418,7 +425,7 @@ export const graphicsCommands = [
 
   command({
     name: 'replace_words', title: 'Find and replace', group: 'text',
-    description: 'Finds and replaces wording across captions and titles, for example to fix how a brand name was transcribed.',
+    description: 'Finds and replaces wording across captions, titles and graphics, for example to fix how a brand name was transcribed.',
     input: z.object({ find: z.string().min(1).max(200), replace: z.string().max(200), captions: z.boolean().default(true), titles: z.boolean().default(true), remember: z.boolean().default(false).describe('Also write it this way in every future transcript and caption of this project. Use it for names.') }),
     run(ctx, input) {
       const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${input.find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
@@ -430,6 +437,7 @@ export const graphicsCommands = [
             const next = swap(clip.text.text);
             if (next !== clip.text.text) clip.text.text = next;
           }
+          if (input.titles && clip.card) changeCard(clip, (card) => rewriteCard(card, swap));
           if (input.captions && clip.caption) {
             const old = wordsText(clip.caption.words);
             const next = swap(old);

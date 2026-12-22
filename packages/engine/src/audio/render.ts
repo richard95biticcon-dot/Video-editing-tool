@@ -1,7 +1,8 @@
 /** Mixes a range of a sequence to memory, faster than it plays and without the speakers. */
+import type { Project, Sequence, SoundGroup } from '@cutroom/core';
 import type { MixOptions } from '../contract';
 import { breathe } from '../media/breathe';
-import { master } from './loudness';
+import { levelling, type Levelling, master } from './loudness';
 import { Mixer } from './mixer';
 import { RATE, SoundLibrary, stereo, type Sound, type Stereo } from './sound';
 import { Resampled } from './stretch';
@@ -25,14 +26,36 @@ export async function loaded(sound: Sound, from: number, to: number): Promise<vo
 }
 
 /** The sound of a sequence between two frames. Throws, naming the media, when a sound cannot be read. */
-export async function renderMix({ project, sequenceId, mediaUrl, from, to, sampleRate = RATE, master: finish = true, signal }: MixOptions): Promise<AudioBuffer> {
-  signal?.throwIfAborted();
+export async function renderMix(options: MixOptions): Promise<AudioBuffer> {
+  const { project, sequenceId, sampleRate = RATE, only, master: finish = true } = options;
   const seq = project.sequences[sequenceId];
   if (!seq) throw new Error('This sequence is no longer in the project. Open another one and export that.');
-  const mixer = new Mixer(new SoundLibrary({ mediaUrl, strict: true }));
+  // One part of the mix is levelled exactly as the whole is, so that all parts together are the whole again.
+  const level = only && finish ? await levelOf(options, seq) : null;
+  const mix = await mixed(options, seq, only);
+  if (level) level(mix, 0, mix.left.length);
+  else if (finish) master(mix, RATE, seq.loudness);
+  return toBuffer(mix, sampleRate);
+}
+
+/** Kept as long as the project does not change, because the other parts are usually asked for next. */
+const levels = new WeakMap<Project, Map<string, Levelling>>();
+
+async function levelOf(options: MixOptions, seq: Sequence): Promise<Levelling> {
+  const known = levels.get(options.project) ?? new Map<string, Levelling>();
+  levels.set(options.project, known);
+  const key = [options.sequenceId, options.from, options.to].join();
+  const level = known.get(key) ?? levelling(await mixed(options, seq), RATE, seq.loudness);
+  known.set(key, level);
+  return level;
+}
+
+async function mixed({ project, sequenceId, mediaUrl, from, to, signal }: MixOptions, { fps }: Sequence, only?: SoundGroup): Promise<Stereo> {
+  signal?.throwIfAborted();
+  const mixer = new Mixer(new SoundLibrary({ mediaUrl, strict: true }), [], only);
   mixer.update(project, sequenceId);
-  const first = frameToSample(from, seq.fps);
-  const length = Math.max(1, frameToSample(to, seq.fps) - first);
+  const first = frameToSample(from, fps);
+  const length = Math.max(1, frameToSample(to, fps) - first);
   const mix = stereo(length);
   for (let at = 0; at < length; at += PORTION) {
     const count = Math.min(PORTION, length - at);
@@ -44,8 +67,7 @@ export async function renderMix({ project, sequenceId, mediaUrl, from, to, sampl
     await loaded(mixer, first + at, first + at + count);
     mixer.read(first + at, count, { left: mix.left.subarray(at), right: mix.right.subarray(at) });
   }
-  if (finish) master(mix, RATE, seq.loudness);
-  return toBuffer(mix, sampleRate);
+  return mix;
 }
 
 function toBuffer(mix: Stereo, sampleRate: number): AudioBuffer {

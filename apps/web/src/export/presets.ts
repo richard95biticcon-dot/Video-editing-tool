@@ -51,6 +51,7 @@ export const PRESETS: readonly Preset[] = [
 
   { id: 'still', name: 'Still picture', about: 'One frame, for a cover or a thumbnail.', group: 'part', settings: { ...DEFAULTS, format: 'jpg' } },
   { id: 'sound', name: 'Sound only', about: 'The finished mix as a file of its own.', group: 'part', settings: { ...DEFAULTS, format: 'mp3' } },
+  { id: 'stems', name: 'Separate sound files', about: 'Voices, music and effects in a file each, to go on in another sound program. They start together, are equally long and add up to the mix.', group: 'part', settings: { ...DEFAULTS, format: 'wav', sound: 'apart' } },
   { id: 'captions', name: 'Captions file', about: 'To upload beside a video, so that people can switch the captions on and off.', group: 'part', settings: { ...DEFAULTS, format: 'srt' } },
   { id: 'edit', name: 'Premiere, Resolve (XML)', about: 'The edit itself, to go on in another program. It points at your media files, so keep them where they are.', group: 'part', settings: { ...DEFAULTS, format: 'xml' } },
 ];

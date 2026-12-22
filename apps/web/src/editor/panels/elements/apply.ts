@@ -5,6 +5,7 @@ import type { DragPayload } from '../../../lib/drag';
 import { toast } from '../../../state/app';
 import { getProject, getSequence, run, runTogether, select, useProjectStore } from '../../../state/project';
 import { currentFrame, currentSeconds } from '../../../state/transport';
+import { showGraphic } from '../../inspector/Graphic';
 import { spot } from '../subject';
 import type { Act, Element, Spot } from './build';
 import { asClip } from './nested';
@@ -14,11 +15,11 @@ type Place = Parameters<Extract<DragPayload, { type: 'build' }>['build']>[0];
 
 const visible = (id: string | undefined): boolean => !!id && ['image', 'video'].includes(getProject().assets[id]?.kind ?? '');
 
-/** The pictures an element needs: those of the selected clips when there are enough, else the person chooses. */
+/** The pictures an element needs: the selected clips when there are enough, else the person chooses files. */
 async function choosePictures(wanted: string[]): Promise<string[] | null> {
   const { selection } = useProjectStore.getState();
   const clips = getSequence().tracks.flatMap((t) => t.clips).filter((c) => selection.includes(c.id) && visible(c.assetId)).sort((a, b) => a.start - b.start);
-  if (clips.length === wanted.length) return clips.map((c) => c.assetId!);
+  if (clips.length === wanted.length) return clips.map((c) => c.id);
   const chosen: string[] = [];
   for (const title of wanted) {
     const [id] = await pickAssets({ title, kinds: ['image', 'video'] });
@@ -47,7 +48,10 @@ export async function add(element: Element, place?: Place): Promise<void> {
     ids = element.build(act, where, getProject(), pictures);
     if (ids.length > 1) act('link_clips', { clipIds: ids, action: 'group' });
   });
-  if (done) select(ids);
+  if (!done) return;
+  select(ids);
+  // Most of what there is to fill in now cannot be seen on the first frame of an entrance.
+  if (!place) showGraphic(ids[0]!);
 }
 
 export const drag = (element: Element): DragPayload => ({ type: 'build', kind: 'video', seconds: element.whole ? lengthOf(getSequence()) || element.seconds : element.seconds, build: (place) => void add(element, place) });

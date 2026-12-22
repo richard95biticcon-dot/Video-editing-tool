@@ -1,10 +1,15 @@
 import { TRANSITIONS, clipEnd, findClip, type Clip, type Track, type Transition } from '@cutroom/core';
+import { saveEntry } from '../../shelf';
 import { useApp } from '../../state/app';
 import { getProject, getSequence, run, select, setFocus, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
 import { askCopilot, openGenerate, openLeft, setView, showInLibrary } from '../../state/view';
+import { openSearch } from '../../search/store';
 import type { MenuEntry } from '../../ui';
-import { addMarker, canPaste, copiedClips, copy, cut, duplicate, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
+import { recordingEntries } from '../cameras/actions';
+import { addMarker, canPaste, copiedClips, copy, cut, duplicate, extendToPlayhead, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
+import { fitInto, matchFrame, partFor } from '../sourceLink';
+import { gapAt } from '../where';
 import { frameAt, secondsOf } from './view';
 
 const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
@@ -16,9 +21,12 @@ export const transitionEntries = (choose: (id: string) => void, current?: string
   }));
 
 function clipMenu(clip: Clip, track: Track): MenuEntry[] {
-  const { selection } = useProjectStore.getState();
-  if (!selection.includes(clip.id)) select([clip.id]);
-  const ids = useProjectStore.getState().selection;
+  if (!useProjectStore.getState().selection.includes(clip.id)) select([clip.id]);
+  return clipEntries(clip, track, useProjectStore.getState().selection);
+}
+
+/** What can be done with a selected clip and whatever is selected with it. The command search offers the same. */
+export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[] {
   const many = ids.length > 1;
   const project = getProject();
   const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
@@ -30,11 +38,12 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
   const joined = !!previous && clipEnd(previous) === clip.start;
   const copied = copiedClips()[0];
   return [
-    { label: 'Split at playhead', shortcut: 's', disabled: !inside, run: () => split() },
-    { label: 'Copy', shortcut: 'mod+c', run: () => void copy() },
-    { label: 'Cut', shortcut: 'mod+x', run: cut },
-    { label: 'Duplicate', shortcut: 'mod+d', run: duplicate },
-    { label: 'Paste look', shortcut: 'mod+shift+v', disabled: !copied || ids.includes(copied.id), run: () => pasteAttributes() },
+    { label: 'Split at playhead', shortcut: 'edit.split', disabled: !inside, why: 'The playhead is not inside this clip.', run: () => split() },
+    { label: 'Bring the nearest edge to the playhead', shortcut: 'edit.extend', disabled: at === clip.start || at === clipEnd(clip), why: 'An edge is already at the playhead.', run: extendToPlayhead },
+    { label: 'Copy', shortcut: 'edit.copy', run: () => void copy() },
+    { label: 'Cut', shortcut: 'edit.cut', run: cut },
+    { label: 'Duplicate', shortcut: 'edit.duplicate', run: duplicate },
+    { label: 'Paste look', shortcut: 'edit.paste-look', disabled: !copied || ids.includes(copied.id), why: 'Copy another clip first.', run: () => pasteAttributes() },
     'line',
     timed && !many && { label: 'Speed', items: [
       ...SPEEDS.map((s): MenuEntry => ({ label: `${s * 100}%`, checked: !clip.ramp && clip.speed === s, run: () => void run('set_speed', { clipId: clip.id, speed: s }) })),
@@ -42,8 +51,9 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
       { label: 'Reverse', checked: clip.reversed, run: () => void run('set_speed', { clipId: clip.id, reversed: !clip.reversed }) },
       { label: 'More speed settings', run: () => setView({ rightTab: 'inspector' }) },
     ] },
-    clip.kind === 'video' && !many && { label: 'Freeze this frame', disabled: !inside, run: freeze },
-    clip.kind === 'video' && asset?.hasAudio && !clip.linkId && !many && { label: 'Detach audio', run: () => void run('detach_audio', { clipId: clip.id }) },
+    clip.kind === 'video' && !many && { label: 'Freeze this frame', shortcut: 'edit.freeze', disabled: !inside, why: 'The playhead is not inside this clip.', run: freeze },
+    clip.kind === 'video' && asset?.hasAudio && !clip.linkId && !many && { label: 'Detach audio', shortcut: 'edit.detach', run: () => void run('detach_audio', { clipId: clip.id }) },
+    ...recordingEntries(clip, ids),
     clip.kind !== 'audio' && { label: joined ? 'Transition from previous clip' : 'Fade or wipe in', items: transitionEntries((type) => void run('set_transition', { clipIds: ids, type }), clip.transitionIn?.type) },
     'line',
     many && { label: 'Group', run: () => void run('link_clips', { clipIds: ids, action: 'group' }) },
@@ -52,16 +62,18 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
     !!clip.groupId && { label: 'Ungroup', run: () => void run('link_clips', { clipIds: ids, action: 'ungroup' }) },
     track.kind === 'video' && { label: many ? 'Nest these clips' : 'Nest', run: () => void run('nest_clips', { clipIds: ids, name: many ? 'Nested clips' : clip.name }) },
     !!clip.sequenceId && { label: 'Open nested sequence', run: () => void run('activate_sequence', { sequenceId: clip.sequenceId! }) },
+    saveEntry(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     'line',
+    asset && !many && { label: 'Show this frame in its file', shortcut: 'edit.match', disabled: at < clip.start || at >= clipEnd(clip), why: 'The playhead is not on this clip.', run: matchFrame },
     asset && !many && { label: 'Show in media library', run: () => showInLibrary(asset.id) },
     asset?.hasTranscript && !many && { label: 'Edit by transcript', run: () => openLeft('transcript') },
     { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') },
     'line',
     { label: 'Select everything after', run: () => selectForward(clip, null) },
-    { label: clip.enabled ? 'Turn off' : 'Turn on', shortcut: 'shift+e', run: toggleEnabled },
-    (asset?.hasAudio || clip.kind === 'sequence') && { label: clip.audio.muted ? 'Unmute' : 'Mute', shortcut: 'shift+m', run: toggleMuted },
-    { label: 'Delete', shortcut: 'del', tone: 'danger', run: () => remove(false) },
-    { label: 'Delete and close gap', shortcut: 'shift+del', tone: 'danger', run: () => remove(true) },
+    { label: clip.enabled ? 'Turn off' : 'Turn on', shortcut: 'edit.enable', run: toggleEnabled },
+    (asset?.hasAudio || clip.kind === 'sequence') && { label: clip.audio.muted ? 'Unmute' : 'Mute', shortcut: 'edit.mute', run: toggleMuted },
+    { label: 'Delete', shortcut: 'edit.delete', tone: 'danger', run: () => remove(false) },
+    { label: 'Delete and close gap', shortcut: 'edit.ripple-delete', tone: 'danger', run: () => remove(true) },
   ];
 }
 
@@ -69,13 +81,16 @@ function gapMenu(track: Track | undefined, frame: number): MenuEntry[] {
   const before = track?.clips.filter((c) => clipEnd(c) <= frame).at(-1);
   const after = track?.clips.find((c) => c.start > frame);
   const gap = track && after ? { start: secondsOf(before ? clipEnd(before) : 0), end: secondsOf(after.start) } : null;
+  const slot = track && gapAt(track, frame);
+  const source = track && partFor(track);
   return [
-    { label: 'Paste here', shortcut: 'mod+v', disabled: !canPaste(), run: () => {
+    { label: 'Paste here', shortcut: 'edit.paste', disabled: !canPaste(), why: 'Copy a clip first.', run: () => {
       seek(frame);
       paste();
     } },
     gap && track && { label: 'Close this gap', disabled: track.locked, run: () => void run('move_clips', { clipIds: track.clips.filter((c) => c.start >= after!.start).map((c) => c.id), by: gap.start - gap.end }) },
     gap && { label: 'Close this gap on every track', run: () => void run('delete_ranges', { ranges: [gap], includeMusic: true }) },
+    slot && source && { label: `Fit "${source.name}" into this gap`, disabled: track.locked, why: 'This track is locked.', run: () => fitInto(slot, source) },
     'line',
     { label: 'Add title here', run: () => {
       seek(frame);
@@ -126,12 +141,13 @@ function markerMenu(id: string): MenuEntry[] {
 const rulerMenu = (frame: number): MenuEntry[] => {
   const { inPoint, outPoint } = getSequence();
   return [
-    { label: 'Set in point here', shortcut: 'i', run: () => void run('set_range', { in: secondsOf(frame) }) },
-    { label: 'Set out point here', shortcut: 'o', run: () => void run('set_range', { out: secondsOf(frame) }) },
-    { label: 'Clear in and out', shortcut: 'shift+x', disabled: inPoint === null && outPoint === null, run: () => markRange('clear') },
+    { label: 'Set in point here', shortcut: 'edit.mark-in', run: () => void run('set_range', { in: secondsOf(frame) }) },
+    { label: 'Set out point here', shortcut: 'edit.mark-out', run: () => void run('set_range', { out: secondsOf(frame) }) },
+    { label: 'Clear in and out', shortcut: 'edit.mark-clear', disabled: inPoint === null && outPoint === null, why: 'Neither is set.', run: () => markRange('clear') },
     'line',
-    { label: 'Add marker here', shortcut: 'm', run: () => void run('add_marker', { at: secondsOf(frame) }) },
-    { label: 'Keyboard shortcuts', shortcut: '?', run: () => useApp.setState({ shortcutsOpen: true }) },
+    { label: 'Add marker here', shortcut: 'edit.marker', run: () => void run('add_marker', { at: secondsOf(frame) }) },
+    { label: 'Find anything', shortcut: 'app.search', run: openSearch },
+    { label: 'Keyboard shortcuts', shortcut: 'app.keys', run: () => useApp.setState({ shortcutsOpen: true }) },
   ];
 };
 

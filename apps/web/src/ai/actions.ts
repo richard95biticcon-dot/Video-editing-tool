@@ -6,8 +6,8 @@ import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momen
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
-import { jobDone, setJobs, toast } from '../state/app';
-import { getProject, getSequence, mergeAsset, run, useProjectStore, type RunOptions } from '../state/project';
+import { jobDone, setJobs, toast, useApp } from '../state/app';
+import { fetchTranscript, getProject, getSequence, mergeAsset, run, useProjectStore, type RunOptions } from '../state/project';
 import { runTask } from '../state/tasks';
 import { make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
 
@@ -23,8 +23,22 @@ export interface TranscribeOptions extends MakeOptions {
   language?: string;
 }
 
+/** Waits for the transcripts that are being made at the moment. Starts none, and does not mind when one fails. */
+export async function awaitTranscripts(assetIds: string[]): Promise<void> {
+  const { transcripts } = useProjectStore.getState();
+  const jobs = Object.values(useApp.getState().jobs).filter((j) => j.kind === 'transcribe' && (j.status === 'queued' || j.status === 'running'));
+  await Promise.allSettled([...new Set(assetIds)].map(async (id) => {
+    const job = !transcripts[id] && jobs.find((j) => j.assetId === id || j.request?.inputs?.audio === id || j.title === `Transcript of ${assetOf(id).name}`);
+    if (!job) return;
+    await jobDone(job.id);
+    await fetchTranscript(id);
+  }));
+}
+
 /** Makes sure these have transcripts, asking about the price once for all of them. False when the person said no. */
 export async function ensureTranscripts(assetIds: string[], { modelId, language, ...options }: TranscribeOptions = {}): Promise<boolean> {
+  // Nobody should pay twice for the same words.
+  await awaitTranscripts(assetIds);
   const { transcripts } = useProjectStore.getState();
   const missing = [...new Set(assetIds)].map(assetOf).filter((a) => !transcripts[a.id] && a.hasAudio);
   if (!missing.length) return true;

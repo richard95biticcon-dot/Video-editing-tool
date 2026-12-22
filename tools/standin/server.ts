@@ -6,10 +6,13 @@ import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { findTools } from '../../apps/server/src/locate';
+import { tar, untar } from '../../apps/server/src/tar';
 import * as core from '../../packages/core/src/index';
+import { makeShelf } from './shelf';
 
 const here = dirname(fileURLToPath(import.meta.url));
 /** Made by start.ts, and thrown away without loss. */
@@ -107,6 +110,7 @@ const priceOf = (r: core.GenerateRequest) => {
 };
 const sockets = new Set<{ send(data: string): void }>();
 const publish = (event: core.ServerEvent) => { for (const x of sockets) x.send(JSON.stringify(event)); };
+const shelf = makeShelf(projects, publish);
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 type Entry = { project: core.Project; rev: number; jobs: core.Job[]; assets: Map<string, core.Asset> };
 const assetOf = (entry: Entry, id: string) => entry.assets.get(id) ?? entry.project.assets[id]!;
@@ -167,15 +171,26 @@ mkdirSync(uploads, { recursive: true });
 function receive(entry: Entry, url: URL, bytes: Buffer) {
   const name = url.searchParams.get('name') ?? 'file';
   const id = core.makeId('ast');
-  const file = `${id}.${name.split('.').pop()}`;
+  let file = `${id}.${name.split('.').pop()}`;
   writeFileSync(join(uploads, file), bytes);
-  let facts: { streams: { codec_type: string; width?: number; height?: number; avg_frame_rate?: string }[]; format: { duration?: string } };
-  try { facts = JSON.parse(execFileSync(findTools().ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', join(uploads, file)]).toString()); } catch { return { assets: [], bins: [], skipped: [{ name, reason: 'This is not a video, picture or sound file.' }] }; }
+  let facts: { streams: { codec_type: string; width?: number; height?: number; avg_frame_rate?: string }[]; format: { duration?: string; format_name?: string } };
+  const probed = () => JSON.parse(execFileSync(findTools().ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', join(uploads, file)]).toString());
+  try {
+    facts = probed();
+    // What a browser records does not know its own length. Packed once more, it does.
+    if (!facts.format.duration && /matroska/.test(facts.format.format_name ?? '')) {
+      const from = join(uploads, file);
+      execFileSync(findTools().ffmpeg, ['-v', 'error', '-y', '-i', from, '-c', 'copy', join(uploads, (file = `${id}-whole.mkv`))]);
+      facts = probed();
+    }
+  } catch { return { assets: [], bins: [], skipped: [{ name, reason: 'This is not a video, picture or sound file.' }] }; }
   const v = facts.streams.find((x) => x.codec_type === 'video');
   const a = facts.streams.find((x) => x.codec_type === 'audio');
   const still = v && /\.(png|jpe?g|webp|gif|avif)$/i.test(name);
   const [num, den] = (v?.avg_frame_rate ?? '0/1').split('/').map(Number);
-  const link = `/uploads/${file}`;
+  // What a browser records may claim 1000 pictures a second. That is the step of its clock.
+  const fps = num! / den! > 120 ? 30 : num! / den!;
+  const link =`/uploads/${file}`;
   const bins: core.Bin[] = [];
   let binId = url.searchParams.get('binId');
   for (const part of (url.searchParams.get('path') ?? '').split('/').filter(Boolean)) {
@@ -183,11 +198,17 @@ function receive(entry: Entry, url: URL, bytes: Buffer) {
     const found = known.find((b) => b.name === part && b.parentId === binId);
     if (!found) { const bin = { id: core.makeId('bin'), name: part, parentId: binId }; bins.push(bin); madeBins.push(bin); binId = bin.id; } else binId = found.id;
   }
-  const asset = core.makeAsset({ id, kind: still ? 'image' : v ? 'video' : 'audio', name, binId, mime: '', sizeBytes: bytes.length, duration: still ? 0 : Number(facts.format.duration ?? 0), width: v?.width ?? 0, height: v?.height ?? 0, fps: still || !v ? 0 : num! / den!, hasVideo: !!v, hasAudio: !!a, files: { original: link, ...(still ? { poster: link } : {}) }, ...(url.searchParams.get('role') ? { role: url.searchParams.get('role') as core.AssetRole } : {}) });
+  const asset = core.makeAsset({ id, kind: still ? 'image' : v ? 'video' : 'audio', name, binId, mime: '', sizeBytes: bytes.length, duration: still ? 0 : Number(facts.format.duration ?? 0), width: v?.width ?? 0, height: v?.height ?? 0, fps: still || !v ? 0 : fps, hasVideo: !!v, hasAudio: !!a, files: { original: link, ...(still ? { poster: link } : {}) }, ...(url.searchParams.get('role') ? { role: url.searchParams.get('role') as core.AssetRole } : {}) });
   entry.assets.set(id, asset);
   return { assets: [asset], bins, skipped: [] };
 }
 const madeBins: core.Bin[] = [];
+const pack = (project: core.Project) => tar([[core.PACK_MARK, { app: 'cutroom', format: 1 }], ['project.json', project]].map(([name, value]) => { const from = Buffer.from(JSON.stringify(value)); return { name: name as string, size: from.length, from }; }));
+async function unpack(raw: Buffer): Promise<core.Project> {
+  let found = '';
+  for await (const { name, body } of untar(Readable.from([raw]))) for await (const part of body) if (name === 'project.json') found += part.toString('latin1');
+  return JSON.parse(Buffer.from(found, 'latin1').toString()) as core.Project;
+}
 const STOCK: core.StockItem[] = Array.from({ length: 8 }, (_, i) => ({ id: `s${i}`, provider: 'pexels', kind: 'video', title: ['Coffee being poured', 'Hands typing', 'City at dusk', 'Kitchen counter', 'Runner at dawn', 'Pan on a stove', 'Unboxing', 'Morning light'][i]!, previewUrl: `/media/${i % 2 ? 'wide' : 'tall'}.poster.jpg`, previewVideoUrl: `/media/${i % 2 ? 'wide' : 'tall'}.mp4`, width: i % 2 ? 1280 : 720, height: i % 2 ? 720 : 1280, duration: 8 + i, author: 'Kim Lee', authorUrl: 'https://example.com', pageUrl: 'https://example.com', downloadUrl: `/media/${i % 2 ? 'wide' : 'tall'}.mp4` }));
 
 const server = createServer((req, res) => {
@@ -244,9 +265,24 @@ const server = createServer((req, res) => {
       holder.jobs = holder.jobs.map((j) => (j === job ? next : j)); publish({ type: 'job', job: next }); return json({ job: next });
     }
     if (route === 'projects' && req.method === 'GET') return json([...projects.values()].map(({ project: p }) => ({ id: p.id, name: p.name, kind: p.kind, createdAt: p.createdAt, updatedAt: p.updatedAt, assetCount: Object.keys(p.assets).length, sequenceCount: Object.keys(p.sequences).length, posterUrl: p.kind === 'edit' ? '/media/tall.poster.jpg' : p.kind === 'clip' ? '/media/wide.poster.jpg' : null })));
-    if (route === 'projects') { const { kind, name } = JSON.parse(body); const project = core.makeProject(name, kind); const entry = { project, rev: 1, jobs: [], assets: new Map<string, core.Asset>() }; projects.set(project.id, entry); return json(entry); }
+    const kept = shelf(req.method!, parts.slice(1), body);
+    if (kept) return json(kept.value, kept.status);
+    // The real file is an archive with the media in it. Every project here uses the same media, so the project alone will do.
+    if (route === 'projects/open') {
+      const sent = await unpack(raw);
+      const opened = { project: { ...sent, id: core.makeId('prj'), name: `${sent.name} 2` }, rev: 1, jobs: [], assets: new Map<string, core.Asset>() };
+      projects.set(opened.project.id, opened);
+      return json(opened);
+    }
     const entry = projects.get(parts[2] ?? '');
     if (!entry) return json({ error: { code: 'not_found', message: 'This project does not exist.' } }, 404);
+    if (parts[3] === 'pack') {
+      const whole = { ...entry.project, assets: { ...entry.project.assets, ...Object.fromEntries(entry.assets) } };
+      if (parts[4] === 'file') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'content-disposition': `attachment; filename="project${core.PACK_ENDING}"` }); pack(whole).pipe(res); return; }
+      const ready = Object.values(whole.assets).filter((a) => a.status === 'ready');
+      const sizeBytes = ready.reduce((sum, a) => sum + a.sizeBytes, 0);
+      return json({ name: `${whole.name}${core.PACK_ENDING}`, sizeBytes, smallBytes: sizeBytes * 0.6, files: ready.length, versions: 1, lost: [], unfinished: Object.values(whole.assets).filter((a) => a.status === 'processing').map((a) => a.name) } satisfies core.PackFacts);
+    }
     if (parts[5] === 'transcript') {
       if (req.method === 'PUT') { saved.set(parts[4]!, JSON.parse(body)); const asset = change(entry, parts[4]!, { hasTranscript: true }); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); return json({ asset }); }
       const mine = saved.get(parts[4]!);
@@ -273,7 +309,6 @@ const server = createServer((req, res) => {
     }
     if (parts.length === 3 && req.method === 'PUT') { const put = JSON.parse(body); if (put.rev !== entry.rev) return json({ error: { code: 'conflict', message: 'Changed elsewhere.' } }, 409); entry.project = put.project; return json({ rev: ++entry.rev }); }
     if (parts.length === 3) return json({ project: { ...entry.project, assets: { ...entry.project.assets, ...Object.fromEntries(entry.assets) } }, rev: entry.rev, jobs: entry.jobs });
-    if (parts[3] === 'backups') return json([{ id: 'b1', savedAt: Date.now() - 3600_000, sizeBytes: 88_000 }]);
     json({ error: { code: 'not_found', message: `The stand-in server has no ${req.method} ${url.pathname}.` } }, 404);
   });
 });

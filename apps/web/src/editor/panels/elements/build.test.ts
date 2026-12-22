@@ -1,6 +1,7 @@
 import { makeAsset, makeProject, makeSequence, runCommand, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
 import { expect, it } from 'vitest';
 import { COMBINATIONS, LOGO, SHAPES, type Act } from './build';
+import { GRAPHICS } from './graphics';
 
 const project = (width: number, height: number): Project => {
   const plain = makeProject('Test', 'edit', {
@@ -12,7 +13,7 @@ const project = (width: number, height: number): Project => {
 
 for (const [width, height] of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
   it(`puts every element together at ${width} by ${height}, in order from the lowest`, () => {
-    for (const element of [...SHAPES, ...COMBINATIONS, LOGO]) {
+    for (const element of [...SHAPES, ...GRAPHICS, ...COMBINATIONS, LOGO]) {
       let now = project(width, height);
       const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
         const result = runCommand(now, name, input);
@@ -30,19 +31,3 @@ for (const [width, height] of [[1080, 1920], [1920, 1080], [1080, 1080]] as cons
     }
   });
 }
-
-it('leaves exactly half of the frame of each picture in a before and after', () => {
-  let now = project(1080, 1920);
-  const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
-    const result = runCommand(now, name, input);
-    now = result.project;
-    return result.output as CommandOutput<N>;
-  };
-  COMBINATIONS.find((c) => c.id === 'before-after')!.build(act, { at: 0, seconds: 3 }, now, ['one', 'two']);
-  const pictures = now.sequences.seq!.tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'image');
-  const shown = pictures.map(({ crop, assetId }) => {
-    const asset = now.assets[assetId!]!;
-    return asset.height * Math.max(1080 / asset.width, 1920 / asset.height) * (1 - crop.top - crop.bottom);
-  });
-  expect(shown.map(Math.round)).toEqual([960, 960]);
-});

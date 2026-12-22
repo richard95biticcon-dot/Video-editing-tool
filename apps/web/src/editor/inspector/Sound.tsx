@@ -12,8 +12,9 @@ import { EQ_BANDS, clamp, curvePath, hzToX, toneResponse, xToHz, type Point } fr
 import { Plot } from './Plot';
 import { Group, Part, Section, openSection } from './section';
 
-const TONE = ['audio.eqLow', 'audio.eqMid', 'audio.eqHigh', 'audio.highpass'];
-const PATHS = ['audio.volume', 'audio.pan', 'audio.channels', 'audio.muted', 'audio.fadeIn', 'audio.fadeOut', 'audio.compress', ...TONE];
+const TONE = ['audio.eqLow', 'audio.eqMid', 'audio.eqHigh'];
+const REPAIR = ['audio.deEss', 'audio.highpass', 'audio.deHum', 'audio.humHz', 'audio.deReverb'];
+const PATHS = ['audio.volume', 'audio.pan', 'audio.channels', 'audio.muted', 'audio.fadeIn', 'audio.fadeOut', 'audio.compress', ...TONE, ...REPAIR];
 
 const CHANNELS = [
   { value: 'stereo' as const, label: 'Stereo' }, { value: 'left' as const, label: 'Left', title: 'The left side in both ears' },
@@ -36,7 +37,7 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
   return (
     <Section
       id="sound" title="Sound" words="audio volume" open={open} summary={muted.value ? 'Muted' : volume.value === null || volume.value === 0 ? undefined : signed(volume.value)} {...resettable('Sound', clips, PATHS)}
-      onReset={() => runEdits('Reset sound', [{ name: 'set_audio', input: { clipIds: ids, volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0 } }])}
+      onReset={() => runEdits('Reset sound', [{ name: 'set_audio', input: { clipIds: ids, volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0, deEss: 0, deHum: 0, humHz: 50, deReverb: 0 } }])}
       aside={<IconButton size="sm" label={muted.value ? 'Unmute' : 'Mute'} icon={muted.value ? <VolumeX size={13} /> : <Volume2 size={13} />} on={!!muted.value} onClick={flip} />}
     >
       <SliderRow clips={clips} path="audio.volume" label="Volume" words="level gain loud db" min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" />
@@ -46,7 +47,8 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
       <SliderRow clips={clips} path="audio.compress" label="Even out" words="compressor compress voice dynamics" title="Compressor: brings quiet and loud words closer together. 40 to 60% suits a phone recording." min={0} max={1} scale={100} unit="%" />
       <Leveller clips={clips} />
       {clips.length === 1 && <CleanVoice clip={clips[0]!} />}
-      <Group id="sound.tone" title="Equaliser" words="eq bass treble tone high-pass rumble" {...resettable('Equaliser', clips, TONE)}><Tone clips={clips} /></Group>
+      <Group id="sound.repair" title="Repair" words="voice fix noise clean" about="Common faults of a recording, each with its own amount. Works on this computer, without a key." {...resettable('Repair', clips, REPAIR)}><Repair clips={clips} /></Group>
+      <Group id="sound.tone" title="Equaliser" words="eq bass treble tone" {...resettable('Equaliser', clips, TONE)}><Tone clips={clips} /></Group>
       <TrackGroup clips={clips} />
     </Section>
   );
@@ -123,7 +125,26 @@ function Tone({ clips }: { clips: Clip[] }) {
         <div className={css.scale}>{[['100 Hz', 100], ['1 kHz', 1000], ['10 kHz', 10000]].map(([text, hz]) => <span key={text} style={{ left: `calc(7px + ${hzToX(Number(hz))} * (100% - 14px))` }}>{text}</span>)}</div>
       </Part>
       {BANDS.map(({ key, name, title }) => <SliderRow key={key} clips={clips} path={`audio.${key}`} label={name} words="eq" title={title} min={-GAIN / 2} max={GAIN / 2} limits={[-GAIN, GAIN]} step={0.5} digits={1} unit="dB" />)}
-      <SliderRow clips={clips} path="audio.highpass" label="Cut rumble" words="high-pass highpass low cut" title="High-pass: takes away everything below. 80 to 100 Hz frees a voice from rumble." min={0} max={400} limits={[0, 1000]} step={5} unit="Hz" />
+    </>
+  );
+}
+
+const MAINS = [{ value: '50' as const, label: '50 Hz', title: '50 Hz: Europe, Asia, Africa, Australia' }, { value: '60' as const, label: '60 Hz', title: '60 Hz: North America, parts of South America and Japan' }];
+
+function Repair({ clips }: { clips: Clip[] }) {
+  const hum = useProperty(clips, 'audio.deHum');
+  const pitch = useProperty(clips, 'audio.humHz');
+  const mains = plain<'50' | '60'>(pitch.value === null ? null : pitch.value > 55 ? '60' : '50', (hz) => pitch.set(Number(hz)), pitch.done);
+  return (
+    <>
+      <SliderRow clips={clips} path="audio.deEss" label="S sounds" words="de-ess deess sibilance sharp" title="Softens sharp S sounds, and leaves everything between them alone. 30 to 60% is enough for most voices." min={0} max={1} scale={100} unit="%" />
+      <SliderRow clips={clips} path="audio.highpass" label="Rumble" words="high-pass highpass low cut wind traffic" title="High-pass: takes away everything below this pitch. 80 to 100 Hz frees a voice from rumble." min={0} max={400} limits={[0, 1000]} step={5} unit="Hz" />
+      <SliderRow clips={clips} path="audio.deHum" label="Hum" words="de-hum buzz mains electricity 50 60 hz" title="Takes out the steady tone that mains current leaves in a recording, with everything above it" min={0} max={1} scale={100} unit="%" />
+      {hum.value !== 0 && <ChoiceRow property={mains} label="Mains" words="hum 50 60 hz" title="The pitch of the hum: that of the current where it was recorded" options={MAINS} />}
+      <SliderRow
+        clips={clips} path="audio.deReverb" label="Room" words="de-reverb dereverb echo hall reverb"
+        title="Turns down what rings on after each word: 3 to 5 dB at 30%, 6 to 15 dB at 100%, least in rooms that echo long. The echo within words stays, and high amounts sound processed. For more, use Clean up this voice." min={0} max={1} scale={100} unit="%"
+      />
     </>
   );
 }

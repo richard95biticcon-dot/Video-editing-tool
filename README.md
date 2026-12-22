@@ -39,6 +39,11 @@ Settings; they stay on your computer. Before anything is paid for, the app shows
 
 For Claude you can also use a sign-in instead of a key: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
 
+## Your projects
+
+They save themselves, in the folder `data/`. To keep one safe, or to go on with it on another computer, choose "Save as one file" in the menu beside its name.
+Everything is in that file, also the media you only linked. On the other computer, open it on the start page.
+
 ## With Claude Code or the Claude app
 
 An assistant you already use can work in it too, with the same tools as the copilot inside. Switch it on under Settings, Other assistants; the page shows the

@@ -1,12 +1,14 @@
 /** Can the text on screen be read, everywhere it will run? */
-import { TITLE_PRESETS, captionHeight, clipEnd, keepSafe, refScale, type Clip, type Sequence, type Track } from '@cutroom/core';
+import {
+  TITLE_PRESETS, captionHeight, cardFields, cardSeconds, cardSize, cardTexts, clipEnd, fieldsInUse, keepSafe, refScale, sourceSpan, type CardField, type Clip, type Sequence, type Track,
+} from '@cutroom/core';
 import { contrast, readableOn } from '../../brandkit/colors';
 import type { Edit } from '../../state/project';
 import { captionStyleOf, during, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
 import { lasts, listed, plain, quote } from '../say';
 import { isMissingShot } from './media';
-import { visible } from './picture';
+import { isDrawn, visible } from './picture';
 
 interface Title {
   clip: Clip;
@@ -15,16 +17,34 @@ interface Title {
   words: number;
   /** Reference pixels, with the clip's own scale. */
   size: number;
+  /** Seconds to read it: in a hurry, and at ease. */
+  needs: { least: number; good: number };
 }
 
-const titles = (c: Context): Title[] =>
-  c.shown.filter((p) => p.clip.text && !isMissingShot(p)).map(({ clip, track }) => {
-    const text = plain(clip.text!.text);
-    return { clip, track, text, words: text.split(' ').filter((w) => /[\p{L}\p{N}]/u.test(w)).length, size: clip.text!.style.size * clip.transform.scale };
-  });
+const needed = (words: number): number => 0.3 + 0.22 * words;
+const comfortable = (words: number): number => Math.round((0.6 + 0.3 * words) * 10) / 10;
 
-/** A close enough guess at the size of a title, as fractions of the frame. The renderer measures the real thing. */
+/** The words on most graphics are about this large. */
+const CARD_LETTERS = 44;
+
+/** Titles and graphics with words on them. */
+const titles = (c: Context): Title[] => c.shown.flatMap((p): Title[] => {
+  const { clip, track } = p;
+  const says = clip.card ? cardTexts(clip.card).map((text) => text.replace(/^>\s*/gm, '')).join(' · ') : clip.text?.text;
+  if (!says || isMissingShot(p)) return [];
+  const text = plain(says);
+  const words = text.split(' ').filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  // A graphic knows how long it takes to play out, and that is always enough.
+  const good = clip.card ? cardSeconds(clip.card) : comfortable(words);
+  return [{ clip, track, text, words, size: (clip.text?.style.size ?? CARD_LETTERS) * clip.transform.scale, needs: { least: Math.min(needed(words), good), good } }];
+});
+
+/** A close enough guess at the size of a title or a graphic, as fractions of the frame. The renderer measures the real thing. */
 export function textBox(clip: Clip, seq: Pick<Sequence, 'width' | 'height'>): { width: number; height: number } {
+  if (clip.card) {
+    const { width, height } = cardSize(clip.card, seq);
+    return { width: (width / seq.width) * clip.transform.scale, height: (height / seq.height) * clip.transform.scale };
+  }
   const { text, style, width } = clip.text!;
   const scale = refScale(seq);
   const letter = style.size * scale * (style.uppercase ? 0.66 : 0.54);
@@ -85,9 +105,6 @@ const onCaptions: Rule = (c) => {
 // ---------------------------------------------------------------------------------------------------------------------
 // Time and size
 
-const needed = (words: number): number => 0.3 + 0.22 * words;
-const comfortable = (words: number): number => Math.round((0.6 + 0.3 * words) * 10) / 10;
-
 /** The same words in clips that follow each other read as one, for example when only the picture changes. */
 function onScreenFor(c: Context, title: Title, all: Title[]): { first: Clip; last: Clip } {
   let [first, last] = [title.clip, title.clip];
@@ -104,19 +121,39 @@ function onScreenFor(c: Context, title: Title, all: Title[]): { first: Clip; las
 const tooShort: Rule = (c) => {
   const all = titles(c);
   return all.flatMap((title): Finding[] => {
-    const { clip, track, text, words, size } = title;
+    const { clip, track, text, words, size, needs } = title;
     const { first, last } = onScreenFor(c, title, all);
     const length = c.seconds(clipEnd(last) - first.start);
-    if (first !== clip || words < 2 || length >= needed(words)) return [];
+    if (first !== clip || words < 2 || length >= needs.least) return [];
     const next = track.clips.find((other) => other.start >= clipEnd(last) && other !== last);
-    const until = Math.min(c.seconds(first.start) + comfortable(words), c.seconds(next?.start ?? c.end), c.seconds(c.end));
+    const until = Math.min(c.seconds(first.start) + needs.good, c.seconds(next?.start ?? c.end), c.seconds(c.end));
     return [{
       id: `too-short:${clip.id}`, severity: size < 32 ? 'tip' : 'problem', area: 'text', title: 'Text is gone before it can be read', at: c.seconds(first.start), clipIds: [clip.id],
-      detail: `${quote(text)} has ${words} words and stays for ${lasts(length)}. It needs about ${lasts(comfortable(words))}.`,
-      ...(until - c.seconds(first.start) >= needed(words) ? c.fix('Show it longer', [{ name: 'trim_clip', input: { clipId: last.id, end: until } }], [track]) : {}),
+      detail: `${quote(text)} has ${words} words and stays for ${lasts(length)}. It needs about ${lasts(needs.good)}.`,
+      ...(until - c.seconds(first.start) >= needs.least ? c.fix('Show it longer', [{ name: 'trim_clip', input: { clipId: last.id, end: until } }], [track]) : {}),
     }];
   });
 };
+
+/** Messages, suggestions and prices that would only come once their graphic is gone. */
+const cutOff: Rule = (c) => c.shown.flatMap(({ clip, track }): Finding[] => {
+  if (!clip.card) return [];
+  const card = cardFields(clip.card);
+  const natural = cardSeconds(clip.card);
+  const reached = clip.sourceIn + sourceSpan(clip, c.seq.fps);
+  const comes = (field: CardField): number => (field.type === 'text' && card.text(field.key) ? (field.appears?.(card) ?? 0) : 0);
+  // A clock that starts at an hour is not meant to reach zero, and what a split graphic lacks may come in its other half.
+  const last = fieldsInUse(clip.card).filter((field) => comes(field) > reached && comes(field) <= natural).sort((a, b) => comes(b) - comes(a))[0];
+  if (!last || track.clips.some((other) => other.start === clipEnd(clip) && other.card?.template === clip.card!.template && Math.abs(other.sourceIn - reached) < 0.1)) return [];
+  const next = track.clips.find((other) => other.start >= clipEnd(clip));
+  const lacks = (natural - reached) / (clip.speed || 1);
+  const room = next ? c.seconds(next.start - clipEnd(clip)) : Infinity;
+  return [{
+    id: `cut-off:${clip.id}`, severity: 'problem', area: 'text', title: 'A graphic ends before all of it was shown', at: c.seconds(clip.start), clipIds: [clip.id],
+    detail: `"${last.name}" on ${quote(clip.name)} is complete after ${lasts(comes(last))}, and the graphic is gone after ${lasts(reached)}.`,
+    ...(room >= lacks ? c.fix('Show it longer', [{ name: 'trim_clip', input: { clipId: clip.id, endBy: lacks } }], [track]) : {}),
+  }];
+});
 
 /** Reference pixels. Legal lines may be small, but still have to be readable. */
 const SMALL = { problem: 24, tip: 32 };
@@ -124,10 +161,13 @@ const SMALL = { problem: 24, tip: 32 };
 const tooSmall: Rule = (c) => titles(c).flatMap(({ clip, track, text, words, size }): Finding[] => {
   const smallPrint = words > 5 && size >= SMALL.problem;
   if (size >= SMALL.tip || smallPrint) return [];
+  const larger: Edit = clip.card
+    ? { name: 'set_clip', input: { clipIds: [clip.id], scale: 0.75 } }
+    : { name: 'set_text', input: { clipIds: [clip.id], style: { size: Math.ceil((words > 5 ? 26 : 40) / clip.transform.scale) } } };
   return [{
     id: `too-small:${clip.id}`, severity: size < SMALL.problem ? 'problem' : 'tip', area: 'text', title: 'Text is too small for a phone', at: c.seconds(clip.start), clipIds: [clip.id],
     detail: `${quote(text)} would be hard to read on a phone.`,
-    ...c.fix('Make it larger', [{ name: 'set_text', input: { clipIds: [clip.id], style: { size: Math.ceil((words > 5 ? 26 : 40) / clip.transform.scale) } } }], [track]),
+    ...c.fix('Make it larger', [larger], [track]),
   }];
 });
 
@@ -139,17 +179,32 @@ const LEGIBLE = 3;
 /** Eight digits carry an alpha channel. A box that is mostly see-through does not count as a background. */
 const solid = (hex: string): boolean => hex.length < 9 || parseInt(hex.slice(7), 16) >= 150;
 
+const TOO_CLOSE = { severity: 'problem', area: 'text', title: 'Text is hard to tell from its background' } as const;
+const makeIt = (color: string): string => (color === '#ffffff' ? 'Make it white' : 'Make it black');
+
+/** On a graphic both colours are known. */
+const cardContrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Finding[] => {
+  const card = clip.card && cardFields(clip.card);
+  if (!card || !solid(card.text('background')) || contrast(card.text('ink'), card.text('background')) >= LEGIBLE) return [];
+  const ink = readableOn(card.text('background'));
+  return [{
+    ...TOO_CLOSE, id: `contrast:${clip.id}`, at: c.seconds(clip.start), clipIds: [clip.id], detail: `The text ${quote(text)} is too close in colour to the graphic it is on.`,
+    ...c.fix(makeIt(ink), [{ name: 'set_card', input: { clipIds: [clip.id], fields: { ink } } }], [track]),
+  }];
+});
+
 const contrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Finding[] => {
-  const { style, text: raw } = clip.text!;
+  if (!clip.text) return [];
+  const { style, text: raw } = clip.text;
   const boxed = style.box.mode !== 'none' && solid(style.box.color);
-  const under = visible(c, clip.start, clipEnd(clip)).findLast((p) => p.clip.kind !== 'text' && p.clip.kind !== 'shape');
+  const under = visible(c, clip.start, clipEnd(clip)).findLast((p) => !isDrawn(p));
   const card = under?.clip.kind === 'solid' && !under.clip.keyframes.opacity ? under.clip.fill : undefined;
   const background = boxed ? style.box.color : card;
-  const base = { area: 'text' as const, at: c.seconds(clip.start), clipIds: [clip.id] };
+  const base = { at: c.seconds(clip.start), clipIds: [clip.id] };
   if (!background) {
     if (under === undefined || style.stroke.width >= 3 || style.box.mode !== 'none' || (style.shadow.enabled && style.shadow.blur >= 6)) return [];
     return [{
-      ...base, id: `contrast:${clip.id}`, severity: 'tip', title: 'Text may get lost in the picture', detail: `${quote(text)} has no outline, shadow or box, so it disappears where the picture has the same colour.`,
+      ...base, id: `contrast:${clip.id}`, severity: 'tip', area: 'text', title: 'Text may get lost in the picture', detail: `${quote(text)} has no outline, shadow or box, so it disappears where the picture has the same colour.`,
       ...c.fix('Add a shadow', [{ name: 'set_text', input: { clipIds: [clip.id], style: { shadow: { enabled: true, color: '#00000099', blur: 18, x: 0, y: 6 } } } }], [track]),
     }];
   }
@@ -158,9 +213,9 @@ const contrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Findin
   const weakAccent = /\*(?=\S)[^*]*[^*\s]\*/.test(raw) && contrast(style.accent, background) < LEGIBLE;
   if (!weakFill && !weakAccent) return [];
   return [{
-    ...base, id: `contrast:${clip.id}`, severity: 'problem', title: 'Text is hard to tell from its background',
+    ...TOO_CLOSE, ...base, id: `contrast:${clip.id}`,
     detail: weakFill ? `The colour of ${quote(text)} is too close to the ${boxed ? 'box' : 'card'} behind it.` : `The highlighted words in ${quote(text)} are too close in colour to the ${boxed ? 'box' : 'card'} behind them.`,
-    ...c.fix(readable === '#ffffff' ? 'Make it white' : 'Make it black', [{ name: 'set_text', input: { clipIds: [clip.id], style: { ...(weakFill ? { fill: readable } : {}), ...(weakAccent ? { accent: readable } : {}) } } }], [track]),
+    ...c.fix(makeIt(readable), [{ name: 'set_text', input: { clipIds: [clip.id], style: { ...(weakFill ? { fill: readable } : {}), ...(weakAccent ? { accent: readable } : {}) } } }], [track]),
   }];
 });
 
@@ -168,8 +223,11 @@ const BLANK = /\[[^\]\n]{2,40}\]|\{[^}\n]{2,40}\}|\blorem ipsum\b|\byour (?:text
 /** Samples that nobody would publish by accident. "Shop now" and the like are real copy. */
 const SAMPLES = new Set(TITLE_PRESETS.filter((p) => !['shout', 'button', 'badge', 'versus'].includes(p.id)).map((p) => plain(p.sample)));
 
+/** Something in brackets that still has to be filled in. */
+export const blankIn = (text: string): string | undefined => BLANK.exec(text)?.[0];
+
 const unfilled: Rule = (c) => titles(c).flatMap(({ clip, text }): Finding[] => {
-  const blank = BLANK.exec(text)?.[0];
+  const blank = blankIn(text);
   if (!blank && !SAMPLES.has(text)) return [];
   return [{
     id: `unfilled:${clip.id}`, severity: 'problem', area: 'text', title: blank ? 'Text still has a blank in it' : 'Sample text was left in', at: c.seconds(clip.start), clipIds: [clip.id],
@@ -189,7 +247,7 @@ export function freeSpot(c: Context, height: number, start: number, end: number,
   return Math.round(free * 1000) / 1000;
 }
 
-export const titleRules: Rule[] = [underButtons, offFrame, onCaptions, tooShort, tooSmall, contrasts, unfilled];
+export const titleRules: Rule[] = [underButtons, offFrame, onCaptions, tooShort, cutOff, tooSmall, cardContrasts, contrasts, unfilled];
 
 /** Text that is part of the picture, for the rules that read it. */
-export const onScreenText = (c: Context): (Placed & { text: string })[] => titles(c).map(({ clip, track, text }) => ({ clip, track, text }));
+export const onScreenText = (c: Context): (Placed & Pick<Title, 'text' | 'words'>)[] => titles(c).map(({ clip, track, text, words }) => ({ clip, track, text, words }));

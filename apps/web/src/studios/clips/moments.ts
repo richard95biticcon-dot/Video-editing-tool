@@ -26,7 +26,7 @@ const mean = (data: Uint8Array, from: number, to: number): number => {
 };
 const median = (values: number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
 
-export function linesOf(project: Pick<Project, 'fixes' | 'brand'>, assetId: string, words: TranscriptWord[], peaks: Peaks | null = null): Line[] {
+export function linesOf(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, assetId: string, words: TranscriptWord[], peaks: Peaks | null = null): Line[] {
   const spoken = sentences(correctedWords(project, assetId, words));
   const at = (seconds: number) => Math.min(peaks!.data.length, Math.round((seconds * peaks!.sampleRate) / peaks!.bucket));
   const levels = peaks && spoken.map((s) => mean(peaks.data, at(s.start), at(s.end)));

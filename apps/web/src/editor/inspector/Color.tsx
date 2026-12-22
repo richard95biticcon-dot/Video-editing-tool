@@ -4,6 +4,7 @@ import { Contrast, FolderOpen, SquareStack } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { pickAsset } from '../../kit';
 import { plural } from '../../lib/format';
+import { SaveThis } from '../../shelf';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, runEdits, useProject, type Edit } from '../../state/project';
 import { getPlayer } from '../../state/transport';
@@ -13,6 +14,7 @@ import { Curves, isStraight } from './Curves';
 import { Actions, SelectRow, SliderRow } from './fields';
 import { Hues, resetHues } from './Hues';
 import css from './inspector.module.css';
+import { Matching } from './Matching';
 import { Group, Part, Section } from './section';
 import { Wheels, wheelChanged } from './Wheels';
 
@@ -44,8 +46,9 @@ export function ColorSection({ clips, open }: { clips: Clip[]; open?: boolean })
   return (
     <Section
       id="color" title="Colour" words="color grade lumetri correct" open={open} changed={graded} onReset={() => run('set_color', { clipIds: ids, reset: true })} summary={<LookName grade={first} graded={graded} />}
-      aside={<Compare clips={clips} />}
+      aside={<>{graded && <SaveThis small kind="look" />}<Compare clips={clips} /></>}
     >
+      <Matching clips={clips} />
       <LookRows clips={clips} />
       {BASICS.map(({ key, label, words, title, track, min = -1, max = 1, digits, unit, scale = key === 'exposure' ? 1 : 100, step = 0.01 }) => (
         <SliderRow key={key} clips={clips} path={`color.${key}`} label={label} words={words} title={title} track={track} min={min} max={max} step={step} digits={digits} unit={unit} scale={scale} />

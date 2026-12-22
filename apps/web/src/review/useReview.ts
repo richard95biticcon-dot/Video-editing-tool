@@ -14,7 +14,7 @@ export function review(project: Project, sequenceId: string, transcripts: Transc
   const seq = project.sequences[sequenceId];
   if (!seq) return [];
   const nested = seq.tracks.some((t) => t.clips.some((c) => c.sequenceId));
-  const reads = [project.kind, project.assets, project.brand, project.fixes, project.ad, project.clip, project.activeSequenceId === sequenceId, nested && project.sequences, transcripts];
+  const reads = [project.kind, project.assets, project.brand, project.fixes, project.bleep, project.ad, project.clip, project.activeSequenceId === sequenceId, nested && project.sequences, transcripts];
   const last = known.get(seq);
   if (last?.reads.every((value, i) => value === reads[i])) return last.found;
   const found = reviewSequence(project, sequenceId, transcripts);

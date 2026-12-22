@@ -131,7 +131,8 @@ export function pressEdge(e: Down, clip: Clip, track: Track, side: 'start' | 'en
   e.stopPropagation();
   if (refuseLocked(track)) return;
   if (tool === 'roll' || e.altKey) return roll(e, clip, side);
-  if (tool === 'stretch' && side === 'end' && (clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence')) return stretch(e, clip);
+  // A caption lasts as long as its words are spoken, so it can only be trimmed.
+  if (tool === 'stretch' && clip.kind !== 'caption') return stretch(e, clip, side);
 
   const seq = getSequence();
   if (!useProjectStore.getState().selection.includes(clip.id)) select([...withPartners(seq, [clip.id])]);
@@ -204,18 +205,22 @@ function slide(e: Down, clip: Clip): void {
   });
 }
 
-function stretch(e: Down, clip: Clip): void {
-  select([clip.id]);
+function stretch(e: Down, clip: Clip, side: 'start' | 'end'): void {
   const seq = getSequence();
-  const span = sourceSpan(clip, seq.fps);
-  const points = snapPoints(getProject(), seq, new Set([clip.id]), currentFrame());
+  const partners = withPartners(seq, [clip.id], false);
+  select([...partners]);
+  const edge = side === 'start' ? clip.start : clipEnd(clip);
+  const points = snapPoints(getProject(), seq, partners, currentFrame());
   const moved = travel(e);
+  const timed = clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence';
   gesture(e, ({ x, y, event }) => {
-    const { delta, at } = snapped([clipEnd(clip)], moved(x), points, event.shiftKey);
-    const frames = Math.max(1, clip.duration + delta);
-    updateGesture('set_speed', { clipId: clip.id, speed: Math.min(20, Math.max(0.05, span / secondsOf(frames))), ripple: useView.getState().rippleTrim ? 'all' : 'none' });
+    const ripple = useView.getState().rippleTrim !== command(event);
+    const { delta, at } = snapped([edge], moved(x), points, event.shiftKey);
+    const wanted = side === 'start' ? Math.min(clipEnd(clip) - 1, Math.max(0, edge + delta)) : Math.max(clip.start + 1, edge + delta);
+    updateGesture('stretch_clip', { clipId: clip.id, [side]: secondsOf(wanted), ripple: ripple ? 'all' : 'none' });
     const now = findClip(getSequence(), clip.id)!.clip;
-    ui({ guide: at, hint: { x, y, text: `${Math.round(now.speed * 100)}%   ${secondsOf(now.duration).toFixed(2)}s` } });
+    const length = secondsOf(now.duration);
+    ui({ guide: at, hint: { x, y, text: `${timed ? `${Math.round((sourceSpan(now, seq.fps) / length) * 100)}%   ` : ''}${length.toFixed(2)}s${ripple ? '  ripple' : ''}` } });
   });
 }
 

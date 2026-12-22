@@ -1,5 +1,5 @@
 /** What the library shows: which files, in which order, in which folder, and where each one is used. */
-import type { Asset, AssetKind, AssetRole, Bin, Project } from '@cutroom/core';
+import { cardPictures, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type Project } from '@cutroom/core';
 import { matches } from '../match';
 
 export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font' };
@@ -87,7 +87,7 @@ export function listLibrary({ assets, bins }: Pick<Project, 'assets' | 'bins'>, 
     if (filters.role && a.role !== filters.role) return false;
     if (filters.use && used.has(a.id) !== (filters.use === 'used')) return false;
     if ((filters.ai && !a.ai) || (filters.favorite && !a.favorite) || (filters.trouble && !inTrouble(a))) return false;
-    return matches(query.trim(), a.name, a.tags.join(' '), a.description, a.role && ROLES[a.role], a.ai?.prompt);
+    return matches(query.trim(), a.name, a.tags.join(' '), a.description, a.role && ROLES[a.role], a.ai?.prompt, a.subclips?.map((part) => part.name).join(' '));
   });
   const folders = !deep ? childBins(bins, binId) : filtered(filters) ? [] : Object.values(bins).filter((b) => b.id !== binId && (!inside || inside.has(b.id)) && matches(query.trim(), b.name)).sort(byName);
   return { bins: folders, assets: files.sort(ORDER[sort]), deep };
@@ -102,14 +102,21 @@ export interface Use {
   what: string;
   /** For uses on a timeline: takes a person there. */
   place?: { sequenceId: string; clipId: string; frame: number };
+  /** The clip itself stays: a graphic that only loses the picture on it. */
+  stays?: boolean;
 }
+
+const onGraphic = ({ card }: Clip): string[] => (card ? cardPictures(card) : []);
 
 /** Everything that would lose something if these files were deleted. */
 export function usesOf(project: Project, ids: ReadonlySet<string>): Use[] {
   const has = (id: string | null | undefined): boolean => Boolean(id && ids.has(id));
   const uses: Use[] = [];
   for (const seq of Object.values(project.sequences)) {
-    for (const track of seq.tracks) for (const clip of track.clips) if (has(clip.assetId)) uses.push({ where: seq.name, what: clip.name, place: { sequenceId: seq.id, clipId: clip.id, frame: clip.start } });
+    for (const track of seq.tracks) for (const clip of track.clips) {
+      const stays = onGraphic(clip).some(has);
+      if (stays || has(clip.assetId)) uses.push({ where: seq.name, what: clip.name, place: { sequenceId: seq.id, clipId: clip.id, frame: clip.start }, ...(stays ? { stays } : {}) });
+    }
   }
   const { brand, ad, clip } = project;
   if (has(brand.logoAssetId)) uses.push({ where: 'Brand kit', what: 'Logo' });
@@ -118,23 +125,28 @@ export function usesOf(project: Project, ids: ReadonlySet<string>): Use[] {
   for (const hook of ad.hooks) if (has(hook.assetId) || has(hook.voAssetId)) uses.push({ where: 'Ads', what: 'Hook' });
   for (const script of ad.scripts) if (script.beats.some((b) => has(b.assetId) || has(b.voAssetId))) uses.push({ where: 'Ads', what: 'Script' });
   if (has(clip.sourceAssetId) || clip.candidates.some((c) => has(c.assetId))) uses.push({ where: 'Clips', what: 'Source video' });
+  if (has(clip.recipe.backdropAssetId)) uses.push({ where: 'Clips', what: 'Background' });
   return uses;
 }
 
 /** Ids of media on any timeline, as one text that only changes when the set does. */
 export function usedKey(project: Project): string {
   const used = new Set<string>();
-  for (const seq of Object.values(project.sequences)) for (const track of seq.tracks) for (const clip of track.clips) if (clip.assetId) used.add(clip.assetId);
+  for (const seq of Object.values(project.sequences)) for (const track of seq.tracks) for (const clip of track.clips) for (const id of [clip.assetId, ...onGraphic(clip)]) if (id) used.add(id);
   return [...used].sort().join(' ');
 }
 
 /** The uses on timelines counted per sequence, the rest named: "4 clips in Sequence 1", "Logo in Brand kit". */
 export function summariseUses(uses: readonly Use[]): string[] {
-  const clips = new Map<string, number>();
+  const [clips, graphics] = [new Map<string, number>(), new Map<string, number>()];
   const others = new Set<string>();
   for (const use of uses) {
-    if (use.place) clips.set(use.where, (clips.get(use.where) ?? 0) + 1);
+    const counts = use.stays ? graphics : clips;
+    if (use.place) counts.set(use.where, (counts.get(use.where) ?? 0) + 1);
     else others.add(`${use.what} in ${use.where}`);
   }
-  return [...[...clips].map(([where, n]) => `${n} ${n === 1 ? 'clip' : 'clips'} in "${where}"`), ...others];
+  return [
+    ...[...clips].map(([where, n]) => `${n} ${n === 1 ? 'clip' : 'clips'} in "${where}"`),
+    ...[...graphics].map(([where, n]) => `The picture on ${n} ${n === 1 ? 'graphic' : 'graphics'} in "${where}"`), ...others,
+  ];
 }

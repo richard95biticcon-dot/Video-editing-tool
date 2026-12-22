@@ -1,4 +1,4 @@
-import type { Asset, ImportResult, OpenProject, ServerEvent } from '@cutroom/core';
+import type { Asset, ImportResult, OpenProject, PackFacts, ServerEvent } from '@cutroom/core';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { request, type IncomingHttpHeaders } from 'node:http';
 import { connect } from 'node:net';
@@ -195,7 +195,7 @@ describe('nobody else gets in', () => {
 describe('the web app', () => {
   it('is served with rules for what it may load', async () => {
     const page = await send('/');
-    expect(page).toMatchObject({ status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'x-frame-options': 'DENY', 'cache-control': 'no-cache' } });
+    expect(page).toMatchObject({ status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'x-frame-options': 'DENY', 'cache-control': 'no-cache', 'permissions-policy': 'camera=(self), microphone=(self), display-capture=(self)' } });
     const policy = page.headers['content-security-policy'] as string;
     for (const part of ["script-src 'self' blob: 'wasm-unsafe-eval'", "worker-src 'self' blob:", 'https://huggingface.co', 'https://storage.googleapis.com', 'https://cdn-lfs.huggingface.co', `ws://localhost:${server.port}`, "frame-ancestors 'none'"]) expect(policy).toContain(part);
     expect(policy).not.toMatch(/unsafe-eval'(?<!wasm-unsafe-eval')|script-src[^;]*unsafe-inline/);
@@ -259,6 +259,20 @@ describe('requests', () => {
     expect((await send(`/api/projects/${made.id}`, { method: 'DELETE' })).json()).toEqual({ ok: true });
     const names = (await send('/api/projects')).json<{ id: string }[]>().map((p) => p.id);
     expect([names.includes(made.id), names.includes(copy.id)]).toEqual([false, true]);
+  });
+
+  it('save a project as one file and open it again', async () => {
+    const facts = (await send(`/api/projects/${project.id}/pack`)).json<PackFacts>();
+    expect(facts).toMatchObject({ name: 'Test.cutroom', files: 1, lost: [], unfinished: [] });
+    const file = await send(`/api/projects/${project.id}/pack/file`);
+    expect(file.headers).toMatchObject({ 'content-length': String(facts.sizeBytes), 'content-disposition': expect.stringContaining('filename="Test.cutroom"') });
+    expect(file.body.length).toBe(facts.sizeBytes);
+    const open = (body: Buffer, headers = {}) => send('/api/projects/open', { method: 'POST', body, headers });
+    const opened = (await open(file.body)).json<OpenProject>().project;
+    expect(opened).toMatchObject({ name: 'Test 2', assets: { [asset.id]: { status: 'ready', name: asset.name } } });
+    expect((await send(opened.assets[asset.id]!.files.original!)).body).toEqual(readFileSync(film));
+    expect(await open(readFileSync(film))).toMatchObject({ status: 415 });
+    expect(await open(file.body, { origin: 'http://evil.test' })).toMatchObject({ status: 403 });
   });
 });
 

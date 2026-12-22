@@ -1,5 +1,6 @@
 /** Mixes a sequence: clips into tracks, tracks into the master, with nested sequences as sounds of their own. */
-import { clipEnd, heardTracks, transitionWindows, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { clipEnd, heardTracks, soundGroup, talks, transitionWindows, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
+import { Bleeps } from './bleep';
 import { Ducker, type Talker } from './duck';
 import { stereo, type Sound, type SoundLibrary, type Stereo } from './sound';
 import { amplitude, frameToSample, Gains, POINTS, QUANTUM, Voice, type Edge } from './voice';
@@ -11,10 +12,6 @@ const MAX_DEPTH = 8;
 /** Mixed pieces that are kept: enough for everything that is waiting to be heard. */
 const KEEP = 256;
 
-/** What a piece of media is for says whether music should make way for it. Without that, its track decides. */
-const SPEECH: ReadonlySet<string> = new Set(['voiceover', 'talking-head', 'testimonial']);
-const NOT_SPEECH: ReadonlySet<string> = new Set(['broll', 'product', 'cutout', 'logo', 'music', 'sfx']);
-
 interface Strip {
   track: Track;
   voices: Voice[];
@@ -24,12 +21,6 @@ interface Strip {
 export interface Mixed extends Stereo {
   /** Loudest sample of each track that is playing. */
   peaks: Map<string, number>;
-}
-
-function talks(track: Track, asset: Asset | undefined): boolean {
-  if (asset?.role && SPEECH.has(asset.role)) return true;
-  if (asset?.role && NOT_SPEECH.has(asset.role) && !asset.hasTranscript) return false;
-  return track.role === 'voice' || track.role === 'main';
 }
 
 const audibleTracks = (seq: Sequence): Track[] => heardTracks(seq).filter((t) => amplitude(t.volume) > 0);
@@ -77,11 +68,14 @@ export class Mixer implements Sound {
   private readonly clipBus = stereo(QUANTUM);
   private readonly trackBus = stereo(QUANTUM);
   private readonly gains = new Gains();
+  private readonly bleeps = new Bleeps();
 
   constructor(
     private readonly library: SoundLibrary,
     /** Sequences this one is inside of. */
     private readonly parents: readonly string[] = [],
+    /** Leaves everything else out, without changing what is left: music still makes way for a voice nobody hears. */
+    private readonly only?: SoundGroup,
   ) {}
 
   /** Follows the project. Returns true when it now sounds different. Clips that did not change carry on undisturbed. */
@@ -99,19 +93,26 @@ export class Mixer implements Sound {
       recipe.push(track.id, track.volume, track.pan, track.duck, track.role);
       const sounds = new Map<Clip, Sound>();
       for (const clip of track.clips) {
-        const sound = this.soundOf(project, clip, sequenceId, nested);
+        const sound = this.soundOf(project, clip, sequenceId, nested, this.only);
         if (sound) sounds.set(clip, sound);
       }
       for (const [clip, edge] of edgesOf(track, sounds, fps)) {
         const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
         const sound = sounds.get(clip)!;
-        const known = this.voices.get(clip.id);
-        const voice = known?.fits(clip, sound, fps, asset?.loudness) ? known : new Voice(clip, sound, fps, asset?.loudness);
-        voice.set(clip, edge.in, edge.out);
-        voices.set(clip.id, voice);
-        strip.voices.push(voice);
+        const voiceOf = (key: string, heard: Sound): Voice => {
+          const known = this.voices.get(key);
+          const voice = known?.fits(clip, heard, fps, asset?.loudness) ? known : new Voice(clip, heard, fps, asset?.loudness);
+          voice.set(clip, edge.in, edge.out);
+          voices.set(key, voice);
+          return voice;
+        };
+        const voice = voiceOf(clip.id, sound);
+        const inner = clip.kind === 'sequence';
+        if (!this.only || inner || soundGroup(track, asset) === this.only) strip.voices.push(voice);
         const talking = talks(track, asset);
-        if (talking) talkers.push({ voice, level: amplitude(track.volume), track });
+        // Who speaks inside a nested sequence has to be heard even where only its music is mixed.
+        const whole = talking && inner && this.only ? this.soundOf(project, clip, sequenceId, nested) : null;
+        if (talking) talkers.push({ voice: whole ? voiceOf(`${clip.id} whole`, whole) : voice, level: amplitude(track.volume), track });
         recipe.push(voice, clip.audio, clip.keyframes['audio.volume'], clip.keyframes['audio.pan'], edge.in.from, edge.in.to, edge.out.from, edge.out.to, talking);
       }
       strips.push(strip);
@@ -191,17 +192,19 @@ export class Mixer implements Sound {
     return out;
   }
 
-  private soundOf(project: Project, clip: Clip, sequenceId: string, nested: Map<string, Mixer>): Sound | null {
+  private soundOf(project: Project, clip: Clip, sequenceId: string, nested: Map<string, Mixer>, only?: SoundGroup): Sound | null {
     if (!clip.enabled || clip.audio.muted || (clip.speed === 0 && !clip.ramp?.length)) return null;
     if (clip.kind === 'video' || clip.kind === 'audio') {
       const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
-      return asset ? this.library.get(asset) : null;
+      const sound = asset ? this.library.get(asset) : null;
+      return sound && this.bleeps.cover(project, asset!, sound);
     }
     const parents = [...this.parents, sequenceId];
     if (clip.kind !== 'sequence' || !clip.sequenceId || parents.includes(clip.sequenceId) || parents.length > MAX_DEPTH) return null;
-    const inner = this.nested.get(clip.id) ?? new Mixer(this.library, parents);
+    const key = `${clip.id} ${only ?? ''}`;
+    const inner = this.nested.get(key) ?? new Mixer(this.library, parents, only);
     inner.update(project, clip.sequenceId);
-    nested.set(clip.id, inner);
+    nested.set(key, inner);
     return inner;
   }
 }

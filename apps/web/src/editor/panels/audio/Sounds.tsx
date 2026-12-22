@@ -1,4 +1,5 @@
 import { AudioLines, Play, Scissors, Sparkles, Upload } from 'lucide-react';
+import { useMaking } from '../../../ai/sound';
 import { endDrag, startDrag } from '../../../lib/drag';
 import { useProject } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
@@ -7,7 +8,7 @@ import { Button, IconButton, Spinner } from '../../../ui';
 import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
 import { SoundRow } from './SoundRow';
-import { hear, put, putBuiltInOnCuts, putOnCuts, soundsOf, useBuiltIn, useMaking } from './sounds';
+import { hear, put, putBuiltInOnCuts, putOnCuts, soundsOf, useBuiltIn } from './sounds';
 
 export function Sounds() {
   const { model, choices } = useBuiltIn('sound-effect', 'sound');
@@ -20,7 +21,7 @@ export function Sounds() {
         <Section title="Built in" about="Free. Click one to put it at the playhead, or drag it to where it belongs.">
           <ul className={css.builtIn}>
             {choices.map(({ value, label }) => {
-              const sound = { model, value, label };
+              const sound = { value, label };
               return (
                 <li key={value}>
                   <button type="button" disabled={making[value]} title={`Put ${label.toLowerCase()} at the playhead`} draggable onClick={() => put(sound)} onDragStart={(e) => startDrag(e, { type: 'build', kind: 'audio', seconds: 1, build: (place) => put(sound, place) }, label)} onDragEnd={endDrag}>

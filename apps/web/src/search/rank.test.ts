@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { ranked, score, type Findable } from './rank';
+
+const item = (label: string, group = 'Actions', words = '', more: Partial<Findable> = {}): Findable => ({ id: label, label, group, words, ...more });
+const LIST = [
+  item('Split at the playhead', 'Cut', 'cut razor blade add edit slice'),
+  item('Split every track', 'Cut', 'cut razor blade all tracks add edit'),
+  item('Blade: click to cut; Shift cuts every track', 'Tools', 'razor split cut tool'),
+  item('Stretch: drag an end to change the speed', 'Tools', 'rate stretch retime speed tool slow fast'),
+  item('Add a dissolve at the nearest cut', 'Cut', 'transition crossfade cross fade blend'),
+  item('Dissolve', 'Transitions', 'Soft'),
+  item('Gaussian blur', 'Effects', 'even softening'),
+  item('Zoom blur', 'Effects', 'rush'),
+  item('Main track without gaps, on or off', 'Tools', 'magnetic main track magnet storyline close gaps position'),
+  item('Café interview.mp4', 'Files', '', { detail: 'Video, 0:42' }),
+];
+const found = (query: string, recent?: string[]): string[] => ranked(query, LIST, recent).map((i) => i.label);
+
+describe('finding', () => {
+  it('takes the first letters of a name before anything else', () => {
+    expect(found('split')[0]).toBe('Split at the playhead');
+    expect(found('dis')[0]).toBe('Dissolve');
+    expect(found('blur').slice(0, 2)).toEqual(['Gaussian blur', 'Zoom blur']);
+  });
+
+  it('knows the words of other editors', () => {
+    expect(found('rate str')).toEqual(['Stretch: drag an end to change the speed']);
+    expect(found('magnetic')[0]).toBe('Main track without gaps, on or off');
+    expect(found('razor')).toHaveLength(3);
+    expect(found('crossfade')).toEqual(['Add a dissolve at the nearest cut']);
+  });
+
+  it('does not care about the order of the words, capitals and accents', () => {
+    expect(found('PLAYHEAD spl')).toEqual(['Split at the playhead']);
+    expect(found('cafe')).toEqual(['Café interview.mp4']);
+  });
+
+  it('narrows down with every word', () => {
+    expect(found('split track')).not.toContain('Split at the playhead');
+    expect(found('blur nonsense')).toEqual([]);
+  });
+
+  it('forgives left out letters, but only from the first letter of a word on', () => {
+    expect(found('dslv')).toContain('Dissolve');
+    expect(found('zb')).toEqual(['Zoom blur']);
+    expect(found('xqz')).toEqual([]);
+  });
+
+  it('finds everything under a heading, and by what stands beside a name', () => {
+    expect(found('effects')).toEqual(['Gaussian blur', 'Zoom blur']);
+    expect(found('0:42')).toEqual(['Café interview.mp4']);
+  });
+
+  it('puts what was used lately first where both fit, not where another one fits far better', () => {
+    expect(found('blur', ['Zoom blur'])[0]).toBe('Zoom blur');
+    expect(found('dissolve', ['Add a dissolve at the nearest cut'])[0]).toBe('Dissolve');
+  });
+
+  it('keeps what cannot be done now below what can', () => {
+    const list = [item('Paste at the playhead', 'Clips', '', { blocked: 'Copy a clip first.' }), item('Paste the look onto the selection', 'Clips')];
+    expect(ranked('paste', list).map((i) => i.label)).toEqual(['Paste the look onto the selection', 'Paste at the playhead']);
+  });
+
+  it('leaves the order alone while nothing is typed', () => {
+    expect(ranked('  ', LIST)).toEqual(LIST);
+    expect(score('', LIST[0]!)).toBe(0);
+  });
+});

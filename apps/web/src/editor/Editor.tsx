@@ -10,6 +10,7 @@ import { Inspector } from './inspector/Inspector';
 import { PANELS } from './panels';
 import { Preview } from './preview/Preview';
 import { EDITOR_SHORTCUTS } from './shortcuts';
+import { ClipList } from './timeline/ClipList';
 import { Timeline } from './timeline/Timeline';
 
 const RAIL = 60;
@@ -19,7 +20,7 @@ const PREVIEW = { width: 380, height: 220 };
 export function Editor() {
   const root = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 1440, height: 850 });
-  const { leftTab, leftOpen, leftWidth, rightTab, rightWidth, timelineHeight } = useView();
+  const { leftTab, leftOpen, leftWidth, rightTab, rightWidth, timelineHeight, clipList, clipListWidth } = useView();
   useEffect(() => listen(EDITOR_SHORTCUTS), []);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
@@ -31,6 +32,7 @@ export function Editor() {
   const right = Math.max(280, Math.min(rightWidth, free - (leftOpen ? 260 : 0)));
   const left = Math.max(240, Math.min(leftWidth, free - right));
   const timeline = Math.max(140, Math.min(timelineHeight, size.height - PREVIEW.height));
+  const list = Math.max(220, Math.min(clipListWidth, size.width / 2));
   const panel = PANELS.find((p) => p.id === leftTab)!;
 
   return (
@@ -70,7 +72,15 @@ export function Editor() {
       </div>
       <Splitter axis="y" flip label="Height of the timeline" value={timeline} min={140} max={Math.max(140, size.height - PREVIEW.height)} onChange={(timelineHeight) => setView({ timelineHeight })} onReset={() => setView({ timelineHeight: 340 })} />
       <div className={css.bottom} style={{ height: timeline }}>
-        <ErrorBoundary small><Timeline /></ErrorBoundary>
+        {clipList && (
+          <>
+            <aside className={css.panel} style={{ width: list }} aria-label="List of clips">
+              <ErrorBoundary small><ClipList /></ErrorBoundary>
+            </aside>
+            <Splitter axis="x" label="Width of the list of clips" value={list} min={220} max={Math.max(220, size.width / 2)} onChange={(clipListWidth) => setView({ clipListWidth })} onReset={() => setView({ clipListWidth: 300 })} />
+          </>
+        )}
+        <div className={css.line}><ErrorBoundary small><Timeline /></ErrorBoundary></div>
       </div>
     </div>
   );

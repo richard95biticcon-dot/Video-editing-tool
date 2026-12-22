@@ -22,8 +22,12 @@ const PROXY_SIDE = 540;
 const MATTE_SIDE = 1080;
 const POSTER_SIDE = 640;
 const CELL_SIDE = 160;
-const MAX_CELLS = 120;
+const MAX_CELLS = 240;
 const CELL_SECONDS = 0.5;
+/** Seconds. The small copy of anything longer takes so long that there should be pictures before it is done. */
+const LONG = 120;
+/** These store most pictures as changes to others. Reading only the ones that stand by themselves goes through an hour in seconds. */
+const BY_CHANGES = new Set(['h264', 'hevc', 'vp8', 'vp9', 'av1', 'mpeg2video', 'mpeg4']);
 /** Frames from one key frame to the next in every copy. */
 const KEY_EVERY = 15;
 /** Lossy formats never give back a perfectly solid 255. */
@@ -61,6 +65,13 @@ const ALPHA = 'format=rgba,alphaextract';
 const tags = (c: Colour): string[] => ['-colorspace', c.matrix, '-color_primaries', c.primaries, '-color_trc', c.transfer, '-color_range', 'tv'];
 const params = (c: Colour): string => `setparams=range=tv:color_primaries=${c.primaries}:color_trc=${c.transfer}:colorspace=${c.matrix}`;
 
+/** How the small pictures of a video are laid out. */
+function cells({ duration, video }: Facts): ThumbSheet {
+  const count = Math.max(1, Math.min(MAX_CELLS, Math.ceil(duration / CELL_SECONDS)));
+  const cols = Math.min(count, 10);
+  return { cols, rows: Math.ceil(count / cols), count, interval: duration > 0 ? duration / count : 1, ...longSide(video!, CELL_SIDE) };
+}
+
 export class Converter {
   constructor(readonly ffmpeg: Ffmpeg, private readonly tables: string) {}
 
@@ -88,7 +99,8 @@ export class Converter {
 
   /** From decoded frames to upright 8-bit pictures of the wanted size. `clear` keeps the transparency of the edges clean while scaling. */
   private async picture(v: VideoFacts, size: Size, clear: boolean): Promise<{ filters: string[]; colour: Colour }> {
-    const scale = `scale=${size.width}:${size.height}:flags=bicubic`;
+    const scale = `scale=${size.width}:${size.height}:flags=bicubic${v.resized ? ':force_original_aspect_ratio=decrease' : ''}`;
+    const bars = v.resized ? [`pad=${size.width}:${size.height}:-1:-1`] : [];
     const start = v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : [];
     const finish = ['scale=out_color_matrix=bt709:out_range=tv', 'format=yuv420p', 'setsar=1', params(BT709)];
     if (v.hdr) {
@@ -97,7 +109,7 @@ export class Converter {
     }
     const colour = colourOfCopy(v, clear);
     if (clear) return { filters: [...start, `scale=iw:ih${undo(v.colour)}:out_range=pc`, 'format=gbrap', 'premultiply=inplace=1', scale, 'unpremultiply=inplace=1', ...finish], colour };
-    return { filters: [...start, `${scale}${undo(v.colour)}:out_color_matrix=${MATRIX[colour.matrix]}:out_range=tv`, 'format=yuv420p', 'setsar=1', params(colour)], colour };
+    return { filters: [...start, `${scale}${undo(v.colour)}:out_color_matrix=${MATRIX[colour.matrix]}:out_range=tv`, 'format=yuv420p', ...bars, 'setsar=1', params(colour)], colour };
   }
 
   /** Without this a picture that starts late would start up to half a millisecond off. */
@@ -128,7 +140,7 @@ export class Converter {
   async mezzanine(source: Source, clear: boolean, out: string, options: RunOptions = {}): Promise<void> {
     const v = source.facts.video!;
     if (this.canRepack(source)) {
-      await this.ffmpeg.run([...this.input(source), '-map', `0:${v.index}`, '-map_metadata', '-1', '-map_chapters', '-1', '-c:v', 'copy', ...(await this.exactStart(source)), '-movflags', '+faststart', '-f', 'mp4', out, ...this.together(source, source.facts.audio[0]?.index)], options);
+      await this.ffmpeg.run([...this.input(source), '-map', `0:${v.index}`, '-map_metadata', '-1', '-map_chapters', '-1', '-c:v', 'copy', ...(await this.lastPicture(source)), ...(await this.exactStart(source)), '-movflags', '+faststart', '-f', 'mp4', out, ...this.together(source, source.facts.audio[0]?.index)], options);
       return;
     }
     const size = { width: even(v.width), height: even(v.height) };
@@ -136,9 +148,15 @@ export class Converter {
     await this.encode(source, size, out, 16, filters, colour, options);
   }
 
+  /** A live recording does not say how long its pictures are shown. For all but the last that follows from the next one; the last would be shown for no time at all. */
+  private async lastPicture({ facts: { live, fps, video } }: Source): Promise<string[]> {
+    return live && (await this.info()).packetTimes ? ['-bsf:v', `setts=duration=${Math.max(1, Math.round(Number(video!.timeBase.split(':')[1]) / fps))}`] : [];
+  }
+
   /** The picture is fine and only its container is foreign to browsers, so it can be packed again without any loss. */
-  private canRepack({ facts: { video: v, ext, ownClock } }: Source): boolean {
-    return !ownClock && ['ts', 'flv', 'mkv', 'mp4', 'mov'].includes(ext) && v!.codec === 'h264' && v!.pixels === 'yuv420p' && !v!.interlaced && !v!.hdr && v!.squarePixels;
+  private canRepack({ facts: { video: v, ext, ownClock, live } }: Source): boolean {
+    const foreign = live ? ['h264', 'vp9', 'av1'].includes(v!.codec) : !ownClock && ['ts', 'flv', 'mkv', 'mp4', 'mov'].includes(ext) && v!.codec === 'h264';
+    return foreign && v!.pixels === 'yuv420p' && !v!.interlaced && !v!.hdr && v!.squarePixels && !v!.mayBeClear && !v!.resized;
   }
 
   /** The transparency as a grey video with the same frames and times. */
@@ -208,27 +226,42 @@ export class Converter {
   }
 
   /** Small pictures in one image: tile n shows the frame at n x interval. Made from the small copy, which is quick to read. */
-  async thumbs(proxy: string, { duration, fps, video }: Facts, out: string, options: RunOptions = {}): Promise<ThumbSheet> {
-    const count = Math.max(1, Math.min(MAX_CELLS, Math.ceil(duration / CELL_SECONDS)));
-    const interval = duration > 0 ? duration / count : 1;
-    const cell = longSide(video!, CELL_SIDE);
-    const cols = Math.min(count, 10);
-    const rows = Math.ceil(count / cols);
-    const matrix = video!.colour && COMMON.has(video!.colour.matrix) ? MATRIX[video!.colour.matrix] : 'bt709';
+  async thumbs(proxy: string, facts: Facts, out: string, options: RunOptions = {}): Promise<ThumbSheet> {
     // With tiles this far apart the key frame before is close enough, and reading only those is many times faster.
-    const quick = interval >= (4 * KEY_EVERY) / fps ? ['-skip_frame', 'nokey'] : [];
+    // Not in recordings of a screen, where fifteen frames can be a whole minute.
+    const quick = !facts.live && cells(facts).interval >= (4 * KEY_EVERY) / facts.fps ? ['-skip_frame', 'nokey'] : [];
+    return this.sheet(['-copyts', ...quick, ...fromUs(proxy)], facts, out, options);
+  }
+
+  /**
+   * The same straight from a long original, before there is a small copy. A tile shows the last picture that stands by itself, a few seconds early at
+   * worst. Null where this would take as long as the copy itself, or where the colours need more care.
+   */
+  async roughThumbs({ path, facts }: Source, out: string, options: RunOptions = {}): Promise<ThumbSheet | null> {
+    const v = facts.video;
+    if (!v || facts.kind !== 'video' || facts.duration < LONG || facts.live || v.hdr || v.resized || !BY_CHANGES.has(v.codec)) return null;
+    return this.sheet(['-skip_frame', 'nokey', ...fromUser(path, facts.demuxer), '-map', `0:${v.index}`], facts, out, options);
+  }
+
+  private async sheet(input: string[], facts: Facts, out: string, options: RunOptions): Promise<ThumbSheet> {
+    const { colour } = facts.video!;
+    const sheet = cells(facts);
+    const matrix = colour && COMMON.has(colour.matrix) ? MATRIX[colour.matrix] : 'bt709';
+    // The last picture is repeated for tiles after it, which would stay black.
     await this.ffmpeg.run([
-      '-copyts', ...quick, ...fromUs(proxy), '-an', '-frames:v', '1',
-      '-vf', `fps=fps=${count}/${duration.toFixed(6)}:round=up:start_time=0,scale=${cell.width}:${cell.height}:flags=area:in_color_matrix=${matrix}:out_color_matrix=bt601:out_range=pc,format=yuvj420p,setsar=1,tile=${cols}x${rows}:nb_frames=${count}`,
+      ...input, '-an', '-frames:v', '1',
+      '-vf', `fps=fps=${sheet.count}/${facts.duration.toFixed(6)}:round=up:start_time=0,tpad=stop=${sheet.count}:stop_mode=clone,scale=${sheet.width}:${sheet.height}:flags=area:in_color_matrix=${matrix}:out_color_matrix=bt601:out_range=pc,format=yuvj420p,setsar=1,tile=${sheet.cols}x${sheet.rows}:nb_frames=${sheet.count}`,
       '-q:v', '5', '-f', 'image2', '-update', '1', out,
     ], options);
-    return { cols, rows, count, interval, ...cell };
+    return sheet;
   }
 
   /** The sound as 48 kHz stereo WAV that starts at zero on the same clock as the picture; gaps are filled with silence. */
   async wav(source: Source, out: string, options: RunOptions = {}): Promise<void> {
     const { path, facts } = source;
-    const steady = 'aresample=48000:async=1:first_pts=0';
+    // The clock of a microphone never runs exactly like that of the computer. In a recording timed by the computer, the sound
+    // is therefore stretched as it goes, or it would be a tenth of a second off before anything is done about it.
+    const steady = `aresample=48000:${facts.live ? 'flags=res:async=240:min_comp=0.01:comp_duration=2' : 'async=1'}:first_pts=0`;
     const [first, second] = facts.audio;
     const map = second
       ? ['-filter_complex', `[0:${first!.index}]${steady},aformat=channel_layouts=mono[l];[0:${second.index}]${steady},aformat=channel_layouts=mono[r];[l][r]join=inputs=2:channel_layout=stereo[a]`, '-map', '[a]']

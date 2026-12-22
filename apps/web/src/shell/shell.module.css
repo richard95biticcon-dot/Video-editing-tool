@@ -286,21 +286,36 @@
   text-decoration: underline;
 }
 
+.find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.find > button {
+  flex: none;
+}
 .shortcuts {
   columns: 2;
   column-gap: 32px;
   margin-top: 14px;
+  /* The window should not jump about while somebody types. */
+  min-height: 55vh;
+}
+.shortcuts[data-found] {
+  column-fill: auto;
+  height: 55vh;
 }
 .shortcuts section {
-  break-inside: avoid-column;
   margin-bottom: 18px;
 }
 .shortcuts h3 {
+  break-after: avoid-column;
   font-weight: 650;
   color: var(--text-3);
   margin-bottom: 6px;
 }
 .shortcuts section > div {
+  break-inside: avoid-column;
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -308,8 +323,15 @@
   border-bottom: 1px solid var(--line);
 }
 .shortcuts section > div > span:last-child {
+  flex: none;
   display: flex;
+  align-items: center;
   gap: 3px;
+}
+.shortcuts small {
+  margin: 0 2px;
+  color: var(--text-3);
+  font-size: 11px;
 }
 
 .studio {

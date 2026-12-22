@@ -14,10 +14,12 @@ import { JobQueue } from './jobs';
 import { Library } from './library';
 import { MediaService } from './media';
 import { safeFetch } from './net';
+import { Packer } from './pack';
 import { Paths } from './paths';
 import { Pool } from './pool';
 import { Preparer } from './prepare';
 import { Projects } from './projects';
+import { Shelf } from './shelf';
 
 export interface MediaServices extends Services {
   events: EventHub;
@@ -27,6 +29,8 @@ export interface MediaServices extends Services {
   ffmpeg: Ffmpeg;
   library: Library;
   projects: Projects;
+  shelf: Shelf;
+  packer: Packer;
   importer: Importer;
   intake: Intake;
   analyzer: Analyzer;
@@ -54,6 +58,8 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const convert = new Converter(ffmpeg, tables);
   const importer = new Importer(library, jobs, convert, pool, events);
   const projects = new Projects(paths, library, importer);
+  const shelf = new Shelf(paths, library, projects, events);
+  const packer = new Packer(paths, library, projects);
   const preparer = new Preparer(ffmpeg, pool);
   const media = new MediaService(library, projects, importer, preparer, ffmpeg, events, options.fetch ?? safeFetch);
   const intake = new Intake(paths, library, projects, media, importer, convert, jobs);
@@ -67,9 +73,10 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   };
   let timer: NodeJS.Timeout | undefined;
   return {
-    config, events, jobs, media, paths, ffmpeg, library, projects, importer, intake, analyzer, exporter, convert, pool,
+    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, packer, importer, intake, analyzer, exporter, convert, pool,
     async open() {
       // Uploads and exports that were cut off when the server stopped.
+      await rm(paths.opening, { recursive: true, force: true });
       for (const projectId of await readdir(paths.projects)) for (const folder of ['incoming', 'exporting']) await rm(join(paths.projects, projectId, folder), { recursive: true, force: true });
       await jobs.open();
       const tidy = () => void clean().catch((error) => console.error('Cleaning up failed:', error));

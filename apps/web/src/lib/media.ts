@@ -25,11 +25,12 @@ function shared<T>(load: (url: string) => Promise<T>): (url: string | undefined)
   };
 }
 
-const usePeaksUrl = shared<Peaks>(async (url) => {
+export async function loadPeaks(url: string): Promise<Peaks> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Waveform ${response.status}`);
   return decodePeaks(new Uint8Array(await response.arrayBuffer()));
-});
+}
+const usePeaksUrl = shared<Peaks>(loadPeaks);
 
 const usePictureUrl = shared<ImageBitmap>(async (url) => {
   const response = await fetch(url);

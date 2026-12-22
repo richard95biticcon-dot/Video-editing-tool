@@ -1,14 +1,13 @@
 /** Getting sounds and music onto the timeline, and making the free ones. */
 import { exactFps, sequenceDuration, type Asset, type Capability, type ModelInfo, type Project } from '@cutroom/core';
 import { useMemo } from 'react';
-import { create } from 'zustand';
 import { makeAndWait, useModels } from '../../../ai/generate';
+import { builtInSound, loudestIn } from '../../../ai/sound';
 import type { DragPayload } from '../../../lib/drag';
 import { plural } from '../../../lib/format';
 import { showError, toast } from '../../../state/app';
 import { getProject, getSequence, run, runTogether, select } from '../../../state/project';
 import { currentSeconds } from '../../../state/transport';
-import { whenUsable } from '../../../state/uploads';
 import { audition } from './audition';
 import { cues } from './cues';
 
@@ -28,39 +27,31 @@ export function soundRole({ kind, role, duration, bpm }: Asset): 'music' | 'sfx'
 export const soundsOf = (assets: Project['assets'], role: 'music' | 'sfx' | 'voiceover'): Asset[] => Object.values(assets).filter((a) => soundRole(a) === role).sort((a, b) => b.createdAt - a.createdAt);
 
 /** The free model on this computer and what it can make. */
-export function useBuiltIn(capability: Capability, param: string): { model: ModelInfo | undefined; choices: { value: string; label: string; about?: string }[] } {
-  const model = useModels(capability).find((m) => m.provider === 'local' && m.available);
-  const choices = useMemo(() => (model?.params.find((p) => p.key === param)?.options ?? []).filter((o) => o.value !== 'auto').map(({ value, label }) => {
+export interface BuiltIns {
+  model: ModelInfo | undefined;
+  choices: { value: string; label: string; about?: string }[];
+}
+export function builtIns(models: readonly ModelInfo[], param: string): BuiltIns {
+  const model = models.find((m) => m.provider === 'local' && m.available);
+  const choices = (model?.params.find((p) => p.key === param)?.options ?? []).filter((o) => o.value !== 'auto').map(({ value, label }) => {
     const [name, about] = label.split(': ') as [string, string?];
     return { value: String(value), label: name.charAt(0).toUpperCase() + name.slice(1), ...(about ? { about } : {}) };
-  }), [model, param]);
+  });
   return { model, choices };
 }
-
-/** Sounds that are being made right now, by name. */
-export const useMaking = create<Record<string, boolean>>(() => ({}));
+export function useBuiltIn(capability: Capability, param: string): BuiltIns {
+  const models = useModels(capability);
+  return useMemo(() => builtIns(models, param), [models, param]);
+}
 
 interface BuiltIn {
-  model: ModelInfo;
   value: string;
   label: string;
 }
 
-/** A built-in sound as a file of the library. It is made the first time, which takes a moment and costs nothing. */
-async function fileOf({ model, value, label }: BuiltIn): Promise<Asset | null> {
-  const made = Object.values(getProject().assets).find((a) => a.role === 'sfx' && a.tags.includes(`built-in ${value}`) && a.status !== 'error');
-  if (made) return whenUsable(made.id);
-  useMaking.setState({ [value]: true });
-  try {
-    return await makeAndWait({ capability: 'sound-effect', modelId: model.id, params: { sound: value }, name: label, role: 'sfx', tags: [`built-in ${value}`] }, { approvedUsd: 0, quiet: true });
-  } finally {
-    useMaking.setState({ [value]: false });
-  }
-}
-
-function withFile(sound: BuiltIn, use: (asset: Asset) => void): void {
+function withFile({ value, label }: BuiltIn, use: (asset: Asset) => void | Promise<void>): void {
   const { id } = getProject();
-  fileOf(sound).then((asset) => asset && getProject().id === id && use(asset)).catch((error) => showError(error, `"${sound.label}" could not be made.`));
+  builtInSound(value, label).then((asset) => (asset && getProject().id === id ? use(asset) : undefined)).catch((error) => showError(error, `"${label}" could not be made.`));
 }
 
 export const hear = (sound: BuiltIn): void => withFile(sound, audition);
@@ -72,8 +63,9 @@ export function put(sound: BuiltIn, place: Place = { at: currentSeconds(), mode:
   });
 }
 
-export function putOnCuts(asset: Asset, sound?: string): void {
-  const places = cues(getSequence(), asset, sound);
+/** A sound starts on each cut, or `lead` seconds before it. */
+export function putOnCuts(asset: Asset, lead = 0): void {
+  const places = cues(getSequence(), asset, lead);
   if (!places.length) {
     toast('There is no cut to put this on.', { detail: 'Every cut has it already, or this video has no cuts yet.' });
     return;
@@ -84,7 +76,9 @@ export function putOnCuts(asset: Asset, sound?: string): void {
   if (done) toast(`"${asset.name}" is on ${plural(places.length, 'cut')}.`, { tone: 'ok' });
 }
 
-export const putBuiltInOnCuts = (sound: BuiltIn): void => withFile(sound, (asset) => putOnCuts(asset, sound.value));
+/** A whoosh passes over the cut and a riser leads up to it. The others start on it. */
+const LEADING = new Set(['whoosh', 'riser']);
+export const putBuiltInOnCuts = (sound: BuiltIn): void => withFile(sound, async (asset) => putOnCuts(asset, LEADING.has(sound.value) ? await loudestIn(asset) : 0));
 
 /** Built-in music as long as the video, from the start of it. */
 export async function addMusic(model: ModelInfo, mood: string, label: string): Promise<void> {

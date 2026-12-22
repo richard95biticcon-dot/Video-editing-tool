@@ -1,0 +1,16 @@
+.pack {
+  display: grid;
+  gap: 14px;
+}
+.pack p {
+  color: var(--text-2);
+}
+.pack small {
+  color: var(--text-3);
+}
+.pack .warn {
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+  color: var(--text);
+}

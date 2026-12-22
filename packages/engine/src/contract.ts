@@ -2,7 +2,7 @@
  * The seams of the engine. src/media decodes pictures and sound, src/gl draws them, src/audio mixes, and the player and
  * exporter drive all three. The app only uses what index.ts exports.
  */
-import type { Asset, Box, Clip, ClipKind, MediaFile, Project } from '@cutroom/core';
+import type { Asset, Box, Clip, ClipKind, MediaFile, Peaks, Project, SoundGroup } from '@cutroom/core';
 
 /** Turns an asset file into a URL that supports range requests, or null when that file does not exist. */
 export type MediaUrl = (asset: Asset, file: MediaFile) => string | null;
@@ -35,6 +35,8 @@ export interface PictureSource {
   /** The picture for a clip at a time in its source, in seconds. Null while it is still being decoded. */
   picture(asset: Asset, clip: Clip, time: number): Picture | null;
   lut(asset: Asset): Lut | null;
+  /** The waveform of a file, for graphics that show sound. Null while it is still being read. */
+  peaks?(asset: Asset): Peaks | null;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -72,6 +74,8 @@ export interface Compositor {
   readRgba(into?: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>>;
   /** The same as limited-range BT.709 NV12: full-size Y rows, then half-size interleaved UV. Sides must be even. */
   readNv12(into?: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>>;
+  /** Single pixels of the frame just drawn, spread evenly over it. RGBA, top row first. So few that reading them holds nothing up. */
+  sample(width: number, height: number): Promise<Uint8Array<ArrayBuffer>>;
   /** Called when the GPU gave the context back and everything must be drawn again. */
   onRestored: (() => void) | null;
   dispose(): void;
@@ -106,6 +110,14 @@ export interface Levels {
   tracks: Record<string, number>;
 }
 
+/** Single pixels of a frame on screen, spread evenly over it. RGBA, top row first. */
+export interface Sampled {
+  frame: number;
+  width: number;
+  height: number;
+  data: Uint8Array;
+}
+
 export interface StillOptions {
   width: number;
   height?: number;
@@ -132,6 +144,8 @@ export interface Player {
   setBypass(clipIds: ReadonlySet<string>): void;
   levels(): Levels;
   on<K extends keyof PlayerEvents>(event: K, listener: (value: PlayerEvents[K]) => void): () => void;
+  /** Hands over pixels of what is on screen, this many times a second at most and always once it comes to rest. Playback does not notice. */
+  watch(width: number, perSecond: number, listener: (sampled: Sampled) => void): () => void;
   /** Exact stills, drawn off screen without disturbing playback. */
   stills(frames: number[], options: StillOptions, sequenceId?: string): Promise<Blob[]>;
   dispose(): void;
@@ -170,5 +184,7 @@ export interface MixOptions {
   sampleRate?: number;
   /** Bring the mix to the sequence's target loudness and hold peaks under -1 dBTP. Default true. */
   master?: boolean;
+  /** Just the voices, the music or the effects, exactly as loud as they are in the whole. The three add up to it. */
+  only?: SoundGroup;
   signal?: AbortSignal;
 }

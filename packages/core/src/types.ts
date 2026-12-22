@@ -123,6 +123,45 @@ export interface Asset {
   syntheticPerson?: boolean;
   /** What a font file says about itself. */
   font?: FontFile;
+  /** Stretches of the file that were given a name. */
+  subclips?: Subclip[];
+  /** Id of the hook or beat this is a take of. */
+  filmedFor?: string;
+}
+
+/** What a shaky picture did, frame by frame. Whole numbers keep the project file small. */
+export interface ShakeTrack {
+  /** Width divided by height of the picture. */
+  aspect: number;
+  /** When each measured frame begins, in seconds of the file. */
+  times: number[];
+  /** How far the picture moved since the frame before, in hundred-thousandths of its width and of its height. */
+  x: number[];
+  y: number[];
+  /** How far it turned since the frame before, in thousandths of a degree clockwise. */
+  turn: number[];
+  /** Positions in these lists where another shot begins. */
+  cuts: number[];
+}
+
+/** Holds a shaky shot still. Nothing is rendered: every frame is only placed a little differently. */
+export interface Steady {
+  enabled: boolean;
+  /** 0..1: how much of the movement is taken out. */
+  strength: number;
+  /** How much closer the picture is shown, so that its moving edges stay outside the frame. */
+  zoom: number;
+  /** The file it was measured on. With another file in the clip it does nothing. */
+  assetId: string;
+  shake: ShakeTrack;
+}
+
+/** A part of a file worth finding again. Seconds in the file. */
+export interface Subclip {
+  id: string;
+  name: string;
+  in: number;
+  out: number;
 }
 
 export interface FontFile {
@@ -199,6 +238,8 @@ export interface Keyframe {
   v: number;
   /** Shape of the move from this keyframe to the next. */
   ease: Ease;
+  /** Found by looking at the film instead of set by hand. A path of such points is moved as a whole. */
+  seen?: true;
 }
 
 /** Keyed by property path, e.g. "transform.scale", "opacity", "audio.volume", "effects.<effectId>.<param>". */
@@ -444,6 +485,8 @@ export interface CaptionStyle extends TextStyle {
   /** Vertical centre as a canvas fraction from centre. */
   y: number;
   width: number;
+  /** Every caption takes the colour of the person who says it. */
+  speakerColors?: boolean;
 }
 
 export interface CaptionWord {
@@ -456,12 +499,18 @@ export interface CaptionWord {
   ref?: string;
   /** The transcriber was not sure of this word. */
   unsure?: boolean;
+  /** Written with stars while the project's bleep is on. */
+  bleep?: boolean;
+  /** Drawn above the caption from the moment this word is said. */
+  emoji?: string;
 }
 
 export interface CaptionContent {
   words: CaptionWord[];
   /** Overrides on top of the track's caption style. */
   style: Partial<CaptionStyle>;
+  /** Person id of who says it. */
+  speaker?: string;
 }
 
 export interface ShapeContent {
@@ -474,6 +523,17 @@ export interface ShapeContent {
   stroke: Stroke;
   /** Corner radius in reference pixels. */
   radius: number;
+}
+
+export type CardValue = string | number | boolean | null;
+
+/** A ready-made graphic: a comment, a review, a countdown. */
+export interface CardContent {
+  /** Id in the table of templates (cards/), which also says what the fields mean and what a missing one stands for. */
+  template: string;
+  fields: Record<string, CardValue>;
+  /** Fraction of the canvas width. The height follows from what is written on it. */
+  width: number;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -498,6 +558,12 @@ export interface ClipAudio {
   highpass: number;
   /** 0..1 voice compressor amount. */
   compress: number;
+  /** Repair of a voice, 0..1 each: sharp S sounds, the hum of mains current, the echo of a room. `highpass` takes care of rumble. */
+  deEss?: number;
+  deHum?: number;
+  /** Pitch of the hum in Hz: 50 in most of the world, 60 in the Americas. */
+  humHz?: number;
+  deReverb?: number;
 }
 
 export interface Ducking {
@@ -512,7 +578,7 @@ export interface Ducking {
 // ---------------------------------------------------------------------------------------------------------------------
 // Timeline
 
-export type ClipKind = 'video' | 'image' | 'audio' | 'text' | 'shape' | 'solid' | 'adjustment' | 'caption' | 'sequence';
+export type ClipKind = 'video' | 'image' | 'audio' | 'text' | 'shape' | 'solid' | 'adjustment' | 'caption' | 'sequence' | 'card';
 
 export interface SpeedPoint {
   /** 0..1 through the clip. */
@@ -557,6 +623,8 @@ export interface Clip {
   color: ColorGrade;
   effects: Effect[];
   keyframes: KeyframeMap;
+  /** Only on video clips. */
+  steady?: Steady;
   motionIn?: MotionRef;
   motionOut?: MotionRef;
   motionLoop?: MotionRef;
@@ -572,6 +640,7 @@ export interface Clip {
   /** Solid colour, or the colour a fresh placeholder shows. */
   fill?: string;
   caption?: CaptionContent;
+  card?: CardContent;
 
   /** Clips sharing a linkId move, trim and split together (picture and its detached sound). */
   linkId?: string;
@@ -580,6 +649,8 @@ export interface Clip {
   pendingJobId?: string;
   /** Story beat, used by variants and Creative QA. */
   beat?: BeatRole;
+  /** The column of a table whose picture takes this one's place, see fill_table. */
+  column?: string;
   /** Who made it. The timeline marks AI work so a person can always see what was touched. */
   origin: 'human' | 'ai';
   note?: string;
@@ -601,6 +672,8 @@ export interface Track {
   locked: boolean;
   /** The AI cannot edit it; a person can. */
   aiLocked: boolean;
+  /** Receives what is added without naming a track. At most one for picture and one for sound. */
+  target?: boolean;
   height: number;
   volume: number;
   pan: number;
@@ -643,6 +716,8 @@ export interface Sequence {
   background: string;
   /** Video tracks are stacked in array order, first = bottom. Audio tracks follow in display order. */
   tracks: Track[];
+  /** The main track never has a hole: it closes up after every edit. See closed.ts. */
+  closedUp?: boolean;
   markers: Marker[];
   /** Export/loop range in frames. */
   inPoint: number | null;
@@ -656,6 +731,10 @@ export interface Sequence {
   placement?: string;
   /** What to write beside the video when it is posted, by platform: "tiktok", "instagram", "youtube"… */
   posts?: Record<string, PostText>;
+  /** The sequence this one was copied from. */
+  madeFrom?: string;
+  /** What a row of a table put into this copy, by the name of the field in the original. */
+  row?: Record<string, string>;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -746,9 +825,11 @@ export interface AdHook {
   score: number | null;
   scoreNote: string;
   picked: boolean;
-  /** The hook's own opening shot and voice take, so every variant really opens differently. */
+  /** The hook's own opening shot and voice take, so every variant really opens differently. The same file in both: the line is spoken in the shot. */
   assetId: string | null;
   sourceIn: number;
+  /** Where the line ends in a shot in which it is spoken. */
+  sourceOut?: number | null;
   voAssetId: string | null;
   jobId: string | null;
   origin: 'human' | 'ai';
@@ -767,9 +848,11 @@ export interface ScriptBeat {
   shotId: string | null;
   seconds: number;
   source: BeatSource;
-  /** Chosen or generated picture. */
+  /** Chosen or generated picture. The same file as the voice: the line is spoken in the shot. */
   assetId: string | null;
   sourceIn: number;
+  /** Where the line ends in a shot in which it is spoken. */
+  sourceOut?: number | null;
   voAssetId: string | null;
   jobId: string | null;
 }
@@ -806,6 +889,32 @@ export interface AdWorkspace {
   voice: { provider: string; voiceId: string; model: string; speed: number };
   musicAssetId: string | null;
   captionPreset: string;
+  /** How the ads did, as far as anybody has said. */
+  results?: AdResults;
+}
+
+/** What an ad account counted for one ad. Null for what its table does not say. */
+export interface AdNumbers {
+  spend: number | null;
+  impressions: number | null;
+  /** 3-second plays on Meta, 2-second views on TikTok. */
+  stopped: number | null;
+  /** ThruPlays on Meta, 6-second views on TikTok. */
+  stayed: number | null;
+  clicks: number | null;
+  sales: number | null;
+}
+
+export interface AdResults {
+  /** The file or the account they came from. */
+  source: string;
+  readAt: number;
+  rows: (AdNumbers & {
+    /** The ad as the account calls it. */
+    name: string;
+    /** Null when it is none of the ads in this project. */
+    sequenceId: string | null;
+  })[];
 }
 
 export interface ClipCandidate {
@@ -846,6 +955,11 @@ export interface ClipRecipe {
   progressBar: boolean;
   minSeconds: number;
   maxSeconds: number;
+  /** For recordings without a picture: what is behind the words. A picture goes before a colour; without either it is the brand's background. */
+  backdropAssetId?: string | null;
+  backdropColor?: string | null;
+  /** For recordings without a picture: show the voice as a sound wave. Absent means yes. */
+  wave?: boolean;
 }
 
 export interface ClipWorkspace {
@@ -854,6 +968,68 @@ export interface ClipWorkspace {
   topic: string;
   candidates: ClipCandidate[];
   recipe: ClipRecipe;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What is said in the recordings
+
+export interface Person {
+  id: string;
+  name: string;
+  /** The line under the name on a label: "Dermatologist, 14 years". */
+  about?: string;
+  color: string;
+}
+
+/** A stretch of a recording in which one person speaks, in seconds of the file. */
+export interface Turn {
+  /** Person id. */
+  person: string;
+  start: number;
+  end: number;
+}
+
+/** Recordings of the same event, such as several cameras and a separate microphone. */
+export interface Together {
+  id: string;
+  recordings: Ran[];
+}
+
+export interface Ran {
+  assetId: string;
+  /** When it began, in seconds on a clock that all of them share. */
+  at: number;
+  /** Seconds on that clock that go by in one second of the file. No two devices run quite alike. */
+  pace: number;
+}
+
+/** A word nobody should hear. Kept by its place in the file, so that it is still found after a new transcript. */
+export interface BleepedWord {
+  assetId: string;
+  /** Seconds in the file. */
+  start: number;
+  end: number;
+  text: string;
+}
+
+export interface Bleep {
+  on: boolean;
+  sound: 'tone' | 'silence';
+  /** How captions write such a word: "sh*t" or "****". */
+  mask: 'letters' | 'stars';
+  words: BleepedWord[];
+}
+
+export interface PaperLine {
+  id: string;
+  assetId: string;
+  /** Seconds in the file. */
+  start: number;
+  end: number;
+  /** Left out of the cut, and why: "Said again later". */
+  out?: string;
+  /** Media shown over this line. */
+  over?: string;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -875,6 +1051,15 @@ export interface Project {
   brand: BrandKit;
   /** Corrected transcript words, keyed "assetId:word number". An empty string means the word was merged into the one before. */
   fixes: Record<string, string>;
+  /** Who is heard in the recordings, by person id. */
+  people?: Record<string, Person>;
+  /** Who speaks when, by asset id: sorted, never overlapping. Goes before what the transcriber said, and outlives a new transcript. */
+  voices?: Record<string, Turn[]>;
+  /** Which recordings were made side by side, found out by their sound. */
+  together?: Together[];
+  bleep?: Bleep;
+  /** The cut on paper: lines from the recordings in the order in which they will be heard. */
+  paper?: PaperLine[];
   ad: AdWorkspace;
   clip: ClipWorkspace;
 }

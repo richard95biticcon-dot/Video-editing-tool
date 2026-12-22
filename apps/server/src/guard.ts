@@ -35,6 +35,8 @@ export const COMMON_HEADERS = {
   'cross-origin-resource-policy': 'same-origin',
   'referrer-policy': 'same-origin',
   'x-frame-options': 'DENY',
+  // For the app's own recording window. No page inside this one gets any of them.
+  'permissions-policy': 'camera=(self), microphone=(self), display-capture=(self)',
 };
 
 /** Media can be a drawing with scripts inside, so nothing in it may run when someone opens it on its own. */

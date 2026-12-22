@@ -1,0 +1,101 @@
+.versions {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  gap: 18px;
+  /* The rest of the window, so that the picture can be as large as there is room. */
+  height: min(560px, calc(100vh - 230px));
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.side ul {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+}
+.side button {
+  width: 100%;
+  display: grid;
+  gap: 1px;
+  padding: 6px 9px;
+  text-align: left;
+  border-radius: var(--radius);
+}
+.side li button:hover {
+  background: var(--bg-2);
+}
+.side li button[aria-current] {
+  background: var(--bg-3);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.side b {
+  font-weight: 450;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.side [data-named] b {
+  font-weight: 650;
+}
+.side small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.look {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.head > div {
+  min-width: 0;
+}
+.head h3 {
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.head small {
+  color: var(--text-3);
+}
+.which {
+  flex: none;
+  max-width: 220px;
+}
+.screen {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.screen > div {
+  width: 100%;
+  height: 100%;
+}
+.note {
+  flex: none;
+  max-height: 76px;
+  overflow: auto;
+  white-space: pre-line;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.tools {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}

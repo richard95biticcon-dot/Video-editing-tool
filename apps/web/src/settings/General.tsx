@@ -5,9 +5,10 @@ import { APP_NAME } from '../brand';
 import { FORMATS, unavailable } from '../export/settings';
 import { request } from '../lib/api';
 import { bytes, plural } from '../lib/format';
+import { allowMessages, usePermission, useTelling } from '../notify';
 import { showError, toast, useApp } from '../state/app';
 import { useView } from '../state/view';
-import { Button } from '../ui';
+import { Button, Toggle } from '../ui';
 import { downloadedModels, forgetModels, type Downloaded } from './downloads';
 import css from './settings.module.css';
 import { inWords } from './words';
@@ -20,6 +21,7 @@ export function General() {
         <Code text={dataDir} />
       </Part>
       <Ffmpeg ffmpeg={ffmpeg} />
+      <Messages />
       <Downloads />
       <Part title="Window layout" about="Puts the panels, their sizes and the zoom back to how they were at the start. Your projects stay as they are.">
         <Button onClick={() => { useView.setState(useView.getInitialState(), true); toast('The layout is back to how it was at the start.', { tone: 'ok' }); }}>Reset the layout</Button>
@@ -72,6 +74,19 @@ function Ffmpeg({ ffmpeg }: { ffmpeg: { version: string; encoders: string[] } | 
           <Code text={install()} />
         </>
       )}
+    </Part>
+  );
+}
+
+function Messages() {
+  const permission = usePermission();
+  const { on } = useTelling();
+  const change = (wanted: boolean) => (wanted ? void allowMessages().catch(showError) : useTelling.setState({ on: false }));
+  return (
+    <Part title="When something is done" about="Exports, AI generations and transcripts can take minutes. While you do something else, your system shows a message when they are finished or have failed.">
+      {permission === 'missing' ? <span className={css.note}>This browser cannot show such messages.</span>
+        : permission === 'denied' ? <span className={css.answer}><CircleAlert size={14} />The browser does not let this page show messages. Allow them with the icon beside the address, then come back here.</span>
+        : <Toggle label="Show a message" checked={on && permission === 'granted'} onChange={change} />}
     </Part>
   );
 }

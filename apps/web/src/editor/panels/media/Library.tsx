@@ -1,10 +1,11 @@
 /** Files and folders of the project: a list that can hold thousands, chosen from like in any file manager. */
 import type { Asset, AssetKind } from '@cutroom/core';
-import { ChevronRight, FilePlus2, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Trash2, Upload, X } from 'lucide-react';
+import { ChevronRight, FilePlus2, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Trash2, Upload, Video, X } from 'lucide-react';
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from 'react';
 import { bytes, clock, cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
 import { comboOf } from '../../../lib/shortcuts';
+import { record } from '../../../record';
 import { getProject, useProject } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { useReveal } from '../../../state/view';
@@ -26,6 +27,7 @@ export const importEntries = (): MenuEntry[] => [
   { label: 'Files…', icon: <Upload size={14} />, run: () => upload(false) },
   { label: 'A whole folder…', icon: <FolderOpen size={14} />, run: () => upload(true) },
   { label: 'From a link or a path…', icon: <Link size={14} />, run: () => setMedia({ dialog: { type: 'link' } }) },
+  { label: 'Record camera or screen…', icon: <Video size={14} />, run: record },
   'line',
   { label: 'New folder', icon: <FolderPlus size={14} />, run: () => act.newFolder(act.currentFolder()) },
 ];
@@ -361,7 +363,7 @@ function Nothing({ total, deep, query, folder }: { total: number; deep: boolean;
     <Empty
       icon={<FilePlus2 size={24} />}
       title={folder && total ? `"${folder}" is empty.` : 'Add your footage'}
-      actions={<><Button variant="primary" icon={<Upload size={14} />} onClick={() => upload(false)}>Choose files</Button><Button icon={<FolderOpen size={14} />} onClick={() => upload(true)}>A folder</Button></>}
+      actions={<><Button variant="primary" icon={<Upload size={14} />} onClick={() => upload(false)}>Choose files</Button><Button icon={<FolderOpen size={14} />} onClick={() => upload(true)}>A folder</Button><Button icon={<Video size={14} />} onClick={record}>Record</Button></>}
     >
       {folder && total ? 'Drop files here, or drag media from another folder onto its name.' : 'Drop videos, pictures, sound or whole folders anywhere here. Subtitles, .cube looks and fonts work too.'}
     </Empty>

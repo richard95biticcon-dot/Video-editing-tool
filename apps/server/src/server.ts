@@ -17,6 +17,7 @@ import { callOutside } from './outside/tools';
 import { apiRoutes, fileRoutes } from './routes';
 import { sendFile } from './serve';
 import { createServices, type MediaServices } from './services';
+import { shelfRoutes } from './shelfRoutes';
 import { openSockets } from './sockets';
 
 export interface RunningServer {
@@ -101,6 +102,7 @@ function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: type
   // Raw media is written to disk while it arrives and may be as large as it likes.
   app.use('/api/*', (c, next) => (c.req.header('content-type')?.includes('json') ? limit(c, next) : next()));
   app.route('/api', apiRoutes(services));
+  app.route('/api', shelfRoutes(services));
   app.route('/api', ai);
   app.get('/api/outside', (c) => c.json(desk.status()));
   app.put('/api/outside', async (c) => c.json(await desk.turnOn(z.object({ on: z.boolean() }).parse(await c.req.json()).on)));

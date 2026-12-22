@@ -1,0 +1,296 @@
+/** Makes one timeline for every row of a table, and shows the first ones filled in before anything is made. */
+import { fieldKey, fieldsOf, type Clip, type Sequence } from '@cutroom/core';
+import { Check, ChevronLeft, ChevronRight, FileSpreadsheet, ImagePlus, TriangleAlert } from 'lucide-react';
+import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
+import { create } from 'zustand';
+import { TakeTable, Thumb } from '../../kit';
+import { plural } from '../../lib/format';
+import { shortNames } from '../../lib/names';
+import { readTable, type Table } from '../../lib/table';
+import { showError, toast } from '../../state/app';
+import { endLive, getProject, liveEdit, run, runTogether, useProject } from '../../state/project';
+import { importFromWeb, pickAndImport, reportImport } from '../../state/uploads';
+import { openExport } from '../../state/view';
+import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
+import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, type Filled, type Match } from './rows';
+import css from './table.module.css';
+import { useStill, type Paper } from './useStill';
+
+interface Open {
+  sequenceId: string | null;
+  projectId: string;
+  table: Table | null;
+  file: string;
+}
+const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: null, file: '' }));
+
+/** Asks for a table and fills this timeline from it. A table that was read stays until the project is closed. */
+export function openTable(sequenceId: string): void {
+  const { id, sequences } = getProject();
+  const seq = sequences[sequenceId]!;
+  // A copy that was filled in has no fields left. Its original has.
+  const original = !fieldsOf(seq).length && seq.row && seq.madeFrom && sequences[seq.madeFrom] ? seq.madeFrom : sequenceId;
+  run('activate_sequence', { sequenceId: original });
+  useTable.setState((s) => ({ sequenceId: original, projectId: id, ...(s.projectId === id ? {} : { table: null, file: '' }) }));
+}
+const close = () => useTable.setState({ sequenceId: null });
+
+export function TableHost() {
+  const { sequenceId, table } = useTable();
+  const seq = useProject((p) => (sequenceId ? p.sequences[sequenceId] : undefined));
+  if (!seq) return null;
+  return table ? <Fill seq={seq} table={table} /> : <Take seq={seq} />;
+}
+
+const TITLE = 'Fill from a table';
+/** At most this many timelines are made at once. */
+const MOST = 60;
+/** Pictures of filled rows beside each other. */
+const ACROSS = 3;
+/** Never the name of a column, because those have no space in front. */
+const NONE = ' none';
+
+const kindOf = (seq: Sequence): string => (seq.variant ? 'ad' : 'version');
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Where the table comes from
+
+function Take({ seq }: { seq: Sequence }) {
+  const [text, setText] = useState('');
+  const take = (from: string, file: string): boolean => {
+    const table = readTable(from);
+    if (table.rows.length) useTable.setState({ table, file });
+    else toast(table.columns.length ? 'That is only one row.' : 'There is nothing in it.', { tone: 'error', detail: 'The first row names the columns, such as Name and Price. Every row below becomes one version.' });
+    return table.rows.length > 0;
+  };
+  return (
+    <Dialog open onClose={close} width={620} title={TITLE} about={<>One {kindOf(seq)} for every row: a product, a price, a city. "{seq.name}" is the pattern and stays as it is.</>} footer={<><Button onClick={close}>Cancel</Button><Button variant="primary" disabled={!text.trim()} onClick={() => take(text, '')}>Use these cells</Button></>}>
+      <TakeTable take={take} text={text} onText={setText} example={'Name\tPrice\tPhoto\nHalden 24\t$59\thalden-24.jpg\nHalden 28\t$79\thalden-28.jpg'}>
+        <b>Drop a CSV file here</b>, or select the cells in your spreadsheet, copy them and paste them below. The first row names the columns.
+      </TakeTable>
+    </Dialog>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What goes where, and what comes out
+
+function Fill({ seq, table }: { seq: Sequence; table: Table }) {
+  const file = useTable((s) => s.file);
+  // Trying every row takes a moment, so typing does not wait for it.
+  const project = useDeferredValue(useProject((p) => p));
+  const [byHand, setByHand] = useState<Record<string, string>>({});
+  const [name, setName] = useState('');
+  const pattern = useDeferredValue(name);
+  const [start, setStart] = useState(0);
+  /** Rows the person decided otherwise about. */
+  const [changed, setChanged] = useState<Set<number>>(new Set());
+  const [page, setPage] = useState(0);
+  const [look, setLook] = useState<string | null>(null);
+  const [loading, setLoading] = useState<number | null>(null);
+
+  const original = project.sequences[seq.id] ?? seq;
+  const fields = useMemo(() => fieldsOf(original), [original]);
+  const matches = useMemo(() => matchFields(fields, table.columns, byHand), [fields, table, byHand]);
+  const open = matches.filter((m) => m.column === null);
+  const ready = fields.length > 0 && !open.length;
+  const rows = useMemo(
+    () => (ready ? table.rows.slice(start, start + MOST).map((cells, i) => fillRow(project, original, cells, start + i, matches, pattern)) : []),
+    [ready, project, original, table, start, matches, pattern],
+  );
+  const missing = useMemo(() => missingPictures(project, table.rows, matches), [project, table, matches]);
+  const on = (row: Filled) => row.paper !== null && !row.there !== changed.has(row.index);
+  const chosen = rows.filter(on);
+  const possible = rows.filter((r) => r.paper);
+  const drawn = chosen.length ? chosen : possible;
+  const first = Math.min(page, Math.max(0, Math.ceil(drawn.length / ACROSS) - 1)) * ACROSS;
+  const shown = drawn.slice(first, first + ACROSS);
+  const frame = bestFrame(original, look === null ? fields : fields.filter((f) => f.name === look));
+  const places = fields.filter((f) => f.clipIds.length);
+  const short = new Map([...rows.map((r) => [r.index, r.name] as const), ...shortNames(possible.map((r) => r.name)).map((n, i) => [possible[i]!.index, n] as const)]);
+  const kind = kindOf(seq);
+
+  const load = async () => {
+    setLoading(0);
+    const results = await Promise.allSettled(missing.addresses.slice(0, MOST).map(async (url) => {
+      await importFromWeb({ url }, { role: 'product' });
+      setLoading((n) => (n ?? 0) + 1);
+    }));
+    setLoading(null);
+    const failed = results.filter((r) => r.status === 'rejected');
+    if (failed.length) showError(failed[0]!.reason, `${plural(failed.length, 'picture')} could not be loaded.`);
+  };
+  const make = () => {
+    let ids: string[] = [];
+    const done = runTogether('Fill from a table', (how) => {
+      const { output } = run('fill_table', { sequenceId: seq.id, rows: chosen.map((r) => table.rows[r.index]!), columns: columnsOf(matches), ...(name.trim() ? { name: name.trim() } : {}) }, how);
+      ids = output.sequences.map((s) => s.sequenceId);
+    });
+    if (!done) return;
+    close();
+    toast(`${plural(ids.length, kind)} made from the table.`, { tone: 'ok', life: 14000, detail: `Look at them before they go out. When you change "${seq.name}", they can be updated from it.`, action: { label: 'Export them', run: () => openExport(ids) } });
+  };
+
+  const left = rows.length - chosen.length;
+  const reason = !fields.length ? 'Nothing changes yet' : open.length ? `Choose a column for {${open[0]!.field.name}}` : !chosen.length ? 'Mark a row' : null;
+  return (
+    <Dialog
+      open onClose={close} width={1060} title={TITLE} about={<>One {kind} for every row. "{seq.name}" is the pattern and stays as it is.</>}
+      footer={<>{left > 0 && <span className={css.left}>{plural(left, 'row')} left out</span>}<Button onClick={close}>Cancel</Button><Button variant="primary" disabled={!!reason || loading !== null} onClick={make}>{reason ?? `Make ${plural(chosen.length, kind)}`}</Button></>}
+    >
+      <div className={css.fill}>
+        <div className={css.setup}>
+          <div className={css.source}>
+            <FileSpreadsheet size={15} />
+            <p><b>{file || 'Pasted cells'}</b><small>{plural(table.rows.length, 'row')}, {plural(table.columns.length, 'column')}</small></p>
+            <Button size="sm" onClick={() => useTable.setState({ table: null, file: '' })}>Other table</Button>
+          </div>
+          <Texts seq={seq} columns={table.columns} onLook={setLook} />
+          <Pictures seq={seq} columns={table.columns} matches={matches} onLook={setLook} />
+          <Columns matches={matches} columns={table.columns} onChoose={(field, column) => setByHand({ ...byHand, [fieldKey(field)]: column })} />
+          <Field label={`Name of each ${kind}`} hint="A column in curly brackets is filled in here too.">{(id) => <Input id={id} value={name} maxLength={200} placeholder={`${seq.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0])?.name ?? 'Name'}}`} onChange={(e) => setName(e.target.value)} />}</Field>
+        </div>
+        <div className={css.out}>
+          {missing.files.length > 0 && <Notice action={<Button size="sm" icon={<ImagePlus size={13} />} onClick={() => void pickAndImport({ role: 'product', accept: 'image/*,video/*' }).catch(reportImport)}>Add</Button>}><b>{plural(missing.files.length, 'picture')} not in the library:</b> {missing.files.slice(0, 3).join(', ')}{missing.files.length > 3 ? ` and ${missing.files.length - 3} more` : ''}.</Notice>}
+          {missing.addresses.length > 0 && <Notice action={<Button size="sm" busy={loading !== null} onClick={() => void load()}>{loading === null ? 'Load' : `${loading} of ${Math.min(MOST, missing.addresses.length)}`}</Button>}><b>{plural(missing.addresses.length, 'picture is', 'pictures are')} on the web.</b> Load {missing.addresses.length === 1 ? 'it' : 'them'} into the library first.</Notice>}
+          {!ready ? (
+            <p className={css.none}>{open.length ? `Choose a column for {${open[0]!.field.name}} on the left to see the rows filled in.` : 'Click into a text on the left and choose a column for it, or choose one for a picture. The first rows show up here.'}</p>
+          ) : (
+            <>
+              <header>
+                <h3>Filled in</h3>
+                {places.length > 1 && <div className={css.places}>{places.map((f) => <button key={`${f.kind} ${f.name}`} type="button" aria-pressed={look === f.name} title="Show the moment it is on screen" onClick={() => setLook(look === f.name ? null : f.name)}>{f.name}</button>)}</div>}
+                {drawn.length > ACROSS && <><span>{first + 1} to {first + shown.length} of {drawn.length}</span><IconButton size="sm" label="The rows before" icon={<ChevronLeft size={14} />} disabled={!first} onClick={() => setPage(first / ACROSS - 1)} /><IconButton size="sm" label="The next rows" icon={<ChevronRight size={14} />} disabled={first + ACROSS >= drawn.length} onClick={() => setPage(first / ACROSS + 1)} /></>}
+              </header>
+              <div className={css.stills}>{shown.map((r) => <Still key={r.index} paper={r.paper!} frame={frame} name={short.get(r.index)!} />)}</div>
+              <ul className={css.rows} aria-label="Rows">
+                {rows.map((row) => <Row key={row.index} row={row} name={short.get(row.index)!} on={on(row)} values={matches.flatMap(({ column }) => (column && table.rows[row.index]![column]) || [])} onToggle={() => {
+                  const next = new Set(changed);
+                  if (!next.delete(row.index)) next.add(row.index);
+                  setChanged(next);
+                }} />)}
+              </ul>
+              {table.rows.length > MOST && (
+                <p className={css.more}>{MOST} rows at once is the most. These are {start + 1} to {start + rows.length} of {table.rows.length}.
+                  <Button size="sm" variant="ghost" disabled={!start} onClick={() => setStart(start - MOST)}>Earlier</Button><Button size="sm" variant="ghost" disabled={start + MOST >= table.rows.length} onClick={() => setStart(start + MOST)}>Later</Button>
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </Dialog>
+  );
+}
+
+const Notice = ({ action, children }: { action: ReactNode; children: ReactNode }) => <div className={css.notice}><TriangleAlert size={14} /><p>{children}</p>{action}</div>;
+
+function Still({ paper, frame, name }: { paper: Paper; frame: number; name: string }) {
+  const url = useStill(paper, frame, 220);
+  const { width, height } = paper.project.sequences[paper.sequenceId]!;
+  return <figure><div style={{ aspectRatio: `${width} / ${height}` }}>{url ? <img src={url} alt={name} /> : <Spinner />}</div><figcaption title={name}>{name}</figcaption></figure>;
+}
+
+function Row({ row, name, on, values, onToggle }: { row: Filled; name: string; on: boolean; values: string[]; onToggle: () => void }) {
+  const notes = [row.problem, ...row.gaps, row.there && 'was made before, with the same values'].filter(Boolean);
+  return (
+    <li>
+      <button type="button" role="checkbox" aria-checked={on} aria-label={`Row ${row.index + 1}, ${name}`} disabled={!row.paper} onClick={onToggle}>
+        <i>{on && <Check size={11} strokeWidth={3} />}</i><small>{row.index + 1}</small><b title={row.name}>{name}</b><span>{values.filter((v) => !name.includes(v)).join(' · ')}</span>
+      </button>
+      {notes.map((note) => <p key={String(note)}><TriangleAlert size={12} />Row {row.index + 1} {note}{String(note).endsWith('.') ? '' : '.'}</p>)}
+    </li>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The pattern
+
+const clipsOf = (seq: Sequence): Clip[] => seq.tracks.flatMap((t) => t.clips).sort((a, b) => a.start - b.start);
+
+function Texts({ seq, columns, onLook }: { seq: Sequence; columns: string[]; onLook: (field: string | null) => void }) {
+  const texts = clipsOf(seq).filter((c) => c.text);
+  if (!texts.length) return null;
+  const spoken = seq.tracks.some((t) => (t.role === 'voice' || t.role === 'captions') && t.clips.length);
+  return (
+    <section className={css.part}>
+      <h3>Texts</h3>
+      {texts.map((clip) => <TextLine key={clip.id} clip={clip} columns={columns.filter((c) => /^[^{}\n]{1,60}$/.test(c))} onLook={onLook} />)}
+      {spoken && <p>The voice says the same in all of them, so no price or name should be in what it says.</p>}
+    </section>
+  );
+}
+
+function TextLine({ clip, columns, onLook }: { clip: Clip; columns: string[]; onLook: (field: string | null) => void }) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const [draft, setDraft] = useState<string | null>(null);
+  const [on, setOn] = useState(false);
+  const write = (text: string) => {
+    // An empty text cannot be shown, so it waits for its first letter.
+    setDraft(text.trim() ? null : text);
+    if (text.trim()) liveEdit(`table ${clip.id}`, [{ name: 'set_text', input: { clipIds: [clip.id], text } }]);
+  };
+  const put = (column: string) => {
+    const { selectionStart, selectionEnd, value } = field.current!;
+    const caret = selectionStart + column.length + 2;
+    write(`${value.slice(0, selectionStart)}{${column}}${value.slice(selectionEnd)}`);
+    onLook(null);
+    requestAnimationFrame(() => field.current?.setSelectionRange(caret, caret));
+  };
+  return (
+    <div className={css.text} data-on={on || undefined}>
+      <TextArea ref={field} rows={1} aria-label="Text" value={draft ?? clip.text!.text} onFocus={() => setOn(true)} onBlur={() => {
+        endLive();
+        setDraft(null);
+        setOn(false);
+      }} onChange={(e) => write(e.target.value)} />
+      {/* Pressing one must not take the cursor out of the text. */}
+      {on && <div className={css.chips} onPointerDown={(e) => e.preventDefault()}>{columns.map((c) => <button key={c} type="button" title={`Puts {${c}} where the cursor is, or in place of the marked words`} onClick={() => put(c)}>{c}</button>)}</div>}
+    </div>
+  );
+}
+
+function Pictures({ seq, columns, matches, onLook }: { seq: Sequence; columns: string[]; matches: Match[]; onLook: (field: string | null) => void }) {
+  const assets = useProject((p) => p.assets);
+  const clips = clipsOf(seq).filter((c) => (c.kind === 'image' || c.kind === 'video') && c.assetId && assets[c.assetId]);
+  const ids = [...new Set(clips.map((c) => c.assetId!))].sort((a, b) => Number(assets[b]!.kind === 'image') - Number(assets[a]!.kind === 'image'));
+  if (!ids.length) return null;
+  const options = [{ value: NONE, label: 'Stays the same' }, ...columns.map((c) => ({ value: c, label: c }))];
+  return (
+    <section className={css.part}>
+      <h3>Pictures</h3>
+      {ids.map((id) => {
+        const same = clips.filter((c) => c.assetId === id);
+        const { column } = same.find((c) => c.column) ?? {};
+        const value = column ? (matches.find((m) => m.field.kind === 'picture' && fieldKey(m.field.name) === fieldKey(column))?.column ?? null) : NONE;
+        return (
+          <div key={id} className={css.picture}>
+            <Thumb asset={assets[id]!} badge={false} scrub={false} className={css.thumb!} />
+            <span title={assets[id]!.name}>{assets[id]!.name}</span>
+            <Select label={`Column for ${assets[id]!.name}`} value={value} placeholder={column ? `"${column}" is not there` : 'Choose'} options={options} onChange={(v) => {
+              run('set_column', { clipIds: same.map((c) => c.id), column: v === NONE ? null : v });
+              onLook(v === NONE ? null : v);
+            }} />
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+/** Fields whose column has another name. Those with the same name need no word. */
+function Columns({ matches, columns, onChoose }: { matches: Match[]; columns: string[]; onChoose: (field: string, column: string) => void }) {
+  const list = matches.filter(({ field, column }) => field.kind === 'text' && (column === null || fieldKey(column) !== fieldKey(field.name)));
+  if (!list.length) return null;
+  return (
+    <section className={css.part}>
+      <h3>Which column is it?</h3>
+      {list.map(({ field, column }) => (
+        <div key={field.name} className={css.picture}>
+          <code>{`{${field.name}}`}</code>
+          <Select label={`Column for {${field.name}}`} value={column === '' ? NONE : column} placeholder="Choose a column" options={[...columns.map((c) => ({ value: c, label: c })), { value: NONE, label: 'Leave it empty', about: 'Texts that need it are left out' }]} onChange={(v) => onChoose(field.name, v === NONE ? '' : v)} />
+        </div>
+      ))}
+    </section>
+  );
+}

@@ -1,6 +1,7 @@
 /** Turns what a clip holds into one picture and the place it goes, whatever kind of clip it is. */
-import { clipSize, croppedBox, layerBox, refScale, STILL, type Asset, type Box, type Clip, type Layer, type Size } from '@cutroom/core';
+import { clipSize, croppedBox, invertMap, layerBox, pictureInBox, refScale, STILL, type Asset, type Box, type Clip, type Layer, type Row, type Size } from '@cutroom/core';
 import type { PictureSource } from '../contract';
+import { layoutCard, paintPlan, type Hear, type Images } from '../raster/cards';
 import { fontVersion } from '../raster/fonts';
 import { layoutText, letters, tokenize } from '../raster/layout';
 import { paintShape } from '../raster/shapes';
@@ -36,9 +37,10 @@ type Turn = 0 | 90 | 180 | 270;
 const flat = (texture: Texture): PictureTexture => ({ ...texture, mips: false });
 
 /** Maps the clip's whole box onto the part of a texture given by left, top, width and height (fractions). */
-function mapping(clip: Clip, box: Size, turn: Turn, part: readonly [number, number, number, number]): { u: Affine; v: Affine } {
-  const s: Affine = [(clip.transform.flipX ? -1 : 1) / box.width, 0, 0.5];
-  const t: Affine = [0, (clip.transform.flipY ? -1 : 1) / box.height, 0.5];
+function mapping({ clip, sourceTime }: Layer, box: Size, turn: Turn, part: readonly [number, number, number, number]): { u: Affine; v: Affine } {
+  const shown = invertMap(pictureInBox(clip, sourceTime));
+  const fromBox = ([a, b, c]: Row): Affine => [a / box.width, b / box.height, c + (a + b) / 2];
+  const [s, t] = [fromBox(shown.x), fromBox(shown.y)];
   const back = (a: Affine): Affine => [-a[0], -a[1], 1 - a[2]];
   const [u, v] = turn === 90 ? [t, back(s)] : turn === 180 ? [back(s), back(t)] : turn === 270 ? [back(t), s] : [s, t];
   const fit = (a: Affine, start: number, length: number): Affine => [a[0] * length, a[1] * length, start + a[2] * length];
@@ -99,7 +101,7 @@ export function placePicture(layer: Layer, texture: PictureTexture, natural: Siz
   const box = pictureBox(layer, natural, canvas, pixelScale);
   const rect = croppedRect(box, clip.crop);
   if (!isSeen(rect)) return null;
-  return { layer, box, unit: unitOf(layer, canvas), subject: { texture, ...mapping(clip, box, turn, [0, 0, 1, 1]), content: rect, box: rect, cutout } };
+  return { layer, box, unit: unitOf(layer, canvas), subject: { texture, ...mapping(layer, box, turn, [0, 0, 1, 1]), content: rect, box: rect, cutout } };
 }
 
 /** For painted text and shapes, whose picture reaches outside their box. */
@@ -111,7 +113,7 @@ export function placePainted(layer: Layer, texture: PictureTexture, info: BoxInP
   const box = settle(layerBox(moved, size, canvas), moved, size, canvas);
   if (!isSeen(box)) return null;
   const part = [info.left / texture.width, info.top / texture.height, (info.width * info.scale) / texture.width, (info.height * info.scale) / texture.height] as const;
-  const { u, v } = mapping(clip, box, 0, part);
+  const { u, v } = mapping(layer, box, 0, part);
   const xs = [-u[2] / u[0], (1 - u[2]) / u[0]].sort((a, b) => a - b) as [number, number];
   const ys = [-v[2] / v[1], (1 - v[2]) / v[1]].sort((a, b) => a - b) as [number, number];
   const rect = croppedRect(box, clip.crop);
@@ -194,5 +196,20 @@ export class Subjects {
       placed.subject.filledTo = placed.subject.box.x + placed.subject.box.width * done;
     }
     return placed;
+  }
+
+  /** `images` are the pictures on the card, `hear` the sound around the moment it shows. */
+  card(layer: Layer, images: Images, hear: Hear, canvas: Size): Placed | null {
+    const { card } = layer.clip;
+    if (!card) return null;
+    const ref = refScale(canvas);
+    const scale = paintScale(layer.clip, ref);
+    const [wrap, tall] = [Math.round((card.width * canvas.width) / ref), Math.round(canvas.height / ref)];
+    const content = JSON.stringify([card.template, card.fields, wrap, tall, fontVersion()]);
+    const plan = this.rasters.memo(content, () => layoutCard(card, wrap, tall));
+    if (!plan) return null;
+    const moment = plan.at(layer.sourceTime, hear);
+    const { texture, info } = this.rasters.get(JSON.stringify([content, scale, moment, [...images.values()].map((i) => i.key)]), () => paintPlan(plan, moment, scale, images));
+    return placePainted(layer, flat(texture), info, canvas);
   }
 }

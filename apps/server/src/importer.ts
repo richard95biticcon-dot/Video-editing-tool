@@ -38,6 +38,9 @@ const LINK_CHECK_MS = 3_000;
 const busyStatus = (asset: Asset): boolean => asset.status === 'processing' || asset.status === 'uploading';
 const sentence = (text: string): string => (/[.!?]$/.test(text) ? text : `${text}.`);
 
+/** Small pictures that hold the place of the right ones until the small copy is done. */
+const ROUGH = 'thumbs-rough.jpg';
+
 /** What is still to be made. */
 function missing({ facts, files, clear }: AssetRecord): Step[] {
   if (!facts) return [];
@@ -49,7 +52,7 @@ function missing({ facts, files, clear }: AssetRecord): Step[] {
     ...(video && !playable ? { mezzanine: 'mezzanine' } : {}),
     ...(kind === 'video' && clear ? { matte: 'matte' } : {}),
   };
-  return (Object.entries(wanted) as [Step, MediaFile][]).filter(([, file]) => !files[file]).map(([step]) => step);
+  return (Object.entries(wanted) as [Step, MediaFile][]).filter(([, file]) => !files[file] || files[file] === ROUGH).map(([step]) => step);
 }
 
 interface Run {
@@ -144,7 +147,7 @@ export class Importer implements MediaCare {
 
   async wake(projectId: string): Promise<void> {
     const records = [...(await this.library.all(projectId)).values()].filter((r) => !r.trashedAt);
-    await Promise.all(records.filter((r) => r.linked).map((r) => this.checkLink(projectId, r)));
+    await Promise.all([...records.filter((r) => r.linked).map((r) => this.checkLink(projectId, r)), ...records.filter((r) => r.unseen).map((r) => this.meet(projectId, r))]);
     for (const record of records) {
       const { asset } = record;
       if (!busyStatus(asset) || this.liveJob(projectId, asset.id)) continue;
@@ -155,6 +158,15 @@ export class Importer implements MediaCare {
         else await this.library.change(projectId, asset.id, (r) => fail(r, 'Cutroom was closed before this file was complete. Import it again.'));
       }
     }
+  }
+
+  /** Finds out what a file from another computer is, and makes what did not come with it. */
+  private async meet(projectId: string, { asset }: AssetRecord): Promise<void> {
+    const look = async () => ['lut', 'font'].includes(asset.kind) || this.identify(projectId, asset.id);
+    const problem = await this.pool.run(look, { priority: PRIORITY.poster }).then(() => null, (error: unknown) => error);
+    await this.library.change(projectId, asset.id, (r) => void delete r.unseen);
+    if (problem) await this.giveUp(projectId, asset.id, problem);
+    else await this.start(projectId, asset.id);
   }
 
   /** Linked files belong to the person: they may be moved, changed, or on a drive that is not connected. */
@@ -268,7 +280,9 @@ export class Importer implements MediaCare {
       const clear = record.clear!;
       await attempt('poster', () => this.poster(run, source, clear));
       if (facts.kind === 'image') return attempt('mezzanine', () => this.stillCopy(run, source, clear));
+      const rough = steps.includes('proxy') && !clear ? this.roughThumbs(run, source) : undefined;
       await attempt('proxy', () => this.proxy(run, source, clear));
+      await rough;
       await attempt('thumbs', () => this.thumbs(run, source));
       await Promise.all([attempt('mezzanine', () => this.mezzanine(run, source, clear)), attempt('matte', () => this.matte(run, source))]);
     };
@@ -343,10 +357,11 @@ export class Importer implements MediaCare {
   }
 
   private async proxy(run: Run, source: Source, clear: boolean): Promise<(r: AssetRecord) => void> {
-    const { pictureEnd } = source.facts;
+    const { pictureEnd, live } = source.facts;
     await this.make(run, 'proxy', 'proxy.mp4', pictureEnd, (out, options) => this.convert.proxy(source, clear, out, options));
     const { duration } = await measure(this.convert.ffmpeg, join(this.library.folder(run.projectId, run.assetId), 'proxy.mp4'));
-    const cut = pictureEnd - duration > Math.max(1, pictureEnd * 0.02);
+    // How long the last picture of a live recording was shown is a guess of up to a second.
+    const cut = pictureEnd - duration > Math.max(live ? 2 : 1, pictureEnd * 0.02);
     return (r) => {
       r.files.proxy = 'proxy.mp4';
       if (!cut) return;
@@ -356,9 +371,27 @@ export class Importer implements MediaCare {
     };
   }
 
+  /** Not a step of its own: nobody misses these pictures when they fail, because the right ones follow. */
+  private async roughThumbs({ projectId, assetId, signal }: Run, source: Source): Promise<void> {
+    const target = join(this.library.folder(projectId, assetId), ROUGH);
+    const temp = tempPath(target);
+    try {
+      const sheet = await this.pool.run(() => this.convert.roughThumbs(source, temp, { signal, behind: true }), { priority: PRIORITY.thumbs, signal });
+      if (!sheet) return;
+      await moveInto(temp, target);
+      await this.library.change(projectId, assetId, (r) => {
+        r.files.thumbs = ROUGH;
+        r.asset.thumbs = sheet;
+      });
+    } catch {
+      await rm(temp, { force: true });
+    }
+  }
+
   private async thumbs(run: Run, source: Source): Promise<(r: AssetRecord) => void> {
-    const proxy = join(this.library.folder(run.projectId, run.assetId), 'proxy.mp4');
-    const sheet = await this.make(run, 'thumbs', 'thumbs.jpg', 0, (out, options) => this.convert.thumbs(proxy, source.facts, out, options));
+    const folder = this.library.folder(run.projectId, run.assetId);
+    const sheet = await this.make(run, 'thumbs', 'thumbs.jpg', 0, (out, options) => this.convert.thumbs(join(folder, 'proxy.mp4'), source.facts, out, options));
+    await rm(join(folder, ROUGH), { force: true });
     return (r) => {
       r.files.thumbs = 'thumbs.jpg';
       r.asset.thumbs = sheet;

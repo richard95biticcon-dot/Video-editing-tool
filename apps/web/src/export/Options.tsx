@@ -2,6 +2,7 @@
 import { ASPECTS, aspectOf, exactFps, type Sequence } from '@cutroom/core';
 import { Plus, Proportions } from 'lucide-react';
 import { useRef } from 'react';
+import { withKeys } from '../lib/shortcuts';
 import { useApp } from '../state/app';
 import { Button, IconButton, Input, Menu, Row, Segmented, Select, Toggle, type SelectOption } from '../ui';
 import css from './export.module.css';
@@ -46,6 +47,14 @@ export function Options({ form }: { form: Form }) {
             {settings.clear && format.id === 'prores' ? <span className={css.fixed} title="The only kind of ProRes that can be see-through">ProRes 4444</span> : (
               <Segmented label="Quality" value={settings.quality} onChange={(quality) => change({ quality })} options={(['draft', 'standard', 'high'] as const).map((value) => ({ value, label: format.id === 'prores' ? PRORES[value] : QUALITY[value], title: format.id === 'prores' ? `ProRes ${PRORES[value]}` : QUALITY[value] }))} />
             )}
+          </Row>
+        )}
+        {part === 'sound' && (
+          <Row label="Files">
+            <Segmented label="Files" value={settings.sound === 'apart' ? 'apart' : 'all'} onChange={(sound) => change({ sound })} options={[
+              { value: 'all', label: 'One', title: 'Everything together, as in the video' },
+              { value: 'apart', label: 'Voice, music, effects', title: 'A file of each. They start together, are equally long and add up to the mix' },
+            ]} />
           </Row>
         )}
         {picture && <Captions form={form} />}
@@ -129,7 +138,7 @@ function Range({ form: { settings, files, change } }: { form: Form }) {
     <Row label="Stretch">
       <Segmented label="Stretch" value={marked ? settings.range : 'all'} onChange={(range) => change({ range })} options={[
         { value: 'all', label: 'Everything', title: 'From the first frame to the last' },
-        { value: 'marked', label: 'In to out', disabled: !marked, title: marked ? 'Only what lies between the in and out marks' : 'Mark the start and end on the timeline first, with I and O' },
+        { value: 'marked', label: 'In to out', disabled: !marked, title: marked ? 'Only what lies between the in and out marks' : `Mark the start and end on the timeline first${withKeys('edit.mark-in', 'edit.mark-out')}` },
       ]} />
     </Row>
   );
@@ -137,7 +146,7 @@ function Range({ form: { settings, files, change } }: { form: Form }) {
 
 function Name({ form: { files, format, name, rename } }: { form: Form }) {
   const input = useRef<HTMLInputElement>(null);
-  const single = files.length === 1 ? files[0]!.seq.name : null;
+  const single = files[0] && files.every((f) => f.seq === files[0]!.seq) ? files[0].seq.name : null;
   const value = name ?? single ?? '{sequence}';
   const set = (text: string) => rename(text === (single ?? '{sequence}') ? null : text);
   const insert = (part: string) => {

@@ -1,0 +1,70 @@
+.looking {
+  display: grid;
+  gap: 8px;
+  padding-block: 4px;
+}
+.looking > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-2);
+}
+.looking > p > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.looking b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.go {
+  display: flex;
+  gap: 6px;
+}
+.go > button:first-child {
+  flex: 1;
+}
+
+/* The people in a clip. Whoever has a tick will be hidden. */
+.faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 6px;
+  padding-block: 4px;
+}
+.faces button {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  opacity: 0.6;
+}
+.faces button:hover {
+  opacity: 1;
+}
+.faces button[aria-pressed='true'] {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+.faces img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.faces i {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 15px;
+  height: 15px;
+  display: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.faces button[aria-pressed='true'] i {
+  display: grid;
+}

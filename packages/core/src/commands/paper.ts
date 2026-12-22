@@ -1,0 +1,201 @@
+/** Cutting by the script: lines from the recordings put in order, a first cut from raw footage, and takes that were said twice. */
+import { z } from 'zod';
+import { makeSequence, numbered } from '../defaults';
+import { cutaways, cutOf, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, wordsWithin, type Placed } from '../paper';
+import { inOrder, judgeTakes } from '../takes';
+import { exactFps } from '../time';
+import { clipEnd, findClip, sequenceDuration } from '../timeline';
+import { correctedWords, timelineWords } from '../transcripts';
+import type { Asset, Clip, PaperLine, Sequence } from '../types';
+import { command, CommandError, invoke, type CommandContext } from './define';
+import { cutTime, editCommands } from './edit';
+import { graphicsCommands } from './graphics';
+
+const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
+  const def = [...editCommands, ...graphicsCommands].find((c) => c.name === name)!;
+  const notes = ctx.notes.length;
+  const result = invoke(ctx, def as never, input as never) as Record<string, unknown>;
+  ctx.notes.length = notes;
+  return result;
+};
+
+const how = {
+  name: z.string().trim().min(1).max(120).optional().describe('Name of the new sequence.'),
+  maxPause: z.number().min(0.1).max(5).nullable().default(0.5).describe('Pauses longer than this are cut, seconds. null keeps every pause.'),
+  stumbles: z.boolean().default(true).describe('Leave out "um" and the first go of a phrase that was started twice.'),
+  footage: z.array(z.string()).max(200).default([]).describe('Videos and pictures to lay over the longer stretches: over lines that mention what they show, and else in the order given.'),
+  captions: z.boolean().default(false),
+};
+const options = z.object(how);
+
+/** Fewer words than this are somebody in the background of a shot, not somebody talking to the camera. */
+const TALKING = 4;
+const talks = (ctx: CommandContext, asset: Asset): boolean => (ctx.transcripts[asset.id]?.words.length ?? 0) >= TALKING;
+
+/** An empty sequence that is open is used, so that a new project does not end up with one that nobody needs. */
+function sequenceFor(ctx: CommandContext, name: string): Sequence {
+  const { project, seq: open } = ctx;
+  if (!sequenceDuration(open) && !open.tracks.some((t) => t.locked || t.aiLocked)) {
+    open.name = name;
+    return open;
+  }
+  const seq = makeSequence({ id: ctx.newId('seq'), name: numbered(name, Object.values(project.sequences)), width: open.width, height: open.height, fps: open.fps, createdAt: ctx.now, ...(open.placement ? { placement: open.placement } : {}) });
+  for (const track of seq.tracks) track.id = ctx.newId('trk');
+  project.sequences[seq.id] = seq;
+  project.activeSequenceId = seq.id;
+  return project.sequences[seq.id]!;
+}
+
+function build(ctx: CommandContext, input: z.output<typeof options>, name: string) {
+  const { project } = ctx;
+  const lines = (project.paper ?? []).filter((l) => l.out === undefined && project.assets[l.assetId]);
+  if (!lines.length) throw new CommandError('No lines are chosen yet.', 'Put lines on the list with set_paper_cut, or let first_cut choose them.');
+  const footage = [...new Set([...input.footage, ...lines.flatMap((l) => l.over ?? [])])].map((id) => ctx.asset(id));
+  const wrong = footage.find((a) => (a.kind !== 'video' && a.kind !== 'image') || (a.kind === 'video' && !a.duration));
+  if (wrong) throw new CommandError(`"${wrong.name}" has no picture to show over the lines.`, 'Choose videos or pictures.');
+  const pieces = piecesOf(project, ctx.transcripts, lines, input);
+  const seq = sequenceFor(ctx, input.name ?? name);
+  const rate = exactFps(seq.fps);
+  const spots = new Map<string, { start: number; end: number }>();
+  let at = 0;
+  for (const piece of pieces) {
+    const asset = project.assets[piece.assetId]!;
+    // Every piece names its place, because picture and voice recordings take turns on different tracks.
+    const { clipId } = run(ctx, 'add_clip', { assetId: asset.id, at: at / rate, from: piece.start, to: Math.min(piece.end, asset.duration || piece.end), role: asset.kind === 'video' ? 'main' : 'voice', mode: 'overwrite', fit: 'cover' });
+    const { clip } = findClip(seq, String(clipId))!;
+    for (const id of piece.lines) {
+      const spot = spots.get(id);
+      if (spot) spot.end = clipEnd(clip) / rate;
+      else spots.set(id, { start: at / rate, end: clipEnd(clip) / rate });
+    }
+    at = clipEnd(clip);
+  }
+  // A piece can carry several lines, and each begins where its first word is heard.
+  const placed: Placed[] = [];
+  for (const line of lines) {
+    const spot = spots.get(line.id);
+    const words = wordsWithin(correctedWords(project, line.assetId, ctx.transcripts[line.assetId]?.words ?? []), line);
+    if (spot) placed.push({ ...within(ctx, line, spot), words, ...(line.over ? { over: line.over } : {}) });
+  }
+  const bare = lines.every((l) => project.assets[l.assetId]!.kind === 'audio');
+  const over = cutaways(placed, footage, at / rate, bare);
+  for (const { assetId, at: from, seconds } of over) {
+    const asset = project.assets[assetId]!;
+    run(ctx, 'add_clip', { assetId, at: from, duration: seconds, role: bare ? 'main' : 'broll', mode: 'overwrite', fit: 'cover', ...(asset.kind === 'video' ? { part: 'picture', from: goodStart(asset, seconds) } : { motion: { id: 'push-in' } }) });
+  }
+  if (input.captions && lines.some((l) => ctx.transcripts[l.assetId]?.words.length)) run(ctx, 'add_captions', {});
+  const spare = footage.filter((a) => !over.some((c) => c.assetId === a.id));
+  if (spare.length) ctx.note(`${spare.length === 1 ? `"${spare[0]!.name}" was` : `${spare.length} files were`} left out, because the cut is too short for more footage. To show ${spare.length === 1 ? 'it' : 'one'} anyway, choose it for a line in the cut on paper.`);
+  if (bare && !over.length) ctx.note('These recordings have no picture. Lay footage over them, or the video stays black.');
+  return { sequenceId: seq.id, name: seq.name, seconds: ctx.seconds(sequenceDuration(seq)), clips: pieces.length, cutaways: over.length };
+}
+
+/** Where a line lies on the new timeline, from the clips that play it. */
+function within(ctx: CommandContext, line: PaperLine, spot: { start: number; end: number }): { start: number; end: number } {
+  const rate = exactFps(ctx.fps);
+  const inside = ctx.seq.tracks.flatMap((t) => t.clips.filter((c) => c.assetId === line.assetId && c.start / rate < spot.end && clipEnd(c) / rate > spot.start));
+  const at = (clip: Clip, seconds: number) => clip.start / rate + Math.min(clip.duration / rate, Math.max(0, seconds - clip.sourceIn));
+  const first = inside.find((c) => c.sourceIn + c.duration / rate > line.start) ?? inside[0];
+  const last = inside.findLast((c) => c.sourceIn < line.end) ?? inside.at(-1);
+  return first && last ? { start: at(first, line.start), end: Math.max(at(last, line.end), at(first, line.start)) } : spot;
+}
+
+export const paperCommands = [
+  command({
+    name: 'set_paper_cut', title: 'Cut on paper', group: 'clips',
+    description: 'Writes the cut on paper: which lines of the recordings are used and in which order, from one recording or several. Give the whole list every time; lines that are missing from it are taken off. Name new lines by media id and word numbers from get_transcript, best whole sentences, and lines that are on the list already by their id. The person sees the list and can change it. build_paper_cut turns it into a timeline.',
+    input: z.object({
+      lines: z.array(z.object({
+        id: z.string().optional().describe('A line that is on the list already. With from and to it gets other words of its recording.'),
+        assetId: z.string().optional(),
+        from: z.number().int().min(0).optional().describe('First word.'),
+        to: z.number().int().min(0).optional().describe('Last word, inclusive.'),
+        out: z.string().max(120).nullable().optional().describe('Leaves the line out but keeps it on the list, with this reason. null takes it back in.'),
+        over: z.string().nullable().optional().describe('Media id of a video or picture to show over this line.'),
+      })).max(3000),
+    }),
+    run(ctx, input) {
+      const known = new Map((ctx.project.paper ?? []).map((l) => [l.id, l]));
+      const scripts = new Map<string, ReturnType<typeof correctedWords>>();
+      ctx.project.paper = input.lines.map(({ id, assetId, from, to, out, over }): PaperLine => {
+        const old = id ? known.get(id) : undefined;
+        if (id && !old) throw new CommandError(`There is no line "${id}" on the list.`, 'Name new lines by assetId, from and to.');
+        const words = old && from === undefined && to === undefined ? {} : stretchOf(ctx, scripts, assetId ?? old?.assetId, from, to);
+        const line = { ...(old ?? { id: ctx.newId('lin') }), ...words } as PaperLine;
+        if (out === null) delete line.out;
+        else if (out !== undefined) line.out = out;
+        if (over === null) delete line.over;
+        else if (over !== undefined) line.over = ctx.asset(over).id;
+        return line;
+      });
+      const used = ctx.project.paper.filter((l) => l.out === undefined);
+      return { lines: ctx.project.paper.map((l) => l.id), used: used.length, seconds: Math.round(used.reduce((n, l) => n + l.end - l.start, 0) * 10) / 10 };
+    },
+  }),
+
+  command({
+    name: 'build_paper_cut', title: 'Build the paper cut', group: 'clips',
+    description: 'Turns the cut on paper into a timeline: the chosen lines one after another, without long pauses and stumbles, and other footage over the longer stretches. It becomes a new sequence, or fills the open one when that is empty. Everything in it is an ordinary clip.',
+    input: options,
+    run: (ctx, input) => build(ctx, input, 'Paper cut'),
+  }),
+
+  command({
+    name: 'first_cut', title: 'First cut', group: 'clips',
+    description: 'Makes a first draft from raw footage without anybody choosing: the talking parts of the recordings in the order given, without pauses, repeated lines and false starts (the last good take stays), and silent videos and pictures over the longer stretches. Recordings need transcripts. It fills the cut on paper, where the lines left out stay on the list with the reason. With build: false it only does that, so that lines can be chosen and moved before build_paper_cut.',
+    input: options.omit({ footage: true }).extend({ assetIds: z.array(z.string()).min(1).max(200).describe('Recordings in the order of the story, and other footage.'), build: z.boolean().default(true) }),
+    run(ctx, { assetIds, build: make, ...input }) {
+      const assets = [...new Set(assetIds)].map((id) => ctx.asset(id));
+      const spoken = assets.filter((a) => talks(ctx, a));
+      const rest = assets.filter((a) => !spoken.includes(a) && (a.kind === 'image' || (a.kind === 'video' && a.duration > 0)));
+      const unread = assets.filter((a) => a.hasAudio && !ctx.transcripts[a.id] && a.kind !== 'image');
+      if (!spoken.length) throw new CommandError(unread.length ? 'Nobody has read yet what is said in these files.' : 'Nobody speaks in these files, so there is no order to cut them by.', unread.length ? 'Transcribe them first.' : 'Choose a recording with speech, or put the clips on the timeline by hand.');
+      if (unread.length) ctx.note(`${unread.map((a) => `"${a.name}"`).slice(0, 3).join(', ')} ${unread.length > 1 ? 'have' : 'has'} no transcript, so ${unread.length > 1 ? 'they count' : 'it counts'} as footage without words.`);
+      const judged = judgeTakes(spoken.flatMap((a) => linesIn(ctx.project, a.id, ctx.transcripts[a.id]!.words)));
+      ctx.project.paper = inOrder(judged).map((i): PaperLine => {
+        const { assetId, start, end, out } = judged[i]!;
+        return { id: ctx.newId('lin'), assetId, start, end, ...(out === undefined ? {} : { out }) };
+      });
+      const dropped = judged.filter((l) => l.out !== undefined).map((l) => ({ text: l.text.slice(0, 160), why: l.out! }));
+      const used = judged.length - dropped.length;
+      if (!used) throw new CommandError('Every line looked like a false start.', 'Choose the lines yourself with set_paper_cut.');
+      return { lines: used, dropped: dropped.slice(0, 60), footage: rest.map((a) => a.id), ...(make ? build(ctx, { ...input, footage: rest.map((a) => a.id) }, 'First cut') : {}) };
+    },
+  }),
+
+  command({
+    name: 'cut_repeats', title: 'Cut repeats', group: 'edit',
+    description: 'Finds lines on the timeline that were said again, false starts and doubled phrases, keeps the last good take and cuts the others, closing the gaps. Judged by the wording in the transcript, so look at the list it returns: a line repeated on purpose may be in it.',
+    input: z.object({ stumbles: z.boolean().default(true).describe('Also the first go of a phrase that was started twice inside a line.') }),
+    run(ctx, input) {
+      const spoken = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
+      if (!spoken.length) throw new CommandError('Nothing spoken was found on the timeline.', 'Transcribe the speaking media first (transcribe tool), and check that those clips are not muted.');
+      const found = repeatsIn(spoken).filter((r) => input.stumbles || r.why !== STUMBLE);
+      if (!found.length) {
+        ctx.note('No line was said twice.');
+        return { cut: [], removedSeconds: 0 };
+      }
+      const clips = new Map(ctx.seq.tracks.flatMap((t) => t.clips).map((c) => [c.id, { start: ctx.seconds(c.start), end: ctx.seconds(clipEnd(c)) }]));
+      // Takes in a row go in one piece, with the silence between them.
+      const pieces: { from: number; to: number }[] = [];
+      for (const { from, to } of found) {
+        const last = pieces.at(-1);
+        if (last && from === last.to + 1 && spoken[from]!.clipId === spoken[last.to]!.clipId) last.to = to;
+        else pieces.push({ from, to });
+      }
+      const { removedSeconds } = cutTime(ctx, pieces.map((piece) => cutOf(spoken, piece, clips)));
+      return { cut: found.map((r) => ({ text: spoken.slice(r.from, r.to + 1).map((w) => w.text.trim()).join(' ').slice(0, 160), why: r.why })), removedSeconds };
+    },
+  }),
+];
+
+function stretchOf(ctx: CommandContext, scripts: Map<string, ReturnType<typeof correctedWords>>, assetId: string | undefined, from: number | undefined, to: number | undefined): Pick<PaperLine, 'assetId' | 'start' | 'end'> {
+  if (!assetId || from === undefined || to === undefined) throw new CommandError('A new line needs assetId, from and to.', 'The word numbers are in get_transcript.');
+  const asset = ctx.asset(assetId);
+  let words = scripts.get(assetId);
+  if (!words) scripts.set(assetId, (words = correctedWords(ctx.project, assetId, ctx.transcripts[assetId]?.words ?? [])));
+  if (!words.length) throw new CommandError(`"${asset.name}" has no transcript yet.`, 'Transcribe it first.');
+  const chosen = words.filter((w) => w.index >= from && w.index <= to);
+  if (!chosen.length) throw new CommandError(`"${asset.name}" has no words ${from} to ${to}.`, `It has ${words.length} words; their numbers are in get_transcript.`);
+  return { assetId, start: chosen[0]!.start, end: chosen.at(-1)!.end };
+}

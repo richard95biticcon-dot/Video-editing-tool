@@ -11,7 +11,7 @@ import { notFound, toServerError } from './errors';
 import { exists, moveFile, moveInto, readJson, tempPath, writeAtomic } from './files';
 import { readFontFile } from './fontfile';
 import { describe, fail, settle, type Importer } from './importer';
-import type { AssetRecord, Library } from './library';
+import { TRANSCRIPT, type AssetRecord, type Library } from './library';
 import type { Preparer } from './prepare';
 import { probe, type Facts } from './probe';
 import type { Projects } from './projects';
@@ -22,7 +22,6 @@ const MAX_DOWNLOAD = 10 * 1024 ** 3;
 const DOWNLOAD_MS = 2 * 3_600_000;
 /** How long a request for a picture waits for an import. */
 const PATIENCE_MS = 10 * 60_000;
-const TRANSCRIPT = 'transcript.json';
 
 export class MediaService implements Media {
   constructor(

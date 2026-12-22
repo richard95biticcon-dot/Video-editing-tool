@@ -4,8 +4,10 @@ import { ApiFailure } from '../lib/api';
 import type { Work } from '../state/tasks';
 import { connect, type Reason, type Remote } from './calls';
 import type { FaceJobs } from './faces.worker';
+import type { ListeningJobs } from './listening.worker';
 import type { MatteJobs } from './matte.worker';
 import type { PictureJobs } from './pictures.worker';
+import type { SeeingJobs } from './seeing.worker';
 import type { SpeechJobs } from './speech.worker';
 
 /** `what` completes "… stopped": "Cutting out", "Transcribing". */
@@ -27,7 +29,9 @@ export async function once<R, T>(remote: { end: (reason?: unknown) => void } & R
 
 export const pictures = (): Remote<PictureJobs> => connect<PictureJobs>(new Worker(new URL('./pictures.worker.ts', import.meta.url), { type: 'module' }), explain('Cutting out'));
 export const faces = (): Remote<FaceJobs> => connect<FaceJobs>(new Worker(new URL('./faces.worker.ts', import.meta.url), { type: 'module' }), explain('Looking for faces'));
+export const listening = (): Remote<ListeningJobs> => connect<ListeningJobs>(new Worker(new URL('./listening.worker.ts', import.meta.url), { type: 'module' }), explain('Comparing the sound'));
 export const matte = (): Remote<MatteJobs> => connect<MatteJobs>(new Worker(new URL('./matte.worker.ts', import.meta.url), { type: 'module' }), explain('Separating people from the background'));
+export const seeing = (): Remote<SeeingJobs> => connect<SeeingJobs>(new Worker(new URL('./seeing.worker.ts', import.meta.url), { type: 'module' }), explain('Looking at the film'));
 export const speech = (): Remote<SpeechJobs> => connect<SpeechJobs>(new Worker(new URL('./speech.worker.ts', import.meta.url), { type: 'module' }), explain('Transcribing'));
 
 const notReady = (name: string) => new ApiFailure('not_ready', `"${name}" is still being prepared.`, 'Try again in a moment.', 0);

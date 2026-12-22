@@ -1,6 +1,7 @@
 /** The sound of one clip on the timeline: the right part of its source at its speed, filtered, faded and panned. */
 import { consumed, exactFps, sampleKeyframes, SILENCE_DB, sourceSpan, type Clip } from '@cutroom/core';
 import { fromDb, toneChain } from './filters';
+import { Drier } from './room';
 import { RATE, stereo, type Sound, type Stereo } from './sound';
 import { Resampled, Stretched, type Travel } from './stretch';
 
@@ -98,8 +99,11 @@ class Excerpt implements Sound {
   }
 }
 
-/** A compressor remembers this much of what came before. */
+/** Quanta before a place that still matter to the filters there. The narrow ones that take out hum need longest to find their feet. */
 const RUN_UP = 24;
+const RUN_UP_HUM = 140;
+/** Settings that need the sound to be made anew. The others are applied on top of it. */
+const TONE = ['channels', 'eqLow', 'eqMid', 'eqHigh', 'highpass', 'compress', 'deEss', 'deHum', 'humHz', 'deReverb'] as const;
 /** Slower than this, sound is a hum of repeated scraps, so it fades out towards a freeze. */
 const SLOWEST = 0.04;
 
@@ -133,9 +137,11 @@ export class Voice {
     const perSample = exactFps(fps) / RATE;
     this.start = frameToSample(clip.start, fps);
     this.travel = (i) => consumed(clip, i * perSample, fps) * RATE;
-    // Projects made before the setting existed do not have it.
-    this.excerpt = new Excerpt(source, Math.round((sourceIn + (reversed ? sourceSpan(clip, fps) : 0)) * RATE), reversed, audio.channels ?? 'stereo');
-    this.sound = speed === 1 && !ramp?.length ? this.excerpt : new (clip.preservePitch ? Stretched : Resampled)(this.excerpt, this.travel);
+    // Projects made before the settings existed do not have them.
+    const part = (of: Sound) => new Excerpt(of, Math.round((sourceIn + (reversed ? sourceSpan(clip, fps) : 0)) * RATE), reversed, audio.channels ?? 'stereo');
+    this.excerpt = part(source);
+    const played = audio.deReverb ? part(new Drier(source, audio.deReverb)) : this.excerpt;
+    this.sound = speed === 1 && !ramp?.length ? played : new (clip.preservePitch ? Stretched : Resampled)(played, this.travel);
     this.tone = toneChain(audio, loudness);
   }
 
@@ -143,7 +149,7 @@ export class Voice {
   fits(clip: Clip, source: Sound, fps: number, loudness: number | undefined): boolean {
     const a = this.clip;
     const same = (['start', 'duration', 'sourceIn', 'speed', 'reversed', 'ramp', 'preservePitch'] as const).every((k) => a[k] === clip[k]);
-    return same && source === this.source && source.version === this.version && fps === this.fps && loudness === this.loudness && (['channels', 'eqLow', 'eqMid', 'eqHigh', 'highpass', 'compress'] as const).every((k) => a.audio[k] === clip.audio[k]);
+    return same && source === this.source && source.version === this.version && fps === this.fps && loudness === this.loudness && TONE.every((k) => a.audio[k] === clip.audio[k]);
   }
 
   set(clip: Clip, edgeIn: Edge, edgeOut: Edge): void {
@@ -204,7 +210,7 @@ export class Voice {
   }
 
   private get runUp(): number {
-    return this.tone.length ? RUN_UP : 0;
+    return this.clip.audio.deHum ? RUN_UP_HUM : this.tone.length ? RUN_UP : 0;
   }
 
   private frame(n: number): number {

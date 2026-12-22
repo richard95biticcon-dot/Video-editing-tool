@@ -1,14 +1,14 @@
 import { LocateFixed } from 'lucide-react';
 import {
-  Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type Ref,
+  Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref,
 } from 'react';
 import { cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
 import { useProjectStore } from '../../../state/project';
 import { Button, Input, Toggle } from '../../../ui';
 import { paragraphOf, rangesOf, rectsOf, wordNear } from './geometry';
-import { Marker, type Mark } from './highlight';
-import { isRun, layOut, nextSentence, placeText, speakerName, textOf, wordAt, type Paragraph, type Pause, type Run, type SpokenWord, type Span } from './text';
+import { Marker, MARKS, type Mark } from './highlight';
+import { isRun, layOut, nextSentence, placeText, textOf, wordAt, type Paragraph, type Pause, type Run, type SpokenWord, type Span } from './text';
 import css from './words.module.css';
 
 /** Where the voice is, in the same seconds as the words. */
@@ -40,6 +40,8 @@ export interface WordsProps {
   onPause?: (after: number) => void;
   /** Makes words correctable with a double click. `everywhere` counts the other places where the same was heard. */
   fix?: { others: (span: Span) => number; save: (span: Span, text: string, everywhere: boolean) => void };
+  /** Colours for the names of speakers, and what a click on a name does. `position` is the first word of the paragraph. */
+  names?: { colors: ReadonlyMap<string, string>; onOpen: (position: number, name: HTMLElement) => void };
   /** Draggable ends of a stretch of words. */
   grips?: { span: Span; onMove: (edge: 'start' | 'end', position: number) => void; onDone: () => void } | undefined;
   className?: string;
@@ -48,7 +50,7 @@ export interface WordsProps {
 
 const ordered = (a: number, b: number): Span => ({ from: Math.min(a, b), to: Math.max(a, b) });
 
-export function Words({ words, label, clock, selection, onSelect, onWord, onDelete, marks, minPause = 0.8, onPause, fix, grips, className, ref }: WordsProps) {
+export function Words({ words, label, clock, selection, onSelect, onWord, onDelete, marks, minPause = 0.8, onPause, fix, names, grips, className, ref }: WordsProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const startGrip = useRef<HTMLButtonElement>(null);
@@ -69,7 +71,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
 
   const mark = useCallback((name: Mark, spans: Span[]) => marker.set(name, sheet.current ? rangesOf(sheet.current, live.current.paragraphs, spans) : []), [marker]);
   useLayoutEffect(() => {
-    for (const name of ['moment', 'kept', 'teaser', 'filler', 'doubt', 'found', 'now-found'] as const) mark(name, marks?.[name] ?? []);
+    for (const name of MARKS) mark(name, marks?.[name] ?? []);
   }, [mark, marks, paragraphs]);
   useLayoutEffect(() => mark('selected', selection ? [selection] : []), [mark, selection, paragraphs]);
 
@@ -159,11 +161,11 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
     head.current = position;
     onWord(position);
   };
+  const paragraphAround = (element: Element): Paragraph => paragraphs[[...sheet.current!.children].indexOf(element.closest('[data-paragraph]')!)]!;
   /** The word a pause comes after. */
   const pauseAt = (chip: Element): number => {
-    const block = chip.closest('[data-paragraph]')!;
-    const pauses = paragraphs[[...sheet.current!.children].indexOf(block)]!.parts.filter((p): p is Pause => !isRun(p));
-    return pauses[[...block.querySelectorAll('[data-pause]')].indexOf(chip)]!.after;
+    const pauses = paragraphAround(chip).parts.filter((p): p is Pause => !isRun(p));
+    return pauses[[...chip.closest('[data-paragraph]')!.querySelectorAll('[data-pause]')].indexOf(chip)]!.after;
   };
   const press = (down: PointerEvent<HTMLDivElement>) => {
     if (down.button !== 0 || (down.target as Element).closest('button, input, [data-over]')) return;
@@ -262,6 +264,10 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
         aria-label={label}
         onKeyDown={onKeyDown}
         onPointerDown={press}
+        onClick={(e) => {
+          const name = (e.target as Element).closest<HTMLElement>('[data-speaker]');
+          if (name) names?.onOpen(paragraphAround(name).first, name);
+        }}
         onDoubleClick={(e) => {
           if ((e.target as Element).closest('button, input, [data-over]')) return;
           const at = near(e.clientX, e.clientY);
@@ -279,7 +285,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
         <div className={css.paper}>
           <div ref={sheet} className={css.sheet} data-pauses={onPause ? 'live' : undefined}>
             {paragraphs.map((p, i) => (
-              <Block key={p.key} speaker={p.speaker && p.speaker !== paragraphs[i - 1]?.speaker ? speakerName(p.speaker) : ''} time={placeText(p.start)} parts={p.parts} />
+              <Block key={p.key} speaker={p.speaker !== paragraphs[i - 1]?.speaker ? p.speaker : undefined} color={p.speaker && names?.colors.get(p.speaker)} time={placeText(p.start)} parts={p.parts} />
             ))}
           </div>
           {grips && (
@@ -313,21 +319,25 @@ const sameText = (a: (Run | Pause)[], b: (Run | Pause)[]): boolean => a.length =
   return isRun(part) ? isRun(other) && part.text === other.text : !isRun(other) && part.seconds.toFixed(1) === other.seconds.toFixed(1);
 });
 
-const Block = memo(function Block({ speaker, time, parts }: { speaker: string; time: string; parts: (Run | Pause)[] }) {
+/** With a colour the name is a button. The keyboard gets to the same place through the list of speakers. */
+const Block = memo(function Block({ speaker, color, time, parts }: { speaker: string | undefined; color: string | undefined; time: string; parts: (Run | Pause)[] }) {
   return (
-    <div className={css.block} data-paragraph data-first={speaker ? true : undefined}>
-      <header>{speaker && <b>{speaker}</b>}<time>{time}</time></header>
+    <div className={css.block} data-paragraph>
+      <header>
+        {speaker && (color ? <button type="button" tabIndex={-1} data-speaker title="Change the name or the colour" style={{ '--c': color } as CSSProperties}>{speaker}</button> : <b>{speaker}</b>)}
+        <time>{time}</time>
+      </header>
       <Lines parts={parts} />
     </div>
   );
-}, (a, b) => a.speaker === b.speaker && a.time === b.time && sameText(a.parts, b.parts));
+}, (a, b) => a.speaker === b.speaker && a.color === b.color && a.time === b.time && sameText(a.parts, b.parts));
 
 /** The word joiner keeps a pause on the line of the word before it. */
 const Lines = memo(function Lines({ parts }: { parts: (Run | Pause)[] }) {
   return <p>{parts.map((part, i) => (isRun(part) ? part.text : <Fragment key={i}><i data-pause title={`A pause of ${part.seconds.toFixed(1)} seconds`}>{`\u2060${part.seconds.toFixed(1)}`}</i><wbr /></Fragment>))}</p>;
 }, (a, b) => sameText(a.parts, b.parts));
 
-function FixBox({ heard, others, style, onSave, onClose }: { heard: string; others: number; style: React.CSSProperties; onSave: (text: string, everywhere: boolean) => void; onClose: () => void }) {
+function FixBox({ heard, others, style, onSave, onClose }: { heard: string; others: number; style: CSSProperties; onSave: (text: string, everywhere: boolean) => void; onClose: () => void }) {
   const [text, setText] = useState(heard);
   // A misheard name is nearly always misheard every time. "their" for "there" is not.
   const [everywhere, setEverywhere] = useState(/\p{Lu}/u.test(heard) && heard.length > 3);

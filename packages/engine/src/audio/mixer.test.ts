@@ -1,4 +1,4 @@
-import { makeAsset, makeClip, makeProject, makeSequence, makeTrack, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { makeAsset, makeClip, makeProject, makeSequence, makeTrack, SOUND_GROUPS, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
 import { expect, test } from 'vitest';
 import { Mixer } from './mixer';
 import { RATE, stereo, type Sound, type SoundLibrary, type Stereo } from './sound';
@@ -86,11 +86,38 @@ test('only changes that can be heard count as changes', () => {
   expect(mixer.update(p, 's')).toBe(true);
 });
 
-test('mixing from the middle gives the same sound as mixing from the start', () => {
-  const seq = makeSequence({ id: 's', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 90, { audio: { ...clip(a, 'q', 0, 1).audio, eqLow: 6, compress: 0.6, fadeIn: 20 } })] })] });
+test.each([
+  ['tone', { eqLow: 6, compress: 0.6 }], ['repair', { deEss: 0.8, deHum: 1, humHz: 50, highpass: 80 }], ['room', { deReverb: 0.7 }],
+])('mixing from the middle gives the same sound as mixing from the start: %s', (_, settings) => {
+  const seq = makeSequence({ id: 's', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 90, { audio: { ...clip(a, 'q', 0, 1).audio, ...settings, fadeIn: 20 } })] })] });
   const p = project(seq);
   const whole = mix(p, 's', 0, 3);
   const late = mix(p, 's', 1.234, 1);
   const from = Math.round(1.234 * RATE);
   expect(difference({ left: whole.left.subarray(from), right: whole.right.subarray(from) }, late, 0, RATE)).toBeLessThan(2e-3);
+});
+
+test('voice, music and effects add up to the whole, and music makes way for a voice that is left out', () => {
+  const heard = library();
+  const spoken = (asset: Asset, role: 'voiceover' | 'music' | 'sfx') => ({ ...asset, role });
+  const parts = (shift: number): Track[] => [
+    makeTrack('audio', { id: `voice${shift}`, role: 'voice', clips: [clip(a, `v${shift}`, 30 + shift, 30)] }),
+    makeTrack('audio', { id: `music${shift}`, role: 'music', duck: { enabled: true, amount: 14, attack: 0.1, release: 0.2 }, clips: [clip(b, `m${shift}`, shift, 90)] }),
+    makeTrack('audio', { id: `fx${shift}`, role: 'sfx', clips: [clip(assets[2]!, `s${shift}`, 10 + shift, 20)] }),
+  ];
+  const inner = makeSequence({ id: 'inner', tracks: parts(0) });
+  const outer = makeSequence({ id: 'outer', tracks: [makeTrack('video', { role: 'main', clips: [makeClip('sequence', { id: 'n', start: 0, duration: 90, sequenceId: 'inner' })] }), makeTrack('audio', { id: 'under', role: 'music', duck: { enabled: true, amount: 10, attack: 0.1, release: 0.2 }, clips: [clip(b, 'u', 0, 90, { sourceIn: 3 })] })] });
+  const p = project(outer, inner);
+  p.assets = { a: spoken(a, 'voiceover'), b: spoken(b, 'music'), c: spoken(assets[2]!, 'sfx') };
+  for (const id of ['inner', 'outer']) {
+    const whole = mix(p, id, 0, 3, new Mixer(heard));
+    const [voice, music, effects] = SOUND_GROUPS.map((only) => mix(p, id, 0, 3, new Mixer(heard, [], only))) as [Stereo, Stereo, Stereo];
+    const sum = { left: whole.left.map((_, i) => voice.left[i]! + music.left[i]! + effects.left[i]!), right: whole.right.map((_, i) => voice.right[i]! + music.right[i]! + effects.right[i]!) };
+    expect(difference(whole, sum)).toBeLessThan(1e-6);
+    const loud = (x: Stereo, from: number, to: number) => Math.max(...x.left.subarray(from * RATE, to * RATE).map(Math.abs));
+    expect(loud(voice, 0, 0.9)).toBe(0);
+    expect(loud(voice, 1.2, 1.8)).toBeGreaterThan(0.15);
+    expect(loud(music, 1.2, 1.8)).toBeLessThan(loud(music, 0.1, 0.7) / 2.5);
+    expect(loud(effects, 1.2, 1.8)).toBe(0);
+  }
 });

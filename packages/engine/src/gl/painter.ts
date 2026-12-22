@@ -2,8 +2,9 @@
  * Puts the layers of a sequence onto a stage, bottom to top. For every clip: picture, crop, key, grade, effects, corners
  * and stroke, mask, shadow, place, opacity, blend. A clip that needs none of the extras costs a single draw.
  */
-import { evaluateScene, layerBox, look as builtInLook, nestedFrame, refScale, resolveGrade, type Box, type Layer, type Project, type SceneItem, type Sequence, type Size } from '@cutroom/core';
+import { cardPictures, chainMaps, evaluateScene, exactFps, heardLevels, layerBox, look as builtInLook, nestedFrame, pictureInBox, refScale, resolveGrade, type Asset, type Box, type Layer, type Project, type SceneItem, type Sequence, type Size } from '@cutroom/core';
 import type { PictureSource, RenderOptions, RenderReport } from '../contract';
+import type { Hear } from '../raster/cards';
 import { blendOver, needsBelow, replaceBelow } from './blend';
 import { blur, blurSmall, halvings, SMOOTH_GLSL } from './blur';
 import { Captions } from './captions';
@@ -163,14 +164,40 @@ export class Painter {
       case 'text':
         return this.subjects.text(layer, canvas);
       case 'caption':
-        return this.captions.place(layer, canvas, stage.fps);
+        return this.captions.place(layer, canvas, stage.fps, job.project);
       case 'shape':
         return this.subjects.shape(layer, canvas);
+      case 'card':
+        return this.card(layer, canvas, job);
       case 'sequence':
         return this.nested(layer, stage, job);
       default:
         return null;
     }
+  }
+
+  /** A graphic is drawn without what is not there yet, and drawn again when it arrives. */
+  private card(layer: Layer, canvas: Size, job: Job): Placed | null {
+    const { clip } = layer;
+    const { project, pictures } = job;
+    const seq = project.sequences[job.open.at(-1)!];
+    if (!clip.card || !seq) return null;
+    const lack = (asset: Asset) => job.report.missing.push({ clipId: clip.id, assetId: asset.id });
+    const images = new Map(cardPictures(clip.card).flatMap((id) => {
+      const asset = project.assets[id];
+      const picture = asset && pictures.picture(asset, clip, 0);
+      if (asset && !picture) lack(asset);
+      return picture ? [[id, picture] as const] : [];
+    }));
+    const peaks = (asset: Asset) => {
+      const found = pictures.peaks?.(asset) ?? null;
+      if (!found && pictures.peaks) lack(asset);
+      return found;
+    };
+    // The middle of the frame, which is also where the mixer thinks a frame's picture belongs to its sound.
+    const now = clip.start + layer.frame + 0.5;
+    const hear: Hear = (what, offsets, span) => heardLevels({ project, peaks }, seq, what, offsets.map((s) => now + s * exactFps(seq.fps)), span);
+    return this.subjects.card(layer, images, hear, canvas);
   }
 
   private nested(layer: Layer, stage: Stage, job: Job): Placed | null {
@@ -299,6 +326,7 @@ export class Painter {
     const fx: Fx = {
       gpu,
       frame: { x: (frame.x - x) / pixel, y: (frame.y - y) / pixel, width: frame.width / pixel, height: frame.height / pixel },
+      picture: chainMaps(pictureInBox(layer.clip, layer.sourceTime), { x: [box.width / pixel, 0, (-box.width / 2 - x) / pixel], y: [0, box.height / pixel, (-box.height / 2 - y) / pixel] }),
       ends: cutout ? ALL_SIDES : framed ? NO_SIDES : sides,
       px: unit / pixel, framePx: line / pixel, time: layer.time, tick: layer.frame, fps: stage.fps,
     };

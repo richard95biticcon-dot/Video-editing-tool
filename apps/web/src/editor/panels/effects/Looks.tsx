@@ -40,7 +40,7 @@ export function Looks({ clips, still, query }: ShownProps) {
       </Section>
       {(!query || own.length > 0) && (
         <Section
-          title="Your own" count={own.length} action={<Button size="sm" variant="ghost" icon={<Plus size={13} />} onClick={addTables}>Add a .cube file</Button>}
+          title="From .cube files" count={own.length} action={<Button size="sm" variant="ghost" icon={<Plus size={13} />} onClick={addTables}>Add a .cube file</Button>}
           about={own.length ? undefined : 'Looks bought or made elsewhere come as .cube files, also called LUTs.'}
         >
           {own.length > 0 && <Cards>{own.map((asset) => <OwnLook key={asset.id} asset={asset} clips={clips} still={still} />)}</Cards>}
@@ -62,7 +62,7 @@ function OwnLook({ asset, clips, still }: { asset: Asset; clips: Clip[]; still: 
   const shown = useMemo(() => (still && table && typeof table !== 'string' ? lookScene(still, grade, asset.id, { asset, table }) : null), [still, grade, asset, table]);
   const name = asset.name.replace(/\.cube$/i, '');
   return (
-    <Card name={name} about={broken ? table : 'Your own look.'} disabled={broken} on={hasLook(clips, asset.id)} onUse={() => applyLook(clips, asset.id)} drag={() => ({ type: 'look', id: asset.id })}>
+    <Card name={name} about={broken ? table : 'A look from a file in this project.'} disabled={broken} on={hasLook(clips, asset.id)} onUse={() => applyLook(clips, asset.id)} drag={() => ({ type: 'look', id: asset.id })}>
       {() => (broken ? <TriangleAlert size={16} className={css.broken} /> : <LivePicture scene={shown && shown.scene} rest={0} length={0} active={false} />)}
     </Card>
   );

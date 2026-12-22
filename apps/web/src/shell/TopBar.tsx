@@ -1,10 +1,13 @@
-import { ChevronDown, History, Keyboard, Redo2, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
+import { ChevronDown, History, Keyboard, Redo2, Search, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ExportDialog } from '../export/ExportDialog';
 import { ago, money, plural } from '../lib/format';
 import { go, projectPath, type Mode } from '../lib/router';
-import { listen, printKeys } from '../lib/shortcuts';
+import { listen } from '../lib/shortcuts';
 import { APP_SHORTCUTS } from '../editor/shortcuts';
+import { CommandSearch } from '../search/CommandSearch';
+import { openSearch } from '../search/store';
+import { ProjectMenu } from '../shelf';
 import { openSettings, useApp } from '../state/app';
 import { redo, run, undo, undoTo, useProject, useProjectStore, type SaveState } from '../state/project';
 import { closeExport, openExport, setView, useExport, useView } from '../state/view';
@@ -30,6 +33,7 @@ export function TopBar({ mode }: { mode: Mode }) {
           <button type="button" className={css.home} aria-label="All projects" onClick={() => go('/')}><Logo size={22} /></button>
         </Tip>
         <ProjectName />
+        <ProjectMenu className={css.caret} />
         <SaveStatus />
       </div>
       <Segmented<Mode> className={css.modes} label="Where you are working" value={mode} options={MODES} onChange={(next) => go(projectPath(id, next))} />
@@ -37,12 +41,14 @@ export function TopBar({ mode }: { mode: Mode }) {
         <UndoButtons />
         <JobsButton />
         <Spend />
-        <IconButton label="Keyboard shortcuts" shortcut="?" icon={<Keyboard size={16} />} onClick={() => useApp.setState({ shortcutsOpen: true })} />
+        <IconButton label="Find anything the app can do" shortcut="app.search" icon={<Search size={16} />} onClick={openSearch} />
+        <IconButton label="Keyboard shortcuts" shortcut="app.keys" icon={<Keyboard size={16} />} onClick={() => useApp.setState({ shortcutsOpen: true })} />
         <IconButton label="Settings" icon={<Settings size={16} />} onClick={() => openSettings('keys')} />
         <CopilotButton mode={mode} />
         <Button variant="primary" icon={<Upload size={14} />} onClick={() => openExport()}>Export</Button>
       </div>
       <ExportDialog {...exporting} onClose={closeExport} />
+      <CommandSearch mode={mode} />
     </header>
   );
 }
@@ -50,7 +56,7 @@ export function TopBar({ mode }: { mode: Mode }) {
 function CopilotButton({ mode }: { mode: Mode }) {
   const on = useView((s) => (mode === 'edit' ? s.rightTab === 'copilot' : s.copilotOpen));
   return (
-    <Tip label="Ask the AI to edit, write or generate" shortcut="mod+j">
+    <Tip label="Ask the AI to edit, write or generate" shortcut="app.ask">
       <button type="button" className={css.copilot} aria-pressed={on} onClick={() => setView(mode === 'edit' ? { rightTab: on ? 'inspector' : 'copilot' } : { copilotOpen: !on })}>
         <Sparkles size={14} /> Copilot
       </button>
@@ -105,8 +111,8 @@ function UndoButtons() {
   const next = history.future[0];
   return (
     <div className={css.undo}>
-      <IconButton label={last ? `Undo: ${last.title}` : 'Nothing to undo'} shortcut="mod+z" icon={<Undo2 size={16} />} disabled={!last} onClick={undo} />
-      <IconButton label={next ? `Redo: ${next.title}` : 'Nothing to redo'} shortcut="mod+shift+z" icon={<Redo2 size={16} />} disabled={!next} onClick={redo} />
+      <IconButton label={last ? `Undo: ${last.title}` : 'Nothing to undo'} shortcut="app.undo" icon={<Undo2 size={16} />} disabled={!last} onClick={undo} />
+      <IconButton label={next ? `Redo: ${next.title}` : 'Nothing to redo'} shortcut="app.redo" icon={<Redo2 size={16} />} disabled={!next} onClick={redo} />
       <Popover
         open={open}
         onOpenChange={setOpen}

@@ -1,0 +1,182 @@
+/* Pictures */
+.sample {
+  max-width: 100%;
+}
+.turned {
+  position: absolute;
+  inset: 0;
+}
+.stored {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sign {
+  color: var(--text-3);
+}
+.brand {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 7px;
+  padding: 6px;
+}
+.brand img {
+  max-width: 76%;
+  max-height: 34px;
+  object-fit: contain;
+}
+.brand b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.brand i {
+  display: flex;
+  gap: 3px;
+}
+.brand s {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+/* The window that names something */
+.naming {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.naming[data-plain] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.naming > form {
+  display: grid;
+  gap: 14px;
+}
+.preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio);
+  width: min(100%, 260px * var(--ratio));
+  margin: 0 auto;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  overflow: hidden;
+  container-type: size;
+}
+.fact {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.taken {
+  color: var(--text-2);
+}
+.push {
+  margin-right: auto;
+}
+
+/* On top of the ready-made things */
+.problem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-3);
+}
+.more {
+  justify-self: start;
+}
+
+/* Brand kits, on top of the brand kit window */
+.kits {
+  display: grid;
+  gap: 12px;
+  padding: 6px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.kits > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kits h3 {
+  font-size: 13px;
+  font-weight: 650;
+}
+.kits > header p {
+  color: var(--text-3);
+  margin-top: 1px;
+  text-wrap: pretty;
+}
+.undo {
+  color: var(--accent);
+  font-weight: 600;
+}
+.kits ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px 10px;
+}
+.kits li {
+  position: relative;
+  min-width: 0;
+}
+.kit {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+}
+.kit > span {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.kit:hover > span {
+  box-shadow: 0 0 0 1px var(--text-3);
+}
+.kit.worn > span {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.kit > b {
+  padding-right: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.kit small {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--text-3);
+  font-size: 11px;
+}
+.dots {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--text-3);
+}
+.dots:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}

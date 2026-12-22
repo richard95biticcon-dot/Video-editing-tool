@@ -1,5 +1,5 @@
 /** Cutting a finished video down to a set length: what it is made of, and what is left when some of it goes. */
-import { allClips, clipEnd, exactFps, mergeRanges, sentences, sequenceDuration, subtractRanges, timelineWords, visibleTracks, type Project, type Range, type Sequence, type Transcripts } from '@cutroom/core';
+import { allClips, cardTexts, clipEnd, exactFps, mergeRanges, sentences, sequenceDuration, subtractRanges, timelineWords, visibleTracks, type Project, type Range, type Sequence, type Transcripts } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 
 /** A line somebody says, or a stretch in which nobody speaks. Times are seconds on the timeline. */
@@ -31,7 +31,7 @@ export function partsOf(project: Project, seq: Sequence, transcripts: Transcript
   const seen = (start: number, end: number): string => {
     const over = (c: { start: number; end: number }) => Math.min(end, c.end) - Math.max(start, c.start);
     const visible = clips.filter((c) => over(c) > 0.2);
-    const titles = visible.filter((c) => c.clip.kind === 'text' && c.track.role !== 'captions').map((c) => c.clip.text!.text.replaceAll('*', '').replace(/\s+/g, ' ').trim());
+    const titles = visible.filter((c) => (c.clip.text || c.clip.card) && c.track.role !== 'captions').map((c) => (c.clip.text?.text ?? cardTexts(c.clip.card!).join(', ')).replaceAll('*', '').replace(/\s+/g, ' ').trim()).filter(Boolean);
     if (titles.length) return titles.slice(0, 2).join(' / ');
     return visible.filter((c) => c.clip.kind !== 'text').sort((a, b) => over(b) - over(a))[0]?.clip.name ?? 'Nothing on screen';
   };

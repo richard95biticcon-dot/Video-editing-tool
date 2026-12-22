@@ -1,0 +1,33 @@
+/** Marking something in the picture with a box, for whatever wants to follow it. */
+import { clipEnd, findClip, type Box } from '@cutroom/core';
+import { create } from 'zustand';
+import type { Marked } from '../../ai/seeing';
+import { getSequence } from '../../state/project';
+import { currentFrame, pause, seek } from '../../state/transport';
+import { setView } from '../../state/view';
+
+interface Marking {
+  /** Null while nothing is being marked. It ends with the overlay. */
+  mark: Marked | null;
+  /** The clip whose settings asked for it. It may lie above the footage in which something is marked. */
+  by: string;
+  /** What follows it already and only needs more frames: the id of an effect, or "mask". */
+  goOn?: string | undefined;
+}
+
+export const useMark = create<Marking>(() => ({ mark: null, by: '' }));
+
+/** Shows a box in the middle of the picture, at the playhead or the closest moment the clip is on screen. */
+export function startMark(clipId: string, { by = clipId, goOn, box }: { by?: string; goOn?: string | undefined; box?: Box | undefined } = {}): void {
+  const seq = getSequence();
+  const clip = findClip(seq, clipId)?.clip;
+  if (!clip) return;
+  pause();
+  const frame = Math.min(clipEnd(clip) - 1, Math.max(clip.start, currentFrame()));
+  if (frame !== currentFrame()) seek(frame);
+  const side = Math.min(seq.width, seq.height) * 0.3;
+  useMark.setState({ mark: { clipId, frame, box: box ?? { cx: seq.width / 2, cy: seq.height / 2, width: side, height: side, rotation: 0 } }, by, goOn });
+  setView({ overlay: 'mark' });
+}
+
+export const endMark = (): void => void setView({ overlay: 'transform' });

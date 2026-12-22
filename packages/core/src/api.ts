@@ -3,13 +3,14 @@
  * error. Every route is under /api, speaks JSON unless noted, and answers errors as { error: ApiError }.
  */
 import type { AiShare } from './mark';
+import type { ShelfContents, ShelfFacts, ShelfKind } from './shelf';
 import type { Asset, AssetRole, Bin, Project, ProjectKind, Transcript } from './types';
 
 /**
  * Asset fields a person or the AI edits in the project. After the import, the project's value wins for these; every other
  * field describes the file and is the server's to say.
  */
-export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'binId', 'rights', 'syntheticPerson'] as const satisfies readonly (keyof Asset)[];
+export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'binId', 'rights', 'syntheticPerson', 'subclips', 'filmedFor'] as const satisfies readonly (keyof Asset)[];
 
 export interface ApiError {
   /** Stable, for code: "not_found", "conflict", "no_key", "budget", "vendor", "invalid", "busy", "unsupported". */
@@ -26,13 +27,15 @@ export const CLIENT_HEADER = 'x-cutroom';
 // ---------------------------------------------------------------------------------------------------------------------
 // Projects
 
-/** GET /api/projects -> ProjectSummary[]   POST /api/projects { name, kind } -> OpenProject */
+/** GET /api/projects -> ProjectSummary[]   POST /api/projects { name, kind, template? } -> OpenProject */
 export interface CreateProjectBody {
   name: string;
   kind: ProjectKind;
+  /** A template from the shelf to start from. It decides about the kind then. Without one, the standard brand kit comes along. */
+  template?: string;
 }
 
-/** GET /api/projects/:id   (also POST /api/projects/:id/duplicate, POST /api/projects/:id/restore { backup }) */
+/** GET /api/projects/:id   (also POST /api/projects/:id/duplicate { backup? }, POST /api/projects/:id/restore { backup }) */
 export interface OpenProject {
   project: Project;
   /** Goes up by one with every save. */
@@ -46,11 +49,103 @@ export interface SaveProjectBody {
   rev: number;
 }
 
-/** GET /api/projects/:id/backups */
+/**
+ * An earlier state of a project. The app keeps some by itself and thins them out; the ones with a name stay until a person deletes them.
+ *
+ * GET    /api/projects/:id/backups -> ProjectBackup[]           newest first
+ * POST   /api/projects/:id/backups { name, note? }              keeps the project as it was last saved -> ProjectBackup
+ * GET    /api/projects/:id/backups/:backup -> { project }       to look at; nothing changes
+ * PUT    /api/projects/:id/backups/:backup { name, note? }      names one, or gives it another name -> ProjectBackup
+ * DELETE /api/projects/:id/backups/:backup                      only for ones with a name
+ */
 export interface ProjectBackup {
   id: string;
   savedAt: number;
   sizeBytes: number;
+  name?: string;
+  note?: string;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// A whole project as one file, to keep it or to take it to another computer
+//
+// GET  /api/projects/:id/pack -> PackFacts
+// GET  /api/projects/:id/pack/file?small=1 -> the file, put together while it is sent
+// POST /api/projects/open  the bytes of such a file -> OpenProject
+
+/** Ordinary tar archives. The first thing in one is a file with this name, so a project can be told from its first bytes. */
+export const PACK_MARK = 'cutroom.json';
+export const PACK_ENDING = '.cutroom';
+
+export interface PackFacts {
+  /** How the file is called. */
+  name: string;
+  sizeBytes: number;
+  /** Without what can be made from the originals again. */
+  smallBytes: number;
+  files: number;
+  versions: number;
+  /** Media whose file is not on this computer any more, and media that is not ready yet. Neither is in the file. */
+  lost: string[];
+  unfinished: string[];
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The shelf: styles, looks, effects, pieces, brand kits and templates, kept on this computer for every project
+//
+// GET    /api/shelf -> ShelfItem[]                 newest first; pieces and templates without their content and media
+// GET    /api/shelf/:id -> ShelfItem
+// POST   /api/shelf  SaveToShelfBody -> ShelfItem  the media it needs is copied from the project
+// PUT    /api/shelf/:id  ShelfChange -> ShelfItem
+// DELETE /api/shelf/:id
+// POST   /api/shelf/:id/use { projectId } -> ShelfUse
+// GET    /api/shelf/:id/picture      GET /api/shelf/:id/media/:assetId/:file
+
+export interface ShelfItemOf<K extends ShelfKind> {
+  id: string;
+  kind: K;
+  name: string;
+  note?: string;
+  createdAt: number;
+  updatedAt: number;
+  /** Null for things that are drawn from their content. */
+  pictureUrl: string | null;
+  /** How many files come with it, and how large the originals are together. */
+  files: number;
+  sizeBytes: number;
+  /** Those files. The addresses work without a project. Empty in a list when the content is left out. */
+  assets: Asset[];
+  /** The brand kit new projects start with. */
+  standard?: boolean;
+  /** Of pieces and templates. */
+  facts?: ShelfFacts;
+  /** Null where it was left out of a list because it can be large. */
+  content: ShelfContents[K] | null;
+}
+export type ShelfItem = { [K in ShelfKind]: ShelfItemOf<K> }[ShelfKind];
+
+export type SaveToShelfBody = {
+  projectId: string;
+  name: string;
+  note?: string;
+  /** A small JPEG, PNG or WebP as a data address. */
+  picture?: string;
+  /** Takes the place of this one. */
+  replaces?: string;
+} & ({ [K in Exclude<ShelfKind, 'template'>]: { kind: K; content: ShelfContents[K] } }[Exclude<ShelfKind, 'template'>]
+  /** Made by the server from the project as it was last saved. */
+  | { kind: 'template'; withMedia: boolean });
+
+export interface ShelfChange {
+  name?: string;
+  note?: string;
+  standard?: boolean;
+}
+
+/** The item with its content, and its media as it is in the project now. */
+export interface ShelfUse {
+  item: ShelfItem;
+  assets: Asset[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -78,7 +173,8 @@ export interface ImportResult {
 
 export type AnalysisKind = 'silence' | 'scenes' | 'loudness' | 'beats';
 
-export type MediaFile = 'original' | 'proxy' | 'mezzanine' | 'audio' | 'peaks' | 'thumbs' | 'poster' | 'matte';
+export const MEDIA_FILES = ['original', 'proxy', 'mezzanine', 'audio', 'peaks', 'thumbs', 'poster', 'matte'] as const;
+export type MediaFile = (typeof MEDIA_FILES)[number];
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Jobs: anything slow

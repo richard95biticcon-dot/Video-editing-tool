@@ -1,0 +1,423 @@
+.top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.top > button {
+  flex: none;
+}
+.top > input {
+  flex: 1;
+  min-width: 0;
+}
+.top > p {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--text-3);
+}
+.length {
+  flex: none;
+  width: 122px;
+}
+/* Two lists side by side. Each scrolls for itself, so both ends of a long list can be next to each other. */
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  height: min(560px, calc(100vh - 300px));
+  min-height: 280px;
+  transition: opacity 160ms var(--ease);
+}
+.desk[inert] {
+  opacity: 0.5;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-0);
+}
+.side > header {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.side h3 {
+  flex: none;
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+/* Something to know about a list, or to do before it is complete. */
+.notice {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+  color: var(--text-2);
+}
+.notice > span {
+  flex: 1;
+  min-width: 0;
+  max-height: 72px;
+  overflow: hidden auto;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.notice > button {
+  flex: none;
+  margin: -3px 0;
+}
+.notice > svg {
+  flex: none;
+  margin-top: 3px;
+}
+.notice[data-ai] {
+  align-items: center;
+}
+.notice[data-ai] > svg,
+.notice[data-ai] > i {
+  color: var(--ai);
+}
+.total {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.total b {
+  color: var(--text);
+}
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.search > svg {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.search input {
+  padding-left: 27px;
+}
+.scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 24px;
+  overflow: hidden auto;
+  list-style: none;
+}
+.scroll ol {
+  margin: 0;
+  padding: 4px 6px 10px;
+  list-style: none;
+}
+.scroll h4 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 8px 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--bg-1);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.scroll h4 > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scroll h4 > small {
+  flex: 1;
+  color: var(--text-3);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.quiet {
+  padding: 10px 12px;
+  color: var(--text-3);
+}
+
+/* What was said */
+.scroll [data-line] {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 14px;
+  gap: 6px;
+  align-items: start;
+  padding: 0 6px 0 0;
+  border-radius: 6px;
+  color: var(--text-2);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 30px;
+}
+.scroll [data-line] > button {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: 6px;
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.scroll [data-line] > button > svg {
+  display: none;
+}
+.scroll [data-line] > button > svg:only-child,
+.scroll [data-line]:hover > button > svg,
+.scroll [data-line] > button:focus-visible > svg {
+  display: block;
+}
+.scroll [data-line]:hover > button > time,
+.scroll [data-line] > button:focus-visible > time {
+  display: none;
+}
+.scroll [data-line] > button:hover {
+  color: var(--text);
+}
+.scroll [data-line] > div {
+  padding: 5px 0;
+}
+.scroll [data-line] p {
+  line-height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.scroll [data-line] small {
+  color: var(--text-3);
+}
+.scroll [data-line] > svg {
+  margin-top: 9px;
+  color: var(--accent);
+}
+.scroll [data-line]:hover {
+  background: var(--bg-2);
+}
+/* Used lines have a stroke beside them, like a passage that was marked with a pen. */
+.scroll [data-state='used'] {
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: var(--text);
+}
+.scroll [data-line] i {
+  font-style: normal;
+  color: var(--text-3);
+}
+.scroll [data-state='out'] p {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+.scroll [data-playing] {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.scroll b {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.scroll b::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* The cut */
+.scroll [data-id] {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 40px 38px 24px;
+  gap: 6px;
+  align-items: start;
+  margin: 0 6px;
+  padding-right: 4px;
+  border-radius: 6px;
+}
+.scroll [data-id]:first-child {
+  margin-top: 6px;
+}
+.scroll [data-id]:hover {
+  background: var(--bg-2);
+}
+.scroll [data-id] > div {
+  padding: 6px 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.scroll [data-id] p {
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.scroll [data-id] s {
+  color: var(--text-3);
+  text-decoration-color: var(--line-strong);
+}
+.scroll [data-id] > small {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.scroll [data-id] > button:last-child,
+.faint {
+  margin-top: 4px;
+}
+.faint {
+  justify-self: end;
+  opacity: 0;
+}
+.scroll [data-id]:hover .faint,
+.faint:focus-visible {
+  opacity: 1;
+}
+.grip {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  cursor: grab;
+  touch-action: none;
+}
+.grip > svg {
+  display: none;
+}
+.scroll [data-id]:hover .grip > svg,
+.grip:focus-visible > svg {
+  display: block;
+}
+.scroll [data-id]:hover .grip > span,
+.grip:focus-visible > span {
+  display: none;
+}
+.scroll[data-dragging],
+.scroll[data-dragging] * {
+  cursor: grabbing;
+}
+.scroll [data-lifted] {
+  opacity: 0.4;
+}
+.scroll [data-chosen] {
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.scroll [data-landing]::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 4px;
+  left: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.over {
+  width: 40px;
+  height: 24px;
+  margin-top: 4px;
+}
+.over > span,
+.side > footer > button > span {
+  width: 100%;
+  height: 100%;
+}
+.scroll [data-out] {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  margin-left: 42px;
+  color: var(--text-3);
+}
+.scroll [data-out] > span {
+  overflow: hidden;
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.scroll [data-out] > small {
+  line-height: 24px;
+}
+.scroll [data-out] > button:last-child {
+  margin: 0;
+}
+.end {
+  position: relative;
+  padding: 10px 12px 10px 48px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.side > footer {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  padding: 5px 8px 5px 12px;
+  overflow: auto hidden;
+  border-top: 1px solid var(--line);
+}
+.side > footer > span {
+  flex: none;
+  margin-right: 4px;
+  color: var(--text-3);
+}
+.side > footer > button {
+  flex: none;
+}
+.side > footer > button[aria-label] {
+  width: 44px;
+  height: 28px;
+}
+
+/* How the timeline is made */
+.how {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+  margin-right: auto;
+  color: var(--text-2);
+}
+.how > span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+.how > span > div {
+  width: 62px;
+}

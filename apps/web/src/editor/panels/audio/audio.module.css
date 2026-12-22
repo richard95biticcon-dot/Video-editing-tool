@@ -58,6 +58,15 @@
   background: linear-gradient(to right, var(--ok) 70%, var(--warn) 85%, var(--danger) 98%);
   clip-path: inset(0 var(--off, 100%) 0 0);
 }
+.balance {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+.balance p {
+  color: var(--text-3);
+  font-size: 12px;
+}
 .lines {
   display: grid;
   gap: 4px;

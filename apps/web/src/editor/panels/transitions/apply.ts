@@ -1,6 +1,7 @@
 /** Putting transitions on cuts, changing them and taking them off. */
 import { clipEnd, exactFps, framesToSeconds, secondsToFrames, transitionDef, type Clip, type CommandInput } from '@cutroom/core';
 import { useMemo, useRef } from 'react';
+import { withKeys } from '../../../lib/shortcuts';
 import { toast } from '../../../state/app';
 import { getSequence, liveEdit, run, runEdits, runTogether, setFocus, useProjectStore, useSequence, type Edit } from '../../../state/project';
 import { currentFrame, getPlayer, seek, useTransport } from '../../../state/transport';
@@ -81,7 +82,7 @@ function put(cuts: Cut[], type: string | null): void {
   if (next) seek(cut.where === 'start' ? cut.at : cut.at - 2);
 }
 
-const DRAWN: ReadonlySet<Clip['kind']> = new Set(['text', 'shape', 'adjustment']);
+const DRAWN: ReadonlySet<Clip['kind']> = new Set(['text', 'shape', 'card', 'adjustment']);
 /** The clip that is cut at the playhead: a selected one, else the footage on top. Titles over it only when there is nothing else. */
 export function clipToSplit(frame: number): Clip | null {
   const { selection } = useProjectStore.getState();
@@ -120,7 +121,7 @@ export function choose(scope: Scope, cuts: Cut[], type: string | null): void {
   if (scope === 'playhead') {
     if (type) putAtPlayhead(type);
   } else if (cuts.length) put(cuts, type);
-  else toast('There is no cut to put this on yet.', { detail: 'Split a clip with S, or drag this onto the start or the end of a clip.' });
+  else toast('There is no cut to put this on yet.', { detail: `Split a clip${withKeys('edit.split')}, or drag this onto the start or the end of a clip.` });
 }
 
 export const allTransitions = (): Cut[] => picturesOf(getSequence()).flatMap((track) => track.clips.flatMap((_, i) => [edgeOf(track, i, 'start'), edgeOf(track, i, 'end')])).filter((cut, i, all) => transitionOf(cut) && all.findIndex((other) => sameCut(cut, other)) === i);

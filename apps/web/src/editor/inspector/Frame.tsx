@@ -146,7 +146,7 @@ function CropGroup({ clips }: { clips: Clip[] }) {
 }
 
 function EdgesGroup({ clips }: { clips: Clip[] }) {
-  const shapes = clips.every((c) => c.kind === 'shape');
+  const shapes = clips.every((c) => c.kind === 'shape' || c.kind === 'card');
   const line = clips.some((c) => c.stroke.width > 0);
   return (
     <Group id="frame.edges" title={shapes ? 'Shadow' : 'Corners, border, shadow'} words="round radius outline stroke frame drop" {...resettable('Edges', clips, EDGES)}>

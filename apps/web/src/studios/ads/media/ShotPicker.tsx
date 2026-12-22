@@ -1,6 +1,6 @@
 import type { Asset, StockItem } from '@cutroom/core';
 import { SHOTS } from '@cutroom/core/marketing';
-import { ImagePlus, LibraryBig, RotateCcw, Search, Type, Video, X } from 'lucide-react';
+import { Clapperboard, ImagePlus, LibraryBig, RotateCcw, Search, Type, Video, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { make, useModels, type MakeRequest } from '../../../ai/generate';
 import { MakeButton, ModelSelect, NeedsKey, pickAsset, PresenterPicker, Thumb, useDrop, useModel, type Settings } from '../../../kit';
@@ -9,11 +9,12 @@ import { clock, cx } from '../../../lib/format';
 import { showError } from '../../../state/app';
 import { endLive, getProject, importAssets, liveEdit, useProject, useProjectStore } from '../../../state/project';
 import { openGenerate } from '../../../state/view';
-import { Button, IconButton, Input, Row, Segmented, Select, SliderNumber, Spinner, Tip } from '../../../ui';
+import { Button, IconButton, Input, Row, Segmented, Select, SliderNumber, Spinner, Tip, Toggle } from '../../../ui';
 import { matchFootage, sourceOf } from '../craft/match';
 import { EditText, typing } from '../parts/EditText';
 import { factsFor, useAd } from '../state';
 import { dismissFailure, follow, givePicture, setCard, useWaiting, type Card } from './card';
+import { chooseTake, filmCards, isFilmed, setSpoken, takesOf } from './film';
 import { pictureRequest, videoRequest, type Wish } from './requests';
 import css from './media.module.css';
 
@@ -36,6 +37,7 @@ export function ShotPicker({ card, aspect }: { card: Card; aspect: string }) {
         <Select label="Kind of shot" value={card.shotId} placeholder="Any" options={SHOTS.map((s) => ({ value: s.id, label: s.name, about: s.description }))} onChange={(shotId) => setCard(card, { shotId })} />
       </Row>
       {asset && <Current card={card} asset={asset} />}
+      <Takes card={card} />
       <Trouble card={card} />
       <Segmented label="Where the picture comes from" className={css.ways} value={way} onChange={setWay} options={[
         { value: 'own', label: 'Yours', title: 'Your footage and product pictures' }, { value: 'stock', label: 'Stock' }, { value: 'image', label: 'AI still', title: 'A generated picture' }, { value: 'video', label: 'AI video', title: 'A generated moving shot' }, { value: 'presenter', label: 'Presenter', title: 'A computer-made person who speaks the line' },
@@ -51,18 +53,38 @@ export function ShotPicker({ card, aspect }: { card: Card; aspect: string }) {
 
 function Current({ card, asset }: { card: Card; asset: Asset }) {
   const most = Math.max(0, asset.duration - Math.min(asset.duration, 0.5));
-  const start = (sourceIn: number) => liveEdit(`start ${card.id}`, [card.scriptId ? { name: 'set_beat', input: { scriptId: card.scriptId, beatId: card.id, sourceIn } } : { name: 'set_hook', input: { hookId: card.id, sourceIn } }]);
+  const spoken = isFilmed(card);
+  const set = (change: { sourceIn: number } | { sourceOut: number }) => liveEdit(`${Object.keys(change)[0]} ${card.id}`, [card.scriptId ? { name: 'set_beat', input: { scriptId: card.scriptId, beatId: card.id, ...change } } : { name: 'set_hook', input: { hookId: card.id, ...change } }]);
   return (
-    <div className={css.current}>
-      <Thumb asset={asset} at={card.sourceIn} badge={false} className={css.currentThumb} />
-      <div>
-        <b title={asset.name}>{asset.name}</b>
-        {asset.kind === 'video' && asset.duration > 0
-          ? <Row label="Start at"><SliderNumber label="Start at" min={0} max={most} step={0.1} digits={1} unit="s" value={card.sourceIn} onChange={start} onDone={endLive} /></Row>
-          : <small>{asset.kind === 'image' ? 'A still. It gets a slow camera move.' : ''}</small>}
+    <>
+      <div className={css.current}>
+        <Thumb asset={asset} at={card.sourceIn} badge={false} className={css.currentThumb} />
+        <div>
+          <b title={asset.name}>{asset.name}</b>
+          {asset.kind === 'video' && asset.duration > 0
+            ? <Row label="Start at"><SliderNumber label="Start at" min={0} max={most} step={0.1} digits={1} unit="s" value={card.sourceIn} onChange={(sourceIn) => set({ sourceIn })} onDone={endLive} /></Row>
+            : <small>{asset.kind === 'image' ? 'A still. It gets a slow camera move.' : ''}</small>}
+          {spoken && <Row label="End at"><SliderNumber label="End at" min={Math.min(most, card.sourceIn + 0.5)} max={asset.duration} step={0.1} digits={1} unit="s" value={card.sourceOut ?? asset.duration} onChange={(sourceOut) => set({ sourceOut })} onDone={endLive} /></Row>}
+        </div>
+        <IconButton size="sm" label="Take the picture off" icon={<X size={13} />} onClick={() => setCard(card, { assetId: null, sourceIn: 0 })} />
       </div>
-      <IconButton size="sm" label="Take the picture off" icon={<X size={13} />} onClick={() => setCard(card, { assetId: null, sourceIn: 0 })} />
-    </div>
+      {asset.kind === 'video' && asset.hasAudio && asset.duration > 0 && card.vo.trim() && <Toggle label="The line is spoken in this shot" about="It keeps its sound and gets captions, and no voice is laid over it." checked={spoken} onChange={(on) => setSpoken(card, asset, on)} />}
+    </>
+  );
+}
+
+/** What was filmed for this card, to compare one take with another. */
+function Takes({ card }: { card: Card }) {
+  const assets = useProject((p) => p.assets);
+  const takes = takesOf(card.id, assets);
+  if (!takes.some((t) => t.id !== card.assetId)) return null;
+  const choose = (id: string) => chooseTake(card, assets[id]!);
+  return (
+    <Row label="Take" title="What you filmed for this card. Every take is in your library too, under Recordings.">
+      {takes.length > 6
+        ? <Select label="Take" value={card.assetId} placeholder="Another picture" options={takes.map((t) => ({ value: t.id, label: t.name }))} onChange={choose} />
+        : <Segmented label="Take" value={card.assetId ?? ''} options={takes.map((t, i) => ({ value: t.id, label: String(i + 1), title: t.name }))} onChange={choose} />}
+    </Row>
   );
 }
 
@@ -112,6 +134,7 @@ function Own({ card }: { card: Card }) {
       )}
       {!matches.length && <p className={css.quiet}>Nothing in the library looks like this. Names and tags such as "egg slides off" help it to be found.</p>}
       <div className={css.actions}>
+        <Tip label="With the camera of this computer, and the line in front of you"><Button size="sm" icon={<Clapperboard size={13} />} onClick={() => void filmCards([card])}>Film it</Button></Tip>
         <Button size="sm" icon={<LibraryBig size={13} />} onClick={choose}>Library or upload</Button>
         {card.scriptId && <Tip label="Words on a plain card in your brand colour"><Button size="sm" variant={card.source === 'text' ? 'outline' : 'ghost'} icon={<Type size={13} />} onClick={() => setCard(card, { source: 'text', assetId: null, sourceIn: 0, jobId: null })}>Text card</Button></Tip>}
       </div>

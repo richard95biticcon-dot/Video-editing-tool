@@ -1,6 +1,7 @@
 /** Maps what was said in the source files onto the timeline, which is what makes text-based editing possible. */
 import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
+import { whoSpeaks } from './speakers';
 import { exactFps } from './time';
 import { clipEnd, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
 import type { Asset, Clip, Project, Sequence, Spelling, Track, TranscriptWord } from './types';
@@ -44,8 +45,8 @@ export function respell<W extends TranscriptWord>(words: W[], spellings: Spellin
   return out;
 }
 
-/** An asset's transcript with this project's corrections applied. `index` stays the position in the original. */
-export function correctedWords(project: Pick<Project, 'fixes' | 'brand'>, assetId: string, words: TranscriptWord[]): (TranscriptWord & { index: number })[] {
+/** An asset's transcript with this project's corrections and the names of its speakers. `index` stays the position in the original. */
+export function correctedWords(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, assetId: string, words: TranscriptWord[]): (TranscriptWord & { index: number })[] {
   const out: (TranscriptWord & { index: number })[] = [];
   words.forEach((word, index) => {
     const fix = project.fixes[`${assetId}:${index}`];
@@ -56,7 +57,8 @@ export function correctedWords(project: Pick<Project, 'fixes' | 'brand'>, assetI
       out.push({ ...rest, text: fix, index });
     } else if (fix === undefined) out.push({ ...word, index });
   });
-  return respell(out, project.brand.spellings);
+  const who = whoSpeaks(project, assetId);
+  return respell(who ? out.map((word) => ({ ...word, speaker: who(word)?.name ?? word.speaker })) : out, project.brand.spellings);
 }
 
 /** Moves a rough start and end to where sentences begin and finish, so nothing opens or stops in the middle of a thought. */
@@ -86,7 +88,7 @@ export function audibleClips(project: Pick<Project, 'assets'>, seq: Sequence, tr
 }
 
 /** Every spoken word on the sequence in timeline seconds, in the order it is heard. */
-export function timelineWords(project: Pick<Project, 'assets' | 'fixes' | 'brand'>, seq: Sequence, transcripts: Transcripts, trackIds?: string[]): TimelineWord[] {
+export function timelineWords(project: Pick<Project, 'assets' | 'fixes' | 'brand' | 'people' | 'voices'>, seq: Sequence, transcripts: Transcripts, trackIds?: string[]): TimelineWord[] {
   const rate = exactFps(seq.fps);
   const out: TimelineWord[] = [];
   const corrected = new Map<string, (TranscriptWord & { index: number })[]>();

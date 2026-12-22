@@ -1,11 +1,12 @@
 import type { Asset } from '@cutroom/core';
-import { Film as FilmIcon, Link, Pause, Play, Upload } from 'lucide-react';
+import { Film as FilmIcon, Link, Pause, Play, Upload, Video } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { addLines } from '../../editor/panels/media/actions';
 import { placeText } from '../../editor/panels/transcript/text';
 import { Thumb, useDrop } from '../../kit';
 import { bytes, cx, plural } from '../../lib/format';
 import { dragPointer } from '../../lib/pointer';
+import { openRecorder } from '../../record';
 import { showError, toast } from '../../state/app';
 import { getProject, run, useProject } from '../../state/project';
 import { pickAndImport, reportImport } from '../../state/uploads';
@@ -28,6 +29,7 @@ function use(assetId: string): void {
   seekStage(0);
   setClips({ chosen: null });
 }
+const recordOne = (): void => void openRecorder({ title: 'Record', kept: ({ files }) => use((files.camera ?? files.screen)!.id) });
 const upload = (): void => void pickAndImport({ accept: ACCEPT, multiple: true }).then((made) => made[0] && use(made[0].id)).catch(reportImport);
 
 export function SourceStep() {
@@ -45,7 +47,7 @@ export function SourceStep() {
         <Empty
           icon={<Upload size={26} strokeWidth={1.6} />}
           title="Start with a long video"
-          actions={<><Button variant="primary" size="lg" icon={<Upload size={15} />} onClick={upload}>Choose a file</Button><LinkButton large /></>}
+          actions={<><Button variant="primary" size="lg" icon={<Upload size={15} />} onClick={upload}>Choose a file</Button><LinkButton large /><Button size="lg" icon={<Video size={15} />} onClick={recordOne}>Record</Button></>}
         >
           Drop a podcast, talk, stream, interview or webinar here. Sound-only recordings work too. Very long files are best linked: they stay where they are and nothing is copied.
         </Empty>
@@ -60,7 +62,7 @@ export function SourceStep() {
           {shown.map((a) => <li key={a.id}><File asset={a} on={a.id === source?.id} /></li>)}
           {files.length > long.length && <li><button type="button" className={css.more} aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>{showAll ? 'Hide shorter files' : plural(files.length - long.length, 'shorter file')}</button></li>}
         </ul>
-        <footer><Button icon={<Upload size={14} />} onClick={upload}>Upload</Button><LinkButton /></footer>
+        <footer><Button icon={<Upload size={14} />} onClick={upload}>Upload</Button><LinkButton /><IconButton variant="secondary" label="Record camera or screen" icon={<Video size={14} />} onClick={recordOne} /></footer>
       </section>
       {source && <Recording key={source.id} asset={source} />}
     </div>

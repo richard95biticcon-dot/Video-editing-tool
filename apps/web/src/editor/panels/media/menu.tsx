@@ -1,11 +1,15 @@
 /** The menu of whatever is selected in the library. */
 import type { Asset, AssetRole, Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, ListEnd, Package, PencilLine, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, ListChecks, ListEnd, Package, PencilLine, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
 import { getProject, useProjectStore } from '../../../state/project';
 import type { MenuEntry } from '../../../ui';
+import { openCameras } from '../../cameras/CamerasDialog';
+import { mayTalk } from '../../paper/lines';
+import { openPaper } from '../../paper/PaperDialog';
+import { showSubclip } from '../../sourceLink';
 import * as act from './actions';
 import { ROLES, binPath, binsInside, byName } from './listing';
 import { openFolder, openSource, setMedia } from './store';
@@ -63,10 +67,13 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     place && { label: 'Insert and push later clips', icon: <ArrowRightToLine size={14} />, run: () => act.add(ids, 'insert') },
     place && { label: 'Overwrite what is there', icon: <Replace size={14} />, run: () => act.add(ids, 'overwrite') },
     place && { label: 'Add at the end', icon: <ListEnd size={14} />, run: () => act.add(ids, 'append') },
+    heard.some(mayTalk) && { label: `First cut from ${single ? 'this' : 'these'}…`, icon: <ListChecks size={14} />, run: () => openPaper(files.filter((a) => a.status === 'ready').map((a) => a.id)) },
+    heard.filter((a) => a.kind === 'video').length > 1 && { label: 'Cut between these cameras…', icon: <SwitchCamera size={14} />, run: () => openCameras(heard.map((a) => a.id)) },
     single?.scenes && single.scenes.length > 0 && { label: `Add shot by shot (${single.scenes.length + 1})`, icon: <Scissors size={14} />, run: () => act.addShots(single) },
     single && act.canPlace(single) && { label: selected ? 'Replace the selected clip' : 'Replace the selected clip (select one first)', icon: <Film size={14} />, disabled: !selected, run: () => act.replaceSelected(single.id) },
     single?.kind === 'lut' && { label: 'Use on the selected clips', icon: <Plus size={14} />, run: () => act.add(ids) },
     single && single.status === 'ready' && single.kind !== 'lut' && single.kind !== 'font' && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
+    single?.subclips?.length && single.status === 'ready' ? { label: 'Subclips', icon: <Bookmark size={14} />, items: single.subclips.map((part) => ({ label: part.name, run: () => showSubclip(single.id, part) })) } : null,
     'line',
     visual.length + heard.length > 0 && {
       label: 'AI', icon: <Sparkles size={14} />, items: [

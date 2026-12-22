@@ -15,7 +15,7 @@ const waiting = (asset: Asset, uses: Use[]): boolean =>
 
 const unusable: Rule = (c) => {
   const byAsset = new Map<string, Use[]>();
-  for (const use of inUse(c)) for (const id of [use.clip.assetId, use.seen ? use.clip.color.lut : null]) if (id) byAsset.set(id, [...(byAsset.get(id) ?? []), use]);
+  for (const use of inUse(c)) for (const id of [use.assetId, use.seen ? use.clip.color.lut : null]) if (id) byAsset.set(id, [...(byAsset.get(id) ?? []), use]);
   return [...byAsset].flatMap(([id, uses]): Finding[] => {
     const asset = c.project.assets[id];
     const own = uses.filter((use) => use.outer === use.clip);

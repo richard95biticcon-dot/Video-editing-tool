@@ -1,0 +1,389 @@
+/** Who says it, what nobody should hear, and emoji for captions. */
+import { z } from 'zod';
+import { bleepSpan, findBleeps, isBleeped, NO_BLEEP } from '../bleep';
+import { captionPreset, inkOn } from '../captions';
+import { dresser } from '../dress';
+import { chooseEmoji, emojiIdeas, inColor, isEmoji } from '../emoji';
+import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
+import { freeColor, giveTurn, isNumbered, personNamed, sameName, stretchesOf } from '../speakers';
+import { exactFps } from '../time';
+import { clipEnd, findClip } from '../timeline';
+import { correctedWords, timelineWords } from '../transcripts';
+import type { Clip, Person, Project, TranscriptWord } from '../types';
+import { clone } from '../util';
+import { command, CommandError, invoke, type CommandContext } from './define';
+import { graphicsCommands, textHeight } from './graphics';
+import { hex } from './schemas';
+
+interface Script {
+  assetId: string;
+  words: (TranscriptWord & { index: number })[];
+  /** Seconds. */
+  length: number;
+}
+
+function scriptOf(ctx: CommandContext, assetId: string): Script {
+  const asset = ctx.asset(assetId);
+  const heard = ctx.transcripts[assetId];
+  if (!heard?.words.length) throw new CommandError(`"${asset.name}" has no transcript yet.`, 'Transcribe it first.');
+  return { assetId, words: correctedWords(ctx.project, assetId, heard.words), length: asset.duration };
+}
+
+const scriptsOf = (ctx: CommandContext): Script[] => Object.keys(ctx.transcripts).filter((id) => ctx.project.assets[id] && ctx.transcripts[id]?.words.length).map((id) => scriptOf(ctx, id));
+
+const wordRange = z.object({ assetId: z.string(), from: z.number().int().min(0), to: z.number().int().min(0).describe('Last word, inclusive.') });
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Speakers
+
+const speaker = z.string().trim().min(1).max(80);
+
+const captionsOf = (ctx: CommandContext): Clip[] => Object.values(ctx.project.sequences).flatMap((seq) => seq.tracks.filter((t) => ctx.canEdit(t)).flatMap((t) => t.clips.filter((c) => c.caption)));
+
+function dressAll(ctx: CommandContext): void {
+  const dress = dresser(ctx.project, ctx.transcripts);
+  for (const { caption } of captionsOf(ctx)) dress(caption!);
+}
+
+/** After any change of who speaks: people who say nothing any more are forgotten, and captions learn whose they are. */
+function settle(ctx: CommandContext): void {
+  const { people = {}, voices = {} } = ctx.project;
+  for (const [assetId, turns] of Object.entries(voices)) if (!turns.length) delete voices[assetId];
+  const speaking = new Set(Object.values(voices).flatMap((turns) => turns.map((t) => t.person)));
+  for (const id of Object.keys(people)) if (!speaking.has(id)) delete people[id];
+  dressAll(ctx);
+}
+
+const voicesHeard = (scripts: Script[]): string[] => [...new Set(scripts.flatMap((s) => s.words.flatMap((w) => w.speaker ?? [])))];
+
+/**
+ * The script shows voices without a name in the first free colours, one after the other. So a voice keeps its colour when it gets a name,
+ * and somebody new gets one that is not on show yet.
+ */
+function newPerson(ctx: CommandContext, name: string, voice = name): Person {
+  const people = (ctx.project.people ??= {});
+  const colors = Object.values(people).map(({ color }) => ({ color }));
+  const nameless = voicesHeard(scriptsOf(ctx)).filter((heard) => !personNamed(ctx.project, heard));
+  const at = nameless.findIndex((heard) => sameName(heard, voice));
+  for (let i = 0; i < (at < 0 ? nameless.length : at); i++) colors.push({ color: freeColor(colors) });
+  const id = ctx.newId('per');
+  people[id] = { id, name, color: freeColor(colors) };
+  return people[id]!;
+}
+
+/** Everything a voice says belongs to this person from now on. False when the voice says nothing. */
+function claim(ctx: CommandContext, voice: string, person: Person, scripts: Script[]): boolean {
+  let found = false;
+  for (const { assetId, words, length } of scripts) {
+    for (const stretch of stretchesOf(words, (w) => w.speaker !== undefined && sameName(w.speaker, voice), length)) {
+      const voices = (ctx.project.voices ??= {});
+      voices[assetId] = giveTurn(voices[assetId] ?? [], stretch, person.id);
+      found = true;
+    }
+  }
+  return found;
+}
+
+function unknownVoice(ctx: CommandContext, name: string): CommandError {
+  const names = voicesHeard(scriptsOf(ctx));
+  return new CommandError(`Nobody called "${name}" is heard.`, names.length ? `Speakers: ${names.join(', ')}.` : 'The transcripts do not tell speakers apart. Say who speaks where with set_speaker.');
+}
+
+/** The person behind a name. A voice that only has a number so far becomes a person under that number. */
+function personOf(ctx: CommandContext, name: string): Person {
+  const known = personNamed(ctx.project, name);
+  if (known) return known;
+  const scripts = scriptsOf(ctx);
+  if (!scripts.some((s) => s.words.some((w) => w.speaker && sameName(w.speaker, name)))) throw unknownVoice(ctx, name);
+  const person = newPerson(ctx, name);
+  claim(ctx, name, person, scripts);
+  return person;
+}
+
+const labelText = ({ name, about }: Pick<Person, 'name' | 'about'>): string => `*${name}*${about ? `\n${about}` : ''}`;
+const firstLine = (text: string): string => text.split('\n')[0]!.replace(/\*/g, '');
+/** On the dark label a dark colour could not be read. */
+const readsOnLabel = (color: string): boolean => inkOn(color) === '#101010';
+
+/** Name labels follow when a name, the line under it or the colour changes. One that was reworded by hand only gets the new name. */
+function relabel(ctx: CommandContext, before: Person, after: Person): void {
+  for (const track of Object.values(ctx.project.sequences).flatMap((seq) => seq.tracks)) {
+    for (const clip of ctx.canEdit(track) ? track.clips : []) {
+      if (!clip.text || !sameName(firstLine(clip.text.text), before.name)) continue;
+      const [first, ...rest] = clip.text.text.split('\n');
+      clip.text.text = clip.text.text === labelText(before) ? labelText(after) : [first!.replace(firstLine(first!), after.name), ...rest].join('\n');
+      clip.name = clip.text.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60);
+      if (clip.text.style.accent === before.color && readsOnLabel(after.color)) clip.text.style.accent = after.color;
+    }
+  }
+}
+
+/** Where the label of a person goes: the first time they speak for long enough to read it. */
+function firstTurn(words: { speaker?: string; start: number; end: number }[], name: string): { start: number; end: number } | null {
+  const turns: { start: number; end: number }[] = [];
+  words.forEach((word, i) => {
+    if (word.speaker !== name) return;
+    if (words[i - 1]?.speaker === name) turns.at(-1)!.end = word.end;
+    else turns.push({ start: word.start, end: word.end });
+  });
+  return turns.find((t) => t.end - t.start >= 2.5) ?? [...turns].sort((a, b) => b.end - b.start - (a.end - a.start))[0] ?? null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Emoji
+
+const captionOf = (ctx: CommandContext, id: string): Clip => {
+  const { clip } = ctx.clip(id);
+  if (!clip.caption) throw new CommandError(`${id} is a ${clip.kind} clip, not a caption.`);
+  return clip;
+};
+
+function giveEmoji(clip: Clip, emoji: string | null, word = 0): void {
+  for (const w of clip.caption!.words) delete w.emoji;
+  if (emoji) clip.caption!.words[Math.min(word, clip.caption!.words.length - 1)]!.emoji = emoji;
+}
+
+export const wordCommands = [
+  command({
+    name: 'name_speaker', title: 'Name speaker', group: 'text',
+    description: 'Gives a voice its name everywhere at once: "Speaker 1" becomes "Maya" in the script, in captions made later and on name labels. A name that somebody else has already makes the two one person, which is how you join voices. With assetId it only counts for that recording, for when "Speaker 1" is somebody else there.',
+    input: z.object({ speaker: speaker.describe('Name or number as get_transcript shows it.'), name: speaker, assetId: z.string().optional() }),
+    run(ctx, input) {
+      const { project } = ctx;
+      const person = personNamed(project, input.speaker);
+      const scripts = input.assetId ? [scriptOf(ctx, input.assetId)] : scriptsOf(ctx);
+      const other = personNamed(project, input.name);
+      const joins = other !== undefined && other.id !== person?.id;
+      const everywhere = !input.assetId;
+      const before = person && { ...person };
+      const target = other ?? (person && everywhere ? person : newPerson(ctx, input.name, input.speaker));
+      const heard = claim(ctx, input.speaker, target, scripts);
+      if (!heard && !(person && everywhere)) throw unknownVoice(ctx, input.speaker);
+      if (person && everywhere && target.id !== person.id) {
+        // Also where no transcript is loaded, or part of what they say would be left without a person.
+        for (const turns of Object.values(project.voices ?? {})) for (const turn of turns) if (turn.person === person.id) turn.person = target.id;
+        if (person.about && !target.about) target.about = person.about;
+      }
+      if (!joins) target.name = input.name;
+      if (before && everywhere) relabel(ctx, before, target);
+      settle(ctx);
+      return { speaker: target.name, joined: joins };
+    },
+  }),
+
+  command({
+    name: 'set_speaker', title: 'Set who speaks', group: 'text',
+    description: 'Says who speaks in a stretch of a recording, by word numbers from get_transcript, or in all of it when from and to are left out. Use it when two voices were mixed up, or when the transcript does not tell speakers apart. An empty name goes back to what the transcriber heard.',
+    input: z.object({ words: z.array(wordRange.partial({ from: true, to: true })).min(1).max(500), name: z.string().trim().max(80) }),
+    run(ctx, input) {
+      const { project } = ctx;
+      const person = input.name ? (personNamed(project, input.name) ?? newPerson(ctx, input.name)) : null;
+      for (const { assetId, from, to } of input.words) {
+        const asset = ctx.asset(assetId);
+        const whole = from === undefined && to === undefined;
+        const { words, length } = whole ? { words: [] as Script['words'], length: asset.duration } : scriptOf(ctx, assetId);
+        const stretches = whole ? [{ start: 0, end: length }] : stretchesOf(words, (w) => w.index >= (from ?? 0) && w.index <= (to ?? Infinity), length);
+        if (!stretches.length) throw new CommandError(`"${asset.name}" has no words ${from ?? 0} to ${to ?? 'the end'}.`, `It has ${words.length} words; their numbers are in get_transcript.`);
+        const voices = (project.voices ??= {});
+        for (const stretch of stretches) voices[assetId] = giveTurn(voices[assetId] ?? [], stretch, person?.id ?? null);
+      }
+      settle(ctx);
+      return { speaker: person?.name ?? null };
+    },
+  }),
+
+  command({
+    name: 'style_speaker', title: 'Change speaker', group: 'text',
+    description: 'Changes the colour of a speaker in the script and in captions that use speaker colours, or the line under the name on their label, such as "Dermatologist, 14 years".',
+    input: z.object({ speaker, color: hex.optional(), about: z.string().trim().max(120).optional().describe('An empty text takes the line away.') }),
+    run(ctx, input) {
+      const person = personOf(ctx, input.speaker);
+      const before = { ...person };
+      if (input.color) person.color = input.color;
+      if (input.about) person.about = input.about;
+      else if (input.about === '') delete person.about;
+      relabel(ctx, before, person);
+      settle(ctx);
+      return { ...person };
+    },
+  }),
+
+  command({
+    name: 'color_captions_by_speaker', title: 'Captions in speaker colours', group: 'text',
+    description: 'Gives every caption the colour of the person who says it, so that a conversation can be followed with the sound off, or takes that away again. The rest of the caption style stays. Change a colour with style_speaker.',
+    input: z.object({ on: z.boolean().default(true) }),
+    run(ctx, input) {
+      const tracks = ctx.seq.tracks.filter((t) => t.role === 'captions' && t.clips.length);
+      if (!tracks.length) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
+      for (const track of tracks) ctx.assertEditable(track);
+      if (input.on) {
+        const names = [...new Set(timelineWords(ctx.project, ctx.seq, ctx.transcripts).flatMap((w) => w.speaker ?? []))];
+        if (!names.length) throw new CommandError('Nobody has said who speaks yet.', 'Transcribe with a service that tells speakers apart, or mark who speaks in the script (set_speaker).');
+        for (const name of names) personOf(ctx, name);
+        settle(ctx);
+      }
+      for (const track of tracks) {
+        const style = (track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset));
+        if (input.on) style.speakerColors = true;
+        else delete style.speakerColors;
+        // A caption with a look of its own should follow as well.
+        for (const { caption } of track.clips) if (caption) delete caption.style.speakerColors;
+      }
+      return { on: input.on, speakers: input.on ? Object.values(ctx.project.people ?? {}).map(({ name, color }) => ({ name, color })) : [] };
+    },
+  }),
+
+  command({
+    name: 'add_name_labels', title: 'Add name labels', group: 'text',
+    description: 'Puts a name label (lower third) on the timeline for each speaker, the first time they speak for long enough to read it, clear of the captions and of the app\'s buttons. The labels are ordinary titles. Speakers need names first (name_speaker); the line under the name comes from style_speaker.',
+    input: z.object({ speakers: z.array(speaker).max(20).optional().describe('Omit for everybody who has a name and no label yet.'), seconds: z.number().min(1).max(15).default(4) }),
+    run(ctx, input) {
+      const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
+      const heard = [...new Set(words.flatMap((w) => w.speaker ?? []))];
+      const wanted = input.speakers?.map((name) => heard.find((h) => sameName(h, name)) ?? name) ?? heard;
+      for (const name of input.speakers ? wanted : []) if (!heard.includes(name)) throw new CommandError(`"${name}" does not speak on this sequence.`, heard.length ? `Heard here: ${heard.join(', ')}.` : 'Nobody has said who speaks yet; use set_speaker.');
+      const nameless = wanted.filter(isNumbered);
+      if (!wanted.length || nameless.length === wanted.length) throw new CommandError(nameless.length ? 'These speakers have no names yet.' : 'Nobody has said who speaks yet.', nameless.length ? 'Name them first with name_speaker.' : 'Say it with set_speaker.');
+      if (nameless.length) ctx.note(`${nameless.join(' and ')} got no label, because ${nameless.length > 1 ? 'they have no names' : 'there is no name'} yet.`);
+      const titles = ctx.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text));
+      const addText = graphicsCommands.find((c) => c.name === 'add_text')!;
+      const captions = ctx.seq.tracks.find((t) => t.role === 'captions' && t.clips.length && !t.hidden);
+      const made: { clipId: string; speaker: string; start: number }[] = [];
+      for (const name of wanted.filter((n) => !isNumbered(n))) {
+        if (titles.some((c) => sameName(firstLine(c.text!.text), name))) {
+          ctx.note(`${name} has a label already.`);
+          continue;
+        }
+        const turn = firstTurn(words, name);
+        if (!turn) continue;
+        const person = personOf(ctx, name);
+        const at = Math.max(0, turn.start + Math.min(0.4, Math.max(0, turn.end - turn.start - 1.5)));
+        const { clipId } = invoke(ctx, addText as never, {
+          text: labelText(person), at, duration: Math.min(input.seconds, Math.max(1.5, turn.end - at)), preset: 'lower-third', out: { id: 'fade' },
+          ...(readsOnLabel(person.color) ? { style: { accent: person.color } } : {}),
+        } as never) as { clipId: string };
+        const { clip } = findClip(ctx.seq, clipId)!;
+        const style = captions?.captionStyle;
+        if (style) {
+          const height = textHeight(clip, ctx.seq);
+          const area = safeArea(ctx.seq, targetPlatforms(ctx.project));
+          const half = (captionHeight(style, ctx.seq) + height) / 2 + 0.02;
+          const [above, below] = [style.y - half, style.y + half];
+          // A label belongs at the bottom. On vertical video the apps have their buttons there, so it goes above the captions.
+          if (Math.abs(clip.transform.y - style.y) < half) clip.transform.y = keepSafe(below, height, area) === below && below + height / 2 < 0.46 ? below : keepSafe(above, height, area);
+        }
+        made.push({ clipId, speaker: name, start: ctx.seconds(clip.start) });
+      }
+      return { labels: made };
+    },
+  }),
+
+  command({
+    name: 'bleep_words', title: 'Bleep words', group: 'edit',
+    description: 'Makes words unheard in the sound (a tone or silence) and unreadable in captions ("sh*t" or "****"), everywhere those recordings are used, now and later. Give word numbers from get_transcript, or swearing: true to look for swear words in everything transcribed, or other words and names in "also". Ad platforms turn down swearing. It only covers the words: nothing is cut, and set_bleep switches all of it off again.',
+    input: z.object({
+      words: z.array(wordRange).max(500).optional(),
+      swearing: z.boolean().default(false).describe('Look for swear words.'),
+      also: z.array(z.string().trim().min(1).max(60)).max(60).optional().describe('Words, names or numbers to look for, e.g. a competitor.'),
+      hear: z.boolean().default(false).describe('The other way round: these words are heard and written again.'),
+      sound: z.enum(['tone', 'silence']).optional(),
+      mask: z.enum(['letters', 'stars']).optional().describe('How captions write them: letters "sh*t", stars "****".'),
+    }),
+    run(ctx, input) {
+      const looks = input.swearing || Boolean(input.also?.length);
+      if (!input.words?.length && !looks) throw new CommandError('No words were given.', 'Give word numbers, set swearing to true, or list words in "also".');
+      const scripts = looks ? scriptsOf(ctx) : [...new Set(input.words!.map((w) => w.assetId))].map((id) => scriptOf(ctx, id));
+      const typed = captionsOf(ctx).filter(({ caption }) => caption!.words.some((w) => !w.ref));
+      if (!scripts.length && !typed.length) throw new CommandError('Nothing has been transcribed yet, so there are no words to look through.', 'Transcribe the recordings first.');
+      const bleep = (ctx.project.bleep ??= clone(NO_BLEEP));
+      if (input.sound) bleep.sound = input.sound;
+      if (input.mask) bleep.mask = input.mask;
+      const search = (words: readonly { text: string }[], language?: string) => (looks ? findBleeps(words, { swearing: input.swearing, ...(language ? { language } : {}), ...(input.also ? { also: input.also } : {}) }) : []);
+      const touched: { assetId: string; word: number; text: string }[] = [];
+      let covered = false;
+      for (const { assetId, words } of scripts) {
+        const found = new Set(search(words, ctx.transcripts[assetId]!.language));
+        words.forEach((word, i) => { if (input.words?.some((r) => r.assetId === assetId && word.index >= r.from && word.index <= r.to)) found.add(i); });
+        for (const i of [...found].sort((a, b) => a - b)) {
+          const word = words[i]!;
+          if (isBleeped(bleep.words, assetId, word) !== input.hear) {
+            covered = true;
+            continue;
+          }
+          if (input.hear) bleep.words = bleep.words.filter((b) => !isBleeped([b], assetId, word));
+          else bleep.words.push({ assetId, ...bleepSpan(words, i), text: word.text.trim() });
+          touched.push({ assetId, word: word.index, text: word.text.trim() });
+        }
+      }
+      // Captions that were typed or imported have no sound to look at, only their wording.
+      for (const { caption } of typed) {
+        for (const i of search(caption!.words)) {
+          const word = caption!.words[i]!;
+          if (word.ref || Boolean(word.bleep) !== input.hear) continue;
+          if (input.hear) delete word.bleep;
+          else word.bleep = true;
+          touched.push({ assetId: '', word: i, text: word.text });
+        }
+      }
+      const wakes = !input.hear && !bleep.on && (covered || touched.length > 0);
+      if (wakes) bleep.on = true;
+      dressAll(ctx);
+      if (!touched.length && !wakes) ctx.note(input.hear ? 'None of these words was bleeped.' : looks ? 'None of these words were found that are not bleeped already.' : 'These words are bleeped already.');
+      return { changed: touched.length, words: touched.slice(0, 80), on: bleep.on };
+    },
+  }),
+
+  command({
+    name: 'set_bleep', title: 'Bleep settings', group: 'edit',
+    description: 'Switches all bleeped words on or off together, without forgetting which they are, or changes how they sound and how captions write them. One project can so give a clean version for ads and the original.',
+    input: z.object({ on: z.boolean().optional(), sound: z.enum(['tone', 'silence']).optional(), mask: z.enum(['letters', 'stars']).optional() }),
+    run(ctx, input) {
+      const { bleep } = ctx.project;
+      const any = bleep?.words.length || captionsOf(ctx).some(({ caption }) => caption!.words.some((w) => w.bleep));
+      if (!bleep || !any) throw new CommandError('No words are bleeped yet.', 'Choose some with bleep_words, or let it look for swear words.');
+      Object.assign(bleep, Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined)));
+      return { on: bleep.on, sound: bleep.sound, mask: bleep.mask, words: bleep.words.length };
+    },
+  }),
+
+  command({
+    name: 'add_caption_emoji', title: 'Add emoji to captions', group: 'text',
+    description: 'Picks emoji that suit the words from a built-in table and shows each above its caption from the moment the word is said, never more than one in a few captions. Good for casual clips, wrong for serious topics. To choose them yourself, use set_caption_emoji.',
+    input: z.object({ every: z.number().int().min(1).max(30).default(4).describe('At most one emoji in this many captions.'), clipIds: z.array(z.string()).optional().describe('Only these captions.'), clear: z.boolean().default(false).describe('Takes the emoji away instead.') }),
+    run(ctx, input) {
+      const clips = input.clipIds ? input.clipIds.map((id) => captionOf(ctx, id)) : ctx.editableTracks().flatMap((t) => t.clips.filter((c) => c.caption?.words.length));
+      if (!clips.length) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
+      clips.sort((a, b) => a.start - b.start);
+      if (input.clear) {
+        const had = clips.filter((c) => c.caption!.words.some((w) => w.emoji));
+        for (const clip of had) giveEmoji(clip, null);
+        return { removed: had.length, emoji: [] };
+      }
+      const chosen = chooseEmoji(clips.map((c) => c.caption!.words), input.every);
+      const made = clips.flatMap((clip, i) => {
+        const idea = chosen[i];
+        if (!idea) return [];
+        giveEmoji(clip, idea.emoji, idea.word);
+        return [{ clipId: clip.id, emoji: idea.emoji, word: clip.caption!.words[idea.word]!.text }];
+      });
+      if (!made.length) ctx.note('No caption has a word that suits another emoji. Pick one by hand, or allow them closer together.');
+      return { removed: 0, emoji: made };
+    },
+  }),
+
+  command({
+    name: 'set_caption_emoji', title: 'Caption emoji', group: 'text',
+    description: 'Shows an emoji above captions of your choice, or takes it away with null. One at a time suits a caption; put them where a picture adds something, not on every line.',
+    input: z.object({ captions: z.array(z.object({ clipId: z.string(), emoji: z.string().max(20).nullable(), word: z.number().int().min(0).optional().describe('Zero-based word it appears with. Omit it to use the word it fits, or the first.') })).min(1).max(300) }),
+    run(ctx, input) {
+      for (const { clipId, emoji, word } of input.captions) {
+        const clip = captionOf(ctx, clipId);
+        if (emoji !== null && !isEmoji(emoji.trim())) throw new CommandError(`"${emoji}" is not one emoji.`, 'Give a single emoji character, or null for none.');
+        if (!clip.caption!.words.length) throw new CommandError('This caption has no words.', 'Write something in it first.');
+        const chosen = emoji === null ? null : inColor(emoji.trim());
+        giveEmoji(clip, chosen, word ?? emojiIdeas(clip.caption!.words).find((idea) => idea.emoji === chosen)?.word);
+      }
+      return { changed: input.captions.length };
+    },
+  }),
+];

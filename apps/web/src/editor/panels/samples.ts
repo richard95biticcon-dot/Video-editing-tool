@@ -1,4 +1,8 @@
-/** Two drawn pictures that stand in for footage: a person with skin, hair and foliage, and a view with sky and water. */
+/**
+ * What stands in for footage: a drawn person with skin, hair and foliage, a drawn view with sky and water, and the waveform
+ * of somebody talking.
+ */
+import { peakToByte, type Peaks } from '@cutroom/core';
 import type { Still } from './stage';
 
 const W = 640;
@@ -73,4 +77,11 @@ export const place = drawn((g) => {
   for (const [x, y, s] of [[92, 300, 1], [140, 312, 0.8], [38, 316, 1.2], [560, 300, 0.9], [604, 314, 1.2]] as const) outline(g, '#274f3a', `M${x} ${y - 92 * s} l${30 * s} ${92 * s} h${-60 * s} z`);
   outline(g, '#c9453c', 'M286 392 h108 l-20 30 h-68 z');
   outline(g, '#fbf7ec', 'M338 300 v86 h-46 z M346 316 v70 h38 z');
+});
+
+let talk: Peaks | null = null;
+/** Ten seconds: syllables that rise and fall, and a breath after every sentence. */
+export const speech = (): Peaks => (talk ??= {
+  sampleRate: 48_000, bucket: 480,
+  data: Uint8Array.from({ length: 1000 }, (_, i) => peakToByte(i % 270 > 240 ? 0 : 0.05 + 0.6 * Math.abs(Math.sin(i * 0.19) * Math.sin(i * 0.047 + 1)))),
 });

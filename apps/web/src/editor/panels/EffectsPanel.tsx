@@ -1,5 +1,6 @@
 import { Sparkles } from 'lucide-react';
 import { useDeferredValue } from 'react';
+import { useFindsYours, YourEffects, YourLooks } from '../../shelf';
 import { askCopilot } from '../../state/view';
 import { Button, Empty } from '../../ui';
 import { EffectCards } from './effects/EffectCards';
@@ -30,7 +31,7 @@ export function EffectsPanel() {
         <SubjectLine clips={clips} />
       </div>
       <PanelBody key={asked ? 'search' : tab}>
-        {asked ? <Found {...shown} /> : tab === 'looks' ? <Looks {...shown} /> : tab === 'effects' ? <EffectCards {...shown} /> : <Moves {...shown} />}
+        {asked ? <Found {...shown} /> : tab === 'looks' ? <><YourLooks {...shown} /><Looks {...shown} /></> : tab === 'effects' ? <><YourEffects {...shown} /><EffectCards {...shown} /></> : <Moves {...shown} />}
       </PanelBody>
       <Hint>Click to use it on the clip, click again to take it off, or drag it onto any clip.</Hint>
     </Panel>
@@ -38,7 +39,8 @@ export function EffectsPanel() {
 }
 
 function Found(shown: ShownProps) {
-  if (findsAnything(shown.query, useOwnLooks())) return <><Looks {...shown} /><EffectCards {...shown} /><Moves {...shown} /></>;
+  const yours = useFindsYours(shown.query, 'look', 'effects');
+  if (findsAnything(shown.query, useOwnLooks()) || yours) return <><YourLooks {...shown} /><YourEffects {...shown} /><Looks {...shown} /><EffectCards {...shown} /><Moves {...shown} /></>;
   const ask = () => askCopilot(`Give the selected clip this look or effect: ${shown.query}`);
   return (
     <Empty title={`Nothing called "${shown.query}"`} actions={<Button size="sm" variant="aiSoft" icon={<Sparkles size={13} />} onClick={ask}>Ask the copilot for it</Button>}>

@@ -1,6 +1,6 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, captionPreset, clipEnd, exactFps, frameOfSourceTime, positionOfSourceTime, safeArea, sequenceDuration, targetPlatforms, timelineWords, visibleTracks,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, positionOfSourceTime, safeArea, sequenceDuration, targetPlatforms, timelineWords, visibleTracks,
   type Asset, type CaptionStyle, type Clip, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
 import { PLATFORMS, type Platform } from '@cutroom/core/marketing';
@@ -18,6 +18,8 @@ export interface Use extends Placed {
   outer: Clip;
   /** Frame on the checked sequence. */
   at: number;
+  /** The file it needs, also when that is no longer in the project. */
+  assetId: string | undefined;
   asset: Asset | undefined;
   seen: boolean;
   heard: boolean;
@@ -72,7 +74,8 @@ export function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
     const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
     const seen = clip.enabled && visible.has(track) && clip.kind !== 'audio' && (clip.opacity > 0 || !!clip.keyframes.opacity);
     const heard = clip.enabled && audible.has(track) && !clip.audio.muted && (clip.audio.volume > SILENCE_DB || !!clip.keyframes['audio.volume']) && (clip.kind === 'audio' || clip.kind === 'sequence' || !!asset?.hasAudio);
-    const own: Use = { clip, track, outer: clip, at: clip.start, asset, seen, heard };
+    const own: Use = { clip, track, outer: clip, at: clip.start, assetId: clip.assetId, asset, seen, heard };
+    if (clip.card) return [own, ...cardPictures(clip.card).map((id): Use => ({ ...own, assetId: id, asset: project.assets[id] }))];
     const nested = clip.sequenceId ? project.sequences[clip.sequenceId] : undefined;
     if (!nested || depth > 6) return [own];
     const inside = usesOf(project, nested, depth + 1).flatMap((use): Use[] => {
@@ -88,7 +91,7 @@ export function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
 export function readContext(project: Project, seq: Sequence, transcripts: Transcripts, now: number): Context {
   const rate = exactFps(seq.fps);
   const uses = usesOf(project, seq);
-  const own = uses.filter((use) => use.outer === use.clip);
+  const own = uses.filter((use) => use.outer === use.clip && use.assetId === use.clip.assetId);
   const platforms = targetPlatforms(project);
   const area = safeArea(seq, platforms);
   return {

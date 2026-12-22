@@ -1,0 +1,185 @@
+import { describe, expect, it } from 'vitest';
+import { redo, undo } from '../history';
+import type { CommandInput } from './index';
+import { Editor } from './testing';
+
+type Levels = CommandInput<'balance_mix'>['levels'];
+
+describe('balance_mix', () => {
+  /** Two recordings of voices, music under them, and an effect, as they come out of a rough cut. */
+  function rough() {
+    const e = new Editor();
+    const loud = e.run('add_clip', { assetId: 'ast_wide', to: 6 }).clipId;
+    const loudToo = e.run('add_clip', { assetId: 'ast_wide', from: 20, to: 24 }).clipId;
+    const quiet = e.run('add_clip', { assetId: 'ast_voice', at: 11, role: 'voice' }).clipId;
+    const music = e.run('add_clip', { assetId: 'ast_music', at: 0, role: 'music' }).clipId;
+    const whoosh = e.run('add_clip', { assetId: 'ast_tall', at: 5, to: 1, role: 'sfx' }).clipId;
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets['ast_tall']!, role: 'sfx' } } };
+    const levels: Levels = [
+      { clipIds: [loud, loudToo], loudness: -12, loudest: -8 },
+      { clipIds: [quiet], loudness: -27.3, loudest: -22 },
+      { clipIds: [music], loudness: -10, loudest: -7 },
+      { clipIds: [whoosh], loudness: -9, loudest: -6 },
+    ];
+    const volume = (id: string) => e.clip(id).audio.volume;
+    return { e, levels, volume, loud, loudToo, quiet, music, whoosh };
+  }
+
+  it('makes voices equally loud, piece by piece of a recording alike', () => {
+    const { e, levels, volume, loud, loudToo, quiet } = rough();
+    e.run('balance_mix', { levels });
+    expect(volume(loud)).toBeCloseTo(-4, 5);
+    expect(volume(loudToo)).toBe(volume(loud));
+    expect(-27.3 + volume(quiet)).toBeCloseTo(-16, 5);
+  });
+
+  it('brings the others down to a voice that cannot be turned up far enough', () => {
+    const { e, levels, volume, loud, quiet, music } = rough();
+    levels[1]!.loudness = -32;
+    e.run('balance_mix', { levels });
+    expect([volume(loud), volume(quiet)]).toEqual([-8, 12]);
+    // -20 for the voices, and the music six below.
+    expect(-10 + volume(music)).toBeCloseTo(-26, 5);
+    levels[1]!.loudness = -52;
+    e.run('balance_mix', { levels });
+    expect(e.lastNotes.join(' ')).toContain('"voice.mp3" is so quiet that it could not be raised enough.');
+  });
+
+  it('counts the level of the track, and leaves it as it is', () => {
+    const { e, levels, volume, quiet } = rough();
+    e.run('set_track', { trackId: e.track('voice').id, volume: 5 });
+    e.run('balance_mix', { levels });
+    expect(-27.3 + volume(quiet) + 5).toBeCloseTo(-16, 5);
+    expect(e.track('voice').volume).toBe(5);
+  });
+
+  it('puts music 18 dB or more under speech, and makes it make way', () => {
+    for (const amount of [3, 8, 14, 20]) {
+      const { e, levels, volume, music } = rough();
+      e.run('set_track', { trackId: e.track('music').id, duck: { enabled: amount !== 14, amount } });
+      e.run('balance_mix', { levels });
+      const { duck } = e.track('music');
+      expect(duck.enabled).toBe(true);
+      const [alone, under] = [-10 + volume(music), -10 + volume(music) - duck.amount];
+      expect(under).toBeLessThanOrEqual(-16 - 18);
+      expect(alone).toBeGreaterThanOrEqual(-16 - 12);
+      expect(alone).toBeLessThanOrEqual(-16 - 6);
+    }
+  });
+
+  it('turns an effect down only when it is louder than a voice', () => {
+    const { e, levels, volume, whoosh } = rough();
+    e.run('balance_mix', { levels });
+    expect(-6 + volume(whoosh)).toBeCloseTo(-17, 5);
+    e.run('set_audio', { clipIds: [whoosh], volume: -25 });
+    e.run('balance_mix', { levels });
+    expect(volume(whoosh)).toBe(-25);
+  });
+
+  it('puts sound that goes on under a voice further down than an accent', () => {
+    const { e, volume } = rough();
+    const street = e.run('add_clip', { assetId: 'ast_tall', at: 0, to: 6, role: 'broll' }).clipId;
+    const levels = e.seq.tracks.flatMap((t) => t.clips).map((c) => ({ clipIds: [c.id], loudness: -16, loudest: -16 }));
+    e.run('balance_mix', { levels });
+    expect(-16 + volume(street)).toBeCloseTo(-34, 5);
+  });
+
+  it('keeps the shape of an animated level', () => {
+    const { e, levels, loud } = rough();
+    e.run('set_keyframes', { clipId: loud, path: 'audio.volume', keys: [{ t: 0, v: -12 }, { t: 2, v: 0 }, { t: 4, v: -3 }] });
+    e.run('balance_mix', { levels });
+    expect(e.clip(loud).keyframes['audio.volume']!.map((k) => k.v)).toEqual([-16, -4, -7]);
+  });
+
+  it('says what it changed, does nothing the second time, and is one step to take back', () => {
+    const { e, levels } = rough();
+    const before = JSON.stringify(e.seq);
+    e.run('balance_mix', { levels });
+    expect(e.lastNotes[0]).toBe('The sound is balanced.');
+    expect(e.lastNotes[1]).toContain('"voice.mp3" 11.3 dB louder');
+    expect(e.lastNotes[1]).toContain('"wide.mp4" 4 dB quieter');
+    expect(e.lastNotes[1]).toContain('Music: "music.mp3" 12 dB quieter.');
+    const after = JSON.stringify(e.seq);
+    expect(e.run<{ changed: string[] }>('balance_mix', { levels }).changed).toEqual([]);
+    expect(e.lastNotes).toEqual(['The sound was balanced already. Nothing had to change.']);
+    expect(JSON.stringify(e.seq) === after).toBe(true);
+    const back = undo(e.project, e.history)!;
+    expect(JSON.stringify(back.project.sequences[e.seq.id]) === before).toBe(true);
+    expect(JSON.stringify(redo(back.project, back.history)!.project.sequences[e.seq.id]) === after).toBe(true);
+  });
+
+  it('leaves muted clips and locked tracks alone, and says so', () => {
+    const { e, levels, volume, quiet, music } = rough();
+    e.run('set_audio', { clipIds: [quiet], muted: true });
+    e.run('set_track', { trackId: e.track('music').id, locked: true });
+    e.run('balance_mix', { levels });
+    expect([volume(quiet), volume(music)]).toEqual([0, 0]);
+    expect(e.lastNotes.join(' ')).toContain('Locked tracks stayed as they were.');
+  });
+
+  it('aims at the loudness of feeds, unless podcasts or television were chosen', () => {
+    for (const [set, becomes] of [[-14, -14], [-9, -14], [-23, -23], [-16, -16]] as const) {
+      const { e, levels } = rough();
+      e.run('set_sequence', { loudness: set, masterVolume: -5 });
+      e.run('balance_mix', { levels });
+      expect([e.seq.loudness, e.seq.masterVolume]).toEqual([becomes, 0]);
+    }
+  });
+
+  it('without a voice the music is what people came for', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_music', role: 'music' });
+    e.run('balance_mix', { levels: [{ clipIds: [clipId], loudness: -10, loudest: -7 }] });
+    expect(e.clip(clipId).audio.volume).toBeCloseTo(-6, 5);
+  });
+});
+
+describe('sound_on_cuts', () => {
+  /** Three pictures of two seconds at 30 fps, so cuts at 2 and 4, and two sounds of 0.6 seconds: one that swells, one that begins loud. */
+  function film() {
+    const e = new Editor();
+    for (const from of [0, 10, 20]) e.run('add_clip', { assetId: 'ast_wide', from, to: from + 2 });
+    const sound = (id: string) => ({ ...e.project.assets['ast_voice']!, id, name: id, role: 'sfx' as const, duration: 0.6 });
+    e.project = { ...e.project, assets: { ...e.project.assets, swells: sound('swells'), knocks: sound('knocks') } };
+    return e;
+  }
+  const loudest = { swells: 0.35, knocks: 0 };
+
+  it('lets the loudest moment fall on the cut', () => {
+    const e = film();
+    const { clipIds } = e.run<{ clipIds: string[] }>('sound_on_cuts', { at: [2, 4], assetId: 'swells', loudest });
+    // 0.35 s are 10.5 frames.
+    expect(clipIds.map((id) => e.clip(id).start)).toEqual([50, 110]);
+    expect(e.track('sfx').clips.map((c) => c.audio.volume)).toEqual([-8, -8]);
+    expect(e.layout('main')).toEqual([[0, 60], [60, 120], [120, 180]]);
+  });
+
+  it('replaces the sound that is there, and only that one', () => {
+    const e = film();
+    e.run('sound_on_cuts', { at: [2, 4], assetId: 'swells', loudest });
+    const other = e.run('add_clip', { assetId: 'ast_music', at: 1.9, to: 1, role: 'sfx' }).clipId;
+    e.run('sound_on_cuts', { at: [2], assetId: 'knocks', loudest });
+    const there = e.seq.tracks.filter((t) => t.kind === 'audio').flatMap((t) => t.clips.map((c) => [c.assetId, c.start]));
+    expect(there.sort()).toEqual([['ast_music', 57], ['knocks', 60], ['swells', 110]]);
+    e.run('sound_on_cuts', { at: [2, 4], assetId: null, loudest });
+    expect(e.seq.tracks.filter((t) => t.kind === 'audio').flatMap((t) => t.clips.map((c) => c.id))).toEqual([other]);
+    for (let i = 0; i < 2; i++) ({ project: e.project, history: e.history } = undo(e.project, e.history)!);
+    expect(e.seq.tracks.filter((t) => t.kind === 'audio').flatMap((t) => t.clips.map((c) => c.assetId)).sort()).toEqual(['ast_music', 'swells', 'swells']);
+  });
+
+  it('leaves out the beginning of a sound when the cut comes too early for it', () => {
+    const e = film();
+    const { clipIds: [id] } = e.run<{ clipIds: string[] }>('sound_on_cuts', { at: [0.1], assetId: 'swells', loudest });
+    expect(e.clip(id!).start).toBe(0);
+    expect(e.clip(id!).sourceIn).toBeCloseTo(0.25, 5);
+  });
+
+  it('does not touch a locked track', () => {
+    const e = film();
+    e.run('sound_on_cuts', { at: [2], assetId: 'swells', loudest });
+    e.run('set_track', { trackId: e.track('sfx').id, locked: true });
+    e.run('sound_on_cuts', { at: [2], assetId: null, loudest });
+    expect(e.track('sfx').clips).toHaveLength(1);
+    expect(e.lastNotes).toEqual(['"SFX" is locked, so the sound there stayed.']);
+  });
+});

@@ -3,13 +3,13 @@ import { exactFps, type Track } from '@cutroom/core';
 import { create } from 'zustand';
 import { getSequence } from '../../state/project';
 import { useView } from '../../state/view';
-import { HEADER, MAX_ZOOM, MIN_ZOOM, pxPerFrame } from './geometry';
+import { HEADER, MAX_ZOOM, MIN_ZOOM, RULER, pxPerFrame } from './geometry';
 
 interface DragUi {
   /** Frame a dragged edge is stuck to. */
   guide: number | null;
-  /** Follows the pointer: how far, how long. */
-  hint: { x: number; y: number; text: string } | null;
+  /** Follows the pointer: how far, how long. `keys` says what holding a key would do instead. */
+  hint: { x: number; y: number; text: string; keys?: string } | null;
   /** Where dropped media would land. Track is null for a new one. */
   ghost: { trackId: string | 'new-video' | 'new-audio'; start: number; duration: number } | null;
   /** In content pixels. */
@@ -88,6 +88,15 @@ export function scrollToFrame(frame: number, place: 'nearest' | 'start' = 'neare
   if (place === 'start') scroller.scrollLeft = x - 40;
   else if (x < scroller.scrollLeft + 10) scroller.scrollLeft = x - width * 0.2;
   else if (x > scroller.scrollLeft + width - 10) scroller.scrollLeft = x - width * 0.8;
+}
+
+/** Scrolls up or down until a track can be seen. */
+export function showTrack(trackId: string): void {
+  const row = scroller?.querySelector(`[data-track="${trackId}"]`)?.getBoundingClientRect();
+  if (!scroller || !row) return;
+  const box = scroller.getBoundingClientRect();
+  if (row.top < box.top + RULER) scroller.scrollTop -= box.top + RULER - row.top;
+  else if (row.bottom > box.bottom) scroller.scrollTop += row.bottom - box.bottom;
 }
 
 /** "+0.40s" for hints that say how far something moved. */

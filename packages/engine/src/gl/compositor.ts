@@ -13,6 +13,8 @@ uniform sampler2D uTex;
 void main() { outColor = dithered(texelFetch(uTex, ivec2(vPos), 0)); }`,
 };
 
+const RESET = 'The graphics card is being reset. Draw the frame again in a moment.';
+
 class GlCompositor implements Compositor {
   onRestored: (() => void) | null = null;
   private readonly gl: WebGL2RenderingContext;
@@ -80,6 +82,19 @@ class GlCompositor implements Compositor {
     return this.read((frame) => this.readback.nv12(frame, into));
   }
 
+  sample(width: number, height: number): Promise<Uint8Array<ArrayBuffer>> {
+    if (this.lost) return Promise.reject(new Error(RESET));
+    const { gl, gpu } = this;
+    const [w, h] = [Math.min(width, this.width), Math.min(height, this.height)];
+    const small = gpu.acquire(w, h, false);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, small.fbo);
+    gl.blitFramebuffer(0, 0, this.width, this.height, 0, h, w, 0, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    const done = this.readback.rgba(small, true);
+    gpu.release(small);
+    return done;
+  }
+
   dispose(): void {
     this.canvas.removeEventListener('webglcontextlost', this.onLost as EventListener);
     this.canvas.removeEventListener('webglcontextrestored', this.onBack as EventListener);
@@ -113,7 +128,7 @@ class GlCompositor implements Compositor {
 
   private read<T>(start: (frame: Layer2D) => Promise<T>): Promise<T> {
     const { gl, gpu, composite } = this;
-    if (this.lost) return Promise.reject(new Error('The graphics card is being reset. Draw the frame again in a moment.'));
+    if (this.lost) return Promise.reject(new Error(RESET));
     if (composite) return start(composite);
     // Drawn straight to the canvas, whose first row is at the bottom.
     const { width, height } = gpu.screen();

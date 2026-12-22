@@ -34,6 +34,8 @@ export interface VideoFacts {
   tiles?: Photo['tiles'];
   /** Needed to see the transparency of WebM; the usual decoders drop it without a word. */
   decoder?: string;
+  /** The size changes along the way, as when a window was made larger while it was recorded. The size given is the one seen longest. */
+  resized?: boolean;
 }
 
 export interface Facts {
@@ -55,6 +57,8 @@ export interface Facts {
   audioCodec?: string;
   /** Stream with the cover picture of a song. */
   cover?: number;
+  /** Written while it was recorded, the way browsers do: without a length, without an index, and timed by the clock of the computer. */
+  live?: boolean;
   /** Browsers can show the file itself. */
   playable: boolean;
 }
@@ -123,7 +127,11 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
   const start = number(info.format?.start_time) ?? 0;
   const ownClock = /mov|matroska/.test(container) && Math.abs(start) < 0.5;
   const audio = microphones(sound);
-  const { duration, pictureEnd } = await lengthOf(ffmpeg, path, info, picture, audio.length ? sound.find((s) => s.index === audio[0]!.index) : undefined, ownClock ? 0 : start);
+  const live = Boolean(video) && /matroska/.test(container) && !number(info.format?.duration);
+  if (live) Object.assign(video!, await sizeOf(ffmpeg, path, picture!));
+  const counted = new Map<number, Promise<Timing>>();
+  const count: Count = ({ index }) => counted.get(index) ?? counted.set(index, timing(ffmpeg, path, index)).get(index)!;
+  const { duration, pictureEnd } = await lengthOf(count, info, picture, audio.length ? sound.find((s) => s.index === audio[0]!.index) : undefined, ownClock ? 0 : start);
   if (duration <= 0 && !picture) throw unsupported('This file has no length: nothing was recorded.');
   // A GIF with one frame is a picture; so is a video of a single frame without sound.
   if (video && !audio.length && picture!.nb_frames === '1') return { ...image(video, { format: container, demuxer: undefined }), ...(container === 'gif' ? { ext: 'gif', mime: 'image/gif', playable: true } : { playable: false }) };
@@ -132,10 +140,12 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
     kind: video ? 'video' : 'audio',
     ...fileType(container, info.format?.tags?.major_brand, streams.map((s) => s.codec_name ?? ''), Boolean(video)),
     duration, pictureEnd, ownClock, video, audio,
-    fps: video ? frameRate(picture!) : 0,
+    fps: video ? await frameRate(picture!, live ? count : (s) => timing(ffmpeg, path, s.index, ['-read_intervals', '%+20']), live) : 0,
     ...(audio[0] ? { audioCodec: audio[0].codec } : {}),
     ...(cover === undefined ? {} : { cover }),
-    playable: !video || (ownClock && browserCanPlay(video)),
+    ...(live ? { live } : {}),
+    // Without an index, showing a late moment means reading everything before it.
+    playable: !video || (ownClock && !live && browserCanPlay(video)),
   };
 }
 
@@ -178,7 +188,7 @@ async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | 
   const squarePixels = Math.abs(shape - 1) < 0.001 || Boolean(still);
   const upright = [squarePixels ? s.width : Math.round(s.width * shape), s.height] as const;
   const turned = still ? (await readOrientation(path, still)) > 4 : Math.abs(Math.round((s.side_data_list?.find((d) => d.rotation !== undefined)?.rotation ?? Number(s.tags?.rotate ?? 0)) / 90)) % 2 === 1;
-  const vp = /^vp[89]$/.test(s.codec_name!) && tag(s, 'alpha_mode') === '1';
+  const vp = /^vp[89]$/.test(s.codec_name!) && tag(s, 'alpha_mode') === '1' && (await carriesAlpha(ffmpeg, path, s.index));
   const decoder = vp ? (s.codec_name === 'vp9' ? 'libvpx-vp9' : 'libvpx') : undefined;
   const hdr: Hdr | null = s.color_transfer === 'arib-std-b67' ? 'hlg' : s.color_transfer === 'smpte2084' ? 'pq' : s.color_primaries === 'bt2020' && /^bt/.test(s.color_transfer ?? 'bt') ? 'wide' : null;
   const [, tick = '1/90000'] = /^(1\/\d{1,7})$/.exec(s.time_base ?? '') ?? [];
@@ -205,8 +215,31 @@ function browserCanPlay(v: VideoFacts): boolean {
   return ['h264', 'vp8', 'vp9', 'av1'].includes(v.codec) && plain && !v.interlaced && !v.hdr && v.squarePixels && !v.mayBeClear;
 }
 
-function frameRate(s: Stream): number {
-  const rate = ratio(s.avg_frame_rate) || ratio(s.r_frame_rate) || 30;
+/** Chrome writes the mark for transparency into every recording. The transparency itself is a second picture next to the first. */
+async function carriesAlpha(ffmpeg: Ffmpeg, path: string, index: number): Promise<boolean> {
+  const { packets = [] } = await ffmpeg.probe<{ packets?: { side_data_list?: unknown[] }[] }>(['-select_streams', String(index), '-read_intervals', '%+#8', '-show_entries', 'packet=pts_time:packet_side_data', ...fromUser(path)]);
+  return packets.some((p) => p.side_data_list?.length);
+}
+
+/** A shared window may change its size at any time; the recording then goes on with pictures of another size. */
+async function sizeOf(ffmpeg: Ffmpeg, path: string, { index }: Stream): Promise<Partial<VideoFacts>> {
+  const { frames = [] } = await ffmpeg.probe<{ frames?: { width: number; height: number }[] }>(['-select_streams', String(index), '-skip_frame', 'nokey', '-show_entries', 'frame=width,height', ...fromUser(path)], { limitMs: 600_000 });
+  const seen = new Map<string, number>();
+  for (const f of frames) seen.set(`${f.width}x${f.height}`, (seen.get(`${f.width}x${f.height}`) ?? 0) + 1);
+  if (seen.size < 2) return {};
+  const [longest] = [...seen].sort((a, b) => b[1] - a[1])[0]!;
+  const [width, height] = longest.split('x').map(Number);
+  return { width: width!, height: height!, resized: true };
+}
+
+/** What a live recording says about its rate is a guess: a camera gives fewer pictures in the dark, and a screen only what changes. */
+async function frameRate(s: Stream, count: Count, live: boolean): Promise<number> {
+  const told = ratio(s.avg_frame_rate);
+  if (live || !told) {
+    const { step } = await count(s);
+    if (step > 0) return Math.max(1, Math.round(1 / step));
+  }
+  const rate = told || ratio(s.r_frame_rate) || 30;
   const nearest = FRAME_RATES.reduce((best, r) => (Math.abs(r - rate) < Math.abs(best - rate) ? r : best));
   return Math.abs(nearest / rate - 1) < 0.004 ? nearest : Math.round(rate * 1000) / 1000;
 }
@@ -220,7 +253,7 @@ function microphones(sound: Stream[]): Facts['audio'] {
 }
 
 /** The picture decides, unless the sound goes on for clearly longer. */
-async function lengthOf(ffmpeg: Ffmpeg, path: string, info: Probed, picture: Stream | undefined, sound: Stream | undefined, zero: number): Promise<{ duration: number; pictureEnd: number }> {
+async function lengthOf(count: Count, info: Probed, picture: Stream | undefined, sound: Stream | undefined, zero: number): Promise<{ duration: number; pictureEnd: number }> {
   const whole = number(info.format?.duration);
   const end = async (s: Stream): Promise<number> => {
     const length = number(s.duration);
@@ -228,19 +261,31 @@ async function lengthOf(ffmpeg: Ffmpeg, path: string, info: Probed, picture: Str
     const written = clock(tag(s, 'duration'));
     if (written) return written - zero;
     // Recordings made by browsers carry no length at all, so the packets have to be counted.
-    if (whole === null || whole <= 0) return (await lastPacket(ffmpeg, path, s.index)) - zero;
+    if (whole === null || whole <= 0) return (await count(s)).end - zero;
     return (number(info.format?.start_time) ?? 0) + whole - zero;
   };
   const [pictureEnd, soundEnd] = [picture ? await end(picture) : 0, sound ? await end(sound) : 0];
   return { duration: Math.max(0, picture && soundEnd - pictureEnd < 0.5 ? pictureEnd : soundEnd), pictureEnd };
 }
 
-async function lastPacket(ffmpeg: Ffmpeg, path: string, index: number): Promise<number> {
-  const { packets = [] } = await ffmpeg.probe<{ packets?: { pts_time?: string; duration_time?: string }[] }>(['-select_streams', String(index), '-show_entries', 'packet=pts_time,duration_time', ...fromUser(path)], { limitMs: 600_000 });
+interface Timing {
+  /** When the last packet ends. */
+  end: number;
+  /** Time from one packet to the next when they come at full rate. */
+  step: number;
+}
+/** Reads the whole file, so once for each stream has to do. */
+type Count = (stream: Stream) => Promise<Timing>;
+
+async function timing(ffmpeg: Ffmpeg, path: string, index: number, part: string[] = []): Promise<Timing> {
+  const { packets = [] } = await ffmpeg.probe<{ packets?: { pts_time?: string; duration_time?: string }[] }>(['-select_streams', String(index), ...part, '-show_entries', 'packet=pts_time,duration_time', ...fromUser(path)], { limitMs: 600_000 });
   const times = packets.map((p) => number(p.pts_time)).filter((t) => t !== null).sort((a, b) => a - b);
-  const last = times.at(-1) ?? 0;
-  const step = times.length > 1 ? (last - times[0]!) / (times.length - 1) : 0;
-  return last + (number(packets.at(-1)?.duration_time) || step);
+  const steps = times.slice(1).map((t, i) => t - times[i]!);
+  // A screen is recorded at full rate while something moves on it, and once a second while nothing does. The full rate is the one that counts.
+  const quick = [...steps].sort((a, b) => a - b)[Math.floor(steps.length / 10)] ?? 0;
+  // Times in such files are rounded to a millisecond, which only an average gets rid of.
+  const usual = steps.filter((d) => Math.abs(d - quick) <= quick / 2);
+  return { end: (times.at(-1) ?? 0) + (number(packets.at(-1)?.duration_time) || (steps.at(-1) ?? 0)), step: usual.length ? usual.reduce((sum, d) => sum + d, 0) / usual.length : 0 };
 }
 
 const AUDIO: Record<string, [ext: string, mime: string]> = {

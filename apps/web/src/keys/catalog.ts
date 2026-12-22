@@ -1,0 +1,180 @@
+/**
+ * Everything a key can do, wherever in the app it works: the listeners, tooltips, menus, the key window, the settings
+ * page and the search all read this table. Combinations are written "mod+shift+z"; `mod` is Command on a Mac and Control
+ * elsewhere. Ids are stored in people's own key sets, so an id never changes its meaning.
+ */
+export type Place = 'app' | 'timeline' | 'viewer' | 'library' | 'transcript' | 'copilot' | 'moments' | 'review' | 'style' | 'hooks';
+
+export interface KeyAction {
+  id: string;
+  /** The heading it stands under. */
+  group: string;
+  label: string;
+  /** The keys the app comes with. The first one is shown in tooltips and menus. */
+  keys: readonly string[];
+  /** Where it works. "app" is everywhere. */
+  places: readonly Place[];
+  /** What people call it elsewhere, for finding it. */
+  words: string;
+  /** Works while typing in a field too. */
+  always?: true;
+  /** Lists and text fields work the same everywhere, so these cannot be changed. */
+  fixed?: true;
+}
+
+type Row = [name: string, keys: string, label: string, words?: string, more?: Partial<Pick<KeyAction, 'always' | 'fixed' | 'places'>>];
+
+const table = (scope: string, group: string, places: readonly Place[], rows: Row[]): KeyAction[] =>
+  rows.map(([name, keys, label, words = '', more]) => ({ id: `${scope}.${name}`, group, label, keys: keys.split(' ').filter(Boolean), places, words, ...more }));
+
+/** The source viewer has the same controls as the timeline, on the same keys. */
+const BOTH: readonly Place[] = ['timeline', 'viewer'];
+const fixed = { fixed: true } as const;
+
+export const ACTIONS: readonly KeyAction[] = [
+  ...table('edit', 'Play', BOTH, [
+    ['play', 'space', 'Play or pause', 'start stop', { places: ['timeline', 'viewer', 'moments', 'review', 'style'] }],
+    ['backwards', 'j', 'Play backwards; again for faster', 'reverse shuttle rewind'],
+    ['pause', 'k', 'Pause', 'stop'],
+    ['forwards', 'l', 'Play forwards; again for faster', 'shuttle fast forward'],
+    ['frame-back', 'left', 'One frame back', 'step previous frame'],
+    ['frame-on', 'right', 'One frame forward', 'step next frame'],
+    ['frames-back', 'shift+left', 'Ten frames back', 'step jump'],
+    ['frames-on', 'shift+right', 'Ten frames forward', 'step jump'],
+    ['cut-back', 'up', 'Previous cut', 'edit point go to'],
+    ['cut-on', 'down', 'Next cut', 'edit point go to'],
+    ['start', 'home', 'Go to the start', 'beginning first'],
+    ['end', 'end', 'Go to the end', 'last'],
+    ['loop', 'shift+l', 'Loop on or off', 'repeat', { places: ['timeline'] }],
+  ]),
+  ...table('edit', 'Cut', ['timeline'], [
+    ['split', 's c', 'Split at the playhead', 'cut razor blade add edit slice'],
+    ['split-all', 'mod+shift+k', 'Split every track', 'cut razor blade all tracks add edit'],
+    ['trim-start', '[', 'Cut away everything before the playhead', 'trim top head start ripple previous edit'],
+    ['trim-end', ']', 'Cut away everything after the playhead', 'trim tail end ripple next edit'],
+    ['extend', 'e', 'Bring the nearest edge to the playhead', 'extend edit roll trim to playhead edge'],
+    ['delete', 'del', 'Delete', 'remove clear lift gap'],
+    ['ripple-delete', 'shift+del', 'Delete and close the gap', 'ripple remove extract'],
+    ['transition', 't mod+t', 'Add a dissolve at the nearest cut', 'transition crossfade cross fade blend'],
+    ['freeze', 'shift+f', 'Freeze this frame', 'hold still frame pause'],
+  ]),
+  ...table('edit', 'Clips', ['timeline'], [
+    ['copy', 'mod+c', 'Copy', 'clipboard'],
+    ['cut', 'mod+x', 'Cut', 'clipboard'],
+    ['paste', 'mod+v', 'Paste at the playhead', 'clipboard insert'],
+    ['paste-insert', 'mod+alt+v', 'Paste and push later clips along', 'paste insert ripple'],
+    ['paste-look', 'mod+shift+v', 'Paste the look onto the selection', 'attributes effects colour grade copy'],
+    ['duplicate', 'mod+d', 'Duplicate', 'copy double again'],
+    ['select-all', 'mod+a', 'Select everything', 'all clips'],
+    ['select-on', 'shift+a', 'Select everything from the playhead on', 'select forward after right later rest'],
+    ['select-none', 'esc', 'Select nothing', 'deselect clear selection'],
+    ['clips', 'mod+f', 'Find a clip on the timeline', 'list index search clips jump'],
+    ['match', 'f', 'Show this frame in its file', 'match frame source original reveal'],
+    ['match-back', 'shift+r', 'Find the frame of the source viewer on the timeline', 'reverse match frame where used', { places: BOTH }],
+    ['nudge-back', 'alt+left', 'Move one frame earlier', 'nudge left'],
+    ['nudge-on', 'alt+right', 'Move one frame later', 'nudge right'],
+    ['nudge-back-ten', 'alt+shift+left', 'Move ten frames earlier', 'nudge left'],
+    ['nudge-on-ten', 'alt+shift+right', 'Move ten frames later', 'nudge right'],
+    ['slip-back', ',', 'Slip one frame earlier in the source', 'slip left'],
+    ['slip-on', '.', 'Slip one frame later in the source', 'slip right'],
+    ['enable', 'shift+e', 'Turn clips on or off', 'enable disable hide show visibility'],
+    ['mute', 'shift+m', 'Mute or unmute', 'silence sound off volume'],
+    ['detach', '', 'Put the sound on its own track', 'detach extract unlink audio separate'],
+  ]),
+  ...table('edit', 'Tools', ['timeline'], [
+    ['tool-select', 'v', 'Select: move and trim clips', 'pointer arrow selection tool normal'],
+    ['tool-blade', 'b', 'Blade: click to cut; Shift cuts every track', 'razor split cut tool'],
+    ['tool-forward', 'a', 'Select forward: everything from here on', 'track select tool'],
+    ['tool-roll', 'n', 'Roll: move a cut without changing the length', 'rolling edit trim tool'],
+    ['tool-slip', 'y', 'Slip: show a different part of the shot', 'slip tool content'],
+    ['tool-slide', 'u', 'Slide: move a clip between its neighbours', 'slide tool'],
+    ['tool-stretch', 'r', 'Stretch: drag an end to change the speed', 'rate stretch retime speed tool slow fast'],
+    ['snapping', 'shift+s', 'Snapping on or off', 'snap magnet align'],
+    ['ripple', 'q', 'Later clips follow when trimming, on or off', 'ripple edit trim mode'],
+    ['closed-up', 'p', 'Main track without gaps, on or off', 'magnetic main track magnet storyline close gaps position'],
+  ]),
+  ...table('edit', 'Marks', BOTH, [
+    ['marker', 'm', 'Add a marker', 'note flag', { places: ['timeline'] }],
+    ['mark-in', 'i', 'Set the in point', 'start range mark in'],
+    ['mark-out', 'o', 'Set the out point', 'end range mark out'],
+    ['mark-clip', 'x', 'Mark the clip', 'in and out range selection', { places: ['timeline'] }],
+    ['mark-clear', 'shift+x', 'Clear in and out', 'remove range marks'],
+    ['go-in', 'shift+i', 'Go to the in point', 'jump mark in'],
+    ['go-out', 'shift+o', 'Go to the out point', 'jump mark out'],
+  ]),
+  ...table('edit', 'View', ['timeline'], [
+    ['zoom-in', '= + mod+=', 'Zoom in', 'timeline larger closer'],
+    ['zoom-out', '- mod+-', 'Zoom out', 'timeline smaller further'],
+    ['zoom-fit', 'shift+z', 'Fit everything', 'zoom to whole timeline sequence window'],
+    ['safe-zones', 'g', 'Safe zones on or off', 'title safe margins app buttons overlay'],
+    ['guides', "'", 'Centre guides on or off', 'grid cross lines'],
+  ]),
+  ...table('viewer', 'Source viewer', ['viewer'], [
+    ['insert', ',', 'Insert at the playhead', 'ripple push'],
+    ['overwrite', '.', 'Overwrite at the playhead', 'replace'],
+    ['fit', '/', 'Fit to fill', 'four point edit speed gap'],
+    ['top', '', 'Put on top at the playhead', 'connect overlay superimpose b-roll'],
+    ['append', '', 'Add at the end', 'append'],
+    ['subclip', 'mod+u', 'Save the marked part as a subclip', 'make subclip part name'],
+  ]),
+  ...table('library', 'Media library', ['library'], [
+    ['move', 'up down left right', 'Move between files; with Shift, select on the way', 'arrows', fixed],
+    ['add', 'enter', 'Add at the playhead, or open the folder', 'place insert', fixed],
+    ['open', 'space', 'Open in the source viewer', 'preview watch', fixed],
+    ['above', 'mod+up', 'Go to the folder above', 'parent bin', fixed],
+    ['all', 'mod+a', 'Select every file here', '', fixed],
+    ['rename', 'f2', 'Rename', 'name', fixed],
+    ['remove', 'del', 'Delete files', 'remove', fixed],
+  ]),
+  ...table('transcript', 'Transcript', ['transcript'], [
+    ['cut', 'del', 'Cut the selected words out of the video', 'delete remove', fixed],
+    ['copy', 'mod+c', 'Copy the text', '', fixed],
+    ['clear', 'esc', 'Select nothing', '', fixed],
+  ]),
+  ...table('copilot', 'Copilot', ['copilot'], [
+    ['send', 'enter', 'Send', '', fixed],
+    ['line', 'shift+enter', 'New line', '', fixed],
+    ['again', 'up', 'Your last message again, in an empty field', 'history repeat', fixed],
+    ['stop', 'esc', 'Stop the work', 'cancel', fixed],
+  ]),
+  ...table('moments', 'Clips studio: moments', ['moments'], [
+    ['keep', 'k', 'Keep the moment', 'approve yes'],
+    ['reject', 'x', 'Reject the moment', 'no remove'],
+    ['previous', 'up', 'Previous moment', 'back'],
+    ['next', 'down', 'Next moment', ''],
+    ['back', 'left', 'One second back', ''],
+    ['on', 'right', 'One second on', ''],
+    ['start', 'i', 'Start at the voice', 'in point'],
+    ['end', 'o', 'End at the voice', 'out point'],
+    ['hear-end', 'e', 'Hear the end', 'last seconds'],
+  ]),
+  ...table('review', 'Clips studio: finished clips', ['review'], [
+    ['previous', 'up', 'Previous clip', 'back'],
+    ['next', 'down', 'Next clip', ''],
+    ['edit', 'e', 'Open in the editor', 'timeline'],
+  ]),
+  ...table('hooks', 'Ads studio: hooks', ['hooks'], [
+    ['previous', 'up', 'Previous hook', 'back'],
+    ['next', 'down', 'Next hook', ''],
+    ['pick', 't', 'Put it in the test, or take it out', 'choose pick tick'],
+    ['remove', 'del', 'Delete the hook', 'remove'],
+  ]),
+  ...table('app', 'App', ['app'], [
+    ['search', 'mod+k', 'Find anything the app can do', 'command palette search menu', { always: true }],
+    ['ask', 'mod+j', 'Ask the AI', 'copilot chat claude', { always: true }],
+    ['undo', 'mod+z', 'Undo', 'back revert'],
+    ['redo', 'mod+shift+z mod+y', 'Redo', 'again'],
+    ['save', 'mod+s', 'Save now (it also saves by itself)', 'store', { always: true }],
+    ['export', 'mod+e', 'Export', 'render share deliver download'],
+    ['settings', 'mod+,', 'Settings', 'preferences options api keys'],
+    ['keys', '?', 'Show these keys', 'keyboard shortcuts help hotkeys'],
+    ['change-keys', 'mod+alt+k', 'Change the keys', 'keyboard shortcuts customise hotkeys premiere resolve final cut capcut'],
+  ]),
+];
+
+const BY_ID: ReadonlyMap<string, KeyAction> = new Map(ACTIONS.map((a) => [a.id, a]));
+
+export const actionOf = (id: string): KeyAction | undefined => BY_ID.get(id);
+
+/** Whether a shortcut names an action of this table. Anything else is a combination that never changes, such as "enter". */
+export const isAction = (shortcut: string): boolean => BY_ID.has(shortcut);

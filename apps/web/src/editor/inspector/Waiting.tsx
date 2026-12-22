@@ -1,5 +1,5 @@
 /** What a clip without media offers: what is being made for it, why nothing came, or which shot is missing. */
-import { exactFps, type Clip, type Job } from '@cutroom/core';
+import { exactFps, isEmptyPlace, type Clip, type Job } from '@cutroom/core';
 import { FolderOpen, RotateCcw, Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Made, MakeRequest } from '../../ai/generate';
@@ -8,14 +8,13 @@ import { useApp } from '../../state/app';
 import { getProject, run, useSequence } from '../../state/project';
 import { openGenerate } from '../../state/view';
 import { Button } from '../../ui';
+import { fillPlaces } from '../places';
 import css from './head.module.css';
 import { MakeForm, Making } from './MakeForm';
 import { active, fillShot, reserveInstead, spokenOver } from './remake';
 
-const isEmpty = (clip: Clip): boolean => (clip.kind === 'video' || clip.kind === 'image' || clip.kind === 'audio') && !clip.assetId;
-
 export function Waiting({ clip }: { clip: Clip }) {
-  if (isEmpty(clip)) return clip.pendingJobId ? <Pending clip={clip} jobId={clip.pendingJobId} /> : <Empty clip={clip} />;
+  if (isEmptyPlace(clip)) return clip.pendingJobId ? <Pending clip={clip} jobId={clip.pendingJobId} /> : <Empty clip={clip} />;
   return clip.note === 'shot-needed' && clip.text ? <MissingShot clip={clip} /> : null;
 }
 
@@ -30,7 +29,7 @@ const Block = ({ title, about, children }: { title?: string; about?: string | un
 async function useOwn(clip: Clip): Promise<void> {
   const sound = clip.kind === 'audio';
   const assetId = await pickAsset({ title: sound ? 'Choose a sound for this place' : 'Choose a video or picture for this place', kinds: sound ? ['audio'] : ['video', 'image'] });
-  if (assetId) run('replace_media', { clipIds: [clip.id], assetId });
+  if (assetId) fillPlaces(clip, [assetId]);
 }
 const OwnButton = ({ clip }: { clip: Clip }) => <Button size="sm" icon={<FolderOpen size={13} />} onClick={() => void useOwn(clip)}>Use my own instead</Button>;
 
@@ -57,7 +56,7 @@ function Empty({ clip }: { clip: Clip }) {
   const { request } = job ?? {};
   const again: MakeRequest | null = request ? { ...request, name } : null;
   return (
-    <Block title={job?.status === 'cancelled' ? 'Making this was stopped' : job ? 'This could not be made' : 'Nothing is here yet'} about={[job?.error?.message, job?.error?.hint].filter(Boolean).join(' ')}>
+    <Block title={job?.status === 'cancelled' ? 'Making this was stopped' : job ? 'This could not be made' : 'Nothing is here yet'} about={job ? [job.error?.message, job.error?.hint].filter(Boolean).join(' ') : 'Drop a file on it in the timeline, or pick one here. Places with the same name are filled together.'}>
       <div className={css.row}>
         {again ? <MakeButton size="sm" request={again} onMade={(made) => reserveInstead(clip, name, made)}>Try again</MakeButton>
           : <Button size="sm" variant="ai" icon={<RotateCcw size={13} />} onClick={() => openGenerate({ capability: clip.kind === 'audio' ? 'voiceover' : clip.kind === 'image' ? 'text-to-image' : 'text-to-video' })}>Make it</Button>}

@@ -6,6 +6,8 @@ import type { Finding } from '../finding';
 import { lasts, quote } from '../say';
 
 const isPicture = ({ clip }: Placed): boolean => clip.kind !== 'caption' && clip.kind !== 'adjustment';
+/** Written or drawn on top of the picture. */
+export const isDrawn = ({ clip }: Placed): boolean => clip.kind === 'text' || clip.kind === 'shape' || clip.kind === 'card';
 
 /** Whether nothing below this clip can be seen. */
 function fillsFrame({ clip }: Placed, c: Context): boolean {
@@ -26,7 +28,7 @@ export function visible(c: Context, start: number, end: number): Placed[] {
 
 /** Stretches a neighbour over an empty stretch, when it has the footage and the room. */
 function cover(c: Context, start: number, end: number, without?: Clip): Edit | null {
-  const pictures = c.shown.filter((p) => isPicture(p) && p.clip !== without && p.clip.kind !== 'text' && p.clip.kind !== 'shape' && !p.track.locked);
+  const pictures = c.shown.filter((p) => isPicture(p) && p.clip !== without && !isDrawn(p) && !p.track.locked);
   const room = ({ clip }: Placed) => handles(clip, clip.assetId ? c.project.assets[clip.assetId] : undefined, c.seq.fps);
   const free = ({ clip, track }: Placed) => during(track.clips.map((other) => ({ clip: other, track })), start, end).every((p) => p.clip === clip || p.clip === without);
   const before = pictures.findLast((p) => clipEnd(p.clip) === start && room(p).tail >= end - start && free(p));
@@ -75,8 +77,11 @@ const scraps: Rule = (c) => c.shown.filter((p) => p.clip.duration <= SCRAP_FRAME
 export const STILL = { tip: 3.5, problem: 5 };
 const SHOT = { ad: 10, other: 14 };
 
+/** Graphics on which one thing happens after the other. */
+const LIVELY: ReadonlySet<string> = new Set(['chat', 'checklist', 'countdown', 'search', 'wave']);
+
 export const moves = ({ clip }: Placed): boolean =>
-  clip.kind === 'sequence' || (!!clip.motionLoop && clip.motionLoop.id !== 'punch-in' && !!motionPreset(clip.motionLoop.id)) || Object.keys(clip.keyframes).some((path) => /^(transform|crop|opacity|mask|effects)/.test(path));
+  clip.kind === 'sequence' || LIVELY.has(clip.card?.template ?? '') || (!!clip.motionLoop && clip.motionLoop.id !== 'punch-in' && !!motionPreset(clip.motionLoop.id)) || Object.keys(clip.keyframes).some((path) => /^(transform|crop|opacity|mask|effects)/.test(path));
 
 const films = ({ clip }: Placed): boolean => clip.kind === 'video' && (clip.speed !== 0 || !!clip.ramp?.length);
 
@@ -116,7 +121,7 @@ const standstill: Rule = (c) => {
       }];
     }
     if (length <= STILL.tip) return [];
-    const subject = layers.findLast(({ clip }) => clip.kind === 'image') ?? layers.findLast(({ clip }) => clip.kind === 'text');
+    const subject = layers.findLast(({ clip }) => clip.kind === 'image') ?? layers.findLast(({ clip }) => clip.kind === 'text' || clip.kind === 'card');
     return [{
       ...base, id: `static:${subject?.clip.id ?? 'card'}:${start}`, severity: length > STILL.problem ? 'problem' : 'tip', title: 'The picture stands still',
       detail: `A still picture stays for ${lasts(length)}. Give it movement, or make it shorter.`,

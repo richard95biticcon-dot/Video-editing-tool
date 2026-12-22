@@ -2,8 +2,10 @@
 import './highlight.css';
 
 /** Later ones are drawn over earlier ones. Their looks are in highlight.css. */
-const ORDER = ['moment', 'kept', 'teaser', 'filler', 'doubt', 'found', 'now-found', 'selected', 'spoken'] as const;
+const ORDER = ['moment', 'kept', 'teaser', 'filler', 'repeat', 'doubt', 'bleep', 'found', 'now-found', 'selected', 'spoken'] as const;
 export type Mark = (typeof ORDER)[number];
+/** Those that are given from outside. The other two come from the pointer and from the voice. */
+export const MARKS = ORDER.filter((mark) => mark !== 'selected' && mark !== 'spoken');
 
 function shared(mark: Mark): Highlight {
   const name = `words-${mark}`;

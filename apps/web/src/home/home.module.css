@@ -129,6 +129,7 @@
   max-width: 220px;
 }
 .recent h2 {
+  margin-right: auto;
   font-size: 16px;
   font-weight: 650;
 }
@@ -163,6 +164,12 @@
 .card:hover .poster {
   box-shadow: 0 0 0 2px var(--accent);
 }
+/* What a template is about is its layout, and that shows only in the whole frame. */
+.whole {
+  padding: 7px;
+  background-origin: content-box;
+  background-size: contain;
+}
 .poster em {
   position: absolute;
   left: 7px;
@@ -194,17 +201,6 @@
 .grid li:hover .more,
 .grid li:focus-within .more {
   opacity: 1;
-}
-.backups li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-}
-.backups small {
-  flex: 1;
-  color: var(--text-3);
 }
 @media (max-width: 860px) {
   .starts {

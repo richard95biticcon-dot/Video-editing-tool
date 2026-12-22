@@ -1,5 +1,5 @@
 import { CAPTION_PRESETS, type AdScript, type AdWorkspace } from '@cutroom/core';
-import { Clapperboard, Film, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, X } from 'lucide-react';
+import { Clapperboard, Film, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, Video, X } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { make } from '../../../ai/generate';
 import { pickAsset, Thumb, useModel } from '../../../kit';
@@ -11,6 +11,7 @@ import { SOURCE_NAMES } from '../craft/script';
 import { beatTimes, totalSeconds } from '../craft/timing';
 import { findPictures, makePictures, makeVoices, openCards, silentCards, writeNewScript } from '../flow';
 import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
+import { filmCards } from '../media/film';
 import { MOODS, musicRequest, type Mood } from '../media/requests';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
 import { AdVoice, PlayAsset, VoiceTake } from '../media/VoiceTake';
@@ -44,6 +45,8 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const beatCards = script.beats.map((b) => cardOfBeat(script, b));
   const cards = [...hookCards, ...beatCards];
   // With hooks in the test, the script's own opening never runs.
+  const inEvery = hookCards.length ? beatCards.slice(1) : beatCards;
+  const toFilm = [...hookCards, ...inEvery].filter((c) => c.source !== 'text');
   const card = cards.find((c) => c.id === cardId) ?? hookCards[0] ?? beatCards[0]!;
   const front = frontHook(ad.hooks, card.scriptId ? hookId : card.id) ?? hooks[0] ?? null;
   const times = useMemo(() => beatTimes(ad, assets, script, front), [ad, assets, script, front]);
@@ -64,6 +67,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
         <header className={css.head}>
           <ScriptTabs script={script} />
           {finding && <span className={css.finding}><Spinner size={12} />{finding.label}<button type="button" onClick={finding.stop}><Square size={9} fill="currentColor" />Stop</button></span>}
+          <Tip label="Shows you the lines one by one and records you, or your screen. Every take you keep goes onto its card"><Button size="sm" disabled={!toFilm.length} icon={<Video size={13} />} onClick={() => void filmCards(toFilm)}>Film the script</Button></Tip>
           <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture, or one is on its way'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>From my footage</Button></Tip>
           {claude && <Tip label="Claude reads the names, tags and words of your footage and chooses"><Button size="sm" variant="aiSoft" disabled={!missing || !!finding} icon={<Sparkles size={13} />} onClick={() => look('claude')}>Let Claude choose</Button></Tip>}
           {painter && <Tip label="One picture for every open card, for one price"><Button size="sm" variant="aiSoft" disabled={!missing} icon={<ImagePlus size={13} />} onClick={() => void makePictures()}>{missing ? `Make ${plural(missing, 'picture')}` : 'Make pictures'}</Button></Tip>}
@@ -71,7 +75,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
         <Sound ad={ad} script={script} seconds={totalSeconds(times)} />
         <div className={css.board}>
           {hookCards.length > 0 && <Shelf title="Hooks in the test" about="Each opens one of the ads." cards={hookCards} open={card} playing={front && playing === script.beats[0]?.id ? front.id : null} onOpen={show} />}
-          <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'} cards={hookCards.length ? beatCards.slice(1) : beatCards} open={card} playing={playing} onOpen={show} />
+          <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'} cards={inEvery} open={card} playing={playing} onOpen={show} />
         </div>
       </section>
       <aside className={css.panel}>

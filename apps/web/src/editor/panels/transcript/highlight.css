@@ -16,6 +16,14 @@
   color: var(--text-3);
   text-decoration: line-through;
 }
+[data-paragraph] p::highlight(words-repeat) {
+  color: var(--text-3);
+  text-decoration: line-through dotted;
+}
+[data-paragraph] p::highlight(words-bleep) {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
 [data-paragraph] p::highlight(words-doubt) {
   text-decoration: underline wavy var(--warn) 1px;
 }

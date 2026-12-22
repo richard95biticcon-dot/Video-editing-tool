@@ -795,6 +795,61 @@
   color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
+.subclips {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.subclips li {
+  flex: none;
+  display: flex;
+  max-width: 220px;
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+}
+.subclips li[data-on] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.subclips li:hover {
+  background: var(--bg-4);
+}
+.subclips li[data-on]:hover {
+  background: var(--accent-soft);
+}
+.subclips button {
+  height: 22px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+.subclips button + button {
+  padding: 0 6px 0 0;
+}
+.subclips span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.subclips small {
+  flex: none;
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.subclips input {
+  width: 180px;
+  height: 22px;
+}
+.large .subclips {
+  flex-wrap: wrap;
+  max-height: 74px;
+  overflow: hidden auto;
+}
 .pairIcon {
   display: flex;
   gap: 2px;
@@ -802,18 +857,18 @@
 .place {
   flex-wrap: wrap;
 }
-.place > button {
+.place > button:not([aria-haspopup]) {
   flex: 1;
 }
 .place .parts button {
   padding: 0 7px;
 }
 @container (max-width: 400px) {
-  .place > button svg {
+  .place > button:not([aria-haspopup]) svg {
     display: none;
   }
 }
-.large .place > button {
+.large .place > button:not([aria-haspopup]) {
   flex: none;
 }
 .large .place .parts {

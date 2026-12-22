@@ -1,16 +1,18 @@
 import {
-  captionCues, captionHeight, captionPreset, captionsCovered, keepSafe, parseSubtitles, safeArea, targetPlatforms, toSrt, toVtt, wordsText, type CaptionStyle, type Project, type Sequence, type Track,
+  captionCues, captionHeight, captionPreset, captionsCovered, keepSafe, parseSubtitles, safeArea, targetPlatforms, toSrt, toVtt, wordsText, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
 } from '@cutroom/core';
 import { Captions, Ellipsis, FileUp } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { plural } from '../../lib/format';
+import { applyCaptionStyle, captionsIn, useShelf, wearsCaptions, YourCaptions } from '../../shelf';
 import { toast } from '../../state/app';
-import { endLive, getProject, getSequence, liveEdit, run, runTogether, useProject, useSequence } from '../../state/project';
+import { endLive, getProject, getSequence, liveEdit, run, runTogether, undo, useProject, useSequence, type RunOptions } from '../../state/project';
 import { askCopilot } from '../../state/view';
 import { Button, ColorField, IconButton, Menu, Row, SliderNumber } from '../../ui';
 import css from './captions/captions.module.css';
 import { restyle, wordsPerCaption } from './captions/edits';
 import { CaptionList } from './captions/CaptionList';
+import { BySpeaker } from './captions/BySpeaker';
 import { captionTrack } from './captions/lines';
 import { PresetGrid } from './captions/PresetGrid';
 import { Panel, PanelBody, PanelTabs, Section } from './parts';
@@ -26,12 +28,15 @@ function clearHeight(seq: Sequence, project: Pick<Project, 'kind' | 'ad'>, style
   return captionsCovered(style, seq, area) ? Math.round(keepSafe(style.y, captionHeight(style, seq), area) * 1000) / 1000 : null;
 }
 
-/** Replaces the captions with those of a subtitle file. The look stays, or is `preset` when there were none. */
-async function importFrom(file: File, preset?: string): Promise<void> {
+/** Replaces the captions with those of a subtitle file. The look stays, or is `preset` when there were none, or a saved one. */
+async function importFrom(file: File, preset?: string, own?: ShelfItemOf<'caption'>): Promise<void> {
   const lines = parseSubtitles(await file.text()).filter((c) => c.text.trim() && c.end > c.start);
   if (!lines.length) return void toast('No subtitles were found in that file.', { tone: 'error', detail: 'It needs to be an .srt or .vtt file with times in it.' });
-  const done = runTogether('Import subtitles', (o) => {
+  const write = (o: RunOptions) => {
     for (let i = 0; i < lines.length; i += AT_ONCE) run('write_captions', { lines: lines.slice(i, i + AT_ONCE), replace: i === 0, ...(preset ? { preset } : {}) }, o);
+  };
+  const done = own ? await captionsIn(own, 'Import subtitles', write) : runTogether('Import subtitles', (o) => {
+    write(o);
     const y = preset ? clearHeight(getSequence(), getProject(), captionTrack(getSequence())!.captionStyle!) : null;
     if (y !== null) run('set_caption_style', { style: { y } }, o);
   });
@@ -40,20 +45,20 @@ async function importFrom(file: File, preset?: string): Promise<void> {
 
 function save(kind: 'srt' | 'vtt'): void {
   const seq = getSequence();
-  const url = URL.createObjectURL(new Blob([(kind === 'srt' ? toSrt : toVtt)(captionCues(seq))], { type: 'text/plain' }));
+  const url = URL.createObjectURL(new Blob([(kind === 'srt' ? toSrt : toVtt)(captionCues(seq, getProject().bleep))], { type: 'text/plain' }));
   Object.assign(document.createElement('a'), { href: url, download: `${seq.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Captions'}.${kind}` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /** Opens the file window for subtitles. */
-function useImport(preset?: string): { open: () => void; input: React.ReactElement } {
+function useImport(preset?: string, own?: ShelfItemOf<'caption'>): { open: () => void; input: React.ReactElement } {
   const input = useRef<HTMLInputElement>(null);
   return {
     open: () => input.current?.click(),
     input: <input ref={input} type="file" accept=".srt,.vtt" hidden aria-label="Subtitle file" onChange={(e) => {
       const [file] = e.target.files ?? [];
       e.target.value = '';
-      if (file) void importFrom(file, preset);
+      if (file) void importFrom(file, preset, own);
     }} />,
   };
 }
@@ -64,6 +69,11 @@ export function CaptionsPanel() {
   const files = useImport();
   if (!track?.clips.length) return <Begin />;
   const again = () => run('add_captions', { ...(track.captionStyle ? { maxWords: track.captionStyle.maxWords } : {}) });
+  const emoji = track.clips.filter((c) => c.caption?.words.some((w) => w.emoji)).length;
+  const addEmoji = () => {
+    const made = run('add_caption_emoji', {})?.output.emoji;
+    if (made?.length) toast(`${plural(made.length, 'caption')} got an emoji.`, { tone: 'ok', detail: 'Open a caption in the list to choose another one, or none.', action: { label: 'Undo', run: undo } });
+  };
   return (
     <Panel>
       <PanelTabs label="Captions" value={tab} options={[{ value: 'list', label: 'Captions' }, { value: 'style', label: 'Style' }]} onChange={setTab}>
@@ -75,6 +85,10 @@ export function CaptionsPanel() {
             { label: 'Import .srt or .vtt…', run: files.open },
             { label: 'Save as .srt', run: () => save('srt') },
             { label: 'Save as .vtt', run: () => save('vtt') },
+            'line',
+            { label: emoji ? 'Add more emoji' : 'Add emoji', run: addEmoji },
+            { label: 'Take the emoji away', disabled: !emoji, why: 'No caption has an emoji.', run: () => void run('add_caption_emoji', { clear: true }) },
+            { label: 'Ask the copilot to choose emoji', tone: 'ai', run: () => askCopilot('Choose emoji for the captions where a picture adds something, at most one in every four captions, and none on serious lines.') },
             'line',
             { label: 'Ask the copilot to pick out the strong words', tone: 'ai', run: () => askCopilot('Pick out the one or two strongest words in each caption, at most in every second caption, so that they show in the accent colour.') },
             { label: 'Ask the copilot for a translation', tone: 'ai', run: () => askCopilot('Make a copy of this sequence with the captions translated into Spanish. Keep the times.') },
@@ -94,8 +108,14 @@ function Begin() {
   const usual = useProject((p) => p.brand.captionPreset);
   const { assets, missing, loading } = useHeard();
   const [preset, setPreset] = useState<string>(usual || 'punch');
-  const files = useImport(preset);
-  const write = () => void run('add_captions', { preset });
+  const yours = useShelf('caption');
+  const [ownId, setOwnId] = useState<string | null>(null);
+  const own = yours?.find((item) => item.id === ownId);
+  const files = useImport(preset, own);
+  const write = () => {
+    if (own) void captionsIn(own, 'Add captions', (o, { preset: base, maxWords }) => void run('add_captions', { preset: base, maxWords }, o));
+    else run('add_captions', { preset });
+  };
   return (
     <Panel>
       <PanelBody>
@@ -106,7 +126,8 @@ function Begin() {
           <Button block variant="ghost" icon={<FileUp size={14} />} onClick={files.open}>Import .srt or .vtt</Button>
           {files.input}
         </Section>
-        <Section title="Look"><PresetGrid value={preset} onChange={setPreset} words={SAMPLE} /></Section>
+        <YourCaptions words={SAMPLE} wears={own?.content ?? undefined} use="Click to have the captions written in it." onUse={(item) => setOwnId(item.id === ownId ? null : item.id)} />
+        <Section title={yours?.length ? 'Ready-made' : 'Look'}><PresetGrid value={own ? null : preset} onChange={(id) => { setPreset(id); setOwnId(null); }} words={SAMPLE} /></Section>
       </PanelBody>
     </Panel>
   );
@@ -119,6 +140,7 @@ function Look({ track }: { track: Track }) {
   const kind = useProject((p) => p.kind);
   const ad = useProject((p) => p.ad);
   const style = track.captionStyle ?? captionPreset('punch');
+  const yours = useShelf('caption');
   /** The number while the slider is held. Laying out hundreds of captions waits until it is let go. */
   const [maxWords, setMaxWords] = useState<number | null>(null);
   const wished = useRef<number | null>(null);
@@ -131,7 +153,8 @@ function Look({ track }: { track: Track }) {
   const boxed = style.animation === 'box';
   return (
     <PanelBody>
-      <Section title="Look"><PresetGrid value={style.preset} onChange={restyle} words={words} /></Section>
+      <YourCaptions words={words} wears={track.captionStyle} use="Click to use it for all captions." empty="Set captions the way you like them once, save the style here, and every other project has it too." onUse={(item) => void applyCaptionStyle(item)} />
+      <Section title="Ready-made"><PresetGrid value={yours?.some((item) => wearsCaptions(track.captionStyle, item.content!)) ? null : style.preset} onChange={restyle} words={words} /></Section>
       <Section title="Adjust">
         <Row label="Words at once">
           <SliderNumber label="Words at once" min={1} max={12} step={1} digits={0} value={maxWords ?? style.maxWords} onChange={(n) => setMaxWords((wished.current = n))} onDone={() => {
@@ -144,6 +167,7 @@ function Look({ track }: { track: Track }) {
         {clear !== null && <p className={css.covered}>The apps draw their buttons there. <Button size="sm" onClick={() => run('set_caption_style', { style: { y: clear } })}>Move clear of them</Button></p>}
         <Row label="Text"><ColorField label="Text colour" value={style.fill} onChange={(fill) => change({ fill })} onDone={endLive} /></Row>
         {style.animation !== 'none' && <Row label={boxed ? 'Word box' : 'Spoken word'}><ColorField label={boxed ? 'Colour of the box behind the spoken word' : 'Colour of the spoken word'} value={boxed ? style.activeBox : style.activeColor} onChange={(color) => change(boxed ? { activeBox: color } : { activeColor: color })} onDone={endLive} /></Row>}
+        <BySpeaker track={track} />
         <p className={css.note}>Click a caption for its own words, times and style in the inspector.</p>
       </Section>
     </PanelBody>

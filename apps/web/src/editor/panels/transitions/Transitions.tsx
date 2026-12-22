@@ -2,12 +2,14 @@ import { TRANSITIONS, exactFps, transitionDef, type TransitionDef } from '@cutro
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Sparkles } from 'lucide-react';
 import { useMemo } from 'react';
 import { clock, plural } from '../../../lib/format';
+import { withKeys } from '../../../lib/shortcuts';
 import { select, setFocus, useSequence } from '../../../state/project';
 import { seek, useTransport } from '../../../state/transport';
 import { askCopilot } from '../../../state/view';
 import { Button, IconButton, Segmented } from '../../../ui';
 import { SliderRow, plain, type Value } from '../../inspector/fields';
 import { ParamRow } from '../../inspector/Param';
+import { CutSoundRow } from '../audio/CutSound';
 import { LivePicture } from '../LivePicture';
 import { Card, Cards, Hint, PanelBody, Section } from '../parts';
 import { person, place } from '../samples';
@@ -87,7 +89,7 @@ function Plain({ before, after }: { before: Still | null; after: Still | null })
 function Aim({ scope, cut, cuts }: { scope: Scope; cut: Cut | null; cuts: Cut[] }) {
   const fps = useSequence((s) => exactFps(s.fps));
   if (scope === 'playhead') return <Playhead />;
-  if (!cut) return <p className={css.none}>There is no cut yet. Split a clip with S, or drag a transition onto the start or the end of a clip.</p>;
+  if (!cut) return <p className={css.none}>There is no cut yet. Split a clip{withKeys('edit.split')}, or drag a transition onto the start or the end of a clip.</p>;
   if (scope === 'track' || cuts.length > 1) return <p className={css.aim}><b>{plural(cuts.length, 'cut')}</b><span>{scope === 'track' ? `on ${cut.track.name}` : 'in the selection'}</span></p>;
   const places = placesOf(cut.track);
   const index = places.findIndex((other) => sameCut(other, cut));
@@ -116,21 +118,22 @@ function Playhead() {
   return <p className={css.aim}><b>{clock(at / fps)}</b><span>{clip ? `Cuts "${clip.name}" there` : 'No clip under the playhead'}</span></p>;
 }
 
-/** Length and options of the transitions that are there, as far as they agree. */
+/** Length and options of the transitions that are there, as far as they agree, and the sound of the cuts. */
 function Settings({ cuts }: { cuts: Cut[] }) {
   const fps = useSequence((s) => exactFps(s.fps));
+  if (!cuts.length) return null;
   const used = cuts.flatMap((cut) => transitionOf(cut) ?? []);
   const [first] = used;
-  if (!first) return null;
-  const def = used.every((t) => t.type === first.type) ? transitionDef(first.type) : undefined;
+  const def = first && used.every((t) => t.type === first.type) ? transitionDef(first.type) : undefined;
   const same = <T,>(values: T[]): T | null => (values.every((v) => v === values[0]) ? values[0]! : null);
   const frames = same(used.map((t) => t.duration));
   return (
     <div className={css.settings}>
-      <SliderRow label="Length" min={0.05} max={2} limits={[0.03, 5]} step={0.05} digits={2} unit="s" neutral={def?.seconds} property={plain<number>(frames === null ? null : frames / fps, (seconds) => adjust('length', cuts, { seconds }))} />
+      {first && <SliderRow label="Length" min={0.05} max={2} limits={[0.03, 5]} step={0.05} digits={2} unit="s" neutral={def?.seconds} property={plain<number>(frames === null ? null : frames / fps, (seconds) => adjust('length', cuts, { seconds }))} />}
       {def?.params.map((param) => (
         <ParamRow key={param.key} param={param} from={{ property: plain<Value>(same(used.map((t) => t.params[param.key] ?? param.default)), (value) => adjust(param.key, cuts, { params: { [param.key]: value as string | number } })) }} />
       ))}
+      <CutSoundRow at={cuts.map((cut) => cut.at)} />
     </div>
   );
 }

@@ -149,7 +149,7 @@ export function asPeople(typed: string): string | null {
 
 /** The amount alone, the way it is said: "From $29.00/mo" becomes "$29 a month". */
 export function asPrice(typed: string): string | null {
-  const amount = /(?:[$€£¥]|(?:US|CA|AU)\$|CHF|kr)\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|EUR|USD|GBP|CHF|kr|zł)/i.exec(typed)?.[0]?.replace(/[.,]$/, '').replace(/[.,]00\b/, '').replace(/([$€£])\s/, '$1');
+  const amount = /(?:[$€£¥]|(?:US|CA|AU)\$|CHF|kr)\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|zł|(?:euros?|dollars?|pounds?|EUR|USD|GBP|CHF|kr)\b)/i.exec(typed)?.[0]?.replace(/[.,]$/, '').replace(/[.,]00\b/, '').replace(/([$€£])\s/, '$1');
   if (!amount) return null;
   const every = /(?:\/|\bper\b|\ba\b|\bevery\b)\s*(mo|month|week|wk|year|yr|day)/i.exec(typed)?.[1]?.toLowerCase();
   return every ? `${amount} a ${{ mo: 'month', wk: 'week', yr: 'year' }[every] ?? every}` : amount;

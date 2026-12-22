@@ -1,6 +1,7 @@
 /** Captions that follow the voice. Words are painted once; this moves, colours and reveals them for the moment on screen. */
-import { layerBox, refScale, type Layer, type Size } from '@cutroom/core';
+import { inSpeakerColor, layerBox, refScale, shownWords, STILL, type Layer, type Project, type Size } from '@cutroom/core';
 import { boxPadding, pagesOf, paintWords, type Page, type Tile } from '../raster/captions';
+import { paintEmoji } from '../raster/emoji';
 import { captionStyleOf, fontVersion } from '../raster/fonts';
 import type { Word } from '../raster/layout';
 import { drawLabel, labelOf, limitScale, overhang, paintText, sheet, type BoxInPicture } from '../raster/text';
@@ -59,11 +60,35 @@ const LIGHT_UP = 0.07;
 const SLIDE = 0.14;
 const APPEAR = 0.1;
 
+/** An emoji and the air between it and the words, by the size of the letters. Next to small captions it still has to be seen on a phone. */
+const EMOJI = 1.5;
+const EMOJI_LEAST = 96;
+const EMOJI_GAP = 0.16;
+
 /** How much larger a word gets while it is spoken: less when that would push it into the words beside it. */
 function popOf(page: Page, word: Word): number {
   const { from, to } = page.layout.lines[word.line]!;
   const room = to - from > 1 ? page.style.size * 0.24 : Infinity;
   return 1 + Math.min(0.13, Math.max(0.05, room / Math.max(1, word.width)));
+}
+
+/** What a caption looks like at one moment, before it has a place. */
+interface Drawn {
+  texture: Texture;
+  info: BoxInPicture;
+  /** How large and how visible all of it is right now, for words that pop up as a whole. */
+  size: number;
+  opacity: number;
+}
+
+/** An emoji next to the words, in reference pixels. */
+interface Sign {
+  emoji: string;
+  side: number;
+  /** From the middle of the words to its own middle, y down. */
+  away: number;
+  /** Seconds since it came. */
+  age: number;
 }
 
 /** Everything needed to compose one page at one size. */
@@ -86,14 +111,18 @@ export class Captions {
     private readonly rasters: Rasters,
   ) {}
 
-  place(layer: Layer, canvas: Size, fps: number): Placed | null {
+  place(layer: Layer, canvas: Size, fps: number, { people, bleep }: Pick<Project, 'people' | 'bleep'>): Placed | null {
     const { clip, track } = layer;
-    if (!clip.caption?.words.length) return null;
-    const style = captionStyleOf(track, clip);
+    const { caption } = clip;
+    if (!caption?.words.length) return null;
+    const words = shownWords(caption.words, bleep);
+    const chosen = captionStyleOf(track, clip);
+    const person = chosen.speakerColors && caption.speaker ? people?.[caption.speaker] : undefined;
+    const style = person ? inSpeakerColor(chosen, person.color) : chosen;
     const ref = refScale(canvas);
     const wrap = Math.round((style.width * canvas.width) / ref);
-    const key = JSON.stringify([clip.caption.words.map((w) => [w.text, w.start, w.emphasis]), style, wrap, fontVersion()]);
-    const pages = this.rasters.memo(key, () => pagesOf(clip.caption!.words, style, wrap));
+    const key = JSON.stringify([words.map((w) => [w.text, w.start, w.emphasis]), style, wrap, fontVersion()]);
+    const pages = this.rasters.memo(key, () => pagesOf(words, style, wrap));
     // Halfway through the frame, so a word that begins inside it already counts as spoken.
     const time = layer.time + 0.5 / fps;
     const index = pages.findLastIndex((p) => p.words[0]!.start <= time);
@@ -101,33 +130,61 @@ export class Captions {
     if (!page) return null;
     const scale = paintScale(clip, ref);
     const pageKey = `${key}${scale} ${Math.max(0, index)}`;
-    const placed = style.animation === 'single' ? this.single(layer, page, time, scale, pageKey, canvas) : this.phrase(layer, page, time, scale, pageKey, canvas);
-    if (!placed) return null;
-    // Handles stay put while the words change: they show the space the largest page takes.
+    let drawn = style.animation === 'single' ? this.single(page, time, scale, pageKey) : this.phrase(page, time, scale, pageKey);
+    if (!drawn) return null;
+    // Handles and emoji stay put while the words change: they go by the space the largest page takes.
     const sizes = pages.map((p) => labelOf(p.layout, p.style).box);
-    const largest = { width: Math.max(...sizes.map((s) => s.width)) * ref, height: Math.max(...sizes.map((s) => s.height)) * ref };
+    const [width, height] = [Math.max(...sizes.map((s) => s.width)), Math.max(...sizes.map((s) => s.height))];
+    const largest = { width: width * ref, height: height * ref };
     const lowered = { ...clip, transform: { ...clip.transform, y: clip.transform.y + style.y } };
-    return { ...placed, handle: layerBox({ clip: lowered, motion: layer.motion }, largest, canvas) };
+    const still = style.animation === 'none';
+    const marked = words.findLast((w) => w.emoji && (still || w.start <= time));
+    if (marked) {
+      const side = Math.max(EMOJI_LEAST, style.size * EMOJI);
+      const away = height / 2 + style.size * EMOJI_GAP + side / 2;
+      const rest = layerBox({ clip: lowered, motion: STILL }, largest, canvas);
+      // Captions at the top of the frame leave no room above them.
+      const above = rest.cy > ((away + side / 2) * rest.height) / height;
+      drawn = this.withEmoji(drawn, { emoji: marked.emoji!, side, away: above ? -away : away, age: still ? 1 : time - marked.start });
+    }
+    const { motion } = layer;
+    const now = { ...layer, motion: { ...motion, scale: motion.scale * drawn.size, opacity: motion.opacity * drawn.opacity } };
+    const placed = placePainted(now, { ...drawn.texture, mips: false }, drawn.info, canvas, style.y);
+    return placed && { ...placed, handle: layerBox({ clip: lowered, motion }, largest, canvas) };
   }
 
-  private single(layer: Layer, page: Page, time: number, scale: number, key: string, canvas: Size): Placed | null {
+  /** The words stay where they are; only their picture gets larger. The emoji keeps still while the words pop. */
+  private withEmoji({ texture, info, size, opacity }: Drawn, { emoji, side, away, age }: Sign): Drawn {
+    const { gpu } = this;
+    const unit = info.scale / size;
+    const painted = Math.ceil(side * info.scale);
+    const { texture: art } = this.rasters.get(`emoji ${emoji} ${painted}`, () => paintEmoji(emoji, painted));
+    const grown = side * unit * (0.5 + 0.5 * spring(age));
+    const [x, y] = [info.left + (info.width * info.scale) / 2, info.top + (info.height * info.scale) / 2 + away * unit];
+    // Room for the moment in which it is larger than it will be.
+    const reach = side * unit * 0.6;
+    const [left, top] = [Math.max(0, Math.ceil(reach - x)), Math.max(0, Math.ceil(reach - y))];
+    const fit = (length: number) => Math.min(gpu.maxSize, inSteps(length));
+    const target = gpu.acquire(fit(Math.max(texture.width + left, x + left + reach)), fit(Math.max(texture.height + top, y + top + reach)));
+    gpu.clear(target);
+    const put = (from: Texture, rect: Rect, uOpacity: number) => gpu.draw(WORD, target, { uTex: from, uTile: [0, 0, from.width, from.height], uOpacity }, { rect, blend: 'over' });
+    put(texture, { x: left, y: top, width: texture.width, height: texture.height }, opacity);
+    put(art, { x: x + left - grown / 2, y: y + top - grown / 2, width: grown, height: grown }, clamp01(age / 0.06));
+    return { texture: target.texture, info: { ...info, left: info.left + left, top: info.top + top }, size, opacity: 1 };
+  }
+
+  private single(page: Page, time: number, scale: number, key: string): Drawn | null {
     const word = page.words[0]!;
     const age = time - word.start;
     if (age < 0) return null;
     const { style, layout } = page;
     const { texture, info } = this.rasters.get(key, () => paintText(layout, style, scale, { color: word.emphasis ? style.accent : style.activeColor }));
-    const { motion } = layer;
-    const sprung = { ...layer, motion: { ...motion, scale: motion.scale * (0.82 + 0.18 * spring(age)), opacity: motion.opacity * clamp01(0.4 + age / 0.05) } };
-    return placePainted(sprung, { ...texture, mips: false }, info, canvas, style.y);
+    return { texture, info, size: 0.82 + 0.18 * spring(age), opacity: clamp01(0.4 + age / 0.05) };
   }
 
-  private phrase(layer: Layer, page: Page, time: number, wanted: number, key: string, canvas: Size): Placed | null {
+  private phrase(page: Page, time: number, wanted: number, key: string): Drawn | null {
     const { style, layout, words } = page;
-    const still = (texture: Texture, info: BoxInPicture) => placePainted(layer, { ...texture, mips: false }, info, canvas, style.y);
-    if (style.animation === 'none') {
-      const { texture, info } = this.rasters.get(key, () => paintText(layout, style, wanted));
-      return still(texture, info);
-    }
+    if (style.animation === 'none') return { ...this.rasters.get(key, () => paintText(layout, style, wanted)), size: 1, opacity: 1 };
     const spoken = words.findLastIndex((w) => w.start <= time);
     if (style.animation === 'reveal' && spoken < 0) return null;
     const { box } = labelOf(layout, style);
@@ -146,7 +203,7 @@ export class Captions {
       drawWithShadow(this.gpu, picture, target.texture, { color: parseColor(color), blur: blur * scale, x: x * scale, y: y * scale }, { x: 0, y: 0 }, 1, 'replace');
       this.gpu.release(target);
     }
-    return still(picture.texture, { left: edge, top: edge, width: box.width, height: box.height, scale });
+    return { texture: picture.texture, info: { left: edge, top: edge, width: box.width, height: box.height, scale }, size: 1, opacity: 1 };
   }
 
   /** The label behind the words. When words appear one by one, a label that hugs its lines grows with them. */

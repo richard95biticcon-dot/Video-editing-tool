@@ -2,7 +2,7 @@
 import { ASPECTS, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type ModelInfo, type Range, type ScriptBeat } from '@cutroom/core';
 import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
-import { ensureFaces } from '../../ai/actions';
+import { awaitTranscripts, ensureFaces } from '../../ai/actions';
 import { makeMany, type MakeRequest } from '../../ai/generate';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
@@ -412,14 +412,23 @@ async function locatePeople({ scriptIds, hookIds, aspects }: Plan): Promise<void
   await ensureFaces([...used.keys()], undefined, (id) => used.get(id)!).catch(() => {});
 }
 
+/** Captions come from the words in the recordings. Those that are just being written down are worth the wait. */
+function awaitWords({ scriptIds, hookIds }: Plan): Promise<void> {
+  const { ad } = getProject();
+  const lines = [...ad.hooks.filter((h) => hookIds.includes(h.id)), ...ad.scripts.filter((s) => scriptIds.includes(s.id)).flatMap((s) => s.beats)];
+  return awaitTranscripts(lines.flatMap((l) => l.voAssetId ?? []));
+}
+
 /** Builds one ad for every combination, in place of `replaced` when that is given. A sequence that was being worked on stays open. */
 export async function buildAds(plan: Plan, replaced?: string): Promise<string[]> {
   const { id, activeSequenceId } = getProject();
-  await locatePeople(plan);
+  await Promise.all([locatePeople(plan), awaitWords(plan)]);
   if (getProject().id !== id) return [];
   const step = oneStep('Build ads');
   const made = run('build_ads', plan, step);
   if (!made) return [];
+  const posts = replaced && getProject().sequences[replaced]?.posts;
+  if (posts) run('set_sequence', { sequenceId: made.output.sequences[0]!.sequenceId, posts }, step);
   if (replaced) run('delete_sequence', { sequenceId: replaced }, step);
   // Whoever goes to the editor next should see an ad, not the empty sequence every project starts with.
   const inUse = getProject().sequences[activeSequenceId]?.tracks.some((t) => t.clips.length);

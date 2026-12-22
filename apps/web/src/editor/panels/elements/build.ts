@@ -24,11 +24,13 @@ export interface Element {
   seconds: number;
   /** Runs along with the whole video instead. */
   whole?: boolean;
+  /** Moves with the sound of the video. */
+  sound?: boolean;
   /** Pictures or videos to choose first. */
   pictures?: string[];
   /** How far along it looks most like itself, 0 to 1. */
   rest?: number;
-  /** Returns its clips, the lowest first. `pictures` are the chosen files. */
+  /** Returns its clips, the lowest first. `pictures` are the chosen files, or clips of the timeline that show them. */
   build: (act: Act, spot: Spot, project: Project, pictures: string[]) => string[];
 }
 
@@ -84,17 +86,6 @@ const short = (texts: string[], count: number, instead: string[]): string[] => {
   return Array.from({ length: count }, (_, i) => fitting[i] ?? instead[i]!);
 };
 
-/** One of two halves of the frame, filled exactly: above each other in tall videos, side by side in wide ones. */
-function half(act: Act, { at, seconds }: Spot, project: Project, assetId: string, side: -1 | 1): string {
-  const { width, height, tall } = given(project);
-  const asset = project.assets[assetId]!;
-  const size = Math.max(width / asset.width, height / asset.height);
-  const cut = (tall ? 1 - height / 2 / (asset.height * size) : 1 - width / 2 / (asset.width * size)) / 2;
-  const { clipId } = act('add_clip', { assetId, at, duration: seconds, role: 'broll', fit: 'cover', ...(asset.kind === 'video' ? { part: 'picture' } : {}) } as CommandInput<'add_clip'>);
-  act('set_clip', { clipIds: [clipId], ...(tall ? { y: side / 4, crop: { top: cut, bottom: cut } } : { x: side / 4, crop: { left: cut, right: cut } }) });
-  return clipId;
-}
-
 export const COMBINATIONS: Element[] = [
   {
     id: 'end-card', name: 'End card', about: 'Your logo, one line and a button. For the last seconds.', seconds: 3,
@@ -127,17 +118,8 @@ export const COMBINATIONS: Element[] = [
     },
   },
   {
-    id: 'before-after', name: 'Before and after', about: 'Two pictures or videos against each other. You choose them first.', seconds: 4, pictures: ['The picture before', 'The picture after'],
-    build(act, spot, project, [before, after]) {
-      const { brand, light, tall } = given(project);
-      return [
-        half(act, spot, project, before!, -1),
-        half(act, spot, project, after!, 1),
-        panel(act, spot, { width: tall ? 1 : 0.005, height: tall ? 0.005 : 1, fill: light }),
-        write(act, brand, spot, 'badge', 'Before', tall ? { y: -0.045 } : { x: -0.25, y: 0.4 }),
-        write(act, brand, spot, 'badge', 'After', tall ? { y: 0.045 } : { x: 0.25, y: 0.4 }),
-      ];
-    },
+    id: 'before-after', name: 'Before and after', about: 'A line moves across and uncovers the second picture. You choose the two first, or select both on the timeline.', seconds: 4, rest: 0.5, pictures: ['The picture before', 'The picture after'],
+    build: (act, { at, seconds }, _project, [before, after]) => act('before_after', { before: before!, after: after!, at, duration: seconds }).clipIds,
   },
   {
     id: 'comparison', name: 'Comparison', about: 'You on one side, the usual way on the other, point by point.', seconds: 5,
@@ -155,20 +137,6 @@ export const COMBINATIONS: Element[] = [
       return [
         ...column(-1, brand.name || product.callIt || product.name || 'Ours', short(product.benefits, 3, ['First reason', 'Second reason', 'Third reason']), '✓', accent),
         ...column(1, 'The usual', ['First problem', 'Second problem', 'Third problem'], '✕', dark),
-      ];
-    },
-  },
-  {
-    id: 'review', name: 'Review', about: 'Stars and the words of a real customer. Only use what somebody really wrote.', seconds: 4,
-    build(act, spot, project) {
-      const { brand, product, tall } = given(project);
-      const said = product.proof.find((p) => p.kind === 'testimonial')?.text;
-      const width = tall ? 0.84 : 0.5;
-      return [
-        panel(act, spot, { y: 0.14, width, height: tall ? 0.25 : 0.46, fill: '#ffffff', radius: 32, in: { id: 'slide-up' } }),
-        write(act, brand, spot, 'disclaimer', '★★★★★', { y: tall ? 0.055 : -0.02, in: { id: 'fade' }, style: { size: 58, fill: '#f5a300', tracking: 40, ...BOXLESS } }),
-        write(act, brand, spot, 'disclaimer', said ? `“${said}”` : 'Paste here what a customer wrote', { y: 0.14, width: width - 0.1, in: { id: 'fade' }, style: { size: said && said.length > 70 ? 34 : 44, weight: 600, lineHeight: 1.3, fill: '#141414', ...BOXLESS } }),
-        write(act, brand, spot, 'disclaimer', 'Their name', { y: tall ? 0.228 : 0.31, in: { id: 'fade' }, style: { size: 32, weight: 500, fill: '#6b6b6b', ...BOXLESS } }),
       ];
     },
   },

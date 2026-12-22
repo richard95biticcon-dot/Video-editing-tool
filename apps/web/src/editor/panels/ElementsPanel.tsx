@@ -6,12 +6,14 @@ import { BrandButton } from '../../brandkit';
 import { mediaUrl } from '../../lib/api';
 import { endDrag, startDrag } from '../../lib/drag';
 import { clock } from '../../lib/format';
+import { useFindsYours, YourPieces } from '../../shelf';
 import { useProject, useSequence } from '../../state/project';
 import { Button, ColorField, IconButton } from '../../ui';
 import type { Shown } from './effects/scenes';
 import { add, addAdjustment, addColor, addSequence, drag } from './elements/apply';
 import { COMBINATIONS, LOGO, SHAPES, type Element } from './elements/build';
 import css from './elements/elements.module.css';
+import { GRAPHICS } from './elements/graphics';
 import { nestable } from './elements/nested';
 import { elementScene, lengthOf, type Look } from './elements/scene';
 import { LivePicture } from './LivePicture';
@@ -23,17 +25,18 @@ export function ElementsPanel() {
   const [query, setQuery] = useState('');
   const look = useLook();
   const found = (all: Element[]) => all.filter((e) => matches(query, e.name, e.about));
-  const [ready, shapes] = [found(COMBINATIONS), found(SHAPES)];
+  const [graphics, ready, shapes] = [found(GRAPHICS), found(COMBINATIONS), found(SHAPES)];
+  const yours = useFindsYours(query, 'piece');
   const hasLogo = useProject((p) => !!p.brand.logoAssetId && !!p.assets[p.brand.logoAssetId]);
-  // A shape is shown on a square, because most of a tall frame around it would be empty.
+  // Shapes and graphics are shown on a square, because most of a tall frame around them would be empty.
   const square = useMemo(() => ({ ...look, width: 1080, height: 1080 }), [look]);
-  const cards = (all: Element[], over: 'picture' | 'nothing') => {
-    const { width, height } = over === 'picture' ? look : square;
+  const cards = (all: Element[], over: 'picture' | 'nothing', frame = over === 'picture' ? look : square) => {
+    const { width, height } = frame;
     return (
-      <Cards least={width > height ? 128 : width === height ? 68 : 82} ratio={`${width} / ${height}`}>
+      <Cards least={width > height || all === graphics ? 128 : width === height ? 68 : 82} ratio={`${width} / ${height}`}>
         {all.map((element) => (
           <Card key={element.id} name={element.name} about={element.about} onUse={() => void add(element)} drag={() => drag(element)}>
-            {(active) => <Preview element={element} look={over === 'picture' ? look : square} over={over} active={active} />}
+            {(active) => <Preview element={element} look={frame} over={over} active={active} />}
           </Card>
         ))}
       </Cards>
@@ -43,7 +46,9 @@ export function ElementsPanel() {
     <Panel>
       <div className={css.top}><SearchBox value={query} onChange={setQuery} label="Search elements" /></div>
       <PanelBody>
-        {ready.length > 0 && <Section title="Ready-made" fold="elements ready">{cards(ready, 'picture')}</Section>}
+        <YourPieces query={query} />
+        {graphics.length > 0 && <Section title="Graphics" fold="elements graphics" about="Fill in the words on the right.">{cards(graphics, 'picture', square)}</Section>}
+        {ready.length > 0 && <Section title="Combinations" fold="elements ready">{cards(ready, 'picture')}</Section>}
         {shapes.length > 0 && <Section title="Shapes" fold="elements shapes">{cards(shapes, 'nothing')}</Section>}
         {!query && (
           <>
@@ -57,7 +62,7 @@ export function ElementsPanel() {
             <OtherTimelines />
           </>
         )}
-        {query && !ready.length && !shapes.length && <p className={css.nothing}>Nothing here is called "{query}".</p>}
+        {query && !graphics.length && !ready.length && !shapes.length && !yours && <p className={css.nothing}>Nothing here is called "{query}".</p>}
       </PanelBody>
       <Hint>Click to add one at the playhead, or drag it to where it belongs.</Hint>
     </Panel>

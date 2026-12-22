@@ -28,6 +28,24 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Other assistants (MCP): Claude Code or the Claude app work in the open project | `scripts/mcp.mjs`, `apps/server/src/outside`, `apps/web/src/ai/agent/outside.ts` | Claude Code connects. A whole conversation with it, and the Claude app, were not tried |
 | Settings, export window, check before export | `apps/web/src/settings`, `export`, `review` | Opening the exported timeline in Premiere or Resolve |
 
+## Under way: the second round (phase 9)
+
+Eight parts, described in `docs/briefs/second-round.md`. The code of all of them is in the repository. Types are clean, and all but one of the 2126 tests
+pass: `apps/web/src/local/seeing.test.ts`, part F, about a followed thing that gets covered. "Finished" means: looked at in the page, by hand and through the
+edits. The others work in large parts, but were not yet gone through from start to finish.
+
+| Part | Where | State |
+| - | - | - |
+| A. Ready-made graphics: comments, reviews, chats, countdowns, prices, sound waves; before and after; clips from recordings that are only sound | `core/src/cards`, `engine/src/raster/cards` | Finished |
+| C. Own styles, looks, pieces and brand kits for every project; templates; versions with a name | `core/src/shelf.ts`, `server/src/shelf.ts`, `web/src/shelf`, `web/src/home` | Finished |
+| A whole project as one file, to keep it or to take it to another computer | `server/src/pack.ts`, `tar.ts`, `web/src/pack` | Finished |
+| B. Recording camera and screen, prompter, messages when something is done | `web/src/record`, `web/src/notify` | Being finished |
+| D. Own keys, search for everything the app can do, more timeline tools, clip list | `web/src/keys`, `web/src/search`, `core/src/commands/tools.ts` | Being finished |
+| E. Speakers, captions per speaker, bleep, first cut from the transcript | `core/src/speakers.ts`, `paper.ts`, `web/src/editor/paper` | Being finished |
+| F. Follow something, hide faces, steady, match colours, scopes | `core/src/follow.ts`, `steady.ts`, `web/src/ai/seeing.ts`, `web/src/local` | Being finished |
+| G. More versions of an ad at once, tables, results that come back | `core/src/versions.ts`, `fill.ts`, `results.ts`, `web/src/editor/versions`, `table` | Being finished |
+| H. Better sound, music that fits, several cameras of one event | `core/src/cameras.ts`, `cutsound.ts`, `web/src/editor/cameras`, `web/src/ai/sound.ts` | Being finished |
+
 ## Next, in this order
 
 1. **First run on the MacBook.** `npm install`, `npm start`, import a real folder, cut, export. Write down here what differs from Linux: the free voice uses

@@ -1,6 +1,7 @@
 .preview {
-  display: flex;
-  flex-direction: column;
+  container-type: inline-size;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto;
   min-width: 0;
   min-height: 0;
   height: 100%;
@@ -8,7 +9,6 @@
 }
 .stageArea {
   position: relative;
-  flex: 1;
   min-height: 0;
   overflow: hidden;
   display: grid;
@@ -279,6 +279,39 @@
   padding: 24px;
   pointer-events: none;
 }
+.markLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+}
+.markBox {
+  position: absolute;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 4000px rgb(0 0 0 / 0.4);
+  cursor: move;
+  outline: 0;
+}
+.markBox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.hint {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  translate: -50% 0;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.75);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
 .pickLayer {
   position: absolute;
   inset: 0;
@@ -322,6 +355,7 @@
 }
 
 .transport {
+  grid-column: 1 / -1;
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

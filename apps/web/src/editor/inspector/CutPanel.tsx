@@ -5,6 +5,7 @@ import { clock } from '../../lib/format';
 import { endLive, liveEdit, run, runEdits, setFocus, useSequence } from '../../state/project';
 import { currentFrame, play, seek } from '../../state/transport';
 import { Button, IconButton, Input } from '../../ui';
+import { CutSoundRow } from '../panels/audio/CutSound';
 import { ChoiceRow, ColorRow, Line, SelectRow, SliderRow, plain, type Value } from './fields';
 import { BezierPlot, EasingPicker } from './Easing';
 import { HeadBar, Name, type Finding } from './Head';
@@ -46,7 +47,7 @@ export function CutHead({ clipId, where, ...finding }: { clipId: string; where: 
       meta={<span title={before ? `${before.name} to ${clip.name}` : undefined}>{before ? `${before.name} to ${clip.name}` : where === 'start' ? `Start of ${clip.name}` : `End of ${clip.name}`}</span>}
     >
       <Button size="sm" variant="ghost" onClick={watch}>Play it</Button>
-      <IconButton size="sm" label="Remove the transition" shortcut="del" icon={<Trash2 size={13} />} onClick={() => run('set_transition', { clipIds: [clipId], type: null, where })} />
+      <IconButton size="sm" label="Remove the transition" shortcut="edit.delete" icon={<Trash2 size={13} />} onClick={() => run('set_transition', { clipIds: [clipId], type: null, where })} />
     </HeadBar>
   );
 }
@@ -70,6 +71,7 @@ export function CutPanel({ clipId, where }: { clipId: string; where: Where }) {
       <SliderRow label="Length" words="duration seconds" min={0.05} max={2} limits={[0.03, 5]} step={0.05} digits={2} unit="s" neutral={def?.seconds} property={plain<number>(duration / fps, (seconds) => change('length', { seconds }))} />
       {before && <ChoiceRow label="Place" words="align cut centre start end" options={PLACES} property={plain<Transition['align']>(align, (next) => runEdits('Transition', [edit({ align: next })]), settled)} />}
       {def?.params.map((param) => <ParamRow key={param.key} param={param} from={{ property: plain<Value>(params[param.key] ?? param.default, (value) => change(param.key, { params: { [param.key]: value as string | number | boolean } })) }} />)}
+      <CutSoundRow at={[cutAt(clip, where)]} />
       <Part words="easing curve speed ease" className={css.slot}>
         <EasingPicker label="How it runs" value={curve} onChange={(ease) => runEdits('Easing', [edit({ ease })])} />
         {typeof curve !== 'string' && <BezierPlot value={curve} write={(ease) => [edit({ ease })]} />}
@@ -107,7 +109,7 @@ export function MarkerHead({ id, ...finding }: { id: string } & Finding) {
     <HeadBar {...finding} picture={<Flag size={16} fill="currentColor" color={marker.color} />} title={<Name value={marker.name} label="Name of the marker" placeholder="Name this marker" onChange={(name) => run('set_marker', { markerId: id, name })} />} meta={<span>{MARKER_KINDS[marker.kind]} at {clock(marker.at / fps)}</span>}>
       <IconButton size="sm" label="Marker before" icon={<ChevronLeft size={14} />} disabled={first} onClick={step(-1)} />
       <IconButton size="sm" label="Next marker" icon={<ChevronRight size={14} />} disabled={last} onClick={step(1)} />
-      <IconButton size="sm" label="Delete the marker" shortcut="del" icon={<Trash2 size={13} />} onClick={() => run('remove_markers', { markerIds: [id] })} />
+      <IconButton size="sm" label="Delete the marker" shortcut="edit.delete" icon={<Trash2 size={13} />} onClick={() => run('remove_markers', { markerIds: [id] })} />
     </HeadBar>
   );
 }

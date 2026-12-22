@@ -30,6 +30,12 @@ export function parseRange(header: string | undefined, size: number): [start: nu
 
 const saveHeader = (name: string): string => `attachment; filename="${name.replace(/[^\x20-\x7e]|["\\%]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(name).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`;
 
+/** Sends something that is put together on its way, so only all of it. */
+export const sendMade = ({ body, sizeBytes, saveAs }: { body: Readable; sizeBytes: number; saveAs: string }): Response =>
+  new Response(Readable.toWeb(body) as ReadableStream<Uint8Array>, {
+    headers: { 'content-type': 'application/octet-stream', 'content-length': String(sizeBytes), 'content-disposition': saveHeader(saveAs), 'accept-ranges': 'none', 'cache-control': 'no-store' },
+  });
+
 export async function sendFile(c: Context, file: FileToSend): Promise<Response> {
   const handle = await open(file.path, 'r');
   let handedOver = false;

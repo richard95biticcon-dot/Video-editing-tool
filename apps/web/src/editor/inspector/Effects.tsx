@@ -4,6 +4,7 @@ import { Eye, EyeOff, GripVertical, Plus, X } from 'lucide-react';
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { plural } from '../../lib/format';
 import { dragPointer } from '../../lib/pointer';
+import { SaveThis } from '../../shelf';
 import { beginGesture, cancelGesture, finishGesture, liveEdit, resetGesture, run, runEdits, updateGesture, type Edit } from '../../state/project';
 import { useTransport } from '../../state/transport';
 import { Button, IconButton } from '../../ui';
@@ -28,7 +29,7 @@ export function EffectsSection({ clips }: { clips: Clip[] }) {
   return (
     <Section
       id="effects" title="Effects" words="filter blur glow grain" changed={total > 0} onReset={() => run('remove_effects', { clipIds: ids })} summary={shared.map((s) => effectDef(s.type)?.name).join(', ')}
-      aside={<Finder label="Find an effect" items={() => FOUND} onPick={add} trigger={<IconButton size="sm" label="Add an effect" icon={<Plus size={14} />} />} />}
+      aside={<>{total > 0 && <SaveThis small kind="effects" />}<Finder label="Find an effect" items={() => FOUND} onPick={add} trigger={<IconButton size="sm" label="Add an effect" icon={<Plus size={14} />} />} /></>}
     >
       <Stack clips={clips} shared={shared} />
       {others > 0 && <Part words="effects"><p className={css.note}>{plural(others, 'more effect')} on only some of these clips.</p></Part>}

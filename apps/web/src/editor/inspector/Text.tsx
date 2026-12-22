@@ -3,6 +3,7 @@ import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, type Clip, type TextStyle } from '@c
 import { Asterisk, LayoutTemplate } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { TextSample } from '../../kit';
+import { SaveThis } from '../../shelf';
 import { endLive, liveEdit, run } from '../../state/project';
 import { Button, Popover, TextArea } from '../../ui';
 import { setProperty, useProperty } from '../properties';
@@ -58,6 +59,7 @@ function Words({ clips }: { clips: Clip[] }) {
       <Actions>
         <Button size="sm" icon={<Asterisk size={13} />} title="Colours the selected words, or the word at the caret. The same as writing *words* between asterisks." disabled={value === null} onMouseDown={(e) => e.preventDefault()} onClick={accent}>Accent</Button>
         <Presets ids={ids} />
+        <SaveThis kind="title" />
       </Actions>
     </Part>
   );

@@ -1,0 +1,256 @@
+import { describe, expect, it } from 'vitest';
+import { describeSequence } from '../describe';
+import { ranWith, sameMoment } from '../together';
+import { sourceTimeAt } from '../timeline';
+import type { Clip } from '../types';
+import { undo } from '../history';
+import { Editor } from './testing';
+
+/**
+ * Two cameras and two microphones of one talk. On the clock of the talk, "left" begins at 10, "right" at 14.02, "anna" at 3.0137 and
+ * "ben" at 40.
+ */
+const BEGAN = { left: 10, right: 14.02, anna: 3.0137, ben: 40 };
+function film() {
+  const e = new Editor();
+  const file = (id: keyof typeof BEGAN, kind: 'video' | 'audio', duration: number) => ({ ...e.project.assets[kind === 'video' ? 'ast_wide' : 'ast_voice']!, id, name: `${id}.${kind === 'video' ? 'mp4' : 'wav'}`, duration });
+  e.project = { ...e.project, assets: { ...e.project.assets, left: file('left', 'video', 60), right: file('right', 'video', 60), anna: file('anna', 'audio', 90), ben: file('ben', 'audio', 20) } };
+  return e;
+}
+type Name = keyof typeof BEGAN;
+const offset = (from: Name, to: Name): number => BEGAN[to] - BEGAN[from];
+/** The moment of the talk that a clip lets see or hear at a frame. */
+const moment = (e: Editor, clip: Clip, frame: number): number => BEGAN[clip.assetId as Name] + sourceTimeAt(clip, frame - clip.start, e.seq.fps);
+const clipsOf = (e: Editor, assetId: string): Clip[] => e.seq.tracks.flatMap((t) => t.clips).filter((c) => c.assetId === assetId);
+
+describe('line_up', () => {
+  it('lays a separate sound under every piece of the picture, and links them', () => {
+    const e = film();
+    const first = e.run('add_clip', { assetId: 'left', from: 5, to: 9 }).clipId;
+    e.run('add_clip', { assetId: 'left', from: 30, to: 34 });
+    e.run('set_audio', { clipIds: [e.run('add_clip', { assetId: 'anna', at: 50, from: 20, to: 25 }).clipId], volume: -3 });
+    const mic = clipsOf(e, 'anna')[0]!.id;
+    e.run('line_up', { clipId: first, others: [{ clipId: mic, offset: offset('left', 'anna') }] });
+    const [pictures, sounds] = [clipsOf(e, 'left'), clipsOf(e, 'anna')];
+    expect(sounds.map((c) => [c.start, c.duration])).toEqual([[0, 120], [120, 120]]);
+    for (const i of [0, 1]) {
+      expect(moment(e, sounds[i]!, sounds[i]!.start + 7)).toBeCloseTo(moment(e, pictures[i]!, pictures[i]!.start + 7), 6);
+      expect(sounds[i]!.linkId).toBe(pictures[i]!.linkId);
+      expect(sounds[i]!.audio.volume).toBe(-3);
+    }
+    expect(pictures[0]!.linkId).not.toBe(pictures[1]!.linkId);
+    expect(e.lastNotes).toEqual(['"anna.wav" is lined up with "left.mp4" and linked to it.']);
+    const back = undo(e.project, e.history)!.project;
+    expect(back.sequences[back.activeSequenceId]!.tracks.flatMap((t) => t.clips).filter((c) => c.assetId === 'anna').map((c) => c.start)).toEqual([1500]);
+    expect(back.together ?? []).toEqual([]);
+  });
+
+  it('leaves out what a sound did not record', () => {
+    const e = film();
+    const picture = e.run('add_clip', { assetId: 'left', from: 20, to: 55 }).clipId;
+    const mic = e.run('add_clip', { assetId: 'ben', at: 60 }).clipId;
+    e.run('line_up', { clipId: picture, others: [{ clipId: mic, offset: offset('left', 'ben') }] });
+    // The picture shows 30 to 65, the microphone ran from 40 to 60.
+    const [sound] = clipsOf(e, 'ben');
+    expect([sound!.start, sound!.duration, sound!.sourceIn]).toEqual([300, 600, 0]);
+  });
+
+  it('moves a second camera as a whole, onto a track above, and a frame begins with a picture', () => {
+    const e = film();
+    const left = e.run('add_clip', { assetId: 'left', from: 10 }).clipId;
+    const right = e.run('add_clip', { assetId: 'right' }).clipId;
+    e.run('line_up', { clipId: left, others: [{ clipId: right, offset: offset('left', 'right') }] });
+    const moved = e.clip(right);
+    // It begins at 14.02 and the first camera is at 20 where the timeline begins, so 5.98 seconds of it lie before that.
+    expect(moved.start).toBe(0);
+    expect(moved.duration).toBeGreaterThanOrEqual(1800 - 180);
+    expect(moved.sourceIn * 30).toBeCloseTo(179, 6);
+    expect(Math.abs(moment(e, moved, 300) - moment(e, e.clip(left), 300))).toBeLessThan(1 / 60);
+    expect(e.seq.tracks.findIndex((t) => t.clips.includes(moved))).toBeGreaterThan(e.seq.tracks.findIndex((t) => t.role === 'main'));
+    expect(e.track('main').clips.map((c) => c.id)).toEqual([left]);
+  });
+
+  it('plays a clock that runs faster at its own pace once that can be noticed', () => {
+    const e = film();
+    const left = e.run('add_clip', { assetId: 'left' }).clipId;
+    const mic = e.run('add_clip', { assetId: 'anna', at: 0, role: 'voice' }).clipId;
+    const pace = 1.001;
+    e.run('line_up', { clipId: left, others: [{ clipId: mic, offset: -7, pace }] });
+    const sound = e.clip(mic);
+    for (const frame of [0, 900, 1799]) expect(-7 + pace * sourceTimeAt(sound, frame, 30)).toBeCloseTo(sourceTimeAt(e.clip(left), frame, 30), 3);
+    expect(sound.preservePitch).toBe(false);
+  });
+
+  it('takes the pieces of a sound that was cut before as one recording', () => {
+    const e = film();
+    const left = e.run('add_clip', { assetId: 'left', to: 20 }).clipId;
+    const mic = e.run('add_clip', { assetId: 'anna', at: 30, from: 0, to: 40 }).clipId;
+    e.run('split_clip', { clipIds: [mic], at: 50 });
+    const others = clipsOf(e, 'anna').map((c) => ({ clipId: c.id, offset: offset('left', 'anna') }));
+    expect(others).toHaveLength(2);
+    e.run('line_up', { clipId: left, others });
+    expect(clipsOf(e, 'anna').map((c) => [c.start, c.duration])).toEqual([[0, 600]]);
+  });
+
+  it('takes the sound of a camera along that lies on a track of its own', () => {
+    const e = film();
+    const left = e.run('add_clip', { assetId: 'left' }).clipId;
+    const right = e.run('add_clip', { assetId: 'right' }).clipId;
+    e.run('detach_audio', { clipId: right });
+    e.run('line_up', { clipId: left, others: [{ clipId: right, offset: offset('left', 'right') }] });
+    const [picture, sound] = [clipsOf(e, 'right').find((c) => c.kind === 'video')!, clipsOf(e, 'right').find((c) => c.kind === 'audio')!];
+    expect(Math.abs(moment(e, picture, 400) - moment(e, e.clip(left), 400))).toBeLessThan(1 / 60);
+    expect(moment(e, sound, 400)).toBeCloseTo(moment(e, e.clip(left), 400), 6);
+  });
+
+  it('keeps in step on a main track without gaps, also when a sound happens to lie where it belongs', () => {
+    for (const at of [0, 2]) {
+      const e = film();
+      e.run('add_clip', { assetId: 'ast_wide', to: 2 });
+      const right = e.run('add_clip', { assetId: 'right', to: 30 }).clipId;
+      const left = e.run('add_clip', { assetId: 'left' }).clipId;
+      const anna = e.run('add_clip', { assetId: 'anna', at, role: 'voice' }).clipId;
+      e.run('keep_closed_up', { on: true });
+      e.run('line_up', { clipId: left, others: [{ clipId: right, offset: offset('left', 'right') }, { clipId: anna, offset: offset('left', 'anna') }] });
+      expect(e.track('main').clips.map((c) => [c.assetId, c.start])).toEqual([['ast_wide', 0], ['left', 60]]);
+      for (const id of ['right', 'anna']) expect(Math.abs(moment(e, clipsOf(e, id)[0]!, 400) - moment(e, e.clip(left), 400))).toBeLessThan(1 / 60);
+    }
+  });
+
+  it('says so when a recording belongs before the beginning', () => {
+    const e = film();
+    const left = e.run('add_clip', { assetId: 'left', from: 50 }).clipId;
+    const right = e.run('add_clip', { assetId: 'right', to: 10 }).clipId;
+    expect(() => e.run('line_up', { clipId: left, others: [{ clipId: right, offset: offset('left', 'right') }] })).toThrow('before the beginning');
+  });
+
+  it('leaves a recording of another time where it is', () => {
+    const e = film();
+    const left = e.run('add_clip', { assetId: 'left', to: 5 }).clipId;
+    const ben = e.run('add_clip', { assetId: 'ben', at: 20 }).clipId;
+    e.run('line_up', { clipId: left, others: [{ clipId: ben, offset: 30 }] });
+    expect(e.clip(ben).start).toBe(600);
+    expect(e.lastNotes[0]).toContain('ran at another time');
+  });
+
+  it('remembers what ran together, also when two groups turn out to be one', () => {
+    const e = film();
+    const [left, right, anna, ben] = (['left', 'right', 'anna', 'ben'] as const).map((assetId) => e.run('add_clip', { assetId, mode: 'append', role: assetId === 'left' || assetId === 'right' ? 'main' : 'voice' }).clipId);
+    e.run('line_up', { clipId: left!, others: [{ clipId: anna!, offset: offset('left', 'anna') }] });
+    e.run('line_up', { clipId: right!, others: [{ clipId: ben!, offset: offset('right', 'ben') }] });
+    expect(e.project.together).toHaveLength(2);
+    e.run('line_up', { clipId: clipsOf(e, 'left')[0]!.id, others: [{ clipId: clipsOf(e, 'right')[0]!.id, offset: offset('left', 'right') }] });
+    expect(e.project.together).toHaveLength(1);
+    const event = ranWith(e.project, 'ben');
+    const of = (id: string) => event.find((r) => r.assetId === id)!;
+    expect(sameMoment(of('ben'), of('anna'), 5)).toBeCloseTo(45 - BEGAN.anna, 6);
+  });
+});
+
+/** Shots of 4 seconds that change between the cameras, heard by both microphones. */
+function cut(e: Editor) {
+  const recordings = Object.entries(BEGAN).map(([assetId, at]) => ({ assetId, at, pace: 1 }));
+  const shots = Array.from({ length: 6 }, (_, i) => ({ assetId: i % 2 ? 'right' : 'left', start: 30 + 4 * i, end: 34 + 4 * i }));
+  return e.run<{ sequenceId: string; shots: number; seconds: number }>('cut_cameras', { recordings, shots, sounds: ['anna', 'ben'] });
+}
+
+describe('cut_cameras', () => {
+  it('shows and lets hear the same moment everywhere', () => {
+    const e = film();
+    const done = cut(e);
+    expect(done).toMatchObject({ sequenceId: e.seq.id, shots: 6, seconds: 24 });
+    expect([e.seq.width, e.seq.height, e.seq.fps]).toEqual([1920, 1080, 30]);
+    for (const track of e.seq.tracks) {
+      for (const clip of track.clips) expect(Math.abs(moment(e, clip, clip.start + 3) - (30 + (clip.start + 3.5) / 30))).toBeLessThan(track.kind === 'video' ? 0.51 / 30 : 1e-6);
+    }
+    expect(e.track('main').clips.map((c) => c.assetId)).toEqual(['left', 'right', 'left', 'right', 'left', 'right']);
+    expect(e.track('main').clips.every((c) => c.audio.muted)).toBe(true);
+  });
+
+  it('gives every microphone a track, and links each shot with its sounds', () => {
+    const e = film();
+    cut(e);
+    const voices = e.seq.tracks.filter((t) => t.role === 'voice');
+    expect(voices.map((t) => t.name)).toEqual(['anna', 'ben']);
+    // The second microphone was switched on 10 seconds into it.
+    expect(voices.map((t) => t.clips.length)).toEqual([6, 4]);
+    expect(voices[1]!.clips[0]!.start).toBe(300);
+    for (const track of voices) for (const clip of track.clips) expect(e.track('main').clips.find((c) => c.linkId === clip.linkId)!.start).toBeLessThanOrEqual(clip.start);
+  });
+});
+
+describe('show_camera', () => {
+  it('is offered by the description of the timeline, which says what ran together', () => {
+    const e = film();
+    e.run('add_clip', { assetId: 'left' });
+    expect(describeSequence(e.project, e.seq)).not.toContain('together');
+    cut(e);
+    expect(describeSequence(e.project, e.seq)).toContain('recorded together: left "left.mp4" video, right "right.mp4" video, anna "anna.wav" audio, ben "ben.wav" audio');
+  });
+
+  it('changes a whole shot and nothing else', () => {
+    const e = film();
+    cut(e);
+    const before = e.seq;
+    const shot = e.track('main').clips[2]!;
+    e.run('show_camera', { assetId: 'right', clipIds: [shot.id] });
+    const now = e.clip(shot.id);
+    expect([now.assetId, now.name, now.start, now.duration, now.audio.muted]).toEqual(['right', 'right.mp4', shot.start, shot.duration, true]);
+    expect(Math.abs(moment(e, now, 250) - moment(e, shot, 250))).toBeLessThan(1 / 30);
+    expect(e.seq.tracks.filter((t) => t.kind === 'audio')).toEqual(before.tracks.filter((t) => t.kind === 'audio'));
+  });
+
+  it('cuts nothing where the camera is on screen already', () => {
+    const e = film();
+    cut(e);
+    expect(e.run('show_camera', { assetId: 'left', from: 1, to: 3 })).toEqual({ clipIds: [] });
+    expect(e.track('main').clips).toHaveLength(6);
+    expect(e.lastNotes[0]).toContain('already');
+  });
+
+  it('changes a stretch, and the sound is cut along so that both stay in step', () => {
+    const e = film();
+    cut(e);
+    e.run('show_camera', { assetId: 'right', from: 1, to: 3 });
+    expect(e.track('main').clips.slice(0, 4).map((c) => [c.assetId, c.start, c.duration])).toEqual([['left', 0, 30], ['right', 30, 60], ['left', 90, 30], ['right', 120, 120]]);
+    for (const clip of e.track('main').clips.slice(0, 3)) expect(e.track('voice').clips.find((c) => c.linkId === clip.linkId)).toMatchObject({ start: clip.start, duration: clip.duration });
+    e.project = undo(e.project, e.history)!.project;
+    expect(e.track('main').clips).toHaveLength(6);
+  });
+
+  it('leaves titles in their place on a main track without gaps', () => {
+    const e = film();
+    cut(e);
+    const title = e.run('add_text', { text: 'Anna', at: 5, duration: 2 }).clipId;
+    e.run('keep_closed_up', { on: true });
+    e.run('show_camera', { assetId: 'left', from: 4.5, to: 7.5 });
+    expect(e.clip(title).start).toBe(150);
+    expect(e.track('main').clips.slice(0, 4).map((c) => [c.assetId, c.start])).toEqual([['left', 0], ['right', 120], ['left', 135], ['right', 225]]);
+  });
+
+  it('keeps the sound that was heard when the picture had its own', () => {
+    const e = film();
+    const left = e.run('add_clip', { assetId: 'left', from: 10, to: 20 }).clipId;
+    const right = e.run('add_clip', { assetId: 'right' }).clipId;
+    e.run('line_up', { clipId: left, others: [{ clipId: right, offset: offset('left', 'right') }] });
+    e.run('link_clips', { clipIds: [right], action: 'unlink' });
+    e.run('delete_clips', { clipIds: [right] });
+    e.run('show_camera', { assetId: 'right', clipIds: [left] });
+    expect(e.clip(left)).toMatchObject({ assetId: 'right', audio: { muted: true } });
+    expect(clipsOf(e, 'left')).toMatchObject([{ kind: 'audio', start: 0, duration: 300, sourceIn: 10, audio: { muted: false }, linkId: e.clip(left).linkId }]);
+  });
+
+  it('shows only what the other camera filmed', () => {
+    const e = film();
+    e.run('cut_cameras', { recordings: [{ assetId: 'left', at: 10 }, { assetId: 'right', at: 14.02 }], shots: [{ assetId: 'left', start: 10, end: 20 }], sounds: ['left'] });
+    e.run('show_camera', { assetId: 'right', from: 0, to: 10 });
+    expect(e.track('main').clips.map((c) => [c.assetId, c.start])).toEqual([['left', 0], ['right', 121]]);
+  });
+
+  it('refuses a camera that was not there', () => {
+    const e = film();
+    cut(e);
+    expect(() => e.run('show_camera', { assetId: 'ast_tall', from: 0, to: 2 })).toThrow('has not been lined up');
+    expect(() => e.run('show_camera', { assetId: 'anna', from: 0, to: 2 })).toThrow('no picture');
+  });
+});

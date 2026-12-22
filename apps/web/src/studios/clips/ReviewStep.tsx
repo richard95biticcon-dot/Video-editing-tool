@@ -37,10 +37,10 @@ export function ReviewStep() {
       if (next) run('activate_sequence', { sequenceId: next });
     };
     return listen([
-      { group: 'Clips', keys: 'space', label: 'Play or pause', run: toggleScreen },
-      { group: 'Clips', keys: 'up', label: 'Previous clip', run: () => step(-1) },
-      { group: 'Clips', keys: 'down', label: 'Next clip', run: () => step(1) },
-      { group: 'Clips', keys: 'e', label: 'Open in the editor', run: () => openInEditor(getProject().activeSequenceId) },
+      { id: 'edit.play', run: toggleScreen },
+      { id: 'review.previous', run: () => step(-1) },
+      { id: 'review.next', run: () => step(1) },
+      { id: 'review.edit', run: () => openInEditor(getProject().activeSequenceId) },
     ]);
   }, []);
 

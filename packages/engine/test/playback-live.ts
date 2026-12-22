@@ -184,6 +184,25 @@ test('volume and mute are heard at once, without a gap or a click', async () => 
   for (const ms of delays) near(ms, 50, 60, 'delay in ms');
 });
 
+test('a word is bleeped while it plays, and heard again when the switch is off', async () => {
+  const { project, seq } = edit([tone], [audioTrack([clip(tone, 0, 300)])]);
+  const { player } = open(project, seq.id);
+  const words = [{ assetId: tone.id, start: 0, end: 10, text: 'word' }];
+  const own = pitch((await renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: 30, master: false })).getChannelData(0), 0.1, 0.9);
+  await pause(200);
+  player.play({ from: 0 });
+  await pause(900);
+  for (const on of [true, false]) {
+    const before = performance.now();
+    player.load({ ...project, bleep: { on, sound: 'tone', mask: 'letters', words } }, seq.id);
+    await pause(500);
+    const sound = Tap.last.heard(before - 60, before + 360);
+    near(pitch(sound, 0.21, 0.41), on ? 1000 : own, 3, on ? 'pitch of the bleep' : 'pitch of the recording');
+    near(crackle(sound, 0.01, 0.41), 0, 2e-3, `crackle when it goes ${on ? 'on' : 'off'}`);
+  }
+  player.dispose();
+});
+
 test('a loop goes round without a pause', async () => {
   const { project, seq } = edit([n30, tone], [videoTrack([clip(n30, 0, 150)]), audioTrack([clip(tone, 0, 150)])]);
   const { player, drawn, states } = open(project, seq.id);
@@ -435,21 +454,22 @@ test('edits during playback show at once and do not stop it', async () => {
   player.dispose();
 });
 
-test('what is heard while editing is what gets exported', async () => {
+/** Plays from a frame on and compares what comes out of the loudspeakers with the finished mix. */
+const soundsLikeTheExport = (from: number, settings: Partial<Clip['audio']>) => async (): Promise<void> => {
   const voice = soundAsset('voice.wav', 14, { loudness: -17.3 });
   const music = soundAsset('music.wav', 40, { loudness: -18.4 });
   const { project, seq } = edit([voice, music], [
-    audioTrack([loud(clip(voice, 0, 300), { eqLow: 3, highpass: 80, compress: 0.5, volume: -6 })], { role: 'voice' }),
+    audioTrack([loud(clip(voice, 0, 300), { ...settings, volume: -6 })], { role: 'voice' }),
     audioTrack([loud(clip(music, 0, 50, { speed: 1.2 }), { fadeIn: 10 }), clip(music, 50, 250, { sourceIn: 3 })], { role: 'music', volume: -6 }),
   ]);
   const { player } = open(project, seq.id);
   await pause(300);
-  player.play({ from: 0 });
+  player.play({ from });
   await pause(2600);
   const sound = Tap.last.heard(performance.now() - 2000, performance.now() - 300);
   const levels = player.levels();
   player.dispose();
-  const mix = (await renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: 90, master: false })).getChannelData(0);
+  const mix = (await renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: from + 90, master: false })).getChannelData(0);
   // Finds the place in the export that fits, then compares every sample.
   const off = (shift: number, step: number): number => {
     let sum = 0;
@@ -460,10 +480,13 @@ test('what is heard while editing is what gets exported', async () => {
   for (let shift = 0; shift + sound.length < mix.length; shift++) if (off(shift, 997) < off(best, 997)) best = shift;
   let worst = 0;
   for (let i = 0; i < sound.length; i++) worst = Math.max(worst, Math.abs(sound[i]! - mix[i + best]!));
-  console.log(`::       largest difference ${worst.toExponential(1)}, playback started ${(best / 48).toFixed(0)} ms before the recording; levels ${levels.left.toFixed(2)} ${JSON.stringify(levels.tracks)}`);
+  console.log(`::       largest difference ${worst.toExponential(1)}, it began ${(best / 48).toFixed(0)} ms into the timeline; levels ${levels.left.toFixed(2)} ${JSON.stringify(levels.tracks)}`);
   near(worst, 0, 2e-3, 'difference between preview and export');
   assert(levels.left > 0.02 && levels.left <= 1 && Object.keys(levels.tracks).length === 2, 'meters show both tracks');
-});
+};
+
+test('what is heard while editing is what gets exported', soundsLikeTheExport(0, { eqLow: 3, highpass: 80, compress: 0.5 }));
+test('a repaired voice is heard as it gets exported, from the middle of a clip on too', soundsLikeTheExport(100, { deEss: 0.6, deHum: 0.8, humHz: 60, deReverb: 0.6 }));
 
 test('a hidden tab plays on and ends by itself', async () => {
   const native = globalThis.requestAnimationFrame;

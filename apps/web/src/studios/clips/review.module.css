@@ -182,8 +182,7 @@
   align-items: center;
   justify-content: space-between;
 }
-.part h3,
-.post h3 {
+.part h3 {
   font-weight: 600;
 }
 .part > textarea,
@@ -305,29 +304,6 @@
 }
 .hint button:hover {
   color: var(--text);
-}
-.post {
-  width: 100%;
-  display: grid;
-  gap: 6px;
-}
-.post > header {
-  display: flex;
-  align-items: center;
-}
-.post > header small {
-  flex: 1;
-  padding: 0 6px;
-  text-align: right;
-  color: var(--text-3);
-}
-.post > header .over {
-  color: var(--danger);
-}
-.post textarea {
-  field-sizing: content;
-  min-height: 74px;
-  max-height: 260px;
 }
 
 @container studio (max-width: 1080px) {

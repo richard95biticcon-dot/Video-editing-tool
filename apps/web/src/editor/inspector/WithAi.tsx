@@ -126,7 +126,7 @@ export function AiSection({ clips }: { clips: Clip[] }) {
 // ---------------------------------------------------------------------------------------------------------------------
 // In words
 
-const EXAMPLES: Partial<Record<Clip['kind'], string>> = { text: 'Shorter, with the price in it', caption: 'Pick out the numbers', audio: 'Lower it under the voice', image: 'Slow zoom, and warmer', video: 'Slower, and a bit warmer' };
+const EXAMPLES: Partial<Record<Clip['kind'], string>> = { text: 'Shorter, with the price in it', card: 'Fill it in from the product page', caption: 'Pick out the numbers', audio: 'Lower it under the voice', image: 'Slow zoom, and warmer', video: 'Slower, and a bit warmer' };
 const TITLE_IDEAS = [
   ['Shorter', 'Make the selected title shorter and punchier. Keep its meaning and its style.'],
   ['Five versions', 'Write five other versions of the selected title, each with a different idea behind it. Show me the list and let me choose.'],

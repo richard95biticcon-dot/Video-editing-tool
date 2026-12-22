@@ -2,6 +2,7 @@
 import type { GenerateRequest } from '@cutroom/core';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { ScopeKind } from '../editor/preview/plots';
 
 export type LeftTab = 'media' | 'generate' | 'text' | 'captions' | 'elements' | 'effects' | 'transitions' | 'audio' | 'transcript';
 export type RightTab = 'inspector' | 'copilot';
@@ -25,19 +26,25 @@ interface ViewState {
   rippleTrim: boolean;
   safeZones: boolean;
   guides: boolean;
-  /** What the handles on the picture change. "pick" waits for a click that chooses a colour. */
-  overlay: 'transform' | 'crop' | 'mask' | 'pick';
+  /** What the handles on the picture change. "pick" waits for a click that chooses a colour, "mark" for a box around something. */
+  overlay: 'transform' | 'crop' | 'mask' | 'pick' | 'mark';
   /** Preview detail relative to the space it has. */
   quality: 1 | 0.5 | 0.25;
+  /** Waveform and the like, beside the picture. */
+  scopes: ScopeKind[];
   /** The copilot shows its plan and waits for a yes before it changes anything. */
   planFirst: boolean;
+  /** The searchable list of every clip, beside the timeline. */
+  clipList: boolean;
+  clipListWidth: number;
 }
 
 export const useView = create<ViewState>()(
   persist(
     (): ViewState => ({
       leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, copilotWidth: 380, rightWidth: 330, timelineHeight: 340,
-      zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1, planFirst: false,
+      zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1, scopes: [], planFirst: false,
+      clipList: false, clipListWidth: 300,
     }),
     { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, overlay: _overlay, ...rest }) => rest },
   ),

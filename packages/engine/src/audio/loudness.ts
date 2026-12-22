@@ -20,8 +20,10 @@ function earFilters(rate: number): Biquad[] {
   return [shelf, new Biquad([1, -2, 1, (2 * (k * k - 1)) / a0, (1 - k / q + k * k) / a0])];
 }
 
-/** Integrated loudness in LUFS, -Infinity for silence. `shape` may still change each piece before it is measured. */
-export function integratedLoudness({ left, right }: Stereo, rate: number, shape?: (piece: Stereo, at: number, length: number) => void): number {
+const lufs = (power: number): number => -0.691 + 10 * Math.log10(power);
+
+/** Mean power, as an ear weighs it, of 0.4 seconds from every tenth of a second on. */
+function blocksOf({ left, right }: Stereo, rate: number, shape?: Levelling): number[] {
   const step = Math.round(rate / 10);
   const filters = earFilters(rate);
   const power: number[] = [];
@@ -40,11 +42,19 @@ export function integratedLoudness({ left, right }: Stereo, rate: number, shape?
   const blocks: number[] = [];
   for (let i = 0; i + 4 <= power.length; i++) blocks.push((power[i]! + power[i + 1]! + power[i + 2]! + power[i + 3]!) / 4);
   if (!blocks.length && power.length) blocks.push(power.reduce((a, b) => a + b) / power.length);
-  const loudness = (list: number[]): number => (list.length ? -0.691 + 10 * Math.log10(list.reduce((a, b) => a + b) / list.length) : -Infinity);
-  const above = (list: number[], limit: number): number[] => list.filter((p) => -0.691 + 10 * Math.log10(p) > limit);
+  return blocks;
+}
+
+/** Loudness of the whole, without its pauses. -Infinity for silence. */
+function together(blocks: number[]): number {
+  const loudness = (list: number[]): number => (list.length ? lufs(list.reduce((a, b) => a + b) / list.length) : -Infinity);
+  const above = (list: number[], limit: number): number[] => list.filter((p) => lufs(p) > limit);
   const audible = above(blocks, -70);
   return loudness(above(audible, loudness(audible) - 10));
 }
+
+/** Integrated loudness in LUFS, -Infinity for silence. `shape` may still change each piece before it is measured. */
+export const integratedLoudness = (sound: Stereo, rate: number, shape?: Levelling): number => together(blocksOf(sound, rate, shape));
 
 const PHASES = 4;
 const REACH = 12;
@@ -89,15 +99,18 @@ function peaksAbove({ left, right }: Stereo, floor: number): Float32Array {
   });
 }
 
-export function measureLoudness(buffer: AudioBuffer): { integrated: number; truePeak: number } {
+/** In LUFS and dBTP. `loudest` is the loudest 0.4 seconds, which is what a short sound is judged by. */
+export function measureLoudness(buffer: AudioBuffer): { integrated: number; loudest: number; truePeak: number } {
   const left = buffer.getChannelData(0);
   const mono = buffer.numberOfChannels === 1;
   const sound = { left, right: mono ? left : buffer.getChannelData(1) };
   let loudest = 0;
   for (const side of [sound.left, sound.right]) for (const x of side) loudest = Math.max(loudest, Math.abs(x));
   const peak = peaksAbove(sound, loudest).reduce((a, b) => Math.max(a, b), 0);
+  const blocks = blocksOf(sound, buffer.sampleRate);
   // Loudness adds up the channels, so a mono file must not count twice.
-  return { integrated: integratedLoudness(sound, buffer.sampleRate) - (mono ? 10 * Math.log10(2) : 0), truePeak: db(peak) };
+  const twice = mono ? 10 * Math.log10(2) : 0;
+  return { integrated: together(blocks) - twice, loudest: lufs(blocks.reduce((a, b) => Math.max(a, b), 0)) - twice, truePeak: db(peak) };
 }
 
 const CEILING = fromDb(-1.05);
@@ -130,8 +143,11 @@ function limiterCurve(peaks: Float32Array, gain: number): Float32Array {
   return curve;
 }
 
-/** Brings a finished mix to its target loudness with one steady gain, and holds the true peaks under -1 dB. Changes it in place. */
-export function master(sound: Stereo, rate: number, target: number): void {
+/** Changes the level of a piece of sound that begins at sample `at`. */
+export type Levelling = (piece: Stereo, at: number, length: number) => void;
+
+/** How to bring a finished mix to its target loudness: with one steady gain, holding the true peaks under -1 dB. */
+export function levelling(sound: Stereo, rate: number, target: number): Levelling {
   const now = integratedLoudness(sound, rate);
   let boost = now < SILENT ? 0 : Math.min(MOST_GAIN, target - now);
   const highest = boost + 3;
@@ -154,8 +170,8 @@ export function master(sound: Stereo, rate: number, target: number): void {
     boost = Math.min(highest, boost + short);
     curve = limiterCurve(peaks, fromDb(boost));
   }
-  for (let at = 0; at < sound.left.length; at += rate) {
-    const length = Math.min(rate, sound.left.length - at);
-    shape({ left: sound.left.subarray(at, at + length), right: sound.right.subarray(at, at + length) }, at, length);
-  }
+  return shape;
 }
+
+/** Brings a finished mix to its target loudness, in place. */
+export const master = (sound: Stereo, rate: number, target: number): void => levelling(sound, rate, target)(sound, 0, sound.left.length);

@@ -52,7 +52,7 @@ export default function CutOutDialog({ assetId, onDone, onClose }: { assetId: st
   const edit = steps[way].at(-1) ?? NOTHING;
   const change = (next: Partial<Edit>) => setSteps((s) => ({ ...s, [way]: [...s[way], { ...edit, ...next }] }));
   const undo = useCallback(() => setSteps((s) => ({ ...s, [way]: s[way].slice(0, -1) })), [way]);
-  useEffect(() => listen([{ keys: 'mod+z', label: 'Undo', group: 'Cutting out', always: true, run: undo }]), [undo]);
+  useEffect(() => listen([{ id: 'app.undo', always: true, run: undo }]), [undo]);
   const fail = useCallback((error: unknown) => {
     const { name, message, hint } = error as ApiFailure;
     if (name !== 'AbortError') setFailure({ message, ...(hint ? { hint } : {}) });
@@ -212,7 +212,7 @@ export default function CutOutDialog({ assetId, onDone, onClose }: { assetId: st
             <IconButton label="Click" icon={<MousePointerClick size={15} />} on={tool === 'click'} onClick={() => setTool('click')} />
             <IconButton label="Bring back with a brush" icon={<Brush size={15} />} on={tool === 'add'} onClick={() => setTool('add')} />
             <IconButton label="Erase with a brush" icon={<Eraser size={15} />} on={tool === 'erase'} onClick={() => setTool('erase')} />
-            <IconButton label={steps[way].length ? 'Undo' : 'Nothing to undo'} shortcut="mod+z" icon={<Undo2 size={15} />} disabled={!steps[way].length} onClick={undo} />
+            <IconButton label={steps[way].length ? 'Undo' : 'Nothing to undo'} shortcut="app.undo" icon={<Undo2 size={15} />} disabled={!steps[way].length} onClick={undo} />
           </div>
           {tool !== 'click' && <Row label="Brush size"><SliderNumber label="Brush size" min={0.004} max={0.15} step={0.002} scale={100} unit="%" digits={1} value={brush} onChange={setBrush} /></Row>}
           <Segmented label="Show it on" value={ground} onChange={setGround} options={[{ value: 'checker', label: 'Checker' }, { value: 'black', label: 'Black' }, { value: 'white', label: 'White' }, { value: 'color', label: 'Colour' }]} />

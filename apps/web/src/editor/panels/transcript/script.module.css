@@ -10,6 +10,21 @@
   color: var(--text-3);
   font-variant-numeric: tabular-nums;
 }
+/* Three quiet buttons that still fit when the panel is at its narrowest. */
+.tools {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.count {
+  margin-left: 4px;
+  color: var(--warn);
+  font-variant-numeric: tabular-nums;
+}
 .words {
   flex: 1;
   min-height: 0;
@@ -76,4 +91,174 @@
   padding-left: 6px;
   opacity: 0.75;
   font-weight: 400;
+}
+
+/* Who speaks */
+.anchor {
+  position: fixed;
+  width: 0;
+  height: 0;
+}
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.nobody {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--text-3);
+}
+.voices {
+  max-height: 60vh;
+  margin: 0 -6px;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+.voices > li > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  text-align: left;
+}
+.voices > li > button:hover {
+  background: var(--bg-3);
+}
+.voices > li > button > b {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.voices > li > button > small {
+  font-variant-numeric: tabular-nums;
+}
+.voices > li > button > svg {
+  flex: none;
+  color: var(--text-3);
+}
+.voices [aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.voices > li > form {
+  padding: 6px 6px 12px;
+}
+.person {
+  display: grid;
+  gap: 10px;
+}
+.person footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.same {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.same button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--bg-3);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.same button:hover {
+  color: var(--text);
+}
+.same [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--text);
+}
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 2px;
+}
+.colors button {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.colors [aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 4px var(--text);
+}
+.who {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+
+/* What is covered, and what was said twice */
+.covered {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 160px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+.covered li {
+  display: flex;
+  max-width: 100%;
+  border-radius: 20px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.covered button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 2px 3px 9px;
+  overflow-wrap: anywhere;
+}
+.covered button + button {
+  flex: none;
+  padding: 3px 8px 3px 4px;
+  opacity: 0.7;
+}
+.covered button:hover {
+  opacity: 1;
+  color: var(--text);
+}
+.repeats {
+  display: grid;
+  gap: 1px;
+  max-height: 168px;
+  margin: 0 -6px;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+.repeats button {
+  display: grid;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 6px;
+  text-align: left;
+}
+.repeats button:hover {
+  background: var(--bg-3);
+}
+.repeats span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

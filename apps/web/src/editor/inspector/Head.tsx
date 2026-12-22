@@ -1,7 +1,7 @@
 /** The top of the panel: what is selected, its name, and what can be done with it as a whole. */
 import { clipEnd, exactFps, findClip, type Clip } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
-import { AudioLines, Blend, Captions, Clapperboard, Eye, EyeOff, Image, MoreHorizontal, Palette, Search, Shapes, SquareStack, Type, Video, X, type LucideIcon } from 'lucide-react';
+import { AudioLines, Blend, Captions, Clapperboard, Eye, EyeOff, Image, MessageSquareText, MoreHorizontal, Palette, Search, Shapes, SquareStack, Type, Video, X, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Thumb } from '../../kit';
 import { plural } from '../../lib/format';
@@ -14,7 +14,7 @@ import { foldAll, openSection } from './section';
 import { SHAPE_NAMES } from './Shape';
 import { Waiting } from './Waiting';
 
-const ICONS: Record<Clip['kind'], LucideIcon> = { video: Video, image: Image, audio: AudioLines, text: Type, shape: Shapes, solid: Palette, adjustment: Blend, caption: Captions, sequence: Clapperboard };
+const ICONS: Record<Clip['kind'], LucideIcon> = { video: Video, image: Image, audio: AudioLines, text: Type, shape: Shapes, solid: Palette, adjustment: Blend, caption: Captions, sequence: Clapperboard, card: MessageSquareText };
 
 const BEATS: Record<BeatRole, string> = {
   hook: 'Hook', problem: 'Problem', agitate: 'What it costs', turn: 'Turn', mechanism: 'How it works', demo: 'Demo', benefit: 'Benefit', proof: 'Proof', objection: 'Objection', comparison: 'Comparison', story: 'Story', offer: 'Offer', cta: 'Call to action',
@@ -91,7 +91,7 @@ export function ClipHead({ clips, ...finding }: { clips: Clip[] } & Finding) {
   return (
     <>
       <HeadBar {...finding} {...(clips.length > 1 ? severalOf(clips) : { picture: <Picture clip={clip!} />, title: <Title clip={clip!} />, meta: <Facts clip={clip!} beats={beats} /> })}>
-        <IconButton size="sm" shortcut="shift+e" label={on ? (sound ? 'Silence it without removing it' : 'Hide it without removing it') : 'Turn it on again'} icon={on ? <Eye size={14} /> : <EyeOff size={14} />} on={!on} onClick={() => run('set_clip', { clipIds: ids, enabled: !on })} />
+        <IconButton size="sm" shortcut="edit.enable" label={on ? (sound ? 'Silence it without removing it' : 'Hide it without removing it') : 'Turn it on again'} icon={on ? <Eye size={14} /> : <EyeOff size={14} />} on={!on} onClick={() => run('set_clip', { clipIds: ids, enabled: !on })} />
         <Menu align="end" entries={more} trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} />
       </HeadBar>
       {clips.length === 1 && <Waiting key={clip!.id} clip={clip!} />}

@@ -175,9 +175,25 @@
   content: '';
   width: 3px;
   align-self: stretch;
-  margin-right: 8px;
   background: var(--c);
   opacity: 0.8;
+}
+/* Between the colour of the track and its name, so that names stay in line when it is hidden. */
+.receive {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 20px;
+  margin: 0 3px 0 1px;
+  border-radius: var(--radius-s);
+  color: var(--text-3);
+}
+.receive[aria-pressed='true'] {
+  color: var(--accent);
+}
+button.receive:hover {
+  background: var(--bg-3);
 }
 .name {
   flex: 1;
@@ -405,7 +421,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 172px;
+  left: var(--header);
   width: 1px;
   background: var(--accent);
   z-index: 4;
@@ -427,7 +443,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 172px;
+  left: var(--header);
   width: 1px;
   background: #ff9d3d;
   z-index: 4;
@@ -435,7 +451,7 @@
 }
 .marquee {
   position: absolute;
-  margin-left: 172px;
+  margin-left: var(--header);
   border: 1px solid var(--accent);
   background: var(--accent-soft);
   z-index: 4;
@@ -462,6 +478,11 @@
   pointer-events: none;
   white-space: nowrap;
 }
+.hint small {
+  display: block;
+  color: var(--text-3);
+  font: 400 10.5px var(--font);
+}
 .strip {
   height: 26px;
   display: flex;
@@ -469,7 +490,7 @@
 .strip > :first-child {
   position: sticky;
   left: 0;
-  width: 172px;
+  width: var(--header);
   flex: none;
   z-index: 5;
   background: var(--bg-1);
@@ -494,7 +515,7 @@
 .start {
   position: absolute;
   top: 50%;
-  left: calc(172px + 24px);
+  left: calc(var(--header) + 24px);
   transform: translateY(-50%);
   color: var(--text-3);
   pointer-events: none;

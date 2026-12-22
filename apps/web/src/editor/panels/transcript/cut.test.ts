@@ -1,5 +1,6 @@
+import { cutOf } from '@cutroom/core';
 import { expect, it } from 'vitest';
-import { cutOf, pauseOf } from './cut';
+import { pauseOf } from './cut';
 import type { SpokenWord } from './text';
 
 const word = (clipId: string, start: number, end: number, index = 0): SpokenWord => ({ text: 'x', start, end, clipId, assetId: 'ast_a', index });

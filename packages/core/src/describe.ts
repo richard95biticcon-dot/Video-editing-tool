@@ -1,6 +1,8 @@
 /** Plain-text views of the project for the AI. Short on purpose: these are sent on most turns, and defaults carry no information. */
+import { cardTexts } from './cards';
 import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults';
 import { ownFonts } from './fonts';
+import { isEmptyPlace } from './shelf';
 import { exactFps } from './time';
 import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import type { Transcripts } from './commands';
@@ -22,6 +24,7 @@ function lookOf(clip: Clip): string[] {
   if (Object.values(clip.crop).some(Boolean)) out.push('cropped');
   if (clip.mask.shape !== 'none') out.push(`${clip.mask.shape} mask`);
   if (clip.key.enabled) out.push('keyed');
+  if (clip.steady?.enabled) out.push(`steadied ${num(clip.steady.strength)}`);
   if (clip.backdrop.type !== 'none') out.push(`${clip.backdrop.type} backdrop`);
   if (clip.color.lut) out.push(`look ${clip.color.lut}`);
   else if (JSON.stringify(clip.color) !== JSON.stringify(neutralGrade())) out.push('graded');
@@ -40,17 +43,20 @@ function clipLine(clip: Clip, seq: Sequence, project: Project): string {
   const parts = [`  ${clip.id} [${s(clip.start)}-${s(clipEnd(clip))}] ${clip.kind}`];
   if (clip.text) parts.push(quote(clip.text.text.replace(/\n/g, ' / ')));
   else if (clip.shape) parts.push(clip.shape.shape);
+  else if (clip.card) parts.push(clip.card.template, quote(cardTexts(clip.card).join('\n').replace(/\n/g, ' / '), 160));
   else if (clip.kind === 'solid') parts.push(clip.fill ?? '');
   else if (clip.assetId) parts.push(`${clip.assetId} ${quote(project.assets[clip.assetId]?.name ?? 'missing', 40)}`);
   else if (clip.sequenceId) parts.push(`${clip.sequenceId} ${quote(clip.name, 40)}`);
   else parts.push(quote(clip.name, 40));
   if (clip.pendingJobId) parts.push('GENERATING');
+  else if (isEmptyPlace(clip)) parts.push('EMPTY: fill it with replace_media');
   if (clip.kind === 'video' || clip.kind === 'audio') parts.push(`src ${num(clip.sourceIn)}-${num(clip.sourceIn + sourceSpan(clip, seq.fps))}`);
   if (clip.ramp) parts.push('speed ramp');
   else if (clip.speed !== 1) parts.push(clip.speed === 0 ? 'frozen' : `x${num(clip.speed)}`);
   if (clip.reversed) parts.push('reversed');
   if (!clip.enabled) parts.push('disabled');
   if (clip.beat) parts.push(`beat=${clip.beat}`);
+  if (clip.column) parts.push(`column=${quote(clip.column, 60)}`);
   if (clip.note === 'shot-needed') parts.push('PLACEHOLDER: shot needed');
   const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
   if (asset?.hasAudio) {
@@ -64,14 +70,14 @@ function clipLine(clip: Clip, seq: Sequence, project: Project): string {
 export function describeSequence(project: Project, seq: Sequence, opts: { captions?: boolean; from?: number; to?: number } = {}): string {
   const { from = 0, to = Infinity } = opts;
   const inside = (clip: Clip) => clipEnd(clip) > from * exactFps(seq.fps) && clip.start < to * exactFps(seq.fps);
-  const lines = [`${seq.id} ${quote(seq.name)} ${aspectOf(seq.width, seq.height)} ${seq.width}x${seq.height} ${seq.fps}fps length ${num(sequenceDuration(seq) / exactFps(seq.fps))}s`];
+  const lines = [`${seq.id} ${quote(seq.name)} ${aspectOf(seq.width, seq.height)} ${seq.width}x${seq.height} ${seq.fps}fps length ${num(sequenceDuration(seq) / exactFps(seq.fps))}s${seq.closedUp ? ', main track kept without gaps' : ''}`];
   const audio = seq.tracks.filter((t) => t.kind === 'audio');
   const video = seq.tracks.filter((t) => t.kind === 'video').reverse();
   for (const track of [...video, ...audio]) {
-    const flags = [track.role, track.locked && 'LOCKED', track.aiLocked && 'PROTECTED FROM AI', track.muted && 'muted', track.hidden && 'hidden', track.solo && 'solo', track.volume ? `${num(track.volume, 1)}dB` : '', track.duck.enabled && 'ducks under speech'].filter(Boolean);
+    const flags = [track.role, track.locked && 'LOCKED', track.aiLocked && 'PROTECTED FROM AI', track.muted && 'muted', track.hidden && 'hidden', track.solo && 'solo', track.volume ? `${num(track.volume, 1)}dB` : '', track.duck.enabled && 'ducks under speech', track.target && 'receives'].filter(Boolean);
     if (track.role === 'captions' && !opts.captions) {
       const text = track.clips.filter(inside).map((c) => c.name).join(' | ');
-      lines.push(`${track.id} "${track.name}" (${flags.join(', ')}${track.captionStyle ? `, style ${track.captionStyle.preset}, y ${num(track.captionStyle.y)}` : ''}): ${track.clips.length ? `${track.clips.length} captions: ${quote(text, 300)}` : 'empty'}`);
+      lines.push(`${track.id} "${track.name}" (${flags.join(', ')}${track.captionStyle ? `, style ${track.captionStyle.preset}, y ${num(track.captionStyle.y)}${track.captionStyle.speakerColors ? ', in speaker colours' : ''}` : ''}): ${track.clips.length ? `${track.clips.length} captions: ${quote(text, 300)}` : 'empty'}`);
       continue;
     }
     lines.push(`${track.id} "${track.name}" (${[track.kind, ...flags.filter((f) => f !== track.kind)].join(', ')})${track.clips.length ? '' : ': empty'}`);
@@ -87,6 +93,13 @@ export function describeSequence(project: Project, seq: Sequence, opts: { captio
     if (left) lines.push(`  (${left} more outside this stretch)`);
   }
   if (seq.markers.length) lines.push(`markers: ${seq.markers.map((m) => `${m.id} ${num(m.at / exactFps(seq.fps))}s ${m.kind} ${quote(m.name, 50)}`).join('; ')}`);
+  const used = new Set(seq.tracks.flatMap((t) => t.clips.map((c) => c.assetId)));
+  for (const { recordings } of project.together ?? []) {
+    const files = recordings.flatMap(({ assetId }) => project.assets[assetId] ?? []);
+    if (files.some((a) => used.has(a.id))) lines.push(`recorded together: ${files.map((a) => `${a.id} ${quote(a.name, 60)} ${a.kind}`).join(', ')}`);
+  }
+  const { bleep } = project;
+  if (bleep?.words.length) lines.push(`bleep: ${bleep.on ? `on (${bleep.sound})` : 'off'}, ${bleep.words.length} words`);
   return lines.join('\n');
 }
 
@@ -129,7 +142,7 @@ function changed(value: unknown, start: unknown): unknown {
  */
 export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
   const seconds = (frames: number) => Math.round((frames / exactFps(fps)) * 1000) / 1000;
-  const { id, kind, name, start, duration, assetId, sequenceId, sourceIn, transform, audio, text, caption, keyframes, motionIn, motionOut, motionLoop, transitionIn, transitionOut, origin, ...rest } = clip;
+  const { id, kind, name, start, duration, assetId, sequenceId, sourceIn, transform, audio, text, caption, keyframes, motionIn, motionOut, motionLoop, transitionIn, transitionOut, origin, steady, ...rest } = clip;
   const fresh = makeClip(kind, { id, start, duration });
   const motion = (m: Clip['motionIn']) => m && { id: m.id, seconds: seconds(m.duration), ...(m.strength === 1 ? {} : { strength: m.strength }) };
   const transition = (t: Clip['transitionIn']) => t && { ...t, duration: undefined, seconds: seconds(t.duration) };
@@ -141,10 +154,12 @@ export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
     ...((changed(transform, fresh.transform) ?? {}) as object),
     audio: changed({ ...audio, fadeIn: seconds(audio.fadeIn), fadeOut: seconds(audio.fadeOut) }, fresh.audio),
     text: text && { text: text.text, style: changed(text.style, DEFAULT_TEXT_STYLE) ?? {} },
-    caption: caption && { words: caption.words.map((w, i) => `${i}:${w.text}${w.emphasis ? ' (highlighted)' : ''}`).join(' '), style: Object.keys(caption.style).length ? caption.style : 'as the track' },
+    caption: caption && { words: caption.words.map((w, i) => `${i}:${w.text}${w.emphasis ? ' (highlighted)' : ''}${w.bleep ? ' (bleeped)' : ''}${w.emoji ? ` (${w.emoji})` : ''}`).join(' '), style: Object.keys(caption.style).length ? caption.style : 'as the track' },
     in: motion(motionIn), out: motion(motionOut), loop: motion(motionLoop),
     transition: transition(transitionIn), transitionAtEnd: transition(transitionOut),
-    keyframes: Object.keys(keyframes).length ? Object.fromEntries(Object.entries(keyframes).map(([path, keys]) => [path, keys.map((k) => ({ t: seconds(k.t), v: k.v, ease: k.ease }))])) : undefined,
+    steady: steady && { on: steady.enabled, strength: steady.strength, zoom: steady.zoom },
+    // What follows something in the picture has points by the hundred. Their number says enough.
+    keyframes: Object.keys(keyframes).length ? Object.fromEntries(Object.entries(keyframes).map(([path, keys]) => [path, keys.length > 40 ? `${keys.length} points from ${seconds(keys[0]!.t)} to ${seconds(keys[keys.length - 1]!.t)}` : keys.map((k) => ({ t: seconds(k.t), v: k.v, ease: k.ease }))])) : undefined,
     madeBy: origin === 'ai' ? 'ai' : undefined,
   };
   return JSON.parse(JSON.stringify(out)) as Record<string, unknown>;
@@ -153,7 +168,9 @@ export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
 export function describeAsset(asset: Asset): string {
   const size = asset.width ? `${asset.width}x${asset.height}` : '';
   const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.ai ? 'AI made' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
-  return `${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}`;
+  const parts = asset.subclips ?? [];
+  const named = parts.slice(0, 12).map((s) => `${s.id} ${quote(s.name, 50)} ${num(s.in)}-${num(s.out)}`);
+  return `${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}${named.length ? ` subclips: ${named.join('; ')}${parts.length > named.length ? `; and ${parts.length - named.length} more` : ''}` : ''}`;
 }
 
 export function describeLibrary(project: Project, filter: { role?: string; kind?: string; query?: string; limit?: number } = {}): string {
@@ -161,7 +178,7 @@ export function describeLibrary(project: Project, filter: { role?: string; kind?
   const q = filter.query?.toLowerCase().split(/\s+/).filter(Boolean) ?? [];
   const list = Object.values(project.assets)
     .filter((a) => (!filter.role || a.role === filter.role) && (!filter.kind || a.kind === filter.kind))
-    .map((a) => ({ a, hits: q.filter((w) => `${a.name} ${a.tags.join(' ')} ${a.description ?? ''} ${a.role ?? ''} ${a.ai?.prompt ?? ''}`.toLowerCase().includes(w)).length }))
+    .map((a) => ({ a, hits: q.filter((w) => `${a.name} ${a.tags.join(' ')} ${a.description ?? ''} ${a.role ?? ''} ${a.ai?.prompt ?? ''} ${a.subclips?.map((s) => s.name).join(' ') ?? ''}`.toLowerCase().includes(w)).length }))
     .filter(({ hits }) => !q.length || hits > 0)
     .sort((x, y) => y.hits - x.hits || y.a.createdAt - x.a.createdAt);
   if (!list.length) return Object.keys(project.assets).length ? 'No media matches.' : 'The media library is empty.';

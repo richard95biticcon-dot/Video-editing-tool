@@ -2,6 +2,7 @@ import { SILENCE_DB, sampleKeyframes, type Asset, type Clip, type Sequence, type
 import { Diamond, Gauge, Link2, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
 import { memo, type CSSProperties } from 'react';
 import { useApp } from '../../state/app';
+import { nameOfClip } from '../clipRows';
 import { ClipPicture, levelToY } from './ClipPicture';
 import { clipLook } from './geometry';
 import { dragFade, dragLevel, dragVolumeKey, pressClip, pressEdge } from './gestures';
@@ -27,12 +28,6 @@ function speedLabel(clip: Clip): string | null {
   if (clip.ramp?.length) return 'ramp';
   if (clip.speed === 1 || clip.speed === 0) return clip.reversed ? 'reversed' : null;
   return `${clip.reversed ? '−' : ''}${Math.round(clip.speed * 100)}%`;
-}
-
-function label(clip: Clip, nested: Sequence | undefined): string {
-  if (clip.kind === 'text' && clip.text) return clip.text.text.replace(/\*/g, '').replace(/\n/g, ' ') || 'Empty title';
-  if (clip.kind === 'caption' && clip.caption) return clip.caption.words.map((w) => w.text).join(' ');
-  return nested?.name ?? clip.name;
 }
 
 /** Pixels. Below this there is nothing to see in a clip and no edge to take hold of, and an hour has thousands of such clips in view. */
@@ -69,7 +64,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       {width - lead > 26 && (
         <div className={css.title} style={from > 0 || lead > 0 ? { left: Math.max(from, lead) } : undefined}>
           {clip.origin === 'ai' && <Sparkles size={11} className={css.made} aria-label="Made by AI" />}
-          {waiting ? <PendingLabel jobId={waiting} name={clip.name} /> : <span>{missing ? `Needs media: ${clip.name}` : offline ? `Missing: ${clip.name}` : label(clip, nested)}</span>}
+          {waiting ? <PendingLabel jobId={waiting} name={clip.name} /> : <span>{missing ? `Needs media: ${clip.name}` : offline ? `Missing: ${clip.name}` : nameOfClip(clip, nested)}</span>}
           {clip.speed === 0 && <Snowflake size={11} aria-label="Frozen" />}
           {speed && (
             <b>

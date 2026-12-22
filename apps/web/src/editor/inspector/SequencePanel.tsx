@@ -1,16 +1,21 @@
 /** The open sequence, for when nothing is selected: its frame and sound, its markers and versions, and jobs for all of it. */
-import { ASPECTS, clipEnd, exactFps, placementsFor, sequenceDuration, targetPlatforms, type CommandInput, type Marker, type Project, type Sequence } from '@cutroom/core';
+import { ASPECTS, clipEnd, exactFps, placementsFor, sequenceDuration, targetPlatforms, versionsOf, type CommandInput, type Marker, type Project, type Sequence } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { followPeople } from '../../ai/actions';
 import { clock, plural } from '../../lib/format';
+import { withKeys } from '../../lib/shortcuts';
 import { showError, toast } from '../../state/app';
 import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
 import { Button, IconButton, Menu, type MenuEntry } from '../../ui';
 import { addMarker, markRange } from '../actions';
+import { LiveCameras } from '../cameras/CamerasSection';
+import { openTable } from '../table/TableDialog';
+import { updateLabel } from '../versions/update';
+import { openVersions } from '../versions/VersionsDialog';
 import { ChoiceRow, ColorRow, PairRow, SelectRow, SliderRow, plain } from './fields';
 import { HeadBar, Name, type Finding } from './Head';
 import css from './inspector.module.css';
@@ -26,6 +31,7 @@ export function SequencePanel() {
   return (
     <>
       <SequenceJobs />
+      <LiveCameras />
       <FrameSection seq={seq} />
       <SoundSection seq={seq} />
       <RangeSection seq={seq} />
@@ -130,8 +136,8 @@ function RangeSection({ seq }: { seq: Sequence }) {
       <PairRow label="Range" words="in out point" items={[{ property: plain<number>(from, set('in')), prefix: 'In', label: 'In point', ...range }, { property: plain<number>(to, set('out')), prefix: 'Out', label: 'Out point', ...range }]} />
       <Part words="mark in out clear">
         <div className={css.actions}>
-          <Button size="sm" title="Marks the start at the playhead (I)" onClick={() => markRange('in')}>In here</Button>
-          <Button size="sm" title="Marks the end at the playhead (O)" onClick={() => markRange('out')}>Out here</Button>
+          <Button size="sm" title={`Marks the start at the playhead${withKeys('edit.mark-in')}`} onClick={() => markRange('in')}>In here</Button>
+          <Button size="sm" title={`Marks the end at the playhead${withKeys('edit.mark-out')}`} onClick={() => markRange('out')}>Out here</Button>
           {marked && <Button size="sm" variant="ghost" onClick={() => markRange('clear')}>Clear</Button>}
         </div>
       </Part>
@@ -142,9 +148,9 @@ function RangeSection({ seq }: { seq: Sequence }) {
 function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
   const sorted = useMemo(() => [...markers].sort((a, b) => a.at - b.at), [markers]);
   return (
-    <Section id="seq.markers" title="Markers" words="notes chapters to do" summary={markers.length || undefined} aside={<IconButton size="sm" label="Add a marker at the playhead" shortcut="m" icon={<Flag size={13} />} onClick={addMarker} />}>
+    <Section id="seq.markers" title="Markers" words="notes chapters to do" summary={markers.length || undefined} aside={<IconButton size="sm" label="Add a marker at the playhead" shortcut="edit.marker" icon={<Flag size={13} />} onClick={addMarker} />}>
       <Part words={sorted.map((m) => m.name).join(' ')}>
-        {!sorted.length && <p className={css.note}>Notes at a moment of the video. Press M while it plays to drop one.</p>}
+        {!sorted.length && <p className={css.note}>Notes at a moment of the video. Drop them while it plays{withKeys('edit.marker')}.</p>}
         <div className={css.list}>
           {sorted.map((m) => (
             <div key={m.id}>
@@ -166,15 +172,11 @@ function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
   );
 }
 
-/** Everything made from the same one. Copies of a plain sequence do not know their origin, so those are all listed together. */
-function related(project: Project, seq: Sequence): Sequence[] {
-  const root = ({ id, variant }: Sequence): string => (variant ? (variant.parentId ?? id) : '');
-  return Object.values(project.sequences).filter((s) => s.id !== seq.id && root(s) === root(seq)).sort((a, b) => a.createdAt - b.createdAt);
-}
-
 function VersionSection({ seq }: { seq: Sequence }) {
   const project = useProject((p) => p);
-  const others = related(project, seq);
+  const versions = useMemo(() => versionsOf(project, seq).filter((v) => v.related), [project, seq]);
+  const others = versions.map((v) => v.seq);
+  const behind = versions.filter((v) => v.expected).map((v) => v.seq);
   const shape = shapeOf(seq);
   const { angles, hooks, scripts } = project.ad;
   const { variant } = seq;
@@ -192,9 +194,17 @@ function VersionSection({ seq }: { seq: Sequence }) {
           {others.map((s) => <div key={s.id}><button type="button" title={`Open "${s.name}"`} onClick={() => run('activate_sequence', { sequenceId: s.id })}><span>{s.name}</span><small>{shapeOf(s) ?? `${s.width} × ${s.height}`}, {clock(Math.max(0, ...s.tracks.flatMap((t) => t.clips.map(clipEnd))) / exactFps(s.fps))}</small></button></div>)}
         </Part>
       )}
+      {others.length > 0 && (
+        <Part words="update versions body opening keep together">
+          <div className={css.actions}><Button size="sm" title="Takes over what was changed in this one. Other openings keep their own opening." onClick={() => openVersions(seq.id)}>{updateLabel(behind)}</Button></div>
+        </Part>
+      )}
       <Part words="make a version in another shape duplicate aspect">
         <p className={css.note}>A copy in another shape:</p>
         <div className={css.actions}>{SHAPES.filter((s) => s.value !== shape).map((s) => <Button key={s.value} size="sm" title={s.title} onClick={() => make(s.value)}>{s.value}</Button>)}</div>
+      </Part>
+      <Part words="fill from a table csv spreadsheet rows products prices">
+        <div className={css.actions}><Button size="sm" title="One version for every product, price or city in a spreadsheet" onClick={() => openTable(seq.id)}>Fill from a table</Button></div>
       </Part>
     </Section>
   );

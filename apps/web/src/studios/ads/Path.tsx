@@ -2,10 +2,10 @@ import type { AdWorkspace } from '@cutroom/core';
 import { Check, ChevronRight } from 'lucide-react';
 import { useMemo } from 'react';
 import { plural } from '../../lib/format';
-import { Button, Tip } from '../../ui';
+import { Button, Segmented, Tip } from '../../ui';
 import { fitAngles } from './craft/angles';
 import { findPictures, writeMoreHooks, writeNewScript } from './flow';
-import { factsFor, goTo, pickedAngles, pickedHooks, useAd, useDoing, type Step } from './state';
+import { factsFor, goTo, pickedAngles, pickedHooks, setOpen, useAd, useDoing, useOpen, type Step } from './state';
 import css from './studio.module.css';
 
 /** The six steps with where each stands. All of them can be opened at any time. */
@@ -51,6 +51,7 @@ function Next({ ad }: { ad: AdWorkspace }) {
   const working = !!useDoing((s) => s.hooks ?? s.script ?? s.storyboard);
   const facts = factsFor(ad);
   const best = useMemo(() => fitAngles(facts, ad.product)[0], [facts, ad.product]);
+  const view = useOpen((s) => s.view);
   const next = (label: string, press: () => void, tip: string, disabled = false) => <Tip label={tip}><span><Button variant="primary" busy={working} disabled={disabled} onClick={press}>{label}</Button></span></Tip>;
   switch (ad.step) {
     case 'product':
@@ -73,7 +74,7 @@ function Next({ ad }: { ad: AdWorkspace }) {
       }, ad.scripts.length ? 'Finds a picture for every beat in what you have' : 'With the structure that suits your angle best');
     case 'storyboard':
       return next('Plan the ads', () => goTo('variants'), 'Choose which hooks and shapes to build', !ad.scripts.length);
-    default:
-      return null;
+    case 'variants':
+      return ad.variants.length > 0 && <Segmented label="Show" value={view} onChange={(v) => setOpen({ view: v })} options={[{ value: 'ads', label: 'Ads' }, { value: 'results', label: 'Results' }]} />;
   }
 }

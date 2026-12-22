@@ -1,5 +1,5 @@
-/** Names written right, and words the brand does not use. */
-import { mergeRanges, sentences, wordsText, type Clip, type Track } from '@cutroom/core';
+/** Names written right, words the brand does not use, and swearing. */
+import { maskWord, mergeRanges, sentences, swearingHeard, wordsText, type Clip, type Track } from '@cutroom/core';
 import { clock, plural } from '../../lib/format';
 import type { Context, Rule } from '../context';
 import type { Finding } from '../finding';
@@ -89,4 +89,17 @@ const avoided: Rule = (c) => {
   });
 };
 
-export const wordingRules: Rule[] = [misspelled, avoided];
+const swearing: Rule = (c) => {
+  const heard = swearingHeard(c.words, c.transcripts, c.project.bleep).map((i) => c.words[i]!);
+  if (!heard.length) return [];
+  const ad = c.project.kind === 'ad';
+  const some = heard.length > 1;
+  const masked = (text: string) => maskWord(text, 'letters').replace(/[.,!?;:…]+$/, '');
+  return [{
+    id: 'swearing', severity: ad ? 'problem' : 'tip', area: 'sound', title: some ? 'Swear words can be heard' : 'A swear word can be heard', at: heard[0]!.start, clipIds: [...new Set(heard.map((w) => w.clipId))],
+    detail: `${listed(heard.map((w) => `"${masked(w.text)}" at ${clock(w.start)}`))}. ${ad ? 'Ad platforms turn down swearing.' : `Bleep ${some ? 'them' : 'it'} if this should also run as an ad.`}`,
+    ...c.fix(some ? 'Bleep them' : 'Bleep it', [{ name: 'bleep_words', input: { words: heard.slice(0, 500).map(({ assetId, index }) => ({ assetId, from: index, to: index })) } }]),
+  }];
+};
+
+export const wordingRules: Rule[] = [misspelled, avoided, swearing];

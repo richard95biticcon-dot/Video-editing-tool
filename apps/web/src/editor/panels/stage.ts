@@ -4,6 +4,7 @@
  */
 import { makeAsset, makeProject, makeSequence, type Asset, type Project, type Sequence, type Track } from '@cutroom/core';
 import { createCompositor, type Compositor, type Lut, type PictureSource } from '@cutroom/engine';
+import { speech } from './samples';
 
 export type Still = ImageBitmap | OffscreenCanvas;
 
@@ -41,6 +42,7 @@ export function sceneOf(tracks: Track[], stills: Record<string, Still>, look: { 
         return still ? { key: keyOf(still), source: still, width: still.width, height: still.height, rotation: 0, premultiplied: true } : null;
       },
       lut: () => look.lut?.table ?? null,
+      peaks: speech,
     },
   };
 }

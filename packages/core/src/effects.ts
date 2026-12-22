@@ -34,6 +34,18 @@ export const EFFECTS: EffectDef[] = [
   { id: 'zoom-blur', name: 'Zoom blur', group: 'Blur', about: 'Streaks outward from a point; energy and speed.', params: [num('amount', 'Amount', 0.25, 0, 1), num('x', 'Centre X', 0.5, 0, 1), num('y', 'Centre Y', 0.5, 0, 1)] },
   { id: 'tilt-shift', name: 'Tilt shift', group: 'Blur', about: 'Keeps a band sharp and blurs above and below, for product focus.', params: [num('amount', 'Radius', 30, 0, 120, 1, 'px'), num('y', 'Focus Y', 0.5, 0, 1), num('size', 'Band height', 0.3, 0.02, 1)] },
   { id: 'sharpen', name: 'Sharpen', group: 'Blur', about: 'Restores bite to soft phone or upscaled footage.', params: [num('amount', 'Amount', 0.5, 0, 3)] },
+  {
+    id: 'spot', name: 'Hide a spot', group: 'Blur', about: 'Blurs, pixelates or covers one place of the picture, such as a face or a number plate. It can follow it.',
+    params: [
+      { key: 'style', label: 'With', type: 'select', default: 'blur', options: [{ value: 'blur', label: 'Blur' }, { value: 'pixels', label: 'Pixels' }, { value: 'solid', label: 'Colour' }] },
+      num('strength', 'Strength', 0.6, 0, 1),
+      { key: 'shape', label: 'Shape', type: 'select', default: 'oval', options: [{ value: 'oval', label: 'Oval' }, { value: 'box', label: 'Box' }] },
+      num('softness', 'Soft edge', 0.2, 0, 1),
+      num('x', 'Centre X', 0.5, -0.5, 1.5, 0.001), num('y', 'Centre Y', 0.5, -0.5, 1.5, 0.001),
+      num('width', 'Width', 0.25, 0, 2, 0.001), num('height', 'Height', 0.25, 0, 2, 0.001), num('turn', 'Turn', 0, -3600, 3600, 0.1, '°'),
+      color('color', 'Colour', '#101010'),
+    ],
+  },
 
   { id: 'glow', name: 'Glow', group: 'Light', about: 'Highlights bloom outward; dreamy, premium, night scenes.', params: [num('amount', 'Amount', 0.6, 0, 2), num('threshold', 'Threshold', 0.6, 0, 1), num('radius', 'Radius', 40, 2, 160, 1, 'px')] },
   { id: 'vignette', name: 'Vignette', group: 'Light', about: 'Darkens the edges to pull the eye to the centre.', params: [num('amount', 'Amount', 0.5, -1, 1), num('size', 'Size', 0.6, 0, 1), num('softness', 'Softness', 0.5, 0.01, 1)] },

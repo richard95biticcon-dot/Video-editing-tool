@@ -273,6 +273,139 @@ describe('earlier versions', () => {
   });
 });
 
+describe('versions with a name', () => {
+  /** A project that has gone through a few states, each saved minutes after the one before. */
+  async function worked(names: string[]) {
+    const project = await created();
+    let rev = 1;
+    const save = async (change: Partial<Project>, minutes = 3) => {
+      later(minutes * 60_000);
+      ({ rev } = await projects.save(project.id, { rev, project: { ...project, ...change } }));
+    };
+    for (const name of names) await save({ name });
+    return { id: project.id, project, save };
+  }
+
+  it('are listed with the others, once, and survive a restart', async () => {
+    const { id, save } = await worked(['One', 'Two']);
+    const version = await projects.saveVersion(id, { name: 'For the client', note: 'Without the price' });
+    expect(version).toMatchObject({ name: 'For the client', note: 'Without the price', savedAt: Date.now() });
+    await save({ name: 'Three' });
+    await save({ name: 'Four' });
+    restart();
+    const list = await projects.backups(id);
+    expect(list.map((b) => b.name)).toEqual([undefined, 'For the client', undefined, undefined]);
+    expect((await projects.restore(id, version.id)).project.name).toBe('Two');
+  });
+
+  it('are never cleaned up, however much is saved afterwards', async () => {
+    const { id, save } = await worked(['One']);
+    const first = await projects.saveVersion(id, { name: 'First cut' });
+    await save({ name: 'Two' });
+    const second = await projects.saveVersion(id, { name: 'Second cut' });
+    for (let i = 0; i < 60; i++) await save({ name: `State ${i}` });
+    later(400 * DAY);
+    await projects.purge();
+    const list = await projects.backups(id);
+    expect(list.filter((b) => b.name).map((b) => b.id)).toEqual([second.id, first.id]);
+    expect(list.filter((b) => !b.name)).toHaveLength(20);
+    // Losing the name does not make one fair game for the clean-up.
+    writeFileSync(paths.project(id, 'versions', `${first.id}.name.json`), '{"na');
+    for (let i = 0; i < 30; i++) await save({ name: `Later ${i}` });
+    expect((await projects.backups(id)).filter((b) => b.name).map((b) => b.name)).toEqual(['Second cut', 'Saved version']);
+  });
+
+  it('two of the same state are two versions', async () => {
+    const { id } = await worked([]);
+    await projects.saveVersion(id, { name: 'A' });
+    later(1000);
+    await projects.saveVersion(id, { name: 'B' });
+    expect((await projects.backups(id)).map((b) => b.name)).toEqual(['B', 'A']);
+  });
+
+  it('can be named later, renamed and deleted', async () => {
+    const { id, save } = await worked(['One', 'Two', 'Three']);
+    const before = (await projects.backups(id))[0]!;
+    const kept = await projects.nameVersion(id, before.id, { name: 'The good one' });
+    expect(kept).toEqual({ ...before, name: 'The good one' });
+    await projects.nameVersion(id, before.id, { name: 'The best one', note: 'Calmer music' });
+    await projects.nameVersion(id, before.id, { name: 'The best one' });
+    const list = await projects.backups(id);
+    expect(list[0]).toEqual({ ...before, name: 'The best one' });
+    expect(list).toHaveLength(3);
+    await projects.deleteVersion(id, before.id);
+    await expect(projects.deleteVersion(id, before.id)).rejects.toMatchObject({ code: 'not_found' });
+    // The one the app kept by itself is still there, until it gets old.
+    expect((await projects.backups(id))[0]).toEqual(before);
+    for (let i = 0; i < 40; i++) await save({ name: `State ${i}` });
+    expect((await projects.backups(id)).some((b) => b.id === before.id)).toBe(false);
+    for (const bad of ['../../project', '1700000000000-3', '']) await expect(projects.nameVersion(id, bad, { name: 'x' }), bad).rejects.toMatchObject({ code: 'not_found' });
+  });
+
+  it('keep their media for as long as they are there', async () => {
+    const { id, project, save } = await worked([]);
+    const asset = await arrive(id);
+    await save({ assets: { [asset.id]: asset } });
+    const version = await projects.saveVersion(id, { name: 'With the shot' });
+    await save({ assets: {} });
+    later(30 * DAY);
+    await save({ name: 'A month later' });
+    await projects.purge();
+    expect(isThere(id, asset.id)).toBe(true);
+    await projects.deleteVersion(id, version.id);
+    for (let i = 0; i < 40; i++) await save({ name: `State ${i}`, assets: {} });
+    later(8 * DAY);
+    await projects.purge();
+    expect(isThere(project.id, asset.id)).toBe(false);
+  });
+
+  it('can be looked at without anything changing', async () => {
+    const { id, save } = await worked([]);
+    const old = await arrive(id, { name: 'old.mp4' });
+    await save({ name: 'Then', assets: { [old.id]: old } });
+    const version = await projects.saveVersion(id, { name: 'Then' });
+    const fresh = await arrive(id, { name: 'new.mp4' });
+    await save({ name: 'Now', assets: { [fresh.id]: fresh } });
+    const before = [await projects.open(id), readFileSync(documentOf(id), 'utf8'), await projects.backups(id)];
+    const seen = await projects.look(id, version.id);
+    // Its media is in the trash by now and still plays. What came later is not in it.
+    expect(seen).toMatchObject({ name: 'Then', assets: { [old.id]: { status: 'ready', files: { original: expect.stringContaining(old.id) } } } });
+    expect(Object.keys(seen.assets)).toEqual([old.id]);
+    expect([await projects.open(id), readFileSync(documentOf(id), 'utf8'), await projects.backups(id)]).toEqual(before);
+    expect((await library.find(id, old.id)).trashedAt).toBeDefined();
+  });
+
+  it('can be opened as a project of their own', async () => {
+    const { id, save } = await worked([]);
+    const old = await arrive(id, { name: 'old.mp4' });
+    await save({ name: 'Then', assets: { [old.id]: old } });
+    const version = await projects.saveVersion(id, { name: 'Client cut' });
+    const fresh = await arrive(id, { name: 'new.mp4' });
+    await save({ name: 'Kettle', assets: { [fresh.id]: fresh } });
+    const copy = await projects.duplicate(id, version.id);
+    expect(copy.project).toMatchObject({ name: 'Kettle (Client cut)', assets: { [old.id]: { name: 'old.mp4', status: 'ready' } } });
+    expect(Object.keys(copy.project.assets)).toEqual([old.id]);
+    expect((await library.find(copy.project.id, old.id)).trashedAt).toBeUndefined();
+    expect((await projects.open(id)).project.name).toBe('Kettle');
+    later(30 * DAY);
+    await projects.remove(id);
+    await projects.purge();
+    restart();
+    expect(isThere(copy.project.id, old.id)).toBe(true);
+    expect((await projects.open(copy.project.id)).project.assets).toHaveProperty(old.id);
+    await expect(projects.duplicate(copy.project.id, '1700000000000-3')).rejects.toMatchObject({ code: 'not_found' });
+    expect(await projects.list()).toHaveLength(1);
+  });
+
+  it('bring the project back when its document is damaged', async () => {
+    const { id } = await worked([]);
+    await projects.saveVersion(id, { name: 'Safe' });
+    truncateSync(documentOf(id), 50);
+    restart();
+    expect((await projects.open(id)).project.name).toBe('Launch');
+  });
+});
+
 describe('damage', () => {
   async function saved(names: string[]) {
     const project = await created();

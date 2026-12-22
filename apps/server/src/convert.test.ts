@@ -202,6 +202,45 @@ describe('sound lines up with the picture', () => {
   });
 });
 
+describe('recordings made by a browser', () => {
+  /** Written to the end without a length and an index. */
+  const live = (name: string, ...args: string[]) => open(make(at(name), ...args, '-f', name.endsWith('webm') ? 'webm' : 'matroska', '-live', '1'));
+
+  it.each<[name: string, args: string[]]>([
+    ['live264.mkv', ['-c:v', 'libx264', '-bf', '0']],
+    ['live9.webm', ['-c:v', 'libvpx-vp9', '-deadline', 'realtime', '-cpu-used', '8']],
+    ['live8.webm', ['-c:v', 'libvpx', '-deadline', 'realtime']],
+  ])('%s get a copy with an index, and the same frames and times', async (name, args) => {
+    const source = await live(name, ...numbered(50), ...args);
+    const out = at(`${name}.mp4`);
+    await convert.mezzanine(source, false, out);
+    expectSameTimes(await times(out), await times(source.path));
+    expectSameFrames(levels(out), levels(source.path));
+    expect(await probe(testFfmpeg, out)).toMatchObject({ playable: true, video: { codec: name.includes('8') ? 'h264' : source.facts.video!.codec } });
+  });
+
+  it('keep the shape of a window that was made larger', async () => {
+    const part = (size: string) => readFileSync(make(at(`${size}.h264`), ...numbered(30, 30, size), '-vf', 'lutyuv=y=200', '-c:v', 'libx264', '-g', '10', '-bf', '0'));
+    writeFileSync(at('window.h264'), Buffer.concat([part('200x100'), part('200x100'), part('100x100')]));
+    const source = await live('window.mkv', '-i', at('window.h264'), '-c', 'copy');
+    for (const kind of ['proxy', 'mezzanine'] as const) {
+      const out = at(`window.${kind}.mp4`);
+      await convert[kind](source, false, out);
+      expect((await times(out)).length).toBe(90);
+      expect(pixel(out, 10, 50, 5)[0], 'the first size fills the picture').toBeGreaterThan(180);
+      expect(pixel(out, 10, 50, 80)[0], 'the second has bars at its sides').toBeLessThan(20);
+      expect(pixel(out, 100, 50, 80)[0]).toBeGreaterThan(180);
+    }
+  });
+
+  it('keep their sound on the picture although the two clocks differ', async () => {
+    // The sound was recorded by a clock that runs 0.4 % fast: after 28 seconds it is a tenth of a second ahead.
+    const source = await live('drift.mkv', '-f', 'lavfi', '-i', 'color=c=black:s=64x48:r=10:d=30', '-f', 'lavfi', '-i', "aevalsrc='0.5*sin(2*PI*1000*t)*gte(t,28.112)':s=48000:d=30.12", '-c:v', 'libx264', '-c:a', 'pcm_s16le', '-bsf:a', 'setts=pts=PTS/1.004:dts=DTS/1.004');
+    await convert.wav(source, at('drift.wav'));
+    expect(Math.abs((await firstSound(at('drift.wav'))) - 28)).toBeLessThan(0.02);
+  });
+});
+
 describe('small pictures', () => {
   /** Brightness in the middle of a tile. */
   const tile = (path: string, sheet: { cols: number; width: number; height: number }, n: number) => pixel(path, ((n % sheet.cols) + 0.5) * sheet.width, (Math.floor(n / sheet.cols) + 0.5) * sheet.height)[0];
@@ -221,11 +260,23 @@ describe('small pictures', () => {
     const source = await open(path);
     await convert.proxy(source, false, at(`long${fps}.proxy.mp4`));
     const sheet = await convert.thumbs(at(`long${fps}.proxy.mp4`), source.facts, at(`long${fps}.jpg`));
-    expect(sheet).toMatchObject({ count: 120, cols: 10, rows: 12, interval: seconds / 120 });
-    for (const n of [0, 1, 37, 80, 119]) {
+    expect(sheet).toMatchObject({ count: 240, cols: 10, rows: 24, interval: seconds / 240 });
+    for (const n of [0, 1, 37, 80, 239]) {
       const seen = ((tile(at(`long${fps}.jpg`), sheet, n) * 219) / 255 + 16 - 20) * (seconds / 200);
       expect(Math.abs(seen - n * sheet.interval), `tile ${n} shows ${seen.toFixed(1)}`).toBeLessThan(3.5);
     }
+  });
+
+  it('come from a long original at once, never late and early by two groups of pictures at most', async () => {
+    const path = make(at('hour.mp4'), '-f', 'lavfi', '-i', "nullsrc=s=64x48:r=10:d=200,geq=lum='20+T':cb=128:cr=128,format=yuv420p", '-c:v', 'libx264', '-preset', 'ultrafast', '-g', '40');
+    const sheet = (await convert.roughThumbs(await open(path), at('rough.jpg')))!;
+    expect(sheet).toMatchObject({ count: 240, cols: 10, rows: 24 });
+    for (const n of [0, 5, 100, 239]) {
+      const seen = (tile(at('rough.jpg'), sheet, n) * 219) / 255 + 16 - 20;
+      expect(n * sheet.interval - seen, `tile ${n} shows ${seen.toFixed(1)}`).toBeGreaterThan(-1.5);
+      expect(n * sheet.interval - seen, `tile ${n} shows ${seen.toFixed(1)}`).toBeLessThan(9.5);
+    }
+    expect(await convert.roughThumbs(await open(at('plain.mp4')), at('short.jpg'))).toBeNull();
   });
 
   it('turns photos upright', async () => {

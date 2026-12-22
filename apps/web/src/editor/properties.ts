@@ -1,8 +1,9 @@
 /**
  * Reading and changing one property of the selected clips, whatever it belongs to. An animated property gets a keyframe
- * at the playhead; a fixed one simply changes. The inspector, the handles on the picture and the scopes all go through here.
+ * at the playhead, a path that follows something moves as a whole, and a fixed one simply changes. The inspector, the
+ * handles on the picture and the scopes all go through here.
  */
-import { animatable, exactFps, findClip, sampleKeyframes, type Clip, type CommandInput, type EaseName, type Sequence } from '@cutroom/core';
+import { animatable, defaultClipAudio, exactFps, findClip, isFollowed, sampleKeyframes, type Clip, type CommandInput, type EaseName, type Sequence } from '@cutroom/core';
 import { useMemo } from 'react';
 import { endLive, getSequence, liveEdit, runEdits, useProjectStore, useSequence, type Edit } from '../state/project';
 import { currentFrame, useTransport } from '../state/transport';
@@ -25,6 +26,8 @@ export function setProperty(clipIds: string[], path: string, value: Value): Edit
       return { name: 'set_text', input: { clipIds, ...nest(rest, value) } as CommandInput<'set_text'> };
     case 'shape':
       return { name: 'set_shape', input: { clipIds, ...nest(rest, value) } as CommandInput<'set_shape'> };
+    case 'card':
+      return { name: 'set_card', input: { clipIds, ...nest(rest, value) } as CommandInput<'set_card'> };
     case 'effects':
       return { name: 'set_effect', input: { clipId: clipIds[0]!, effectId: rest[0]!, params: { [rest[1]!]: value } } as CommandInput<'set_effect'> };
     default:
@@ -46,12 +49,16 @@ export function propertyEdits(clipIds: string[], path: string, value: Value, seq
     if (typeof value === 'number' && clip.keyframes[path]?.length) {
       const t = localFrame(clip);
       const here = clip.keyframes[path].find((k) => k.t === t);
-      edits.push({ name: 'set_keyframes', input: { clipId: id, path, mode: 'merge', keys: [{ t: t / fps, v: value, ease: here?.ease ?? 'inOut' }] } });
+      edits.push(isFollowed(clip.keyframes[path])
+        ? { name: 'shift_path', input: { clipId: id, path, t: t / fps, v: value } }
+        : { name: 'set_keyframes', input: { clipId: id, path, mode: 'merge', keys: [{ t: t / fps, v: value, ease: here?.ease ?? 'inOut' }] } });
     } else fixed.push(id);
   }
   if (fixed.length) edits.push(setProperty(fixed, path, value));
   return edits;
 }
+
+const NEW_AUDIO: Record<string, unknown> = { ...defaultClipAudio() };
 
 /** Like readProperty in core, but for choices and colours too. */
 export function readAny(clip: Clip, path: string): Value | undefined {
@@ -64,6 +71,8 @@ export function readAny(clip: Clip, path: string): Value | undefined {
     if (node === null || typeof node !== 'object') return undefined;
     node = (node as Record<string, unknown>)[key];
   }
+  // A clip made before a setting of the sound existed has it as a new clip does.
+  if (node === undefined && path.startsWith('audio.')) node = NEW_AUDIO[path.slice(6)];
   return node as Value | undefined;
 }
 

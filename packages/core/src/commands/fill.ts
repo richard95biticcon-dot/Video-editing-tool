@@ -1,0 +1,144 @@
+/** One timeline per row of a table: ads for every product, city or person, from one original. */
+import { z } from 'zod';
+import { retimeWords, wordsText } from '../captions';
+import { changeCard, rewriteCard } from '../cards';
+import { fieldKey, fieldsOf, pictureNamed, readRow, writeLines, writeRow } from '../fill';
+import type { Clip, Sequence } from '../types';
+import { command, CommandError, invoke, type CommandContext } from './define';
+import { editCommands } from './edit';
+import { clipIds } from './schemas';
+import { addCopy, copySequence } from './structure';
+
+/** More than this at once is a mistake more often than a wish. */
+const MOST = 60;
+
+const replaceMedia = editCommands.find((c) => c.name === 'replace_media') as Extract<(typeof editCommands)[number], { name: 'replace_media' }>;
+
+/** Writes a row into a clip. Returns the fields it needed and did not get. */
+function writeClip(clip: Clip, row: ReadonlyMap<string, string>): string[] {
+  const missing: string[] = [];
+  const write = (text: string): string => {
+    const done = writeRow(text, row);
+    missing.push(...done.missing);
+    return done.text;
+  };
+  if (clip.text) {
+    const text = write(clip.text.text);
+    if (text !== clip.text.text) Object.assign(clip, { name: text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), text: { ...clip.text, text } });
+  }
+  if (clip.caption) {
+    const [before, text] = [wordsText(clip.caption.words), write(wordsText(clip.caption.words))];
+    if (text !== before) Object.assign(clip, { name: text, caption: { ...clip.caption, words: retimeWords(clip.caption.words, text) } });
+  }
+  if (clip.card) changeCard(clip, (card) => rewriteCard(card, write));
+  return missing;
+}
+
+/** Puts a row into a copy that is part of the project. Returns what could not be filled in, in words. */
+export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonly<Record<string, string>>): string[] {
+  const row = readRow(values);
+  const gaps: string[] = [];
+  const lacks = (missing: string[], what: string) => gaps.push(`has no ${[...new Set(missing)].join(' and no ')}, so ${what}`);
+  // A lock keeps the original from being changed. This is a copy that is still being made.
+  const locks = seq.tracks.map(({ locked, aiLocked }) => ({ locked, aiLocked }));
+  const open = ctx.project.activeSequenceId;
+  ctx.project.activeSequenceId = seq.id;
+  for (const track of seq.tracks) {
+    Object.assign(track, { locked: false, aiLocked: false });
+    track.clips = track.clips.filter((clip) => {
+      const was = clip.name;
+      const missing = writeClip(clip, row);
+      // Half a sentence is worse than none.
+      if (missing.length) lacks(missing, `"${was}" is left out`);
+      return !missing.length;
+    });
+  }
+  for (const clip of seq.tracks.flatMap((t) => t.clips.filter((c) => c.column))) {
+    const value = row.get(fieldKey(clip.column!)) ?? '';
+    const asset = pictureNamed(ctx.project.assets, value);
+    if (!value) lacks([clip.column!], 'the picture of the original stays');
+    else if (!asset) throw new CommandError(`There is no picture "${value}" in the library.`, 'Add it first, or leave the cell empty to keep the picture of the original. The file behind a web address has to be in the library too, see import_from_web.');
+    else invoke(ctx, replaceMedia, { clipIds: [clip.id], assetId: asset.id });
+  }
+  for (const post of Object.values(seq.posts ?? {})) {
+    for (const key of ['title', 'text'] as const) {
+      const { text, missing } = writeLines(post[key], row);
+      post[key] = text;
+      if (missing.length) lacks(missing, 'the text for the post is shorter');
+    }
+  }
+  ctx.project.activeSequenceId = open;
+  seq.tracks.forEach((track, i) => Object.assign(track, locks[i]));
+  seq.row = { ...values };
+  return [...new Set(gaps)];
+}
+
+export const fillCommands = [
+  command({
+    name: 'set_column', title: 'Picture from a table', group: 'clip',
+    description: 'Marks pictures or videos that fill_table swaps for each row, by the name of the column that holds the file names. null takes the mark off. Texts need no mark: write {price} into them.',
+    input: z.object({ clipIds, column: z.string().trim().min(1).max(60).nullable() }),
+    run(ctx, input) {
+      for (const id of input.clipIds) {
+        const { clip } = ctx.clip(id);
+        if (clip.kind !== 'image' && clip.kind !== 'video') throw new CommandError(`"${clip.name}" is not a picture or video.`, clip.text ? 'Write the field into the text instead, e.g. "Only {price}".' : 'Choose a clip that shows a picture.');
+        if (input.column === null) delete clip.column;
+        else clip.column = input.column;
+      }
+      return { changed: input.clipIds };
+    },
+  }),
+
+  command({
+    name: 'fill_table', title: 'Fill from a table', group: 'sequence',
+    description: 'Makes one copy of a timeline for every row of a table: an ad for each product, price, city or person. First write fields in curly brackets into the texts of the original, such as "Only {price}", and mark the pictures that change with set_column. What is spoken stays the same in all of them. The original stays as it is, and update_versions brings later changes of it into the copies.',
+    input: z.object({
+      sequenceId: z.string().optional().describe('The original. Left out: the open one.'),
+      rows: z.array(z.record(z.string().max(200), z.union([z.string().max(5000), z.number()]))).min(1).describe('The rows by the names of their columns, e.g. { "Name": "Halden 28", "Price": "$79", "Photo": "halden-28.jpg" }. At most 60. A picture is a media id or a file name in the library.'),
+      columns: z.record(z.string(), z.string()).optional().describe('For fields whose column has another name: { "name": "Product title" }. "" for a field that is left empty on purpose.'),
+      name: z.string().trim().min(1).max(200).optional().describe('What the copies are called, e.g. "{name} 9:16". Left out: the name of the original and the first text.'),
+    }),
+    run(ctx, input) {
+      const source = ctx.sequence(input.sequenceId);
+      const fields = fieldsOf(source);
+      if (!fields.length) throw new CommandError(`Nothing in "${source.name}" can be filled in.`, 'Write a field into one of its texts, such as "Only {price}", or mark a picture with set_column.');
+      if (input.rows.length > MOST) throw new CommandError(`That would make ${input.rows.length} timelines at once.`, `Take ${MOST} rows or fewer, and the rest in a second go.`);
+      const headers = [...new Set(input.rows.flatMap((row) => Object.keys(row)))];
+      const chosen = new Map(Object.entries(input.columns ?? {}).map(([field, column]) => [fieldKey(field), column]));
+      const columns = fields.map((field) => {
+        const wanted = chosen.get(fieldKey(field.name));
+        if (wanted === '') return null;
+        const column = headers.find((h) => h === wanted) ?? headers.find((h) => fieldKey(h) === fieldKey(wanted ?? field.name));
+        if (column === undefined) throw new CommandError(`There is no column for {${field.name}}.`, `The columns are ${headers.map((h) => `"${h}"`).join(', ')}. Say which one it is in \`columns\`, or give "" to leave it out.`);
+        return column;
+      });
+      const label = input.name ?? (/\{[^{}]+\}/.test(source.name) ? source.name : `${source.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0]!).name}}`);
+      const taken = new Set(Object.values(ctx.project.sequences).map((s) => s.name));
+      const made = input.rows.flatMap((cells, i) => {
+        const row = Object.fromEntries(Object.entries(cells).map(([key, value]) => [key, String(value).trim()]));
+        const values = Object.fromEntries(fields.map((field, n) => [field.name, (columns[n] && row[columns[n]]) || '']));
+        if (!Object.values(values).some(Boolean)) {
+          ctx.note(`Row ${i + 1} is empty and was left out.`);
+          return [];
+        }
+        const copy = copySequence(source, ctx.newId, ctx.now);
+        // The name may use columns that nothing in the picture needs.
+        const name = writeRow(label, readRow({ ...row, ...values })).text.replace(/\s+/g, ' ').trim().slice(0, 180) || `${source.name} ${i + 1}`;
+        copy.name = name;
+        for (let n = 2; taken.has(copy.name); n++) copy.name = `${name} ${n}`;
+        taken.add(copy.name);
+        addCopy(ctx, source, copy);
+        let gaps: string[];
+        try {
+          gaps = fillSequence(ctx, ctx.project.sequences[copy.id]!, values);
+        } catch (error) {
+          throw error instanceof CommandError ? new CommandError(`Row ${i + 1}: ${error.message}`, error.hint) : error;
+        }
+        for (const gap of gaps) ctx.note(`Row ${i + 1} ${gap}.`);
+        return [{ sequenceId: copy.id, name: copy.name, ...(gaps.length ? { gaps } : {}) }];
+      });
+      if (!made.length) throw new CommandError('Every row of the table is empty.', `It needs values for ${fields.map((f) => `{${f.name}}`).join(', ')}.`);
+      return { sequences: made };
+    },
+  }),
+];

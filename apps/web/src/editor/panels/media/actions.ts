@@ -5,9 +5,8 @@ import { ensureTranscripts, measure, removeBackground } from '../../../ai/action
 import { makeAndWait } from '../../../ai/generate';
 import { api, ApiFailure } from '../../../lib/api';
 import { plural } from '../../../lib/format';
-import { printCombo } from '../../../lib/shortcuts';
 import { showError, toast } from '../../../state/app';
-import { getProject, getSequence, importAssets, mergeAsset, run, runTogether, select, useProjectStore } from '../../../state/project';
+import { getProject, getSequence, importAssets, mergeAsset, run, runTogether, select, undo, useProjectStore } from '../../../state/project';
 import { currentFrame, seek } from '../../../state/transport';
 import { importFiles, pickFiles, whenUsable } from '../../../state/uploads';
 import { openGenerate, openLeft, showInLibrary } from '../../../state/view';
@@ -134,7 +133,7 @@ export function removeNow(ids: readonly string[], withContents: boolean): void {
   });
   if (!done) return;
   setMedia((s) => ({ picked: s.picked.filter((id) => !ids.includes(id)), lead: null, anchor: null, dialog: null, ...(s.source && files.includes(s.source) ? { source: null, large: false } : {}) }));
-  toast(`${what[0]!.toUpperCase()}${what.slice(1)} deleted.`, { detail: `${printCombo('mod+z')} brings ${files.length + folders.length === 1 ? 'it' : 'them'} back.` });
+  toast(`${what[0]!.toUpperCase()}${what.slice(1)} deleted.`, { action: { label: 'Undo', run: undo } });
 }
 
 /** Opens the sequence a file is used on, at the clip that uses it. */
@@ -170,10 +169,15 @@ function swapEverywhere(lost: Asset, freshId: string): void {
   const done = runTogether(`Replace "${lost.name}"`, (o) => {
     for (const sequenceId of new Set(places.map((p) => p.sequenceId))) {
       if (getProject().activeSequenceId !== sequenceId) run('activate_sequence', { sequenceId }, o);
-      for (const { clipId } of places.filter((p) => p.sequenceId === sequenceId)) run('replace_media', { clipIds: [clipId], assetId: freshId, from: findClip(getSequence(), clipId)!.clip.sourceIn }, o);
+      for (const { clipId } of places.filter((p) => p.sequenceId === sequenceId)) {
+        const { card, sourceIn } = findClip(getSequence(), clipId)!.clip;
+        if (card) run('set_card', { clipIds: [clipId], fields: Object.fromEntries(Object.keys(card.fields).filter((key) => card.fields[key] === lost.id).map((key) => [key, freshId])) }, o);
+        else run('replace_media', { clipIds: [clipId], assetId: freshId, from: sourceIn }, o);
+      }
     }
     if (getProject().activeSequenceId !== activeSequenceId) run('activate_sequence', { sequenceId: activeSequenceId }, o);
     if (project.brand.logoAssetId === lost.id) run('set_brand', { logoAssetId: freshId }, o);
+    if (project.clip.recipe.backdropAssetId === lost.id) run('set_clip_settings', { recipe: { backdropAssetId: freshId } }, o);
     run('remove_assets', { assetIds: [lost.id] }, o);
   });
   if (done) toast(`"${lost.name}" was replaced.`, { tone: 'ok', detail: places.length ? `${plural(places.length, 'clip')} now ${places.length === 1 ? 'uses' : 'use'} the new file.` : 'It was not used on a timeline.' });

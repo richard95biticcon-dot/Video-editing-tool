@@ -1,6 +1,7 @@
 /** Tools between Claude and the person: a plan to agree on, showing something, switching screens, taking everything back. */
 import { findClip, secondsToFrames } from '@cutroom/core';
 import { z } from 'zod';
+import { showSource } from '../../editor/sourceLink';
 import { ApiFailure } from '../../lib/api';
 import { go, projectPath } from '../../lib/router';
 import { getProject, getSequence, run, select } from '../../state/project';
@@ -33,10 +34,11 @@ export const aroundTools = [
       at: z.number().min(0).optional().describe('Seconds on the timeline.'),
       clipIds: z.array(id).max(50).optional(),
       assetId: id.optional(),
+      sourceAt: z.number().min(0).optional().describe('With assetId: opens the file in the source viewer at this second of the file, for "show me the original of this shot" or "where in the recording is that".'),
       screen: z.enum(['edit', 'ads', 'clips']).optional(),
     }),
     title: ({ screen, clipIds, assetId }) => (assetId ? 'Pointing out a file' : clipIds?.length ? 'Selecting clips' : screen ? 'Switching screens' : 'Moving to the right place'),
-    run({ sequenceId, at, clipIds, assetId, screen }) {
+    run({ sequenceId, at, clipIds, assetId, sourceAt, screen }) {
       if (sequenceId && sequenceId !== getSequence().id) run('activate_sequence', { sequenceId }, { actor: 'ai', strict: true });
       const seq = getSequence();
       const missing = clipIds?.find((clipId) => !findClip(seq, clipId));
@@ -46,8 +48,13 @@ export const aroundTools = [
       if (at !== undefined) seek(secondsToFrames(at, seq.fps));
       else if (clipIds?.length) seek(findClip(seq, clipIds[0]!)!.clip.start);
       if (assetId) {
-        if (!getProject().assets[assetId]) throw new ApiFailure('not_found', `There is no media "${assetId}".`, undefined, 404);
-        showInLibrary(assetId);
+        const asset = getProject().assets[assetId];
+        if (!asset) throw new ApiFailure('not_found', `There is no media "${assetId}".`, undefined, 404);
+        if (sourceAt === undefined || asset.status !== 'ready' || !['video', 'audio', 'image'].includes(asset.kind)) showInLibrary(assetId);
+        else {
+          go(projectPath(getProject().id, 'edit'));
+          showSource(assetId, Math.min(sourceAt, asset.duration));
+        }
       }
       return { text: 'Shown.', ...(clipIds ? { clipIds } : {}), ...(at === undefined ? {} : { at }) };
     },

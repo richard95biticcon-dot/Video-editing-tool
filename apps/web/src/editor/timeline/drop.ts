@@ -1,13 +1,17 @@
 /** What happens when something is let go over the timeline. */
-import { clipEnd, exactFps, findClip, motionPreset, transitionDef, type Clip } from '@cutroom/core';
+import { clipEnd, exactFps, findClip, isEmptyPlace, isKeptClosed, motionPreset, nearestCut, transitionDef, type Clip, type Track } from '@cutroom/core';
 import type { DragEvent } from 'react';
 import { dragged, type DragPayload } from '../../lib/drag';
+import { printCombo } from '../../lib/shortcuts';
 import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, select } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import { importFiles, whenUsable, type PickedFile } from '../../state/uploads';
 import { useView } from '../../state/view';
 import { addToTimeline } from '../actions';
+import { fillPlaces, placeAt, shotsFrom } from '../places';
+import { fitInto, type Part } from '../sourceLink';
+import { fitWords, receiving, slotOn, type Slot } from '../where';
 import { snap, snapPoints } from './geometry';
 import { frameAt, ppf, trackAt, useDragUi } from './view';
 
@@ -17,6 +21,19 @@ export interface DropPlace {
   trackId?: string;
   newTrack?: 'video' | 'audio';
   mode: 'place' | 'insert' | 'overwrite';
+  /** With both keys held: the place it is fitted into by its speed. Null where there is nothing to fill. */
+  fill?: Slot | null;
+  /** The empty place that takes it. */
+  into?: Clip;
+}
+
+const KEYS = `${printCombo('mod')} insert, ${printCombo('alt')} overwrite, both fit to fill`;
+
+/** The one file in the air, for modes that need its length. */
+function partOf(payload: DragPayload | null): Part | null {
+  if (payload?.type === 'part') return payload;
+  const asset = payload?.type === 'assets' && payload.ids.length === 1 ? getProject().assets[payload.ids[0]!] : undefined;
+  return asset ? { assetId: asset.id, name: asset.name } : null;
 }
 
 const clipUnder = (e: DragEvent): Clip | null => {
@@ -37,29 +54,48 @@ function measure(payload: DragPayload | null): { frames: number; kind: 'video' |
     };
   }
   if (payload?.type === 'build') return { frames: Math.round(payload.seconds * exactFps(fps)), kind: payload.kind };
+  if (payload?.type === 'part') return { frames: Math.max(1, Math.round((payload.to - payload.from) * exactFps(fps))), kind: payload.use === 'sound' || project.assets[payload.assetId]?.kind === 'audio' ? 'audio' : 'video' };
   return { frames: Math.round(3 * fps), kind: payload ? 'video' : null };
 }
 
 /** Shows where a drop would land and returns it. */
 export function ghostFor(e: DragEvent): DropPlace {
   const payload = dragged();
-  if (payload && (payload.type === 'effect' || payload.type === 'look' || payload.type === 'motion' || payload.type === 'transition')) {
+  if (payload && (payload.type === 'effect' || payload.type === 'look' || payload.type === 'motion' || payload.type === 'dress' || payload.type === 'transition')) {
     useDragUi.setState({ hint: { x: e.clientX, y: e.clientY, text: dropLabel(payload, e) }, ghost: null, guide: null });
     return { frame: frameAt(e.clientX), mode: 'place' };
   }
   const { frames, kind } = measure(payload);
   const seq = getSequence();
   const raw = frameAt(e.clientX);
-  const { delta, at } = useView.getState().snapping && !e.shiftKey ? snap([raw, raw + frames], 0, snapPoints(getProject(), seq, new Set(), currentFrame()), 9 / ppf()) : { delta: 0, at: null };
-  const frame = Math.max(0, raw + delta);
   const under = trackAt(e.clientY);
-  const mode = e.ctrlKey || e.metaKey ? 'insert' : e.altKey ? 'overwrite' : 'place';
   // The captions' own track is for captions: a title dropped there would sit between the spoken lines.
   const fits = typeof under === 'object' && !under.locked && under.role !== 'captions' && (kind === null || under.kind === kind);
+  const part = partOf(payload);
+  if (part && (e.ctrlKey || e.metaKey) && e.altKey) {
+    const fill = fits ? slotOn(seq, under, raw) : null;
+    const still = getProject().assets[part.assetId]?.kind === 'image';
+    useDragUi.setState({
+      guide: null, hint: { x: e.clientX, y: e.clientY, text: fill ? `Fit into ${fitWords(fill, still ? null : frames / exactFps(seq.fps), seq.fps)}` : 'Hold it over a gap or a clip to fit it in' },
+      ghost: fill && { trackId: fill.trackId!, start: fill.start, duration: fill.end - fill.start },
+    });
+    return { frame: raw, mode: 'place', fill };
+  }
+  const into = fits && (!payload || payload.type === 'assets' || (payload.type === 'part' && payload.use === 'both')) && !(e.ctrlKey || e.metaKey || e.altKey) ? placeAt(under, raw) : undefined;
+  if (into) {
+    const places = shotsFrom(seq, into).slice(0, payload?.type === 'assets' ? payload.ids.length : 1).flat().length;
+    useDragUi.setState({ guide: null, hint: { x: e.clientX, y: e.clientY, text: places > 1 ? `Fill ${places} places` : 'Fill this place' }, ghost: { trackId: (under as Track).id, start: into.start, duration: into.duration } });
+    return { frame: into.start, mode: 'place', trackId: (under as Track).id, into };
+  }
+  const { delta, at } = useView.getState().snapping && !e.shiftKey ? snap([raw, raw + frames], 0, snapPoints(getProject(), seq, new Set(), currentFrame()), 9 / ppf()) : { delta: 0, at: null };
+  // A track without gaps takes new clips between the others.
+  const between = fits && !e.altKey && isKeptClosed(seq, under);
+  const mode = e.ctrlKey || e.metaKey || between ? 'insert' : e.altKey ? 'overwrite' : 'place';
+  const frame = between ? nearestCut(under, raw) : Math.max(0, raw + delta);
   const newTrack = kind && under === 'above' && kind === 'video' ? 'video' : kind && under === 'below' && kind === 'audio' ? 'audio' : undefined;
-  const fallback = seq.tracks.find((t) => t.kind === (kind ?? 'video') && t.role === (kind === 'audio' ? 'music' : 'main'));
+  const fallback = receiving(seq, kind ?? 'video') ?? seq.tracks.find((t) => t.kind === 'audio' && t.role === 'music');
   useDragUi.setState({
-    guide: at, hint: { x: e.clientX, y: e.clientY, text: mode === 'insert' ? 'Insert' : mode === 'overwrite' ? 'Overwrite' : newTrack ? 'New track' : 'Add' },
+    guide: between ? null : at, hint: { x: e.clientX, y: e.clientY, text: mode === 'insert' ? 'Insert' : mode === 'overwrite' ? 'Overwrite' : newTrack ? 'New track' : 'Add', ...(part && !e.altKey && !(e.ctrlKey || e.metaKey) ? { keys: KEYS } : {}) },
     ghost: { trackId: newTrack ? `new-${newTrack}` : fits ? under.id : (fallback?.id ?? ''), start: frame, duration: frames },
   });
   return { frame, mode, ...(fits ? { trackId: under.id } : {}), ...(newTrack ? { newTrack } : {}) };
@@ -76,7 +112,24 @@ const nearStart = (e: DragEvent, clip: Clip): boolean => frameAt(e.clientX) - cl
 export function dropPayload(payload: DragPayload, e: DragEvent, place: DropPlace): void {
   const at = place.frame / exactFps(getSequence().fps);
   const on = place.trackId ? { trackId: place.trackId } : {};
+  const part = partOf(payload);
+  if (part && place.fill !== undefined) {
+    if (place.fill) fitInto(place.fill, part);
+    else toast('There is nothing to fill here.', { detail: 'Let it go over a gap between two clips, or over the clip it should replace.' });
+    return;
+  }
+  if (place.into) {
+    if (payload.type === 'assets') fillPlaces(place.into, payload.ids);
+    else if (payload.type === 'part') fillPlaces(place.into, [payload.assetId], payload.from);
+    return;
+  }
   switch (payload.type) {
+    case 'part':
+      withTrack(place, (trackId) => {
+        const made = run('add_clip', { assetId: payload.assetId, name: payload.name, from: payload.from, to: payload.to, part: payload.use, at, mode: place.mode, ...(trackId ? { trackId } : {}) });
+        if (made) select([made.output.clipId]);
+      });
+      return;
     case 'assets':
       withTrack(place, (trackId) => void addToTimeline(payload.ids, place.mode, trackId, place.frame));
       return;
@@ -109,6 +162,7 @@ export function dropPayload(payload: DragPayload, e: DragEvent, place: DropPlace
   }
   if (payload.type === 'effect') run('add_effect', { clipIds: [clip.id], type: payload.id });
   else if (payload.type === 'look') run('set_color', { clipIds: [clip.id], lut: payload.id });
+  else if (payload.type === 'dress') payload.use(clip);
   else if (payload.type === 'motion') run('set_motion', { clipIds: [clip.id], [payload.slot ?? (motionPreset(payload.id)?.kind === 'inout' ? 'in' : 'loop')]: { id: payload.id } });
   else {
     // Dropped on the right half of a clip it belongs to the cut after it, which the next clip owns.
@@ -145,7 +199,10 @@ export async function dropFiles(files: PickedFile[], place: DropPlace): Promise<
     const sound = ready.every((a) => a.kind === 'audio');
     const track = place.trackId ? getSequence().tracks.find((t) => t.id === place.trackId) : undefined;
     const suits = track && (track.kind === 'audio') === sound;
-    addToTimeline(ready.map((a) => a.id), place.mode, suits ? track.id : undefined, place.frame);
+    // Reading a long file takes a while. Somebody may have filled the place in the meantime.
+    const into = place.into && findClip(getSequence(), place.into.id)?.clip;
+    if (into && suits && isEmptyPlace(into)) fillPlaces(into, ready.map((a) => a.id));
+    else addToTimeline(ready.map((a) => a.id), place.mode, suits ? track.id : undefined, place.frame);
   } catch (error) {
     showError(error);
   }

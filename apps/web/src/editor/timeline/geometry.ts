@@ -1,6 +1,6 @@
 import { allClips, clipEnd, exactFps, frameOfSourceTime, sequenceDuration, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
 
-export const HEADER = 172;
+export const HEADER = 188;
 export const RULER = 26;
 /** Pixels per second. Three hours fit into the window at the smallest. */
 export const MIN_ZOOM = 0.1;
@@ -72,6 +72,7 @@ export type ClipLook = 'video' | 'image' | 'audio' | 'music' | 'text' | 'caption
 export function clipLook(clip: Clip, track: Pick<Track, 'role'>): ClipLook {
   switch (clip.kind) {
     case 'solid':
+    case 'card':
       return 'shape';
     case 'audio':
       return track.role === 'music' ? 'music' : 'audio';

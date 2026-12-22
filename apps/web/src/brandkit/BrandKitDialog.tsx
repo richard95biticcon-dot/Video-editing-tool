@@ -3,6 +3,7 @@ import { ArrowRight, Pipette, Plus, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AssetSlot, CaptionSample, FontSelect, TextSample, VoicePicker } from '../kit';
 import { cx } from '../lib/format';
+import { YourBrands } from '../shelf';
 import { showError, toast } from '../state/app';
 import { endLive, getProject, liveEdit, run, useProject } from '../state/project';
 import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, TextArea } from '../ui';
@@ -40,6 +41,7 @@ function Kit() {
   return (
     <div className={css.kit}>
       <div className={css.form}>
+        <YourBrands />
         <Part title="Name and logo">
           <div className={css.pair}>
             <Field label="Brand name">{(id) => <Input id={id} value={brand.name} maxLength={200} placeholder="Halden" onChange={(e) => saveLive({ name: e.target.value })} onBlur={endLive} />}</Field>

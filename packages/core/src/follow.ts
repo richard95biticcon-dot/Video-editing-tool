@@ -1,0 +1,230 @@
+/** Turns where something was seen in a film into points in time on a clip, few enough to be changed by hand. */
+import type { CommandContext } from './commands/define';
+import { sampleKeyframes } from './ease';
+import { makeLayer } from './evaluate';
+import { clipSize, type Size } from './layout';
+import { chainMaps, pictureInBox, pictureOnCanvas, spotOnCanvas, type Spot } from './picture';
+import { readProperty, writeProperty } from './properties';
+import { exactFps } from './time';
+import { positionOfSourceTime, sourceTimeAt } from './timeline';
+import type { Clip, Keyframe, Track } from './types';
+
+/** Where something was in one frame. `t` is when that frame begins, in seconds of the file. */
+export interface Sighting extends Spot {
+  t: number;
+}
+
+/** An unbroken stretch, one sighting after the other. */
+export type Run = readonly Sighting[];
+
+/** Values of one frame, or null while there is nothing to see. */
+type Moments = (readonly number[] | null)[];
+
+const SAME = 1e-3;
+/** Sightings closer than this are frames, and a frame stays on screen until the next one. Further apart they are samples to go between. */
+const FRAME = 0.07;
+
+const spotKeys = ['x', 'y', 'width', 'height', 'turn'] as const;
+const between = (a: Sighting, b: Sighting, t: number): Spot => {
+  const p = Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t || 1)));
+  return Object.fromEntries(spotKeys.map((key) => [key, a[key] + (b[key] - a[key]) * p])) as unknown as Spot;
+};
+
+/** What was seen at a moment of the file, or null when it was out of sight. */
+export function sightingAt(runs: readonly Run[], time: number): Spot | null {
+  for (const run of runs) {
+    const [first, last] = [run[0]!, run[run.length - 1]!];
+    const length = run.length > 1 ? Math.min(FRAME, (last.t - first.t) / (run.length - 1)) : FRAME;
+    if (time < first.t - SAME || time >= last.t + length - SAME) continue;
+    let i = 0;
+    while (i < run.length - 1 && run[i + 1]!.t <= time + SAME) i++;
+    const [a, b] = [run[i]!, run[i + 1]];
+    return b && b.t - a.t > FRAME ? between(a, b, time) : a;
+  }
+  return null;
+}
+
+/** The same for every frame of a clip. */
+export const spotsOf = (clip: Clip, runs: readonly Run[], fps: number): (Spot | null)[] =>
+  Array.from({ length: clip.duration }, (_, frame) => (clip.kind === 'image' ? (runs[0]?.[0] ?? null) : sightingAt(runs, sourceTimeAt(clip, frame, fps))));
+
+/**
+ * The frames that are enough to say how values change, when lines between them may be off by the tolerance. All values of a
+ * moment share their frames, so that a point in time can be moved as a whole.
+ */
+function corners(values: readonly (readonly number[])[], tolerance: readonly number[]): number[] {
+  const kept = new Set([0, values.length - 1]);
+  const open: [number, number][] = [[0, values.length - 1]];
+  while (open.length) {
+    const [a, b] = open.pop()!;
+    const [from, to] = [values[a]!, values[b]!];
+    let [worst, at] = [1, -1];
+    for (let i = a + 1; i < b; i++) {
+      const p = (i - a) / (b - a);
+      for (let c = 0; c < tolerance.length; c++) {
+        const off = Math.abs(values[i]![c]! - from[c]! - (to[c]! - from[c]!) * p) / tolerance[c]!;
+        if (off > worst) [worst, at] = [off, i];
+      }
+    }
+    if (at < 0) continue;
+    kept.add(at);
+    open.push([a, at], [at, b]);
+  }
+  return [...kept].sort((a, b) => a - b);
+}
+
+const round = (v: number): number => Math.round(v * 1e5) / 1e5;
+
+/**
+ * Points in time for values that are known at every frame. While nothing is seen, the values in `gone` are 0 and the others
+ * stay as they were. A value that never changes gets no points.
+ */
+export function keysFor(moments: Moments, tolerance: readonly number[], gone: ReadonlySet<number> = new Set()): { base: number[]; keys: Keyframe[][] } {
+  const keys: Keyframe[][] = tolerance.map(() => []);
+  const vanish = (t: number) => gone.forEach((c) => keys[c]!.push({ t, v: 0, ease: 'hold' }));
+  let base: readonly number[] | undefined;
+  for (let start = 0; start < moments.length; start++) {
+    if (!moments[start]) continue;
+    let end = start;
+    while (moments[end + 1]) end++;
+    const seen = moments.slice(start, end + 1) as (readonly number[])[];
+    base ??= seen[0]!;
+    if (start > 0 && !keys[0]!.length) vanish(0);
+    for (const i of corners(seen, tolerance)) {
+      const ease = start + i === end && end < moments.length - 1 ? 'hold' : 'linear';
+      seen[i]!.forEach((v, c) => keys[c]!.push({ t: start + i, v: round(v), ease }));
+    }
+    if (end < moments.length - 1) vanish(end + 1);
+    start = end;
+  }
+  return {
+    base: (base ?? tolerance.map(() => 0)).map(round),
+    keys: keys.map((list, c) => (list.some((k) => Math.abs(k.v - list[0]!.v) > tolerance[c]!) ? list : [])),
+  };
+}
+
+/** Lays what was seen now over what is there already. A new stretch counts for its own frames only. */
+export const overlay = (before: Moments, now: Moments): Moments => now.map((moment, i) => moment ?? before[i] ?? null);
+
+/** Reads values back from their points in time, for every frame or for the ones given. Null where one of the values in `gone` is 0. */
+export function momentsOf(clip: Clip, paths: readonly string[], gone: ReadonlySet<number> = new Set(), frames: readonly number[] = Array.from({ length: clip.duration }, (_, i) => i)): Moments {
+  const base = paths.map((path) => readProperty(clip, path) ?? 0);
+  return frames.map((frame) => {
+    const values = paths.map((path, c) => sampleKeyframes(clip.keyframes[path], frame, base[c]!));
+    return values.some((v, c) => gone.has(c) && v <= 0) ? null : values;
+  });
+}
+
+/** Sizes of a place to hide or to cut out, with some room around it. */
+export const grown = <S extends Spot>(spot: S, by: number): S => ({ ...spot, width: spot.width * by, height: spot.height * by });
+
+/** Where a mask has to be so that it lies on the spots: masks are measured in what is left of the clip after cropping. */
+export function maskMoments(clip: Clip, track: Track, spots: readonly (Spot | null)[], natural: Size | null, canvas: Size, fps: number): Moments {
+  return spots.map((spot, frame) => {
+    if (!spot) return null;
+    const { clip: now, sourceTime } = makeLayer(clip, track, clip.start + frame, fps);
+    const { width, height } = clipSize(now, natural, canvas);
+    const box = spotOnCanvas(chainMaps(pictureInBox(now, sourceTime), { x: [width, 0, 0], y: [0, height, 0] }), spot);
+    const { left, top, right, bottom } = now.crop;
+    const [wide, tall] = [Math.max(0.01, 1 - left - right), Math.max(0.01, 1 - top - bottom)];
+    return [(box.cx / width - left) / wide, (box.cy / height - top) / tall, box.width / width / wide, box.height / height / tall, box.rotation];
+  });
+}
+
+/** Evens out the small jitter of measuring, which nobody sees on a blur but everybody on a word. Never across a gap. */
+function calmed(moments: Moments, sigmas: readonly number[]): Moments {
+  return moments.map((moment, i) => moment && moment.map((_, c) => {
+    const sigma = sigmas[c]!;
+    let [sum, total] = [0, 0];
+    // As far on one side as on the other, so that the ends stay where they are.
+    for (let r = 0; r <= Math.ceil(sigma * 2.5) && moments[i - r] && moments[i + r]; r++) {
+      const w = Math.exp(-(r * r) / (2 * sigma * sigma)) * (r ? 1 : 0.5);
+      sum += w * (moments[i - r]![c]! + moments[i + r]![c]!);
+      total += 2 * w;
+    }
+    return sum / total;
+  }));
+}
+
+/** Position, scale and rotation. */
+export const ALONG = ['transform.x', 'transform.y', 'transform.scale', 'transform.rotation'] as const;
+
+/**
+ * How another clip has to move to stay in the same place on the thing that was followed. It is taken to be in the right place
+ * at `at`, a frame of the timeline. Null for the frames in which the thing is not seen.
+ */
+export function alongMoments(target: Clip, followed: { clip: Clip; track: Track; spots: readonly (Spot | null)[]; natural: Size | null }, at: number, along: { size: boolean; turn: boolean }, canvas: Size, fps: number): Moments {
+  const { clip, track, spots, natural } = followed;
+  const places = calmed(spots.map((spot, frame) => {
+    if (!spot) return null;
+    const box = spotOnCanvas(pictureOnCanvas(makeLayer(clip, track, clip.start + frame, fps), natural, canvas), spot);
+    return [box.cx, box.cy, Math.sqrt(Math.max(1, box.width * box.height)), box.rotation];
+  }), [1.5, 1.5, 4, 4]);
+  const known = places.flatMap((place, i) => (place ? [i] : []));
+  if (!known.length) return Array.from({ length: target.duration }, () => null);
+  const wanted = at - clip.start;
+  const [x0, y0, size0, turn0] = places[known.reduce((a, b) => (Math.abs(b - wanted) < Math.abs(a - wanted) ? b : a))]! as [number, number, number, number];
+  const [restX, restY, scale, rotation] = momentsOf(target, ALONG, new Set(), [at - target.start])[0] as [number, number, number, number];
+  const [awayX, awayY] = [(0.5 + restX) * canvas.width - x0, (0.5 + restY) * canvas.height - y0];
+  return Array.from({ length: target.duration }, (_, i) => {
+    const place = places[target.start + i - clip.start];
+    if (!place) return null;
+    const [x, y, size, turn] = place as [number, number, number, number];
+    const k = along.size ? size / size0 : 1;
+    const by = along.turn ? turn - turn0 : 0;
+    const [c, s] = [k * Math.cos((by * Math.PI) / 180), k * Math.sin((by * Math.PI) / 180)];
+    return [(x + c * awayX - s * awayY) / canvas.width - 0.5, (y + s * awayX + c * awayY) / canvas.height - 0.5, scale * k, rotation + by];
+  });
+}
+
+/** Gives a clip the values and the points in time that were worked out for these properties, and takes the ones it had. */
+export function putKeys(clip: Clip, paths: readonly string[], { base, keys }: { base: readonly number[]; keys: readonly Keyframe[][] }): void {
+  paths.forEach((path, c) => {
+    writeProperty(clip, path, base[c]!);
+    if (keys[c]!.length) clip.keyframes[path] = keys[c]!.map((key) => ({ ...key, seen: true }));
+    else delete clip.keyframes[path];
+  });
+}
+
+/** Whether a path was found by following something. By hand it is then moved as a whole, so that it stays the same path. */
+export const isFollowed = (keys: readonly Keyframe[] | undefined): boolean => keys !== undefined && keys.length > 1 && keys.filter((k) => k.seen).length > keys.length / 2;
+
+/** How far lines between points may be off: fractions of the picture, and degrees. */
+export const PLACE = 0.0012;
+export const TURN = 0.4;
+
+export const MASK = ['mask.x', 'mask.y', 'mask.width', 'mask.height', 'mask.rotation'] as const;
+export const spotPaths = (effectId: string): string[] => spotKeys.map((key) => `effects.${effectId}.${key}`);
+/** Width and height: where they are 0, a place is hidden. */
+export const SIZES: ReadonlySet<number> = new Set([2, 3]);
+export const TOLERANCE = [PLACE, PLACE, PLACE * 2, PLACE * 2, TURN];
+
+/**
+ * Keeps what follows something in the picture on the same moments of the film after a clip got another speed, direction or
+ * starting point. Other animation belongs to the clip, not to its film, and stays where it is.
+ */
+export function keepOnFilm({ project, fps }: Pick<CommandContext, 'project' | 'fps'>, clip: Clip, before: Clip): void {
+  if (!before.speed || !Object.keys(clip.keyframes).length) return;
+  const moves = (paths: readonly string[]) => clip.keyframes[paths[0]!]?.length && clip.keyframes[paths[1]!]?.length;
+  // A mask that moves both ways follows something. One that only slides or grows is how the clip comes in.
+  const followers = [MASK, ...clip.effects.filter((e) => e.type === 'spot').map((e) => spotPaths(e.id))].filter(moves);
+  if (!followers.length) return;
+  const film = exactFps((clip.sequenceId ? project.sequences[clip.sequenceId]?.fps : project.assets[clip.assetId ?? '']?.fps) || fps);
+  const skipped = before.speed > 1 || before.ramp !== undefined;
+  const old = Array.from({ length: clip.duration }, (_, frame) => {
+    // The middle of the frame of the film that is shown, and which frame of the clip showed it before.
+    const middle = (Math.floor(sourceTimeAt(clip, frame, fps) * film + 1e-3) + 0.5) / film;
+    const at = positionOfSourceTime(before, middle, fps) - before.start - 0.5;
+    return skipped ? at : Math.round(at);
+  });
+  for (const paths of followers) {
+    const moments = momentsOf(before, paths, SIZES, old);
+    if (moments.some(Boolean)) putKeys(clip, paths, keysFor(moments, TOLERANCE, SIZES));
+  }
+}
+
+/** When something is first and last seen, in frames of the clip. */
+export function seenBetween(moments: Moments): { first: number; last: number } | null {
+  const first = moments.findIndex(Boolean);
+  return first < 0 ? null : { first, last: moments.findLastIndex(Boolean) };
+}

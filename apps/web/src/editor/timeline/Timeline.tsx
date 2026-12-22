@@ -1,5 +1,5 @@
 import { sequenceDuration, transitionDef, transitionWindows, type Track } from '@cutroom/core';
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
 import { getSequence, useProject, useProjectStore, useSequence } from '../../state/project';
@@ -98,7 +98,7 @@ export function Timeline() {
   const entries = (): MenuEntry[] => (menuAt.current ? menuFor(menuAt.current.target, menuAt.current.x, (track) => trackMenu(track, () => document.querySelector<HTMLElement>(`[data-track-header="${track.id}"] [title]`)?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })))) : []);
 
   return (
-    <section className={css.timeline} aria-label="Timeline" data-tool={tool}>
+    <section className={css.timeline} aria-label="Timeline" data-tool={tool} style={{ '--header': `${HEADER}px` } as CSSProperties}>
       <Toolbar />
       <RightClick entries={entries}>
         <div
@@ -262,7 +262,8 @@ function Feedback({ ppf }: { ppf: number }) {
     <>
       {guide !== null && <div className={css.guide} style={{ transform: `translateX(${guide * ppf}px)` }} />}
       {marquee && <div className={css.marquee} style={{ left: marquee.x, top: marquee.y, width: marquee.width, height: marquee.height }} />}
-      {hint && <div className={css.hint} style={{ left: hint.x + 14, top: hint.y + 18 }}>{hint.text}</div>}
+      {/* Close to the right edge of the window it stands on the other side of the pointer. */}
+      {hint && <div className={css.hint} style={{ ...(hint.x > innerWidth - 300 ? { right: innerWidth - hint.x + 10 } : { left: hint.x + 14 }), top: hint.y + 18 }}>{hint.text}{hint.keys && <small>{hint.keys}</small>}</div>}
     </>
   );
 }

@@ -1,5 +1,5 @@
 /** Hands out the picture of every clip at every moment: decoded video frames, stills and lookup tables. */
-import type { Asset, Clip, MediaNeed, Project } from '@cutroom/core';
+import { decodePeaks, type Asset, type Clip, type MediaNeed, type Peaks, type Project } from '@cutroom/core';
 import type { Lut, MediaUrl, Picture, PictureSource } from '../contract';
 import type { EncodedPacket } from 'mediabunny';
 import { describeProblem, MediaError, PieceCache } from './range';
@@ -14,6 +14,8 @@ const FILE_CACHE = 64 * 1024 * 1024;
 const STILL_CACHE = 256 * 1024 * 1024;
 const TIME_LIMIT_MS = 60_000;
 const RETRY_AFTER_MS = 2_000;
+/** For a file without a waveform. */
+const FLAT: Peaks = { sampleRate: 48_000, bucket: 480, data: new Uint8Array() };
 
 export interface PicturesOptions {
   mediaUrl: MediaUrl;
@@ -22,7 +24,7 @@ export interface PicturesOptions {
   parseLut: (text: string) => Lut;
   /** Something arrived: a frame, a still, an error. */
   onChange?: () => void;
-  /** A colour table arrived, so frames drawn before look different now. */
+  /** A colour table or a waveform arrived, so frames drawn before look different now. */
   onLook?: () => void;
   onProblem?: (assetId: string, message: string) => void;
 }
@@ -164,6 +166,7 @@ export class Pictures implements PictureSource {
   private readonly feeds = new Map<string, Feed>();
   private readonly stills = new Map<string, Loaded<ImageBitmap>>();
   private readonly luts = new Map<string, Loaded<Lut>>();
+  private readonly waves = new Map<string, Loaded<Peaks>>();
   private readonly waiting = new Set<() => void>();
   private readonly reported = new Set<string>();
   private disposed = false;
@@ -249,14 +252,19 @@ export class Pictures implements PictureSource {
     return this.loadLut(asset).value;
   }
 
+  peaks(asset: Asset): Peaks | null {
+    const { value, error } = this.loadWave(asset);
+    return error ? FLAT : value;
+  }
+
   /** Makes sure every table used by these clips is here, and throws when one cannot be read. */
-  async loadLuts(assets: Asset[], signal?: AbortSignal): Promise<void> {
-    for (const asset of assets) {
-      for (let entry = this.loadLut(asset); !entry.value; entry = this.loadLut(asset)) {
-        if (entry.error) throw new Error(describeProblem(asset, entry.error));
-        await this.change(signal);
-      }
-    }
+  loadLuts(assets: Asset[], signal?: AbortSignal): Promise<void> {
+    return this.await((asset) => this.loadLut(asset), assets, signal);
+  }
+
+  /** The same for the waveforms of these files. */
+  loadWaves(assets: Asset[], signal?: AbortSignal): Promise<void> {
+    return this.await((asset) => this.loadWave(asset), assets, signal);
   }
 
   dispose(): void {
@@ -264,7 +272,7 @@ export class Pictures implements PictureSource {
     for (const feed of this.feeds.values()) feed.close();
     for (const { value } of this.stills.values()) value?.close();
     for (const track of this.tracks.values()) track.then((t) => t.dispose(), () => {});
-    for (const map of [this.feeds, this.stills, this.luts, this.tracks]) map.clear();
+    for (const map of [this.feeds, this.stills, this.luts, this.waves, this.tracks]) map.clear();
     this.files.clear();
     this.changed();
   }
@@ -386,6 +394,25 @@ export class Pictures implements PictureSource {
       }
     }).then(() => entry.value && this.options.onLook?.());
     return entry;
+  }
+
+  private loadWave(asset: Asset): Loaded<Peaks> {
+    const url = this.options.mediaUrl(asset, 'peaks');
+    const known = this.waves.get(asset.id);
+    if (known && this.options.mediaUrl(known.asset, 'peaks') === url && (known.asset === asset || !known.error)) return known;
+    const entry: Loaded<Peaks> = { asset, value: url ? null : FLAT, error: null, bytes: 0, turn: this.turn };
+    this.waves.set(asset.id, entry);
+    if (url) void this.fill(this.waves, entry, async () => decodePeaks(new Uint8Array(await (await fetchWhole(url)).arrayBuffer()))).then(() => entry.value && this.options.onLook?.());
+    return entry;
+  }
+
+  private async await(load: (asset: Asset) => Loaded<unknown>, assets: Asset[], signal?: AbortSignal): Promise<void> {
+    for (const asset of assets) {
+      for (let entry = load(asset); !entry.value; entry = load(asset)) {
+        if (entry.error) throw new Error(describeProblem(asset, entry.error));
+        await this.change(signal);
+      }
+    }
   }
 
   private async fill<T>(from: Map<string, Loaded<T>>, entry: Loaded<T>, load: () => Promise<T | null>): Promise<void> {

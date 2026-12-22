@@ -5,7 +5,7 @@ import { getSequence, run, runEdits, useProjectStore, type Edit } from '../../..
 import { captionTrack, emphasised, isSpoken, layAgain, wordsOn } from './lines';
 
 /** Lays the captions out again. Spoken ones are made from the recording, others from their own words. */
-function again(style: CaptionStyle, preset?: string): Edit[] {
+export function again(style: CaptionStyle, preset?: string): Edit[] {
   const seq = getSequence();
   const track = captionTrack(seq)!;
   const assetIds = new Set(track.clips.flatMap((c) => c.caption?.words ?? []).flatMap((w) => (w.ref ? [w.ref.slice(0, w.ref.lastIndexOf(':'))] : [])));

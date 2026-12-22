@@ -4,24 +4,25 @@ import { madeClips } from './made';
 import { draftPosts, heardOn } from './posts';
 
 const asset = makeAsset({ id: 'ast_talk', kind: 'video', name: 'Talk.mp4', status: 'ready', duration: 600, width: 1920, height: 1080, hasAudio: true, hasTranscript: true });
+const soundOnly = makeAsset({ ...asset, kind: 'audio', name: 'Talk.mp3', width: 0, height: 0, hasVideo: false });
 const words = Array.from({ length: 1200 }, (_, i) => ({ text: i % 8 === 7 ? `word${i}.` : `word${i}`, start: i * 0.5, end: i * 0.5 + 0.42 }));
 const transcripts = { [asset.id]: { assetId: asset.id, language: 'en', provider: 'test', words } satisfies Transcript };
 const edit = <N extends CommandName>(project: Project, name: N, input: CommandInput<N>): Project => runCommand(project, name, input, { transcripts }).project;
 const moment = (start: number, end: number, opening: { start: number; end: number } | null = null) => ({ start, end, title: `At ${start}`, headline: 'H', hookLine: 'L', why: '', score: 50, scores: {}, warnings: [], opening });
 
-function show(): Project {
-  let project = edit(makeProject('Show', 'clip'), 'add_assets', { assets: [asset] });
+function show(recording = asset): Project {
+  let project = edit(makeProject('Show', 'clip'), 'add_assets', { assets: [recording] });
   project = edit(project, 'add_candidates', { assetId: asset.id, candidates: [moment(100, 132), moment(300, 340, { start: 320, end: 323.9 })], replace: false });
   return edit(project, 'build_clips', { candidateIds: project.clip.candidates.map((c) => c.id) });
 }
 
-it('puts copies of a clip with the clip they were made from, whatever they are called', () => {
-  const project = show();
+it.each([['filmed', asset], ['only sound', soundOnly]])('puts copies of a clip with the clip they were made from, whatever they are called: %s', (_, recording) => {
+  const project = show(recording);
   const [first, second] = project.clip.candidates;
   let next = edit(project, 'duplicate_sequence', { sequenceId: second!.sequenceId!, name: 'Para LinkedIn', aspect: '1:1' });
   // The whole talk, with every clip in it, is not a version of any of them.
   next = edit(next, 'create_sequence', { name: 'Everything' });
-  next = edit(next, 'add_clip', { assetId: asset.id, at: 0, role: 'main' });
+  next = edit(next, 'add_clip', { assetId: asset.id, at: 0, role: recording === asset ? 'main' : 'voice' });
   const made = madeClips(next);
   expect(made.map((m) => m.moment.id)).toEqual([first!.id, second!.id]);
   expect(made.map((m) => m.versions.map((v) => v.name))).toEqual([[], ['Para LinkedIn']]);

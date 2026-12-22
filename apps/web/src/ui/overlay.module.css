@@ -75,6 +75,37 @@
   padding: 12px 20px;
   border-top: 1px solid var(--line);
 }
+.dialog[data-full] {
+  width: calc(100vw - 16px);
+  height: calc(100vh - 16px);
+  max-height: none;
+}
+.dialog[data-full] > header {
+  padding: 7px 10px 7px 16px;
+  align-items: center;
+}
+.dialog[data-full] > header > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.dialog[data-full] > .body {
+  padding: 0;
+}
+.dialog[data-bare] {
+  margin-top: 11vh;
+  max-height: min(600px, 74vh);
+  overflow: hidden;
+}
+.dialog[data-bare] > header {
+  display: none;
+}
+.dialog[data-bare] > .body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 .popover,
 .menu {
   background: var(--bg-2);

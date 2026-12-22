@@ -74,8 +74,12 @@ interface Open {
   field: string | null;
   /** What the panel beside a hook shows. */
   tab: 'score' | 'vary' | 'picture' | 'voice';
+  /** Last step: the timeline of the ad beside the list. */
+  adId: string | null;
+  /** Last step: what was built, or how it did. */
+  view: 'ads' | 'results';
 }
-export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardId: null, angleId: null, field: null, tab: 'score' }));
+export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardId: null, angleId: null, field: null, tab: 'score', adId: null, view: 'ads' }));
 export const setOpen = useOpen.setState;
 
 export const openScript = (ad: AdWorkspace, scriptId: string | null): AdScript | null => ad.scripts.find((s) => s.id === scriptId) ?? ad.scripts[0] ?? null;
@@ -89,7 +93,7 @@ export function goToField(field: string): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Work that takes a while. It belongs to the project, not to a screen, so changing steps does not stop it.
 
-export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'script' | 'beat' | 'storyboard' | 'pictures';
+export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'script' | 'beat' | 'storyboard' | 'pictures' | 'posts';
 
 export interface Doing {
   label: string;

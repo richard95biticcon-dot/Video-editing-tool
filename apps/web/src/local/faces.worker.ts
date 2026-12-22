@@ -88,7 +88,8 @@ const jobs = {
       cuts.add(first).add(last + 1);
       return Array.from({ length: last - first + 1 }, (_, i) => first + i);
     }))];
-    const times = places.map((i) => Math.min(film.end - 0.001, film.start + i * EVERY));
+    // Some films begin a moment after zero. Until then the first frame is on screen.
+    const times = places.map((i) => Math.min(film.end - 0.001, Math.max(film.start, i * EVERY)));
     let done = 0;
     for await (const shot of sink.canvasesAtTimestamps(times)) {
       const place = places[done++]!;

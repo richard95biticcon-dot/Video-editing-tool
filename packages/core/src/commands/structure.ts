@@ -1,14 +1,16 @@
 /** Tracks, markers and sequences. */
 import { z } from 'zod';
+import { openedBy } from '../closed';
 import { ASPECTS, aspectOf, makeSequence } from '../defaults';
 import { placementsFor } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, openGap, sequenceDuration } from '../timeline';
 import type { Sequence } from '../types';
 import { clone } from '../util';
-import { command, CommandError } from './define';
+import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { clearCaptions } from './graphics';
+import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
 
 const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
@@ -76,6 +78,17 @@ export function conformFps(seq: Sequence, next: number): void {
   if (seq.inPoint !== null) seq.inPoint = at(seq.inPoint);
   if (seq.outPoint !== null) seq.outPoint = at(seq.outPoint);
   seq.fps = next;
+}
+
+/** Adds a copy to the project. It knows what it was made from, and a copy of an ad is an ad as well. */
+export function addCopy(ctx: CommandContext, source: Sequence, copy: Sequence): void {
+  const { sequences, ad } = ctx.project;
+  const shape = aspectOf(copy.width, copy.height);
+  copy.madeFrom = source.id;
+  if (copy.variant) Object.assign(copy.variant, { parentId: source.id, aspect: shape });
+  sequences[copy.id] = copy;
+  const listed = ad.variants.find((v) => v.sequenceId === source.id);
+  if (listed) ad.variants.push({ ...listed, id: ctx.newId('var'), name: copy.name, aspect: shape, sequenceId: copy.id });
 }
 
 export const structureCommands = [
@@ -217,7 +230,7 @@ export const structureCommands = [
 
   command({
     name: 'duplicate_sequence', title: 'Duplicate sequence', group: 'sequence',
-    description: 'Copies a sequence, optionally into another aspect ratio. The safe way to try a different version: the original stays untouched. Positions are relative to the frame, so layouts carry over; run auto_reframe afterwards so people stay in shot.',
+    description: 'Copies a sequence, optionally into another aspect ratio. The safe way to try a different version: the original stays untouched. In another shape, texts move clear of the app buttons and footage keeps showing what it showed; run auto_reframe afterwards when people are cut off. update_versions brings later changes into the copy.',
     input: z.object({ sequenceId: z.string().optional(), name: z.string().max(200).optional(), aspect: aspect.optional(), activate: z.boolean().default(true) }),
     run(ctx, input) {
       const source = ctx.sequence(input.sequenceId);
@@ -225,8 +238,8 @@ export const structureCommands = [
       const size = input.aspect ? ASPECTS[input.aspect]! : null;
       if (size) Object.assign(copy, { width: size.width, height: size.height });
       copy.name = input.name ?? `${source.name}${size ? ` ${input.aspect}` : ' copy'}`;
-      if (copy.variant) Object.assign(copy.variant, { parentId: source.id, aspect: aspectOf(copy.width, copy.height) });
-      ctx.project.sequences[copy.id] = copy;
+      addCopy(ctx, source, copy);
+      refit(ctx, copy, copy.tracks.flatMap((t) => t.clips), source);
       if (input.activate) ctx.project.activeSequenceId = copy.id;
       return { sequenceId: copy.id, name: copy.name };
     },
@@ -243,7 +256,7 @@ export const structureCommands = [
       loudness: z.number().min(-30).max(-6).optional().describe('LUFS; -14 suits social platforms.'),
       masterVolume: z.number().min(-60).max(12).optional(),
       placement: z.string().nullable().optional().describe('Placement id, e.g. from the platform list.'),
-      posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook. Platforms you leave out keep theirs.'),
+      posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook (for Meta ads too: title is the headline, text the primary text), snapchat (title is the brand, text the headline), pinterest. Platforms you leave out keep theirs. Give all ads of one script the same texts.'),
     }),
     run(ctx, input) {
       const seq = ctx.sequence(input.sequenceId);
@@ -317,7 +330,8 @@ export const structureCommands = [
       const start = Math.min(...found.map(({ clip }) => clip.start));
       const length = Math.max(...found.map(({ clip }) => clipEnd(clip))) - start;
       const target = ctx.frames(input.at);
-      if (input.mode === 'insert') openGap(ctx.editableTracks(), target, length, ctx.fps, ctx.clipId);
+      const receiving = ctx.seq.tracks.filter((t) => found.some((f) => f.originalTrackId === t.id || (f.track.role && f.track.role === t.role)));
+      if (input.mode === 'insert') openGap(openedBy(ctx.seq, receiving, ctx.editableTracks()), target, length, ctx.fps, ctx.clipId);
       for (const { clip, track, originalTrackId, joined } of found) {
         const home = ctx.seq.tracks.find((t) => t.id === originalTrackId && ctx.canEdit(t));
         clip.start += target - start;

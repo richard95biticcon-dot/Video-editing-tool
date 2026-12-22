@@ -1,5 +1,6 @@
 /** What is written beside a clip when it is posted, and a first version of it put together from the clip's own lines. */
 import { sentences, timelineWords, type Project, type Sequence, type Transcripts } from '@cutroom/core';
+import type { PostPlace } from '../../kit';
 import { shorten, subjects } from './finder';
 
 export interface Post {
@@ -8,8 +9,7 @@ export interface Post {
 }
 export type Posts = Record<string, Post>;
 
-/** The most each app takes, in characters. */
-export const PLACES: { id: string; name: string; most: number; title?: number }[] = [
+export const PLACES: PostPlace[] = [
   { id: 'tiktok', name: 'TikTok', most: 2200 }, { id: 'instagram', name: 'Instagram', most: 2200 }, { id: 'youtube', name: 'YouTube', most: 5000, title: 100 },
   { id: 'linkedin', name: 'LinkedIn', most: 3000 }, { id: 'x', name: 'X', most: 280 }, { id: 'facebook', name: 'Facebook', most: 5000 },
 ];

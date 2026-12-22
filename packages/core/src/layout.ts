@@ -28,13 +28,14 @@ export function fitSize(fit: Fit, natural: Size, canvas: Size, pixelScale = 1): 
 
 /**
  * Size of a clip's own box before its transform. `natural` is the source size for pictures and nested sequences, and
- * the measured size in canvas pixels for text and captions. Shapes, solids and adjustments need none.
+ * the measured size in canvas pixels for text, captions and cards. Shapes, solids and adjustments need none.
  * `pixelScale` is output pixels per sequence pixel, for previews rendered smaller than the sequence.
  */
 export function clipSize(clip: Clip, natural: Size | null, canvas: Size, pixelScale = 1): Size {
   switch (clip.kind) {
     case 'text':
     case 'caption':
+    case 'card':
       return natural ?? { width: 0, height: 0 };
     case 'shape':
       return { width: (clip.shape?.width ?? 0) * canvas.width, height: (clip.shape?.height ?? 0) * canvas.height };

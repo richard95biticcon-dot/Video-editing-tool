@@ -1,17 +1,19 @@
-import { clipEnd, exactFps, wordsText, type Clip, type Track } from '@cutroom/core';
+import { clipEnd, exactFps, shownWords, wordsText, type Bleep, type Clip, type Track } from '@cutroom/core';
 import { Merge, Trash2 } from 'lucide-react';
 import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { clock, plural } from '../../../lib/format';
-import { endLive, getSequence, liveEdit, redo, run, select, undo, useProjectStore, useSequence } from '../../../state/project';
+import { endLive, getSequence, liveEdit, redo, run, select, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
 import { seek, useTransport } from '../../../state/transport';
 import { IconButton, NumberField, TextArea } from '../../../ui';
 import { lastAtOrBelow } from '../transcript/text';
 import css from './captions.module.css';
+import { EmojiPick } from './EmojiPick';
 
 /** All captions with their times. The one that is selected on the timeline is open for editing here, and the other way round. */
 export function CaptionList({ track }: { track: Track }) {
   const { clips } = track;
   const fps = useSequence((s) => exactFps(s.fps));
+  const bleep = useProject((p) => p.bleep);
   const open = useProjectStore((s) => (s.selection.length === 1 ? s.selection[0] : null));
   const now = useTransport((s) => {
     const clip = clips[lastAtOrBelow(clips, s.frame, (c) => c.start)];
@@ -36,22 +38,22 @@ export function CaptionList({ track }: { track: Track }) {
       <ol ref={list} className={css.list}>
         {clips.map((clip, i) => clip.id === open
           ? <Open key={clip.id} clip={clip} previous={clips[i - 1]} next={clips[i + 1]} fps={fps} focus={typing.current?.id === clip.id ? typing.current.at : null} onShow={show} />
-          : <Line key={clip.id} clip={clip} fps={fps} on={clip.id === now} onOpen={show} />)}
+          : <Line key={clip.id} clip={clip} fps={fps} bleep={bleep} on={clip.id === now} onOpen={show} />)}
       </ol>
     </>
   );
 }
 
-const Line = memo(function Line({ clip, fps, on, onOpen }: { clip: Clip; fps: number; on: boolean; onOpen: (clip: Clip) => void }) {
+const Line = memo(function Line({ clip, fps, bleep, on, onOpen }: { clip: Clip; fps: number; bleep: Bleep | undefined; on: boolean; onOpen: (clip: Clip) => void }) {
   return (
     <li data-id={clip.id} data-now={on || undefined}>
       <button type="button" className={css.line} onClick={() => onOpen(clip)}>
         <time>{clock(Math.floor(clip.start / fps))}</time>
-        <span>{clip.caption!.words.map((w, i) => <span key={i} data-strong={w.emphasis} data-unsure={w.unsure}>{w.text} </span>)}</span>
+        <span>{shownWords(clip.caption!.words, bleep).map((w, i) => <span key={i} data-strong={w.emphasis} data-unsure={w.unsure}>{w.emoji}{w.emoji && ' '}{w.text} </span>)}</span>
       </button>
     </li>
   );
-}, (a, b) => a.clip === b.clip && a.on === b.on && a.fps === b.fps);
+}, (a, b) => a.clip === b.clip && a.on === b.on && a.fps === b.fps && a.bleep === b.bleep);
 
 function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previous: Clip | undefined; next: Clip | undefined; fps: number; focus: 'start' | 'end' | null; onShow: (clip: Clip | undefined, at?: 'start' | 'end') => void }) {
   const text = wordsText(clip.caption!.words);
@@ -101,6 +103,7 @@ function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previo
       <div>
         <NumberField label="Starts at" value={clip.start / fps} min={0} step={0.1} digits={2} unit="s" onChange={(s) => time('start', s)} />
         <NumberField label="Ends at" value={clipEnd(clip) / fps} min={0} step={0.1} digits={2} unit="s" onChange={(s) => time('end', s)} />
+        <EmojiPick clip={clip} />
         <IconButton size="sm" label="Join with the next caption" icon={<Merge size={13} />} disabled={!next} onClick={() => next && join(clip, next)} />
         <IconButton size="sm" label="Delete this caption" icon={<Trash2 size={13} />} onClick={() => run('delete_clips', { clipIds: [clip.id], ripple: 'none' }) && onShow(next ?? previous)} />
       </div>

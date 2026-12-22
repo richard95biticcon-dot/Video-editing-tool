@@ -46,20 +46,27 @@ export async function readLines(assetId: string): Promise<Line[]> {
   return words ? linesOf(project, assetId, words, await peaksOf(project.assets[assetId]!).catch(() => null)) : [];
 }
 
-export function useLines(asset: Asset | undefined): Line[] | null {
-  const words = useProjectStore((s) => (asset ? s.transcripts[asset.id]?.words : undefined));
+/** What a project says about its transcripts: corrected words, spellings, and who speaks. */
+function useCorrections(): Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'> {
   const fixes = useProject((p) => p.fixes);
   const brand = useProject((p) => p.brand);
+  const people = useProject((p) => p.people);
+  const voices = useProject((p) => p.voices);
+  return useMemo(() => ({ fixes, brand, ...(people ? { people } : {}), ...(voices ? { voices } : {}) }), [fixes, brand.spellings, people, voices]);
+}
+
+export function useLines(asset: Asset | undefined): Line[] | null {
+  const words = useProjectStore((s) => (asset ? s.transcripts[asset.id]?.words : undefined));
+  const corrections = useCorrections();
   const peaks = usePeaks(asset);
-  return useMemo(() => (asset && words ? linesOf({ fixes, brand }, asset.id, words, peaks) : null), [asset?.id, words, fixes, brand.spellings, peaks]);
+  return useMemo(() => (asset && words ? linesOf(corrections, asset.id, words, peaks) : null), [asset?.id, words, corrections, peaks]);
 }
 
 /** What is said in the recording, as corrected in this project. Null while it has no transcript. */
 export function useSpoken(asset: Asset | undefined): SpokenWord[] | null {
   const words = useProjectStore((s) => (asset ? s.transcripts[asset.id]?.words : undefined));
-  const fixes = useProject((p) => p.fixes);
-  const brand = useProject((p) => p.brand);
-  return useMemo(() => (asset && words ? correctedWords({ fixes, brand }, asset.id, words).map((w) => ({ ...w, assetId: asset.id })) : null), [asset?.id, words, fixes, brand.spellings]);
+  const corrections = useCorrections();
+  return useMemo(() => (asset && words ? correctedWords(corrections, asset.id, words).map((w) => ({ ...w, assetId: asset.id })) : null), [asset?.id, words, corrections]);
 }
 
 const RANK: Record<Sort, (a: ClipCandidate, b: ClipCandidate) => number> = {

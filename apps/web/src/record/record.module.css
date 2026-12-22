@@ -1,0 +1,413 @@
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  height: 100%;
+  border-top: 1px solid var(--line);
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-0);
+}
+.picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+/* What a video of another shape keeps of the picture. The rest is dimmed. */
+.frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  height: min(100cqh, 100cqw / var(--picture));
+  aspect-ratio: var(--shape);
+  box-shadow: 0 0 0 200vmax rgb(6 7 9 / 0.55);
+  pointer-events: none;
+}
+.frame[data-wide] {
+  height: auto;
+  width: min(100cqw, 100cqh * var(--picture));
+}
+/* To the top, where the lens is: whoever looks at the picture then nearly looks into the camera. */
+.picture video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.live[data-mirror] {
+  transform: scaleX(-1);
+}
+.large {
+  position: absolute;
+  inset: 0;
+}
+.inset {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow);
+}
+.inset video {
+  object-fit: cover;
+}
+.inset[data-corner^='bottom'] {
+  bottom: 16px;
+}
+.inset[data-corner^='top'] {
+  top: 16px;
+}
+.inset[data-corner$='right'] {
+  right: 16px;
+}
+.inset[data-corner$='left'] {
+  left: 16px;
+}
+.count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 160px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 30px rgb(0 0 0 / 0.7);
+  animation: var(--fade);
+  pointer-events: none;
+}
+
+.missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-2);
+}
+/* Below the words of the prompter. */
+.picture[data-prompter] > .missing {
+  top: calc(min(46%, 340px) + 34px);
+}
+.missing h3 {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.missing p {
+  max-width: 420px;
+  text-wrap: balance;
+}
+.missing > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.missing[data-small] {
+  padding: 8px;
+  gap: 4px;
+  font-size: 11px;
+}
+.missing[data-small] h3 {
+  font-size: 11.5px;
+}
+.missing[data-small] p {
+  display: none;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+.prompter {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  height: min(46%, 340px);
+  grid-template-rows: minmax(0, max-content) auto;
+}
+.words {
+  width: 100%;
+  max-height: 100%;
+  position: relative;
+  padding: 0.4em 0.9em 0.1em 1em;
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+  background: rgb(6 7 9 / 0.68);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.34;
+}
+.prompter[data-flipped] .lines,
+.prompter[data-flipped] .empty {
+  scale: -1 1;
+}
+/* What comes later fades into the picture. */
+.words[data-long]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.4em;
+  background: linear-gradient(transparent, rgb(6 7 9 / 0.9));
+  pointer-events: none;
+}
+.lines {
+  position: relative;
+}
+.prompter[data-by='line'] .lines {
+  transition: transform 220ms var(--ease);
+}
+.lines p {
+  padding-bottom: 0.34em;
+  opacity: 0.5;
+  transition: opacity 160ms;
+  text-wrap: pretty;
+}
+.lines p[data-now] {
+  opacity: 1;
+}
+.empty {
+  display: block;
+  padding: 4px 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.8);
+}
+.held {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgb(6 7 9 / 0.8);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 62px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.controls > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls[data-review] {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.now small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.now b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 74px;
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.now b i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+.now b[data-phase='paused'] {
+  color: var(--text-2);
+}
+.now b[data-phase='paused'] i {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--text-3);
+}
+.now .level {
+  width: 120px;
+}
+.level {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-3);
+}
+.level i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--ok) 70%, var(--warn) 85%, var(--danger) 98%);
+  clip-path: inset(0 var(--off, 100%) 0 0);
+}
+.note {
+  justify-content: flex-end;
+  color: var(--text-3);
+  text-align: right;
+}
+.note p {
+  text-wrap: pretty;
+}
+.note p[data-bad] {
+  color: var(--danger);
+}
+.note button,
+.side p button {
+  color: var(--accent);
+  font-weight: 600;
+}
+.wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  color: var(--text-2);
+}
+.player > span {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.doubts {
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--warn-soft);
+}
+.doubts > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--warn);
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+.side {
+  overflow: auto;
+  border-left: 1px solid var(--line);
+}
+.side section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  padding: 14px 16px 16px;
+}
+.side section + section {
+  border-top: 1px solid var(--line);
+}
+.side h3 {
+  font-size: 12px;
+  font-weight: 650;
+}
+.side p {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.side p b {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.side p.bad,
+.side p.bad b {
+  color: var(--danger);
+}
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  max-height: 260px;
+  margin: 0 -8px;
+  overflow: auto;
+}
+.list button {
+  display: grid;
+  grid-template-columns: 16px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 5px;
+  text-align: left;
+}
+.list button:hover:not(:disabled) {
+  background: var(--bg-2);
+}
+.list button[aria-current] {
+  background: var(--accent-soft);
+}
+.list b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.list button > span {
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.list button > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.list button > span.ticked {
+  background: var(--ok);
+  box-shadow: none;
+  color: var(--bg-0);
+}
+.list small {
+  color: var(--text-3);
+}
+.all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.left {
+  display: grid;
+  gap: 1px;
+}
+.left li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.left li > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.left b {
+  font-weight: 600;
+}
+.left small {
+  color: var(--text-3);
+}

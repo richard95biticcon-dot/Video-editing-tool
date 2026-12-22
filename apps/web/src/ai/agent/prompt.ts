@@ -17,7 +17,7 @@ const WORK: Record<ProjectKind, string> = {
 - Start from facts. Read the product page if there is a link, then fill in set_product with what it really says.
 - An angle is the argument, a hook is only its first sentence. Vary hooks by mechanism (proof, demo, confession, price…), not by wording, and give each its own first frame.
 - Every beat needs a picture and usually a voice take. Prefer the person's own footage and product photos, then stock, then generated shots. Give generate the hookId or beatId and the result lands in the right place.
-- Hook versions share body, voice, offer and call to action, so that a test says something.`,
+- Hook versions share body, voice, offer and call to action, so that a test says something. After a change to the body of one ad, update_versions takes it into the others. fill_table makes an ad for every row of a table, and read_ad_results says what won.`,
   clip: `This is a clip project: finding the best moments of a long recording and turning them into vertical clips. The order is source, transcript, moments, style, build, check. The studio document (get_studio) holds the recipe and the suggested moments, and build_clips makes a finished sequence per moment, so make clips with it rather than by hand. Afterwards each is an ordinary timeline you can edit.
 - Read the whole transcript before suggesting moments (get_transcript with the assetId, in parts if it is long), and read get_craft "finding-clips" for what makes one good. A moment opens on its strongest line, makes sense to a stranger, and ends on a payoff.
 - Never cut so that somebody says something they did not mean.`,

@@ -2,7 +2,7 @@ import { clipEnd, sequenceDuration } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
-import { DEFAULTS, FORMATS, cuesOf, estimate, fileName, fits, formatOf, hasSound, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
+import { DEFAULTS, FORMATS, cuesOf, estimate, fileName, fits, formatOf, hasSound, onlyIn, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
 
 const film = () => Film.finished('clip');
 const plan = (f: Film, extra: Partial<ExportSettings> = {}) => planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, ...extra });
@@ -36,11 +36,22 @@ describe('what the server is asked for', () => {
     f.run('set_range', { in: 4, out: 9 });
     const marked = request(f, { range: 'marked', captions: 'both' });
     expect(marked.frames).toBe(150);
-    const cues = cuesOf(f.seq, stretchOf(f.seq, 'marked'));
+    const cues = cuesOf(f.project, f.seq, stretchOf(f.seq, 'marked'));
     expect(cues[0]!.start).toBe(0);
     expect(cues.at(-1)!.end).toBeLessThanOrEqual(5);
     expect(marked.subtitles).toContain('1\n00:00:00,000 --> ');
     expect(request(f, { captions: 'both' }).frames).toBeGreaterThan(400);
+  });
+
+  it('a file of captions in which a bleeped word cannot be read', () => {
+    const f = film();
+    const [word] = cuesOf(f.project, f.seq, stretchOf(f.seq, 'all'))[0]!.text.split(' ');
+    const written = () => request(f, { captions: 'file' }).subtitles!.split('\n')[2]!.split(' ')[0];
+    f.run('bleep_words', { also: [word!] });
+    f.run('set_bleep', { mask: 'stars' });
+    expect(written()).toBe(word!.replace(/\p{L}/gu, '*'));
+    f.run('set_bleep', { on: false });
+    expect(written()).toBe(word);
   });
 
   it('marks outside of the video never make an empty export', () => {
@@ -89,6 +100,31 @@ describe('what the server is asked for', () => {
     expect(hasSound(f.project, f.seq)).toBe(true);
     f.run('nest_clips', { clipIds: f.track('broll').clips.map((c) => c.id) });
     expect(hasSound(f.project, f.seq)).toBe(true);
+  });
+});
+
+describe('separate sound files', () => {
+  const { settings } = presetOf('stems');
+
+  it('one for every kind of sound there is, all equally long', () => {
+    const f = film();
+    const parts = partsOf(f.project, f.seq, 'Ad', settings);
+    expect(parts.map((p) => p.name)).toEqual(['Ad voice', 'Ad music']);
+    expect(parts.map((p) => onlyIn(p.settings))).toEqual([{ only: 'voice' }, { only: 'music' }]);
+    expect(new Set(parts.map((p) => planOf(f.project, f.seq.id, p.name, p.settings).request.frames)).size).toBe(1);
+    f.run('add_clip', { assetId: 'broll', at: 1, duration: 3, role: 'broll' });
+    expect(partsOf(f.project, f.seq, 'Ad', settings).map((p) => p.settings.sound)).toEqual(['voice', 'music', 'effects']);
+    f.run('set_track', { trackId: f.track('music').id, muted: true });
+    expect(partsOf(f.project, f.seq, 'Ad', settings).map((p) => p.settings.sound)).toEqual(['voice', 'effects']);
+  });
+
+  it('anything else stays one file, with the whole mix', () => {
+    const f = film();
+    for (const extra of [{}, { format: 'mp3' as const }, { format: 'mp4' as const, sound: 'apart' as const }]) {
+      const parts = partsOf(f.project, f.seq, 'Ad', { ...DEFAULTS, ...extra });
+      expect(parts.map((p) => p.name)).toEqual(['Ad']);
+      expect(onlyIn(parts[0]!.settings)).toEqual({});
+    }
   });
 });
 

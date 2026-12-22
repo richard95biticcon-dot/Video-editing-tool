@@ -65,10 +65,10 @@ function Head({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
       />
       {!made && (
         <>
-          <Tip label={status === 'rejected' ? 'Take it back' : 'Not this one'} shortcut="x">
+          <Tip label={status === 'rejected' ? 'Take it back' : 'Not this one'} shortcut="moments.reject">
             <Button variant="ghost" icon={status === 'rejected' ? <Undo2 size={14} /> : <X size={14} />} onClick={() => decide(id, 'rejected')}>{status === 'rejected' ? 'Take back' : 'Reject'}</Button>
           </Tip>
-          <Tip label={status === 'kept' ? 'Kept. Press again to undo' : 'Make a clip of it'} shortcut="k">
+          <Tip label={status === 'kept' ? 'Kept. Press again to undo' : 'Make a clip of it'} shortcut="moments.keep">
             <Button className={cx(css.keep, status === 'kept' && css.kept)} aria-pressed={status === 'kept'} icon={<Check size={14} />} onClick={() => decide(id, 'kept')}>{status === 'kept' ? 'Kept' : 'Keep'}</Button>
           </Tip>
         </>
@@ -113,7 +113,7 @@ function Transport({ moment }: { moment: ClipCandidate }) {
   const odd = seconds > maxSeconds * 1.02 ? `Longer than the ${maxSeconds} seconds you asked for.` : seconds < minSeconds * 0.98 ? `Shorter than the ${minSeconds} seconds you asked for.` : '';
   return (
     <div className={css.transport}>
-      <IconButton label={playing ? 'Pause' : 'Play the moment'} shortcut="space" variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage(rangesOf(moment))} />
+      <IconButton label={playing ? 'Pause' : 'Play the moment'} shortcut="edit.play" variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage(rangesOf(moment))} />
       <Tip label="Play the last four seconds"><Button variant="ghost" icon={<StepForward size={14} />} onClick={() => playStage([{ start: Math.max(moment.start, moment.end - 4), end: moment.end }])}>Hear the end</Button></Tip>
       <span className={css.push} />
       <span className={css.times}>{placeText(moment.start)} to {placeText(moment.end)}</span>

@@ -125,7 +125,7 @@ export const lookCommands = [
 
   command({
     name: 'set_audio', title: 'Clip sound', group: 'clip',
-    description: 'Sets the sound of clips: level in dB (0 = as recorded, -60 = silent), fades in seconds, pan, which channel to use, a three-band EQ, high-pass and a voice compressor. For background music under speech, prefer ducking on the track (set_track) over turning the clip down.',
+    description: 'Sets the sound of clips: level in dB (0 = as recorded, -60 = silent), fades in seconds, pan, which channel to use, a three-band EQ, high-pass, a voice compressor, and repair of a voice (S sounds, hum, room). For background music under speech, prefer ducking on the track (set_track) over turning the clip down.',
     input: z.object({
       clipIds,
       volume: z.number().min(-60).max(12).optional(),
@@ -139,6 +139,10 @@ export const lookCommands = [
       eqHigh: z.number().min(-24).max(24).optional().describe('dB above 7 kHz.'),
       highpass: z.number().min(0).max(1000).optional().describe('Hz; 80 to 100 removes rumble from a voice. 0 = off.'),
       compress: fraction.optional().describe('Evens out a voice; 0.4 to 0.6 suits phone recordings.'),
+      deEss: fraction.optional().describe('Softens sharp S sounds; 0.3 to 0.6.'),
+      deHum: fraction.optional().describe('Takes out mains hum; 0.5 to 1.'),
+      humHz: z.number().min(45).max(65).optional().describe('Pitch of the hum: 50 in most of the world, 60 in the Americas.'),
+      deReverb: fraction.optional().describe('Less echo of the room: turns down what rings on after words, 0.3 to 0.7. The echo within words stays; only clean-voice (generate) takes that away.'),
     }),
     run(ctx, { clipIds: ids, fadeIn, fadeOut, ...v }) {
       for (const id of ids) {

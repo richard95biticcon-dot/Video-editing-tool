@@ -1,10 +1,14 @@
 /** Levels of everything that sounds. The strips lie on their side, because the panel is narrow. */
 import type { CommandInput, Project, Sequence, Track } from '@cutroom/core';
+import { Scale } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
+import { create } from 'zustand';
+import { balanceSound } from '../../../ai/sound';
 import { cx } from '../../../lib/format';
+import { showError } from '../../../state/app';
 import { liveEdit, endLive, run, useProject, useSequence } from '../../../state/project';
 import { getPlayer, useTransport } from '../../../state/transport';
-import { Row, SliderNumber, Switch, Tip } from '../../../ui';
+import { Button, Row, SliderNumber, Switch, Tip } from '../../../ui';
 import { ChoiceRow, SliderRow, plain } from '../../inspector/fields';
 import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
@@ -28,6 +32,7 @@ export function Mixer() {
   const master = (key: string, input: CommandInput<'set_sequence'>) => liveEdit(`mixer ${key}`, [{ name: 'set_sequence', input }]);
   return (
     <PanelBody>
+      <Balance able={tracks.some((t) => t.clips.length > 0)} />
       <ul className={css.strips} ref={strips}>{tracks.map((track) => <Strip key={track.id} track={track} />)}</ul>
       <Section title="Everything together">
         <div className={css.lines}>
@@ -37,6 +42,23 @@ export function Mixer() {
         </div>
       </Section>
     </PanelBody>
+  );
+}
+
+/** Listening takes a while, and the panel may be closed meanwhile. */
+const useListening = create(() => ({ busy: false }));
+
+function Balance({ able }: { able: boolean }) {
+  const { busy } = useListening();
+  const start = () => {
+    useListening.setState({ busy: true });
+    balanceSound().catch(showError).finally(() => useListening.setState({ busy: false }));
+  };
+  return (
+    <div className={css.balance}>
+      <Button block icon={<Scale size={14} />} busy={busy} disabled={!able} onClick={start}>Balance everything</Button>
+      <p>Listens to every sound, then makes voices equally loud, puts music under speech and keeps effects from covering the voice.</p>
+    </div>
   );
 }
 

@@ -55,7 +55,7 @@ export const HookRow = memo(function HookRow({ hook, number, score, facts, angle
   };
   return (
     <li className={css.row} data-hook={hook.id} data-open={open || undefined} onPointerDown={() => setOpen({ hookId: hook.id })} onFocus={() => setOpen({ hookId: hook.id })}>
-      <Tip label={hook.picked ? 'Take it out of the test' : 'Put it in the test'} shortcut="t">
+      <Tip label={hook.picked ? 'Take it out of the test' : 'Put it in the test'} shortcut="hooks.pick">
         <button type="button" role="checkbox" className={css.tick} aria-checked={hook.picked} aria-label={`${number} in the test`} onClick={() => run('set_hook', { hookId: hook.id, picked: !hook.picked })}>{hook.picked && <Check size={12} strokeWidth={3} />}</button>
       </Tip>
       <Score score={score} />

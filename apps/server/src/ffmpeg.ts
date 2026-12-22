@@ -79,6 +79,8 @@ export interface FfmpegInfo {
   passthrough: string[];
   /** Newer builds can store the start of a track more exactly than to the millisecond. */
   movieTimescale: boolean;
+  /** Newer builds can say how long a picture is shown without decoding it. */
+  packetTimes: boolean;
 }
 
 /** The Linux builds that come with npm install crash when they load character sets of the system, as they do for every .ts file. */
@@ -239,7 +241,7 @@ const killGroup = (child: ChildProcess): void => {
 async function readInfo(program: string): Promise<FfmpegInfo | null> {
   if (!program) return null;
   const ask = (...args: string[]) => new Promise<string>((done) => execFile(program, ['-hide_banner', ...args], { maxBuffer: 8e6, windowsHide: true }, (_error, stdout) => done(stdout)));
-  const [version, encoders, decoders, filters, help, mp4] = await Promise.all([ask('-version'), ask('-encoders'), ask('-decoders'), ask('-filters'), ask('-h', 'long'), ask('-h', 'muxer=mp4')]);
+  const [version, encoders, decoders, filters, help, mp4, bitstreams] = await Promise.all([ask('-version'), ask('-encoders'), ask('-decoders'), ask('-filters'), ask('-h', 'long'), ask('-h', 'muxer=mp4'), ask('-bsfs')]);
   if (!version) return null;
   const names = (list: string, columns: RegExp) => new Set(list.split('\n').flatMap((line) => columns.exec(line)?.slice(1).filter(Boolean) ?? []));
   return {
@@ -250,5 +252,6 @@ async function readInfo(program: string): Promise<FfmpegInfo | null> {
     filters: names(filters, /^ [.\w]{2,3} (\w+)/),
     passthrough: [/^-fps_mode/m.test(help) ? '-fps_mode' : '-vsync', 'passthrough'],
     movieTimescale: mp4.includes('-movie_timescale'),
+    packetTimes: /^setts/m.test(bitstreams),
   };
 }

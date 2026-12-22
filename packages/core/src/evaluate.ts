@@ -2,6 +2,7 @@
  * Works out what is on screen at a frame. Pure, so the preview, the exporter, thumbnails and the AI's "look at the
  * edit" tool cannot disagree about anything except resolution.
  */
+import { cardPictures } from './cards/table';
 import { ease, sampleKeyframes } from './ease';
 import { motionState, type MotionState } from './motion';
 import { floorFrame, framesToSeconds } from './time';
@@ -143,6 +144,8 @@ export function mediaNeeds(project: Project, seq: Sequence, frame: number, depth
       const { clip } = layer;
       if ((clip.kind === 'video' || clip.kind === 'image') && clip.assetId) {
         needs.push({ assetId: clip.assetId, clipId: clip.id, time: layer.sourceTime, kind: clip.kind });
+      } else if (clip.card) {
+        for (const assetId of cardPictures(clip.card)) if (project.assets[assetId]) needs.push({ assetId, clipId: clip.id, time: 0, kind: 'image' });
       } else if (clip.kind === 'sequence' && clip.sequenceId) {
         const nested = project.sequences[clip.sequenceId];
         if (nested) needs.push(...mediaNeeds(project, nested, nestedFrame(layer, nested), depth + 1));

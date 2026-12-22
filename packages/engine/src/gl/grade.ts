@@ -6,7 +6,7 @@ import { toneCurve, type ColorGrade, type CurvePoint, type Wheel } from '@cutroo
 import type { Lut } from '../contract';
 import type { Gpu, Texture, UniformValue } from './gpu';
 
-const STEPS = 1024;
+export const STEPS = 1024;
 const MAX_BANDS = 8;
 
 export const GRADE_GLSL = `
@@ -111,7 +111,8 @@ function contrastTone(x: number, amount: number): number {
 
 const wheel = (w: Wheel): [number, number, number] => [w.r + w.y, w.g + w.y, w.b + w.y];
 
-function bake(g: ColorGrade): Float32Array {
+/** For 1024 levels: what red, green and blue become, and in fourth place what brightness becomes afterwards. */
+export function bake(g: ColorGrade): Float32Array {
   // White balance trades red against blue and green against both, keeping a grey card as bright as it was.
   const balance = [1 + g.temperature * 0.22 + g.tint * 0.06, 1 - g.tint * 0.14 + g.temperature * 0.02, 1 - g.temperature * 0.26 + g.tint * 0.06];
   const level = balance[0]! * 0.2126 + balance[1]! * 0.7152 + balance[2]! * 0.0722;
@@ -160,7 +161,7 @@ export function isNeutral(g: ColorGrade): boolean {
 }
 
 /** Column-major matrix that turns hue while greys and brightness stay put. */
-function hueMatrix(degrees: number): number[] {
+export function hueMatrix(degrees: number): number[] {
   const a = (degrees * Math.PI) / 180;
   const [s, k] = [Math.sin(a), Math.cos(a)];
   const [lr, lg, lb] = [0.2126, 0.7152, 0.0722];

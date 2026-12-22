@@ -43,6 +43,12 @@ export function trimToPlayhead(side: 'start' | 'end'): void {
   if (result && side === 'start') seek(clip.start);
 }
 
+/** Brings the nearest cut to the playhead: of the selected clips, or of the main track. */
+export function extendToPlayhead(): void {
+  const clipIds = selectedIds();
+  run('extend_edit', { to: currentSeconds(), ...(clipIds.length ? { clipIds } : {}) });
+}
+
 export function remove(ripple: boolean): void {
   const { selection, focus } = useProjectStore.getState();
   if (focus?.type === 'transition') run('set_transition', { clipIds: [focus.clipId], type: null, where: focus.where });
@@ -132,8 +138,42 @@ export function selectForward(from: Clip, trackId: string | null): void {
   select(allClips(getSequence()).filter(({ clip, track }) => clip.start >= from.start && (!trackId || track.id === trackId)).map((c) => c.clip.id));
 }
 
+/** Every clip that begins at the playhead or later, on all tracks. */
+export function selectFromPlayhead(): void {
+  const at = currentFrame();
+  const ids = allClips(getSequence()).filter(({ clip }) => clip.start >= at).map((c) => c.clip.id);
+  select(ids);
+  if (!ids.length) toast('No clip begins after the playhead.');
+}
+
+/** The main track without gaps, or free again. */
+export function toggleClosedUp(): void {
+  const on = !getSequence().closedUp;
+  if (run('keep_closed_up', { on })) toast(on ? 'The main track stays without gaps.' : 'The main track can have gaps again.', { detail: on ? 'Later clips follow every edit, and titles, b-roll and sounds go along with the footage under them. Music stays.' : 'Clips stay where you put them.' });
+}
+
+export function detachAudio(): void {
+  const seq = getSequence();
+  const ids = targets().filter((id) => {
+    const { clip } = findClip(seq, id)!;
+    return clip.kind === 'video' && !clip.linkId && clip.assetId && getProject().assets[clip.assetId]?.hasAudio;
+  });
+  if (!ids.length) toast('Select a video clip that still has its own sound.');
+  else runTogether('Detach audio', (o) => {
+    for (const clipId of ids) run('detach_audio', { clipId }, o);
+  });
+}
+
 export function addMarker(): void {
   run('add_marker', { at: currentSeconds() });
+}
+
+export function goToMark(edge: 'in' | 'out'): void {
+  const { inPoint, outPoint } = getSequence();
+  const at = edge === 'in' ? inPoint : outPoint;
+  if (at === null) toast(edge === 'in' ? 'No in point is set yet.' : 'No out point is set yet.');
+  // The out point lies behind the last frame of the range, which is the one worth seeing.
+  else seek(edge === 'in' ? at : at - 1);
 }
 
 export function markRange(edge: 'in' | 'out' | 'clear' | 'clip'): void {

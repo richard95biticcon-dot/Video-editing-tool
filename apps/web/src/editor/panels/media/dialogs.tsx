@@ -104,7 +104,7 @@ function DeleteDialog({ ids }: { ids: string[] }) {
         <>
           <Button variant="ghost" onClick={close}>Cancel</Button>
           {folders.length > 0 && inside > 0 && !looseUses.length && <Button onClick={() => removeNow(ids, false)}>Keep the files inside</Button>}
-          <Button variant="danger" onClick={() => removeNow(ids, true)}>{uses.some((u) => u.place) ? 'Delete with those clips' : files.length > 1 ? `Delete ${plural(files.length, 'file')}` : 'Delete'}</Button>
+          <Button variant="danger" onClick={() => removeNow(ids, true)}>{uses.some((u) => u.place && !u.stays) ? 'Delete with those clips' : files.length > 1 ? `Delete ${plural(files.length, 'file')}` : 'Delete'}</Button>
         </>
       }
     >

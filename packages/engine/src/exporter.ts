@@ -1,5 +1,5 @@
 /** Draws frames for good: stills, sheets of frames for people and AI to look at, and every frame of an export. */
-import { clockTime, fpsRational, makeClip, makeProject, makeSequence, makeTrack, mediaNeeds, timecode, type Asset, type MediaNeed, type Project, type Sequence } from '@cutroom/core';
+import { clockTime, fpsRational, heardMedia, makeClip, makeProject, makeSequence, makeTrack, mediaNeeds, timecode, type Asset, type MediaNeed, type Project, type Sequence } from '@cutroom/core';
 import type { Compositor, ExportOptions, ExportSink, MediaUrl, StillOptions } from './contract';
 import { createCompositor, cubeLut, loadFonts } from './gl/index';
 import { Pictures } from './media/pictures';
@@ -31,6 +31,15 @@ function lutsOf(project: Project, sequenceId: string, seen = new Set<string>()):
     const lut = clip.color.lut ? project.assets[clip.color.lut] : undefined;
     return [...(lut ? [lut] : []), ...(clip.sequenceId ? lutsOf(project, clip.sequenceId, seen) : [])];
   });
+}
+
+/** Files whose waveform is drawn: everything that is heard where there is a sound wave. */
+function wavesOf(project: Project, sequenceId: string, seen = new Set<string>()): Asset[] {
+  const seq = project.sequences[sequenceId];
+  if (!seq || seen.has(sequenceId)) return [];
+  seen.add(sequenceId);
+  const clips = seq.tracks.flatMap((track) => track.clips).filter((clip) => clip.enabled);
+  return [...(clips.some((clip) => clip.card?.template === 'wave') ? heardMedia(project, seq) : []), ...clips.flatMap((clip) => (clip.sequenceId ? wavesOf(project, clip.sequenceId, seen) : []))];
 }
 
 /** Rejects as soon as the signal says stop, whatever the job is still doing. */
@@ -92,7 +101,7 @@ class Darkroom {
   /** Pixels of each frame in turn. Reading one back overlaps with drawing the next ones. */
   async *develop(frames: readonly number[], format: 'rgba' | 'nv12'): AsyncGenerator<Bytes> {
     const { project, sequenceId, signal } = this.options;
-    await orStop(Promise.all([loadFonts(project, sequenceId), this.pictures.loadLuts(lutsOf(project, sequenceId), signal)]), signal);
+    await orStop(Promise.all([loadFonts(project, sequenceId), this.pictures.loadLuts(lutsOf(project, sequenceId), signal), this.pictures.loadWaves(wavesOf(project, sequenceId), signal)]), signal);
     const reading: Promise<Bytes>[] = [];
     let drawn = 0;
     let failures = 0;
@@ -174,6 +183,13 @@ export async function renderStills(options: StillsOptions): Promise<Blob[]> {
     canvas.getContext('2d')!.putImageData(image, 0, 0);
     out.push(await canvas.convertToBlob({ type: options.type ?? 'image/png', quality: options.quality ?? 0.92 }));
   }
+  return out;
+}
+
+/** Single frames as plain pixels, for measuring them. */
+export async function renderPixels(options: StillsOptions): Promise<ImageData[]> {
+  const out: ImageData[] = [];
+  for await (const image of images(options)) out.push(image);
   return out;
 }
 

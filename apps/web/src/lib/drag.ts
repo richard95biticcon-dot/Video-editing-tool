@@ -2,14 +2,19 @@
  * What is being dragged inside the app. Browsers hide a drag's contents until it is dropped, but the timeline has to
  * show where a clip would land while it is still in the air, so the payload travels here instead.
  */
+import type { Clip } from '@cutroom/core';
 import type { DragEvent as ReactDragEvent } from 'react';
 
 export type DragPayload =
   | { type: 'assets'; ids: string[] }
+  /** A stretch of one file: what is marked in the source viewer, or a subclip. */
+  | { type: 'part'; assetId: string; name: string; from: number; to: number; use: 'both' | 'picture' | 'sound' }
   | { type: 'transition'; id: string }
   | { type: 'effect'; id: string }
   | { type: 'look'; id: string }
   | { type: 'motion'; id: string; slot?: 'in' | 'out' | 'loop' }
+  /** Anything else that changes the picture clip it is dropped on. */
+  | { type: 'dress'; name: string; use: (clip: Clip) => void }
   | { type: 'text'; preset: string }
   | { type: 'shape'; shape: string }
   | { type: 'adjustment' }

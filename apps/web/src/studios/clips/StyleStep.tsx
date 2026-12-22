@@ -1,13 +1,14 @@
-import type { Asset, ClipCandidate, ClipRecipe } from '@cutroom/core';
+import { givenBy, type Asset, type ClipCandidate, type ClipRecipe } from '@cutroom/core';
 import { getPlacement } from '@cutroom/core/marketing';
 import { ChevronLeft, ChevronRight, CircleAlert, Palette, ScanFace } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
+import { AssetSlot } from '../../kit';
 import { cx, plural } from '../../lib/format';
 import { listen } from '../../lib/shortcuts';
 import { useApp } from '../../state/app';
 import { endLive, liveEdit, run, useProject, useProjectStore } from '../../state/project';
-import { Button, Empty, IconButton, Progress, Segmented, SliderNumber, Switch, Tip } from '../../ui';
+import { Button, ColorField, Empty, IconButton, Progress, Segmented, SliderNumber, Switch, Tip } from '../../ui';
 import { AppButtons, APPS, type AppId } from './AppButtons';
 import { findPeople, lookAt, makeClips, needsFaces, shortfalls, useProducing } from './produce';
 import { Screen, ScreenBar, toggleScreen } from './Screen';
@@ -52,6 +53,7 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
   const recipe = useProject((p) => p.clip.recipe);
   const { aspect, layout, captions, captionPreset, headline, removeSilences, silenceSeconds, removeFillers, punchIns, progressBar } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
+  const onlySound = asset.kind === 'audio';
   return (
     <section className={css.recipe} aria-label="Recipe for every clip">
       <Part title="Shape">
@@ -64,19 +66,21 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
           ))}
         </div>
       </Part>
-      <Part title="Framing">
-        <div className={css.tiles} role="radiogroup" aria-label="Framing">
-          {LAYOUTS.map((l) => (
-            <button key={l.value} type="button" role="radio" aria-checked={l.value === layout} title={l.about} onClick={() => set({ layout: l.value })}><Framing layout={l.value} /><b>{l.label}</b></button>
-          ))}
-        </div>
-        <p className={css.note}>{LAYOUTS.find((l) => l.value === layout)!.about}.</p>
-        <People asset={asset} moments={moments} />
-      </Part>
+      {onlySound ? <SoundPicture recipe={recipe} /> : (
+        <Part title="Framing">
+          <div className={css.tiles} role="radiogroup" aria-label="Framing">
+            {LAYOUTS.map((l) => (
+              <button key={l.value} type="button" role="radio" aria-checked={l.value === layout} title={l.about} onClick={() => set({ layout: l.value })}><Framing layout={l.value} /><b>{l.label}</b></button>
+            ))}
+          </div>
+          <p className={css.note}>{LAYOUTS.find((l) => l.value === layout)!.about}.</p>
+          <People asset={asset} moments={moments} />
+        </Part>
+      )}
       <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
         {captions && <PresetGrid value={captionPreset} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']} onChange={(id) => set({ captionPreset: id })} />}
       </Part>
-      <Part title="Headline" on={headline} onToggle={(value) => set({ headline: value })} about="On screen for the first four seconds. Each moment has its own." />
+      <Part title="Headline" on={headline} onToggle={(value) => set({ headline: value })} about={`On screen ${onlySound ? 'all the time' : 'for the first four seconds'}. Each moment has its own.`} />
       <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })}>
         {removeSilences && (
           <div className={css.slider}>
@@ -86,9 +90,26 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
         )}
       </Part>
       <Part title="Cut out filler words" on={removeFillers} onToggle={(value) => set({ removeFillers: value })} about="Um, uh, er, and the like." />
-      <Part title="Punch in on strong lines" on={punchIns} onToggle={(value) => set({ punchIns: value })} about="Small zooms from sentence to sentence, so a single camera feels like two." />
+      {!onlySound && <Part title="Punch in on strong lines" on={punchIns} onToggle={(value) => set({ punchIns: value })} about="Small zooms from sentence to sentence, so a single camera feels like two." />}
       <Part title="Progress bar" on={progressBar} onToggle={(value) => set({ progressBar: value })} about="A thin line along the bottom that fills up." />
     </section>
+  );
+}
+
+/** What people look at while they listen to a recording that has no picture. */
+function SoundPicture({ recipe: { backdropAssetId = null, backdropColor, wave = true } }: { recipe: ClipRecipe }) {
+  const brand = useProject((p) => p.brand);
+  const ad = useProject((p) => p.ad);
+  const picture = useProject((p) => p.assets[backdropAssetId ?? '']);
+  const color = backdropColor ?? givenBy({ brand, ad }).ground;
+  return (
+    <>
+      <Part title="Background" about="This recording is only sound. Show a colour, or a picture such as the cover of your podcast.">
+        <AssetSlot label="Picture" hint="A cover is shown whole, a photo fills the frame" kinds={['image']} value={backdropAssetId} onChange={(id) => set({ backdropAssetId: id })} />
+        {(!picture || picture.hasAlpha) && <ColorField label="Background colour" value={color} alpha={false} swatches={brand.colors} onChange={(hex) => liveEdit('backdrop', [{ name: 'set_clip_settings', input: { recipe: { backdropColor: hex } } }])} onDone={endLive} />}
+      </Part>
+      <Part title="Sound wave" on={wave} onToggle={(value) => set({ wave: value })} about="Bars that move with the voice." />
+    </>
   );
 }
 
@@ -163,7 +184,7 @@ function Stage({ moment, place, of, onStep }: { moment: ClipCandidate; place: nu
   const tall = clip.recipe.aspect === '9:16';
   const length = lengthNote(seconds);
   const before = moment.end - moment.start + (moment.opening ? moment.opening.end - moment.opening.start : 0);
-  useEffect(() => listen([{ group: 'Style', keys: 'space', label: 'Play or pause', run: toggleScreen }]), []);
+  useEffect(() => listen([{ id: 'edit.play', run: toggleScreen }]), []);
 
   return (
     <section className={css.stage} aria-label="Preview">
@@ -175,7 +196,7 @@ function Stage({ moment, place, of, onStep }: { moment: ClipCandidate; place: nu
       </header>
       {look ? (
         <>
-          <Screen look={look} project={project} round={tall}>{tall && app !== 'none' && <AppButtons app={app} text={moment.headline || moment.hookLine} />}</Screen>
+          <Screen look={look} project={project} round={tall}>{tall && app !== 'none' && <AppButtons app={app} text={(moment.headline || moment.hookLine).replaceAll('*', '')} />}</Screen>
           <ScreenBar look={look} project={project} />
         </>
       ) : <Empty icon={<CircleAlert size={22} />} title="This moment cannot be made into a clip.">{notes[0]}</Empty>}

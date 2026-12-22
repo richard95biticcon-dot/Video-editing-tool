@@ -58,6 +58,26 @@ describe('video', () => {
     const path = at('recording.webm');
     make(path, ...numbered(45), '-c:v', 'libvpx', '-deadline', 'realtime', '-f', 'webm', '-live', '1');
     expect((await look(path) as { duration: number }).duration).toBeCloseTo(1.5, 1);
+    expect(await look(path)).toMatchObject({ live: true, fps: 30, playable: false });
+  });
+
+  it('measures the rate of a recording whose pictures come when they like', async () => {
+    // Twenty in a second, but every sixth is missing, and nothing changed for a while.
+    const path = make(at('rare.webm'), ...numbered(60, 20), '-vf', "select='mod(n\\,6)*not(between(n\\,20\\,40))'", ...passthrough(), '-c:v', 'libvpx', '-deadline', 'realtime', '-f', 'webm', '-live', '1');
+    expect(await look(path)).toMatchObject({ fps: 20 });
+  });
+
+  it('does not take the mark for transparency for transparency', async () => {
+    const mark = ['-metadata:s:v:0', 'alpha_mode=1', '-c:v', 'libvpx', '-deadline', 'realtime'];
+    expect(await look(make(at('marked.webm'), ...numbered(10), ...mark))).toMatchObject({ playable: true, video: { mayBeClear: false } });
+    expect(await look(make(at('seen.webm'), ...numbered(10), '-vf', 'format=yuva420p', '-auto-alt-ref', '0', ...mark))).toMatchObject({ playable: false, video: { mayBeClear: true } });
+  });
+
+  it('takes the size a shared window had for the longest time', async () => {
+    const part = (size: string, frames: number) => readFileSync(make(at(`${size}.h264`), ...numbered(frames, 30, size), '-c:v', 'libx264', '-g', '10', '-bf', '0'));
+    write('window.h264', Buffer.concat([part('160x120', 20), part('200x100', 50)]));
+    const path = make(at('window.mkv'), '-i', at('window.h264'), '-c', 'copy', '-f', 'matroska', '-live', '1');
+    expect(await look(path)).toMatchObject({ live: true, video: { width: 200, height: 100, resized: true } });
   });
 
   it('finds the average rate of a video with an uneven one', async () => {

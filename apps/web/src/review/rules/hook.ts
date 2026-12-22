@@ -33,9 +33,9 @@ const opening: Rule = (c) => {
   // Speech nobody has transcribed might start right away.
   const maybe = c.heard.some((p) => isVoice(p) && p.clip.start < c.rate && !c.transcripts[p.asset.id]);
   if (text) {
-    const words = text.text.split(' ').length;
-    if (words <= 12) return [];
-    return [{ id: 'long-hook', severity: 'tip', area: 'hook', title: 'The opening text is long', at: c.seconds(text.clip.start), clipIds: [text.clip.id], detail: `${words} words take longer to read than people take to decide. Say it in nine or fewer.` }];
+    // A comment or a chat is as long as it is, and is recognised before it is read.
+    if (text.words <= 12 || text.clip.card) return [];
+    return [{ id: 'long-hook', severity: 'tip', area: 'hook', title: 'The opening text is long', at: c.seconds(text.clip.start), clipIds: [text.clip.id], detail: `${text.words} words take longer to read than people take to decide. Say it in nine or fewer.` }];
   }
   if (maybe || firstWord(c) < 1) return [];
   const line = plannedLine(c);

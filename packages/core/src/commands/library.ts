@@ -44,7 +44,8 @@ export const libraryCommands = [
     description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, its bin, where it came from and what it may be used for, or whether it shows an AI-made person. Good labels are what lets the ad builder pick the right shot.',
     input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), binId: z.string().nullable().optional(),
       rights: z.object({ source: z.string().max(300), author: z.string().max(300).optional(), url: z.string().max(2000).optional(), license: z.string().max(300).optional(), limits: z.string().max(500).optional(), expires: z.iso.date().optional() }).nullable().optional(),
-      syntheticPerson: z.boolean().optional().describe('True when it shows an AI-made person. Ads with one may have to say so.') }),
+      syntheticPerson: z.boolean().optional().describe('True when it shows an AI-made person. Ads with one may have to say so.'),
+      filmedFor: z.string().nullable().optional().describe('Id of the hook or beat this is a take of. The person can switch between the takes on its card.') }),
     run(ctx, input) {
       if (input.binId && !ctx.project.bins[input.binId]) throw new CommandError(`No bin "${input.binId}".`, `Bins: ${Object.values(ctx.project.bins).map((b) => `${b.id} (${b.name})`).join(', ') || 'none yet; use create_bin'}.`);
       for (const id of input.assetIds) {
@@ -60,6 +61,8 @@ export const libraryCommands = [
         if (input.rights === null) delete asset.rights;
         else if (input.rights) asset.rights = Object.fromEntries(Object.entries(input.rights).filter(([, v]) => v !== undefined)) as unknown as MediaRights;
         if (input.syntheticPerson !== undefined) asset.syntheticPerson = input.syntheticPerson;
+        if (input.filmedFor === null) delete asset.filmedFor;
+        else if (input.filmedFor) asset.filmedFor = input.filmedFor;
       }
       return { changed: input.assetIds };
     },
@@ -88,6 +91,12 @@ export const libraryCommands = [
             const where = `${clip.name} in "${seq.name}"`;
             styled(clip.text?.style, where);
             styled(clip.caption?.style, where);
+            styled(clip.card?.fields as { font?: string } | undefined, where);
+            for (const [key, value] of Object.entries(clip.card?.fields ?? {})) {
+              if (typeof value !== 'string' || !ids.has(value)) continue;
+              if (input.removeClips) clip.card!.fields[key] = null;
+              else uses.push(where);
+            }
             if (clip.color?.lut && ids.has(clip.color.lut)) {
               if (input.removeClips) clip.color.lut = null;
               else uses.push(where);
@@ -115,6 +124,7 @@ export const libraryCommands = [
         if (item.voAssetId && ids.has(item.voAssetId)) item.voAssetId = null;
       }
       if (clips.sourceAssetId && ids.has(clips.sourceAssetId)) clips.sourceAssetId = null;
+      if (clips.recipe.backdropAssetId && ids.has(clips.recipe.backdropAssetId)) clips.recipe.backdropAssetId = null;
       clips.candidates = clips.candidates.filter((c) => !ids.has(c.assetId));
       return { removed: input.assetIds };
     },

@@ -4,7 +4,7 @@ import { CAPTION_PRESETS } from '../captions';
 import { snapToSentences } from '../transcripts';
 import type { AdHook, AdScript, ScriptBeat } from '../types';
 import { command, CommandError, type CommandContext } from './define';
-import { beat as beatRole } from './schemas';
+import { beat as beatRole, hex } from './schemas';
 
 const awareness = z.enum(['unaware', 'problem', 'solution', 'product', 'most']).describe('How much the viewer already knows, coldest to warmest.');
 const text = (max: number) => z.string().max(max);
@@ -71,6 +71,20 @@ const makeBeat = (ctx: CommandContext, input: z.output<typeof beatInput>): Scrip
 };
 
 const total = (s: AdScript) => Math.round(s.beats.reduce((n, b) => n + b.seconds, 0) * 10) / 10;
+
+/**
+ * What was recorded for a hook or beat before a change. New words need a new voice, unless the line was filmed: then the shot
+ * says the old words either way. A new shot takes the voice of the old one with it.
+ */
+const keepRecording = (idea: AdHook | ScriptBeat, v: { assetId?: string | null | undefined; sourceOut?: number | null | undefined; voAssetId?: string | null | undefined }, newWords: boolean) => {
+  const filmed = idea.voAssetId !== null && idea.voAssetId === idea.assetId;
+  const newShot = v.assetId !== undefined && v.assetId !== idea.assetId;
+  if (v.voAssetId === undefined && (filmed ? newShot : newWords)) idea.voAssetId = null;
+  if (newShot && v.sourceOut === undefined) delete idea.sourceOut;
+};
+
+const FILMED = 'When the line is spoken in the shot itself, give the same file as assetId and voAssetId: the shot then keeps its sound, gets captions, and is shown from sourceIn until sourceOut.';
+const sourceOut = z.number().min(0).nullable().optional().describe('Where the line ends in a shot in which it is spoken, in seconds of the file.');
 
 /** Assigns only the given fields. */
 const merge = (target: object, fields: Record<string, unknown>) => {
@@ -141,16 +155,15 @@ export const studioCommands = [
 
   command({
     name: 'set_hook', title: 'Edit hook', group: 'ads',
-    description: 'Changes a hook, picks it for the variants, or gives it its own opening shot and voice take.',
-    input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional(), angleId: z.string().nullable().optional(), patternId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
+    description: `Changes a hook, picks it for the variants, or gives it its own opening shot and voice take. ${FILMED}`,
+    input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), sourceOut, voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional(), angleId: z.string().nullable().optional(), patternId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
     run(ctx, { hookId, ...v }) {
       const hook = ctx.project.ad.hooks.find((h) => h.id === hookId);
       if (!hook) throw new CommandError(`No hook "${hookId}".`, `Hooks: ${ctx.project.ad.hooks.map((h) => h.id).join(', ') || 'none yet; use add_hooks'}.`);
       if (v.assetId) ctx.asset(v.assetId);
       if (v.voAssetId) ctx.asset(v.voAssetId);
       if (v.angleId && !ctx.project.ad.angles.some((a) => a.id === v.angleId)) throw new CommandError(`No angle "${v.angleId}".`, `Angles: ${ctx.project.ad.angles.map((a) => a.id).join(', ') || 'none yet; use add_angles'}.`);
-      // A recorded line no longer matches once the words change.
-      if (v.verbal !== undefined && v.verbal !== hook.verbal && v.voAssetId === undefined) hook.voAssetId = null;
+      keepRecording(hook, v, v.verbal !== undefined && v.verbal !== hook.verbal);
       merge(hook, v);
       return { hookId };
     },
@@ -198,14 +211,14 @@ export const studioCommands = [
 
   command({
     name: 'set_beat', title: 'Edit beat', group: 'ads',
-    description: 'Changes one beat of a script: its line, on-screen text, picture, length, or the media chosen for it.',
-    input: z.object(beatFields).partial().extend({ scriptId: z.string(), beatId: z.string(), voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional() }),
+    description: `Changes one beat of a script: its line, on-screen text, picture, length, or the media chosen for it. ${FILMED}`,
+    input: z.object(beatFields).partial().extend({ scriptId: z.string(), beatId: z.string(), sourceOut, voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional() }),
     run(ctx, { scriptId, beatId, ...v }) {
       const s = script(ctx, scriptId);
       const b = scriptBeat(s, beatId);
       if (v.assetId) ctx.asset(v.assetId);
       if (v.voAssetId) ctx.asset(v.voAssetId);
-      if (v.vo !== undefined && v.vo !== b.vo && v.voAssetId === undefined) b.voAssetId = null;
+      keepRecording(b, v, v.vo !== undefined && v.vo !== b.vo);
       merge(b, v);
       s.seconds = total(s);
       return { beatId, seconds: s.seconds };
@@ -252,17 +265,22 @@ export const studioCommands = [
 
   command({
     name: 'set_clip_settings', title: 'Clip settings', group: 'clips',
-    description: 'Chooses the long video to clip from and the recipe applied to every clip made from it.',
+    description: 'Chooses the long recording to clip from, a video or only sound, and the recipe applied to every clip made from it.',
     input: z.object({
       step: z.enum(['source', 'moments', 'style', 'review']), sourceAssetId: z.string().nullable(), topic: text(1000),
       recipe: z.object({
         aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox']), captionPreset: captionPresetId,
         captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(), progressBar: z.boolean(),
         minSeconds: z.number().min(3).max(600), maxSeconds: z.number().min(5).max(900),
+        backdropAssetId: z.string().nullable().describe('For recordings that are only sound: an image to show, such as the cover of the podcast.'),
+        backdropColor: hex.nullable().describe('For the same: the colour behind the words. null is the background of the brand.'),
+        wave: z.boolean().describe('For the same: show the voice as a sound wave.'),
       }).partial(),
     }).partial(),
     run(ctx, { recipe, ...v }) {
       if (v.sourceAssetId) ctx.asset(v.sourceAssetId);
+      const image = recipe?.backdropAssetId ? ctx.asset(recipe.backdropAssetId) : null;
+      if (image && image.kind !== 'image') throw new CommandError(`"${image.name}" is not a picture.`, 'Choose an image to show with the sound.');
       merge(ctx.project.clip, v);
       if (recipe) merge(ctx.project.clip.recipe, recipe);
       return { ok: true };

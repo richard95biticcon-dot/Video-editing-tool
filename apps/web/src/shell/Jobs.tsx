@@ -2,6 +2,7 @@ import type { Job } from '@cutroom/core';
 import { Activity, CircleAlert, Download, RotateCw, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { ago, bytes, money } from '../lib/format';
+import { useSystemNews } from '../notify';
 import { alreadyTold, showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { cancelJob, dismissJob, quietJobs, retryJob } from '../state/tasks';
@@ -25,6 +26,7 @@ export function JobsButton() {
   const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'generate' || j.kind === 'transcribe').slice(0, 60);
   const running = jobs.filter(active).length + uploads.filter((u) => !u.error).length;
   useNews(jobs);
+  useSystemNews();
   return (
     <Popover
       align="end"

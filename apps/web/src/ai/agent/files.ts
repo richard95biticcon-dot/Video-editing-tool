@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { exportFolder, sizeInWords, whyNot } from '../../export/facts';
 import { PRESETS, presetOf } from '../../export/presets';
 import { startExports, useKept, useQueue } from '../../export/queue';
-import { fileName, formatOf, unavailable } from '../../export/settings';
+import { fileName, formatOf, partsOf, unavailable } from '../../export/settings';
 import { api, ApiFailure } from '../../lib/api';
 import { clock, plural } from '../../lib/format';
 import { reviewSequence, ruleOf } from '../../review';
@@ -129,8 +129,9 @@ export const fileTools = [
       });
       const stopped = files.filter((f) => f.stop);
       if (stopped.length) throw new ApiFailure('invalid', stopped.map((f) => `"${f.seq.name}" cannot be exported: ${f.stop}`).join(' '), 'Put that right, or leave it out. check_video says more.', 422);
-      startExports(files.map(({ sequenceId, name: title }) => ({ sequenceId, name: title, settings })));
-      return `Started: ${files.map((f) => `${f.name}.${format.ext}`).join(', ')}. The Cutroom window has to stay open until they are written. Call get_exports with wait: true to hear when they are done and where they are.`;
+      const orders = files.flatMap(({ seq, sequenceId, name: title }) => partsOf(project, seq, title, settings).map((part) => ({ sequenceId, ...part })));
+      startExports(orders);
+      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window has to stay open until they are written. Call get_exports with wait: true to hear when they are done and where they are.`;
     },
   }),
 

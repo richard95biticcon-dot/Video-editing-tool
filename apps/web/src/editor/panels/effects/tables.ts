@@ -12,7 +12,7 @@ export function useOwnLooks(): Asset[] {
 }
 
 const read = new Map<string, Promise<Lut>>();
-function tableOf(asset: Asset): Promise<Lut> {
+export function tableOf(asset: Asset): Promise<Lut> {
   const url = mediaUrl(asset, 'original') ?? '';
   let work = read.get(url);
   if (!work) {

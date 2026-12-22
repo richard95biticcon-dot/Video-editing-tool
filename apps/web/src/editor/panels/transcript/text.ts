@@ -87,7 +87,7 @@ export function layOut(words: SpokenWord[], heard: Record<string, { words: Trans
       current.parts.push({ after: i - 1, seconds: gap });
       run = null;
     }
-    if (!current || next !== place || word.index <= previous!.index) {
+    if (!current || next !== place || word.index <= previous!.index || word.speaker !== previous!.speaker) {
       place = next;
       const times = (seen.get(next) ?? 0) + 1;
       seen.set(next, times);
@@ -215,11 +215,4 @@ export function sameElsewhere(words: readonly SpokenWord[], span: Span): Span[] 
     if (spoken.slice(i, i + size).join(' ') === wanted) out.push({ from: i, to: i + size - 1 });
   }
   return out;
-}
-
-/** How a speaker is called where people read it: transcribers say "speaker_0" or "A". */
-export function speakerName(id: string): string {
-  const number = /^(?:speaker|spk)[\s_-]*(\d+)$/i.exec(id);
-  if (number) return `Speaker ${Number(number[1]) + 1}`;
-  return /^[A-Z]$/.test(id) ? `Speaker ${id}` : id;
 }

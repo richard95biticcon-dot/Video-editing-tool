@@ -17,14 +17,19 @@ import {
   type ModelInfo,
   type OpenProject,
   type OutsideStatus,
+  type PackFacts,
   type Presenter,
   type ProductPage,
   type Project,
   type ProjectBackup,
   type ProjectSummary,
   type ProviderId,
+  type SaveToShelfBody,
   type Settings,
   type SettingsPatch,
+  type ShelfChange,
+  type ShelfItem,
+  type ShelfUse,
   type SpendEntry,
   type SpendSummary,
   type StockItem,
@@ -93,19 +98,24 @@ export interface UploadOptions {
 }
 
 /** XMLHttpRequest because fetch cannot report upload progress. */
-function upload(url: string, file: Blob, { onProgress, signal }: UploadOptions): Promise<ImportResult> {
+function upload<T = ImportResult>(url: string, file: Blob, { onProgress, signal }: UploadOptions): Promise<T> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', url);
     xhr.setRequestHeader(CLIENT_HEADER, '1');
     xhr.setRequestHeader('content-type', 'application/octet-stream');
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
-    xhr.onload = () => (xhr.status < 300 ? resolve(JSON.parse(xhr.responseText) as ImportResult) : reject(toFailure(xhr.status, xhr.responseText)));
+    xhr.onload = () => (xhr.status < 300 ? resolve(JSON.parse(xhr.responseText) as T) : reject(toFailure(xhr.status, xhr.responseText)));
     xhr.onerror = () => reject(offline());
     xhr.onabort = () => reject(new DOMException('Upload cancelled', 'AbortError'));
     signal?.addEventListener('abort', () => xhr.abort(), { once: true });
     xhr.send(file);
   });
+}
+
+export interface VersionLabel {
+  name: string;
+  note?: string;
 }
 
 const p = (id: string) => `/api/projects/${id}`;
@@ -116,9 +126,25 @@ export const api = {
   openProject: (id: string) => call<OpenProject>('GET', p(id)),
   saveProject: (project: Project, rev: number, keepalive = false) => call<{ rev: number }>('PUT', p(project.id), { project, rev }, { keepalive }),
   deleteProject: (id: string) => call<unknown>('DELETE', p(id)),
-  duplicateProject: (id: string) => call<OpenProject>('POST', `${p(id)}/duplicate`, {}),
+  /** With a version, the copy is of the project as it was then. */
+  duplicateProject: (id: string, backup?: string) => call<OpenProject>('POST', `${p(id)}/duplicate`, backup ? { backup } : {}),
+  /** What a file with the whole project in it would hold. */
+  packFacts: (id: string) => call<PackFacts>('GET', `${p(id)}/pack`),
+  packUrl: (id: string, small: boolean) => `${p(id)}/pack/file${small ? '?small=1' : ''}`,
+  openPack: (file: Blob, options: UploadOptions) => upload<OpenProject>('/api/projects/open', file, options),
   backups: (id: string) => call<ProjectBackup[]>('GET', `${p(id)}/backups`),
   restore: (id: string, backup: string) => call<OpenProject>('POST', `${p(id)}/restore`, { backup }),
+  version: (id: string, backup: string) => call<{ project: Project }>('GET', `${p(id)}/backups/${backup}`),
+  saveVersion: (id: string, label: VersionLabel) => call<ProjectBackup>('POST', `${p(id)}/backups`, label),
+  nameVersion: (id: string, backup: string, label: VersionLabel) => call<ProjectBackup>('PUT', `${p(id)}/backups/${backup}`, label),
+  deleteVersion: (id: string, backup: string) => call<unknown>('DELETE', `${p(id)}/backups/${backup}`),
+
+  shelf: () => call<ShelfItem[]>('GET', '/api/shelf'),
+  saveToShelf: (body: SaveToShelfBody) => call<ShelfItem>('POST', '/api/shelf', body),
+  changeOnShelf: (id: string, change: ShelfChange) => call<ShelfItem>('PUT', `/api/shelf/${id}`, change),
+  deleteFromShelf: (id: string) => call<unknown>('DELETE', `/api/shelf/${id}`),
+  /** Copies the media it needs into the project. */
+  useFromShelf: (id: string, projectId: string) => call<ShelfUse>('POST', `/api/shelf/${id}/use`, { projectId }),
 
   upload: (projectId: string, file: File | Blob, name: string, options: UploadOptions = {}) =>
     upload(`${p(projectId)}/assets${query({ name, path: options.path, role: options.role, binId: options.binId })}`, file, options),

@@ -26,7 +26,7 @@ const GROUPS: Record<string, string> = { transform: 'Position and size', opacity
 function candidates(clip: Clip): Found[] {
   const seen = clip.kind !== 'audio';
   const fits: Record<string, boolean> = {
-    transform: seen, opacity: seen, radius: seen && isMedia(clip), crop: isMedia(clip) || clip.kind === 'solid' || clip.kind === 'shape', mask: seen && clip.mask.shape !== 'none',
+    transform: seen, opacity: seen, radius: seen && isMedia(clip), crop: isMedia(clip) || clip.kind === 'solid' || clip.kind === 'shape' || clip.kind === 'card', mask: seen && clip.mask.shape !== 'none',
     color: isMedia(clip) || clip.kind === 'adjustment', audio: hasSound(getProject(), clip), text: !!clip.text, shape: !!clip.shape,
   };
   const free = (path: string) => !clip.keyframes[path]?.length;

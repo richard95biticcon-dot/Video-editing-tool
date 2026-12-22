@@ -58,18 +58,17 @@ function Moments({ asset, words, lines }: { asset: Asset; words: NonNullable<Ret
     };
     const edge = (side: 'start' | 'end') => moment && setEdge(moment.id, side, snapToWord(words, side, useStage.getState().time), lines);
     const open = (work: (id: string) => void) => () => moment && work(moment.id);
-    const group = 'Moments';
     const table: Shortcut[] = [
-      { group, keys: 'space', label: 'Play or pause the moment', run: () => toggleStage(moment ? rangesOf(moment) : null) },
-      { group, keys: 'k', label: 'Keep', run: open((id) => decide(id, 'kept')) },
-      { group, keys: 'x', label: 'Reject', run: open((id) => decide(id, 'rejected')) },
-      { group, keys: 'up', label: 'Previous moment', run: () => step(-1) },
-      { group, keys: 'down', label: 'Next moment', run: () => step(1) },
-      { group, keys: 'left', label: 'One second back', run: () => seekStage(useStage.getState().time - 1) },
-      { group, keys: 'right', label: 'One second on', run: () => seekStage(Math.min(asset.duration, useStage.getState().time + 1)) },
-      { group, keys: 'i', label: 'Start at the voice', run: () => edge('start') },
-      { group, keys: 'o', label: 'End at the voice', run: () => edge('end') },
-      { group, keys: 'e', label: 'Hear the end', run: () => moment && playStage([{ start: Math.max(moment.start, moment.end - 4), end: moment.end }]) },
+      { id: 'edit.play', run: () => toggleStage(moment ? rangesOf(moment) : null) },
+      { id: 'moments.keep', run: open((id) => decide(id, 'kept')) },
+      { id: 'moments.reject', run: open((id) => decide(id, 'rejected')) },
+      { id: 'moments.previous', run: () => step(-1) },
+      { id: 'moments.next', run: () => step(1) },
+      { id: 'moments.back', run: () => seekStage(useStage.getState().time - 1) },
+      { id: 'moments.on', run: () => seekStage(Math.min(asset.duration, useStage.getState().time + 1)) },
+      { id: 'moments.start', run: () => edge('start') },
+      { id: 'moments.end', run: () => edge('end') },
+      { id: 'moments.hear-end', run: () => moment && playStage([{ start: Math.max(moment.start, moment.end - 4), end: moment.end }]) },
     ];
     return listen(table);
   }, [shown, moment, words, lines, asset.duration]);

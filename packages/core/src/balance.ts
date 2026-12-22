@@ -1,0 +1,89 @@
+/** A mix in which every word is understood: how far each sound has to go up or down, worked out from what was measured. */
+import { soundGroup, type SoundGroup } from './sounds';
+import { heardTracks } from './timeline';
+import { SILENCE_DB, type Asset, type Clip, type Project, type Sequence, type Track } from './types';
+
+/** LUFS that every voice is brought to. The whole mix is brought to its own loudness afterwards, so a lower level does as well when one is too quiet for this. */
+const VOICE = -16;
+const LOWEST_VOICE = -32;
+/** The most a clip can be turned up. */
+const MOST = 12;
+/** Decibels that music stays below the voice while nobody speaks, and while somebody does. */
+const MUSIC_ALONE = 6;
+const MUSIC_UNDER = 18;
+/** What sounds for longer than this many seconds is a background and not an accent. */
+const ACCENT = 4;
+/** Decibels a background has to be below the voice, and how far below it is put when it is not. */
+const BACKGROUND = { least: 14, wanted: 18 };
+/** Smaller steps than this nobody hears. */
+const HEARD = 0.5;
+
+/** Clips that sound alike, such as all pieces of one recording, measured with everything but their volume. */
+export interface Level {
+  clipIds: string[];
+  /** LUFS. */
+  loudness: number;
+  /** LUFS of the loudest 0.4 seconds. */
+  loudest: number;
+}
+
+export interface Change {
+  clip: Clip;
+  track: Track;
+  asset: Asset | undefined;
+  group: SoundGroup;
+  /** Decibels to add to its volume. */
+  by: number;
+}
+
+export interface Balance {
+  changes: Change[];
+  /** Tracks with music that has to learn to make way. */
+  duck: Track[];
+  /** Recordings, or people, whose voices were compared. */
+  voices: number;
+  /** Those that stay quieter than the rest, because they cannot be turned up any further. */
+  faint: Clip[];
+}
+
+const yields = ({ duck }: Track): boolean => duck.enabled && duck.amount >= MUSIC_ALONE;
+/** Decibels that music goes down by while somebody speaks, once it has been told to. */
+export const duckBy = (track: Track): number => (yields(track) ? track.duck.amount : Math.max(track.duck.amount, MUSIC_UNDER - MUSIC_ALONE + 2));
+
+/** What the volume is set to, at its highest when it is animated. */
+export function volumeOf({ audio, keyframes }: Clip): number {
+  const keys = keyframes['audio.volume'];
+  return keys?.length ? Math.max(...keys.map((k) => k.v)) : audio.volume;
+}
+
+/** `fps` is that of the sequence, exact. */
+export function balance({ assets }: Pick<Project, 'assets'>, seq: Sequence, levels: readonly Level[], fps: number): Balance {
+  const measured = new Map(levels.flatMap((level) => level.clipIds.map((id) => [id, level] as const)));
+  const heard = heardTracks(seq).flatMap((track) => track.clips.flatMap((clip) => {
+    const level = measured.get(clip.id);
+    const volume = volumeOf(clip);
+    if (!level || !clip.enabled || clip.audio.muted || volume <= SILENCE_DB || track.volume <= SILENCE_DB) return [];
+    const asset = assets[clip.assetId ?? ''];
+    return [{ clip, track, asset, group: soundGroup(track, asset), level, volume }];
+  }));
+  const voices = heard.filter((h) => h.group === 'voice');
+  const voice = Math.max(LOWEST_VOICE, Math.min(VOICE, ...voices.map((v) => v.level.loudness + v.track.volume + MOST)));
+  const spoken = (clip: Clip) => voices.some((v) => v.clip.start < clip.start + clip.duration && v.clip.start + v.clip.duration > clip.start);
+  const wanted = ({ clip, track, group, level, volume }: (typeof heard)[number]): number => {
+    if (group === 'voice') return voice - level.loudness - track.volume;
+    // Without anyone speaking the music is what people came to hear.
+    if (group === 'music') return voice - (voices.length ? Math.max(MUSIC_ALONE, MUSIC_UNDER - duckBy(track)) : 0) - level.loudness - track.volume;
+    const background = clip.duration / fps > ACCENT && spoken(clip);
+    const [now, most, to] = background ? [level.loudness, voice - BACKGROUND.least, voice - BACKGROUND.wanted] : [level.loudest, voice, voice - 1];
+    return now + volume + track.volume > most ? to - now - track.volume : volume;
+  };
+  return {
+    changes: heard.flatMap((h) => {
+      const to = Math.round(Math.min(MOST, Math.max(SILENCE_DB + 1, wanted(h))) * 10) / 10;
+      return Math.abs(to - h.volume) < HEARD ? [] : [{ clip: h.clip, track: h.track, asset: h.asset, group: h.group, by: to - h.volume }];
+    }),
+    duck: voices.length ? [...new Set(heard.filter((h) => h.group === 'music' && !yields(h.track)).map((h) => h.track))] : [],
+    voices: new Set(voices.map((v) => v.level)).size,
+    faint: voices.filter((v) => wanted(v) > MOST + 1).map((v) => v.clip),
+  };
+}

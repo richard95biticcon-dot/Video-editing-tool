@@ -4,8 +4,11 @@
  *   npm run look -- timeline /p/prj_edit/edit                                 a picture
  *   npm run look -- timeline /p/prj_edit/edit tools/standin/tries/timeline.mjs   after clicking around
  *
- * BASE is the address (http://127.0.0.1:5190), SIZE the window (1440x900). A try is
+ * BASE is the address (http://127.0.0.1:5190), SIZE the window (1440x900), FLAGS more switches for Chromium. A try is
  * `export default async (page, shot) => { … }`, where `shot(name)` saves another picture.
+ *
+ * A computer without a camera can pretend to have one:
+ *   FLAGS="--use-fake-device-for-media-stream --use-fake-ui-for-media-stream" npm run look -- record /p/prj_edit/edit tools/standin/tries/record.mjs
  */
 import { execSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -31,7 +34,7 @@ const [width, height] = (process.env.SIZE ?? '1440x900').split('x').map(Number);
 const shots = join(dirname(fileURLToPath(import.meta.url)), '.work/shots');
 mkdirSync(shots, { recursive: true });
 
-const browser = await playwright().chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const browser = await playwright().chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required', ...(process.env.FLAGS ?? '').split(/\s+/).filter(Boolean)] });
 const page = await browser.newPage({ viewport: { width, height } });
 const problems: string[] = [];
 page.setDefaultTimeout(4000);

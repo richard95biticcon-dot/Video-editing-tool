@@ -95,7 +95,7 @@ export interface CaptionPage {
 }
 
 /**
- * Groups spoken words into caption phrases the way an editor would: never across a sentence end or a real pause,
+ * Groups spoken words into caption phrases the way an editor would: never across a sentence end, a real pause or two speakers,
  * avoiding a dangling "the" or "to", and holding each phrase until the next begins when the gap is short.
  */
 export function pageWords(words: TranscriptWord[], opts: { maxWords: number; maxChars?: number; pause?: number; hold?: number }): CaptionPage[] {
@@ -113,7 +113,7 @@ export function pageWords(words: TranscriptWord[], opts: { maxWords: number; max
     if (previous) {
       const chars = current.reduce((n, w) => n + w.text.length + 1, 0) + word.text.length;
       const full = current.length >= maxWords || chars > maxChars;
-      const broke = ENDS_SENTENCE.test(previous.text) || word.start - previous.end > pause || (ENDS_CLAUSE.test(previous.text) && current.length >= Math.max(2, maxWords - 1));
+      const broke = ENDS_SENTENCE.test(previous.text) || word.start - previous.end > pause || (word.speaker ?? '') !== (previous.speaker ?? '') || (ENDS_CLAUSE.test(previous.text) && current.length >= Math.max(2, maxWords - 1));
       if (full && !broke && current.length > 2 && WEAK_ENDING.has(previous.text.toLowerCase())) {
         const carried = current.pop()!;
         flush();
@@ -140,7 +140,7 @@ export function displayWord(text: string, uppercase: boolean): string {
   return uppercase ? cleaned.toUpperCase() : cleaned;
 }
 
-export function wordsText(words: Pick<CaptionWord, 'text'>[]): string {
+export function wordsText(words: readonly Pick<CaptionWord, 'text'>[]): string {
   return words.map((w) => w.text.trim()).join(' ');
 }
 
@@ -179,7 +179,9 @@ export function retimeWords(oldWords: CaptionWord[], text: string): CaptionWord[
     const length = ((end - start) * weights[i]!) / total;
     // The first word keeps its link to the transcript, so correcting it again still knows what it stands for.
     const ref = i === 0 ? oldWords[lo]?.ref : undefined;
-    const word: CaptionWord = { text: t, start: at, end: at + length, ...(ref ? { ref } : {}) };
+    const old = oldWords.slice(lo, hi);
+    const emoji = i === 0 ? old.find((w) => w.emoji)?.emoji : undefined;
+    const word: CaptionWord = { text: t, start: at, end: at + length, ...(ref ? { ref } : {}), ...(emoji ? { emoji } : {}), ...(old.some((w) => w.bleep && w.text === t) ? { bleep: true } : {}) };
     at += length;
     return word;
   });

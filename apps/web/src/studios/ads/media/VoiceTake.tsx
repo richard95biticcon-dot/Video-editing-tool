@@ -9,6 +9,7 @@ import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../s
 import { Button, IconButton, Row, SliderNumber, Spinner, Tip } from '../../../ui';
 import { useAd } from '../state';
 import { follow, setCard, type Card } from './card';
+import { isFilmed, setSpoken } from './film';
 import { voiceIn, voiceRequest } from './requests';
 import { canSpeak, speak } from './speech';
 import css from './media.module.css';
@@ -30,13 +31,13 @@ export function VoiceTake({ card }: { card: Card }) {
       {asset ? (
         <div className={css.take}>
           <PlayAsset asset={asset} />
-          <span><b title={asset.name}>{asset.name}</b><small>{asset.duration > 0 ? `${asset.duration.toFixed(1)} s` : 'Still being prepared'}</small></span>
-          <IconButton size="sm" label="Take the voice off" icon={<X size={13} />} onClick={() => setCard(card, { voAssetId: null })} />
+          <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : asset.duration > 0 ? `${asset.duration.toFixed(1)} s` : 'Still being prepared'}</small></span>
+          <IconButton size="sm" label={isFilmed(card) ? 'Use only the picture of the shot' : 'Take the voice off'} icon={<X size={13} />} onClick={() => (isFilmed(card) ? setSpoken(card, asset, false) : setCard(card, { voAssetId: null }))} />
         </div>
       ) : <p className={css.quiet}>{words ? 'No voice yet. With one, the picture and the captions follow its timing.' : 'Write the spoken line first.'}</p>}
       {!model ? <NeedsKey capability="voiceover">A made voice needs a key.</NeedsKey> : (
         <div className={css.actions}>
-          <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card.id, made, 'voice')}>{asset ? 'Another take' : 'Make the voice'}</MakeButton>
+          <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card.id, made, 'voice')}>{isFilmed(card) ? 'Lay a made voice over it' : asset ? 'Another take' : 'Make the voice'}</MakeButton>
         </div>
       )}
       <div className={css.actions}>

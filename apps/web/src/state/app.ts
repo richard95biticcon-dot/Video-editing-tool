@@ -13,6 +13,8 @@ export interface Toast {
   life: number | null;
 }
 
+export type SettingsPage = 'keys' | 'models' | 'spend' | 'shortcuts' | 'assistants' | 'general';
+
 interface AppState {
   connected: boolean;
   settings: Settings | null;
@@ -20,7 +22,7 @@ interface AppState {
   spend: SpendSummary | null;
   jobs: Record<string, Job>;
   toasts: Toast[];
-  settingsOpen: false | 'keys' | 'spend' | 'general';
+  settingsOpen: false | SettingsPage;
   shortcutsOpen: boolean;
 }
 
@@ -60,7 +62,7 @@ export function showError(error: unknown, title?: string): void {
   });
 }
 
-export const openSettings = (tab: 'keys' | 'spend' | 'general' = 'keys'): void => set({ settingsOpen: tab });
+export const openSettings = (page: SettingsPage = 'keys'): void => set({ settingsOpen: page });
 
 export async function loadSettings(): Promise<void> {
   try {

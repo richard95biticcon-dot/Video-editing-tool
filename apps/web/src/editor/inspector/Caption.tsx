@@ -4,6 +4,7 @@ import { LayoutTemplate, Merge, Scissors } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { captionTimeline } from '../../ai/actions';
 import { CaptionSample } from '../../kit';
+import { SaveThis } from '../../shelf';
 import { showError } from '../../state/app';
 import { endLive, getSequence, liveEdit, run, useSequence, type Edit } from '../../state/project';
 import { seek, useTransport } from '../../state/transport';
@@ -105,6 +106,7 @@ export function CaptionStyleSection({ clips }: { clips: Clip[] }) {
         <Segmented label="What changes" value={own ? 'own' : 'all'} options={[{ value: 'all', label: 'All captions' }, { value: 'own', label: clips.length > 1 ? `These ${clips.length}` : 'Only this one' }]} onChange={(v) => setOwn(v === 'own')} />
         <Actions>
           <Presets onPick={(preset) => run('set_caption_style', { ...which, preset })} />
+          <SaveThis kind="caption" />
         </Actions>
         {!own && mine && <p className={css.note}>{clips.length > 1 ? 'Some of these have' : 'This caption has'} a style of {clips.length > 1 ? 'their' : 'its'} own, which wins over this one.</p>}
       </Part>

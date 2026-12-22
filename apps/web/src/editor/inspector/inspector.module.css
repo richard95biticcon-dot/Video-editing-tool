@@ -340,6 +340,25 @@
   gap: 6px;
   padding-bottom: 8px;
 }
+.write {
+  display: grid;
+  gap: 4px;
+  padding-block: 3px 5px;
+}
+.write > span {
+  color: var(--text-2);
+}
+.write > small {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.short {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 2px 8px;
+}
 .presets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

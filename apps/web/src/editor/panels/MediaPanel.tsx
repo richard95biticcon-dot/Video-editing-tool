@@ -1,12 +1,13 @@
-import { Plus, Upload } from 'lucide-react';
+import { Plus, Upload, Video } from 'lucide-react';
 import { useEffect, useRef, type ClipboardEvent, type DragEvent } from 'react';
 import { hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
+import { record } from '../../record';
 import { showError, toast } from '../../state/app';
 import { useProject } from '../../state/project';
 import { filesFromDrop, importFiles, reportImport } from '../../state/uploads';
 import { useReveal } from '../../state/view';
-import { Button, Dialog, Menu, Splitter } from '../../ui';
+import { Button, Dialog, IconButton, Menu, Splitter } from '../../ui';
 import { addLines, currentFolder, isLink } from './media/actions';
 import { MediaDialogs } from './media/dialogs';
 import { Library, importEntries } from './media/Library';
@@ -75,6 +76,7 @@ export function MediaPanel() {
   return (
     <Panel className={css.media} onPaste={paste} {...drop}>
       <PanelTabs label="Media" value={tab} onChange={(next) => setMedia({ tab: next })} options={[{ value: 'library', label: 'Library' }, { value: 'stock', label: 'Free stock' }]}>
+        <IconButton size="sm" label="Record camera or screen" icon={<Video size={14} />} onClick={record} />
         <Menu align="end" trigger={<Button size="sm" icon={<Plus size={13} />}>Import</Button>} entries={importEntries} />
       </PanelTabs>
       <div ref={root} className={css.views}>

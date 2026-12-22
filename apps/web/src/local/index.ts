@@ -1,8 +1,10 @@
 /** Models that run in this browser: free, private, no key. Each one downloads its model the first time it is used. */
-import type { Asset, FaceTrack, Range, Transcript } from '@cutroom/core';
+import type { Appearance, Asset, FaceBox, FaceTrack, Range, ShakeTrack, Sighting, Transcript } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import type { Work } from '../state/tasks';
-import { faces, filmOf, matte, once, pictures, speech, stillOf } from './run';
+import type { Picture } from './pixels';
+import { faces, filmOf, matte, once, pictures, seeing, speech, stillOf } from './run';
+import type { Followed } from './seeing.worker';
 
 export type WhisperSize = 'tiny' | 'base' | 'small';
 
@@ -61,5 +63,31 @@ export async function findFaces(asset: Asset, work: Work, parts: Range[]): Promi
   const { full, proxy } = filmOf(asset);
   return once(faces(), work, ({ call }) => call('film', [proxy ?? full, asset.duration, asset.scenes ?? [], parts], work.progress));
 }
+
+const cutsOf = ({ scenes }: Asset): readonly number[] => scenes ?? [];
+
+/** Where something is in every frame of a stretch, from the moment it was marked back to the start and on to the end. */
+export const followThing = (asset: Asset, mark: Sighting, stretch: Range, ways: { back: boolean; on: boolean }, work: Work): Promise<Followed> =>
+  once(seeing(), work, ({ call }) => call('follow', [filmOf(asset), mark, stretch, cutsOf(asset), ways], work.progress));
+
+/** Where these people's faces are in every frame, from the looks at them that are there already. */
+export const followFaces = (asset: Asset, people: Appearance[], work: Work): Promise<Sighting[][]> =>
+  once(seeing(), work, ({ call }) => call('faces', [filmOf(asset), people, asset.faces!.interval, cutsOf(asset)], work.progress));
+
+/** How the camera moved from frame to frame. */
+export const measureShake = (asset: Asset, stretch: Range, work: Work): Promise<ShakeTrack> =>
+  once(seeing(), work, ({ call }) => call('shake', [filmOf(asset), stretch, cutsOf(asset)], work.progress));
+
+/** Little square pictures of faces, in the same order. `t` is in seconds of the file and does not matter for a still. */
+export const facePictures = (asset: Asset, looks: { t: number; box: FaceBox }[], work: Work): Promise<Blob[]> =>
+  asset.kind === 'image'
+    ? once(seeing(), work, ({ call }) => call('portraits', [{ full: stillOf(asset), proxy: undefined }, looks.map(({ box }) => ({ t: null, box })), 112]))
+    : once(seeing(), work, ({ call }) => call('portraits', [filmOf(asset), looks, 112], work.progress));
+
+/** Small copies of what was filmed at these moments, or of a still, without anything that was done to it in a project. */
+export const asFilmed = (asset: Asset, times: number[], long: number, work: Work): Promise<Picture[]> =>
+  asset.kind === 'image'
+    ? once(seeing(), work, ({ call }) => call('pictures', [{ full: stillOf(asset), proxy: undefined }, null, long]))
+    : once(seeing(), work, ({ call }) => call('pictures', [filmOf(asset), times, long], work.progress));
 
 export { CutOutDialog, CutOutHost, openCutOut } from './cutout';

@@ -6,9 +6,6 @@ const FOOTAGE: ReadonlySet<Clip['kind']> = new Set(['video', 'image', 'solid', '
 /** Every frame at which a new picture comes, except the first one of the video. */
 export const cutMoments = (seq: Sequence): number[] => [...new Set(seq.tracks.filter((t) => t.kind === 'video' && t.role !== 'captions' && !t.hidden).flatMap((t) => t.clips.filter((c) => c.enabled && FOOTAGE.has(c.kind) && c.start > 0).map((c) => c.start)))].sort((a, b) => a - b);
 
-/** How much of a sound comes before the cut: a whoosh passes over it, a riser leads up to it. The others start on it. */
-const LEAD: Record<string, number> = { whoosh: 0.5, riser: 1 };
-
 export interface Cue {
   /** Seconds on the timeline. */
   at: number;
@@ -16,10 +13,9 @@ export interface Cue {
   from: number;
 }
 
-/** Where a sound of this length starts, so that it falls on each cut. Cuts that have it already are left out. */
-export function cues(seq: Sequence, asset: { id: string; duration: number }, sound = ''): Cue[] {
+/** Where a sound starts, so that `lead` seconds of it come before each cut. Cuts that have it already are left out. */
+export function cues(seq: Sequence, asset: { id: string }, lead = 0): Cue[] {
   const rate = exactFps(seq.fps);
-  const lead = (LEAD[sound] ?? 0) * asset.duration;
   const there = seq.tracks.flatMap((t) => t.clips.filter((c) => c.assetId === asset.id).map((c) => c.start));
   return cutMoments(seq).flatMap((frame) => {
     const at = frame / rate - lead;

@@ -53,6 +53,7 @@ describe('media reserved for a job', () => {
     services.jobs.register('generate', { concurrency: 1, onRestart: () => onRestart, run: async () => {} });
     await services.open();
     expect(await failed(projectId, asset.id)).toMatchObject({ name: 'Hook 1', error: expect.stringMatching(reason) });
+    await until(() => heard.length > 0, 'the news to go out');
     expect(heard).toMatchObject([{ id: asset.id, status: 'error' }]);
     expect((await services.projects.open(projectId)).project.assets[asset.id]!.status).toBe('error');
   });

@@ -125,4 +125,17 @@ describe('names and words', () => {
     // Said and captioned at the same moment is one place.
     expect(found[1]!.detail).toMatch(/used at \d:\d\d\.$/);
   });
+
+  it('hears swearing where it matters, and bleeps it', () => {
+    const swearing = 'My damn pan burned every egg. Then this shit worked. No bullshit, honestly.';
+    const say = (film: Film) => { film.transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: speech(swearing, 1) } }; return film; };
+    const ad = say(Film.finished());
+    expect(ad.found('swearing')).toMatchObject([{ severity: 'problem', title: 'Swear words can be heard', detail: '"sh*t" at 0:03 and "b*llsh*t" at 0:04. Ad platforms turn down swearing.', fix: { label: 'Bleep them' } }]);
+    expect(ad.fix('swearing')).toEqual([]);
+    // The list of words stays when the bleep is switched off, but they can be heard again.
+    ad.run('set_bleep', { on: false });
+    expect(ad.found('swearing')).toHaveLength(1);
+    expect(ad.fix('swearing')).toEqual([]);
+    expect(say(Film.finished('clip')).found('swearing')).toMatchObject([{ severity: 'tip' }]);
+  });
 });

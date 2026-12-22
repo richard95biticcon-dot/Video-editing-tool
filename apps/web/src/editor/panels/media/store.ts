@@ -26,6 +26,8 @@ interface MediaState {
   renaming: string | null;
   /** The file in the source viewer. */
   source: string | null;
+  /** A moment the viewer should go to, in seconds. It clears this once it is there. */
+  moment: number | null;
   /** The viewer as a large window. */
   large: boolean;
   marks: Record<string, Marks>;
@@ -36,7 +38,7 @@ export const useMedia = create<MediaState>()(
   persist(
     (): MediaState => ({
       tab: 'library', layout: 'grid', size: 100, sort: 'newest', viewerHeight: 300, binId: null, query: '', filters: NO_FILTERS,
-      picked: [], lead: null, anchor: null, renaming: null, source: null, large: false, marks: {}, dialog: null,
+      picked: [], lead: null, anchor: null, renaming: null, source: null, moment: null, large: false, marks: {}, dialog: null,
     }),
     { name: 'cutroom.media', version: 1, partialize: ({ layout, size, sort, viewerHeight }) => ({ layout, size, sort, viewerHeight }) },
   ),
@@ -47,6 +49,9 @@ export function openFolder(binId: string | null): void {
   setMedia({ binId, query: '', filters: NO_FILTERS, picked: [], lead: null, anchor: null });
 }
 
-export function openSource(assetId: string | null): void {
-  setMedia({ source: assetId, ...(assetId ? {} : { large: false }) });
+/** Where the source viewer stood in each file, in seconds, so that coming back to one goes on from there. */
+export const places = new Map<string, number>();
+
+export function openSource(assetId: string | null, moment: number | null = null): void {
+  setMedia({ source: assetId, moment, ...(assetId ? {} : { large: false }) });
 }

@@ -5,7 +5,8 @@ import { dragPointer } from '../../lib/pointer';
 import { beginGesture, cancelGesture, finishGesture, getSequence, select, updateGestureMany, useProjectStore } from '../../state/project';
 import { useTransport } from '../../state/transport';
 import { useView } from '../../state/view';
-import { propertyEdits, valueNow } from '../properties';
+import { writeOnGraphic } from '../inspector/Graphic';
+import { propertyEdits, setProperty, valueNow } from '../properties';
 import css from './preview.module.css';
 
 type Down = ReactPointerEvent<HTMLElement>;
@@ -123,16 +124,16 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     live(e, (p) => updateGestureMany(propertyEdits([clip.id], 'transform.scale', Math.min(20, Math.max(0.01, (s0 * Math.hypot(p.x - pivot.x, p.y - pivot.y)) / from)))));
   };
 
-  /** Side handles stretch one way; on text they set where lines wrap instead. */
+  /** Side handles stretch one way; on titles and graphics they set where lines wrap instead. */
   const side = (e: Down, clip: Clip, box: Box, axis: 'x' | 'y') => {
     e.stopPropagation();
     const pivot = pivotOf(clip, box);
     const start = at(e);
     const along = (p: Point) => turn(p.x - pivot.x, p.y - pivot.y, -box.rotation)[axis];
     const from = Math.max(4, Math.abs(along(start)));
-    if (clip.kind === 'text') {
-      const w0 = clip.text!.width;
-      live(e, (p) => updateGestureMany([{ name: 'set_text', input: { clipIds: [clip.id], width: Math.min(1, Math.max(0.05, (w0 * Math.abs(along(p))) / from)) } }]));
+    const wrap = clip.text?.width ?? clip.card?.width;
+    if (wrap !== undefined) {
+      live(e, (p) => updateGestureMany([setProperty([clip.id], `${clip.kind}.width`, Math.min(1, Math.max(0.05, (wrap * Math.abs(along(p))) / from)))]));
       return;
     }
     const shape = clip.kind === 'shape';
@@ -218,8 +219,12 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
       }}
       onPointerLeave={() => setHover(null)}
       onDoubleClick={(e) => {
-        const text = under(at(e)).find((l) => l.kind === 'text');
-        if (text) onEditText(text.clipId);
+        const words = under(at(e)).find((l) => l.kind === 'text' || l.kind === 'card');
+        if (words?.kind === 'text') onEditText(words.clipId);
+        else if (words) {
+          select([words.clipId]);
+          writeOnGraphic();
+        }
       }}
     >
       {hovered && <div className={css.outline} data-hover style={placed(scaled(hovered.box, k))} />}
@@ -252,12 +257,13 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
           );
         }
         const fixed = clip.kind === 'caption' || clip.kind === 'solid';
+        const wraps = clip.kind === 'text' || clip.kind === 'card';
         return (
           <div key={clip.id} className={css.outline} style={placed(box)}>
             {!fixed && (
               <>
                 {(['nw', 'ne', 'sw', 'se'] as const).map((corner) => <i key={corner} className={css.corner} data-corner={corner} onPointerDown={(e) => scale(e, clip, box)} />)}
-                {(['w', 'e', 'n', 's'] as const).filter((c) => clip.kind !== 'text' || c === 'w' || c === 'e').map((c) => <i key={c} className={css.side} data-side={c} onPointerDown={(e) => side(e, clip, box, c === 'w' || c === 'e' ? 'x' : 'y')} />)}
+                {(['w', 'e', 'n', 's'] as const).filter((c) => !wraps || c === 'w' || c === 'e').map((c) => <i key={c} className={css.side} data-side={c} onPointerDown={(e) => side(e, clip, box, c === 'w' || c === 'e' ? 'x' : 'y')} />)}
                 <i className={css.spin} onPointerDown={(e) => rotate(e, clip, box)} title="Turn. Hold Shift for steps of 15°" />
               </>
             )}

@@ -1,8 +1,8 @@
-import { STILL, motionPreset, type BrandKit, type TitlePreset } from '@cutroom/core';
+import { STILL, motionPreset, type BrandKit, type TextStyle, type TitlePreset } from '@cutroom/core';
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { brandedTitle } from '../../../brandkit';
 import { TextSample } from '../../../kit';
-import { motionStyle, movesAt, useFrames } from '../motion';
+import { motionStyle, movesAt, useFrames, type Moves } from '../motion';
 import { useSize } from '../parts';
 import css from './text.module.css';
 import { revealed } from './words';
@@ -33,13 +33,26 @@ interface TitlePictureProps {
   active: boolean;
 }
 
-/** A title preset with these words in the brand's look, as large as its card allows. While `active` it plays the way it enters. */
-export const TitlePicture = memo(function TitlePicture({ preset, text, brand, fonts, active }: TitlePictureProps) {
+/** A title preset with these words in the brand's look. */
+export const TitlePicture = memo(function TitlePicture({ preset, brand, ...rest }: TitlePictureProps) {
+  const style = useMemo(() => brandedTitle(preset.id, brand), [preset.id, brand]);
+  const moves = useMemo(() => ({ in: timed(preset.motionIn), loop: timed(preset.motionLoop) }), [preset]);
+  return <StyledTitle style={style} wrap={preset.width} moves={moves} {...rest} />;
+});
+
+interface StyledTitleProps extends Omit<TitlePictureProps, 'preset' | 'brand'> {
+  style: TextStyle;
+  /** The width of its lines, as a fraction of the frame. */
+  wrap: number;
+  moves: Moves;
+}
+
+/** A title as large as its card allows. While `active` it plays the way it enters. */
+export const StyledTitle = memo(function StyledTitle({ style, wrap: across, moves, text, fonts, active }: StyledTitleProps) {
   const stage = useRef<HTMLSpanElement>(null);
   const mover = useRef<HTMLSpanElement>(null);
   const fit = useRef<HTMLSpanElement>(null);
   const { width, height } = useSize(stage);
-  const style = useMemo(() => brandedTitle(preset.id, brand), [preset.id, brand]);
   const [part, setPart] = useState<string | null>(null);
 
   useLayoutEffect(() => {
@@ -49,15 +62,14 @@ export const TitlePicture = memo(function TitlePicture({ preset, text, brand, fo
     // Large styles look larger than small ones, but small print stays readable.
     const limit = (8 + style.size * 0.12) / (style.size * DRAWN);
     const wrap = (share: number) => {
-      box.style.width = `${preset.width * 1080 * DRAWN * share}px`;
+      box.style.width = `${across * 1080 * DRAWN * share}px`;
       return { share, scale: Math.min(limit, (width * 0.88) / title.offsetWidth, (height * 0.8) / title.offsetHeight) };
     };
     const best = WRAPS.map(wrap).reduce((a, b) => (b.scale > a.scale * 1.12 ? b : a));
     wrap(best.share);
     box.style.transform = `scale(${best.scale})`;
-  }, [width, height, style, preset.width, text, fonts]);
+  }, [width, height, style, across, text, fonts]);
 
-  const moves = useMemo(() => ({ in: timed(preset.motionIn), loop: timed(preset.motionLoop) }), [preset]);
   useFrames(active, (seconds) => {
     const length = (moves.in?.seconds ?? 0) + 1.8;
     const state = seconds === null ? STILL : movesAt(moves, seconds % length, length);

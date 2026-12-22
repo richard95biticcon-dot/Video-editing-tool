@@ -87,8 +87,10 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
   const style = track?.captionStyle ?? captionPreset('punch');
   const words = wordsText(track?.clips.slice(0, 4).flatMap((c) => c.caption?.words ?? []) ?? []).split(' ').slice(0, 10);
   const seconds = sequenceDuration(seq) / exactFps(seq.fps);
+  // There is nothing else to look at while a recording that is only sound plays.
+  const onlySound = useProject((p) => p.assets[moment.assetId]?.kind === 'audio');
   const y = headline ? { y: headline.transform.y } : {};
-  const add = (text: string, beat: 'hook' | 'cta') => run('add_text', { text, beat, preset: 'native', style: { size: beat === 'hook' ? 62 : 54 }, ...y, ...(beat === 'hook' ? { at: 0, duration: Math.min(4, seconds) } : { at: Math.max(0, seconds - 2.6), duration: Math.min(2.6, seconds) }) });
+  const add = (text: string, beat: 'hook' | 'cta') => run('add_text', { text, beat, preset: 'native', style: { size: beat === 'hook' ? 62 : 54 }, ...y, ...(beat === 'hook' ? { at: 0, duration: onlySound ? seconds : Math.min(4, seconds) } : { at: Math.max(0, seconds - 2.6), duration: Math.min(2.6, seconds) }) });
   const write = () => {
     setBusy(true);
     captionTimeline().catch(showError).finally(() => setBusy(false));
