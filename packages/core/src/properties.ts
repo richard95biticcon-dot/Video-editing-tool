@@ -77,6 +77,20 @@ export function readProperty(clip: Clip, path: string): number | undefined {
   return typeof node === 'number' ? node : undefined;
 }
 
+/** The counterpart of readProperty. Only for paths that readProperty can read. */
+export function writeProperty(clip: Clip, path: string, value: number): void {
+  if (path.startsWith('effects.')) {
+    const [, id, key] = path.split('.');
+    const effect = clip.effects.find((e) => e.id === id);
+    if (effect && key) effect.params[key] = value;
+    return;
+  }
+  const keys = path.split('.');
+  let node = clip as unknown as Record<string, unknown>;
+  for (const key of keys.slice(0, -1)) node = node[key] as Record<string, unknown>;
+  node[keys[keys.length - 1]!] = value;
+}
+
 export interface RampPreset {
   id: string;
   name: string;

@@ -48,6 +48,21 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
   insertClip(track!, clip);
 }
 
+/**
+ * Where each clip goes when the first one is sent to another track: the rest keep their distance from it. The whole set
+ * stops at the outermost track together, because letting clips stop one by one would pile them onto the same track.
+ */
+function destinations(ctx: CommandContext, clips: readonly { clip: Clip; track: Track }[], lead: { clip: Clip; track: Track }, trackId: string | undefined): (track: Track) => Track {
+  const { tracks } = ctx.seq;
+  const same = tracks.filter((t) => t.kind === lead.track.kind);
+  if (!trackId) return (track) => track;
+  const target = ctx.track(trackId);
+  if (!trackAccepts(target, lead.clip)) throw new CommandError(`"${target.name}" cannot hold a ${lead.clip.kind} clip.`, `Use one of: ${same.map((t) => `${t.id} (${t.name})`).join(', ')}.`);
+  const rows = clips.filter((c) => c.track.kind === lead.track.kind).map((c) => same.indexOf(c.track));
+  const offset = Math.min(same.length - 1 - Math.max(...rows), Math.max(-Math.min(...rows), same.indexOf(target) - same.indexOf(lead.track)));
+  return (track) => (track.kind === lead.track.kind ? same[same.indexOf(track) + offset]! : track);
+}
+
 /** Seconds of source for a new clip, held inside the media that exists. */
 function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number; to?: number; duration?: number }): { from: number; seconds: number } {
   if (asset.kind === 'image') return { from: 0, seconds: input.duration ?? 3 };
@@ -193,13 +208,13 @@ export const editCommands = [
 
   command({
     name: 'trim_clip', title: 'Trim', group: 'edit',
-    description: 'Moves a clip\'s left and/or right edge to new timeline times. With ripple, later clips close up or make room, and trimming the left edge keeps the clip where it starts.',
-    input: z.object({ clipId: z.string(), start: at.optional(), end: at.optional(), ripple: ripple.default('none') }),
+    description: 'Moves a clip\'s left and/or right edge, to timeline times (start, end) or by an amount (startBy, endBy; negative is earlier). With ripple, later clips close up or make room, and trimming the left edge keeps the clip where it starts.',
+    input: z.object({ clipId: z.string(), start: at.optional(), end: at.optional(), startBy: z.number().optional().describe('Seconds.'), endBy: z.number().optional().describe('Seconds.'), ripple: ripple.default('none') }),
     run(ctx, input) {
       const main = ctx.clip(input.clipId);
-      if (input.start === undefined && input.end === undefined) throw new CommandError('Nothing to trim.', 'Give start, end, or both.');
-      const headWanted = input.start === undefined ? 0 : ctx.frames(input.start) - main.clip.start;
-      const tailWanted = input.end === undefined ? 0 : ctx.frames(input.end) - clipEnd(main.clip);
+      if ([input.start, input.end, input.startBy, input.endBy].every((v) => v === undefined)) throw new CommandError('Nothing to trim.', 'Give start or startBy, end or endBy, or one of each.');
+      const headWanted = input.start === undefined ? ctx.frames(input.startBy ?? 0) : ctx.frames(input.start) - main.clip.start;
+      const tailWanted = input.end === undefined ? ctx.frames(input.endBy ?? 0) : ctx.frames(input.end) - clipEnd(main.clip);
       const partners = [...withPartners(ctx.seq, [input.clipId], false)].map((id) => ctx.clip(id));
       let head = headWanted;
       let tail = tailWanted;
@@ -263,16 +278,9 @@ export const editCommands = [
       const earliest = Math.min(...moving.map((m) => m.clip.start));
       const delta = Math.max(-earliest, input.to !== undefined ? ctx.frames(input.to) - earliest : ctx.frames(input.by ?? 0));
 
-      const sameKind = seq.tracks.filter((t) => t.kind === lead.track.kind);
-      let offset = 0;
-      if (input.trackId) {
-        const target = ctx.track(input.trackId);
-        if (!trackAccepts(target, lead.clip)) throw new CommandError(`"${target.name}" cannot hold a ${lead.clip.kind} clip.`, `Use one of: ${sameKind.map((t) => `${t.id} (${t.name})`).join(', ')}.`);
-        offset = sameKind.indexOf(target) - sameKind.indexOf(lead.track);
-      }
+      const destination = destinations(ctx, moving, lead, input.trackId);
       const plan = moving.map(({ clip, track }) => {
-        const list = seq.tracks.filter((t) => t.kind === track.kind);
-        const dest = track.kind === lead.track.kind ? list[Math.min(list.length - 1, Math.max(0, list.indexOf(track) + offset))]! : track;
+        const dest = destination(track);
         ctx.assertEditable(dest);
         return { from: track, dest, clip: clone(clip) };
       });
@@ -415,13 +423,14 @@ export const editCommands = [
   command({
     name: 'duplicate_clips', title: 'Duplicate', group: 'edit',
     description: 'Copies clips, by default straight after the originals.',
-    input: z.object({ clipIds, at: at.optional(), mode: z.enum(['place', 'insert', 'overwrite']).default('place') }),
+    input: z.object({ clipIds, at: at.optional(), trackId: z.string().optional().describe('Destination for the first clip; others keep their relative tracks.'), mode: z.enum(['place', 'insert', 'overwrite']).default('place') }),
     run(ctx, input) {
       const sources = [...withPartners(ctx.seq, input.clipIds)].map((id) => ctx.clip(id));
+      const destination = destinations(ctx, sources, ctx.clip(input.clipIds[0]!), input.trackId);
       const start = Math.min(...sources.map((s) => s.clip.start));
       const end = Math.max(...sources.map((s) => clipEnd(s.clip)));
       const target = input.at !== undefined ? ctx.frames(input.at) : end;
-      const copies = sources.map(({ clip, track }) => ({ track, clip: clone(clip) }));
+      const copies = sources.map(({ clip, track }) => ({ track: destination(track), clip: clone(clip) }));
       if (input.mode === 'insert') openGap(ctx.editableTracks(), target, end - start, ctx.fps, ctx.clipId);
       const links = new Map<string, string>();
       for (const { clip, track } of copies) {

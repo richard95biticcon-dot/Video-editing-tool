@@ -3,7 +3,7 @@ import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { exactFps } from './time';
 import { clipEnd, positionOfSourceTime, sourceSpan } from './timeline';
-import type { Asset, Clip, Project, Sequence, Track, TranscriptWord } from './types';
+import type { Asset, Clip, Project, Sequence, Spelling, Track, TranscriptWord } from './types';
 
 export interface TimelineWord extends TranscriptWord {
   /** `start` and `end` are timeline seconds here. */
@@ -16,6 +16,59 @@ export interface TimelineWord extends TranscriptWord {
 export interface Range {
   start: number;
   end: number;
+}
+
+const EDGE = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const bare = (text: string): string => text.normalize('NFKC').toLowerCase().replace(EDGE, '');
+
+/** Writes misheard names the right way. A name heard as several words becomes one entry that lasts as long as all of them. */
+export function respell<W extends TranscriptWord>(words: W[], spellings: Spelling[]): W[] {
+  const rules = spellings
+    .map((s) => ({ heard: s.heard.split(/\s+/).map(bare).filter(Boolean), write: s.write.trim() }))
+    .filter((r) => r.heard.length && r.write)
+    .sort((a, b) => b.heard.length - a.heard.length);
+  if (!rules.length) return words;
+  const out: W[] = [];
+  for (let i = 0; i < words.length; ) {
+    const rule = rules.find((r) => r.heard.every((part, k) => words[i + k] && bare(words[i + k]!.text) === part));
+    if (!rule) { out.push(words[i++]!); continue; }
+    const first = words[i]!;
+    const last = words[i + rule.heard.length - 1]!;
+    // Punctuation belongs to the sentence, not the name.
+    const lead = /^[^\p{L}\p{N}]*/u.exec(first.text.trim())![0];
+    const tail = /[^\p{L}\p{N}]*$/u.exec(last.text.trim())![0];
+    const { confidence: _, ...rest } = first;
+    out.push({ ...(rest as W), text: `${lead}${rule.write}${tail}`, end: last.end });
+    i += rule.heard.length;
+  }
+  return out;
+}
+
+/** An asset's transcript with this project's corrections applied. `index` stays the position in the original. */
+export function correctedWords(project: Pick<Project, 'fixes' | 'brand'>, assetId: string, words: TranscriptWord[]): (TranscriptWord & { index: number })[] {
+  const out: (TranscriptWord & { index: number })[] = [];
+  words.forEach((word, index) => {
+    const fix = project.fixes[`${assetId}:${index}`];
+    const previous = out[out.length - 1];
+    if (fix === '' && previous) { out[out.length - 1] = { ...previous, end: Math.max(previous.end, word.end) }; return; }
+    if (fix) {
+      const { confidence: _, ...rest } = word;
+      out.push({ ...rest, text: fix, index });
+    } else if (fix === undefined) out.push({ ...word, index });
+  });
+  return respell(out, project.brand.spellings);
+}
+
+/** Moves a rough start and end to where sentences begin and finish, so nothing opens or stops in the middle of a thought. */
+export function snapToSentences(words: TranscriptWord[], start: number, end: number, maxShift = 4): Range {
+  const all = sentences(words);
+  const near = (value: number, edges: number[]): number => {
+    const best = edges.reduce((a, b) => (Math.abs(b - value) < Math.abs(a - value) ? b : a), Infinity);
+    return Math.abs(best - value) <= maxShift ? best : value;
+  };
+  const from = near(start, all.map((s) => s.start));
+  const to = near(end, all.map((s) => s.end).filter((e) => e > from + 0.5));
+  return to > from ? { start: from, end: to } : { start, end };
 }
 
 const MUSICAL: ReadonlySet<string> = new Set(['music', 'sfx']);
@@ -34,20 +87,23 @@ export function audibleClips(project: Pick<Project, 'assets'>, seq: Sequence, tr
 }
 
 /** Every spoken word on the sequence in timeline seconds, in the order it is heard. */
-export function timelineWords(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts, trackIds?: string[]): TimelineWord[] {
+export function timelineWords(project: Pick<Project, 'assets' | 'fixes' | 'brand'>, seq: Sequence, transcripts: Transcripts, trackIds?: string[]): TimelineWord[] {
   const rate = exactFps(seq.fps);
   const out: TimelineWord[] = [];
+  const corrected = new Map<string, (TranscriptWord & { index: number })[]>();
   for (const { clip, asset } of audibleClips(project, seq, trackIds)) {
-    const words = transcripts[asset.id]?.words;
-    if (!words) continue;
+    const heard = transcripts[asset.id]?.words;
+    if (!heard) continue;
+    let words = corrected.get(asset.id);
+    if (!words) corrected.set(asset.id, (words = correctedWords(project, asset.id, heard)));
     const from = clip.sourceIn;
     const to = from + sourceSpan(clip, seq.fps);
-    words.forEach((word, index) => {
+    words.forEach((word) => {
       // A word belongs to the clip that contains its middle, so a cut through a word never shows it twice.
       const middle = (word.start + word.end) / 2;
       if (middle < from || middle >= to) return;
       out.push({
-        ...word, index, clipId: clip.id, assetId: asset.id,
+        ...word, clipId: clip.id, assetId: asset.id,
         start: positionOfSourceTime(clip, word.start, seq.fps) / rate,
         end: positionOfSourceTime(clip, word.end, seq.fps) / rate,
       });

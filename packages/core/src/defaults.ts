@@ -61,7 +61,7 @@ export const neutralGrade = (): ColorGrade => ({
 });
 
 export const defaultClipAudio = (): ClipAudio => ({
-  volume: 0, pan: 0, muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0,
+  volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0,
 });
 
 export function makeClip(kind: ClipKind, fields: Partial<Clip> & Pick<Clip, 'id' | 'start' | 'duration'>): Clip {
@@ -143,7 +143,7 @@ export function makeSequence(fields: Partial<Sequence> = {}): Sequence {
 
 export const emptyBrand = (): BrandKit => ({
   name: '', logoAssetId: null, colors: ['#ffffff', '#111111', '#d7f64a'], headingFont: 'Montserrat', bodyFont: 'Inter',
-  tone: '', avoid: [], website: '', captionPreset: DEFAULT_CAPTION_PRESET, voiceId: null,
+  tone: '', avoid: [], spellings: [], website: '', captionPreset: DEFAULT_CAPTION_PRESET, voiceId: null,
 });
 
 export const emptyProduct = (): Product => ({
@@ -186,6 +186,7 @@ export function makeProject(name: string, kind: ProjectKind, fields: Partial<Pro
     sequences: { [sequence.id]: sequence },
     activeSequenceId: sequence.id,
     brand: emptyBrand(),
+    fixes: {},
     ad: emptyAdWorkspace(),
     clip: emptyClipWorkspace(),
     ...fields,

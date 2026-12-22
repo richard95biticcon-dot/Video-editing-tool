@@ -1,0 +1,159 @@
+import { TRANSITIONS, clipEnd, findClip, type Clip, type Track, type Transition } from '@cutroom/core';
+import { useApp } from '../../state/app';
+import { getProject, getSequence, run, select, setFocus, useProjectStore } from '../../state/project';
+import { currentFrame, seek } from '../../state/transport';
+import { openLeft, setView } from '../../state/view';
+import type { MenuEntry } from '../../ui';
+import { addMarker, canPaste, copiedClips, copy, cut, duplicate, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
+import { frameAt, secondsOf } from './view';
+
+const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
+
+export const transitionEntries = (choose: (id: string) => void, current?: string): MenuEntry[] =>
+  (['Soft', 'Wipe', 'Move', 'Energy'] as const).map((group) => ({
+    label: group,
+    items: TRANSITIONS.filter((t) => t.group === group).map((t) => ({ label: t.name, checked: t.id === current, run: () => choose(t.id) })),
+  }));
+
+function clipMenu(clip: Clip, track: Track): MenuEntry[] {
+  const { selection } = useProjectStore.getState();
+  if (!selection.includes(clip.id)) select([clip.id]);
+  const ids = useProjectStore.getState().selection;
+  const many = ids.length > 1;
+  const project = getProject();
+  const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
+  const at = currentFrame();
+  const inside = at > clip.start && at < clipEnd(clip);
+  const timed = clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence';
+  const { index } = findClip(getSequence(), clip.id)!;
+  const previous = track.clips[index - 1];
+  const joined = !!previous && clipEnd(previous) === clip.start;
+  const copied = copiedClips()[0];
+  return [
+    { label: 'Split at playhead', shortcut: 'S', disabled: !inside, run: () => split() },
+    { label: 'Copy', shortcut: '⌘C', run: () => void copy() },
+    { label: 'Cut', shortcut: '⌘X', run: cut },
+    { label: 'Duplicate', shortcut: '⌘D', run: duplicate },
+    { label: 'Paste look', shortcut: '⌘⇧V', disabled: !copied || ids.includes(copied.id), run: () => pasteAttributes() },
+    'line',
+    timed && !many && { label: 'Speed', items: [
+      ...SPEEDS.map((s): MenuEntry => ({ label: `${s * 100}%`, checked: !clip.ramp && clip.speed === s, run: () => void run('set_speed', { clipId: clip.id, speed: s }) })),
+      'line',
+      { label: 'Reverse', checked: clip.reversed, run: () => void run('set_speed', { clipId: clip.id, reversed: !clip.reversed }) },
+      { label: 'More speed settings', run: () => setView({ rightTab: 'inspector' }) },
+    ] },
+    clip.kind === 'video' && !many && { label: 'Freeze this frame', disabled: !inside, run: freeze },
+    clip.kind === 'video' && asset?.hasAudio && !clip.linkId && !many && { label: 'Detach audio', run: () => void run('detach_audio', { clipId: clip.id }) },
+    clip.kind !== 'audio' && { label: joined ? 'Transition from previous clip' : 'Fade or wipe in', items: transitionEntries((type) => void run('set_transition', { clipIds: ids, type }), clip.transitionIn?.type) },
+    'line',
+    many && { label: 'Group', run: () => void run('link_clips', { clipIds: ids, action: 'group' }) },
+    many && { label: 'Link', run: () => void run('link_clips', { clipIds: ids, action: 'link' }) },
+    !!clip.linkId && { label: 'Unlink', run: () => void run('link_clips', { clipIds: ids, action: 'unlink' }) },
+    !!clip.groupId && { label: 'Ungroup', run: () => void run('link_clips', { clipIds: ids, action: 'ungroup' }) },
+    track.kind === 'video' && { label: many ? 'Nest these clips' : 'Nest', run: () => void run('nest_clips', { clipIds: ids, name: many ? 'Nested clips' : clip.name }) },
+    !!clip.sequenceId && { label: 'Open nested sequence', run: () => void run('activate_sequence', { sequenceId: clip.sequenceId! }) },
+    'line',
+    asset && !many && { label: 'Show in media library', run: () => openLeft('media') },
+    asset?.hasTranscript && !many && { label: 'Edit by transcript', run: () => openLeft('transcript') },
+    { label: 'Ask the AI about this clip', tone: 'ai', run: () => setView({ rightTab: 'copilot' }) },
+    'line',
+    { label: 'Select everything after', run: () => selectForward(clip, null) },
+    { label: clip.enabled ? 'Turn off' : 'Turn on', shortcut: '⇧E', run: toggleEnabled },
+    (asset?.hasAudio || clip.kind === 'sequence') && { label: clip.audio.muted ? 'Unmute' : 'Mute', shortcut: '⇧M', run: toggleMuted },
+    { label: 'Delete', shortcut: '⌫', tone: 'danger', run: () => remove(false) },
+    { label: 'Delete and close gap', shortcut: '⇧⌫', tone: 'danger', run: () => remove(true) },
+  ];
+}
+
+function gapMenu(track: Track | undefined, frame: number): MenuEntry[] {
+  const before = track?.clips.filter((c) => clipEnd(c) <= frame).at(-1);
+  const after = track?.clips.find((c) => c.start > frame);
+  const gap = track && after ? { start: secondsOf(before ? clipEnd(before) : 0), end: secondsOf(after.start) } : null;
+  return [
+    { label: 'Paste here', shortcut: '⌘V', disabled: !canPaste(), run: () => {
+      seek(frame);
+      paste();
+    } },
+    gap && track && { label: 'Close this gap', disabled: track.locked, run: () => void run('move_clips', { clipIds: track.clips.filter((c) => c.start >= after!.start).map((c) => c.id), by: gap.start - gap.end }) },
+    gap && { label: 'Close this gap on every track', run: () => void run('delete_ranges', { ranges: [gap], includeMusic: true }) },
+    'line',
+    { label: 'Add title here', run: () => {
+      seek(frame);
+      openLeft('text');
+    } },
+    { label: 'Add marker here', run: () => {
+      seek(frame);
+      addMarker();
+    } },
+    { label: 'Fill this space with AI', tone: 'ai', run: () => {
+      seek(before ? clipEnd(before) : after ? 0 : frame);
+      openLeft('generate');
+    } },
+  ];
+}
+
+function transitionMenu(clip: Clip, where: 'start' | 'end', transition: Transition): MenuEntry[] {
+  const set = (fields: Partial<Parameters<typeof run<'set_transition'>>[1]>) => void run('set_transition', { clipIds: [clip.id], type: transition.type, where, ...fields });
+  setFocus({ type: 'transition', clipId: clip.id, where });
+  return [
+    { heading: 'Transition' },
+    ...transitionEntries((type) => set({ type }), transition.type),
+    'line',
+    where === 'start' && { label: 'Centre on the cut', checked: transition.align === 'center', run: () => set({ align: 'center' }) },
+    where === 'start' && { label: 'Start at the cut', checked: transition.align === 'start', run: () => set({ align: 'start' }) },
+    where === 'start' && { label: 'End at the cut', checked: transition.align === 'end', run: () => set({ align: 'end' }) },
+    'line',
+    { label: 'Use on every cut of this track', run: () => void run('set_transition', { trackId: findClip(getSequence(), clip.id)!.track.id, type: transition.type, params: transition.params, seconds: secondsOf(transition.duration) }) },
+    { label: 'Remove', tone: 'danger', run: () => set({ type: null }) },
+  ];
+}
+
+const MARKERS = [['note', 'Note'], ['chapter', 'Chapter'], ['beat', 'Beat'], ['todo', 'To do']] as const;
+
+function markerMenu(id: string): MenuEntry[] {
+  const marker = getSequence().markers.find((m) => m.id === id);
+  if (!marker) return [];
+  setFocus({ type: 'marker', id });
+  return [
+    { heading: marker.name || 'Marker' },
+    { label: 'Edit in the inspector', run: () => setView({ rightTab: 'inspector' }) },
+    { label: 'Kind', items: MARKERS.map(([kind, label]) => ({ label, checked: marker.kind === kind, run: () => void run('set_marker', { markerId: id, kind }) })) },
+    { label: 'Delete', tone: 'danger', run: () => void run('remove_markers', { markerIds: [id] }) },
+    { label: 'Delete all markers', tone: 'danger', run: () => void run('remove_markers', {}) },
+  ];
+}
+
+const rulerMenu = (frame: number): MenuEntry[] => {
+  const { inPoint, outPoint } = getSequence();
+  return [
+    { label: 'Set in point here', shortcut: 'I', run: () => void run('set_range', { in: secondsOf(frame) }) },
+    { label: 'Set out point here', shortcut: 'O', run: () => void run('set_range', { out: secondsOf(frame) }) },
+    { label: 'Clear in and out', shortcut: '⇧X', disabled: inPoint === null && outPoint === null, run: () => markRange('clear') },
+    'line',
+    { label: 'Add marker here', shortcut: 'M', run: () => void run('add_marker', { at: secondsOf(frame) }) },
+    { label: 'Keyboard shortcuts', shortcut: '?', run: () => useApp.setState({ shortcutsOpen: true }) },
+  ];
+};
+
+/** One menu serves the whole timeline: what it offers depends on what was under the pointer. */
+export function menuFor(target: HTMLElement, clientX: number, trackMenu: (track: Track) => MenuEntry[]): MenuEntry[] {
+  const seq = getSequence();
+  const closest = (name: string) => target.closest<HTMLElement>(`[data-${name}]`);
+  const header = closest('track-header');
+  if (header) return trackMenu(seq.tracks.find((t) => t.id === header.dataset.trackHeader)!);
+  const marker = closest('marker');
+  if (marker) return markerMenu(marker.dataset.marker!);
+  if (closest('ruler')) return rulerMenu(frameAt(clientX));
+  const transition = closest('transition');
+  if (transition) {
+    const { clip } = findClip(seq, transition.dataset.transition!)!;
+    const where = transition.dataset.where as 'start' | 'end';
+    return transitionMenu(clip, where, (where === 'start' ? clip.transitionIn : clip.transitionOut)!);
+  }
+  const clip = closest('clip');
+  if (clip) {
+    const found = findClip(seq, clip.dataset.clip!)!;
+    return clipMenu(found.clip, found.track);
+  }
+  return gapMenu(seq.tracks.find((t) => t.id === closest('track')?.dataset.track), frameAt(clientX));
+}

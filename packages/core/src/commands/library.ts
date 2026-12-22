@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { CAPTION_PRESETS } from '../captions';
 import { FONT_NAMES } from '../fonts';
 import { removeClip } from '../timeline';
-import type { Asset, Bin } from '../types';
+import type { Asset, Bin, MediaRights } from '../types';
 import { command, CommandError } from './define';
 import { hex } from './schemas';
 
@@ -38,8 +38,10 @@ export const libraryCommands = [
 
   command({
     name: 'set_asset', title: 'Edit media details', group: 'library',
-    description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, or its bin. Good labels are what lets the ad builder pick the right shot.',
-    input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), binId: z.string().nullable().optional() }),
+    description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, its bin, where it came from and what it may be used for, or whether it shows an AI-made person. Good labels are what lets the ad builder pick the right shot.',
+    input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), binId: z.string().nullable().optional(),
+      rights: z.object({ source: z.string().max(300), author: z.string().max(300).optional(), url: z.string().max(2000).optional(), license: z.string().max(300).optional(), limits: z.string().max(500).optional(), expires: z.iso.date().optional() }).nullable().optional(),
+      syntheticPerson: z.boolean().optional().describe('True when it shows an AI-made person. Ads with one may have to say so.') }),
     run(ctx, input) {
       if (input.binId && !ctx.project.bins[input.binId]) throw new CommandError(`No bin "${input.binId}".`, `Bins: ${Object.values(ctx.project.bins).map((b) => `${b.id} (${b.name})`).join(', ') || 'none yet; use create_bin'}.`);
       for (const id of input.assetIds) {
@@ -52,6 +54,9 @@ export const libraryCommands = [
         if (input.description !== undefined) asset.description = input.description;
         if (input.favorite !== undefined) asset.favorite = input.favorite;
         if (input.binId !== undefined) asset.binId = input.binId;
+        if (input.rights === null) delete asset.rights;
+        else if (input.rights) asset.rights = Object.fromEntries(Object.entries(input.rights).filter(([, v]) => v !== undefined)) as unknown as MediaRights;
+        if (input.syntheticPerson !== undefined) asset.syntheticPerson = input.syntheticPerson;
       }
       return { changed: input.assetIds };
     },
@@ -137,10 +142,12 @@ export const libraryCommands = [
 
   command({
     name: 'set_brand', title: 'Brand kit', group: 'library',
-    description: 'Changes the brand kit: name, logo, colours, fonts, tone of voice, words to avoid, website, default caption style and voice. colors are [text, background, accent].',
+    description: 'Changes the brand kit: name, logo, colours, fonts, tone of voice, words to avoid, spellings, website, default caption style and voice. colors are [text, background, accent].',
     input: z.object({
       name: z.string().max(200), logoAssetId: z.string().nullable(), colors: z.array(hex).min(1).max(8), headingFont: z.enum(FONT_NAMES as [string, ...string[]]), bodyFont: z.enum(FONT_NAMES as [string, ...string[]]),
-      tone: z.string().max(4000), avoid: z.array(z.string().max(200)).max(100), website: z.string().max(500), captionPreset: z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]), voiceId: z.string().nullable(),
+      tone: z.string().max(4000), avoid: z.array(z.string().max(200)).max(100),
+      spellings: z.array(z.object({ heard: z.string().min(1).max(200), write: z.string().min(1).max(200) })).max(300).describe('Names the transcriber gets wrong and how to write them. Replaces the whole list.'),
+      website: z.string().max(500), captionPreset: z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]), voiceId: z.string().nullable(),
     }).partial(),
     run(ctx, input) {
       if (input.logoAssetId) ctx.asset(input.logoAssetId).role = 'logo';

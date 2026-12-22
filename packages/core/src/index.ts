@@ -15,6 +15,7 @@ export * from './properties';
 export * from './timeline';
 export * from './evaluate';
 export * from './layout';
+export * from './safe';
 export * from './transcripts';
 export * from './reframe';
 export * from './history';

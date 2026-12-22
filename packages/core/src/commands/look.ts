@@ -1,13 +1,14 @@
 /** How clips look, move and sound. */
 import { z } from 'zod';
 import { neutralGrade } from '../defaults';
+import { sampleKeyframes } from '../ease';
 import { EFFECTS, defaultParams, effectDef, sanitizeParams } from '../effects';
 import { LOOKS } from '../looks';
 import { motionPreset } from '../motion';
-import { ANIMATABLE, animatable, readProperty } from '../properties';
+import { ANIMATABLE, animatable, readProperty, writeProperty } from '../properties';
 import { clipEnd, handles } from '../timeline';
 import { makeTransition, TRANSITIONS, transitionDef } from '../transitions';
-import type { Clip, Keyframe, MotionRef } from '../types';
+import type { Clip, Ease, Keyframe, MotionRef } from '../types';
 import { clone } from '../util';
 import { closest, command, CommandError, type CommandContext } from './define';
 import { beat, blend, clipIds, ease, fit, grade, hex, motionIn, motionLoop, shadow, stroke } from './schemas';
@@ -124,11 +125,12 @@ export const lookCommands = [
 
   command({
     name: 'set_audio', title: 'Clip sound', group: 'clip',
-    description: 'Sets the sound of clips: level in dB (0 = as recorded, -60 = silent), fades in seconds, pan, a three-band EQ, high-pass and a voice compressor. For background music under speech, prefer ducking on the track (set_track) over turning the clip down.',
+    description: 'Sets the sound of clips: level in dB (0 = as recorded, -60 = silent), fades in seconds, pan, which channel to use, a three-band EQ, high-pass and a voice compressor. For background music under speech, prefer ducking on the track (set_track) over turning the clip down.',
     input: z.object({
       clipIds,
       volume: z.number().min(-60).max(12).optional(),
       pan: z.number().min(-1).max(1).optional(),
+      channels: z.enum(['stereo', 'left', 'right', 'mono']).optional().describe('left or right plays that one side in both ears, for a voice heard in only one. mono mixes both.'),
       muted: z.boolean().optional(),
       fadeIn: z.number().min(0).max(30).optional(),
       fadeOut: z.number().min(0).max(30).optional(),
@@ -236,6 +238,7 @@ export const lookCommands = [
       type: transitionType.nullable(),
       seconds: z.number().min(0.03).max(5).optional(),
       align: z.enum(['center', 'start', 'end']).optional().describe('Where it sits relative to the cut.'),
+      ease: ease.optional(),
       params: params.optional(),
       where: z.enum(['start', 'end']).default('start').describe('"end" fades the clip out to nothing, for the last clip.'),
     }),
@@ -260,7 +263,10 @@ export const lookCommands = [
         }
         const def = transitionDef(input.type)!;
         const clean = Object.fromEntries(Object.entries(input.params ?? {}).filter(([k]) => def.params.some((p) => p.key === k)));
-        clip[key] = makeTransition(input.type, Math.max(2, ctx.frames(input.seconds ?? def.seconds)), { ...(input.align ? { align: input.align } : {}), params: clean });
+        const before = clip[key];
+        const same = before?.type === input.type ? before : undefined;
+        const length = input.seconds !== undefined ? ctx.frames(input.seconds) : (same?.duration ?? ctx.frames(def.seconds));
+        clip[key] = makeTransition(input.type, Math.max(2, length), { align: input.align ?? before?.align ?? 'center', ...(input.ease ?? before?.ease ? { ease: (input.ease ?? before?.ease) as Ease } : {}), params: { ...same?.params, ...clean } });
         const previous = track.clips[index - 1];
         if (key === 'transitionIn' && previous && clipEnd(previous) === clip.start) {
           const half = Math.ceil(clip[key]!.duration / 2);
@@ -306,8 +312,8 @@ export const lookCommands = [
 
   command({
     name: 'remove_keyframes', title: 'Remove keyframes', group: 'clip',
-    description: 'Removes keyframes from a property, or all animation from a clip when no path is given. The value under "at" (seconds from the clip start) stays.',
-    input: z.object({ clipId: z.string(), path: z.string().optional(), at: z.number().optional().describe('Only the keyframe at this time.') }),
+    description: 'Removes keyframes from a property, or all animation from a clip when no path is given. When none are left, the property keeps the value it had at "hold", so the picture does not jump.',
+    input: z.object({ clipId: z.string(), path: z.string().optional(), at: z.number().optional().describe('Only the keyframe at this time, seconds from the start of the clip.'), hold: z.number().optional().describe('Seconds from the start of the clip. Defaults to "at", else the start.') }),
     run(ctx, input) {
       const { clip } = ctx.clip(input.clipId);
       const paths = input.path ? [input.path] : Object.keys(clip.keyframes);
@@ -317,7 +323,11 @@ export const lookCommands = [
         const frame = input.at === undefined ? null : ctx.frames(input.at);
         const kept = frame === null ? [] : keys.filter((k) => k.t !== frame);
         if (kept.length) clip.keyframes[path] = kept;
-        else delete clip.keyframes[path];
+        else {
+          const base = readProperty(clip, path);
+          if (base !== undefined) writeProperty(clip, path, sampleKeyframes(keys, ctx.frames(input.hold ?? input.at ?? 0), base));
+          delete clip.keyframes[path];
+        }
       }
       return { ok: true };
     },

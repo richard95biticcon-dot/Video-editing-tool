@@ -1,0 +1,123 @@
+import { SILENCE_DB, sampleKeyframes, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
+import { Diamond, Gauge, Link2, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
+import { memo, type CSSProperties } from 'react';
+import { useApp } from '../../state/app';
+import { ClipPicture, levelToY } from './ClipPicture';
+import { clipLook } from './geometry';
+import { dragFade, dragLevel, dragVolumeKey, pressClip, pressEdge } from './gestures';
+import css from './timeline.module.css';
+
+interface Props {
+  clip: Clip;
+  track: Track;
+  asset: Asset | undefined;
+  nested: Sequence | undefined;
+  fps: number;
+  ppf: number;
+  height: number;
+  /** Part of the clip worth drawing, in its own pixels. */
+  from: number;
+  to: number;
+  selected: boolean;
+}
+
+function speedLabel(clip: Clip): string | null {
+  if (clip.ramp?.length) return 'ramp';
+  if (clip.speed === 1 || clip.speed === 0) return clip.reversed ? 'reversed' : null;
+  return `${clip.reversed ? '−' : ''}${Math.round(clip.speed * 100)}%`;
+}
+
+function label(clip: Clip, nested: Sequence | undefined): string {
+  if (clip.kind === 'text' && clip.text) return clip.text.text.replace(/\*/g, '').replace(/\n/g, ' ') || 'Empty title';
+  if (clip.kind === 'caption' && clip.caption) return clip.caption.words.map((w) => w.text).join(' ');
+  return nested?.name ?? clip.name;
+}
+
+export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps, ppf, height, from, to, selected }: Props) {
+  const width = clip.duration * ppf;
+  const inner = height - 4;
+  const slim = height < 40 || !asset;
+  const look = clipLook(clip, track);
+  const hasSound = !!asset?.hasAudio && clip.speed !== 0;
+  const waiting = clip.pendingJobId;
+  const missing = !waiting && !asset && !nested && (clip.kind === 'video' || clip.kind === 'image' || clip.kind === 'audio');
+  const offline = asset?.status === 'offline' || asset?.status === 'error';
+  const keys = Object.entries(clip.keyframes);
+  const showLevel = hasSound && !clip.audio.muted && inner > 30 && width > 24;
+  const speed = speedLabel(clip);
+
+  return (
+    <div
+      className={css.clip}
+      data-clip={clip.id}
+      data-selected={selected || undefined}
+      data-off={!clip.enabled || undefined}
+      data-slim={slim || undefined}
+      data-pending={waiting || undefined}
+      data-needed={missing || undefined}
+      data-offline={offline || undefined}
+      style={{ left: clip.start * ppf, width: Math.max(2, width), '--c': `var(--clip-${look})` } as CSSProperties}
+      onPointerDown={(e) => pressClip(e, clip, track)}
+    >
+      {asset && !offline && inner > 10 && to > from && <ClipPicture clip={clip} asset={asset} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
+      {width > 26 && (
+        <div className={css.title} style={from > 0 ? { left: from } : undefined}>
+          {clip.origin === 'ai' && <Sparkles size={11} className={css.made} aria-label="Made by AI" />}
+          {waiting ? <PendingLabel jobId={waiting} name={clip.name} /> : <span>{missing ? `Needs media: ${clip.name}` : offline ? `Missing: ${clip.name}` : label(clip, nested)}</span>}
+          {clip.speed === 0 && <Snowflake size={11} aria-label="Frozen" />}
+          {speed && (
+            <b>
+              {clip.ramp ? <Gauge size={9} /> : null}
+              {speed}
+            </b>
+          )}
+          {(clip.effects.length > 0 || clip.color.lut) && <Wand2 size={10} aria-label="Has effects" />}
+          {clip.linkId && <Link2 size={10} aria-label="Linked" />}
+          {hasSound && clip.audio.muted && <VolumeX size={11} aria-label="Muted" />}
+          {!selected && keys.length > 0 && <Diamond size={8} fill="currentColor" aria-label="Animated" />}
+        </div>
+      )}
+      {showLevel && <Level clip={clip} width={width} height={inner} ppf={ppf} />}
+      {selected && keys.flatMap(([path, list]) => (path === 'audio.volume' && showLevel ? [] : list.map((k) => <i key={`${path}${k.t}`} className={css.keys} style={{ left: k.t * ppf }} />)))}
+      <div className={css.edge} data-part="start" onPointerDown={(e) => pressEdge(e, clip, track, 'start')} />
+      <div className={css.edge} data-part="end" onPointerDown={(e) => pressEdge(e, clip, track, 'end')} />
+    </div>
+  );
+});
+
+/** Volume line and fades, drawn over the waveform. */
+function Level({ clip, width, height, ppf }: { clip: Clip; width: number; height: number; ppf: number }) {
+  const { volume, fadeIn, fadeOut } = clip.audio;
+  const keys = clip.keyframes['audio.volume'];
+  const y = levelToY(volume, height);
+  const inX = fadeIn * ppf;
+  const outX = width - fadeOut * ppf;
+  const points: string[] = [];
+  if (keys?.length) {
+    const step = Math.max(1, clip.duration / Math.min(240, width / 4));
+    for (let f = 0; f < clip.duration; f += step) points.push(`${(f * ppf).toFixed(1)},${levelToY(sampleKeyframes(keys, f, volume), height).toFixed(1)}`);
+    points.push(`${width},${levelToY(sampleKeyframes(keys, clip.duration, volume), height).toFixed(1)}`);
+  }
+  return (
+    <>
+      <svg className={css.fades} aria-hidden>
+        {fadeIn > 0 && <path d={`M0 0H${inX}L0 ${height}Z`} fill="rgb(0 0 0 / 0.45)" />}
+        {fadeOut > 0 && <path d={`M${width} 0H${outX}L${width} ${height}Z`} fill="rgb(0 0 0 / 0.45)" />}
+        {points.length > 0 && <polyline points={points.join(' ')} fill="none" stroke="rgb(255 255 255 / 0.75)" strokeWidth={1.2} />}
+      </svg>
+      {keys?.length ? (
+        keys.map((k, i) => <div key={k.t} className={css.volumeKey} style={{ left: k.t * ppf, top: levelToY(k.v, height) }} onPointerDown={(e) => dragVolumeKey(e, clip, i, height)} />)
+      ) : (
+        <div className={css.level} style={{ top: volume <= SILENCE_DB ? height - 3 : y }} title="Drag to change the volume" onPointerDown={(e) => dragLevel(e, clip, height)} />
+      )}
+      <div className={css.fade} style={{ left: Math.max(7, inX) }} title="Fade in" onPointerDown={(e) => dragFade(e, clip, 'in')} />
+      <div className={css.fade} style={{ left: Math.min(width - 7, outX) }} title="Fade out" onPointerDown={(e) => dragFade(e, clip, 'out')} />
+    </>
+  );
+}
+
+function PendingLabel({ jobId, name }: { jobId: string; name: string }) {
+  const job = useApp((s) => s.jobs[jobId]);
+  const progress = job?.progress ? ` ${Math.round(job.progress * 100)}%` : '';
+  return <span>{job?.status === 'queued' ? `Waiting: ${name}` : `Making${progress}: ${name}`}</span>;
+}

@@ -1,0 +1,334 @@
+import { aspectOf, parseTimecode, placementsFor, safeArea, sequenceDuration, targetPlatforms, timecode } from '@cutroom/core';
+import type { Player } from '@cutroom/engine';
+import {
+  Camera, ChevronFirst, ChevronLast, Contrast, Grid3x3, Maximize, Pause, Play, Repeat, ScanLine, SkipBack, SkipForward, Smartphone, StepBack, StepForward, Volume2, VolumeX,
+} from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { dragged, endDrag, hasFiles } from '../../lib/drag';
+import { Button, IconButton, Menu, Slider, Spinner } from '../../ui';
+import { showError, toast } from '../../state/app';
+import { getProject, getSequence, run, useProject, useProjectStore, useSelectedClip, useSequence } from '../../state/project';
+import { attachPlayer, currentFrame, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
+import { filesFromDrop } from '../../state/uploads';
+import { finishPick, setView, useView } from '../../state/view';
+import { addToTimeline } from '../actions';
+import { dropFiles } from '../timeline/drop';
+import { Handles } from './handles';
+import { makePlayer } from './player';
+import css from './preview.module.css';
+import { saveStill } from './still';
+
+export function Preview() {
+  const area = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [room, setRoom] = useState({ width: 0, height: 0 });
+  const [player, setPlayer] = useState<Player | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const width = useSequence((s) => s.width);
+  const height = useSequence((s) => s.height);
+  const quality = useView((s) => s.quality);
+  const overlay = useView((s) => s.overlay);
+  const guides = useView((s) => s.guides);
+  const safeZones = useView((s) => s.safeZones);
+  const empty = useSequence((s) => sequenceDuration(s) === 0);
+  const waiting = useTransport((s) => s.waiting);
+
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setRoom({ width: entry!.contentRect.width - 32, height: entry!.contentRect.height - 32 }));
+    observer.observe(area.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  const scale = Math.max(0, Math.min(room.width / width, room.height / height));
+  const shown = { width: Math.round(width * scale), height: Math.round(height * scale) };
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  // Never more pixels than the video itself has, and an even count, which the GPU readback needs.
+  const pixels = { width: Math.max(2, Math.round(Math.min(width, shown.width * dpr * quality) / 2) * 2), height: Math.max(2, Math.round(Math.min(height, shown.height * dpr * quality) / 2) * 2) };
+
+  useEffect(() => {
+    let made: Player | null = null;
+    try {
+      made = makePlayer(canvas.current!);
+    } catch (error) {
+      showError(error, 'The preview could not start.');
+    }
+    if (!made) return;
+    setPlayer(made);
+    return attachPlayer(made);
+  }, []);
+
+  useEffect(() => {
+    if (player && shown.width > 0) player.resize(pixels.width, pixels.height);
+  }, [player, pixels.width, pixels.height, shown.width]);
+
+  return (
+    <section className={css.preview} aria-label="Preview">
+      <div
+        ref={area}
+        className={css.stageArea}
+        onDragOver={(e) => {
+          if (dragged()?.type !== 'assets' && !hasFiles(e)) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy';
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          const payload = dragged();
+          endDrag();
+          const frame = currentFrame();
+          if (payload?.type === 'assets') addToTimeline(payload.ids, 'place', undefined, frame);
+          else if (hasFiles(e)) void filesFromDrop(e.dataTransfer).then((files) => dropFiles(files, { frame, mode: 'place' }));
+        }}
+      >
+        <div className={css.stage} style={shown} data-stage>
+          <canvas ref={canvas} aria-label="Video preview" />
+          {guides && <div className={css.guides} />}
+          {safeZones && <SafeZones />}
+          {shown.width > 0 && overlay !== 'pick' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={setEditing} />}
+          {overlay === 'pick' && <Picker canvas={canvas} />}
+          {editing && <TextEditor clipId={editing} onClose={() => setEditing(null)} />}
+          {empty && <div className={css.empty}>Your video appears here</div>}
+        </div>
+        {waiting && (
+          <div className={css.waiting}>
+            <Spinner size={12} /> Loading media
+          </div>
+        )}
+      </div>
+      <TransportBar player={player} />
+    </section>
+  );
+}
+
+function SafeZones() {
+  const seq = useSequence((s) => s);
+  const platforms = useProject((p) => targetPlatforms(p).join());
+  const area = safeArea(seq, platforms.split(','));
+  if (!area) return null;
+  const [top, bottom, left, right] = [area.top, area.bottom, area.left, area.right].map((n) => `${n * 100}%`);
+  return (
+    <div className={css.zones}>
+      <i style={{ top: 0, left: 0, right: 0, height: top }} />
+      <i style={{ bottom: 0, left: 0, right: 0, height: bottom }} />
+      <i style={{ top, bottom, left: 0, width: left }} />
+      <i style={{ top, bottom, right: 0, width: right }} />
+      <span>Covered by the app: {area.placements.length === 1 ? area.placements[0]!.name : 'all your placements together'}</span>
+    </div>
+  );
+}
+
+/** Click a colour in the picture, for the green-screen key and for matching brand colours. */
+function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> }) {
+  const [at, setAt] = useState<{ x: number; y: number; hex: string } | null>(null);
+  const pixels = useRef<{ data: Uint8ClampedArray; width: number; height: number } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void getPlayer()?.stills([currentFrame()], { width: canvas.current!.width, type: 'image/png' }).then(async ([blob]) => {
+      if (!live || !blob) return;
+      const image = await createImageBitmap(blob);
+      const copy = new OffscreenCanvas(image.width, image.height).getContext('2d', { willReadFrequently: true })!;
+      copy.drawImage(image, 0, 0);
+      pixels.current = { data: copy.getImageData(0, 0, image.width, image.height).data, width: image.width, height: image.height };
+    }).catch(showError);
+    const cancel = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      finishPick(null);
+    };
+    window.addEventListener('keydown', cancel, true);
+    return () => {
+      live = false;
+      window.removeEventListener('keydown', cancel, true);
+    };
+  }, [canvas]);
+  const read = (e: ReactPointerEvent<HTMLElement>): string | null => {
+    const p = pixels.current;
+    if (!p) return null;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = Math.min(p.width - 1, Math.floor(((e.clientX - box.left) / box.width) * p.width));
+    const y = Math.min(p.height - 1, Math.floor(((e.clientY - box.top) / box.height) * p.height));
+    const i = (y * p.width + x) * 4;
+    return `#${[0, 1, 2].map((c) => p.data[i + c]!.toString(16).padStart(2, '0')).join('')}`;
+  };
+  return (
+    <>
+      <div
+        className={css.pickLayer}
+        onPointerMove={(e) => {
+          const hex = read(e);
+          setAt(hex ? { x: e.clientX, y: e.clientY, hex } : null);
+        }}
+        onPointerLeave={() => setAt(null)}
+        onPointerDown={(e) => finishPick(read(e))}
+      />
+      {at && <div className={css.loupe} style={{ left: at.x, top: at.y, background: at.hex }} />}
+    </>
+  );
+}
+
+function TextEditor({ clipId, onClose }: { clipId: string; onClose: () => void }) {
+  const clip = useSelectedClip();
+  const layer = useTransport((s) => s.layers.find((l) => l.clipId === clipId));
+  const field = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => field.current?.select(), []);
+  if (!clip?.text || clip.id !== clipId) return null;
+  const stage = field.current?.closest('[data-stage]')?.getBoundingClientRect();
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-stage] canvas')!;
+  const k = canvas.clientWidth / canvas.width;
+  const top = layer ? Math.min((stage?.height ?? canvas.clientHeight) - 110, (layer.box.cy + Math.abs(layer.box.height) / 2) * k + 10) : 20;
+  return (
+    <div className={css.textEdit} style={{ top, left: '50%', transform: 'translateX(-50%)', width: 260 }} onPointerDown={(e) => e.stopPropagation()}>
+      <textarea
+        ref={field}
+        aria-label="Text on screen"
+        defaultValue={clip.text.text}
+        onChange={(e) => e.target.value.trim() && run('set_text', { clipIds: [clipId], text: e.target.value }, { coalesce: `text ${clipId}` })}
+        onBlur={onClose}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey))) e.currentTarget.blur();
+          e.stopPropagation();
+        }}
+      />
+      <small>Put *stars* around words to give them the accent colour.</small>
+    </div>
+  );
+}
+
+function TransportBar({ player }: { player: Player | null }) {
+  const playing = useTransport((s) => s.playing);
+  const loop = useTransport((s) => s.loop);
+  const volume = useTransport((s) => s.volume);
+  const quality = useView((s) => s.quality);
+  const guides = useView((s) => s.guides);
+  const safeZones = useView((s) => s.safeZones);
+  const seq = useSequence((s) => s);
+  const selection = useProjectStore((s) => s.selection);
+  const [bypass, setBypass] = useState(false);
+  const length = sequenceDuration(seq);
+
+  useEffect(() => {
+    const ids = selection.length ? selection : seq.tracks.flatMap((t) => t.clips.map((c) => c.id));
+    player?.setBypass(new Set(bypass ? ids : []));
+  }, [player, bypass, selection, seq]);
+
+  return (
+    <div className={css.transport}>
+      <div>
+        <Timecode />
+        <span className={css.length}>/ {timecode(length, seq.fps)}</span>
+      </div>
+      <div>
+        <IconButton label="Go to the start" shortcut="Home" icon={<ChevronFirst size={16} />} onClick={() => seek(0)} side="top" />
+        <IconButton label="Previous cut" shortcut="↑" icon={<SkipBack size={14} />} onClick={() => jumpToEdit(-1)} side="top" />
+        <IconButton label="One frame back" shortcut="←" icon={<StepBack size={14} />} onClick={() => step(-1)} side="top" />
+        <button type="button" className={css.play} onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>
+          {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" style={{ marginLeft: 2 }} />}
+        </button>
+        <IconButton label="One frame forward" shortcut="→" icon={<StepForward size={14} />} onClick={() => step(1)} side="top" />
+        <IconButton label="Next cut" shortcut="↓" icon={<SkipForward size={14} />} onClick={() => jumpToEdit(1)} side="top" />
+        <IconButton label="Go to the end" shortcut="End" icon={<ChevronLast size={16} />} onClick={() => seek(length)} side="top" />
+        <IconButton label="Loop" shortcut="⇧L" icon={<Repeat size={14} />} on={loop} onClick={() => setLoop(!loop)} side="top" />
+      </div>
+      <div>
+        <Meter player={player} />
+        <IconButton label={volume ? 'Mute the preview' : 'Unmute the preview'} icon={volume ? <Volume2 size={15} /> : <VolumeX size={15} />} onClick={() => setVolume(volume ? 0 : 1)} side="top" />
+        <div className={css.volume}>
+          <Slider label="Preview volume" value={volume} min={0} max={1} onChange={setVolume} />
+        </div>
+        <Menu
+          trigger={<Button size="sm" variant="ghost" aria-label="Frame shape">{aspectOf(seq.width, seq.height)}</Button>}
+          entries={['9:16', '4:5', '1:1', '16:9', '2:3'].map((aspect) => ({ label: { '9:16': 'Vertical 9:16', '4:5': 'Feed 4:5', '1:1': 'Square 1:1', '16:9': 'Wide 16:9', '2:3': 'Pin 2:3' }[aspect]!, checked: aspectOf(seq.width, seq.height) === aspect, run: () => void run('set_sequence', { aspect }) }))}
+          align="end"
+          side="top"
+        />
+        <Menu
+          trigger={<IconButton label="Show what the app covers" shortcut="G" icon={<Smartphone size={15} />} on={safeZones} side="top" />}
+          align="end"
+          side="top"
+          entries={() => [
+            { label: 'Show safe zones', shortcut: 'G', checked: safeZones, run: () => setView({ safeZones: !safeZones }) },
+            'line',
+            { label: 'Everywhere it will run', checked: !seq.placement, run: () => {
+              if (seq.placement) run('set_sequence', { placement: null });
+              setView({ safeZones: true });
+            } },
+            ...placementsFor(getSequence(), targetPlatforms(getProject())).map((p) => ({ label: p.name, checked: seq.placement === p.id, run: () => {
+              run('set_sequence', { placement: p.id });
+              setView({ safeZones: true });
+            } })),
+          ]}
+        />
+        <IconButton label="Guides" shortcut="'" icon={<Grid3x3 size={15} />} on={guides} onClick={() => setView({ guides: !guides })} side="top" />
+        <IconButton label="See it without colour and effects" icon={<Contrast size={15} />} on={bypass} onClick={() => setBypass(!bypass)} side="top" />
+        <IconButton label="Save this frame as a picture" icon={<Camera size={15} />} disabled={!player || !length} onClick={() => void saveStill().catch(showError)} side="top" />
+        <Menu
+          trigger={<IconButton label="Preview detail" icon={<ScanLine size={15} />} side="top" />}
+          align="end"
+          side="top"
+          entries={[{ heading: 'Preview detail (exports are always full)' }, ...([1, 0.5, 0.25] as const).map((q) => ({ label: { 1: 'Full', 0.5: 'Half', 0.25: 'Quarter' }[q], checked: quality === q, run: () => setView({ quality: q }) }))]}
+        />
+        <IconButton label="Full screen" icon={<Maximize size={15} />} side="top" onClick={() => void document.querySelector('[data-stage]')?.closest('section')?.requestFullscreen().catch(() => toast('This browser does not allow full screen here.'))} />
+      </div>
+    </div>
+  );
+}
+
+function Timecode() {
+  const frame = useTransport((s) => s.frame);
+  const fps = useSequence((s) => s.fps);
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      className={css.time}
+      aria-label="Current time. Type a time to jump there"
+      value={draft ?? timecode(frame, fps)}
+      onFocus={(e) => {
+        setDraft(timecode(frame, fps));
+        e.target.select();
+      }}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => setDraft(null)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          const to = parseTimecode(draft ?? '', fps, frame);
+          if (to !== null) seek(to);
+          e.currentTarget.blur();
+        } else if (e.key === 'Escape') e.currentTarget.blur();
+        e.stopPropagation();
+      }}
+    />
+  );
+}
+
+/** Drawn straight to the DOM for the same reason as the playhead. */
+function Meter({ player }: { player: Player | null }) {
+  const left = useRef<HTMLElement>(null);
+  const right = useRef<HTMLElement>(null);
+  const playing = useTransport((s) => s.playing);
+  useEffect(() => {
+    if (!player || !playing) return;
+    let raf = 0;
+    const held = [0, 0];
+    const draw = () => {
+      const levels = player.levels();
+      [levels.left, levels.right].forEach((peak, i) => {
+        held[i] = Math.max(peak, held[i]! * 0.88);
+        const db = 20 * Math.log10(Math.max(1e-4, held[i]!));
+        (i ? right : left).current?.style.setProperty('--off', `${Math.min(100, Math.max(0, (-db / 48) * 100))}%`);
+      });
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(raf);
+      for (const bar of [left, right]) bar.current?.style.setProperty('--off', '100%');
+    };
+  }, [player, playing]);
+  return (
+    <div className={css.meter} role="img" aria-label="Sound level">
+      <span><i ref={left} /></span>
+      <span><i ref={right} /></span>
+    </div>
+  );
+}
+

@@ -118,13 +118,38 @@ export interface Asset {
   /** Subject position over time for auto-reframe, normalised 0..1 in the frame. */
   faces?: FaceTrack;
   ai?: GenerationInfo;
+  rights?: MediaRights;
+  /** Shows a person who does not exist or did not do this. Several platforms and laws want that disclosed. */
+  syntheticPerson?: boolean;
+}
+
+/** Where media came from and what it may be used for. */
+export interface MediaRights {
+  /** "Pexels", "Our own shoot", a creator's name. */
+  source: string;
+  author?: string;
+  url?: string;
+  license?: string;
+  /** Anything that limits use, e.g. "not on TV", "TikTok only". */
+  limits?: string;
+  /** ISO date after which it may not be used. */
+  expires?: string;
+}
+
+export interface FaceBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** How much the mouth is moving, 0..1. Tells who is speaking when there are several people. */
+  talk?: number;
 }
 
 export interface FaceTrack {
   /** Seconds between samples. */
   interval: number;
   /** One entry per sample: largest-first boxes, centre x/y and size as fractions of the frame. */
-  samples: { x: number; y: number; w: number; h: number }[][];
+  samples: FaceBox[][];
 }
 
 export interface Bin {
@@ -414,6 +439,10 @@ export interface CaptionWord {
   start: number;
   end: number;
   emphasis?: boolean;
+  /** "assetId:word number" in the transcript it came from, so a correction can be kept for next time. */
+  ref?: string;
+  /** The transcriber was not sure of this word. */
+  unsure?: boolean;
 }
 
 export interface CaptionContent {
@@ -442,6 +471,8 @@ export interface ClipAudio {
   volume: number;
   /** -1..1 */
   pan: number;
+  /** left/right plays that one side in both ears, for a voice recorded on a single channel. mono mixes both. */
+  channels: 'stereo' | 'left' | 'right' | 'mono';
   muted: boolean;
   /** Frames. */
   fadeIn: number;
@@ -610,6 +641,11 @@ export interface Sequence {
 // ---------------------------------------------------------------------------------------------------------------------
 // Brand and the two studios
 
+export interface Spelling {
+  heard: string;
+  write: string;
+}
+
 export interface BrandKit {
   name: string;
   logoAssetId: string | null;
@@ -620,6 +656,8 @@ export interface BrandKit {
   tone: string;
   /** Words and claims never to use. */
   avoid: string[];
+  /** Names the transcriber gets wrong, and how to write them. */
+  spellings: Spelling[];
   website: string;
   captionPreset: string;
   voiceId: string | null;
@@ -809,6 +847,8 @@ export interface Project {
   sequences: Record<string, Sequence>;
   activeSequenceId: string;
   brand: BrandKit;
+  /** Corrected transcript words, keyed "assetId:word number". An empty string means the word was merged into the one before. */
+  fixes: Record<string, string>;
   ad: AdWorkspace;
   clip: ClipWorkspace;
 }

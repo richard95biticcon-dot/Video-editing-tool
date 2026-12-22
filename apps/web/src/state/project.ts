@@ -175,6 +175,57 @@ export function updateGesture<N extends CommandName>(name: N, input: CommandInpu
   }
 }
 
+/** One command with its data, for edits that are worked out first and run together. */
+export type Edit = { [N in CommandName]: { name: N; input: CommandInput<N> } }[CommandName];
+
+/** The same for several commands at once, e.g. two animated axes of one drag. */
+export function updateGestureMany(edits: Edit[]): boolean {
+  if (!gesture || !edits.length) return false;
+  try {
+    let { base: project } = gesture;
+    let last: CommandResult | null = null;
+    const patches: CommandResult['patches'] = [];
+    const inverse: CommandResult['inverse'] = [];
+    for (const { name, input } of edits) {
+      last = runCommand(project, name, input, { transcripts: get().transcripts });
+      ({ project } = last);
+      patches.push(...last.patches);
+      inverse.unshift(...last.inverse);
+    }
+    gesture.last = { ...last!, project, patches, inverse };
+    set({ project });
+    return true;
+  } catch (error) {
+    if (!(error instanceof CommandError)) throw error;
+    return false;
+  }
+}
+
+let liveKey = '';
+let liveTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** For sliders and number fields: every change with the same key belongs to one undo step, until it rests or `endLive` is called. */
+export function liveEdit(key: string, edits: Edit[]): void {
+  if (!gesture || liveKey !== key) {
+    beginGesture();
+    liveKey = key;
+  }
+  updateGestureMany(edits);
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(endLive, 900);
+}
+
+export function endLive(): void {
+  if (liveKey) finishGesture();
+}
+
+/** Runs edits that were worked out beforehand as one undo step. */
+export function runEdits(title: string, edits: Edit[]): boolean {
+  return runTogether(title, (options) => {
+    for (const { name, input } of edits) run(name, input as never, options);
+  });
+}
+
 /** Puts the project back as it was when the drag began, without ending the drag. */
 export function resetGesture(): void {
   if (!gesture) return;
@@ -183,6 +234,8 @@ export function resetGesture(): void {
 }
 
 export function finishGesture(): void {
+  liveKey = '';
+  clearTimeout(liveTimer);
   if (!gesture) return;
   const { last, history } = gesture;
   gesture = null;
@@ -195,6 +248,8 @@ export function finishGesture(): void {
 }
 
 export function cancelGesture(): void {
+  liveKey = '';
+  clearTimeout(liveTimer);
   if (!gesture) return;
   const { base } = gesture;
   gesture = null;

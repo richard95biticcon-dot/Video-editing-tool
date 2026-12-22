@@ -348,6 +348,25 @@
 .clip:hover .fade {
   opacity: 0.9;
 }
+.volumeKey {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  z-index: 3;
+  cursor: move;
+}
+.volumeKey::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+.volumeKey:hover::before {
+  background: var(--accent);
+}
 .keys {
   position: absolute;
   bottom: 3px;
@@ -385,38 +404,40 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  left: 172px;
   width: 1px;
   background: var(--accent);
-  z-index: 7;
+  z-index: 4;
   pointer-events: none;
 }
-.playhead::before {
-  content: '';
-  position: sticky;
-  display: block;
-  top: 13px;
+.head {
+  position: absolute;
+  bottom: 0;
   left: 0;
-  width: 11px;
-  height: 13px;
-  margin-left: -5px;
+  width: 13px;
+  height: 14px;
+  margin-left: -6px;
   background: var(--accent);
   clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  pointer-events: none;
+  z-index: 3;
 }
 .guide {
   position: absolute;
   top: 0;
   bottom: 0;
+  left: 172px;
   width: 1px;
   background: #ff9d3d;
-  z-index: 5;
+  z-index: 4;
   pointer-events: none;
 }
 .marquee {
   position: absolute;
+  margin-left: 172px;
   border: 1px solid var(--accent);
   background: var(--accent-soft);
-  z-index: 6;
+  z-index: 4;
   pointer-events: none;
 }
 .ghost {
@@ -440,21 +461,46 @@
   pointer-events: none;
   white-space: nowrap;
 }
-.newTrack {
-  height: 24px;
-  margin-left: 0;
-  position: relative;
+.strip {
+  height: 26px;
+  display: flex;
+}
+.strip > :first-child {
+  position: sticky;
+  left: 0;
+  width: 172px;
+  flex: none;
+  z-index: 5;
+  background: var(--bg-1);
+  border-right: 1px solid var(--line);
+}
+.strip > :last-child {
+  flex: 1;
+}
+.strip[data-on] > :last-child {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.strip[data-grow] {
+  flex: 1;
+  min-height: 40px;
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100% - 27px);
 }
 .start {
-  position: sticky;
-  left: 172px;
-  width: calc(100vw - 172px);
-  max-width: 100%;
-  padding: 30px;
-  display: grid;
-  place-items: center;
+  position: absolute;
+  top: 50%;
+  left: calc(172px + 24px);
+  transform: translateY(-50%);
   color: var(--text-3);
   pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 [data-tool='blade'] .clip,
 [data-tool='blade'] .edge {
@@ -464,4 +510,16 @@
 [data-tool='slide'] .clip,
 [data-tool='roll'] .clip {
   cursor: ew-resize;
+}
+.more {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 22px;
+  color: var(--text-2);
+  border-radius: 4px;
+}
+.more:hover {
+  color: var(--text);
+  background: var(--bg-3);
 }

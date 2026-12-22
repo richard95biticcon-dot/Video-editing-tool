@@ -4,6 +4,7 @@
  */
 import { z } from 'zod';
 import { ASPECTS, makeSequence } from '../defaults';
+import { keepSafe, safeArea, targetPlatforms } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import type { AdHook, AdScript, Asset, Clip, ScriptBeat, Sequence } from '../types';
@@ -128,15 +129,16 @@ function placeCard(ctx: CommandContext, beat: ScriptBeat, at: number, seconds: n
   run(ctx, 'add_marker', { at, name: `Shot needed: ${beat.visual.slice(0, 200)}`, kind: 'todo', duration: seconds });
 }
 
-function adName(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string): string {
+function adName(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string, bodyNumber: number): string {
   const { ad, name } = ctx.project;
   const angle = ad.angles.find((a) => a.id === (hook?.angleId ?? script.angleId));
-  return [ad.product.name || name, angle?.title ?? script.title, hook ? `H${hookNumber}` : 'H0', aspect].map((part) => part.trim().slice(0, 40)).join(' · ');
+  return [ad.product.name || name, angle?.title ?? script.title, hook ? `H${hookNumber}` : 'H0', ...(bodyNumber ? [`B${bodyNumber}`] : []), aspect].map((part) => part.trim().slice(0, 40)).join(' · ');
 }
 
-function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string, opts: { captions: boolean; music: boolean }): { sequenceId: string; name: string; seconds: number; shotsNeeded: number } {
+function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string, opts: { captions: boolean; music: boolean; bodies: number }): { sequenceId: string; name: string; seconds: number; shotsNeeded: number } {
   const { ad, brand, assets } = ctx.project;
-  const seq = openSequence(ctx, adName(ctx, script, hook, hookNumber, aspect), aspect);
+  const seq = openSequence(ctx, adName(ctx, script, hook, hookNumber, aspect, opts.bodies > 1 ? ad.scripts.indexOf(script) + 1 : 0), aspect);
+  const area = safeArea(seq, targetPlatforms(ctx.project));
   const cutout = ad.product.imageAssetIds.map((id) => assets[id]).find((a) => a && (a.hasAlpha || a.role === 'cutout'));
   const packshot = cutout ?? ad.product.imageAssetIds.map((id) => assets[id]).find(usable);
   let at = 0;
@@ -173,7 +175,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
     if (beat.overlay.trim()) {
       const { preset, y, seconds: hold } = overlayPreset(beat);
       const style = preset === 'button' ? { box: { color: brandColors(ctx).accent } } : preset === 'native' || preset === 'quote' ? {} : brandStyle(ctx);
-      const text = clipOf(ctx, run(ctx, 'add_text', { text: beat.overlay, at: start, duration: Math.min(length, hold ?? length), preset, y, beat: beat.role, style }));
+      const text = clipOf(ctx, run(ctx, 'add_text', { text: beat.overlay, at: start, duration: Math.min(length, hold ?? length), preset, y: keepSafe(y, preset === 'button' ? 0.06 : 0.12, area), beat: beat.role, style }));
       text.beat = beat.role;
     }
     if (beat.role === 'cta' && brand.logoAssetId && usable(assets[brand.logoAssetId])) {
@@ -235,9 +237,9 @@ function splitLayout(ctx: CommandContext, clip: Clip, asset: Asset): boolean {
 export const buildCommands = [
   command({
     name: 'build_ads', title: 'Build ads', group: 'ads',
-    description: 'Turns a script into finished timelines: one new sequence for every combination of hook and aspect ratio. Uses the media and voice takes chosen on each beat, adds on-screen text, captions, ducked music, logo and call to action, and puts a labelled card wherever a shot is still missing.',
+    description: 'Turns scripts into finished timelines: one new sequence for every combination of script, hook and aspect ratio. Uses the media and voice takes chosen on each beat, adds on-screen text, captions, ducked music, logo and call to action, and puts a labelled card wherever a shot is still missing.',
     input: z.object({
-      scriptId: z.string(),
+      scriptIds: z.array(z.string()).min(1).max(5).describe('Usually one. Several test different bodies or calls to action against each other.'),
       hookIds: z.array(z.string()).max(30).default([]).describe('Each replaces the first beat. Empty uses the script\'s own opening.'),
       aspects: z.array(z.enum(Object.keys(ASPECTS) as [string, ...string[]])).min(1).max(5).default(['9:16']),
       captions: z.boolean().default(true),
@@ -245,16 +247,23 @@ export const buildCommands = [
     }),
     run(ctx, input) {
       const { ad } = ctx.project;
-      const script = ad.scripts.find((s) => s.id === input.scriptId);
-      if (!script) throw new CommandError(`No script "${input.scriptId}".`, `Scripts: ${ad.scripts.map((s) => `${s.id} (${s.title})`).join(', ') || 'none yet; use add_script'}.`);
+      const scripts = input.scriptIds.map((id) => {
+        const script = ad.scripts.find((s) => s.id === id);
+        if (!script) throw new CommandError(`No script "${id}".`, `Scripts: ${ad.scripts.map((s) => `${s.id} (${s.title})`).join(', ') || 'none yet; use add_script'}.`);
+        return script;
+      });
       const hooks = input.hookIds.map((id) => {
         const hook = ad.hooks.find((h) => h.id === id);
         if (!hook) throw new CommandError(`No hook "${id}".`);
         return hook;
       });
+      const total = scripts.length * Math.max(1, hooks.length) * input.aspects.length;
+      if (total > 60) throw new CommandError(`That would make ${total} ads at once.`, 'Choose fewer hooks, scripts or shapes: 60 is the most in one go.');
       const built = [];
-      for (const hook of hooks.length ? hooks : [null]) {
-        for (const aspect of input.aspects) built.push(buildAd(ctx, script, hook, hook ? ad.hooks.indexOf(hook) + 1 : 0, aspect, input));
+      for (const script of scripts) {
+        for (const hook of hooks.length ? hooks : [null]) {
+          for (const aspect of input.aspects) built.push(buildAd(ctx, script, hook, hook ? ad.hooks.indexOf(hook) + 1 : 0, aspect, { ...input, bodies: scripts.length }));
+        }
       }
       ctx.project.activeSequenceId = built[0]!.sequenceId;
       return { sequences: built };
@@ -295,7 +304,7 @@ export const buildCommands = [
           else ctx.note(`"${candidate.title}": faces have not been located in this video yet, so the crop is centred.`);
         }
         const seconds = sequenceDuration(seq) / exactFps(seq.fps);
-        if (recipe.headline && candidate.headline.trim()) run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: Math.min(seconds, 4), preset: 'native', y: -0.29, style: { size: 62 }, beat: 'hook' });
+        if (recipe.headline && candidate.headline.trim()) run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: Math.min(seconds, 4), preset: 'native', y: keepSafe(-0.29, 0.1, safeArea(seq, targetPlatforms(ctx.project))), style: { size: 62 }, beat: 'hook' });
         if (recipe.progressBar) run(ctx, 'add_shape', { shape: 'progress', at: 0, duration: seconds, y: 0.496, width: 1, height: 0.008, fill: ctx.project.brand.colors[2] ?? '#d7f64a' });
         if (recipe.captions) {
           if (ctx.transcripts[asset.id]?.words.length) run(ctx, 'add_captions', { preset: recipe.captionPreset });

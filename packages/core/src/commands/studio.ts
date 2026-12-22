@@ -1,6 +1,7 @@
 /** The two studios' working documents: what is being sold, the angles, hooks and scripts, and the clip candidates. */
 import { z } from 'zod';
 import { CAPTION_PRESETS } from '../captions';
+import { snapToSentences } from '../transcripts';
 import type { AdHook, AdScript, ScriptBeat } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { beat as beatRole } from './schemas';
@@ -267,7 +268,7 @@ export const studioCommands = [
 
   command({
     name: 'add_candidates', title: 'Suggest clips', group: 'clips',
-    description: 'Adds moments of a long video worth cutting out as clips. start and end are seconds in the source file. A good clip opens on its strongest line, makes sense with no context, and ends on a payoff.',
+    description: 'Adds moments of a long video worth cutting out as clips. start and end are seconds in the source file, and are moved to the nearest sentence edges. A good clip opens on its strongest line, makes sense with no context, and ends on a payoff.',
     input: z.object({
       assetId: z.string(),
       candidates: z.array(z.object({ start: z.number().min(0), end: z.number().min(0), title: text(200), headline: text(120).default(''), hookLine: text(500).default(''), why: text(1000).default(''), score: z.number().min(0).max(100).default(50), scores: z.record(z.string(), z.number()).default({}) })).min(1).max(60),
@@ -278,8 +279,10 @@ export const studioCommands = [
       const { clip } = ctx.project;
       if (input.replace) clip.candidates = clip.candidates.filter((c) => c.status === 'kept' || c.status === 'made');
       const added = input.candidates.flatMap((c) => {
-        const start = Math.max(0, c.start);
-        const end = Math.min(asset.duration || c.end, c.end);
+        // Whoever suggested the times read them off a transcript, and rarely to the tenth of a second.
+        const rough = ctx.transcripts[asset.id] ? snapToSentences(ctx.transcripts[asset.id]!.words, c.start, c.end) : c;
+        const start = Math.max(0, rough.start);
+        const end = Math.min(asset.duration || rough.end, rough.end);
         if (end - start < 1) { ctx.note(`Skipped "${c.title}": shorter than a second.`); return []; }
         return [{ ...c, start, end, id: ctx.newId('cnd'), assetId: asset.id, status: 'suggested' as const, sequenceId: null, origin: ctx.actor }];
       });

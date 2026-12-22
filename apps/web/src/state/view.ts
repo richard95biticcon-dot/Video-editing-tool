@@ -21,6 +21,8 @@ interface ViewState {
   rippleTrim: boolean;
   safeZones: boolean;
   guides: boolean;
+  /** What the handles on the picture change. "pick" waits for a click that chooses a colour. */
+  overlay: 'transform' | 'crop' | 'mask' | 'pick';
   /** Preview detail relative to the space it has. */
   quality: 1 | 0.5 | 0.25;
 }
@@ -29,13 +31,25 @@ export const useView = create<ViewState>()(
   persist(
     (): ViewState => ({
       leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', rightWidth: 330, timelineHeight: 340,
-      zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, quality: 1,
+      zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1,
     }),
-    { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, ...rest }) => rest },
+    { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, overlay: _overlay, ...rest }) => rest },
   ),
 );
 
 export const setView = useView.setState;
+
+/** Set while `overlay` is "pick": receives the colour under the click. */
+let picked: ((hex: string) => void) | null = null;
+export function pickColor(use: (hex: string) => void): void {
+  picked = use;
+  setView({ overlay: 'pick' });
+}
+export function finishPick(hex: string | null): void {
+  if (hex) picked?.(hex);
+  picked = null;
+  setView({ overlay: 'transform' });
+}
 
 export function openLeft(tab: LeftTab): void {
   setView({ leftTab: tab, leftOpen: true });

@@ -138,22 +138,69 @@ export function wordsText(words: Pick<CaptionWord, 'text'>[]): string {
   return words.map((w) => w.text.trim()).join(' ');
 }
 
-/** Spreads edited text over the old timing, so retyping a caption does not lose its sync. */
+const retyped = (word: CaptionWord, text: string): CaptionWord => {
+  if (word.text === text) return word;
+  const { unsure: _, ...rest } = word;
+  return { ...rest, text };
+};
+
+/** Where an edited text differs from the old words: everything before `from` and after `to`/`until` is unchanged. */
+function changedSpan(oldWords: { text: string }[], next: string[]): { from: number; to: number; until: number } {
+  let from = 0;
+  while (from < oldWords.length && from < next.length && oldWords[from]!.text === next[from]) from++;
+  let to = oldWords.length;
+  let until = next.length;
+  while (to > from && until > from && oldWords[to - 1]!.text === next[until - 1]) { to--; until--; }
+  return { from, to, until };
+}
+
+/** Spreads edited text over the old timing, so retyping a caption does not lose its sync. Untouched words keep theirs exactly. */
 export function retimeWords(oldWords: CaptionWord[], text: string): CaptionWord[] {
   const next = text.split(/\s+/).filter(Boolean);
   if (!next.length) return [];
-  if (next.length === oldWords.length) return next.map((t, i) => ({ ...oldWords[i]!, text: t }));
-  const start = oldWords[0]?.start ?? 0;
-  const end = oldWords[oldWords.length - 1]?.end ?? next.length * 0.3;
-  const weights = next.map((t) => t.length + 2);
-  const total = weights.reduce((a, b) => a + b, 0);
+  if (next.length === oldWords.length) return next.map((t, i) => retyped(oldWords[i]!, t));
+  const { from, to, until } = changedSpan(oldWords, next);
+  // Words typed in between two others need time from a neighbour.
+  const lo = from === to && from > 0 ? from - 1 : from;
+  const hi = from === to && from === 0 ? Math.min(oldWords.length, to + 1) : to;
+  const fresh = next.slice(lo, until + (hi - to));
+  const start = oldWords[lo]?.start ?? 0;
+  const end = oldWords[hi - 1]?.end ?? fresh.length * 0.3;
+  const weights = fresh.map((t) => t.length + 2);
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
   let at = start;
-  return next.map((t, i) => {
+  const spread = fresh.map((t, i) => {
     const length = ((end - start) * weights[i]!) / total;
-    const word = { text: t, start: at, end: at + length };
+    // The first word keeps its link to the transcript, so correcting it again still knows what it stands for.
+    const ref = i === 0 ? oldWords[lo]?.ref : undefined;
+    const word: CaptionWord = { text: t, start: at, end: at + length, ...(ref ? { ref } : {}) };
     at += length;
     return word;
   });
+  return [...oldWords.slice(0, lo), ...spread, ...oldWords.slice(hi)];
+}
+
+/**
+ * What an edited caption says about the transcript, as entries for `project.fixes`, so that making the captions again
+ * keeps the correction. Words added by hand travel with the word before them.
+ */
+export function captionFixes(oldWords: CaptionWord[], text: string): Record<string, string> {
+  const next = text.split(/\s+/).filter(Boolean);
+  const { from, to, until } = changedSpan(oldWords, next);
+  const out: Record<string, string> = {};
+  const before = oldWords.slice(from, to);
+  const after = next.slice(from, until);
+  if (!before.length) {
+    const host = oldWords[from - 1];
+    if (host?.ref && after.length) out[host.ref] = [host.text, ...after].join(' ');
+    return out;
+  }
+  before.forEach((word, i) => {
+    if (!word.ref) return;
+    const last = i === before.length - 1;
+    out[word.ref] = i >= after.length ? '' : last ? after.slice(i).join(' ') : after[i]!;
+  });
+  return out;
 }
 
 const FILLERS = new Set(['um', 'uh', 'uhm', 'umm', 'erm', 'er', 'ah', 'hmm', 'mm', 'mhm', 'uh-huh']);

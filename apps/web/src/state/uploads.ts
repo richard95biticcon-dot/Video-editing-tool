@@ -1,0 +1,192 @@
+/** Getting files and whole folders into the project. */
+import type { Asset, AssetRole } from '@cutroom/core';
+import { create } from 'zustand';
+import { api, type ApiFailure } from '../lib/api';
+import { plural } from '../lib/format';
+import { showError, toast } from './app';
+import { getProject, importAssets, useProjectStore } from './project';
+
+export interface Upload {
+  id: number;
+  name: string;
+  progress: number;
+  status: 'waiting' | 'sending' | 'failed';
+  error?: string;
+  retry?: () => void;
+  cancel: () => void;
+}
+
+export const useUploads = create<{ items: Upload[] }>(() => ({ items: [] }));
+const set = useUploads.setState;
+const patch = (id: number, fields: Partial<Upload>) => set((s) => ({ items: s.items.map((u) => (u.id === id ? { ...u, ...fields } : u)) }));
+export const dismissUpload = (id: number): void => set((s) => ({ items: s.items.filter((u) => u.id !== id) }));
+
+export interface PickedFile {
+  file: File;
+  /** Folder path inside a dropped folder, without the file name. */
+  path?: string;
+}
+
+interface ImportOptions {
+  role?: AssetRole;
+  binId?: string | null;
+}
+
+/** Files every operating system scatters into folders. */
+const JUNK = /^(\.|~\$|Thumbs\.db$|desktop\.ini$)/i;
+const AT_ONCE = 3;
+let nextId = 1;
+let active = 0;
+const queue: (() => Promise<void>)[] = [];
+
+function pump(): void {
+  while (active < AT_ONCE && queue.length) {
+    active++;
+    void queue.shift()!().finally(() => {
+      active--;
+      pump();
+    });
+  }
+}
+
+/** Uploads files and resolves with the new media, in the order given. Files that could not be read are reported, not thrown. */
+export async function importFiles(files: PickedFile[], options: ImportOptions = {}): Promise<Asset[]> {
+  const projectId = getProject().id;
+  const wanted = files.filter(({ file, path }) => !JUNK.test(file.name) && !path?.split('/').some((part) => JUNK.test(part)));
+  const skipped: { name: string; reason: string }[] = [];
+  const results = await Promise.all(
+    wanted.map(({ file, path }) => new Promise<Asset[]>((resolve) => {
+      const id = nextId++;
+      let abort = new AbortController();
+      const cancel = () => {
+        abort.abort();
+        dismissUpload(id);
+        resolve([]);
+      };
+      const send = async (): Promise<void> => {
+        if (abort.signal.aborted) return;
+        patch(id, { status: 'sending', progress: 0 });
+        try {
+          const result = await api.upload(projectId, file, file.name, {
+            ...options, ...(path ? { path } : {}), signal: abort.signal,
+            onProgress: (progress) => patch(id, { progress }),
+          });
+          if (useProjectStore.getState().project?.id === projectId) importAssets(result.assets, result.bins);
+          skipped.push(...result.skipped);
+          dismissUpload(id);
+          resolve(result.assets);
+        } catch (error) {
+          if ((error as Error).name === 'AbortError') return;
+          const failure = error as ApiFailure;
+          if (failure.code === 'unsupported') {
+            // One line per folder of documents is enough; see the summary below.
+            skipped.push({ name: file.name, reason: failure.message });
+            dismissUpload(id);
+            resolve([]);
+            return;
+          }
+          patch(id, {
+            status: 'failed', error: failure.message,
+            retry: () => {
+              abort = new AbortController();
+              patch(id, { status: 'waiting' });
+              queue.push(send);
+              pump();
+            },
+          });
+        }
+      };
+      set((s) => ({ items: [...s.items, { id, name: file.name, progress: 0, status: 'waiting', cancel }] }));
+      queue.push(send);
+      pump();
+    })),
+  );
+  if (skipped.length) {
+    const [first] = skipped;
+    toast(skipped.length === 1 ? `"${first!.name}" was left out.` : `${plural(skipped.length, 'file')} left out.`, { detail: skipped.length === 1 ? first!.reason : skipped.slice(0, 4).map((s) => s.name).join(', '), life: 9000 });
+  }
+  return results.flat();
+}
+
+/** Resolves once media can go on the timeline: its length is known. Rejects when the file turns out to be unusable. */
+export function whenUsable(assetId: string, signal?: AbortSignal): Promise<Asset> {
+  return new Promise((resolve, reject) => {
+    const check = (): boolean => {
+      const asset = useProjectStore.getState().project?.assets[assetId];
+      if (!asset) return false;
+      if (asset.status === 'error' || asset.status === 'offline') {
+        stop();
+        reject(new Error(asset.error ?? `"${asset.name}" could not be read.`));
+        return true;
+      }
+      if (asset.duration <= 0 && !(asset.kind === 'image' && asset.width > 0)) return false;
+      stop();
+      resolve(asset);
+      return true;
+    };
+    const unsubscribe = useProjectStore.subscribe(check);
+    const stop = () => {
+      unsubscribe();
+      signal?.removeEventListener('abort', aborted);
+    };
+    const aborted = () => {
+      stop();
+      reject(new DOMException('Stopped waiting', 'AbortError'));
+    };
+    signal?.addEventListener('abort', aborted, { once: true });
+    check();
+  });
+}
+
+/** Reads dropped files and walks dropped folders. Must be called while the drop event is still being handled. */
+export async function filesFromDrop(data: DataTransfer): Promise<PickedFile[]> {
+  const entries = [...data.items].filter((i) => i.kind === 'file').map((i) => i.webkitGetAsEntry());
+  if (!entries.some((entry) => entry?.isDirectory)) return [...data.files].map((file) => ({ file }));
+  const out: PickedFile[] = [];
+  const walk = async (entry: FileSystemEntry, path: string): Promise<void> => {
+    if (entry.isFile) {
+      const file = await new Promise<File>((resolve, reject) => (entry as FileSystemFileEntry).file(resolve, reject));
+      out.push(path ? { file, path } : { file });
+      return;
+    }
+    const reader = (entry as FileSystemDirectoryEntry).createReader();
+    const here = path ? `${path}/${entry.name}` : entry.name;
+    // readEntries hands back at most 100 at a time.
+    for (;;) {
+      const batch = await new Promise<FileSystemEntry[]>((resolve, reject) => reader.readEntries(resolve, reject));
+      if (!batch.length) return;
+      for (const child of batch.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))) await walk(child, here);
+    }
+  };
+  for (const entry of entries) if (entry) await walk(entry, '');
+  return out;
+}
+
+/** Opens the system file picker. Resolves with nothing when it is closed. */
+export function pickFiles(options: { folder?: boolean; multiple?: boolean; accept?: string } = {}): Promise<PickedFile[]> {
+  return new Promise((resolve) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.multiple = options.multiple ?? true;
+    if (options.folder) input.webkitdirectory = true;
+    if (options.accept) input.accept = options.accept;
+    input.onchange = () => resolve([...(input.files ?? [])].map((file) => {
+      const path = file.webkitRelativePath.split('/').slice(0, -1).join('/');
+      return path ? { file, path } : { file };
+    }));
+    input.oncancel = () => resolve([]);
+    input.click();
+  });
+}
+
+export async function pickAndImport(options: ImportOptions & { folder?: boolean; multiple?: boolean; accept?: string } = {}): Promise<Asset[]> {
+  const { folder, multiple, accept, ...rest } = options;
+  const files = await pickFiles({ ...(folder ? { folder } : {}), ...(multiple === undefined ? {} : { multiple }), ...(accept ? { accept } : {}) });
+  return files.length ? importFiles(files, rest) : [];
+}
+
+export const MEDIA_TYPES = 'video/*,audio/*,image/*,.mkv,.mov,.mxf,.avi,.webm,.cube,.srt,.vtt,.ttf,.otf,.woff2';
+
+export function reportImport(error: unknown): void {
+  showError(error, 'The import did not finish.');
+}

@@ -1,12 +1,14 @@
 /** Tracks, markers and sequences. */
 import { z } from 'zod';
 import { ASPECTS, aspectOf, makeSequence, makeTrack } from '../defaults';
+import { placementsFor } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, openGap, sequenceDuration } from '../timeline';
 import type { Sequence } from '../types';
 import { clone } from '../util';
 import { command, CommandError } from './define';
 import { putClip } from './edit';
+import { clearCaptions } from './graphics';
 import { at, hex, trackRole } from './schemas';
 
 const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
@@ -254,7 +256,12 @@ export const structureCommands = [
       if (input.loudness !== undefined) seq.loudness = input.loudness;
       if (input.masterVolume !== undefined) seq.masterVolume = input.masterVolume;
       if (input.placement === null) delete seq.placement;
-      else if (input.placement) seq.placement = input.placement;
+      else if (input.placement) {
+        if (!placementsFor(seq).some((p) => p.id === input.placement)) throw new CommandError(`"${input.placement}" does not take ${aspectOf(seq.width, seq.height)} video.`, `Placements for this shape: ${placementsFor(seq).map((p) => `${p.id} (${p.name})`).join(', ') || 'none'}.`);
+        seq.placement = input.placement;
+        const open = seq.id === ctx.seq.id ? seq.tracks.find((t) => t.role === 'captions' && t.captionStyle && ctx.canEdit(t)) : undefined;
+        if (open && clearCaptions(ctx, open)) ctx.note('The captions moved up so this placement does not cover them.');
+      }
       if (seq.variant) seq.variant.aspect = aspectOf(seq.width, seq.height);
       return { sequenceId: seq.id, width: seq.width, height: seq.height, fps: seq.fps };
     },

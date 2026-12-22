@@ -1,0 +1,399 @@
+/** Everything the mouse can do on the timeline. Each drag previews by running the real command, so letting go never surprises. */
+import { allClips, clipEnd, findClip, sourceSpan, withPartners, type Clip, type Track } from '@cutroom/core';
+import type { PointerEvent as ReactPointerEvent } from 'react';
+import { dragPointer } from '../../lib/pointer';
+import { toast } from '../../state/app';
+import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, resetGesture, run, runTogether, select, setFocus, updateGesture, useProjectStore } from '../../state/project';
+import { currentFrame, seek } from '../../state/transport';
+import { useView } from '../../state/view';
+import { selectForward } from '../actions';
+import { yToLevel } from './ClipPicture';
+import { snap, snapPoints } from './geometry';
+import { clearDragUi, contentY, edgeScroll, frameAt, laneX, ppf, secondsOf, signed, trackAt, useDragUi } from './view';
+
+type Down = ReactPointerEvent<HTMLElement>;
+
+/** How close, in pixels, an edge has to come before it sticks. */
+const REACH = 9;
+
+const snapped = (edges: number[], delta: number, points: number[], off: boolean) =>
+  useView.getState().snapping && !off ? snap(edges, delta, points, REACH / ppf()) : { delta, at: null };
+
+const ui = useDragUi.setState;
+const command = (e: { ctrlKey: boolean; metaKey: boolean }): boolean => e.ctrlKey || e.metaKey;
+
+/** Frames moved since the press, counting any scrolling in between. */
+function travel(down: Down): (clientX: number) => number {
+  const from = laneX(down.clientX);
+  return (clientX) => Math.round((laneX(clientX) - from) / ppf());
+}
+
+function refuseLocked(track: Track): boolean {
+  if (track.locked) toast(`"${track.name}" is locked.`, { detail: 'Click the padlock on the track to unlock it.' });
+  return track.locked;
+}
+
+/** Pressing on the body of a clip. What happens next depends on the tool. */
+export function pressClip(e: Down, clip: Clip, track: Track): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  const { tool } = useView.getState();
+  if (tool === 'blade') return blade(e, clip, track);
+  if (tool === 'forward') {
+    selectForward(clip, e.shiftKey ? track.id : null);
+    return moveClips(e, clip, track, false);
+  }
+  if (refuseLocked(track)) return select([clip.id]);
+  if (tool === 'slip') return slip(e, clip);
+  if (tool === 'slide') return slide(e, clip);
+  if (tool === 'roll') return roll(e, clip, laneX(e.clientX) / ppf() - clip.start < clip.duration / 2 ? 'start' : 'end');
+  moveClips(e, clip, track, true);
+}
+
+function moveClips(e: Down, clip: Clip, track: Track, choose: boolean): void {
+  const seq = getSequence();
+  const { selection } = useProjectStore.getState();
+  const partners = [...withPartners(seq, [clip.id])];
+  const adding = e.shiftKey || command(e);
+  const wasSelected = selection.includes(clip.id);
+  if (choose && !adding && !wasSelected) select(e.altKey ? [clip.id] : partners);
+  if (choose && adding && !wasSelected) select(partners, 'add');
+
+  const chosen = useProjectStore.getState().selection;
+  const ids = [clip.id, ...chosen.filter((id) => id !== clip.id)];
+  const moving = withPartners(seq, ids);
+  const clips = allClips(seq).filter((c) => moving.has(c.clip.id));
+  const earliest = Math.min(...clips.map((c) => c.clip.start));
+  const edges = [...new Set(clips.flatMap((c) => [c.clip.start, clipEnd(c.clip)]))];
+  const moved = travel(e);
+  let copying = false;
+  let zone: 'video' | 'audio' | null = null;
+  let landing = earliest;
+
+  dragPointer(e, {
+    start: () => {
+      if (!refuseLocked(track)) beginGesture();
+    },
+    tick: (m) => edgeScroll(m.x),
+    move: ({ x, y, event }) => {
+      if (track.locked) return;
+      copying = event.altKey;
+      const points = snapPoints(getProject(), seq, copying ? new Set() : moving, currentFrame());
+      const { delta, at } = snapped(edges, Math.max(-earliest, moved(x)), points, event.shiftKey);
+      landing = Math.max(0, earliest + delta);
+      const under = trackAt(y);
+      zone = under === 'above' && track.kind === 'video' ? 'video' : under === 'below' && track.kind === 'audio' ? 'audio' : null;
+      ui({ guide: at, zone, hint: { x, y, text: zone ? 'New track' : `${signed(landing - earliest)}${copying ? '  copy' : command(event) ? '  insert' : ''}` } });
+      if (zone) {
+        resetGesture();
+        return;
+      }
+      const target = typeof under === 'object' && under.kind === track.kind && !under.locked ? under.id : track.id;
+      const where = target === track.id ? {} : { trackId: target };
+      if (copying) updateGesture('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
+      else updateGesture('move_clips', { clipIds: ids, to: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
+    },
+    end: () => {
+      clearDragUi();
+      if (track.locked) return;
+      if (!zone) {
+        finishGesture();
+        return;
+      }
+      cancelGesture();
+      const kind = zone;
+      runTogether('Move to a new track', (options) => {
+        const videos = getSequence().tracks.filter((t) => t.kind === 'video');
+        const index = kind === 'video' && videos.at(-1)?.role === 'captions' ? { index: videos.length - 1 } : {};
+        const { output } = run('add_track', { kind, ...index }, options);
+        if (copying) run('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: 'overwrite', trackId: output.trackId }, options);
+        else run('move_clips', { clipIds: ids, to: secondsOf(landing), trackId: output.trackId }, options);
+      });
+    },
+    click: (event) => {
+      if (!choose) return;
+      if (adding && wasSelected) select(partners, 'toggle');
+      else if (event.altKey) select([clip.id]);
+      else if (!adding) select(partners);
+    },
+    cancel: () => {
+      clearDragUi();
+      cancelGesture();
+    },
+  });
+}
+
+/** Pressing on the left or right edge of a clip. */
+export function pressEdge(e: Down, clip: Clip, track: Track, side: 'start' | 'end'): void {
+  if (e.button !== 0) return;
+  const { tool } = useView.getState();
+  if (tool === 'blade' || tool === 'forward' || tool === 'slip' || tool === 'slide') return pressClip(e, clip, track);
+  e.stopPropagation();
+  if (refuseLocked(track)) return;
+  if (tool === 'roll' || e.altKey) return roll(e, clip, side);
+  if (tool === 'stretch' && side === 'end' && (clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence')) return stretch(e, clip);
+
+  const seq = getSequence();
+  if (!useProjectStore.getState().selection.includes(clip.id)) select([...withPartners(seq, [clip.id])]);
+  const edge = side === 'start' ? clip.start : clipEnd(clip);
+  const points = snapPoints(getProject(), seq, withPartners(seq, [clip.id], false), currentFrame());
+  const moved = travel(e);
+  gesture(e, ({ x, y, event }) => {
+    const ripple = useView.getState().rippleTrim !== command(event);
+    const { delta, at } = snapped([edge], moved(x), points, event.shiftKey);
+    updateGesture('trim_clip', { clipId: clip.id, [side === 'start' ? 'startBy' : 'endBy']: secondsOf(delta), ripple: ripple ? 'all' : 'none' });
+    const now = findClip(getSequence(), clip.id)!.clip;
+    ui({ guide: at, hint: { x, y, text: `${signed(now.duration - clip.duration)}   ${secondsOf(now.duration).toFixed(2)}s${ripple ? '  ripple' : ''}` } });
+  });
+}
+
+/** The common shape of a drag that replays one command. */
+function gesture(e: Down, move: Parameters<typeof dragPointer>[1]['move'], click?: () => void): void {
+  dragPointer(e, {
+    start: beginGesture,
+    tick: (m) => edgeScroll(m.x),
+    move,
+    end: () => {
+      clearDragUi();
+      finishGesture();
+    },
+    cancel: () => {
+      clearDragUi();
+      cancelGesture();
+    },
+    ...(click ? { click } : {}),
+  });
+}
+
+function roll(e: Down, clip: Clip, side: 'start' | 'end'): void {
+  const seq = getSequence();
+  const { track, index } = findClip(seq, clip.id)!;
+  const right = side === 'start' ? clip : track.clips[index + 1];
+  if (!right || (side === 'end' && right.start !== clipEnd(clip))) {
+    toast('Rolling needs two clips that touch.');
+    return;
+  }
+  const points = snapPoints(getProject(), seq, new Set([right.id, track.clips[side === 'start' ? index - 1 : index]?.id ?? '']), currentFrame());
+  const moved = travel(e);
+  gesture(e, ({ x, y, event }) => {
+    const { delta, at } = snapped([right.start], moved(x), points, event.shiftKey);
+    updateGesture('roll_edit', { clipId: right.id, by: secondsOf(delta) });
+    ui({ guide: at, hint: { x, y, text: `Roll ${signed(findClip(getSequence(), right.id)!.clip.start - right.start)}` } });
+  });
+}
+
+function slip(e: Down, clip: Clip): void {
+  select([clip.id]);
+  const moved = travel(e);
+  gesture(e, ({ x, y }) => {
+    const { speed } = clip;
+    updateGesture('slip_clip', { clipId: clip.id, by: -secondsOf(moved(x)) * (speed || 1) * (clip.reversed ? -1 : 1) });
+    ui({ hint: { x, y, text: `Slip ${(findClip(getSequence(), clip.id)!.clip.sourceIn - clip.sourceIn).toFixed(2)}s` } });
+  });
+}
+
+function slide(e: Down, clip: Clip): void {
+  select([clip.id]);
+  const seq = getSequence();
+  const moved = travel(e);
+  const points = snapPoints(getProject(), seq, new Set([clip.id]), currentFrame()).filter((p) => p !== clip.start && p !== clipEnd(clip));
+  gesture(e, ({ x, y, event }) => {
+    const { delta, at } = snapped([clip.start, clipEnd(clip)], moved(x), points, event.shiftKey);
+    updateGesture('slide_clip', { clipId: clip.id, by: secondsOf(delta) });
+    ui({ guide: at, hint: { x, y, text: `Slide ${signed(findClip(getSequence(), clip.id)!.clip.start - clip.start)}` } });
+  });
+}
+
+function stretch(e: Down, clip: Clip): void {
+  select([clip.id]);
+  const seq = getSequence();
+  const span = sourceSpan(clip, seq.fps);
+  const points = snapPoints(getProject(), seq, new Set([clip.id]), currentFrame());
+  const moved = travel(e);
+  gesture(e, ({ x, y, event }) => {
+    const { delta, at } = snapped([clipEnd(clip)], moved(x), points, event.shiftKey);
+    const frames = Math.max(1, clip.duration + delta);
+    updateGesture('set_speed', { clipId: clip.id, speed: Math.min(20, Math.max(0.05, span / secondsOf(frames))), ripple: useView.getState().rippleTrim ? 'all' : 'none' });
+    const now = findClip(getSequence(), clip.id)!.clip;
+    ui({ guide: at, hint: { x, y, text: `${Math.round(now.speed * 100)}%   ${secondsOf(now.duration).toFixed(2)}s` } });
+  });
+}
+
+function blade(e: Down, clip: Clip, track: Track): void {
+  if (refuseLocked(track)) return;
+  const at = frameAt(e.clientX);
+  const { delta } = snapped([at], 0, snapPoints(getProject(), getSequence(), new Set(), currentFrame()), false);
+  const frame = at + delta > clip.start && at + delta < clipEnd(clip) ? at + delta : at;
+  run('split_clip', { at: secondsOf(frame), ...(e.shiftKey ? {} : { clipIds: [clip.id] }) });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Sound
+
+export function dragLevel(e: Down, clip: Clip, height: number): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  if (refuseLocked(findClip(getSequence(), clip.id)!.track)) return;
+  if (!useProjectStore.getState().selection.includes(clip.id)) select([clip.id]);
+  const top = (e.currentTarget.closest('[data-clip]') as HTMLElement).getBoundingClientRect().top;
+  const ids = useProjectStore.getState().selection.filter((id) => {
+    const c = findClip(getSequence(), id)?.clip;
+    return c?.assetId && getProject().assets[c.assetId]?.hasAudio;
+  });
+  gesture(e, ({ x, y }) => {
+    const db = Math.round(yToLevel(y - top, height) * 2) / 2;
+    // Zero is where most clips belong, so it is a little sticky.
+    const volume = Math.abs(db) < 0.8 ? 0 : db;
+    updateGesture('set_audio', { clipIds: ids.length ? ids : [clip.id], volume });
+    ui({ hint: { x, y, text: volume <= -60 ? 'Silent' : `${volume > 0 ? '+' : ''}${volume.toFixed(1)} dB` } });
+  });
+}
+
+export function dragFade(e: Down, clip: Clip, side: 'in' | 'out'): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  if (refuseLocked(findClip(getSequence(), clip.id)!.track)) return;
+  const start = side === 'in' ? clip.audio.fadeIn : clip.audio.fadeOut;
+  const moved = travel(e);
+  gesture(e, ({ x, y }) => {
+    const frames = Math.min(clip.duration, Math.max(0, start + moved(x) * (side === 'in' ? 1 : -1)));
+    updateGesture('set_audio', { clipIds: [clip.id], [side === 'in' ? 'fadeIn' : 'fadeOut']: secondsOf(frames) });
+    ui({ hint: { x, y, text: `Fade ${side} ${secondsOf(frames).toFixed(2)}s` } });
+  });
+}
+
+/** Drags one point of a drawn volume line. */
+export function dragVolumeKey(e: Down, clip: Clip, index: number, height: number): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  const keys = clip.keyframes['audio.volume']!;
+  const key = keys[index]!;
+  const top = (e.currentTarget.closest('[data-clip]') as HTMLElement).getBoundingClientRect().top;
+  const moved = travel(e);
+  gesture(e, ({ x, y }) => {
+    const t = Math.min((keys[index + 1]?.t ?? clip.duration) - 1, Math.max((keys[index - 1]?.t ?? -1) + 1, key.t + moved(x)));
+    const v = Math.round(yToLevel(y - top, height) * 2) / 2;
+    updateGesture('set_keyframes', {
+      clipId: clip.id, path: 'audio.volume', keys: keys.map((k, i) => ({ t: secondsOf(i === index ? t : k.t), v: i === index ? v : k.v, ease: k.ease })),
+    });
+    ui({ hint: { x, y, text: `${v.toFixed(1)} dB` } });
+  }, () => seek(clip.start + key.t));
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Transitions
+
+export function pressTransition(e: Down, clip: Clip, where: 'start' | 'end', side: 'left' | 'right' | null): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  setFocus({ type: 'transition', clipId: clip.id, where });
+  if (!side) return;
+  const transition = where === 'start' ? clip.transitionIn! : clip.transitionOut!;
+  const moved = travel(e);
+  // Centred on a cut, both halves grow together.
+  const both = where === 'start' && transition.align === 'center' && clip.start > 0;
+  gesture(e, ({ x, y }) => {
+    const frames = Math.max(2, transition.duration + moved(x) * (side === 'left' ? -1 : 1) * (both ? 2 : 1));
+    updateGesture('set_transition', { clipIds: [clip.id], type: transition.type, seconds: Math.min(5, secondsOf(frames)), where });
+    ui({ hint: { x, y, text: `${secondsOf(frames).toFixed(2)}s` } });
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Empty space, ruler and markers
+
+/** On empty space: drag draws a selection box, a click deselects and brings the playhead. */
+export function pressEmpty(e: Down): void {
+  if (e.button !== 0) return;
+  const { tool } = useView.getState();
+  const from = { x: laneX(e.clientX), y: contentY(e.clientY) };
+  const adding = e.shiftKey || command(e);
+  const before = adding ? useProjectStore.getState().selection : [];
+  if (tool === 'forward') {
+    const seq = getSequence();
+    const frame = frameAt(e.clientX);
+    select(allClips(seq).filter(({ clip }) => clip.start >= frame).map(({ clip }) => clip.id));
+    return;
+  }
+  dragPointer(e, {
+    tick: (m) => edgeScroll(m.x),
+    move: ({ x, y }) => {
+      const to = { x: laneX(x), y: contentY(y) };
+      const box = { x: Math.min(from.x, to.x), y: Math.min(from.y, to.y), width: Math.abs(to.x - from.x), height: Math.abs(to.y - from.y) };
+      ui({ marquee: box });
+      const seq = getSequence();
+      const [a, b] = [box.x / ppf(), (box.x + box.width) / ppf()];
+      const inside = new Set(before);
+      for (const row of document.querySelectorAll<HTMLElement>('[data-track]')) {
+        if (row.offsetTop + row.offsetHeight < box.y || row.offsetTop > box.y + box.height) continue;
+        for (const clip of seq.tracks.find((t) => t.id === row.dataset.track)?.clips ?? []) if (clip.start < b && clipEnd(clip) > a) inside.add(clip.id);
+      }
+      const next = [...inside];
+      const { selection } = useProjectStore.getState();
+      if (next.length !== selection.length || next.some((id, i) => id !== selection[i])) select(next);
+    },
+    end: clearDragUi,
+    cancel: clearDragUi,
+    click: (event) => {
+      if (adding) return;
+      select([]);
+      seek(frameAt(event.clientX));
+    },
+  });
+}
+
+/** The ruler moves the playhead from the first press, and sticks to cuts while Shift is held. */
+export function scrub(e: Down): void {
+  if (e.button !== 0) return;
+  const go = (x: number, stick: boolean) => {
+    const frame = frameAt(x);
+    if (!stick) return seek(frame);
+    const { delta } = snap([frame], 0, snapPoints(getProject(), getSequence(), new Set(), null), (REACH * 1.5) / ppf());
+    seek(frame + delta);
+  };
+  go(e.clientX, e.shiftKey);
+  dragPointer(e, { threshold: 0, tick: (m) => edgeScroll(m.x), move: ({ x, event }) => go(x, event.shiftKey) });
+}
+
+export function dragMarker(e: Down, id: string): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  const seq = getSequence();
+  const marker = seq.markers.find((m) => m.id === id)!;
+  setFocus({ type: 'marker', id });
+  const moved = travel(e);
+  const points = snapPoints(getProject(), { ...seq, markers: [] }, new Set(), currentFrame());
+  gesture(e, ({ x, event }) => {
+    const { delta, at } = snapped([marker.at], moved(x), points, event.shiftKey);
+    updateGesture('set_marker', { markerId: id, at: secondsOf(Math.max(0, marker.at + delta)) });
+    ui({ guide: at });
+  }, () => seek(marker.at));
+}
+
+export function dragRange(e: Down, edge: 'in' | 'out'): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  const seq = getSequence();
+  const start = (edge === 'in' ? seq.inPoint : seq.outPoint)!;
+  const other = edge === 'in' ? (seq.outPoint ?? Infinity) : (seq.inPoint ?? 0);
+  const moved = travel(e);
+  const points = snapPoints(getProject(), { ...seq, inPoint: null, outPoint: null }, new Set(), currentFrame());
+  gesture(e, ({ x, event }) => {
+    const { delta, at } = snapped([start], moved(x), points, event.shiftKey);
+    const frame = edge === 'in' ? Math.min(other - 1, Math.max(0, start + delta)) : Math.max(other + 1, start + delta);
+    updateGesture('set_range', { [edge]: secondsOf(frame) });
+    ui({ guide: at });
+  });
+}
+
+export function resizeTrack(e: Down, track: Track): void {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  dragPointer(e, {
+    threshold: 1,
+    start: beginGesture,
+    move: ({ dy }) => updateGesture('set_track', { trackId: track.id, height: Math.min(240, Math.max(26, track.height + dy)) }),
+    end: finishGesture,
+    cancel: cancelGesture,
+  });
+}

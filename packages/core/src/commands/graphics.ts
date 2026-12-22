@@ -1,12 +1,14 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
-import { CAPTION_PRESETS, captionPreset, pageWords, retimeWords, wordsText } from '../captions';
+import { CAPTION_PRESETS, captionFixes, captionPreset, pageWords, retimeWords, wordsText } from '../captions';
 import { makeClip, makeTrack } from '../defaults';
 import { nearestWeight } from '../fonts';
+import { refScale } from '../layout';
 import { motionPreset } from '../motion';
+import { captionHeight, captionsCovered, keepSafe, safeArea, targetPlatforms } from '../safe';
 import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
 import { clearRange, clipEnd, insertClip } from '../timeline';
-import { timelineWords } from '../transcripts';
+import { timelineWords, type TimelineWord } from '../transcripts';
 import type { CaptionStyle, Clip, ShapeContent, TextStyle, Track, TranscriptWord } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
@@ -54,8 +56,20 @@ function setTrackPreset(track: Track, id: string): void {
   track.captionStyle = old && old.preset !== id && old.y !== captionPreset(old.preset).y ? { ...next, y: old.y } : next;
 }
 
+/** Lifts captions that the app would cover with its own buttons. */
+export function clearCaptions(ctx: CommandContext, track: Track): boolean {
+  const style = track.captionStyle;
+  const area = safeArea(ctx.seq, targetPlatforms(ctx.project));
+  if (!style || !captionsCovered(style, ctx.seq, area)) return false;
+  style.y = Math.round(keepSafe(style.y, captionHeight(style, ctx.seq), area) * 1000) / 1000;
+  return true;
+}
+
+/** Below this the transcriber was guessing, and the caption marks the word for a look. */
+const UNSURE = 0.55;
+
 /** Lays spoken words out as caption clips on a track, replacing what was there in the same time span. */
-export function layCaptions(ctx: CommandContext, track: Track, words: TranscriptWord[], maxWords: number): string[] {
+export function layCaptions(ctx: CommandContext, track: Track, words: (TranscriptWord & Partial<Pick<TimelineWord, 'assetId' | 'index'>>)[], maxWords: number): string[] {
   const style = track.captionStyle!;
   const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;
   const ids: string[] = [];
@@ -66,7 +80,13 @@ export function layCaptions(ctx: CommandContext, track: Track, words: Transcript
     const origin = start / (ctx.frames(1000) / 1000);
     const clip = makeClip('caption', {
       id: ctx.clipId(), start, duration: end - start, name: wordsText(page.words), origin: ctx.actor,
-      caption: { words: page.words.map((w) => ({ text: w.text.trim(), start: w.start - origin, end: w.end - origin })), style: {} },
+      caption: {
+        words: (page.words as typeof words).map((w) => ({
+          text: w.text.trim(), start: w.start - origin, end: w.end - origin,
+          ...(w.assetId ? { ref: `${w.assetId}:${w.index}` } : {}), ...(w.confidence !== undefined && w.confidence < UNSURE ? { unsure: true } : {}),
+        })),
+        style: {},
+      },
     });
     clearRange(track, start, end, ctx.fps, ctx.clipId);
     insertClip(track, clip);
@@ -74,6 +94,14 @@ export function layCaptions(ctx: CommandContext, track: Track, words: Transcript
     cursor = end;
   }
   return ids;
+}
+
+/** A close enough guess at how tall a title is, for placing it. The renderer measures the real thing. */
+function textHeight(clip: Clip, seq: { width: number; height: number }): number {
+  const { text, style, width } = clip.text!;
+  const perLine = Math.max(1, Math.floor((width * seq.width) / (style.size * refScale(seq) * (style.uppercase ? 0.66 : 0.54))));
+  const lines = text.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / perLine)), 0);
+  return (lines * style.size * style.lineHeight * refScale(seq) + (style.box.mode === 'none' ? 0 : style.box.padY * 2 * refScale(seq))) / seq.height;
 }
 
 export const graphicsCommands = [
@@ -86,7 +114,7 @@ export const graphicsCommands = [
       duration: z.number().min(0.1).max(3600).default(3),
       preset: preset.default('headline'),
       x: z.number().min(-1).max(1).optional(),
-      y: z.number().min(-1).max(1).optional().describe('Fraction of the frame from its centre, down is positive. Safe area on vertical video is roughly -0.35 to 0.25.'),
+      y: z.number().min(-1).max(1).optional().describe('Fraction of the frame from its centre, down is positive. Omit it to keep the text clear of the buttons the apps draw; on vertical video those cover roughly everything above -0.35 and below 0.14.'),
       width: z.number().min(0.05).max(1).optional().describe('Wrap width as a fraction of the frame.'),
       style: textStyle.optional(),
       in: motionIn.nullable().optional(),
@@ -103,7 +131,7 @@ export const graphicsCommands = [
         ...(input.beat ? { beat: input.beat } : {}),
       });
       clip.transform.x = input.x ?? p.x ?? 0;
-      clip.transform.y = input.y ?? p.y;
+      clip.transform.y = input.y ?? keepSafe(p.y, textHeight(clip, ctx.seq), safeArea(ctx.seq, targetPlatforms(ctx.project)));
       motions(ctx, clip, {
         in: input.in === undefined && p.motionIn ? { id: p.motionIn } : input.in,
         out: input.out === undefined && p.motionOut ? { id: p.motionOut } : input.out,
@@ -224,6 +252,7 @@ export const graphicsCommands = [
       if (input.preset) setTrackPreset(track, input.preset);
       track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset);
       if (input.maxWords) track.captionStyle.maxWords = input.maxWords;
+      if (track.captionStyle.y === captionPreset(track.captionStyle.preset).y && clearCaptions(ctx, track)) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
       track.clips = [];
       const ids = layCaptions(ctx, track, words, track.captionStyle.maxWords);
       if (input.emphasize?.length) {
@@ -285,12 +314,13 @@ export const graphicsCommands = [
 
   command({
     name: 'edit_caption', title: 'Edit caption', group: 'text',
-    description: 'Corrects the wording of one caption, or picks out words by position. Timing is kept.',
+    description: 'Corrects the wording of one caption, or picks out words by position. Timing is kept, and the correction is remembered when captions are made again.',
     input: z.object({ clipId: z.string(), text: z.string().min(1).max(400).optional(), emphasize: z.array(z.number().int().min(0)).optional().describe('Zero-based word positions to highlight; [] clears.') }),
     run(ctx, input) {
       const { clip } = ctx.clip(input.clipId);
       if (!clip.caption) throw new CommandError(`${input.clipId} is a ${clip.kind} clip, not a caption.`);
       if (input.text !== undefined) {
+        Object.assign(ctx.project.fixes, captionFixes(clip.caption.words, input.text));
         clip.caption.words = retimeWords(clip.caption.words, input.text);
         clip.name = input.text;
       }
@@ -302,7 +332,7 @@ export const graphicsCommands = [
   command({
     name: 'replace_words', title: 'Find and replace', group: 'text',
     description: 'Finds and replaces wording across captions and titles, for example to fix how a brand name was transcribed.',
-    input: z.object({ find: z.string().min(1).max(200), replace: z.string().max(200), captions: z.boolean().default(true), titles: z.boolean().default(true) }),
+    input: z.object({ find: z.string().min(1).max(200), replace: z.string().max(200), captions: z.boolean().default(true), titles: z.boolean().default(true), remember: z.boolean().default(false).describe('Also write it this way in every future transcript and caption of this project. Use it for names.') }),
     run(ctx, input) {
       const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${input.find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
       let count = 0;
@@ -323,7 +353,11 @@ export const graphicsCommands = [
           }
         }
       }
-      if (!count) throw new CommandError(`"${input.find}" does not appear in ${[input.captions && 'captions', input.titles && 'titles'].filter(Boolean).join(' or ')}.`);
+      if (input.remember && input.replace.trim()) {
+        const { brand } = ctx.project;
+        brand.spellings = [...brand.spellings.filter((s) => s.heard.toLowerCase() !== input.find.toLowerCase()), { heard: input.find, write: input.replace }];
+      }
+      if (!count && !input.remember) throw new CommandError(`"${input.find}" does not appear in ${[input.captions && 'captions', input.titles && 'titles'].filter(Boolean).join(' or ')}.`);
       return { replaced: count };
     },
   }),

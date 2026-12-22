@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest';
+import { captionFixes, retimeWords } from './captions';
+import { makeAsset, makeClip, makeProject, makeSequence } from './defaults';
+import { Editor } from './commands/testing';
+import { reframe, speakers } from './reframe';
+import { captionHeight, keepSafe, safeArea } from './safe';
+import { correctedWords, respell, snapToSentences } from './transcripts';
+import type { FaceBox, TranscriptWord } from './types';
+
+const words = (text: string, step = 0.4): TranscriptWord[] => text.split(' ').map((t, i) => ({ text: t, start: i * step, end: i * step + step * 0.8 }));
+const said = (list: { text: string }[]) => list.map((w) => w.text).join(' ');
+
+describe('spelling and corrections', () => {
+  it('writes a name heard as two words as one, keeping punctuation and time', () => {
+    const out = respell(words('Meet "cut room," the editor'), [{ heard: 'cut room', write: 'Cutroom' }]);
+    expect(said(out)).toBe('Meet "Cutroom," the editor');
+    expect(out[1]).toMatchObject({ start: 0.4 });
+    expect(out[1]!.end).toBeCloseTo(1.12);
+  });
+
+  it('leaves words that only contain the name alone', () => {
+    expect(said(respell(words('a cutroomy cut and room'), [{ heard: 'cut room', write: 'Cutroom' }]))).toBe('a cutroomy cut and room');
+  });
+
+  it('keeps the original word numbers when words are merged', () => {
+    const project = makeProject('p', 'edit');
+    project.fixes = { 'a:1': 'Cutroom', 'a:2': '' };
+    expect(correctedWords(project, 'a', words('meet cut room now')).map((w) => [w.index, w.text])).toEqual([[0, 'meet'], [1, 'Cutroom'], [3, 'now']]);
+  });
+
+  const caption = words('we love cut room today').map((w, i) => ({ ...w, ref: `a:${i}` }));
+  it.each([
+    ['we love Cutroom today', { 'a:2': 'Cutroom', 'a:3': '' }],
+    ['we loved cut room today', { 'a:1': 'loved' }],
+    ['we really love cut room today', { 'a:0': 'we really' }],
+    ['we love cut room', { 'a:4': '' }],
+  ])('turns the edit "%s" into fixes that rebuild the same text', (text, fixes) => {
+    expect(captionFixes(caption, text)).toEqual(fixes);
+    const project = makeProject('p', 'edit');
+    project.fixes = fixes;
+    expect(said(correctedWords(project, 'a', words('we love cut room today')))).toBe(text);
+  });
+
+  it('does not move words that were not touched', () => {
+    const out = retimeWords(caption, 'we love Cutroom today');
+    expect(out.map((w) => w.text)).toEqual(['we', 'love', 'Cutroom', 'today']);
+    expect(out[3]).toEqual(caption[4]);
+    expect(out[2]!.start).toBeCloseTo(caption[2]!.start);
+    expect(out[2]!.end).toBeCloseTo(caption[3]!.end);
+  });
+});
+
+describe('clip edges', () => {
+  it('moves rough times to where sentences start and end', () => {
+    const spoken = words('First thought here. The best part starts now and it ends well. Then more talk.', 0.5);
+    expect(snapToSentences(spoken, 2.2, 5.1)).toEqual({ start: 1.5, end: spoken[11]!.end });
+  });
+  it('leaves times alone when no sentence edge is near', () => {
+    expect(snapToSentences(words('one two three.'), 40, 50)).toEqual({ start: 40, end: 50 });
+  });
+});
+
+describe('safe areas', () => {
+  const seq = makeSequence();
+  it('takes the strictest margins when a video runs in several places', () => {
+    const area = safeArea(seq, ['meta', 'tiktok'])!;
+    expect(area.bottom).toBeCloseTo(672 / 1920);
+    expect(area.right).toBeCloseTo(120 / 1080);
+  });
+  it('uses the chosen placement alone', () => {
+    expect(safeArea({ ...seq, placement: 'meta-stories' }, ['meta'])!.bottom).toBeCloseTo(384 / 1920);
+  });
+  it('moves things only as far as needed', () => {
+    const area = safeArea(seq, ['meta'])!;
+    expect(keepSafe(0, 0.1, area)).toBe(0);
+    expect(keepSafe(0.4, 0.1, area)).toBeCloseTo(0.5 - 0.35 - 0.05);
+  });
+});
+
+describe('following the speaker', () => {
+  const left = (talk: number): FaceBox => ({ x: 0.25, y: 0.4, w: 0.1, h: 0.16, talk });
+  const right = (talk: number): FaceBox => ({ x: 0.75, y: 0.4, w: 0.12, h: 0.18, talk });
+  const samples = Array.from({ length: 40 }, (_, i) => (i < 20 ? [left(0.6), right(0.02)] : [left(0.03), right(0.7)]));
+
+  it('finds who has the floor', () => {
+    const who = speakers(samples.map((boxes) => ({ boxes, cut: false })), 0.25);
+    expect(who[3]).toBe(0);
+    expect(who[30]).toBe(1);
+  });
+
+  it('cuts from one person to the other instead of panning', () => {
+    const asset = makeAsset({ kind: 'video', name: 'pod', width: 1920, height: 1080, duration: 10, faces: { interval: 0.25, samples } });
+    const seq = makeSequence({ fps: 30 });
+    const keys = reframe(makeClip('video', { id: 'c', start: 0, duration: 300, assetId: asset.id }), asset, seq).x;
+    expect(keys[0]!.v).toBeGreaterThan(0.5);
+    const jump = keys.findIndex((k) => k.ease === 'hold');
+    expect(jump).toBeGreaterThanOrEqual(0);
+    expect(keys[jump + 1]!.t - keys[jump]!.t).toBe(1);
+    expect(keys[jump + 1]!.v).toBeLessThan(-0.5);
+    expect(keys[jump + 1]!.t).toBeGreaterThan(120);
+    expect(keys[jump + 1]!.t).toBeLessThan(165);
+  });
+
+  it('stays with one person when nobody can be heard to speak', () => {
+    const still = samples.map((boxes) => boxes.map(({ talk: _, ...b }) => b));
+    const asset = makeAsset({ kind: 'video', name: 'pod', width: 1920, height: 1080, duration: 10, faces: { interval: 0.25, samples: still } });
+    expect(reframe(makeClip('video', { id: 'c', start: 0, duration: 300, assetId: asset.id }), asset, makeSequence({ fps: 30 })).x).toHaveLength(1);
+  });
+});
+
+describe('captions', () => {
+  it('stay clear of the app buttons and keep corrections when made again', () => {
+    const e = new Editor({ transcripts: { ast_voice: { assetId: 'ast_voice', language: 'en', provider: 'test', words: words('corected words stay fixed when captions are made again') } } });
+    e.run('add_clip', { assetId: 'ast_voice', at: 0 });
+    e.run('add_captions', { preset: 'punch' });
+    const track = () => e.seq.tracks.find((t) => t.role === 'captions')!;
+    const area = safeArea(e.seq, ['instagram', 'tiktok', 'youtube']);
+    expect(track().captionStyle!.y).toBeLessThanOrEqual(0.5 - area!.bottom - captionHeight(track().captionStyle!, e.seq) / 2 + 0.001);
+    const [first] = track().clips;
+    const before = first!.caption!.words.map((w) => w.text);
+    e.run('edit_caption', { clipId: first!.id, text: ['Corrected', ...before.slice(1)].join(' ') });
+    e.run('add_captions', { maxWords: 2 });
+    expect(track().clips[0]!.caption!.words[0]!.text).toBe('Corrected');
+  });
+});

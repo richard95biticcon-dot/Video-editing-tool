@@ -1,50 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { makeAsset, makeProject } from '../defaults';
 import { evaluateScene, mediaNeeds } from '../evaluate';
-import { emptyHistory, record, redo, undo } from '../history';
-import { makeId } from '../ids';
+import { emptyHistory, redo, undo } from '../history';
 import { checkSequence, clipEnd, sequenceDuration, sourceSpan, sourceTimeAt } from '../timeline';
-import type { Clip, Project, Sequence, Track, Transcript } from '../types';
-import { commandTools, CommandError, runCommand, type RunOptions } from './index';
-
-/** Deterministic randomness, so a failing run can be repeated. */
-function seeded(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-class Editor {
-  project: Project;
-  history = emptyHistory();
-  now = 1000;
-  constructor(readonly options: RunOptions = {}, readonly random = seeded(7)) {
-    this.project = makeProject('Test', 'edit');
-    const add = (id: string, fields: Parameters<typeof makeAsset>[0]) => (this.project = { ...this.project, assets: { ...this.project.assets, [id]: makeAsset({ id, ...fields } as Parameters<typeof makeAsset>[0]) } });
-    add('ast_wide', { kind: 'video', name: 'wide.mp4', duration: 60, width: 1920, height: 1080, fps: 30, hasAudio: true });
-    add('ast_tall', { kind: 'video', name: 'tall.mp4', duration: 10, width: 1080, height: 1920, fps: 30, hasAudio: true });
-    add('ast_still', { kind: 'image', name: 'still.png', width: 1000, height: 1000 });
-    add('ast_music', { kind: 'audio', name: 'music.mp3', duration: 30, role: 'music', hasAudio: true });
-    add('ast_voice', { kind: 'audio', name: 'voice.mp3', duration: 6, role: 'voiceover', hasAudio: true });
-  }
-  get seq(): Sequence { return this.project.sequences[this.project.activeSequenceId]!; }
-  track(role: string): Track { return this.seq.tracks.find((t) => t.role === role)!; }
-  clip(id: string): Clip { return this.seq.tracks.flatMap((t) => t.clips).find((c) => c.id === id)!; }
-  run<T = { clipId: string; start: number; end: number }>(name: string, input: unknown, extra: Partial<RunOptions> & { group?: string; coalesce?: string } = {}): T {
-    this.now += 5000;
-    const result = runCommand(this.project, name, input, { newId: (p) => makeId(p, this.random), now: this.now, ...this.options, ...extra });
-    this.history = record(this.history, result, { actor: extra.actor ?? 'human', now: this.now, ...(extra.group ? { group: extra.group } : {}), ...(extra.coalesce ? { coalesce: extra.coalesce } : {}) });
-    this.project = result.project;
-    this.lastNotes = result.notes;
-    return result.output as T;
-  }
-  lastNotes: string[] = [];
-  layout(role: string): [number, number][] { return this.track(role).clips.map((c) => [c.start, clipEnd(c)]); }
-}
+import type { Project, Sequence, Transcript } from '../types';
+import { commandTools, CommandError } from './index';
+import { Editor, seeded } from './testing';
 
 const content = (project: Project) => JSON.stringify({ ...project, updatedAt: 0 });
 
@@ -235,6 +195,62 @@ describe('time', () => {
       expect(b / 24).toBeCloseTo(before[i]![1]!, 1);
     });
     expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+});
+
+describe('animation', () => {
+  it('keeps the value on screen when the last keyframe goes', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_still', at: 0, duration: 4 });
+    e.run('set_keyframes', { clipId, path: 'transform.scale', keys: [{ t: 0, v: 1, ease: 'linear' }, { t: 2, v: 2 }] });
+    e.run('remove_keyframes', { clipId, path: 'transform.scale', hold: 1 });
+    expect(e.clip(clipId).keyframes).toEqual({});
+    expect(e.clip(clipId).transform.scale).toBeCloseTo(1.5);
+    const { effectId } = e.run<{ added: { effectId: string }[] }>('add_effect', { clipIds: [clipId], type: 'blur' }).added[0]!;
+    e.run('set_keyframes', { clipId, path: `effects.${effectId}.amount`, keys: [{ t: 1, v: 60 }] });
+    e.run('remove_keyframes', { clipId, path: `effects.${effectId}.amount`, at: 1 });
+    expect(e.clip(clipId).effects[0]!.params.amount).toBe(60);
+  });
+});
+
+describe('moving across tracks', () => {
+  it('keeps a stack of clips in order when it reaches the top, instead of piling them onto one track', () => {
+    const e = new Editor();
+    const low = e.run('add_clip', { assetId: 'ast_still', at: 0, duration: 2, trackId: e.track('broll').id });
+    const high = e.run('add_clip', { assetId: 'ast_tall', at: 0, to: 2, trackId: e.track('overlay').id });
+    const tracks = () => [low, high].map((c) => e.seq.tracks.findIndex((t) => t.clips.some((k) => k.id === c.clipId)));
+    const [a, b] = tracks();
+    expect(b! - a!).toBe(1);
+    const top = e.seq.tracks.filter((t) => t.kind === 'video').at(-1)!;
+    e.run('move_clips', { clipIds: [low.clipId, high.clipId], by: 0, trackId: top.id });
+    expect(tracks()[1]! - tracks()[0]!).toBe(1);
+    expect(e.seq.tracks.flatMap((t) => t.clips)).toHaveLength(2);
+  });
+  it('copies onto another track', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_still', at: 0, duration: 2 });
+    e.run('duplicate_clips', { clipIds: [a.clipId], at: 0, trackId: e.track('broll').id, mode: 'overwrite' });
+    expect(e.track('broll').clips).toHaveLength(1);
+    expect(e.track('main').clips).toHaveLength(1);
+  });
+  it('trims by an amount, also before the start of the timeline when later clips make room', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', at: 0, from: 5, to: 7 });
+    const b = e.run('add_clip', { assetId: 'ast_wide', at: 2, from: 20, to: 22 });
+    e.run('trim_clip', { clipId: a.clipId, startBy: -1, ripple: 'all' });
+    expect(e.clip(a.clipId)).toMatchObject({ start: 0, duration: 90 });
+    expect(e.clip(a.clipId).sourceIn).toBeCloseTo(4);
+    expect(e.clip(b.clipId).start).toBe(90);
+    e.run('trim_clip', { clipId: a.clipId, endBy: -0.5 });
+    expect(e.clip(a.clipId).duration).toBe(75);
+  });
+  it('changes the length of a transition without resetting its settings', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', from: 5, to: 7 });
+    const b = e.run('add_clip', { assetId: 'ast_wide', from: 20, to: 22 });
+    e.run('set_transition', { clipIds: [b.clipId], type: 'push', params: { direction: 'up' }, align: 'start' });
+    e.run('set_transition', { clipIds: [b.clipId], type: 'push', seconds: 1 });
+    expect(e.clip(b.clipId).transitionIn).toMatchObject({ duration: 30, align: 'start', params: { direction: 'up' } });
   });
 });
 
@@ -446,7 +462,7 @@ describe('studios', () => {
     e.run('set_beat', { scriptId: s.scriptId, beatId: s.beats[0]!.id, voAssetId: 'ast_voice' });
     const h = e.run<{ hooks: { id: string }[] }>('add_hooks', { hooks: [{ verbal: 'A', onScreen: 'First' }, { verbal: 'B', onScreen: 'Second' }] });
     e.run('set_hook', { hookId: h.hooks[0]!.id, voAssetId: 'ast_voice', assetId: 'ast_wide', sourceIn: 12 });
-    const r = e.run<{ sequences: { sequenceId: string; name: string; shotsNeeded: number }[] }>('build_ads', { scriptId: s.scriptId, hookIds: h.hooks.map((x) => x.id), aspects: ['9:16', '1:1'] });
+    const r = e.run<{ sequences: { sequenceId: string; name: string; shotsNeeded: number }[] }>('build_ads', { scriptIds: [s.scriptId], hookIds: h.hooks.map((x) => x.id), aspects: ['9:16', '1:1'] });
     expect(r.sequences).toHaveLength(4);
     expect(new Set(r.sequences.map((x) => x.name)).size).toBe(4);
     const [first, square, second] = r.sequences.map((x) => e.project.sequences[x.sequenceId]!);
