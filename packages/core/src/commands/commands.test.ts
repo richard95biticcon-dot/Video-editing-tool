@@ -35,6 +35,16 @@ describe('placing clips', () => {
     expect(e.lastNotes.join()).toContain('occupied');
   });
 
+  it('keeps every picture behind the titles, however many lie on top of each other', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', to: 6 });
+    e.run('add_text', { text: 'Title', at: 0, duration: 6 });
+    e.run('add_text', { text: 'Second title', at: 0, duration: 6 });
+    for (const role of ['broll', 'main', 'broll'] as const) e.run('add_clip', { assetId: 'ast_tall', at: 1, duration: 2, role });
+    const used = e.seq.tracks.filter((t) => t.kind === 'video' && t.clips.length);
+    expect(used.map((t) => t.role)).toEqual(['main', 'broll', 'broll', 'broll', 'overlay', 'overlay']);
+  });
+
   it('insert pushes everything later, overwrite replaces it', () => {
     const e = new Editor();
     e.run('add_clip', { assetId: 'ast_wide', to: 4 });

@@ -1,0 +1,22 @@
+export default async (page, shot) => {
+  await page.evaluate(() => fetch('/api/settings/keys/anthropic', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: 'sk-stand-in-0000' }) }));
+  await page.getByRole('tab', { name: 'Copilot' }).click();
+  await page.waitForTimeout(400);
+  await shot('copilot-1-empty');
+  const field = page.locator('[data-copilot-input]');
+  await field.fill('Take out the pauses, add a title,\nand cover the jump with a new shot.');
+  await shot('copilot-2-typed');
+  await page.keyboard.press('Enter');
+  const yes = page.getByRole('button', { name: /^Spend/ });
+  await yes.waitFor({ timeout: 15000 });
+  await page.waitForTimeout(300);
+  await shot('copilot-3-price');
+  await yes.click();
+  await page.getByText('I left the music alone').waitFor({ timeout: 15000 });
+  await page.waitForTimeout(500);
+  await shot('copilot-4-done');
+  const before = await page.locator('[data-clip]').count();
+  await page.getByRole('button', { name: 'Undo', exact: true }).last().click();
+  await page.waitForTimeout(300);
+  console.log('clips before and after undo:', before, await page.locator('[data-clip]').count());
+};

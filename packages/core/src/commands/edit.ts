@@ -32,16 +32,21 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
   else if (track && opts.mode === 'insert') openGap(ctx.editableTracks(), clip.start, clip.duration, ctx.fps, ctx.clipId);
   else if (track && opts.mode === 'overwrite') clearRange(track, clip.start, clipEnd(clip), ctx.fps, ctx.clipId);
   else if (!track || !isFree(track, clip.start, clipEnd(clip))) {
-    const free = freeTrack(seq, kind, clip.start, clipEnd(clip), opts.role, ctx.actor === 'ai');
-    // A picture that silently lands underneath the one it was meant to sit beside would be invisible.
-    const above = kind === 'audio' || !preferred || !free || seq.tracks.indexOf(free) > seq.tracks.indexOf(preferred);
-    if (free && above) track = free;
+    const lane = opts.track ? opts.track.role : opts.role;
+    // The main track holds the story. What does not fit in there is shown over it.
+    const role = lane === 'main' ? 'broll' : lane === 'captions' ? undefined : lane;
+    const free = freeTrack(seq, kind, clip.start, clipEnd(clip), role, ctx.actor === 'ai');
+    const row = (t: Track | undefined) => (t ? seq.tracks.indexOf(t) : -1);
+    const titles = seq.tracks.findIndex((t) => t.role === 'overlay');
+    // A picture that silently lands underneath the one it was meant to sit beside would be invisible, and one in front of the titles would hide them.
+    const seen = kind === 'audio' || (row(free) > row(preferred) && !(role === 'broll' && titles >= 0 && row(free) > titles));
+    if (free && seen) track = free;
     else {
-      const role = opts.role === 'main' ? 'broll' : opts.role;
-      track = makeTrack(kind, { id: ctx.newId('trk'), ...(role && role !== 'captions' ? { role } : {}) });
-      const lastSame = seq.tracks.reduce((last, t, i) => (t.kind === kind && t.role !== 'captions' ? i : last), -1);
-      seq.tracks.splice(kind === 'video' ? lastSame + 1 : seq.tracks.length, 0, track);
-      track = seq.tracks.find((t) => t.id === track!.id)!;
+      const own = seq.tracks.findLastIndex((t) => t.kind === kind && role !== undefined && t.role === role);
+      const highest = seq.tracks.findLastIndex((t) => t.kind === kind && t.role !== 'captions');
+      const index = kind === 'audio' ? seq.tracks.length : (own >= 0 || preferred ? Math.max(own, row(preferred)) : highest) + 1;
+      seq.tracks.splice(index, 0, makeTrack(kind, { id: ctx.newId('trk'), ...(role ? { role } : {}) }));
+      track = seq.tracks[index]!;
     }
     if (preferred) ctx.note(`"${preferred.name}" was occupied there, so it went on "${track.name}".`);
   }

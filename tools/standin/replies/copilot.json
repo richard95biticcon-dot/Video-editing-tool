@@ -1,0 +1,24 @@
+[
+  {
+    "thinking": "Reading what is said before touching anything.",
+    "tools": [
+      { "name": "get_transcript", "input": { "assetId": "ast_wide" } },
+      { "name": "look", "input": { "at": [0.5, 3, 7] } }
+    ]
+  },
+  {
+    "text": "I'll take out the pauses first, then add a title and a b-roll shot.",
+    "tools": [
+      { "name": "tighten_speech", "input": {} },
+      { "name": "add_text", "input": { "text": "Four minutes, not four hours", "at": 4, "duration": 2, "preset": "headline" } },
+      { "name": "delete_clips", "input": { "clipIds": ["clp_nope"] } },
+      { "name": "generate", "input": { "title": "a b-roll shot and a whoosh", "items": [
+        { "capability": "text-to-video", "name": "Hands dropping footage in", "prompt": "Hands drag a folder onto a laptop screen, warm desk light, shallow focus", "place": { "at": 8, "duration": 3, "role": "broll" } },
+        { "capability": "sound-effect", "modelId": "local/sound", "name": "Whoosh", "params": { "sound": "whoosh" }, "place": { "at": 8, "role": "sfx" } }
+      ] } }
+    ]
+  },
+  {
+    "text": "The video is **tighter by a few seconds** now, and the point lands earlier.\n\n- The pauses and filler words are gone, and the sentences still breathe.\n- A title at [4.0s] says what the viewer gets: *four minutes, not four hours*.\n- One b-roll shot covers the jump at [8.0s–11.0s]. It fills in by itself when it is ready.\n\nI left the music alone. If you want, I can bring it down under the voice in the second half."
+  }
+]

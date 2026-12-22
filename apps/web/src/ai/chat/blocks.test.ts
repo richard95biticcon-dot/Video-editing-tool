@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { blocks } from './blocks';
+
+describe('what the copilot writes', () => {
+  it('splits into paragraphs, titles, lists and code', () => {
+    expect(blocks('Done.\nTwo lines.\n\n## Next\n- one\n- two\n  goes on\n\n1. first\n2. second\n```\na b\n```\nEnd')).toEqual([
+      { type: 'text', lines: ['Done.', 'Two lines.'] },
+      { type: 'title', lines: ['Next'] },
+      { type: 'list', ordered: false, from: 1, items: [{ text: 'one', deep: false }, { text: 'two goes on', deep: false }] },
+      { type: 'list', ordered: true, from: 1, items: [{ text: 'first', deep: false }, { text: 'second', deep: false }] },
+      { type: 'code', lines: ['a b'] },
+      { type: 'text', lines: ['End'] },
+    ]);
+  });
+
+  it('keeps a list together across empty lines and holds deeper points', () => {
+    expect(blocks('- one\n\n- two\n    - deeper')).toEqual([{ type: 'list', ordered: false, from: 1, items: [{ text: 'one', deep: false }, { text: 'two', deep: false }, { text: 'deeper', deep: true }] }]);
+  });
+
+  it('survives text that stops in the middle, as it does while it arrives', () => {
+    expect(blocks('Look:\n```\nhalf')).toEqual([{ type: 'text', lines: ['Look:'] }, { type: 'code', lines: ['half'] }]);
+  });
+});

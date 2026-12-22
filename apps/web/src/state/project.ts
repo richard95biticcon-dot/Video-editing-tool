@@ -213,7 +213,13 @@ export function liveEdit(key: string, edits: Edit[]): void {
   }
   updateGestureMany(edits);
   clearTimeout(liveTimer);
-  liveTimer = setTimeout(endLive, 900);
+  liveTimer = setTimeout(rest, 900);
+}
+
+/** Holding a slider still is not the end of the drag: it only rests once the mouse button is up. */
+function rest(): void {
+  if (document.querySelector(':active')) liveTimer = setTimeout(rest, 300);
+  else endLive();
 }
 
 export function endLive(): void {

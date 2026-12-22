@@ -1,0 +1,200 @@
+import { findClip } from '@cutroom/core';
+import { Check, ChevronRight, CircleAlert, CircleSlash, KeyRound, Redo2, RotateCcw, Sparkles, Undo2, X } from 'lucide-react';
+import { memo, useState } from 'react';
+import { Thumb } from '../../kit';
+import { cx, money, plural } from '../../lib/format';
+import { currentRoute, go, projectPath } from '../../lib/router';
+import { openSettings } from '../../state/app';
+import { getProject, getSequence, redo, run, select, undo, useProject, useProjectStore } from '../../state/project';
+import { seek, seekSeconds } from '../../state/transport';
+import { showInLibrary } from '../../state/view';
+import { Button, Dialog, Spinner } from '../../ui';
+import { answerPrice, newChat, resume, type Item } from '../agent/chat';
+import css from './chat.module.css';
+import { Words } from './Words';
+
+type Of<T extends Item['type']> = Extract<Item, { type: T }>;
+
+/** Steps that follow each other are one list; everything else stands alone. */
+export function grouped(items: Item[]): (Item | Of<'step'>[])[] {
+  const out: (Item | Of<'step'>[])[] = [];
+  for (const item of items) {
+    const last = out.at(-1);
+    if (item.type !== 'step') out.push(item);
+    else if (Array.isArray(last)) last.push(item);
+    else out.push([item]);
+  }
+  return out;
+}
+
+export const ItemView = memo(function ItemView({ item, last }: { item: Exclude<Item, { type: 'step' }>; last: boolean }) {
+  switch (item.type) {
+    case 'person': return <Person item={item} />;
+    case 'text': return <Words text={item.text} />;
+    case 'note': return <p className={css.note}>{item.text}</p>;
+    case 'price': return <Price item={item} />;
+    case 'trouble': return <Trouble item={item} last={last} />;
+    case 'pause': return last ? <Pause /> : null;
+    case 'changes': return <Changes group={item.group} />;
+  }
+});
+
+function Person({ item: { text, assetIds, waiting } }: { item: Of<'person'> }) {
+  const assets = useProject((p) => p.assets);
+  return (
+    <div className={css.person} data-waiting={waiting}>
+      {assetIds.length > 0 && (
+        <div className={css.files}>
+          {assetIds.map((id) => (
+            <button key={id} type="button" title={assets[id]?.name ?? 'No longer in the project'} onClick={() => assets[id] && showInLibrary(id)}><Thumb asset={assets[id]} badge={false} scrub={false} /></button>
+          ))}
+        </div>
+      )}
+      {text && <p>{text}</p>}
+      {waiting && <small>Read as soon as this step is done</small>}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What it did
+
+/** Goes to where a step happened, as far as that still exists. */
+function visit({ sequenceId, clipIds, at }: Of<'step'>): void {
+  const project = getProject();
+  if (sequenceId && sequenceId !== project.activeSequenceId && project.sequences[sequenceId]) run('activate_sequence', { sequenceId });
+  const route = currentRoute();
+  if (route.page === 'project' && route.mode !== 'edit') go(projectPath(project.id, 'edit'));
+  const clips = (clipIds ?? []).flatMap((id) => findClip(getSequence(), id)?.clip ?? []);
+  if (clips.length) select(clips.map((clip) => clip.id));
+  if (at !== undefined) seekSeconds(at);
+  else if (clips.length) seek(Math.min(...clips.map((clip) => clip.start)));
+}
+
+const MARKS = {
+  waiting: <span className={css.dot} />, busy: <Spinner size={11} />, ok: <Check size={12} />, failed: <CircleAlert size={12} />, stopped: <CircleSlash size={12} />,
+};
+
+const Step = memo(function Step({ step, onPicture }: { step: Of<'step'>; onPicture: (url: string) => void }) {
+  const { title, state, problem, clipIds, at, pictures } = step;
+  const leads = state === 'ok' && (clipIds?.length || at !== undefined);
+  return (
+    <li data-state={state}>
+      <button type="button" disabled={!leads} onClick={() => visit(step)} title={leads ? 'Show me' : undefined}>
+        {MARKS[state]}
+        <span>{title}</span>
+      </button>
+      {problem && <p>{problem}</p>}
+      {pictures && (
+        <div className={css.shots}>
+          {pictures.map((url) => <button key={url} type="button" aria-label="Enlarge" onClick={() => onPicture(url)}><img src={url} alt="" /></button>)}
+        </div>
+      )}
+    </li>
+  );
+});
+
+const SHOWN = 5;
+
+export const Steps = memo(
+  function Steps({ steps }: { steps: Of<'step'>[] }) {
+    const [all, setAll] = useState(false);
+    const [picture, setPicture] = useState<string | null>(null);
+    const early = steps.length > SHOWN + 1 ? steps.length - SHOWN : 0;
+    return (
+      <>
+        <ul className={css.steps}>
+          {early > 0 && (
+            <li>
+              <button type="button" onClick={() => setAll(!all)} aria-expanded={all}>
+                <ChevronRight size={12} style={all ? { transform: 'rotate(90deg)' } : undefined} />
+                <span>{all ? 'Hide earlier steps' : `${early} earlier steps`}</span>
+              </button>
+            </li>
+          )}
+          {steps.slice(all ? 0 : early).map((step) => <Step key={step.id} step={step} onPicture={setPicture} />)}
+        </ul>
+        {picture && (
+          <Dialog open onClose={() => setPicture(null)} title="What the copilot looked at" width={980}>
+            <img className={css.sheet} src={picture} alt="Frames of the video" />
+          </Dialog>
+        )}
+      </>
+    );
+  },
+  (a, b) => a.steps.length === b.steps.length && a.steps.every((step, i) => step === b.steps[i]),
+);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What it needs from the person
+
+function Price({ item: { id, title, lines, answer } }: { item: Of<'price'> }) {
+  const total = lines.reduce((sum, line) => sum + (line.usd ?? 0), 0);
+  const unknown = lines.some((line) => line.usd === null);
+  const sum = unknown ? (total ? `at least ${money(total)}` : 'price unknown') : money(total);
+  if (answer !== 'open') {
+    return (
+      <p className={css.settled}>
+        {answer === 'yes' ? <Check size={12} /> : <X size={12} />}
+        <span>{title}</span> <b>{answer === 'yes' ? sum : 'not made'}</b>
+      </p>
+    );
+  }
+  return (
+    <section className={css.card} data-tone="ai" aria-label="Approve a price">
+      <h4>{title}</h4>
+      <ul className={css.lines}>
+        {lines.map((line, i) => (
+          <li key={i}>
+            <span>{line.name}<small>{line.explain}</small></span>
+            <b>{line.usd === null ? 'unknown' : money(line.usd)}</b>
+          </li>
+        ))}
+      </ul>
+      {unknown && <p className={css.hint}>The vendor does not publish a price for this. It is billed to your own account there.</p>}
+      <div className={css.actions}>
+        <Button variant="ai" icon={<Sparkles size={13} />} onClick={() => answerPrice(id, true)}>{unknown ? 'Make it' : `Spend ${money(total)}`}</Button>
+        <Button onClick={() => answerPrice(id, false)}>Not now</Button>
+      </div>
+    </section>
+  );
+}
+
+function Trouble({ item: { code, message, hint }, last }: { item: Of<'trouble'>; last: boolean }) {
+  return (
+    <section className={css.card} data-tone="danger" role="alert">
+      <h4><CircleAlert size={14} /> {message}</h4>
+      {hint && <p>{hint}</p>}
+      {last && (
+        <div className={css.actions}>
+          {code === 'no_key' && <Button size="sm" variant="primary" icon={<KeyRound size={13} />} onClick={() => openSettings('keys')}>Add a key</Button>}
+          {code === 'budget' && <Button size="sm" variant="primary" onClick={() => openSettings('spend')}>Change the limit</Button>}
+          {code === 'too_long' ? <Button size="sm" variant="primary" onClick={newChat}>New chat</Button> : code !== 'refused' && <Button size="sm" icon={<RotateCcw size={13} />} onClick={resume}>Try again</Button>}
+        </div>
+      )}
+    </section>
+  );
+}
+
+const Pause = () => (
+  <section className={css.card}>
+    <h4>That was a long stretch of work. Should I go on?</h4>
+    <div className={css.actions}><Button size="sm" variant="ai" onClick={resume}>Keep going</Button></div>
+  </section>
+);
+
+/** One reply is one step in the undo history, so taking it back is one click while it is the newest. */
+function Changes({ group }: { group: string }) {
+  const done = useProjectStore((s) => s.history.past.find((entry) => entry.group === group));
+  const newest = useProjectStore((s) => s.history.past.at(-1)?.group === group);
+  const undone = useProjectStore((s) => s.history.future[0]?.group === group);
+  if (!done && !undone) return null;
+  return (
+    <p className={cx(css.settled, css.changes)}>
+      <Sparkles size={12} />
+      <span>{done ? plural(done.count, 'change') : 'Taken back'}</span>
+      {newest && <button type="button" onClick={undo}><Undo2 size={12} /> Undo</button>}
+      {undone && <button type="button" onClick={redo}><Redo2 size={12} /> Redo</button>}
+    </p>
+  );
+}

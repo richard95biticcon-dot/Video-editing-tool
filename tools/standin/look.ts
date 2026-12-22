@@ -35,6 +35,8 @@ const browser = await playwright().chromium.launch({ args: ['--use-gl=angle', '-
 const page = await browser.newPage({ viewport: { width, height } });
 const problems: string[] = [];
 page.setDefaultTimeout(4000);
+// The first visit after a start waits for Vite to prepare everything.
+page.setDefaultNavigationTimeout(40000);
 page.on('pageerror', (e: Error) => problems.push(`page error: ${e.message}\n${(e.stack ?? '').split('\n').slice(1, 4).join('\n')}`));
 page.on('console', (m: { type(): string; text(): string }) => (m.type() === 'error' || m.type() === 'warning') && problems.push(`${m.type()}: ${m.text().slice(0, 400)}`));
 page.on('response', (r: { status(): number; url(): string }) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));

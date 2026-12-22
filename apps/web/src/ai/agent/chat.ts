@@ -249,7 +249,7 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
 function askInChat(title: string, lines: PriceLine[], signal: AbortSignal): Promise<boolean> {
   return new Promise((resolve) => {
     const { doing } = get();
-    const id = add({ type: 'price', title, lines, answer: 'open' });
+    const id = add({ type: 'price', title: title.replace(/^./, (c) => c.toUpperCase()), lines, answer: 'open' });
     const no = () => settle(false);
     const settle = (yes: boolean) => {
       signal.removeEventListener('abort', no);
@@ -368,16 +368,21 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
   const results: BetaToolResultBlockParam[] = [];
   for (const { id: tool_use_id, name, input } of calls) {
     const step = steps.get(tool_use_id)!;
-    const failed = (text: string, state: 'failed' | 'stopped' = 'failed') => {
-      change(step, { state, ...(state === 'failed' ? { problem: text } : {}) });
+    /** `problem` is what the person reads. Ids and hints on what to call instead are for Claude. */
+    const failed = (text: string, problem = text) => {
+      change(step, { state: 'failed', problem: problem.replace(/ ?"?\b(?:ast|bin|clp|seq|trk|job)_\w+"?/g, '') });
+      results.push({ type: 'tool_result', tool_use_id, is_error: true, content: text });
+    };
+    const stopped = (text: string) => {
+      change(step, { state: 'stopped' });
       results.push({ type: 'tool_result', tool_use_id, is_error: true, content: text });
     };
     if (signal.aborted) {
-      failed('Not done: the person pressed Stop.', 'stopped');
+      stopped('Not done: the person pressed Stop.');
       continue;
     }
     if (cut) {
-      failed(cut);
+      failed(cut, 'The reply ended too early.');
       continue;
     }
     const title = titleOf(name, input);
@@ -394,14 +399,14 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
       });
     } catch (error) {
       if (signal.aborted) {
-        failed('Not finished: the person pressed Stop.', 'stopped');
+        stopped('Not finished: the person pressed Stop.');
         continue;
       }
       const { message = 'It did not work.', hint } = error as Partial<ApiFailure>;
       const text = [message, hint].filter(Boolean).join(' ');
       const times = (failures.get(name + message) ?? 0) + 1;
       failures.set(name + message, times);
-      failed(times < 3 ? text : `${text}\nThis has now failed ${times} times in the same way. Stop trying it. Tell the person what does not work and what could be done instead.`);
+      failed(times < 3 ? text : `${text}\nThis has now failed ${times} times in the same way. Stop trying it. Tell the person what does not work and what could be done instead.`, message);
     }
   }
   if (signal.aborted) return results;
