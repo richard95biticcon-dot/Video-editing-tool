@@ -38,7 +38,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Folder import | Whole folders arrive with their structure kept as bins | Drop or choose a folder; its folders are kept |  | must | Built |
 | Wide codec support, including variable-frame-rate phone video | Accepts what phones, screen recorders and cameras produce | Automatic: awkward files get a smooth copy on arrival |  | must | Built |
 | Camera RAW and log | Decodes BRAW, ProRes RAW, ARRI and similar | iPhone and other HDR video is handled; camera RAW is not |  | could | Not yet |
-| Stills with transparency, SVG, layered files | Logos, cut-outs, packaging art | PNG, WebP, SVG. Layered PSD files are not read |  | must | Partly |
+| Stills with transparency, SVG, layered files | Logos, cut-outs, packaging art | PNG, WebP, SVG, photos from an iPhone (HEIC). Photoshop files come in as one picture, without their layers |  | must | Partly |
 | Import from a link | Paste a YouTube, Drive or podcast link | A direct link to a file, or a path on this computer. YouTube and Drive pages are not | The copilot fetches a link you give it | should | Partly |
 | Product page import | Reads name, price, images, claims and reviews from a store page | Ads studio: paste the address of the page | Claude fills in name, price, claims, reviews and pictures; you say yes to each | must | Built |
 | Brand and product library across projects | Reuse logos, packshots, music | Each project has its own brand kit and product |  | should | Not yet |

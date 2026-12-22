@@ -99,3 +99,72 @@ export function oriented(from: string, to: string, orientation: number): string 
   writeFileSync(to, Buffer.concat([bytes.subarray(0, 2), note, bytes.subarray(2)]));
   return to;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Files that no program here can write
+
+export const u8 = (...n: number[]) => Buffer.from(n);
+export const u16 = (...n: number[]) => Buffer.concat(n.map((v) => u8(v >> 8, v & 255)));
+export const u32 = (...n: number[]) => Buffer.concat(n.map((v) => u16(v >>> 16, v & 0xffff)));
+const box = (type: string, ...body: Buffer[]) => Buffer.concat([u32(8 + body.reduce((n, b) => n + b.length, 0)), Buffer.from(type, 'latin1'), ...body]);
+
+export interface PhoneShape {
+  cols: number;
+  rows: number;
+  width: number;
+  height: number;
+  /** Quarter turns against the clock. */
+  irot?: number;
+  imir?: number;
+  colr?: Buffer;
+  /** Leaves out what the pictures themselves say about their colours. */
+  silent?: boolean;
+  /** A colour for each tile, row by row. */
+  colours: string[];
+}
+
+/** A photo the way a phone writes it: equal tiles, their shared settings kept apart, and a table of where everything is. */
+export function phonePhoto(path: string, { cols, rows, width, height, irot, imir, colr, silent, colours }: PhoneShape): string {
+  const parts = colours.map((c, i) => make(`${path}-${i}.hevc`, '-f', 'lavfi', '-i', `color=${c}:s=128x128,format=gbrp,scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p`, '-frames:v', '1', '-c:v', 'libx265', '-x265-params', `log-level=error:qp=4${silent ? '' : ':range=full:colormatrix=smpte170m'}`, '-f', 'hevc'));
+  const units = parts.map((part) => {
+    const stream = readFileSync(part);
+    rmSync(part);
+    const starts = [...stream.toString('latin1').matchAll(/\0\0\x01/g)].map((m) => m.index + 3);
+    return starts.map((from, i) => stream.subarray(from, starts[i + 1] === undefined ? undefined : starts[i + 1]! - 3 - (stream[starts[i + 1]! - 4] === 0 ? 1 : 0)));
+  });
+  const kind = (unit: Buffer) => (unit[0]! >> 1) & 63;
+  const settings = units[0]!.filter((u) => [32, 33, 34].includes(kind(u)));
+  const hvcC = box('hvcC', u8(1), Buffer.alloc(20), u8(0xff, settings.length), ...settings.flatMap((s) => [u8(kind(s)), u16(1, s.length), s]));
+  const pictures = units.map((list) => Buffer.concat(list.filter((u) => kind(u) < 32).flatMap((u) => [u32(u.length), u])));
+  const ids = pictures.map((_, i) => i + 1);
+  const grid = ids.length + 1;
+  const single = ids.length === 1;
+  const properties = [box('ispe', u32(0, 128, 128)), hvcC, box('ispe', u32(0, width, height)), ...(colr ? [box('colr', colr)] : []), ...(irot === undefined ? [] : [box('irot', u8(irot))]), ...(imir === undefined ? [] : [box('imir', u8(imir))])];
+  const mine = properties.map((_, i) => i + 1).slice(2);
+  const idat = Buffer.concat([u8(0, 0, rows - 1, cols - 1), u16(width, height)]);
+  const meta = (start: number) => {
+    let from = start;
+    return box('meta', u32(0),
+      box('hdlr', u32(0, 0), Buffer.from('pict'), Buffer.alloc(13)),
+      box('pitm', u32(0), u16(single ? 1 : grid)),
+      box('iinf', u32(0), u16(ids.length + 1), ...[...ids, grid].map((id) => box('infe', u32(0x02000000), u16(id, 0), Buffer.from(id === grid ? 'grid\0' : 'hvc1\0')))),
+      box('iref', u32(0), box('dimg', u16(grid, ids.length, ...ids))),
+      box('iprp', box('ipco', ...properties), box('ipma', u32(0, ids.length + 1), ...ids.map((id) => Buffer.concat([u16(id), single ? u8(mine.length + 1, 0x82, ...mine) : u8(2, 0x81, 0x82)])), u16(grid), u8(mine.length, ...mine))),
+      box('idat', idat),
+      box('iloc', u32(0x01000000), u8(0x44, 0), u16(ids.length + 1), ...pictures.map((p, i) => {
+        const place = Buffer.concat([u16(i + 1, 0, 0, 1), u32(from, p.length)]);
+        from += p.length;
+        return place;
+      }), u16(grid, 1, 0, 1), u32(0, idat.length)));
+  };
+  const head = box('ftyp', Buffer.from('heic'), u32(0), Buffer.from('mif1heic'));
+  writeFileSync(path, Buffer.concat([head, meta(head.length + meta(0).length + 8), box('mdat', ...pictures)]));
+  return path;
+}
+
+/** A Photoshop file without layers. With a fourth channel its left half is see-through. */
+export function photoshop(path: string, colour: number[], width = 64, height = 40): string {
+  const planes = colour.map((value, channel) => Buffer.from(Array.from({ length: width * height }, (_, i) => (channel === 3 && i % width < width / 2 ? 0 : value))));
+  writeFileSync(path, Buffer.concat([Buffer.from('8BPS'), u16(1), Buffer.alloc(6), u16(colour.length), u32(height, width), u16(8, 3), u32(0, 0, 0), u16(0), ...planes]));
+  return path;
+}

@@ -10,6 +10,7 @@ import { longSide, type Converter, type Size, type Source } from './convert';
 import type { EventHub } from './events';
 import { toServerError } from './errors';
 import { moveInto, tempPath } from './files';
+import { withTiles } from './heif';
 import { isFinished, type JobQueue } from './jobs';
 import type { AssetRecord, Library, Step } from './library';
 import { PRIORITY, type Pool } from './pool';
@@ -220,7 +221,12 @@ export class Importer implements MediaCare {
     const { facts } = record;
     const path = this.library.path(projectId, record, 'original');
     if (!facts || !path) throw new ServerError('not_found', 'The original file is not here any more.', 'Import it again.', 404);
-    const source = { path, facts };
+    const work = (source: Source) => this.everything(projectId, assetId, record, source, signal, tell);
+    await (facts.video?.tiles ? withTiles(path, (stream) => work({ path: stream, facts })) : work({ path, facts }));
+  }
+
+  private async everything(projectId: string, assetId: string, record: AssetRecord, source: Source, signal: AbortSignal, tell: (done: number, message?: string) => void): Promise<void> {
+    const { facts } = source;
     const done = new Map<Step, number>();
     let steps = missing(record);
     const run: Run = {

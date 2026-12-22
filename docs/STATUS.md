@@ -63,7 +63,6 @@ On Linux, without a graphics card and without real keys:
 - Playing backwards and faster than four times is silent.
 
 **Media**
-- Tiled HEIC pictures from an iPhone are refused, with the reason. Export them as JPEG first.
 - 5.1 sound is mixed to stereo with a quieter centre.
 - `.cube` files that hold both a curve and a cube are refused.
 

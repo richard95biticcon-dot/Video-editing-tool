@@ -13,7 +13,7 @@ const SIZE = 33;
 const VERSION = 1;
 /** Brightness of white paper, cd/m2. */
 const WHITE = 203;
-const PEAK: Record<Hdr, number> = { hlg: 1000 / WHITE, pq: 10_000 / WHITE, wide: 1 };
+const PEAK: Record<Hdr, number> = { hlg: 1000 / WHITE, pq: 10_000 / WHITE, wide: 1, p3: 1 };
 /** Below this the curve leaves everything untouched. */
 const KNEE = 0.3;
 
@@ -25,7 +25,11 @@ const pq = (v: number): number => {
 };
 const hlg = (v: number): number => (v <= 0.5 ? (v * v) / 3 : (Math.exp((v - 0.55991073) / 0.17883277) + 0.28466892) / 12);
 
+const srgb = (v: number): number => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toSrgb = (v: number): number => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
+
 function toLight(rgb: Rgb, kind: Hdr): Rgb {
+  if (kind === 'p3') return rgb.map(srgb) as Rgb;
   if (kind === 'wide') return rgb.map((v) => v ** 2.4) as Rgb;
   if (kind === 'pq') return rgb.map((v) => pq(v) / WHITE) as Rgb;
   const [r, g, b] = rgb.map(hlg) as Rgb;
@@ -33,6 +37,7 @@ function toLight(rgb: Rgb, kind: Hdr): Rgb {
   return [r * scale, g * scale, b * scale];
 }
 
+const fromP3 = ([r, g, b]: Rgb): Rgb => [1.22494 * r - 0.22494 * g, 1.042057 * g - 0.042057 * r, 1.098274 * b - 0.019638 * r - 0.078636 * g];
 const narrow = ([r, g, b]: Rgb): Rgb => [
   1.660491 * r - 0.587641 * g - 0.07285 * b,
   -0.12455 * r + 1.1329 * g - 0.008349 * b,
@@ -48,11 +53,13 @@ function rollOff(x: number, peak: number): number {
 
 /** Input and output are signal values 0..1. */
 export function toSdr(rgb: Rgb, kind: Hdr): Rgb {
+  const clip = (v: number): number => Math.min(1, Math.max(0, v));
+  if (kind === 'p3') return fromP3(toLight(rgb, kind)).map((v) => toSrgb(clip(v))) as Rgb;
   const light = narrow(toLight(rgb, kind));
   const top = Math.max(...light, 1e-6);
   // One factor for all three channels, so that bright colours keep their hue.
   const factor = kind === 'wide' ? 1 : rollOff(top, PEAK[kind]) / top;
-  return light.map((v) => Math.min(1, Math.max(0, v * factor)) ** (1 / 2.4)) as Rgb;
+  return light.map((v) => clip(v * factor) ** (1 / 2.4)) as Rgb;
 }
 
 /** Makes sure the table exists in `folder` and returns its file name. */

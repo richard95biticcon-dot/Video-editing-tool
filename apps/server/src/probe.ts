@@ -2,9 +2,11 @@
 import type { AssetKind } from '@cutroom/core';
 import { ServerError } from './contracts';
 import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
-import { readHeif, readOrientation, type Still } from './still';
+import { P3, readPhoto, withTiles, type Photo } from './heif';
+import { readOrientation, type Still } from './still';
 
-export type Hdr = 'hlg' | 'pq' | 'wide';
+/** P3 only for stills: browsers know what to do with it in a video. */
+export type Hdr = 'hlg' | 'pq' | 'wide' | 'p3';
 
 export interface VideoFacts {
   /** Number of the stream in the file. */
@@ -26,6 +28,10 @@ export interface VideoFacts {
   mayBeClear: boolean;
   /** The file says it is see-through, but ffmpeg cannot get at that part. */
   hiddenAlpha?: boolean;
+  /** Filters that turn a HEIC or AVIF picture upright. */
+  turn?: string;
+  /** A HEIC photo, which is read in parts. See heif.ts. */
+  tiles?: Photo['tiles'];
   /** Needed to see the transparency of WebM; the usual decoders drop it without a word. */
   decoder?: string;
 }
@@ -103,6 +109,7 @@ const clock = (text: string | undefined): number | null => {
 };
 
 export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promise<Facts> {
+  if (still?.format === 'heic') return photo(ffmpeg, path);
   const info = await ffmpeg.probe<Probed>(['-show_format', '-show_streams', ...fromUser(path, still?.demuxer)]);
   const streams = info.streams ?? [];
   const pictures = streams.filter((s) => s.codec_type === 'video' && !s.disposition?.attached_pic);
@@ -134,6 +141,20 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
 
 const known = (s: Stream): boolean => Boolean(s.codec_name) && s.codec_name !== 'none' && s.codec_name !== 'unknown';
 
+async function photo(ffmpeg: Ffmpeg, path: string): Promise<Facts> {
+  const { width, height, turn, tiles, colour } = await readPhoto(path);
+  if (!tiles) throw unsupported('This HEIC picture is not stored the way phones store photos.', 'Export it as JPEG or PNG first.');
+  const heic = { format: 'heic', demuxer: 'hevc' };
+  const video = await withTiles(path, async (stream) => {
+    const { streams: [first] = [] } = await ffmpeg.probe<Probed>(['-show_streams', ...fromUser(stream, heic.demuxer)]);
+    if (!first) throw unsupported('This photo could not be read.', 'Copy it from the phone again, or export it as JPEG.');
+    const told = Object.entries(first).filter(([, value]) => value !== 'unknown');
+    // Without a word about its colours a photo is BT.601, like a JPEG.
+    return describe(ffmpeg, stream, { color_space: 'smpte170m', ...(Object.fromEntries(told) as Stream), ...colour }, heic);
+  });
+  return image({ ...video, width, height, turn, tiles, hdr: video.hdr ?? (video.colour?.primaries === P3 ? 'p3' : null) }, heic);
+}
+
 function image(video: VideoFacts, still: Pick<Still, 'format' | 'demuxer'>): Facts {
   const { format, demuxer } = still;
   const ext = format === 'jpeg' ? 'jpg' : format === 'jpegxl' ? 'jxl' : format;
@@ -151,8 +172,8 @@ async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | 
   if (decoders && !decoders.has(s.codec_name!)) throw unsupported(`The ffmpeg on this computer cannot read ${NAMES[s.codec_name!] ?? s.codec_name}.`, `Install a full build of ffmpeg ("npm run doctor" shows how), or save the file as ${still ? 'PNG or JPEG' : 'MP4'}.`);
   if (!s.width || !s.height || !pixels) throw unsupported('The size of the picture could not be read, so the file is probably damaged.', 'Try to play it in another player. If it plays there, convert it to MP4 and import that.');
   if (s.width * s.height > MAX_PIXELS) throw unsupported(`This picture is too large (${s.width} x ${s.height}).`, 'Make it at most 16000 pixels wide and high.');
-  const heif = still && /avif|heic/.test(still.format) ? await readHeif(path) : null;
-  if (heif && heif.width * heif.height > 1.1 * s.width * s.height) throw unsupported('This ffmpeg can only read one tile of this photo.', still!.format === 'heic' ? 'Export it as JPEG. On an iPhone, Settings > Camera > Formats > Most Compatible makes it take JPEG photos.' : 'Export it as JPEG or PNG.');
+  const avif = still?.format === 'avif' ? await readPhoto(path) : null;
+  if (avif && avif.width * avif.height > 1.1 * s.width * s.height) throw unsupported('This picture is stored in tiles, and ffmpeg can only read one of them.', 'Export it as JPEG or PNG.');
   const shape = ratio(s.sample_aspect_ratio) || 1;
   const squarePixels = Math.abs(shape - 1) < 0.001 || Boolean(still);
   const upright = [squarePixels ? s.width : Math.round(s.width * shape), s.height] as const;
@@ -162,12 +183,12 @@ async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | 
   const hdr: Hdr | null = s.color_transfer === 'arib-std-b67' ? 'hlg' : s.color_transfer === 'smpte2084' ? 'pq' : s.color_primaries === 'bt2020' && /^bt/.test(s.color_transfer ?? 'bt') ? 'wide' : null;
   const [, tick = '1/90000'] = /^(1\/\d{1,7})$/.exec(s.time_base ?? '') ?? [];
   return {
-    index: s.index, codec: s.codec_name!, pixels, width: turned ? upright[1] : upright[0], height: turned ? upright[0] : upright[1],
+    index: s.index, codec: s.codec_name!, pixels, width: avif?.width ?? (turned ? upright[1] : upright[0]), height: avif?.height ?? (turned ? upright[0] : upright[1]),
     timeBase: tick.replace('/', ':'),
     interlaced: ['tt', 'bb', 'tb', 'bt'].includes(s.field_order ?? ''), squarePixels, hdr,
     colour: /rgb|bgr|gbr|pal8|xyz|^gray|^mono|^ya/.test(pixels) ? null : colourTags(s),
     mayBeClear: vp || /^(yuva|gbrap|rgba|bgra|argb|abgr|ya\d|ayuv|vuya|pal8)/.test(pixels),
-    ...(heif?.clear ? { hiddenAlpha: true } : {}),
+    ...(avif?.turn ? { turn: avif.turn } : {}), ...(avif?.clear ? { hiddenAlpha: true } : {}),
     ...(decoder && decoders?.has(decoder) ? { decoder } : {}),
   };
 }

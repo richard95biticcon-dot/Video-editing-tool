@@ -31,6 +31,7 @@ export class Preparer {
   async prepare(source: Original, as: 'image' | 'audio' | 'video', options: Options): Promise<PreparedFile> {
     const { facts, clear } = source.record;
     if (!facts || (as === 'audio' ? !facts.audio.length : !facts.video)) throw new ServerError('invalid', as === 'audio' ? `"${source.record.asset.name}" has no sound.` : `"${source.record.asset.name}" has no picture.`, 'Choose another file.', 422);
+    if (facts.video?.tiles && !source.better) throw new ServerError('conflict', `"${source.record.asset.name}" is not ready yet.`, 'Wait until its import has finished.', 409);
     const allowed: Type[] = as === 'image' ? ['jpg', 'png'] : as === 'audio' ? ['mp3', 'wav'] : ['mp4'];
     const type = options.type ?? (as === 'image' && clear ? 'png' : allowed[0]!);
     if (!allowed.includes(type)) throw new ServerError('invalid', `${type} is not a kind of ${as}.`);
@@ -67,7 +68,7 @@ export class Preparer {
     const { facts, asset } = source.record;
     const still = facts!.kind === 'image';
     const v = facts!.video!;
-    const orientation = still && facts!.demuxer && !source.better ? await readOrientation(source.original, { format: facts!.ext === 'jpg' ? 'jpeg' : facts!.ext }) : 1;
+    const turn = still && facts!.demuxer && !source.better ? v.turn ?? TURN[await readOrientation(source.original, { format: facts!.ext === 'jpg' ? 'jpeg' : facts!.ext })] : '';
     const input = [...(still ? ['-noautorotate'] : from ? ['-ss', from.toFixed(3)] : []), ...(source.better ? fromUs(source.better) : [...(v.decoder ? ['-c:v', v.decoder] : []), ...fromUser(source.original, facts!.demuxer)])];
     const png = type === 'png';
     // Smaller step by step: first a little less quality, then fewer pixels.
@@ -78,7 +79,7 @@ export class Preparer {
       const jpeg = 'scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p';
       // JPEG has no transparency: a cut-out product goes on white, the way shops show it.
       const paper = `${scaled},format=rgba,split[a][b];[a]lutrgb=r=255:g=255:b=255:a=255[w];[w][b]overlay=format=auto,${jpeg}`;
-      const filters = [TURN[orientation], png ? `${scaled},format=rgba` : source.record.clear && still ? paper : `${scaled},format=gbrp,${jpeg}`].filter(Boolean);
+      const filters = [turn, png ? `${scaled},format=rgba` : source.record.clear && still ? paper : `${scaled},format=gbrp,${jpeg}`].filter(Boolean);
       const matte = png && !still && source.record.files.matte && source.better ? join(source.folder, source.record.files.matte) : null;
       await this.ffmpeg.run([
         ...input, ...(matte ? [...(from ? ['-ss', from.toFixed(3)] : []), ...fromUs(matte), '-filter_complex', `[1:v]scale=${size.width}:${size.height}:in_range=tv:out_range=pc,format=gray[m];[0:v]${scaled},format=rgb24[c];[c][m]alphamerge,format=rgba`] : ['-vf', filters.join(',')]),

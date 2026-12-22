@@ -9,7 +9,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { isFinished } from './jobs';
 import { createSafeFetch } from './net';
 import { createServices, type MediaServices } from './services';
-import { beep, levels, make, numbered, pixel, tempDir, testConfig, times, until } from './testing';
+import { beep, levels, make, numbered, phonePhoto, photoshop, pixel, tempDir, testConfig, times, until } from './testing';
 
 const dir = tempDir('intake');
 const at = (...name: string[]) => {
@@ -127,6 +127,24 @@ describe('an upload', () => {
     })());
     await expect(services.intake.upload(projectId, broken, { name: 'film.mp4' })).rejects.toThrow();
     expect(leftovers()).toEqual([]);
+  });
+
+  it('of a photo from a phone or a Photoshop file gets a copy that browsers can show', async () => {
+    const phone = await upload(phonePhoto(at('IMG_0042.HEIC'), { cols: 2, rows: 1, width: 200, height: 120, irot: 3, colours: ['0xc80000', '0x0000c8'] }));
+    const solid = await upload(photoshop(at('poster.psd'), [200, 40, 10]));
+    const clear = await upload(photoshop(at('bottle.psd'), [200, 40, 10, 255]));
+    await settled();
+    const ready = await Promise.all([phone, solid, clear].map(({ assets: [first] }) => asset(first!.id)));
+    expect(ready).toMatchObject([
+      { kind: 'image', status: 'ready', width: 120, height: 200, hasAlpha: false }, { kind: 'image', status: 'ready', width: 64, height: 40, hasAlpha: false }, { kind: 'image', status: 'ready', hasAlpha: true },
+    ]);
+    const colour = async ({ id }: Asset, file: 'mezzanine' | 'poster', x: number, y: number) => pixel(await services.media.file(projectId, id, file), x, y);
+    const [top, bottom] = [await colour(ready[0]!, 'mezzanine', 60, 40), await colour(ready[0]!, 'poster', 60, 160)];
+    expect(top[0] - top[2], 'red was on the left and is on top after the turn').toBeGreaterThan(150);
+    expect(bottom[2] - bottom[0], 'blue is below').toBeGreaterThan(150);
+    expect((await colour(ready[1]!, 'mezzanine', 32, 20))[0]).toBeGreaterThan(190);
+    expect((await colour(ready[2]!, 'mezzanine', 8, 20))[3]).toBe(0);
+    expect(await colour(ready[2]!, 'mezzanine', 56, 20)).toEqual([200, 40, 10, 255]);
   });
 
   it('of a look or a font is ready at once', async () => {

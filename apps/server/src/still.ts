@@ -69,14 +69,3 @@ function orientationTag(tiff: Buffer): number {
 
 /** Filters that turn a picture upright. */
 export const TURN: Record<number, string> = { 1: '', 2: 'hflip', 3: 'hflip,vflip', 4: 'vflip', 5: 'transpose=cclock_flip', 6: 'transpose=clock', 7: 'transpose=clock_flip', 8: 'transpose=cclock' };
-
-/** What an AVIF or HEIC file says about itself. ffmpeg only shows the coded picture, which may be one tile or miss its transparency. */
-export async function readHeif(path: string): Promise<{ width: number; height: number; clear: boolean }> {
-  const bytes = await head(path);
-  let [width, height] = [0, 0];
-  for (let at = bytes.indexOf('ispe'); at >= 0 && at + 16 <= bytes.length; at = bytes.indexOf('ispe', at + 4)) {
-    const [w, h] = [bytes.readUInt32BE(at + 8), bytes.readUInt32BE(at + 12)];
-    if (w * h > width * height) [width, height] = [w, h];
-  }
-  return { width, height, clear: bytes.includes('auxiliary:alpha') };
-}

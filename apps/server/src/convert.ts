@@ -196,11 +196,13 @@ export class Converter {
   /** `clear` decides between PNG and JPEG. */
   private async stillOutput({ path, facts }: Source, size: Size, clear: boolean, quality: number): Promise<string[]> {
     const v = facts.video!;
-    const turn = facts.kind === 'image' && facts.demuxer ? TURN[await readOrientation(path, { format: facts.ext === 'jpg' ? 'jpeg' : facts.ext })] : '';
+    const turn = v.turn ?? (facts.kind === 'image' && facts.demuxer ? TURN[await readOrientation(path, { format: facts.ext === 'jpg' ? 'jpeg' : facts.ext })] : '');
     const scale = `scale=${size.width}:${size.height}:flags=bicubic`;
-    const start = [...(turn ? [turn] : []), ...(v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : [])];
+    const { tiles: t } = v;
+    const joined = t ? [`tile=${t.cols}x${t.rows}`, `crop=${t.width}:${t.height}:0:0`, ...(t.range ? [`setparams=range=${t.range}`] : [])] : [];
+    const start = [...joined, ...(turn ? [turn] : []), ...(v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : [])];
     if (clear) return ['-vf', [...start, `scale=iw:ih${undo(v.colour)}`, 'format=gbrap', 'premultiply=inplace=1', scale, 'unpremultiply=inplace=1', 'format=rgba'].join(','), '-c:v', 'png', '-f', 'image2', '-update', '1'];
-    const rgb = v.hdr ? [`${scale}:in_color_matrix=bt2020:out_range=pc`, 'format=gbrp10le', `lut3d=${await hdrTable(this.tables, v.hdr)}:interp=tetrahedral`] : [`${scale}${undo(v.colour)}`, 'format=gbrp'];
+    const rgb = v.hdr ? [`${scale}${v.hdr === 'p3' ? undo(v.colour) : ':in_color_matrix=bt2020'}:out_range=pc`, 'format=gbrp10le', `lut3d=${await hdrTable(this.tables, v.hdr)}:interp=tetrahedral`] : [`${scale}${undo(v.colour)}`, 'format=gbrp'];
     // JPEG pictures are always BT.601 with full range. Older builds only change the matrix on the way from RGB.
     return ['-vf', [...start, ...rgb, 'scale=out_color_matrix=bt601:out_range=pc', quality > 2 ? 'format=yuvj420p' : 'format=yuvj444p'].join(','), '-c:v', 'mjpeg', '-q:v', String(quality), '-f', 'image2', '-update', '1'];
   }
