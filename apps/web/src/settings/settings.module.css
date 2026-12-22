@@ -431,7 +431,8 @@
   flex: 1;
   min-width: 0;
   color: var(--text);
-  font: 11.5px var(--mono);
+  font: 11.5px/1.5 var(--mono);
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
   user-select: text;
 }

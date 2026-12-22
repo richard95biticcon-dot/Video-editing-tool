@@ -55,7 +55,7 @@ export const aroundTools = [
 
   tool({
     name: 'open_export',
-    description: 'Opens the export window for the person, for the open sequence or for several at once. They choose the settings and start it; you cannot export by yourself.',
+    description: 'Opens the export window for the person, for the open sequence or for several at once. They choose the settings and start it. To write a file yourself when they ask for one, use export_video.',
     input: z.object({ sequenceIds: z.array(id).max(200).optional() }),
     title: () => 'Opening the export window',
     run({ sequenceIds }) {
@@ -72,6 +72,6 @@ export const aroundTools = [
     description: 'Takes back everything you changed since the last message of the person, all at once. Use it when an approach did not work and you want to begin again from how it was.',
     input: z.object({}),
     title: () => 'Taking my changes back',
-    run: (_, { startOver }) => (startOver() ? 'Everything you changed in this reply is undone.' : 'There is nothing to take back, or the person has edited since, so it was left alone.'),
+    run: (_, { startOver }) => (startOver() ? 'Everything you changed for this request is undone.' : 'There is nothing to take back, or the person has edited since, so it was left alone.'),
   }),
 ];

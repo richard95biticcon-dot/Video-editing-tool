@@ -1,0 +1,79 @@
+/* Above the timeline, clear of the messages on the right. */
+.sign {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 10px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 7px 8px 7px 14px;
+  border: 1px solid var(--ai-line);
+  border-radius: 14px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow);
+  animation: var(--fade);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 26px;
+}
+.line > svg,
+.line > :first-child {
+  flex: none;
+  color: var(--ai);
+}
+.line > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line b {
+  color: var(--text);
+  font-weight: 600;
+}
+.question {
+  display: grid;
+  gap: 8px;
+  padding: 8px 6px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.question h4 {
+  font-weight: 600;
+}
+.question ul {
+  max-height: 200px;
+  overflow: auto;
+}
+.question li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+}
+.question li + li {
+  border-top: 1px solid var(--line);
+}
+.question li span {
+  display: grid;
+  gap: 1px;
+}
+.question small,
+.question p {
+  color: var(--text-3);
+}
+.question li b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.question > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

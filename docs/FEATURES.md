@@ -23,7 +23,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Titles and graphics](#titles-and-graphics) | 14 | 3 | 6 | 0 |
 | [Captions](#captions) | 12 | 3 | 2 | 0 |
 | [Audio](#audio) | 15 | 6 | 7 | 3 |
-| [AI assist](#ai-assist) | 21 | 8 | 2 | 0 |
+| [AI assist](#ai-assist) | 22 | 8 | 1 | 0 |
 | [Generative](#generative) | 13 | 5 | 2 | 0 |
 | [Export and delivery](#export-and-delivery) | 13 | 3 | 4 | 1 |
 | [Project and workflow](#project-and-workflow) | 5 | 8 | 7 | 0 |
@@ -34,7 +34,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| File import | Bring in video, audio and images by picker or drag and drop | Drop files anywhere, or Import | Attach files to a message; the copilot uses them | must | Built |
+| File import | Bring in video, audio and images by picker or drag and drop | Drop files anywhere, or Import | Attach files to a message, or name a path on this computer | must | Built |
 | Folder import | Whole folders arrive with their structure kept as bins | Drop or choose a folder; its folders are kept |  | must | Built |
 | Wide codec support, including variable-frame-rate phone video | Accepts what phones, screen recorders and cameras produce | Automatic: awkward files get a smooth copy on arrival |  | must | Built |
 | Camera RAW and log | Decodes BRAW, ProRes RAW, ARRI and similar | iPhone and other HDR video is handled; camera RAW is not |  | could | Not yet |
@@ -365,7 +365,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Saved recipes | Reuse a whole editing setup | Style recipe of a clip project |  | should | Partly |
 | Match a reference video's style | Pace, captions, color |  | Attach the reference and describe what to match | could | Partly |
 | Batch operations | The same change over many clips | Select many, change once; combine as one undo | Same | should | Built |
-| Outside agents over MCP | Claude or ChatGPT can drive the editor |  |  | should | Not yet |
+| Outside agents over MCP | Claude or ChatGPT can drive the editor | Settings, Other assistants: switch it on, copy one command | All tools of the copilot, for Claude Code, the Claude app and anything else that starts a local MCP server | should | Built |
 | Own API keys and model choice | Pay providers directly | Settings, Keys; a default per job |  | must | Built |
 | Learn from ad results | Feeds performance numbers back | Read an exported results table | Claude explains it and suggests the next hooks | should | Partly |
 | Brand memory | Remembers preferences and corrections | Brand kit: tone, words to use and avoid, notes | Read in every request | should | Partly |

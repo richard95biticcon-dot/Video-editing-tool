@@ -39,6 +39,12 @@ Settings; they stay on your computer. Before anything is paid for, the app shows
 
 For Claude you can also use a sign-in instead of a key: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
 
+## With Claude Code or the Claude app
+
+An assistant you already use can work in it too, with the same tools as the copilot inside. Switch it on under Settings, Other assistants; the page shows the
+command for Claude Code and the entry for the Claude app. Then ask there, for example: "Open my launch project in Cutroom, cut out the pauses and export it."
+You see every step in the window, can stop it and take it back, and prices are still asked there.
+
 ## Building on it
 
 `CLAUDE.md` is the guide to the code, and Claude Code reads it by itself. `npm run dev` starts everything with live reload.

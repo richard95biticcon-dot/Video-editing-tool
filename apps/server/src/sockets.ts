@@ -1,10 +1,11 @@
-/** The two sockets: news for every open window, and the frames of an export. */
-import type { ServerEvent } from '@cutroom/core';
+/** The two sockets: news for every open window, which also answers calls from outside there, and the frames of an export. */
+import type { ServerEvent, WindowMessage } from '@cutroom/core';
 import type { Server } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { toServerError } from './errors';
 import { checkSender } from './guard';
+import type { Desk } from './outside/desk';
 import type { MediaServices } from './services';
 
 /** Room for one uncompressed frame of the largest size that can be exported. */
@@ -12,7 +13,7 @@ const MAX_MESSAGE = 256 << 20;
 /** A window that has fallen this far behind is cut off. It connects again and loads everything afresh. */
 const MAX_BEHIND = 64 << 20;
 
-export function openSockets(server: Server, { config, events, exporter }: MediaServices, port: () => number): { close(): void } {
+export function openSockets(server: Server, { config, events, exporter }: MediaServices, desk: Desk, port: () => number): { close(): void } {
   const sockets = new WebSocketServer({ noServer: true, perMessageDeflate: false, maxPayload: MAX_MESSAGE });
 
   const tell = (socket: WebSocket) => {
@@ -22,7 +23,18 @@ export function openSockets(server: Server, { config, events, exporter }: MediaS
     };
     send({ type: 'hello', version: config.version });
     const leave = events.subscribe(send);
-    socket.on('close', leave).on('error', () => socket.terminate());
+    const seat = desk.join(send);
+    socket.on('message', (data) => {
+      try {
+        seat.hear(JSON.parse(String(data)) as WindowMessage);
+      } catch (error) {
+        console.error('A window said something that could not be read:', error);
+      }
+    });
+    socket.on('close', () => {
+      leave();
+      seat.leave();
+    }).on('error', () => socket.terminate());
   };
 
   server.on('upgrade', (request, socket: Duplex, head) => {

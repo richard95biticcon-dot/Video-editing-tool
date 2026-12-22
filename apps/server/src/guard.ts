@@ -7,6 +7,12 @@ import { ServerError } from './contracts';
 export const DEV_PORT = 5173;
 const NAMES = ['localhost', '127.0.0.1', '[::1]'];
 
+/** For programs on this computer, which show a token. A web page can never pass: browsers always say where a request comes from. */
+export function checkProgram({ headers }: Pick<IncomingMessage, 'headers'>, port: number): void {
+  const known = NAMES.some((name) => headers.host?.toLowerCase() === `${name}:${port}`);
+  if (!known || headers.origin || headers['sec-fetch-site']) throw new ServerError('forbidden', 'This address is not for web pages.', undefined, 403);
+}
+
 /** Throws unless the request comes from the app itself. */
 export function checkSender({ method = 'GET', url = '/', headers }: Pick<IncomingMessage, 'method' | 'url' | 'headers'>, port: number, isUpgrade = false): void {
   const hosts = NAMES.flatMap((name) => [`${name}:${port}`, `${name}:${DEV_PORT}`]);

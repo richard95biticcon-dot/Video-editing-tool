@@ -10,6 +10,7 @@ import { useProject } from '../state/project';
 import { cancelJob, retryJob } from '../state/tasks';
 import { Button, Empty, IconButton, Menu, Progress, Spinner, Tip } from '../ui';
 import css from './export.module.css';
+import { exportFolder } from './facts';
 import { postsOf, printPosts, type Post } from './posts';
 import { forget, useKept, useQueue, type Entry, type Facts } from './queue';
 import { save } from './run';
@@ -28,18 +29,12 @@ interface Finished {
   entry?: Entry;
 }
 
-const useFolder = (): string => {
-  const dataDir = useApp((s) => s.settings?.dataDir ?? '');
-  const projectId = useProject((p) => p.id);
-  return [dataDir, 'projects', projectId, 'exports'].join(dataDir.includes('\\') ? '\\' : '/');
-};
-
 export function Files() {
   const project = useProject((p) => p);
   const jobs = useApp((s) => s.jobs);
   const entries = useQueue((s) => s.entries).filter((e) => e.projectId === project.id);
   const facts = useKept((s) => s.facts);
-  const folder = useFolder();
+  const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), project.id);
   const { files, error, reload } = useServerFiles(project.id);
   const [shown, setShown] = useState(PAGE);
   const open = entries.filter((e) => jobs[e.id] && !e.made);
@@ -88,7 +83,7 @@ function fromServer(project: Project, folder: string, job: Job, facts: Partial<F
   const beside = facts.settings?.captions === 'file' || facts.settings?.captions === 'both';
   return {
     key: job.id, fileName, url: job.downloadUrl ?? '', sizeBytes: job.sizeBytes ?? 0, at: job.updatedAt, facts, seq: project.sequences[facts.sequenceId ?? ''],
-    path: `${folder}${folder.includes('\\') ? '\\' : '/'}${fileName}`, subtitles: beside ? `/api/exports/${job.id}/subtitles` : null,
+    path: `${folder}${fileName}`, subtitles: beside ? `/api/exports/${job.id}/subtitles` : null,
   };
 }
 
@@ -220,7 +215,7 @@ function CopyPost({ post }: { post: Post }) {
 }
 
 export function FolderLine() {
-  const folder = useFolder();
+  const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), useProject((p) => p.id));
   return (
     <span className={css.folder}>
       <span title={folder}>Kept in {folder}</span>

@@ -29,7 +29,7 @@ export function General() {
   );
 }
 
-function Part({ title, about, children }: { title: string; about: ReactNode; children?: ReactNode }) {
+export function Part({ title, about, children }: { title: string; about: ReactNode; children?: ReactNode }) {
   return (
     <section className={css.part}>
       <h4>{title}</h4>
@@ -40,7 +40,7 @@ function Part({ title, about, children }: { title: string; about: ReactNode; chi
 }
 
 /** Something to paste elsewhere. */
-function Code({ text }: { text: string }) {
+export function Code({ text }: { text: string }) {
   const copy = () => navigator.clipboard.writeText(text).then(() => toast('Copied.', { tone: 'ok' }), (error: unknown) => showError(error, 'It could not be copied. Select the text and copy it yourself.'));
   return (
     <div className={css.code}>

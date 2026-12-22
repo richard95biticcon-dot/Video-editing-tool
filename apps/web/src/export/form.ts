@@ -1,16 +1,17 @@
 /** What the person has chosen in the export window, and what follows from it for every file. */
-import { aspectOf, clipEnd, type Project, type Sequence } from '@cutroom/core';
+import { aspectOf, type Project, type Sequence } from '@cutroom/core';
 import { useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { plural } from '../lib/format';
-import { ruleOf, useReviews, type Finding } from '../review';
+import { useReviews } from '../review';
 import { useApp } from '../state/app';
 import { run, runTogether, useProject } from '../state/project';
 import { currentSeconds } from '../state/transport';
+import { whyNot } from './facts';
 import { presetOf, type Preset } from './presets';
 import { useKept } from './queue';
-import { estimate, fileName, formatOf, hasCaptions, hasSound, kindOf, planOf, stretchOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
+import { estimate, fileName, formatOf, kindOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
 
 interface Choice {
   preset: string;
@@ -60,26 +61,6 @@ export const wholeSequences = (project: Project): Sequence[] => {
   const nested = new Set(Object.values(project.sequences).flatMap((s) => s.tracks.flatMap((t) => t.clips.flatMap((c) => c.sequenceId ?? []))));
   return Object.values(project.sequences).filter((s) => !nested.has(s.id));
 };
-
-/** Whether a finding is about what goes into the file. */
-function isInside(seq: Sequence, { clipIds }: Finding, range: ExportSettings['range']): boolean {
-  if (range === 'all' || !clipIds?.length) return true;
-  const { from, to } = stretchOf(seq, range);
-  return seq.tracks.some((t) => t.clips.some((c) => clipIds.includes(c.id) && c.start < to && clipEnd(c) > from));
-}
-
-/** Only what really makes a file impossible. Everything else is up to the person. */
-function whyNot(project: Project, seq: Sequence, { part }: Format, range: ExportSettings['range'], found: Finding[]): string | null {
-  const stops = found.filter((f) => f.severity === 'blocker');
-  if (stops.some((f) => ruleOf(f) === 'empty')) return 'It is empty.';
-  if (part === 'captions') return hasCaptions(seq) ? null : 'It has no captions yet.';
-  // A still shows by itself whether the one moment can be drawn.
-  if (part === 'edit' || part === 'still') return null;
-  if (part === 'sound' && !hasSound(project, seq)) return 'Nothing in it makes a sound.';
-  // A picture that is missing does not keep the sound from being exported.
-  const [stop] = stops.filter((f) => isInside(seq, f, range) && (part !== 'sound' || project.assets[f.id.split(':')[1] ?? '']?.hasAudio !== false));
-  return stop ? `${stop.title}.` : null;
-}
 
 /** "Launch film 9x16" in 4:5 is "Launch film 4x5". */
 export function renamed(name: string, from: string, to: string): string {

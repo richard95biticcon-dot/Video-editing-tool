@@ -57,3 +57,8 @@ export const short = (text: string, max = 48): string => {
   const line = text.replace(/\s+/g, ' ').trim();
   return line.length > max ? `${line.slice(0, max - 1).trimEnd()}…` : line;
 };
+
+/** What went wrong and what to do about it, as sentences. */
+export function inSentences({ message = 'It did not work.', hint }: { message?: string; hint?: string | undefined }): string {
+  return [/[.!?]$/.test(message) ? message : `${message}.`, hint].filter(Boolean).join(' ');
+}

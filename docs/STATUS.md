@@ -25,6 +25,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Clips studio | `apps/web/src/studios/clips` | A recording longer than five minutes |
 | Ads studio | `apps/web/src/studios/ads` | AI presenters and AI video in the storyboard. AI pictures for the cards are always 9:16 |
 | Copilot, generating, the price question | `apps/web/src/ai` | The real Claude. It was tried with scripted replies. The first message of a conversation costs about 12 cents, later ones much less |
+| Other assistants (MCP): Claude Code or the Claude app work in the open project | `scripts/mcp.mjs`, `apps/server/src/outside`, `apps/web/src/ai/agent/outside.ts` | Claude Code connects. A whole conversation with it, and the Claude app, were not tried |
 | Settings, export window, check before export | `apps/web/src/settings`, `export`, `review` | Opening the exported timeline in Premiere or Resolve |
 
 ## Next, in this order

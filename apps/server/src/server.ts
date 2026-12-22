@@ -6,10 +6,14 @@ import { statSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import type { Server } from 'node:http';
 import { extname, join, sep } from 'node:path';
+import { z } from 'zod';
 import { createAi } from './ai';
+import { openBrowser } from './browser';
 import { ServerError, type Config, type SafeFetch } from './contracts';
 import { notFound, toApiError, toServerError } from './errors';
-import { COMMON_HEADERS, DEV_PORT, checkSender, pagePolicy } from './guard';
+import { COMMON_HEADERS, DEV_PORT, checkProgram, checkSender, pagePolicy } from './guard';
+import { Desk } from './outside/desk';
+import { callOutside } from './outside/tools';
 import { apiRoutes, fileRoutes } from './routes';
 import { sendFile } from './serve';
 import { createServices, type MediaServices } from './services';
@@ -23,6 +27,8 @@ export interface RunningServer {
 }
 
 const MAX_JSON = 200 << 20;
+const MAX_CALL = 4 << 20;
+const outsideCall = z.object({ client: z.string().min(1).max(60), name: z.string().min(1).max(80), input: z.unknown() });
 const PORTS_TO_TRY = 30;
 const PAGE_TYPES: Record<string, string> = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', map: 'application/json', svg: 'image/svg+xml', png: 'image/png',
@@ -31,16 +37,24 @@ const PAGE_TYPES: Record<string, string> = {
 
 export const addressOf = (port: number): string => `http://localhost:${port}`;
 
-/** `findPort` takes the next free port when the wanted one is in use. `fetch` replaces safeFetch, for tests. */
-export async function startServer(config: Config, options: { fetch?: SafeFetch; findPort?: boolean } = {}): Promise<RunningServer> {
+/** What tests replace: `fetch` stands for safeFetch, `openBrowser` for the person's browser, `patienceMs` for how long a call from outside is held. */
+interface Replaceable {
+  fetch?: SafeFetch;
+  openBrowser?: typeof openBrowser;
+  patienceMs?: number;
+}
+
+/** `findPort` takes the next free port when the wanted one is in use. */
+export async function startServer(config: Config, options: Replaceable & { findPort?: boolean } = {}): Promise<RunningServer> {
   const lock = await takeLock(config.dataDir);
   const services = await createServices(config, options);
   const ai = await createAi(services);
+  const desk = await Desk.open(config, services.events, options.patienceMs);
   let port = config.port;
-  const app = createApp(services, ai.routes, () => port);
+  const app = createApp(services, ai.routes, desk, options.openBrowser ?? openBrowser, () => port);
   // Uploads and exports take as long as they take, so requests as such have no time limit.
   const server = createAdaptorServer({ fetch: app.fetch, serverOptions: { requestTimeout: 0, keepAliveTimeout: 60_000 } }) as Server;
-  const sockets = openSockets(server, services, () => port);
+  const sockets = openSockets(server, services, desk, () => port);
   try {
     port = await listen(server, config, options.findPort ? PORTS_TO_TRY : 1);
     await lock.write(port);
@@ -64,8 +78,16 @@ export async function startServer(config: Config, options: { fetch?: SafeFetch; 
   };
 }
 
-function createApp(services: MediaServices, ai: Hono, port: () => number): Hono<{ Bindings: HttpBindings }> {
+function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: typeof openBrowser, port: () => number): Hono<{ Bindings: HttpBindings }> {
   const app = new Hono<{ Bindings: HttpBindings }>();
+  const room = { desk, projects: services.projects, openBrowser: openPage, url: () => addressOf(services.config.webDir ? port() : DEV_PORT) };
+  // Before the rules for the page: programs have their own.
+  app.post('/outside/call', bodyLimit({ maxSize: MAX_CALL }), async (c) => {
+    checkProgram(c.env.incoming, port());
+    desk.check(c.req.header('authorization'));
+    const { client, name, input } = outsideCall.parse(await c.req.json());
+    return c.json(await callOutside(room, client, name, input, c.req.raw.signal));
+  });
   app.use(async (c, next) => {
     checkSender(c.env.incoming, port());
     await next();
@@ -80,6 +102,8 @@ function createApp(services: MediaServices, ai: Hono, port: () => number): Hono<
   app.use('/api/*', (c, next) => (c.req.header('content-type')?.includes('json') ? limit(c, next) : next()));
   app.route('/api', apiRoutes(services));
   app.route('/api', ai);
+  app.get('/api/outside', (c) => c.json(desk.status()));
+  app.put('/api/outside', async (c) => c.json(await desk.turnOn(z.object({ on: z.boolean() }).parse(await c.req.json()).on)));
   app.route('/media', fileRoutes(services));
   app.get('*', (c) => page(c, services.config.webDir, port()));
   app.notFound((c) => c.json({ error: toApiError(nothingAt(c)) }, 404));

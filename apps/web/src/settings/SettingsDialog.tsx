@@ -1,15 +1,16 @@
 /** Keys, models, spending and everything about this computer. Opened with `openSettings` from anywhere in the app. */
-import { Coins, KeyRound, Settings2, Sparkles } from 'lucide-react';
+import { Bot, Coins, KeyRound, Settings2, Sparkles } from 'lucide-react';
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { loadSettings, useApp } from '../state/app';
 import { Button, Empty } from '../ui';
+import { Assistants } from './Assistants';
 import { General } from './General';
 import { Keys } from './Keys';
 import { Models } from './Models';
 import { PagedDialog } from './PagedDialog';
 import { Spending } from './Spending';
 
-type Page = 'keys' | 'models' | 'spend' | 'general';
+type Page = 'keys' | 'models' | 'spend' | 'assistants' | 'general';
 
 export type PageProps = { go: (page: Page) => void };
 
@@ -17,6 +18,7 @@ const PAGES: { id: Page; name: string; icon: ReactNode; Body: ComponentType<Page
   { id: 'keys', name: 'Keys', icon: <KeyRound size={14} />, Body: Keys },
   { id: 'models', name: 'Models', icon: <Sparkles size={14} />, Body: Models },
   { id: 'spend', name: 'Spending', icon: <Coins size={14} />, Body: Spending },
+  { id: 'assistants', name: 'Other assistants', icon: <Bot size={14} />, Body: Assistants },
   { id: 'general', name: 'This computer', icon: <Settings2 size={14} />, Body: General },
 ];
 

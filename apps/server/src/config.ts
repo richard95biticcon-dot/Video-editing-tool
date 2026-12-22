@@ -7,6 +7,7 @@ import { findTools } from './locate';
 
 export const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 export const DEFAULT_PORT = 4317;
+export const DEFAULT_DATA = join(ROOT, 'data');
 
 export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const webDir = join(ROOT, 'apps/web/dist');
@@ -15,7 +16,7 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     host: '127.0.0.1',
     port,
-    dataDir: env.CUTROOM_DATA ? resolve(env.CUTROOM_DATA.replace(/^~(?=$|[\\/])/, homedir())) : join(ROOT, 'data'),
+    dataDir: env.CUTROOM_DATA ? resolve(env.CUTROOM_DATA.replace(/^~(?=$|[\\/])/, homedir())) : DEFAULT_DATA,
     webDir: existsSync(join(webDir, 'index.html')) ? webDir : null,
     ...findTools(env),
     version: (JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { version: string }).version,

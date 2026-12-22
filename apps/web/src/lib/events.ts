@@ -1,4 +1,4 @@
-import type { ServerEvent } from '@cutroom/core';
+import type { ServerEvent, WindowMessage } from '@cutroom/core';
 import { socketUrl } from './api';
 
 type Listener = (event: ServerEvent) => void;
@@ -35,4 +35,9 @@ function open(): void {
 export function onServerEvent(listener: Listener): () => void {
   listeners.add(listener);
   return () => void listeners.delete(listener);
+}
+
+/** Without a connection it is lost. Whoever says something says it again on the next "hello". */
+export function tellServer(message: WindowMessage): void {
+  if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
 }

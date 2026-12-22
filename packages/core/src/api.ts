@@ -126,7 +126,54 @@ export type ServerEvent =
   | { type: 'job-removed'; jobId: string }
   | { type: 'transcript'; projectId: string; assetId: string }
   | { type: 'spend'; spend: SpendSummary }
-  | { type: 'settings' };
+  | { type: 'settings' }
+  /** Something on the shelf was added, changed or deleted. */
+  | { type: 'shelf' }
+  | { type: 'outside'; status: OutsideStatus }
+  /** Only to the window that is asked to do it. */
+  | { type: 'outside-call'; callId: string; client: string; name: string; input: unknown }
+  | { type: 'outside-stop'; callId: string };
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Other assistants on this computer
+//
+// Claude Code, the Claude app and others start "scripts/mcp.mjs", which passes their calls to the server. The server hands them
+// to the window in front, where the copilot's tools do the work, and sends the answer back.
+//
+// GET /api/outside -> OutsideStatus      PUT /api/outside { on } -> OutsideStatus
+
+export interface OutsideStatus {
+  on: boolean;
+  /** What another assistant has to start to be connected. */
+  command: { program: string; args: string[]; env: Record<string, string> };
+  /** Who called last, and when. */
+  last: { client: string; at: number } | null;
+}
+
+/** A tool as the window offers it to assistants outside of it. */
+export interface OfferedTool {
+  name: string;
+  title: string;
+  description: string;
+  input_schema: Record<string, unknown>;
+  /** It only looks. */
+  reads?: boolean;
+}
+
+export interface OutsideAnswer {
+  text: string;
+  failed?: boolean;
+  /** In base64. */
+  pictures?: { type: string; data: string }[];
+}
+
+/** What a window tells the server, over the socket that brings it the events. */
+export type WindowMessage =
+  /** Sent when it opens, and whenever the project changes or the window comes to the front. `projectId` is null until a project can be worked on. */
+  | { type: 'window'; projectId: string | null; tools?: OfferedTool[] }
+  | { type: 'answer'; callId: string; answer: OutsideAnswer }
+  /** The call waits for something, such as a yes to a price. Null when it goes on. */
+  | { type: 'waiting'; callId: string; what: string | null };
 
 // ---------------------------------------------------------------------------------------------------------------------
 // AI

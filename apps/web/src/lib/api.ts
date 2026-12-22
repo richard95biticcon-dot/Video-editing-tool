@@ -16,6 +16,7 @@ import {
   type MediaFile,
   type ModelInfo,
   type OpenProject,
+  type OutsideStatus,
   type Presenter,
   type ProductPage,
   type Project,
@@ -154,6 +155,9 @@ export const api = {
   startExport: (projectId: string, body: ExportRequest) => call<{ job: Job }>('POST', `${p(projectId)}/exports`, body),
   exportAudio: (jobId: string, wav: Uint8Array) => call<unknown>('PUT', `/api/exports/${jobId}/audio`, wav),
   finishExport: (jobId: string) => call<{ job: Job }>('POST', `/api/exports/${jobId}/finish`, {}),
+
+  outside: () => call<OutsideStatus>('GET', '/api/outside'),
+  allowOutside: (on: boolean) => call<OutsideStatus>('PUT', '/api/outside', { on }),
 };
 
 /** URL of a file belonging to an asset, or null when that file does not exist (yet). */

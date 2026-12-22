@@ -8,14 +8,15 @@ import type { BetaContentBlockParam, BetaImageBlockParam, BetaMessage, BetaMessa
 import { commandDef } from '@cutroom/core';
 import { create } from 'zustand';
 import { api, ApiFailure } from '../../lib/api';
+import { toBase64 } from '../../lib/base64';
 import { useApp } from '../../state/app';
-import { getProject, getSequence, runByName, undo, useProjectStore } from '../../state/project';
+import { getProject, getSequence, runByName, undoGroup, useProjectStore } from '../../state/project';
 import { useView } from '../../state/view';
 import { streamClaude } from '../claude';
 import type { PriceLine } from '../generate';
 import { editorBlock, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
 import { describeFile } from './reading';
-import { planFirst, short, type Hands, type Plan } from './tool';
+import { inSentences, planFirst, short, type Hands, type Plan } from './tool';
 import { call, titleOf, toolbox } from './toolbox';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -236,12 +237,7 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
       if (answer.yes) held = false;
       return answer;
     },
-    startOver() {
-      const newest = () => useProjectStore.getState().history.past.at(-1)?.group === group;
-      if (!newest()) return false;
-      while (newest()) undo();
-      return true;
-    },
+    startOver: () => undoGroup(group),
   };
   try {
     if (messages.length) tell(messages, before);
@@ -444,8 +440,8 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
         stopped('Not finished: the person pressed Stop.');
         continue;
       }
-      const { message = 'It did not work.', hint } = error as Partial<ApiFailure>;
-      const text = [message, hint].filter(Boolean).join(' ');
+      const { message = 'It did not work.' } = error as Partial<ApiFailure>;
+      const text = inSentences(error as Partial<ApiFailure>);
       const times = (failures.get(name + message) ?? 0) + 1;
       failures.set(name + message, times);
       failed(times < 3 ? text : `${text}\nThis has now failed ${times} times in the same way. Stop trying it. Tell the person what does not work and what could be done instead.`, message);
@@ -466,13 +462,7 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
 async function picture(blob: Blob): Promise<BetaImageBlockParam | BetaTextBlockParam> {
   if (mind!.bytes + blob.size > PICTURE_LIMIT) return { type: 'text', text: 'This chat already holds as many pictures as fit. Work with what you have seen, or ask the person to start a new chat.' };
   mind!.bytes += blob.size;
-  const data = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve((reader.result as string).split(',')[1]!);
-    reader.onerror = () => reject(reader.error!);
-    reader.readAsDataURL(blob);
-  });
-  return { type: 'image', source: { type: 'base64', media_type: blob.type as 'image/jpeg', data } };
+  return { type: 'image', source: { type: 'base64', media_type: blob.type as 'image/jpeg', data: await toBase64(blob) } };
 }
 
 /** The server keeps the books. */

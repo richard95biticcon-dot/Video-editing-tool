@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Copilot } from './ai/Copilot';
+import { Outside } from './ai/Outside';
 import { PriceDialog } from './ai/PriceDialog';
 import { APP_NAME } from './brand';
 import { Home } from './home/Home';
@@ -36,6 +37,7 @@ export function App() {
         )}
         <ShortcutsDialog />
         <PriceDialog />
+        <Outside />
       </ErrorBoundary>
       <Toasts />
     </OverlayProvider>

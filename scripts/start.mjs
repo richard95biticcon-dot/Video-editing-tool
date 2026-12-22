@@ -28,13 +28,6 @@ async function build() {
   if (code !== 0) stop(`${output}\nThe web app could not be built. If you changed nothing yourself, run "npm install" and try again.`);
 }
 
-/** The address is printed too, so it does not matter when no browser can be opened. */
-function openBrowser(url) {
-  const [program, args] = process.platform === 'darwin' ? ['open', [url]] : process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]] : ['xdg-open', [url]];
-  if (program === 'xdg-open' && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY) return;
-  spawn(program, args, { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
-}
-
 if (!nodeIsNewEnough()) stop(`Cutroom needs Node.js ${NODE_WANTED} or newer, and this is ${process.versions.node}. ${INSTALL_NODE}`);
 if (!packagesAreInstalled()) stop('Some parts are not installed yet. Run "npm install" first.');
 
@@ -57,4 +50,5 @@ const url = await start().catch((error) => {
   console.log(error.message);
   return error.url;
 });
-if (!process.argv.includes('--no-open') && !process.env.CI) openBrowser(url);
+// The address is printed too, so it does not matter when no browser can be opened.
+if (!process.argv.includes('--no-open') && !process.env.CI) (await loadServer('browser.ts')).openBrowser(url);

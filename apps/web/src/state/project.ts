@@ -313,6 +313,15 @@ export function undoTo(entryId: number): void {
   while (get().history.past.length && get().history.past[get().history.past.length - 1]!.id > entryId) undo();
 }
 
+/** Takes back everything that was done under this name. False when something else was edited since. */
+export function undoGroup(group: string): boolean {
+  finishGesture();
+  const newest = () => get().history.past.at(-1)?.group === group;
+  if (!newest()) return false;
+  while (newest()) undo();
+  return true;
+}
+
 export const endCoalescing = (): void => set((s) => ({ history: seal(s.history) }));
 
 // ---------------------------------------------------------------------------------------------------------------------

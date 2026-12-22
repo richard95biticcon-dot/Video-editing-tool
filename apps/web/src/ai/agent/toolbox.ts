@@ -1,17 +1,18 @@
 /** Everything the copilot can call: the app's own edits, exactly as the buttons run them, and the tools in this folder. */
 import type { BetaToolUnion } from '@anthropic-ai/sdk/resources/beta/messages/messages';
-import { closest, commandDef, commandTools, type CommandGroup, type ProjectKind } from '@cutroom/core';
+import { closest, commandDef, commandTools, type CommandGroup, type OfferedTool, type ProjectKind } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { getProject } from '../../state/project';
 import { aroundTools } from './around';
 import { checkingTools } from './checking';
+import { fileTools } from './files';
 import { lookingTools } from './looking';
 import { makingTools } from './making';
 import { readingTools } from './reading';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...aroundTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...fileTools, ...aroundTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**
@@ -42,6 +43,19 @@ export function toolbox(kind: ProjectKind): BetaToolUnion[] {
   return [{ type: 'tool_search_tool_bm25_20251119', name: 'tool_search_tool_bm25' }, ...ready(true), ...ready(false)];
 }
 
+/** They have their own way of showing plans, and write files themselves. */
+const NOT_OUTSIDE = ['propose_plan', 'open_export'];
+/** Of the tools in this folder, those that leave no trace. */
+const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'start_over'].includes(name);
+
+/** The same tools for assistants outside of the app. */
+export function outsideTools(): OfferedTool[] {
+  const own = [...OWN.values()].filter((t) => !NOT_OUTSIDE.includes(t.name)).map((t) => ({ ...ownDefinition(t), title: titleFor(t.name), reads: reads(t) }));
+  return [...own, ...EDITS.map((t) => ({ ...t, title: commandDef(t.name)!.title }))];
+}
+
+const titleFor = (name: string): string => name.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
+
 const GROUPS: Record<CommandGroup, string> = {
   edit: 'Cutting and timing', clip: 'Look and movement of clips', text: 'Titles, shapes and captions', track: 'Tracks', sequence: 'Sequences, markers and settings', library: 'Library and brand', ads: 'Ads studio', clips: 'Clips studio',
 };
@@ -71,7 +85,7 @@ export function titleOf(name: string, input: unknown): string {
   if (def) return `${def.title}${subject(given)}`;
   const own = OWN.get(name);
   const checked = own?.input.safeParse(given);
-  return own && checked?.success ? own.title(checked.data) : name.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
+  return own && checked?.success ? own.title(checked.data) : titleFor(name);
 }
 
 const CLIP_ID = /\bclp_[A-Za-z0-9]+/g;
@@ -86,7 +100,7 @@ export async function call(name: string, input: unknown, hands: Hands): Promise<
     const answer = await own.run(checked.data, hands);
     return typeof answer === 'string' ? { text: answer } : answer;
   }
-  if (!commandDef(name)?.ai) throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for others with tool_search_tool_bm25.`, 404);
+  if (!commandDef(name)?.ai) throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for the one you need.`, 404);
   const { output, notes } = hands.edit(name, input);
   const result = output === undefined ? 'Done.' : JSON.stringify(output);
   const touched = [...new Set(`${result} ${JSON.stringify(input)}`.match(CLIP_ID) ?? [])];

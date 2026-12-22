@@ -223,6 +223,10 @@ const server = createServer((req, res) => {
       publish({ type: 'settings' });
       return json(settings);
     }
+    if (route === 'outside' && req.method === 'PUT') { outside.on = JSON.parse(body).on; publish({ type: 'outside', status: outside }); }
+    if (route === 'outside') return json(outside);
+    // Not in the real server: plays an assistant that calls one tool in the page.
+    if (route === 'outside/play') { publish({ type: 'outside-call', callId: `call${Date.now()}`, client: 'Claude Code', ...JSON.parse(body) }); return json({}); }
     if (route === 'spend') return json({ ...spend, entries: Array.from({ length: 12 }, (_, i) => ({ id: `e${i}`, at: Date.now() - i * 5e6, projectId: 'prj_edit', provider: (['fal', 'anthropic', 'elevenlabs'] as const)[i % 3], modelId: ['fal/kling-v4', 'claude-opus-5-6', 'elevenlabs/eleven_v4'][i % 3], purpose: ['text-to-video', 'copilot', 'voiceover'][i % 3], usd: [1.18, 0.06, 0.03][i % 3], exact: i % 3 !== 0 })) });
     if (route === 'ai/models') return json(MODELS);
     if (route === 'ai/voices') return json([['v1', 'Sarah', 'warm American woman, 30s'], ['v2', 'George', 'calm British man, 50s'], ['v3', 'Mina', 'bright Korean-American woman, 20s'], ['v4', 'Dom', 'dry New York man, 40s']].map(([id, name, about]) => ({ id, provider: 'elevenlabs', name, about, labels: {}, previewUrl: '/media/voice.mp3' })));
@@ -273,6 +277,7 @@ const server = createServer((req, res) => {
     json({ error: { code: 'not_found', message: `The stand-in server has no ${req.method} ${url.pathname}.` } }, 404);
   });
 });
+const outside: core.OutsideStatus = { on: false, command: { program: '/usr/local/bin/node', args: ['/Users/you/Cutroom/scripts/mcp.mjs'], env: {} }, last: { client: 'Claude Code', at: Date.now() - 4 * 60_000 } };
 const saved = new Map<string, core.Transcript>();
 const wss = new WebSocketServer({ server, path: '/api/events' });
 wss.on('connection', (socket) => { sockets.add(socket); socket.on('close', () => sockets.delete(socket)); socket.send(JSON.stringify({ type: 'hello', version: 'fixture' })); });
