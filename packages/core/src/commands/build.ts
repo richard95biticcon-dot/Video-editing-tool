@@ -26,7 +26,11 @@ const pick = <T extends { name: string }>(list: readonly T[], name: string): T =
 // The builders speak in commands, which keeps them honest: they can do nothing a person could not do by hand.
 const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
   const def = pick([...editCommands, ...graphicsCommands, ...lookCommands, ...smartCommands, ...structureCommands] as unknown as { name: string }[], name);
-  return invoke(ctx, def as never, input as never) as Record<string, unknown>;
+  const notes = ctx.notes.length;
+  const result = invoke(ctx, def as never, input as never) as Record<string, unknown>;
+  // What a single step has to say, such as which track it took, means nothing to somebody who asked for a whole ad.
+  ctx.notes.length = notes;
+  return result;
 };
 
 const clipOf = (ctx: CommandContext, result: Record<string, unknown>): Clip => findClip(ctx.seq, String(result.clipId))!.clip;
