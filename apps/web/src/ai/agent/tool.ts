@@ -29,8 +29,8 @@ export interface Hands {
   approve: (title: string, lines: PriceLine[]) => Promise<boolean>;
   /** Shows a plan inside the chat and waits. `wish` is what the person wrote instead of agreeing. */
   propose: (plan: Plan) => Promise<{ yes: boolean; wish?: string }>;
-  /** Tells an assistant outside of the app what the person has to do now. Whoever chats here sees it on the screen. */
-  waitsFor?: (what: string) => void;
+  /** Only when an assistant outside of the app calls: its name, and a way to tell it what the person has to do now. Whoever chats here sees that on the screen. */
+  outside?: { client: string; waitsFor: (what: string) => void };
   /** True while the person wants to see a plan first and has not agreed to one. */
   held: () => boolean;
   /** Takes back everything this reply changed. False when somebody has edited since. */

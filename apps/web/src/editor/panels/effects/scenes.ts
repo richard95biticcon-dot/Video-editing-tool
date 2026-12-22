@@ -36,6 +36,7 @@ export const DEMOS: Record<string, Demo> = {
   'zoom-blur': { sweep: ['amount', 0, 0.5] },
   'tilt-shift': { params: { size: 0.2, y: 0.46 }, sweep: ['amount', 0, 90] },
   sharpen: { sweep: ['amount', 0, 3], zoom: 3 },
+  spot: { params: { style: 'pixels', width: 0.5, height: 0.6 }, sweep: ['strength', 0, 0.9] },
   glow: { params: { radius: 110, threshold: 0.55 }, sweep: ['amount', 0, 1.5] },
   vignette: { params: { size: 0.5 }, sweep: ['amount', 0, 0.95] },
   'light-leak': { params: { amount: 1.1, speed: 0.8 }, seconds: 5, rest: 1.2 },

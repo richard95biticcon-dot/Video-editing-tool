@@ -122,7 +122,7 @@ async function generate(entry: Entry, r: core.GenerateRequest) {
   const quote = priceOf(r);
   const transcribing = r.capability === 'transcribe';
   const kind: core.AssetKind = /image$|background$/.test(r.capability) && r.capability !== 'remove-video-background' ? 'image' : /voice|sound|music/.test(r.capability) ? 'audio' : 'video';
-  const asset = transcribing ? assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!) : core.makeAsset({ id: core.makeId('ast'), kind, name: r.name ?? r.prompt?.slice(0, 40) ?? r.capability, status: 'processing', ...(r.role ? { role: r.role } : {}), ai: { provider: quote.model.provider, model: quote.model.id, capability: r.capability, prompt: r.prompt } as never });
+  const asset = transcribing ? assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!) : core.makeAsset({ id: core.makeId('ast'), kind, name: r.name ?? r.prompt?.slice(0, 40) ?? r.capability, status: 'processing', ...(r.role ? { role: r.role } : {}), ...(r.tags ? { tags: r.tags } : {}), ai: { provider: quote.model.provider, model: quote.model.id, capability: r.capability, prompt: r.prompt } as never });
   entry.assets.set(asset.id, asset);
   let job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: transcribing ? 'transcribe' : 'generate', title: r.name ?? asset.name, status: 'running', progress: 0.1, createdAt: Date.now(), updatedAt: Date.now(), assetId: asset.id, provider: quote.model.provider, modelId: quote.model.id, estimateUsd: quote.usd, request: r };
   entry.jobs.push(job);

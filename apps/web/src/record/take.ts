@@ -2,7 +2,7 @@
 import { getProject } from '../state/project';
 import { heard, whenLost } from './feeds';
 import { bitsFor, pickType, type Picture } from './format';
-import { elapsed, getRecord, lineOf, setRecord, stemOf, useChoices, wanted, type Part, type Take, type Trouble } from './store';
+import { elapsed, getRecord, lineOf, notYet, setRecord, stemOf, useChoices, wanted, type Part, type Take, type Trouble } from './store';
 import { lookAfter, openTape, type Tape } from './tape';
 import { BROKE, NO_RECORDER, NO_ROOM, NOT_STARTED, NOT_WRITTEN, NOTHING } from './trouble';
 
@@ -102,7 +102,7 @@ const second = (): Promise<boolean> => new Promise((resolve) => {
 
 export async function begin(): Promise<void> {
   const { phase, order } = getRecord();
-  if (phase !== 'setup' || !order) return;
+  if (phase !== 'setup' || !order || notYet(getRecord(), useChoices.getState().source)) return;
   if (typeof MediaRecorder === 'undefined') {
     setRecord({ trouble: NO_RECORDER });
     return;

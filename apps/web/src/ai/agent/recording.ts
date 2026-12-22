@@ -24,7 +24,7 @@ export const recordingTools = [
   tool({
     name: 'open_recorder',
     description:
-      'Opens the recording window for the person: their camera, their screen, or both at once, with the microphone and a prompter that shows the words to say. They record, watch the take, keep it or do it again; you cannot press Record. The call waits until they close the window and lists what they kept. Use it when they want to film themselves or show something on their screen, and when an ad needs a real person or a real screen. For lines of an ad give the ids of hooks and beats as cardIds: each take they keep goes onto its hook or beat with its own sound. Anything else goes to the library, for you to put on the timeline with add_clip, or with add_recording when camera and screen were recorded together.',
+      'Opens the recording window for the person: their camera, their screen, or both at once, with the microphone and a prompter that shows the words to say. They record, watch the take, keep it or do it again; you can neither turn on the camera nor press Record. The call waits until they close the window and lists what they kept. Use it when they want to film themselves or show something on their screen, and when an ad needs a real person or a real screen. For lines of an ad give the ids of hooks and beats as cardIds: each take they keep goes onto its hook or beat with its own sound. Anything else goes to the library, for you to put on the timeline with add_clip, or with add_recording when camera and screen were recorded together.',
     input: z.object({
       cardIds: z.array(id).min(1).max(40).optional().describe('Hooks and beats to film, in this order. Their spoken lines are on the prompter.'),
       words: z.string().max(20_000).optional().describe('What the person should say, for the prompter. Not together with cardIds.'),
@@ -32,19 +32,20 @@ export const recordingTools = [
     }),
     changes: true,
     title: ({ cardIds }) => (cardIds ? `Filming ${plural(cardIds.length, 'line')} with you` : 'Recording with you'),
-    async run({ cardIds, words, source }, { how, signal, waitsFor }) {
+    async run({ cardIds, words, source }, { how, signal, outside }) {
       if (isRecorderOpen()) throw new ApiFailure('invalid', 'The recording window is open already.', 'Wait until the person has closed it.', 409);
       const cards = cardIds && cardsOf(cardIds);
       if (source) choose({ source });
-      waitsFor?.('the recording window is open, and only they can press Record');
+      const openedBy = outside?.client ?? 'The copilot';
+      outside?.waitsFor('the recording window is open, and only they can press Record');
       const stopped = new Promise<never>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason as Error), { once: true }));
       if (cards) {
-        const filmed = await Promise.race([filmLines(cards, how), stopped]);
+        const filmed = await Promise.race([filmLines(cards, { how, openedBy }), stopped]);
         const next = filmed.some((f) => f.speaks) ? '\nCall transcribe for the takes with speech before you build the ads: the captions come from their words.' : '';
         return filmed.length ? `Filmed, and on their cards:\n${filmed.map(onCard).join('\n')}${next}` : NOTHING;
       }
       const { width, height } = getSequence();
-      const kept = await Promise.race([openRecorder({ title: 'Record', both: true, shape: width / height, ...(words ? { text: words } : {}) }), stopped]);
+      const kept = await Promise.race([openRecorder({ title: 'Record', both: true, shape: width / height, openedBy, ...(words ? { text: words } : {}) }), stopped]);
       return kept.length ? `Kept, and in the library:\n${kept.map(inLibrary).join('\n')}` : NOTHING;
     },
   }),

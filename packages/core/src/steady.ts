@@ -7,7 +7,7 @@ import type { Range } from './transcripts';
 import type { Clip, ShakeTrack } from './types';
 
 /** How one frame is shown: moved by fractions of its width and height, turned in degrees clockwise around its centre, then enlarged. */
-export interface Correction {
+interface Correction {
   x: number;
   y: number;
   turn: number;
@@ -39,7 +39,7 @@ export function packShake(aspect: number, frames: readonly { t: number; x: numbe
 const spread = (strength: number): number => 1.6 * strength ** 2;
 
 /** Seconds between two frames, as good as it can be told. */
-export function frameLength({ times }: Pick<ShakeTrack, 'times'>): number {
+function frameLength({ times }: Pick<ShakeTrack, 'times'>): number {
   const gaps = times.slice(1).map((t, i) => t - times[i]!).filter((gap) => gap > 0).sort((a, b) => a - b);
   return gaps[gaps.length >> 1] ?? 1 / 30;
 }
@@ -170,12 +170,4 @@ export function correctionAt({ steady, assetId }: Pick<Clip, 'steady' | 'assetId
 /** The part of these seconds that was not measured, so that a clip that was made longer can say so. */
 export function unmeasured({ times }: ShakeTrack, { start, end }: Range, length = 0.1): boolean {
   return !times.length || start < times[0]! - length || end > times[times.length - 1]! + length;
-}
-
-/** Average movement from one frame to the next, in thousandths of the picture's width. What a person feels as shake is what is left after smoothing. */
-export function shakiness(shake: ShakeTrack): number {
-  const moves = smoothed(shake, 0.5);
-  if (moves.x.length < 2) return 0;
-  const jumps = moves.x.slice(1).map((x, i) => Math.hypot(x - moves.x[i]!, moves.y[i + 1]! - moves.y[i]!));
-  return (jumps.reduce((a, b) => a + b, 0) / jumps.length / shake.aspect) * 1000;
 }

@@ -40,7 +40,7 @@ describe('running', () => {
       now--;
       return { costUsd: 0.5 };
     }, { concurrency: 2 });
-    const started = [];
+    const started: Job[] = [];
     for (const title of ['a', 'b', 'c', 'd', 'e']) started.push(await jobs.start({ ...fields, title }, {}));
     for (const job of started) expect(await ended(job.id)).toMatchObject({ status: 'done', progress: 1, costUsd: 0.5 });
     expect(most).toBe(2);

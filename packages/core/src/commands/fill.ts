@@ -118,7 +118,7 @@ export const fillCommands = [
         const row = Object.fromEntries(Object.entries(cells).map(([key, value]) => [key, String(value).trim()]));
         const values = Object.fromEntries(fields.map((field, n) => [field.name, (columns[n] && row[columns[n]]) || '']));
         if (!Object.values(values).some(Boolean)) {
-          ctx.note(`Row ${i + 1} is empty and was left out.`);
+          ctx.note(`Row ${i + 1} has nothing that goes into this one, so it was left out.`);
           return [];
         }
         const copy = copySequence(source, ctx.newId, ctx.now);
@@ -134,7 +134,7 @@ export const fillCommands = [
         for (const gap of gaps) ctx.note(`Row ${i + 1} ${gap}.`);
         return [{ sequenceId: copy.id, name: copy.name, ...(gaps.length ? { gaps } : {}) }];
       });
-      if (!made.length) throw new CommandError('Every row of the table is empty.', `It needs values for ${fields.map((f) => `{${f.name}}`).join(', ')}.`);
+      if (!made.length) throw new CommandError('No row of the table has anything that goes into this one.', `It needs values for ${fields.map((f) => `{${f.name}}`).join(', ')}.`);
       return { sequences: made };
     },
   }),

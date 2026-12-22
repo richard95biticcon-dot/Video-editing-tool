@@ -1,5 +1,6 @@
 /** What a table does to a timeline, row by row, before anything is made. Everything here works on copies. */
 import { clipEnd, CommandError, fieldKey, isAddress, pictureNamed, runCommand, type Clip, type Field, type Project, type Sequence } from '@cutroom/core';
+import { shortNames } from '../../lib/names';
 
 type Cells = Record<string, string>;
 
@@ -20,6 +21,9 @@ export function matchFields(fields: readonly Field[], columns: readonly string[]
     return { field, column: same ?? (near.length === 1 && key.length > 2 && fieldKey(near[0]!).length > 2 ? near[0]! : null) };
   });
 }
+
+/** Rows by what is their own. Usually they are called after the pattern, with their product behind it. */
+export const rowNames = (pattern: string, names: readonly string[]): string[] => shortNames(names.map((name) => (name.startsWith(`${pattern} · `) ? name.slice(pattern.length + 3) : name)));
 
 /** The way the edit `fill_table` wants to be told about columns. */
 export const columnsOf = (matches: readonly Match[]): Record<string, string> => Object.fromEntries(matches.flatMap(({ field, column }) => (column === null ? [] : [[field.name, column]])));

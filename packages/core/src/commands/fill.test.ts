@@ -91,7 +91,7 @@ describe('one timeline per row', () => {
       'Row 2 has no price, so "Only {price} until Sunday" is left out.',
       'Row 2 has no Photo, so the picture of the original stays.',
       'Row 2 has no price, so the text for the post is shorter.',
-      'Row 3 is empty and was left out.',
+      'Row 3 has nothing that goes into this one, so it was left out.',
     ]);
   });
 
@@ -100,7 +100,7 @@ describe('one timeline per row', () => {
     const before = e.project;
     expect(() => e.run('fill_table', { rows: [rows[0], { ...rows[1]!, photo: 'nowhere.jpg' }] })).toThrow('Row 2: There is no picture "nowhere.jpg" in the library.');
     expect(() => e.run('fill_table', { rows: Array.from({ length: 61 }, () => rows[0]) })).toThrow(/61 timelines at once/);
-    expect(() => e.run('fill_table', { rows: [{ name: '', Price: '', photo: '' }] })).toThrow(/Every row of the table is empty/);
+    expect(() => e.run('fill_table', { rows: [{ name: '', Price: '', photo: '' }] })).toThrow(/No row of the table has anything/);
     expect(e.project).toBe(before);
     expect(() => new Editor().run('fill_table', { rows })).toThrow(/can be filled in/);
   });

@@ -165,7 +165,7 @@ export const ACTIONS: readonly KeyAction[] = [
     ['undo', 'mod+z', 'Undo', 'back revert'],
     ['redo', 'mod+shift+z mod+y', 'Redo', 'again'],
     ['save', 'mod+s', 'Save now (it also saves by itself)', 'store autosave', { always: true }],
-    ['export', 'mod+e', 'Export', 'render share deliver download publish'],
+    ['export', 'mod+e', 'Export', 'render share deliver download publish save finish mp4 mov gif file'],
     ['settings', 'mod+,', 'Settings', 'preferences options api keys'],
     ['keys', '?', 'Show these keys', 'keyboard shortcuts help hotkeys'],
     ['change-keys', 'mod+alt+k', 'Change the keys', 'keyboard shortcuts customise hotkeys premiere resolve final cut capcut'],

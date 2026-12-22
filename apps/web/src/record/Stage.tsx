@@ -6,7 +6,7 @@ import { Button, Kbd, Spinner } from '../ui';
 import { heard, openPerson, openScreen } from './feeds';
 import { Prompter } from './Prompter';
 import css from './record.module.css';
-import { choose, cutOff, elapsed, getRecord, setRecord, useChoices, useRecord, wanted, type Part, type RecordState } from './store';
+import { choose, cutOff, elapsed, getRecord, notYet, setRecord, useChoices, useRecord, wanted, type Part } from './store';
 import { begin, cancel, finish, goOn, hold } from './take';
 
 export function Stage() {
@@ -38,6 +38,7 @@ function Frame() {
 /** What the camera or the screen shows now, or what is missing for it. */
 function Preview({ what, small }: { what: Part; small?: boolean }) {
   const { stream, state, trouble } = useRecord((s) => s.feeds[what]);
+  const waiting = useRecord((s) => s.waiting);
   const mirror = useChoices((s) => s.mirror);
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -54,7 +55,13 @@ function Preview({ what, small }: { what: Part; small?: boolean }) {
       </Missing>
     );
   }
-  if (what === 'camera') return null;
+  if (what === 'camera') {
+    return waiting && (
+      <Missing icon={<Camera size={20} />} title="Camera and microphone are off" hint="Turn them on when you are ready. Nothing is recorded before you press Record." small={small}>
+        <Button variant={small ? 'secondary' : 'primary'} icon={<Camera size={14} />} onClick={open}>Turn on</Button>
+      </Missing>
+    );
+  }
   return (
     <Missing icon={<MonitorUp size={20} />} title="What do you want to show?" hint="A tab, a window or the whole screen. A tab can bring its sound along." small={small}>
       <Button variant="primary" icon={<MonitorUp size={14} />} onClick={open}>Choose what to show</Button>
@@ -76,18 +83,11 @@ function Missing({ icon, title, hint, small, alert, children }: { icon: ReactNod
 // ---------------------------------------------------------------------------------------------------------------------
 // Under the picture
 
-/** Why recording cannot begin yet. */
-function why({ feeds, order }: RecordState, source: ReturnType<typeof useChoices.getState>['source']): string | null {
-  const missing = wanted(order, source).find((what) => feeds[what].state !== 'on');
-  if (missing) return missing === 'screen' ? 'Choose what to show first' : 'The camera is not on yet';
-  return feeds.microphone.state === 'on' || feeds.microphone.state === 'off' ? null : feeds.microphone.state === 'asking' ? 'Waiting for the microphone' : 'The microphone does not work. Choose another one, or "No microphone"';
-}
-
 function Controls() {
   const state = useRecord();
   const { phase, trouble, take, safe } = state;
   const source = useChoices((s) => s.source);
-  const reason = why(state, source);
+  const reason = notYet(state, source);
   const main = useRef<HTMLButtonElement>(null);
   // Enter always presses the button that comes next.
   useEffect(() => main.current?.focus({ preventScroll: true }), [phase, reason]);

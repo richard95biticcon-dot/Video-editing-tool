@@ -3,16 +3,15 @@ import { fieldKey, fieldsOf, type Clip, type Sequence } from '@cutroom/core';
 import { Check, ChevronLeft, ChevronRight, FileSpreadsheet, ImagePlus, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
-import { TakeTable, Thumb } from '../../kit';
+import { TakeTable, Thumb, useTableDrop } from '../../kit';
 import { plural } from '../../lib/format';
-import { shortNames } from '../../lib/names';
 import { readTable, type Table } from '../../lib/table';
 import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runTogether, useProject } from '../../state/project';
 import { importFromWeb, pickAndImport, reportImport } from '../../state/uploads';
 import { openExport } from '../../state/view';
 import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
-import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, type Filled, type Match } from './rows';
+import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, rowNames, type Filled, type Match } from './rows';
 import css from './table.module.css';
 import { useStill, type Paper } from './useStill';
 
@@ -21,8 +20,10 @@ interface Open {
   projectId: string;
   table: Table | null;
   file: string;
+  /** Counts the tables: what was chosen for one says nothing about the next. */
+  nth: number;
 }
-const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: null, file: '' }));
+const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: null, file: '', nth: 0 }));
 
 /** Asks for a table and fills this timeline from it. A table that was read stays until the project is closed. */
 export function openTable(sequenceId: string): void {
@@ -35,11 +36,20 @@ export function openTable(sequenceId: string): void {
 }
 const close = () => useTable.setState({ sequenceId: null });
 
+function take(text: string, file: string): boolean {
+  const table = readTable(text);
+  if (table.rows.length) useTable.setState(({ nth }) => ({ table, file, nth: nth + 1 }));
+  else toast(table.columns.length ? 'That is only one row.' : 'There is nothing in it.', { tone: 'error', detail: 'The first row names the columns, such as Name and Price. Every row below becomes one version.' });
+  return table.rows.length > 0;
+}
+
 export function TableHost() {
-  const { sequenceId, table } = useTable();
+  const { sequenceId, table, nth } = useTable();
+  const { target } = useTableDrop(take);
   const seq = useProject((p) => (sequenceId ? p.sequences[sequenceId] : undefined));
   if (!seq) return null;
-  return table ? <Fill seq={seq} table={table} /> : <Take seq={seq} />;
+  // What happens in the window rises to here, so a file may be dropped anywhere on it.
+  return <div {...target}>{table ? <Fill key={nth} seq={seq} table={table} /> : <Take seq={seq} />}</div>;
 }
 
 const TITLE = 'Fill from a table';
@@ -57,12 +67,6 @@ const kindOf = (seq: Sequence): string => (seq.variant ? 'ad' : 'version');
 
 function Take({ seq }: { seq: Sequence }) {
   const [text, setText] = useState('');
-  const take = (from: string, file: string): boolean => {
-    const table = readTable(from);
-    if (table.rows.length) useTable.setState({ table, file });
-    else toast(table.columns.length ? 'That is only one row.' : 'There is nothing in it.', { tone: 'error', detail: 'The first row names the columns, such as Name and Price. Every row below becomes one version.' });
-    return table.rows.length > 0;
-  };
   return (
     <Dialog open onClose={close} width={620} title={TITLE} about={<>One {kindOf(seq)} for every row: a product, a price, a city. "{seq.name}" is the pattern and stays as it is.</>} footer={<><Button onClick={close}>Cancel</Button><Button variant="primary" disabled={!text.trim()} onClick={() => take(text, '')}>Use these cells</Button></>}>
       <TakeTable take={take} text={text} onText={setText} example={'Name\tPrice\tPhoto\nHalden 24\t$59\thalden-24.jpg\nHalden 28\t$79\thalden-28.jpg'}>
@@ -107,7 +111,7 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
   const shown = drawn.slice(first, first + ACROSS);
   const frame = bestFrame(original, look === null ? fields : fields.filter((f) => f.name === look));
   const places = fields.filter((f) => f.clipIds.length);
-  const short = new Map([...rows.map((r) => [r.index, r.name] as const), ...shortNames(possible.map((r) => r.name)).map((n, i) => [possible[i]!.index, n] as const)]);
+  const short = new Map([...rows.map((r) => [r.index, r.name] as const), ...rowNames(original.name, possible.map((r) => r.name)).map((n, i) => [possible[i]!.index, n] as const)]);
   const kind = kindOf(seq);
 
   const load = async () => {

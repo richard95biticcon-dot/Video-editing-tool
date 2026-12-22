@@ -251,7 +251,6 @@ export interface Pair {
   to: Point;
 }
 
-export const STAY: Move = { a: 1, b: 0, x: 0, y: 0 };
 export const moved = ({ a, b, x, y }: Move, p: Point): Point => ({ x: a * p.x - b * p.y + x, y: b * p.x + a * p.y + y });
 
 /** The movement that fits these pairs best. With `turns` off they only move together. */

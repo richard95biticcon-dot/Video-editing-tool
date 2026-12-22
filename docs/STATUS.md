@@ -31,7 +31,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 ## Under way: the second round (phase 9)
 
 Eight parts, described in `docs/briefs/second-round.md`, and two that came up on the way. The code of all of them is in the repository. Types are clean and
-all 2187 tests pass. "Finished" means: looked at in the page, by hand and through the edits. The others work in large parts, but were not yet gone through
+all 2196 tests pass. "Finished" means: looked at in the page, by hand and through the edits. The others work in large parts, but were not yet gone through
 from start to finish.
 
 | Part | Where | State |
@@ -41,11 +41,11 @@ from start to finish.
 | A whole project as one file, to keep it or to take it to another computer | `server/src/pack.ts`, `tar.ts`, `web/src/pack` | Finished |
 | H. Better sound, music that fits, several cameras of one event | `core/src/cameras.ts`, `cutsound.ts`, `web/src/editor/cameras`, `web/src/ai/sound.ts` | Finished, with made-up voices and cameras |
 | Camera and screen: a recording with a small camera picture in it, shown as two large parts | `core/src/pieces.ts`, `commands/seam.ts`, `web/src/local/inset.ts`, `web/src/editor/cameraScreen.ts` | Finished |
-| B. Recording camera and screen, prompter, messages when something is done | `web/src/record`, `web/src/notify` | Being finished |
-| D. Own keys, search for everything the app can do, more timeline tools, clip list | `web/src/keys`, `web/src/search`, `core/src/commands/tools.ts` | Being finished |
-| E. Speakers, captions per speaker, bleep, first cut from the transcript | `core/src/speakers.ts`, `paper.ts`, `web/src/editor/paper` | Being finished |
+| B. Recording camera and screen, prompter, messages when something is done | `web/src/record`, `web/src/notify` | Finished, with a pretend camera |
+| D. Own keys, search for everything the app can do, more timeline tools, clip list | `web/src/keys`, `web/src/search`, `core/src/commands/tools.ts` | Finished |
+| E. Speakers, captions per speaker, bleep, first cut from the transcript | `core/src/speakers.ts`, `paper.ts`, `web/src/editor/paper` | Finished |
 | F. Follow something, hide faces, steady, match colours, scopes | `core/src/follow.ts`, `steady.ts`, `web/src/ai/seeing.ts`, `web/src/local` | Being finished |
-| G. More versions of an ad at once, tables, results that come back | `core/src/versions.ts`, `fill.ts`, `results.ts`, `web/src/editor/versions`, `table` | Being finished |
+| G. More versions of an ad at once, tables, post texts, results that come back | `core/src/versions.ts`, `fill.ts`, `results.ts`, `web/src/editor/versions`, `table` | Finished |
 
 ## Next, in this order
 
@@ -55,7 +55,6 @@ from start to finish.
    `docs/SCOPE.md`. A wrong field shows up as a failed task with the service's own message; the requests are in `apps/server/src/ai/vendors`.
 3. **A real recording of an hour** through the Clips studio (a test picture of an hour went well), and **a real product** through the Ads studio.
 4. The features marked "Partly" and "must" in `docs/FEATURES.md`, then phase 9 in `docs/SCOPE.md`.
-5. Post texts per platform and a results table for ads: started, not connected, in `docs/drafts/ads`.
 
 ## Last full check, 22 December 2026
 
@@ -75,12 +74,10 @@ On Linux, without a graphics card and without real keys:
 - The copilot has no edit for putting one timeline inside another; pasting does it by hand.
 - The captions panel has no AI for emphasis, shortening or translating inside it. Ask the copilot.
 - Undo takes a recorded voice off the timeline; the file stays in the library. A picture or voice that arrives on an empty ad card is outside undo.
-- The window with shortcuts ("?") does not list those of the studios.
 - Changing a script does not change ads that were built from it. "Build it again" does.
 - A result of the AI goes into its clip only while the page stays open. Otherwise it is in the library.
 - Free models in the browser look at a whole file, also when the clip uses a part of it. Finding people is the exception: it looks at the chosen moments.
 - `set_speed` leaves linked sound alone. There is no edit for the times of single caption words, and none for changing one shape into another.
-- Speakers cannot be renamed.
 - The camera picture of a stream is found by its straight edges. A round one, and one without a border in a game, needs the free face model, or two drags.
 - The script panel reads the timeline, not single library files.
 - Playing backwards and faster than four times is silent.

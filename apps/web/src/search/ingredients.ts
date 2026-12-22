@@ -15,11 +15,12 @@ import { addTitle } from '../editor/panels/text/place';
 import { choose, hasType } from '../editor/panels/transitions/apply';
 import { currentCut, selectedCuts, type Cut } from '../editor/panels/transitions/cuts';
 import { clock } from '../lib/format';
+import type { Mode } from '../lib/router';
 import { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, toggleEffects, toggleLook } from '../shelf/actions';
 import { wearsEffects, wearsLook } from '../shelf/use';
 import { getProject, getSequence, useProjectStore } from '../state/project';
 import { currentFrame } from '../state/transport';
-import { under, type Entry, type Row } from './entries';
+import { inEditor, under, type Entry, type Row } from './entries';
 import { ALSO } from './names';
 
 /** The clips a look or an effect goes on. */
@@ -33,17 +34,19 @@ function cuts(): Cut[] {
 }
 
 const OFF = 'Is there already. This takes it off again.';
+/** What it does stays there to read, and to be found by, while it is on. */
+const state = (on: boolean, about: string): string => (on ? `${OFF} ${about}` : about);
 const NOBODY = 'Select a clip with a picture first, or put the playhead on one.';
 const SILENT = 'There are no captions on this timeline yet.';
 
-/** What the person saved for every project. Templates are for starting one, on the page with all projects. */
-export function yours(items: readonly ShelfItem[]): Entry[] {
+/** What the person saved for every project. A brand can be put on anywhere; templates are for starting a project, on the page with all of them. */
+export function yours(items: readonly ShelfItem[], mode: Mode): Entry[] {
   const clips = subjects();
   const nobody = !clips.length && NOBODY;
   const captioned = captionTrack(getSequence())?.clips.length;
-  return under('Yours', Bookmark, items.flatMap((item): Row[] => {
-    const row = (words: string, detail: string, run: () => unknown, blocked: Row['blocked'] = false): Row[] =>
-      [{ id: `yours.${item.id}`, label: item.name, detail, words: `own saved ${words} ${item.note ?? ''}`, blocked, run: () => void run() }];
+  return items.flatMap((item): Entry[] => {
+    const row = (words: string, detail: string, run: () => unknown, blocked: Row['blocked'] = false): Entry[] =>
+      inEditor(item.kind === 'brand' ? 'edit' : mode, under('Yours', Bookmark, [{ id: `yours.${item.id}`, label: item.name, detail, words: `own saved ${words} ${item.note ?? ''}`, blocked, run: () => void run() }]));
     if (item.kind === 'title') return row('title text style', 'Your title. Goes to the playhead.', () => addSavedTitle(item));
     if (item.kind === 'piece') return row('piece clips', 'Your piece. Goes to the playhead.', () => addPiece(item));
     if (item.kind === 'caption') return row('caption style subtitles', 'Your caption style.', () => applyCaptionStyle(item), !captioned && SILENT);
@@ -52,7 +55,7 @@ export function yours(items: readonly ShelfItem[]): Entry[] {
     const on = item.kind === 'look' ? wearsLook(clips, item.content!) : wearsEffects(clips, item.content!);
     return item.kind === 'look' ? row('look colour color grade', on ? OFF : 'Your look.', () => toggleLook(item, subjects(), on), nobody)
       : row('effects filter', on ? OFF : 'Your effects, in one go.', () => toggleEffects(item, subjects(), on), nobody);
-  }));
+  });
 }
 
 const also = (rows: Row[]): Row[] => rows.map((row) => ({ ...row, words: `${row.words} ${ALSO[row.id] ?? ''}` }));
@@ -68,15 +71,15 @@ export function ingredients(): Entry[] {
   const element = (words: string) => ({ id, name, about }: Element): Row => ({ id: `element.${id}`, label: name, detail: about, words, run: () => void add({ ...ALL.get(id)! }) });
   return [
     ...under('Transitions', SplitSquareHorizontal, TRANSITIONS.map((t) => ({
-      id: `transition.${t.id}`, label: t.name, detail: hasType(aimed, t.id) ? `Is ${where} already. This takes it off again.` : `Goes ${where}. ${t.about}`, words: `transition ${t.group} cut`, blocked: !aimed.length && 'There is no cut to put it on yet. Split a clip first.', run: () => choose('cut', cuts(), t.id),
+      id: `transition.${t.id}`, label: t.name, detail: `${hasType(aimed, t.id) ? `Is ${where} already. This takes it off again.` : `Goes ${where}.`} ${t.about}`, words: `transition ${t.group} cut`, blocked: !aimed.length && 'There is no cut to put it on yet. Split a clip first.', run: () => choose('cut', cuts(), t.id),
     }))),
-    ...under('Effects', WandSparkles, also(EFFECTS.map((e) => ({ id: `effect.${e.id}`, label: e.name, detail: hasEffect(clips, e.id) ? OFF : e.about, words: `effect filter ${e.group}`, blocked: nobody, run: () => applyEffect(subjects(), e.id) })))),
-    ...under('Looks', Palette, also(LOOKS.map((l) => ({ id: `look.${l.id}`, label: l.name, detail: hasLook(clips, l.id) ? OFF : l.use, words: 'look lut colour color grade filter', blocked: nobody, run: () => applyLook(subjects(), l.id) })))),
+    ...under('Effects', WandSparkles, also(EFFECTS.map((e) => ({ id: `effect.${e.id}`, label: e.name, detail: state(hasEffect(clips, e.id), e.about), words: `effect filter ${e.group}`, blocked: nobody, run: () => applyEffect(subjects(), e.id) })))),
+    ...under('Looks', Palette, also(LOOKS.map((l) => ({ id: `look.${l.id}`, label: l.name, detail: state(hasLook(clips, l.id), l.use), words: 'look lut colour color grade filter', blocked: nobody, run: () => applyLook(subjects(), l.id) })))),
     ...under('Motion', Move, SLOTS.flatMap(({ value, title }) => findMoves('', value).map((m) => ({
-      id: `motion.${value}.${m.id}`, label: `${m.name}: ${title.toLowerCase()}`, detail: hasMotion(clips, value, m.id) ? OFF : m.about, words: 'motion animation animate move entrance exit', blocked: nobody, run: () => applyMotion(subjects(), value, m.id),
+      id: `motion.${value}.${m.id}`, label: `${m.name}: ${title.toLowerCase()}`, detail: state(hasMotion(clips, value, m.id), m.about), words: 'motion animation animate move entrance exit', blocked: nobody, run: () => applyMotion(subjects(), value, m.id),
     })))),
     ...under('Titles', Type, also(TITLE_PRESETS.map((t) => ({ id: `title.${t.id}`, label: `Title: ${t.name}`, detail: `"${t.sample.replace(/\*/g, '').replace(/\n/g, ' ')}"`, words: `add text title headline ${t.group}`, run: () => addTitle(t.sample, t.id) })))),
-    ...under('Captions', Captions, CAPTION_PRESETS.map((c) => ({ id: `captions.${c.id}`, label: `Captions: ${c.name}`, detail: c.use, words: 'caption style subtitles look karaoke word by word',blocked: !captionTrack(seq)?.clips.length && SILENT, run: () => restyle(c.id) }))),
+    ...under('Captions', Captions, CAPTION_PRESETS.map((c) => ({ id: `captions.${c.id}`, label: `Captions: ${c.name}`, detail: c.use, words: 'caption style subtitles look karaoke word by word', blocked: !captionTrack(seq)?.clips.length && SILENT, run: () => restyle(c.id) }))),
     ...under('Sounds', AudioLines, [
       ...sounds.choices.map((sound): Row => ({ id: `sound.${sound.value}`, label: `Sound: ${sound.label}`, detail: sound.about ?? 'Built in and free. Goes to the playhead.', words: 'sound effect sfx built in', run: () => put(sound) })),
       ...music.choices.map(({ value, label, about }): Row => ({ id: `music.${value}`, label: `Music: ${label}`, detail: about ?? 'Built in and free. As long as the video.', words: 'music song beat background built in', icon: Music, run: () => void addMusic(music.model!, value, label) })),

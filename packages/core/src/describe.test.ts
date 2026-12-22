@@ -36,4 +36,15 @@ describe('the timeline in words', () => {
     expect(line).toContain('words 0 | words 1"');
     expect(line).not.toContain('words 2');
   });
+
+  it('names animated paths in groups, and says which of them follow something', () => {
+    const seq = shots();
+    const [shot, other] = seq.tracks[0]!.clips;
+    const keys = (seen: object) => [{ t: 0, v: 0, ease: 'linear' as const, ...seen }, { t: 9, v: 1, ease: 'linear' as const, ...seen }];
+    Object.assign(shot!.keyframes, { 'effects.fx_1.x': keys({ seen: true }), 'effects.fx_1.y': keys({ seen: true }), opacity: keys({}) });
+    Object.assign(other!.keyframes, { 'transform.scale': keys({}) });
+    const text = describeSequence(project, seq);
+    expect(text).toMatch(/clp_shot0.* animated effects\.fx_1\.\{x,y\} \(follows something\),opacity$/m);
+    expect(text).toMatch(/clp_shot1.* animated transform\.scale$/m);
+  });
 });

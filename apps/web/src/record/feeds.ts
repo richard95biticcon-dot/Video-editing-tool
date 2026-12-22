@@ -19,6 +19,8 @@ export function closeFeed(kind: FeedKind): void {
 }
 
 async function open(kind: FeedKind, ask: () => Promise<MediaStream>): Promise<void> {
+  // Somebody is there and has pressed something.
+  setRecord({ waiting: false });
   // A camera can refuse to be opened twice, so the old picture goes first.
   closeFeed(kind);
   const turn = turns[kind];
@@ -140,7 +142,7 @@ function closeMeter(): void {
 /** Loudest point the microphone heard in the last moment, 0 to 1. */
 export function heard(): number {
   if (!meter) return 0;
-  // Opened without a click, by the copilot, the browser may keep it asleep until the first one.
+  // The click may be a while ago by the time the browser has asked, and then it may start asleep.
   if (meter.context.state === 'suspended') void meter.context.resume();
   meter.analyser.getFloatTimeDomainData(samples);
   return samples.reduce((peak, x) => Math.max(peak, Math.abs(x)), 0);

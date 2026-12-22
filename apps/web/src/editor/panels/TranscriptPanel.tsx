@@ -49,11 +49,19 @@ export function TranscriptPanel() {
   const words = useSteady(useMemo(() => timelineWords(project, seq, transcripts), [project.assets, project.fixes, project.people, project.voices, project.brand.spellings, seq, transcripts]));
   const { missing, loading } = useHeard();
   if (!words.length) {
+    const recordings = Object.values(project.assets).some(mayTalk);
     return (
       <Panel>
         {missing.length ? <div className={css.first}><h3>Edit the video by editing its text</h3><GetTimelineWords assets={missing} /></div>
           : loading ? <Empty title="Loading the words…" />
-          : <Empty icon={<TextSelect size={22} strokeWidth={1.6} />} title="Nobody speaks on the timeline yet." actions={<><Button onClick={() => openLeft('media')}>Go to the media</Button>{Object.values(project.assets).some(mayTalk) && <Button icon={<ListOrdered size={13} />} onClick={() => openPaper()}>Cut on paper</Button>}</>}>Put a video with speech on it. Its words appear here, and cutting a word cuts the video. Or choose lines from your recordings first.</Empty>}
+          : (
+            <Empty
+              icon={<TextSelect size={22} strokeWidth={1.6} />} title="Nobody speaks on the timeline yet."
+              actions={<><Button onClick={() => openLeft('media')}>Go to the media</Button>{recordings && <Button icon={<ListOrdered size={13} />} onClick={() => openPaper()}>Cut on paper</Button>}</>}
+            >
+              Put a video with speech on it. Its words appear here, and cutting a word cuts the video.{recordings && ' Or choose lines from your recordings first.'}
+            </Empty>
+          )}
       </Panel>
     );
   }

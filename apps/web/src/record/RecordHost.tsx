@@ -8,12 +8,12 @@ import { addLeft } from './keep';
 import { leaveRecorder } from './open';
 import css from './record.module.css';
 import { RecordWindow } from './RecordWindow';
-import { useRecord } from './store';
+import { useRecorderOpen } from './store';
 import { leftBehind, type Tape } from './tape';
 
 /** The recording window, and what was left behind the last time. Lives as long as the project is open. */
 export function RecordHost() {
-  const open = useRecord((s) => s.order !== null);
+  const open = useRecorderOpen();
   const projectId = useProject((p) => p.id);
   useEffect(() => leaveRecorder, [projectId]);
   return (

@@ -18,7 +18,7 @@ export function openRecorder(order: Order): Promise<Kept[]> {
   // The place the window was opened from may have no use for two files.
   if (!order.both && useChoices.getState().source === 'both') choose({ source: 'camera' });
   startCounting();
-  setRecord({ ...idle(), order, lineId: lines.find((l) => !l.filmed)?.id ?? lines[0]?.id ?? null });
+  setRecord({ ...idle(), order, waiting: order.openedBy !== undefined, lineId: lines.find((l) => !l.filmed)?.id ?? lines[0]?.id ?? null });
   return new Promise((resolve) => { answer = resolve; });
 }
 

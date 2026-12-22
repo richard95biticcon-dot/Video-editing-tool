@@ -1,6 +1,7 @@
 /** Plain-text views of the project for the AI. Short on purpose: these are sent on most turns, and defaults carry no information. */
 import { cardTexts } from './cards';
 import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults';
+import { isFollowed } from './follow';
 import { ownFonts } from './fonts';
 import { halfShown } from './pieces';
 import { isEmptyPlace } from './shelf';
@@ -34,9 +35,19 @@ function lookOf(clip: Clip): string[] {
   if (clip.motionLoop) out.push(`loop:${clip.motionLoop.id}`);
   if (clip.motionOut) out.push(`out:${clip.motionOut.id}`);
   if (clip.transitionIn) out.push(`transition:${clip.transitionIn.type}`);
-  const animated = Object.keys(clip.keyframes);
+  const animated = animatedPaths(clip);
   if (animated.length) out.push(`animated ${animated.join(',')}`);
   return out;
+}
+
+/** "transform.{x,y}" for transform.x and transform.y, and whether that path follows something in the picture. */
+function animatedPaths({ keyframes }: Clip): string[] {
+  const groups = new Map<string, string[]>();
+  for (const path of Object.keys(keyframes)) {
+    const cut = path.lastIndexOf('.') + 1;
+    groups.set(path.slice(0, cut), [...(groups.get(path.slice(0, cut)) ?? []), path.slice(cut)]);
+  }
+  return [...groups].map(([group, names]) => `${group}${names.length > 1 ? `{${names.join(',')}}` : names[0]}${names.some((name) => isFollowed(keyframes[group + name])) ? ' (follows something)' : ''}`);
 }
 
 function clipLine(clip: Clip, seq: Sequence, project: Project): string {

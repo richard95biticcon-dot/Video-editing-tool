@@ -65,7 +65,7 @@ function Finder({ mode, onPick }: { mode: Mode; onPick: (entry: Entry) => void }
     if (!saved) loadShelf();
   }, []);
   // How things stand is read once: the list must not change under the pointer while the AI works behind it.
-  const all = useMemo(() => [...functions(mode), ...inEditor(mode, [...yours(saved ?? []), ...ingredients()]), ...things(mode)], [mode, saved]);
+  const all = useMemo(() => [...functions(mode), ...yours(saved ?? [], mode), ...inEditor(mode, ingredients()), ...things(mode)], [mode, saved]);
   const typed = query.trim();
   const onLine = useMemo(() => (typed.length > 1 ? clips() : []), [typed.length > 1]);
   const { hits, cut } = useMemo(() => {

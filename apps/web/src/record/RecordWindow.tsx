@@ -15,6 +15,7 @@ import { begin, cancel, finish, goOn, hold } from './take';
 /** Camera and microphone are open while they are wanted, and closed as soon as they are not: the light beside a camera means something. */
 function useDevices(): void {
   const order = useRecord((s) => s.order);
+  const waiting = useRecord((s) => s.waiting);
   const source = useChoices((s) => s.source);
   const person = wanted(order, source).includes('camera');
   const screen = wanted(order, source).includes('screen');
@@ -22,9 +23,10 @@ function useDevices(): void {
     const { camera, microphone } = getRecord().feeds;
     if (!screen) closeFeed('screen');
     if (!person) closeFeed('camera');
+    if (waiting) return;
     if (person && camera.state === 'off') void (microphone.state === 'off' ? openPerson() : openCamera());
-    else if (!person && microphone.state === 'off') void openMicrophone();
-  }, [person, screen]);
+    else if (microphone.state === 'off') void openMicrophone();
+  }, [person, screen, waiting]);
 }
 
 /** The time is in the title of the page as well, for whoever looks at another one while the screen is recorded. */
@@ -119,7 +121,8 @@ function About() {
   const order = useRecord((s) => s.order);
   const kept = useRecord((s) => s.kept);
   const lines = order?.lines ?? [];
-  if (!lines.length) return 'Everything stays on this computer.';
-  if (lines.length === 1) return 'The take you keep goes onto its card.';
-  return `${lines.filter((l) => l.filmed || kept[l.id]?.takes || kept[l.id]?.saving).length} of ${lines.length} lines filmed`;
+  const about = !lines.length ? 'Everything stays on this computer.'
+    : lines.length === 1 ? 'The take you keep goes onto its card.'
+    : `${lines.filter((l) => l.filmed || kept[l.id]?.takes || kept[l.id]?.saving).length} of ${lines.length} lines filmed`;
+  return order?.openedBy ? `${order.openedBy} opened this window. ${about}` : about;
 }

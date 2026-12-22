@@ -10,6 +10,7 @@ vi.mock('../../lib/events', () => ({ onServerEvent: (hear: (event: unknown) => v
 
 const { useProjectStore } = await import('../../state/project');
 const { closeRecorder, isRecorderOpen } = await import('../../record/open');
+const { getRecord } = await import('../../record/store');
 await import('./outside');
 
 const publish = (event: ServerEvent) => wires.hear.forEach((hear) => hear(event));
@@ -24,6 +25,8 @@ beforeEach(() => {
 it('opens the window, says that the person is needed, and answers when they are done', async () => {
   film({ words: 'Your pan is lying to you.' });
   await vi.waitFor(() => expect(isRecorderOpen()).toBe(true));
+  // No light goes on beside a camera because a program somewhere wanted it.
+  expect(getRecord()).toMatchObject({ waiting: true, order: { openedBy: 'Claude Code' } });
   expect(said('waiting').at(-1)?.what).toMatch(/only they can press Record/);
   expect(said('answer')).toEqual([]);
   closeRecorder();

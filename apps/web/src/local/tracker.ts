@@ -43,7 +43,7 @@ type View = Float32Array;
 const levelFor = (frame: Pyramid, { width, height }: Place): number => Math.min(frame.length - 1, Math.max(0, Math.floor(Math.log2(Math.sqrt(width * height) / GRID))));
 
 /** The part of a place that lies in the picture, 0..1. */
-export function inPicture({ width, height }: { width: number; height: number }, place: Place): number {
+function inPicture({ width, height }: { width: number; height: number }, place: Place): number {
   const [c, s] = [Math.cos(place.turn), Math.sin(place.turn)];
   const inside = SPOTS.filter(({ u, v }) => {
     const [dx, dy] = [(u * place.width) / 2, (v * place.height) / 2];

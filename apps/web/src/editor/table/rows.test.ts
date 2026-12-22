@@ -1,6 +1,6 @@
 import { fieldsOf, makeAsset, makeProject, runCommand, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { bestFrame, columnsOf, fillRow, matchFields, missingPictures } from './rows';
+import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, rowNames } from './rows';
 
 /** An ad with "Only {price}", the name of the product from 1 to 3 s, and a picture that comes from the column "Photo". */
 function ad(): Project {
@@ -70,6 +70,12 @@ describe('a row on paper', () => {
     const { project: made } = runCommand(project, 'fill_table', { rows: [row] });
     expect(fill(row, made).there).toBe(true);
     expect(fill({ ...row, Price: '$49' }, made).there).toBe(false);
+  });
+
+  it('is called by what is its own, also when it is the only one', () => {
+    expect(rowNames('Pan · H1 · 9:16', ['Pan · H1 · 9:16 · Halden 24'])).toEqual(['Halden 24']);
+    expect(rowNames('Pan · H1 · 9:16', ['Pan · H1 · 9:16 · Halden 24', 'Pan · H1 · 9:16 · Halden 28'])).toEqual(['Halden 24', 'Halden 28']);
+    expect(rowNames('Pan · H1 · 9:16', ['Halden 24, $59'])).toEqual(['Halden 24, $59']);
   });
 
   it('lists the pictures that have to be loaded first', () => {

@@ -101,6 +101,8 @@ export interface Order {
   text?: string;
   /** Offers to put the recording on the timeline. */
   timeline?: boolean;
+  /** The assistant that opened the window. Without it the person did. */
+  openedBy?: string;
   /** Width divided by height of the video it is meant for. What the camera sees beyond it is dimmed. */
   shape?: number;
   /** Is called once the files are in the project and their length is known. */
@@ -109,6 +111,8 @@ export interface Order {
 
 export interface RecordState {
   order: Order | null;
+  /** An assistant opened the window. No camera and no microphone goes on before the person has pressed something for it. */
+  waiting: boolean;
   phase: 'setup' | 'counting' | 'recording' | 'paused' | 'finishing' | 'review';
   /** 3, 2, 1 */
   count: number;
@@ -130,14 +134,23 @@ export interface RecordState {
 
 const OFF: Feed = { state: 'off', stream: null, trouble: null };
 export const idle = (): RecordState => ({
-  order: null, phase: 'setup', count: 0, since: 0, before: 0, safe: true, feeds: { camera: OFF, microphone: OFF, screen: OFF }, take: null, lineId: null, kept: {}, trouble: null,
+  order: null, waiting: false, phase: 'setup', count: 0, since: 0, before: 0, safe: true, feeds: { camera: OFF, microphone: OFF, screen: OFF }, take: null, lineId: null, kept: {}, trouble: null,
 });
 export const useRecord = create<RecordState>(idle);
 export const setRecord = useRecord.setState;
 export const getRecord = useRecord.getState;
+export const useRecorderOpen = (): boolean => useRecord((s) => s.order !== null);
 
 /** Which pictures are wanted. Both at once only where the order can take two files. */
 export const wanted = (order: Order | null, source: Source): Part[] => (source !== 'both' ? [source] : order?.both ? ['screen', 'camera'] : ['camera']);
+
+/** Why recording cannot begin yet. */
+export function notYet({ feeds, order }: Pick<RecordState, 'feeds' | 'order'>, source: Source): string | null {
+  const missing = wanted(order, source).find((what) => feeds[what].state !== 'on');
+  if (missing) return missing === 'screen' ? 'Choose what to show first' : 'The camera is not on yet';
+  const { state } = feeds.microphone;
+  return state === 'on' || state === 'off' ? null : state === 'asking' ? 'Waiting for the microphone' : 'The microphone does not work. Choose another one, or "No microphone"';
+}
 
 /** Width divided by height of what the camera gives, when the video it is meant for has another shape. */
 export function cutOff({ order, feeds }: Pick<RecordState, 'order' | 'feeds'>): number | null {

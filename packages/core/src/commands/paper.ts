@@ -23,7 +23,7 @@ const how = {
   name: z.string().trim().min(1).max(120).optional().describe('Name of the new sequence.'),
   maxPause: z.number().min(0.1).max(5).nullable().default(0.5).describe('Pauses longer than this are cut, seconds. null keeps every pause.'),
   stumbles: z.boolean().default(true).describe('Leave out "um" and the first go of a phrase that was started twice.'),
-  footage: z.array(z.string()).max(200).default([]).describe('Videos and pictures to lay over the longer stretches: over lines that mention what they show, and else in the order given.'),
+  footage: z.array(z.string()).max(200).default([]).describe('Videos and pictures to lay over the cut: first where a voice was recorded without a picture, then over lines that mention what they show, and else over the longest stretches, in the order given.'),
   captions: z.boolean().default(false),
 };
 const options = z.object(how);
@@ -154,7 +154,7 @@ export const paperCommands = [
 
   command({
     name: 'first_cut', title: 'First cut', group: 'clips',
-    description: 'Makes a first draft from raw footage without anybody choosing: the talking parts of the recordings in the order given, without pauses, repeated lines and false starts (the last good take stays), and silent videos and pictures over the longer stretches. Recordings need transcripts. It fills the cut on paper, where the lines left out stay on the list with the reason. With build: false it only does that, so that lines can be chosen and moved before build_paper_cut.',
+    description: 'Makes a first draft from raw footage without anybody choosing: the talking parts of the recordings in the order given, without pauses, repeated lines and false starts (the last good take stays), and silent videos and pictures over the longer stretches and over voices without a picture. Recordings need transcripts. It fills the cut on paper, where the lines left out stay on the list with the reason. With build: false it only does that, so that lines can be chosen and moved before build_paper_cut.',
     input: options.omit({ footage: true }).extend({ assetIds: z.array(z.string()).min(1).max(200).describe('Recordings in the order of the story, and other footage.'), build: z.boolean().default(true) }),
     run(ctx, { assetIds, build: make, ...input }) {
       const assets = [...new Set(assetIds)].map((id) => ctx.asset(id));

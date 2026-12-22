@@ -25,7 +25,7 @@ const luma = (data: Uint8Array, i: number): number => data[i]! * LR + data[i + 1
 const percent = (v: number): string => `${Math.round(v * 100)}%`;
 
 /** One trace: how often each brightness comes up in every column of the frame, from `left` on and `columns` wide. */
-function trace(plot: Plot, { width, height, data }: Pixels, value: (at: number) => number, color: Rgb, left: number, columns: number): void {
+function trace(plot: Plot, { width, height }: Pixels, value: (at: number) => number, color: Rgb, left: number, columns: number): void {
   const counts = new Uint16Array(columns * ROWS);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {

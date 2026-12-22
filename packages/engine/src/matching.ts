@@ -107,7 +107,7 @@ function banded(rgb: Rgb, bands: readonly HueBand[]): Rgb {
 }
 
 /** Shares of a picture at which its brightness is read. */
-export const SHARES = [0.02, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.98] as const;
+const SHARES = [0.02, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.98] as const;
 
 export interface Measured {
   /** The brightness that these shares of the picture stay under, 0..1. */

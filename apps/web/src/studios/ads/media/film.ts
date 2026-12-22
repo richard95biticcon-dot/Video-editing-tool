@@ -64,7 +64,7 @@ export interface Filmed {
 }
 
 /** Opens the recording window with these lines, and puts every take that is kept on its card. Resolves when the window is closed. */
-export async function filmLines(cards: Card[], how?: RunOptions): Promise<Filmed[]> {
+export async function filmLines(cards: Card[], by?: { how: RunOptions; openedBy: string }): Promise<Filmed[]> {
   const filmed = new Map<string, Filmed>();
   const kept = async ({ files, line }: Kept): Promise<void> => {
     const made = files.camera ?? files.screen;
@@ -75,12 +75,12 @@ export async function filmLines(cards: Card[], how?: RunOptions): Promise<Filmed
       toast(`The card of "${asset.name}" is gone.`, { detail: 'The take is in your library.' });
       return;
     }
-    const step = how ?? oneStep('Film a line');
+    const step = by?.how ?? oneStep('Film a line');
     run('set_asset', { assetIds: [asset.id], filmedFor: card.id }, step);
     filmed.set(card.id, { card, asset, speaks: putTake(card, asset, step) });
   };
   const lines = cards.map((c) => ({ id: c.id, name: c.name, text: c.vo, scene: c.visual, filmed: isFilmed(c) }));
-  await openRecorder({ title: cards.length > 1 ? 'Film the script' : `Film ${cards[0]!.name}`, shape: 9 / 16, lines, kept });
+  await openRecorder({ title: cards.length > 1 ? 'Film the script' : `Film ${cards[0]!.name}`, shape: 9 / 16, lines, kept, openedBy: by?.openedBy });
   return [...filmed.values()];
 }
 

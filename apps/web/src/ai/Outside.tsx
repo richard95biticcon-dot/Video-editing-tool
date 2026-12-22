@@ -1,6 +1,7 @@
 /** Shows that another assistant is working in this window: what it does, how to stop it, and its questions about money. */
 import { Sparkles, Undo2, X } from 'lucide-react';
 import { money, plural } from '../lib/format';
+import { useRecorderOpen } from '../record';
 import { useProjectStore } from '../state/project';
 import { Button, IconButton, Spinner } from '../ui';
 import { hideOutside, stopOutside, undoOutside, useOutside } from './agent/outside';
@@ -9,7 +10,9 @@ import css from './outside.module.css';
 export function Outside() {
   const { shown, client, calls, group, question } = useOutside();
   const newest = useProjectStore((s) => s.history.past.at(-1));
-  if (!shown) return null;
+  const recording = useRecorderOpen();
+  // The recording window says itself who opened it, and has its buttons in this place.
+  if (!shown || recording) return null;
   const changes = newest?.group === group ? newest.count : 0;
   const doing = calls.at(-1)?.title;
   return (
