@@ -1,6 +1,7 @@
 import type { Asset, ImportResult, Job } from '@cutroom/core';
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer, type RequestListener, type Server } from 'node:http';
+import { createRequire } from 'node:module';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -131,7 +132,9 @@ describe('an upload', () => {
   it('of a look or a font is ready at once', async () => {
     const cube = `LUT_3D_SIZE 2\n${Array.from({ length: 8 }, (_, i) => `${i & 1} ${(i >> 1) & 1} ${(i >> 2) & 1}`).join('\n')}`;
     expect((await uploadText('Warm.cube', cube)).assets).toMatchObject([{ kind: 'lut', status: 'ready', name: 'Warm.cube', files: { original: expect.stringMatching(/original\.cube$/) } }]);
-    expect((await uploadText('Brand.woff2', `wOF2${'\0'.repeat(80)}`)).assets).toMatchObject([{ kind: 'font', status: 'ready', mime: 'font/woff2' }]);
+    const brand = createRequire(import.meta.url).resolve('@fontsource/montserrat/files/montserrat-latin-700-normal.woff2');
+    expect((await upload(brand, { name: 'Brand.woff2' })).assets).toMatchObject([{ kind: 'font', status: 'ready', mime: 'font/woff2', font: { family: 'Montserrat', weight: 700, italic: false } }]);
+    expect((await uploadText('Broken.woff2', `wOF2${'\0'.repeat(80)}`)).skipped).toEqual([{ name: 'Broken.woff2', reason: expect.stringMatching(/damaged/) }]);
   });
 });
 

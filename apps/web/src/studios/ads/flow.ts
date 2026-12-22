@@ -1,5 +1,5 @@
 /** What the main button of each step does, with the library of this app or with Claude. */
-import type { AdAngle, AdHook, AdScript, AdWorkspace } from '@cutroom/core';
+import type { AdAngle, AdHook, AdScript, AdWorkspace, ScriptBeat } from '@cutroom/core';
 import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import { toast } from '../../state/app';
@@ -7,11 +7,11 @@ import { fetchTranscript, getProject, run, useProjectStore, type RunOptions } fr
 import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
 import { fillPictures, type Wanted } from './craft/match';
-import { fitStructures, lengthFor, paceOf, structureOf, writeScript } from './craft/script';
+import { fitStructures, lengthFor, otherLines, paceOf, secondsFor, structureOf, timeBeats, writeScript } from './craft/script';
 import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By } from './state';
 import { askForAngles } from './writer/angles';
 import { askForHooks, askForVariations, askForVerdicts, DIRECTIONS } from './writer/hooks';
-import { askForScript } from './writer/script';
+import { askForScript, askForVersions, type Version } from './writer/script';
 import { askForShots } from './writer/storyboard';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -181,6 +181,20 @@ export async function varyHook(hook: AdHook, direction: Direction | null, wish =
 
 export const dropProposal = (hookId: string, draft: HookDraft): void => propose(hookId, (p) => ({ ...p, drafts: p.drafts.filter((d) => d !== draft) }));
 
+/** Adds proposals beside the hook they came from. */
+export function addProposals(hook: AdHook, drafts: HookDraft[]): void {
+  if (addHooks(drafts, hook.angleId, oneStep(drafts.length > 1 ? 'Add variations' : 'Add a variation')).length) for (const draft of drafts) dropProposal(hook.id, draft);
+}
+
+/** Puts a proposal in the hook's place. It keeps its number, its angle and its place in the test. */
+export function takeProposal(hook: AdHook, draft: HookDraft): void {
+  const { patternId, verbal, onScreen, visual, shotId } = draft;
+  // The picture was chosen for the scene there was before.
+  const scene = visual && visual !== hook.visual ? { assetId: null, sourceIn: 0, jobId: null } : {};
+  run('set_hook', { hookId: hook.id, patternId, verbal, onScreen, visual: visual || hook.visual, shotId, score: null, scoreNote: '', ...scene }, oneStep('Use a variation'));
+  dropProposal(hook.id, draft);
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Script
 
@@ -219,6 +233,46 @@ export async function writeNewScript({ by = bestWriter(), structure, seconds, wi
   await doing('script', 'Claude is writing the script', async ({ signal, count }) => {
     const { title, beats } = await askForScript({ project: getProject(), angle, awareness: context.awareness, structure: shape, seconds: length, pace, hooks: strongest, ...(wish ? { wish } : {}) }, { signal, count });
     if (beats.length) keep(title, beats);
+  });
+}
+
+export interface Versions {
+  title: string;
+  list: Version[];
+}
+/** Other versions of a beat wait here until one is taken. */
+export const useVersions = create<Record<string, Versions>>(() => ({}));
+
+export async function rewriteBeat(script: AdScript, beat: ScriptBeat, title: string, wish: string, by: By = bestWriter()): Promise<void> {
+  const ad = getAd();
+  const angle = angleOf(ad, script.angleId);
+  const { facts, awareness } = contextFor(ad, angle);
+  const add = (list: Version[]) => useVersions.setState((s) => ({ [beat.id]: { title, list: [...(s[beat.id]?.list ?? []), ...list] } }));
+  useVersions.setState({ [beat.id]: { title, list: [] } });
+  if (by === 'library') return add(otherLines(beat, script.beats.indexOf(beat), script.structureId, facts).slice(0, 6).map((line) => ({ ...line, visual: '', shotId: null })));
+  await doing('beat', 'Claude is writing other versions', ({ signal, count }) => {
+    let n = 0;
+    return askForVersions({ project: getProject(), script, at: beat, awareness, angle, wish, pace: paceOf(ad.voice.speed) }, {
+      signal,
+      onVersion: (version) => {
+        add([version]);
+        count(++n);
+      },
+    });
+  }, beat.id);
+}
+
+/** Puts another version into a beat, with the time it takes to say it. */
+export function takeVersion(script: AdScript, beat: ScriptBeat, { vo, overlay, visual, shotId }: Version): void {
+  const needs = secondsFor(vo, paceOf(getAd().voice.speed));
+  run('set_beat', { scriptId: script.id, beatId: beat.id, vo, overlay, ...(visual ? { visual, ...(shotId ? { shotId } : {}) } : {}), ...(needs > beat.seconds ? { seconds: needs } : {}) }, oneStep('Use another version'));
+}
+
+/** Gives every beat the time its words need, inside the length the script was written for. */
+export function fitTimes(script: AdScript, total: number): void {
+  const step = oneStep('Fit the timing');
+  timeBeats(script.beats, total, paceOf(getAd().voice.speed)).forEach((b, i) => {
+    if (Math.abs(b.seconds - script.beats[i]!.seconds) > 0.04) run('set_beat', { scriptId: script.id, beatId: b.id, seconds: b.seconds }, step);
   });
 }
 

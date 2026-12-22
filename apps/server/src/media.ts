@@ -9,6 +9,7 @@ import { ServerError, type Media, type NewMedia, type PreparedFile, type SafeFet
 import type { EventHub } from './events';
 import { notFound, toServerError } from './errors';
 import { exists, moveFile, moveInto, readJson, tempPath, writeAtomic } from './files';
+import { readFontFile } from './fontfile';
 import { describe, fail, settle, type Importer } from './importer';
 import type { AssetRecord, Library } from './library';
 import type { Preparer } from './prepare';
@@ -129,7 +130,7 @@ export class MediaService implements Media {
   async identify(path: string): Promise<Facts | { ext: string; asset: Partial<Asset> }> {
     const found = await sniff(path);
     if (found.type === 'lut') return { ext: 'cube', asset: { kind: 'lut', mime: 'text/plain' } };
-    if (found.type === 'font') return { ext: found.ext, asset: { kind: 'font', mime: found.mime } };
+    if (found.type === 'font') return { ext: found.ext, asset: { kind: 'font', mime: found.mime, font: await readFontFile(path) } };
     if (found.type === 'subtitles') throw new ServerError('unsupported', 'This is a subtitle file, not media.', undefined, 415);
     return probe(this.ffmpeg, path, found.type === 'still' ? found : undefined);
   }

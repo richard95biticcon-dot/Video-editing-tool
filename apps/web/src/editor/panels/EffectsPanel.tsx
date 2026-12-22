@@ -26,7 +26,7 @@ export function EffectsPanel() {
     <Panel>
       <PanelTabs label="Effects" value={tab} options={TABS} onChange={(value) => setEffects({ tab: value, query: '' })} />
       <div className={css.top}>
-        <SearchBox label="Search looks, effects and motion" value={query} onChange={(value) => setEffects({ query: value })} />
+        <SearchBox label="Search looks, effects, moves" value={query} onChange={(value) => setEffects({ query: value })} />
         <SubjectLine clips={clips} />
       </div>
       <PanelBody key={asked ? 'search' : tab}>

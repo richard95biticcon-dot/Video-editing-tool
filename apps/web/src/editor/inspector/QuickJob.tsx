@@ -1,4 +1,5 @@
 /** One press for a change to many clips at once, with its few settings. */
+import { Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { create } from 'zustand';
 import { showError } from '../../state/app';
@@ -9,7 +10,7 @@ import { Group, Part } from './section';
 /** Outlives the panel, because some of these listen to a whole recording first. */
 const useRunning = create<Record<string, boolean>>(() => ({}));
 
-export interface QuickJobProps {
+interface QuickJobProps {
   id: string;
   title: string;
   words: string;
@@ -33,7 +34,7 @@ export function QuickJob({ id, title, words, about, action, summary, why, work, 
       <Part><p className={css.about}>{about}</p></Part>
       {children}
       <Part className={css.form}>
-        <Button variant="ai" block busy={busy} disabled={!!why} onClick={start}>{action}</Button>
+        <Button variant="ai" block icon={<Sparkles size={14} />} busy={busy} disabled={!!why} onClick={start}>{action}</Button>
         {why && <p className={css.why}>{why}</p>}
       </Part>
     </Group>

@@ -1,0 +1,123 @@
+.top {
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.aim {
+  display: flex;
+  align-items: center;
+  gap: 2px 6px;
+  min-height: 24px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.aim b {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--text);
+}
+.names {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.names > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-2);
+}
+.names svg {
+  margin: 0 4px;
+  vertical-align: -1px;
+  color: var(--text-3);
+}
+.none {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.ai {
+  padding-top: 12px;
+}
+.plain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.plain > span {
+  position: relative;
+  overflow: hidden;
+}
+.plain canvas {
+  inset: 0 -50%;
+  width: 200%;
+}
+.all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+}
+.settings {
+  flex: none;
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.music {
+  display: grid;
+  gap: 2px;
+}
+.music li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+}
+.music svg {
+  flex: none;
+  color: var(--text-3);
+}
+.music span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.music small {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.warn {
+  display: flex;
+  gap: 6px;
+  color: var(--warn);
+  text-wrap: pretty;
+}
+.warn svg {
+  flex: none;
+  margin-top: 2px;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.go p {
+  flex: 1;
+  min-width: 120px;
+  color: var(--text-3);
+}

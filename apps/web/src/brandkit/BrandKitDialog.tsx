@@ -1,19 +1,17 @@
-import { CAPTION_PRESETS, FONTS, captionPreset, type BrandKit, type Spelling } from '@cutroom/core';
+import { CAPTION_PRESETS, captionPreset, type BrandKit, type Spelling } from '@cutroom/core';
 import { ArrowRight, Pipette, Plus, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AssetSlot, CaptionSample, TextSample, VoicePicker } from '../kit';
+import { AssetSlot, CaptionSample, FontSelect, TextSample, VoicePicker } from '../kit';
 import { cx } from '../lib/format';
 import { showError, toast } from '../state/app';
 import { endLive, getProject, liveEdit, run, useProject } from '../state/project';
-import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, Select, TextArea } from '../ui';
+import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, TextArea } from '../ui';
 import css from './brandkit.module.css';
 import { brandPalette, contrast, readLogoColors, readableOn } from './colors';
 import { brandedTitle } from './titles';
 
 const COLOUR_NAMES = ['Text', 'Background', 'Accent'];
-const MOODS = { clean: 'Clean', loud: 'Loud', elegant: 'Elegant', playful: 'Playful', technical: 'Technical' };
 const TONES = ['Plain and friendly, like a text from someone you know.', 'Calm and expert. Short sentences, no hype.', 'Playful and a little cheeky.', 'Bold and direct. Says the uncomfortable part out loud.'];
-const FONT_OPTIONS = FONTS.map((f) => ({ value: f.family, label: f.family, about: MOODS[f.mood], style: { fontFamily: `'${f.family}'`, fontSize: 14 } }));
 
 const save = (fields: Partial<BrandKit>) => run('set_brand', fields);
 /** For typing and dragging: everything until the field is left is one undo step. */
@@ -52,8 +50,8 @@ function Kit() {
         <Colours brand={brand} />
         <Part title="Fonts">
           <div className={css.pair}>
-            <Field label="Headings">{(id) => <Select id={id} label="Heading font" value={brand.headingFont} options={FONT_OPTIONS} onChange={(headingFont) => save({ headingFont })} />}</Field>
-            <Field label="Everything else">{(id) => <Select id={id} label="Body font" value={brand.bodyFont} options={FONT_OPTIONS} onChange={(bodyFont) => save({ bodyFont })} />}</Field>
+            <Field label="Headings">{(id) => <FontSelect id={id} label="Heading font" value={brand.headingFont} onChange={(headingFont) => save({ headingFont })} />}</Field>
+            <Field label="Everything else">{(id) => <FontSelect id={id} label="Body font" value={brand.bodyFont} onChange={(bodyFont) => save({ bodyFont })} />}</Field>
           </div>
         </Part>
         <Part title="Captions" about="The style new captions start with.">

@@ -1,6 +1,7 @@
 /** Where a clip sits in the frame, how it is cut and edged, and what is behind it. */
 import { safeArea, targetPlatforms, type Clip } from '@cutroom/core';
-import { CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Circle, Crop, Pipette, RectangleHorizontal, RotateCw, Square } from 'lucide-react';
+import { CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Circle, Crop, Pipette, RectangleHorizontal, RotateCw, Square, SquareDashedMousePointer } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { getProject, getSequence, runEdits, useSequence, type Edit } from '../../state/project';
 import { pickColor, setView, useView } from '../../state/view';
 import { Button, IconButton, Tip } from '../../ui';
@@ -127,17 +128,17 @@ function StretchGroup({ clips }: { clips: Clip[] }) {
 }
 
 /** Switches the handles on the picture between moving, cropping and masking. */
-function OnPicture({ mode, label }: { mode: 'crop' | 'mask'; label: string }) {
+function OnPicture({ mode, label, icon }: { mode: 'crop' | 'mask'; label: string; icon: ReactNode }) {
   const overlay = useView((s) => s.overlay);
   const on = overlay === mode;
-  return <IconButton size="sm" label={on ? 'Done' : label} icon={<Crop size={13} />} on={on} onClick={() => setView({ overlay: on ? 'transform' : mode })} />;
+  return <IconButton size="sm" label={on ? 'Done' : label} icon={icon} on={on} onClick={() => setView({ overlay: on ? 'transform' : mode })} />;
 }
 
 const side = (path: string, prefix: string, label: string): PairItem => ({ path, prefix, label, min: 0, max: 0.99, ...percent });
 
 function CropGroup({ clips }: { clips: Clip[] }) {
   return (
-    <Group id="frame.crop" title="Crop" words="trim edges cut" {...resettable('Crop', clips, CROP)} aside={clips.length === 1 && <OnPicture mode="crop" label="Crop on the picture" />}>
+    <Group id="frame.crop" title="Crop" words="trim edges cut" {...resettable('Crop', clips, CROP)} aside={clips.length === 1 && <OnPicture mode="crop" label="Crop on the picture" icon={<Crop size={13} />} />}>
       <PairRow clips={clips} label="Sides" items={[side('crop.left', 'L', 'Crop left'), side('crop.right', 'R', 'Crop right')]} />
       <PairRow clips={clips} label="Top, bottom" items={[side('crop.top', 'T', 'Crop top'), side('crop.bottom', 'B', 'Crop bottom')]} />
     </Group>
@@ -239,7 +240,7 @@ function MaskRows({ clips }: { clips: Clip[] }) {
       {used && (
         <>
           <PairRow clips={clips} label="Centre" words="mask position" items={pair('x', 'y', ['X', 'Y'], 2)}>
-            {clips.length === 1 && <OnPicture mode="mask" label="Shape it on the picture" />}
+            {clips.length === 1 && <OnPicture mode="mask" label="Shape it on the picture" icon={<SquareDashedMousePointer size={13} />} />}
           </PairRow>
           {shape !== 'linear' && <PairRow clips={clips} label="Size" words="mask width height" items={pair('width', 'height', ['W', 'H'], 3)} />}
           <SliderRow clips={clips} path="mask.rotation" label="Rotation" words="mask" min={-180} max={180} limits={[-360, 360]} step={0.1} digits={1} unit="°" />

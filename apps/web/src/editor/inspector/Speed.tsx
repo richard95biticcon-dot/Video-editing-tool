@@ -18,7 +18,7 @@ const LEVELS = [8, 4, 2, 1, 0.5, 0.25];
 const GAP = 0.02;
 
 /** The edits for these clips and for the sound or picture they are linked to, which would drift apart otherwise. */
-export function speedEdits(clips: Clip[], change: Change): Edit[] {
+function speedEdits(clips: Clip[], change: Change): Edit[] {
   const seq = getSequence();
   return [...withPartners(seq, clips.map((c) => c.id), false)].map((id) => findClip(seq, id)!.clip).filter(hasSpeed).map((clip) => ({ name: 'set_speed', input: { clipId: clip.id, ...change } }));
 }

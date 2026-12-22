@@ -178,7 +178,7 @@ export class Queue<T> {
     if (looks < 1 + 2 * slow || Date.now() - job.since < this.host.delayMs * slow || (!job.no && job.value === undefined)) return { stage: 'running' };
     if (job.no) return { stage: 'failed', no: job.no };
     if (handOut) job.given++;
-    return { stage: 'done', value: job.value!, dead: job.word === 'expired' && job.given === 1 };
+    return { stage: 'done', value: job.value!, dead: job.word === 'dead' || (job.word === 'expired' && job.given === 1) };
   }
 
   /** True when it had not begun, so nothing was used up. */

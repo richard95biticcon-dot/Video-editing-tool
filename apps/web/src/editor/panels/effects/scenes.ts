@@ -98,8 +98,8 @@ export function wordsOf(text: string, style: TextStyle = DEFAULT_TEXT_STYLE): No
 
 function mover(preset: MotionPreset, duration: number, title: Clip | undefined): Clip {
   if (title?.text || TEXT_ONLY.has(preset.id)) return makeClip('text', { id: 'clip', start: 0, duration, text: title?.text ? wordsOf(title.text.text, title.text.style) : wordsOf('like this') });
-  const clip = picture(duration, { radius: 70 });
-  clip.transform.scale = 0.56;
+  const clip = picture(duration, { radius: 70, fit: 'contain' });
+  clip.transform.scale = 0.64;
   return clip;
 }
 

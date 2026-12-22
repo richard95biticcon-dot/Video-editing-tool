@@ -1,0 +1,43 @@
+import { emptyProduct, type Product, type ScriptBeat } from '@cutroom/core';
+import { describe, expect, it } from 'vitest';
+import { concernsIn, unknownQuotes, unsourced } from './check';
+
+const product: Product = {
+  ...emptyProduct(), name: 'Halden pan', price: '$79', features: ['Weighs 1.4 kg'],
+  proof: [{ id: 'a', kind: 'stat', text: '4.8 out of 5 from 2,140 reviews', source: 'Shop' }, { id: 'b', kind: 'testimonial', text: 'My eggs slide right off after a week.', source: 'Shop' }],
+};
+const beat = (fields: Partial<ScriptBeat>): ScriptBeat => ({ id: 'b1', role: 'demo', name: 'Demo', vo: '', overlay: '', visual: '', shotId: null, seconds: 5, source: 'footage', assetId: null, sourceIn: 0, voAssetId: null, jobId: null, ...fields });
+
+describe('figures', () => {
+  it('asks for the source of a figure that is not among the facts', () => {
+    expect(unsourced('93% of cooks switch, and it lasts 3x longer.', product)).toEqual(['93%', '3x']);
+  });
+  it('knows the ones that are, however they are written', () => {
+    expect(unsourced('Rated 4.8 out of 5 in 2140 reviews.', product)).toEqual([]);
+  });
+  it('leaves ordinary numbers alone', () => {
+    expect(unsourced('I have 3 pans and 10 minutes every morning. It is $79.', product)).toEqual([]);
+  });
+});
+
+describe('quotes', () => {
+  it('finds a review that nobody wrote', () => {
+    expect(unknownQuotes('"This pan completely changed how I cook."', product)).toHaveLength(1);
+    expect(unknownQuotes('"My eggs slide right off after a week." That is a real review.', product)).toEqual([]);
+  });
+});
+
+describe('concernsIn', () => {
+  it('puts what gets an ad rejected first and says where it is', () => {
+    const script = { beats: [beat({ id: 'b1', vo: '[the one thing it does]' }), beat({ id: 'b2', role: 'proof', vo: '"Best thing I ever bought in my life."' }), beat({ id: 'b3', vo: 'This cures arthritis.' })] };
+    const found = concernsIn(script, product, ['meta'], 2.7);
+    expect(found[0]).toMatchObject({ beatId: 'b3', field: 'vo', tone: 'block' });
+    expect(found.map((c) => c.beatId)).toContain('b2');
+    expect(found.at(-1)).toMatchObject({ beatId: 'b1', tone: 'open' });
+  });
+  it('notices words that do not fit, but not once they are recorded', () => {
+    const vo = 'This is a very long line that nobody on earth could ever say in only two short seconds of time.';
+    expect(concernsIn({ beats: [beat({ vo, seconds: 2 })] }, product, [], 2.7)).toHaveLength(1);
+    expect(concernsIn({ beats: [beat({ vo, seconds: 2, voAssetId: 'ast' })] }, product, [], 2.7)).toHaveLength(0);
+  });
+});

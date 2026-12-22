@@ -32,7 +32,7 @@ export function useHit(...names: (string | undefined)[]): boolean {
   return parts.every((part) => text.includes(part));
 }
 
-export interface FoldProps {
+interface FoldProps {
   id: string;
   title: string;
   /** Other names people look for. */

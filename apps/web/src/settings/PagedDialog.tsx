@@ -8,7 +8,8 @@ import css from './paged.module.css';
  */
 export function PagedDialog({ title, list, page, onClose, width, footer, children }: { title: string; list: ReactNode; page: string; onClose: () => void; width: number; footer?: ReactNode; children: ReactNode }) {
   const body = useRef<HTMLDivElement>(null);
-  useEffect(() => body.current?.scrollTo(0, 0), [page]);
+  // Newer browsers answer scrollTo with a promise, which React would take for a clean-up.
+  useEffect(() => void body.current?.scrollTo(0, 0), [page]);
   return (
     <Dialog open onClose={onClose} title={title} width={width} footer={footer}>
       <div className={css.window} data-footer={footer ? true : undefined}>

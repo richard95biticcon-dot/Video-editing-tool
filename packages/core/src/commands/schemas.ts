@@ -3,6 +3,8 @@ import { EASE_NAMES } from '../ease';
 import { FONT_NAMES } from '../fonts';
 import { MOTIONS } from '../motion';
 
+export const font = z.string().min(1).max(120).describe(`One of ${FONT_NAMES.join(', ')}, or the family of a font file in the media library.`);
+
 const seconds = (what: string) => z.number().finite().min(0).describe(what);
 
 export const at = seconds('Timeline position in seconds.');
@@ -33,7 +35,7 @@ export const shadow = z.object({ enabled: z.boolean(), color: hex, blur: z.numbe
 
 export const textStyle = z
   .object({
-    font: z.enum(FONT_NAMES as [string, ...string[]]),
+    font,
     weight: z.number().min(100).max(900),
     italic: z.boolean(),
     size: z.number().min(4).max(1000).describe('Pixels when the short side of the frame is 1080.'),

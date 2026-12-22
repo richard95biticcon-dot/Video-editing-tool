@@ -85,7 +85,8 @@ export function HooksStep() {
         <Working />
         <ul ref={list} className={css.list} tabIndex={0} aria-label="Hooks" onKeyDown={keys}>
           {shown.map((h) => <HookRow key={h.id} hook={h} number={hookNumber(ad, h.id)} score={scoreIn(ad, h)} facts={contextFor(ad, angleOf(ad, h.angleId)).facts} angle={angleOf(ad, h.angleId)?.title ?? null} pace={paceOf(ad.voice.speed)} open={h === open} />)}
-          {!shown.length && <li className={css.none}><Empty title="No hook fits this filter.">Take a filter off, or write more.</Empty></li>}
+          {!shown.length && writing && [0, 1, 2, 3].map((n) => <li key={n} className={css.waiting} style={{ animationDelay: `${n * 120}ms` }} />)}
+          {!shown.length && !writing && <li className={css.none}><Empty title="No hook fits this filter.">Take a filter off, or write more.</Empty></li>}
         </ul>
       </section>
       {open && <HookPanel key={open.id} hook={open} />}

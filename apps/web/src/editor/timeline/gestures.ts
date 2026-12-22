@@ -232,6 +232,8 @@ function blade(e: Down, clip: Clip, track: Track): void {
 
 export function dragLevel(e: Down, clip: Clip, height: number): void {
   if (e.button !== 0) return;
+  // With a key held the press means "this one too", not the volume.
+  if (e.shiftKey || command(e)) return pressClip(e, clip, findClip(getSequence(), clip.id)!.track);
   e.stopPropagation();
   if (refuseLocked(findClip(getSequence(), clip.id)!.track)) return;
   if (!useProjectStore.getState().selection.includes(clip.id)) select([clip.id]);

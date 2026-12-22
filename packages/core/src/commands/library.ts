@@ -2,11 +2,12 @@
 import { z } from 'zod';
 import { EDITABLE_ASSET_FIELDS } from '../api';
 import { CAPTION_PRESETS } from '../captions';
-import { FONT_NAMES } from '../fonts';
+import { emptyBrand } from '../defaults';
+import { fontsOf, ownFonts } from '../fonts';
 import { removeClip } from '../timeline';
 import type { Asset, Bin, MediaRights } from '../types';
 import { command, CommandError } from './define';
-import { hex } from './schemas';
+import { font, hex } from './schemas';
 
 const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference', 'export']);
 
@@ -66,19 +67,36 @@ export const libraryCommands = [
 
   command({
     name: 'remove_assets', title: 'Remove media', group: 'library',
-    description: 'Takes media out of the project. Refuses when it is used on a timeline unless removeClips is true.',
+    description: 'Takes media out of the project. Refuses when it is used on a timeline unless removeClips is true: then those clips go too, looks are switched off, and text goes back to a built-in font.',
     input: z.object({ assetIds: z.array(z.string()).min(1), removeClips: z.boolean().default(false) }),
     run(ctx, input) {
       const ids = new Set(input.assetIds);
       const uses: string[] = [];
+      const { assets } = ctx.project;
+      const kept = fontsOf(Object.fromEntries(Object.entries(assets).filter(([id]) => !ids.has(id))));
+      // A font can come in several files. It is only gone when none of them is left.
+      const lost = new Set(ownFonts(assets).map((f) => f.family).filter((family) => !kept.some((f) => f.family === family)));
+      const styled = (style: { font?: string } | undefined, where: string) => {
+        if (!style?.font || !lost.has(style.font)) return;
+        if (input.removeClips) style.font = 'Inter';
+        else uses.push(where);
+      };
       for (const seq of Object.values(ctx.project.sequences)) {
         for (const track of seq.tracks) {
+          styled(track.captionStyle, `the captions of "${seq.name}"`);
           for (const clip of [...track.clips]) {
+            const where = `${clip.name} in "${seq.name}"`;
+            styled(clip.text?.style, where);
+            styled(clip.caption?.style, where);
+            if (clip.color?.lut && ids.has(clip.color.lut)) {
+              if (input.removeClips) clip.color.lut = null;
+              else uses.push(where);
+            }
             if (!clip.assetId || !ids.has(clip.assetId)) continue;
             if (input.removeClips) {
               ctx.assertEditable(track);
               removeClip(track, clip.id);
-            } else uses.push(`${clip.name} in "${seq.name}"`);
+            } else uses.push(where);
           }
         }
       }
@@ -89,6 +107,7 @@ export const libraryCommands = [
         delete ctx.project.assets[id];
       }
       if (brand.logoAssetId && ids.has(brand.logoAssetId)) brand.logoAssetId = null;
+      for (const key of ['headingFont', 'bodyFont'] as const) if (lost.has(brand[key])) brand[key] = emptyBrand()[key];
       if (ad.musicAssetId && ids.has(ad.musicAssetId)) ad.musicAssetId = null;
       ad.product.imageAssetIds = ad.product.imageAssetIds.filter((id) => !ids.has(id));
       for (const item of [...ad.hooks, ...ad.scripts.flatMap((s) => s.beats)]) {
@@ -146,13 +165,14 @@ export const libraryCommands = [
     name: 'set_brand', title: 'Brand kit', group: 'library',
     description: 'Changes the brand kit: name, logo, colours, fonts, tone of voice, words to avoid, spellings, website, default caption style and voice. colors are [text, background, accent].',
     input: z.object({
-      name: z.string().max(200), logoAssetId: z.string().nullable(), colors: z.array(hex).min(1).max(8), headingFont: z.enum(FONT_NAMES as [string, ...string[]]), bodyFont: z.enum(FONT_NAMES as [string, ...string[]]),
+      name: z.string().max(200), logoAssetId: z.string().nullable(), colors: z.array(hex).min(1).max(8), headingFont: font, bodyFont: font,
       tone: z.string().max(4000), avoid: z.array(z.string().max(200)).max(100),
       spellings: z.array(z.object({ heard: z.string().min(1).max(200), write: z.string().min(1).max(200) })).max(300).describe('Names the transcriber gets wrong and how to write them. Replaces the whole list.'),
       website: z.string().max(500), captionPreset: z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]), voiceId: z.string().nullable(),
     }).partial(),
     run(ctx, input) {
       if (input.logoAssetId) ctx.asset(input.logoAssetId).role = 'logo';
+      for (const key of ['headingFont', 'bodyFont'] as const) if (input[key]) input[key] = ctx.font(input[key]);
       for (const [key, value] of Object.entries(input)) if (value !== undefined) (ctx.project.brand as unknown as Record<string, unknown>)[key] = value;
       return { ok: true };
     },

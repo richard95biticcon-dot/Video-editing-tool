@@ -1,5 +1,6 @@
 /** Plain-text views of the project for the AI. Short on purpose: these are sent on most turns, and defaults carry no information. */
 import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults';
+import { ownFonts } from './fonts';
 import { exactFps } from './time';
 import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import type { Transcripts } from './commands';
@@ -145,7 +146,7 @@ export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
 
 export function describeAsset(asset: Asset): string {
   const size = asset.width ? `${asset.width}x${asset.height}` : '';
-  const facts = [asset.kind, asset.role, asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.ai ? 'AI made' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
+  const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.ai ? 'AI made' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
   return `${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}`;
 }
 
@@ -171,7 +172,7 @@ export function describeProduct(project: Project): string {
   add('Proof', product.proof.map((p) => `[${p.kind}] ${p.text}${p.source ? ` (${p.source})` : ''}`));
   for (const a of product.audiences) add(`Audience ${a.id}`, `${a.name}, ${a.awareness}-aware. Pains: ${a.pains.join(', ') || '-'}. Wants: ${a.desires.join(', ') || '-'}. Says: ${a.language.join(', ') || '-'}`);
   add('Product images', product.imageAssetIds);
-  add('Brand', brand.name); add('Tone of voice', brand.tone); add('Never say', brand.avoid); add('Brand colours [text, background, accent]', brand.colors); add('Fonts', `${brand.headingFont} / ${brand.bodyFont}`);
+  add('Brand', brand.name); add('Tone of voice', brand.tone); add('Never say', brand.avoid); add('Brand colours [text, background, accent]', brand.colors); add('Fonts', `${brand.headingFont} / ${brand.bodyFont}`); add('Own fonts', ownFonts(project.assets).map((f) => f.family));
   for (const a of angles) lines.push(`Angle ${a.id}${a.picked ? ' PICKED' : ''}: ${a.title} - ${a.premise}`);
   for (const h of hooks) lines.push(`Hook ${h.id}${h.picked ? ' PICKED' : ''}${h.score === null ? '' : ` ${h.score}/100`}: says ${quote(h.verbal, 160)} shows ${quote(h.onScreen)} frame one: ${quote(h.visual, 120)}${h.assetId ? ` media ${h.assetId}` : ''}${h.voAssetId ? ' voiced' : ''}`);
   for (const s of scripts) {

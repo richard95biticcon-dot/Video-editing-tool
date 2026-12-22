@@ -20,9 +20,11 @@
  *   mock:busy, mock:credit, mock:refused   the service says no
  *   mock:500, mock:reset                   it breaks before anything is started
  *   mock:lost, mock:hang                   the work is started, but the answer never arrives
+ *   mock:late                              the work is started, and the answer takes two seconds
  *   mock:cut                               the answer breaks off in the middle
  *   mock:fail                              the job is taken and fails later
- *   mock:slow, mock:expired                it takes ten times as long; the first link to the result is dead
+ *   mock:slow                              it takes ten times as long
+ *   mock:expired, mock:dead                the first link to the result is dead; every link is
  *
  * http://127.0.0.1:4390/shop/products/steel-pan is a product page to read.
  */
@@ -32,6 +34,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { buffer } from 'node:stream/consumers';
+import { setTimeout as wait } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { Ffmpeg } from '../ffmpeg';
 import { findTools } from '../locate';
@@ -51,9 +54,9 @@ export type { Reply } from './mock/claude';
 
 /**
  * What can go wrong on the way. "reset" breaks the connection before anything is started; "lost" and "hang" start the work,
- * and then the connection breaks or stays silent; "cut" breaks off in the middle of the answer.
+ * and then the connection breaks or stays silent; "late" answers after a while; "cut" breaks off in the middle of the answer.
  */
-export type Fault = Trouble | 'reset' | 'lost' | 'hang' | 'cut' | Answer;
+export type Fault = Trouble | 'reset' | 'lost' | 'hang' | 'late' | 'cut' | Answer;
 
 export interface Seen {
   /** For example "POST /fal/queue/kling/v4/text-to-video". */
@@ -89,7 +92,8 @@ export interface Mock {
 
 const EXTENSIONS: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm', 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/wav': 'wav' };
 const TYPES: Record<string, string> = { ...Object.fromEntries(Object.entries(EXTENSIONS).map(([type, ext]) => [ext, type])), mp3: 'audio/mpeg', m4a: 'audio/mp4' };
-const BY_WORD: Record<string, Fault> = { 500: 'broken', busy: 'busy', credit: 'credit', reset: 'reset', lost: 'lost', hang: 'hang', cut: 'cut' };
+const BY_WORD: Record<string, Fault> = { 500: 'broken', busy: 'busy', credit: 'credit', reset: 'reset', lost: 'lost', hang: 'hang', late: 'late', cut: 'cut' };
+const LATE_MS = 2000;
 
 export async function startMock({ port = 0, delayMs = 0, side = 180, replies = [], log }: MockOptions = {}): Promise<Mock> {
   const dir = await mkdtemp(join(tmpdir(), 'cutroom-mock-'));
@@ -150,9 +154,10 @@ export async function startMock({ port = 0, delayMs = 0, side = 180, replies = [
     const fault = rule?.how ?? (key?.includes('busy') ? 'busy' : route.paid && key?.includes('broke') ? 'credit' : route.paid ? (BY_WORD[call.word] ?? (route.paid === 'now' && /^(refused|fail)$/.test(call.word) ? 'refused' : undefined)) : undefined);
     if (fault === 'reset') return { answer: null };
     if (typeof fault === 'object') return { answer: fault };
-    if (fault && fault !== 'lost' && fault !== 'hang' && fault !== 'cut') return { answer: no(fault) };
+    if (fault && fault !== 'lost' && fault !== 'hang' && fault !== 'late' && fault !== 'cut') return { answer: no(fault) };
     try {
       const answer = await route.answer({ ...call, found: route.path.exec(call.path)!.slice(1) });
+      if (fault === 'late') await wait(LATE_MS);
       return { answer: fault === 'lost' ? null : answer, ...((fault === 'cut' || fault === 'hang') && { fault }) };
     } catch (error) {
       if (error instanceof No) return { answer: standIn.say(error) };

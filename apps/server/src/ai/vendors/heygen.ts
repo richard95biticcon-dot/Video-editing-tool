@@ -211,6 +211,8 @@ const listVoices = async (http: VendorHttp): Promise<Voice[]> =>
 // ---------------------------------------------------------------------------------------------------------------------
 
 const SHAPES = ['9:16', '4:5', '1:1', '5:4', '16:9'];
+/** Shortest and longest voice for one video, in seconds. */
+const SCENE: [number, number] = [0.5, 1800];
 const PHOTO: Model['inputs'] = { required: ['image', 'audio'], optional: [] };
 const photoSettings = [aspect('auto', ['auto', ...SHAPES]), resolution('1080p', ['1080p', '2k']), flag('calm', 'Calmer gestures', false), ...RANGE];
 const perMinute = (engine: string) => ({ params }: Ask) => ENGINES[engine]![String(params.resolution)]!;

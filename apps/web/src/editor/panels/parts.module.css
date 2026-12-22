@@ -4,6 +4,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
+  container: panel / size;
 }
 .body {
   flex: 1;
@@ -206,6 +207,12 @@
 .hint b {
   font-weight: 600;
   color: var(--text);
+}
+/* On a small screen the cards need the room more; their tooltips say the same. */
+@container panel (max-height: 380px) {
+  .hint {
+    display: none;
+  }
 }
 
 .search {

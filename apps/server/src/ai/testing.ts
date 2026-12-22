@@ -1,7 +1,7 @@
 /** Shared by the tests: the whole server without its front door, talking to a stand-in for every vendor. */
 import type { Asset, Capability, GenerateRequest, GenerateResponse, Job, ProviderId, SpendEntry, SpendSummary } from '@cutroom/core';
 import { Hono } from 'hono';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createAi } from '.';
@@ -32,6 +32,8 @@ export interface Lab {
   projectId: string;
   services: MediaServices;
   ai: AiHalf;
+  /** Everything the server has said: answers, events and logs. */
+  said: string[];
   /** Calls a route. Throws the ApiError when the answer is one. */
   api<T>(method: string, path: string, body?: unknown, headers?: Record<string, string>): Promise<T>;
   request(method: string, path: string, body?: unknown, headers?: Record<string, string>): Promise<Response>;
@@ -47,6 +49,8 @@ export interface Lab {
   sent(match: RegExp): number;
   /** Stops the server the orderly way and starts it again on the same folder. */
   restart(): Promise<void>;
+  /** Starts it on what is on disk at this moment, as if the power had failed. */
+  crash(): Promise<void>;
   /** Everything on disk, as text. */
   onDisk(except?: RegExp): string;
   close(): Promise<void>;
@@ -55,12 +59,14 @@ export interface Lab {
 export async function openLab({ keys = Object.keys(KEYS) as (keyof typeof KEYS)[], ...options }: MockOptions & { keys?: (keyof typeof KEYS)[] } = {}): Promise<Lab> {
   clearEnvironment();
   const mock = await startMock(options);
-  const dataDir = mkdtempSync(join(tmpdir(), 'cutroom-ai-'));
-  Object.assign(process.env, { CUTROOM_VENDORS_URL: mock.url, CUTROOM_ALLOW_HOSTS: mock.host, ANTHROPIC_CONFIG_DIR: join(dataDir, 'no-sign-in') });
+  const folders: string[] = [];
+  const newFolder = () => folders[folders.push(mkdtempSync(join(tmpdir(), 'cutroom-ai-'))) - 1]!;
+  Object.assign(process.env, { CUTROOM_VENDORS_URL: mock.url, CUTROOM_ALLOW_HOSTS: mock.host, ANTHROPIC_CONFIG_DIR: join(newFolder(), 'no-sign-in') });
 
   let app = new Hono();
   const open = async () => {
-    lab.services = await createServices(testConfig(dataDir));
+    lab.services = await createServices(testConfig(lab.dataDir));
+    lab.services.events.subscribe((event) => lab.said.push(JSON.stringify(event)));
     lab.ai = await createAi(lab.services);
     app = new Hono().route('/api', lab.ai.routes);
     app.onError((error, c) => {
@@ -71,13 +77,18 @@ export async function openLab({ keys = Object.keys(KEYS) as (keyof typeof KEYS)[
   };
 
   const lab: Lab = {
-    mock, dataDir, projectId: '',
+    mock,
+    dataDir: newFolder(),
+    projectId: '',
+    said: [],
     services: undefined as unknown as MediaServices,
     ai: undefined as unknown as AiHalf,
     request: async (method, path, body, headers) => app.request(`/api${path}`, { method, headers: { ...(body !== undefined && { 'content-type': 'application/json' }), ...headers }, ...(body !== undefined && { body: JSON.stringify(body) }) }),
     async api<T>(method: string, path: string, body?: unknown, headers?: Record<string, string>) {
       const response = await lab.request(method, path, body, headers);
-      const answer = (await response.json()) as { error?: unknown };
+      const text = await response.text();
+      lab.said.push(text);
+      const answer = JSON.parse(text) as { error?: unknown };
       if (!response.ok) throw answer.error;
       return answer as T;
     },
@@ -106,11 +117,19 @@ export async function openLab({ keys = Object.keys(KEYS) as (keyof typeof KEYS)[
       await lab.services.close();
       await open();
     },
-    onDisk: (except) => readdirSync(dataDir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && !except?.test(f.name)).map((f) => readFileSync(join(f.parentPath, f.name), 'latin1')).join('\n'),
+    async crash() {
+      const before = lab.services;
+      const copy = newFolder();
+      cpSync(lab.dataDir, copy, { recursive: true });
+      lab.dataDir = copy;
+      await open();
+      await before.close();
+    },
+    onDisk: (except) => readdirSync(lab.dataDir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && !except?.test(f.name)).map((f) => readFileSync(join(f.parentPath, f.name), 'latin1')).join('\n'),
     async close() {
       await lab.services.close();
       await mock.close();
-      rmSync(dataDir, { recursive: true, force: true });
+      for (const folder of folders) rmSync(folder, { recursive: true, force: true });
     },
   };
   await open();

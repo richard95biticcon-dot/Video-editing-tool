@@ -25,8 +25,8 @@ export function SequencePanel() {
   const seq = useSequence((s) => s);
   return (
     <>
-      <FrameSection seq={seq} />
       <SequenceJobs />
+      <FrameSection seq={seq} />
       <SoundSection seq={seq} />
       <RangeSection seq={seq} />
       <MarkerSection markers={seq.markers} fps={exactFps(seq.fps)} />

@@ -2,6 +2,7 @@
 import { exactFps, makeClip, type Clip } from '@cutroom/core';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
+import { FontSelect } from '../../kit';
 import { cx } from '../../lib/format';
 import { endLive, getSequence, runEdits, useProject, type Edit } from '../../state/project';
 import { seek } from '../../state/transport';
@@ -16,17 +17,17 @@ const NONE: Clip[] = [];
 const newClips = new Map<Clip['kind'], Clip>();
 
 /** What a property is on a clip that nobody has changed. */
-export function untouched(clip: Clip, path: string): Value | undefined {
+function untouched(clip: Clip, path: string): Value | undefined {
   if (!newClips.has(clip.kind)) newClips.set(clip.kind, makeClip(clip.kind, { id: '', start: 0, duration: 1 }));
   return readAny(newClips.get(clip.kind)!, path);
 }
 
 const differs = (clip: Clip, path: string): boolean => !!clip.keyframes[path]?.length || readAny(clip, path) !== untouched(clip, path);
 
-export const anyChanged = (clips: Clip[], paths: readonly string[]): boolean => clips.some((clip) => paths.some((path) => differs(clip, path)));
+const anyChanged = (clips: Clip[], paths: readonly string[]): boolean => clips.some((clip) => paths.some((path) => differs(clip, path)));
 
 /** Puts properties back to what they are on a new clip, animation included. */
-export function resetPaths(title: string, clips: Clip[], paths: readonly string[]): void {
+function resetPaths(title: string, clips: Clip[], paths: readonly string[]): void {
   const edits = paths.flatMap((path): Edit[] => {
     const wanted = new Map<Value, string[]>();
     for (const clip of clips) {
@@ -162,7 +163,7 @@ function useLine<T extends Value>({ clips = NONE, path = '', property, neutral, 
 
 type Range = Pick<NumberFieldProps, 'step' | 'unit' | 'scale' | 'digits'> & { min: number; max: number };
 
-export interface SliderRowProps extends Source<number>, LineProps, Range {
+interface SliderRowProps extends Source<number>, LineProps, Range {
   /** The number may go further than the slider. */
   limits?: [min: number, max: number];
   /** Paints the slider with what its two ends do to the picture. */
@@ -179,16 +180,6 @@ export function SliderRow({ min, max, limits = [min, max], step = 0.01, unit, sc
     <Line {...line} track={track}>
       <Slider value={p.value ?? base ?? min} min={min} max={max} step={step} onChange={p.set} onDone={p.done} label={source.label} disabled={disabled} />
       <Amount><NumberField value={p.value} min={limits[0]} max={limits[1]} step={step} onChange={p.set} onDone={p.done} label={source.label} unit={unit} scale={scale} digits={digits} disabled={disabled} /></Amount>
-    </Line>
-  );
-}
-
-export function NumberRow({ min, max, step = 0.01, unit, scale, digits, children, ...source }: Source<number> & LineProps & Range & { children?: ReactNode }) {
-  const { p, line } = useLine(source);
-  return (
-    <Line {...line}>
-      <NumberField value={p.value} min={min} max={max} step={step} onChange={p.set} onDone={p.done} label={source.label} unit={unit} scale={scale} digits={digits} />
-      {children}
     </Line>
   );
 }
@@ -240,6 +231,15 @@ export function SelectRow<T extends string>({ options, children, ...source }: So
     <Line {...line}>
       <Select value={p.value} options={options} onChange={(value) => { p.set(value as T); p.done(); }} label={source.label} placeholder="Mixed" className={css.select!} />
       {children}
+    </Line>
+  );
+}
+
+export function FontRow(source: Source<string> & LineProps) {
+  const { p, line } = useLine(source);
+  return (
+    <Line {...line}>
+      <FontSelect value={p.value} onChange={(family) => { p.set(family); p.done(); }} label={source.label} placeholder="Mixed" className={css.select!} />
     </Line>
   );
 }

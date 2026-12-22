@@ -1,12 +1,12 @@
 import type { Asset } from '@cutroom/core';
 import { Mic, Pause, Play, Square, Upload, Volume2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { MakeButton, NeedsKey, useModel } from '../../../kit';
-import { showError } from '../../../state/app';
-import { useProject } from '../../../state/project';
-import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../state/uploads';
-import { Button, IconButton, Spinner, Tip } from '../../../ui';
 import { ensureTranscripts } from '../../../ai/actions';
+import { MakeButton, NeedsKey, useModel, VoicePicker } from '../../../kit';
+import { showError } from '../../../state/app';
+import { endLive, liveEdit, run, useProject } from '../../../state/project';
+import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../state/uploads';
+import { Button, IconButton, Row, SliderNumber, Spinner, Tip } from '../../../ui';
 import { useAd } from '../state';
 import { follow, setCard, type Card } from './card';
 import { voiceRequest } from './requests';
@@ -44,6 +44,20 @@ export function VoiceTake({ card }: { card: Card }) {
         <Button size="sm" variant="ghost" icon={<Upload size={13} />} onClick={() => void pickAndImport({ accept: 'audio/*,video/*', role: 'voiceover' }).then(([a]) => a && take(a), reportImport)}>Upload</Button>
         {canSpeak() && words && <Tip label="With this computer's own voice. Free, only for listening, never in the ad."><Button size="sm" variant="ghost" icon={<Volume2 size={13} />} onClick={() => speak(words, ad.voice.speed)}>Read it to me</Button></Tip>}
       </div>
+    </div>
+  );
+}
+
+/** The voice of the whole ad. Every line made from now on uses it. */
+export function VoiceChoice() {
+  const { voice } = useAd();
+  const model = useModel('voiceover', voice.model || null);
+  const speed = model?.params.find((p) => p.key === 'speed');
+  if (!model) return null;
+  return (
+    <div className={css.choice}>
+      <Row label="Voice"><VoicePicker provider={model.provider} value={voice.voiceId || null} onChange={(v) => run('set_ad_settings', { voice: { provider: v.provider, voiceId: v.id } })} /></Row>
+      {speed && <Row label="Speed" changed={voice.speed !== 1} onReset={() => run('set_ad_settings', { voice: { speed: 1 } })}><SliderNumber label="Speed" min={speed.min ?? 0.7} max={speed.max ?? 1.2} step={0.05} digits={2} unit="×" value={voice.speed} onChange={(value) => liveEdit('voice speed', [{ name: 'set_ad_settings', input: { voice: { speed: value } } }])} onDone={endLive} /></Row>}
     </div>
   );
 }

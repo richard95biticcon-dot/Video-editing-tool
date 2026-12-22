@@ -2,17 +2,17 @@
 import { CLAUDE_MODELS, type Capability, type ModelInfo } from '@cutroom/core';
 import { CAPABILITY_NAMES, useModels } from '../ai/generate';
 import { priceTag } from '../kit';
-import { money } from '../lib/format';
 import { useApp } from '../state/app';
 import { Button, Row, Segmented, Select } from '../ui';
 import { change } from './change';
-import type { PageProps } from './SettingsDialog';
 import css from './settings.module.css';
+import type { PageProps } from './SettingsDialog';
+import { companyName } from './spending';
 
 const JOBS: [title: string, capabilities: Capability[]][] = [
-  ['Video', ['text-to-video', 'image-to-video', 'avatar', 'lipsync', 'edit-video', 'upscale-video', 'remove-video-background']],
+  ['Videos', ['text-to-video', 'image-to-video', 'avatar', 'lipsync', 'edit-video', 'upscale-video', 'remove-video-background']],
   ['Pictures', ['text-to-image', 'edit-image', 'remove-background', 'upscale-image']],
-  ['Sound', ['voiceover', 'clone-voice', 'clean-voice', 'music', 'sound-effect', 'transcribe']],
+  ['Sound and words', ['voiceover', 'clone-voice', 'clean-voice', 'music', 'sound-effect', 'transcribe']],
 ];
 
 const EFFORT = {
@@ -35,7 +35,7 @@ export function Models({ go }: PageProps) {
             <label key={id}>
               <input type="radio" name="claude" checked={id === claudeModel} onChange={() => void change({ claudeModel: id })} />
               <span><b>{name}</b>{about}</span>
-              <small>{money(input)} in, {money(output)} out</small>
+              <small>${input.toFixed(2)} in, ${output.toFixed(2)} out</small>
             </label>
           ))}
         </div>
@@ -65,26 +65,27 @@ function Job({ capability }: { capability: Capability }) {
   const models = useModels(capability);
   const providers = useApp((s) => s.settings!.providers);
   const chosen = useApp((s) => s.settings!.defaults[capability]);
-  const companyOf = (m: ModelInfo) => providers.find((p) => p.id === m.provider)?.name ?? 'Built in';
+  const favourite = models.find((m) => m.id === chosen && m.available);
+  const current = favourite ?? models.find((m) => m.available);
   if (!models.length) return null;
-  // The list starts with the favourite, so what would run without one has to be looked up.
-  const automatic = [...models].filter((m) => m.available).sort((a, b) => Number(b.isDefault ?? false) - Number(a.isDefault ?? false) || Number(a.free ?? false) - Number(b.free ?? false))[0];
-  const current = models.find((m) => m.id === chosen && m.available) ?? automatic;
-  const needs = [...new Set(models.map(companyOf))].join(' or ');
+  const name = CAPABILITY_NAMES[capability];
+  const needs = [...new Set(models.map((m) => companyName(m.provider, providers)))].join(' or ');
+  const about = (m: ModelInfo) => `${m.about}. ${m.available ? `${companyName(m.provider, providers)}, ${priceTag(m).toLowerCase()}` : `Needs a key for ${companyName(m.provider, providers)}`}.`;
   return (
     <div className={css.job}>
-      <span title={CAPABILITY_NAMES[capability]}>{CAPABILITY_NAMES[capability]}</span>
+      <span title={name}>{name}</span>
       <Select
-        label={CAPABILITY_NAMES[capability]}
+        label={name}
         placeholder={`Needs a key for ${needs}`}
-        value={current ? (chosen && current.id === chosen ? chosen : AUTOMATIC) : null}
+        value={current ? (favourite?.id ?? AUTOMATIC) : null}
+        // An empty one takes the favourite back.
         onChange={(id) => void change({ defaults: { [capability]: id === AUTOMATIC ? '' : id } })}
         options={[
-          ...(automatic ? [{ value: AUTOMATIC, label: `Automatic: ${automatic.name}`, about: 'Follows our choice, also when better models come out.' }] : []),
-          ...models.map((m) => ({ value: m.id, label: m.name, about: `${m.about}. ${m.available ? `${companyOf(m)}, ${priceTag(m).toLowerCase()}` : `Needs a key for ${companyOf(m)}`}.`, disabled: !m.available })),
+          ...(current ? [{ value: AUTOMATIC, label: favourite ? 'Automatic' : `Automatic: ${current.name}`, about: 'The best one you have a key for, also when better ones come out.' }] : []),
+          ...models.map((m) => ({ value: m.id, label: m.name, about: about(m), disabled: !m.available })),
         ]}
       />
-      <small>{current ? priceTag(current) : ''}</small>
+      <small>{current && priceTag(current)}</small>
     </div>
   );
 }

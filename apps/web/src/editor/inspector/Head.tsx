@@ -11,6 +11,7 @@ import { IconButton, Input, Menu, Tag, type MenuEntry } from '../../ui';
 import { KIND_NAMES, assetOf } from './clips';
 import css from './head.module.css';
 import { foldAll, openSection } from './section';
+import { SHAPE_NAMES } from './Shape';
 import { Waiting } from './Waiting';
 
 const ICONS: Record<Clip['kind'], LucideIcon> = { video: Video, image: Image, audio: AudioLines, text: Type, shape: Shapes, solid: Palette, adjustment: Blend, caption: Captions, sequence: Clapperboard };
@@ -135,7 +136,7 @@ function Facts({ clip, beats }: { clip: Clip; beats: boolean }) {
   return (
     <>
       {(made || clip.origin === 'ai') && (made ? <button type="button" className={css.made} title="The AI made this. Click to see how." onClick={() => openSection('ai', true)}><Tag tone="ai">AI</Tag></button> : <Tag tone="ai" title="The AI put this here">AI</Tag>)}
-      <span>{KIND_NAMES[clip.kind]}, {seconds.toFixed(seconds < 10 ? 1 : 0)} s on {track}</span>
+      <span>{clip.shape ? SHAPE_NAMES[clip.shape.shape] : KIND_NAMES[clip.kind]}, {seconds.toFixed(seconds < 10 ? 1 : 0)} s on {track}</span>
       {beats && <Menu entries={() => beatEntries([clip])} trigger={<button type="button" className={css.beat} title="What this clip does in the story">{clip.beat ? BEATS[clip.beat] : 'Part of the story'}</button>} />}
     </>
   );

@@ -10,6 +10,8 @@ export interface Cut {
   factor: number;
   /** 1 where the backdrop is taken away. */
   gone: Uint8Array;
+  /** How much of each small pixel is kept as far as its place tells, 0..1. Absent: worked out from `gone`. */
+  shape?: Float32Array;
   /** Red, green, blue of the backdrop, for places where none of it is visible next to the outline. */
   empty?: Float32Array;
   /** Usual unevenness of the backdrop in levels. */
@@ -316,7 +318,7 @@ export function finish(picture: Picture, cut: Cut): Picture {
   const { owner, far, front, back, inner, tinted, soft } = outline(cut);
   const w = small.width;
   // Where both sides have nearly the same colour, only the shape of the outline can tell how much a pixel holds.
-  const shape = boxMean(Float32Array.from(gone, (is) => 1 - is), w, small.height, 1);
+  const shape = cut.shape ?? boxMean(Float32Array.from(gone, (is) => 1 - is), w, small.height, 1);
   const out = new Uint8ClampedArray(data);
 
   const between = (values: Float32Array, x: number, y: number) => {

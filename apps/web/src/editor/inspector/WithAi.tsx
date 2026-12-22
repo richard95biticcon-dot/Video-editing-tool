@@ -11,7 +11,7 @@ import { run, useProject, useSequence } from '../../state/project';
 import { askCopilot, openGenerate } from '../../state/view';
 import { Button, Dialog, IconButton, Input } from '../../ui';
 import { KIND_NAMES, assetOf } from './clips';
-import { SliderRow, plain } from './fields';
+import { ChoiceRow, SliderRow, plain } from './fields';
 import { MakeForm, Making, type Words } from './MakeForm';
 import css from './making.module.css';
 import { QuickJob } from './QuickJob';
@@ -100,7 +100,8 @@ export function AiSection({ clips }: { clips: Clip[] }) {
   const asset = useProject((p) => (clip ? assetOf(p, clip) : undefined));
   const models = useApp((s) => s.models);
   const fitting = asset?.status === 'ready' ? TASKS.flatMap((task) => {
-    const capability = task.id === 'voice' && !asset.hasAudio ? undefined : task.does[asset.kind];
+    const done = task.id === 'cutout' ? asset.hasAlpha : task.id === 'voice' && !asset.hasAudio;
+    const capability = done ? undefined : task.does[asset.kind];
     const known = capability ? (models ?? []).filter((m) => m.capability === capability) : [];
     return known.length ? [{ task, capability: capability!, ready: known.some((m) => m.available) }] : [];
   }) : [];
@@ -110,7 +111,7 @@ export function AiSection({ clips }: { clips: Clip[] }) {
     <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={asset?.ai ? 'Made with AI' : undefined}>
       <Ask clips={clips} />
       {clip && asset?.ai && <Origin key={clip.id} clip={clip} asset={asset} />}
-      {clip && asset && fitting.map(({ task, capability, ready }) => ready && <TaskGroup key={task.id} task={task} capability={capability} clip={clip} asset={asset} />)}
+      {clip && asset && fitting.map(({ task, capability, ready }) => ready && <TaskGroup key={`${clip.id} ${task.id}`} task={task} capability={capability} clip={clip} asset={asset} />)}
       {filmed && <Follow clips={clips} />}
       {locked.length > 0 && (
         <Part words={`key ${locked.map(({ task }) => `${task.title} ${task.words}`).join(' ')}`}>
@@ -174,7 +175,7 @@ function TaskGroup({ task, capability, clip, asset }: { task: Task; capability: 
       <Part>
         <p className={css.about}>{task.about}</p>
         <MakeForm
-          id={`${task.id} ${asset.kind}`} target={clip.id} capability={capability} words={task.prompt?.[asset.kind]} action={task.action} complete={complete} onMade={onMade}
+          id={`${task.id} ${asset.kind}`} target={clip.id} picture={asset} capability={capability} words={task.prompt?.[asset.kind]} action={task.action} complete={complete} onMade={onMade}
           {...(KEEPS_SHAPE.has(capability) ? { fitting: (m) => shapeLike(m, asset) } : {})} {...(capability === 'image-to-video' ? { seconds: clip.duration / exactFps(fps) } : {})}
           missing={lips && !voiceId ? 'Choose the new voice first' : undefined}
         >
@@ -190,18 +191,20 @@ function TaskGroup({ task, capability, clip, asset }: { task: Task; capability: 
   );
 }
 
+const PEOPLE = [{ value: '0', label: 'Main', title: 'Whoever talks, or is closest to the camera' }, { value: '1', label: '2nd' }, { value: '2', label: '3rd' }, { value: '3', label: '4th' }];
+
 /** Without clips: every video on the sequence. */
 export function Follow({ clips, why }: { clips?: Clip[]; why?: string | undefined }) {
   const [zoom, setZoom] = useState(1);
-  const [person, setPerson] = useState(1);
+  const [person, setPerson] = useState('0');
   return (
     <QuickJob
       id={clips ? 'ai.follow' : 'jobs.follow'} title="Follow people" words="auto reframe track face pan crop" summary="Free" why={why} action="Follow people"
       about="Pans with whoever is in the picture, so that they stay in the frame. The one who is talking comes first."
-      work={() => followPeople({ zoom, subject: person - 1, ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
+      work={() => followPeople({ zoom, subject: Number(person), ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
     >
       <SliderRow label="Closer" words="zoom" min={1} max={2.5} limits={[1, 3]} scale={100} unit="%" neutral={1} property={plain<number>(zoom, setZoom, () => {})} />
-      <SliderRow label="Person" words="subject face" title="1 is whoever talks or is largest, 2 the next" min={1} max={6} step={1} neutral={1} property={plain<number>(person, setPerson, () => {})} />
+      <ChoiceRow label="Person" words="subject face" options={PEOPLE} property={plain<string>(person, setPerson, () => {})} />
     </QuickJob>
   );
 }
@@ -221,7 +224,8 @@ function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
   const request = useMemo(() => requestAgain(asset, made, assets, models), [asset, made, assets, models]);
   const key = `${clip.id} again`;
   const job = useStartedJob(key);
-  const before = EDITS.has(ai.capability) ? assets[ai.sourceAssetIds?.[0] ?? ''] : undefined;
+  const { video, image, audio } = request?.inputs ?? {};
+  const before = EDITS.has(ai.capability) ? assets[video ?? image ?? audio ?? ''] : undefined;
   const facts = [models.find((m) => m.id === ai.model)?.name ?? ai.model, ai.costUsd ? money(ai.costUsd) : null, ago(asset.createdAt)].filter(Boolean).join(' · ');
   const take = (started: Made) => {
     follow(key, started.jobId);
@@ -229,7 +233,7 @@ function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
   };
   const back = () => {
     const whole = Math.abs(before!.duration - asset.duration) < 0.12;
-    run('replace_media', { clipIds: [clip.id], assetId: before!.id, from: clip.sourceIn + (whole ? 0 : Number(ai.params?.from) || 0) });
+    run('replace_media', { clipIds: [clip.id], assetId: before!.id, from: clip.sourceIn + (whole ? 0 : Number(request?.params?.from) || 0) });
   };
   return (
     <Part words="made with model prompt price another like this change the prompt original" className={css.origin}>

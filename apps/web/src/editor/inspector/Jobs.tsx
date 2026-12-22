@@ -5,7 +5,7 @@ import { ensureTranscripts, followPeople, measure, spokenAssets } from '../../ai
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';
-import { askCopilot } from '../../state/view';
+import { openShorter } from '../shorter/ShorterDialog';
 import { ChoiceRow, SelectRow, SliderRow, ToggleRow, plain } from './fields';
 import { QuickJob } from './QuickJob';
 import { Section } from './section';
@@ -117,15 +117,6 @@ function Beat({ why }: { why: string | undefined }) {
   );
 }
 
-const LENGTHS = ['15', '30', '60'].map((value) => ({ value, label: `${value} s` }));
-
-function Shorter({ why }: { why: string | undefined }) {
-  const [seconds, length] = useSetting<number>(30);
-  const work = async () => askCopilot(`Make a version of this sequence that is about ${seconds} seconds long. Duplicate the sequence first and work on the copy. Keep the strongest hook, the core of the argument and the ending, and cut whole sentences rather than words.`, true);
-  return (
-    <QuickJob id="jobs.shorter" title="Cut it down" words="shorten length seconds version cutdown" why={why} action={`Make a ${seconds} s version`} work={work} about="The copilot decides what can go and works on a copy, so this one stays as it is.">
-      <ChoiceRow label="Length" words="seconds" options={LENGTHS} property={plain<string>(LENGTHS.some((l) => Number(l.value) === seconds) ? String(seconds) : null, (value) => length.set(Number(value)), still)} />
-      <SliderRow label="Seconds" words="length" min={5} max={180} limits={[3, 600]} step={1} unit="s" property={length} />
-    </QuickJob>
-  );
-}
+const Shorter = ({ why }: { why: string | undefined }) => (
+  <QuickJob id="jobs.shorter" title="Make it shorter" words="cut down length seconds version cutdown" why={why} action="Choose what stays" work={async () => openShorter()} about="Makes a copy of 30, 15 or 6 seconds out of the best lines. This one stays as it is." />
+);

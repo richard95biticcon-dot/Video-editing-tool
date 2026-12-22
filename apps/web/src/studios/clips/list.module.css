@@ -8,19 +8,23 @@
 }
 .list > header {
   flex: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   padding: 10px;
   border-bottom: 1px solid var(--line);
 }
 .about {
+  flex: 1 1 90px;
   min-width: 0;
 }
 .show {
+  flex: 1 1 calc(100% - 44px);
   display: flex;
 }
 .show button {
+  flex: 1;
   padding: 0 4px;
 }
 .list ul {

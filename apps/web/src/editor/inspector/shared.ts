@@ -23,7 +23,7 @@ export function sharedEffects(clips: Clip[]): SharedEffect[] {
   });
 }
 
-export interface Units {
+interface Units {
   scale: number;
   step: number;
   unit?: string | undefined;

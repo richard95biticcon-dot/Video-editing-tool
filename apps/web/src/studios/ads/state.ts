@@ -66,12 +66,16 @@ export const hookNumber = (ad: AdWorkspace, hookId: string): string => `H${ad.ho
 interface Open {
   hookId: string | null;
   scriptId: string | null;
+  /** A beat, or a hook in the storyboard. */
+  cardId: string | null;
   /** Hook step: only this angle, "none" for hooks without one. */
   angleId: string | null;
   /** The product field to put the cursor in. */
   field: string | null;
+  /** What the panel beside a hook shows. */
+  tab: 'score' | 'vary' | 'picture' | 'voice';
 }
-export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, angleId: null, field: null }));
+export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardId: null, angleId: null, field: null, tab: 'score' }));
 export const setOpen = useOpen.setState;
 
 export const openScript = (ad: AdWorkspace, scriptId: string | null): AdScript | null => ad.scripts.find((s) => s.id === scriptId) ?? ad.scripts[0] ?? null;

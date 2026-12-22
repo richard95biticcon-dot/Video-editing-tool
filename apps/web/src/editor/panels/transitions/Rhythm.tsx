@@ -1,0 +1,128 @@
+/** Cuts in time: onto the beat of the music, and closer at every other cut of somebody who talks. */
+import { audibleClips, type Clip } from '@cutroom/core';
+import { Music, Sparkles, TriangleAlert } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ensureTranscripts } from '../../../ai/actions';
+import { plural } from '../../../lib/format';
+import { showError, toast } from '../../../state/app';
+import { getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
+import { askCopilot, openLeft } from '../../../state/view';
+import { Button, Row, Segmented, Select, SliderNumber, Toggle } from '../../../ui';
+import { beatFrames, musicOn, offBeat } from '../beats';
+import { findBeats, useListening } from '../listen';
+import { PanelBody, Section } from '../parts';
+import { cutsOf, picturesOf } from './cuts';
+import { setCuts, useCuts } from './store';
+import css from './transitions.module.css';
+
+const PACE = 'Look at the pace of this video. Where does it drag, which shots stay too long, and which cuts would feel better on the beat? Tell me what you would change, and change it once I say yes.';
+
+export const Rhythm = () => (
+  <PanelBody>
+    <Beat />
+    <PunchIns />
+    <Section title="Pace" about="The copilot watches the edit and says where it drags.">
+      <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => askCopilot(PACE, true)}>Ask where it drags</Button>
+    </Section>
+  </PanelBody>
+);
+
+function Beat() {
+  const { beatTrack, every, within } = useCuts();
+  const seq = useSequence((s) => s);
+  const assets = useProject((p) => p.assets);
+  const tracks = useMemo(() => picturesOf(seq).filter((t) => cutsOf(t).length > 0), [seq]);
+  // Without a choice the b-roll moves, because cuts under a voice are where they are for a reason.
+  const track = tracks.find((t) => t.id === beatTrack) ?? tracks.find((t) => t.role === 'broll') ?? tracks.find((t) => t.role === 'main') ?? tracks[0];
+  const music = useMemo(() => [...new Map(musicOn({ assets }, seq).map((m) => [m.asset.id, m.asset])).values()], [assets, seq]);
+  const { cuts, on, near } = useMemo(() => {
+    const gaps = offBeat(track ? cutsOf(track).map((c) => c.at) : [], beatFrames({ assets }, seq, Number(every))).filter((gap) => gap !== null);
+    return { cuts: gaps.length, on: gaps.filter((gap) => gap <= 1).length, near: gaps.filter((gap) => gap > 1 && gap <= within * seq.fps).length };
+  }, [track, assets, seq, every, within]);
+  const talks = useMemo(() => !!track && audibleClips({ assets }, seq).some((c) => c.track.id === track.id), [track, assets, seq]);
+  const known = music.some((asset) => asset.beats?.length);
+
+  const move = () => {
+    const done = run('snap_cuts_to_beat', { trackId: track!.id, every: Number(every), within });
+    if (!done) return;
+    const { moved } = done.output;
+    toast(moved ? `${plural(moved, 'cut')} moved to the beat.` : 'No cut had to move.', moved ? { tone: 'ok', action: { label: 'Undo', run: undo } } : { detail: 'They are on the beat, too far from one, or there is no spare footage beside them. Let them move further, or choose fewer beats.' });
+  };
+
+  if (!music.length) {
+    return (
+      <Section title="On the beat" about="Moves cuts to the nearest beat of the music, so the picture changes with it.">
+        <Button size="sm" icon={<Music size={13} />} onClick={() => openLeft('audio')}>Add music first</Button>
+      </Section>
+    );
+  }
+  return (
+    <Section title="On the beat" about="Moves cuts to the nearest beat of the music, so the picture changes with it.">
+      <ul className={css.music}>{music.map((asset) => <Tune key={asset.id} id={asset.id} name={asset.name} bpm={asset.bpm} known={!!asset.beats?.length} />)}</ul>
+      {tracks.length > 1 && <Row label="Cuts on"><Select label="Track whose cuts move" value={track?.id ?? null} options={tracks.map((t) => ({ value: t.id, label: t.name, about: plural(cutsOf(t).length, 'cut') }))} onChange={(id) => setCuts({ beatTrack: id })} /></Row>}
+      <Row label="To"><Segmented label="Which beats count" value={every} onChange={(value) => setCuts({ every: value })} options={[{ value: '1', label: 'Every beat' }, { value: '2', label: '2nd' }, { value: '4', label: '4th' }]} /></Row>
+      <Row label="At most" title="How far a cut may move"><SliderNumber label="How far a cut may move" value={within} min={0.05} max={1.5} step={0.05} digits={2} unit="s" onChange={(value) => setCuts({ within: value })} /></Row>
+      {talks && <p className={css.warn}><TriangleAlert size={13} />People talk on this track. Moving its cuts can clip a word.</p>}
+      <div className={css.go}>
+        <Button variant="primary" disabled={!track || !known} onClick={move}>Move the cuts</Button>
+        <p>{!track ? 'There are no cuts on this timeline yet.' : !known ? 'Find the beats of the music first.' : `${on} of ${cuts} on the beat${near ? `, ${near} within reach` : ''}`}</p>
+      </div>
+    </Section>
+  );
+}
+
+function Tune({ id, name, bpm, known }: { id: string; name: string; bpm: number | undefined; known: boolean }) {
+  const busy = useListening((s) => s[id] ?? false);
+  return (
+    <li>
+      <Music size={13} />
+      <span title={name}>{name}</span>
+      {known ? <small>{bpm ? `${Math.round(bpm)} BPM` : 'Beats found'}</small> : <Button size="sm" busy={busy} onClick={() => void findBeats(id)}>Find the beats</Button>}
+    </li>
+  );
+}
+
+const NONE: string[] = [];
+function PunchIns() {
+  const { strength, sentences } = useCuts();
+  const [busy, setBusy] = useState(false);
+  const seq = useSequence((s) => s);
+  const assets = useProject((p) => p.assets);
+  const selection = useProjectStore((s) => s.selection);
+  const talking = useMemo(() => audibleClips({ assets }, seq).filter(({ clip, track }) => clip.kind === 'video' && !track.locked).map((c) => c.clip), [assets, seq]);
+  const chosen = talking.filter((c) => selection.includes(c.id));
+  const clips = chosen.length > 1 || (sentences && chosen.length) ? chosen : talking;
+  const punched = useMemo(() => talking.filter((c) => c.motionLoop?.id === 'punch-in').map((c) => c.id), [talking]);
+  const unheard = useProjectStore((s) => (sentences ? [...new Set(clips.map((c) => c.assetId!))].filter((id) => !s.transcripts[id]).length : 0));
+
+  const punch = async () => {
+    setBusy(true);
+    try {
+      if (sentences && !(await ensureTranscripts([...new Set(clips.map((c) => c.assetId!))]))) return;
+      // Listening takes a while, and the clips may have changed since.
+      const ids = clips === chosen ? stillThere(clips) : NONE;
+      const done = run('punch_ins', { strength, splitSentences: sentences, ...(ids.length ? { clipIds: ids } : {}) });
+      if (done && !done.output.punchedIn) toast('There was no second clip to go closer on.', { detail: 'Turn on "New sentences too", so that there are cuts to do it at.' });
+    } catch (error) {
+      showError(error);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Section title="Punch-ins" about="Goes a little closer at every other cut. It hides jump cuts and keeps a still shot alive.">
+      <Row label="Closer by" title="100 % is a sixth larger"><SliderNumber label="How much closer" value={strength} min={0.2} max={2} step={0.05} scale={100} unit="%" onChange={(value) => setCuts({ strength: value })} /></Row>
+      <Toggle checked={sentences} onChange={(on) => setCuts({ sentences: on })} label="New sentences too" about={`Also cuts where a sentence begins, to have more places for it.${unheard ? ' Listens to the recording first.' : ''}`} />
+      <div className={css.go}>
+        <Button busy={busy} disabled={!talking.length} onClick={() => void punch()}>Punch in</Button>
+        {punched.length > 0 && <Button variant="ghost" onClick={() => run('set_motion', { clipIds: punched, loop: null })}>Take them off</Button>}
+        <p>{!talking.length ? 'Nobody talks on this timeline yet.' : clips === chosen ? `On ${plural(chosen.length, 'selected clip')}` : `On ${plural(talking.length, 'clip')} with a voice`}</p>
+      </div>
+    </Section>
+  );
+}
+
+const stillThere = (clips: Clip[]): string[] => {
+  const now = new Set(getSequence().tracks.flatMap((t) => t.clips.map((c) => c.id)));
+  return clips.map((c) => c.id).filter((id) => now.has(id));
+};

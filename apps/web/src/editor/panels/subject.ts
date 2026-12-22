@@ -23,7 +23,7 @@ export function useSubjects(): Clip[] {
 }
 
 export function nothingChosen(): void {
-  toast('Select a clip first.', { detail: 'Or put the playhead on one. You can also drag this onto a clip on the timeline.' });
+  toast('Select a clip with a picture first.', { detail: 'Or put the playhead on one. You can also drag this onto a clip on the timeline.' });
 }
 
 /** Where something new goes that has no length of its own: over the marked range, or from the playhead on. In seconds. */

@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import { makeTrack, numbered } from '../defaults';
+import { fontsOf } from '../fonts';
 import { type IdPrefix } from '../ids';
 import { framesToSeconds, secondsToFrames } from '../time';
 import { allClips, clipEnd, findClip, type ClipLocation } from '../timeline';
@@ -143,6 +144,14 @@ export class CommandContext {
   /** Tracks that ripple together. */
   editableTracks(): Track[] {
     return this.seq.tracks.filter((t) => this.canEdit(t));
+  }
+
+  /** The exact name of a font this project can use. Capitals do not matter. */
+  font(name: string): string {
+    const names = fontsOf(this.project.assets).map((f) => f.family);
+    const found = names.find((n) => n.toLowerCase() === name.trim().toLowerCase());
+    if (!found) throw new CommandError(`There is no font "${name}" here.`, `Use one of ${names.join(', ')}. More can be added as .ttf, .otf or .woff2 files in the media library.`);
+    return found;
   }
 
   asset(id: string): Asset {

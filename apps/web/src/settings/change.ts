@@ -6,12 +6,11 @@ import { showError, useApp } from '../state/app';
 export async function change(patch: SettingsPatch): Promise<void> {
   const before = useApp.getState().settings;
   if (!before) return;
-  const show = (settings: typeof before) => useApp.setState({ settings });
-  show({ ...before, ...patch });
+  useApp.setState({ settings: { ...before, ...patch, defaults: { ...before.defaults, ...patch.defaults } } });
   try {
-    show(await api.saveSettings(patch));
+    useApp.setState({ settings: await api.saveSettings(patch) });
   } catch (error) {
-    show(before);
+    useApp.setState({ settings: before });
     showError(error, 'That setting was not saved.');
   }
 }

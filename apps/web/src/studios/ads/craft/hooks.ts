@@ -23,7 +23,7 @@ export interface LibraryLine extends HookDraft {
 
 type Values = Partial<Record<string, string[]>>;
 
-function valuesFor(pattern: HookPattern, line: number, facts: Facts): Values {
+export function valuesFor(pattern: HookPattern, line: number, facts: Facts): Values {
   const harmless = HARMLESS[`${pattern.id}/${line}`] ?? {};
   const one = (value: string | null | undefined) => (value ? [value.replace(/[.\s]+$/, '')] : []);
   return {

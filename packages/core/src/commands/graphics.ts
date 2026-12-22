@@ -140,6 +140,7 @@ export const graphicsCommands = [
       beat: beat.optional(),
     }),
     run(ctx, input) {
+      if (input.style?.font) input.style.font = ctx.font(input.style.font);
       const p = titlePreset(input.preset);
       const clip = makeClip('text', {
         id: ctx.clipId(), name: input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor,
@@ -163,6 +164,7 @@ export const graphicsCommands = [
     description: 'Changes the wording, preset, style or wrap width of text clips. Move or resize them with set_clip.',
     input: z.object({ clipIds, text: z.string().min(1).max(1000).optional(), preset: preset.optional(), width: z.number().min(0.05).max(1).optional(), style: textStyle.optional() }),
     run(ctx, input) {
+      if (input.style?.font) input.style.font = ctx.font(input.style.font);
       for (const id of input.clipIds) {
         const { clip } = ctx.clip(id);
         if (!clip.text) throw new CommandError(`${id} is a ${clip.kind} clip, not text.`, clip.kind === 'caption' ? 'Use edit_caption for captions.' : '');
@@ -303,6 +305,7 @@ export const graphicsCommands = [
     description: `Restyles all captions, or only some when clipIds is given. Styles: ${captionList}. Changing maxWords needs add_captions to be run again.`,
     input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional(), reset: z.boolean().default(false).describe('With clipIds: these captions drop their own style and follow the others again.') }),
     run(ctx, input) {
+      if (input.style?.font) input.style.font = ctx.font(input.style.font);
       if (input.clipIds?.length) {
         for (const id of input.clipIds) {
           const { clip, track } = ctx.clip(id);

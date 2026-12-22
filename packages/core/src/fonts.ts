@@ -1,8 +1,12 @@
+import type { Asset, FontFile } from './types';
+
 export interface FontFamily {
   family: string;
   weights: number[];
   italic: boolean;
   mood: 'clean' | 'loud' | 'elegant' | 'playful' | 'technical';
+  /** Added by the person instead of shipped with the app. */
+  own?: boolean;
 }
 
 /** Fonts shipped with the app (all open licensed), so titles render the same on every machine and offline. */
@@ -27,9 +31,38 @@ export const FONTS: FontFamily[] = [
 
 export const FONT_NAMES = FONTS.map((f) => f.family);
 
+function weightsOf({ weight, maxWeight = weight }: FontFile): number[] {
+  const covered = [100, 200, 300, 400, 500, 600, 700, 800, 900].filter((w) => w >= weight && w <= maxWeight);
+  return covered.length ? covered : [weight];
+}
+
+/** The font files a project brought along, as families. Files of a built-in font add their weights to that one. */
+export function ownFonts(assets: Record<string, Asset>): FontFamily[] {
+  const families = new Map<string, FontFamily>();
+  for (const { font } of Object.values(assets)) {
+    if (!font) continue;
+    const known = families.get(font.family) ?? FONTS.find((f) => f.family === font.family) ?? { family: font.family, weights: [], italic: false, mood: 'clean' };
+    families.set(font.family, { ...known, own: true, italic: known.italic || font.italic, weights: [...new Set([...known.weights, ...weightsOf(font)])].sort((x, y) => x - y) });
+  }
+  return [...families.values()].sort((x, y) => x.family.localeCompare(y.family));
+}
+
+/** Every font a project can use, its own first. */
+export function fontsOf(assets: Record<string, Asset>): FontFamily[] {
+  const own = ownFonts(assets);
+  return [...own, ...FONTS.filter((f) => !own.some((o) => o.family === f.family))];
+}
+
+let fonts = FONTS;
+/** Fonts are registered with a browser page as a whole, so what is known about them is kept the same way. */
+export function registerFonts(list: FontFamily[]): void {
+  fonts = list;
+}
+export const fontFamily = (family: string): FontFamily | undefined => fonts.find((f) => f.family === family);
+
 /** Browsers fake missing weights by smearing the outline; snapping to a real one keeps type crisp. */
 export function nearestWeight(family: string, weight: number): number {
-  const font = FONTS.find((f) => f.family === family);
+  const font = fontFamily(family);
   if (!font) return weight;
   return font.weights.reduce((best, w) => (Math.abs(w - weight) < Math.abs(best - weight) ? w : best));
 }

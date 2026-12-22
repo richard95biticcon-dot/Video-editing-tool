@@ -87,6 +87,8 @@ interface Probed {
 
 const FRAME_RATES = [23.976, 24, 25, 29.97, 30, 47.952, 48, 50, 59.94, 60, 100, 119.88, 120, 240];
 const MAX_PIXELS = 300e6;
+/** Kinds of picture that smaller builds of ffmpeg leave out. */
+const NAMES: Record<string, string> = { svg: 'SVG drawings', av1: 'AV1 video', webp: 'WebP pictures', jpegxl: 'JPEG XL pictures', hevc: 'H.265 video' };
 const unsupported = (message: string, hint?: string): ServerError => new ServerError('unsupported', message, hint, 415);
 
 const number = (value: string | undefined): number | null => (value !== undefined && Number.isFinite(Number(value)) ? Number(value) : null);
@@ -145,6 +147,8 @@ function image(video: VideoFacts, still: Pick<Still, 'format' | 'demuxer'>): Fac
 
 async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | undefined): Promise<VideoFacts> {
   const pixels = s.pix_fmt ?? '';
+  const { decoders } = (await ffmpeg.info()) ?? {};
+  if (decoders && !decoders.has(s.codec_name!)) throw unsupported(`The ffmpeg on this computer cannot read ${NAMES[s.codec_name!] ?? s.codec_name}.`, `Install a full build of ffmpeg ("npm run doctor" shows how), or save the file as ${still ? 'PNG or JPEG' : 'MP4'}.`);
   if (!s.width || !s.height || !pixels) throw unsupported('The size of the picture could not be read, so the file is probably damaged.', 'Try to play it in another player. If it plays there, convert it to MP4 and import that.');
   if (s.width * s.height > MAX_PIXELS) throw unsupported(`This picture is too large (${s.width} x ${s.height}).`, 'Make it at most 16000 pixels wide and high.');
   const heif = still && /avif|heic/.test(still.format) ? await readHeif(path) : null;
@@ -164,7 +168,7 @@ async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | 
     colour: /rgb|bgr|gbr|pal8|xyz|^gray|^mono|^ya/.test(pixels) ? null : colourTags(s),
     mayBeClear: vp || /^(yuva|gbrap|rgba|bgra|argb|abgr|ya\d|ayuv|vuya|pal8)/.test(pixels),
     ...(heif?.clear ? { hiddenAlpha: true } : {}),
-    ...(decoder && (await ffmpeg.info())?.decoders.has(decoder) ? { decoder } : {}),
+    ...(decoder && decoders?.has(decoder) ? { decoder } : {}),
   };
 }
 

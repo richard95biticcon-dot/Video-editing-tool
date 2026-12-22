@@ -50,6 +50,9 @@ export function applyMotion(clips: Clip[], slot: Slot, id: string | null): void 
     return;
   }
   const next = id && !hasMotion(clips, slot, id) ? { id } : null;
-  const input = { clipIds: idsOf(clips), [slot === 'camera' ? 'loop' : slot]: next } as CommandInput<'set_motion'>;
+  // Taking away the loop must leave a camera move alone, and the other way round.
+  const changed = next ? clips : clips.filter((c) => moves([c], slot));
+  if (!changed.length) return;
+  const input = { clipIds: idsOf(changed), [slot === 'camera' ? 'loop' : slot]: next } as CommandInput<'set_motion'>;
   if (run('set_motion', input) && next) openSection('motion');
 }

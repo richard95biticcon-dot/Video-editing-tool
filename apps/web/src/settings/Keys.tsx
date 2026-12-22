@@ -1,12 +1,12 @@
 /** One row for every company whose models can be used, with the way to a key and back. */
-import type { ProviderId, ProviderStatus, Settings } from '@cutroom/core';
+import type { Capability, ProviderId, ProviderStatus, Settings } from '@cutroom/core';
 import { CircleAlert, CircleCheck, ExternalLink, KeyRound } from 'lucide-react';
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
-import { CAPABILITY_NAMES } from '../ai/generate';
 import { api, type ApiFailure } from '../lib/api';
 import { useApp } from '../state/app';
 import { Button, Input, Tag } from '../ui';
 import css from './settings.module.css';
+import { inWords } from './words';
 
 const FIRST: ProviderId[] = ['anthropic', 'fal'];
 const USEFUL: ProviderId[] = ['elevenlabs', 'pexels'];
@@ -37,14 +37,21 @@ function Group({ title, about, children }: { title: string; about?: string; chil
   );
 }
 
+const FREE: Partial<Record<Capability, string>> = {
+  transcribe: 'transcripts', voiceover: 'a computer voice', music: 'background music', 'sound-effect': 'sound effects', 'remove-background': 'cutting out products', 'remove-video-background': 'cutting out people',
+};
+
 /** What can be done before the first key. */
 function Free() {
   const models = useApp((s) => s.models);
-  const names = useMemo(() => [...new Set((models ?? []).filter((m) => m.free && m.available).map((m) => CAPABILITY_NAMES[m.capability].toLowerCase()))], [models]);
+  const names = useMemo(() => {
+    const free = new Set((models ?? []).filter((m) => m.free && m.available).map((m) => m.capability));
+    return (Object.keys(FREE) as Capability[]).filter((c) => free.has(c)).map((c) => FREE[c]!);
+  }, [models]);
   return (
     <div className={css.free}>
       <CircleCheck size={15} />
-      <p><b>Works without any key:</b> the whole editor, exports, and the templates in both studios{names.length > 0 && `. In a simple version also: ${names.join(', ')}`}.</p>
+      <p><b>Works without any key:</b> the whole editor, exports, and the templates in both studios{names.length > 0 && `. In a simpler form also ${inWords(names)}`}.</p>
     </div>
   );
 }

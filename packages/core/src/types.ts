@@ -121,6 +121,17 @@ export interface Asset {
   rights?: MediaRights;
   /** Shows a person who does not exist or did not do this. Several platforms and laws want that disclosed. */
   syntheticPerson?: boolean;
+  /** What a font file says about itself. */
+  font?: FontFile;
+}
+
+export interface FontFile {
+  /** Files with the same family name are the weights and slants of one font. */
+  family: string;
+  weight: number;
+  /** Set for a variable font, which covers every weight from `weight` up to this one. */
+  maxWeight?: number;
+  italic: boolean;
 }
 
 /** Where media came from and what it may be used for. */

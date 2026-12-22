@@ -51,6 +51,13 @@ const MATRIX: Record<string, string> = { bt709: 'bt709', smpte170m: 'smpte170m',
 /** Values with these tags are kept as they are, because every player and browser knows them. */
 const COMMON = new Set(['bt709', 'smpte170m', 'bt470bg']);
 
+/** The colours of a copy: those of the original when everybody knows them, otherwise BT.709. */
+export const colourOfCopy = ({ colour, hdr }: VideoFacts, clear: boolean): Colour => (colour && COMMON.has(colour.matrix) && !hdr && !clear ? colour : BT709);
+/** Tells the scale filter which matrix to undo. Older builds do not look for themselves, and nobody can when a file has no tags. */
+export const undo = (colour: Colour | null): string => (colour ? `:in_color_matrix=${MATRIX[colour.matrix] ?? 'bt709'}` : '');
+/** Older builds would read more than eight bits as if they were eight. */
+const ALPHA = 'format=rgba,alphaextract';
+
 const tags = (c: Colour): string[] => ['-colorspace', c.matrix, '-color_primaries', c.primaries, '-color_trc', c.transfer, '-color_range', 'tv'];
 const params = (c: Colour): string => `setparams=range=tv:color_primaries=${c.primaries}:color_trc=${c.transfer}:colorspace=${c.matrix}`;
 
@@ -88,10 +95,9 @@ export class Converter {
       const table = await hdrTable(this.tables, v.hdr);
       return { filters: [...start, `${scale}:in_color_matrix=bt2020:out_range=pc`, 'format=gbrp10le', `lut3d=${table}:interp=tetrahedral`, ...finish], colour: BT709 };
     }
-    const from = v.colour ? `:in_color_matrix=${MATRIX[v.colour.matrix] ?? 'bt709'}` : '';
-    if (clear) return { filters: [...start, `scale=iw:ih${from}:out_range=pc`, 'format=gbrap', 'premultiply=inplace=1', scale, 'unpremultiply=inplace=1', ...finish], colour: BT709 };
-    const colour = v.colour && COMMON.has(v.colour.matrix) ? v.colour : BT709;
-    return { filters: [...start, `${scale}${from}:out_color_matrix=${MATRIX[colour.matrix]}:out_range=tv`, 'format=yuv420p', 'setsar=1', params(colour)], colour };
+    const colour = colourOfCopy(v, clear);
+    if (clear) return { filters: [...start, `scale=iw:ih${undo(v.colour)}:out_range=pc`, 'format=gbrap', 'premultiply=inplace=1', scale, 'unpremultiply=inplace=1', ...finish], colour };
+    return { filters: [...start, `${scale}${undo(v.colour)}:out_color_matrix=${MATRIX[colour.matrix]}:out_range=tv`, 'format=yuv420p', 'setsar=1', params(colour)], colour };
   }
 
   /** Without this a picture that starts late would start up to half a millisecond off. */
@@ -139,7 +145,7 @@ export class Converter {
   async matte(source: Source, out: string, options: RunOptions = {}): Promise<void> {
     const v = source.facts.video!;
     const size = shortSide(v, MATTE_SIDE);
-    const filters = [...(v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : []), 'alphaextract', `scale=${size.width}:${size.height}:flags=bicubic:in_range=pc:out_range=tv`, 'format=yuv420p', 'setsar=1', params(BT709)];
+    const filters = [...(v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : []), ALPHA, `scale=${size.width}:${size.height}:flags=bicubic:in_range=pc:out_range=tv`, 'format=yuv420p', 'setsar=1', params(BT709)];
     await this.encode(source, size, out, 16, filters, BT709, options);
   }
 
@@ -148,7 +154,7 @@ export class Converter {
     const { video: v, kind, demuxer } = source.facts;
     if (!v?.mayBeClear || (/^vp[89]$/.test(v.codec) && !v.decoder)) return Boolean(v?.hiddenAlpha);
     const size = kind === 'image' ? '' : `,scale=${even(longSide(v, 480).width)}:${even(longSide(v, 480).height)}:flags=area`;
-    const args = [...(v.decoder ? ['-c:v', v.decoder] : []), ...fromUser(source.path, demuxer), '-map', `0:${v.index}`, ...(kind === 'image' ? ['-frames:v', '1'] : []), '-vf', `alphaextract${size}`, '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'];
+    const args = [...(v.decoder ? ['-c:v', v.decoder] : []), ...fromUser(source.path, demuxer), '-map', `0:${v.index}`, ...(kind === 'image' ? ['-frames:v', '1'] : []), '-vf', `${ALPHA}${size}`, '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'];
     for await (const chunk of this.ffmpeg.read(args, options)) if (chunk.some((alpha) => alpha < CLEAR_BELOW)) return true;
     return false;
   }
@@ -191,13 +197,13 @@ export class Converter {
   private async stillOutput({ path, facts }: Source, size: Size, clear: boolean, quality: number): Promise<string[]> {
     const v = facts.video!;
     const turn = facts.kind === 'image' && facts.demuxer ? TURN[await readOrientation(path, { format: facts.ext === 'jpg' ? 'jpeg' : facts.ext })] : '';
-    const from = v.hdr ? ':in_color_matrix=bt2020:out_range=pc' : v.colour ? `:in_color_matrix=${MATRIX[v.colour.matrix] ?? 'bt709'}` : '';
     const scale = `scale=${size.width}:${size.height}:flags=bicubic`;
-    const table = v.hdr ? ['format=gbrp10le', `lut3d=${await hdrTable(this.tables, v.hdr)}:interp=tetrahedral`] : [];
-    const start = [...(turn ? [turn] : []), ...(v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : [])];
-    if (clear) return ['-vf', [...start, `scale=iw:ih${from}`, 'format=gbrap', 'premultiply=inplace=1', scale, 'unpremultiply=inplace=1', 'format=rgba'].join(','), '-c:v', 'png', '-f', 'image2', '-update', '1'];
     // JPEG pictures are always BT.601 with full range.
-    return ['-vf', [...start, `${scale}${from}`, ...table, 'scale=out_color_matrix=bt601:out_range=pc', quality > 2 ? 'format=yuvj420p' : 'format=yuvj444p'].join(','), '-c:v', 'mjpeg', '-q:v', String(quality), '-f', 'image2', '-update', '1'];
+    const jpeg = 'out_color_matrix=bt601:out_range=pc';
+    const start = [...(turn ? [turn] : []), ...(v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : [])];
+    if (clear) return ['-vf', [...start, `scale=iw:ih${undo(v.colour)}`, 'format=gbrap', 'premultiply=inplace=1', scale, 'unpremultiply=inplace=1', 'format=rgba'].join(','), '-c:v', 'png', '-f', 'image2', '-update', '1'];
+    const steps = v.hdr ? [`${scale}:in_color_matrix=bt2020:out_range=pc`, 'format=gbrp10le', `lut3d=${await hdrTable(this.tables, v.hdr)}:interp=tetrahedral`, `scale=${jpeg}`] : [`${scale}${undo(v.colour)}:${jpeg}`];
+    return ['-vf', [...start, ...steps, quality > 2 ? 'format=yuvj420p' : 'format=yuvj444p'].join(','), '-c:v', 'mjpeg', '-q:v', String(quality), '-f', 'image2', '-update', '1'];
   }
 
   /** Small pictures in one image: tile n shows the frame at n x interval. Made from the small copy, which is quick to read. */

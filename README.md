@@ -7,10 +7,10 @@ It is being built. `docs/STATUS.md` says what works today.
 
 ## Set up on a Mac
 
-You need [Node](https://nodejs.org) 22.12 or newer.
+You need [Node](https://nodejs.org) 22.12 or newer. `npm run doctor` says what is missing.
 
 ```bash
-git clone https://github.com/richard95biticcon-dot/video-editing-tool.git
+git clone --branch claude/intelligent-noether-oa1kpq https://github.com/richard95biticcon-dot/video-editing-tool.git
 ```
 
 ```bash

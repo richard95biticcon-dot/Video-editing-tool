@@ -1,6 +1,6 @@
 /** The form behind everything the AI can make for a clip: the words, the model, its settings and the price. */
-import type { Capability, Job, ModelInfo } from '@cutroom/core';
-import { useMemo, type ReactNode } from 'react';
+import type { Asset, Capability, Job, ModelInfo } from '@cutroom/core';
+import { useMemo, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
 import { fittingSettings } from '../../ai/fitting';
 import type { Made, MakeRequest } from '../../ai/generate';
@@ -9,10 +9,11 @@ import { showError } from '../../state/app';
 import { cancelJob } from '../../state/tasks';
 import { Button, Progress, Row, TextArea } from '../../ui';
 import css from './making.module.css';
+import { Points } from './Points';
 import { follow, useStartedJob } from './remake';
 
-/** Which part of a recording to use follows from the clip, and a seed is for another day. */
-const NOT_SHOWN = ['from', 'to', 'seed'];
+/** Which part of a recording to use follows from the clip, points are clicked on the picture, and a seed is for another day. */
+const NOT_SHOWN = ['from', 'to', 'seed', 'points'];
 
 interface Draft {
   /** Null: the best one there is a key for. */
@@ -33,7 +34,7 @@ export interface Words {
   ideas?: readonly (readonly [name: string, text: string])[];
 }
 
-export interface MakeFormProps {
+interface MakeFormProps {
   /** Tells the forms apart. */
   id: string;
   /** What it is made for, so that a running task shows up in the right place again. */
@@ -46,6 +47,8 @@ export interface MakeFormProps {
   fitting?: (model: ModelInfo) => Settings;
   /** Seconds the result should cover. */
   seconds?: number;
+  /** The picture it works on, for models that have to be shown what to keep. */
+  picture?: Asset;
   /** Adds what it works on and what it is called. */
   complete: (request: MakeRequest) => MakeRequest;
   /** What is still to do before it can start. */
@@ -56,10 +59,11 @@ export interface MakeFormProps {
   children?: ReactNode;
 }
 
-export function MakeForm({ id, target, capability, words, start, fitting, seconds, complete, missing, action, onMade, children }: MakeFormProps) {
+export function MakeForm({ id, target, capability, words, start, fitting, seconds, picture, complete, missing, action, onMade, children }: MakeFormProps) {
   const draft = useDrafts((s) => s[id]) ?? { ...EMPTY, ...start };
   const change = (patch: Partial<Draft>) => useDrafts.setState({ [id]: { ...draft, ...patch } });
   const model = useModel(capability, draft.modelId);
+  const [points, setPoints] = useState('');
   const key = `${target} ${id}`;
   const job = useStartedJob(key);
   const prompt = words ? draft.prompt.trim() : '';
@@ -68,8 +72,9 @@ export function MakeForm({ id, target, capability, words, start, fitting, second
 
   const known = Object.fromEntries(Object.entries(draft.values).filter(([name]) => model.params.some((p) => p.key === name)));
   const shown: Settings = { ...base, ...known };
-  const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : undefined);
-  const request = why ? null : complete({ capability, modelId: model.id, params: shown, ...(prompt ? { prompt } : {}) });
+  const pointing = picture && model.params.some((p) => p.key === 'points');
+  const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : pointing && !points ? 'Click on the picture first' : undefined);
+  const request = why ? null : complete({ capability, modelId: model.id, params: { ...shown, ...(pointing ? { points } : {}) }, ...(prompt ? { prompt } : {}) });
   return (
     <div className={css.form}>
       {words && (
@@ -80,6 +85,7 @@ export function MakeForm({ id, target, capability, words, start, fitting, second
       )}
       {children}
       <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={(modelId) => change({ modelId, values: {} })} /></Row>
+      {pointing && <Points asset={picture} value={points} onChange={setPoints} />}
       <ModelSettings model={model} values={shown} omit={NOT_SHOWN} onChange={(next) => change({ values: Object.fromEntries(Object.entries(next).filter(([name, value]) => name in known || value !== base[name])) })} />
       {job ? <Making job={job} /> : (
         <MakeButton

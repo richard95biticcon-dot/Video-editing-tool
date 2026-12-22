@@ -1,6 +1,6 @@
 /** What an ad would look like if it were built now. It is made on a copy, with the same command that builds the real one, so what is shown is what comes out. */
-import { captionPreset, runCommand, type AdHook, type AdScript, type Project, type Transcripts } from '@cutroom/core';
-import { paceOf, secondsFor } from '../craft/script';
+import { captionPreset, runCommand, speakingSeconds, type AdHook, type AdScript, type Project, type Transcripts } from '@cutroom/core';
+import { beatTimes } from '../craft/timing';
 
 export interface Draft {
   project: Project;
@@ -41,30 +41,19 @@ function onCopy(project: Project, transcripts: Transcripts, work: (step: (name: 
  */
 export function adDraft(project: Project, transcripts: Transcripts, script: AdScript, hook: AdHook | null, aspect = '9:16'): Draft | null {
   const { ad, assets } = project;
-  const pace = paceOf(ad.voice.speed);
   const most = captionPreset(ad.captionPreset).maxWords;
   return onCopy(project, transcripts, (step) => {
     const built = step('build_ads', { scriptIds: [script.id], hookIds: hook ? [hook.id] : [], aspects: [aspect] }) as { sequences: { sequenceId: string }[] };
-    const lines: Line[] = [];
-    let at = 0;
-    script.beats.forEach((beat, i) => {
-      const { vo, voAssetId } = i === 0 && hook ? { vo: hook.verbal, voAssetId: hook.voAssetId } : beat;
-      const voice = voAssetId ? assets[voAssetId] : undefined;
-      const last = i === script.beats.length - 1;
-      const heard = voice && voice.duration > 0 ? voice.duration : null;
-      // The builder's own rule for how long a beat lasts.
-      const seconds = Math.max(heard !== null ? heard + (last ? 0.6 : 0.1) : beat.seconds, beat.role === 'cta' ? 1.8 : 0.5);
-      if (vo.trim() && heard === null) lines.push(...pages(vo, at, Math.min(seconds, secondsFor(vo, pace)), most));
-      at += seconds;
-    });
-    if (lines.length) step('write_captions', { lines, preset: ad.captionPreset, replace: lines.length > 0 && !script.beats.some((b) => b.voAssetId) && !hook?.voAssetId });
+    const times = beatTimes(ad, assets, script, hook);
+    const lines = times.filter((t) => t.vo.trim() && !t.voAssetId).flatMap((t) => pages(t.vo, t.start, Math.min(t.seconds, speakingSeconds(t.vo, ad.voice.speed)), most));
+    if (lines.length) step('write_captions', { lines, preset: ad.captionPreset, replace: times.every((t) => !t.voAssetId) });
     return built.sequences[0]!.sequenceId;
   });
 }
 
 /** Only the opening. `stand` is shown while the hook has no picture of its own. */
 export function hookDraft(project: Project, transcripts: Transcripts, hook: AdHook, stand: { assetId: string; sourceIn: number } | null, aspect = '9:16'): Draft | null {
-  const seconds = Math.max(2.5, secondsFor(hook.verbal, paceOf(project.ad.voice.speed)) + 0.4);
+  const seconds = Math.max(2.5, speakingSeconds(hook.verbal, project.ad.voice.speed) + 0.4);
   const only: AdScript = {
     id: 'scr_opening', title: 'Opening', structureId: 'custom', angleId: hook.angleId, seconds, origin: 'human',
     beats: [{ id: 'bea_opening', role: 'hook', name: 'Hook', vo: '', overlay: '', visual: '', shotId: null, seconds, source: stand ? 'footage' : 'text', assetId: stand?.assetId ?? null, sourceIn: stand?.sourceIn ?? 0, voAssetId: null, jobId: null }],

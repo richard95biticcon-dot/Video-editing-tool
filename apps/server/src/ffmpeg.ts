@@ -27,6 +27,7 @@ const INSTALL: Partial<Record<NodeJS.Platform, string>> = {
   win32: 'Install it with "winget install Gyan.FFmpeg", then open a new terminal and start Cutroom again.',
 };
 const missing = () => new ServerError('no_ffmpeg', 'ffmpeg is not installed, and Cutroom needs it to read and write media.', INSTALL[process.platform] ?? 'Install it with your package manager, for example "sudo apt install ffmpeg", then restart Cutroom.', 503);
+const crashed = () => new ServerError('ffmpeg', 'ffmpeg crashed on this file.', 'Try again. If it happens every time, install a current ffmpeg ("npm run doctor" shows how), or convert the file with another program first.', 422);
 
 const PLAIN: [RegExp, (match: RegExpExecArray) => ServerError][] = [
   [/No space left on device|Disk quota exceeded/i, () => new ServerError('disk_full', 'The disk is full.', 'Free some space, then try again.', 500)],
@@ -76,6 +77,9 @@ export interface FfmpegInfo {
   /** Newer builds can store the start of a track more exactly than to the millisecond. */
   movieTimescale: boolean;
 }
+
+/** The Linux builds that come with npm install crash when they load character sets of the system, as they do for every .ts file. */
+const ENV = { ...process.env, GCONV_PATH: '/nonexistent' };
 
 const everyone = new Set<ChildProcess>();
 process.once('exit', () => everyone.forEach((child) => killGroup(child)));
@@ -161,7 +165,7 @@ export class Ffmpeg {
     if (!program) throw missing();
     signal?.throwIfAborted();
     // Its own process group, so that Ctrl+C in the terminal reaches only the server, which then stops these in order.
-    const child = spawn(program, args, { stdio: [stdin ? 'pipe' : 'ignore', 'pipe', 'pipe'], detached: !WINDOWS, windowsHide: true, cwd });
+    const child = spawn(program, args, { stdio: [stdin ? 'pipe' : 'ignore', 'pipe', 'pipe'], detached: !WINDOWS, windowsHide: true, cwd, env: ENV });
     this.track(child);
     let stderr = '';
     child.stderr!.setEncoding('utf8').on('data', (text: string) => (stderr = (stderr + text).slice(-20_000)));
@@ -176,7 +180,7 @@ export class Ffmpeg {
     const limit = setTimeout(() => kill(new ServerError('timeout', 'ffmpeg took far too long and was stopped.', undefined, 422)), limitMs);
     const ended = new Promise<void>((resolve, reject) => {
       child.once('error', (error: NodeJS.ErrnoException) => reject(error.code === 'ENOENT' ? missing() : error));
-      child.once('close', (code) => (reason ? reject(reason) : code === 0 ? resolve() : reject(explain(stderr, program === this.ffprobe ? 'ffprobe' : 'ffmpeg'))));
+      child.once('close', (code, by) => (reason ? reject(reason) : code === 0 ? resolve() : reject(by ? crashed() : explain(stderr, program === this.ffprobe ? 'ffprobe' : 'ffmpeg'))));
     }).finally(() => {
       clearTimeout(limit);
       signal?.removeEventListener('abort', onAbort);
@@ -224,11 +228,12 @@ async function readInfo(program: string): Promise<FfmpegInfo | null> {
   const ask = (...args: string[]) => new Promise<string>((done) => execFile(program, ['-hide_banner', ...args], { maxBuffer: 8e6, windowsHide: true }, (_error, stdout) => done(stdout)));
   const [version, encoders, decoders, filters, help, mp4] = await Promise.all([ask('-version'), ask('-encoders'), ask('-decoders'), ask('-filters'), ask('-h', 'long'), ask('-h', 'muxer=mp4')]);
   if (!version) return null;
-  const names = (list: string, column: RegExp) => new Set(list.split('\n').flatMap((line) => column.exec(line)?.[1] ?? []));
+  const names = (list: string, columns: RegExp) => new Set(list.split('\n').flatMap((line) => columns.exec(line)?.slice(1).filter(Boolean) ?? []));
   return {
     version: /version (\S+)/.exec(version)?.[1] ?? 'unknown',
     encoders: names(encoders, /^ [VAS][.\w]{5} (\S+)/),
-    decoders: names(decoders, /^ [VAS][.\w]{5} (\S+)/),
+    // "libdav1d   dav1d AV1 decoder by VideoLAN (codec av1)" counts for both names.
+    decoders: names(decoders, /^ [VAS][.\w]{5} (\S+)(?:.*\(codec (\w+)\))?/),
     filters: names(filters, /^ [.\w]{2,3} (\w+)/),
     passthrough: [/^-fps_mode/m.test(help) ? '-fps_mode' : '-vsync', 'passthrough'],
     movieTimescale: mp4.includes('-movie_timescale'),

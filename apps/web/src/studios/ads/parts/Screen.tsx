@@ -13,21 +13,23 @@ export interface ScreenProps {
   draft: Draft | null;
   /** Another subject starts over. A new version of the same one goes on where it was. */
   subject: string;
-  /** Play the first seconds only. */
-  seconds?: number;
+  /** Where to rest and to start from, in seconds. */
+  from?: number;
   /** Shade what the app's own buttons cover. */
   zones?: boolean;
   bar?: boolean;
   onPlaying?: (playing: boolean) => void;
+  /** Called with the seconds on every new frame. */
+  onTime?: (seconds: number) => void;
   /** Drawn over the picture, which is `--k` screen pixels wide for every pixel of a 1080 pixel wide frame. */
   children?: ReactNode;
 }
 
-/** The moment to rest on: the words are up, and nothing is animating any more. */
+/** How far into a beat to rest: the words are up, and nothing is animating any more. */
 const REST = 0.9;
 
 /** Plays a sequence that may only exist on paper, at the size there is room for. */
-export function Screen({ draft, subject, seconds, zones, bar, onPlaying, children }: ScreenProps) {
+export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime, children }: ScreenProps) {
   const area = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [room, setRoom] = useState({ width: 0, height: 0 });
@@ -36,12 +38,14 @@ export function Screen({ draft, subject, seconds, zones, bar, onPlaying, childre
   const [state, setState] = useState({ playing: false, waiting: false });
   const [frame, setFrame] = useState(0);
   const resting = useRef(true);
-  const shownSubject = useRef('');
+  const shownPlace = useRef('');
   const seq = draft?.project.sequences[draft.sequenceId];
   const size = seq ?? ASPECTS['9:16']!;
   const fps = seq ? exactFps(seq.fps) : 30;
-  const whole = seq ? sequenceDuration(seq) : 0;
-  const length = seconds ? Math.min(whole, Math.round(seconds * fps)) : whole;
+  const length = seq ? sequenceDuration(seq) : 0;
+  const start = Math.min(Math.round(from * fps), Math.max(0, length - 1));
+  const latest = useRef({ onTime, fps });
+  latest.current = { onTime, fps };
 
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setRoom({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
@@ -59,7 +63,13 @@ export function Screen({ draft, subject, seconds, zones, bar, onPlaying, childre
       setProblem((error as Error).message);
       return;
     }
-    const stops = [made.on('frame', setFrame), made.on('state', ({ playing, waiting }) => setState({ playing, waiting }))];
+    const stops = [
+      made.on('frame', (now) => {
+        setFrame(now);
+        latest.current.onTime?.(now / latest.current.fps);
+      }),
+      made.on('state', ({ playing, waiting }) => setState({ playing, waiting })),
+    ];
     setPlayer(made);
     return () => {
       for (const stop of stops) stop();
@@ -72,13 +82,18 @@ export function Screen({ draft, subject, seconds, zones, bar, onPlaying, childre
   useEffect(() => {
     if (!player || !draft || !seq) return;
     player.load(draft.project, draft.sequenceId);
-    if (shownSubject.current !== subject) {
-      player.pause();
-      resting.current = true;
-      shownSubject.current = subject;
+    const place = `${subject} ${from}`;
+    if (shownPlace.current !== place) {
+      // Going to another beat while it plays goes on playing there.
+      if (player.state.playing && shownPlace.current.startsWith(`${subject} `)) player.play({ from: start });
+      else {
+        player.pause();
+        resting.current = true;
+      }
+      shownPlace.current = place;
     }
-    if (resting.current) player.seek(Math.min(Math.round(REST * fps), Math.max(0, length - 1)));
-  }, [player, draft, subject]);
+    if (resting.current) player.seek(Math.min(start + Math.round(REST * fps), Math.max(0, length - 1)));
+  }, [player, draft, subject, from]);
 
   useEffect(() => {
     if (!player || !shown.width) return;
@@ -90,7 +105,7 @@ export function Screen({ draft, subject, seconds, zones, bar, onPlaying, childre
   const toggle = () => {
     if (!player || !length) return;
     if (state.playing) return player.pause();
-    player.play({ from: resting.current || frame >= length - 2 ? 0 : frame, to: length });
+    player.play({ from: resting.current ? start : frame >= length - 2 ? 0 : frame });
     resting.current = false;
   };
   const go = (to: number) => {
@@ -117,7 +132,7 @@ export function Screen({ draft, subject, seconds, zones, bar, onPlaying, childre
       </div>
       {bar && (
         <div className={css.bar}>
-          <span>{clock(Math.floor((resting.current ? 0 : frame) / fps))}</span>
+          <span>{clock(Math.floor((resting.current ? start : frame) / fps))}</span>
           <div
             role="slider"
             tabIndex={0}
@@ -138,7 +153,7 @@ export function Screen({ draft, subject, seconds, zones, bar, onPlaying, childre
               go(frame + by * fps);
             }}
           >
-            <i style={{ width: `${resting.current ? 0 : Math.min(1, frame / Math.max(1, length - 1)) * 100}%` }} />
+            <i style={{ width: `${Math.min(1, (resting.current ? start : frame) / Math.max(1, length - 1)) * 100}%` }} />
           </div>
           <span>{clock(length / fps)}</span>
         </div>

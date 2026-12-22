@@ -4,11 +4,11 @@ import { ExternalLink, FolderSearch, Replace } from 'lucide-react';
 import { useState } from 'react';
 import { pickAsset } from '../../kit';
 import { bytes, clock } from '../../lib/format';
-import { liveEdit, run, useProject, useSequence } from '../../state/project';
+import { endLive, liveEdit, run, useProject, useSequence } from '../../state/project';
 import { showInLibrary } from '../../state/view';
-import { Button, IconButton, Input, NumberField } from '../../ui';
+import { Button, IconButton, Input } from '../../ui';
 import { assetOf } from './clips';
-import { Actions, Line, ToggleRow, plain } from './fields';
+import { Actions, Line, SliderRow, ToggleRow, plain } from './fields';
 import css from './inspector.module.css';
 import { Group, Part, Section } from './section';
 
@@ -56,26 +56,20 @@ function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string 
 /** Which part of the file plays. The clip keeps its place and its length. */
 function Range({ clip, asset }: { clip: Clip; asset: Asset }) {
   const fps = useSequence((s) => exactFps(s.fps));
-  const span = sourceSpan(clip, fps);
-  const latest = Math.max(0, asset.duration - span);
+  const latest = Math.max(0, asset.duration - sourceSpan(clip, fps));
   const { sourceIn } = clip;
-  // The amount to slip is measured from where the clip stood when the change began.
+  // Each step of a drag is worked out from where the clip stood when it began.
   const [from, setFrom] = useState<number | null>(null);
   const start = from ?? sourceIn;
-  const p = plain<number>(sourceIn, (value) => {
+  const set = (value: number) => {
     setFrom(start);
     liveEdit(`source ${clip.id}`, [{ name: 'slip_clip', input: { clipId: clip.id, by: value - start } }]);
-  });
-  const done = () => {
-    setFrom(null);
-    p.done();
   };
-  return (
-    <Line label="Plays from" words="source in slip start offset" title="Shows another part of the file without moving the clip (slip)">
-      <NumberField label="Plays from" value={sourceIn} min={0} max={latest} step={1 / fps} digits={2} unit="s" onChange={p.set} onDone={done} disabled={latest === 0} />
-      <span className={css.fact}>to {(sourceIn + span).toFixed(2)} of {asset.duration.toFixed(2)} s</span>
-    </Line>
-  );
+  const done = () => {
+    endLive();
+    setFrom(null);
+  };
+  return <SliderRow label="Plays from" words="source in slip start offset" title="Shows another part of the file without moving the clip (slip)" min={0} max={latest} step={1 / fps} digits={2} unit="s" disabled={latest < 1 / fps} property={plain<number>(sourceIn, set, done)} />;
 }
 
 const FIELDS: { key: keyof MediaRights; label: string; example: string; words?: string }[] = [

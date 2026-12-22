@@ -27,6 +27,31 @@
   background: var(--ai-soft);
   color: var(--text);
 }
+.points {
+  position: relative;
+  width: 100%;
+  margin: 4px auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: crosshair;
+}
+.points > span {
+  position: absolute;
+  inset: 0;
+}
+.points > i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  border: 2px solid var(--bg-0);
+  border-radius: 50%;
+  background: var(--ok);
+  pointer-events: none;
+}
+.points > i[data-out] {
+  background: var(--danger);
+}
 .about {
   padding-bottom: 6px;
   color: var(--text-3);
@@ -87,6 +112,7 @@
   color: var(--text-3);
 }
 .origin blockquote {
+  margin: 0;
   padding-left: 10px;
   border-left: 2px solid var(--ai-line);
   color: var(--text-2);
