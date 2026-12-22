@@ -1,0 +1,330 @@
+/** Titles, shapes, colour cards, adjustment layers and captions. */
+import { z } from 'zod';
+import { CAPTION_PRESETS, captionPreset, pageWords, retimeWords, wordsText } from '../captions';
+import { makeClip, makeTrack } from '../defaults';
+import { nearestWeight } from '../fonts';
+import { motionPreset } from '../motion';
+import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
+import { clearRange, clipEnd, insertClip } from '../timeline';
+import { timelineWords } from '../transcripts';
+import type { CaptionStyle, Clip, ShapeContent, TextStyle, Track, TranscriptWord } from '../types';
+import { command, CommandError, type CommandContext } from './define';
+import { putClip } from './edit';
+import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle } from './schemas';
+
+type StylePatch = z.output<typeof textStyle>;
+
+/** Merges a partial style, including its nested stroke, shadow and box. */
+export function mergeStyle<T extends TextStyle>(base: T, changes: StylePatch & Record<string, unknown>): T {
+  const { stroke: s, shadow, box, ...rest } = changes;
+  const out = { ...base, ...Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)) } as T;
+  if (s) out.stroke = { ...base.stroke, ...s };
+  if (shadow) out.shadow = { ...base.shadow, ...shadow };
+  if (box) out.box = { ...base.box, ...box };
+  if (changes.font || changes.weight) out.weight = nearestWeight(out.font, out.weight);
+  return out;
+}
+
+const preset = z.enum(TITLE_PRESETS.map((p) => p.id) as [string, ...string[]]);
+const captionPresetId = z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]);
+const presetList = TITLE_PRESETS.map((p) => `${p.id} (${p.group.toLowerCase()}, e.g. "${p.sample.replace(/\n/g, ' / ')}")`).join('; ');
+const captionList = CAPTION_PRESETS.map((p) => `${p.id}: ${p.use}`).join('; ');
+
+function motions(ctx: CommandContext, clip: Clip, input: { in?: z.output<typeof motionIn> | null | undefined; out?: z.output<typeof motionIn> | null | undefined; loop?: z.output<typeof motionLoop> | null | undefined }): void {
+  for (const [key, value] of [['motionIn', input.in], ['motionOut', input.out], ['motionLoop', input.loop]] as const) {
+    if (value === null) delete clip[key];
+    if (!value) continue;
+    const def = motionPreset(value.id)!;
+    clip[key] = { id: value.id, duration: Math.max(1, Math.min(def.kind === 'loop' ? Infinity : clip.duration, ctx.frames(value.seconds ?? def.seconds) || clip.duration)), strength: value.strength ?? 1 };
+  }
+}
+
+function captionTrack(ctx: CommandContext): Track {
+  const existing = ctx.seq.tracks.find((t) => t.role === 'captions' && ctx.canEdit(t));
+  if (existing) return existing;
+  const track = makeTrack('video', { id: ctx.newId('trk'), role: 'captions' });
+  ctx.seq.tracks.splice(ctx.seq.tracks.filter((t) => t.kind === 'video').length, 0, track);
+  return ctx.seq.tracks.find((t) => t.id === track.id)!;
+}
+
+function setTrackPreset(track: Track, id: string): void {
+  const old = track.captionStyle;
+  const next = captionPreset(id);
+  // Someone who has moved the captions out of the way of a face does not want them to jump back with a new font.
+  track.captionStyle = old && old.preset !== id && old.y !== captionPreset(old.preset).y ? { ...next, y: old.y } : next;
+}
+
+/** Lays spoken words out as caption clips on a track, replacing what was there in the same time span. */
+export function layCaptions(ctx: CommandContext, track: Track, words: TranscriptWord[], maxWords: number): string[] {
+  const style = track.captionStyle!;
+  const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;
+  const ids: string[] = [];
+  let cursor = 0;
+  for (const page of pageWords(words, { maxWords, maxChars: Math.max(8, maxChars) })) {
+    const start = Math.max(cursor, ctx.frames(page.start));
+    const end = Math.max(start + 1, ctx.frames(page.end));
+    const origin = start / (ctx.frames(1000) / 1000);
+    const clip = makeClip('caption', {
+      id: ctx.clipId(), start, duration: end - start, name: wordsText(page.words), origin: ctx.actor,
+      caption: { words: page.words.map((w) => ({ text: w.text.trim(), start: w.start - origin, end: w.end - origin })), style: {} },
+    });
+    clearRange(track, start, end, ctx.fps, ctx.clipId);
+    insertClip(track, clip);
+    ids.push(clip.id);
+    cursor = end;
+  }
+  return ids;
+}
+
+export const graphicsCommands = [
+  command({
+    name: 'add_text', title: 'Add text', group: 'text',
+    description: `Puts on-screen text on the timeline. Pick the preset by the job the text does, then override details if needed. Wrap words in *asterisks* to colour them with the accent. Keep it to 9 words or fewer so it reads on a phone. Presets: ${presetList}.`,
+    input: z.object({
+      text: z.string().min(1).max(1000),
+      at,
+      duration: z.number().min(0.1).max(3600).default(3),
+      preset: preset.default('headline'),
+      x: z.number().min(-1).max(1).optional(),
+      y: z.number().min(-1).max(1).optional().describe('Fraction of the frame from its centre, down is positive. Safe area on vertical video is roughly -0.35 to 0.25.'),
+      width: z.number().min(0.05).max(1).optional().describe('Wrap width as a fraction of the frame.'),
+      style: textStyle.optional(),
+      in: motionIn.nullable().optional(),
+      out: motionIn.nullable().optional(),
+      loop: motionLoop.nullable().optional(),
+      trackId: z.string().optional(),
+      beat: beat.optional(),
+    }),
+    run(ctx, input) {
+      const p = titlePreset(input.preset);
+      const clip = makeClip('text', {
+        id: ctx.clipId(), name: input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor,
+        text: { text: input.text, width: input.width ?? p.width, style: mergeStyle(mergeStyle(DEFAULT_TEXT_STYLE, p.style), input.style ?? {}) },
+        ...(input.beat ? { beat: input.beat } : {}),
+      });
+      clip.transform.x = input.x ?? p.x ?? 0;
+      clip.transform.y = input.y ?? p.y;
+      motions(ctx, clip, {
+        in: input.in === undefined && p.motionIn ? { id: p.motionIn } : input.in,
+        out: input.out === undefined && p.motionOut ? { id: p.motionOut } : input.out,
+        loop: input.loop === undefined && p.motionLoop ? { id: p.motionLoop } : input.loop,
+      });
+      putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
+      return ctx.describe(clip.id);
+    },
+  }),
+
+  command({
+    name: 'set_text', title: 'Edit text', group: 'text',
+    description: 'Changes the wording, preset, style or wrap width of text clips. Move or resize them with set_clip.',
+    input: z.object({ clipIds, text: z.string().min(1).max(1000).optional(), preset: preset.optional(), width: z.number().min(0.05).max(1).optional(), style: textStyle.optional() }),
+    run(ctx, input) {
+      for (const id of input.clipIds) {
+        const { clip } = ctx.clip(id);
+        if (!clip.text) throw new CommandError(`${id} is a ${clip.kind} clip, not text.`, clip.kind === 'caption' ? 'Use edit_caption for captions.' : '');
+        if (input.preset) clip.text.style = mergeStyle(DEFAULT_TEXT_STYLE, titlePreset(input.preset).style);
+        if (input.text !== undefined) {
+          clip.text.text = input.text;
+          clip.name = input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60);
+        }
+        if (input.width !== undefined) clip.text.width = input.width;
+        if (input.style) clip.text.style = mergeStyle(clip.text.style, input.style);
+        for (const key of ['size', 'tracking'] as const) if (input.style?.[key] !== undefined) delete clip.keyframes[`text.style.${key}`];
+      }
+      return { changed: input.clipIds };
+    },
+  }),
+
+  command({
+    name: 'add_shape', title: 'Add shape', group: 'text',
+    description: 'Adds a shape: rect, ellipse, triangle, line, arrow, star, or progress (a bar that fills over the length of the clip). Width and height are fractions of the frame.',
+    input: z.object({
+      shape: z.enum(['rect', 'ellipse', 'triangle', 'line', 'arrow', 'star', 'progress']),
+      at, duration: z.number().min(0.1).max(3600).default(3),
+      x: z.number().min(-2).max(2).default(0), y: z.number().min(-2).max(2).default(0),
+      width: z.number().min(0.001).max(3).default(0.4), height: z.number().min(0.001).max(3).optional(),
+      rotation: z.number().min(-360).max(360).default(0),
+      fill: hex.default('#d7f64a'), fillTo: hex.optional(), stroke: stroke.optional(), radius: z.number().min(0).max(999).default(0), opacity: z.number().min(0).max(1).default(1),
+      in: motionIn.nullable().optional(), out: motionIn.nullable().optional(), loop: motionLoop.nullable().optional(),
+      trackId: z.string().optional(),
+    }),
+    run(ctx, input) {
+      const ratio = ctx.seq.width / ctx.seq.height;
+      const height = input.height ?? (input.shape === 'progress' ? 0.008 : input.shape === 'line' ? 0.006 : input.shape === 'arrow' ? input.width * ratio * 0.4 : input.width * ratio);
+      const shape: ShapeContent = { shape: input.shape, width: input.width, height, fill: input.fill, stroke: { color: '#ffffff', width: 0, ...input.stroke }, radius: input.radius, ...(input.fillTo ? { fillTo: input.fillTo } : {}) };
+      const clip = makeClip('shape', { id: ctx.clipId(), name: input.shape, start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor, shape, opacity: input.opacity });
+      Object.assign(clip.transform, { x: input.x, y: input.y, rotation: input.rotation });
+      motions(ctx, clip, input);
+      putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
+      return ctx.describe(clip.id);
+    },
+  }),
+
+  command({
+    name: 'set_shape', title: 'Edit shape', group: 'text',
+    description: 'Changes the size, colours or corners of shape clips.',
+    input: z.object({ clipIds, width: z.number().min(0.001).max(3).optional(), height: z.number().min(0.001).max(3).optional(), fill: hex.optional(), fillTo: hex.nullable().optional(), stroke: stroke.optional(), radius: z.number().min(0).max(999).optional() }),
+    run(ctx, input) {
+      for (const id of input.clipIds) {
+        const { clip } = ctx.clip(id);
+        if (!clip.shape) throw new CommandError(`${id} is a ${clip.kind} clip, not a shape.`);
+        for (const key of ['width', 'height', 'fill', 'radius'] as const) if (input[key] !== undefined) (clip.shape as unknown as Record<string, unknown>)[key] = input[key];
+        if (input.fillTo === null) delete clip.shape.fillTo;
+        else if (input.fillTo) clip.shape.fillTo = input.fillTo;
+        if (input.stroke) Object.assign(clip.shape.stroke, input.stroke);
+      }
+      return { changed: input.clipIds };
+    },
+  }),
+
+  command({
+    name: 'add_solid', title: 'Add colour card', group: 'text',
+    description: 'Adds a full-frame colour, for backgrounds behind cut-out products, end cards and flashes.',
+    input: z.object({ color: hex, at, duration: z.number().min(0.03).max(3600).default(3), trackId: z.string().optional(), role: z.enum(['main', 'broll', 'overlay']).default('main'), mode: z.enum(['place', 'append', 'insert', 'overwrite']).default('place'), beat: beat.optional() }),
+    run(ctx, input) {
+      const clip = makeClip('solid', { id: ctx.clipId(), name: `Colour ${input.color}`, start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), fill: input.color, origin: ctx.actor, ...(input.beat ? { beat: input.beat } : {}) });
+      putClip(ctx, clip, { role: input.role, mode: input.mode, ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
+      return ctx.describe(clip.id);
+    },
+  }),
+
+  command({
+    name: 'add_adjustment', title: 'Add adjustment layer', group: 'text',
+    description: 'Adds an empty layer whose colour and effects apply to everything beneath it for a stretch of time.',
+    input: z.object({ at, duration: z.number().min(0.03).max(7200) }),
+    run(ctx, input) {
+      const clip = makeClip('adjustment', { id: ctx.clipId(), name: 'Adjustment', start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor });
+      const { tracks } = ctx.seq;
+      // It has to sit above the picture but below text and captions, or it would grade the type as well.
+      const free = tracks.find((t) => t.kind === 'video' && t.name === 'Adjustment' && ctx.canEdit(t) && t.clips.every((c) => clipEnd(c) <= clip.start || c.start >= clipEnd(clip)));
+      if (free) insertClip(free, clip);
+      else {
+        const track = makeTrack('video', { id: ctx.newId('trk'), name: 'Adjustment', height: 32 });
+        const overlay = tracks.findIndex((t) => t.role === 'overlay' || t.role === 'captions');
+        tracks.splice(overlay < 0 ? tracks.filter((t) => t.kind === 'video').length : overlay, 0, track);
+        insertClip(tracks.find((t) => t.id === track.id)!, clip);
+      }
+      return ctx.describe(clip.id);
+    },
+  }),
+
+  command({
+    name: 'add_captions', title: 'Add captions', group: 'text',
+    description: `Writes captions for everything spoken on the timeline, timed to each word. Needs a transcript for the speaking media. Running it again replaces the old captions, so do it after the cut is final. Styles: ${captionList}.`,
+    input: z.object({
+      preset: captionPresetId.optional().describe('Omit to keep the current style.'),
+      maxWords: z.number().int().min(1).max(12).optional(),
+      emphasize: z.array(z.string()).max(60).optional().describe('Words to pick out in the accent colour, such as numbers and outcomes.'),
+      trackIds: z.array(z.string()).optional().describe('Only caption speech on these tracks.'),
+    }),
+    run(ctx, input) {
+      const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts, input.trackIds);
+      if (!words.length) throw new CommandError('Nothing spoken was found on the timeline.', 'Transcribe the speaking media first (transcribe tool), and check that those clips are not muted.');
+      const track = captionTrack(ctx);
+      if (input.preset) setTrackPreset(track, input.preset);
+      track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset);
+      if (input.maxWords) track.captionStyle.maxWords = input.maxWords;
+      track.clips = [];
+      const ids = layCaptions(ctx, track, words, track.captionStyle.maxWords);
+      if (input.emphasize?.length) {
+        const wanted = new Set(input.emphasize.flatMap((w) => w.toLowerCase().split(/\s+/)).map((w) => w.replace(/[^\p{L}\p{N}%$€£]/gu, '')).filter(Boolean));
+        for (const clip of track.clips) for (const word of clip.caption!.words) if (wanted.has(word.text.toLowerCase().replace(/[^\p{L}\p{N}%$€£]/gu, ''))) word.emphasis = true;
+      }
+      return { trackId: track.id, captions: ids.length, words: words.length, preset: track.captionStyle.preset };
+    },
+  }),
+
+  command({
+    name: 'write_captions', title: 'Write captions', group: 'text',
+    description: 'Creates captions from text and times you supply, for footage without speech or for a translation.',
+    input: z.object({ lines: z.array(z.object({ text: z.string().min(1), start: z.number().min(0), end: z.number().min(0) })).min(1).max(2000), preset: captionPresetId.optional(), replace: z.boolean().default(true) }),
+    run(ctx, input) {
+      const track = captionTrack(ctx);
+      if (input.preset) setTrackPreset(track, input.preset);
+      track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset);
+      if (input.replace) track.clips = [];
+      for (const line of input.lines) {
+        const start = ctx.frames(line.start);
+        const end = Math.max(start + 1, ctx.frames(line.end));
+        clearRange(track, start, end, ctx.fps, ctx.clipId);
+        insertClip(track, makeClip('caption', { id: ctx.clipId(), start, duration: end - start, name: line.text, origin: ctx.actor, caption: { words: retimeWords([{ text: '', start: 0, end: line.end - line.start }], line.text), style: {} } }));
+      }
+      return { trackId: track.id, captions: track.clips.length };
+    },
+  }),
+
+  command({
+    name: 'set_caption_style', title: 'Caption style', group: 'text',
+    description: `Restyles all captions, or only some when clipIds is given. Styles: ${captionList}. Changing maxWords needs add_captions to be run again.`,
+    input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional() }),
+    run(ctx, input) {
+      if (input.clipIds?.length) {
+        for (const id of input.clipIds) {
+          const { clip } = ctx.clip(id);
+          if (!clip.caption) throw new CommandError(`${id} is not a caption.`);
+          if (input.preset) clip.caption.style = captionPreset(input.preset);
+          if (input.style) {
+            const base = { ...(ctx.clip(id).track.captionStyle ?? captionPreset('punch')), ...clip.caption.style } as CaptionStyle;
+            const merged = mergeStyle(base, input.style);
+            clip.caption.style = { ...clip.caption.style, ...Object.fromEntries(Object.keys(input.style).map((k) => [k, merged[k as keyof CaptionStyle]])) };
+          }
+        }
+        return { changed: input.clipIds.length };
+      }
+      const tracks = ctx.seq.tracks.filter((t) => t.role === 'captions' && ctx.canEdit(t));
+      if (!tracks.length) throw new CommandError('There is no caption track.', 'Use add_captions first.');
+      for (const track of tracks) {
+        if (input.preset) setTrackPreset(track, input.preset);
+        if (input.style) track.captionStyle = mergeStyle(track.captionStyle ?? captionPreset('punch'), input.style);
+        // A whole-track restyle should be visible everywhere, so one-off overrides of the same fields go.
+        for (const clip of track.clips) if (clip.caption) clip.caption.style = input.preset ? {} : Object.fromEntries(Object.entries(clip.caption.style).filter(([k]) => !(k in (input.style ?? {}))));
+      }
+      return { changed: tracks.reduce((n, t) => n + t.clips.length, 0) };
+    },
+  }),
+
+  command({
+    name: 'edit_caption', title: 'Edit caption', group: 'text',
+    description: 'Corrects the wording of one caption, or picks out words by position. Timing is kept.',
+    input: z.object({ clipId: z.string(), text: z.string().min(1).max(400).optional(), emphasize: z.array(z.number().int().min(0)).optional().describe('Zero-based word positions to highlight; [] clears.') }),
+    run(ctx, input) {
+      const { clip } = ctx.clip(input.clipId);
+      if (!clip.caption) throw new CommandError(`${input.clipId} is a ${clip.kind} clip, not a caption.`);
+      if (input.text !== undefined) {
+        clip.caption.words = retimeWords(clip.caption.words, input.text);
+        clip.name = input.text;
+      }
+      if (input.emphasize) clip.caption.words.forEach((w, i) => { if (input.emphasize!.includes(i)) w.emphasis = true; else delete w.emphasis; });
+      return { text: wordsText(clip.caption.words) };
+    },
+  }),
+
+  command({
+    name: 'replace_words', title: 'Find and replace', group: 'text',
+    description: 'Finds and replaces wording across captions and titles, for example to fix how a brand name was transcribed.',
+    input: z.object({ find: z.string().min(1).max(200), replace: z.string().max(200), captions: z.boolean().default(true), titles: z.boolean().default(true) }),
+    run(ctx, input) {
+      const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${input.find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
+      let count = 0;
+      const swap = (text: string) => text.replace(pattern, () => { count++; return input.replace; });
+      for (const track of ctx.editableTracks()) {
+        for (const clip of track.clips) {
+          if (input.titles && clip.text) {
+            const next = swap(clip.text.text);
+            if (next !== clip.text.text) clip.text.text = next;
+          }
+          if (input.captions && clip.caption) {
+            const old = wordsText(clip.caption.words);
+            const next = swap(old);
+            if (next !== old) {
+              clip.caption.words = retimeWords(clip.caption.words, next);
+              clip.name = next;
+            }
+          }
+        }
+      }
+      if (!count) throw new CommandError(`"${input.find}" does not appear in ${[input.captions && 'captions', input.titles && 'titles'].filter(Boolean).join(' or ')}.`);
+      return { replaced: count };
+    },
+  }),
+];

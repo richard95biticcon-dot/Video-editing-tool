@@ -1,0 +1,161 @@
+import type { z } from 'zod';
+import { type IdPrefix } from '../ids';
+import { framesToSeconds, secondsToFrames } from '../time';
+import { allClips, clipEnd, findClip, type ClipLocation } from '../timeline';
+import type { Asset, Project, Sequence, Track, Transcript } from '../types';
+
+/** An edit that could not be done. `message` says what and why; `hint` says what to do instead. Both people and models read these. */
+export class CommandError extends Error {
+  constructor(message: string, readonly hint = '') {
+    super(message);
+    this.name = 'CommandError';
+  }
+}
+
+export type Actor = 'human' | 'ai';
+
+export type CommandGroup = 'edit' | 'clip' | 'text' | 'track' | 'sequence' | 'library' | 'ads' | 'clips';
+
+export interface CommandDef<S extends z.ZodType = z.ZodType, R = unknown> {
+  name: string;
+  /** Shown in undo history, e.g. "Split clip". */
+  title: string;
+  /** Written for the AI: what it does and when to choose it over a similar command. */
+  description: string;
+  group: CommandGroup;
+  input: S;
+  /** False for plumbing the AI has no reason to touch. */
+  ai: boolean;
+  /** False for background facts (an upload finished, a job filled a clip) that must never sit in the undo stack. */
+  undoable: boolean;
+  run(ctx: CommandContext, input: z.output<S>): R;
+}
+
+/** Typed identity function, so `run` gets its input type from the schema. */
+export function command<S extends z.ZodType, R>(def: Omit<CommandDef<S, R>, 'ai' | 'undoable'> & { ai?: boolean; undoable?: boolean }): CommandDef<S, R> {
+  return { ai: true, undoable: true, ...def };
+}
+
+/** Runs one command inside another, for the builders that assemble whole sequences. */
+export function invoke<S extends z.ZodType, R>(ctx: CommandContext, def: CommandDef<S, R>, input: z.input<S>): R {
+  return def.run(ctx, def.input.parse(input));
+}
+
+/** Edit distance, for "did you mean". Models usually get an id nearly right. */
+function distance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let diagonal = row[0]!;
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const above = row[j]!;
+      row[j] = Math.min(above + 1, row[j - 1]! + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diagonal = above;
+    }
+  }
+  return row[b.length]!;
+}
+
+export function closest(wanted: string, options: string[], count = 3): string[] {
+  // "scale" is meant as "transform.scale" even though "opacity" takes fewer keystrokes to reach.
+  const rank = (option: string) => distance(wanted, option) - (wanted && (option.includes(wanted) || wanted.includes(option)) ? 100 : 0);
+  return [...options].sort((a, b) => rank(a) - rank(b)).slice(0, count);
+}
+
+/** Word timings live beside the project, not inside it, so an hour-long interview does not bloat every save. */
+export type Transcripts = Readonly<Record<string, Transcript | undefined>>;
+
+export class CommandContext {
+  /** Things the caller should know about how the edit was adapted, e.g. "shortened to the media available". */
+  readonly notes: string[] = [];
+
+  constructor(
+    readonly project: Project,
+    readonly actor: Actor,
+    readonly newId: (prefix: IdPrefix) => string,
+    readonly now: number,
+    readonly transcripts: Transcripts = {},
+  ) {}
+
+  get seq(): Sequence {
+    const seq = this.project.sequences[this.project.activeSequenceId];
+    if (!seq) throw new CommandError('There is no open sequence.', 'Create one with create_sequence.');
+    return seq;
+  }
+
+  get fps(): number {
+    return this.seq.fps;
+  }
+
+  frames(seconds: number): number {
+    return secondsToFrames(seconds, this.fps);
+  }
+
+  /** Rounded to the millisecond: enough to survive a round trip to frames, short enough to read. */
+  seconds(frames: number): number {
+    return Math.round(framesToSeconds(frames, this.fps) * 1000) / 1000;
+  }
+
+  note(message: string): void {
+    this.notes.push(message);
+  }
+
+  clipId = (): string => this.newId('clp');
+
+  /** Finds a clip on the open sequence and checks that this actor may change it. */
+  clip(id: string): ClipLocation {
+    const found = findClip(this.seq, id);
+    if (!found) {
+      const ids = allClips(this.seq).map((c) => c.clip.id);
+      const elsewhere = Object.values(this.project.sequences).find((s) => s.id !== this.seq.id && findClip(s, id));
+      throw new CommandError(
+        `No clip "${id}" on "${this.seq.name}".`,
+        elsewhere ? `It is on "${elsewhere.name}" (${elsewhere.id}); open that with activate_sequence first.` : ids.length ? `Closest ids: ${closest(id, ids).join(', ')}.` : 'The timeline is empty.',
+      );
+    }
+    this.assertEditable(found.track);
+    return found;
+  }
+
+  track(id: string): Track {
+    const track = this.seq.tracks.find((t) => t.id === id);
+    if (!track) throw new CommandError(`No track "${id}" on "${this.seq.name}".`, `Tracks: ${this.seq.tracks.map((t) => `${t.id} (${t.name})`).join(', ')}.`);
+    return track;
+  }
+
+  assertEditable(track: Track): void {
+    if (track.locked) throw new CommandError(`Track "${track.name}" is locked.`, this.actor === 'ai' ? 'The user locked it on purpose. Work around it, or ask them to unlock it.' : 'Unlock the track first.');
+    if (this.actor === 'ai' && track.aiLocked) throw new CommandError(`Track "${track.name}" is protected from AI edits.`, 'The user wants to handle this track by hand. Leave it alone and work on other tracks.');
+  }
+
+  canEdit(track: Track): boolean {
+    return !track.locked && !(this.actor === 'ai' && track.aiLocked);
+  }
+
+  /** Tracks that ripple together. */
+  editableTracks(): Track[] {
+    return this.seq.tracks.filter((t) => this.canEdit(t));
+  }
+
+  asset(id: string): Asset {
+    const asset = this.project.assets[id];
+    if (!asset) {
+      const ids = Object.keys(this.project.assets);
+      throw new CommandError(`No media "${id}" in this project.`, ids.length ? `Closest ids: ${closest(id, ids).map((i) => `${i} (${this.project.assets[i]!.name})`).join(', ')}.` : 'The media library is empty.');
+    }
+    return asset;
+  }
+
+  sequence(id: string | undefined): Sequence {
+    if (!id) return this.seq;
+    const seq = this.project.sequences[id];
+    if (!seq) throw new CommandError(`No sequence "${id}".`, `Sequences: ${Object.values(this.project.sequences).map((s) => `${s.id} (${s.name})`).join(', ')}.`);
+    return seq;
+  }
+
+  /** What every clip-making command returns, so results read the same way. */
+  describe(id: string): { clipId: string; trackId: string; track: string; start: number; end: number } {
+    const { track, clip } = findClip(this.seq, id)!;
+    return { clipId: clip.id, trackId: track.id, track: track.name, start: this.seconds(clip.start), end: this.seconds(clipEnd(clip)) };
+  }
+}

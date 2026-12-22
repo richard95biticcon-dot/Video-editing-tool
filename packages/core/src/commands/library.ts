@@ -1,0 +1,161 @@
+/** The media library, bins and the brand kit. */
+import { z } from 'zod';
+import { CAPTION_PRESETS } from '../captions';
+import { FONT_NAMES } from '../fonts';
+import { removeClip } from '../timeline';
+import type { Asset, Bin } from '../types';
+import { command, CommandError } from './define';
+import { hex } from './schemas';
+
+const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference', 'export']);
+
+export const libraryCommands = [
+  command({
+    name: 'add_assets', title: 'Import', group: 'library', ai: false, undoable: false,
+    description: 'Registers media the server has received.',
+    input: z.object({ assets: z.array(z.custom<Asset>((v) => typeof v === 'object' && v !== null && 'id' in v)), bins: z.array(z.custom<Bin>((v) => typeof v === 'object' && v !== null && 'id' in v)).default([]) }),
+    run(ctx, input) {
+      for (const bin of input.bins) ctx.project.bins[bin.id] ??= bin;
+      for (const asset of input.assets) {
+        const existing = ctx.project.assets[asset.id];
+        // A person may already have renamed or tagged it while it was still importing.
+        ctx.project.assets[asset.id] = existing ? { ...asset, name: existing.name, binId: existing.binId, tags: existing.tags, ...(existing.role ? { role: existing.role } : {}), ...(existing.description ? { description: existing.description } : {}) } : asset;
+      }
+      return { added: input.assets.length };
+    },
+  }),
+
+  command({
+    name: 'patch_asset', title: 'Media updated', group: 'library', ai: false, undoable: false,
+    description: 'Applies facts the server found out about a file.',
+    input: z.object({ assetId: z.string(), fields: z.record(z.string(), z.unknown()) }),
+    run(ctx, input) {
+      const asset = ctx.project.assets[input.assetId];
+      if (asset) Object.assign(asset, input.fields);
+      return { found: Boolean(asset) };
+    },
+  }),
+
+  command({
+    name: 'set_asset', title: 'Edit media details', group: 'library',
+    description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, or its bin. Good labels are what lets the ad builder pick the right shot.',
+    input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), binId: z.string().nullable().optional() }),
+    run(ctx, input) {
+      if (input.binId && !ctx.project.bins[input.binId]) throw new CommandError(`No bin "${input.binId}".`, `Bins: ${Object.values(ctx.project.bins).map((b) => `${b.id} (${b.name})`).join(', ') || 'none yet; use create_bin'}.`);
+      for (const id of input.assetIds) {
+        const asset = ctx.asset(id);
+        if (input.name) asset.name = input.name;
+        if (input.role === null) delete asset.role;
+        else if (input.role) asset.role = input.role;
+        if (input.tags) asset.tags = [...new Set(input.tags)];
+        if (input.addTags) asset.tags = [...new Set([...asset.tags, ...input.addTags])];
+        if (input.description !== undefined) asset.description = input.description;
+        if (input.favorite !== undefined) asset.favorite = input.favorite;
+        if (input.binId !== undefined) asset.binId = input.binId;
+      }
+      return { changed: input.assetIds };
+    },
+  }),
+
+  command({
+    name: 'remove_assets', title: 'Remove media', group: 'library',
+    description: 'Takes media out of the project. Refuses when it is used on a timeline unless removeClips is true.',
+    input: z.object({ assetIds: z.array(z.string()).min(1), removeClips: z.boolean().default(false) }),
+    run(ctx, input) {
+      const ids = new Set(input.assetIds);
+      const uses: string[] = [];
+      for (const seq of Object.values(ctx.project.sequences)) {
+        for (const track of seq.tracks) {
+          for (const clip of [...track.clips]) {
+            if (!clip.assetId || !ids.has(clip.assetId)) continue;
+            if (input.removeClips) {
+              ctx.assertEditable(track);
+              removeClip(track, clip.id);
+            } else uses.push(`${clip.name} in "${seq.name}"`);
+          }
+        }
+      }
+      if (uses.length) throw new CommandError(`Still used ${uses.length} time${uses.length > 1 ? 's' : ''}: ${uses.slice(0, 3).join(', ')}${uses.length > 3 ? ', …' : ''}.`, 'Remove those clips first, or set removeClips.');
+      const { brand, ad, clip: clips } = ctx.project;
+      for (const id of ids) {
+        ctx.asset(id);
+        delete ctx.project.assets[id];
+      }
+      if (brand.logoAssetId && ids.has(brand.logoAssetId)) brand.logoAssetId = null;
+      if (ad.musicAssetId && ids.has(ad.musicAssetId)) ad.musicAssetId = null;
+      ad.product.imageAssetIds = ad.product.imageAssetIds.filter((id) => !ids.has(id));
+      for (const item of [...ad.hooks, ...ad.scripts.flatMap((s) => s.beats)]) {
+        if (item.assetId && ids.has(item.assetId)) item.assetId = null;
+        if (item.voAssetId && ids.has(item.voAssetId)) item.voAssetId = null;
+      }
+      if (clips.sourceAssetId && ids.has(clips.sourceAssetId)) clips.sourceAssetId = null;
+      clips.candidates = clips.candidates.filter((c) => !ids.has(c.assetId));
+      return { removed: input.assetIds };
+    },
+  }),
+
+  command({
+    name: 'create_bin', title: 'New bin', group: 'library',
+    description: 'Creates a folder in the media library.',
+    input: z.object({ name: z.string().min(1).max(120), parentId: z.string().nullable().default(null) }),
+    run(ctx, input) {
+      const bin = { id: ctx.newId('bin'), name: input.name, parentId: input.parentId };
+      ctx.project.bins[bin.id] = bin;
+      return { binId: bin.id };
+    },
+  }),
+
+  command({
+    name: 'set_bin', title: 'Edit bin', group: 'library',
+    description: 'Renames a bin or moves it inside another.',
+    input: z.object({ binId: z.string(), name: z.string().min(1).max(120).optional(), parentId: z.string().nullable().optional() }),
+    run(ctx, input) {
+      const bin = ctx.project.bins[input.binId];
+      if (!bin) throw new CommandError(`No bin "${input.binId}".`);
+      if (input.name) bin.name = input.name;
+      if (input.parentId !== undefined) {
+        for (let p = input.parentId; p; p = ctx.project.bins[p]?.parentId ?? null) if (p === bin.id) throw new CommandError('A bin cannot be placed inside itself.');
+        bin.parentId = input.parentId;
+      }
+      return { binId: bin.id };
+    },
+  }),
+
+  command({
+    name: 'remove_bin', title: 'Remove bin', group: 'library',
+    description: 'Removes a bin. Its media and sub-bins move up one level.',
+    input: z.object({ binId: z.string() }),
+    run(ctx, input) {
+      const bin = ctx.project.bins[input.binId];
+      if (!bin) throw new CommandError(`No bin "${input.binId}".`);
+      for (const other of Object.values(ctx.project.bins)) if (other.parentId === bin.id) other.parentId = bin.parentId;
+      for (const asset of Object.values(ctx.project.assets)) if (asset.binId === bin.id) asset.binId = bin.parentId;
+      delete ctx.project.bins[bin.id];
+      return { ok: true };
+    },
+  }),
+
+  command({
+    name: 'set_brand', title: 'Brand kit', group: 'library',
+    description: 'Changes the brand kit: name, logo, colours, fonts, tone of voice, words to avoid, website, default caption style and voice. colors are [text, background, accent].',
+    input: z.object({
+      name: z.string().max(200), logoAssetId: z.string().nullable(), colors: z.array(hex).min(1).max(8), headingFont: z.enum(FONT_NAMES as [string, ...string[]]), bodyFont: z.enum(FONT_NAMES as [string, ...string[]]),
+      tone: z.string().max(4000), avoid: z.array(z.string().max(200)).max(100), website: z.string().max(500), captionPreset: z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]), voiceId: z.string().nullable(),
+    }).partial(),
+    run(ctx, input) {
+      if (input.logoAssetId) ctx.asset(input.logoAssetId).role = 'logo';
+      for (const [key, value] of Object.entries(input)) if (value !== undefined) (ctx.project.brand as unknown as Record<string, unknown>)[key] = value;
+      return { ok: true };
+    },
+  }),
+
+  command({
+    name: 'rename_project', title: 'Rename project', group: 'library',
+    description: 'Gives the project a new name.',
+    input: z.object({ name: z.string().min(1).max(200) }),
+    run(ctx, input) {
+      ctx.project.name = input.name;
+      return { name: input.name };
+    },
+  }),
+];

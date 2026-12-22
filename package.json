@@ -1,0 +1,40 @@
+{
+  "name": "cutroom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-driven video editor for short-form clips and performance ads. Everything you can do by hand, the AI can do too - and you can take over at any time.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"npm run dev -w @cutroom/server\" \"npm run dev -w @cutroom/web\"",
+    "build": "npm run build -w @cutroom/web",
+    "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/engine --noEmit && tsc -p apps/server --noEmit && tsc -p apps/web --noEmit",
+    "test": "vitest run",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.18.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "tsx": "^4.23.0"
+  },
+  "overrides": {
+    "onnxruntime-node": "npm:empty-npm-package@1.0.0",
+    "sharp": "npm:empty-npm-package@1.0.0"
+  }
+}

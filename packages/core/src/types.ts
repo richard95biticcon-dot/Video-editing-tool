@@ -1,0 +1,825 @@
+/**
+ * The document model. The editor UI, the AI agent, the preview renderer and the exporter all read and
+ * write exactly these shapes, which is what keeps "what I see", "what the AI sees" and "what exports" the same.
+ *
+ * Units, everywhere:
+ *  - timeline positions and lengths: integer FRAMES at the sequence frame rate
+ *  - positions inside source media: SECONDS (float)
+ *  - picture position: fraction of the canvas, measured from its centre (0,0 = centre, y grows downward)
+ *  - picture sizes that must look the same in 9:16, 1:1 and 16:9 (type, strokes, blur): pixels at a 1080px short side
+ *  - levels: decibels, 0 = unchanged, SILENCE_DB or lower = silent
+ */
+import type { Awareness, BeatRole } from './marketing/types';
+
+export const SCHEMA_VERSION = 1;
+export const SILENCE_DB = -60;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Assets
+
+export type AssetKind = 'video' | 'audio' | 'image' | 'lut' | 'font';
+export type AssetStatus = 'uploading' | 'processing' | 'ready' | 'error' | 'offline';
+
+/** What a piece of media is for. Set by the user or by AI tagging; the ad assembler uses it to pick footage. */
+export type AssetRole =
+  | 'product'
+  | 'cutout'
+  | 'logo'
+  | 'talking-head'
+  | 'broll'
+  | 'testimonial'
+  | 'screen-recording'
+  | 'voiceover'
+  | 'music'
+  | 'sfx'
+  | 'reference'
+  | 'export';
+
+export interface AssetFiles {
+  /** URL paths served by the media server. Absent until that derivative exists. */
+  original?: string;
+  /** Small, short-GOP H.264 used for scrubbing. */
+  proxy?: string;
+  /** Full-size, browser-decodable copy. Only made when the original is not decodable in a browser. */
+  mezzanine?: string;
+  /** 48 kHz stereo 16-bit WAV, like Premiere's conformed audio. */
+  audio?: string;
+  /** Waveform peaks, see peaks.ts. */
+  peaks?: string;
+  /** Sprite sheet of thumbnails. */
+  thumbs?: string;
+  poster?: string;
+  /** Grayscale H.264 carrying the alpha channel of transparent video. */
+  matte?: string;
+}
+
+export interface ThumbSheet {
+  cols: number;
+  rows: number;
+  count: number;
+  /** Seconds between tiles. */
+  interval: number;
+  width: number;
+  height: number;
+}
+
+export interface GenerationInfo {
+  provider: string;
+  model: string;
+  capability: string;
+  prompt?: string;
+  params?: Record<string, unknown>;
+  costUsd?: number;
+  jobId?: string;
+  /** Assets this one was made from. */
+  sourceAssetIds?: string[];
+}
+
+export interface Asset {
+  id: string;
+  kind: AssetKind;
+  name: string;
+  binId: string | null;
+  status: AssetStatus;
+  error?: string;
+  createdAt: number;
+  sizeBytes: number;
+  mime: string;
+  /** Seconds. 0 for stills. */
+  duration: number;
+  /** Display size, after rotation metadata is applied. */
+  width: number;
+  height: number;
+  fps: number;
+  hasVideo: boolean;
+  hasAudio: boolean;
+  hasAlpha: boolean;
+  videoCodec?: string;
+  audioCodec?: string;
+  files: AssetFiles;
+  thumbs?: ThumbSheet;
+  /** Absolute path on disk when the file is linked rather than copied into the project. */
+  linkedPath?: string;
+  role?: AssetRole;
+  tags: string[];
+  /** One or two sentences describing the content, written by AI vision or the user. */
+  description?: string;
+  favorite?: boolean;
+  /** Integrated loudness in LUFS, measured at import. */
+  loudness?: number;
+  hasTranscript?: boolean;
+  /** Scene cut times in seconds. */
+  scenes?: number[];
+  /** Quiet stretches measured from the audio, [start, end] in seconds. */
+  silences?: [number, number][];
+  /** Musical beat times in seconds. */
+  beats?: number[];
+  bpm?: number;
+  /** Subject position over time for auto-reframe, normalised 0..1 in the frame. */
+  faces?: FaceTrack;
+  ai?: GenerationInfo;
+}
+
+export interface FaceTrack {
+  /** Seconds between samples. */
+  interval: number;
+  /** One entry per sample: largest-first boxes, centre x/y and size as fractions of the frame. */
+  samples: { x: number; y: number; w: number; h: number }[][];
+}
+
+export interface Bin {
+  id: string;
+  name: string;
+  parentId: string | null;
+}
+
+export interface TranscriptWord {
+  text: string;
+  /** Seconds in the source media. */
+  start: number;
+  end: number;
+  speaker?: string;
+  confidence?: number;
+}
+
+export interface Transcript {
+  assetId: string;
+  language: string;
+  provider: string;
+  words: TranscriptWord[];
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Animation
+
+export type EaseName = 'linear' | 'in' | 'out' | 'inOut' | 'hold' | 'back' | 'bounce' | 'elastic' | 'expo';
+export type Ease = EaseName | [x1: number, y1: number, x2: number, y2: number];
+
+export interface Keyframe {
+  /** Frames from the clip's first frame. */
+  t: number;
+  v: number;
+  /** Shape of the move from this keyframe to the next. */
+  ease: Ease;
+}
+
+/** Keyed by property path, e.g. "transform.scale", "opacity", "audio.volume", "effects.<effectId>.<param>". */
+export type KeyframeMap = Record<string, Keyframe[]>;
+
+export interface MotionRef {
+  /** Motion preset id, see motion.ts. */
+  id: string;
+  /** Frames. For loops this is the period. */
+  duration: number;
+  /** 0..2, 1 = as designed. */
+  strength: number;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Picture
+
+export type Fit = 'cover' | 'contain' | 'stretch' | 'none';
+
+export type BlendMode =
+  | 'normal'
+  | 'multiply'
+  | 'screen'
+  | 'overlay'
+  | 'darken'
+  | 'lighten'
+  | 'color-dodge'
+  | 'color-burn'
+  | 'hard-light'
+  | 'soft-light'
+  | 'difference'
+  | 'exclusion'
+  | 'add'
+  | 'subtract'
+  | 'hue'
+  | 'saturation'
+  | 'color'
+  | 'luminosity';
+
+export interface Transform {
+  /** Canvas fraction from centre: 0 = centred, 0.5 = centre of the clip sits on the right edge. */
+  x: number;
+  y: number;
+  /** 1 = the size given by `fit`. */
+  scale: number;
+  /** Extra per-axis stretch, normally 1. */
+  scaleX: number;
+  scaleY: number;
+  /** Degrees clockwise. */
+  rotation: number;
+  /** Pivot inside the clip, 0..1. */
+  anchorX: number;
+  anchorY: number;
+  flipX: boolean;
+  flipY: boolean;
+}
+
+/** Fractions of the source trimmed from each side. */
+export interface Crop {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+export interface Mask {
+  shape: 'none' | 'rect' | 'ellipse' | 'linear';
+  /** Centre and size as fractions of the clip's own box. */
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rotation: number;
+  /** 0..1 */
+  feather: number;
+  /** Corner rounding for rect, 0..1 */
+  radius: number;
+  invert: boolean;
+}
+
+export interface ChromaKey {
+  enabled: boolean;
+  color: string;
+  /** 0..1, how far from the key colour still counts as background. */
+  similarity: number;
+  /** 0..1, softness of the edge. */
+  smoothness: number;
+  /** 0..1, removes the key colour bouncing onto the subject. */
+  spill: number;
+}
+
+export interface Wheel {
+  /** Colour push per channel, -1..1. */
+  r: number;
+  g: number;
+  b: number;
+  /** Overall level, -1..1. */
+  y: number;
+}
+
+export type CurvePoint = [x: number, y: number];
+
+export interface Curves {
+  master: CurvePoint[];
+  r: CurvePoint[];
+  g: CurvePoint[];
+  b: CurvePoint[];
+}
+
+/** Adjusts one hue range only, like an HSL secondary. */
+export interface HueBand {
+  id: string;
+  /** Centre hue in degrees and half-width of the selected range. */
+  hue: number;
+  range: number;
+  hueShift: number;
+  /** -1..1 */
+  saturation: number;
+  luminance: number;
+}
+
+export interface ColorGrade {
+  enabled: boolean;
+  /** Stops, -3..3 */
+  exposure: number;
+  /** All of the following -1..1, 0 = neutral. */
+  contrast: number;
+  highlights: number;
+  shadows: number;
+  whites: number;
+  blacks: number;
+  temperature: number;
+  tint: number;
+  vibrance: number;
+  saturation: number;
+  /** Degrees. */
+  hue: number;
+  lift: Wheel;
+  gamma: Wheel;
+  gain: Wheel;
+  curves: Curves;
+  bands: HueBand[];
+  /** Built-in look id (see looks.ts) or the id of an imported .cube asset. */
+  lut: string | null;
+  lutMix: number;
+}
+
+export interface Effect {
+  id: string;
+  /** Effect type id, see effects.ts. */
+  type: string;
+  enabled: boolean;
+  params: Record<string, number | string | boolean>;
+}
+
+export interface Transition {
+  /** Transition type id, see transitions.ts. */
+  type: string;
+  /** Frames. */
+  duration: number;
+  /** Where the transition sits relative to the cut. */
+  align: 'center' | 'start' | 'end';
+  ease: Ease;
+  params: Record<string, number | string | boolean>;
+}
+
+/** What fills the canvas behind a clip that does not cover it. */
+export interface Backdrop {
+  type: 'none' | 'blur' | 'color';
+  color: string;
+  /** Blur radius in reference pixels. */
+  blur: number;
+  dim: number;
+}
+
+export interface Shadow {
+  enabled: boolean;
+  color: string;
+  blur: number;
+  x: number;
+  y: number;
+}
+
+export interface Stroke {
+  color: string;
+  width: number;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Text, captions, shapes
+
+export interface TextStyle {
+  font: string;
+  weight: number;
+  italic: boolean;
+  /** Pixels at a 1080px short side. */
+  size: number;
+  lineHeight: number;
+  /** Thousandths of an em, as in design tools. */
+  tracking: number;
+  align: 'left' | 'center' | 'right';
+  uppercase: boolean;
+  fill: string;
+  /** Second colour for a vertical gradient fill. */
+  fillTo?: string;
+  stroke: Stroke;
+  shadow: Shadow;
+  box: {
+    mode: 'none' | 'block' | 'line';
+    color: string;
+    padX: number;
+    padY: number;
+    radius: number;
+  };
+  /** Style of words wrapped in *asterisks* in titles, and of emphasised caption words. */
+  accent: string;
+}
+
+export interface TextContent {
+  /** Newlines allowed. *Asterisks* mark accent words. */
+  text: string;
+  /** Wrap width as a fraction of canvas width. */
+  width: number;
+  style: TextStyle;
+}
+
+export type CaptionAnimation =
+  | 'none' // whole phrase appears
+  | 'highlight' // whole phrase, spoken word changes colour
+  | 'box' // whole phrase, box slides to the spoken word
+  | 'pop' // spoken word scales up
+  | 'reveal' // words appear as they are spoken
+  | 'single'; // one word at a time
+
+export interface CaptionStyle extends TextStyle {
+  preset: string;
+  animation: CaptionAnimation;
+  activeColor: string;
+  activeBox: string;
+  /** Words per caption when generated. */
+  maxWords: number;
+  maxLines: number;
+  /** Vertical centre as a canvas fraction from centre. */
+  y: number;
+  width: number;
+}
+
+export interface CaptionWord {
+  text: string;
+  /** Seconds from the start of the caption clip. */
+  start: number;
+  end: number;
+  emphasis?: boolean;
+}
+
+export interface CaptionContent {
+  words: CaptionWord[];
+  /** Overrides on top of the track's caption style. */
+  style: Partial<CaptionStyle>;
+}
+
+export interface ShapeContent {
+  shape: 'rect' | 'ellipse' | 'triangle' | 'line' | 'arrow' | 'star' | 'progress';
+  /** Size as a fraction of canvas width / height. */
+  width: number;
+  height: number;
+  fill: string;
+  fillTo?: string;
+  stroke: Stroke;
+  /** Corner radius in reference pixels. */
+  radius: number;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Audio
+
+export interface ClipAudio {
+  /** dB */
+  volume: number;
+  /** -1..1 */
+  pan: number;
+  muted: boolean;
+  /** Frames. */
+  fadeIn: number;
+  fadeOut: number;
+  /** dB gains of a fixed three-band EQ: 120 Hz shelf, 1.8 kHz bell, 7 kHz shelf. */
+  eqLow: number;
+  eqMid: number;
+  eqHigh: number;
+  /** Hz, 0 = off. */
+  highpass: number;
+  /** 0..1 voice compressor amount. */
+  compress: number;
+}
+
+export interface Ducking {
+  enabled: boolean;
+  /** dB of reduction while voices are speaking. */
+  amount: number;
+  /** Seconds. */
+  attack: number;
+  release: number;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Timeline
+
+export type ClipKind = 'video' | 'image' | 'audio' | 'text' | 'shape' | 'solid' | 'adjustment' | 'caption' | 'sequence';
+
+export interface SpeedPoint {
+  /** 0..1 through the clip. */
+  t: number;
+  speed: number;
+}
+
+export interface Clip {
+  id: string;
+  kind: ClipKind;
+  name: string;
+  /** First frame on the timeline. */
+  start: number;
+  /** Length in frames. */
+  duration: number;
+  enabled: boolean;
+
+  assetId?: string;
+  /** For nested sequences. */
+  sequenceId?: string;
+  /** Seconds into the source where the used range begins (its earliest point, also when reversed). */
+  sourceIn: number;
+  /** Playback rate. 0 = freeze frame. */
+  speed: number;
+  reversed: boolean;
+  /** When present, replaces `speed` with a curve. */
+  ramp?: SpeedPoint[];
+  preservePitch: boolean;
+
+  fit: Fit;
+  transform: Transform;
+  crop: Crop;
+  opacity: number;
+  blend: BlendMode;
+  /** Corner radius in reference pixels. */
+  radius: number;
+  stroke: Stroke;
+  shadow: Shadow;
+  mask: Mask;
+  key: ChromaKey;
+  backdrop: Backdrop;
+  color: ColorGrade;
+  effects: Effect[];
+  keyframes: KeyframeMap;
+  motionIn?: MotionRef;
+  motionOut?: MotionRef;
+  motionLoop?: MotionRef;
+  /** Blend from the previous touching clip, or from nothing when there is none. */
+  transitionIn?: Transition;
+  /** Only used when no clip touches this one's end. */
+  transitionOut?: Transition;
+
+  audio: ClipAudio;
+
+  text?: TextContent;
+  shape?: ShapeContent;
+  /** Solid colour, or the colour a fresh placeholder shows. */
+  fill?: string;
+  caption?: CaptionContent;
+
+  /** Clips sharing a linkId move, trim and split together (picture and its detached sound). */
+  linkId?: string;
+  groupId?: string;
+  /** Job for the generation that will fill this clip. */
+  pendingJobId?: string;
+  /** Story beat, used by variants and Creative QA. */
+  beat?: BeatRole;
+  /** Who made it. The timeline marks AI work so a person can always see what was touched. */
+  origin: 'human' | 'ai';
+  note?: string;
+}
+
+export type TrackRole = 'main' | 'broll' | 'overlay' | 'captions' | 'voice' | 'music' | 'sfx';
+
+export interface Track {
+  id: string;
+  kind: 'video' | 'audio';
+  name: string;
+  role?: TrackRole;
+  /** Sorted by start, never overlapping. */
+  clips: Clip[];
+  muted: boolean;
+  solo: boolean;
+  hidden: boolean;
+  /** Nobody can edit it. */
+  locked: boolean;
+  /** The AI cannot edit it; a person can. */
+  aiLocked: boolean;
+  height: number;
+  volume: number;
+  pan: number;
+  duck: Ducking;
+  captionStyle?: CaptionStyle;
+}
+
+export interface Marker {
+  id: string;
+  /** Frame. */
+  at: number;
+  duration: number;
+  name: string;
+  color: string;
+  kind: 'note' | 'chapter' | 'beat' | 'todo';
+}
+
+export interface VariantTag {
+  angleId?: string;
+  hookId?: string;
+  scriptId?: string;
+  ctaId?: string;
+  aspect: string;
+  version: number;
+  /** Sequence this was made from. */
+  parentId?: string;
+}
+
+export interface Sequence {
+  id: string;
+  name: string;
+  width: number;
+  height: number;
+  fps: number;
+  background: string;
+  /** Video tracks are stacked in array order, first = bottom. Audio tracks follow in display order. */
+  tracks: Track[];
+  markers: Marker[];
+  /** Export/loop range in frames. */
+  inPoint: number | null;
+  outPoint: number | null;
+  createdAt: number;
+  /** Target loudness for the master bus, LUFS. */
+  loudness: number;
+  masterVolume: number;
+  variant?: VariantTag;
+  /** Placement id (platforms.ts) whose safe zone is shown and checked. */
+  placement?: string;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Brand and the two studios
+
+export interface BrandKit {
+  name: string;
+  logoAssetId: string | null;
+  colors: string[];
+  headingFont: string;
+  bodyFont: string;
+  /** How the brand talks, in the owner's words. */
+  tone: string;
+  /** Words and claims never to use. */
+  avoid: string[];
+  website: string;
+  captionPreset: string;
+  voiceId: string | null;
+}
+
+export interface Audience {
+  id: string;
+  name: string;
+  pains: string[];
+  desires: string[];
+  /** Phrases these people actually use. */
+  language: string[];
+  awareness: Awareness;
+}
+
+export interface ProofPoint {
+  id: string;
+  kind: 'testimonial' | 'stat' | 'award' | 'study' | 'press' | 'guarantee';
+  text: string;
+  source: string;
+}
+
+export interface Product {
+  name: string;
+  url: string;
+  category: string;
+  description: string;
+  price: string;
+  offer: string;
+  benefits: string[];
+  features: string[];
+  objections: string[];
+  proof: ProofPoint[];
+  audiences: Audience[];
+  competitors: string[];
+  imageAssetIds: string[];
+}
+
+export interface AdAngle {
+  id: string;
+  /** Angle id in the marketing library. */
+  patternId: string;
+  title: string;
+  /** The argument for this product, one or two sentences. */
+  premise: string;
+  audienceId: string | null;
+  awareness: Awareness;
+  proof: string;
+  picked: boolean;
+  origin: 'human' | 'ai';
+}
+
+export interface AdHook {
+  id: string;
+  /** AdAngle id. */
+  angleId: string | null;
+  /** Hook pattern id in the marketing library. */
+  patternId: string | null;
+  verbal: string;
+  onScreen: string;
+  visual: string;
+  shotId: string | null;
+  /** 0..100 */
+  score: number | null;
+  scoreNote: string;
+  picked: boolean;
+  /** The hook's own opening shot and voice take, so every variant really opens differently. */
+  assetId: string | null;
+  sourceIn: number;
+  voAssetId: string | null;
+  jobId: string | null;
+  origin: 'human' | 'ai';
+}
+
+export type BeatSource = 'footage' | 'product' | 'ai-image' | 'ai-video' | 'stock' | 'avatar' | 'text';
+
+export interface ScriptBeat {
+  id: string;
+  role: BeatRole;
+  name: string;
+  vo: string;
+  overlay: string;
+  /** What we see, written so it can be filmed or generated. */
+  visual: string;
+  shotId: string | null;
+  seconds: number;
+  source: BeatSource;
+  /** Chosen or generated picture. */
+  assetId: string | null;
+  sourceIn: number;
+  voAssetId: string | null;
+  jobId: string | null;
+}
+
+export interface AdScript {
+  id: string;
+  title: string;
+  structureId: string;
+  angleId: string | null;
+  seconds: number;
+  /** The first beat is the hook; variants swap it for each picked hook. */
+  beats: ScriptBeat[];
+  origin: 'human' | 'ai';
+}
+
+export interface AdVariant {
+  id: string;
+  name: string;
+  scriptId: string;
+  hookId: string | null;
+  aspect: string;
+  sequenceId: string;
+}
+
+export interface AdWorkspace {
+  step: 'product' | 'angles' | 'hooks' | 'script' | 'storyboard' | 'variants';
+  product: Product;
+  angles: AdAngle[];
+  hooks: AdHook[];
+  scripts: AdScript[];
+  variants: AdVariant[];
+  /** Platform ids the ads will run on. */
+  platforms: string[];
+  voice: { provider: string; voiceId: string; model: string; speed: number };
+  musicAssetId: string | null;
+  captionPreset: string;
+}
+
+export interface ClipCandidate {
+  id: string;
+  assetId: string;
+  /** Seconds in the source. */
+  start: number;
+  end: number;
+  title: string;
+  /** On-screen headline for the first seconds. */
+  headline: string;
+  /** The line it should open on. */
+  hookLine: string;
+  why: string;
+  /** 0..100 */
+  score: number;
+  scores: Record<string, number>;
+  status: 'suggested' | 'kept' | 'rejected' | 'made';
+  sequenceId: string | null;
+  origin: 'human' | 'ai';
+}
+
+export interface ClipRecipe {
+  aspect: '9:16' | '1:1' | '4:5' | '16:9';
+  layout: 'follow' | 'fill' | 'blur' | 'split' | 'letterbox';
+  captionPreset: string;
+  captions: boolean;
+  headline: boolean;
+  removeSilences: boolean;
+  /** Pauses longer than this are cut, seconds. */
+  silenceSeconds: number;
+  removeFillers: boolean;
+  punchIns: boolean;
+  progressBar: boolean;
+  minSeconds: number;
+  maxSeconds: number;
+}
+
+export interface ClipWorkspace {
+  step: 'source' | 'moments' | 'style' | 'review';
+  sourceAssetId: string | null;
+  topic: string;
+  candidates: ClipCandidate[];
+  recipe: ClipRecipe;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Project
+
+export type ProjectKind = 'ad' | 'clip' | 'edit';
+
+export interface Project {
+  schema: number;
+  id: string;
+  name: string;
+  kind: ProjectKind;
+  createdAt: number;
+  updatedAt: number;
+  assets: Record<string, Asset>;
+  bins: Record<string, Bin>;
+  sequences: Record<string, Sequence>;
+  activeSequenceId: string;
+  brand: BrandKit;
+  ad: AdWorkspace;
+  clip: ClipWorkspace;
+}
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  kind: ProjectKind;
+  createdAt: number;
+  updatedAt: number;
+  assetCount: number;
+  sequenceCount: number;
+  posterUrl: string | null;
+}

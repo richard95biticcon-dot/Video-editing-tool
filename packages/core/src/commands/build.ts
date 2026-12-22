@@ -1,0 +1,312 @@
+/**
+ * Assembles whole sequences from the studios' plans: an ad from a script and a hook, a clip from a moment.
+ * The result is an ordinary timeline made with the same commands a person uses, so everything in it can be edited.
+ */
+import { z } from 'zod';
+import { ASPECTS, makeSequence } from '../defaults';
+import { exactFps } from '../time';
+import { clipEnd, findClip, sequenceDuration } from '../timeline';
+import type { AdHook, AdScript, Asset, Clip, ScriptBeat, Sequence } from '../types';
+import { command, CommandError, invoke, type CommandContext } from './define';
+import { editCommands } from './edit';
+import { graphicsCommands } from './graphics';
+import { lookCommands } from './look';
+import { smartCommands } from './smart';
+import { structureCommands } from './structure';
+
+const pick = <T extends { name: string }>(list: readonly T[], name: string): T => {
+  const found = list.find((c) => c.name === name);
+  if (!found) throw new Error(`Missing command ${name}`);
+  return found;
+};
+// The builders speak in commands, which keeps them honest: they can do nothing a person could not do by hand.
+const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
+  const def = pick([...editCommands, ...graphicsCommands, ...lookCommands, ...smartCommands, ...structureCommands] as unknown as { name: string }[], name);
+  return invoke(ctx, def as never, input as never) as Record<string, unknown>;
+};
+
+const clipOf = (ctx: CommandContext, result: Record<string, unknown>): Clip => findClip(ctx.seq, String(result.clipId))!.clip;
+
+function openSequence(ctx: CommandContext, name: string, aspect: string): Sequence {
+  const size = ASPECTS[aspect];
+  if (!size) throw new CommandError(`Unknown aspect "${aspect}".`, `Use ${Object.keys(ASPECTS).join(', ')}.`);
+  const seq = makeSequence({ id: ctx.newId('seq'), name, width: size.width, height: size.height, createdAt: ctx.now });
+  for (const track of seq.tracks) track.id = ctx.newId('trk');
+  ctx.project.sequences[seq.id] = seq;
+  ctx.project.activeSequenceId = seq.id;
+  return ctx.project.sequences[seq.id]!;
+}
+
+const usable = (asset: Asset | undefined): asset is Asset => Boolean(asset && (asset.status === 'ready' || asset.status === 'processing') && (asset.kind === 'image' || asset.duration > 0));
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ads
+
+const brandColors = (ctx: CommandContext) => {
+  const [ink = '#ffffff', paper = '#111111', accent = '#d7f64a'] = ctx.project.brand.colors;
+  return { ink, paper, accent };
+};
+
+/** Brand choices that apply to every title. Untouched defaults are left alone so presets keep their own character. */
+function brandStyle(ctx: CommandContext): Record<string, unknown> {
+  const { brand } = ctx.project;
+  return { accent: brandColors(ctx).accent, ...(brand.headingFont !== 'Montserrat' ? { font: brand.headingFont } : {}) };
+}
+
+const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
+
+function overlayPreset(beat: ScriptBeat): { preset: string; y: number; seconds?: number } {
+  const quote = /^["“']/.test(beat.overlay.trim());
+  switch (beat.role) {
+    case 'hook': return { preset: words(beat.overlay) > 7 ? 'native' : 'headline', y: -0.25, seconds: 3.2 };
+    case 'offer': return { preset: 'price', y: -0.24 };
+    case 'cta': return { preset: 'button', y: 0.08 };
+    case 'proof': return quote ? { preset: 'quote', y: -0.2 } : /^[\d*$€£]/.test(beat.overlay.trim()) ? { preset: 'stat', y: -0.24 } : { preset: 'native', y: -0.26 };
+    case 'mechanism': case 'demo': case 'benefit': return { preset: 'step', y: -0.32 };
+    default: return { preset: 'native', y: -0.26 };
+  }
+}
+
+/** Fills a stretch of the main track with a video, however long the source is. */
+function placeVideo(ctx: CommandContext, asset: Asset, beat: ScriptBeat, at: number, seconds: number, muted: boolean): void {
+  const from = Math.min(beat.sourceIn, Math.max(0, asset.duration - 0.5));
+  const available = asset.duration - from;
+  const made: Clip[] = [];
+  if (available >= seconds - 0.02) made.push(clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at, from, duration: seconds, mode: 'overwrite', role: 'main', fit: 'cover' })));
+  else if (available / seconds >= 0.66) {
+    // Slightly slower is invisible on most shots and beats running out of picture.
+    const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at, from, duration: available, mode: 'overwrite', role: 'main', fit: 'cover' }));
+    clip.speed = available / seconds;
+    clip.duration = ctx.frames(at + seconds) - clip.start;
+    made.push(clip);
+  } else {
+    // Too short: use it again from the start, tighter each second time so the repeat reads as a new cut.
+    let cursor = at;
+    for (let i = 0; cursor < at + seconds - 0.05 && i < 40; i++) {
+      const start = i ? 0 : from;
+      const length = Math.min(at + seconds - cursor, asset.duration - start);
+      const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: cursor, from: start, duration: length, mode: 'overwrite', role: 'main', fit: 'cover', ...(i % 2 ? { motion: { id: 'punch-in' } } : {}) }));
+      made.push(clip);
+      cursor = clipEnd(clip) / exactFps(ctx.fps);
+    }
+  }
+  for (const clip of made) {
+    clip.beat = beat.role;
+    clip.audio.muted = muted || !asset.hasAudio;
+  }
+  if (asset.faces && Math.abs(Math.log((asset.width / asset.height) / (ctx.seq.width / ctx.seq.height))) > 0.05) run(ctx, 'auto_reframe', { clipIds: made.map((c) => c.id) });
+}
+
+const CAMERA = ['push-in', 'pan-right', 'pull-out', 'pan-left'];
+
+function placeImage(ctx: CommandContext, asset: Asset, beat: ScriptBeat, at: number, seconds: number, index: number): void {
+  const { paper } = brandColors(ctx);
+  if (asset.hasAlpha || asset.role === 'cutout' || asset.role === 'logo') {
+    run(ctx, 'add_solid', { color: paper, at, duration: seconds, role: 'main', mode: 'overwrite', beat: beat.role });
+    const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at, duration: seconds, role: 'broll', fit: 'contain' }));
+    clip.beat = beat.role;
+    clip.transform.scale = 0.72;
+    clip.transform.y = beat.role === 'cta' ? -0.1 : 0;
+    clip.shadow = { enabled: true, color: '#00000066', blur: 60, x: 0, y: 30 };
+    run(ctx, 'set_motion', { clipIds: [clip.id], in: { id: beat.role === 'hook' ? 'pop' : 'fly-in' }, loop: { id: 'float' } });
+    return;
+  }
+  const mismatch = Math.abs(Math.log((asset.width / asset.height || 1) / (ctx.seq.width / ctx.seq.height)));
+  const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at, duration: seconds, role: 'main', mode: 'overwrite', fit: mismatch > 0.6 ? 'contain' : 'cover', motion: { id: CAMERA[index % CAMERA.length] } }));
+  clip.beat = beat.role;
+  // Cropping a landscape packshot to portrait would cut the product in half, so show all of it over its own blur.
+  if (mismatch > 0.6) clip.backdrop = { type: 'blur', color: paper, blur: 70, dim: 0.25 };
+}
+
+/** A stand-in for a shot that does not exist yet. It says what to film, so the draft doubles as a shot list. */
+function placeCard(ctx: CommandContext, beat: ScriptBeat, at: number, seconds: number): void {
+  const { paper } = brandColors(ctx);
+  run(ctx, 'add_solid', { color: paper, at, duration: seconds, role: 'main', mode: 'overwrite', beat: beat.role });
+  if (beat.source === 'text' || !beat.visual) return;
+  const clip = clipOf(ctx, run(ctx, 'add_text', { text: `SHOT NEEDED\n${beat.visual}`, at, duration: seconds, preset: 'disclaimer', y: 0, width: 0.7, in: null, style: { size: 34, fill: '#ffffff99', align: 'center' } }));
+  clip.note = 'shot-needed';
+  run(ctx, 'add_marker', { at, name: `Shot needed: ${beat.visual.slice(0, 200)}`, kind: 'todo', duration: seconds });
+}
+
+function adName(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string): string {
+  const { ad, name } = ctx.project;
+  const angle = ad.angles.find((a) => a.id === (hook?.angleId ?? script.angleId));
+  return [ad.product.name || name, angle?.title ?? script.title, hook ? `H${hookNumber}` : 'H0', aspect].map((part) => part.trim().slice(0, 40)).join(' · ');
+}
+
+function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string, opts: { captions: boolean; music: boolean }): { sequenceId: string; name: string; seconds: number; shotsNeeded: number } {
+  const { ad, brand, assets } = ctx.project;
+  const seq = openSequence(ctx, adName(ctx, script, hook, hookNumber, aspect), aspect);
+  const cutout = ad.product.imageAssetIds.map((id) => assets[id]).find((a) => a && (a.hasAlpha || a.role === 'cutout'));
+  const packshot = cutout ?? ad.product.imageAssetIds.map((id) => assets[id]).find(usable);
+  let at = 0;
+  let shotsNeeded = 0;
+  const spoken = new Set<string>();
+
+  script.beats.forEach((original, index) => {
+    const swap = hook && index === 0;
+    const beat: ScriptBeat = swap
+      ? { ...original, vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual || original.visual, assetId: hook.assetId ?? original.assetId, sourceIn: hook.assetId ? hook.sourceIn : original.sourceIn, voAssetId: hook.voAssetId }
+      : original;
+    const voice = beat.voAssetId ? assets[beat.voAssetId] : undefined;
+    const hasVoice = usable(voice) && voice.kind !== 'image';
+    const last = index === script.beats.length - 1;
+    const seconds = Math.max(hasVoice ? voice.duration + (last ? 0.6 : 0.1) : beat.seconds, beat.role === 'cta' ? 1.8 : 0.5);
+    // Work from whole frames so beats meet exactly and rounding never adds up.
+    const start = Math.round(at * exactFps(seq.fps)) / exactFps(seq.fps);
+    const length = Math.round(seconds * exactFps(seq.fps)) / exactFps(seq.fps);
+
+    const picture = beat.assetId ? assets[beat.assetId] : undefined;
+    if (usable(picture) && picture.kind === 'video') placeVideo(ctx, picture, beat, start, length, hasVoice);
+    else if (usable(picture) && picture.kind === 'image') placeImage(ctx, picture, beat, start, length, index);
+    else if (usable(packshot) && beat.source !== 'text' && (beat.source === 'product' || ['offer', 'cta', 'mechanism', 'demo'].includes(beat.role))) placeImage(ctx, packshot, beat, start, length, index);
+    else {
+      placeCard(ctx, beat, start, length);
+      if (beat.source !== 'text') shotsNeeded++;
+    }
+
+    if (hasVoice) {
+      const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: voice.id, at: start, role: 'voice', mode: 'overwrite', beat: beat.role }));
+      clip.audio.compress = 0.3;
+      spoken.add(voice.id);
+    }
+    if (beat.overlay.trim()) {
+      const { preset, y, seconds: hold } = overlayPreset(beat);
+      const style = preset === 'button' ? { box: { color: brandColors(ctx).accent } } : preset === 'native' || preset === 'quote' ? {} : brandStyle(ctx);
+      const text = clipOf(ctx, run(ctx, 'add_text', { text: beat.overlay, at: start, duration: Math.min(length, hold ?? length), preset, y, beat: beat.role, style }));
+      text.beat = beat.role;
+    }
+    if (beat.role === 'cta' && brand.logoAssetId && usable(assets[brand.logoAssetId])) {
+      const logo = clipOf(ctx, run(ctx, 'add_clip', { assetId: brand.logoAssetId, at: start, duration: length, role: 'overlay', fit: 'contain' }));
+      Object.assign(logo.transform, { scale: 0.26, y: -0.33 });
+      run(ctx, 'set_motion', { clipIds: [logo.id], in: { id: 'fade' } });
+    }
+    at = start + length;
+  });
+
+  const music = ad.musicAssetId ? assets[ad.musicAssetId] : undefined;
+  if (opts.music && usable(music) && music.kind !== 'image') {
+    for (let cursor = 0; cursor < at - 0.1; cursor += music.duration) {
+      const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: music.id, at: cursor, duration: Math.min(music.duration, at - cursor), role: 'music', mode: 'overwrite' }));
+      clip.audio.volume = -8;
+      if (cursor + music.duration >= at - 0.1) clip.audio.fadeOut = Math.min(clip.duration, ctx.frames(0.8));
+    }
+  }
+  if (opts.captions && spoken.size) {
+    if ([...spoken].some((id) => ctx.transcripts[id]?.words.length)) run(ctx, 'add_captions', { preset: ad.captionPreset, trackIds: seq.tracks.filter((t) => t.role === 'voice').map((t) => t.id) });
+    else ctx.note('No word timings for the voiceover yet, so captions were left out. Transcribe it and run add_captions.');
+  }
+  const angleId = hook?.angleId ?? script.angleId;
+  const version = ad.variants.filter((v) => v.scriptId === script.id && v.hookId === (hook?.id ?? null) && v.aspect === aspect).length + 1;
+  seq.variant = { scriptId: script.id, aspect, version, ...(hook ? { hookId: hook.id } : {}), ...(angleId ? { angleId } : {}) };
+  if (version > 1) seq.name += ` v${version}`;
+  ad.variants.push({ id: ctx.newId('var'), name: seq.name, scriptId: script.id, hookId: hook?.id ?? null, aspect, sequenceId: seq.id });
+  return { sequenceId: seq.id, name: seq.name, seconds: Math.round(at * 100) / 100, shotsNeeded };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Clips
+
+/** Stacks two people from one wide shot, each cropped to half of the frame. */
+function splitLayout(ctx: CommandContext, clip: Clip, asset: Asset): boolean {
+  const samples = (asset.faces?.samples ?? []).slice(Math.floor(clip.sourceIn / (asset.faces?.interval || 1)), Math.ceil((clip.sourceIn + clip.duration / exactFps(ctx.fps)) / (asset.faces?.interval || 1)) + 1).filter((s) => s.length >= 2);
+  if (samples.length < 3) return false;
+  const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)]!;
+  const pairs = samples.map((s) => [...s].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2).sort((a, b) => a.x - b.x));
+  const centres = [0, 1].map((i) => median(pairs.map((p) => p[i]!.x)));
+  if (Math.abs(centres[0]! - centres[1]!) < 0.15) return false;
+  const half = ctx.seq.width / (ctx.seq.height / 2);
+  const width = Math.min(1, half / (asset.width / asset.height));
+  const height = Math.min(1, (asset.width / asset.height) / half);
+  const frame = (target: Clip, x: number, y: number) => {
+    const left = Math.min(1 - width, Math.max(0, x - width / 2));
+    target.fit = 'contain';
+    target.crop = { left, right: Math.max(0, 1 - left - width), top: (1 - height) / 2, bottom: (1 - height) / 2 };
+    target.transform.y = y;
+  };
+  const second = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: 0, from: clip.sourceIn, duration: clip.duration / exactFps(ctx.fps), role: 'broll' }));
+  second.audio.muted = true;
+  clip.linkId = second.linkId = ctx.newId('lnk');
+  frame(clip, centres[0]!, -0.25);
+  frame(second, centres[1]!, 0.25);
+  return true;
+}
+
+export const buildCommands = [
+  command({
+    name: 'build_ads', title: 'Build ads', group: 'ads',
+    description: 'Turns a script into finished timelines: one new sequence for every combination of hook and aspect ratio. Uses the media and voice takes chosen on each beat, adds on-screen text, captions, ducked music, logo and call to action, and puts a labelled card wherever a shot is still missing.',
+    input: z.object({
+      scriptId: z.string(),
+      hookIds: z.array(z.string()).max(30).default([]).describe('Each replaces the first beat. Empty uses the script\'s own opening.'),
+      aspects: z.array(z.enum(Object.keys(ASPECTS) as [string, ...string[]])).min(1).max(5).default(['9:16']),
+      captions: z.boolean().default(true),
+      music: z.boolean().default(true),
+    }),
+    run(ctx, input) {
+      const { ad } = ctx.project;
+      const script = ad.scripts.find((s) => s.id === input.scriptId);
+      if (!script) throw new CommandError(`No script "${input.scriptId}".`, `Scripts: ${ad.scripts.map((s) => `${s.id} (${s.title})`).join(', ') || 'none yet; use add_script'}.`);
+      const hooks = input.hookIds.map((id) => {
+        const hook = ad.hooks.find((h) => h.id === id);
+        if (!hook) throw new CommandError(`No hook "${id}".`);
+        return hook;
+      });
+      const built = [];
+      for (const hook of hooks.length ? hooks : [null]) {
+        for (const aspect of input.aspects) built.push(buildAd(ctx, script, hook, hook ? ad.hooks.indexOf(hook) + 1 : 0, aspect, input));
+      }
+      ctx.project.activeSequenceId = built[0]!.sequenceId;
+      return { sequences: built };
+    },
+  }),
+
+  command({
+    name: 'build_clips', title: 'Make clips', group: 'clips',
+    description: 'Turns suggested moments of a long video into finished vertical clips, one new sequence each, following the clip recipe: framing, tightened speech, punch-ins, captions, headline and progress bar.',
+    input: z.object({ candidateIds: z.array(z.string()).min(1).max(40) }),
+    run(ctx, input) {
+      const { clip: studio } = ctx.project;
+      const { recipe } = studio;
+      const built = [];
+      for (const id of input.candidateIds) {
+        const candidate = studio.candidates.find((c) => c.id === id);
+        if (!candidate) throw new CommandError(`No clip suggestion "${id}".`, `Suggestions: ${studio.candidates.map((c) => c.id).join(', ') || 'none yet; use add_candidates'}.`);
+        const asset = ctx.asset(candidate.assetId);
+        const seq = openSequence(ctx, candidate.title || 'Clip', recipe.aspect);
+        const from = Math.max(0, candidate.start - 0.06);
+        const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: 0, from, to: Math.min(asset.duration, candidate.end + 0.18), role: 'main', mode: 'overwrite', fit: 'cover' }));
+        clip.audio.compress = 0.35;
+
+        let layout = recipe.layout;
+        if (layout === 'split' && !splitLayout(ctx, clip, asset)) {
+          ctx.note(`"${candidate.title}": two faces were not visible for long enough to split the screen, so it follows one speaker.`);
+          layout = 'follow';
+        }
+        if (layout === 'blur' || layout === 'letterbox') {
+          clip.fit = 'contain';
+          if (layout === 'blur') clip.backdrop = { type: 'blur', color: '#000000', blur: 70, dim: 0.3 };
+        }
+        const heard = ctx.transcripts[asset.id] || asset.silences;
+        if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && Boolean(ctx.transcripts[asset.id]) });
+        if (recipe.punchIns && layout !== 'split' && asset.hasAudio && asset.kind === 'video') run(ctx, 'punch_ins', { splitSentences: Boolean(ctx.transcripts[asset.id]), strength: layout === 'follow' || layout === 'fill' ? 0.8 : 0.5 });
+        if (layout === 'follow' && asset.kind === 'video') {
+          if (asset.faces) run(ctx, 'auto_reframe', {});
+          else ctx.note(`"${candidate.title}": faces have not been located in this video yet, so the crop is centred.`);
+        }
+        const seconds = sequenceDuration(seq) / exactFps(seq.fps);
+        if (recipe.headline && candidate.headline.trim()) run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: Math.min(seconds, 4), preset: 'native', y: -0.29, style: { size: 62 }, beat: 'hook' });
+        if (recipe.progressBar) run(ctx, 'add_shape', { shape: 'progress', at: 0, duration: seconds, y: 0.496, width: 1, height: 0.008, fill: ctx.project.brand.colors[2] ?? '#d7f64a' });
+        if (recipe.captions) {
+          if (ctx.transcripts[asset.id]?.words.length) run(ctx, 'add_captions', { preset: recipe.captionPreset });
+          else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
+        }
+        candidate.status = 'made';
+        candidate.sequenceId = seq.id;
+        built.push({ candidateId: id, sequenceId: seq.id, name: seq.name, seconds: Math.round(seconds * 100) / 100 });
+      }
+      ctx.project.activeSequenceId = built[0]!.sequenceId;
+      return { sequences: built };
+    },
+  }),
+];

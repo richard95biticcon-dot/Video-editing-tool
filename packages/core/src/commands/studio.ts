@@ -1,0 +1,304 @@
+/** The two studios' working documents: what is being sold, the angles, hooks and scripts, and the clip candidates. */
+import { z } from 'zod';
+import { CAPTION_PRESETS } from '../captions';
+import type { AdHook, AdScript, ScriptBeat } from '../types';
+import { command, CommandError, type CommandContext } from './define';
+import { beat as beatRole } from './schemas';
+
+const awareness = z.enum(['unaware', 'problem', 'solution', 'product', 'most']).describe('How much the viewer already knows, coldest to warmest.');
+const text = (max: number) => z.string().max(max);
+const list = (max = 30) => z.array(text(600)).max(max);
+const captionPresetId = z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]);
+const beatSource = z.enum(['footage', 'product', 'ai-image', 'ai-video', 'stock', 'avatar', 'text']).describe('Where the picture comes from. Prefer real footage; "text" is a plain card.');
+
+// Kept apart from the defaults: a default inside a partial schema would silently reset every field not mentioned.
+const beatFields = {
+  role: beatRole,
+  name: text(120),
+  vo: text(2000).describe('What the voice says, word for word.'),
+  overlay: text(300).describe('On-screen text, 9 words or fewer. Empty for none.'),
+  visual: text(1500).describe('What we see, concrete enough to film or generate.'),
+  shotId: z.string().nullable(),
+  seconds: z.number().min(0.3).max(120),
+  source: beatSource,
+  assetId: z.string().nullable(),
+  sourceIn: z.number().min(0),
+};
+
+const beatInput = z.object({
+  ...beatFields,
+  name: beatFields.name.default(''),
+  vo: beatFields.vo.default(''),
+  overlay: beatFields.overlay.default(''),
+  visual: beatFields.visual.default(''),
+  shotId: beatFields.shotId.default(null),
+  seconds: beatFields.seconds.default(3),
+  source: beatFields.source.default('footage'),
+  assetId: beatFields.assetId.default(null),
+  sourceIn: beatFields.sourceIn.default(0),
+});
+
+const hookInput = z.object({
+  angleId: z.string().nullable().default(null),
+  patternId: z.string().nullable().default(null),
+  verbal: text(600).describe('The spoken opening line.'),
+  onScreen: text(200).default('').describe('Text on screen in the first second; complements the line, does not repeat it.'),
+  visual: text(1000).default('').describe('What frame one shows.'),
+  shotId: z.string().nullable().default(null),
+  score: z.number().min(0).max(100).nullable().default(null),
+  scoreNote: text(600).default(''),
+  picked: z.boolean().default(false),
+});
+
+const script = (ctx: CommandContext, id: string): AdScript => {
+  const found = ctx.project.ad.scripts.find((s) => s.id === id);
+  if (!found) throw new CommandError(`No script "${id}".`, `Scripts: ${ctx.project.ad.scripts.map((s) => `${s.id} (${s.title})`).join(', ') || 'none yet; use add_script'}.`);
+  return found;
+};
+
+const scriptBeat = (s: AdScript, id: string): ScriptBeat => {
+  const found = s.beats.find((b) => b.id === id);
+  if (!found) throw new CommandError(`No beat "${id}" in "${s.title}".`, `Beats: ${s.beats.map((b) => `${b.id} (${b.role})`).join(', ')}.`);
+  return found;
+};
+
+const makeBeat = (ctx: CommandContext, input: z.output<typeof beatInput>): ScriptBeat => {
+  if (input.assetId) ctx.asset(input.assetId);
+  return { ...input, id: ctx.newId('bea'), voAssetId: null, jobId: null };
+};
+
+const total = (s: AdScript) => Math.round(s.beats.reduce((n, b) => n + b.seconds, 0) * 10) / 10;
+
+/** Assigns only the given fields. */
+const merge = (target: object, fields: Record<string, unknown>) => {
+  for (const [key, value] of Object.entries(fields)) if (value !== undefined) (target as Record<string, unknown>)[key] = value;
+};
+
+export const studioCommands = [
+  command({
+    name: 'set_product', title: 'Product details', group: 'ads',
+    description: 'Fills in what is being sold and to whom. Lists replace the old list. Only write facts the user or their website gave you; never invent proof, numbers or testimonials.',
+    input: z.object({
+      name: text(200), url: text(1000), category: text(200), description: text(6000), price: text(100), offer: text(500),
+      benefits: list(), features: list(), objections: list(), competitors: list(),
+      proof: z.array(z.object({ kind: z.enum(['testimonial', 'stat', 'award', 'study', 'press', 'guarantee']), text: text(1000), source: text(500).default('') })).max(60),
+      audiences: z.array(z.object({ name: text(200), pains: list().default([]), desires: list().default([]), language: list().default([]).describe('Phrases these people really use.'), awareness: awareness.default('problem') })).max(12),
+      imageAssetIds: z.array(z.string()).max(60),
+    }).partial(),
+    run(ctx, { proof, audiences, imageAssetIds, ...v }) {
+      const { product } = ctx.project.ad;
+      merge(product, v);
+      if (proof) product.proof = proof.map((p) => ({ ...p, id: ctx.newId('prf') }));
+      if (audiences) product.audiences = audiences.map((a) => ({ ...a, id: product.audiences.find((old) => old.name === a.name)?.id ?? ctx.newId('aud') }));
+      if (imageAssetIds) {
+        for (const id of imageAssetIds) ctx.asset(id);
+        product.imageAssetIds = [...new Set(imageAssetIds)];
+      }
+      return { audiences: product.audiences.map((a) => ({ id: a.id, name: a.name })) };
+    },
+  }),
+
+  command({
+    name: 'add_angles', title: 'Add angles', group: 'ads',
+    description: 'Adds selling angles: the one argument an ad makes. Ground each in the product\'s real proof.',
+    input: z.object({ angles: z.array(z.object({ patternId: z.string(), title: text(200), premise: text(1500), audienceId: z.string().nullable().default(null), awareness: awareness.default('problem'), proof: text(1000).default(''), picked: z.boolean().default(false) })).min(1).max(30), replace: z.boolean().default(false).describe('Drops existing angles that were not picked.') }),
+    run(ctx, input) {
+      const { ad } = ctx.project;
+      if (input.replace) ad.angles = ad.angles.filter((a) => a.picked);
+      const added = input.angles.map((a) => ({ ...a, id: ctx.newId('ang'), origin: ctx.actor }));
+      ad.angles.push(...added);
+      return { angles: added.map((a) => ({ id: a.id, title: a.title })) };
+    },
+  }),
+
+  command({
+    name: 'set_angle', title: 'Edit angle', group: 'ads',
+    description: 'Changes an angle, or picks it for the campaign.',
+    input: z.object({ angleId: z.string(), title: text(200).optional(), premise: text(1500).optional(), proof: text(1000).optional(), awareness: awareness.optional(), audienceId: z.string().nullable().optional(), picked: z.boolean().optional() }),
+    run(ctx, { angleId, ...v }) {
+      const angle = ctx.project.ad.angles.find((a) => a.id === angleId);
+      if (!angle) throw new CommandError(`No angle "${angleId}".`);
+      merge(angle, v);
+      return { angleId };
+    },
+  }),
+
+  command({
+    name: 'add_hooks', title: 'Add hooks', group: 'ads',
+    description: 'Adds hook ideas: the first one to three seconds. A hook has three parts that work together: the spoken line, the text on screen, and what frame one shows. Vary the pattern, not just the wording.',
+    input: z.object({ hooks: z.array(hookInput).min(1).max(60), replace: z.boolean().default(false).describe('Drops existing hooks that were not picked.') }),
+    run(ctx, input) {
+      const { ad } = ctx.project;
+      if (input.replace) ad.hooks = ad.hooks.filter((h) => h.picked);
+      const added: AdHook[] = input.hooks.map((h) => ({ ...h, id: ctx.newId('hok'), assetId: null, sourceIn: 0, voAssetId: null, jobId: null, origin: ctx.actor }));
+      ad.hooks.push(...added);
+      return { hooks: added.map((h) => ({ id: h.id, verbal: h.verbal })) };
+    },
+  }),
+
+  command({
+    name: 'set_hook', title: 'Edit hook', group: 'ads',
+    description: 'Changes a hook, picks it for the variants, or gives it its own opening shot and voice take.',
+    input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
+    run(ctx, { hookId, ...v }) {
+      const hook = ctx.project.ad.hooks.find((h) => h.id === hookId);
+      if (!hook) throw new CommandError(`No hook "${hookId}".`, `Hooks: ${ctx.project.ad.hooks.map((h) => h.id).join(', ') || 'none yet; use add_hooks'}.`);
+      if (v.assetId) ctx.asset(v.assetId);
+      if (v.voAssetId) ctx.asset(v.voAssetId);
+      // A recorded line no longer matches once the words change.
+      if (v.verbal !== undefined && v.verbal !== hook.verbal && v.voAssetId === undefined) hook.voAssetId = null;
+      merge(hook, v);
+      return { hookId };
+    },
+  }),
+
+  command({
+    name: 'remove_ideas', title: 'Remove ideas', group: 'ads',
+    description: 'Removes angles, hooks, scripts or clip suggestions by id.',
+    input: z.object({ ids: z.array(z.string()).min(1) }),
+    run(ctx, { ids }) {
+      const { ad, clip } = ctx.project;
+      const gone = new Set(ids);
+      ad.angles = ad.angles.filter((a) => !gone.has(a.id));
+      ad.hooks = ad.hooks.filter((h) => !gone.has(h.id));
+      ad.scripts = ad.scripts.filter((s) => !gone.has(s.id));
+      clip.candidates = clip.candidates.filter((c) => !gone.has(c.id));
+      return { ok: true };
+    },
+  }),
+
+  command({
+    name: 'add_script', title: 'Add script', group: 'ads',
+    description: 'Adds a full ad script as a list of beats. The first beat must be the hook. Speech runs at about 2.5 words a second, so a 30 second ad holds about 75 spoken words.',
+    input: z.object({ title: text(200), structureId: z.string().default('custom'), angleId: z.string().nullable().default(null), beats: z.array(beatInput).min(1).max(40) }),
+    run(ctx, input) {
+      const s: AdScript = { id: ctx.newId('scr'), title: input.title, structureId: input.structureId, angleId: input.angleId, seconds: 0, beats: input.beats.map((b) => makeBeat(ctx, b)), origin: ctx.actor };
+      s.seconds = total(s);
+      ctx.project.ad.scripts.push(s);
+      return { scriptId: s.id, seconds: s.seconds, beats: s.beats.map((b) => ({ id: b.id, role: b.role })) };
+    },
+  }),
+
+  command({
+    name: 'set_script', title: 'Edit script', group: 'ads',
+    description: 'Renames a script or replaces all of its beats.',
+    input: z.object({ scriptId: z.string(), title: text(200).optional(), angleId: z.string().nullable().optional(), structureId: z.string().optional(), beats: z.array(beatInput).min(1).max(40).optional() }),
+    run(ctx, { scriptId, beats, ...v }) {
+      const s = script(ctx, scriptId);
+      merge(s, v);
+      if (beats) s.beats = beats.map((b) => makeBeat(ctx, b));
+      s.seconds = total(s);
+      return { scriptId, seconds: s.seconds };
+    },
+  }),
+
+  command({
+    name: 'set_beat', title: 'Edit beat', group: 'ads',
+    description: 'Changes one beat of a script: its line, on-screen text, picture, length, or the media chosen for it.',
+    input: z.object(beatFields).partial().extend({ scriptId: z.string(), beatId: z.string(), voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional() }),
+    run(ctx, { scriptId, beatId, ...v }) {
+      const s = script(ctx, scriptId);
+      const b = scriptBeat(s, beatId);
+      if (v.assetId) ctx.asset(v.assetId);
+      if (v.voAssetId) ctx.asset(v.voAssetId);
+      if (v.vo !== undefined && v.vo !== b.vo && v.voAssetId === undefined) b.voAssetId = null;
+      merge(b, v);
+      s.seconds = total(s);
+      return { beatId, seconds: s.seconds };
+    },
+  }),
+
+  command({
+    name: 'edit_beats', title: 'Rearrange beats', group: 'ads',
+    description: 'Adds, removes or reorders beats in a script.',
+    input: z.object({ scriptId: z.string(), add: beatInput.extend({ index: z.number().int().min(0).optional() }).optional(), remove: z.array(z.string()).optional(), order: z.array(z.string()).optional().describe('Every beat id in the new order.') }),
+    run(ctx, input) {
+      const s = script(ctx, input.scriptId);
+      if (input.remove) s.beats = s.beats.filter((b) => !input.remove!.includes(b.id));
+      if (input.add) {
+        const { index, ...fields } = input.add;
+        s.beats.splice(index ?? s.beats.length, 0, makeBeat(ctx, fields));
+      }
+      if (input.order) {
+        const rank = new Map(input.order.map((id, i) => [id, i]));
+        if (s.beats.some((b) => !rank.has(b.id))) throw new CommandError('The new order must list every beat.', `Beats: ${s.beats.map((b) => b.id).join(', ')}.`);
+        s.beats.sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
+      }
+      if (!s.beats.length) throw new CommandError('A script needs at least one beat.', 'Use remove_ideas to delete the script.');
+      s.seconds = total(s);
+      return { beats: s.beats.map((b) => ({ id: b.id, role: b.role })), seconds: s.seconds };
+    },
+  }),
+
+  command({
+    name: 'set_ad_settings', title: 'Ad settings', group: 'ads',
+    description: 'Sets the platforms the ads run on, the voice, the music and the caption style used when ads are built.',
+    input: z.object({
+      step: z.enum(['product', 'angles', 'hooks', 'script', 'storyboard', 'variants']), platforms: z.array(z.string()).max(12),
+      voice: z.object({ provider: z.string(), voiceId: z.string(), model: z.string(), speed: z.number().min(0.5).max(2) }).partial(),
+      musicAssetId: z.string().nullable(), captionPreset: captionPresetId,
+    }).partial(),
+    run(ctx, { voice, ...v }) {
+      if (v.musicAssetId) ctx.asset(v.musicAssetId);
+      merge(ctx.project.ad, v);
+      if (voice) merge(ctx.project.ad.voice, voice);
+      return { ok: true };
+    },
+  }),
+
+  command({
+    name: 'set_clip_settings', title: 'Clip settings', group: 'clips',
+    description: 'Chooses the long video to clip from and the recipe applied to every clip made from it.',
+    input: z.object({
+      step: z.enum(['source', 'moments', 'style', 'review']), sourceAssetId: z.string().nullable(), topic: text(1000),
+      recipe: z.object({
+        aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox']), captionPreset: captionPresetId,
+        captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(), progressBar: z.boolean(),
+        minSeconds: z.number().min(3).max(600), maxSeconds: z.number().min(5).max(900),
+      }).partial(),
+    }).partial(),
+    run(ctx, { recipe, ...v }) {
+      if (v.sourceAssetId) ctx.asset(v.sourceAssetId);
+      merge(ctx.project.clip, v);
+      if (recipe) merge(ctx.project.clip.recipe, recipe);
+      return { ok: true };
+    },
+  }),
+
+  command({
+    name: 'add_candidates', title: 'Suggest clips', group: 'clips',
+    description: 'Adds moments of a long video worth cutting out as clips. start and end are seconds in the source file. A good clip opens on its strongest line, makes sense with no context, and ends on a payoff.',
+    input: z.object({
+      assetId: z.string(),
+      candidates: z.array(z.object({ start: z.number().min(0), end: z.number().min(0), title: text(200), headline: text(120).default(''), hookLine: text(500).default(''), why: text(1000).default(''), score: z.number().min(0).max(100).default(50), scores: z.record(z.string(), z.number()).default({}) })).min(1).max(60),
+      replace: z.boolean().default(false).describe('Drops earlier suggestions that were not kept.'),
+    }),
+    run(ctx, input) {
+      const asset = ctx.asset(input.assetId);
+      const { clip } = ctx.project;
+      if (input.replace) clip.candidates = clip.candidates.filter((c) => c.status === 'kept' || c.status === 'made');
+      const added = input.candidates.flatMap((c) => {
+        const start = Math.max(0, c.start);
+        const end = Math.min(asset.duration || c.end, c.end);
+        if (end - start < 1) { ctx.note(`Skipped "${c.title}": shorter than a second.`); return []; }
+        return [{ ...c, start, end, id: ctx.newId('cnd'), assetId: asset.id, status: 'suggested' as const, sequenceId: null, origin: ctx.actor }];
+      });
+      clip.candidates.push(...added);
+      clip.candidates.sort((a, b) => b.score - a.score);
+      return { candidates: added.map((c) => ({ id: c.id, title: c.title })) };
+    },
+  }),
+
+  command({
+    name: 'set_candidate', title: 'Edit clip suggestion', group: 'clips',
+    description: 'Adjusts a suggested moment, or keeps or rejects it.',
+    input: z.object({ candidateId: z.string(), start: z.number().min(0).optional(), end: z.number().min(0).optional(), title: text(200).optional(), headline: text(120).optional(), status: z.enum(['suggested', 'kept', 'rejected']).optional() }),
+    run(ctx, { candidateId, ...v }) {
+      const c = ctx.project.clip.candidates.find((x) => x.id === candidateId);
+      if (!c) throw new CommandError(`No clip suggestion "${candidateId}".`);
+      if ((v.end ?? c.end) <= (v.start ?? c.start)) throw new CommandError('The end must be after the start.');
+      merge(c, v);
+      return { candidateId };
+    },
+  }),
+];

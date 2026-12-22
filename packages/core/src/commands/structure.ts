@@ -1,0 +1,291 @@
+/** Tracks, markers and sequences. */
+import { z } from 'zod';
+import { ASPECTS, aspectOf, makeSequence, makeTrack } from '../defaults';
+import { exactFps } from '../time';
+import { clipEnd, sequenceDuration } from '../timeline';
+import type { Sequence } from '../types';
+import { clone } from '../util';
+import { command, CommandError } from './define';
+import { at, hex, trackRole } from './schemas';
+
+const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
+const frameSize = z.number().int().min(16).max(8192);
+const fps = z.union([z.literal(23.976), z.literal(24), z.literal(25), z.literal(29.97), z.literal(30), z.literal(50), z.literal(59.94), z.literal(60)]);
+
+/** A copy that shares nothing with the original: fresh ids for every track, clip, effect, link and group. */
+export function copySequence(source: Sequence, newId: (prefix: 'seq' | 'trk' | 'clp' | 'fx' | 'lnk' | 'grp' | 'mrk') => string, now: number): Sequence {
+  const copy = clone(source);
+  copy.id = newId('seq');
+  copy.createdAt = now;
+  const ids = new Map<string, string>();
+  const renew = (old: string, prefix: 'lnk' | 'grp') => {
+    if (!ids.has(old)) ids.set(old, newId(prefix));
+    return ids.get(old)!;
+  };
+  for (const marker of copy.markers) marker.id = newId('mrk');
+  for (const track of copy.tracks) {
+    track.id = newId('trk');
+    for (const clip of track.clips) {
+      clip.id = newId('clp');
+      if (clip.linkId) clip.linkId = renew(clip.linkId, 'lnk');
+      if (clip.groupId) clip.groupId = renew(clip.groupId, 'grp');
+      for (const effect of clip.effects) {
+        const old = effect.id;
+        effect.id = newId('fx');
+        for (const path of Object.keys(clip.keyframes)) {
+          if (!path.startsWith(`effects.${old}.`)) continue;
+          clip.keyframes[path.replace(old, effect.id)] = clip.keyframes[path]!;
+          delete clip.keyframes[path];
+        }
+      }
+    }
+  }
+  return copy;
+}
+
+/** Changes the frame rate while keeping every clip at the same time in seconds. */
+export function conformFps(seq: Sequence, next: number): void {
+  if (next === seq.fps) return;
+  const ratio = exactFps(next) / exactFps(seq.fps);
+  const at = (frame: number) => Math.round(frame * ratio);
+  for (const track of seq.tracks) {
+    for (const clip of track.clips) {
+      const end = at(clipEnd(clip));
+      clip.start = at(clip.start);
+      clip.duration = Math.max(1, end - clip.start);
+      for (const keys of Object.values(clip.keyframes)) for (const key of keys) key.t = at(key.t);
+      for (const m of [clip.motionIn, clip.motionOut, clip.motionLoop]) if (m) m.duration = Math.max(1, at(m.duration));
+      for (const t of [clip.transitionIn, clip.transitionOut]) if (t) t.duration = Math.max(1, at(t.duration));
+      clip.audio.fadeIn = at(clip.audio.fadeIn);
+      clip.audio.fadeOut = at(clip.audio.fadeOut);
+    }
+    // Very short clips can round onto their neighbour; push the later one along by that frame.
+    let cursor = 0;
+    for (const clip of track.clips) {
+      if (clip.start < cursor) {
+        clip.duration = Math.max(1, clipEnd(clip) - cursor);
+        clip.start = cursor;
+      }
+      cursor = clipEnd(clip);
+    }
+  }
+  for (const marker of seq.markers) { marker.at = at(marker.at); marker.duration = at(marker.duration); }
+  if (seq.inPoint !== null) seq.inPoint = at(seq.inPoint);
+  if (seq.outPoint !== null) seq.outPoint = at(seq.outPoint);
+  seq.fps = next;
+}
+
+export const structureCommands = [
+  command({
+    name: 'add_track', title: 'Add track', group: 'track',
+    description: 'Adds a video or audio track. Video tracks stack upward: later ones cover earlier ones. Placing a clip already creates tracks when needed, so this is rarely necessary.',
+    input: z.object({ kind: z.enum(['video', 'audio']), role: trackRole.optional(), name: z.string().max(60).optional(), index: z.number().int().min(0).optional().describe('0 = bottom of the stack.') }),
+    run(ctx, input) {
+      const track = makeTrack(input.kind, { id: ctx.newId('trk'), ...(input.role ? { role: input.role } : {}) });
+      if (input.name) track.name = input.name;
+      const videoCount = ctx.seq.tracks.filter((t) => t.kind === 'video').length;
+      const [lo, hi] = input.kind === 'video' ? [0, videoCount] : [videoCount, ctx.seq.tracks.length];
+      ctx.seq.tracks.splice(input.index === undefined ? hi : Math.min(hi, Math.max(lo, lo + input.index)), 0, track);
+      return { trackId: track.id };
+    },
+  }),
+
+  command({
+    name: 'set_track', title: 'Change track', group: 'track',
+    description: 'Changes a track: level, pan, mute, solo, hide, name, lock, and ducking. Duck music so it drops automatically whenever someone speaks. aiLocked protects a track from AI edits while the user can still work on it.',
+    input: z.object({
+      trackId: z.string(),
+      name: z.string().max(60).optional(), role: trackRole.nullable().optional(),
+      muted: z.boolean().optional(), solo: z.boolean().optional(), hidden: z.boolean().optional(),
+      locked: z.boolean().optional(), aiLocked: z.boolean().optional(),
+      volume: z.number().min(-60).max(12).optional().describe('dB.'), pan: z.number().min(-1).max(1).optional(),
+      duck: z.object({ enabled: z.boolean(), amount: z.number().min(0).max(40).describe('dB of reduction under speech.'), attack: z.number().min(0.01).max(2), release: z.number().min(0.01).max(4) }).partial().optional(),
+      height: z.number().min(24).max(300).optional(),
+    }),
+    run(ctx, { trackId, role, duck, ...v }) {
+      const track = ctx.track(trackId);
+      if (ctx.actor === 'ai' && (track.locked || track.aiLocked)) ctx.assertEditable(track);
+      for (const [key, value] of Object.entries(v)) if (value !== undefined) (track as unknown as Record<string, unknown>)[key] = value;
+      if (duck) Object.assign(track.duck, duck);
+      if (role === null) delete track.role;
+      else if (role) track.role = role;
+      return { trackId };
+    },
+  }),
+
+  command({
+    name: 'remove_track', title: 'Remove track', group: 'track',
+    description: 'Deletes a track and everything on it.',
+    input: z.object({ trackId: z.string() }),
+    run(ctx, input) {
+      const track = ctx.track(input.trackId);
+      ctx.assertEditable(track);
+      if (track.kind === 'video' && ctx.seq.tracks.filter((t) => t.kind === 'video').length === 1) throw new CommandError('A sequence needs at least one video track.');
+      ctx.seq.tracks.splice(ctx.seq.tracks.indexOf(track), 1);
+      return { removedClips: track.clips.length };
+    },
+  }),
+
+  command({
+    name: 'move_track', title: 'Reorder tracks', group: 'track',
+    description: 'Moves a track up or down in the stack. index counts within its kind; for video 0 is the bottom layer.',
+    input: z.object({ trackId: z.string(), index: z.number().int().min(0) }),
+    run(ctx, input) {
+      const track = ctx.track(input.trackId);
+      const { tracks } = ctx.seq;
+      const same = tracks.filter((t) => t.kind === track.kind && t.id !== track.id);
+      const others = tracks.filter((t) => t.kind !== track.kind);
+      same.splice(Math.min(same.length, input.index), 0, track);
+      ctx.seq.tracks = track.kind === 'video' ? [...same, ...others] : [...others, ...same];
+      return { trackId: track.id };
+    },
+  }),
+
+  command({
+    name: 'add_marker', title: 'Add marker', group: 'sequence',
+    description: 'Drops a marker on the timeline: a note, chapter, music beat, or to-do for the user.',
+    input: z.object({ at, name: z.string().max(300).default(''), kind: z.enum(['note', 'chapter', 'beat', 'todo']).default('note'), color: hex.optional(), duration: z.number().min(0).max(7200).default(0) }),
+    run(ctx, input) {
+      const colors = { note: '#5aa9ff', chapter: '#9b8cff', beat: '#ff7ab8', todo: '#ffb020' };
+      const marker = { id: ctx.newId('mrk'), at: ctx.frames(input.at), duration: ctx.frames(input.duration), name: input.name, color: input.color ?? colors[input.kind], kind: input.kind };
+      ctx.seq.markers.push(marker);
+      ctx.seq.markers.sort((a, b) => a.at - b.at);
+      return { markerId: marker.id };
+    },
+  }),
+
+  command({
+    name: 'set_marker', title: 'Edit marker', group: 'sequence',
+    description: 'Moves, renames or recolours a marker.',
+    input: z.object({ markerId: z.string(), at: at.optional(), name: z.string().max(300).optional(), color: hex.optional(), kind: z.enum(['note', 'chapter', 'beat', 'todo']).optional(), duration: z.number().min(0).max(7200).optional() }),
+    run(ctx, input) {
+      const marker = ctx.seq.markers.find((m) => m.id === input.markerId);
+      if (!marker) throw new CommandError(`No marker "${input.markerId}".`);
+      if (input.at !== undefined) marker.at = ctx.frames(input.at);
+      if (input.duration !== undefined) marker.duration = ctx.frames(input.duration);
+      if (input.name !== undefined) marker.name = input.name;
+      if (input.color) marker.color = input.color;
+      if (input.kind) marker.kind = input.kind;
+      ctx.seq.markers.sort((a, b) => a.at - b.at);
+      return { markerId: marker.id };
+    },
+  }),
+
+  command({
+    name: 'remove_markers', title: 'Remove markers', group: 'sequence',
+    description: 'Removes markers by id, or all of one kind, or all.',
+    input: z.object({ markerIds: z.array(z.string()).optional(), kind: z.enum(['note', 'chapter', 'beat', 'todo']).optional() }),
+    run(ctx, input) {
+      const before = ctx.seq.markers.length;
+      ctx.seq.markers = ctx.seq.markers.filter((m) => (input.markerIds ? !input.markerIds.includes(m.id) : input.kind ? m.kind !== input.kind : false));
+      return { removed: before - ctx.seq.markers.length };
+    },
+  }),
+
+  command({
+    name: 'set_range', title: 'Set in/out', group: 'sequence',
+    description: 'Sets the in and out points used for looping and for exporting only part of the sequence. null clears one.',
+    input: z.object({ in: at.nullable().optional(), out: at.nullable().optional() }),
+    run(ctx, input) {
+      if (input.in !== undefined) ctx.seq.inPoint = input.in === null ? null : ctx.frames(input.in);
+      if (input.out !== undefined) ctx.seq.outPoint = input.out === null ? null : ctx.frames(input.out);
+      const { inPoint, outPoint } = ctx.seq;
+      if (inPoint !== null && outPoint !== null && outPoint <= inPoint) {
+        // Setting one end past the other means the user is starting a new range.
+        if (input.in !== undefined) ctx.seq.outPoint = null;
+        else ctx.seq.inPoint = null;
+      }
+      return { in: ctx.seq.inPoint === null ? null : ctx.seconds(ctx.seq.inPoint), out: ctx.seq.outPoint === null ? null : ctx.seconds(ctx.seq.outPoint) };
+    },
+  }),
+
+  command({
+    name: 'create_sequence', title: 'New sequence', group: 'sequence',
+    description: 'Creates an empty sequence and opens it.',
+    input: z.object({ name: z.string().max(200), aspect: aspect.default('9:16'), width: frameSize.optional(), height: frameSize.optional(), fps: fps.default(30), activate: z.boolean().default(true) }),
+    run(ctx, input) {
+      const size = ASPECTS[input.aspect]!;
+      const seq = makeSequence({ id: ctx.newId('seq'), name: input.name, width: input.width ?? size.width, height: input.height ?? size.height, fps: input.fps, createdAt: ctx.now });
+      for (const track of seq.tracks) track.id = ctx.newId('trk');
+      ctx.project.sequences[seq.id] = seq;
+      if (input.activate) ctx.project.activeSequenceId = seq.id;
+      return { sequenceId: seq.id };
+    },
+  }),
+
+  command({
+    name: 'duplicate_sequence', title: 'Duplicate sequence', group: 'sequence',
+    description: 'Copies a sequence, optionally into another aspect ratio. The safe way to try a different version: the original stays untouched. Positions are relative to the frame, so layouts carry over; run auto_reframe afterwards so people stay in shot.',
+    input: z.object({ sequenceId: z.string().optional(), name: z.string().max(200).optional(), aspect: aspect.optional(), activate: z.boolean().default(true) }),
+    run(ctx, input) {
+      const source = ctx.sequence(input.sequenceId);
+      const copy = copySequence(source, ctx.newId, ctx.now);
+      const size = input.aspect ? ASPECTS[input.aspect]! : null;
+      if (size) Object.assign(copy, { width: size.width, height: size.height });
+      copy.name = input.name ?? `${source.name}${size ? ` ${input.aspect}` : ' copy'}`;
+      if (copy.variant) Object.assign(copy.variant, { parentId: source.id, aspect: aspectOf(copy.width, copy.height) });
+      ctx.project.sequences[copy.id] = copy;
+      if (input.activate) ctx.project.activeSequenceId = copy.id;
+      return { sequenceId: copy.id, name: copy.name };
+    },
+  }),
+
+  command({
+    name: 'set_sequence', title: 'Sequence settings', group: 'sequence',
+    description: 'Changes a sequence: name, aspect or size, frame rate, background colour, loudness target, master level, or the ad placement whose safe zones are shown.',
+    input: z.object({
+      sequenceId: z.string().optional(),
+      name: z.string().min(1).max(200).optional(),
+      aspect: aspect.optional(), width: frameSize.optional(), height: frameSize.optional(),
+      fps: fps.optional(), background: hex.optional(),
+      loudness: z.number().min(-30).max(-6).optional().describe('LUFS; -14 suits social platforms.'),
+      masterVolume: z.number().min(-60).max(12).optional(),
+      placement: z.string().nullable().optional().describe('Placement id, e.g. from the platform list.'),
+    }),
+    run(ctx, input) {
+      const seq = ctx.sequence(input.sequenceId);
+      if (input.name) seq.name = input.name;
+      if (input.aspect) Object.assign(seq, { width: ASPECTS[input.aspect]!.width, height: ASPECTS[input.aspect]!.height });
+      if (input.width) seq.width = input.width;
+      if (input.height) seq.height = input.height;
+      if (input.fps) conformFps(seq, input.fps);
+      if (input.background) seq.background = input.background;
+      if (input.loudness !== undefined) seq.loudness = input.loudness;
+      if (input.masterVolume !== undefined) seq.masterVolume = input.masterVolume;
+      if (input.placement === null) delete seq.placement;
+      else if (input.placement) seq.placement = input.placement;
+      if (seq.variant) seq.variant.aspect = aspectOf(seq.width, seq.height);
+      return { sequenceId: seq.id, width: seq.width, height: seq.height, fps: seq.fps };
+    },
+  }),
+
+  command({
+    name: 'activate_sequence', title: 'Open sequence', group: 'sequence', undoable: false,
+    description: 'Opens another sequence. Every timeline command works on the open one.',
+    input: z.object({ sequenceId: z.string() }),
+    run(ctx, input) {
+      const seq = ctx.sequence(input.sequenceId);
+      ctx.project.activeSequenceId = seq.id;
+      return { name: seq.name, seconds: Math.round((sequenceDuration(seq) / exactFps(seq.fps)) * 100) / 100 };
+    },
+  }),
+
+  command({
+    name: 'delete_sequence', title: 'Delete sequence', group: 'sequence',
+    description: 'Deletes a sequence. The last one cannot be deleted, nor one that is nested inside another.',
+    input: z.object({ sequenceId: z.string() }),
+    run(ctx, input) {
+      const seq = ctx.sequence(input.sequenceId);
+      const all = Object.values(ctx.project.sequences);
+      if (all.length === 1) throw new CommandError('This is the only sequence.', 'Create another one first.');
+      const user = all.find((s) => s.id !== seq.id && s.tracks.some((t) => t.clips.some((c) => c.sequenceId === seq.id)));
+      if (user) throw new CommandError(`"${seq.name}" is used inside "${user.name}".`, 'Remove it from there first.');
+      if (ctx.actor === 'ai' && seq.tracks.some((t) => (t.locked || t.aiLocked) && t.clips.length)) throw new CommandError(`"${seq.name}" has tracks the user protected.`, 'Ask before deleting it.');
+      delete ctx.project.sequences[seq.id];
+      if (ctx.project.activeSequenceId === seq.id) ctx.project.activeSequenceId = all.filter((s) => s.id !== seq.id).sort((a, b) => b.createdAt - a.createdAt)[0]!.id;
+      ctx.project.ad.variants = ctx.project.ad.variants.filter((v) => v.sequenceId !== seq.id);
+      for (const c of ctx.project.clip.candidates) if (c.sequenceId === seq.id) { c.sequenceId = null; c.status = 'kept'; }
+      return { deleted: seq.id };
+    },
+  }),
+];

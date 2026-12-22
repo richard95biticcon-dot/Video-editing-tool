@@ -1,0 +1,464 @@
+import { describe, expect, it } from 'vitest';
+import { makeAsset, makeProject } from '../defaults';
+import { evaluateScene, mediaNeeds } from '../evaluate';
+import { emptyHistory, record, redo, undo } from '../history';
+import { makeId } from '../ids';
+import { checkSequence, clipEnd, sequenceDuration, sourceSpan, sourceTimeAt } from '../timeline';
+import type { Clip, Project, Sequence, Track, Transcript } from '../types';
+import { commandTools, CommandError, runCommand, type RunOptions } from './index';
+
+/** Deterministic randomness, so a failing run can be repeated. */
+function seeded(seed: number): () => number {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+class Editor {
+  project: Project;
+  history = emptyHistory();
+  now = 1000;
+  constructor(readonly options: RunOptions = {}, readonly random = seeded(7)) {
+    this.project = makeProject('Test', 'edit');
+    const add = (id: string, fields: Parameters<typeof makeAsset>[0]) => (this.project = { ...this.project, assets: { ...this.project.assets, [id]: makeAsset({ id, ...fields } as Parameters<typeof makeAsset>[0]) } });
+    add('ast_wide', { kind: 'video', name: 'wide.mp4', duration: 60, width: 1920, height: 1080, fps: 30, hasAudio: true });
+    add('ast_tall', { kind: 'video', name: 'tall.mp4', duration: 10, width: 1080, height: 1920, fps: 30, hasAudio: true });
+    add('ast_still', { kind: 'image', name: 'still.png', width: 1000, height: 1000 });
+    add('ast_music', { kind: 'audio', name: 'music.mp3', duration: 30, role: 'music', hasAudio: true });
+    add('ast_voice', { kind: 'audio', name: 'voice.mp3', duration: 6, role: 'voiceover', hasAudio: true });
+  }
+  get seq(): Sequence { return this.project.sequences[this.project.activeSequenceId]!; }
+  track(role: string): Track { return this.seq.tracks.find((t) => t.role === role)!; }
+  clip(id: string): Clip { return this.seq.tracks.flatMap((t) => t.clips).find((c) => c.id === id)!; }
+  run<T = { clipId: string; start: number; end: number }>(name: string, input: unknown, extra: Partial<RunOptions> & { group?: string; coalesce?: string } = {}): T {
+    this.now += 5000;
+    const result = runCommand(this.project, name, input, { newId: (p) => makeId(p, this.random), now: this.now, ...this.options, ...extra });
+    this.history = record(this.history, result, { actor: extra.actor ?? 'human', now: this.now, ...(extra.group ? { group: extra.group } : {}), ...(extra.coalesce ? { coalesce: extra.coalesce } : {}) });
+    this.project = result.project;
+    this.lastNotes = result.notes;
+    return result.output as T;
+  }
+  lastNotes: string[] = [];
+  layout(role: string): [number, number][] { return this.track(role).clips.map((c) => [c.start, clipEnd(c)]); }
+}
+
+const content = (project: Project) => JSON.stringify({ ...project, updatedAt: 0 });
+
+describe('placing clips', () => {
+  it('appends by default, honours source ranges, and gives stills three seconds', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', from: 5, to: 7 });
+    e.run('add_clip', { assetId: 'ast_still' });
+    expect(e.layout('main')).toEqual([[0, 60], [60, 150]]);
+    expect(e.track('main').clips[0]!.sourceIn).toBe(5);
+  });
+
+  it('routes sound by what it is for', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_music' });
+    e.run('add_clip', { assetId: 'ast_voice' });
+    expect(e.track('music').clips).toHaveLength(1);
+    expect(e.track('voice').clips).toHaveLength(1);
+  });
+
+  it('never hides a new clip under the one it collides with', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    const second = e.run('add_clip', { assetId: 'ast_tall', at: 1, to: 2, mode: 'place' });
+    const at = e.seq.tracks.findIndex((t) => t.clips.some((c) => c.id === second.clipId));
+    expect(at).toBeGreaterThan(e.seq.tracks.indexOf(e.track('main')));
+    expect(e.lastNotes.join()).toContain('occupied');
+  });
+
+  it('insert pushes everything later, overwrite replaces it', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    e.run('add_clip', { assetId: 'ast_still', at: 2, duration: 1, mode: 'insert' });
+    expect(e.layout('main')).toEqual([[0, 60], [60, 90], [90, 150]]);
+    e.run('add_clip', { assetId: 'ast_still', at: 1, duration: 2, mode: 'overwrite', trackId: e.track('main').id });
+    expect(e.layout('main')).toEqual([[0, 30], [30, 90], [90, 150]]);
+  });
+
+  it('holds a clip to the media that exists and says so', () => {
+    const e = new Editor();
+    const r = e.run('add_clip', { assetId: 'ast_tall', from: 8, duration: 9 });
+    expect(r.end - r.start).toBe(2);
+    expect(e.lastNotes.join()).toContain('Shortened');
+  });
+});
+
+describe('cutting', () => {
+  it('splitting changes nothing on screen, even with ramps, reverse and keyframes', () => {
+    for (const setup of [{}, { speed: 1.7 }, { reversed: true }, { ramp: 'hero' }, { ramp: 'bullet', reversed: true }]) {
+      const e = new Editor();
+      const { clipId } = e.run('add_clip', { assetId: 'ast_wide', from: 3, to: 13 });
+      if (Object.keys(setup).length) e.run('set_speed', { clipId, ...setup });
+      e.run('set_keyframes', { clipId, path: 'transform.scale', keys: [{ t: 0, v: 1 }, { t: 3, v: 2, ease: 'back' }, { t: 4, v: 1.2 }] });
+      const total = sequenceDuration(e.seq);
+      const look = () => Array.from({ length: total }, (_, f) => {
+        const item = evaluateScene(e.seq, f).items[0]!;
+        if (item.type !== 'layer') throw new Error('unexpected');
+        return [item.layer.sourceTime, item.layer.clip.transform.scale];
+      });
+      const before = look();
+      e.run('split_clip', { at: 1.1 });
+      e.run('split_clip', { at: 2.3 });
+      expect(e.track('main').clips).toHaveLength(3);
+      look().forEach(([time, scale], f) => {
+        expect(time).toBeCloseTo(before[f]![0]!, 4);
+        expect(scale).toBeCloseTo(before[f]![1]!, 6);
+      });
+    }
+  });
+
+  it('trims with and without ripple', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', from: 2, to: 6 });
+    e.run('add_clip', { assetId: 'ast_still' });
+    e.run('trim_clip', { clipId: a.clipId, start: 1 });
+    expect(e.layout('main')).toEqual([[30, 120], [120, 210]]);
+    expect(e.clip(a.clipId).sourceIn).toBeCloseTo(3);
+    e.run('trim_clip', { clipId: a.clipId, end: 3, ripple: 'all' });
+    expect(e.layout('main')).toEqual([[30, 90], [90, 180]]);
+    e.run('trim_clip', { clipId: a.clipId, start: 0.5, ripple: 'all' });
+    // Ripple-trimming the head keeps the clip where it starts and moves the rest.
+    expect(e.layout('main')).toEqual([[30, 105], [105, 195]]);
+    expect(e.clip(a.clipId).sourceIn).toBeCloseTo(2.5);
+  });
+
+  it('stops a trim at the end of the media and at the neighbour', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_tall', from: 1, to: 9 });
+    e.run('trim_clip', { clipId: a.clipId, end: 30 });
+    expect(e.layout('main')).toEqual([[0, 270]]);
+    expect(e.lastNotes.join()).toContain('available media');
+    expect(() => e.run('trim_clip', { clipId: a.clipId, start: 9, end: 1 })).toThrow(CommandError);
+  });
+
+  it('cuts time out of every track but leaves music running under it', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', to: 10 });
+    e.run('add_clip', { assetId: 'ast_music', to: 10 });
+    e.run('add_text', { text: 'hello', at: 4, duration: 4 });
+    const r = e.run<{ removedSeconds: number }>('delete_ranges', { ranges: [{ start: 1, end: 2 }, { start: 5, end: 6.5 }, { start: 6, end: 7 }] });
+    expect(r.removedSeconds).toBe(3);
+    expect(e.layout('main')).toEqual([[0, 30], [30, 120], [120, 210]]);
+    expect(e.layout('overlay')).toEqual([[90, 120], [120, 150]]);
+    expect(e.layout('music')).toEqual([[0, 210]]);
+    expect(e.track('main').clips.map((c) => c.sourceIn)).toEqual([0, 2, 7]);
+  });
+
+  it('rolls, slips and slides without moving anything else', () => {
+    const e = new Editor();
+    const ids = [1, 20, 40].map((from) => e.run('add_clip', { assetId: 'ast_wide', from, to: from + 3 }).clipId);
+    e.run('roll_edit', { clipId: ids[1], by: 0.5 });
+    expect(e.layout('main')).toEqual([[0, 105], [105, 180], [180, 270]]);
+    expect(e.clip(ids[1]!).sourceIn).toBeCloseTo(20.5);
+    e.run('slip_clip', { clipId: ids[1], by: -2 });
+    expect(e.clip(ids[1]!).sourceIn).toBeCloseTo(18.5);
+    e.run('slide_clip', { clipId: ids[1], by: -1 });
+    expect(e.layout('main')).toEqual([[0, 75], [75, 150], [150, 270]]);
+    expect(e.clip(ids[2]!).sourceIn).toBeCloseTo(39);
+    expect(e.clip(ids[1]!).sourceIn).toBeCloseTo(18.5);
+  });
+
+  it('keeps picture and detached sound together', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', to: 6 });
+    const sound = e.run('detach_audio', { clipId: a.clipId });
+    expect(e.clip(a.clipId).audio.muted).toBe(true);
+    e.run('move_clips', { clipIds: [a.clipId], to: 2 });
+    expect(e.clip(sound.clipId).start).toBe(60);
+    e.run('split_clip', { at: 4, clipIds: [a.clipId] });
+    const voice = e.track('voice').clips;
+    expect(voice).toHaveLength(2);
+    expect(voice[1]!.linkId).toBe(e.track('main').clips[1]!.linkId);
+    expect(voice[1]!.linkId).not.toBe(voice[0]!.linkId);
+  });
+
+  it('reorders shots by dragging one past another', () => {
+    const e = new Editor();
+    const ids = [1, 2, 3].map((d) => e.run('add_clip', { assetId: 'ast_still', duration: d }).clipId);
+    e.run('move_clips', { clipIds: [ids[0]], to: 3, mode: 'insert' });
+    expect(e.track('main').clips.map((c) => c.id)).toEqual([ids[1], ids[0], ids[2]]);
+    expect(e.layout('main')).toEqual([[0, 60], [60, 90], [90, 180]]);
+    e.run('move_clips', { clipIds: [ids[2]], to: 0, mode: 'insert' });
+    expect(e.track('main').clips.map((c) => c.id)).toEqual([ids[2], ids[1], ids[0]]);
+    expect(e.layout('main')).toEqual([[0, 90], [90, 150], [150, 180]]);
+  });
+});
+
+describe('time', () => {
+  it('fits the same footage into new time, or new footage into the same time', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', from: 10, to: 14 });
+    e.run('add_clip', { assetId: 'ast_still' });
+    e.run('set_speed', { clipId: a.clipId, speed: 2 });
+    expect(e.layout('main')).toEqual([[0, 60], [60, 150]]);
+    expect(sourceSpan(e.clip(a.clipId), 30)).toBeCloseTo(4);
+    e.run('set_speed', { clipId: a.clipId, speed: 0.5, keep: 'duration' });
+    expect(e.layout('main')).toEqual([[0, 60], [60, 150]]);
+    expect(sourceSpan(e.clip(a.clipId), 30)).toBeCloseTo(1);
+  });
+
+  it('aims at the middle of a source frame, forwards and backwards', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', from: 1, to: 3 });
+    expect(Math.floor(sourceTimeAt(e.clip(a.clipId), 7, 30) * 30)).toBe(37);
+    e.run('set_speed', { clipId: a.clipId, reversed: true });
+    expect(Math.floor(sourceTimeAt(e.clip(a.clipId), 0, 30) * 30)).toBe(89);
+    expect(Math.floor(sourceTimeAt(e.clip(a.clipId), 59, 30) * 30)).toBe(30);
+  });
+
+  it('freezes the frame under the playhead', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    const still = e.run('freeze_frame', { clipId: a.clipId, at: 1, seconds: 2 });
+    expect(e.layout('main')).toEqual([[0, 30], [30, 90], [90, 180]]);
+    const times = [30, 60, 89].map((f) => mediaNeeds(e.project, e.seq, f)[0]!.time);
+    expect(new Set(times).size).toBe(1);
+    expect(Math.floor(times[0]! * 30)).toBe(30);
+    expect(e.clip(still.clipId).audio.muted).toBe(true);
+  });
+
+  it('keeps clips at the same second when the frame rate changes', () => {
+    const e = new Editor();
+    for (const d of [1.03, 0.5, 2.2]) e.run('add_clip', { assetId: 'ast_still', duration: d });
+    const before = e.layout('main').map(([a, b]) => [a / 30, b / 30]);
+    e.run('set_sequence', { fps: 24 });
+    e.layout('main').forEach(([a, b], i) => {
+      expect(a / 24).toBeCloseTo(before[i]![0]!, 1);
+      expect(b / 24).toBeCloseTo(before[i]![1]!, 1);
+    });
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+});
+
+describe('safety', () => {
+  it('protects locked tracks from the AI and tells it what to do', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    e.run('set_track', { trackId: e.track('main').id, aiLocked: true });
+    expect(() => e.run('delete_clips', { clipIds: [a.clipId] }, { actor: 'ai' })).toThrow(/protected from AI/);
+    expect(() => e.run('set_track', { trackId: e.track('main').id, aiLocked: false }, { actor: 'ai' })).toThrow(/protected/);
+    e.run('delete_ranges', { ranges: [{ start: 0, end: 1 }] }, { actor: 'ai' });
+    expect(e.layout('main')).toEqual([[0, 120]]);
+    e.run('delete_clips', { clipIds: [a.clipId] });
+    expect(e.layout('main')).toEqual([]);
+  });
+
+  it('explains mistakes well enough to correct them', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', to: 4 });
+    const message = (name: string, input: unknown) => { try { e.run(name, input); } catch (err) { return `${(err as CommandError).message} ${(err as CommandError).hint}`; } return ''; };
+    expect(message('set_clip', { clipIds: [a.clipId], colour: 'red' })).toContain('colour');
+    expect(message('set_clip', { clipIds: [`${a.clipId}x`], scale: 1 })).toContain(a.clipId);
+    expect(message('split', {})).toContain('split_clip');
+    expect(message('set_keyframes', { clipId: a.clipId, path: 'scale', keys: [{ t: 0, v: 1 }] })).toContain('transform.scale');
+    expect(message('add_clip', { assetId: 'ast_nope' })).toContain('wide.mp4');
+  });
+
+  it('gives the model a valid, stable set of tools', () => {
+    const tools = commandTools();
+    expect(new Set(tools.map((t) => t.name)).size).toBe(tools.length);
+    for (const t of tools) {
+      expect(t.name).toMatch(/^[a-z_]{1,64}$/);
+      expect(t.input_schema.type).toBe('object');
+      expect(t.description.length).toBeGreaterThan(20);
+    }
+    expect(JSON.stringify(commandTools())).toBe(JSON.stringify(tools));
+    expect(tools.some((t) => t.name === 'patch_asset')).toBe(false);
+  });
+});
+
+describe('undo', () => {
+  it('takes back an AI turn as one step and a slider drag as one step', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', to: 8 });
+    const before = content(e.project);
+    for (const at of [2, 4, 6]) e.run('split_clip', { at }, { actor: 'ai', group: 'turn-1' });
+    e.run('add_text', { text: 'hi', at: 0 }, { actor: 'ai', group: 'turn-1' });
+    expect(e.history.past).toHaveLength(2);
+    const after = content(e.project);
+    const back = undo(e.project, e.history)!;
+    expect(content(back.project)).toBe(before);
+    expect(content(redo(back.project, back.history)!.project)).toBe(after);
+    expect(a.clipId).toBeTruthy();
+  });
+
+  it('survives any sequence of random edits with every timeline rule intact, and undoes all of it exactly', () => {
+    for (let seed = 1; seed <= Number((globalThis as { process?: { env: Record<string, string> } }).process?.env.SEEDS ?? 25); seed++) {
+      const random = seeded(seed);
+      const e = new Editor({}, random);
+      const start = content(e.project);
+      const pick = <T,>(list: T[]): T => list[Math.floor(random() * list.length)]!;
+      const sec = (max: number) => Math.round(random() * max * 1000) / 1000;
+      const snapshots: string[] = [];
+      let done = 0;
+      for (let step = 0; step < 90; step++) {
+        const clips = e.seq.tracks.flatMap((t) => t.clips);
+        const id = clips.length ? pick(clips).id : '';
+        const ripple = pick(['none', 'track', 'all']);
+        const edit = pick<() => [string, unknown]>([
+          () => ['add_clip', { assetId: pick(['ast_wide', 'ast_tall', 'ast_still', 'ast_music', 'ast_voice']), at: sec(20), from: sec(5), duration: 0.1 + sec(5), mode: pick(['place', 'append', 'insert', 'overwrite']) }],
+          () => ['add_text', { text: 'x', at: sec(20), duration: 0.2 + sec(4) }],
+          () => ['split_clip', { at: sec(20) }],
+          () => ['split_clip', { at: sec(20), clipIds: [id] }],
+          () => ['trim_clip', { clipId: id, start: sec(20), ripple }],
+          () => ['trim_clip', { clipId: id, end: sec(20), ripple }],
+          () => ['trim_clip', { clipId: id, start: sec(20), end: sec(20), ripple }],
+          () => ['move_clips', { clipIds: [id], to: sec(20), mode: pick(['overwrite', 'insert', 'place']) }],
+          () => ['move_clips', { clipIds: [id], by: sec(10) - 5, trackId: pick(e.seq.tracks).id, mode: pick(['overwrite', 'insert']) }],
+          () => ['delete_clips', { clipIds: [id], ripple }],
+          () => ['delete_ranges', { ranges: [{ start: sec(20), end: sec(20) }, { start: sec(20), end: sec(20) }], close: random() > 0.2 }],
+          () => ['set_speed', { clipId: id, speed: 0.2 + sec(4), keep: pick(['content', 'duration']), ripple }],
+          () => ['set_speed', { clipId: id, ramp: pick(['hero', 'bullet', 'jump', 'land']), reversed: random() > 0.5, ripple }],
+          () => ['slip_clip', { clipId: id, by: sec(6) - 3 }],
+          () => ['roll_edit', { clipId: id, by: sec(4) - 2 }],
+          () => ['slide_clip', { clipId: id, by: sec(4) - 2 }],
+          () => ['freeze_frame', { clipId: id, at: sec(20), seconds: 0.5 }],
+          () => ['detach_audio', { clipId: id }],
+          () => ['duplicate_clips', { clipIds: [id], mode: pick(['place', 'insert', 'overwrite']) }],
+          () => ['close_gaps', { trackId: pick(e.seq.tracks).id }],
+          () => ['replace_media', { clipIds: [id], assetId: pick(['ast_wide', 'ast_tall', 'ast_still']) }],
+          () => ['add_effect', { clipIds: [id], type: 'glow' }],
+          () => ['set_transition', { clipIds: [id], type: 'whip' }],
+          () => ['nest_clips', { clipIds: [id] }],
+          () => ['set_sequence', { fps: pick([24, 25, 29.97, 30, 60]) }],
+        ])();
+        const before = content(e.project);
+        try {
+          e.run(edit[0], edit[1]);
+          done++;
+        } catch (error) {
+          if (!(error instanceof CommandError) || error.message.includes('damaged')) throw new Error(`seed ${seed} step ${step} ${JSON.stringify(edit)}: ${(error as Error).message}`);
+          expect(content(e.project)).toBe(before);
+          continue;
+        }
+        for (const clip of e.seq.tracks.flatMap((t) => t.clips)) {
+          const asset = clip.assetId ? e.project.assets[clip.assetId] : undefined;
+          if (asset?.duration && clip.kind !== 'image') {
+            const label = `seed ${seed} step ${step} ${JSON.stringify(edit)} ${JSON.stringify({ in: clip.sourceIn, span: sourceSpan(clip, e.seq.fps), max: asset.duration })}`;
+            expect(clip.sourceIn, label).toBeGreaterThanOrEqual(0);
+            // Rounding to whole frames may reach past the media by a frame or so of source; that shows as a held last frame.
+            const perFrame = Math.max(clip.speed, ...(clip.ramp ?? []).map((p) => p.speed)) / 24; // the slowest rate this test switches to
+            expect(clip.sourceIn + sourceSpan(clip, e.seq.fps), label).toBeLessThanOrEqual(asset.duration + 0.02 + 2 * perFrame);
+          }
+        }
+        snapshots.push(before);
+      }
+      expect(done).toBeGreaterThan(8);
+      let state = { project: e.project, history: e.history };
+      while (state.history.past.length) state = undo(state.project, state.history)!;
+      expect(content(state.project)).toBe(start);
+      while (state.history.future.length) state = redo(state.project, state.history)!;
+      expect(content(state.project)).toBe(content(e.project));
+    }
+  });
+});
+
+describe('speech', () => {
+  const words = (list: [string, number, number][]): Transcript => ({ assetId: 'ast_wide', language: 'en', provider: 'test', words: list.map(([text, start, end]) => ({ text, start, end })) });
+  const talk = words([['So', 1, 1.2], ['um', 1.3, 1.6], ['this', 1.8, 2], ['works.', 2, 2.5], ['Really', 4.5, 4.9], ['well.', 4.9, 5.4]]);
+  const make = () => {
+    const e = new Editor({ transcripts: { ast_wide: talk } });
+    e.run('add_clip', { assetId: 'ast_wide', to: 6 });
+    return e;
+  };
+
+  it('removes dead air and fillers, and captions still line up with the voice', () => {
+    const e = make();
+    const r = e.run<{ pauses: number; fillers: number; removedSeconds: number }>('tighten_speech', { maxPause: 0.5, keep: 0.1 });
+    expect(r.pauses).toBe(3);
+    expect(r.fillers).toBe(1);
+    e.run('add_captions', { preset: 'clean', emphasize: ['really'] });
+    const captions = e.track('captions').clips;
+    expect(captions.map((c) => c.name)).toEqual(['So this works.', 'Really well.']);
+    // The word "Really" is spoken at 4.5 s in the source; the caption must appear on the frame where that is heard.
+    const really = captions[1]!;
+    const heard = mediaNeeds(e.project, e.seq, really.start)[0]!.time;
+    expect(heard).toBeCloseTo(4.5, 1);
+    expect(really.caption!.words[0]!.emphasis).toBe(true);
+    expect(sequenceDuration(e.seq) / 30).toBeLessThan(3.2);
+  });
+
+  it('cuts by word number', () => {
+    const e = make();
+    e.run('cut_words', { words: [{ assetId: 'ast_wide', from: 4, to: 5 }] });
+    e.run('add_captions', { preset: 'clean', maxWords: 8 });
+    expect(e.track('captions').clips.map((c) => c.name).join(' ')).toBe('So um this works.');
+  });
+
+  it('fixes a misheard brand name everywhere without losing sync', () => {
+    const e = make();
+    e.run('add_captions', { preset: 'clean', maxWords: 8 });
+    const before = e.track('captions').clips[0]!.caption!.words;
+    e.run('replace_words', { find: 'this works', replace: 'Loomwell really works' });
+    const after = e.track('captions').clips[0]!.caption!.words;
+    expect(after.map((w) => w.text).join(' ')).toContain('Loomwell really works');
+    expect(after[0]!.start).toBeCloseTo(before[0]!.start);
+    expect(after[after.length - 1]!.end).toBeCloseTo(before[before.length - 1]!.end);
+  });
+});
+
+describe('studios', () => {
+  it('builds one ad per hook and aspect, each opening differently, with voice, text, captions and music', () => {
+    const e = new Editor({ transcripts: { ast_voice: { assetId: 'ast_voice', language: 'en', provider: 'test', words: [{ text: 'Stop', start: 0, end: 0.3 }, { text: 'scrolling.', start: 0.3, end: 1 }] } } });
+    e.run('set_product', { name: 'Glow Serum', imageAssetIds: ['ast_still'] });
+    e.run('set_ad_settings', { musicAssetId: 'ast_music', captionPreset: 'native' });
+    const s = e.run<{ scriptId: string; beats: { id: string }[] }>('add_script', {
+      title: 'PAS 20s', beats: [
+        { role: 'hook', vo: 'Stop scrolling.', overlay: 'Dull skin?', seconds: 2, assetId: 'ast_tall' },
+        { role: 'demo', overlay: 'Two drops', seconds: 14, assetId: 'ast_tall', visual: 'Drops on skin' },
+        { role: 'proof', visual: 'A customer in her bathroom', seconds: 3 },
+        { role: 'cta', overlay: 'Shop now', seconds: 1 },
+      ],
+    });
+    e.run('set_beat', { scriptId: s.scriptId, beatId: s.beats[0]!.id, voAssetId: 'ast_voice' });
+    const h = e.run<{ hooks: { id: string }[] }>('add_hooks', { hooks: [{ verbal: 'A', onScreen: 'First' }, { verbal: 'B', onScreen: 'Second' }] });
+    e.run('set_hook', { hookId: h.hooks[0]!.id, voAssetId: 'ast_voice', assetId: 'ast_wide', sourceIn: 12 });
+    const r = e.run<{ sequences: { sequenceId: string; name: string; shotsNeeded: number }[] }>('build_ads', { scriptId: s.scriptId, hookIds: h.hooks.map((x) => x.id), aspects: ['9:16', '1:1'] });
+    expect(r.sequences).toHaveLength(4);
+    expect(new Set(r.sequences.map((x) => x.name)).size).toBe(4);
+    const [first, square, second] = r.sequences.map((x) => e.project.sequences[x.sequenceId]!);
+    expect(first!.tracks.find((t) => t.role === 'main')!.clips[0]).toMatchObject({ assetId: 'ast_wide', sourceIn: 12 });
+    expect(second!.tracks.find((t) => t.role === 'main')!.clips[0]).toMatchObject({ assetId: 'ast_tall' });
+    expect([square!.width, square!.height]).toEqual([1080, 1080]);
+    for (const x of r.sequences) {
+      const seq = e.project.sequences[x.sequenceId]!;
+      expect(checkSequence(seq, e.project)).toEqual([]);
+      const main = seq.tracks.find((t) => t.role === 'main')!.clips;
+      for (let i = 1; i < main.length; i++) expect(main[i]!.start).toBe(clipEnd(main[i - 1]!));
+      expect(clipEnd(seq.tracks.find((t) => t.role === 'music')!.clips.at(-1)!)).toBe(clipEnd(main.at(-1)!));
+      expect(seq.markers.some((m) => m.kind === 'todo')).toBe(true);
+    }
+    expect(r.sequences[0]!.shotsNeeded).toBe(1);
+    expect(first!.tracks.find((t) => t.role === 'captions')!.clips.length).toBeGreaterThan(0);
+    expect(e.project.ad.variants).toHaveLength(4);
+  });
+
+  it('turns a moment into a finished vertical clip that follows the speaker', () => {
+    const e = new Editor({ transcripts: { ast_wide: { assetId: 'ast_wide', language: 'en', provider: 'test', words: Array.from({ length: 60 }, (_, i) => ({ text: i % 10 === 9 ? 'end.' : `w${i}`, start: 10 + i * 0.4 + (i > 30 ? 2 : 0), end: 10.35 + i * 0.4 + (i > 30 ? 2 : 0) })) } } });
+    // The speaker sits left, then moves right half-way through.
+    const samples = Array.from({ length: 120 }, (_, i) => [{ x: i * 0.5 < 25 ? 0.25 : 0.7, y: 0.4, w: 0.1, h: 0.2 }]);
+    e.run('patch_asset', { assetId: 'ast_wide', fields: { faces: { interval: 0.5, samples } } });
+    const c = e.run<{ candidates: { id: string }[] }>('add_candidates', { assetId: 'ast_wide', candidates: [{ start: 10, end: 36, title: 'The turn', headline: 'Nobody tells you this' }] });
+    const r = e.run<{ sequences: { sequenceId: string }[] }>('build_clips', { candidateIds: [c.candidates[0]!.id] });
+    const seq = e.project.sequences[r.sequences[0]!.sequenceId]!;
+    expect([seq.width, seq.height]).toEqual([1080, 1920]);
+    expect(checkSequence(seq, e.project)).toEqual([]);
+    const main = seq.tracks.find((t) => t.role === 'main')!.clips;
+    const xs = main.map((clip) => clip.transform.x);
+    expect(xs[0]).toBeGreaterThan(0.5);
+    const last = main.at(-1)!;
+    const lastX = last.keyframes['transform.x']?.at(-1)?.v ?? last.transform.x;
+    expect(lastX).toBeLessThan(-0.4);
+    expect(seq.tracks.find((t) => t.role === 'captions')!.clips.length).toBeGreaterThan(5);
+    expect(seq.tracks.find((t) => t.role === 'overlay')!.clips[0]!.text!.text).toBe('Nobody tells you this');
+    expect(e.project.clip.candidates[0]).toMatchObject({ status: 'made', sequenceId: seq.id });
+  });
+});
