@@ -5,9 +5,11 @@ import { api, ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { getProject, importAssets, run, runTogether } from '../../state/project';
-import { alreadyThere, factsFrom, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
+import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
 import { asLink, readPage } from './craft/page';
+import { sameLine } from './craft/wording';
 import { doing, getAd } from './state';
+import { askForFacts } from './writer/product';
 
 export interface Picture {
   url: string;
@@ -54,6 +56,26 @@ export function readText(text: string): void {
   const { product } = getAd();
   show({ url: product.url, title: product.name || (lines[0] ?? ''), description: lines.find((l) => l.split(' ').length > 8) ?? '', brand: '', price: /[$€£]\s?\d[\d.,]*/.exec(text)?.[0] ?? '', images: [], rating: /\d[.,]\d\s*(?:\/|out of|stars?|★)?.{0,20}?\(?[\d.,]+\s*(?:reviews|ratings)\)?/i.exec(text)?.[0] ?? '', reviews: lines.filter((l) => /^["“]/.test(l)), text: lines.join('\n').slice(0, 20_000) });
 }
+
+/** Lets Claude go through the same text. Its facts join the list, with the words each was read from. */
+export const readWithClaude = (): Promise<boolean> => doing('product', 'Claude is reading', async ({ signal, count }) => {
+  const { page } = useReading.getState();
+  if (!page) return;
+  const { product } = getAd();
+  let n = 0;
+  const people = await askForFacts(page, product, {
+    signal,
+    onFact: (fact) => {
+      const { facts, page: now } = useReading.getState();
+      if (now !== page || facts.some((f) => f.field === fact.field && sameLine(f.text) === sameLine(fact.text)) || alreadyThere(product, fact).same) return;
+      const taken = SINGLE.includes(fact.field as never) && facts.some((f) => f.field === fact.field && f.on);
+      useReading.setState({ facts: [...facts, { ...fact, on: fact.on && !taken && !alreadyThere(product, fact).replaces }] });
+      count(++n);
+    },
+  });
+  if (useReading.getState().page === page) useReading.setState({ people });
+  if (!n && !people.length) toast('Claude found nothing that is not here already.');
+});
 
 export const setFact = (id: string, patch: Partial<FoundFact>): void => useReading.setState((s) => ({ facts: s.facts.map((f) => (f.id === id ? { ...f, ...patch } : f)) }));
 export const setPeople = (at: number, on: boolean): void => useReading.setState((s) => ({ people: s.people.map((p, i) => (i === at ? { ...p, on } : p)) }));

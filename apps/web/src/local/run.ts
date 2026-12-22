@@ -3,7 +3,10 @@ import type { Asset } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import type { Work } from '../state/tasks';
 import { connect, type Reason, type Remote } from './calls';
+import type { FaceJobs } from './faces.worker';
+import type { MatteJobs } from './matte.worker';
 import type { PictureJobs } from './pictures.worker';
+import type { SpeechJobs } from './speech.worker';
 
 /** `what` completes "… stopped": "Cutting out", "Transcribing". */
 const explain = (what: string) => ({ message, hint, code }: Reason): Error =>
@@ -23,11 +26,24 @@ export async function once<R, T>(remote: { end: (reason?: unknown) => void } & R
 }
 
 export const pictures = (): Remote<PictureJobs> => connect<PictureJobs>(new Worker(new URL('./pictures.worker.ts', import.meta.url), { type: 'module' }), explain('Cutting out'));
+export const faces = (): Remote<FaceJobs> => connect<FaceJobs>(new Worker(new URL('./faces.worker.ts', import.meta.url), { type: 'module' }), explain('Looking for faces'));
+export const matte = (): Remote<MatteJobs> => connect<MatteJobs>(new Worker(new URL('./matte.worker.ts', import.meta.url), { type: 'module' }), explain('Separating people from the background'));
+export const speech = (): Remote<SpeechJobs> => connect<SpeechJobs>(new Worker(new URL('./speech.worker.ts', import.meta.url), { type: 'module' }), explain('Transcribing'));
+
+const notReady = (name: string) => new ApiFailure('not_ready', `"${name}" is still being prepared.`, 'Try again in a moment.', 0);
 
 /** The best copy of a still that a browser can open. */
 export function stillOf({ kind, name, files, status }: Asset): string {
   const url = files.mezzanine ?? files.original;
   if (kind !== 'image') throw new ApiFailure('kind', `"${name}" is not a still picture.`, 'Choose a picture. For video, use "Remove background" for people.', 0);
-  if (!url || status !== 'ready') throw new ApiFailure('not_ready', `"${name}" is still being prepared.`, 'Try again in a moment.', 0);
+  if (!url || status !== 'ready') throw notReady(name);
   return url;
+}
+
+/** The full picture of a video and the server's small copy of it. */
+export function filmOf({ kind, name, files }: Asset): { full: string; proxy: string | undefined } {
+  if (kind !== 'video') throw new ApiFailure('kind', `"${name}" is not a video.`, 'Choose a video.', 0);
+  const full = files.mezzanine ?? files.original;
+  if (!full) throw notReady(name);
+  return { full, proxy: files.proxy };
 }

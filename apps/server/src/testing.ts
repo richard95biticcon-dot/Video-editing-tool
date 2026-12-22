@@ -14,6 +14,8 @@ import { findTools } from './locate';
 /** What is tested. FFMPEG_PATH and FFPROBE_PATH choose another one, for example the old build that comes with npm install. */
 export const tools = findTools();
 export const testFfmpeg = new Ffmpeg(tools.ffmpeg, tools.ffprobe);
+/** The build that comes with npm install cannot. */
+export const readsDrawings = Boolean((await testFfmpeg.info())?.decoders.has('svg'));
 /** Makes the samples and judges the results, so that the tested one cannot hide its own mistakes. */
 export const trusted = findTools({ ...process.env, FFMPEG_PATH: '', FFPROBE_PATH: '' });
 const judge = new Ffmpeg(trusted.ffmpeg, trusted.ffprobe);
@@ -61,7 +63,7 @@ export const numbered = (frames = 60, fps = 30, size = '160x120'): string[] => [
 export const beep = (at: number, seconds = 2): string[] => ['-f', 'lavfi', '-i', `aevalsrc='0.5*sin(2*PI*1000*t)*gte(t,${at})':s=48000:d=${seconds}`];
 
 /** Average brightness (0..255) of every frame. In two steps, because ffmpeg gets big averages wrong. */
-export const levels = (path: string, ...before: string[]): number[] => [...ffmpeg([...before, '-i', path, '-map', '0:v:0', ...passthrough(), '-vf', 'scale=40:40:flags=area,scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'])];
+export const levels = (path: string, ...before: string[]): number[] => [...ffmpeg([...before, ...(/\.(mp4|mov)$/.test(path) ? ['-advanced_editlist', '0'] : []), '-i', path, '-map', '0:v:0', ...passthrough(), '-vf', 'scale=40:40:flags=area,scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'])];
 
 /** The colour of one pixel of one frame, or of a still. */
 export function pixel(path: string, x: number, y: number, frame = 0): [red: number, green: number, blue: number, alpha: number] {
@@ -75,10 +77,10 @@ export function passthrough(): string[] {
   return (mode ??= ffmpeg(['-h', 'full']).includes('-fps_mode') ? ['-fps_mode', 'passthrough'] : ['-vsync', 'passthrough']);
 }
 
-/** Seconds at which each frame is shown. */
+/** Seconds at which each frame is shown. Read the way the editor does, which needs no length for the last one: ffmpeg before 6 writes none. */
 export async function times(path: string, stream = 'v:0'): Promise<number[]> {
-  const { frames } = await inspect<{ frames: { best_effort_timestamp_time: string }[] }>(['-select_streams', stream, '-show_entries', 'frame=best_effort_timestamp_time', '-i', path]);
-  return frames.map((f) => Number(f.best_effort_timestamp_time));
+  const { packets } = await inspect<{ packets: { pts_time: string }[] }>(['-select_streams', stream, '-show_entries', 'packet=pts_time', '-i', path]);
+  return packets.map((p) => Number(p.pts_time)).sort((a, b) => a - b);
 }
 
 /** Writes a quarter turn into an MP4, the way phones do. */

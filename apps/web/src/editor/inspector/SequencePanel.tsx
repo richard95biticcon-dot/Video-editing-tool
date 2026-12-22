@@ -166,9 +166,9 @@ function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
   );
 }
 
-/** The one this was made from, and everything made from the same. */
+/** Everything made from the same one. Copies of a plain sequence do not know their origin, so those are all listed together. */
 function related(project: Project, seq: Sequence): Sequence[] {
-  const root = (s: Sequence): string => s.variant?.parentId ?? s.id;
+  const root = ({ id, variant }: Sequence): string => (variant ? (variant.parentId ?? id) : '');
   return Object.values(project.sequences).filter((s) => s.id !== seq.id && root(s) === root(seq)).sort((a, b) => a.createdAt - b.createdAt);
 }
 

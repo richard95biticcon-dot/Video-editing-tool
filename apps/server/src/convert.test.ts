@@ -6,7 +6,7 @@ import { toSdr } from './hdr';
 import { probe } from './probe';
 import { samples } from './sound';
 import { sniff } from './sniff';
-import { beep, inspect, levels, make, numbered, oriented, passthrough, pixel, tempDir, testFfmpeg, times, turned } from './testing';
+import { beep, inspect, levels, make, numbered, oriented, passthrough, pixel, readsDrawings, tempDir, testFfmpeg, times, turned } from './testing';
 
 const dir = tempDir('convert');
 mkdirSync(join(dir, 'tables'));
@@ -123,7 +123,7 @@ describe('colours', () => {
   it.each<[name: string, args: string[]]>([
     ['small-untagged.mp4', ['-vf', 'scale=out_color_matrix=bt601,format=yuv420p', '-c:v', 'libx264']],
     ['tagged709.mp4', ['-vf', 'scale=out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']],
-    ['rgb.mov', ['-c:v', 'qtrle', '-pix_fmt', 'rgb24']],
+    ['rgb.mov', ['-c:v', 'png', '-pix_fmt', 'rgb24']],
   ])('of %s stay the same', async (name, args) => {
     const source = await open(make(at(name), ...colour('0xc83c28'), ...args));
     await convert.proxy(source, false, at(`${name}.proxy.mp4`));
@@ -239,7 +239,7 @@ describe('small pictures', () => {
     expect(await open(at('photo.poster.jpg'))).toMatchObject({ facts: { video: { width: 120, height: 160 } } });
   });
 
-  it('draws drawings large', async () => {
+  it.runIf(readsDrawings)('draws drawings large', async () => {
     const svg = at('logo.svg');
     writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100"><rect width="150" height="100" fill="#ff0000"/></svg>');
     const source = await open(svg);

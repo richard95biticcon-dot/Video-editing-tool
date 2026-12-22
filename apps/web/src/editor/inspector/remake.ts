@@ -73,8 +73,11 @@ export function swapSound(clipId: string, before: Asset, result: Asset): void {
   if (done) toast('The clean voice is in.', { tone: 'ai', detail: own ? 'The original is still in your library.' : 'It is on a track of its own, linked to the picture.' });
 }
 
-/** Waits for something that was started, then does this with it. A failure is told once. */
-export const whenMade = (made: Made, use: (result: Asset) => void): void => void made.done.then(use).catch(showError);
+/** Waits for something that was started, then does this with it. A task that fails is announced by the app itself. */
+export function whenMade(made: Made, use: (result: Asset) => void): void {
+  const failed = () => ['failed', 'cancelled'].includes(useApp.getState().jobs[made.jobId]?.status ?? '');
+  made.done.then(use).catch((error) => failed() || showError(error));
+}
 
 /** Starts a fresh placeholder where a clip without media is. */
 export function reserveInstead(clip: Clip, name: string, made: Made): void {

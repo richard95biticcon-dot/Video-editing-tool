@@ -79,9 +79,12 @@ function put(cuts: Cut[], type: string | null): void {
   if (next) seek(cut.where === 'start' ? cut.at : cut.at - 2);
 }
 
-/** The clip on top at the playhead that can be cut there. */
+const DRAWN: ReadonlySet<Clip['kind']> = new Set(['text', 'shape', 'adjustment']);
+/** The clip that is cut at the playhead: a selected one, else the footage on top. Titles over it only when there is nothing else. */
 export function clipToSplit(frame: number): Clip | null {
-  return picturesOf(getSequence()).toReversed().flatMap((t) => t.clips).find((c) => frame > c.start && frame < clipEnd(c)) ?? null;
+  const { selection } = useProjectStore.getState();
+  const here = picturesOf(getSequence()).toReversed().flatMap((t) => t.clips).filter((c) => frame > c.start && frame < clipEnd(c));
+  return here.find((c) => selection.includes(c.id)) ?? here.find((c) => !DRAWN.has(c.kind)) ?? here[0] ?? null;
 }
 
 function putAtPlayhead(type: string): void {

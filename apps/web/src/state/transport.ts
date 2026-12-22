@@ -68,6 +68,8 @@ export const currentSeconds = (): number => currentFrame() / exactFps(getSequenc
 export function seek(frame: number): void {
   const at = Math.max(0, Math.round(frame));
   set({ frame: at });
+  // A jump from a studio page happens before there is a picture. The player picks it up from here.
+  places.set(getSequence().id, at);
   player?.seek(at);
 }
 

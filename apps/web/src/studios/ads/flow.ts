@@ -1,13 +1,17 @@
 /** What the main button of each step does, with the library of this app or with Claude. */
-import type { AdAngle, AdHook, AdScript, AdWorkspace, ScriptBeat } from '@cutroom/core';
+import type { AdAngle, AdHook, AdScript, AdWorkspace, BeatSource, ScriptBeat } from '@cutroom/core';
 import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
-import { toast } from '../../state/app';
+import { makeMany, type MakeRequest } from '../../ai/generate';
+import { plural } from '../../lib/format';
+import { showError, toast } from '../../state/app';
 import { fetchTranscript, getProject, run, useProjectStore, type RunOptions } from '../../state/project';
 import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
 import { fillPictures, type Wanted } from './craft/match';
-import { fitStructures, lengthFor, otherLines, paceOf, secondsFor, structureOf, timeBeats, writeScript } from './craft/script';
+import { fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
+import { cardOfBeat, cardOfHook, follow, type Card as StoryCard } from './media/card';
+import { pictureRequest, voiceRequest } from './media/requests';
 import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By } from './state';
 import { askForAngles } from './writer/angles';
 import { askForHooks, askForVariations, askForVerdicts, DIRECTIONS } from './writer/hooks';
@@ -279,17 +283,17 @@ export function fitTimes(script: AdScript, total: number): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Pictures
 
-interface Card extends Wanted {
+interface OpenCard extends Wanted {
   id: string;
 }
 
 /** The cards that have no picture yet: the beats of a script and the hooks of the test. */
-export function openCards(ad: AdWorkspace, script: AdScript | null): Card[] {
+export function openCards(ad: AdWorkspace, script: AdScript | null): OpenCard[] {
   const beats = (script?.beats ?? []).filter((b, i) => !b.assetId && !b.jobId && b.source !== 'text' && !(i === 0 && pickedHooks(ad).length));
   const hooks = pickedHooks(ad).filter((h) => !h.assetId && !h.jobId);
   return [
-    ...hooks.map((h): Card => ({ id: h.id, role: 'hook', visual: h.visual, vo: h.verbal, shotId: h.shotId, seconds: 3 })),
-    ...beats.map((b): Card => ({ id: b.id, role: b.role, visual: b.visual, vo: b.vo, shotId: b.shotId, seconds: b.seconds })),
+    ...hooks.map((h): OpenCard => ({ id: h.id, role: 'hook', visual: h.visual, vo: h.verbal, shotId: h.shotId, seconds: 3 })),
+    ...beats.map((b): OpenCard => ({ id: b.id, role: b.role, visual: b.visual, vo: b.vo, shotId: b.shotId, seconds: b.seconds })),
   ];
 }
 
@@ -329,5 +333,62 @@ export async function findPictures({ by = 'library' }: { by?: By } = {}): Promis
   return n;
 }
 
-export const structureFor = (script: AdScript | null): AdStructure | undefined => structureOf(script?.structureId ?? '');
-export const bestHook = (ad: AdWorkspace): AdHook | null => [...pickedHooks(ad)].sort((a, b) => scoreIn(ad, b).total - scoreIn(ad, a).total)[0] ?? null;
+// ---------------------------------------------------------------------------------------------------------------------
+// Voices and generated pictures, many at once
+
+/** Every line that is spoken in the test and has no recording yet: the hooks, then the body once. */
+export function silentCards(ad: AdWorkspace, script: AdScript | null): StoryCard[] {
+  const hooks = pickedHooks(ad);
+  const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0);
+  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => c.vo.trim() && !c.voAssetId);
+}
+
+/** One price for all of them. A card that fails says so itself, and can be tried again on its own. */
+async function makeForCards(title: string, cards: StoryCard[], request: (card: StoryCard) => MakeRequest, as: (card: StoryCard) => BeatSource | 'voice'): Promise<void> {
+  if (!cards.length) return;
+  try {
+    const made = await makeMany(title, cards.map(request));
+    made?.forEach((result, i) => {
+      if (result.status === 'fulfilled') follow(cards[i]!.id, result.value, as(cards[i]!));
+    });
+    const failed = made?.find((r) => r.status === 'rejected');
+    if (failed) showError(failed.reason);
+  } catch (error) {
+    showError(error);
+  }
+}
+
+export function makeVoices(modelId: string): Promise<void> {
+  const ad = getAd();
+  return makeForCards('Voices', silentCards(ad, openScript(ad, useOpen.getState().scriptId)), (c) => ({ ...voiceRequest(c.vo, `${c.name}: ${c.vo}`, ad.voice), modelId }), () => 'voice');
+}
+
+/** AI pictures for whatever is still without one and says what should be seen. */
+export function makePictures(): Promise<void> {
+  const { ad, assets } = getProject();
+  const script = openScript(ad, useOpen.getState().scriptId);
+  const open = new Set(openCards(ad, script).filter((c) => c.visual.trim()).map((c) => c.id));
+  const cards = [...pickedHooks(ad).map((h) => cardOfHook(ad, h)), ...(script?.beats ?? []).map((b) => cardOfBeat(script!, b))].filter((c) => open.has(c.id));
+  return makeForCards('Pictures', cards, (c) => pictureRequest({ name: `${c.name}: ${c.visual}`, visual: c.visual, shotId: c.shotId, aspect: '9:16' }, ad, factsFor(ad), assets), () => 'ai-image');
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ads
+
+export interface Plan {
+  scriptIds: string[];
+  hookIds: string[];
+  aspects: string[];
+}
+
+/** Builds one ad for every combination. The sequence that was open stays open. */
+export function buildAds({ scriptIds, hookIds, aspects }: Plan): string[] {
+  const { activeSequenceId } = getProject();
+  const step = oneStep('Build ads');
+  const made = run('build_ads', { scriptIds, hookIds, aspects }, step);
+  if (!made) return [];
+  if (getProject().sequences[activeSequenceId]) run('activate_sequence', { sequenceId: activeSequenceId }, step);
+  const missing = made.output.sequences.reduce((n, s) => n + s.shotsNeeded, 0);
+  toast(`${plural(made.output.sequences.length, 'ad')} built.`, { tone: 'ok', detail: missing ? 'Some shots are still missing. Those places say what to film.' : 'Look at each one before it goes out.' });
+  return made.output.sequences.map((s) => s.sequenceId);
+}

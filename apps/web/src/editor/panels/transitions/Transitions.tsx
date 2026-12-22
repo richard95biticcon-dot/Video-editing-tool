@@ -112,7 +112,7 @@ function Playhead() {
   const at = useTransport((s) => s.frame);
   const fps = useSequence((s) => exactFps(s.fps));
   const clip = useSequence(() => clipToSplit(at));
-  return <p className={css.aim}><b>{clock(at / fps)}</b><span>{clip ? `Cuts ${clip.name} there` : 'No clip under the playhead'}</span></p>;
+  return <p className={css.aim}><b>{clock(at / fps)}</b><span>{clip ? `Cuts "${clip.name}" there` : 'No clip under the playhead'}</span></p>;
 }
 
 /** Length and options of the transitions that are there, as far as they agree. */

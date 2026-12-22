@@ -1,0 +1,94 @@
+import type { AdScript, ScriptBeat } from '@cutroom/core';
+import { SHOTS, type BeatRole } from '@cutroom/core/marketing';
+import { ArrowDown, ArrowUp, Clock, Copy, MoreHorizontal, OctagonAlert, Plus, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
+import { memo } from 'react';
+import { plural } from '../../../lib/format';
+import { endLive, liveEdit, run } from '../../../state/project';
+import { IconButton, Menu, NumberField, Select, Tip, type MenuEntry } from '../../../ui';
+import { nameOf, type Concern } from '../craft/check';
+import { ROLE_NAMES, secondsFor, structureOf } from '../craft/script';
+import { countWords } from '../craft/wording';
+import { rewriteBeat } from '../flow';
+import { TONES } from '../parts/BeatBar';
+import { EditText, typing } from '../parts/EditText';
+import { oneStep, setOpen } from '../state';
+import css from './script.module.css';
+
+/** What the structure wants from this beat. */
+export function directionFor(script: AdScript, beat: ScriptBeat) {
+  const beats = structureOf(script.structureId)?.beats ?? [];
+  return beats.find((b) => b.name === beat.name) ?? beats.find((b) => b.role === beat.role);
+}
+
+const beatText = (script: AdScript, beat: ScriptBeat, field: 'vo' | 'overlay' | 'visual' | 'name') => typing(`${field} ${beat.id}`, (value) => [{ name: 'set_beat', input: { scriptId: script.id, beatId: beat.id, [field]: value } }]);
+
+function addBeat(script: AdScript, role: BeatRole, index: number): void {
+  const made = run('edit_beats', { scriptId: script.id, add: { role, name: ROLE_NAMES[role], vo: '', overlay: '', visual: '', shotId: null, seconds: 3, source: 'footage', index } }, oneStep('Add a beat'));
+  setOpen({ cardId: made?.output.beats[index]?.id ?? null });
+}
+const ROLES = (Object.keys(ROLE_NAMES) as BeatRole[]).filter((r) => r !== 'hook');
+
+interface BeatRowProps {
+  script: AdScript;
+  beat: ScriptBeat;
+  index: number;
+  concerns: Concern[];
+  /** Words a second. */
+  pace: number;
+  open: boolean;
+  playing: boolean;
+  /** How many hooks of the test take this beat's place. */
+  hooks: number;
+}
+
+export const BeatRow = memo(function BeatRow({ script, beat, index, concerns, pace, open, playing, hooks }: BeatRowProps) {
+  const words = countWords(beat.vo);
+  const needs = secondsFor(beat.vo, pace);
+  const over = !beat.voAssetId && needs > beat.seconds + 0.3;
+  const wanted = directionFor(script, beat);
+  const [worst] = concerns.filter((c) => c.tone !== 'open' || c.title.startsWith('Fill in'));
+  const ids = script.beats.map((b) => b.id);
+  const move = (by: number) => {
+    const order = [...ids];
+    order.splice(index + by, 0, order.splice(index, 1)[0]!);
+    run('edit_beats', { scriptId: script.id, order }, oneStep('Move a beat'));
+  };
+  const copy = () => {
+    const { role, name, vo, overlay, visual, shotId, seconds, source } = beat;
+    run('edit_beats', { scriptId: script.id, add: { role, name, vo, overlay, visual, shotId, seconds, source, index: index + 1 } }, oneStep('Copy a beat'));
+  };
+  const entries: MenuEntry[] = [
+    { label: 'Move up', icon: <ArrowUp size={14} />, disabled: index === 0, run: () => move(-1) },
+    { label: 'Move down', icon: <ArrowDown size={14} />, disabled: index === ids.length - 1, run: () => move(1) },
+    { label: 'Add a beat below', icon: <Plus size={14} />, items: ROLES.map((role) => ({ label: ROLE_NAMES[role], run: () => addBeat(script, role, index + 1) })) },
+    { label: 'Copy', icon: <Copy size={14} />, run: copy },
+    'line',
+    { label: 'Delete', icon: <Trash2 size={14} />, tone: 'danger', disabled: ids.length === 1, run: () => run('edit_beats', { scriptId: script.id, remove: [beat.id] }, oneStep('Delete a beat')) },
+  ];
+  return (
+    <li className={css.beat} data-beat={beat.id} data-tone={TONES[beat.role]} data-open={open || undefined} data-playing={playing || undefined} onPointerDown={() => setOpen({ cardId: beat.id })} onFocus={() => setOpen({ cardId: beat.id })}>
+      <div className={css.what}>
+        <EditText bare single label="Name of the beat" className={css.name} value={beat.name} placeholder={ROLE_NAMES[beat.role]} {...beatText(script, beat, 'name')} />
+        <span><NumberField label={`Seconds of ${nameOf(beat)}`} value={beat.seconds} min={0.5} max={120} step={0.1} digits={1} unit="s" onChange={(seconds) => liveEdit(`seconds ${beat.id}`, [{ name: 'set_beat', input: { scriptId: script.id, beatId: beat.id, seconds } }])} onDone={endLive} /></span>
+      </div>
+      <div className={css.said}>
+        <EditText bare label={`${nameOf(beat)}, spoken`} value={beat.vo} placeholder={wanted?.vo ?? 'What the voice says'} {...beatText(script, beat, 'vo')} />
+        <p className={css.fit} data-over={over || undefined}>
+          {words > 0 && <span>{plural(words, 'word')}, {needs.toFixed(1)} s to say</span>}
+          {over && <button type="button" onClick={() => run('set_beat', { scriptId: script.id, beatId: beat.id, seconds: needs })}><Clock size={11} />Give it the time</button>}
+          {hooks > 0 && <span>{hooks === 1 ? 'The hook of your test takes' : `The ${hooks} hooks of your test take`} this place</span>}
+        </p>
+        {worst && <p className={css.concern} data-tone={worst.tone}>{worst.tone === 'block' ? <OctagonAlert size={12} /> : <TriangleAlert size={12} />}<span><b>{worst.title}</b> {worst.why}{concerns.length > 1 && ` And ${concerns.length - 1} more.`}</span></p>}
+      </div>
+      <EditText bare single label={`${nameOf(beat)}, text on screen`} className={css.shownText} value={beat.overlay} placeholder={wanted?.overlay ?? 'Text on screen'} {...beatText(script, beat, 'overlay')} />
+      <div className={css.seen}>
+        <EditText bare label={`${nameOf(beat)}, what we see`} value={beat.visual} placeholder="What we see" {...beatText(script, beat, 'visual')} />
+        <Select className={css.shot!} label="Kind of shot" value={beat.shotId} placeholder="Kind of shot" options={SHOTS.map((s) => ({ value: s.id, label: s.name, about: s.description }))} onChange={(shotId) => run('set_beat', { scriptId: script.id, beatId: beat.id, shotId })} />
+      </div>
+      <div className={css.tools}>
+        <Tip label="Other versions of this beat"><button type="button" aria-label={`Rewrite ${nameOf(beat)}`} onClick={() => { setOpen({ cardId: beat.id }); void rewriteBeat(script, beat, 'Other versions', ''); }}><Sparkles size={13} /></button></Tip>
+        <Menu align="end" trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} entries={entries} />
+      </div>
+    </li>
+  );
+});

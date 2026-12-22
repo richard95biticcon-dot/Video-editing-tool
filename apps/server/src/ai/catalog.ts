@@ -49,8 +49,8 @@ const SORTED = MODELS.toSorted((a, b) => rank(a) - rank(b));
 export type Connected = (provider: ProviderId) => boolean;
 
 const info = (model: Model, available: boolean): ModelInfo => {
-  const { id, provider, capability, name, about, tier, isDefault, needsPrompt, inputs, params, price, free, inBrowser } = model;
-  return { id, provider, capability, name, about, tier, ...(isDefault && { isDefault }), needsPrompt, inputs, params, price, available, ...(free && { free }), ...(inBrowser && { inBrowser }) };
+  const { id, provider, capability, name, about, tier, isDefault, needsPrompt, inputs, params, price, free, inBrowser, script } = model;
+  return { id, provider, capability, name, about, tier, ...(isDefault && { isDefault }), needsPrompt, inputs, params, price, available, ...(free && { free }), ...(inBrowser && { inBrowser }), ...((script || capability === 'voiceover') && { script: true }) };
 };
 export const isAvailable = (model: Model, connected: Connected): boolean => Boolean(model.free) || connected(model.provider);
 export const describe = (model: Model, connected: Connected): ModelInfo => info(model, isAvailable(model, connected));

@@ -7,6 +7,7 @@ import { monthOf, roundUp } from './spending';
 
 /** Days with a number under them. */
 const isNamed = (day: number): boolean => day % 7 === 1;
+const scale = (usd: number): string => money(usd).replace('.00', '');
 
 export function DayChart({ entries, spend }: { entries: SpendEntry[]; spend: SpendSummary }) {
   const { days, since, today } = useMemo(() => {
@@ -32,20 +33,20 @@ export function DayChart({ entries, spend }: { entries: SpendEntry[]; spend: Spe
     <section>
       <h4>Spent per day in {today.toLocaleDateString(undefined, { month: 'long' })}</h4>
       <div className={css.chart}>
-        <span>{money(top)}</span>
-        <span>{money(top / 2)}</span>
+        <span>{scale(top)}</span>
+        <span>{scale(top / 2)}</span>
         <div
           className={css.plot} tabIndex={0} role="group" aria-label={`Spent per day this month, ${money(most)} at most. Use the arrow keys to go through the days.`}
           onKeyDown={move} onFocus={() => setActive((day) => day ?? last)} onBlur={() => setActive(null)} onPointerLeave={() => setActive(null)}
         >
           {amounts.map((usd, i) => (
-            <span key={i} data-active={active === i + 1 || undefined} onPointerEnter={() => setActive(usd === null ? null : i + 1)}>
+            <span key={i} data-active={active === i + 1 || undefined} data-unknown={i + 1 < first || undefined} onPointerEnter={() => setActive(usd === null ? null : i + 1)}>
               {usd ? <i style={{ height: `max(2px, ${(usd / top) * 100}%)` }} /> : null}
               {isNamed(i + 1) && <small>{i + 1}</small>}
             </span>
           ))}
           {active !== null && (
-            <p style={{ left: `clamp(64px, ${((active - 0.5) / days.length) * 100}%, calc(100% - 64px))` }} aria-live="polite">
+            <p style={{ left: `clamp(64px, ${((active - 0.5) / days.length) * 100}%, calc(100% - 64px))`, bottom: `min(${((amounts[active - 1] ?? 0) / top) * 100}% + 6px, 100% - 20px)` }} aria-live="polite">
               <b>{money(amounts[active - 1] ?? 0)}</b>{active === last ? 'Today' : dateOf(active)}
             </p>
           )}

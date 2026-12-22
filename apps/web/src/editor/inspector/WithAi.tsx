@@ -240,7 +240,7 @@ function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
       <p>{CAPABILITY_NAMES[ai.capability as Capability] ?? KIND_NAMES[clip.kind]} · {facts}</p>
       {ai.prompt && <blockquote>{ai.prompt}</blockquote>}
       {job ? <Making job={job} /> : (
-        <div>
+        <div className={css.choices}>
           {request?.prompt && <MakeButton size="sm" variant="aiSoft" request={request} onMade={take}>Make another like this</MakeButton>}
           {request?.prompt && <Button size="sm" onClick={() => setChanging(true)}>{ai.capability === 'voiceover' ? 'Change the words' : 'Change the prompt'}</Button>}
           {before && (before.kind === 'audio') === (clip.kind === 'audio') && <Button size="sm" icon={<Undo2 size={13} />} title={`Puts "${before.name}" back into the clip`} onClick={back}>Back to the original</Button>}

@@ -1,0 +1,159 @@
+import type { AdHook, AdScript, ScriptBeat } from '@cutroom/core';
+import { Check, Frame, OctagonAlert, Sparkles, TriangleAlert } from 'lucide-react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { create } from 'zustand';
+import { openSettings } from '../../../state/app';
+import { useProject, useProjectStore } from '../../../state/project';
+import { Button, IconButton, Segmented, Select, Spinner, Tag } from '../../../ui';
+import { nameOf, type Concern } from '../craft/check';
+import { endings, paceOf, secondsFor } from '../craft/script';
+import type { BeatTime } from '../craft/timing';
+import { rewriteBeat, takeVersion, useVersions } from '../flow';
+import { adDraft } from '../media/draft';
+import { speak } from '../media/speech';
+import { Screen } from '../parts/Screen';
+import { angleOf, contextFor, goTo, hookNumber, pickedHooks, setOpen, useAd, useClaude, useDoing } from '../state';
+import { directionFor } from './BeatRow';
+import css from './script.module.css';
+
+/** Which hook stands in front in the previews. Null: the script's own opening. */
+export const useFront = create<{ hookId: string | null; zones: boolean }>(() => ({ hookId: null, zones: false }));
+export const frontHook = (hooks: AdHook[], hookId: string | null): AdHook | null => hooks.find((h) => h.id === hookId && h.picked) ?? null;
+
+/** The whole ad on a phone, with one of the hooks in front. Lines without a recording are read by the computer as their beat begins. */
+export function AdPhone({ script, hook, from, times, onTime }: { script: AdScript; hook: AdHook | null; from: number; times: BeatTime[]; onTime?: (seconds: number) => void }) {
+  const project = useProject((p) => p);
+  const transcripts = useProjectStore((s) => s.transcripts);
+  const { zones } = useFront();
+  const { ad, assets, brand } = project;
+  const shownScript = useDeferredValue(script);
+  const shownHook = useDeferredValue(hook);
+  const draft = useMemo(() => adDraft(project, transcripts, shownScript, shownHook), [shownScript, shownHook, assets, brand, ad.product, ad.voice, ad.musicAssetId, ad.platforms, ad.captionPreset, transcripts]);
+  const reading = useRef({ on: false, last: '', hush: () => {} });
+  const quiet = () => {
+    reading.current.hush();
+    reading.current = { on: false, last: '', hush: () => {} };
+  };
+  useEffect(() => quiet, []);
+  const time = (seconds: number) => {
+    onTime?.(seconds);
+    const beat = reading.current.on ? times.find((t) => seconds >= t.start && seconds < t.start + t.seconds) : undefined;
+    if (!beat || beat.id === reading.current.last) return;
+    reading.current.last = beat.id;
+    if (!beat.voAssetId) reading.current.hush = speak(beat.vo, ad.voice.speed);
+  };
+  const playing = (on: boolean) => {
+    quiet();
+    reading.current.on = on;
+  };
+  return <Screen draft={draft} subject={`${script.id}-${hook?.id ?? ''}`} from={from} zones={zones} bar onTime={time} onPlaying={playing} />;
+}
+
+/** The hook to show in front, and what the apps cover. */
+export function PhoneTools({ seconds }: { seconds: number }) {
+  const ad = useAd();
+  const { hookId, zones } = useFront();
+  const hooks = pickedHooks(ad);
+  return (
+    <div className={css.front}>
+      {hooks.length > 0 && <Select label="Hook in front" value={frontHook(hooks, hookId) ? hookId : 'own'} options={[{ value: 'own', label: "The script's own opening" }, ...hooks.map((h) => ({ value: h.id, label: `${hookNumber(ad, h.id)} ${h.verbal}` }))]} onChange={(v) => useFront.setState({ hookId: v === 'own' ? null : v })} />}
+      <span>{seconds.toFixed(1)} s</span>
+      <IconButton size="sm" on={zones} label="Show what the apps cover" icon={<Frame size={14} />} onClick={() => useFront.setState({ zones: !zones })} />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+export function ScriptPanel({ script, beat, concerns, times, onTime }: { script: AdScript; beat: ScriptBeat; concerns: Concern[]; times: BeatTime[]; onTime: (seconds: number) => void }) {
+  const ad = useAd();
+  const { hookId } = useFront();
+  const [tab, setTab] = useState<'beat' | 'check'>('beat');
+  return (
+    <aside className={css.panel}>
+      <div className={css.phone}><AdPhone script={script} hook={frontHook(ad.hooks, hookId)} from={times.find((t) => t.id === beat.id)?.start ?? 0} times={times} onTime={onTime} /></div>
+      <PhoneTools seconds={times.reduce((n, t) => n + t.seconds, 0)} />
+      <Segmented label="Beat or check" className={css.tabs} value={tab} onChange={setTab} options={[{ value: 'beat', label: nameOf(beat) }, { value: 'check', label: concerns.length ? `Check ${concerns.length}` : 'Check' }]} />
+      <div className={css.tabBody}>
+        {tab === 'beat' ? <BeatHelp key={beat.id} script={script} beat={beat} /> : <Checks script={script} concerns={concerns} />}
+      </div>
+    </aside>
+  );
+}
+
+const CHANGES = [
+  { name: 'Other versions', wish: '' },
+  { name: 'Shorter', wish: 'Make it shorter: half the words, same point.' },
+  { name: 'More concrete', wish: 'Make it more concrete: a thing, a number from the facts, or a moment, instead of a general word.' },
+  { name: 'The way people talk', wish: 'Make it sound like somebody talking to a friend. Contractions, short sentences, no advertising words.' },
+];
+
+/** What this beat is for, and other ways to say it. */
+function BeatHelp({ script, beat }: { script: AdScript; beat: ScriptBeat }) {
+  const ad = useAd();
+  const claude = useClaude();
+  const working = useDoing((s) => s.beat);
+  const found = useVersions((s) => s[beat.id]);
+  const [wish, setWish] = useState('');
+  const { facts, awareness } = contextFor(ad, angleOf(ad, script.angleId));
+  const pace = paceOf(ad.voice.speed);
+  const wanted = directionFor(script, beat);
+  const asks = useMemo(() => (beat.role === 'cta' ? endings(facts, awareness).filter((e) => e.vo !== beat.vo).slice(0, 8) : []), [beat.role, beat.vo, facts, awareness]);
+  const rewrite = (title: string, ask: string) => void rewriteBeat(script, beat, title, ask);
+  return (
+    <div className={css.help}>
+      {wanted && <div className={css.goal}><p><b>Its job</b>{wanted.goal}</p><p><b>Say</b>{wanted.vo}</p><p><b>Show</b>{wanted.overlay}</p></div>}
+      {beat.role === 'hook' && <p className={css.quiet}>{pickedHooks(ad).length ? 'In the ads, the hooks of your test stand here one after the other.' : 'Pick hooks for the test, and each of them gets this place once.'} <button type="button" onClick={() => goTo('hooks')}>Go to the hooks</button></p>}
+      <div className={css.ways}>
+        {claude
+          ? CHANGES.map((c) => <Button key={c.name} size="sm" variant="aiSoft" disabled={!!working} onClick={() => rewrite(c.name, c.wish)}>{c.name}</Button>)
+          : <Button size="sm" onClick={() => rewrite('From the library', '')}>Other versions from the library</Button>}
+      </div>
+      {claude ? (
+        <form className={css.ask} onSubmit={(e) => { e.preventDefault(); if (wish.trim()) rewrite(wish.trim(), `The person asks: ${wish.trim()}`); }}>
+          <input value={wish} aria-label="How this beat should change" placeholder="Mention the weight" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
+          <Button type="submit" variant="ai" icon={<Sparkles size={14} />} disabled={!wish.trim() || !!working}>Ask</Button>
+        </form>
+      ) : <p className={css.quiet}>With a Claude key you can also ask for changes in your own words. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></p>}
+      {working?.about === beat.id && <p className={css.working}><Spinner size={12} /><span>{working.label}</span><button type="button" onClick={working.stop}>Stop</button></p>}
+      {found && <h3>{found.title}</h3>}
+      {found?.list.map((v) => <VersionCard key={`${v.vo} ${v.overlay}`} vo={v.vo} overlay={v.overlay} note={v.visual} seconds={secondsFor(v.vo, pace)} now={v.vo === beat.vo && v.overlay === beat.overlay} onUse={() => takeVersion(script, beat, v)} />)}
+      {found && !found.list.length && !working && <p className={css.quiet}>The library has no other version that your facts can carry. Add more about the product, or write it yourself.</p>}
+      {asks.length > 0 && <h3>Other ways to ask</h3>}
+      {asks.map((e) => <VersionCard key={e.id} title={e.name} vo={e.vo} overlay={e.overlay} note={e.why} sure={e.sure} seconds={secondsFor(e.vo, pace)} onUse={() => takeVersion(script, beat, { vo: e.vo, overlay: e.overlay, visual: '', shotId: null })} />)}
+    </div>
+  );
+}
+
+function VersionCard({ title, vo, overlay, note, sure = true, seconds, now = false, onUse }: { title?: string; vo: string; overlay: string; note: string; sure?: boolean; seconds: number; now?: boolean; onUse: () => void }) {
+  return (
+    <article className={css.version}>
+      {title && <header><b>{title}</b>{!sure && <Tag tone="warn" title="It describes an offer, a page or terms you may not have">Only if true</Tag>}</header>}
+      <p>{vo || 'No voice, only the text on screen.'}</p>
+      <small>{[overlay && `"${overlay}"`, `${seconds.toFixed(1)} s`].filter(Boolean).join(' · ')}</small>
+      {note && <small>{note}</small>}
+      <Button size="sm" disabled={now} icon={now ? <Check size={13} /> : undefined} onClick={onUse}>{now ? 'In use' : 'Use it'}</Button>
+    </article>
+  );
+}
+
+function Checks({ script, concerns }: { script: AdScript; concerns: Concern[] }) {
+  if (!concerns.length) return <p className={css.fine}><Check size={14} />Nothing to object to. No figure without a source, no rule of the chosen platforms broken, and every line fits its time.</p>;
+  return (
+    <ul className={css.concerns}>
+      {concerns.map((c, i) => {
+        const beat = script.beats.find((b) => b.id === c.beatId);
+        return (
+          <li key={i} data-tone={c.tone}>
+            {c.tone === 'block' ? <OctagonAlert size={14} /> : <TriangleAlert size={14} />}
+            <button type="button" onClick={() => setOpen({ cardId: c.beatId })}>
+              <b>{c.title}</b>
+              <small>{beat && nameOf(beat)}, {c.field === 'vo' ? 'voice' : 'text on screen'}{c.tone === 'block' && ', likely to be rejected'}</small>
+              <span>{c.why} {c.fix}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

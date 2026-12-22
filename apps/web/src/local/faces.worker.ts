@@ -1,0 +1,97 @@
+/** Looks for faces in a still or, five times a second, in a video, and watches the mouths when there are several people. */
+import { FaceDetector, FaceLandmarker } from '@mediapipe/tasks-vision';
+import type { FaceTrack } from '@cutroom/core';
+import { CanvasSink } from 'mediabunny';
+import { Refusal, serve, type Tell } from './calls';
+import { fastest, files, modelAt } from './mediapipe';
+import { loadModel } from './models';
+import { distinct, trackFaces, type Face } from './track';
+import { CutFinder, openFilm } from './video';
+
+const EVERY = 0.2;
+const LONGEST = 960;
+/** Mouths of more people than this are not watched. */
+const MOUTHS = 4;
+
+type Look = (frame: OffscreenCanvas) => Face[];
+
+async function start(tell: Tell): Promise<Look> {
+  const what = 'finding faces';
+  const delegate = fastest();
+  const detector = await FaceDetector.createFromOptions(files, {
+    baseOptions: { modelAssetBuffer: await loadModel(modelAt('face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite'), what, tell), delegate },
+    runningMode: 'IMAGE',
+    minDetectionConfidence: 0.55,
+  });
+  const mouths = await FaceLandmarker.createFromOptions(files, {
+    baseOptions: { modelAssetBuffer: await loadModel(modelAt('face_landmarker/face_landmarker/float16/1/face_landmarker.task'), what, tell), delegate },
+    runningMode: 'IMAGE',
+    outputFaceBlendshapes: true,
+  });
+  const part = new OffscreenCanvas(1, 1);
+  const cut = (frame: OffscreenCanvas, x: number, y: number, size: number, to: number) => {
+    part.width = part.height = to;
+    part.getContext('2d')!.drawImage(frame, x, y, size, size, 0, 0, to, to);
+    return part;
+  };
+
+  return (frame) => {
+    const { width, height } = frame;
+    const found = (image: OffscreenCanvas, left: number, top: number): Face[] =>
+      detector.detect(image).detections.flatMap(({ boundingBox: box, categories }) =>
+        box ? [{ x: (left + box.originX + box.width / 2) / width, y: (top + box.originY + box.height / 2) / height, w: box.width / width, h: box.height / height, score: categories[0]?.score ?? 0 }] : [],
+      );
+    // The model sees a small square. Looking at overlapping squares as well finds faces that are small in a wide picture.
+    const side = Math.min(width, height);
+    const spare = Math.max(width, height) - side;
+    const squares = spare < side * 0.1 ? [] : [0, spare / 2, spare].flatMap((at) => found(cut(frame, width > height ? at : 0, width > height ? 0 : at, side, side), width > height ? at : 0, width > height ? 0 : at));
+    const faces = distinct([...found(frame, 0, 0), ...squares]).sort((a, b) => b.w * b.h - a.w * a.h);
+    if (faces.length > 1) {
+      for (const face of faces.slice(0, MOUTHS)) {
+        const size = 1.6 * Math.max(face.w * width, face.h * height);
+        const [shape] = mouths.detect(cut(frame, face.x * width - size / 2, face.y * height - size / 2, size, 256)).faceBlendshapes;
+        const open = shape?.categories.find((c) => c.categoryName === 'jawOpen')?.score;
+        if (open !== undefined) face.open = open;
+      }
+    }
+    return faces;
+  };
+}
+
+const jobs = {
+  still: async (tell: Tell, url: string): Promise<FaceTrack> => {
+    const response = await fetch(url);
+    const bitmap = await createImageBitmap(await response.blob()).catch(() => {
+      throw new Refusal('Your browser cannot open this picture.', 'Save it as PNG or JPEG and import it again.');
+    });
+    const scale = Math.min(1, LONGEST / Math.max(bitmap.width, bitmap.height));
+    const frame = new OffscreenCanvas(Math.round(bitmap.width * scale), Math.round(bitmap.height * scale));
+    frame.getContext('2d')!.drawImage(bitmap, 0, 0, frame.width, frame.height);
+    const look = await start(tell);
+    return { interval: 1, samples: trackFaces([look(frame)], []) };
+  },
+
+  /** `scenes` holds the cuts the server found, in seconds. */
+  film: async (tell: Tell, url: string, duration: number, scenes: readonly number[]): Promise<FaceTrack> => {
+    const film = await openFilm(url);
+    const look = await start(tell);
+    const count = Math.max(1, Math.ceil(duration / EVERY));
+    const { displayWidth: width, displayHeight: height } = film.track;
+    const scale = Math.min(1, LONGEST / Math.max(width, height));
+    const sink = new CanvasSink(film.track, { width: Math.round(width * scale), height: Math.round(height * scale), fit: 'fill', poolSize: 1 });
+    const cuts = new Set(scenes.map((at) => Math.ceil(at / EVERY)));
+    const finder = new CutFinder();
+    const samples: Face[][] = [];
+    const times = Array.from({ length: count }, (_, i) => Math.min(film.end - 0.001, film.start + i * EVERY));
+    for await (const shot of sink.canvasesAtTimestamps(times)) {
+      if (shot && finder.isCut(shot.canvas)) cuts.add(samples.length);
+      samples.push(shot ? look(shot.canvas as OffscreenCanvas) : []);
+      tell.progress(samples.length / count, 'Looking for faces');
+    }
+    return { interval: EVERY, samples: trackFaces(samples, [...cuts]) };
+  },
+};
+
+export type FaceJobs = typeof jobs;
+
+serve(jobs);

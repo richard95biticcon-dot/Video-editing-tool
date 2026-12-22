@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { probe } from './probe';
 import { sniff } from './sniff';
-import { beep, make, numbered, oriented, passthrough, tempDir, testFfmpeg, turned } from './testing';
+import { beep, make, numbered, oriented, passthrough, readsDrawings, tempDir, testFfmpeg, turned } from './testing';
 
 const dir = tempDir('probe');
 const at = (name: string) => join(dir, name);
@@ -96,7 +96,7 @@ describe('pictures', () => {
     expect(await look(make(at('still.gif'), ...numbered(1), '-frames:v', '1'))).toMatchObject({ kind: 'image', ext: 'gif', playable: true });
   });
 
-  it('reads drawings', async () => {
+  it.runIf(readsDrawings)('reads drawings', async () => {
     expect(await look(write('logo.svg', '<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100"><rect width="150" height="100" fill="red"/></svg>'))).toMatchObject({ kind: 'image', ext: 'svg', mime: 'image/svg+xml', playable: false, video: { width: 300, height: 100 } });
   });
 });

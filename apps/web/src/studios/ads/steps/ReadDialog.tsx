@@ -6,8 +6,8 @@ import { Button, Dialog, Spinner, Tag, TextArea } from '../../../ui';
 import { alreadyThere, type FactField, type FoundFact } from '../craft/found';
 import { hostOf } from '../craft/page';
 import { StageScale } from '../parts/Stage';
-import { closeReading, setFact, setPeople, takeFound, togglePicture, useReading } from '../reading';
-import { useAd, useDoing } from '../state';
+import { closeReading, readWithClaude, setFact, setPeople, takeFound, togglePicture, useReading } from '../reading';
+import { useAd, useClaude, useDoing } from '../state';
 import css from './product.module.css';
 
 const GROUPS: { title: string; fields: FactField[] }[] = [
@@ -28,6 +28,7 @@ export function ReadDialog() {
   const { open, page, facts, people, pictures } = useReading();
   const ad = useAd();
   const claude = useDoing((s) => s.product);
+  const hasClaude = useClaude();
   const [who, setWho] = useState('');
   const [bothers, setBothers] = useState('');
   const [awareness, setAwareness] = useState<Awareness>('problem');
@@ -54,7 +55,7 @@ export function ReadDialog() {
     >
       <div className={css.found}>
         <div className={css.facts}>
-          {claude && <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p>}
+          {claude ? <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p> : hasClaude && <p className={css.reading}><Button size="sm" variant="ai" icon={<Sparkles size={13} />} onClick={() => void readWithClaude()}>Read it for me</Button>Claude also finds doubts, what people use instead and their own words.</p>}
           {groups.map((group) => (
             <section key={group.title}>
               <h3>{group.title}</h3>

@@ -1,0 +1,79 @@
+.head {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.clean small {
+  margin-left: 5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.words {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.tip {
+  flex: none;
+  padding: 8px 14px;
+  font-size: 11px;
+  color: var(--text-3);
+  border-top: 1px solid var(--line);
+  text-wrap: pretty;
+}
+.missing {
+  flex: none;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+.missing summary {
+  cursor: pointer;
+}
+.missing[open] summary {
+  margin-bottom: 10px;
+}
+.first {
+  display: grid;
+  gap: 10px;
+  padding: 18px 14px;
+}
+.first h3 {
+  font-weight: 650;
+}
+.form {
+  display: grid;
+  gap: 10px;
+}
+.form p {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.form small {
+  color: var(--text-3);
+}
+.form section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.form section > div {
+  display: grid;
+  gap: 1px;
+}
+.form b {
+  font-weight: 600;
+}
+.busy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.price {
+  padding-left: 6px;
+  opacity: 0.75;
+  font-weight: 400;
+}

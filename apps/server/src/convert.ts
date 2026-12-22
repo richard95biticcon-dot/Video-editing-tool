@@ -177,7 +177,7 @@ export class Converter {
     const { width, height } = longSide(size, POSTER_SIDE);
     const seek = at > 0 ? ['-ss', at.toFixed(3)] : [];
     await this.ffmpeg.run([
-      ...seek, ...fromUs(proxy), ...seek, ...fromUs(matte), '-filter_complex', `[1:v]scale=${width}:${height}:in_range=tv:out_range=pc,format=gray[m];[0:v]scale=${width}:${height},format=rgb24[c];[c][m]alphamerge,format=rgba`,
+      ...seek, ...fromUs(proxy), ...seek, ...fromUs(matte), '-filter_complex', `[1:v]scale=${width}:${height}:in_range=tv:out_range=pc,format=gray[m];[0:v]scale=${width}:${height}${undo(BT709)},format=rgb24[c];[c][m]alphamerge,format=rgba`,
       '-frames:v', '1', '-c:v', 'png', '-f', 'image2', '-update', '1', out,
     ], options);
   }
@@ -198,12 +198,11 @@ export class Converter {
     const v = facts.video!;
     const turn = facts.kind === 'image' && facts.demuxer ? TURN[await readOrientation(path, { format: facts.ext === 'jpg' ? 'jpeg' : facts.ext })] : '';
     const scale = `scale=${size.width}:${size.height}:flags=bicubic`;
-    // JPEG pictures are always BT.601 with full range.
-    const jpeg = 'out_color_matrix=bt601:out_range=pc';
     const start = [...(turn ? [turn] : []), ...(v.interlaced ? ['bwdif=mode=send_frame:deint=all'] : [])];
     if (clear) return ['-vf', [...start, `scale=iw:ih${undo(v.colour)}`, 'format=gbrap', 'premultiply=inplace=1', scale, 'unpremultiply=inplace=1', 'format=rgba'].join(','), '-c:v', 'png', '-f', 'image2', '-update', '1'];
-    const steps = v.hdr ? [`${scale}:in_color_matrix=bt2020:out_range=pc`, 'format=gbrp10le', `lut3d=${await hdrTable(this.tables, v.hdr)}:interp=tetrahedral`, `scale=${jpeg}`] : [`${scale}${undo(v.colour)}:${jpeg}`];
-    return ['-vf', [...start, ...steps, quality > 2 ? 'format=yuvj420p' : 'format=yuvj444p'].join(','), '-c:v', 'mjpeg', '-q:v', String(quality), '-f', 'image2', '-update', '1'];
+    const rgb = v.hdr ? [`${scale}:in_color_matrix=bt2020:out_range=pc`, 'format=gbrp10le', `lut3d=${await hdrTable(this.tables, v.hdr)}:interp=tetrahedral`] : [`${scale}${undo(v.colour)}`, 'format=gbrp'];
+    // JPEG pictures are always BT.601 with full range. Older builds only change the matrix on the way from RGB.
+    return ['-vf', [...start, ...rgb, 'scale=out_color_matrix=bt601:out_range=pc', quality > 2 ? 'format=yuvj420p' : 'format=yuvj444p'].join(','), '-c:v', 'mjpeg', '-q:v', String(quality), '-f', 'image2', '-update', '1'];
   }
 
   /** Small pictures in one image: tile n shows the frame at n x interval. Made from the small copy, which is quick to read. */

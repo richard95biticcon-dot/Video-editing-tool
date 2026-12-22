@@ -1,0 +1,131 @@
+/** Writes down what is said in a recording, with a time for every word. */
+import type { TranscriptWord } from '@cutroom/core';
+import { ALL_FORMATS, AudioSampleSink, Input, UrlSource } from 'mediabunny';
+import wasmLoader from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url';
+import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
+import { Refusal, serve, type Tell } from './calls';
+import type { WhisperSize } from './index';
+import { MODEL_CACHE } from './models';
+import { cutAt, isSilent, LONGEST_PIECE, RATE, together, wordsOf, type Heard } from './speech';
+
+/** Listens to one piece. */
+export interface Listener {
+  /** The language as a code such as "en". */
+  language: (samples: Float32Array) => Promise<string>;
+  words: (samples: Float32Array, language: string) => Promise<Heard['words']>;
+}
+
+const MB = 1024 * 1024;
+
+async function whisper(size: WhisperSize, tell: Tell): Promise<Listener> {
+  const { env, pipeline, Tensor } = await import('@huggingface/transformers');
+  env.cacheKey = MODEL_CACHE;
+  env.allowLocalModels = false;
+  // Without this the library fetches its engine from a public server. Ours comes with the app.
+  env.backends.onnx.wasm!.wasmPaths = { mjs: wasmLoader, wasm };
+  const gpu = !!(await (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu?.requestAdapter().catch(() => null));
+  const parts = new Map<string, [number, number]>();
+  const listen = await pipeline('automatic-speech-recognition', `onnx-community/whisper-${size}_timestamped`, {
+    ...(gpu ? { device: 'webgpu' as const, dtype: { encoder_model: 'fp32', decoder_model_merged: 'q4' } as const } : { device: 'wasm' as const, dtype: 'q8' as const }),
+    progress_callback: (event) => {
+      if (event.status !== 'progress') return;
+      parts.set(event.file, [event.loaded, event.total]);
+      const [loaded, total] = [...parts.values()].reduce(([a, b], [c, d]) => [a + c, b + d], [0, 0]);
+      tell.progress(null, `Downloading the model for transcribing, once: ${Math.round(loaded / MB)} of ${Math.round(total / MB)} MB`);
+    },
+  }).catch((error: Error) => {
+    throw /fetch|network|locate|load|40\d|50\d/i.test(error.message)
+      ? new Refusal('The model for transcribing could not be downloaded from huggingface.co.', 'Check the internet connection and try again, or connect a transcription service under Settings. The model is only needed once, after that this works offline.', 'offline')
+      : error;
+  });
+
+  /** The library has no language detection and would take everything for English, so the model is asked for its first word: the language. */
+  const language = async (samples: Float32Array): Promise<string> => {
+    const { model, processor } = listen;
+    const { lang_to_id: ids, decoder_start_token_id: start } = model.generation_config as unknown as { lang_to_id?: Record<string, number>; decoder_start_token_id: number };
+    const inputs = (await processor!(samples)) as object;
+    const answer = (await model.generate({ ...inputs, decoder_input_ids: new Tensor('int64', [BigInt(start)], [1, 1]), max_new_tokens: 1 } as never)) as InstanceType<typeof Tensor>;
+    const last = Number((answer.data as BigInt64Array).at(-1));
+    return Object.entries(ids ?? {}).find(([, id]) => id === last)?.[0].replace(/[<|>]/g, '') ?? 'en';
+  };
+  const words = async (samples: Float32Array, spoken: string): Promise<Heard['words']> => {
+    const { chunks = [] } = (await listen(samples, { language: spoken, task: 'transcribe', return_timestamps: 'word' })) as { chunks?: Heard['words'] };
+    return chunks;
+  };
+  return { language, words };
+}
+
+/** The sound as one channel with the rate the model expects, in stretches as they come from the file. */
+async function* soundOf(url: string): AsyncGenerator<{ samples: Float32Array; end: number; total: number }> {
+  const input = new Input({ source: new UrlSource(url), formats: ALL_FORMATS });
+  const track = await input.getPrimaryAudioTrack().catch(() => null);
+  if (!track || !(await track.canDecode())) throw new Refusal('The sound of this file could not be read.', 'Wait until it is prepared, or import it again.');
+  const total = await track.computeDuration();
+  let position = 0;
+  let sum = 0;
+  let count = 0;
+  for await (const sample of new AudioSampleSink(track).samples()) {
+    const { numberOfFrames: frames, numberOfChannels: channels, sampleRate } = sample;
+    const planes = Array.from({ length: channels }, (_, planeIndex) => {
+      const plane = new Float32Array(frames);
+      sample.copyTo(plane, { planeIndex, format: 'f32-planar' });
+      return plane;
+    });
+    sample.close();
+    const out: number[] = [];
+    const step = RATE / sampleRate;
+    for (let i = 0; i < frames; i++) {
+      for (const plane of planes) sum += plane[i]! / channels;
+      count++;
+      position += step;
+      if (position < 1) continue;
+      position -= 1;
+      out.push(sum / count);
+      sum = 0;
+      count = 0;
+    }
+    yield { samples: Float32Array.from(out), end: sample.timestamp + frames / sampleRate, total };
+  }
+}
+
+/** Goes through a recording piece by piece. */
+export async function transcribe(url: string, listener: Listener, language: string | undefined, tell: Tell): Promise<{ language: string; words: TranscriptWord[] }> {
+  const pieces: TranscriptWord[][] = [];
+  let spoken = language;
+  let waiting = new Float32Array(LONGEST_PIECE * RATE);
+  let held = 0;
+  let start = 0;
+  const take = async (length: number, total: number) => {
+    const samples = waiting.slice(0, length);
+    if (!isSilent(samples)) {
+      spoken ??= await listener.language(samples);
+      pieces.push(wordsOf({ start, samples, words: await listener.words(samples, spoken) }));
+    }
+    waiting.copyWithin(0, length, held);
+    held -= length;
+    start += length / RATE;
+    tell.progress(Math.min(1, start / total), 'Transcribing');
+  };
+  let total = 1;
+  for await (const sound of soundOf(url)) {
+    ({ total } = sound);
+    let { samples } = sound;
+    while (samples.length) {
+      const room = Math.min(samples.length, waiting.length - held);
+      waiting.set(samples.subarray(0, room), held);
+      held += room;
+      samples = samples.subarray(room);
+      if (held === waiting.length) await take(cutAt(waiting), total);
+    }
+  }
+  while (held > RATE / 10) await take(held, total);
+  return { language: spoken ?? 'en', words: together(pieces) };
+}
+
+const jobs = {
+  transcribe: async (tell: Tell, url: string, size: WhisperSize, language: string | undefined) => transcribe(url, await whisper(size, tell), language, tell),
+};
+
+export type SpeechJobs = typeof jobs;
+
+serve(jobs);

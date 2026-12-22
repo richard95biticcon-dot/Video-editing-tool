@@ -3,7 +3,9 @@ import { describeChanges, describeClip, describeSequence } from '../describe';
 import { evaluateScene, mediaNeeds } from '../evaluate';
 import { emptyHistory, redo, undo } from '../history';
 import { checkSequence, clipEnd, sequenceDuration, sourceSpan, sourceTimeAt } from '../timeline';
-import type { Project, Sequence, Transcript } from '../types';
+import { makeAsset } from '../defaults';
+import { soundRole } from '../sounds';
+import type { Asset, Project, Sequence, Transcript } from '../types';
 import { commandTools, CommandError } from './index';
 import { Editor, seeded } from './testing';
 
@@ -61,6 +63,29 @@ describe('placing clips', () => {
     const r = e.run('add_clip', { assetId: 'ast_tall', from: 8, duration: 9 });
     expect(r.end - r.start).toBe(2);
     expect(e.lastNotes.join()).toContain('Shortened');
+  });
+});
+
+describe('placing sound', () => {
+  const sound = (name: string, duration: number, more: Partial<Asset> = {}) => makeAsset({ id: 'ast_s', kind: 'audio', name, duration, hasAudio: true, ...more });
+
+  it.each([
+    [sound('Summer music.mp3', 90), 'music'], [sound('lofi_120bpm.wav', 60), 'music'], [sound('whoosh-03.wav', 1.2), 'sfx'], [sound('VO_final.wav', 20), 'voiceover'],
+    [sound('take 4.wav', 40, { silences: [] }), 'music'], [sound('take 4.wav', 40, { silences: [[2, 3], [9, 10]] }), 'voiceover'], [sound('0231.wav', 0.8), 'sfx'],
+  ])('knows what $name most likely is', (asset, role) => {
+    expect(soundRole(asset)).toBe(role);
+  });
+
+  it('puts music on the music track and ends it with the video', () => {
+    const e = new Editor();
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_s: sound('Theme song.mp3', 90) } };
+    e.run('add_clip', { assetId: 'ast_wide', at: 0, from: 0, to: 12 });
+    e.run('add_clip', { assetId: 'ast_s', at: 0 });
+    const music = e.seq.tracks.find((t) => t.role === 'music')!.clips;
+    expect(music).toMatchObject([{ start: 0, duration: 360, audio: { fadeOut: 45 } }]);
+    e.run('add_clip', { assetId: 'ast_s', at: 20 });
+    expect(music.length + 1).toBe(e.seq.tracks.find((t) => t.role === 'music')!.clips.length);
+    expect(e.seq.tracks.find((t) => t.role === 'music')!.clips[1]!.duration).toBe(2700);
   });
 });
 

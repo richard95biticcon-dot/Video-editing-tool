@@ -13,6 +13,7 @@ export * from './motion';
 export * from './looks';
 export * from './properties';
 export * from './timeline';
+export * from './sounds';
 export * from './evaluate';
 export * from './layout';
 export * from './safe';

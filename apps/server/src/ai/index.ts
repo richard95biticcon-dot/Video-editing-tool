@@ -1,7 +1,6 @@
 /**
  * The AI half of the server: keys, settings and spend, the models and what is made with them, voices, stock footage,
- * product pages and the way to Claude. Payloads are described in @cutroom/core api.ts; the two addresses that are only
- * described here are POST /api/ai/voices (see CloneBody) and GET /api/ai/avatars (see Presenter).
+ * product pages and the way to Claude. Addresses and payloads are described in @cutroom/core api.ts.
  */
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';

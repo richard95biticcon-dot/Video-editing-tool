@@ -7,6 +7,7 @@ import {
   clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRange, freeTrack, handles, insertClip, isFree,
   openGap, removeClip, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, withPartners,
 } from '../timeline';
+import { soundRole } from '../sounds';
 import { exactFps } from '../time';
 import type { Asset, Clip, Track, TrackRole } from '../types';
 import { clone } from '../util';
@@ -121,6 +122,20 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
   return { cuts: merged.length, removedSeconds: ctx.seconds(removed) };
 }
 
+const laneFor = (asset: Asset): TrackRole | undefined => {
+  const role = asset.role ?? soundRole(asset);
+  return role && ROLE_FOR_ASSET[role];
+};
+
+/** Music laid under a finished cut stops with it. */
+function endWithPicture(ctx: CommandContext, clip: Clip): void {
+  const end = Math.max(0, ...ctx.seq.tracks.filter((t) => t.kind === 'video').flatMap((t) => t.clips.map(clipEnd)));
+  if (clip.start >= end || clipEnd(clip) <= end) return;
+  clip.duration = end - clip.start;
+  clip.audio.fadeOut = Math.min(ctx.frames(1.5), clip.duration);
+  ctx.note('It was shortened to end with the video. Drag its end to make it longer.');
+}
+
 export const editCommands = [
   command({
     name: 'add_clip', title: 'Add clip', group: 'edit',
@@ -149,7 +164,8 @@ export const editCommands = [
       if (input.name) clip.name = input.name;
       if (input.volume !== undefined) clip.audio.volume = input.volume;
       if (input.motion) clip.motionLoop = { id: input.motion.id, duration: ctx.frames(input.motion.seconds ?? motionPreset(input.motion.id)!.seconds) || clip.duration, strength: input.motion.strength ?? 1 };
-      const role = input.role ?? (asset.role && ROLE_FOR_ASSET[asset.role]) ?? (clip.kind === 'audio' ? 'voice' : 'main');
+      const role = input.role ?? laneFor(asset) ?? (clip.kind === 'audio' ? 'voice' : 'main');
+      if (role === 'music' && input.to === undefined && input.duration === undefined) endWithPicture(ctx, clip);
       putClip(ctx, clip, { role, mode: input.at === undefined && input.mode === 'place' ? 'append' : input.mode, ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       return ctx.describe(clip.id);
     },

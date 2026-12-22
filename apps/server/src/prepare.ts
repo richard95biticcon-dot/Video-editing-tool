@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readdir, rename, rm, stat, utimes } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ServerError, type Media, type PreparedFile } from './contracts';
-import { longSide } from './convert';
+import { colourOfCopy, longSide, undo } from './convert';
 import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
 import { exists, tempPath } from './files';
 import type { AssetRecord } from './library';
@@ -74,14 +74,14 @@ export class Preparer {
     const tries = png ? [[1, 0], [0.8, 0], [0.64, 0], [0.5, 0], [0.4, 0], [0.3, 0], [0.2, 0]] : [[1, 2], [1, 4], [1, 7], [0.8, 5], [0.64, 5], [0.5, 6], [0.35, 7], [0.25, 8]];
     for (const [scale, quality] of tries as [number, number][]) {
       const size = longSide(asset, Math.max(16, Math.min(maxSide, Math.max(asset.width, asset.height)) * scale));
-      const scaled = `scale=${size.width}:${size.height}:flags=lanczos`;
+      const scaled = `scale=${size.width}:${size.height}:flags=lanczos${still && source.better ? '' : colours(source)}`;
       const jpeg = 'scale=out_color_matrix=bt601:out_range=pc,format=yuvj420p';
       // JPEG has no transparency: a cut-out product goes on white, the way shops show it.
       const paper = `${scaled},format=rgba,split[a][b];[a]lutrgb=r=255:g=255:b=255:a=255[w];[w][b]overlay=format=auto,${jpeg}`;
-      const filters = [TURN[orientation], png ? `${scaled},format=rgba` : source.record.clear && still ? paper : `${scaled},${jpeg}`].filter(Boolean);
+      const filters = [TURN[orientation], png ? `${scaled},format=rgba` : source.record.clear && still ? paper : `${scaled},format=gbrp,${jpeg}`].filter(Boolean);
       const matte = png && !still && source.record.files.matte && source.better ? join(source.folder, source.record.files.matte) : null;
       await this.ffmpeg.run([
-        ...input, ...(matte ? [...(from ? ['-ss', from.toFixed(3)] : []), ...fromUs(matte), '-filter_complex', `[1:v]scale=${size.width}:${size.height}:in_range=tv:out_range=pc,format=gray[m];[0:v]scale=${size.width}:${size.height},format=rgb24[c];[c][m]alphamerge,format=rgba`] : ['-vf', filters.join(',')]),
+        ...input, ...(matte ? [...(from ? ['-ss', from.toFixed(3)] : []), ...fromUs(matte), '-filter_complex', `[1:v]scale=${size.width}:${size.height}:in_range=tv:out_range=pc,format=gray[m];[0:v]${scaled},format=rgb24[c];[c][m]alphamerge,format=rgba`] : ['-vf', filters.join(',')]),
         '-frames:v', '1', ...(png ? ['-c:v', 'png'] : ['-c:v', 'mjpeg', '-q:v', String(quality)]), '-f', 'image2', '-update', '1', out,
       ]);
       if ((await stat(out)).size <= maxBytes) return;
@@ -115,7 +115,7 @@ export class Preparer {
       ...seek, ...(source.better ? fromUs(source.better) : fromUser(source.original)), ...(sound ? [...seek, ...fromUs(sound)] : []),
       '-map', source.better ? '0:v:0' : `0:${v.index}`, ...(sound ? ['-map', '1:a:0'] : facts!.audio[0] && !source.better ? ['-map', `0:${facts!.audio[0].index}`] : []),
       '-t', seconds.toFixed(3), '-map_metadata', '-1', '-map_chapters', '-1',
-      '-vf', `scale=${size.width}:${size.height}:flags=bicubic:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1`, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+      '-vf', `scale=${size.width}:${size.height}:flags=bicubic${colours(source)}:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1`, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
       '-c:v', 'libx264', '-preset', 'veryfast', ...quality, '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-movflags', '+faststart', '-f', 'mp4', out,
     ]);
     await encode(['-crf', '18']);
@@ -129,4 +129,6 @@ export class Preparer {
   }
 }
 
+/** For the scale filter: how to read the colours of a video, whichever of its files is used. */
+const colours = ({ better, record: { facts, clear } }: Original): string => undo(better ? colourOfCopy(facts!.video!, Boolean(clear)) : facts!.video!.colour);
 const tooLarge = (maxBytes: number): ServerError => new ServerError('too_large', `This cannot be made smaller than ${(maxBytes / 1e6).toFixed(1)} MB, which is the most the other service accepts.`, 'Use a shorter piece of it.', 413);

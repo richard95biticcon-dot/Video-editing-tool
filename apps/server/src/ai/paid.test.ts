@@ -24,6 +24,8 @@ const film = (prompt: string): Omit<GenerateRequest, 'projectId'> => ({ capabili
 const FAL = /^POST \/fal\/queue\//;
 const accepted = (match: RegExp) => lab.mock.seen.filter((s) => match.test(s.what) && s.status === 200).length;
 const charges = async (jobId: string) => (await lab.spend()).entries.filter((e) => e.jobId === jobId);
+/** The entry in the library follows the end of its job a moment later. */
+const lost = (assetId: string) => until(async () => { const asset = await lab.asset(assetId); return asset.status === 'error' ? asset : null; }, 'the entry to say what happened');
 const make1 = async (request: Omit<GenerateRequest, 'projectId'>) => {
   const { job, asset } = await lab.generate(request);
   return { job: await lab.ended(job.id), asset };
@@ -43,7 +45,7 @@ describe('a generation', () => {
   });
 
   it('says on the job what was changed about the request', async () => {
-    const { job } = await make1({ ...film('A pan'), params: { aspect: '4:5', seconds: 60 } });
+    const { job } = await make1({ ...film('A pan'), params: { aspect: '4:5', seconds: 60 }, approvedUsd: 1 });
     expect(job.message).toBe('The shape 4:5 is not available here, so this uses 3:4. Length (seconds): this model takes 5 to 15, so this uses 15 instead of 60.');
   });
 });
@@ -53,7 +55,7 @@ describe('a paid request', () => {
     const { job, asset } = await make1(film(`A pan mock:${trouble}`));
     expect(job).toMatchObject({ status: 'unknown', error: { code: 'unknown', message: expect.stringContaining('may have been started and charged'), hint: expect.stringContaining('fal.ai/dashboard') } });
     expect(lab.sent(FAL)).toBe(1);
-    expect(await lab.asset(asset.id)).toMatchObject({ status: 'error', error: expect.stringContaining('may have been started and charged') });
+    expect((await lost(asset.id)).error).toContain('may have been started and charged');
     await lab.restart();
     expect(lab.services.jobs.get(job.id)!.status).toBe('unknown');
     expect(lab.sent(FAL)).toBe(1);
@@ -101,7 +103,7 @@ describe('a paid request', () => {
   it('is new after a clear no', async () => {
     const { job, asset } = await make1(film('A pan mock:refused'));
     expect(job).toMatchObject({ status: 'failed', error: { code: 'vendor', message: 'fal.ai refused this because of its content rules. fal.ai said: “This was flagged by the safety system.”' } });
-    expect((await lab.asset(asset.id)).status).toBe('error');
+    await lost(asset.id);
     expect(await charges(job.id)).toEqual([]);
     await lab.services.jobs.retry(job.id);
     await lab.ended(job.id);
@@ -154,7 +156,7 @@ describe('trouble while it is being made', () => {
   it('is told apart from a result that cannot be fetched at all', async () => {
     const { job, asset } = await make1(film('A pan mock:dead'));
     expect(job).toMatchObject({ status: 'failed', error: { code: 'vendor', message: expect.stringMatching(/^fal\.ai finished this, but its file could not be used/), hint: expect.stringContaining('costs the same again') } });
-    expect((await lab.asset(asset.id)).status).toBe('error');
+    await lost(asset.id);
     expect(await charges(job.id)).toHaveLength(1);
     await lab.services.jobs.retry(job.id);
     await lab.ended(job.id);
@@ -176,13 +178,14 @@ describe('cancelling', () => {
   };
 
   it('costs nothing when it had not begun there', async () => {
-    lab.mock.fail(/\/status$/, { status: 200, body: { status: 'IN_QUEUE', queue_position: 3 } }, 500);
+    const restore = lab.mock.fail(/\/status$/, { status: 200, body: { status: 'IN_QUEUE', queue_position: 3 } }, Infinity);
     const { job, asset } = await lab.generate(film('A pan'));
     await until(() => lab.services.jobs.get(job.id)!.message === 'Waiting at fal.ai, 3 ahead', 'its place in the line');
     expect((await cancelled(job.id)).status).toBe('cancelled');
     expect(lab.sent(/^PUT .*\/cancel$/)).toBe(1);
+    restore();
     expect(await charges(job.id)).toEqual([]);
-    expect((await lab.asset(asset.id)).status).toBe('error');
+    await lost(asset.id);
   });
 
   it('is counted as paid when the vendor was already working on it', async () => {

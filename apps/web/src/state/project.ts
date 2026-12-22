@@ -450,7 +450,9 @@ export function mergeAsset(asset: Asset, bins: Bin[] = []): void {
     if (!get().history.past.some((entry) => entry.inverse.some((p) => p.path[0] === 'assets' && p.path[1] === asset.id))) importAssets([asset], bins);
     return;
   }
-  const fields = Object.fromEntries(Object.entries(asset).filter(([key, value]) => key !== 'id' && !MINE.has(key) && (current as unknown as Record<string, unknown>)[key] !== value));
+  // A fact that is gone, such as an old error, is missing from the news instead of being empty.
+  const news: Record<string, unknown> = { ...Object.fromEntries(Object.keys(current).map((key) => [key, undefined])), ...asset };
+  const fields = Object.fromEntries(Object.entries(news).filter(([key, value]) => !MINE.has(key) && (current as unknown as Record<string, unknown>)[key] !== value));
   if (Object.keys(fields).length) system('patch_asset', { assetId: asset.id, fields });
 }
 

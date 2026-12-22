@@ -106,13 +106,14 @@ function Limits({ budget, askAbove }: { budget: number | null; askAbove: number 
 /** Saved when the typing or dragging ends, not on every step of it. */
 function Dollars({ label, value, step, onSave }: { label: string; value: number; step: number; onSave: (usd: number) => void }) {
   const [draft, setDraft] = useState<number | null>(null);
-  const latest = useRef(value);
+  // The end of typing comes in the same moment as its value, before a new state is there to read.
+  const typed = useRef<number | null>(null);
   return (
     <span className={css.dollars}>
       <NumberField
         label={`${label}, in dollars`} prefix="$" min={0} max={100_000} step={step} digits={2} value={draft ?? value}
-        onChange={(usd) => { latest.current = usd; setDraft(usd); }}
-        onDone={() => { if (draft !== null || latest.current !== value) onSave(latest.current); setDraft(null); }}
+        onChange={(usd) => setDraft((typed.current = Math.round(usd * 100) / 100))}
+        onDone={() => { if (typed.current !== null && typed.current !== value) onSave(typed.current); typed.current = null; setDraft(null); }}
       />
     </span>
   );

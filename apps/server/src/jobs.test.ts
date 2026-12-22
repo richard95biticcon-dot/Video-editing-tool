@@ -44,7 +44,8 @@ describe('running', () => {
     for (const title of ['a', 'b', 'c', 'd', 'e']) started.push(await jobs.start({ ...fields, title }, {}));
     for (const job of started) expect(await ended(job.id)).toMatchObject({ status: 'done', progress: 1, costUsd: 0.5 });
     expect(most).toBe(2);
-    expect(order).toEqual(['a', 'b', 'c', 'd', 'e']);
+    // Two run at a time, so neighbours may reach their first line in either order.
+    expect(order.every((title, i) => Math.abs('abcde'.indexOf(title) - i) <= 1), order.join()).toBe(true);
     expect((await onDisk(started[4]!.id)).job.status).toBe('done');
     expect(jobs.list(projectId).map((j) => j.title)).toEqual(['e', 'd', 'c', 'b', 'a']);
     expect(jobs.list('prj_other00001')).toEqual([]);

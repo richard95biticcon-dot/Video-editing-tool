@@ -124,7 +124,8 @@ export class Generator {
   }
 
   async estimate(request: GenerateRequest): Promise<Estimate> {
-    const { model, reading, price } = await this.read(request);
+    const model = this.pick(request);
+    const { reading, price } = await this.read(model, request);
     const estimate = { model: describe(model, this.options.connections.has), usd: price.usd, explain: [price.explain, ...reading.notes].join(' ') };
     try {
       this.allow(model, price);
@@ -135,9 +136,10 @@ export class Generator {
   }
 
   async generate(request: GenerateRequest): Promise<GenerateResponse> {
-    const { model, reading, price } = await this.read(request);
+    const model = this.pick(request);
     if (model.inBrowser) throw new ServerError('unsupported', `${model.name} runs in the browser, not on the server.`, 'Start it from the Cutroom window. The result is added to your library like any other file.', 422);
     if (model.capability === 'clone-voice') throw new ServerError('unsupported', 'Copying a voice makes a voice, not a file.', 'Use “Copy a voice” in the voice picker (POST /api/ai/voices).', 422);
+    const { reading, price } = await this.read(model, request);
     // One after the other, so that each sees what the one before it is going to cost.
     return this.starts.run('start', async () => {
       this.allow(model, price);
@@ -146,11 +148,14 @@ export class Generator {
     });
   }
 
-  private async read(request: GenerateRequest): Promise<{ model: Model; reading: Reading; price: Quote }> {
-    const { connections, settings, services } = this.options;
-    const model = pickModel(request.capability, request.modelId, settings.value.defaults[request.capability], connections.has);
-    const reading = await readAsk(model, request, services.media);
-    return { model, reading, price: quote(reading.ask) };
+  private pick({ capability, modelId }: GenerateRequest): Model {
+    const { connections, settings } = this.options;
+    return pickModel(capability, modelId, settings.value.defaults[capability], connections.has);
+  }
+
+  private async read(model: Model, request: GenerateRequest): Promise<{ reading: Reading; price: Quote }> {
+    const reading = await readAsk(model, request, this.options.services.media);
+    return { reading, price: quote(reading.ask) };
   }
 
   /** Throws when a key is missing or the monthly limit would be passed. */

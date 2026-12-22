@@ -41,13 +41,13 @@
   z-index: 51;
   outline: none;
 }
-.dialog header {
+.dialog > header {
   display: flex;
   align-items: flex-start;
   gap: 12px;
   padding: 16px 16px 12px 20px;
 }
-.dialog header > div {
+.dialog > header > div {
   flex: 1;
   display: grid;
   gap: 3px;
@@ -57,7 +57,7 @@
   font-weight: 650;
   letter-spacing: -0.01em;
 }
-.dialog header p {
+.dialog > header p {
   color: var(--text-2);
   text-wrap: pretty;
 }
@@ -67,7 +67,7 @@
   flex: 1;
   min-height: 0;
 }
-.dialog footer {
+.dialog > footer {
   display: flex;
   justify-content: flex-end;
   align-items: center;

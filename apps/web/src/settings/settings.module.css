@@ -259,7 +259,7 @@
 .chart {
   position: relative;
   height: 124px;
-  padding: 7px 0 20px 40px;
+  padding: 7px 0 20px 34px;
 }
 .chart > span {
   position: absolute;
@@ -273,7 +273,7 @@
 .chart > span::after {
   content: '';
   position: absolute;
-  left: 40px;
+  left: 34px;
   right: 0;
   top: 7px;
   border-top: 1px solid var(--line);
@@ -308,6 +308,9 @@
 .plot > span[data-active] i {
   background: var(--text);
 }
+.plot > span[data-unknown] {
+  background: var(--bg-2);
+}
 .plot small {
   position: absolute;
   top: calc(100% + 4px);
@@ -317,7 +320,6 @@
 }
 .plot p {
   position: absolute;
-  bottom: calc(100% - 26px);
   transform: translateX(-50%);
   width: max-content;
   padding: 4px 8px;
@@ -372,13 +374,13 @@
   text-align: left;
 }
 .latest th:nth-child(1) {
-  width: 108px;
+  width: 134px;
 }
 .latest th:nth-child(4) {
-  width: 132px;
+  width: 122px;
 }
 .latest th:nth-child(5) {
-  width: 84px;
+  width: 78px;
 }
 .latest td {
   padding: 5px 12px 5px 0;

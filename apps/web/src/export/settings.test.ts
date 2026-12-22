@@ -152,7 +152,7 @@ describe('presets', () => {
   it('know the limits of the platforms', () => {
     expect(printLimits(presetOf('tiktok').limits!)).toBe('9:16, up to 10:00, up to 500 MB');
     expect(printLimits(presetOf('linkedin').limits!)).toBe('4:5, 1:1 or 16:9, up to 30:00, up to 500 MB');
-    expect(printLimits(presetOf('x').limits!)).toBe('Any shape, up to 2:20, up to 512 MB');
+    expect(printLimits(presetOf('x').limits!)).toBe('any shape, up to 2:20, up to 512 MB');
     expect(printLimits(presetOf('youtube').limits!)).toBe('16:9, up to 12 hours, up to 256 GB');
   });
 

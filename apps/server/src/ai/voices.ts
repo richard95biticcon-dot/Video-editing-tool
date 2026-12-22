@@ -1,5 +1,5 @@
 /** Who can speak: ready-made voices, copies of real ones, and presenters with a face. */
-import type { ProviderId, Voice } from '@cutroom/core';
+import type { CloneVoiceBody, Presenter, ProviderId, Voice } from '@cutroom/core';
 import { randomUUID } from 'node:crypto';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ import { VENDORS, vendorOf } from './catalog';
 import type { Connections } from './connections';
 import type { Vendor } from './model';
 import { cloneVoice, elevenlabs } from './vendors/elevenlabs';
-import { heygen, listPresenters, type Presenter } from './vendors/heygen';
+import { heygen, listPresenters } from './vendors/heygen';
 
 /**
  * POST /api/ai/voices -> Voice. Makes a voice from recordings of one person. It costs a voice slot of the ElevenLabs plan
@@ -20,13 +20,11 @@ import { heygen, listPresenters, type Presenter } from './vendors/heygen';
 export const CloneBody = z.strictObject({
   projectId: z.string().max(100),
   name: z.string().trim().min(1, 'the voice needs a name').max(100),
-  /** Recordings or videos in which only this person speaks. One or two minutes together are enough. */
   assetIds: z.array(z.string().max(100)).min(1, 'pick a recording').max(10),
   description: z.string().trim().max(500).optional(),
-  /** Set when the person to whom the voice belongs has agreed. */
   consent: z.boolean().default(false),
   removeNoise: z.boolean().default(false),
-});
+}) satisfies z.ZodType<CloneVoiceBody>;
 
 const KEEP_MS = 10 * 60_000;
 /** Longer recordings make the upload slower and the copy no better. */
@@ -68,7 +66,7 @@ export class Voices {
     return voices;
   }
 
-  /** GET /api/ai/avatars -> Presenter[]: who can be named as `avatarId` for heygen/presenter. */
+  /** Who can be named as `avatarId` for heygen/presenter. */
   presenters(): Promise<Presenter[]> {
     const http = this.options.connections.open(heygen);
     return this.faces.get(heygen.id, () => listPresenters(http));

@@ -85,8 +85,8 @@ export interface Mock {
   host: string;
   /** Every request to a vendor, oldest first. */
   seen: Seen[];
-  /** Makes the next requests that fit go wrong. `match` is compared with `Seen.what`. */
-  fail(match: RegExp, how: Fault, times?: number): void;
+  /** Makes the next requests that fit go wrong, until the returned function is called. `match` is compared with `Seen.what`. */
+  fail(match: RegExp, how: Fault, times?: number): () => void;
   close(): Promise<void>;
 }
 
@@ -195,7 +195,11 @@ export async function startMock({ port = 0, delayMs = 0, side = 180, replies = [
     url,
     host: address,
     seen,
-    fail: (match, how, times = 1) => void rules.push({ match, how, times }),
+    fail(match, how, times = 1) {
+      const rule = { match, how, times };
+      rules.push(rule);
+      return () => void (rule.times = 0);
+    },
     async close() {
       server.close();
       server.closeAllConnections();

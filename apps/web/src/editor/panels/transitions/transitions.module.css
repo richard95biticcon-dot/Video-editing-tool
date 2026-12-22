@@ -74,6 +74,10 @@
   padding: 8px 12px;
   border-top: 1px solid var(--line);
 }
+/* These lines keep room for a keyframe button, which a transition does not have. */
+.settings > * {
+  margin-left: -16px;
+}
 
 .music {
   display: grid;

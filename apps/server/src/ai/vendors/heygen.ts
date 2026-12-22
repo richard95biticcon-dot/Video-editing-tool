@@ -1,4 +1,4 @@
-import type { Voice } from '@cutroom/core';
+import type { Presenter, Voice } from '@cutroom/core';
 import { ServerError, type PreparedFile } from '../../contracts';
 import { parse, vendorUrl, type VendorHttp } from '../http';
 import { LANGUAGE, NOTHING, RANGE, amount, aspect, flag, languageOf, line, oneOf, resolution, type Ask, type Made, type Model, type Task, type Vendor } from '../model';
@@ -109,17 +109,6 @@ async function presenter(task: Task): Promise<Made> {
     ? { audio_asset_id: (await give(task, 'voice', () => task.sound())).asset_id }
     : { script: withoutDirections(prompt), ...((params.voiceId || look.default_voice_id) && { voice_id: params.voiceId || look.default_voice_id }) };
   return film(task, engine, { type: 'avatar', avatar_id: look.id, ...voice });
-}
-
-export interface Presenter {
-  id: string;
-  name: string;
-  about: string;
-  orientation: string | null;
-  /** Speaks when no other voice is picked. */
-  voiceId: string | null;
-  previewUrl?: string;
-  previewVideoUrl?: string;
 }
 
 /** People who can be named as `avatarId`: the user's own first, then the ones HeyGen offers to everybody. */

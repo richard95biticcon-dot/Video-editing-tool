@@ -2,9 +2,10 @@
 import { FolderOutput } from 'lucide-react';
 import { useEffect } from 'react';
 import { bytes, plural } from '../lib/format';
+import { PagedDialog } from '../settings/PagedDialog';
 import { openSettings, useApp } from '../state/app';
 import { useProject } from '../state/project';
-import { Button, Dialog, Tip } from '../ui';
+import { Button, Tip } from '../ui';
 import css from './export.module.css';
 import { Files, FolderLine } from './Files';
 import { pickPreset, useForm, type Form } from './form';
@@ -34,34 +35,30 @@ function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string
     go('files');
   };
   return (
-    <Dialog
-      open
-      onClose={onClose}
+    <PagedDialog
       title="Export"
       width={980}
+      page={page}
+      onClose={onClose}
       footer={page === 'new' ? <Start form={form} /> : <><FolderLine /><Button size="lg" onClick={() => go('new')}>Export something else</Button></>}
+      list={<>
+        <FilesEntry on={page === 'files'} onClick={() => go('files')} />
+        {GROUPS.map(([group, title]) => (
+          <div key={group}>
+            <h3>{title}</h3>
+            {PRESETS.filter((p) => p.group === group).map((p) => (
+              <button key={p.id} type="button" aria-current={(page === 'new' && p.id === form.preset.id) || undefined} onClick={() => { pickPreset(p.id); go('new'); }}>{p.name}</button>
+            ))}
+          </div>
+        ))}
+      </>}
     >
-      <div className={css.window}>
-        <nav className={css.rail} aria-label="What to export">
-          <FilesEntry on={page === 'files'} onClick={() => go('files')} />
-          {GROUPS.map(([group, title]) => (
-            <div key={group}>
-              <h3>{title}</h3>
-              {PRESETS.filter((p) => p.group === group).map((p) => (
-                <button key={p.id} type="button" aria-current={(page === 'new' && p.id === form.preset.id) || undefined} onClick={() => { pickPreset(p.id); go('new'); }}>{p.name}</button>
-              ))}
-            </div>
-          ))}
-        </nav>
-        <main className={css.page}>
-          {page === 'files' ? <Files /> : (
-            <form id={FORM} onSubmit={(e) => { e.preventDefault(); start(); }}>
-              <NewExport form={form} onClose={onClose} />
-            </form>
-          )}
-        </main>
-      </div>
-    </Dialog>
+      {page === 'files' ? <Files /> : (
+        <form id={FORM} className={css.form} onSubmit={(e) => { e.preventDefault(); start(); }}>
+          <NewExport form={form} onClose={onClose} />
+        </form>
+      )}
+    </PagedDialog>
   );
 }
 
@@ -90,7 +87,7 @@ function Start({ form: { files, impossible, settings } }: { form: Form }) {
       <span className={css.expect}>
         {reason ?? (size > 0 && (
           <Tip side="top" label={known ? 'Going by your last exports of this kind.' : 'A first guess. It gets better once you have exported something like this.'}>
-            <span tabIndex={0}>About {bytes(size)}{seconds > 0 && `, ready in about ${wait(seconds)}`}</span>
+            <span tabIndex={0}>About {bytes(size)}{seconds > 0 && `, ready in ${wait(seconds)}`}</span>
           </Tip>
         ))}
       </span>
@@ -100,4 +97,4 @@ function Start({ form: { files, impossible, settings } }: { form: Form }) {
   );
 }
 
-const wait = (seconds: number): string => (seconds < 8 ? 'a few seconds' : seconds < 55 ? `${Math.ceil(seconds / 10) * 10} seconds` : plural(Math.max(1, Math.round(seconds / 60)), 'minute'));
+const wait = (seconds: number): string => (seconds < 8 ? 'a few seconds' : `about ${seconds < 55 ? `${Math.ceil(seconds / 10) * 10} seconds` : plural(Math.max(1, Math.round(seconds / 60)), 'minute')}`);
