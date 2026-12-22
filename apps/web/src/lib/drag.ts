@@ -13,7 +13,9 @@ export type DragPayload =
   | { type: 'text'; preset: string }
   | { type: 'shape'; shape: string }
   | { type: 'adjustment' }
-  | { type: 'sequence'; id: string };
+  | { type: 'sequence'; id: string }
+  /** Anything that makes its own clips where it is let go: a title with words, a ready combination, stock that is fetched first. */
+  | { type: 'build'; kind: 'video' | 'audio'; seconds: number; build: (place: { at: number; trackId?: string; mode: 'place' | 'insert' | 'overwrite' }) => void };
 
 let current: DragPayload | null = null;
 export const dragged = (): DragPayload | null => current;

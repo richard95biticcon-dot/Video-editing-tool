@@ -226,7 +226,7 @@ function splitLayout(ctx: CommandContext, clip: Clip, asset: Asset): boolean {
     target.crop = { left, right: Math.max(0, 1 - left - width), top: (1 - height) / 2, bottom: (1 - height) / 2 };
     target.transform.y = y;
   };
-  const second = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: 0, from: clip.sourceIn, duration: clip.duration / exactFps(ctx.fps), role: 'broll' }));
+  const second = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: clip.start / exactFps(ctx.fps), from: clip.sourceIn, duration: clip.duration / exactFps(ctx.fps), role: 'broll' }));
   second.audio.muted = true;
   clip.linkId = second.linkId = ctx.newId('lnk');
   frame(clip, centres[0]!, -0.25);
@@ -283,18 +283,25 @@ export const buildCommands = [
         if (!candidate) throw new CommandError(`No clip suggestion "${id}".`, `Suggestions: ${studio.candidates.map((c) => c.id).join(', ') || 'none yet; use add_candidates'}.`);
         const asset = ctx.asset(candidate.assetId);
         const seq = openSequence(ctx, candidate.title || 'Clip', recipe.aspect);
-        const from = Math.max(0, candidate.start - 0.06);
-        const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: 0, from, to: Math.min(asset.duration, candidate.end + 0.18), role: 'main', mode: 'overwrite', fit: 'cover' }));
-        clip.audio.compress = 0.35;
+        const { opening } = candidate;
+        // The teaser first, then the moment from its beginning.
+        const ranges = [...(opening ? [[opening.start - 0.04, opening.end + 0.1]] : []), [candidate.start - 0.06, candidate.end + 0.18]] as [number, number][];
+        const clips = ranges.map(([from, to], i) => {
+          const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, from: Math.max(0, from), to: Math.min(asset.duration, to), role: 'main', fit: 'cover', ...(i ? { mode: 'append' } : { at: 0, mode: 'overwrite' }) }));
+          clip.audio.compress = 0.35;
+          return clip;
+        });
 
         let layout = recipe.layout;
-        if (layout === 'split' && !splitLayout(ctx, clip, asset)) {
+        if (layout === 'split' && !clips.map((clip) => splitLayout(ctx, clip, asset)).some(Boolean)) {
           ctx.note(`"${candidate.title}": two faces were not visible for long enough to split the screen, so it follows one speaker.`);
           layout = 'follow';
         }
         if (layout === 'blur' || layout === 'letterbox') {
-          clip.fit = 'contain';
-          if (layout === 'blur') clip.backdrop = { type: 'blur', color: '#000000', blur: 70, dim: 0.3 };
+          for (const clip of clips) {
+            clip.fit = 'contain';
+            if (layout === 'blur') clip.backdrop = { type: 'blur', color: '#000000', blur: 70, dim: 0.3 };
+          }
         }
         const heard = ctx.transcripts[asset.id] || asset.silences;
         if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && Boolean(ctx.transcripts[asset.id]) });

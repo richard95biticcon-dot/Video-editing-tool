@@ -235,7 +235,7 @@ export const structureCommands = [
 
   command({
     name: 'set_sequence', title: 'Sequence settings', group: 'sequence',
-    description: 'Changes a sequence: name, aspect or size, frame rate, background colour, loudness target, master level, or the ad placement whose safe zones are shown.',
+    description: 'Changes a sequence: name, aspect or size, frame rate, background colour, loudness target, master level, the ad placement whose safe zones are shown, or the text that goes with the post.',
     input: z.object({
       sequenceId: z.string().optional(),
       name: z.string().min(1).max(200).optional(),
@@ -244,9 +244,11 @@ export const structureCommands = [
       loudness: z.number().min(-30).max(-6).optional().describe('LUFS; -14 suits social platforms.'),
       masterVolume: z.number().min(-60).max(12).optional(),
       placement: z.string().nullable().optional().describe('Placement id, e.g. from the platform list.'),
+      posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook. Platforms you leave out keep theirs.'),
     }),
     run(ctx, input) {
       const seq = ctx.sequence(input.sequenceId);
+      if (input.posts) seq.posts = { ...seq.posts, ...input.posts };
       if (input.name) seq.name = input.name;
       if (input.aspect) Object.assign(seq, { width: ASPECTS[input.aspect]!.width, height: ASPECTS[input.aspect]!.height });
       if (input.width) seq.width = input.width;

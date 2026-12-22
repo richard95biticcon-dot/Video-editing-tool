@@ -38,11 +38,14 @@ export interface RecordOptions {
   coalesce?: string;
 }
 
+/** Going to another step of a studio is navigation: undo takes back edits, it does not walk through pages. */
+const isEdit = ({ path }: Patch): boolean => path[0] !== 'updatedAt' && !((path[0] === 'clip' || path[0] === 'ad') && path[1] === 'step');
+
 const LIMIT = 300;
 const COALESCE_MS = 900;
 
 export function record(history: History, result: Pick<CommandResult, 'patches' | 'inverse' | 'title' | 'undoable'>, options: RecordOptions): History {
-  if (!result.undoable || !result.patches.some((p) => p.path[0] !== 'updatedAt')) return history;
+  if (!result.undoable || !result.patches.some(isEdit)) return history;
   const last = history.past[history.past.length - 1];
   const sameGroup = options.group !== undefined && last?.group === options.group;
   const sameGesture = options.coalesce !== undefined && last?.coalesce === options.coalesce && options.now - last.at < COALESCE_MS;

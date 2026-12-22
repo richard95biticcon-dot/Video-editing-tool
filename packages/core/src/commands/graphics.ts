@@ -7,9 +7,10 @@ import { refScale } from '../layout';
 import { motionPreset } from '../motion';
 import { captionHeight, captionsCovered, keepSafe, safeArea, targetPlatforms } from '../safe';
 import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
-import { clearRange, clipEnd, insertClip } from '../timeline';
+import { framesToSeconds } from '../time';
+import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { timelineWords, type TimelineWord } from '../transcripts';
-import type { CaptionStyle, Clip, ShapeContent, TextStyle, Track, TranscriptWord } from '../types';
+import type { CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, Track, TranscriptWord } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle } from './schemas';
@@ -23,6 +24,7 @@ export function mergeStyle<T extends TextStyle>(base: T, changes: StylePatch & R
   if (s) out.stroke = { ...base.stroke, ...s };
   if (shadow) out.shadow = { ...base.shadow, ...shadow };
   if (box) out.box = { ...base.box, ...box };
+  if (changes.fillTo === null) delete out.fillTo;
   if (changes.font || changes.weight) out.weight = nearestWeight(out.font, out.weight);
   return out;
 }
@@ -285,17 +287,24 @@ export const graphicsCommands = [
   command({
     name: 'set_caption_style', title: 'Caption style', group: 'text',
     description: `Restyles all captions, or only some when clipIds is given. Styles: ${captionList}. Changing maxWords needs add_captions to be run again.`,
-    input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional() }),
+    input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional(), reset: z.boolean().default(false).describe('With clipIds: these captions drop their own style and follow the others again.') }),
     run(ctx, input) {
       if (input.clipIds?.length) {
         for (const id of input.clipIds) {
-          const { clip } = ctx.clip(id);
+          const { clip, track } = ctx.clip(id);
           if (!clip.caption) throw new CommandError(`${id} is not a caption.`);
+          if (input.reset) clip.caption.style = {};
           if (input.preset) clip.caption.style = captionPreset(input.preset);
           if (input.style) {
-            const base = { ...(ctx.clip(id).track.captionStyle ?? captionPreset('punch')), ...clip.caption.style } as CaptionStyle;
-            const merged = mergeStyle(base, input.style);
-            clip.caption.style = { ...clip.caption.style, ...Object.fromEntries(Object.keys(input.style).map((k) => [k, merged[k as keyof CaptionStyle]])) };
+            const shared = track.captionStyle ?? captionPreset('punch');
+            const merged = mergeStyle({ ...shared, ...clip.caption.style } as CaptionStyle, input.style);
+            const own: Partial<CaptionStyle> = { ...clip.caption.style, ...Object.fromEntries(Object.keys(input.style).map((k) => [k, merged[k as keyof CaptionStyle]])) };
+            if (input.style.fillTo === null) {
+              // Leaving the field out would let the gradient of the other captions through again.
+              if (shared.fillTo) own.fillTo = merged.fill;
+              else delete own.fillTo;
+            }
+            clip.caption.style = own;
           }
         }
         return { changed: input.clipIds.length };
@@ -326,6 +335,60 @@ export const graphicsCommands = [
       }
       if (input.emphasize) clip.caption.words.forEach((w, i) => { if (input.emphasize!.includes(i)) w.emphasis = true; else delete w.emphasis; });
       return { text: wordsText(clip.caption.words) };
+    },
+  }),
+
+  command({
+    name: 'merge_captions', title: 'Join captions', group: 'text',
+    description: 'Joins captions that follow each other into one. Every word keeps its own timing.',
+    input: z.object({ clipIds: z.array(z.string()).min(2).max(20) }),
+    run(ctx, input) {
+      const found = [...new Set(input.clipIds)].map((id) => ctx.clip(id)).sort((a, b) => a.clip.start - b.clip.start);
+      const { track, clip } = found[0]!;
+      if (found.length < 2 || found.some((f) => !f.clip.caption || f.track.id !== track.id)) throw new CommandError('Only captions on the same track can be joined.', 'Give at least two caption clips that follow each other.');
+      const last = found[found.length - 1]!.clip;
+      if (track.clips.filter((c) => c.start >= clip.start && c.start <= last.start).length !== found.length) throw new CommandError('There is another caption between these.', 'Join that one too.');
+      for (const { clip: next } of found.slice(1)) {
+        const shift = framesToSeconds(next.start - clip.start, ctx.fps);
+        clip.caption!.words.push(...next.caption!.words.map((w) => ({ ...w, start: w.start + shift, end: w.end + shift })));
+        clip.duration = clipEnd(next) - clip.start;
+        removeClip(track, next.id);
+      }
+      clip.name = wordsText(clip.caption!.words);
+      return ctx.describe(clip.id);
+    },
+  }),
+
+  command({
+    name: 'fix_words', title: 'Correct words', group: 'text',
+    description: 'Corrects words the transcriber got wrong, by media id and word number from get_transcript. Counts everywhere in the project: the transcript, captions that exist and captions made later. An empty text joins a word to the one before it.',
+    input: z.object({ words: z.array(z.object({ assetId: z.string(), index: z.number().int().min(0), text: z.string().max(100) })).min(1).max(200) }),
+    run(ctx, { words }) {
+      const { fixes, sequences } = ctx.project;
+      const next = new Map(words.map((w) => [`${ctx.asset(w.assetId).id}:${w.index}`, w.text.trim()]));
+      for (const [key, text] of next) {
+        const at = key.lastIndexOf(':');
+        const heard = ctx.transcripts[key.slice(0, at)]?.words[Number(key.slice(at + 1))]?.text;
+        if (heard?.trim() === text) delete fixes[key];
+        else fixes[key] = text;
+      }
+      for (const track of Object.values(sequences).flatMap((seq) => seq.tracks)) {
+        if (!ctx.canEdit(track)) continue;
+        for (const clip of [...track.clips]) {
+          if (!clip.caption?.words.some((w) => w.ref && next.has(w.ref))) continue;
+          const fixed: CaptionWord[] = [];
+          for (const { unsure, ...word } of clip.caption.words) {
+            const text = word.ref ? next.get(word.ref) : undefined;
+            const before = fixed[fixed.length - 1];
+            if (text === undefined) fixed.push({ ...word, ...(unsure ? { unsure } : {}) });
+            else if (text) fixed.push({ ...word, text });
+            else if (before) before.end = word.end;
+          }
+          if (fixed.length) Object.assign(clip, { name: wordsText(fixed), caption: { ...clip.caption, words: fixed } });
+          else removeClip(track, clip.id);
+        }
+      }
+      return { words: next.size };
     },
   }),
 

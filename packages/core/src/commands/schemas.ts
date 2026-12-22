@@ -42,7 +42,7 @@ export const textStyle = z
     align: z.enum(['left', 'center', 'right']),
     uppercase: z.boolean(),
     fill: hex,
-    fillTo: hex.describe('Second colour for a gradient fill.'),
+    fillTo: hex.nullable().describe('Second colour for a gradient fill; null for a plain one.'),
     stroke,
     shadow,
     box: z.object({ mode: z.enum(['none', 'block', 'line']), color: hex, padX: z.number().min(0).max(300), padY: z.number().min(0).max(300), radius: z.number().min(0).max(999) }).partial(),

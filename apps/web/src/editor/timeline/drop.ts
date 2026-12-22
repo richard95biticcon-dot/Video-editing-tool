@@ -35,6 +35,7 @@ function measure(payload: DragPayload | null): { frames: number; kind: 'video' |
       kind: assets.every((a) => a.kind === 'audio') ? 'audio' : 'video',
     };
   }
+  if (payload?.type === 'build') return { frames: Math.round(payload.seconds * exactFps(fps)), kind: payload.kind };
   return { frames: Math.round(3 * fps), kind: payload ? 'video' : null };
 }
 
@@ -76,6 +77,9 @@ export function dropPayload(payload: DragPayload, e: DragEvent, place: DropPlace
   switch (payload.type) {
     case 'assets':
       withTrack(place, (trackId) => void addToTimeline(payload.ids, place.mode, trackId, place.frame));
+      return;
+    case 'build':
+      withTrack(place, (trackId) => payload.build({ at, mode: place.mode, ...(trackId ? { trackId } : {}) }));
       return;
     case 'text': {
       const made = run('add_text', { text: 'Your text', preset: payload.preset, at, ...on });

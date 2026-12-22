@@ -2,7 +2,7 @@ import { TRANSITIONS, clipEnd, findClip, type Clip, type Track, type Transition 
 import { useApp } from '../../state/app';
 import { getProject, getSequence, run, select, setFocus, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
-import { askCopilot, openLeft, setView } from '../../state/view';
+import { askCopilot, openGenerate, openLeft, setView, showInLibrary } from '../../state/view';
 import type { MenuEntry } from '../../ui';
 import { addMarker, canPaste, copiedClips, copy, cut, duplicate, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
 import { frameAt, secondsOf } from './view';
@@ -53,7 +53,7 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
     track.kind === 'video' && { label: many ? 'Nest these clips' : 'Nest', run: () => void run('nest_clips', { clipIds: ids, name: many ? 'Nested clips' : clip.name }) },
     !!clip.sequenceId && { label: 'Open nested sequence', run: () => void run('activate_sequence', { sequenceId: clip.sequenceId! }) },
     'line',
-    asset && !many && { label: 'Show in media library', run: () => openLeft('media') },
+    asset && !many && { label: 'Show in media library', run: () => showInLibrary(asset.id) },
     asset?.hasTranscript && !many && { label: 'Edit by transcript', run: () => openLeft('transcript') },
     { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') },
     'line',
@@ -87,7 +87,7 @@ function gapMenu(track: Track | undefined, frame: number): MenuEntry[] {
     } },
     { label: 'Fill this space with AI', tone: 'ai', run: () => {
       seek(before ? clipEnd(before) : after ? 0 : frame);
-      openLeft('generate');
+      openGenerate({ capability: 'text-to-video', ...(gap ? { params: { seconds: Math.round((gap.end - gap.start) * 10) / 10 } } : {}) });
     } },
   ];
 }

@@ -8,7 +8,7 @@ import { dragged, endDrag, hasFiles } from '../../lib/drag';
 import { Button, IconButton, Menu, Slider, Spinner } from '../../ui';
 import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, useProject, useProjectStore, useSelectedClip, useSequence } from '../../state/project';
-import { attachPlayer, currentFrame, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
+import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { finishPick, setView, useView } from '../../state/view';
 import { addToTimeline } from '../actions';
@@ -67,7 +67,8 @@ export function Preview() {
         ref={area}
         className={css.stageArea}
         onDragOver={(e) => {
-          if (dragged()?.type !== 'assets' && !hasFiles(e)) return;
+          const kind = dragged()?.type;
+          if (kind !== 'assets' && kind !== 'build' && !hasFiles(e)) return;
           e.preventDefault();
           e.dataTransfer.dropEffect = 'copy';
         }}
@@ -77,6 +78,7 @@ export function Preview() {
           endDrag();
           const frame = currentFrame();
           if (payload?.type === 'assets') addToTimeline(payload.ids, 'place', undefined, frame);
+          else if (payload?.type === 'build') payload.build({ at: currentSeconds(), mode: 'place' });
           else if (hasFiles(e)) void filesFromDrop(e.dataTransfer).then((files) => dropFiles(files, { frame, mode: 'place' }));
         }}
       >

@@ -75,11 +75,12 @@ function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number; 
   return { from, seconds };
 }
 
-function clipFromAsset(ctx: CommandContext, asset: Asset, start: number, range: { from: number; seconds: number }): Clip {
+function clipFromAsset(ctx: CommandContext, asset: Asset, start: number, range: { from: number; seconds: number }, part: 'both' | 'picture' | 'sound' = 'both'): Clip {
   if (asset.kind === 'lut' || asset.kind === 'font') throw new CommandError(`"${asset.name}" is a ${asset.kind} file, not footage.`, asset.kind === 'lut' ? 'Apply it with set_color { lut: assetId }.' : '');
   if (asset.status === 'error' || asset.status === 'offline') throw new CommandError(`"${asset.name}" cannot be used: ${asset.error ?? asset.status}.`, 'Import the file again or pick other media.');
-  const kind = asset.kind;
-  return makeClip(kind, {
+  if (part === 'sound' && !asset.hasAudio) throw new CommandError(`"${asset.name}" has no sound.`);
+  const kind = part === 'sound' ? 'audio' : asset.kind;
+  const clip = makeClip(kind, {
     id: ctx.clipId(), name: asset.name, assetId: asset.id, start,
     duration: Math.max(1, ctx.frames(range.seconds)),
     sourceIn: range.from,
@@ -87,6 +88,8 @@ function clipFromAsset(ctx: CommandContext, asset: Asset, start: number, range: 
     // A product cut-out or logo should sit in the frame, footage should fill it.
     ...(kind === 'image' ? { fit: asset.hasAlpha || asset.role === 'logo' || asset.role === 'cutout' ? ('contain' as const) : ('cover' as const) } : {}),
   });
+  if (part === 'picture') clip.audio.muted = true;
+  return clip;
 }
 
 /** Cuts stretches of time out of every track. Shared by the plain command and the transcript-based ones. */
@@ -126,6 +129,7 @@ export const editCommands = [
       from: z.number().min(0).optional(),
       to: z.number().min(0).optional(),
       duration: z.number().min(0.03).optional(),
+      part: z.enum(['both', 'picture', 'sound']).default('both').describe('For a video with sound: both, only the picture (its sound is muted), or only the sound, on a sound track.'),
       fit: fit.optional(),
       motion: motionLoop.optional().describe('Camera move or loop, e.g. push-in for a still.'),
       volume: z.number().min(-60).max(12).optional().describe('dB.'),
@@ -134,13 +138,13 @@ export const editCommands = [
     }),
     run(ctx, input) {
       const asset = ctx.asset(input.assetId);
-      const clip = clipFromAsset(ctx, asset, ctx.frames(input.at ?? 0), sourceRange(ctx, asset, input));
+      const clip = clipFromAsset(ctx, asset, ctx.frames(input.at ?? 0), sourceRange(ctx, asset, input), input.part);
       if (input.fit) clip.fit = input.fit;
       if (input.beat) clip.beat = input.beat;
       if (input.name) clip.name = input.name;
       if (input.volume !== undefined) clip.audio.volume = input.volume;
       if (input.motion) clip.motionLoop = { id: input.motion.id, duration: ctx.frames(input.motion.seconds ?? motionPreset(input.motion.id)!.seconds) || clip.duration, strength: input.motion.strength ?? 1 };
-      const role = input.role ?? (asset.role && ROLE_FOR_ASSET[asset.role]) ?? (asset.kind === 'audio' ? 'voice' : 'main');
+      const role = input.role ?? (asset.role && ROLE_FOR_ASSET[asset.role]) ?? (clip.kind === 'audio' ? 'voice' : 'main');
       putClip(ctx, clip, { role, mode: input.at === undefined && input.mode === 'place' ? 'append' : input.mode, ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       return ctx.describe(clip.id);
     },
@@ -176,8 +180,12 @@ export const editCommands = [
             clip.assetId = asset.id;
             clip.kind = asset.kind === 'audio' ? 'audio' : asset.kind === 'image' ? 'image' : 'video';
             clip.sourceIn = 0;
-            // Keep the reserved slot: the edit around it was timed to it. Only shrink when the media is shorter.
-            if (asset.kind !== 'image' && asset.duration) clip.duration = Math.max(1, Math.min(clip.duration, Math.round(asset.duration * exactFps(seq.fps))));
+            if (asset.kind !== 'image' && asset.duration) {
+              const whole = Math.max(1, Math.round(asset.duration * exactFps(seq.fps)));
+              const next = track.clips.find((c) => c.start > clip.start);
+              // Keep the reserved slot, because the edit around it was timed to it. Only a spoken line may outgrow it: how long it takes to say was a guess, and cutting off its end is worse.
+              clip.duration = track.role === 'voice' ? Math.min(whole, next ? next.start - clip.start : whole) : Math.min(clip.duration, whole);
+            }
             filled++;
           }
         }

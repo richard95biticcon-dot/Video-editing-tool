@@ -1,4 +1,5 @@
 /** How the editor is laid out on this computer. Remembered between visits; never part of a project. */
+import type { GenerateRequest } from '@cutroom/core';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -65,4 +66,21 @@ export function askCopilot(text: string, send = false): void {
 
 export function openLeft(tab: LeftTab): void {
   setView({ leftTab: tab, leftOpen: true });
+}
+
+/** Something to make, on its way to the Generate panel, which takes it as soon as it is on screen. */
+export type MakeDraft = Pick<GenerateRequest, 'capability' | 'prompt' | 'inputs' | 'params'>;
+export const useMakeDraft = create<{ draft: MakeDraft | null }>(() => ({ draft: null }));
+
+export function openGenerate(draft: MakeDraft): void {
+  useMakeDraft.setState({ draft });
+  openLeft('generate');
+}
+
+/** The file the media panel should go to and point out. The panel clears it once it has. */
+export const useReveal = create<{ assetId: string | null }>(() => ({ assetId: null }));
+
+export function showInLibrary(assetId: string): void {
+  useReveal.setState({ assetId });
+  openLeft('media');
 }

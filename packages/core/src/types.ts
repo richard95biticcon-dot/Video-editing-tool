@@ -616,6 +616,11 @@ export interface VariantTag {
   parentId?: string;
 }
 
+export interface PostText {
+  title: string;
+  text: string;
+}
+
 export interface Sequence {
   id: string;
   name: string;
@@ -636,6 +641,8 @@ export interface Sequence {
   variant?: VariantTag;
   /** Placement id (platforms.ts) whose safe zone is shown and checked. */
   placement?: string;
+  /** What to write beside the video when it is posted, by platform: "tiktok", "instagram", "youtube"… */
+  posts?: Record<string, PostText>;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -801,6 +808,10 @@ export interface ClipCandidate {
   /** 0..100 */
   score: number;
   scores: Record<string, number>;
+  /** What to look at before posting: missing context, a claim, somebody else's music. */
+  warnings: string[];
+  /** A stronger line from inside the moment, played first as a teaser. Seconds in the source. */
+  opening: { start: number; end: number } | null;
   status: 'suggested' | 'kept' | 'rejected' | 'made';
   sequenceId: string | null;
   origin: 'human' | 'ai';

@@ -1,4 +1,4 @@
-import type { Ease, EaseName, Keyframe } from './types';
+import type { CurvePoint, Ease, EaseName, Keyframe } from './types';
 
 /** Solves a CSS-style cubic bezier for y at x. */
 function bezier(x1: number, y1: number, x2: number, y2: number, x: number): number {
@@ -58,4 +58,31 @@ export function sampleKeyframes(keys: Keyframe[] | undefined, frame: number, fal
     }
   }
   return keys[keys.length - 1]!.v;
+}
+
+/**
+ * A smooth curve through control points that never overshoots them, so a gentle bend cannot clip or fold back.
+ * The first and last points hold outside their range. The grade is computed with it and the curve editor draws it.
+ */
+export function toneCurve(points: readonly CurvePoint[]): (x: number) => number {
+  const p = [...points].sort((a, b) => a[0] - b[0]).filter((q, i, all) => !i || q[0] > all[i - 1]![0] + 1e-6);
+  if (p.length < 2) return p.length ? () => p[0]![1] : (x) => x;
+  const slope = p.slice(1).map((q, i) => (q[1] - p[i]![1]) / (q[0] - p[i]![0]));
+  const tangent = p.map((_, i) => {
+    const [before, after] = [slope[i - 1], slope[i]];
+    if (before === undefined) return after!;
+    if (after === undefined) return before;
+    return before * after <= 0 ? 0 : (2 * before * after) / (before + after);
+  });
+  return (x) => {
+    if (x <= p[0]![0]) return p[0]![1];
+    const last = p.length - 1;
+    if (x >= p[last]![0]) return p[last]![1];
+    let i = 0;
+    while (x > p[i + 1]![0]) i++;
+    const h = p[i + 1]![0] - p[i]![0];
+    const t = (x - p[i]![0]) / h;
+    const [t2, t3] = [t * t, t * t * t];
+    return p[i]![1] * (2 * t3 - 3 * t2 + 1) + tangent[i]! * h * (t3 - 2 * t2 + t) + p[i + 1]![1] * (3 * t2 - 2 * t3) + tangent[i + 1]! * h * (t3 - t2);
+  };
 }

@@ -503,3 +503,129 @@ describe('studios', () => {
     expect(e.project.clip.candidates[0]).toMatchObject({ status: 'made', sequenceId: seq.id });
   });
 });
+
+describe('captions by hand', () => {
+  const words = ['Hello', 'cut', 'room', 'friends.', 'It', 'really', 'works.'].map((text, i) => ({ text, start: 1 + i * 0.4, end: 1.35 + i * 0.4 }));
+  const session = () => {
+    const e = new Editor({ transcripts: { ast_voice: { assetId: 'ast_voice', language: 'en', provider: 'test', words } } });
+    e.run('add_clip', { assetId: 'ast_voice', at: 0 });
+    e.run('add_captions', { preset: 'clean', maxWords: 2 });
+    return e;
+  };
+  const spoken = (e: Editor) => e.track('captions').clips.map((c) => c.caption!.words.map((w) => w.text).join(' '));
+
+  it('joins captions without moving a word', () => {
+    const e = session();
+    const before = e.track('captions').clips.flatMap((c) => c.caption!.words.map((w) => c.start / 30 + w.start));
+    const [first, second] = e.track('captions').clips;
+    const end = clipEnd(second!);
+    e.run('merge_captions', { clipIds: [second!.id, first!.id] });
+    const joined = e.track('captions').clips[0]!;
+    expect(joined.id).toBe(first!.id);
+    expect(clipEnd(joined)).toBe(end);
+    expect(joined.name).toBe('Hello cut room friends.');
+    e.track('captions').clips.flatMap((c) => c.caption!.words.map((w) => c.start / 30 + w.start)).forEach((at, i) => expect(at).toBeCloseTo(before[i]!, 6));
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+
+  it('refuses to join captions that have another one between them', () => {
+    const e = session();
+    const { clips } = e.track('captions');
+    expect(() => e.run('merge_captions', { clipIds: [clips[0]!.id, clips.at(-1)!.id] })).toThrow(/another caption/);
+  });
+
+  it('corrects words everywhere, joins split names, and forgets a correction that is taken back', () => {
+    const e = session();
+    e.run('fix_words', { words: [{ assetId: 'ast_voice', index: 1, text: 'Cutroom' }, { assetId: 'ast_voice', index: 2, text: '' }] });
+    expect(spoken(e).join(' ')).toBe('Hello Cutroom friends. It really works.');
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+    e.run('add_captions', { preset: 'clean', maxWords: 3 });
+    expect(spoken(e).join(' ')).toBe('Hello Cutroom friends. It really works.');
+    e.run('fix_words', { words: [{ assetId: 'ast_voice', index: 1, text: 'cut' }, { assetId: 'ast_voice', index: 2, text: 'room' }] });
+    expect(e.project.fixes).toEqual({});
+  });
+
+  it('lets one caption drop its own look, and takes a gradient away again', () => {
+    const e = session();
+    const { id } = e.track('captions').clips[0]!;
+    const own = () => e.clip(id).caption!.style;
+    e.run('set_caption_style', { clipIds: [id], style: { size: 99, fillTo: '#ff0000' } });
+    expect(own()).toMatchObject({ size: 99, fillTo: '#ff0000' });
+    e.run('set_caption_style', { clipIds: [id], style: { fillTo: null } });
+    expect('fillTo' in own()).toBe(false);
+    e.run('set_caption_style', { style: { fillTo: '#00ff00' } });
+    e.run('set_caption_style', { clipIds: [id], style: { fillTo: null } });
+    // The track has a gradient now, so this caption has to say that it does not.
+    expect(own().fillTo).toBe(e.track('captions').captionStyle!.fill);
+    e.run('set_caption_style', { clipIds: [id], reset: true });
+    expect(own()).toEqual({});
+    const title = e.run('add_text', { text: 'Hi', at: 0, style: { fillTo: '#0000ff' } });
+    e.run('set_text', { clipIds: [title.clipId], style: { fillTo: null } });
+    expect('fillTo' in e.clip(title.clipId).text!.style).toBe(false);
+  });
+});
+
+describe('media that arrives later', () => {
+  it('gives a spoken line all the time it needs, and everything else its reserved slot', () => {
+    const e = new Editor();
+    const line = e.run('add_placeholder', { kind: 'audio', at: 0, duration: 2, jobId: 'job_a', name: 'Line' });
+    const shot = e.run('add_placeholder', { kind: 'video', at: 0, duration: 2, jobId: 'job_b', name: 'Shot' });
+    e.run('resolve_job', { jobId: 'job_a', assetId: 'ast_voice' });
+    e.run('resolve_job', { jobId: 'job_b', assetId: 'ast_wide' });
+    expect(e.clip(line.clipId).duration).toBe(180);
+    expect(e.clip(shot.clipId).duration).toBe(60);
+  });
+
+  it('stops a spoken line where the next one begins', () => {
+    const e = new Editor();
+    const line = e.run('add_placeholder', { kind: 'audio', at: 0, duration: 2, jobId: 'job_a', name: 'Line' });
+    e.run('add_clip', { assetId: 'ast_voice', at: 4 });
+    e.run('resolve_job', { jobId: 'job_a', assetId: 'ast_voice' });
+    expect(e.clip(line.clipId).duration).toBe(120);
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+});
+
+describe('only part of a video', () => {
+  it('brings in the sound without the picture, or the picture without the sound', () => {
+    const e = new Editor();
+    const sound = e.run('add_clip', { assetId: 'ast_wide', from: 2, to: 5, part: 'sound' });
+    expect(e.track('voice').clips[0]).toMatchObject({ id: sound.clipId, kind: 'audio', sourceIn: 2 });
+    const picture = e.run('add_clip', { assetId: 'ast_wide', from: 2, to: 5, part: 'picture' });
+    expect(e.track('main').clips[0]).toMatchObject({ id: picture.clipId, kind: 'video', audio: { muted: true } });
+    expect(() => e.run('add_clip', { assetId: 'ast_still', part: 'sound' })).toThrow(/no sound/);
+  });
+});
+
+describe('studio housekeeping', () => {
+  it('does not put moving between steps into the undo history', () => {
+    const e = new Editor();
+    e.run('set_clip_settings', { step: 'style' });
+    e.run('set_ad_settings', { step: 'hooks' });
+    expect(e.history.past).toHaveLength(0);
+    expect(e.project.clip.step).toBe('style');
+    e.run('set_clip_settings', { step: 'review', recipe: { punchIns: false } });
+    expect(e.history.past).toHaveLength(1);
+  });
+
+  it('plays the teaser first, then the moment from its beginning', () => {
+    const e = new Editor();
+    const c = e.run<{ candidates: { id: string }[] }>('add_candidates', { assetId: 'ast_wide', candidates: [{ start: 10, end: 20, title: 'Turn', warnings: ['Names a competitor'], opening: { start: 17, end: 19 } }] });
+    e.run('set_candidate', { candidateId: c.candidates[0]!.id, hookLine: 'Nobody tells you', score: 90 });
+    expect(e.project.clip.candidates[0]).toMatchObject({ warnings: ['Names a competitor'], hookLine: 'Nobody tells you', score: 90 });
+    e.run('set_clip_settings', { recipe: { punchIns: false } });
+    e.run('build_clips', { candidateIds: [c.candidates[0]!.id] });
+    const [teaser, moment] = e.track('main').clips;
+    expect(teaser!.sourceIn).toBeCloseTo(16.96, 2);
+    expect(moment!.sourceIn).toBeCloseTo(9.94, 2);
+    expect(moment!.start).toBe(clipEnd(teaser!));
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+
+  it('keeps the text of a post per platform', () => {
+    const e = new Editor();
+    e.run('set_sequence', { posts: { tiktok: { text: 'one' }, youtube: { title: 'T', text: 'two' } } });
+    e.run('set_sequence', { posts: { tiktok: { text: 'three' } } });
+    expect(e.seq.posts).toEqual({ tiktok: { title: '', text: 'three' }, youtube: { title: 'T', text: 'two' } });
+  });
+});

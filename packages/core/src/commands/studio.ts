@@ -8,6 +8,8 @@ import { beat as beatRole } from './schemas';
 
 const awareness = z.enum(['unaware', 'problem', 'solution', 'product', 'most']).describe('How much the viewer already knows, coldest to warmest.');
 const text = (max: number) => z.string().max(max);
+const warnings = z.array(text(200)).max(8).describe('What a person should check before posting: missing context, a claim, somebody else\'s music.');
+const opening = z.object({ start: z.number().min(0), end: z.number().min(0) }).refine((o) => o.end > o.start, 'the end must be after the start').nullable().describe('A stronger line from inside the moment, played first as a teaser. Seconds in the source file.');
 const list = (max = 30) => z.array(text(600)).max(max);
 const captionPresetId = z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]);
 const beatSource = z.enum(['footage', 'product', 'ai-image', 'ai-video', 'stock', 'avatar', 'text']).describe('Where the picture comes from. Prefer real footage; "text" is a plain card.');
@@ -271,7 +273,13 @@ export const studioCommands = [
     description: 'Adds moments of a long video worth cutting out as clips. start and end are seconds in the source file, and are moved to the nearest sentence edges. A good clip opens on its strongest line, makes sense with no context, and ends on a payoff.',
     input: z.object({
       assetId: z.string(),
-      candidates: z.array(z.object({ start: z.number().min(0), end: z.number().min(0), title: text(200), headline: text(120).default(''), hookLine: text(500).default(''), why: text(1000).default(''), score: z.number().min(0).max(100).default(50), scores: z.record(z.string(), z.number()).default({}) })).min(1).max(60),
+      candidates: z.array(z.object({
+        start: z.number().min(0), end: z.number().min(0), title: text(200),
+        headline: text(120).default('').describe('On-screen text for the first seconds that tells a stranger who is talking or what is at stake.'),
+        hookLine: text(500).default('').describe('The line it opens on, word for word.'),
+        why: text(1000).default(''), score: z.number().min(0).max(100).default(50), scores: z.record(z.string(), z.number()).default({}),
+        warnings: warnings.default([]), opening: opening.default(null),
+      })).min(1).max(60),
       replace: z.boolean().default(false).describe('Drops earlier suggestions that were not kept.'),
     }),
     run(ctx, input) {
@@ -295,7 +303,11 @@ export const studioCommands = [
   command({
     name: 'set_candidate', title: 'Edit clip suggestion', group: 'clips',
     description: 'Adjusts a suggested moment, or keeps or rejects it.',
-    input: z.object({ candidateId: z.string(), start: z.number().min(0).optional(), end: z.number().min(0).optional(), title: text(200).optional(), headline: text(120).optional(), status: z.enum(['suggested', 'kept', 'rejected']).optional() }),
+    input: z.object({
+      candidateId: z.string(), start: z.number().min(0).optional(), end: z.number().min(0).optional(), title: text(200).optional(), headline: text(120).optional(),
+      hookLine: text(500).optional(), why: text(1000).optional(), score: z.number().min(0).max(100).optional(), scores: z.record(z.string(), z.number()).optional(),
+      warnings: warnings.optional(), opening: opening.optional(), status: z.enum(['suggested', 'kept', 'rejected']).optional(),
+    }),
     run(ctx, { candidateId, ...v }) {
       const c = ctx.project.clip.candidates.find((x) => x.id === candidateId);
       if (!c) throw new CommandError(`No clip suggestion "${candidateId}".`);
