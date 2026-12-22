@@ -75,10 +75,12 @@ export function layCaptions(ctx: CommandContext, track: Track, words: (Transcrip
   const style = track.captionStyle!;
   const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;
   const ids: string[] = [];
+  // A page stays up a moment after its last word, but never past everything else: that would end the video on black.
+  const last = Math.max(0, ...ctx.seq.tracks.filter((t) => t !== track).flatMap((t) => t.clips.map(clipEnd))) || Infinity;
   let cursor = 0;
   for (const page of pageWords(words, { maxWords, maxChars: Math.max(8, maxChars) })) {
     const start = Math.max(cursor, ctx.frames(page.start));
-    const end = Math.max(start + 1, ctx.frames(page.end));
+    const end = Math.max(start + 1, Math.min(ctx.frames(page.end), last));
     const origin = start / (ctx.frames(1000) / 1000);
     const clip = makeClip('caption', {
       id: ctx.clipId(), start, duration: end - start, name: wordsText(page.words), origin: ctx.actor,

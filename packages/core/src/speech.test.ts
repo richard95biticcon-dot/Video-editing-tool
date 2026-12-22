@@ -4,6 +4,7 @@ import { makeAsset, makeClip, makeProject, makeSequence } from './defaults';
 import { Editor } from './commands/testing';
 import { reframe, speakers } from './reframe';
 import { captionHeight, keepSafe, safeArea } from './safe';
+import { clipEnd } from './timeline';
 import { correctedWords, respell, snapToSentences } from './transcripts';
 import type { FaceBox, TranscriptWord } from './types';
 
@@ -121,5 +122,14 @@ describe('captions', () => {
     e.run('edit_caption', { clipId: first!.id, text: ['Corrected', ...before.slice(1)].join(' ') });
     e.run('add_captions', { maxWords: 2 });
     expect(track().clips[0]!.caption!.words[0]!.text).toBe('Corrected');
+  });
+
+  it('end with the picture, not a moment after it', () => {
+    const e = new Editor({ transcripts: { ast_wide: { assetId: 'ast_wide', language: 'en', provider: 'test', words: words('the last word sits right on the cut') } } });
+    // The last word ends at 3.12 s, and so does the clip.
+    e.run('add_clip', { assetId: 'ast_wide', from: 0, to: 3.12, at: 0 });
+    e.run('add_captions', { preset: 'clean' });
+    const captions = e.seq.tracks.find((t) => t.role === 'captions')!;
+    expect(clipEnd(captions.clips.at(-1)!)).toBe(clipEnd(e.track('main').clips.at(-1)!));
   });
 });
