@@ -1,5 +1,6 @@
 import { useAd } from './state';
 import { Path } from './Path';
+import { AnglesStep } from './steps/Angles';
 import { ProductStep } from './steps/Product';
 import { ReadDialog } from './steps/ReadDialog';
 import css from './studio.module.css';
@@ -10,6 +11,7 @@ export function AdsStudio() {
     <div className={css.studio}>
       <Path />
       {step === 'product' && <ProductStep />}
+      {step === 'angles' && <AnglesStep />}
       <ReadDialog />
     </div>
   );

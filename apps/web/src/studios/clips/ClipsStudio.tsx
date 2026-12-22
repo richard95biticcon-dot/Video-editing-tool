@@ -1,11 +1,14 @@
 import { Check, ChevronRight } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { clock } from '../../lib/format';
-import { useProject } from '../../state/project';
+import { getProject, useProject } from '../../state/project';
+import { openExport } from '../../state/view';
 import { Button } from '../../ui';
 import { findMoments, useSearch } from './find';
 import { useClaude } from './MomentList';
+import { madeClips } from './made';
 import { MomentsStep } from './MomentsStep';
+import { ReviewStep } from './ReviewStep';
 import { SourceStep } from './SourceStep';
 import { goTo, useSource, type Step } from './state';
 import { MakeClips, StyleStep } from './StyleStep';
@@ -19,6 +22,7 @@ export function ClipsStudio() {
       {step === 'source' && <SourceStep />}
       {step === 'moments' && <MomentsStep />}
       {step === 'style' && <StyleStep />}
+      {step === 'review' && <ReviewStep />}
     </div>
   );
 }
@@ -32,7 +36,9 @@ function Path({ step }: { step: Step }) {
   const { aspect, layout } = useProject((p) => p.clip.recipe);
   const found = candidates.filter((c) => c.assetId === source?.id && c.status !== 'rejected');
   const kept = candidates.filter((c) => c.status === 'kept').length;
-  const made = candidates.filter((c) => c.status === 'made').length;
+  const sequences = useProject((p) => p.sequences);
+  const clips = useMemo(() => madeClips(getProject()), [candidates, sequences]);
+  const made = clips.length;
   const steps: { id: Step; label: string; state: string; done: boolean }[] = [
     { id: 'source', label: 'Source', state: source ? `${source.name.replace(/\.[^.]+$/, '')}, ${clock(source.duration)}` : 'Pick a long video', done: !!source?.hasTranscript },
     { id: 'moments', label: 'Moments', state: [count(found.length, 'found'), count(kept, 'kept')].filter(Boolean).join(', ') || 'What is worth posting', done: kept + made > 0 },
@@ -52,7 +58,7 @@ function Path({ step }: { step: Step }) {
           </li>
         ))}
       </ol>
-      <Next step={step} kept={kept} />
+      <Next step={step} kept={kept} files={clips.flatMap((m) => [m.sequence.id, ...m.versions.map((v) => v.id)])} />
     </nav>
   );
 }
@@ -60,7 +66,7 @@ function Path({ step }: { step: Step }) {
 const LAYOUT = { follow: 'follows the speaker', fill: 'filled', blur: 'blurred edges', split: 'split screen', letterbox: 'bars' };
 
 /** What to do next, always in the same corner. */
-function Next({ step, kept }: { step: Step; kept: number }): ReactNode {
+function Next({ step, kept, files }: { step: Step; kept: number; files: string[] }): ReactNode {
   const source = useSource();
   const claude = useClaude();
   const searching = useSearch((s) => s.now !== null);
@@ -74,5 +80,6 @@ function Next({ step, kept }: { step: Step; kept: number }): ReactNode {
   }
   if (step === 'moments') return <Button variant="primary" disabled={!kept} title={kept ? undefined : 'Keep at least one moment first'} onClick={() => goTo('style')}>{kept ? `Style ${kept === 1 ? 'the clip' : `${kept} clips`}` : 'Style'}</Button>;
   if (step === 'style') return <MakeClips count={kept} />;
-  return null;
+  if (!files.length) return null;
+  return <Button variant="primary" onClick={() => openExport(files)}>{files.length === 1 ? 'Export the clip' : `Export all ${files.length}`}</Button>;
 }

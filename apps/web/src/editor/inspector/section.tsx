@@ -10,8 +10,10 @@ import css from './inspector.module.css';
 /** Which parts are open, by id. A part that was never touched follows its own default. */
 const useFolds = create<{ open: Record<string, boolean> }>()(persist(() => ({ open: {} as Record<string, boolean> }), { name: 'cutroom.inspector', version: 1 }));
 
-export function openSection(id: string): void {
+/** Opens a part, and with `show` brings it into view. */
+export function openSection(id: string, show = false): void {
   useFolds.setState((s) => ({ open: { ...s.open, [id]: true } }));
+  if (show) requestAnimationFrame(() => document.querySelector(`[data-fold="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 
 /** `trail` holds the names of the parts around a control, so "shadow blur" finds the blur inside Shadow. */
@@ -51,7 +53,12 @@ export interface FoldProps {
   children: ReactNode;
 }
 
+/** The sections on screen. */
 const sections = new Set<string>();
+const all = (open: boolean): Record<string, boolean> => Object.fromEntries([...sections].map((id) => [id, open]));
+export function foldAll(open: boolean): void {
+  useFolds.setState((s) => ({ open: { ...s.open, ...all(open) } }));
+}
 
 function Fold({ id, title, words = '', about, summary, changed, onReset, aside, open = false, ai, group, children }: FoldProps & { group?: boolean }) {
   const { parts, trail } = useContext(Search);
@@ -64,11 +71,11 @@ function Fold({ id, title, words = '', about, summary, changed, onReset, aside, 
     return () => void sections.delete(id);
   }, [id, group]);
   const toggle = (event: MouseEvent) => {
-    const others = event.altKey && !group ? Object.fromEntries([...sections].map((other) => [other, false])) : {};
+    const others = event.altKey && !group ? all(false) : {};
     useFolds.setState((s) => ({ open: { ...s.open, ...others, [id]: event.altKey || !shown } }));
   };
   return (
-    <section className={cx(css.fold, group && css.group)} data-ai={ai}>
+    <section className={cx(css.fold, group && css.group)} data-fold={id} data-ai={ai}>
       <header className={css.bar}>
         <button type="button" aria-expanded={shown} onClick={toggle} title={about ?? (group ? undefined : 'Alt-click opens this one and folds the others')}>
           <ChevronRight size={12} />

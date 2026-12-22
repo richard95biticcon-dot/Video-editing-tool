@@ -42,20 +42,22 @@ export function shrink({ width, height, data }: Picture, factor: number): Pictur
 
 /** Red, green and blue after a light 3 × 3 smoothing, in sixteenths of a level, so nothing is lost to rounding. */
 export function smoothed({ width, height, data }: Picture): Uint16Array {
-  const out = new Uint16Array(width * height * 3);
-  const row = (y: number) => Math.min(height - 1, Math.max(0, y)) * width;
-  for (let y = 0; y < height; y++) {
-    const above = row(y - 1);
-    const here = row(y);
-    const below = row(y + 1);
-    for (let x = 0; x < width; x++) {
-      const left = x > 0 ? x - 1 : 0;
-      const right = x < width - 1 ? x + 1 : x;
-      for (let c = 0; c < 3; c++) {
-        const column = (i: number) => data[(above + i) * 4 + c]! + 2 * data[(here + i) * 4 + c]! + data[(below + i) * 4 + c]!;
-        out[(here + x) * 3 + c] = column(left) + 2 * column(x) + column(right);
-      }
+  const across = new Uint16Array(width * height * 3);
+  for (let y = 0, i = 0, k = 0; y < height; y++) {
+    for (let x = 0; x < width; x++, i += 4, k += 3) {
+      const left = x > 0 ? i - 4 : i;
+      const right = x < width - 1 ? i + 4 : i;
+      across[k] = data[left]! + 2 * data[i]! + data[right]!;
+      across[k + 1] = data[left + 1]! + 2 * data[i + 1]! + data[right + 1]!;
+      across[k + 2] = data[left + 2]! + 2 * data[i + 2]! + data[right + 2]!;
     }
+  }
+  const out = new Uint16Array(across.length);
+  const row = width * 3;
+  for (let y = 0; y < height; y++) {
+    const above = y > 0 ? -row : 0;
+    const below = y < height - 1 ? row : 0;
+    for (let k = y * row; k < (y + 1) * row; k++) out[k] = across[k + above]! + 2 * across[k]! + across[k + below]!;
   }
   return out;
 }

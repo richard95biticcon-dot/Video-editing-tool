@@ -25,7 +25,8 @@ export function Dialog({ open, onClose, title, about, width = 520, footer, child
     <RDialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <RDialog.Portal>
         <RDialog.Overlay className={css.scrim} />
-        <RDialog.Content className={css.dialog} style={{ maxWidth: width }} {...(about ? {} : { 'aria-describedby': undefined })}>
+        {/* Without a field that takes the focus, the window itself does, not its close button. */}
+        <RDialog.Content className={css.dialog} style={{ maxWidth: width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} {...(about ? {} : { 'aria-describedby': undefined })}>
           <header>
             <div>
               <RDialog.Title asChild>

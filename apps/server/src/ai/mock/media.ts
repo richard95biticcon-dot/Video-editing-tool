@@ -43,6 +43,9 @@ const FAST = ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '28', '-pix_fmt
 /** A round hole with a hard edge. Drawn small and enlarged, because it is worked out point by point. */
 const ROUND = `color=black:s=64x64:r=${FPS},geq=lum='255*lt(hypot(X-31.5,Y-31.5),28)':cb=128:cr=128`;
 
+/** Where the words of a change go, so that they do not cover the ones that were there. */
+const TOP = 'h/12';
+
 const even = (n: number): number => Math.max(2, 2 * Math.round(n / 2));
 
 export class Studio {
@@ -71,18 +74,18 @@ export class Studio {
       const size = `${width}x${height}`;
       const label = await this.label(words, width);
       return [
-        '-f', 'lavfi', '-i', `gradients=s=${size}:${colours(words)}:x0=0:y0=0:x1=${width}:y1=${height}:d=1:r=1`,
+        '-f', 'lavfi', '-i', `gradients=s=${size}:${colours(words)}:x0=0:y0=0:x1=1:y1=${height - 1}:d=1:r=1`,
         ...(clear ? ['-f', 'lavfi', '-i', ROUND, '-filter_complex', `[0:v]${label}format=rgba[p];[1:v]scale=${width}:${height},format=gray[hole];[p][hole]alphamerge`] : ['-vf', `${label}format=rgb24`]),
         '-frames:v', '1',
       ];
     });
   }
 
-  /** What went in, in other colours, with the words on it. Keeps its size when none is given. */
+  /** What went in, in other colours, with the words at the top. Keeps its size when none is given. */
   repaint(source: string, words: string, size?: Size, clear = false): Promise<string> {
     return this.once('png', ['repaint', source, words, size, clear], async () => {
       const { width, height } = size ?? (await this.facts(source));
-      const label = await this.label(words, width);
+      const label = await this.label(words, width, TOP);
       const paint = `[0:v]scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},hue=h=40,${label}format=${clear ? 'rgba[p];[1:v]' : 'rgb24'}`;
       return [...fromUs(source), ...(clear ? ['-f', 'lavfi', '-i', ROUND, '-filter_complex', `${paint}scale=${width}:${height},format=gray[hole];[p][hole]alphamerge`] : ['-filter_complex', paint]), '-frames:v', '1'];
     });
@@ -120,7 +123,7 @@ export class Studio {
     return this.once('mp4', ['refilm', film, words, short, voice], async () => [
       ...fromUs(film), ...(voice ? fromUs(voice) : []),
       '-map', '0:v:0', '-map', voice ? '1:a:0' : '0:a:0?',
-      '-vf', `scale=${even(width * scale)}:${even(height * scale)}${words === undefined ? '' : `,hue=h=60,${(await this.label(words, width)).replace(/,$/, '')}`}`.replace(/,$/, ''),
+      '-vf', `scale=${even(width * scale)}:${even(height * scale)}${words === undefined ? '' : `,hue=h=60,${(await this.label(words, width, TOP)).replace(/,$/, '')}`}`.replace(/,$/, ''),
       ...FAST, '-t', String(seconds),
     ]);
   }
@@ -201,13 +204,13 @@ export class Studio {
     return Promise.all(files.map(async ({ sound }) => new Float32Array(new Uint8Array(await readFile(sound)).buffer)));
   }
 
-  /** The words in the middle, as a filter with a comma behind it. Nothing where ffmpeg was built without fonts. */
-  private async label(words: string, width: number): Promise<string> {
+  /** The words on the picture, as a filter with a comma behind it. Nothing where ffmpeg was built without fonts. */
+  private async label(words: string, width: number, height = '(h-text_h)/2'): Promise<string> {
     if (!words || !(await this.ffmpeg.info())?.filters.has('drawtext')) return '';
     const lines = words.replace(/\s+/g, ' ').slice(0, 110).match(/\S.{0,21}(?=\s|$)|\S{22}/g) ?? [];
     const file = this.path('txt');
     await writeFile(file, lines.join('\n'));
-    return `drawtext=textfile=${escaped(file)}:expansion=none:fontsize=${Math.max(8, Math.round(width / 15))}:line_spacing=${Math.round(width / 50)}:fontcolor=white:shadowx=1:shadowy=1:x=(w-text_w)/2:y=(h-text_h)/2,`;
+    return `drawtext=textfile=${escaped(file)}:expansion=none:fontsize=${Math.max(8, Math.round(width / 15))}:line_spacing=${Math.round(width / 50)}:fontcolor=white:shadowx=1:shadowy=1:x=(w-text_w)/2:y=${height},`;
   }
 
   private once(ext: string, what: unknown[], args: () => Promise<string[]>): Promise<string> {

@@ -32,11 +32,19 @@ function upTo(lines: string[], most: number): string {
   return text;
 }
 
+/** What the whole recording keeps coming back to, as far as it comes up in the clip or was named by the person who made it. */
+function tagsFor(lines: string[], recording: string, topic: string): string[] {
+  const root = (word: string) => word.slice(0, 5);
+  const here = new Set([...subjects(lines.join(' '), 200), ...subjects(topic, 20)].map(root));
+  // What the person typed counts twice, so one mention is enough.
+  return subjects(`${topic} ${topic} ${recording}`, 200, 2).filter((word) => here.has(root(word))).slice(0, 3).map((word) => `#${word}`);
+}
+
 /** The first line is the headline: it was chosen because it stops people. The rest is what is said, and what it is about. */
-export function draftPosts(headline: string, lines: string[]): Posts {
+export function draftPosts(headline: string, lines: string[], recording = lines.join(' '), topic = ''): Posts {
   const opening = end(headline.trim() || lines[0] || '');
   const said = lines.filter((l) => l.split(' ').length > 3 && !opening.includes(l.replace(/[.!?]$/, '')));
-  const tags = subjects(lines.join(' '), 3).map((word) => `#${word}`);
+  const tags = tagsFor(lines, recording, topic);
   const question = lines.findLast((l) => l.endsWith('?') && l.split(' ').length > 3) ?? 'What would you have done?';
   const post = (text: string, title = ''): Post => ({ title, text });
   return {

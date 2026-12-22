@@ -9,7 +9,7 @@ import { useApp } from '../../state/app';
 import { endLive, liveEdit, run, useProject, useProjectStore } from '../../state/project';
 import { Button, Empty, IconButton, Progress, Segmented, SliderNumber, Switch, Tip } from '../../ui';
 import { AppButtons, APPS, type AppId } from './AppButtons';
-import { findPeople, lookAt, makeClips, needsFaces, useProducing } from './produce';
+import { findPeople, lookAt, makeClips, needsFaces, shortfalls, useProducing } from './produce';
 import { Screen, ScreenBar, toggleScreen } from './Screen';
 import { goTo } from './state';
 import css from './style.module.css';
@@ -153,10 +153,6 @@ function lengthNote(seconds: number): { text: string; odd: boolean } {
   return { text: seconds < judged[0]!.from ? `Short. ${judged[0]!.from} seconds and more tends to do better.` : `Long. Up to ${Math.max(...judged.map((j) => j.to))} seconds tends to do better.`, odd: true };
 }
 
-/** Notes about what could not be done begin with the name of the clip. The others only say what was done. */
-const OF_CLIP = /^"[^"]*": /;
-const isProblem = (note: string): boolean => OF_CLIP.test(note);
-
 function Stage({ moment, place, of, onStep }: { moment: ClipCandidate; place: number; of: number; onStep: (by: 1 | -1) => void }) {
   const project = useProject((p) => p);
   const transcripts = useProjectStore((s) => s.transcripts);
@@ -188,20 +184,20 @@ function Stage({ moment, place, of, onStep }: { moment: ClipCandidate; place: nu
         <p>
           <b>{seconds.toFixed(1)} s</b>{before - seconds > 0.4 && <Tip label="Pauses and filler words cut out"><span>, {(before - seconds).toFixed(1)} s tighter</span></Tip>}. <span className={cx(length.odd && css.odd)}>{length.text}</span>
         </p>
-        {look && notes.filter((note) => !note.includes(' was occupied ')).map((note) => <p key={note} className={cx(isProblem(note) && css.odd)}>{note.replace(OF_CLIP, '').replace(/^./, (c) => c.toUpperCase())}</p>)}
+        {look && shortfalls(notes).map((note) => <p key={note} className={css.odd}>{note}</p>)}
       </footer>
     </section>
   );
 }
 
 /** The one button that turns kept moments into clips. While it works, it says what it is doing. */
-export function MakeClips({ count }: { count: number }) {
+export function MakeClips({ count, quiet }: { count: number; quiet?: boolean }) {
   const now = useProducing((s) => s.now);
   const ids = useProject((p) => p.clip.candidates.filter((c) => c.status === 'kept').map((c) => c.id).join(' '));
   return (
     <span className={css.make}>
       {now && <Button variant="ghost" onClick={now.stop}>Stop</Button>}
-      <Button variant="primary" busy={!!now} disabled={!count} title={count ? undefined : 'Keep at least one moment first'} onClick={() => void makeClips(ids.split(' ').filter(Boolean))}>{now?.doing ?? (count ? `Make ${plural(count, 'clip')}` : 'Make clips')}</Button>
+      <Button variant={quiet ? 'secondary' : 'primary'} busy={!!now} disabled={!count} title={count ? undefined : 'Keep at least one moment first'} onClick={() => void makeClips(ids.split(' ').filter(Boolean))}>{now?.doing ?? (count ? `Make ${plural(count, 'clip')}` : 'Make clips')}</Button>
     </span>
   );
 }

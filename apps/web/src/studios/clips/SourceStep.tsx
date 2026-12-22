@@ -2,8 +2,9 @@ import type { Asset } from '@cutroom/core';
 import { Film as FilmIcon, Link, Pause, Play, Upload } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { addLines } from '../../editor/panels/media/actions';
+import { placeText } from '../../editor/panels/transcript/text';
 import { Thumb, useDrop } from '../../kit';
-import { bytes, clock, cx, plural } from '../../lib/format';
+import { bytes, cx, plural } from '../../lib/format';
 import { dragPointer } from '../../lib/pointer';
 import { showError, toast } from '../../state/app';
 import { getProject, run, useProject } from '../../state/project';
@@ -176,7 +177,7 @@ function Overview({ asset }: { asset: Asset }) {
       }}
     >
       <Film asset={asset} from={0} to={asset.duration} width={width} film={48} wave={30} />
-      {candidates.filter((c) => c.assetId === asset.id && c.status !== 'rejected').flatMap((c) => rangesOf(c).slice(-1)).map((r) => <b key={r.start} style={{ left: `${(r.start / asset.duration) * 100}%`, width: `${((r.end - r.start) / asset.duration) * 100}%` }} title={`${clock(r.start)} to ${clock(r.end)}`} />)}
+      {candidates.filter((c) => c.assetId === asset.id && c.status !== 'rejected').flatMap((c) => rangesOf(c).slice(-1)).map((r) => <b key={r.start} style={{ left: `${(r.start / asset.duration) * 100}%`, width: `${((r.end - r.start) / asset.duration) * 100}%` }} title={`${placeText(r.start)} to ${placeText(r.end)}`} />)}
       {width > 0 && <Needle from={0} to={asset.duration} width={width} />}
     </div>
   );

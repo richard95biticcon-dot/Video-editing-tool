@@ -34,6 +34,7 @@ export class JobQueue implements Jobs {
   private readonly writes = new Lock();
   private opened = false;
   private closing = false;
+  private latest = 0;
 
   constructor(private readonly paths: Paths, private readonly events: Events) {}
 
@@ -44,7 +45,8 @@ export class JobQueue implements Jobs {
 
   async start<S>(fields: Pick<Job, 'projectId' | 'kind' | 'title'> & Partial<Job>, state: S): Promise<Job> {
     if (!(await exists(this.paths.project(fields.projectId)))) throw notFound('That project');
-    const now = Date.now();
+    // Never the same twice, so that jobs started together keep their order in every list.
+    const now = (this.latest = Math.max(Date.now(), this.latest + 1));
     const entry: Entry = { job: { progress: null, ...fields, id: makeId('job'), status: 'queued', createdAt: now, updatedAt: now }, state };
     await mkdir(dirname(this.file(entry)), { recursive: true });
     await this.persist(entry);

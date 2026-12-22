@@ -1,5 +1,9 @@
 /** Lays spoken words out as readable paragraphs, and answers questions about them by position. */
 import { isFiller, sentences, type TranscriptWord } from '@cutroom/core';
+import { clock } from '../../../lib/format';
+
+/** A place in a recording the way players show it: the second that is running, not the nearest one. */
+export const placeText = (seconds: number): string => clock(Math.floor(seconds));
 
 /** A word on show. `index` is its place in the transcript of `assetId`; its position is its place in the list on show. */
 export interface SpokenWord extends TranscriptWord {

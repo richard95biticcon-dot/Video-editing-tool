@@ -1,0 +1,201 @@
+/** The open sequence, for when nothing is selected: its frame and sound, its markers and versions, and jobs for all of it. */
+import { ASPECTS, clipEnd, exactFps, placementsFor, sequenceDuration, targetPlatforms, type CommandInput, type Marker, type Project, type Sequence } from '@cutroom/core';
+import { PLATFORMS } from '@cutroom/core/marketing';
+import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
+import { useMemo } from 'react';
+import { followPeople } from '../../ai/actions';
+import { clock, cx, plural } from '../../lib/format';
+import { showError, toast } from '../../state/app';
+import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
+import { seek } from '../../state/transport';
+import { setView, useView } from '../../state/view';
+import { Button, IconButton, Menu, type MenuEntry } from '../../ui';
+import { addMarker, markRange } from '../actions';
+import { ChoiceRow, ColorRow, PairRow, SelectRow, SliderRow, plain } from './fields';
+import { HeadBar, Name, type Finding } from './Head';
+import css from './inspector.module.css';
+import { SequenceJobs } from './Jobs';
+import { MARKER_KINDS } from './marks';
+import { Part, Section, foldAll } from './section';
+
+const live = (key: string, input: CommandInput<'set_sequence'>): void => liveEdit(`sequence ${key}`, [{ name: 'set_sequence', input }]);
+const settled = (): void => {};
+
+export function SequencePanel() {
+  const seq = useSequence((s) => s);
+  return (
+    <>
+      <FrameSection seq={seq} />
+      <SequenceJobs />
+      <SoundSection seq={seq} />
+      <RangeSection seq={seq} />
+      <MarkerSection markers={seq.markers} fps={exactFps(seq.fps)} />
+      <VersionSection seq={seq} />
+    </>
+  );
+}
+
+export function SequenceHead(finding: Finding) {
+  const seq = useSequence((s) => s);
+  const only = useProject((p) => Object.keys(p.sequences).length === 1);
+  const more = (): MenuEntry[] => [
+    { label: 'Duplicate', icon: <Copy size={14} />, run: () => void run('duplicate_sequence', {}) },
+    'line',
+    { label: 'Open every section', run: () => foldAll(true) },
+    { label: 'Fold every section', run: () => foldAll(false) },
+    'line',
+    { label: only ? 'Delete (this is the only sequence)' : 'Delete', icon: <Trash2 size={14} />, tone: 'danger', disabled: only, run: () => void run('delete_sequence', { sequenceId: seq.id }) },
+  ];
+  return (
+    <HeadBar
+      {...finding} picture={<Clapperboard size={16} />} title={<Name value={seq.name} label="Name of the sequence" onChange={(name) => run('set_sequence', { name })} />}
+      meta={<span>{seq.width} × {seq.height}, {seq.fps} fps, {clock(sequenceDuration(seq) / exactFps(seq.fps))}</span>}
+    >
+      <Menu align="end" entries={more} trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} />
+    </HeadBar>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+const RATES = [23.976, 24, 25, 29.97, 30, 50, 59.94, 60] as const;
+const RATE_USE: Partial<Record<number, string>> = { 24: 'Film look', 25: 'European television', 30: 'Usual for social video', 60: 'Sport and screen recordings' };
+const SHAPE_USE: Record<string, string> = { '9:16': 'Upright, for reels, shorts and stories', '4:5': 'Tall, for feeds', '1:1': 'Square', '16:9': 'Wide, for YouTube and websites', '2:3': 'Tall, for Pinterest' };
+const SHAPES = Object.keys(ASPECTS).map((value) => ({ value, label: value, ...(SHAPE_USE[value] ? { title: `${value}. ${SHAPE_USE[value]}` } : {}) }));
+
+const shapeOf = ({ width, height }: Pick<Sequence, 'width' | 'height'>): string | null => Object.entries(ASPECTS).find(([, a]) => a.width * height === a.height * width)?.[0] ?? null;
+
+function reshape(aspect: string): void {
+  if (!run('set_sequence', { aspect: aspect as NonNullable<CommandInput<'set_sequence'>['aspect']> })) return;
+  const filmed = getSequence().tracks.some((t) => t.clips.some((c) => c.kind === 'video' && c.assetId));
+  if (filmed) toast(`The frame is ${aspect} now.`, { life: 9000, detail: 'Footage that fills it is cut off at other sides than before, so people may be out of the picture.', action: { label: 'Follow people', run: () => void followPeople().catch(showError) } });
+}
+
+function FrameSection({ seq }: { seq: Sequence }) {
+  const safeZones = useView((s) => s.safeZones);
+  const kind = useProject((p) => p.kind);
+  const wanted = useProject((p) => p.ad.platforms);
+  const places = useMemo(() => {
+    const fitting = placementsFor(seq, targetPlatforms({ kind, ad: { platforms: wanted } } as Project));
+    return fitting.map((p) => ({ value: p.id, label: `${PLATFORMS.find((x) => x.placements.includes(p))!.name}, ${p.name}`, about: p.maxSeconds ? `Up to ${clock(p.maxSeconds)}` : undefined }));
+  }, [seq.width, seq.height, kind, wanted]);
+  const range = { min: 16, max: 8192, step: 2, unit: 'px' };
+  return (
+    <Section id="seq.frame" title="Frame" words="sequence settings" open>
+      <ChoiceRow label="Shape" words="aspect ratio vertical square landscape portrait" options={SHAPES} property={plain<string>(shapeOf(seq), reshape, settled)} />
+      <PairRow label="Size" words="resolution width height pixels" items={[
+        { property: plain<number>(seq.width, (width) => live('width', { width })), prefix: 'W', label: 'Width', ...range },
+        { property: plain<number>(seq.height, (height) => live('height', { height })), prefix: 'H', label: 'Height', ...range },
+      ]} />
+      <SelectRow
+        label="Frame rate" words="fps frames per second" title="Cuts move to the nearest frame of the new rate" options={RATES.map((fps) => ({ value: String(fps), label: `${fps} fps`, about: RATE_USE[fps] }))}
+        property={plain<string>(String(seq.fps), (fps) => run('set_sequence', { fps: Number(fps) as NonNullable<CommandInput<'set_sequence'>['fps']> }), settled)}
+      />
+      <ColorRow label="Background" words="colour behind everything" neutral="#000000" property={plain<string>(seq.background, (background) => live('background', { background }))} />
+      <SelectRow
+        label="Safe zone" words="placement platform margins buttons" title="The place whose buttons and texts must not cover anything" options={[{ value: 'all', label: 'Every platform', about: 'The widest margins of all places it may run' }, ...places]}
+        property={plain<string>(seq.placement ?? 'all', (id) => run('set_sequence', { placement: id === 'all' ? null : id }), settled)}
+      >
+        <IconButton size="sm" label={safeZones ? 'Hide the safe zone in the picture' : 'Show the safe zone in the picture'} icon={<Grid2x2Check size={14} />} on={safeZones} onClick={() => setView({ safeZones: !safeZones })} />
+      </SelectRow>
+      <Part words="shape size"><p className={css.note}>Everything keeps its place in the frame when the shape changes. Footage that fills the frame is cropped again.</p></Part>
+    </Section>
+  );
+}
+
+const LEVELS = [{ value: '-14', label: 'Social', title: '-14 LUFS, for TikTok, Instagram and YouTube' }, { value: '-16', label: 'Podcast', title: '-16 LUFS' }, { value: '-23', label: 'TV', title: '-23 LUFS, for European television' }];
+
+function SoundSection({ seq }: { seq: Sequence }) {
+  const { loudness, masterVolume } = seq;
+  return (
+    <Section id="seq.sound" title="Sound" words="loudness master volume" summary={`${loudness} LUFS`} changed={loudness !== -14 || masterVolume !== 0} onReset={() => run('set_sequence', { loudness: -14, masterVolume: 0 })}>
+      <ChoiceRow label="Made for" words="loudness target" options={LEVELS} property={plain<string>(LEVELS.find((l) => Number(l.value) === loudness)?.value ?? null, (value) => run('set_sequence', { loudness: Number(value) }), settled)} />
+      <SliderRow label="Loudness" words="target lufs normalise" title="The finished file is brought to this loudness" neutral={-14} min={-24} max={-9} limits={[-30, -6]} step={0.5} digits={1} unit="LUFS" property={plain<number>(loudness, (value) => live('loudness', { loudness: value }))} />
+      <SliderRow label="Volume" words="master level output" title="How loud everything plays together, before the loudness is matched" neutral={0} min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" property={plain<number>(masterVolume, (value) => live('master', { masterVolume: value }))} />
+    </Section>
+  );
+}
+
+function RangeSection({ seq }: { seq: Sequence }) {
+  const fps = exactFps(seq.fps);
+  const end = sequenceDuration(seq) / fps;
+  const { inPoint, outPoint } = seq;
+  const marked = inPoint !== null || outPoint !== null;
+  const set = (key: 'in' | 'out') => (seconds: number) => liveEdit(`range ${key}`, [{ name: 'set_range', input: { [key]: seconds } }]);
+  const from = inPoint === null ? 0 : inPoint / fps;
+  const to = outPoint === null ? end : outPoint / fps;
+  const range = { min: 0, max: Math.max(end, to), step: 1 / fps, digits: 2, unit: 's' };
+  return (
+    <Section id="seq.range" title="In and out" words="range mark work area" about="The part that plays in a loop, that is exported on its own, or that is cut out" summary={marked ? `${clock(from)} to ${clock(to)}` : undefined} changed={marked} onReset={() => markRange('clear')}>
+      <PairRow label="Range" words="in out point" items={[{ property: plain<number>(from, set('in')), prefix: 'In', label: 'In point', ...range }, { property: plain<number>(to, set('out')), prefix: 'Out', label: 'Out point', ...range }]} />
+      <Part words="mark in out clear">
+        <div className={css.actions}>
+          <Button size="sm" title="Marks the start at the playhead (I)" onClick={() => markRange('in')}>In here</Button>
+          <Button size="sm" title="Marks the end at the playhead (O)" onClick={() => markRange('out')}>Out here</Button>
+          {marked && <Button size="sm" variant="ghost" onClick={() => markRange('clear')}>Clear</Button>}
+        </div>
+      </Part>
+    </Section>
+  );
+}
+
+function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
+  const sorted = useMemo(() => [...markers].sort((a, b) => a.at - b.at), [markers]);
+  return (
+    <Section id="seq.markers" title="Markers" words="notes chapters to do" summary={markers.length || undefined} aside={<IconButton size="sm" label="Add a marker at the playhead" shortcut="m" icon={<Flag size={13} />} onClick={addMarker} />}>
+      <Part words={sorted.map((m) => m.name).join(' ')}>
+        {!sorted.length && <p className={css.note}>Notes at a moment of the video. Press M while it plays to drop one.</p>}
+        <div className={css.list}>
+          {sorted.map((m) => (
+            <div key={m.id}>
+              <button type="button" onClick={() => {
+                seek(m.at);
+                setFocus({ type: 'marker', id: m.id });
+              }}>
+                <i style={{ background: m.color }} />
+                <span title={m.name}>{m.name || MARKER_KINDS[m.kind]}</span>
+                <small>{clock(m.at / fps)}</small>
+              </button>
+              <IconButton size="sm" label={`Delete ${m.name ? `"${m.name}"` : 'this marker'}`} icon={<X size={12} />} onClick={() => run('remove_markers', { markerIds: [m.id] })} />
+            </div>
+          ))}
+        </div>
+        {sorted.length > 1 && <Button size="sm" variant="ghost" onClick={() => run('remove_markers', {})}>Delete all</Button>}
+      </Part>
+    </Section>
+  );
+}
+
+/** The one this was made from, and everything made from the same. */
+function related(project: Project, seq: Sequence): Sequence[] {
+  const root = (s: Sequence): string => s.variant?.parentId ?? s.id;
+  return Object.values(project.sequences).filter((s) => s.id !== seq.id && root(s) === root(seq)).sort((a, b) => a.createdAt - b.createdAt);
+}
+
+function VersionSection({ seq }: { seq: Sequence }) {
+  const project = useProject((p) => p);
+  const others = related(project, seq);
+  const shape = shapeOf(seq);
+  const { angles, hooks, scripts } = project.ad;
+  const { variant } = seq;
+  const facts = variant ? [
+    ['Angle', angles.find((a) => a.id === variant.angleId)?.title], ['Hook', hooks.find((h) => h.id === variant.hookId)?.verbal], ['Script', scripts.find((s) => s.id === variant.scriptId)?.title],
+  ].filter((fact): fact is [string, string] => !!fact[1]) : [];
+  const make = (aspect: string) => {
+    if (run('duplicate_sequence', { aspect: aspect as NonNullable<CommandInput<'duplicate_sequence'>['aspect']> })) toast(`This is the ${aspect} version.`, { tone: 'ok', detail: 'The one it was made from stays as it is.', life: 9000, action: { label: 'Follow people', run: () => void followPeople().catch(showError) } });
+  };
+  return (
+    <Section id="seq.versions" title="Versions" words="variant duplicate format hook angle" summary={others.length ? plural(others.length, 'other') : undefined}>
+      {facts.map(([label, text]) => <Part key={label} words={`${label} ${text}`}><p className={css.told}><b>{label}</b><span title={text}>{text}</span></p></Part>)}
+      {others.length > 0 && (
+        <Part words={others.map((s) => s.name).join(' ')} className={cx(css.list)}>
+          {others.map((s) => <div key={s.id}><button type="button" title={`Open "${s.name}"`} onClick={() => run('activate_sequence', { sequenceId: s.id })}><span>{s.name}</span><small>{shapeOf(s) ?? `${s.width} × ${s.height}`}, {clock(Math.max(0, ...s.tracks.flatMap((t) => t.clips.map(clipEnd))) / exactFps(s.fps))}</small></button></div>)}
+        </Part>
+      )}
+      <Part words="make a version in another shape duplicate aspect">
+        <p className={css.note}>A copy in another shape:</p>
+        <div className={css.actions}>{SHAPES.filter((s) => s.value !== shape).map((s) => <Button key={s.value} size="sm" title={s.title} onClick={() => make(s.value)}>{s.value}</Button>)}</div>
+      </Part>
+    </Section>
+  );
+}

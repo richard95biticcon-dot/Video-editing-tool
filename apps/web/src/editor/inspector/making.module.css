@@ -1,0 +1,108 @@
+/* Forms for the AI */
+.form {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.form > button,
+.form > span:last-child {
+  margin-top: 4px;
+}
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-block: 2px;
+}
+.ideas button {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+.ideas button:hover {
+  box-shadow: inset 0 0 0 1px var(--ai-line);
+  background: var(--ai-soft);
+  color: var(--text);
+}
+.about {
+  padding-bottom: 6px;
+  color: var(--text-3);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.why {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+
+/* On its way */
+.making {
+  display: grid;
+  gap: 8px;
+}
+.making > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-2);
+}
+.making > p > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.making b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ai-hover);
+}
+.making > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Asking in words */
+.ask {
+  display: flex;
+  gap: 6px;
+}
+.ask > input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* How something was made */
+.origin {
+  display: grid;
+  gap: 8px;
+  padding-block: 4px 8px;
+}
+.origin > p {
+  color: var(--text-3);
+}
+.origin blockquote {
+  padding-left: 10px;
+  border-left: 2px solid var(--ai-line);
+  color: var(--text-2);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.origin blockquote:hover {
+  -webkit-line-clamp: none;
+}
+.origin > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

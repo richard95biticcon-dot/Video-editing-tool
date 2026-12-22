@@ -70,13 +70,14 @@ function check(body: unknown): ExportRequest {
 /** One export on its way from the browser to the disk. */
 class Session {
   readonly stop = new AbortController();
-  /** Frames, or bytes for a finished H.264 stream. */
+  /** Frames, or bytes for a stream that was encoded in the browser. */
   received = 0;
   sound: string | null = null;
   readonly folder: string;
+  /** Messages with picture that are written. */
+  arrived = 0;
   onProgress: (frames: number) => void = () => {};
   private readonly picture: string | null;
-  private messages = 0;
   /** Messages that have arrived and are not written yet. */
   private waiting = 0;
   private socket: WebSocket | undefined;
@@ -155,7 +156,7 @@ class Session {
 
   finish(): void {
     this.asked = true;
-    // The length of a finished H.264 stream is not known before; this is where it ends.
+    // Nobody knows beforehand how long such a stream will be; this is where it ends.
     if (!this.plan.picture) void this.written.then(() => this.close());
     this.watch();
     this.changed();
@@ -183,16 +184,17 @@ class Session {
     if (!binary) throw invalid('Frames have to be sent as binary messages.');
     if (this.complete) throw invalid(`More frames arrived than the ${request.frames} that were announced.`);
     if (plan.picture && data.length !== bytesPerFrame(request)) throw invalid(`Frame ${this.received + 1} has ${data.length} bytes instead of ${bytesPerFrame(request)}.`);
+    if (!plan.picture && buildsOnLater(data)) throw new ServerError('unsupported', 'This browser encodes the frames in an order that cannot be put into a file here.', 'Export from Chrome or Edge, or install a full build of ffmpeg so that Cutroom does the encoding. "npm run doctor" shows how.', 422);
     const { stream, ended } = this.target!;
     await Promise.race([new Promise<void>((resolve, reject) => stream.write(data, (error) => (error ? reject(error) : resolve()))), ended]).catch(async (error) => {
       // A closed pipe says nothing; how the encoder ended does.
       await ended;
       throw error;
     });
-    this.messages++;
+    this.arrived++;
     this.received += plan.picture ? 1 : data.length;
     this.answer({ received: this.received });
-    this.onProgress(this.messages);
+    this.onProgress(this.arrived);
     if (plan.picture && this.received === request.frames) this.close();
   }
 
@@ -213,7 +215,7 @@ class Session {
   }
 
   private short(): ServerError {
-    return incomplete(this.messages, this.request.frames);
+    return incomplete(this.arrived, this.request.frames);
   }
 
   /** Gives up when nobody is there any more. */
@@ -238,6 +240,19 @@ class Session {
 
 const incomplete = (arrived: number, frames: number): ServerError =>
   new ServerError('incomplete', `The export is incomplete: only ${arrived} of ${frames} frames arrived.`, 'Start the export again and keep the window open until it is done.', 422);
+
+const START_CODE = Buffer.from([0, 0, 1]);
+
+/** Finds B-frames. They are sent in another order than they are shown, and raw H.264 does not say when each has its turn. */
+function buildsOnLater(data: Buffer): boolean {
+  for (let at = data.indexOf(START_CODE); at >= 0; at = data.indexOf(START_CODE, at + 3)) {
+    const [unit = 0, head = 0] = data.subarray(at + 3);
+    if ((unit & 31) === 5) return false;
+    // A slice begins with its first block, which is 0 and takes one bit, and its type. B is 1 or 6, in a code of 3 or 5 bits.
+    if ((unit & 31) === 1) return (head & 0xf0) === 0xa0 || (head & 0xfc) === 0x9c;
+  }
+  return false;
+}
 
 export function refuse(socket: WebSocket, error: unknown): void {
   socket.on('error', () => {});
@@ -341,7 +356,9 @@ export class Exporter {
     const onAbort = () => session.fail(signal.reason);
     signal.addEventListener('abort', onAbort, { once: true });
     session.onProgress = (frames) => progress((frames / request.frames) * FRAMES_SHARE, `${frames} of ${request.frames} frames`);
-    progress(0, hasPicture(request) ? 'Waiting for the first frame' : 'Waiting for the sound');
+    // Some may have come while the job was still being written to disk.
+    if (session.arrived) session.onProgress(session.arrived);
+    else progress(0, hasPicture(request) ? 'Waiting for the first frame' : 'Waiting for the sound');
     try {
       const parts = await session.everything();
       const exports = this.paths.project(job.projectId, 'exports');
@@ -380,16 +397,23 @@ export class Exporter {
 
   /** The last look before a file gets its real name. A film that stops short must never look finished. */
   private async inspect(path: string, request: ExportRequest): Promise<void> {
-    interface Found { streams?: { codec_type: string; nb_read_packets?: string }[]; format?: { duration?: string } }
-    const { streams = [], format } = await this.ffmpeg.probe<Found>(['-count_packets', '-show_entries', 'stream=codec_type,nb_read_packets:format=duration', ...fromUs(path)], { limitMs: 1_800_000 });
+    interface Found { streams?: { codec_type: string; nb_read_packets?: string; duration?: string }[]; format?: { duration?: string } }
+    const { streams = [], format } = await this.ffmpeg.probe<Found>(['-count_packets', '-show_entries', 'stream=codec_type,nb_read_packets,duration:format=duration', ...fromUs(path)], { limitMs: 1_800_000 });
     const picture = streams.find((s) => s.codec_type === 'video');
     if (hasPicture(request)) {
       const frames = Number(picture?.nb_read_packets ?? 0);
       if (frames !== request.frames) throw incomplete(frames, request.frames);
     }
     if (request.hasAudio && request.format !== 'gif' && request.format !== 'png' && !streams.some((s) => s.codec_type === 'audio')) throw new ServerError('incomplete', 'The sound is missing from the finished file.', 'Export it again.', 422);
-    const length = Number(format?.duration ?? 0);
-    if (request.format !== 'png' && Math.abs(length - seconds(request)) > 0.1 + 1 / frameRate(request)) throw new ServerError('incomplete', `The finished file is ${length.toFixed(2)} instead of ${seconds(request).toFixed(2)} seconds long.`, 'Export it again.', 422);
+    if (request.format === 'png') return;
+    const wanted = seconds(request);
+    const frame = 1 / frameRate(request);
+    const isLong = (what: string, length: number, slack: number) => {
+      if (Math.abs(length - wanted) > slack) throw new ServerError('incomplete', `${what} is ${length.toFixed(2)} instead of ${wanted.toFixed(2)} seconds long.`, 'Export it again.', 422);
+    };
+    isLong('The finished file', Number(format?.duration ?? 0), 0.1 + frame);
+    // Sound of the right length would hide a picture that runs at the wrong speed. WebM does not tell them apart.
+    if (picture?.duration) isLong('The picture of the finished file', Number(picture.duration), 0.02 + frame);
   }
 
   private session(jobId: string): Session {

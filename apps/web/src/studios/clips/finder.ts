@@ -76,8 +76,8 @@ export function keywords(text: string): string[] {
   return [...new Set(words.filter((w) => w.length > 3 && !COMMON.has(w)).map((w) => w.slice(0, Math.max(4, Math.min(6, w.length - 2)))))];
 }
 
-/** What a text is about in single words, as they are written, the most used first. */
-export function subjects(text: string, count: number): string[] {
+/** What a text is about in single words, as they are written, the most used first. `least`: how often a word has to come up. */
+export function subjects(text: string, count: number, least = 1): string[] {
   const seen = new Map<string, { word: string; times: number }>();
   for (const word of text.toLowerCase().normalize('NFKC').replace(/’/g, "'").match(/[\p{L}\p{N}]+/gu) ?? []) {
     if (word.length < 5 || COMMON.has(word) || VAGUE.test(word)) continue;
@@ -86,10 +86,15 @@ export function subjects(text: string, count: number): string[] {
     const known = seen.get(key);
     seen.set(key, { word: known && known.word.length <= word.length ? known.word : word, times: (known?.times ?? 0) + 1 });
   }
-  return [...seen.values()].sort((a, b) => b.times - a.times || b.word.length - a.word.length).slice(0, count).map((s) => s.word);
+  return [...seen.values()].filter((s) => s.times >= least).sort((a, b) => b.times - a.times || b.word.length - a.word.length).slice(0, count).map((s) => s.word);
 }
-/** Long words that say nothing about the subject: numbers, adverbs, and what people say about anything. */
-const VAGUE = /^(three|seven|eight|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|\w+ly|almost|always|anybody|anything|around|asked|another|better|between|bought|called|couldn|doesn|everybody|everyone|everything|first|happen(ed)?|little|maybe|months?|never|nobody|nothing|other|people|place|right|second|shouldn|somebody|someone|something|sometimes|started|still|tells?|thought|through|times?|today|tomorrow|under|until|wasn|weeks?|wouldn|years?|yesterday)$/;
+/** Long words that say nothing about the subject: numbers, money, adverbs, and what people say about anything. */
+const VAGUE = new RegExp(`^(${[
+  'three|seven|eight|eleven|twelve|\\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundreds?|thousands?|millions?|pounds?|dollars?|euros?|pence|cents|percent|\\w+ly',
+  'almost|always|anybody|anything|around|another|better|between|close|couldn|doesn|doubled?|everybody|everyone|everything|first|forever|little|maybe|never|nobody|nothing|other|place|right|scared|second|shouldn|somebody|someone|something|sometimes|still|through|unusual|worst|wouldn|yourself|myself|themselves|brilliant',
+  'ask(ed|ing)|bought|building|called|caused?|chang(ed?|ing)|coming|complain(ed)?|expect(ed)?|happen(ed|ing)?|imagined?|look(ed|ing)|mean(s|ing)|realis(ed?|ing)|realiz(ed?|ing)|remember(ed)?|running|selling|shout(ed|ing)|sitting|sleep(ing)?|start(ed|ing)?|stopp(ed|ing)|talk(ed|ing)|tells?|telling|thanks?|think(ing)?|thought|trying|turn(ed|ing)|under|until|wait(ed|ing)|walk(ed|ing)|wanted|wasn|work(ed|ing)|written',
+  'answers?|choices?|decisions?|failures?|moments?|months?|mornings?|numbers?|people|person|questions?|reasons?|rather|screen|today|tomorrow|tonight|times?|weeks?|years?|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|episodes?|interviews?',
+].join('|')})$`);
 
 /** A phrase cannot stop on one of these. */
 const DANGLES = /^(a|an|the|to|of|in|on|at|for|from|with|by|than|and|or|but|so|that|which|who|if|as|is|are|was|were|be|has|have|had|do|does|did|didn't|don't|can|could|will|would|i|he|she|it|we|they|you|my|your|his|her|our|their|not|just|about|because|when|into)$/i;
@@ -101,9 +106,13 @@ export function shorten(text: string, words: number): string {
   const comma = cut.findLastIndex((w) => /[,;:–—]$/.test(w));
   if (comma >= 3) cut = cut.slice(0, comma + 1);
   while (cut.length > 2 && DANGLES.test(cut[cut.length - 1]!.replace(/[,;:–—]$/, ''))) cut.pop();
-  return cut.join(' ').replace(/[,;:–—]$/, '');
+  return cut.join(' ').replace(/[.,;:–—]$/, '');
 }
-const plain = (text: string): string => text.trim().replace(/^((um|uh|erm|so|and|but|well|yeah|okay|oh|I mean|you know),? )+/i, '').replace(/,? (um|uh|erm),?(?= )/gi, '').replace(/[.,;:]+$/, '').replace(/^./u, (c) => c.toUpperCase());
+/** Without the sounds people start with, and without the full stop. */
+export const plain = (text: string): string => text.trim().replace(/^((um|uh|erm|so|and|but|well|yeah|okay|oh|I mean|you know),? )+/i, '').replace(/,? (um|uh|erm),?(?= )/gi, '').replace(/[.,;:]+$/, '').replace(/^./u, (c) => c.toUpperCase());
+
+/** A name for a stretch of speech: its first words, ending where a phrase can end. */
+export const titleFrom = (text: string): string => shorten(plain(text), 9);
 
 /** On-screen lines made from what is said: the question it answers, then its strongest short lines. Best first. */
 export function headlinesFrom(lines: Line[], { from, to }: Stretch, count = 6): string[] {

@@ -46,10 +46,10 @@ const CODES: [RegExp, Trouble][] = [
   [/model_not_found|deprecated|^gone$/i, 'gone'],
 ];
 
-/** Tried on the sentence itself, because some vendors file a bad key or an empty account under "bad request". */
+/** For vendors that send only a sentence. */
 const WORDS: [RegExp, Trouble][] = [
-  [/api key (is )?(not valid|invalid)|invalid api key/i, 'key'],
-  [/insufficient (credit|balance|funds)|out of credit|credit balance is too low|exceeded your current quota/i, 'credit'],
+  [/api key (is )?(not valid|invalid)|invalid (or missing )?api key/i, 'key'],
+  [/insufficient (credit|balance|funds)|out of credit|exhausted balance|credit balance is too low|exceeded your current quota/i, 'credit'],
   [/content (policy|checker)|flagged|moderation|safety (system|filter)/i, 'refused'],
 ];
 
@@ -79,12 +79,10 @@ export function readProblem(body: unknown): { code: string; text: string } {
   return { code, text: field && field !== 'body' && full ? `${field}: ${full}` : full };
 }
 
+/** The code is the surest sign, then the words. The status comes last: a bad key can be a 400, and an empty account a 403. */
 export function troubleOf(status: number, code: string, text: string): Trouble {
-  const named = CODES.find(([pattern]) => pattern.test(code))?.[1];
-  if (named) return named;
-  const known = BY_STATUS[status];
-  if (known && known !== 'input') return known;
-  return WORDS.find(([pattern]) => pattern.test(text))?.[1] ?? known ?? 'other';
+  const match = (rules: [RegExp, Trouble][], what: string) => rules.find(([pattern]) => pattern.test(what))?.[1];
+  return match(CODES, code) ?? match(WORDS, text) ?? BY_STATUS[status] ?? 'other';
 }
 
 /** A clear "no" from a vendor. */
@@ -118,6 +116,7 @@ export function vendorError(site: VendorSite, trouble: Trouble, said: string, st
     case 'refused':
       return error('vendor', `${name} refused this because of its content rules.${quote}`, 'Change the wording or the picture and try again. The same request will be refused again.', 422);
     case 'busy':
+      if (/quota|limit/i.test(said)) return error('busy', `${name} takes no more requests from your account at the moment.${quote}`, `Nothing was made. Wait a minute and try again. If it says the same again, look at the limits of your plan at ${dashboard}.`, 503);
       return error('busy', `${name} is too busy right now.${quote}`, 'Nothing was made. Wait a minute and try again.', 503);
     case 'gone':
       return error('vendor', `${name} could not find this model or file. It may have been retired.${quote}`, 'Pick another model.', 502);

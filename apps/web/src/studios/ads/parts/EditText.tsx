@@ -45,4 +45,4 @@ export function useCursor<T extends HTMLElement>(wanted: boolean, done: () => vo
 }
 
 /** Typing as one undo step: `live` on every key, `done` when leaving the field. */
-export const typing = (key: string, edits: (value: string) => Edit[]) => ({ onChange: (value: string) => liveEdit(key, edits(value)), onDone: endLive });
+export const typing = <T = string>(key: string, edits: (value: T) => Edit[]) => ({ onChange: (value: T) => liveEdit(key, edits(value)), onDone: endLive });

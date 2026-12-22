@@ -1,8 +1,9 @@
 import type { Asset, ClipCandidate } from '@cutroom/core';
 import { ArrowDownWideNarrow, Check, ChevronDown, Cpu, RotateCcw, ScanText, Sparkles, Triangle, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { placeText } from '../../editor/panels/transcript/text';
 import { Thumb } from '../../kit';
-import { clock, cx, plural } from '../../lib/format';
+import { cx, plural } from '../../lib/format';
 import { hasKey, openSettings, useApp } from '../../state/app';
 import { Button, Empty, IconButton, Input, Menu, Progress, Segmented, Tip, type MenuEntry } from '../../ui';
 import { findMoments, useSearch, type Finder, type Look } from './find';
@@ -101,7 +102,7 @@ function Card({ moment, asset, chosen }: { moment: ClipCandidate; asset: Asset; 
       </span>
       <span className={css.words}>
         <strong>{title || headline || hookLine}</strong>
-        <span>{clock(moment.start)} {hookLine.startsWith(title.slice(0, 24)) ? headline : hookLine}</span>
+        <span>{placeText(moment.start)} {hookLine.startsWith(title.slice(0, 24)) ? headline : hookLine}</span>
       </span>
       <span className={css.side}>
         {score > 0 && <Tip label={origin === 'ai' ? 'Marked by Claude, out of 100' : 'Estimated from wording and loudness, out of 100'}><b data-ai={origin === 'ai' || undefined}>{origin === 'ai' ? '' : '~'}{score}</b></Tip>}

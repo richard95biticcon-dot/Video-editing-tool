@@ -60,7 +60,8 @@ export function StyleRows({ bind, children }: { bind: Bind; children?: ReactNode
   );
 }
 
-function FillRows({ fill, fillTo }: { fill: Source<string>; fillTo: Source<string> }) {
+/** One colour, or two that run into each other from one of the `ends` to the other. */
+export function FillRows({ fill, fillTo, ends = ['top', 'bottom'] }: { fill: Source<string>; fillTo: Source<string>; ends?: [string, string] }) {
   const from = useSource(fill);
   const to = useSource(fillTo);
   const gradient = to.value !== null && to.value !== undefined;
@@ -70,10 +71,10 @@ function FillRows({ fill, fillTo }: { fill: Source<string>; fillTo: Source<strin
   };
   return (
     <>
-      <ColorRow {...fill} label={gradient ? 'Fill, top' : 'Fill'} words="text colour gradient">
+      <ColorRow {...fill} label={gradient ? `Fill, ${ends[0]}` : 'Fill'} words="colour gradient">
         <IconButton size="sm" label={gradient ? 'One colour' : 'Gradient'} icon={<Blend size={13} />} on={gradient} onClick={flip} />
       </ColorRow>
-      {gradient && <ColorRow {...fillTo} label="Fill, bottom" words="text colour gradient" />}
+      {gradient && <ColorRow {...fillTo} label={`Fill, ${ends[1]}`} words="colour gradient" />}
     </>
   );
 }

@@ -1,14 +1,16 @@
 /** Finished clips, or what one would look like, playing at the size there is room for. */
-import { exactFps, sequenceDuration, type Project, type Sequence } from '@cutroom/core';
+import { exactFps, sequenceDuration, type Project } from '@cutroom/core';
 import type { Player } from '@cutroom/engine';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { create, type StoreApi, type UseBoundStore } from 'zustand';
+import { placeText } from '../../editor/panels/transcript/text';
 import { makePlayer } from '../../editor/preview/player';
 import { clock } from '../../lib/format';
 import { dragPointer } from '../../lib/pointer';
 import { attachPlayer, seek, togglePlay, useTransport } from '../../state/transport';
 import { Empty, Spinner } from '../../ui';
+import { posterOf } from './pictures';
 import css from './screen.module.css';
 
 interface Playing {
@@ -39,12 +41,6 @@ const seekLook = (frame: number): void => {
   resting = false;
   showLook(frame);
 };
-
-/** Halfway through the first caption: that says more about a style than the very first frame. */
-function posterOf(seq: Sequence): number {
-  const first = seq.tracks.find((t) => t.role === 'captions')?.clips[0];
-  return first ? first.start + Math.floor(first.duration / 2) : 0;
-}
 
 /** Space. Works on whichever of the two is on screen. */
 export function toggleScreen(): void {
@@ -159,7 +155,7 @@ export function ScreenBar({ look, project }: { look?: Look | null; project: Proj
   };
   return (
     <div className={css.bar}>
-      <span>{clock(Math.floor(frame / fps))}</span>
+      <span>{placeText(frame / fps)}</span>
       <div
         role="slider"
         tabIndex={0}

@@ -10,7 +10,8 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 5px 12px;
+  height: 52px;
+  padding: 0 12px;
   background: var(--bg-1);
   border-bottom: 1px solid var(--line);
 }
@@ -66,9 +67,11 @@
   color: var(--accent-ink);
 }
 .path [data-done] i {
+  background: var(--accent-soft);
   color: var(--accent);
 }
 .path [aria-current][data-done] i {
+  background: var(--accent);
   color: var(--accent-ink);
 }
 .path span {

@@ -417,3 +417,42 @@
     row-gap: 8px;
   }
 }
+
+.stills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+.stills figure {
+  position: relative;
+  margin: 0;
+  max-width: 100%;
+  height: 340px;
+  max-height: 46vh;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-0);
+  color: var(--text-2);
+}
+.stills figure[data-clear] {
+  background: repeating-conic-gradient(var(--bg-3) 0 25%, var(--bg-2) 0 50%) 0 0 / 16px 16px;
+}
+.stills img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stills p {
+  position: relative;
+  padding: 16px;
+  text-align: center;
+  text-wrap: pretty;
+}
+.stills span {
+  position: relative;
+}

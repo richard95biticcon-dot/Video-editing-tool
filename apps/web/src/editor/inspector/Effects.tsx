@@ -8,11 +8,12 @@ import { beginGesture, cancelGesture, finishGesture, liveEdit, resetGesture, run
 import { useTransport } from '../../state/transport';
 import { Button, IconButton } from '../../ui';
 import { propertyEdits, valueNow, type Property } from '../properties';
-import { sharedEffects, unitsOf, type SharedEffect } from './shared';
-import { ChoiceRow, ColorRow, SelectRow, SliderRow, ToggleRow, plain, type Source, type Value } from './fields';
+import { plain, type Value } from './fields';
 import { Finder } from './Finder';
 import css from './inspector.module.css';
+import { ParamRow } from './Param';
 import { Group, Part, Section, openSection } from './section';
+import { sharedEffects, type SharedEffect } from './shared';
 
 const FOUND = EFFECTS.map(({ id, name, group, about }) => ({ id, name, group, about }));
 
@@ -112,7 +113,7 @@ function EffectCard({ clips, entry, grip }: { clips: Clip[]; entry: SharedEffect
         </>
       }
     >
-      {def.params.map((param) => <ParamRow key={param.key} param={param} clips={clips} entry={entry} />)}
+      {def.params.map((param) => <EffectParam key={param.key} param={param} clips={clips} entry={entry} />)}
     </Group>
   );
 }
@@ -126,19 +127,7 @@ function useTogether({ type, nth, on }: SharedEffect, key: string): Property<Val
   return plain<Value>(same ? (values[0] ?? null) : null, (value) => liveEdit(`${type} ${nth} ${key}`, on.flatMap(({ clip }, i) => propertyEdits([clip.id], paths[i]!, value))));
 }
 
-function ParamRow({ param, clips, entry }: { param: ParamDef; clips: Clip[]; entry: SharedEffect }) {
-  const { key, label, type, options = [], min = 0, max = 1 } = param;
-  const together = useTogether(entry, key);
-  const where = clips.length > 1 ? { property: together } : { clips, path: `effects.${entry.on[0]!.effect.id}.${key}` };
-  const source = <T extends Value>() => ({ ...where, neutral: param.default, label }) as unknown as Source<T> & { label: string };
-  switch (type) {
-    case 'number':
-      return <SliderRow {...source<number>()} min={min} max={max} {...unitsOf(param)} />;
-    case 'color':
-      return <ColorRow {...source<string>()} alpha={false} />;
-    case 'toggle':
-      return <ToggleRow {...source<boolean>()} />;
-    case 'select':
-      return options.length < 4 ? <ChoiceRow {...source<string>()} options={options} /> : <SelectRow {...source<string>()} options={options} />;
-  }
+function EffectParam({ param, clips, entry }: { param: ParamDef; clips: Clip[]; entry: SharedEffect }) {
+  const together = useTogether(entry, param.key);
+  return <ParamRow param={param} from={clips.length > 1 ? { property: together } : { clips, path: `effects.${entry.on[0]!.effect.id}.${param.key}` }} />;
 }

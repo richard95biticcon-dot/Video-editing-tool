@@ -4,6 +4,7 @@ import { ask, material } from '../../ai/claude';
 import { plural } from '../../lib/format';
 import { hasKey, showError, toast } from '../../state/app';
 import { getProject, run, useProjectStore } from '../../state/project';
+import { madeClips } from './made';
 import { draftPosts, heardOn, PLACES, type Posts } from './posts';
 import { about, POST_SYSTEM, postSchema } from './prompts';
 
@@ -25,12 +26,15 @@ export async function writePosts(sequenceIds: string[], places: string[]): Promi
       const project = getProject();
       const seq = project.sequences[id];
       if (project.id !== projectId || !seq) continue;
-      const moment = project.clip.candidates.find((c) => c.sequenceId === id);
+      const moment = madeClips(project).find((m) => m.sequence.id === id || m.versions.some((v) => v.id === id))?.moment;
       const lines = heardOn(project, seq, useProjectStore.getState().transcripts);
       const headline = moment?.headline || seq.name;
       const wanted = PLACES.filter((p) => places.includes(p.id));
-      let posts: Posts = draftPosts(headline, lines);
-      if (claude) {
+      let posts: Posts;
+      if (!claude) {
+        const { transcripts } = useProjectStore.getState();
+        posts = draftPosts(headline, lines, transcripts[moment?.assetId ?? '']?.words.map((w) => w.text).join(' '), project.clip.topic);
+      } else {
         const old = wanted.flatMap((p) => (seq.posts?.[p.id]?.text ? `${p.id}: ${seq.posts[p.id]!.text}` : []));
         const { posts: made } = await ask({
           purpose: 'clip-posts', system: POST_SYSTEM, schema: postSchema,

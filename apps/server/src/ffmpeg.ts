@@ -23,10 +23,10 @@ export const fromUser = (path: string, demuxer?: string): string[] => ['-protoco
 export const fromUs = (path: string): string[] => ['-protocol_whitelist', 'file,pipe', '-i', path];
 
 const INSTALL: Partial<Record<NodeJS.Platform, string>> = {
-  darwin: 'Install it with Homebrew: brew install ffmpeg',
-  win32: 'Install it with: winget install Gyan.FFmpeg  and then open a new terminal.',
+  darwin: 'Install it with "brew install ffmpeg", then restart Cutroom.',
+  win32: 'Install it with "winget install Gyan.FFmpeg", then open a new terminal and start Cutroom again.',
 };
-const missing = () => new ServerError('no_ffmpeg', 'ffmpeg is not installed, and Cutroom needs it to read and write media.', `${INSTALL[process.platform] ?? 'Install it with your package manager, for example: sudo apt install ffmpeg'} Then restart Cutroom.`, 503);
+const missing = () => new ServerError('no_ffmpeg', 'ffmpeg is not installed, and Cutroom needs it to read and write media.', INSTALL[process.platform] ?? 'Install it with your package manager, for example "sudo apt install ffmpeg", then restart Cutroom.', 503);
 
 const PLAIN: [RegExp, (match: RegExpExecArray) => ServerError][] = [
   [/No space left on device|Disk quota exceeded/i, () => new ServerError('disk_full', 'The disk is full.', 'Free some space, then try again.', 500)],

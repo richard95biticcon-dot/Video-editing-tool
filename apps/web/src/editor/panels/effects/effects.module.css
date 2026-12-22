@@ -1,0 +1,28 @@
+.top {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.slots {
+  margin-top: 12px;
+}
+.slots i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+.strength[data-off] {
+  opacity: 0.4;
+}
+.none {
+  color: var(--text-3);
+}
+.broken {
+  color: var(--warn);
+}

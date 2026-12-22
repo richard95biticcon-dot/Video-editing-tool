@@ -1,6 +1,7 @@
 /** What the panels on the left are put together from. */
 import { ChevronDown, Search, X } from 'lucide-react';
 import { useLayoutEffect, useState, type ComponentProps, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { create } from 'zustand';
 import { endDrag, startDrag, type DragPayload } from '../../lib/drag';
 import { cx } from '../../lib/format';
 import { Input } from '../../ui';
@@ -50,9 +51,18 @@ export const Cards = ({ least = 96, ratio = '4 / 3', className, children, ...res
   <div className={cx(css.cards, className)} style={{ '--least': `${least}px`, '--ratio': ratio } as CSSProperties} {...rest}>{children}</div>
 );
 
+const useHint = create<{ name: string; about: string }>(() => ({ name: '', about: '' }));
+const noHint = () => useHint.setState({ name: '', about: '' });
+
+/** A line under the cards that says what the one under the pointer is for. `children` stand there otherwise. */
+export function Hint({ children }: { children: ReactNode }) {
+  const { name, about } = useHint();
+  return <p className={css.hint} aria-hidden>{about ? <span><b>{name}.</b> {about}</span> : <span>{children}</span>}</p>;
+}
+
 interface CardProps {
   name: string;
-  /** Longer explanation, shown when the pointer rests on it. */
+  /** Longer explanation, shown when the pointer rests on it, and in the panel's Hint. */
   about?: string;
   /** Already in use on what is selected. */
   on?: boolean;
@@ -70,8 +80,16 @@ interface CardProps {
 /** Something to use with a click or by dragging it onto the timeline, shown by a picture of what it does. */
 export function Card({ name, about, on, disabled, onUse, drag, tools, className, children }: CardProps) {
   const [active, setActive] = useState(false);
+  const enter = () => {
+    setActive(true);
+    useHint.setState({ name, about: about ?? '' });
+  };
+  const leave = () => {
+    setActive(false);
+    noHint();
+  };
   return (
-    <div className={cx(css.card, className)} data-on={on || undefined} onPointerEnter={() => setActive(true)} onPointerLeave={() => setActive(false)}>
+    <div className={cx(css.card, className)} data-on={on || undefined} onPointerEnter={enter} onPointerLeave={leave}>
       <div
         role="button"
         tabIndex={0}
@@ -83,8 +101,8 @@ export function Card({ name, about, on, disabled, onUse, drag, tools, className,
         onDragStart={(e) => drag && startDrag(e, drag(), name)}
         onDragEnd={endDrag}
         onClick={() => !disabled && onUse()}
-        onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActive(true)}
-        onBlur={() => setActive(false)}
+        onFocus={(e) => e.currentTarget.matches(':focus-visible') && enter()}
+        onBlur={leave}
         onKeyDown={(e) => {
           if (e.key !== 'Enter' && e.key !== ' ') return;
           e.preventDefault();

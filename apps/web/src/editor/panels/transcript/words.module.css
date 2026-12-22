@@ -46,11 +46,11 @@
   overflow-wrap: anywhere;
 }
 .block i {
-  display: inline-block;
   margin: 0 5px;
-  padding: 0 5px;
+  padding: 1.5px 5px;
   border-radius: 4px;
-  font: 500 10px/15px var(--font);
+  font: 500 10px/1 var(--font);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   vertical-align: 1px;
   color: var(--text-3);
@@ -150,6 +150,10 @@
 .find input {
   padding-left: 27px;
 }
+/* Room for the count and the arrows. */
+.find input:not(:placeholder-shown) {
+  padding-right: 142px;
+}
 .find > span {
   position: absolute;
   right: 3px;
@@ -157,9 +161,6 @@
   height: 100%;
   display: flex;
   align-items: center;
-  padding-left: 8px;
-  background: var(--bg-0);
-  border-radius: 4px;
 }
 .find small {
   margin-right: 4px;

@@ -5,6 +5,7 @@ import { APP_NAME } from './brand';
 import { Home } from './home/Home';
 import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
+import { ShorterHost } from './editor/shorter/ShorterDialog';
 import { AssetPicker } from './kit';
 import { ErrorBoundary } from './shell/ErrorBoundary';
 import { ShortcutsDialog } from './shell/ShortcutsDialog';
@@ -81,6 +82,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       </ErrorBoundary>
       <Conflict />
       <AssetPicker />
+      <ShorterHost />
     </div>
   );
 }

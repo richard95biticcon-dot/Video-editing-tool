@@ -1,6 +1,6 @@
 import type { Asset, ClipCandidate, TranscriptWord } from '@cutroom/core';
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { clock } from '../../lib/format';
+import { placeText } from '../../editor/panels/transcript/text';
 import { dragPointer } from '../../lib/pointer';
 import { endLive } from '../../state/project';
 import { setEdge, trim } from './edits';
@@ -70,7 +70,7 @@ export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: C
       aria-valuemin={0}
       aria-valuemax={Math.round(asset.duration)}
       aria-valuenow={Math.round(moment[edge])}
-      aria-valuetext={clock(moment[edge])}
+      aria-valuetext={placeText(moment[edge])}
       title="Drag to trim. Hold Alt to ignore words. Arrow keys move by word, with Shift by sentence."
       onPointerDown={press(edge)}
       onKeyDown={step(edge)}

@@ -135,6 +135,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 0 28px;
+  align-items: start;
 }
 .section {
   display: grid;
@@ -229,7 +230,7 @@
 }
 .parts > div {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr) 20px;
+  grid-template-columns: 130px minmax(0, 1fr) 20px;
   align-items: center;
   gap: 10px;
   height: 20px;

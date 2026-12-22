@@ -62,6 +62,10 @@
   gap: 1px;
   margin: 0 -6px;
 }
+.ideas[data-ai] {
+  margin-left: 0;
+  border-left: 2px solid var(--ai-line);
+}
 .idea {
   position: relative;
 }

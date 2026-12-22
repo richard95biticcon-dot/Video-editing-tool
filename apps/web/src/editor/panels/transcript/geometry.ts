@@ -52,6 +52,18 @@ function caretAt(x: number, y: number): { node: Node; offset: number } | null {
   return range && { node: range.startContainer, offset: range.startOffset };
 }
 
+/** The run of words at a point on the page, and how far into it. On a pause that is the end of the words before it. */
+function runAt(paragraph: Element, x: number, y: number): { k: number; offset: number } | null {
+  const line = paragraph.querySelector('p')!;
+  const caret = caretAt(x, y);
+  if (!caret) return null;
+  let node: Node | null = caret.node === line ? line.childNodes[caret.offset] ?? line.lastChild : caret.node;
+  while (node && node.parentNode !== line) node = node.parentNode;
+  while (node && node.nodeType !== Node.TEXT_NODE) node = node.previousSibling;
+  const k = node ? textNodes(paragraph).indexOf(node as Text) : -1;
+  return k < 0 ? null : { k, offset: node === caret.node ? caret.offset : (node as Text).length };
+}
+
 /** Position of the word at or nearest to a point on the page. */
 export function wordNear(sheet: Element, paragraphs: Paragraph[], x: number, y: number): number {
   let lo = 0;
@@ -64,19 +76,17 @@ export function wordNear(sheet: Element, paragraphs: Paragraph[], x: number, y: 
   }
   const paragraph = paragraphs[lo]!;
   const element = sheet.children[lo]!;
-  const caret = caretAt(x, y);
-  const k = caret ? textNodes(element).indexOf(caret.node as Text) : -1;
-  if (caret && k >= 0) {
+  const wordIn = ({ k, offset }: { k: number; offset: number }): number => {
     const run = paragraph.parts.filter(isRun)[k]!;
-    return run.first + Math.max(0, lastAtOrBelow(run.at, caret.offset, (at) => at));
-  }
+    return run.first + Math.max(0, lastAtOrBelow(run.at, offset, (at) => at));
+  };
+  const exact = runAt(element, x, y);
+  if (exact) return wordIn(exact);
   // Beside or between the lines: the nearest line decides, then the nearest end of it.
   const text = element.querySelector('p')!.getBoundingClientRect();
   if (y < text.top) return paragraph.first;
   if (y > text.bottom) return paragraph.last;
-  const inside = caretAt(Math.min(text.right - 2, Math.max(text.left + 2, x)), y);
-  const near = inside ? textNodes(element).indexOf(inside.node as Text) : -1;
-  if (!inside || near < 0) return x < text.left ? paragraph.first : paragraph.last;
-  const run = paragraph.parts.filter(isRun)[near]!;
-  return run.first + Math.max(0, lastAtOrBelow(run.at, inside.offset, (at) => at));
+  const inside = runAt(element, Math.min(text.right - 2, Math.max(text.left + 2, x)), y);
+  if (inside) return wordIn(inside);
+  return x < text.left ? paragraph.first : paragraph.last;
 }

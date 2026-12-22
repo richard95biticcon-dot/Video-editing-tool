@@ -2,7 +2,7 @@
 import { createAdaptorServer, type HttpBindings } from '@hono/node-server';
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
-import { existsSync, statSync } from 'node:fs';
+import { statSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import type { Server } from 'node:http';
 import { extname, join, sep } from 'node:path';
@@ -139,16 +139,21 @@ export class AlreadyRunning extends ServerError {
   }
 }
 
-/** Two servers on one data folder would overwrite each other's work. */
+const lockOf = (dataDir: string): string => join(dataDir, 'server.lock');
+
+/** Fails when a server is already at work on this folder: two of them would overwrite each other's projects. */
+export async function checkAlone(dataDir: string): Promise<void> {
+  const { pid, port } = await readFile(lockOf(dataDir), 'utf8').then((text) => JSON.parse(text) as { pid?: number; port?: number }).catch(() => ({ pid: 0, port: 0 }));
+  if (!port) return;
+  // After a crash the number may belong to any other program by now, so the server itself is asked.
+  const answer = await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(2_000) }).then((r) => r.json() as Promise<{ app?: string; pid?: number }>).catch(() => null);
+  if (answer?.app === 'cutroom' && answer.pid === pid) throw new AlreadyRunning(addressOf(port));
+}
+
 async function takeLock(dataDir: string): Promise<{ write(port: number): Promise<void>; release(): Promise<void> }> {
-  const path = join(dataDir, 'server.lock');
+  const path = lockOf(dataDir);
+  await checkAlone(dataDir);
   await mkdir(dataDir, { recursive: true });
-  if (existsSync(path)) {
-    const { pid, port } = await readFile(path, 'utf8').then((text) => JSON.parse(text) as { pid?: number; port?: number }).catch(() => ({ pid: 0, port: 0 }));
-    // After a crash the number may belong to any other program by now, so the server itself is asked.
-    const answer = port ? await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(2_000) }).then((r) => r.json() as Promise<{ app?: string; pid?: number }>).catch(() => null) : null;
-    if (answer?.app === 'cutroom' && answer.pid === pid) throw new AlreadyRunning(addressOf(port!));
-  }
   return {
     write: (port) => writeFile(path, JSON.stringify({ pid: process.pid, port })),
     release: () => rm(path, { force: true }),

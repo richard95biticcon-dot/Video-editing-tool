@@ -1,0 +1,41 @@
+import { makeAsset, makeClip, type Job, type ModelInfo } from '@cutroom/core';
+import { expect, test } from 'vitest';
+import { aimAt, bareName, requestAgain, shapeLike } from './requests';
+
+const model = (id: string, shapes: string[] = []): ModelInfo => ({
+  id, provider: 'fal', capability: 'edit-image', name: id, about: '', tier: 'best', needsPrompt: true, inputs: { required: [], optional: [] }, price: null, available: true,
+  params: shapes.length ? [{ key: 'aspect', label: 'Shape', type: 'select', default: shapes[0]!, options: shapes.map((value) => ({ value, label: value })) }] : [],
+});
+const photo = makeAsset({ id: 'photo', kind: 'image', name: 'pan.jpg', width: 1200, height: 1500 });
+const second = makeAsset({ id: 'second', kind: 'image', name: 'lid.jpg' });
+
+test('a changed picture keeps its own shape', () => {
+  expect(shapeLike(model('a', ['16:9', '4:5', '9:16']), photo)).toEqual({ aspect: '4:5' });
+  expect(shapeLike(model('a', ['1:1', 'auto']), photo)).toEqual({ aspect: 'auto' });
+  expect(shapeLike(model('a'), photo)).toEqual({});
+});
+
+test('asks for the part of a video that the clip plays', () => {
+  const footage = makeAsset({ id: 'v', kind: 'video', name: 'talk.mp4', duration: 60 });
+  const clip = makeClip('video', { id: 'c', start: 0, duration: 60, sourceIn: 12, speed: 2 });
+  expect(aimAt(clip, footage, 30, { capability: 'edit-video', params: { seed: 3 } })).toEqual({ capability: 'edit-video', inputs: { video: 'v' }, params: { from: 12, to: 16, seed: 3 } });
+  expect(aimAt(clip, footage, 30, { capability: 'clean-voice' }).inputs).toEqual({ audio: 'v' });
+  expect(aimAt(clip, photo, 30, { capability: 'edit-image' })).toEqual({ capability: 'edit-image', inputs: { image: 'photo' }, params: {} });
+});
+
+test('makes the same request again, with another seed and without files that are gone', () => {
+  const made = makeAsset({ id: 'm', kind: 'image', name: 'pan on a beach', role: 'product', ai: { provider: 'fal', model: 'fal/edit', capability: 'edit-image', prompt: 'on a beach', params: { aspect: '1:1', seed: 7 }, sourceAssetIds: ['photo', 'second', 'gone'] } });
+  const files = { photo, second };
+  expect(requestAgain(made, undefined, files, [model('fal/edit')])).toEqual({
+    capability: 'edit-image', modelId: 'fal/edit', name: 'pan on a beach', prompt: 'on a beach', role: 'product', params: { aspect: '1:1' }, inputs: { image: 'photo', references: ['second'] },
+  });
+  const job = { request: { projectId: 'p', capability: 'edit-image', prompt: 'at the sea', inputs: { image: 'second', references: ['gone', 'photo'] } } } as Job;
+  expect(requestAgain(made, job, files, [model('another')])).toMatchObject({ prompt: 'at the sea', inputs: { image: 'second', references: ['photo'] } });
+  expect(requestAgain(made, undefined, files, [])).toBeNull();
+  expect(requestAgain(photo, undefined, files, [model('fal/edit')])).toBeNull();
+});
+
+test('takes endings off names, and nothing else', () => {
+  expect(bareName('phone b-roll.mov')).toBe('phone b-roll');
+  expect(bareName('Scene 1. The start')).toBe('Scene 1. The start');
+});

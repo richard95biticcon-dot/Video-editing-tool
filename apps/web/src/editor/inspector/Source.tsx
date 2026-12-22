@@ -1,0 +1,108 @@
+/** The file behind a clip: what it is, which part is used, and what it may be used for. */
+import { exactFps, sourceSpan, type Asset, type Clip, type MediaRights } from '@cutroom/core';
+import { ExternalLink, FolderSearch, Replace } from 'lucide-react';
+import { useState } from 'react';
+import { pickAsset } from '../../kit';
+import { bytes, clock } from '../../lib/format';
+import { liveEdit, run, useProject, useSequence } from '../../state/project';
+import { showInLibrary } from '../../state/view';
+import { Button, IconButton, Input, NumberField } from '../../ui';
+import { assetOf } from './clips';
+import { Actions, Line, ToggleRow, plain } from './fields';
+import css from './inspector.module.css';
+import { Group, Part, Section } from './section';
+
+export function SourceSection({ clip }: { clip: Clip }) {
+  const asset = useProject((p) => assetOf(p, clip));
+  const nested = useProject((p) => (clip.sequenceId ? p.sequences[clip.sequenceId] : undefined));
+  if (nested) {
+    return (
+      <Section id="source" title="Source" words="nested sequence compound open" summary={nested.name}>
+        <Part words="open nested sequence"><Button size="sm" icon={<ExternalLink size={13} />} onClick={() => run('activate_sequence', { sequenceId: nested.id })}>Open "{nested.name}"</Button></Part>
+      </Section>
+    );
+  }
+  if (!asset) return null;
+  const facts = [asset.width > 0 && `${asset.width} × ${asset.height}`, asset.kind === 'video' && asset.fps > 0 && `${Number(asset.fps.toFixed(2))} fps`, asset.duration > 0 && clock(asset.duration), asset.sizeBytes > 0 && bytes(asset.sizeBytes)].filter(Boolean).join(' · ');
+  return (
+    <Section id="source" title="Source" words="file media rights" summary={facts}>
+      <File clip={clip} asset={asset} facts={facts} />
+      {asset.kind !== 'image' && clip.speed > 0 && <Range clip={clip} asset={asset} />}
+      <Rights asset={asset} />
+    </Section>
+  );
+}
+
+function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string }) {
+  const replace = async () => {
+    const sound = clip.kind === 'audio';
+    const assetId = await pickAsset({ title: `Replace "${clip.name}"`, about: 'Timing, position, effects and animation stay as they are.', kinds: sound ? ['audio'] : ['video', 'image'], fits: (a) => a.id !== asset.id });
+    if (assetId) run('replace_media', { clipIds: [clip.id], assetId });
+  };
+  return (
+    <>
+      <Line label="File" words="name size fps resolution">
+        <span className={css.fact} title={asset.name}>{asset.name}</span>
+        <IconButton size="sm" label="Show it in the library" icon={<FolderSearch size={13} />} onClick={() => showInLibrary(asset.id)} />
+      </Line>
+      <Line label="Format" words="size fps resolution length"><span className={css.fact} title={facts}>{facts}</span></Line>
+      <Part words="replace swap media relink">
+        <Actions><Button size="sm" icon={<Replace size={13} />} title="Puts other media in this place and keeps everything else" onClick={() => void replace()}>Replace…</Button></Actions>
+      </Part>
+    </>
+  );
+}
+
+/** Which part of the file plays. The clip keeps its place and its length. */
+function Range({ clip, asset }: { clip: Clip; asset: Asset }) {
+  const fps = useSequence((s) => exactFps(s.fps));
+  const span = sourceSpan(clip, fps);
+  const latest = Math.max(0, asset.duration - span);
+  const { sourceIn } = clip;
+  // The amount to slip is measured from where the clip stood when the change began.
+  const [from, setFrom] = useState<number | null>(null);
+  const start = from ?? sourceIn;
+  const p = plain<number>(sourceIn, (value) => {
+    setFrom(start);
+    liveEdit(`source ${clip.id}`, [{ name: 'slip_clip', input: { clipId: clip.id, by: value - start } }]);
+  });
+  const done = () => {
+    setFrom(null);
+    p.done();
+  };
+  return (
+    <Line label="Plays from" words="source in slip start offset" title="Shows another part of the file without moving the clip (slip)">
+      <NumberField label="Plays from" value={sourceIn} min={0} max={latest} step={1 / fps} digits={2} unit="s" onChange={p.set} onDone={done} disabled={latest === 0} />
+      <span className={css.fact}>to {(sourceIn + span).toFixed(2)} of {asset.duration.toFixed(2)} s</span>
+    </Line>
+  );
+}
+
+const FIELDS: { key: keyof MediaRights; label: string; example: string; words?: string }[] = [
+  { key: 'source', label: 'Comes from', example: 'Our own shoot, Pexels, a creator' }, { key: 'author', label: 'Made by', example: 'Name', words: 'author creator' }, { key: 'license', label: 'Licence', example: 'Bought, free, agreed by mail', words: 'license' },
+  { key: 'limits', label: 'Limits', example: 'Not on TV, TikTok only' }, { key: 'expires', label: 'Use until', example: '', words: 'expires date' },
+];
+
+function Rights({ asset }: { asset: Asset }) {
+  const { rights } = asset;
+  const set = (key: keyof MediaRights, value: string) => {
+    const next = { source: '', ...rights, [key]: value || undefined };
+    if (value === (rights?.[key] ?? '')) return;
+    run('set_asset', { assetIds: [asset.id], rights: Object.values(next).some(Boolean) ? { ...next, source: next.source ?? '' } : null });
+  };
+  return (
+    <Group id="source.rights" title="Rights" words="licence license author limits expires usage" about="Where it comes from and what it may be used for. The check before an export reads this." summary={rights?.limits ?? rights?.license ?? rights?.source}>
+      {FIELDS.map(({ key, label, example, words }) => (
+        <Line key={key} label={label} words={words}>
+          <Input
+            key={rights?.[key] ?? ''} aria-label={label} type={key === 'expires' ? 'date' : 'text'} placeholder={example} defaultValue={rights?.[key] ?? ''} className={css.wideInput} onBlur={(e) => set(key, e.target.value.trim())} onKeyDown={(e) => {
+              e.stopPropagation();
+              if (e.key === 'Enter') e.currentTarget.blur();
+            }}
+          />
+        </Line>
+      ))}
+      <ToggleRow label="AI person" words="synthetic person disclose avatar" title="Shows a person who does not exist or did not do this. Several platforms want that said." property={plain<boolean>(!!asset.syntheticPerson, (syntheticPerson) => run('set_asset', { assetIds: [asset.id], syntheticPerson }), () => {})} />
+    </Group>
+  );
+}

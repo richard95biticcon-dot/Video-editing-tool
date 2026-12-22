@@ -1,0 +1,258 @@
+/** Everything the AI can do with what is selected, and how it was made if the AI made it. */
+import { exactFps, type Asset, type AssetKind, type AssetRole, type Capability, type Clip } from '@cutroom/core';
+import { ArrowUp, Undo2 } from 'lucide-react';
+import { useMemo, useState, type KeyboardEvent } from 'react';
+import { followPeople } from '../../ai/actions';
+import { CAPABILITY_NAMES, useModels, type Made, type MakeRequest } from '../../ai/generate';
+import { AssetSlot, MakeButton, NeedsKey, priceTag, useModel } from '../../kit';
+import { ago, money } from '../../lib/format';
+import { useApp } from '../../state/app';
+import { run, useProject, useSequence } from '../../state/project';
+import { askCopilot, openGenerate } from '../../state/view';
+import { Button, Dialog, IconButton, Input } from '../../ui';
+import { KIND_NAMES, assetOf } from './clips';
+import { SliderRow, plain } from './fields';
+import { MakeForm, Making, type Words } from './MakeForm';
+import css from './making.module.css';
+import { QuickJob } from './QuickJob';
+import { follow, swapIn, swapSound, useStartedJob, whenMade } from './remake';
+import { aimAt, bareName, requestAgain, shapeLike } from './requests';
+import { Group, Part, Section } from './section';
+
+interface Task {
+  id: string;
+  title: string;
+  /** Inside a sentence about what needs a key. */
+  short: string;
+  words: string;
+  about: string;
+  action: string;
+  /** What does it, by the kind of media. */
+  does: Partial<Record<AssetKind, Capability>>;
+  prompt?: Partial<Record<AssetKind, Words>>;
+  /** What the result is called, after the name of the clip. */
+  suffix: string;
+  role?: AssetRole;
+}
+
+const TASKS: Task[] = [
+  {
+    id: 'cutout', title: 'Cut out the background', short: 'cutting out', words: 'remove background transparent cutout matte', action: 'Cut it out', suffix: 'cut out', role: 'cutout',
+    about: 'What stands in front stays, the rest becomes see-through. Put a colour, a blur or another clip behind it.',
+    does: { image: 'remove-background', video: 'remove-video-background' },
+  },
+  {
+    id: 'change', title: 'Change what it shows', short: 'changing the picture', words: 'restyle edit relight extend outpaint replace remove object style transfer', action: 'Change it', suffix: 'changed',
+    about: 'Say what should be different. Everything else stays as it is.',
+    does: { image: 'edit-image', video: 'edit-video' },
+    prompt: {
+      image: {
+        label: 'What should change', example: 'Put it on a marble counter in morning light. Keep the label exactly as it is.', ideas: [
+          ['New light', 'Relight it with soft window light from the left. Keep everything else exactly as it is.'],
+          ['New place', 'Put it on a marble kitchen counter in morning light. Keep it exactly as it is.'],
+          ['More room', 'Show more of the surroundings on every side, as if the camera stood further back. Keep what is there exactly as it is.'],
+          ['Tidy up', 'Remove everything that distracts from the main thing. Keep that exactly as it is.'],
+        ],
+      },
+      video: {
+        label: 'What should change', example: 'Turn the grey wall into a sunny kitchen. Keep the person exactly as they are.', ideas: [
+          ['Golden hour', 'Make it golden hour, with low warm light from the left. Change nothing else.'],
+          ['New background', 'Replace the background with a bright kitchen. Keep the person exactly as they are.'],
+          ['Clear the scene', 'Remove the people and things in the background. Change nothing else.'],
+        ],
+      },
+    },
+  },
+  {
+    id: 'animate', title: 'Bring it to life', short: 'moving pictures', words: 'animate still image to video', action: 'Animate it', suffix: 'moving',
+    about: 'Makes a video that starts with this picture and is as long as the clip.',
+    does: { image: 'image-to-video' },
+    prompt: {
+      image: {
+        label: 'What moves', example: 'Steam rises, the camera drifts to the right. The label stays sharp.', ideas: [
+          ['Move in', 'The camera moves in slowly and steadily.'], ['Circle it', 'The camera circles slowly to the right.'], ['Light', 'A band of light moves across it from left to right.'], ['One turn', 'It turns once on the spot and stops facing the camera.'],
+        ],
+      },
+    },
+  },
+  {
+    id: 'sharpen', title: 'Sharpen it', short: 'sharpening', words: 'upscale enhance denoise resolution enlarge', action: 'Sharpen it', suffix: 'sharper',
+    about: 'Finer detail for footage that is small, soft or noisy.',
+    does: { image: 'upscale-image', video: 'upscale-video' },
+  },
+  {
+    id: 'lips', title: 'New words for this mouth', short: 'lip sync', words: 'lip sync lipsync dub voice speak', action: 'Match the lips', suffix: 'new words',
+    about: 'The lips follow another voice, so a line can change without filming again.',
+    does: { video: 'lipsync' },
+  },
+  {
+    id: 'voice', title: 'Clean up this voice', short: 'cleaning voices', words: 'clean voice noise isolate denoise echo hum', action: 'Clean it up', suffix: 'clean voice',
+    about: 'Takes away wind, traffic, music and echo, and leaves the voice.',
+    does: { video: 'clean-voice', audio: 'clean-voice' },
+  },
+];
+
+const list = (names: string[]): string => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const sentence = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
+
+export function AiSection({ clips }: { clips: Clip[] }) {
+  const clip = clips.length === 1 ? clips[0]! : null;
+  const asset = useProject((p) => (clip ? assetOf(p, clip) : undefined));
+  const models = useApp((s) => s.models);
+  const fitting = asset?.status === 'ready' ? TASKS.flatMap((task) => {
+    const capability = task.id === 'voice' && !asset.hasAudio ? undefined : task.does[asset.kind];
+    const known = capability ? (models ?? []).filter((m) => m.capability === capability) : [];
+    return known.length ? [{ task, capability: capability!, ready: known.some((m) => m.available) }] : [];
+  }) : [];
+  const locked = fitting.filter((f) => !f.ready);
+  const filmed = clips.every((c) => c.kind === 'video' && c.assetId);
+  return (
+    <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={asset?.ai ? 'Made with AI' : undefined}>
+      <Ask clips={clips} />
+      {clip && asset?.ai && <Origin key={clip.id} clip={clip} asset={asset} />}
+      {clip && asset && fitting.map(({ task, capability, ready }) => ready && <TaskGroup key={task.id} task={task} capability={capability} clip={clip} asset={asset} />)}
+      {filmed && <Follow clips={clips} />}
+      {locked.length > 0 && (
+        <Part words={`key ${locked.map(({ task }) => `${task.title} ${task.words}`).join(' ')}`}>
+          <NeedsKey capability={locked[0]!.capability}>{sentence(list(locked.map((l) => l.task.short)))} {locked.length > 1 ? 'need' : 'needs'} a key.</NeedsKey>
+        </Part>
+      )}
+    </Section>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// In words
+
+const EXAMPLES: Partial<Record<Clip['kind'], string>> = { text: 'Shorter, with the price in it', caption: 'Pick out the numbers', audio: 'Lower it under the voice', image: 'Slow zoom, and warmer', video: 'Slower, and a bit warmer' };
+const TITLE_IDEAS = [
+  ['Shorter', 'Make the selected title shorter and punchier. Keep its meaning and its style.'],
+  ['Five versions', 'Write five other versions of the selected title, each with a different idea behind it. Show me the list and let me choose.'],
+  ['Translate', 'Translate the selected title. Ask me into which language.'],
+] as const;
+
+function Ask({ clips }: { clips: Clip[] }) {
+  const [text, setText] = useState('');
+  const send = () => {
+    if (!text.trim()) return;
+    askCopilot(text.trim(), true);
+    setText('');
+  };
+  const onKey = (event: KeyboardEvent) => {
+    event.stopPropagation();
+    if (event.key === 'Enter') send();
+  };
+  return (
+    <Part words="ask tell the ai what to change copilot rewrite translate" className={css.form}>
+      <div className={css.ask}>
+        <Input aria-label="Tell the AI what to change" placeholder={EXAMPLES[clips[0]!.kind] ?? 'Say what should change'} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} />
+        <IconButton label="Ask the AI" variant="ai" icon={<ArrowUp size={14} />} disabled={!text.trim()} onClick={send} />
+      </div>
+      {clips.length === 1 && clips[0]!.kind === 'text' && <div className={css.ideas}>{TITLE_IDEAS.map(([name, request]) => <button key={name} type="button" title={request} onClick={() => askCopilot(request, true)}>{name}</button>)}</div>}
+    </Part>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// One change
+
+/** Media with these gets its own shape again, not that of the video. */
+const KEEPS_SHAPE = new Set<Capability>(['edit-image', 'edit-video']);
+
+function TaskGroup({ task, capability, clip, asset }: { task: Task; capability: Capability; clip: Clip; asset: Asset }) {
+  const fps = useSequence((s) => s.fps);
+  const [voiceId, setVoiceId] = useState<string | null>(null);
+  const model = useModel(capability, null);
+  const job = useStartedJob(`${clip.id} ${task.id}`);
+  const lips = capability === 'lipsync';
+  const complete = (request: MakeRequest) => aimAt(clip, asset, fps, {
+    ...request, name: `${bareName(clip.name)}, ${task.suffix}`, ...(task.role ?? asset.role ? { role: task.role ?? asset.role! } : {}), ...(lips && voiceId ? { inputs: { audio: voiceId } } : {}),
+  });
+  const onMade = (made: Made) => whenMade(made, (result) => (capability === 'clean-voice' ? swapSound : swapIn)(clip.id, asset, result));
+  return (
+    <Group id={`ai.${task.id}`} title={task.title} words={task.words} about={task.about} summary={job ? 'Being made' : model ? priceTag(model) : undefined}>
+      <Part>
+        <p className={css.about}>{task.about}</p>
+        <MakeForm
+          id={`${task.id} ${asset.kind}`} target={clip.id} capability={capability} words={task.prompt?.[asset.kind]} action={task.action} complete={complete} onMade={onMade}
+          {...(KEEPS_SHAPE.has(capability) ? { fitting: (m) => shapeLike(m, asset) } : {})} {...(capability === 'image-to-video' ? { seconds: clip.duration / exactFps(fps) } : {})}
+          missing={lips && !voiceId ? 'Choose the new voice first' : undefined}
+        >
+          {lips && (
+            <>
+              <AssetSlot label="New voice" hint="A voiceover or a recording" kinds={['audio', 'video']} role="voiceover" fits={(a) => a.hasAudio} value={voiceId} onChange={setVoiceId} />
+              {!voiceId && <div className={css.ideas}><button type="button" onClick={() => openGenerate({ capability: 'voiceover' })}>Write it and have it spoken</button></div>}
+            </>
+          )}
+        </MakeForm>
+      </Part>
+    </Group>
+  );
+}
+
+/** Without clips: every video on the sequence. */
+export function Follow({ clips, why }: { clips?: Clip[]; why?: string | undefined }) {
+  const [zoom, setZoom] = useState(1);
+  const [person, setPerson] = useState(1);
+  return (
+    <QuickJob
+      id={clips ? 'ai.follow' : 'jobs.follow'} title="Follow people" words="auto reframe track face pan crop" summary="Free" why={why} action="Follow people"
+      about="Pans with whoever is in the picture, so that they stay in the frame. The one who is talking comes first."
+      work={() => followPeople({ zoom, subject: person - 1, ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
+    >
+      <SliderRow label="Closer" words="zoom" min={1} max={2.5} limits={[1, 3]} scale={100} unit="%" neutral={1} property={plain<number>(zoom, setZoom, () => {})} />
+      <SliderRow label="Person" words="subject face" title="1 is whoever talks or is largest, 2 the next" min={1} max={6} step={1} neutral={1} property={plain<number>(person, setPerson, () => {})} />
+    </QuickJob>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Media the AI made
+
+/** Results that replaced something, which can come back. */
+const EDITS = new Set<string>(['edit-image', 'remove-background', 'upscale-image', 'edit-video', 'upscale-video', 'remove-video-background', 'lipsync', 'clean-voice'] satisfies Capability[]);
+
+function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
+  const ai = asset.ai!;
+  const [changing, setChanging] = useState(false);
+  const assets = useProject((p) => p.assets);
+  const models = useModels(ai.capability as Capability);
+  const made = useApp((s) => (ai.jobId ? s.jobs[ai.jobId] : undefined));
+  const request = useMemo(() => requestAgain(asset, made, assets, models), [asset, made, assets, models]);
+  const key = `${clip.id} again`;
+  const job = useStartedJob(key);
+  const before = EDITS.has(ai.capability) ? assets[ai.sourceAssetIds?.[0] ?? ''] : undefined;
+  const facts = [models.find((m) => m.id === ai.model)?.name ?? ai.model, ai.costUsd ? money(ai.costUsd) : null, ago(asset.createdAt)].filter(Boolean).join(' · ');
+  const take = (started: Made) => {
+    follow(key, started.jobId);
+    whenMade(started, (result) => swapIn(clip.id, asset, result));
+  };
+  const back = () => {
+    const whole = Math.abs(before!.duration - asset.duration) < 0.12;
+    run('replace_media', { clipIds: [clip.id], assetId: before!.id, from: clip.sourceIn + (whole ? 0 : Number(ai.params?.from) || 0) });
+  };
+  return (
+    <Part words="made with model prompt price another like this change the prompt original" className={css.origin}>
+      <p>{CAPABILITY_NAMES[ai.capability as Capability] ?? KIND_NAMES[clip.kind]} · {facts}</p>
+      {ai.prompt && <blockquote>{ai.prompt}</blockquote>}
+      {job ? <Making job={job} /> : (
+        <div>
+          {request?.prompt && <MakeButton size="sm" variant="aiSoft" request={request} onMade={take}>Make another like this</MakeButton>}
+          {request?.prompt && <Button size="sm" onClick={() => setChanging(true)}>{ai.capability === 'voiceover' ? 'Change the words' : 'Change the prompt'}</Button>}
+          {before && (before.kind === 'audio') === (clip.kind === 'audio') && <Button size="sm" icon={<Undo2 size={13} />} title={`Puts "${before.name}" back into the clip`} onClick={back}>Back to the original</Button>}
+        </div>
+      )}
+      {changing && request && (
+        <Dialog open onClose={() => setChanging(false)} title={ai.capability === 'voiceover' ? 'Change the words' : 'Change the prompt'} about="The new version takes the place of this one. This one stays in your library." width={460}>
+          <MakeForm
+            id={`again ${asset.id}`} target={clip.id} capability={request.capability} words={{ label: 'What to make', example: '' }} start={{ modelId: request.modelId ?? null, prompt: request.prompt ?? '', values: request.params ?? {} }}
+            complete={(next) => ({ ...request, ...next, params: { ...request.params, ...next.params } })} action="Make it" onMade={(started) => {
+              setChanging(false);
+              take(started);
+            }}
+          />
+        </Dialog>
+      )}
+    </Part>
+  );
+}

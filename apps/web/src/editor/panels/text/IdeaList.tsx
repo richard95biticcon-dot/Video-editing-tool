@@ -35,14 +35,14 @@ export function IdeaList() {
   const busy = writing === key;
   const { product } = ad;
 
-  const row = (idea: Idea) => <IdeaRow key={idea.text} idea={idea} preset={styles[purpose]} titles={titles} warning={objection(idea.text, ad.platforms)} />;
+  const row = (idea: Idea) => <IdeaRow key={idea.text} idea={idea} preset={styles[purpose]} titles={titles} warning={kind === 'ad' && !hasBlank(idea.text) ? objection(idea.text, ad.platforms) : null} />;
   return (
     <PanelBody>
       <div className={css.ask}>
         <Segmented label="What the title is for" value={purpose} options={PURPOSES} onChange={(p) => setText({ purpose: p })} className={css.wide} />
         <TextArea
           ref={field} rows={2} value={about} aria-label="What the titles should be about" onChange={(e) => setText({ about: e.target.value })} onKeyDown={(e) => e.stopPropagation()}
-          placeholder={product.name || lines.length ? 'Anything it should be about? Empty is fine.' : 'What is the video about?'}
+          placeholder={product.name || lines.length ? 'Topic or wish (optional)' : 'What is the video about?'}
         />
         <div className={css.askLine}>
           {busy

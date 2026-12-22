@@ -10,6 +10,7 @@ import { currentFrame } from '../../state/transport';
 import { setView, useView, type Tool } from '../../state/view';
 import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
 import { addMarker, addTransition, remove, split, zoomToFit } from '../actions';
+import { openShorter } from '../shorter/ShorterDialog';
 import { MAX_ZOOM, MIN_ZOOM } from './geometry';
 import css from './timeline.module.css';
 import { zoomTo } from './view';
@@ -73,6 +74,7 @@ function SequencePicker() {
       { label: 'New sequence', icon: <Plus size={14} />, items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: { '9:16': 'Vertical 9:16', '4:5': 'Feed 4:5', '1:1': 'Square 1:1', '16:9': 'Wide 16:9' }[aspect]!, run: () => void run('create_sequence', { name: `Sequence ${all.length + 1}`, aspect }) })) },
       { label: 'Copy into another shape', items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: aspect, run: () => void run('duplicate_sequence', { aspect }) })) },
       { label: 'Duplicate', run: () => void run('duplicate_sequence', {}) },
+      { label: 'Shorter version', run: openShorter },
       { label: `Delete "${seq.name}"`, tone: 'danger', disabled: all.length === 1, run: () => void run('delete_sequence', { sequenceId: seq.id }) },
     ];
   };

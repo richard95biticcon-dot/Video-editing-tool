@@ -19,7 +19,7 @@ whenever a piece is finished, and commit and push often. `docs/SCOPE.md` is the 
 ## Run it
 
 ```bash
-npm install          # Node 20.19 or newer
+npm install          # Node 22.12 or newer
 npm start            # the app, at http://127.0.0.1:4317
 npm run dev          # for building: server with restart, screens with live reload at http://127.0.0.1:5173
 npm run standin      # screens only, on made-up projects: no keys, no cost, nothing saved. http://127.0.0.1:5190

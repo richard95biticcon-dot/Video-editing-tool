@@ -10,7 +10,7 @@ const edit = <N extends CommandName>(project: Project, name: N, input: CommandIn
 const moment = (start: number, end: number, opening: { start: number; end: number } | null = null) => ({ start, end, title: `At ${start}`, headline: 'H', hookLine: 'L', why: '', score: 50, scores: {}, warnings: [], opening });
 
 function show(): Project {
-  let project = edit(makeProject('Show', 'clips'), 'add_assets', { assets: [asset] });
+  let project = edit(makeProject('Show', 'clip'), 'add_assets', { assets: [asset] });
   project = edit(project, 'add_candidates', { assetId: asset.id, candidates: [moment(100, 132), moment(300, 340, { start: 320, end: 323.9 })], replace: false });
   return edit(project, 'build_clips', { candidateIds: project.clip.candidates.map((c) => c.id) });
 }

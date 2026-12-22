@@ -55,8 +55,8 @@ export const numbered = (frames = 60, fps = 30, size = '160x120'): string[] => [
 /** Input for `make`: silence with a beep from `at` on. */
 export const beep = (at: number, seconds = 2): string[] => ['-f', 'lavfi', '-i', `aevalsrc='0.5*sin(2*PI*1000*t)*gte(t,${at})':s=48000:d=${seconds}`];
 
-/** Average brightness (0..255) of every frame. */
-export const levels = (path: string, ...before: string[]): number[] => [...ffmpeg([...before, '-i', path, '-map', '0:v:0', ...passthrough(), '-vf', 'scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'])];
+/** Average brightness (0..255) of every frame. In two steps, because ffmpeg gets big averages wrong. */
+export const levels = (path: string, ...before: string[]): number[] => [...ffmpeg([...before, '-i', path, '-map', '0:v:0', ...passthrough(), '-vf', 'scale=40:40:flags=area,scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'])];
 
 /** The colour of one pixel of one frame, or of a still. */
 export function pixel(path: string, x: number, y: number, frame = 0): [red: number, green: number, blue: number, alpha: number] {

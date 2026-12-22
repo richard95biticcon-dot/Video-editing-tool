@@ -1,0 +1,105 @@
+.length {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  color: var(--text-3);
+}
+.seconds {
+  width: 76px;
+}
+.ask {
+  display: flex;
+  gap: 8px;
+}
+.ask > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+.notice > button {
+  flex: none;
+}
+.why {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text-2);
+}
+.why svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ai);
+}
+.busy {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--ai);
+}
+.parts {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+  transition: opacity 160ms var(--ease);
+}
+.parts[aria-busy='true'] {
+  opacity: 0.5;
+}
+.parts button {
+  display: grid;
+  grid-template-columns: 38px 1fr auto auto;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 7px;
+  text-align: left;
+  color: var(--text-3);
+}
+.parts button > span:nth-child(2) {
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+.parts button:hover {
+  background: var(--bg-2);
+}
+.parts button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.parts button[aria-pressed='true'] > span:nth-child(2) {
+  text-decoration: none;
+}
+.parts time,
+.parts small {
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.shot {
+  font-style: italic;
+}
+.total {
+  margin-right: auto;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.total b {
+  color: var(--text);
+}
+.over b {
+  color: var(--warn);
+}

@@ -10,6 +10,7 @@ import { cx, plural } from '../../lib/format';
 import { endLive, run, useProject } from '../../state/project';
 import { Button, IconButton, Tip } from '../../ui';
 import { mark, openOn, setEdge, trim } from './edits';
+import { plain } from './finder';
 import type { Line } from './moments';
 import { seekStage, stageClock } from './playback';
 import css from './studio.module.css';
@@ -76,14 +77,14 @@ function Selected({ asset, moment, words, lines, selection, onDone }: { asset: A
     <div className={wordsCss.actions} role="toolbar" aria-label="With the selected words">
       <small>{plural(count, 'word')}, {(end - start).toFixed(1)} seconds <IconButton size="sm" label="Clear the selection" shortcut="esc" icon={<X size={12} />} onClick={onDone} /></small>
       <Tip label={short ? 'Select at least a second of speech' : 'Adds these words as a moment you keep'}>
-        <span><Button size="sm" variant="primary" disabled={short} onClick={act(() => mark(asset.id, start, end, text))}>New moment</Button></span>
+        <span><Button size="sm" variant="primary" disabled={short} onClick={act(() => mark(asset.id, start, end, text, lines))}>New moment</Button></span>
       </Tip>
       {open && (
         <>
           <Button size="sm" disabled={start >= open.end - 1} onClick={act(() => setEdge(open.id, 'start', start, lines))}>Start here</Button>
           <Button size="sm" disabled={end <= open.start + 1} onClick={act(() => setEdge(open.id, 'end', end, lines))}>End here</Button>
           {inside && <Tip label="Plays these words first, as a teaser"><Button size="sm" onClick={act(() => openOn(open.id, { start, end }))}>Open on this</Button></Tip>}
-          <Tip label="Shows these words on screen at the start"><Button size="sm" onClick={act(() => void run('set_candidate', { candidateId: open.id, headline: text.replace(/[.,;:]+$/, '').slice(0, 120) }))}>As headline</Button></Tip>
+          <Tip label="Shows these words on screen at the start"><Button size="sm" onClick={act(() => void run('set_candidate', { candidateId: open.id, headline: plain(text).slice(0, 120) }))}>As headline</Button></Tip>
         </>
       )}
     </div>

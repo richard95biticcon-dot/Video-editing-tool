@@ -1,6 +1,6 @@
 /** Makes one file. The only place that talks to the engine and to the export addresses of the server. */
 import { exactFps, secondsToFrames, sequenceDuration, toXmeml, type Asset, type ExportAck, type ExportRequest, type Project, type Settings } from '@cutroom/core';
-import type { ExportOptions, ExportSink, MediaUrl, MixOptions, StillOptions } from '@cutroom/engine';
+import type { ExportSink } from '@cutroom/engine';
 import { api, ApiFailure, mediaUrl, offline, socketUrl } from '../lib/api';
 import type { Work } from '../state/tasks';
 import { cuesOf, formatOf, planOf, stretchOf, toFile, type ExportSettings, type Quality } from './settings';
@@ -32,15 +32,8 @@ export interface Made {
   lost?: string[];
 }
 
-interface Engine {
-  exportFrames(options: ExportOptions, sink: ExportSink): Promise<{ frames: number }>;
-  renderStills(options: StillOptions & { project: Project; sequenceId: string; mediaUrl: MediaUrl; frames: number[]; signal?: AbortSignal }): Promise<Blob[]>;
-  renderMix(options: MixOptions): Promise<AudioBuffer>;
-  encodeWav(buffer: AudioBuffer, bits?: 16 | 24): Uint8Array<ArrayBuffer>;
-  measureLoudness(buffer: AudioBuffer): { integrated: number; truePeak: number };
-}
 /** Large, and only needed once something is exported. */
-const loadEngine = () => import('@cutroom/engine') as unknown as Promise<Engine>;
+const loadEngine = () => import('@cutroom/engine');
 
 export function makeFile(order: Order, work: Work): Promise<Made> {
   const { part, server, alone } = formatOf(order.settings.format);
@@ -209,15 +202,20 @@ async function sound(order: Order, { signal, progress }: Work): Promise<Made> {
   return { ...save(file, `${order.name}.wav`), seconds: mix.duration, loudness: measureLoudness(mix) };
 }
 
-async function still(order: Order, { signal }: Work): Promise<Made> {
-  const { settings, sequenceId, name } = order;
-  const { project, request: { width, height } } = planOf(order.project, sequenceId, name, settings);
-  const { ext, clear } = formatOf(settings.format);
+/** The frame at `settings.at`, or the last one when that lies behind the end. */
+export async function stillOf(project: Project, sequenceId: string, { at, format, clear }: ExportSettings, size: { width: number; height: number }, signal: AbortSignal): Promise<Blob> {
+  const { ext, clear: canBeClear } = formatOf(format);
   const seq = project.sequences[sequenceId]!;
-  const frame = Math.min(secondsToFrames(settings.at, seq.fps), Math.max(0, sequenceDuration(seq) - 1));
+  const frame = Math.min(secondsToFrames(at, seq.fps), Math.max(0, sequenceDuration(seq) - 1));
   const { renderStills } = await loadEngine();
-  const [picture] = await renderStills({ project, sequenceId, mediaUrl, frames: [frame], width, height, type: ext === 'jpg' ? 'image/jpeg' : 'image/png', quality: 0.92, transparent: !!clear && settings.clear, signal });
-  return { ...save(picture!, `${name}.${ext}`), width, height };
+  const [picture] = await renderStills({ project, sequenceId, mediaUrl, frames: [frame], ...size, type: ext === 'jpg' ? 'image/jpeg' : 'image/png', transparent: !!canBeClear && clear, signal });
+  return picture!;
+}
+
+async function still({ project: original, sequenceId, name, settings }: Order, { signal }: Work): Promise<Made> {
+  const { project, request: { width, height } } = planOf(original, sequenceId, name, settings);
+  const picture = await stillOf(project, sequenceId, settings, { width, height }, signal);
+  return { ...save(picture, `${name}.${formatOf(settings.format).ext}`), width, height };
 }
 
 async function captions({ project, sequenceId, name, settings }: Order): Promise<Made> {

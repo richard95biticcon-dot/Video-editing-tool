@@ -5,7 +5,7 @@
   "description": "AI-driven video editor for short-form clips and performance ads. Everything you can do by hand, the AI can do too - and you can take over at any time.",
   "type": "module",
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.12"
   },
   "workspaces": [
     "packages/*",

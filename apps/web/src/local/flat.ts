@@ -79,10 +79,11 @@ export function slopes(pixels: Uint16Array, width: number, height: number): Uint
 
 /**
  * How unlike the backdrop each pixel is. Plain difference counts, but something darker of the same hue that changes slowly is
- * a shadow and nearly free, however dark. The edge of a product changes fast, so it still costs what it should.
+ * a shadow and nearly free, however dark. The edge of a product changes fast, so it still costs what it should. Without
+ * slopes nothing counts as a shadow.
  */
-export function costs(pixels: Uint16Array, slope: Uint8Array, empty: Float32Array): Uint8Array {
-  const out = new Uint8Array(slope.length);
+export function costs(pixels: Uint16Array, empty: Float32Array, slope?: Uint8Array): Uint8Array {
+  const out = new Uint8Array(empty.length / 3);
   for (let i = 0, k = 0; i < out.length; i++, k += 3) {
     const br = empty[k]!;
     const bg = empty[k + 1]!;
@@ -98,8 +99,8 @@ export function costs(pixels: Uint16Array, slope: Uint8Array, empty: Float32Arra
     const hue = Math.sqrt(Math.max(0, dr * dr + dg * dg + db * db - along * along) / 3);
     const shade = along / Math.sqrt(3);
     const plain = Math.sqrt(shade * shade + 2.25 * hue * hue);
-    const soft = Math.max(2 * hue, shade > 0 ? shade * 0.08 : shade * -0.6);
-    out[i] = Math.min(toLevel(plain), Math.max(slope[i]!, toLevel(soft)));
+    const soft = Math.max(2 * hue, shade > 0 ? shade * 0.07 : shade * -0.6);
+    out[i] = slope ? Math.min(toLevel(plain), Math.max(slope[i]!, toLevel(soft))) : toLevel(plain);
   }
   return out;
 }
@@ -158,13 +159,14 @@ interface Colors {
 }
 
 /**
- * The whole backdrop as it would look without the product. The surface from the borders comes first. Then what plainly belongs
- * to the backdrop corrects it from place to place, which lets the next round reach a little further into uneven light.
+ * The whole backdrop as it would look without the product, with or without its shadows. The surface from the borders comes
+ * first. Then what plainly belongs to the backdrop corrects it from place to place, which lets the next round reach a little
+ * further into uneven light.
  */
-function learn(picture: Picture): { backdrop: Backdrop; empty: Colors } {
+function learn(picture: Picture, shadows: boolean): { backdrop: Backdrop; empty: Colors; likeness: Uint8Array } {
   const { width, height } = picture;
   const pixels = smoothed(picture);
-  const slope = slopes(pixels, width, height);
+  const slope = shadows ? slopes(pixels, width, height) : undefined;
   const backdrop = findBackdrop(pixels, width, height);
   const surface = new Float32Array(width * height * 3);
   const color = [0, 0, 0];
@@ -176,13 +178,13 @@ function learn(picture: Picture): { backdrop: Backdrop; empty: Colors } {
   let data: Float32Array = surface;
   let known = 0;
   for (let round = 0; round < ROUNDS; round++) {
-    const plain = flood(costs(pixels, slope, data), width, height).map((level) => (level <= strict ? 1 : 0));
+    const plain = flood(costs(pixels, data, slope), width, height).map((level) => (level <= strict ? 1 : 0));
     const size = plain.reduce((sum, is) => sum + is, 0);
     if (size < known * 1.004 || size === 0) break;
     known = size;
     data = corrected(surface, pixels, plain, width, height);
   }
-  return { backdrop, empty: { width, height, data } };
+  return { backdrop, empty: { width, height, data }, likeness: costs(pixels, data) };
 }
 
 /**
@@ -240,48 +242,74 @@ export function study(picture: Picture): Study {
   const small = shrink(picture, factor);
   const { width, height } = small;
   const tiny = studyFactor(width, height, LEARN_PIXELS);
-  const { backdrop, empty: learned } = learn(shrink(small, tiny));
+  const { backdrop, empty: learned, likeness } = learn(shrink(small, tiny), true);
   const empty = enlarge(learned, tiny, width, height);
   const pixels = smoothed(small);
   const slope = slopes(pixels, width, height);
-  const cost = costs(pixels, slope, empty);
+  const cost = costs(pixels, empty, slope);
   const level = reach(cost, width, height);
-  return { small, factor, pixels, backdrop, empty, slope, cost, level, tolerance: suggest(level, width, height, backdrop.share) };
+  const tolerance = suggest(thin(level, width, height, tiny), likeness, learned.width, learned.height, backdrop);
+  return { small, factor, pixels, backdrop, empty, slope, cost, level, tolerance };
+}
+
+/** Every `step`th value in both directions. */
+function thin(values: Uint8Array, width: number, height: number, step: number): Uint8Array {
+  const w = Math.ceil(width / step);
+  const middle = step >> 1;
+  return Uint8Array.from({ length: w * Math.ceil(height / step) }, (_, i) => values[Math.min(height - 1, ((i / w) | 0) * step + middle) * width + Math.min(width - 1, (i % w) * step + middle)]!);
 }
 
 /**
- * While the tolerance goes up, first the backdrop disappears, then for a while hardly anything changes, then a piece of the
- * product goes all at once. The best value lies in the quiet stretch before that.
+ * While the tolerance goes up, first the backdrop disappears, little by little where the light is uneven, and then a large
+ * piece of the product goes at once. The best value lies in the quiet stretch before that, or right before it when there is
+ * none. `likeness` holds the plain difference from the backdrop, on the same scale as the levels.
  */
-export function suggest(level: Uint8Array, width: number, height: number, share: number): number {
+export function suggest(level: Uint8Array, likeness: Uint8Array, width: number, height: number, { share, noise }: Pick<Backdrop, 'share' | 'noise'>): number {
+  const step = level.map((l) => Math.min(101, Math.ceil(l / LEVELS_PER_TOLERANCE)));
   const goes = new Float64Array(102);
   const border = new Float64Array(102);
-  for (let i = 0; i < level.length; i++) {
-    const t = Math.min(101, Math.ceil(level[i]! / LEVELS_PER_TOLERANCE));
+  step.forEach((t, i) => {
     goes[t]!++;
     const x = i % width;
     if (x === 0 || x === width - 1 || i < width || i >= level.length - width) border[t]!++;
-  }
+  });
+  const leaks = (t: number, left: number): boolean => {
+    if (goes[t]! < left * 0.08) return false;
+    const { of, regions } = regionsOf(step.map((at) => (at === t ? 1 : 0)), width, height);
+    const unlike = new Float64Array(regions.length);
+    for (let i = 0; i < of.length; i++) if (of[i]) unlike[of[i]! - 1]! += likeness[i]!;
+    return regions.some(({ size }, r) => size >= left * 0.08 && unlike[r]! / size > toLevel(3 + 2 * noise));
+  };
+
   let left = level.length;
   let toClear = 0.85 * share * 2 * (width + height);
-  let best = { start: 30, length: 0, score: 0 };
-  let start = -1;
-  let area = 0;
-  for (let t = 0; t <= 80; t++) {
-    const step = goes[t]! / Math.max(left, level.length * 0.005);
+  let from = 0;
+  let to = 0;
+  for (let t = 0; t <= 70 && left > 0; t++) {
+    const open = toClear <= 0 && t >= 6;
+    if (open && leaks(t, left)) {
+      if (t - from >= 5) break;
+      from = 0;
+    }
     left -= goes[t]!;
     toClear -= border[t]!;
     if (toClear > 0 || t < 6) continue;
-    if (step > 0.03) start = -1;
-    else if (start < 0 && step < 0.015) {
-      start = t;
-      area = left;
-    }
-    // A long quiet stretch is convincing, but not when next to nothing is left by then.
-    const score = start < 0 ? 0 : (t - start + 1) * Math.sqrt(area);
-    if (score > best.score) best = { start, length: t - start + 1, score };
+    from ||= t;
+    to = t;
   }
-  return Math.round(best.start + best.length * 0.4);
+  if (from === 0) return 30;
+  // Between losing the last of the backdrop and the leak hardly anything changes. Low tolerances are the safer ones.
+  let best = { start: to - 1, length: 0, score: 0 };
+  let start = from;
+  let score = 0;
+  for (let t = from; t <= to; t++) {
+    if (goes[t]! > Math.max(left * 0.015, level.length * 1e-4)) {
+      start = t + 1;
+      score = 0;
+    } else score += 1 - t / 90;
+    if (score > best.score && t - start >= 2) best = { start, length: t - start + 1, score };
+  }
+  return Math.round(best.start + best.length * 0.3);
 }
 
 /** What can be reached from the seeds without crossing anything above the limit. */
@@ -307,10 +335,11 @@ function wander(cost: Uint8Array, width: number, seeds: readonly number[], limit
 /**
  * What shows through handles and straps. From its colour alone a white label or a shirt looks the same, so without being told
  * to, only places are opened that lie close to the outside, hold nothing and are as smooth as light on an empty backdrop.
+ * Says whether it found any.
  */
-function openUp({ small: { width, height, data }, empty, cost, backdrop: { noise } }: Study, gone: Uint8Array, limit: number, all: boolean): void {
+function openUp({ small: { width, height, data }, empty, cost, backdrop: { noise } }: Study, gone: Uint8Array, limit: number, all: boolean): boolean {
   const off = (i: number) => (data[i * 4]! + data[i * 4 + 1]! + data[i * 4 + 2]! - empty[i * 3]! - empty[i * 3 + 1]! - empty[i * 3 + 2]!) / 3;
-  const apart = (i: number) => Math.hypot(data[i * 4]! - empty[i * 3]!, data[i * 4 + 1]! - empty[i * 3 + 1]!, data[i * 4 + 2]! - empty[i * 3 + 2]!) / Math.sqrt(3);
+  const apart = (i: number) => Math.sqrt(((data[i * 4]! - empty[i * 3]!) ** 2 + (data[i * 4 + 1]! - empty[i * 3 + 1]!) ** 2 + (data[i * 4 + 2]! - empty[i * 3 + 2]!) ** 2) / 3);
   const close = Math.max(4, (all ? 6 : 4) * noise);
   const long = Math.max(width, height);
   const depth = distanceTo(gone, width, height);
@@ -335,10 +364,12 @@ function openUp({ small: { width, height, data }, empty, cost, backdrop: { noise
   const alike = gone.map((is, i) => (!is && apart(i) <= close ? 1 : 0));
   const tried = new Uint8Array(gone.length);
   const least = gone.length * (all ? OPENING / 2 : OPENING);
+  let opened = false;
   for (let first = 0; first < gone.length; first++) {
     if (!alike[first] || tried[first] || cost[first]! > limit) continue;
     const opening = wander(cost, width, [first], limit, (i) => !gone[i], tried);
     if (opening.length < least || !(all || certain(opening))) continue;
+    opened = true;
     for (const i of opening) gone[i] = 1;
     // What is left inside is the same backdrop behind a faint step in the light, so there the tolerance counts double.
     for (const i of wander(cost, width, beside(opening, width, gone), limit * Math.SQRT2, (k) => !gone[k] && apart(k) <= 2 * close)) gone[i] = 1;
@@ -349,6 +380,7 @@ function openUp({ small: { width, height, data }, empty, cost, backdrop: { noise
   const deepest = new Float32Array(regions.length);
   for (let i = 0; i < of.length; i++) if (of[i]) deepest[of[i]! - 1] = Math.max(deepest[of[i]! - 1]!, depth[i]!);
   for (let i = 0; i < of.length; i++) if (of[i] && deepest[of[i]! - 1]! <= long / 150 && regions[of[i]! - 1]!.size < least) gone[i] = 1;
+  return opened;
 }
 
 /** Kept pixels right next to a place. */
@@ -370,7 +402,7 @@ const indexOf = (point: CutPoint, width: number, height: number): number =>
 
 /** The place around a click that looks like it, within the tolerance. */
 function placeLike({ small: { width }, pixels, slope, cost }: Study, at: number, limit: number, gone: Uint8Array): number[] {
-  const own = cost[at]! <= limit ? cost : costs(pixels, slope, new Float32Array(pixels.length).map((_, k) => pixels[at * 3 + (k % 3)]! / 16));
+  const own = cost[at]! <= limit ? cost : costs(pixels, new Float32Array(pixels.length).map((_, k) => pixels[at * 3 + (k % 3)]! / 16), slope);
   return wander(own, width, [at], limit, (i) => !gone[i]);
 }
 
@@ -395,8 +427,8 @@ export function decide(found: Study, { tolerance = found.tolerance, openings, po
   for (let i = 0; i < gone.length; i++) if (!gone[i] && regions[of[i]! - 1]!.size < least) gone[i] = 1;
 
   const outside = gone.slice();
-  // Twice, because one opening can bring the next one close to the outside, as with a small handle inside a large one.
-  if (openings !== false) for (let round = 0; round < 2; round++) openUp(found, gone, limit, openings === true);
+  // Again after a find, because one opening can bring the next one close to the outside, as with a small handle inside a large one.
+  if (openings !== false && openUp(found, gone, limit, openings === true)) openUp(found, gone, limit, openings === true);
   for (const point of points) {
     const at = indexOf(point, width, height);
     if (point.keep === !gone[at]) continue;
@@ -435,23 +467,51 @@ export interface Problem {
 
 const OTHER_WAY = 'Use "Click to select" for this picture, or a photo taken in front of one even color.';
 
+/**
+ * The side along which something else than the backdrop runs from corner to corner with a straight edge. Shoulders fill the
+ * lower side of a portrait too, but they slope.
+ */
+function otherSide({ small: { width, height, data }, backdrop: { surface, noise } }: Study): string | undefined {
+  const color = [0, 0, 0];
+  const other = (i: number) => {
+    surfaceAt(surface, ((i % width) / (width - 1)) * 2 - 1, (Math.floor(i / width) / (height - 1)) * 2 - 1, color);
+    return Math.hypot(data[i * 4]! - color[0]!, data[i * 4 + 1]! - color[1]!, data[i * 4 + 2]! - color[2]!) > Math.max(30, 7 * noise);
+  };
+  const sides: [string, number, number, (along: number, deep: number) => number][] = [
+    ['bottom', width, height, (x, d) => (height - 1 - d) * width + x],
+    ['top', width, height, (x, d) => d * width + x],
+    ['left', height, width, (y, d) => y * width + d],
+    ['right', height, width, (y, d) => y * width + width - 1 - d],
+  ];
+  return sides.find(([, length, depth, at]) => {
+    const covered = Array.from({ length }, (_, k) => other(at(k, 1))).filter(Boolean).length;
+    if (covered < length * 0.8) return false;
+    // Light on the wall changes slowly, so where the other thing ends is the sharpest change of the whole column.
+    const reach = Math.max(2, Math.round(depth / 100));
+    const [start, near, far, end] = [0.01, 0.07, 0.93, 0.99].map((share) => {
+      const x = Math.round(share * (length - 1));
+      const light = Array.from({ length: Math.ceil(depth * 0.7) }, (_, d) => data[at(x, d) * 4]! + data[at(x, d) * 4 + 1]! + data[at(x, d) * 4 + 2]!);
+      const change = light.map((_, d) => (d < reach || d + reach >= light.length ? 0 : Math.abs(light.slice(d - reach, d).reduce((sum, v, k) => sum + v - light[d + k]!, 0))));
+      return change.indexOf(Math.max(...change));
+    }) as [number, number, number, number];
+    const off = Math.max(Math.abs(near - start - (end - start) * 0.06), Math.abs(far - end - (start - end) * 0.06));
+    return Math.min(start, near, far, end) > depth * 0.01 && off < Math.max(4, depth * 0.012);
+  })?.[0];
+}
+
 /** Why this picture cannot be cut out this way, or null when it can. */
-export function problemWith({ small: { width, height, data }, backdrop, level }: Study, gone: Uint8Array): Problem | null {
+export function problemWith(found: Study, gone: Uint8Array): Problem | null {
+  const { small: { data }, backdrop, level, tolerance } = found;
   let clear = 0;
   for (let i = 3; i < data.length; i += 4) if (data[i]! < 128) clear++;
   if (clear > level.length * 0.02) return { message: 'This picture already has a see-through background.', hint: 'Use it as it is.' };
-  if (backdrop.share < 0.5) return { message: 'There is no plain backdrop around this picture.', hint: OTHER_WAY };
+  const side = otherSide(found);
+  if (side) return { message: `The backdrop is not the same all around: something else runs along the ${side}, perhaps a floor or a table.`, hint: OTHER_WAY };
+  // When no tolerance gives a clear outline, a backdrop on half of the border was only chance.
+  if (backdrop.share < (tolerance > 60 ? 0.8 : 0.5)) return { message: 'There is no plain backdrop around this picture.', hint: OTHER_WAY };
   if (backdrop.noise > 7.5) return { message: 'The backdrop has too much pattern or grain to be told apart from the product.', hint: OTHER_WAY };
   const left = gone.reduce((sum, is) => sum + 1 - is, 0);
   if (left > gone.length * 0.98) return { message: 'Hardly anything of this picture looks like a backdrop.', hint: OTHER_WAY };
   if (left < gone.length * 0.0005) return { message: 'The product has nearly the same color as its backdrop, so all of it would disappear.', hint: 'Lower the tolerance, or use "Click to select".' };
-  const kept = (i: number) => !gone[i];
-  const sides: [string, number, number, number][] = [['bottom', gone.length - width, 1, width], ['top', 0, 1, width], ['left', 0, width, height], ['right', width - 1, width, height]];
-  for (const [side, start, step, length] of sides) {
-    const stays = Array.from({ length }, (_, i) => kept(start + i * step));
-    if (stays[0] && stays[length - 1] && stays.filter(Boolean).length > length * 0.8) {
-      return { message: `The backdrop is not the same all around: something else runs along the ${side}, perhaps a floor or a table.`, hint: OTHER_WAY };
-    }
-  }
   return null;
 }

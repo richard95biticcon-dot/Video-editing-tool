@@ -9,7 +9,6 @@ import { Button, IconButton } from '../../ui';
 import { localFrame, valueNow } from '../properties';
 import { hasSound, isMedia } from './clips';
 import { BezierPlot, EasingPicker } from './Easing';
-import { unitsOf } from './shared';
 import { KeyButtons, PairRow, plain } from './fields';
 import { Finder, type Found } from './Finder';
 import css from './graphs.module.css';
@@ -17,6 +16,7 @@ import note from './inspector.module.css';
 import { clamp, curvePath, viewRange, type Point } from './maths';
 import { Plot } from './Plot';
 import { Group, Part, Section, openSection } from './section';
+import { unitsOf } from './shared';
 
 const animated = (clip: Clip): AnimatableProperty[] => Object.keys(clip.keyframes).flatMap((path) => (clip.keyframes[path]?.length ? (animatable(clip, path) ?? []) : []));
 

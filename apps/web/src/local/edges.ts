@@ -24,6 +24,8 @@ const DEEPEST = 12;
 const OUTSIDE = 2.5;
 /** This far inside, a pixel shows nothing but the product. */
 const INSIDE = 7;
+/** A hair stands out from the backdrop by at least this many levels where it fills the whole pixel. */
+const FAINT = 60;
 
 /** What was measured for every pixel of the outline, by pixel index. */
 interface Outline {
@@ -180,6 +182,13 @@ function outline({ small, gone, empty, noise }: Cut): Outline {
       while (t < DEEPEST && share(t) < 0.92) t++;
       s += (t - s) * mix;
       for (let c = 0; c < 3; c++) color[c]! += (deep[c]! - color[c]!) * mix;
+    }
+    // A pale line a few pixels wide is a hair or a wire that never fills a pixel, not something white.
+    const contrast = apart(color, ground);
+    const thin = 1 - ramp(3, 6, thick);
+    if (thin > 0 && contrast > 1 && contrast < FAINT) {
+      const more = 1 + thin * (FAINT / contrast - 1);
+      for (let c = 0; c < 3; c++) color[c] = Math.min(255, Math.max(0, ground[c]! + (color[c]! - ground[c]!) * more));
     }
     soft[i] = s;
     front.set(color, i * 3);

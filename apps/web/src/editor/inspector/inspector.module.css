@@ -227,6 +227,21 @@
   translate: 0 2px;
 }
 
+.fact {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  user-select: text;
+}
+.body .wideInput {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+
 /* Quick places */
 .quick {
   display: flex;

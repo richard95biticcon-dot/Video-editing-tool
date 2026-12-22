@@ -1,14 +1,14 @@
 import { LocateFixed } from 'lucide-react';
 import {
-  memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent, type Ref,
+  Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent, type Ref,
 } from 'react';
-import { clock as clockText, cx, plural } from '../../../lib/format';
+import { cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
 import { useProjectStore } from '../../../state/project';
 import { Button, Input, Toggle } from '../../../ui';
 import { paragraphOf, rangesOf, rectsOf, wordNear } from './geometry';
 import { Marker, type Mark } from './highlight';
-import { isRun, layOut, nextSentence, speakerName, textOf, wordAt, type Paragraph, type Pause, type Run, type SpokenWord, type Span } from './text';
+import { isRun, layOut, nextSentence, placeText, speakerName, textOf, wordAt, type Paragraph, type Pause, type Run, type SpokenWord, type Span } from './text';
 import css from './words.module.css';
 
 /** Where the voice is, in the same seconds as the words. */
@@ -280,7 +280,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
         <div className={css.paper}>
           <div ref={sheet} className={css.sheet} data-pauses={onPause ? 'live' : undefined}>
             {paragraphs.map((p, i) => (
-              <Block key={p.key} speaker={p.speaker && p.speaker !== paragraphs[i - 1]?.speaker ? speakerName(p.speaker) : ''} time={clockText(Math.floor(p.start))} parts={p.parts} />
+              <Block key={p.key} speaker={p.speaker && p.speaker !== paragraphs[i - 1]?.speaker ? speakerName(p.speaker) : ''} time={placeText(p.start)} parts={p.parts} />
             ))}
           </div>
           {grips && (
@@ -323,8 +323,9 @@ const Block = memo(function Block({ speaker, time, parts }: { speaker: string; t
   );
 }, (a, b) => a.speaker === b.speaker && a.time === b.time && sameText(a.parts, b.parts));
 
+/** The word joiner keeps a pause on the line of the word before it. */
 const Lines = memo(function Lines({ parts }: { parts: (Run | Pause)[] }) {
-  return <p>{parts.map((part, i) => (isRun(part) ? part.text : <i key={i} data-pause title={`A pause of ${part.seconds.toFixed(1)} seconds`}>{part.seconds.toFixed(1)}</i>))}</p>;
+  return <p>{parts.map((part, i) => (isRun(part) ? part.text : <Fragment key={i}><i data-pause title={`A pause of ${part.seconds.toFixed(1)} seconds`}>{`\u2060${part.seconds.toFixed(1)}`}</i><wbr /></Fragment>))}</p>;
 }, (a, b) => sameText(a.parts, b.parts));
 
 function FixBox({ heard, others, style, onSave, onClose }: { heard: string; others: number; style: React.CSSProperties; onSave: (text: string, everywhere: boolean) => void; onClose: () => void }) {

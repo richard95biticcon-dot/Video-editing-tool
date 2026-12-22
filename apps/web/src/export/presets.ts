@@ -57,10 +57,12 @@ export const PRESETS: readonly Preset[] = [
 
 export const presetOf = (id: string): Preset => PRESETS.find((p) => p.id === id) ?? PRESETS[0]!;
 
+/** "9:16, 4:5 or 1:1" */
+export const printShapes = (shapes: string[]): string => (shapes.length > 1 ? `${shapes.slice(0, -1).join(', ')} or ${shapes.at(-1)!}` : shapes[0]!);
+
 /** "9:16, 4:5 or 1:1, up to 10:00, up to 500 MB" */
 export function printLimits({ shapes, seconds, megabytes }: Limits): string {
-  const listed = shapes && (shapes.length > 1 ? `${shapes.slice(0, -1).join(', ')} or ${shapes.at(-1)!}` : shapes[0]!);
-  return [listed ?? 'Any shape', seconds && `up to ${seconds < 7200 ? clock(seconds) : `${seconds / 3600} hours`}`, megabytes && `up to ${megabytes < 1000 ? `${megabytes} MB` : `${Math.round(megabytes / 1024)} GB`}`].filter(Boolean).join(', ');
+  return [shapes ? printShapes(shapes) : 'any shape', seconds && `up to ${seconds < 7200 ? clock(seconds) : `${seconds / 3600} hours`}`, megabytes && `up to ${megabytes < 1000 ? `${megabytes} MB` : `${Math.round(megabytes / 1024)} GB`}`].filter(Boolean).join(', ');
 }
 
 /** The shape to offer when a platform does not take the one a sequence has: the closest it does take. */

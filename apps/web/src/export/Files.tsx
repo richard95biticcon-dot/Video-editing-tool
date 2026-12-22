@@ -134,19 +134,21 @@ function Ready({ file }: { file: Finished }) {
   const ext = fileName.split('.').at(-1)!.toLowerCase();
   const stem = fileName.replace(/\.\w+$/, '');
   const record = () => save(new Blob([auditRecord(project, seq!.id, (id) => models?.find((m) => m.id === id)?.name ?? id)], { type: 'text/plain' }), `${stem} record.txt`);
-  const { width, height, seconds, loudness, lost } = facts;
-  const facts2 = [width && height ? `${width} × ${height}` : null, seconds ? clock(seconds) : null, bytes(file.sizeBytes)].filter(Boolean).join(', ');
+  // Exports from another browser say nothing about themselves, but the file does.
+  const [seen, setSeen] = useState<Pick<Facts, 'width' | 'height' | 'seconds'>>({});
+  const { width, height, seconds, loudness, lost } = { ...seen, ...facts };
+  const size = [width && height ? `${width} × ${height}` : null, seconds ? clock(seconds) : null, bytes(file.sizeBytes)].filter(Boolean).join(', ');
   return (
     <article className={css.ready}>
       <button type="button" className={css.poster} disabled={!PLAYABLE.includes(ext)} aria-expanded={open} aria-label={`${open ? 'Close' : 'Play'} ${fileName}`} onClick={() => setOpen(!open)}>
-        {(ext === 'mp4' || ext === 'webm') && <video src={`${url}#t=0.1`} preload="metadata" muted playsInline tabIndex={-1} />}
+        {(ext === 'mp4' || ext === 'webm') && <video src={`${url}#t=0.1`} preload="metadata" muted playsInline tabIndex={-1} onLoadedMetadata={({ currentTarget: v }) => setSeen({ width: v.videoWidth, height: v.videoHeight, seconds: v.duration })} />}
         {(ext === 'gif' || ext === 'jpg' || ext === 'png') && <img src={url} alt="" loading="lazy" />}
         {ICONS[ext] ?? <Play size={16} />}
       </button>
       <div className={css.about}>
         <b title={fileName}>{fileName}</b>
         <small>
-          {facts2}
+          {size}
           {loudness && Number.isFinite(loudness.integrated) && (
             <Tip label={`Loudness ${loudness.integrated.toFixed(1)} LUFS, loudest peak ${loudness.truePeak.toFixed(1)} dBTP. Most platforms play at about −14 LUFS and turn louder videos down.`}>
               <span tabIndex={0}>, {loudness.integrated.toFixed(1).replace('-', '−')} LUFS</span>

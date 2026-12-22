@@ -2,7 +2,8 @@ import type { Asset, ClipCandidate, TranscriptWord } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
 import { Check, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, Merge, Pause, Play, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { clock, cx, plural } from '../../lib/format';
+import { placeText } from '../../editor/panels/transcript/text';
+import { cx, plural } from '../../lib/format';
 import { endCoalescing, run, useProject } from '../../state/project';
 import { Button, IconButton, Input, Menu, Segmented, Spinner, Tip } from '../../ui';
 import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
@@ -94,7 +95,7 @@ function Transport({ moment }: { moment: ClipCandidate }) {
       <IconButton label={playing ? 'Pause' : 'Play the moment'} shortcut="space" variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage(rangesOf(moment))} />
       <Tip label="Play the last four seconds"><Button variant="ghost" icon={<StepForward size={14} />} onClick={() => playStage([{ start: Math.max(moment.start, moment.end - 4), end: moment.end }])}>Hear the end</Button></Tip>
       <span className={css.push} />
-      <span className={css.times}>{clock(moment.start)} to {clock(moment.end)}</span>
+      <span className={css.times}>{placeText(moment.start)} to {placeText(moment.end)}</span>
       <Tip label={odd || 'Before pauses and filler words are cut out'}><b className={css.length} data-odd={odd ? true : undefined}>{seconds.toFixed(1)} s</b></Tip>
     </div>
   );

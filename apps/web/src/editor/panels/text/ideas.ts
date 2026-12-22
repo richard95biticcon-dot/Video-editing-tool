@@ -54,14 +54,15 @@ function fromVideo(candidates: ClipCandidate[], sequenceId: string, lines: Line[
   return distinct([...open.map((c) => c.headline), ...(open.length ? [] : kept.map((c) => c.headline)), ...said].filter((text) => countWords(text) >= 4 && short(text)).map((text) => sure(text)), 8);
 }
 
-/** The strongest line of every pattern first, so the list shows different ways to open instead of one in many versions. */
+/** Lines that name something about the product. The strongest of every pattern comes first, so the list shows different ways to open. */
 function aboutProduct(facts: Facts, platforms: readonly string[]): Idea[] {
   const lines = libraryLines({ facts, awareness: facts.awareness, platforms }).sort((a, b) => b.score.total - a.score.total);
   const seen = new Set<string>();
   const first = lines.filter((l) => !seen.has(l.pattern.id) && seen.add(l.pattern.id));
-  return distinct([...first, ...lines.filter((l) => !first.includes(l))].flatMap(({ verbal, onScreen, condition, pattern }) => {
-    const text = short(verbal) ? verbal : onScreen;
-    return text && short(text) ? [condition ? check(asTitle(text), condition.text) : sure(asTitle(text), pattern.why)] : [];
+  const specific = (template: string | undefined, text: string) => (template?.includes('{') && short(text) ? text : '');
+  return distinct([...first, ...lines.filter((l) => !first.includes(l))].flatMap(({ verbal, onScreen, condition, pattern, line }) => {
+    const text = specific(pattern.verbal[line], verbal) || specific(pattern.onScreen[line], onScreen);
+    return text ? [condition ? check(asTitle(text), condition.text) : sure(asTitle(text), pattern.why)] : [];
   }), 12);
 }
 
@@ -100,7 +101,7 @@ function offers({ offer, product, rating, reviews, guarantee, stats, slots }: Fa
     ...(price ? [sure(slots.product.length ? `${upper(product)}\n*${price}*` : `*${price}*`)] : []),
     ...(guarantee && short(guarantee.text) ? [sure(upper(guarantee.text))] : []),
     ...(rating ? [sure(`*${rating} out of 5*${reviews ? `\n${reviews} reviews` : ''}`)] : []),
-    ...stats.filter((s) => short(s.text)).slice(0, 2).map((s) => sure(upper(s.text))),
+    ...stats.filter((s) => short(s.text) && !(rating && s.text.includes(rating))).slice(0, 2).map((s) => sure(upper(s.text))),
   ], 6);
 }
 
@@ -138,8 +139,8 @@ export function localIdeas(purpose: Purpose, { kind, ad, clip, activeSequenceId 
   return groups[purpose]().filter((g) => g.ideas.length);
 }
 
-/** What the platforms would object to in a line, in a few words. */
+/** What the ad platforms would object to in a line, in a few words. */
 export function objection(text: string, platforms: readonly string[]): string | null {
   const [found] = checkCompliance([{ text: text.replace(/\*/g, ''), where: '' }], platforms);
-  return found ? `Platforms may reject "${found.match}". ${found.fix}` : null;
+  return found ? `${found.severity === 'block' ? `"${found.match}" gets ads rejected. ` : ''}${found.fix}` : null;
 }

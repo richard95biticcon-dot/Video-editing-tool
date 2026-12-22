@@ -2,8 +2,8 @@
 import type { AdAngle, AdHook, AdScript, AdWorkspace, Product } from '@cutroom/core';
 import type { Awareness } from '@cutroom/core/marketing';
 import { create } from 'zustand';
-import { showError } from '../../state/app';
-import { getProject, run, useProject, useProjectStore } from '../../state/project';
+import { hasKey, showError, useApp } from '../../state/app';
+import { getProject, run, useProject, useProjectStore, type RunOptions } from '../../state/project';
 import { factsOf, type Facts } from './craft/facts';
 import { scoreOf, type HookScore, type ScoreContext } from './craft/score';
 
@@ -14,6 +14,15 @@ export const goTo = (step: Step): void => {
 
 export const useAd = (): AdWorkspace => useProject((p) => p.ad);
 export const getAd = (): AdWorkspace => getProject().ad;
+
+/** Who writes. Everything can be written from the library of this app; Claude does it better. */
+export type By = 'claude' | 'library';
+export const useClaude = (): boolean => useApp((s) => s.settings?.providers.find((p) => p.id === 'anthropic')?.hasKey ?? false);
+export const bestWriter = (): By => (hasKey('anthropic') ? 'claude' : 'library');
+
+let steps = 0;
+/** Everything one press makes is one undo step, also when it comes in bit by bit. */
+export const oneStep = (groupTitle: string, by: By = 'library'): RunOptions => ({ group: `ads-${++steps}`, groupTitle, actor: by === 'claude' ? 'ai' : 'human' });
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Facts and scores. Both are worked out from the project and kept as long as what they came from stays the same.

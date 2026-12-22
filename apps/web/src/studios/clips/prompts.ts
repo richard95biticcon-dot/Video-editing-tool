@@ -3,7 +3,7 @@ import type { BrandKit } from '@cutroom/core';
 import { CLIP_CRITERIA, CLIP_EDITING_RULES, hooksFor } from '@cutroom/core/marketing';
 import { z } from 'zod';
 import { material } from '../../ai/claude';
-import { clock } from '../../lib/format';
+import { placeText } from '../../editor/panels/transcript/text';
 import type { Limits, Line, Picked, Stretch } from './moments';
 
 /** Openings a recording can contain by itself. The rest of the list needs something filmed for it. */
@@ -65,7 +65,7 @@ export function readPicked(item: unknown): Picked | null {
 export const numbered = (lines: Line[], { from, to }: Stretch): string => lines.slice(from, to + 1).map((l, i) => {
   const notes = [
     l.gap >= 1.2 && i > 0 ? `{silence ${l.gap.toFixed(1)} s}` : '',
-    `[${from + i + 1}] ${clock(Math.floor(l.start))} ${l.speaker ? `${l.speaker}: ` : ''}${l.text}`,
+    `[${from + i + 1}] ${placeText(l.start)} ${l.speaker ? `${l.speaker}: ` : ''}${l.text}`,
     (l.level ?? 1) > 1.3 ? '{raised voice}' : '', l.reaction ? '{loud reaction}' : '',
   ];
   return notes.filter(Boolean).join(' ');

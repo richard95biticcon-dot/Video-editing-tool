@@ -1,0 +1,112 @@
+import type { Asset } from '@cutroom/core';
+import { Mic, Pause, Play, Square, Upload, Volume2, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { MakeButton, NeedsKey, useModel } from '../../../kit';
+import { showError } from '../../../state/app';
+import { useProject } from '../../../state/project';
+import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../state/uploads';
+import { Button, IconButton, Spinner, Tip } from '../../../ui';
+import { ensureTranscripts } from '../../../ai/actions';
+import { useAd } from '../state';
+import { follow, setCard, type Card } from './card';
+import { voiceRequest } from './requests';
+import { canSpeak, speak } from './speech';
+import css from './media.module.css';
+
+/** The voice of one line: made, recorded, or uploaded. */
+export function VoiceTake({ card }: { card: Card }) {
+  const ad = useAd();
+  const asset = useProject((p) => (card.voAssetId ? p.assets[card.voAssetId] : undefined));
+  const model = useModel('voiceover', ad.voice.model || null);
+  const words = card.vo.trim();
+  const request = words && model ? { ...voiceRequest(words, `${card.name}: ${words}`, ad.voice), modelId: model.id } : null;
+  const take = (asset: Asset) => {
+    setCard(card, { voAssetId: asset.id });
+    // Captions and the timing of the picture come from the words in the recording.
+    void ensureTranscripts([asset.id]).catch(showError);
+  };
+  return (
+    <div className={css.voice}>
+      {asset ? (
+        <div className={css.take}>
+          <PlayAsset asset={asset} />
+          <span><b title={asset.name}>{asset.name}</b><small>{asset.duration > 0 ? `${asset.duration.toFixed(1)} s` : 'Still being prepared'}</small></span>
+          <IconButton size="sm" label="Take the voice off" icon={<X size={13} />} onClick={() => setCard(card, { voAssetId: null })} />
+        </div>
+      ) : <p className={css.quiet}>{words ? 'No voice yet. With one, the picture and the captions follow its timing.' : 'Write the spoken line first.'}</p>}
+      {!model ? <NeedsKey capability="voiceover">A made voice needs a key.</NeedsKey> : (
+        <div className={css.actions}>
+          <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card.id, made, 'voice')}>{asset ? 'Another take' : 'Make the voice'}</MakeButton>
+        </div>
+      )}
+      <div className={css.actions}>
+        <Recorder disabled={!words} name={`${card.name} take`} onTake={take} />
+        <Button size="sm" variant="ghost" icon={<Upload size={13} />} onClick={() => void pickAndImport({ accept: 'audio/*,video/*', role: 'voiceover' }).then(([a]) => a && take(a), reportImport)}>Upload</Button>
+        {canSpeak() && words && <Tip label="With this computer's own voice. Free, only for listening, never in the ad."><Button size="sm" variant="ghost" icon={<Volume2 size={13} />} onClick={() => speak(words, ad.voice.speed)}>Read it to me</Button></Tip>}
+      </div>
+    </div>
+  );
+}
+
+let sound: HTMLAudioElement | null = null;
+
+export function PlayAsset({ asset, size = 14 }: { asset: Asset; size?: number }) {
+  const [playing, setPlaying] = useState(false);
+  const url = asset.files.audio ?? asset.files.original;
+  const stop = () => {
+    sound?.pause();
+    setPlaying(false);
+  };
+  useEffect(() => () => sound?.pause(), []);
+  if (asset.status === 'processing' || asset.status === 'uploading') return <Spinner size={size} />;
+  const press = () => {
+    if (playing) return stop();
+    sound?.pause();
+    sound = new Audio(url);
+    sound.onended = sound.onpause = () => setPlaying(false);
+    sound.play().then(() => setPlaying(true), () => setPlaying(false));
+  };
+  return <IconButton size="sm" label={playing ? 'Stop' : 'Listen'} disabled={!url} icon={playing ? <Pause size={size} fill="currentColor" /> : <Play size={size} fill="currentColor" />} onClick={press} />;
+}
+
+/** Records the microphone. The browser asks for permission the first time. */
+export function Recorder({ name, disabled, onTake }: { name: string; disabled?: boolean; onTake: (asset: Asset) => void }) {
+  const [state, setState] = useState<'idle' | 'recording' | 'saving'>('idle');
+  const [seconds, setSeconds] = useState(0);
+  const recorder = useRef<MediaRecorder | null>(null);
+  useEffect(() => {
+    if (state !== 'recording') return;
+    const from = Date.now();
+    const timer = setInterval(() => setSeconds((Date.now() - from) / 1000), 100);
+    return () => clearInterval(timer);
+  }, [state]);
+  useEffect(() => () => recorder.current?.stream.getTracks().forEach((t) => t.stop()), []);
+
+  const start = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const parts: Blob[] = [];
+      const made = new MediaRecorder(stream);
+      recorder.current = made;
+      made.ondataavailable = (e) => parts.push(e.data);
+      made.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setState('saving');
+        const type = made.mimeType || 'audio/webm';
+        importFiles([{ file: new File(parts, `${name}.${type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm'}`, { type }) }], { role: 'voiceover' })
+          .then(async ([asset]) => asset && onTake(await whenUsable(asset.id)))
+          .catch(reportImport)
+          .finally(() => setState('idle'));
+      };
+      setSeconds(0);
+      made.start();
+      setState('recording');
+    } catch (error) {
+      const refused = (error as DOMException).name === 'NotAllowedError';
+      showError(new Error(refused ? 'The microphone is blocked for this page. Allow it in the address bar of the browser, then try again.' : 'No microphone was found. Connect one, or upload a recording.'));
+    }
+  };
+  return state === 'recording'
+    ? <Button size="sm" variant="danger" icon={<Square size={11} fill="currentColor" />} onClick={() => recorder.current?.stop()}>Stop, {seconds.toFixed(1)} s</Button>
+    : <Button size="sm" variant="ghost" busy={state === 'saving'} disabled={!!disabled} icon={<Mic size={13} />} onClick={() => void start()}>Record</Button>;
+}

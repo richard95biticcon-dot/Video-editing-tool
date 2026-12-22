@@ -38,20 +38,23 @@ function openBrowser(url) {
 if (!nodeIsNewEnough()) stop(`Cutroom needs Node.js ${NODE_WANTED} or newer, and this is ${process.versions.node}. ${INSTALL_NODE}`);
 if (!packagesAreInstalled()) stop('Some parts are not installed yet. Run "npm install" first.');
 
-const wantsBrowser = !process.argv.includes('--no-open') && !process.env.CI;
-const say = (url) => console.log(`Cutroom is running at ${url}  (Ctrl+C stops it)`);
-if (changedAt(DIST) < Math.max(...SOURCES.map((path) => changedAt(join(ROOT, path))))) await build();
-
-const { main } = await loadServer('index.ts');
-const { findTools } = await loadServer('locate.ts');
-const tools = findTools();
-if (!tools.ffmpeg || !tools.ffprobe) console.warn(`ffmpeg was not found, so nothing can be imported or exported yet. ${INSTALL_FFMPEG}`);
-try {
+async function start() {
+  const { readConfig } = await loadServer('config.ts');
+  const { checkAlone } = await loadServer('server.ts');
+  const { main } = await loadServer('index.ts');
+  const { ffmpeg, ffprobe, dataDir } = readConfig();
+  // Before anything is built: a server that is running serves those very files.
+  await checkAlone(dataDir);
+  if (changedAt(DIST) < Math.max(...SOURCES.map((path) => changedAt(join(ROOT, path))))) await build();
+  if (!ffmpeg || !ffprobe) console.warn(`ffmpeg was not found, so nothing can be imported or exported yet. ${INSTALL_FFMPEG}`);
   const url = await main({ findPort: true });
-  say(url);
-  if (wantsBrowser) openBrowser(url);
-} catch (error) {
+  console.log(`Cutroom is running at ${url}  (Ctrl+C stops it)`);
+  return url;
+}
+
+const url = await start().catch((error) => {
   if (error.code !== 'running') stop([error.message, error.hint].filter(Boolean).join(' '));
   console.log(error.message);
-  if (wantsBrowser) openBrowser(error.url);
-}
+  return error.url;
+});
+if (!process.argv.includes('--no-open') && !process.env.CI) openBrowser(url);

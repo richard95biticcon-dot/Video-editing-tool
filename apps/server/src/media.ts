@@ -19,6 +19,8 @@ import type { Ffmpeg } from './ffmpeg';
 
 const MAX_DOWNLOAD = 10 * 1024 ** 3;
 const DOWNLOAD_MS = 2 * 3_600_000;
+/** How long a request for a picture waits for an import. */
+const PATIENCE_MS = 10 * 60_000;
 const TRANSCRIPT = 'transcript.json';
 
 export class MediaService implements Media {
@@ -73,10 +75,19 @@ export class MediaService implements Media {
   }
 
   async prepare(projectId: string, assetId: string, as: 'image' | 'audio' | 'video', options: Parameters<Media['prepare']>[3] = {}): Promise<PreparedFile> {
-    const record = await this.library.find(projectId, assetId);
+    const record = await (as === 'audio' ? this.library.find(projectId, assetId) : this.presentable(projectId, assetId));
     const original = await this.file(projectId, assetId, 'original');
     const better = record.files.mezzanine && (await this.file(projectId, assetId, 'mezzanine'));
     return this.preparer.prepare({ original, better: better || null, record, folder: this.library.folder(projectId, assetId) }, as, options);
+  }
+
+  /** HDR, interlaced and drawn pictures only look right in the copy made for browsers, which may still be in the making. */
+  private async presentable(projectId: string, assetId: string): Promise<AssetRecord> {
+    for (const end = Date.now() + PATIENCE_MS; ; await wait(200)) {
+      const record = await this.library.find(projectId, assetId);
+      const { asset, facts, files } = record;
+      if (asset.status !== 'processing' || !facts?.video || facts.playable || files.mezzanine || Date.now() > end) return record;
+    }
   }
 
   async transcript(projectId: string, assetId: string): Promise<Transcript | null> {

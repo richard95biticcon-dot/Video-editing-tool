@@ -1,0 +1,111 @@
+/** The form behind everything the AI can make for a clip: the words, the model, its settings and the price. */
+import type { Capability, Job, ModelInfo } from '@cutroom/core';
+import { useMemo, type ReactNode } from 'react';
+import { create } from 'zustand';
+import { fittingSettings } from '../../ai/fitting';
+import type { Made, MakeRequest } from '../../ai/generate';
+import { MakeButton, ModelSelect, ModelSettings, NeedsKey, useModel, type Settings } from '../../kit';
+import { showError } from '../../state/app';
+import { cancelJob } from '../../state/tasks';
+import { Button, Progress, Row, TextArea } from '../../ui';
+import css from './making.module.css';
+import { follow, useStartedJob } from './remake';
+
+/** Which part of a recording to use follows from the clip, and a seed is for another day. */
+const NOT_SHOWN = ['from', 'to', 'seed'];
+
+interface Draft {
+  /** Null: the best one there is a key for. */
+  modelId: string | null;
+  prompt: string;
+  /** Only what the person has set. */
+  values: Settings;
+}
+const EMPTY: Draft = { modelId: null, prompt: '', values: {} };
+
+/** Kept while the app is open, so that the next clip can get the same treatment. */
+const useDrafts = create<Record<string, Draft>>(() => ({}));
+
+export interface Words {
+  label: string;
+  example: string;
+  /** Starting points, a click away: what the button says and what it writes. */
+  ideas?: readonly (readonly [name: string, text: string])[];
+}
+
+export interface MakeFormProps {
+  /** Tells the forms apart. */
+  id: string;
+  /** What it is made for, so that a running task shows up in the right place again. */
+  target: string;
+  capability: Capability;
+  words?: Words | undefined;
+  /** Filled in until somebody changes it. */
+  start?: Partial<Draft>;
+  /** Settings that follow from the clip, for the chosen model. */
+  fitting?: (model: ModelInfo) => Settings;
+  /** Seconds the result should cover. */
+  seconds?: number;
+  /** Adds what it works on and what it is called. */
+  complete: (request: MakeRequest) => MakeRequest;
+  /** What is still to do before it can start. */
+  missing?: string | undefined;
+  action: string;
+  onMade: (made: Made) => void;
+  /** Whatever else has to be chosen. */
+  children?: ReactNode;
+}
+
+export function MakeForm({ id, target, capability, words, start, fitting, seconds, complete, missing, action, onMade, children }: MakeFormProps) {
+  const draft = useDrafts((s) => s[id]) ?? { ...EMPTY, ...start };
+  const change = (patch: Partial<Draft>) => useDrafts.setState({ [id]: { ...draft, ...patch } });
+  const model = useModel(capability, draft.modelId);
+  const key = `${target} ${id}`;
+  const job = useStartedJob(key);
+  const prompt = words ? draft.prompt.trim() : '';
+  const base = useMemo(() => (model ? { ...fittingSettings(model, seconds), ...fitting?.(model) } : {}), [model, seconds, fitting]);
+  if (!model) return <NeedsKey capability={capability} />;
+
+  const known = Object.fromEntries(Object.entries(draft.values).filter(([name]) => model.params.some((p) => p.key === name)));
+  const shown: Settings = { ...base, ...known };
+  const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : undefined);
+  const request = why ? null : complete({ capability, modelId: model.id, params: shown, ...(prompt ? { prompt } : {}) });
+  return (
+    <div className={css.form}>
+      {words && (
+        <>
+          <TextArea rows={3} aria-label={words.label} placeholder={words.example} value={draft.prompt} onChange={(e) => change({ prompt: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
+          {words.ideas && <div className={css.ideas}>{words.ideas.map(([name, text]) => <button key={name} type="button" title={text} onClick={() => change({ prompt: text })}>{name}</button>)}</div>}
+        </>
+      )}
+      {children}
+      <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={(modelId) => change({ modelId, values: {} })} /></Row>
+      <ModelSettings model={model} values={shown} omit={NOT_SHOWN} onChange={(next) => change({ values: Object.fromEntries(Object.entries(next).filter(([name, value]) => name in known || value !== base[name])) })} />
+      {job ? <Making job={job} /> : (
+        <MakeButton
+          block request={request} why={why} onMade={(made) => {
+            follow(key, made.jobId);
+            onMade(made);
+          }}
+        >
+          {action}
+        </MakeButton>
+      )}
+    </div>
+  );
+}
+
+/** Something on its way, with the way out. */
+export function Making({ job, children }: { job: Job; children?: ReactNode }) {
+  const queued = job.status === 'queued';
+  return (
+    <div className={css.making}>
+      <p><span>{queued ? 'Waiting for its turn' : (job.message ?? 'Being made')}</span>{!queued && job.progress !== null && <b>{Math.round(job.progress * 100)}%</b>}</p>
+      <Progress value={queued ? 0 : job.progress} tone="ai" />
+      <div>
+        <Button size="sm" onClick={() => void cancelJob(job.id).catch(showError)}>Cancel</Button>
+        {children}
+      </div>
+    </div>
+  );
+}

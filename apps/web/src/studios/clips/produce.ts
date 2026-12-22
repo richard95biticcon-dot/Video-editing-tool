@@ -15,14 +15,16 @@ export const useProducing = create<{ now: { doing: string; stop: () => void } | 
 export const needsFaces = ({ clip, assets }: Pick<Project, 'clip' | 'assets'>, assetId: string): boolean =>
   (clip.recipe.layout === 'follow' || clip.recipe.layout === 'split') && assets[assetId]?.kind === 'video' && !assets[assetId].faces;
 
-/** Locates people in these recordings. False when that did not work; the reason has been shown. */
+/** What could not be done, out of the notes of `build_clips`: those begin with the name of the clip. The others only say what was done. */
+export const shortfalls = (notes: string[]): string[] => [...new Set(notes.flatMap((note) => /^".*?": (.+)$/s.exec(note)?.[1]?.replace(/^./, (c) => c.toUpperCase()) ?? []))];
+
+/** Locates people in these recordings. False when that did not work, which the task list has announced. */
 export async function findPeople(assetIds: string[], signal?: AbortSignal): Promise<boolean> {
   try {
     await ensureFaces(assetIds, signal);
     return true;
   } catch (error) {
     if ((error as Error).name === 'AbortError') throw error;
-    showError(error, 'People could not be located in the picture.');
     return false;
   }
 }
@@ -51,10 +53,10 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
     say(`Cutting ${plural(chosen.length, 'clip')}`);
     // Lets the button show what is going on before the work starts.
     await new Promise((resolve) => setTimeout(resolve, 30));
-    const made = run('build_clips', { candidateIds: chosen.map((c) => c.id) });
-    if (!made) return;
+    const { output, notes } = run('build_clips', { candidateIds: chosen.map((c) => c.id) }, { strict: true });
     goTo('review');
-    if (!made.notes.length) toast(`${plural(made.output.sequences.length, 'clip')} made.`, { tone: 'ok' });
+    const missing = shortfalls(notes);
+    toast(`${plural(output.sequences.length, 'clip')} made.`, { tone: missing.length ? 'info' : 'ok', ...(missing.length ? { detail: missing.join(' ') } : {}) });
   } catch (error) {
     showError(error);
   } finally {

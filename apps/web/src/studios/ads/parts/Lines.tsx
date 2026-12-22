@@ -1,6 +1,6 @@
 import { Plus, X } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { cx } from '../../../lib/format';
+import { sameLine } from '../craft/wording';
 import { useCursor } from './EditText';
 import css from './parts.module.css';
 
@@ -10,7 +10,7 @@ interface LinesProps {
   onChange: (values: string[]) => void;
   onDone: () => void;
   label: string;
-  /** One example for each empty line, in order. */
+  /** Shown in the empty line at the end, the first one that is not there yet. */
   examples: string[];
   max?: number;
   focus?: boolean;
@@ -61,13 +61,13 @@ export function Lines({ values, onChange, onDone, label, examples, max = 30, foc
         </li>
       ))}
       {values.length < max && (
-        <li className={cx(css.newLine)}>
+        <li className={css.newLine}>
           <Plus size={12} />
           <input
             ref={values.length ? undefined : first}
             value={draft}
             aria-label={values.length ? `${label}: add another` : label}
-            placeholder={examples[values.length] ?? 'Add another'}
+            placeholder={examples.find((e) => !values.some((v) => sameLine(v) === sameLine(e))) ?? 'Add another'}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={() => add([draft])}
             onPaste={(e) => {

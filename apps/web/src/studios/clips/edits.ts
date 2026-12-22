@@ -2,7 +2,8 @@
 import type { ClipCandidate } from '@cutroom/core';
 import { toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runTogether, type RunOptions } from '../../state/project';
-import type { Line } from './moments';
+import { headlinesFrom, titleFrom } from './finder';
+import { stretchOf, type Line } from './moments';
 import { listed, setClips, useClips } from './state';
 
 const find = (id: string): ClipCandidate | undefined => getProject().clip.candidates.find((c) => c.id === id);
@@ -61,12 +62,16 @@ function add(o: RunOptions & { strict: true }, moment: Pick<ClipCandidate, 'asse
   return made.id;
 }
 
+const headlineOf = (lines: Line[], times: Pick<ClipCandidate, 'start' | 'end'>): string => {
+  const inside = stretchOf(lines, times);
+  return (inside && headlinesFrom(lines, inside, 1)[0]) ?? '';
+};
+
 /** A moment marked by hand counts as kept: nobody marks one to throw it away. */
-export function mark(assetId: string, start: number, end: number, text: string, headline = ''): void {
+export function mark(assetId: string, start: number, end: number, text: string, lines: Line[]): void {
   let id = '';
-  const title = text.split(/\s+/).slice(0, 9).join(' ').replace(/[.,;:]+$/, '');
   const ok = runTogether('Mark a moment', (o) => {
-    id = add(o, { assetId, start, end, title: title || 'My moment', headline, hookLine: text.slice(0, 500), why: 'You marked this one yourself.' });
+    id = add(o, { assetId, start, end, title: titleFrom(text) || 'My moment', headline: headlineOf(lines, { start, end }), hookLine: text.slice(0, 500), why: 'You marked this one yourself.' });
     run('set_candidate', { candidateId: id, status: 'kept' }, o);
   });
   if (ok) setClips({ chosen: id, show: 'open' });
@@ -95,8 +100,8 @@ export function split(id: string, at: number, lines: Line[]): void {
     return;
   }
   runTogether('Split the moment', (o) => {
-    run('set_candidate', { candidateId: id, end: before.end }, o);
-    const other = add(o, { ...moment, start: second.start, title: second.text.split(/\s+/).slice(0, 9).join(' '), headline: '', hookLine: second.text, why: `The second half of "${moment.title}".`, opening: null });
+    run('set_candidate', { candidateId: id, end: before.end, ...(moment.opening && moment.opening.start >= before.end ? { opening: null } : {}) }, o);
+    const other = add(o, { ...moment, start: second.start, title: titleFrom(second.text), headline: headlineOf(lines, { start: second.start, end: moment.end }), hookLine: second.text, why: `The second half of "${moment.title}".`, opening: null });
     if (moment.status === 'kept') run('set_candidate', { candidateId: other, status: 'kept' }, o);
   });
 }

@@ -1,7 +1,7 @@
 import type { Asset, Range } from '@cutroom/core';
 import { AudioLines, Pause, Play } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { lastAtOrBelow, wordAt } from '../../editor/panels/transcript/text';
+import { lastAtOrBelow, placeText, wordAt } from '../../editor/panels/transcript/text';
 import { mediaUrl } from '../../lib/api';
 import { clock } from '../../lib/format';
 import { Empty, Spinner } from '../../ui';
@@ -63,5 +63,5 @@ export function RunningWords({ lines, words }: { lines: Line[]; words: { text: s
 /** Where the voice is, for a row of buttons. */
 export function StageTime({ of }: { of: number }) {
   const time = useStage((s) => Math.floor(s.time));
-  return <span className={css.time}>{clock(time)} <small>/ {clock(of)}</small></span>;
+  return <span className={css.time}>{placeText(time)} <small>/ {clock(of)}</small></span>;
 }
