@@ -281,7 +281,19 @@ export interface ProductPage {
  * Body: a Messages API request (model, system, messages, tools, output_config…). The server adds the credentials, checks
  * the budget, streams the reply back as newline-delimited events for MessageStream.fromReadableStream, and records the cost.
  * Extra header x-cutroom-purpose labels the spend ("copilot", "hooks", …); x-cutroom-project ties it to a project.
+ * A reply that breaks off midway ends with one ClaudeStreamError line.
  */
+export interface ClaudeStreamError {
+  type: 'cutroom-error';
+  error: ApiError;
+}
+
+/** Which Claude writes and edits. The first one is the default. */
+export const CLAUDE_MODELS = [
+  { id: 'claude-opus-5-6', name: 'Opus 5.6', about: 'Best judgement for scripts and edits', input: 4, output: 20 },
+  { id: 'claude-sonnet-5-6', name: 'Sonnet 5.6', about: 'Half the price, nearly as good', input: 2, output: 10 },
+  { id: 'claude-haiku-5-5', name: 'Haiku 5.5', about: 'Very cheap, for simple edits', input: 0.1, output: 0.5 },
+] as const;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Settings, keys and spend
@@ -310,6 +322,8 @@ export interface Settings {
   defaults: Partial<Record<Capability, string>>;
   /** How hard the copilot thinks. */
   copilotEffort: 'low' | 'medium' | 'high';
+  /** One of CLAUDE_MODELS. */
+  claudeModel: string;
   /** Where projects are stored on this computer. */
   dataDir: string;
   ffmpeg: { version: string; encoders: string[] } | null;
@@ -320,7 +334,7 @@ export interface Settings {
  * PUT /api/settings/keys/:provider { key: string | null } -> Settings
  * POST /api/settings/keys/:provider/test -> { ok, message }
  */
-export type SettingsPatch = Partial<Pick<Settings, 'monthlyBudget' | 'askAbove' | 'defaults' | 'copilotEffort'>>;
+export type SettingsPatch = Partial<Pick<Settings, 'monthlyBudget' | 'askAbove' | 'defaults' | 'copilotEffort' | 'claudeModel'>>;
 
 export interface SpendEntry {
   id: string;
