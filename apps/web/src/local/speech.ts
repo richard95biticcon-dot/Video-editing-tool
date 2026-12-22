@@ -47,11 +47,53 @@ export interface Heard {
 /** Said out of nowhere on music and noise, because the films it learned from end like that. */
 const INVENTED = /^(thank you( (so|very) much)?( for watching)?|thanks for watching|please subscribe|subtitles? by .*|bedankt voor het kijken|ondertiteling .*|sous-titres? .*|untertitel .*|you)[.!]*$/i;
 
+/**
+ * Moves the times of the tokens to where they belong. transformers.js 4.3 gives every token the moment the next one is heard, and says the last
+ * moment twice to fill up. Right times begin with two zeros after the `given` tokens, so a version without the mistake is left alone.
+ */
+export function onTime(times: Float32Array, given: number): void {
+  if (times.length < given + 2 || times[given + 1] === 0) return;
+  times.copyWithin(given + 1, given, times.length - 1);
+  times[given] = 0;
+}
+
+/** Shortest silence that counts as a pause. */
+const PAUSE = 0.2;
+const STEPS = 50;
+
+/** Finds where a word can really be heard. The model leaves no gaps, so every pause is inside the word before or after it. */
+function hearing(samples: Float32Array): (begin: number, end: number) => [number, number] {
+  const level = levels(samples, RATE / STEPS);
+  const sorted = level.slice().sort();
+  const share = (part: number) => sorted[Math.floor(sorted.length * part)] ?? 0;
+  const voice = share(0.98);
+  const quiet = Math.max(share(0.1) * 2.5, voice * 0.03);
+  // Music or noise under the voice hides the pauses.
+  if (quiet >= voice * 0.3) return (begin, end) => [begin, end];
+  return (begin, end) => {
+    const sounds: [number, number][] = [];
+    for (let i = Math.floor(begin * STEPS); i < Math.min(level.length, Math.ceil(end * STEPS)); i++) {
+      if (level[i]! < quiet) continue;
+      const last = sounds.at(-1);
+      if (last && i - last[1] < PAUSE * STEPS) last[1] = i + 1;
+      else sounds.push([i, i + 1]);
+    }
+    // A short sound on the far side of a pause belongs to the neighbour.
+    const short = ([from, to]: [number, number]) => to - from < 4;
+    while (sounds.length > 1 && short(sounds[0]!)) sounds.shift();
+    while (sounds.length > 1 && short(sounds.at(-1)!)) sounds.pop();
+    if (!sounds.length) return [begin, end];
+    const [first, last] = [sounds[0]![0] / STEPS, sounds.at(-1)![1] / STEPS];
+    return [first - begin >= PAUSE ? first - 0.05 : begin, end - last >= PAUSE ? last + 0.08 : end];
+  };
+}
+
 const plain = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, '').trim();
 
 /** Words of one piece in order, with times inside the recording, without inventions and loops. */
 export function wordsOf({ start, samples, words }: Heard): TranscriptWord[] {
   const length = samples.length / RATE;
+  const heard = hearing(samples);
   const said: TranscriptWord[] = [];
   for (const { text, timestamp: [from, to] } of words) {
     const clean = text.trim();
@@ -62,8 +104,8 @@ export function wordsOf({ start, samples, words }: Heard): TranscriptWord[] {
       if (last) last.text += clean;
       continue;
     }
-    const begin = Math.min(length, Math.max(last ? last.end - start : 0, from));
-    const end = Math.min(length, Math.max(begin + 0.02, to ?? begin + 0.3));
+    const earliest = Math.min(length, Math.max(last ? last.end - start : 0, from));
+    const [begin, end] = heard(earliest, Math.min(length, Math.max(earliest + 0.02, to ?? earliest + 0.3)));
     if (end > begin) said.push({ text: clean, start: start + begin, end: start + end });
   }
   const whole = said.map((w) => w.text).join(' ');

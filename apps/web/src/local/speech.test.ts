@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutAt, isSilent, LONGEST_PIECE, RATE, together, withoutLoops, wordsOf, type Heard } from './speech';
+import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, together, withoutLoops, wordsOf, type Heard } from './speech';
 
 const tone = (seconds: number, quiet: [number, number][] = []) =>
   Float32Array.from({ length: seconds * RATE }, (_, i) => (quiet.some(([from, to]) => i / RATE >= from && i / RATE < to) ? 0.0005 : 0.2) * Math.sin(i / 7));
@@ -29,6 +29,29 @@ describe('putting together', () => {
   it('gives absolute times, keeps the order and joins loose punctuation', () => {
     const words = wordsOf(heard([word(' Hello', 0.2, 0.6), word(',', 0.6, 0.6), word(' world', 0.5, 1), word(' again', 1.1, null)]));
     expect(words).toEqual([{ text: 'Hello,', start: 100.2, end: 100.6 }, { text: 'world', start: 100.6, end: 101 }, { text: 'again', start: 101.1, end: 101.4 }].map((w) => ({ ...w, start: expect.closeTo(w.start, 5), end: expect.closeTo(w.end, 5) })));
+  });
+
+  it('gives every token its own moment, not that of the next one', () => {
+    // Three tokens that were given, then: beginning, "ask", "not", "what", end.
+    const late = Float32Array.from([0, 0, 0, 0, 2, 4, 5, 5]);
+    onTime(late, 3);
+    expect([...late]).toEqual([0, 0, 0, 0, 0, 2, 4, 5]);
+    onTime(late, 3);
+    expect([...late]).toEqual([0, 0, 0, 0, 0, 2, 4, 5]);
+  });
+
+  it('takes the pause out of the word it was counted into', () => {
+    // The model says: Americans until 2.2, ask from there to 3.8, you until 4.9. Nobody speaks from 2 to 3.3 and from 4.2 to 4.86.
+    const [americans, ask, you] = wordsOf(heard([word(' Americans', 1, 2.2), word(' ask', 2.2, 3.8), word(' you', 3.8, 4.9)], tone(5, [[2, 3.3], [4.2, 4.86]])));
+    expect(americans!.end - 100).toBeCloseTo(2.08, 1);
+    expect(ask!.start - 100).toBeCloseTo(3.25, 1);
+    expect(ask!.end - 100).toBeCloseTo(3.8, 1);
+    expect(you!.end - 100).toBeCloseTo(4.28, 1);
+  });
+
+  it('leaves words alone when music hides the pauses', () => {
+    const loud = Float32Array.from(tone(5), (v, i) => (i / RATE > 2 && i / RATE < 3 ? v * 0.5 : v));
+    expect(wordsOf(heard([word(' ask', 1.9, 3.8)], loud))[0]).toEqual({ text: 'ask', start: expect.closeTo(101.9, 5), end: expect.closeTo(103.8, 5) });
   });
 
   it('drops what a model invents on noise, but keeps a real thank you', () => {

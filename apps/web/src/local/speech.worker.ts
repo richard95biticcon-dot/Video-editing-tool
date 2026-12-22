@@ -6,7 +6,7 @@ import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 import { Refusal, serve, type Tell } from './calls';
 import type { WhisperSize } from './index';
 import { MODEL_CACHE } from './models';
-import { cutAt, isSilent, LONGEST_PIECE, RATE, together, wordsOf, type Heard } from './speech';
+import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, together, wordsOf, type Heard } from './speech';
 
 /** Listens to one piece. */
 export interface Listener {
@@ -42,6 +42,14 @@ async function whisper(size: WhisperSize, tell: Tell): Promise<Listener> {
       ? new Refusal('The model for transcribing could not be downloaded from huggingface.co.', 'Check the internet connection and try again, or connect a transcription service under Settings. The model is only needed once, after that this works offline.', 'offline')
       : error;
   });
+
+  const inside = listen.model as unknown as { _extract_token_timestamps: (said: unknown, heads: unknown, frames: unknown, precision: unknown, given?: number) => { data: Float32Array } };
+  const timesOf = inside._extract_token_timestamps.bind(listen.model);
+  inside._extract_token_timestamps = (said, heads, frames, precision, given = 0) => {
+    const times = timesOf(said, heads, frames, precision, given);
+    onTime(times.data, given);
+    return times;
+  };
 
   /** The library has no language detection and would take everything for English, so the model is asked for its first word: the language. */
   const language = async (samples: Float32Array): Promise<string> => {

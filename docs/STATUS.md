@@ -18,13 +18,13 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
 | Keys, prices, limits, 72 models of 9 services, the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
-| Free models in the browser: words, people, faces, plain backgrounds, cut out by click | `apps/web/src/local` | Words (Whisper) and click cut-outs need downloads that were blocked here |
+| Free models in the browser: words, people, faces, plain backgrounds, cut out by click | `apps/web/src/local` | Words (Whisper) ran here with the smallest model on 47 seconds of real speech; the app downloads the next size up. People cut-outs have soft edges and fail on a white backdrop |
 | Timeline, preview, shortcuts, menus | `apps/web/src/editor` | |
 | Inspector | `apps/web/src/editor/inspector` | Lip sync, clean voice, restyle and sharpen with a real result |
 | Media, text, elements, effects, transitions, audio, script and captions panels, brand kit | `apps/web/src/editor/panels`, `brandkit` | The microphone |
-| Clips studio | `apps/web/src/studios/clips` | A recording longer than five minutes in the real app |
-| Ads studio | `apps/web/src/studios/ads` | AI presenters and AI video in the storyboard |
-| Copilot, generating, the price question | `apps/web/src/ai` | The real Claude. It was tried with scripted replies |
+| Clips studio | `apps/web/src/studios/clips` | A recording longer than five minutes |
+| Ads studio | `apps/web/src/studios/ads` | AI presenters and AI video in the storyboard. AI pictures for the cards are always 9:16 |
+| Copilot, generating, the price question | `apps/web/src/ai` | The real Claude. It was tried with scripted replies. The first message of a conversation costs about 12 cents, later ones much less |
 | Settings, export window, check before export | `apps/web/src/settings`, `export`, `review` | Opening the exported timeline in Premiere or Resolve |
 
 ## Next, in this order
@@ -37,12 +37,25 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 4. The features marked "Partly" and "must" in `docs/FEATURES.md`, then phase 9 in `docs/SCOPE.md`.
 5. Post texts per platform and a results table for ads: started, not connected, in `docs/drafts/ads`.
 
+## Last full check, 22 December 2026
+
+On Linux, without a graphics card and without real keys:
+- All 1479 tests, the types, and every test in the browser pass.
+- Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
+- Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
+- With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
+- Free transcription: 88 of 88 words. transformers.js 4.3 gives words the time of the next one; `onTime` in `apps/web/src/local/speech.ts` corrects it.
+
 ## Known gaps
 
 **Editing**
+- The copilot has no edit for putting one timeline inside another; pasting does it by hand.
+- The captions panel has no AI for emphasis, shortening or translating inside it. Ask the copilot.
+- Undo takes a recorded voice off the timeline; the file stays in the library. A picture or voice that arrives on an empty ad card is outside undo.
+- The window with shortcuts ("?") does not list those of the studios.
 - Changing a script does not change ads that were built from it. "Build it again" does.
 - A result of the AI goes into its clip only while the page stays open. Otherwise it is in the library.
-- Free models in the browser look at a whole file, also when the clip uses a part of it. Finding people is the exception.
+- Free models in the browser look at a whole file, also when the clip uses a part of it. Finding people is the exception: it looks at the chosen moments.
 - `set_speed` leaves linked sound alone. There is no edit for the times of single caption words, and none for changing one shape into another.
 - A split screen made for one shape has to be cropped again in another. Speakers cannot be renamed.
 - The script panel reads the timeline, not single library files.
