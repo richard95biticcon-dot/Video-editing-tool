@@ -1,0 +1,56 @@
+/** Decides who may talk to the server. It only listens on this computer, but every web page opened here could reach it too. */
+import { CLIENT_HEADER } from '@cutroom/core';
+import type { IncomingMessage } from 'node:http';
+import { ServerError } from './contracts';
+
+/** While developing, Vite serves the page and passes requests on with its own address. */
+export const DEV_PORT = 5173;
+const NAMES = ['localhost', '127.0.0.1', '[::1]'];
+
+/** Throws unless the request comes from the app itself. */
+export function checkSender({ method = 'GET', url = '/', headers }: Pick<IncomingMessage, 'method' | 'url' | 'headers'>, port: number, isUpgrade = false): void {
+  const hosts = NAMES.flatMap((name) => [`${name}:${port}`, `${name}:${DEV_PORT}`]);
+  const refuse = (what: string) => {
+    throw new ServerError('forbidden', what, `Open Cutroom at http://localhost:${port}.`, 403);
+  };
+  // A foreign site can point its own name at this computer, but the browser still says which name it used.
+  if (!hosts.includes(headers.host?.toLowerCase() ?? '')) refuse('Cutroom only answers under its own address.');
+  const changes = isUpgrade || (method !== 'GET' && method !== 'HEAD');
+  if ((changes || headers.origin) && !hosts.some((host) => headers.origin === `http://${host}`)) refuse('Only the Cutroom page itself may do this.');
+  // Browsers cannot add headers when they open a socket; there the origin has to do.
+  if (changes && !isUpgrade && !headers[CLIENT_HEADER]) refuse('Only the Cutroom page itself may do this.');
+  // Links to the app may come from anywhere. Its data is only for the app.
+  const site = headers['sec-fetch-site'];
+  if (site && site !== 'same-origin' && site !== 'none' && /^\/(api|media)(\/|$)/.test(url)) refuse('Only the Cutroom page itself may do this.');
+}
+
+export const COMMON_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'cross-origin-resource-policy': 'same-origin',
+  'referrer-policy': 'same-origin',
+  'x-frame-options': 'DENY',
+};
+
+/** Media can be a drawing with scripts inside, so nothing in it may run when someone opens it on its own. */
+export const MEDIA_POLICY = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+
+/** Where the speech and face models are downloaded from. */
+const MODELS = ['https://storage.googleapis.com', 'https://huggingface.co', 'https://cdn-lfs.huggingface.co', 'https://*.hf.co'];
+
+export function pagePolicy(port: number): string {
+  return [
+    "default-src 'self'",
+    "script-src 'self' blob: 'wasm-unsafe-eval'",
+    "worker-src 'self' blob:",
+    "style-src 'self' 'unsafe-inline'",
+    // Stock previews, product pictures and voice samples come straight from their sites.
+    "img-src 'self' blob: data: https:",
+    "media-src 'self' blob: data: https:",
+    "font-src 'self' blob: data:",
+    `connect-src 'self' blob: data: ${NAMES.slice(0, 2).map((name) => `ws://${name}:${port}`).join(' ')} ${MODELS.join(' ')}`,
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+}

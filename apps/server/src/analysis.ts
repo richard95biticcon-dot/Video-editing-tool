@@ -1,0 +1,68 @@
+/** Looks and listens through media on request: pauses, loudness, beats and cuts. */
+import type { AnalysisKind, Asset, Job } from '@cutroom/core';
+import { setTimeout as wait } from 'node:timers/promises';
+import { findBeats } from './beats';
+import { ServerError } from './contracts';
+import type { Ffmpeg } from './ffmpeg';
+import { isFinished, type JobQueue } from './jobs';
+import type { Library } from './library';
+import { PRIORITY, type Pool } from './pool';
+import { findScenes } from './scenes';
+import { measureSound, type Sound } from './sound';
+
+const DOING: Record<AnalysisKind, string> = { silence: 'Finding pauses', loudness: 'Measuring loudness', beats: 'Finding the beat', scenes: 'Finding cuts' };
+
+export class Analyzer {
+  constructor(private readonly library: Library, private readonly queue: JobQueue, private readonly ffmpeg: Ffmpeg, private readonly pool: Pool) {
+    queue.register<{ what: AnalysisKind[] }>('analyze', {
+      concurrency: 2,
+      onRestart: () => 'resume',
+      run: ({ job, state, signal, progress }) => this.run(job.projectId, job.assetId!, state.what, signal, progress),
+    });
+  }
+
+  async start(projectId: string, assetId: string, what: AnalysisKind[]): Promise<Job> {
+    const { asset } = await this.library.find(projectId, assetId);
+    if (what.some((kind) => kind !== 'scenes') && !asset.hasAudio) throw new ServerError('invalid', `"${asset.name}" has no sound to listen to.`, undefined, 422);
+    if (what.includes('scenes') && !asset.hasVideo) throw new ServerError('invalid', `"${asset.name}" is not a video, so there are no cuts to find.`, undefined, 422);
+    return this.queue.start({ projectId, kind: 'analyze', title: `${what.map((kind) => DOING[kind]).join(', ')} in "${asset.name}"`, assetId }, { what });
+  }
+
+  private async run(projectId: string, assetId: string, what: AnalysisKind[], signal: AbortSignal, progress: (value: number | null, message?: string) => void): Promise<Partial<Job>> {
+    const found: Partial<Asset> = {};
+    const notes: string[] = [];
+    let sound: Sound | undefined;
+    const listen = async () => (sound ??= await measureSound(await this.need(projectId, assetId, 'audio', signal), signal));
+    for (const [i, kind] of what.entries()) {
+      progress(i / what.length, DOING[kind]);
+      await this.pool.run(async () => {
+        if (kind === 'silence') found.silences = (await listen()).silences;
+        else if (kind === 'loudness') {
+          const { loudness } = await listen();
+          if (loudness === null) notes.push('It is silent from start to end.');
+          else found.loudness = loudness;
+        } else if (kind === 'beats') {
+          const music = await findBeats(await this.need(projectId, assetId, 'audio', signal), signal);
+          if (!music) notes.push('No steady beat was found.');
+          Object.assign(found, music ?? { beats: [], bpm: undefined });
+        } else found.scenes = await findScenes(this.ffmpeg, await this.need(projectId, assetId, 'proxy', signal), { signal });
+      }, { priority: PRIORITY.analysis, signal });
+    }
+    await this.library.change(projectId, assetId, (r) => {
+      Object.assign(r.asset, found);
+      if (r.asset.bpm === undefined) delete r.asset.bpm;
+    });
+    return notes.length ? { message: notes.join(' ') } : {};
+  }
+
+  /** The file made at import. Waits for an import that is still running. */
+  private async need(projectId: string, assetId: string, file: 'audio' | 'proxy', signal: AbortSignal): Promise<string> {
+    for (;;) {
+      const record = await this.library.find(projectId, assetId);
+      const path = this.library.path(projectId, record, file);
+      if (path) return path;
+      if (!this.queue.list(projectId).some((j) => j.kind === 'import' && j.assetId === assetId && !isFinished(j.status))) throw new ServerError('conflict', `"${record.asset.name}" could not be prepared for this.`, 'Try its import again first.', 409);
+      await wait(300, undefined, { signal });
+    }
+  }
+}

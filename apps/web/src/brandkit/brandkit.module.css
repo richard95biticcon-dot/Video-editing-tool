@@ -1,0 +1,224 @@
+.brandButton {
+  min-width: 0;
+}
+.brandButton > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+.brandButton > i {
+  display: flex;
+}
+.brandButton b {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--bg-1), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+.brandButton b + b {
+  margin-left: -2px;
+}
+
+.kit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 224px;
+  gap: 32px;
+  align-items: start;
+}
+.form {
+  display: grid;
+  min-width: 0;
+}
+.part {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.part:first-child {
+  border-top: 0;
+  padding-top: 6px;
+}
+.partHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.part h3 {
+  font-size: 13px;
+  font-weight: 650;
+}
+.partHead p {
+  color: var(--text-3);
+  margin-top: 1px;
+  text-wrap: pretty;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.colours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px 14px;
+  align-items: end;
+}
+.colours > button {
+  justify-self: start;
+}
+.colour {
+  position: relative;
+  display: grid;
+  gap: 5px;
+}
+.colour > span {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.colour > button {
+  position: absolute;
+  top: -4px;
+  right: 0;
+}
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--warn);
+}
+
+.captions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+}
+.caption {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+}
+.caption > span {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  padding: 0 6px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-3);
+}
+.caption small {
+  color: var(--text-3);
+}
+.caption:hover > span {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.caption:hover small,
+.caption[aria-checked='true'] small {
+  color: var(--text);
+}
+.caption[aria-checked='true'] > span {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.tones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: -4px;
+}
+.tones button {
+  padding: 4px 9px;
+  border-radius: 99px;
+  color: var(--text-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  text-align: left;
+}
+.tones button:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+
+.spellings {
+  display: grid;
+  gap: 6px;
+}
+.spellings li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.spellings li > svg {
+  color: var(--text-3);
+}
+.spellings li > svg,
+.spellings button,
+.voice > button:last-child:not(:first-child) {
+  flex: none;
+}
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview {
+  position: sticky;
+  top: 6px;
+  display: grid;
+  gap: 10px;
+}
+.card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 330px;
+  padding: 22px 16px;
+  border-radius: var(--radius-l);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  text-align: center;
+  overflow: hidden;
+}
+.card p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  opacity: 0.82;
+  text-wrap: balance;
+}
+.card small {
+  opacity: 0.65;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  height: 54px;
+  max-width: 100%;
+  overflow: hidden;
+}
+.logo img {
+  max-width: 130px;
+  max-height: 54px;
+  object-fit: contain;
+}
+.logo b {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.footage {
+  min-height: 84px;
+  padding: 12px;
+  background: var(--bg-3);
+}
+@media (max-width: 760px) {
+  .kit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview {
+    display: none;
+  }
+}

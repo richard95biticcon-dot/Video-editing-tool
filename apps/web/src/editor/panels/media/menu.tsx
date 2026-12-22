@@ -1,0 +1,98 @@
+/** The menu of whatever is selected in the library. */
+import type { Asset, AssetRole, Bin } from '@cutroom/core';
+import {
+  ArrowRightToLine, AudioLines, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, ListEnd, Package, PencilLine, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, Tag, Trash2, Unplug,
+} from 'lucide-react';
+import { modelsFor } from '../../../ai/generate';
+import { getProject, useProjectStore } from '../../../state/project';
+import type { MenuEntry } from '../../../ui';
+import * as act from './actions';
+import { ROLES, binPath, binsInside, byName } from './library';
+import { openFolder, openSource, setMedia } from './store';
+
+const pathName = (bins: Record<string, Bin>, bin: Bin): string => binPath(bins, bin.id).map((b) => b.name).join(' / ');
+
+function moveEntries(ids: string[]): MenuEntry[] {
+  const { bins, assets } = getProject();
+  const inside = new Set(ids.filter((id) => bins[id]).flatMap((id) => [...binsInside(bins, id)]));
+  const homes = new Set(ids.map((id) => assets[id]?.binId ?? bins[id]?.parentId ?? null));
+  const places = Object.values(bins).filter((b) => !inside.has(b.id)).map((bin) => ({ id: bin.id, name: pathName(bins, bin) })).sort(byName);
+  const here = homes.size === 1 ? [...homes][0]! : undefined;
+  return [
+    { label: 'New folder with these', icon: <FolderPlus size={14} />, run: () => act.newFolder(here ?? null, ids) },
+    'line',
+    { label: 'All media', checked: here === null, run: () => act.moveTo(ids, null) },
+    ...places.map((p): MenuEntry => ({ label: p.name, checked: here === p.id, run: () => act.moveTo(ids, p.id) })),
+  ];
+}
+
+function roleEntries(ids: string[], files: Asset[]): MenuEntry[] {
+  const roles = new Set(files.map((a) => a.role));
+  return [
+    ...(Object.entries(ROLES) as [AssetRole, string][]).map(([role, label]): MenuEntry => ({ label, checked: roles.size === 1 && roles.has(role), run: () => act.setRole(ids, role) })),
+    'line',
+    { label: 'None', checked: roles.size === 1 && roles.has(undefined), run: () => act.setRole(ids, null) },
+  ];
+}
+
+export function entriesFor(ids: string[]): MenuEntry[] {
+  const { assets, bins } = getProject();
+  const inside = act.allFiles(ids);
+  const files = inside.map((id) => assets[id]!);
+  const folders = ids.filter((id) => bins[id]);
+  if (!files.length && !folders.length) return [];
+  const [first] = files;
+  const single = ids.length === 1 && !folders.length ? first : undefined;
+  const lost = files.filter((a) => a.status === 'error' || a.status === 'offline');
+  const visual = files.filter((a) => (a.kind === 'video' || a.kind === 'image') && a.status === 'ready');
+  const heard = files.filter((a) => a.hasAudio && a.status === 'ready');
+  const pictures = files.filter((a) => a.kind === 'image' && a.status === 'ready');
+  const selected = useProjectStore.getState().selection.length > 0;
+  const hasModel = (kind: string) => modelsFor(kind === 'image' ? 'upscale-image' : 'upscale-video').length > 0;
+  const place = files.some(act.canPlace);
+
+  return [
+    ids.length === 1 && folders.length === 1 && { label: 'Open', icon: <Folder size={14} />, shortcut: 'enter', run: () => openFolder(folders[0]!) },
+    lost.length > 0 && { label: 'Try again', icon: <RefreshCw size={14} />, run: () => act.retry(lost.map((a) => a.id)) },
+    single && lost.length > 0 && { label: 'Use another file instead…', icon: <Unplug size={14} />, run: () => act.relink(single) },
+    lost.length > 0 && 'line',
+    place && { label: 'Add at the playhead', icon: <Plus size={14} />, ...(folders.length ? {} : { shortcut: 'enter' }), run: () => act.add(ids) },
+    place && { label: 'Insert and push later clips', icon: <ArrowRightToLine size={14} />, run: () => act.add(ids, 'insert') },
+    place && { label: 'Overwrite what is there', icon: <Replace size={14} />, run: () => act.add(ids, 'overwrite') },
+    place && { label: 'Add at the end', icon: <ListEnd size={14} />, run: () => act.add(ids, 'append') },
+    single?.scenes && single.scenes.length > 0 && { label: `Add shot by shot (${single.scenes.length + 1})`, icon: <Scissors size={14} />, run: () => act.addShots(single) },
+    single && act.canPlace(single) && { label: selected ? 'Replace the selected clip' : 'Replace the selected clip (select one first)', icon: <Film size={14} />, disabled: !selected, run: () => act.replaceSelected(single.id) },
+    single?.kind === 'lut' && { label: 'Use on the selected clips', icon: <Plus size={14} />, run: () => act.add(ids) },
+    single && single.status === 'ready' && single.kind !== 'lut' && single.kind !== 'font' && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
+    'line',
+    visual.length + heard.length > 0 && {
+      label: 'AI', icon: <Sparkles size={14} />, items: [
+        heard.length > 0 && { label: heard.every((a) => a.hasTranscript) ? 'Transcribed' : 'Transcribe', icon: <FileText size={14} />, disabled: heard.every((a) => a.hasTranscript), run: () => act.transcribe(heard.filter((a) => !a.hasTranscript).map((a) => a.id)) },
+        visual.length > 0 && { label: 'Cut out the background', icon: <Scissors size={14} />, run: () => act.cutOut(visual.map((a) => a.id)) },
+        single && visual.length > 0 && hasModel(single.kind) && { label: 'Sharpen', icon: <Ratio size={14} />, run: () => act.sharpen(single) },
+        single && heard.length > 0 && modelsFor('clean-voice').length > 0 && { label: 'Clean up the voice', icon: <AudioLines size={14} />, run: () => act.cleanVoice(single) },
+        single?.kind === 'image' && { label: 'Bring to life as a video…', icon: <Clapperboard size={14} />, run: () => act.animate(single.id) },
+      ],
+    },
+    visual.some((a) => a.kind === 'video') || heard.length > 0 ? {
+      label: 'Measure', icon: <Ruler size={14} />, items: [
+        heard.length > 0 && { label: 'Find the pauses', run: () => act.measureFiles(heard.map((a) => a.id), 'silence') },
+        visual.some((a) => a.kind === 'video') && { label: 'Find the shots', run: () => act.measureFiles(visual.filter((a) => a.kind === 'video').map((a) => a.id), 'scenes') },
+        heard.length > 0 && { label: 'Find the beats', run: () => act.measureFiles(heard.map((a) => a.id), 'beats') },
+      ],
+    } : null,
+    pictures.length > 0 && {
+      label: 'Use as', icon: <Image size={14} />, items: [
+        { label: pictures.length === 1 ? 'Product picture' : 'Product pictures', icon: <Package size={14} />, run: () => act.useAsProduct(pictures.map((a) => a.id)) },
+        single && { label: 'Logo', icon: <Tag size={14} />, run: () => act.useAsLogo(single.id) },
+      ],
+    },
+    files.length > 0 && { label: 'What it is', icon: <Tag size={14} />, items: roleEntries(ids, files) },
+    { label: 'Move to', icon: <FolderInput size={14} />, items: moveEntries(ids) },
+    files.length > 0 && !folders.length && { label: files.every((a) => a.favorite) ? 'Remove from favourites' : 'Favourite', icon: <Star size={14} />, run: () => act.toggleFavorite(ids) },
+    'line',
+    ids.length === 1 && { label: 'Rename', icon: <PencilLine size={14} />, shortcut: 'f2', run: () => setMedia({ renaming: ids[0]! }) },
+    files.length > 0 && !folders.length && { label: 'Details and rights…', icon: <Info size={14} />, run: () => setMedia({ dialog: { type: 'details', ids: inside } }) },
+    { label: 'Delete…', icon: <Trash2 size={14} />, tone: 'danger', shortcut: 'del', run: () => act.remove(ids) },
+  ];
+}

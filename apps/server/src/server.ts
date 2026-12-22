@@ -1,0 +1,147 @@
+/** The whole server: both halves behind one address, the web app, and an orderly start and stop. */
+import { createAdaptorServer, type HttpBindings } from '@hono/node-server';
+import { Hono, type Context } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import { existsSync, statSync } from 'node:fs';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import type { Server } from 'node:http';
+import { extname, join, sep } from 'node:path';
+import { createAi } from './ai';
+import { ServerError, type Config, type SafeFetch } from './contracts';
+import { notFound, toApiError, toServerError } from './errors';
+import { COMMON_HEADERS, DEV_PORT, checkSender, pagePolicy } from './guard';
+import { apiRoutes, fileRoutes } from './routes';
+import { sendFile } from './serve';
+import { createServices, type MediaServices } from './services';
+import { openSockets } from './sockets';
+
+export interface RunningServer {
+  services: MediaServices;
+  port: number;
+  url: string;
+  close(): Promise<void>;
+}
+
+const MAX_JSON = 200 << 20;
+const PORTS_TO_TRY = 30;
+const PAGE_TYPES: Record<string, string> = {
+  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', map: 'application/json', svg: 'image/svg+xml', png: 'image/png',
+  jpg: 'image/jpeg', webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2', ttf: 'font/ttf', wasm: 'application/wasm', webmanifest: 'application/manifest+json', txt: 'text/plain; charset=utf-8', wav: 'audio/wav', mp3: 'audio/mpeg', mp4: 'video/mp4',
+};
+
+export const addressOf = (port: number): string => `http://localhost:${port}`;
+
+/** `findPort` takes the next free port when the wanted one is in use. `fetch` replaces safeFetch, for tests. */
+export async function startServer(config: Config, options: { fetch?: SafeFetch; findPort?: boolean } = {}): Promise<RunningServer> {
+  const lock = await takeLock(config.dataDir);
+  const services = await createServices(config, options);
+  const ai = await createAi(services);
+  let port = config.port;
+  const app = createApp(services, ai.routes, () => port);
+  // Uploads and exports take as long as they take, so requests as such have no time limit.
+  const server = createAdaptorServer({ fetch: app.fetch, serverOptions: { requestTimeout: 0, keepAliveTimeout: 60_000 } }) as Server;
+  const sockets = openSockets(server, services, () => port);
+  try {
+    port = await listen(server, config, options.findPort ? PORTS_TO_TRY : 1);
+    await lock.write(port);
+    await services.open();
+  } catch (error) {
+    server.close();
+    await services.close();
+    throw error;
+  }
+  return {
+    services,
+    port,
+    url: addressOf(port),
+    async close() {
+      server.close();
+      await services.close();
+      sockets.close();
+      server.closeAllConnections();
+      await lock.release();
+    },
+  };
+}
+
+function createApp(services: MediaServices, ai: Hono, port: () => number): Hono<{ Bindings: HttpBindings }> {
+  const app = new Hono<{ Bindings: HttpBindings }>();
+  app.use(async (c, next) => {
+    checkSender(c.env.incoming, port());
+    await next();
+  });
+  app.use(async (c, next) => {
+    await next();
+    for (const [name, value] of Object.entries(COMMON_HEADERS)) c.res.headers.set(name, value);
+    if (!c.res.headers.has('cache-control')) c.res.headers.set('cache-control', 'no-store');
+  });
+  const limit = bodyLimit({ maxSize: MAX_JSON, onError: () => { throw new ServerError('too_large', 'The request is too large.', undefined, 413); } });
+  // Raw media is written to disk while it arrives and may be as large as it likes.
+  app.use('/api/*', (c, next) => (c.req.header('content-type')?.includes('json') ? limit(c, next) : next()));
+  app.route('/api', apiRoutes(services));
+  app.route('/api', ai);
+  app.route('/media', fileRoutes(services));
+  app.get('*', (c) => page(c, services.config.webDir, port()));
+  app.notFound((c) => c.json({ error: toApiError(nothingAt(c)) }, 404));
+  app.onError((error, c) => {
+    const known = toServerError(error);
+    if (known.code === 'internal') console.error(`${c.req.method} ${c.req.path} failed:`, error);
+    for (const [name, value] of Object.entries(COMMON_HEADERS)) c.header(name, value);
+    return c.json({ error: toApiError(known) }, known.status);
+  });
+  return app;
+}
+
+const nothingAt = (c: Context): ServerError => notFound(`${c.req.method} ${c.req.path}`, 'Reload the page. If that does not help, restart Cutroom.');
+
+/** Files of the web app; every other address belongs to a view inside it. */
+async function page(c: Context, webDir: string | null, port: number): Promise<Response> {
+  const { path } = c.req;
+  if (/^\/(api|media)(\/|$)/.test(path)) throw nothingAt(c);
+  if (!webDir) throw new ServerError('not_found', 'The web app has not been built.', `Run "npm start", or open http://localhost:${DEV_PORT} while "npm run dev" is running.`, 404);
+  const wanted = join(webDir, decodeURIComponent(path));
+  const isFile = wanted.startsWith(webDir + sep) && statSync(wanted, { throwIfNoEntry: false })?.isFile();
+  if (!isFile && extname(path)) throw notFound(path);
+  const file = isFile ? wanted : join(webDir, 'index.html');
+  const mime = PAGE_TYPES[extname(file).slice(1).toLowerCase()] ?? 'application/octet-stream';
+  // Vite puts a fingerprint into the names of everything under /assets.
+  return sendFile(c, { path: file, mime, cache: isFile && path.startsWith('/assets/') ? 'immutable' : 'no-cache', headers: { 'content-security-policy': pagePolicy(port) } });
+}
+
+async function listen(server: Server, { host, port }: Config, tries: number): Promise<number> {
+  for (let next = port; ; next++) {
+    const error = await new Promise<NodeJS.ErrnoException | null>((resolve) => {
+      server.once('error', resolve);
+      server.listen(next, host, () => {
+        server.off('error', resolve);
+        resolve(null);
+      });
+    });
+    if (!error) return (server.address() as { port: number }).port;
+    if (error.code !== 'EADDRINUSE' && error.code !== 'EACCES') throw error;
+    if (next - port + 1 >= tries) throw new ServerError('port', `Port ${port} is used by another program.`, 'Close that program, or choose another port, for example CUTROOM_PORT=4400.', 503);
+  }
+}
+
+/** Another server that already works on this data folder. */
+export class AlreadyRunning extends ServerError {
+  constructor(readonly url: string) {
+    super('running', `Cutroom is already running at ${url}.`, 'Use that window, or stop it first.', 409);
+  }
+}
+
+/** Two servers on one data folder would overwrite each other's work. */
+async function takeLock(dataDir: string): Promise<{ write(port: number): Promise<void>; release(): Promise<void> }> {
+  const path = join(dataDir, 'server.lock');
+  await mkdir(dataDir, { recursive: true });
+  if (existsSync(path)) {
+    const { pid, port } = await readFile(path, 'utf8').then((text) => JSON.parse(text) as { pid?: number; port?: number }).catch(() => ({ pid: 0, port: 0 }));
+    // After a crash the number may belong to any other program by now, so the server itself is asked.
+    const answer = port ? await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(2_000) }).then((r) => r.json() as Promise<{ app?: string; pid?: number }>).catch(() => null) : null;
+    if (answer?.app === 'cutroom' && answer.pid === pid) throw new AlreadyRunning(addressOf(port!));
+  }
+  return {
+    write: (port) => writeFile(path, JSON.stringify({ pid: process.pid, port })),
+    release: () => rm(path, { force: true }),
+  };
+}

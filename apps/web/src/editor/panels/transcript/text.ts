@@ -1,0 +1,212 @@
+/** Lays spoken words out as readable paragraphs, and answers questions about them by position. */
+import { isFiller, sentences, type TranscriptWord } from '@cutroom/core';
+
+/** A word on show. `index` is its place in the transcript of `assetId`; its position is its place in the list on show. */
+export interface SpokenWord extends TranscriptWord {
+  assetId: string;
+  index: number;
+  clipId?: string;
+}
+
+/** Positions of the first and last word, both included. */
+export interface Span {
+  from: number;
+  to: number;
+}
+
+export interface Run {
+  text: string;
+  /** Position of its first word. */
+  first: number;
+  /** Where each word begins in `text`. */
+  at: number[];
+}
+
+export interface Pause {
+  /** Position of the word before it. */
+  after: number;
+  seconds: number;
+}
+
+export interface Paragraph {
+  key: string;
+  first: number;
+  last: number;
+  speaker: string | undefined;
+  start: number;
+  parts: (Run | Pause)[];
+}
+
+const LONG = 55;
+
+const known = new WeakMap<TranscriptWord[], Uint32Array>();
+
+/**
+ * Which paragraph each word of a transcript belongs to. Decided once on the whole recording, so cutting a few words out
+ * of the edit changes one paragraph instead of shuffling every one that follows.
+ */
+export function paragraphsOf(words: TranscriptWord[]): Uint32Array {
+  const cached = known.get(words);
+  if (cached) return cached;
+  const out = new Uint32Array(words.length);
+  let at = 0;
+  let paragraph = 0;
+  let size = 0;
+  let previous: { speaker?: string; end: number } | undefined;
+  for (const sentence of sentences(words)) {
+    if (previous && (sentence.speaker !== previous.speaker || size >= LONG || sentence.start - previous.end > 2.5)) {
+      paragraph++;
+      size = 0;
+    }
+    out.fill(paragraph, at, at + sentence.words.length);
+    at += sentence.words.length;
+    size += sentence.words.length;
+    previous = sentence;
+  }
+  known.set(words, out);
+  return out;
+}
+
+/** `heard` holds the full transcripts the words come from. Pauses shorter than `minPause` are not shown. */
+export function layOut(words: SpokenWord[], heard: Record<string, { words: TranscriptWord[] } | undefined>, minPause: number): Paragraph[] {
+  const out: Paragraph[] = [];
+  const seen = new Map<string, number>();
+  let current: Paragraph | null = null;
+  let run: Run | null = null;
+  let place = '';
+  words.forEach((word, i) => {
+    const previous = words[i - 1];
+    const source = heard[word.assetId];
+    const next = `${word.assetId}:${source ? paragraphsOf(source.words)[word.index] : 0}`;
+    const gap = previous ? word.start - previous.end : 0;
+    if (current && gap >= minPause) {
+      current.parts.push({ after: i - 1, seconds: gap });
+      run = null;
+    }
+    if (!current || next !== place || word.index <= previous!.index) {
+      place = next;
+      const times = (seen.get(next) ?? 0) + 1;
+      seen.set(next, times);
+      current = { key: times > 1 ? `${next}#${times}` : next, first: i, last: i, speaker: word.speaker, start: word.start, parts: [] };
+      out.push(current);
+      run = null;
+    }
+    current.last = i;
+    if (!run) current.parts.push((run = { text: '', first: i, at: [] }));
+    if (run.text) run.text += ' ';
+    run.at.push(run.text.length);
+    run.text += word.text.trim();
+  });
+  return out;
+}
+
+export const isRun = (part: Run | Pause): part is Run => 'text' in part;
+
+/** Index of the last entry whose `key` is not above `value`; -1 when all are. The list must be sorted by it. */
+export function lastAtOrBelow<T>(list: readonly T[], value: number, key: (item: T) => number): number {
+  let lo = 0;
+  let hi = list.length - 1;
+  let found = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (key(list[mid]!) <= value) {
+      found = mid;
+      lo = mid + 1;
+    } else hi = mid - 1;
+  }
+  return found;
+}
+
+/** Position of the word heard at `seconds`, still lit in the short breath after it; -1 in a longer silence. */
+export function wordAt(words: readonly TranscriptWord[], seconds: number): number {
+  const at = lastAtOrBelow(words, seconds + 1e-3, (w) => w.start);
+  return at >= 0 && seconds < words[at]!.end + 0.35 ? at : -1;
+}
+
+/** The words that lie inside a stretch of time, judged by their middle, or null when nobody speaks there. */
+export function spanOf(words: readonly TranscriptWord[], start: number, end: number): Span | null {
+  const middle = (w: TranscriptWord) => (w.start + w.end) / 2;
+  const from = lastAtOrBelow(words, start - 1e-6, middle) + 1;
+  const to = lastAtOrBelow(words, end, middle);
+  return from <= to && from < words.length ? { from, to } : null;
+}
+
+export const textOf = (words: readonly TranscriptWord[], { from, to }: Span): string => words.slice(from, to + 1).map((w) => w.text.trim()).join(' ');
+
+const bare = (text: string): string => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+
+/** Every place where the words of `query` are said, ignoring case and punctuation. The last word may be unfinished. */
+export function search(words: readonly TranscriptWord[], query: string): Span[] {
+  const wanted = bare(query).split(' ').filter(Boolean);
+  if (!wanted.length) return [];
+  const spoken = words.map((w) => bare(w.text));
+  const out: Span[] = [];
+  for (let i = 0; i + wanted.length <= spoken.length; i++) {
+    if (wanted.every((part, k) => (k === wanted.length - 1 ? spoken[i + k]!.startsWith(part) : spoken[i + k] === part))) out.push({ from: i, to: i + wanted.length - 1 });
+  }
+  return out;
+}
+
+/** Runs of neighbouring words that pass a test. */
+export function spansWhere(words: readonly SpokenWord[], test: (word: SpokenWord) => boolean): Span[] {
+  const out: Span[] = [];
+  words.forEach((word, i) => {
+    if (!test(word)) return;
+    const last = out[out.length - 1];
+    if (last?.to === i - 1) last.to = i;
+    else out.push({ from: i, to: i });
+  });
+  return out;
+}
+
+export const fillersIn = (words: readonly SpokenWord[]): Span[] => spansWhere(words, (w) => isFiller(w.text));
+
+/** Below this, the transcriber was guessing. */
+export const DOUBT = 0.55;
+export const doubtsIn = (words: readonly SpokenWord[]): Span[] => spansWhere(words, (w) => w.confidence !== undefined && w.confidence < DOUBT);
+
+/** First word of the sentence before or after a position. */
+export function nextSentence(words: SpokenWord[], position: number, direction: 1 | -1): number {
+  const starts: number[] = [];
+  let at = 0;
+  for (const sentence of sentences(words)) {
+    starts.push(at);
+    at += sentence.words.length;
+  }
+  return (direction > 0 ? starts.find((s) => s > position) : starts.findLast((s) => s < position)) ?? (direction > 0 ? words.length - 1 : 0);
+}
+
+/**
+ * Spreads a corrected text over the words it replaces, as input for `fix_words`. Fewer words than before join up;
+ * extra words travel with the last one.
+ */
+export function corrections(words: readonly SpokenWord[], { from, to }: Span, text: string): { assetId: string; index: number; text: string }[] {
+  const typed = text.split(/\s+/).filter(Boolean);
+  const old = words.slice(from, to + 1);
+  if (!typed.length) return [];
+  return old.flatMap((word, i) => {
+    const next = i === old.length - 1 && typed.length > old.length ? typed.slice(i).join(' ') : (typed[i] ?? '');
+    return next === word.text.trim() ? [] : [{ assetId: word.assetId, index: word.index, text: next }];
+  });
+}
+
+/** Other places where the same thing was heard, for fixing a misheard name everywhere at once. */
+export function sameElsewhere(words: readonly SpokenWord[], span: Span): Span[] {
+  const wanted = bare(textOf(words, span));
+  if (!wanted) return [];
+  const size = span.to - span.from + 1;
+  const spoken = words.map((w) => bare(w.text));
+  const out: Span[] = [];
+  for (let i = 0; i + size <= words.length; i++) {
+    if (i + size - 1 >= span.from && i <= span.to) continue;
+    if (spoken.slice(i, i + size).join(' ') === wanted) out.push({ from: i, to: i + size - 1 });
+  }
+  return out;
+}
+
+/** How a speaker is called where people read it: transcribers say "speaker_0" or "A". */
+export function speakerName(id: string): string {
+  const number = /^(?:speaker|spk)[\s_-]*(\d+)$/i.exec(id);
+  if (number) return `Speaker ${Number(number[1]) + 1}`;
+  return /^[A-Z]$/.test(id) ? `Speaker ${id}` : id;
+}

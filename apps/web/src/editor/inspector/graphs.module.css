@@ -1,0 +1,59 @@
+.plot {
+  position: relative;
+  height: 104px;
+  padding: 7px;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  box-shadow: inset 0 0 0 1px var(--line);
+  user-select: none;
+}
+.plane {
+  position: relative;
+  height: 100%;
+  touch-action: none;
+}
+.plane > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.plane > svg > * {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+.plane .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.plane .axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.point {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--bg-0);
+  cursor: grab;
+  touch-action: none;
+}
+.point::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.point:hover,
+.point[aria-pressed='true'] {
+  background: var(--accent);
+}
+.point:active {
+  cursor: grabbing;
+}

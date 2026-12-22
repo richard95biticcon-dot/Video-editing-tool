@@ -1,0 +1,160 @@
+/** Arithmetic on pixel arrays. No canvas and no DOM, so it runs in a worker and in a test alike. */
+
+export interface Picture {
+  width: number;
+  height: number;
+  /** RGBA, colour not multiplied by alpha. */
+  data: Uint8ClampedArray;
+}
+
+/** How many pixels the slow part of a job looks at. Larger pictures are averaged down by a whole number first. */
+const STUDY_PIXELS = 2_600_000;
+
+export const studyFactor = (width: number, height: number, limit = STUDY_PIXELS): number => Math.max(1, Math.ceil(Math.sqrt((width * height) / limit)));
+
+/** Averages blocks of `factor` × `factor` pixels. The last block of a row or column may be smaller. */
+export function shrink({ width, height, data }: Picture, factor: number): Picture {
+  if (factor === 1) return { width, height, data };
+  const w = Math.ceil(width / factor);
+  const h = Math.ceil(height / factor);
+  const out = new Uint8ClampedArray(w * h * 4);
+  const sum = new Uint32Array(w * 4);
+  for (let y = 0; y < h; y++) {
+    sum.fill(0);
+    const rows = Math.min(factor, height - y * factor);
+    for (let row = 0; row < rows; row++) {
+      let from = (y * factor + row) * width * 4;
+      for (let x = 0; x < width; x++, from += 4) {
+        const to = ((x / factor) | 0) * 4;
+        sum[to]! += data[from]!;
+        sum[to + 1]! += data[from + 1]!;
+        sum[to + 2]! += data[from + 2]!;
+        sum[to + 3]! += data[from + 3]!;
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      const count = rows * Math.min(factor, width - x * factor);
+      for (let c = 0; c < 4; c++) out[(y * w + x) * 4 + c] = sum[x * 4 + c]! / count;
+    }
+  }
+  return { width: w, height: h, data: out };
+}
+
+/** Red, green and blue after a light 3 × 3 smoothing, in sixteenths of a level, so nothing is lost to rounding. */
+export function smoothed({ width, height, data }: Picture): Uint16Array {
+  const out = new Uint16Array(width * height * 3);
+  const row = (y: number) => Math.min(height - 1, Math.max(0, y)) * width;
+  for (let y = 0; y < height; y++) {
+    const above = row(y - 1);
+    const here = row(y);
+    const below = row(y + 1);
+    for (let x = 0; x < width; x++) {
+      const left = x > 0 ? x - 1 : 0;
+      const right = x < width - 1 ? x + 1 : x;
+      for (let c = 0; c < 3; c++) {
+        const column = (i: number) => data[(above + i) * 4 + c]! + 2 * data[(here + i) * 4 + c]! + data[(below + i) * 4 + c]!;
+        out[(here + x) * 3 + c] = column(left) + 2 * column(x) + column(right);
+      }
+    }
+  }
+  return out;
+}
+
+/** Mean over a square of side 2r + 1, clipped at the borders. Takes the same time for every r. */
+export function boxMean(source: Float32Array, width: number, height: number, r: number, out = new Float32Array(source.length)): Float32Array {
+  const middle = new Float32Array(source.length);
+  for (let y = 0; y < height; y++) slide(source, middle, y * width, 1, width, r);
+  for (let x = 0; x < width; x++) slide(middle, out, x, width, height, r);
+  return out;
+}
+
+function slide(from: Float32Array, to: Float32Array, start: number, step: number, length: number, r: number): void {
+  let sum = 0;
+  let count = 0;
+  for (let i = 0; i < Math.min(r, length); i++, count++) sum += from[start + i * step]!;
+  for (let i = 0; i < length; i++) {
+    if (i + r < length) {
+      sum += from[start + (i + r) * step]!;
+      count++;
+    }
+    if (i - r - 1 >= 0) {
+      sum -= from[start + (i - r - 1) * step]!;
+      count--;
+    }
+    to[start + i * step] = sum / count;
+  }
+}
+
+/** For every pixel the index of the closest marked one, or -1 when nothing is marked. Exact to a fraction of a pixel. */
+export function nearestMarked(marked: Uint8Array, width: number, height: number): Int32Array {
+  const near = new Int32Array(marked.length).fill(-1);
+  for (let i = 0; i < marked.length; i++) if (marked[i]) near[i] = i;
+  const away = (at: number, x: number, y: number) => (at < 0 ? Infinity : (at % width - x) ** 2 + (((at / width) | 0) - y) ** 2);
+  const relax = (x: number, y: number, dx: number, dy: number) => {
+    const nx = x + dx;
+    const ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= width || ny >= height) return;
+    const i = y * width + x;
+    const other = near[ny * width + nx]!;
+    if (other >= 0 && away(other, x, y) < away(near[i]!, x, y)) near[i] = other;
+  };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      relax(x, y, -1, 0);
+      relax(x, y, 0, -1);
+      relax(x, y, -1, -1);
+      relax(x, y, 1, -1);
+    }
+    for (let x = width - 1; x >= 0; x--) relax(x, y, 1, 0);
+  }
+  for (let y = height - 1; y >= 0; y--) {
+    for (let x = width - 1; x >= 0; x--) {
+      relax(x, y, 1, 0);
+      relax(x, y, 0, 1);
+      relax(x, y, 1, 1);
+      relax(x, y, -1, 1);
+    }
+    for (let x = 0; x < width; x++) relax(x, y, -1, 0);
+  }
+  return near;
+}
+
+export interface Region {
+  /** Pixels in it. */
+  size: number;
+  touchesBorder: boolean;
+  /** One pixel of it, to find it again. */
+  first: number;
+}
+
+/** Connected parts of what is marked. `of` holds 1 + the index in `regions` for every marked pixel. */
+export function regionsOf(marked: Uint8Array, width: number, height: number): { of: Int32Array; regions: Region[] } {
+  const of = new Int32Array(marked.length);
+  const stack = new Int32Array(marked.length);
+  const regions: Region[] = [];
+  for (let first = 0; first < marked.length; first++) {
+    if (!marked[first] || of[first]) continue;
+    const id = regions.length + 1;
+    const region: Region = { size: 0, touchesBorder: false, first };
+    let top = 0;
+    const add = (i: number) => {
+      if (marked[i] && !of[i]) {
+        of[i] = id;
+        stack[top++] = i;
+      }
+    };
+    add(first);
+    while (top > 0) {
+      const i = stack[--top]!;
+      const x = i % width;
+      region.size++;
+      if (x > 0) add(i - 1);
+      if (x < width - 1) add(i + 1);
+      if (i >= width) add(i - width);
+      if (i < marked.length - width) add(i + width);
+      region.touchesBorder ||= x === 0 || x === width - 1 || i < width || i >= marked.length - width;
+    }
+    regions.push(region);
+  }
+  return { of, regions };
+}

@@ -1,0 +1,331 @@
+.inspector {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding-bottom: 24px;
+}
+
+/* Sections. Names start 22px from the edge; the space before them holds the arrow of a section and the diamonds. */
+.fold {
+  border-bottom: 1px solid var(--line);
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding-right: 8px;
+  background: var(--bg-1);
+}
+.bar > button:first-child {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 6px;
+  text-align: left;
+  font-weight: 600;
+}
+.bar > button:first-child:focus-visible {
+  outline-offset: -2px;
+}
+.bar > button > svg {
+  flex: none;
+  margin-inline: -1px;
+  color: var(--text-3);
+  transition: rotate 120ms var(--ease);
+}
+.bar > button[aria-expanded='true'] > svg {
+  rotate: 90deg;
+}
+.bar > button > span {
+  flex: none;
+}
+.bar > button > i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.bar > button > small {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+.bar:hover > button > small {
+  color: var(--text-2);
+}
+.fold[data-ai] > .bar > button > span {
+  color: var(--ai-hover);
+}
+.body {
+  display: grid;
+  gap: 2px;
+  padding: 2px 12px 12px 6px;
+}
+.group {
+  border: 0;
+  margin-right: -12px;
+  margin-left: -6px;
+}
+.group > .bar {
+  position: static;
+  height: 28px;
+}
+.group > .bar > button:first-child {
+  font-weight: 500;
+  color: var(--text-2);
+}
+.group > .bar > button[aria-expanded='true'],
+.group > .bar > button:hover {
+  color: var(--text);
+}
+.group > .body {
+  padding-bottom: 8px;
+}
+
+/* While searching, whatever holds no hit steps aside. */
+.searching .fold:not(:has([data-hit])) {
+  display: none;
+}
+.nothing {
+  display: none;
+}
+.searching:not(:has([data-hit])) .nothing {
+  display: block;
+}
+
+.line {
+  position: relative;
+  padding-left: 16px;
+}
+.part {
+  padding-left: 16px;
+  min-width: 0;
+}
+
+/* Keyframes */
+.diamond {
+  position: absolute;
+  left: -3px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+.diamond > i {
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border: 1.25px solid var(--text-3);
+  border-radius: 1px;
+  opacity: 0.55;
+}
+.line:hover .diamond > i {
+  opacity: 1;
+}
+.diamond:hover {
+  background: var(--bg-3);
+}
+.diamond:hover > i {
+  border-color: var(--text);
+}
+.diamond[data-animated] > i {
+  border-color: var(--accent);
+  opacity: 1;
+}
+.diamond[aria-pressed='true'] > i {
+  background: var(--accent);
+}
+.steps {
+  flex: none;
+  display: flex;
+  margin-right: -4px;
+}
+.steps button {
+  width: 15px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  color: var(--text-2);
+}
+.steps button:hover:not(:disabled) {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.steps button:disabled {
+  opacity: 0.3;
+}
+
+/* Controls */
+.body .choice {
+  flex: 1;
+  min-width: 0;
+}
+.body .choice button {
+  min-width: 0;
+  height: 20px;
+  padding: 0 6px;
+}
+.body .select {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+.mixed {
+  color: var(--text-3);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.note {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text-3);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.note > svg {
+  flex: none;
+  translate: 0 2px;
+}
+
+/* Quick places */
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 2px 6px;
+}
+.places {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  padding: 2px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.places button {
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+.places i {
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--text-3);
+}
+.places button:hover {
+  background: var(--bg-4);
+}
+.places button:hover i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+
+/* Text */
+.words {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 420px;
+  margin: -4px;
+  padding: 4px;
+  overflow: auto;
+}
+.presets button {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-2);
+  text-align: left;
+}
+.presets button > span {
+  height: 58px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0 4px;
+  border-radius: var(--radius);
+  background: var(--bg-4);
+  text-align: center;
+}
+.presets button:hover {
+  color: var(--text);
+}
+.presets button:hover > span {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* Captions */
+.spoken {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.spoken > span {
+  display: grid;
+  justify-items: center;
+  border-radius: 5px;
+}
+.spoken button:first-child {
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 550;
+}
+.spoken button:first-child:hover {
+  background: var(--bg-3);
+}
+.spoken button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.spoken button[data-unsure] {
+  text-decoration: underline dotted var(--warn);
+  text-underline-offset: 3px;
+}
+.spoken button:last-child {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+.spoken button:last-child:hover {
+  color: var(--text);
+}
+.spoken > span[data-now] {
+  background: var(--bg-3);
+}

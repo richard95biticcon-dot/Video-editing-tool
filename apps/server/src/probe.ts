@@ -1,0 +1,246 @@
+/** Finds out what a media file holds: which tracks to use, how it is timed, and whether a browser can play it. */
+import type { AssetKind } from '@cutroom/core';
+import { ServerError } from './contracts';
+import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
+import { readHeif, readOrientation, type Still } from './still';
+
+export type Hdr = 'hlg' | 'pq' | 'wide';
+
+export interface VideoFacts {
+  /** Number of the stream in the file. */
+  index: number;
+  codec: string;
+  pixels: string;
+  /** Size and shape as shown: turned upright and with square pixels. Not rounded to even numbers. */
+  width: number;
+  height: number;
+  /** Seconds per tick as "1:15360". Copies are written on the same clock, so their times are exactly equal. */
+  timeBase: string;
+  interlaced: boolean;
+  squarePixels: boolean;
+  /** Light recorded beyond what BT.709 screens show. */
+  hdr: Hdr | null;
+  /** Tags of the YUV values. Null for RGB, which has to be converted. */
+  colour: { matrix: string; primaries: string; transfer: string } | null;
+  /** The format has room for transparency. Whether any pixel uses it is found out later. */
+  mayBeClear: boolean;
+  /** The file says it is see-through, but ffmpeg cannot get at that part. */
+  hiddenAlpha?: boolean;
+  /** Needed to see the transparency of WebM; the usual decoders drop it without a word. */
+  decoder?: string;
+}
+
+export interface Facts {
+  kind: Extract<AssetKind, 'video' | 'audio' | 'image'>;
+  ext: string;
+  mime: string;
+  /** Reader to force, for formats ffmpeg would otherwise guess from the file name. */
+  demuxer?: string;
+  /** Seconds. 0 for stills. */
+  duration: number;
+  /** When the picture ends. The sound may go on for longer. */
+  pictureEnd: number;
+  fps: number;
+  /** False when the clock of the file cannot be used as it is; every copy then starts at zero, and browsers play a copy. */
+  ownClock: boolean;
+  video: VideoFacts | null;
+  /** Streams with sound. Two when a camera recorded two microphones on separate mono tracks. */
+  audio: { index: number; codec: string }[];
+  audioCodec?: string;
+  /** Stream with the cover picture of a song. */
+  cover?: number;
+  /** Browsers can show the file itself. */
+  playable: boolean;
+}
+
+interface Stream {
+  index: number;
+  codec_type?: string;
+  codec_name?: string;
+  codec_tag_string?: string;
+  pix_fmt?: string;
+  width?: number;
+  height?: number;
+  sample_aspect_ratio?: string;
+  avg_frame_rate?: string;
+  r_frame_rate?: string;
+  time_base?: string;
+  start_time?: string;
+  duration?: string;
+  nb_frames?: string;
+  bit_rate?: string;
+  field_order?: string;
+  color_space?: string;
+  color_primaries?: string;
+  color_transfer?: string;
+  channels?: number;
+  sample_rate?: string;
+  disposition?: { default?: number; attached_pic?: number };
+  tags?: Record<string, string>;
+  side_data_list?: { rotation?: number }[];
+}
+
+interface Probed {
+  streams?: Stream[];
+  format?: { format_name?: string; start_time?: string; duration?: string; tags?: Record<string, string> };
+}
+
+const FRAME_RATES = [23.976, 24, 25, 29.97, 30, 47.952, 48, 50, 59.94, 60, 100, 119.88, 120, 240];
+const MAX_PIXELS = 300e6;
+const unsupported = (message: string, hint?: string): ServerError => new ServerError('unsupported', message, hint, 415);
+
+const number = (value: string | undefined): number | null => (value !== undefined && Number.isFinite(Number(value)) ? Number(value) : null);
+const ratio = (text: string | undefined): number => {
+  const [a = 0, b = 0] = (text ?? '').split(/[/:]/).map(Number);
+  return b > 0 ? a / b : 0;
+};
+const tag = (stream: Stream, name: string): string | undefined => Object.entries(stream.tags ?? {}).find(([key]) => key.toLowerCase() === name)?.[1];
+const clock = (text: string | undefined): number | null => {
+  const m = /^(\d+):(\d+):([\d.]+)/.exec(text ?? '');
+  return m ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) : null;
+};
+
+export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promise<Facts> {
+  const info = await ffmpeg.probe<Probed>(['-show_format', '-show_streams', ...fromUser(path, still?.demuxer)]);
+  const streams = info.streams ?? [];
+  const pictures = streams.filter((s) => s.codec_type === 'video' && !s.disposition?.attached_pic);
+  const sound = streams.filter((s) => s.codec_type === 'audio' && known(s) && (s.channels ?? 0) > 0 && Number(s.sample_rate) > 0);
+  const picture = pictures.sort((a, b) => (b.disposition?.default ?? 0) - (a.disposition?.default ?? 0) || (number(b.bit_rate) ?? 0) - (number(a.bit_rate) ?? 0) || a.index - b.index)[0];
+  if (picture && !known(picture)) throw unsupported(`The picture is stored in a format this ffmpeg does not know${picture.codec_tag_string && !picture.codec_tag_string.startsWith('[') ? ` ("${picture.codec_tag_string}")` : ''}.`, 'Update ffmpeg, or convert the file to MP4 (H.264).');
+  if (!picture && !sound.length) throw unsupported('There is no picture and no sound in this file.');
+  const video = picture ? await describe(ffmpeg, path, picture, still) : null;
+  if (video && still) return image(video, still);
+  const container = info.format?.format_name ?? '';
+  const start = number(info.format?.start_time) ?? 0;
+  const ownClock = /mov|matroska/.test(container) && Math.abs(start) < 0.5;
+  const audio = microphones(sound);
+  const { duration, pictureEnd } = await lengthOf(ffmpeg, path, info, picture, audio.length ? sound.find((s) => s.index === audio[0]!.index) : undefined, ownClock ? 0 : start);
+  if (duration <= 0 && !picture) throw unsupported('This file has no length: nothing was recorded.');
+  // A GIF with one frame is a picture; so is a video of a single frame without sound.
+  if (video && !audio.length && picture!.nb_frames === '1') return { ...image(video, { format: container, demuxer: undefined }), ...(container === 'gif' ? { ext: 'gif', mime: 'image/gif', playable: true } : { playable: false }) };
+  const cover = streams.find((s) => s.disposition?.attached_pic && known(s))?.index;
+  return {
+    kind: video ? 'video' : 'audio',
+    ...fileType(container, info.format?.tags?.major_brand, streams.map((s) => s.codec_name ?? ''), Boolean(video)),
+    duration, pictureEnd, ownClock, video, audio,
+    fps: video ? frameRate(picture!) : 0,
+    ...(audio[0] ? { audioCodec: audio[0].codec } : {}),
+    ...(cover === undefined ? {} : { cover }),
+    playable: !video || (ownClock && browserCanPlay(video)),
+  };
+}
+
+const known = (s: Stream): boolean => Boolean(s.codec_name) && s.codec_name !== 'none' && s.codec_name !== 'unknown';
+
+function image(video: VideoFacts, still: Pick<Still, 'format' | 'demuxer'>): Facts {
+  const { format, demuxer } = still;
+  const ext = format === 'jpeg' ? 'jpg' : format === 'jpegxl' ? 'jxl' : format;
+  const native = ['jpeg', 'png', 'webp', 'avif', 'gif', 'bmp'].includes(format);
+  const small = Math.max(video.width, video.height) <= 10_000 && video.width * video.height <= 60e6;
+  return {
+    kind: 'image', ext, mime: format === 'svg' ? 'image/svg+xml' : `image/${format === 'jpegxl' ? 'jxl' : format}`, ...(demuxer ? { demuxer } : {}),
+    duration: 0, pictureEnd: 0, fps: 0, ownClock: true, video, audio: [], playable: native && small,
+  };
+}
+
+async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | undefined): Promise<VideoFacts> {
+  const pixels = s.pix_fmt ?? '';
+  if (!s.width || !s.height || !pixels) throw unsupported('The size of the picture could not be read, so the file is probably damaged.', 'Try to play it in another player. If it plays there, convert it to MP4 and import that.');
+  if (s.width * s.height > MAX_PIXELS) throw unsupported(`This picture is too large (${s.width} x ${s.height}).`, 'Make it at most 16000 pixels wide and high.');
+  const heif = still && /avif|heic/.test(still.format) ? await readHeif(path) : null;
+  if (heif && heif.width * heif.height > 1.1 * s.width * s.height) throw unsupported('This ffmpeg can only read one tile of this photo.', still!.format === 'heic' ? 'Export it as JPEG. On an iPhone, Settings > Camera > Formats > Most Compatible makes it take JPEG photos.' : 'Export it as JPEG or PNG.');
+  const shape = ratio(s.sample_aspect_ratio) || 1;
+  const squarePixels = Math.abs(shape - 1) < 0.001 || Boolean(still);
+  const upright = [squarePixels ? s.width : Math.round(s.width * shape), s.height] as const;
+  const turned = still ? (await readOrientation(path, still)) > 4 : Math.abs(Math.round((s.side_data_list?.find((d) => d.rotation !== undefined)?.rotation ?? Number(s.tags?.rotate ?? 0)) / 90)) % 2 === 1;
+  const vp = /^vp[89]$/.test(s.codec_name!) && tag(s, 'alpha_mode') === '1';
+  const decoder = vp ? (s.codec_name === 'vp9' ? 'libvpx-vp9' : 'libvpx') : undefined;
+  const hdr: Hdr | null = s.color_transfer === 'arib-std-b67' ? 'hlg' : s.color_transfer === 'smpte2084' ? 'pq' : s.color_primaries === 'bt2020' && /^bt/.test(s.color_transfer ?? 'bt') ? 'wide' : null;
+  const [, tick = '1/90000'] = /^(1\/\d{1,7})$/.exec(s.time_base ?? '') ?? [];
+  return {
+    index: s.index, codec: s.codec_name!, pixels, width: turned ? upright[1] : upright[0], height: turned ? upright[0] : upright[1],
+    timeBase: tick.replace('/', ':'),
+    interlaced: ['tt', 'bb', 'tb', 'bt'].includes(s.field_order ?? ''), squarePixels, hdr,
+    colour: /rgb|bgr|gbr|pal8|xyz|^gray|^mono|^ya/.test(pixels) ? null : colourTags(s),
+    mayBeClear: vp || /^(yuva|gbrap|rgba|bgra|argb|abgr|ya\d|ayuv|vuya|pal8)/.test(pixels),
+    ...(heif?.clear ? { hiddenAlpha: true } : {}),
+    ...(decoder && (await ffmpeg.info())?.decoders.has(decoder) ? { decoder } : {}),
+  };
+}
+
+/** Files without tags are read the way browsers read them: BT.601 for small pictures, BT.709 for the rest. */
+function colourTags({ color_space: matrix, color_primaries: primaries, color_transfer: transfer, height = 0 }: Stream): VideoFacts['colour'] {
+  const usable = (value: string | undefined) => (value && !['unknown', 'reserved', 'unspecified'].includes(value) ? value : undefined);
+  const base = usable(matrix) ?? (height < 720 ? 'smpte170m' : 'bt709');
+  return { matrix: base, primaries: usable(primaries) ?? (base === 'smpte170m' || base === 'bt470bg' ? base : 'bt709'), transfer: usable(transfer) ?? 'bt709' };
+}
+
+function browserCanPlay(v: VideoFacts): boolean {
+  const plain = v.pixels === 'yuv420p' || (v.codec === 'h264' && v.pixels === 'yuvj420p');
+  return ['h264', 'vp8', 'vp9', 'av1'].includes(v.codec) && plain && !v.interlaced && !v.hdr && v.squarePixels && !v.mayBeClear;
+}
+
+function frameRate(s: Stream): number {
+  const rate = ratio(s.avg_frame_rate) || ratio(s.r_frame_rate) || 30;
+  const nearest = FRAME_RATES.reduce((best, r) => (Math.abs(r - rate) < Math.abs(best - rate) ? r : best));
+  return Math.abs(nearest / rate - 1) < 0.004 ? nearest : Math.round(rate * 1000) / 1000;
+}
+
+/** Two mono tracks are two microphones of one recording. Anything else after the first track is another language or a spare. */
+function microphones(sound: Stream[]): Facts['audio'] {
+  const order = [...sound].sort((a, b) => (b.disposition?.default ?? 0) - (a.disposition?.default ?? 0) || a.index - b.index);
+  const [first, second] = order;
+  const pair = first?.channels === 1 && second?.channels === 1 && first.sample_rate === second.sample_rate && tag(first, 'language') === tag(second, 'language');
+  return (pair ? [first, second!] : first ? [first] : []).map((s) => ({ index: s.index, codec: s.codec_name! })).sort((a, b) => a.index - b.index);
+}
+
+/** The picture decides, unless the sound goes on for clearly longer. */
+async function lengthOf(ffmpeg: Ffmpeg, path: string, info: Probed, picture: Stream | undefined, sound: Stream | undefined, zero: number): Promise<{ duration: number; pictureEnd: number }> {
+  const whole = number(info.format?.duration);
+  const end = async (s: Stream): Promise<number> => {
+    const length = number(s.duration);
+    if (length !== null && length > 0) return (number(s.start_time) ?? 0) + length - zero;
+    const written = clock(tag(s, 'duration'));
+    if (written) return written - zero;
+    // Recordings made by browsers carry no length at all, so the packets have to be counted.
+    if (whole === null || whole <= 0) return (await lastPacket(ffmpeg, path, s.index)) - zero;
+    return (number(info.format?.start_time) ?? 0) + whole - zero;
+  };
+  const [pictureEnd, soundEnd] = [picture ? await end(picture) : 0, sound ? await end(sound) : 0];
+  return { duration: Math.max(0, picture && soundEnd - pictureEnd < 0.5 ? pictureEnd : soundEnd), pictureEnd };
+}
+
+async function lastPacket(ffmpeg: Ffmpeg, path: string, index: number): Promise<number> {
+  const { packets = [] } = await ffmpeg.probe<{ packets?: { pts_time?: string; duration_time?: string }[] }>(['-select_streams', String(index), '-show_entries', 'packet=pts_time,duration_time', ...fromUser(path)], { limitMs: 600_000 });
+  const times = packets.map((p) => number(p.pts_time)).filter((t) => t !== null).sort((a, b) => a - b);
+  const last = times.at(-1) ?? 0;
+  const step = times.length > 1 ? (last - times[0]!) / (times.length - 1) : 0;
+  return last + (number(packets.at(-1)?.duration_time) || step);
+}
+
+const AUDIO: Record<string, [ext: string, mime: string]> = {
+  wav: ['wav', 'audio/wav'], w64: ['w64', 'audio/x-w64'], mp3: ['mp3', 'audio/mpeg'], flac: ['flac', 'audio/flac'], aac: ['aac', 'audio/aac'], ogg: ['ogg', 'audio/ogg'], aiff: ['aiff', 'audio/aiff'],
+  caf: ['caf', 'audio/x-caf'], amr: ['amr', 'audio/amr'], ac3: ['ac3', 'audio/ac3'], eac3: ['eac3', 'audio/eac3'],
+};
+const VIDEO: Record<string, [ext: string, mime: string]> = {
+  mpegts: ['ts', 'video/mp2t'], mpeg: ['mpg', 'video/mpeg'], avi: ['avi', 'video/x-msvideo'], flv: ['flv', 'video/x-flv'], asf: ['wmv', 'video/x-ms-wmv'], gif: ['gif', 'image/gif'], apng: ['png', 'image/apng'], mxf: ['mxf', 'application/mxf'], ogg: ['ogv', 'video/ogg'],
+};
+
+function fileType(container: string, brand: string | undefined, codecs: string[], hasPicture: boolean): { ext: string; mime: string } {
+  const name = container.split(',')[0]!;
+  let type: [string, string] | undefined;
+  if (name === 'mov') type = !hasPicture ? ['m4a', 'audio/mp4'] : brand?.startsWith('qt') ? ['mov', 'video/quicktime'] : ['mp4', 'video/mp4'];
+  else if (name === 'matroska') {
+    const web = codecs.every((codec) => ['vp8', 'vp9', 'av1', 'opus', 'vorbis', 'webvtt'].includes(codec));
+    type = web ? ['webm', hasPicture ? 'video/webm' : 'audio/webm'] : [hasPicture ? 'mkv' : 'mka', hasPicture ? 'video/x-matroska' : 'audio/x-matroska'];
+  } else type = (hasPicture ? VIDEO : AUDIO)[name];
+  const [ext, mime] = type ?? [name.replace(/\W/g, '') || 'bin', 'application/octet-stream'];
+  return { ext, mime };
+}
+
+/** Seconds and frames of a file this server made. */
+export async function measure(ffmpeg: Ffmpeg, path: string): Promise<{ frames: number; duration: number }> {
+  const { streams = [], format } = await ffmpeg.probe<Probed>(['-select_streams', 'v:0', '-show_entries', 'stream=nb_frames,start_time,duration:format=duration', ...fromUs(path)]);
+  const [s] = streams;
+  return { frames: Number(s?.nb_frames ?? 0), duration: (number(s?.start_time) ?? 0) + (number(s?.duration) ?? number(format?.duration) ?? 0) };
+}

@@ -1,0 +1,96 @@
+/** Free, without a key and without the internet: sounds, music and a placeholder voice made on this computer, and models that run in the browser. */
+import type { Capability, ModelInput } from '@cutroom/core';
+import { ServerError } from '../../contracts';
+import { makeMusic, moodFor, moods, type MoodName } from '../local/music';
+import { SOUNDS, makeSound, soundFor, type SoundName } from '../local/sounds';
+import { speakLocally } from '../local/speech';
+import { WavWriter } from '../local/wav';
+import { LANGUAGE, NOTHING, SEED, amount, line, oneOf, seconds, type Ask, type Model, type Vendor } from '../model';
+
+const SOUND_NAMES = Object.entries(SOUNDS).map(([value, { label }]) => [value, label] as [string, string]);
+const WHATEVER_FITS: [string, string] = ['auto', 'From the description'];
+
+function soundOf({ params, prompt }: Ask): SoundName {
+  const name = params.sound === 'auto' ? soundFor(prompt) : (params.sound as SoundName);
+  if (!name) throw new ServerError('invalid', prompt ? `“${prompt.slice(0, 80)}” is not one of the built-in sounds.` : 'No sound was picked.', `Pick one of these: ${SOUND_NAMES.map(([, label]) => label.toLowerCase()).join(', ')}. A service such as ElevenLabs can make any sound from a description.`, 422);
+  return name;
+}
+
+const base = { provider: 'local', tier: 'standard', price: null, free: true } as const;
+const inBrowser = (id: string, capability: Capability, name: string, about: string, input: ModelInput, params: Model['params'], isDefault = false): Model => ({
+  ...base, id, capability, name, about, params, needsPrompt: false, inputs: { required: [input], optional: [] }, inBrowser: true, ...(isDefault && { isDefault }),
+});
+
+export const local: Vendor = {
+  id: 'local',
+  name: 'This computer',
+  unlocks: 'Free sounds, music, a placeholder voice, captions and cut-outs',
+  keyUrl: '',
+  keyHint: '',
+  dashboard: '',
+  env: [],
+  slots: 1,
+  connect: () => ({ bases: [], headers: {} }),
+  test: async () => 'This needs no key.',
+  models: [
+    {
+      ...base, id: 'local/sound-effects', capability: 'sound-effect', name: 'Built-in sounds', isDefault: true, needsPrompt: false, inputs: NOTHING,
+      about: 'Eleven classics for ads and tutorials, ready in a moment: whoosh, pop, click, ding, cash register, riser, impact, camera shutter, typing, error and success.',
+      params: [
+        oneOf('sound', 'Sound', 'auto', [WHATEVER_FITS, ...SOUND_NAMES]),
+        amount('seconds', 'Length (seconds)', 0, 0, 10, 0.05, '0 is the natural length of the sound.'),
+        amount('brightness', 'Brightness', 0.5, 0, 1, 0.05, 'Low is dull and soft, high is sharp.'),
+        SEED,
+      ],
+      check: (ask) => void soundOf(ask),
+      async run(task) {
+        const { left, right } = makeSound(soundOf(task), { seconds: Number(task.params.seconds), brightness: Number(task.params.brightness), seed: Number(task.params.seed) || 1 });
+        const path = task.temp('wav');
+        const writer = await WavWriter.create(path);
+        await writer.write(left, right).finally(() => writer.close());
+        return { media: { path } };
+      },
+    },
+    {
+      ...base, id: 'local/music', capability: 'music', name: 'Built-in music', isDefault: true, needsPrompt: false, inputs: NOTHING,
+      about: 'Simple beds that sit well under a voice, in any length and with a proper ending. Cuts can snap to their beats exactly. Yours to use anywhere.',
+      params: [
+        oneOf('mood', 'Mood', 'auto', [WHATEVER_FITS, ...moods.map(({ value, label, about }) => [value, `${label}: ${about}`] as [string, string])]),
+        seconds(30, 5, 600, 0.1),
+        amount('bpm', 'Tempo (beats per minute)', 0, 0, 180, 1, '0 picks one that suits the mood and ends exactly in time.'),
+        SEED,
+      ],
+      check({ params }) {
+        if (params.bpm && Number(params.bpm) < 60) throw new ServerError('invalid', 'That tempo is too slow.', 'Use 60 to 180 beats per minute, or 0 to leave it open.', 422);
+      },
+      async run(task) {
+        const { params, prompt, signal } = task;
+        const mood = params.mood === 'auto' ? (moodFor(prompt) ?? 'upbeat') : (params.mood as MoodName);
+        const path = task.temp('wav');
+        const { bpm, beats } = await makeMusic(path, { mood, seconds: Number(params.seconds), bpm: Number(params.bpm), seed: Number(params.seed) || 1 + Math.floor(Math.random() * 1e6), signal, progress: (done) => task.progress(done) });
+        return { media: { path }, patch: { bpm, beats } };
+      },
+    },
+    {
+      ...base, id: 'local/scratch-voice', capability: 'voiceover', name: 'Scratch voice', tier: 'fast', isDefault: true, needsPrompt: true, inputs: NOTHING,
+      about: 'Placeholder: the robotic voice of your computer. Good for finding the timing of a cut for free, not for publishing. Caption times are estimated.',
+      params: [amount('speed', 'Speed', 1, 0.7, 1.5, 0.05)], limits: { prompt: 10_000 },
+      async run(task) {
+        const path = task.temp('wav');
+        const { words } = await speakLocally(task.ffmpeg, task.prompt, path, { speed: Number(task.params.speed), temp: task.temp, signal: task.signal });
+        return { media: { path }, words };
+      },
+    },
+    inBrowser('local/whisper', 'transcribe', 'Whisper in your browser', 'Free and private: nothing leaves your computer. Slower than a service, and it does not tell speakers apart. The first run downloads the model.', 'audio', [
+      LANGUAGE,
+      oneOf('size', 'Model', 'base', [['tiny', 'Tiny, fastest'], ['base', 'Base'], ['small', 'Small, most accurate']]),
+    ], true),
+    inBrowser('local/person-matte', 'remove-video-background', 'Person cut-out in your browser', 'Free: cuts people out of a video. It knows people only, no products or pets, and fine hair stays a little rough.', 'video', [], true),
+    inBrowser('local/magic-cut', 'remove-background', 'Magic cut', 'Free: click on the thing you want to keep. Works in front of busy backgrounds, one object at a time.', 'image', [
+      line('points', 'Points', '0.5,0.5', 'Where to click, as x,y from 0 to 1, separated by semicolons. A minus in front marks something to leave out.'),
+    ]),
+    inBrowser('local/flat-background', 'remove-background', 'Plain backdrop remover', 'Free and exact for product photos on white or another plain colour. Not for busy backgrounds.', 'image', [
+      amount('tolerance', 'Tolerance', 0.12, 0, 1, 0.01, 'Higher also removes shadows and uneven light, and may eat into the product.'),
+    ], true),
+  ],
+};

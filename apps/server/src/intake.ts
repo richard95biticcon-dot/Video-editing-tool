@@ -1,0 +1,344 @@
+/** The ways media gets into a project: uploads, folders, links to files on this computer, addresses on the web and cut-outs. */
+import { isId, makeAsset, makeId, type Asset, type AssetRole, type Bin, type Cue, type ImportResult, type TranscriptWord } from '@cutroom/core';
+import { mkdir, readdir, realpath, rm, stat } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { basename, extname, isAbsolute, join } from 'node:path';
+import type { Readable } from 'node:stream';
+import { setTimeout as wait } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
+import { estimateWords } from './ai/words';
+import { ServerError, type SafeFetch } from './contracts';
+import type { Converter } from './convert';
+import { toServerError } from './errors';
+import { linkOrCopy, moveInto, receive, tempPath } from './files';
+import { describe, settle, type Importer } from './importer';
+import type { JobQueue } from './jobs';
+import type { AssetRecord, Library } from './library';
+import type { MediaService } from './media';
+import type { Paths } from './paths';
+import { measure, probe } from './probe';
+import type { Projects } from './projects';
+import { sniff } from './sniff';
+
+export interface Arrival {
+  name: string;
+  /** Folder path inside a dropped folder, without the file name. */
+  path?: string;
+  role?: AssetRole;
+  binId?: string | null;
+}
+
+type Response = Awaited<ReturnType<SafeFetch>>;
+
+const MAX_LINKED = 5_000;
+const MAX_DEPTH = 8;
+const AT_ONCE = 4;
+/** A subtitle file is small and often arrives before the video it belongs to. */
+const SUBTITLES_WAIT_MS = 1_500;
+const SUBTITLES_KEEP_MS = 10 * 60_000;
+
+const SYSTEM_FILE = /^(\.DS_Store|\._.*|Thumbs\.db|ehthumbs\.db|desktop\.ini|Icon\r|\.localized|\.directory)$/i;
+const UNFINISHED = /^(~\$|\.~lock)|\.(tmp|part|partial|crdownload|download|opdownload)$/i;
+
+/** Why a file is left out without even looking inside. */
+function junk(name: string, path = ''): string | null {
+  if (SYSTEM_FILE.test(name)) return 'This is a file the system keeps for itself, not media.';
+  if (UNFINISHED.test(name)) return 'This is an unfinished or temporary file.';
+  if (name.startsWith('.') || path.split(/[\\/]/).some((part) => /^\.[^./]/.test(part))) return 'This is a hidden file.';
+  return null;
+}
+
+const tidyName = (name: string): string => (name.split(/[\\/]/).at(-1) ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 200) || 'Untitled';
+const stem = (name: string): string => tidyName(name).slice(0, -extname(tidyName(name)).length || undefined).toLowerCase();
+const only = (assets: Asset[], bins: Bin[] = []): ImportResult => ({ assets, bins, skipped: [] });
+const skip = (name: string, reason: string): ImportResult => ({ assets: [], bins: [], skipped: [{ name, reason }] });
+
+export class Intake {
+  /** Bins made for folders. Several files of one folder arrive before the browser has saved the first bin. */
+  private readonly made = new Map<string, Map<string, Bin>>();
+  private readonly arriving = new Set<{ projectId: string; stem: string; done: Promise<unknown> }>();
+  private readonly subtitles = new Set<{ projectId: string; stem: string; cues: Cue[] }>();
+  /** Downloads whose answer has begun, on their way from the request to the job. */
+  private readonly begun = new Map<string, { response: Response; stop: AbortController }>();
+
+  constructor(
+    private readonly paths: Paths, private readonly library: Library, private readonly projects: Projects, private readonly media: MediaService,
+    private readonly importer: Importer, private readonly convert: Converter, private readonly queue: JobQueue,
+  ) {
+    importer.redownload = (projectId, record) => this.queueDownload(projectId, record.asset, record.url!);
+    queue.register<{ url: string }>('download', {
+      concurrency: 3,
+      onRestart: () => 'resume',
+      run: ({ job, state, signal, progress }) => this.download(job.projectId, job.assetId!, state.url, signal, progress),
+    });
+  }
+
+  async upload(projectId: string, body: Readable, arrival: Arrival): Promise<ImportResult> {
+    const name = tidyName(arrival.name);
+    const reason = junk(name, arrival.path);
+    if (reason) return skip(name, reason);
+    const temp = await this.incoming(projectId);
+    const work = (async () => {
+      try {
+        await receive(body, temp);
+        return await this.take(projectId, temp, { ...arrival, name });
+      } finally {
+        await rm(temp, { force: true });
+      }
+    })();
+    const entry = { projectId, stem: stem(name), done: work.catch(() => {}) };
+    if (!isSubtitleName(name)) this.arriving.add(entry);
+    return work.finally(() => this.arriving.delete(entry));
+  }
+
+  /** Links a file, or everything in a folder. The files are only ever read; what is made from them goes into the project. */
+  async link(projectId: string, typed: string): Promise<ImportResult> {
+    await this.library.all(projectId);
+    const start = await findPath(typed);
+    const info = await stat(start).catch(() => null);
+    if (!info) throw new ServerError('not_found', `There is nothing at ${start}.`, 'Check the path. You can drag a file into a terminal window to see its full path.', 404);
+    const skipped: ImportResult['skipped'] = [];
+    const files = info.isDirectory() ? await walk(start, basename(start), skipped) : [{ path: start, folder: '' }];
+    const linked = new Set([...(await this.library.all(projectId)).values()].flatMap((r) => (r.linked && !r.trashedAt ? [r.linked.path] : [])));
+    const results: ImportResult[] = [];
+    // Subtitles last, when the media they belong to is there.
+    const order = [...files.filter((f) => !isSubtitleName(f.path)), ...files.filter((f) => isSubtitleName(f.path))];
+    let next = 0;
+    const worker = async () => {
+      for (let file = order[next++]; file; file = order[next++]) {
+        const name = tidyName(basename(file.path));
+        if (linked.has(file.path)) results.push(skip(name, 'It is already in this project.'));
+        else results.push(await this.take(projectId, file.path, { name, path: file.folder }, true));
+      }
+    };
+    await Promise.all(Array.from({ length: AT_ONCE }, worker));
+    const bins = new Map(results.flatMap((r) => r.bins).map((bin) => [bin.id, bin]));
+    return { assets: results.flatMap((r) => r.assets), bins: [...bins.values()], skipped: [...skipped, ...results.flatMap((r) => r.skipped)] };
+  }
+
+  async url(projectId: string, { url, name, role, binId }: { url: string } & Partial<Arrival>): Promise<ImportResult> {
+    await this.library.all(projectId);
+    const stop = new AbortController();
+    const response = await this.media.request(url.trim(), undefined, stop.signal);
+    const type = response.headers.get('content-type')?.split(';')[0]!.trim().toLowerCase() ?? '';
+    if (type.includes('html')) {
+      stop.abort();
+      throw new ServerError('unsupported', 'That address is a web page, not a media file.', 'Copy the address of the picture or video itself, or download it in your browser and drop it here.', 415);
+    }
+    const title = tidyName(name || nameOf(response));
+    const kind = /^(video|audio|image)\//.exec(type)?.[1] ?? (/\.(png|jpe?g|webp|gif|avif|svg)$/i.test(title) ? 'image' : /\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(title) ? 'audio' : 'video');
+    const asset = await this.media.reserve(projectId, { kind: kind as Asset['kind'], name: title, binId: binId ?? null, ...(role ? { role } : {}) }, { url: response.url });
+    this.begun.set(asset.id, { response, stop });
+    await this.queueDownload(projectId, asset, response.url);
+    return only([asset]);
+  }
+
+  /** Makes a see-through copy of a video from a matte the browser worked out. The picture itself is shared, not copied. */
+  async cutout(projectId: string, assetId: string, body: Readable, name?: string): Promise<ImportResult> {
+    const source = await this.library.find(projectId, assetId);
+    const { facts, asset } = source;
+    if (!facts?.video || facts.kind !== 'video' || !source.files.proxy) throw new ServerError('conflict', `"${asset.name}" is not ready for this yet.`, 'Wait until its import has finished.', 409);
+    const temp = await this.incoming(projectId);
+    try {
+      await receive(body, temp);
+      const matte = await probe(this.convert.ffmpeg, temp).catch(() => null);
+      if (matte?.video?.codec !== 'h264' || matte.video.pixels !== 'yuv420p') throw new ServerError('invalid', 'The cut-out did not arrive as a video that can be used.', 'Run the background removal again.', 422);
+      const [made, wanted] = await Promise.all([measure(this.convert.ffmpeg, temp), this.media.file(projectId, assetId, 'proxy').then((path) => measure(this.convert.ffmpeg, path))]);
+      if (made.frames !== wanted.frames) throw new ServerError('invalid', `The cut-out has ${made.frames} frames, but the video has ${wanted.frames}.`, 'Run the background removal again.', 422);
+      return only([await this.addCutout(projectId, source, temp, name)]);
+    } finally {
+      await rm(temp, { force: true });
+    }
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+
+  private async addCutout(projectId: string, source: AssetRecord, matte: string, name?: string): Promise<Asset> {
+    const id = makeId('ast');
+    const [from, to] = [this.library.folder(projectId, source.asset.id), this.library.folder(projectId, id)];
+    await mkdir(to, { recursive: true });
+    const { poster: _poster, matte: _matte, ...shared } = source.files;
+    for (const [file, stored] of Object.entries(shared)) if (file !== 'original' || !source.linked) await linkOrCopy(join(from, stored), join(to, stored));
+    await moveInto(matte, join(to, 'matte.mp4'));
+    const { asset } = source;
+    const files = { ...shared, matte: 'matte.mp4', poster: 'poster.png' };
+    await this.convert.cutoutPoster(join(to, shared.proxy!), join(to, 'matte.mp4'), Math.min(1, asset.duration * 0.1), asset, join(to, 'poster.png'));
+    const { description: _description, hasTranscript: _hasTranscript, ...facts } = asset;
+    return this.library.add(projectId, {
+      ...source, files, clear: true, edition: 0,
+      asset: {
+        ...facts, id, name: tidyName(name || `${asset.name.replace(/\.[^.]+$/, '')} cut-out`), createdAt: Date.now(), hasAlpha: true, role: 'cutout', status: 'ready',
+        ai: { provider: 'local', model: 'background removal in the browser', capability: 'remove-video-background', sourceAssetIds: [asset.id] },
+      },
+    });
+  }
+
+  /** Adds a file that is complete on disk. What cannot be used is reported, not thrown, so that the rest of a folder goes on. */
+  private async take(projectId: string, file: string, arrival: Arrival, linked = false): Promise<ImportResult> {
+    const { name } = arrival;
+    try {
+      const found = await sniff(file);
+      if (found.type === 'subtitles') return await this.takeSubtitles(projectId, name, found.cues);
+      const facts = await this.media.identify(file);
+      const bins = await this.binsFor(projectId, arrival);
+      const info = await stat(file);
+      const id = makeId('ast');
+      const stored = `original.${facts.ext}`;
+      const asset = makeAsset({
+        kind: 'video', ...('audio' in facts ? describe(facts, info.size) : { ...facts.asset, sizeBytes: info.size }), id, name, status: 'processing',
+        binId: bins.at(-1)?.id ?? arrival.binId ?? null, ...(arrival.role ? { role: arrival.role } : {}), ...(linked ? { linkedPath: file } : {}),
+      });
+      const record: AssetRecord = {
+        asset, files: { original: stored }, edition: 0, bins, ...('audio' in facts ? { facts } : {}),
+        ...(linked ? { linked: { path: file, sizeBytes: info.size, mtimeMs: Math.round(info.mtimeMs) } } : {}),
+      };
+      if (!('audio' in facts)) settle(record);
+      if (!linked) {
+        await mkdir(this.library.folder(projectId, id), { recursive: true });
+        await moveInto(file, join(this.library.folder(projectId, id), stored));
+      }
+      await this.library.add(projectId, record);
+      const started = await this.importer.start(projectId, id);
+      return only([(await this.claimSubtitles(projectId, started)) ?? started], bins);
+    } catch (error) {
+      const { code, message, hint } = toServerError(error);
+      if (!['unsupported', 'ffmpeg', 'timeout'].includes(code) && !(linked && code === 'no_access')) throw error;
+      return skip(name, [message, hint].filter(Boolean).join(' '));
+    }
+  }
+
+  private async incoming(projectId: string): Promise<string> {
+    await this.library.all(projectId);
+    const folder = this.paths.project(projectId, 'incoming');
+    await mkdir(folder, { recursive: true });
+    return tempPath(join(folder, makeId('ast')));
+  }
+
+  /** The chain of bins that matches a folder path, reusing the ones that are there. */
+  private async binsFor(projectId: string, { path = '', binId = null }: Arrival): Promise<Bin[]> {
+    const names = path.split(/[\\/]+/).map((part) => part.normalize('NFC').trim()).filter((part) => part && !/^\.+$/.test(part)).slice(0, MAX_DEPTH);
+    if (!names.length) return [];
+    const saved = await this.projects.bins(projectId);
+    const made = this.made.get(projectId) ?? new Map<string, Bin>();
+    this.made.set(projectId, made);
+    const chain: Bin[] = [];
+    let parentId = isId(binId, 'bin') ? binId : null;
+    for (const name of names.map((n) => n.slice(0, 100))) {
+      const key = JSON.stringify([parentId, name]);
+      const fits = (bin: Bin | undefined) => bin?.name === name && bin.parentId === parentId;
+      const remembered = made.get(key);
+      const bin = Object.values(saved).find(fits) ?? (remembered && (!saved[remembered.id] || fits(saved[remembered.id])) ? remembered : { id: makeId('bin'), name, parentId });
+      made.set(key, bin);
+      chain.push(bin);
+      parentId = bin.id;
+    }
+    return chain;
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Subtitles
+
+  private async takeSubtitles(projectId: string, name: string, cues: Cue[]): Promise<ImportResult> {
+    // "talk.en.srt" belongs to "talk.mp4".
+    const names = [stem(name), stem(stem(name))];
+    const match = async () => {
+      const media = [...(await this.library.all(projectId)).values()].filter((r) => !r.trashedAt && r.asset.hasAudio && names.includes(stem(r.asset.name)));
+      return media.sort((a, b) => b.asset.createdAt - a.asset.createdAt)[0];
+    };
+    let media = await match();
+    for (const end = Date.now() + SUBTITLES_WAIT_MS; !media && Date.now() < end; media = await match()) {
+      const coming = [...this.arriving].find((a) => a.projectId === projectId && names.includes(a.stem));
+      await (coming ? coming.done : wait(50));
+    }
+    if (media) return only([await this.media.setTranscript(projectId, media.asset.id, { assetId: media.asset.id, language: 'und', provider: 'file', words: toWords(cues) })]);
+    const waiting = { projectId, stem: names.at(-1)!, cues };
+    this.subtitles.add(waiting);
+    setTimeout(() => this.subtitles.delete(waiting), SUBTITLES_KEEP_MS).unref();
+    return skip(name, `Subtitles are added to the video or sound file with the same name, and there is none called "${stem(name)}". Import that file next, or rename this one.`);
+  }
+
+  private async claimSubtitles(projectId: string, asset: Asset): Promise<Asset | null> {
+    const found = asset.hasAudio && [...this.subtitles].find((s) => s.projectId === projectId && s.stem === stem(asset.name));
+    if (!found) return null;
+    this.subtitles.delete(found);
+    return this.media.setTranscript(projectId, asset.id, { assetId: asset.id, language: 'und', provider: 'file', words: toWords(found.cues) });
+  }
+
+  // -------------------------------------------------------------------------------------------------------------------
+  // Downloads
+
+  private async queueDownload(projectId: string, asset: Asset, url: string): Promise<void> {
+    await this.queue.start({ projectId, kind: 'download', title: `Downloading "${asset.name}"`, assetId: asset.id }, { url });
+  }
+
+  private async download(projectId: string, assetId: string, url: string, signal: AbortSignal, progress: (value: number | null, message?: string) => void): Promise<void> {
+    const begun = this.begun.get(assetId);
+    this.begun.delete(assetId);
+    if (begun) signal.addEventListener('abort', () => begun.stop.abort(signal.reason), { once: true });
+    const response = begun?.response ?? (await this.media.request(url, undefined, signal));
+    const total = Number(response.headers.get('content-length')) || 0;
+    const temp = await this.incoming(projectId);
+    try {
+      await this.media.download(response, temp, (bytes) => progress(total ? bytes / total : null, `${(bytes / 1e6).toFixed(1)}${total ? ` of ${(total / 1e6).toFixed(1)}` : ''} MB`));
+      signal.throwIfAborted();
+      await this.media.store(projectId, assetId, temp);
+    } finally {
+      await rm(temp, { force: true });
+    }
+  }
+}
+
+const isSubtitleName = (name: string): boolean => /\.(srt|vtt)$/i.test(name);
+
+const toWords = (cues: Cue[]): TranscriptWord[] => cues.flatMap((cue) => estimateWords(cue.text, cue.end - cue.start).map((w) => ({ ...w, start: cue.start + w.start, end: cue.start + w.end })));
+
+/** Paths are pasted in every form: with quotes, with escaped spaces, as file:// address, or with ~ for the home folder. */
+async function findPath(typed: string): Promise<string> {
+  let path = typed.trim().replace(/^(["'])(.*)\1$/, '$2');
+  if (/^file:\/\//i.test(path)) path = fileURLToPath(path);
+  if (path === '~' || /^~[\\/]/.test(path)) path = join(homedir(), path.slice(1));
+  if (!isAbsolute(path)) throw new ServerError('invalid', 'Give the full path of the file or folder.', process.platform === 'win32' ? 'For example C:\\Videos\\shoot.' : 'For example /Users/you/Movies/shoot.', 422);
+  if (process.platform !== 'win32' && path.includes('\\') && !(await stat(path).catch(() => null))) path = path.replace(/\\(.)/g, '$1');
+  return realpath(path).catch(() => path);
+}
+
+async function walk(root: string, folder: string, skipped: ImportResult['skipped']): Promise<{ path: string; folder: string }[]> {
+  const files: { path: string; folder: string }[] = [];
+  const visit = async (here: string, shown: string, depth: number): Promise<void> => {
+    const entries = await readdir(here, { withFileTypes: true }).catch((error) => {
+      skipped.push({ name: shown, reason: toServerError(error).message });
+      return [];
+    });
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))) {
+      const path = join(here, entry.name);
+      const reason = junk(entry.name);
+      // Links are followed for files only, because a link to a folder can lead round in circles.
+      const isFile = entry.isFile() || (entry.isSymbolicLink() && (await stat(path).then((s) => s.isFile(), () => false)));
+      if (reason) skipped.push({ name: entry.name, reason });
+      else if (entry.isDirectory()) {
+        if (depth < 20) await visit(path, `${shown}/${entry.name}`, depth + 1);
+      } else if (isFile) {
+        if (files.length < MAX_LINKED) files.push({ path, folder: shown });
+        else skipped.push({ name: entry.name, reason: `Only the first ${MAX_LINKED} files of a folder are linked at once.` });
+      }
+    }
+  };
+  await visit(root, folder, 0);
+  return files;
+}
+
+function nameOf({ url, headers }: Response): string {
+  const disposition = headers.get('content-disposition') ?? '';
+  const encoded = /filename\*\s*=\s*[\w-]*'[^']*'([^;]+)/i.exec(disposition)?.[1];
+  const plain = /filename\s*=\s*"?([^";]+)/i.exec(disposition)?.[1];
+  const last = new URL(url).pathname.split('/').filter(Boolean).at(-1);
+  for (const candidate of [encoded, plain, last]) {
+    if (!candidate) continue;
+    try {
+      return decodeURIComponent(candidate);
+    } catch {
+      return candidate;
+    }
+  }
+  return new URL(url).hostname;
+}

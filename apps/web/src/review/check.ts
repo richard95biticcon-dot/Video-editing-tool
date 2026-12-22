@@ -1,0 +1,27 @@
+import type { Project, Transcripts } from '@cutroom/core';
+import { readContext, type Rule } from './context';
+import { worstFirst, type Finding } from './finding';
+import { captionRules } from './rules/captions';
+import { claimRules } from './rules/claims';
+import { hookRules } from './rules/hook';
+import { mediaRules } from './rules/media';
+import { pictureRules } from './rules/picture';
+import { platformRules } from './rules/platform';
+import { rightsRules } from './rules/rights';
+import { soundRules } from './rules/sound';
+import { titleRules } from './rules/titles';
+import { wordingRules } from './rules/wording';
+
+const RULES: Rule[] = [...mediaRules, ...pictureRules, ...titleRules, ...captionRules, ...wordingRules, ...soundRules, ...hookRules, ...platformRules, ...claimRules, ...rightsRules];
+
+/**
+ * What a careful editor would point out before a video goes out, worst first. Reads only the document, so it is quick,
+ * free and works offline. It cannot see the pictures themselves.
+ */
+export function reviewSequence(project: Project, sequenceId: string, transcripts: Transcripts, now = Date.now()): Finding[] {
+  const seq = project.sequences[sequenceId];
+  if (!seq) return [];
+  const context = readContext(project, seq, transcripts, now);
+  if (!context.end) return [{ id: 'empty', severity: 'blocker', area: 'media', title: 'This sequence is empty', detail: 'Put a clip on the timeline first.' }];
+  return worstFirst(RULES.flatMap((rule) => rule(context)));
+}

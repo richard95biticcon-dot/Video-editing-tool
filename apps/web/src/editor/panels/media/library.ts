@@ -1,0 +1,140 @@
+/** What the library shows: which files, in which order, in which folder, and where each one is used. */
+import type { Asset, AssetKind, AssetRole, Bin, Project } from '@cutroom/core';
+import { matches } from '../match';
+
+export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font' };
+export const ROLES: Record<AssetRole, string> = {
+  'talking-head': 'Talking to camera', broll: 'B-roll', product: 'Product', testimonial: 'Testimonial', 'screen-recording': 'Screen recording', voiceover: 'Voiceover',
+  music: 'Music', sfx: 'Sound effect', logo: 'Logo', cutout: 'Cutout', reference: 'Reference', export: 'Export',
+};
+
+export interface Filters {
+  kind: AssetKind | null;
+  role: AssetRole | null;
+  use: 'used' | 'unused' | null;
+  ai: boolean;
+  favorite: boolean;
+  /** Failed, missing, or no longer allowed to be used. */
+  trouble: boolean;
+}
+export const NO_FILTERS: Filters = { kind: null, role: null, use: null, ai: false, favorite: false, trouble: false };
+export const filtered = (f: Filters): boolean => Boolean(f.kind || f.role || f.use || f.ai || f.favorite || f.trouble);
+
+export type SortKey = 'newest' | 'oldest' | 'name' | 'length' | 'size' | 'kind';
+export const SORTS: Record<SortKey, string> = { newest: 'Newest first', oldest: 'Oldest first', name: 'Name', length: 'Longest first', size: 'Largest first', kind: 'Kind' };
+
+export const byName = (a: { name: string }, b: { name: string }): number => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
+const KIND_ORDER = Object.keys(KINDS);
+const ORDER: Record<SortKey, (a: Asset, b: Asset) => number> = {
+  newest: (a, b) => b.createdAt - a.createdAt || byName(a, b),
+  oldest: (a, b) => a.createdAt - b.createdAt || byName(a, b),
+  name: byName,
+  length: (a, b) => b.duration - a.duration || byName(a, b),
+  size: (a, b) => b.sizeBytes - a.sizeBytes || byName(a, b),
+  kind: (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || byName(a, b),
+};
+
+type Bins = Record<string, Bin>;
+
+/** From the top folder down to this one. Stops at a loop, which only a damaged project can have. */
+export function binPath(bins: Bins, binId: string | null): Bin[] {
+  const path: Bin[] = [];
+  for (let bin = binId ? bins[binId] : undefined; bin && !path.includes(bin); bin = bin.parentId ? bins[bin.parentId] : undefined) path.unshift(bin);
+  return path;
+}
+
+/** Folders whose parent is gone would otherwise be impossible to reach. */
+export const childBins = (bins: Bins, parentId: string | null): Bin[] => Object.values(bins).filter((b) => (b.parentId && bins[b.parentId] ? b.parentId : null) === parentId).sort(byName);
+
+/** This folder and everything below it. */
+export function binsInside(bins: Bins, binId: string): Set<string> {
+  const inside = new Set([binId]);
+  for (const id of inside) for (const bin of Object.values(bins)) if (bin.parentId === id) inside.add(bin.id);
+  return inside;
+}
+
+const homeOf = (bins: Bins, asset: Asset): string | null => (asset.binId && bins[asset.binId] ? asset.binId : null);
+
+export const filesInside = (project: Project, binIds: readonly string[]): string[] => {
+  const inside = new Set(binIds.flatMap((id) => [...binsInside(project.bins, id)]));
+  return Object.values(project.assets).filter((a) => a.binId && inside.has(a.binId)).sort(byName).map((a) => a.id);
+};
+
+/** Whether media may still be used. Rights end at the end of the given day. */
+export function rightsState(asset: Asset, now = Date.now()): 'over' | 'soon' | null {
+  if (!asset.rights?.expires) return null;
+  const end = new Date(`${asset.rights.expires}T23:59:59`).getTime();
+  return end < now ? 'over' : end - now < 14 * 86_400_000 ? 'soon' : null;
+}
+
+export const inTrouble = (asset: Asset): boolean => asset.status === 'error' || asset.status === 'offline' || rightsState(asset) === 'over';
+
+export interface Look {
+  binId: string | null;
+  query: string;
+  filters: Filters;
+  sort: SortKey;
+}
+
+/** Searching and filtering look through this folder and all folders below it; otherwise only what lies directly here is shown. */
+export function listLibrary({ assets, bins }: Pick<Project, 'assets' | 'bins'>, used: ReadonlySet<string>, { binId, query, filters, sort }: Look): { bins: Bin[]; assets: Asset[]; deep: boolean } {
+  const deep = Boolean(query.trim()) || filtered(filters);
+  const inside = deep && binId ? binsInside(bins, binId) : null;
+  const files = Object.values(assets).filter((a) => {
+    if (!deep) return homeOf(bins, a) === binId;
+    if (inside && !(a.binId && inside.has(a.binId))) return false;
+    if (filters.kind && a.kind !== filters.kind) return false;
+    if (filters.role && a.role !== filters.role) return false;
+    if (filters.use && used.has(a.id) !== (filters.use === 'used')) return false;
+    if ((filters.ai && !a.ai) || (filters.favorite && !a.favorite) || (filters.trouble && !inTrouble(a))) return false;
+    return matches(query.trim(), a.name, a.tags.join(' '), a.description, a.role && ROLES[a.role], a.ai?.prompt);
+  });
+  const folders = !deep ? childBins(bins, binId) : filtered(filters) ? [] : Object.values(bins).filter((b) => b.id !== binId && (!inside || inside.has(b.id)) && matches(query.trim(), b.name)).sort(byName);
+  return { bins: folders, assets: files.sort(ORDER[sort]), deep };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Where media is used
+
+export interface Use {
+  /** "Sequence 1", "Brand kit". */
+  where: string;
+  what: string;
+  /** For uses on a timeline: takes a person there. */
+  place?: { sequenceId: string; clipId: string; frame: number };
+}
+
+/** Everything that would lose something if these files were deleted. */
+export function usesOf(project: Project, ids: ReadonlySet<string>): Use[] {
+  const has = (id: string | null | undefined): boolean => Boolean(id && ids.has(id));
+  const uses: Use[] = [];
+  for (const seq of Object.values(project.sequences)) {
+    for (const track of seq.tracks) for (const clip of track.clips) if (has(clip.assetId)) uses.push({ where: seq.name, what: clip.name, place: { sequenceId: seq.id, clipId: clip.id, frame: clip.start } });
+  }
+  const { brand, ad, clip } = project;
+  if (has(brand.logoAssetId)) uses.push({ where: 'Brand kit', what: 'Logo' });
+  if (ad.product.imageAssetIds.some(has)) uses.push({ where: 'Ads', what: 'Product picture' });
+  if (has(ad.musicAssetId)) uses.push({ where: 'Ads', what: 'Music' });
+  for (const hook of ad.hooks) if (has(hook.assetId) || has(hook.voAssetId)) uses.push({ where: 'Ads', what: 'Hook' });
+  for (const script of ad.scripts) if (script.beats.some((b) => has(b.assetId) || has(b.voAssetId))) uses.push({ where: 'Ads', what: 'Script' });
+  if (has(clip.sourceAssetId) || clip.candidates.some((c) => has(c.assetId))) uses.push({ where: 'Clips', what: 'Source video' });
+  return uses;
+}
+
+/** Ids of media on any timeline, as one text that only changes when the set does. */
+export function usedKey(project: Project): string {
+  const used = new Set<string>();
+  for (const seq of Object.values(project.sequences)) for (const track of seq.tracks) for (const clip of track.clips) if (clip.assetId) used.add(clip.assetId);
+  return [...used].sort().join(' ');
+}
+
+/** The uses on timelines counted per sequence, the rest named: "4 clips in Sequence 1", "Logo in Brand kit". */
+export function summariseUses(uses: readonly Use[]): string[] {
+  const clips = new Map<string, number>();
+  const others = new Set<string>();
+  for (const use of uses) {
+    if (use.place) clips.set(use.where, (clips.get(use.where) ?? 0) + 1);
+    else others.add(`${use.what} in ${use.where}`);
+  }
+  return [...[...clips].map(([where, n]) => `${n} ${n === 1 ? 'clip' : 'clips'} in "${where}"`), ...others];
+}

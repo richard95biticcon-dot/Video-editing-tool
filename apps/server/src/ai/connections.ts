@@ -1,0 +1,18 @@
+/** Opens the way to a vendor with the key that belongs to it. */
+import type { ProviderId } from '@cutroom/core';
+import { ServerError } from '../contracts';
+import { VendorHttp } from './http';
+import type { KeyStore } from './keys';
+import type { Vendor } from './model';
+
+export class Connections {
+  constructor(private readonly keys: KeyStore) {}
+
+  readonly has = (provider: ProviderId): boolean => provider === 'local' || this.keys.get(provider) !== null;
+
+  /** Throws "no_key" when this vendor cannot be used yet. */
+  open(vendor: Vendor, signal?: AbortSignal): VendorHttp {
+    if (!this.has(vendor.id)) throw new ServerError('no_key', `${vendor.name} is not connected.`, `Add a key for ${vendor.name} in Settings. You get one at ${vendor.keyUrl}.`, 401);
+    return new VendorHttp({ site: vendor, ...vendor.connect(this.keys.get(vendor.id) ?? ''), redact: (text) => this.keys.redact(text), signal });
+  }
+}

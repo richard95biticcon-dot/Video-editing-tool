@@ -1,0 +1,77 @@
+/** Is everything there? The only area that can stop an export. */
+import type { Asset } from '@cutroom/core';
+import { clock, plural } from '../../lib/format';
+import { tracksOf, type Context, type Placed, type Rule, type Use } from '../context';
+import type { Finding } from '../finding';
+import { listed, quote } from '../say';
+
+const inUse = (c: Context): Use[] => c.uses.filter((use) => use.seen || use.heard);
+const placesOf = (c: Context, uses: Use[]): string => listed(uses.map((use) => clock(c.seconds(use.at))));
+
+/** What the engine opens is not there yet: pictures come from the original or its high-quality copy, sound from a file of its own. */
+const waiting = (asset: Asset, uses: Use[]): boolean =>
+  (asset.status === 'uploading' || asset.status === 'processing') &&
+  uses.some((use) => (use.seen && !asset.files.original && !asset.files.mezzanine) || (use.heard && !asset.files.audio));
+
+const unusable: Rule = (c) => {
+  const byAsset = new Map<string, Use[]>();
+  for (const use of inUse(c)) for (const id of [use.clip.assetId, use.seen ? use.clip.color.lut : null]) if (id) byAsset.set(id, [...(byAsset.get(id) ?? []), use]);
+  return [...byAsset].flatMap(([id, uses]): Finding[] => {
+    const asset = c.project.assets[id];
+    const own = uses.filter((use) => use.outer === use.clip);
+    const at = Math.min(...uses.map((use) => use.at));
+    const base = { area: 'media' as const, severity: 'blocker' as const, at: c.seconds(at), clipIds: [...new Set(uses.map((use) => use.outer.id))] };
+    if (asset && waiting(asset, uses)) return [{ ...base, id: `importing:${id}`, title: 'Media is still being imported', detail: `${quote(asset.name)} is used at ${placesOf(c, uses)}. The export can start as soon as it is ready.` }];
+    if (asset && asset.status !== 'error' && asset.status !== 'offline') return [];
+    const why = asset?.error ?? (asset ? 'Its file cannot be read.' : 'It is no longer in the project.');
+    return [{
+      ...base, id: `missing:${id}`, title: 'Media is missing',
+      detail: `${quote(asset?.name ?? uses[0]!.clip.name)} is used at ${placesOf(c, uses)}. ${why}`,
+      ...(own.length === uses.length && own.every((use) => use.clip.assetId === id) ? c.fix('Leave it out', [{ name: 'set_clip', input: { clipIds: own.map((use) => use.clip.id), enabled: false } }], tracksOf(own)) : {}),
+    }];
+  });
+};
+
+const nested: Rule = (c) => inUse(c).filter((use) => use.clip.kind === 'sequence' && !c.project.sequences[use.clip.sequenceId ?? '']).map((use) => ({
+  id: `missing:${use.clip.id}`, severity: 'blocker', area: 'media', title: 'Media is missing', at: c.seconds(use.at), clipIds: [use.outer.id],
+  detail: `The sequence behind ${quote(use.clip.name)} was deleted. Remove the clip, or undo the deletion.`,
+}));
+
+const isEmptySlot = ({ clip }: Placed): boolean => (clip.kind === 'video' || clip.kind === 'image' || clip.kind === 'audio') && !clip.assetId;
+
+const unmade: Rule = (c) => inUse(c).filter(isEmptySlot).map((use) => {
+  const { clip, track, outer } = use;
+  const base = { severity: 'problem' as const, area: 'media' as const, at: c.seconds(use.at), clipIds: [outer.id] };
+  if (clip.pendingJobId) return { ...base, id: `making:${clip.id}`, title: 'Media is still being made', detail: `${quote(clip.name)} is not ready. Exported now, it would be an empty card. Wait for it, or remove the clip.` };
+  return {
+    ...base, id: `unmade:${clip.id}`, title: 'Media was never made', detail: `${quote(clip.name.replace(/^Failed: /, ''))} has nothing to show. Make it again, or put another clip in its place.`,
+    ...(outer === clip ? c.fix('Remove the empty clip', [{ name: 'delete_clips', input: { clipIds: [clip.id] } }], [track]) : {}),
+  };
+});
+
+export const isMissingShot = ({ clip }: Placed): boolean => clip.note === 'shot-needed' && clip.kind === 'text';
+
+const shots: Rule = (c) => c.shown.filter(isMissingShot).map(({ clip }) => ({
+  id: `shot:${clip.id}`, severity: 'problem', area: 'media', title: 'A shot is still missing', at: c.seconds(clip.start), clipIds: [clip.id],
+  detail: `${quote((clip.text?.text ?? '').replace(/^SHOT NEEDED\s*/, ''), 80)}. Film it, generate it or pick something from the library, and drop it on the card.`,
+}));
+
+/** Solo is for listening while editing. Left on, it quietly drops the other tracks from the file. */
+const solo: Rule = (c) => {
+  const on = c.seq.tracks.filter((t) => t.solo);
+  const left = c.seq.tracks.filter((t) => t.clips.some((clip) => clip.enabled) && !on.includes(t) && (t.kind === 'audio' ? !t.muted && on.some((s) => s.kind === 'audio') : !t.hidden && on.some((s) => s.kind === 'video')));
+  if (!left.length) return [];
+  return [{
+    id: 'solo', severity: 'problem', area: 'media', title: 'Solo is still on',
+    detail: `Only ${listed(on.map((t) => quote(t.name)))} will be in the file. ${listed(left.map((t) => quote(t.name)))} will be left out.`,
+    ...c.fix('Turn solo off', on.map((t) => ({ name: 'set_track', input: { trackId: t.id, solo: false } }))),
+  }];
+};
+
+const notes: Rule = (c) => {
+  const open = c.seq.markers.filter((m) => m.kind === 'todo' && m.at < c.end && !m.name.startsWith('Shot needed'));
+  if (!open.length) return [];
+  return [{ id: 'todo', severity: 'tip', area: 'media', title: open.length === 1 ? 'A note is still open' : `${plural(open.length, 'note')} are still open`, at: c.seconds(open[0]!.at), detail: `${listed(open.map((m) => quote(m.name || 'To do')))}. Delete the markers once they are done.` }];
+};
+
+export const mediaRules: Rule[] = [unusable, nested, unmade, shots, solo, notes];

@@ -1,0 +1,668 @@
+/**
+ * Every effect in core's EFFECTS, by id. An effect gets the clip's picture as it is so far and returns a new one of the
+ * same size. Sizes arrive in reference pixels and are turned into picture pixels here, so an effect looks the same in a
+ * small preview and in a 4K export. All randomness comes from the frame number.
+ */
+import { defaultParams, sanitizeParams, type Effect, type Size } from '@cutroom/core';
+import { blur, blurSmall, halvings, SMOOTH_GLSL, streak } from './blur';
+import { parseColor } from './color';
+import { NOISE_GLSL, SURFACE_GLSL } from './glsl';
+import type { Gpu, Layer2D, Rect, Shader, Texture, Uniforms } from './gpu';
+import type { Sides } from './space';
+
+/** Where and when an effect runs. */
+export interface Fx {
+  gpu: Gpu;
+  /** The clip's frame in the picture, in picture pixels. */
+  frame: Rect;
+  /** Sides where the picture really ends. On the others it runs on past the canvas. */
+  ends: Sides;
+  /** Picture pixels per reference pixel at the clip's own scale. */
+  px: number;
+  /** The same for borders, which keep their width when the clip zooms inside an unchanged frame. */
+  framePx: number;
+  /** Seconds since the clip began. */
+  time: number;
+  tick: number;
+  fps: number;
+}
+
+/** Reads an effect's settings: numbers by calling it, colours and choices through `text`. */
+interface Values {
+  (key: string): number;
+  text(key: string): string;
+}
+
+interface Program {
+  /** How far it draws outside the picture, in reference pixels. `frame` is the clip's frame in the same unit. */
+  reach?: (p: Values, frame: Size) => number;
+  /** Reads from anywhere in the clip's frame, so all of it has to be there even when part is off the canvas. */
+  whole?: boolean;
+  run: (fx: Fx, source: Texture, p: Values) => Layer2D;
+}
+
+const shader = (name: string, body: string): Shader => ({ name, source: `${SURFACE_GLSL}${NOISE_GLSL}${body}` });
+
+function pass(fx: Fx, use: Shader, source: Texture, uniforms: Uniforms): Layer2D {
+  const { frame } = fx;
+  return fx.gpu.pass(use, source, {
+    uTex: source, uSize: [source.width, source.height], uFrame: [frame.x, frame.y, frame.width, frame.height], uEnds: fx.ends, uPx: fx.px, uTime: fx.time, uTick: fx.tick,
+    ...uniforms,
+  });
+}
+
+/** A one-pass effect. Every shader with a strength calls it uAmount. */
+const simple = (use: Shader, uniforms: (p: Values, fx: Fx) => Uniforms = () => ({}), more: Omit<Program, 'run'> = {}): Program => ({
+  ...more,
+  run: (fx, source, p) => pass(fx, use, source, { uAmount: p('amount'), ...uniforms(p, fx) }),
+});
+
+const rgb = (hex: string): number[] => parseColor(hex).slice(0, 3);
+const turn = (degrees: number): [number, number] => [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+const scaled = ([x, y]: [number, number], by: number): [number, number] => [x * by, y * by];
+const fraction = (v: number): number => v - Math.floor(v);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Blur
+
+const RAYS = shader('rays', `
+uniform vec2 uCentre;
+uniform float uFrom, uRate;
+void main() {
+  vec4 sum = vec4(0.0);
+  for (int i = 0; i < 16; i++) sum += at(uCentre + (vPos - uCentre) * exp(-uRate * (float(i) + uFrom)));
+  outColor = dithered(sum / 16.0);
+}`);
+
+const FOCUS = shader('tilt shift', `
+uniform sampler2D uSoft1, uSoft2, uSoft3, uSoft4;
+uniform vec4 uSpread;
+uniform float uY, uBand;
+// Between two blurs, mix so the result spreads as far as a blur in between would.
+vec4 between(vec4 a, vec4 b, float low, float high, float want) { return mix(a, b, clamp((want * want - low * low) / (high * high - low * low), 0.0, 1.0)); }
+void main() {
+  float away = max(0.0, abs(toFrame(vPos).y - uY) - uBand * 0.5);
+  float want = uSpread.w * smoothstep(0.0, 0.42, away);
+  vec2 uv = vPos / uSize;
+  vec4 c = between(at(vPos), textureLod(uSoft1, uv, 0.0), 0.0, uSpread.x, want);
+  c = want > uSpread.x ? between(textureLod(uSoft1, uv, 0.0), textureLod(uSoft2, uv, 0.0), uSpread.x, uSpread.y, want) : c;
+  c = want > uSpread.y ? between(textureLod(uSoft2, uv, 0.0), textureLod(uSoft3, uv, 0.0), uSpread.y, uSpread.z, want) : c;
+  c = want > uSpread.z ? between(textureLod(uSoft3, uv, 0.0), textureLod(uSoft4, uv, 0.0), uSpread.z, uSpread.w, want) : c;
+  outColor = dithered(c);
+}`);
+
+const SHARPEN = shader('sharpen', `
+uniform float uAmount;
+void main() {
+  // One and a half reference pixels. A preview smaller than that has already lost the detail, so it gets less.
+  float reach = max(1.0, uPx * 1.5);
+  float strength = uAmount * min(1.0, uPx * uPx * 2.25) * 1.5;
+  vec4 c = at(vPos);
+  vec4 sum = vec4(0.0), low = c, high = c;
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      if (x == 0 && y == 0) continue;
+      vec4 n = at(vPos + vec2(x, y) * reach);
+      sum += n * (x == 0 || y == 0 ? 0.15 : 0.1);
+      low = min(low, n);
+      high = max(high, n);
+    }
+  }
+  // The overshoot is held close to what is around it. That is what separates crisp from a white halo.
+  vec3 room = (high.rgb - low.rgb) * 0.12 * uAmount + 0.01;
+  float detail = luma(c.rgb - sum.rgb) * strength;
+  vec3 sharp = clamp(c.rgb + detail, low.rgb - room, high.rgb + room);
+  outColor = dithered(vec4(clamp(sharp, 0.0, c.a), c.a));
+}`);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Light
+
+const BRIGHT = shader('bright parts', `
+uniform float uThreshold;
+void main() {
+  // Drawn at half size: this point is where four pixels meet.
+  vec4 c = at(floor(vPos) * 2.0 + 1.0);
+  float level = max(c.r, max(c.g, c.b));
+  outColor = c * smoothstep(uThreshold * 0.88, uThreshold * 0.88 + 0.42, level);
+}`);
+
+const GLOW = shader('glow', `
+uniform sampler2D uNear, uMid, uWide;
+uniform vec2 uNearSize, uMidSize, uWideSize;
+uniform float uAmount, uNearShrink, uMidShrink, uWideShrink;
+${SMOOTH_GLSL}
+void main() {
+  vec4 c = at(vPos);
+  vec3 light = smoothRead(uNear, vPos / uNearShrink, uNearSize).rgb * 0.5
+    + smoothRead(uMid, vPos / uMidShrink, uMidSize).rgb * 0.45
+    + smoothRead(uWide, vPos / uWideShrink, uWideSize).rgb * vec3(0.42, 0.36, 0.34);
+  light = 1.0 - exp(-light * uAmount * 0.95);
+  float a = c.a + (1.0 - c.a) * max(light.r, max(light.g, light.b));
+  outColor = dithered(vec4(min(screen(c.rgb, light), a), a));
+}`);
+
+const VIGNETTE = shader('vignette', `
+uniform float uAmount, uStart, uEnd;
+void main() {
+  vec4 c = at(vPos);
+  vec2 q = abs(toFrame(vPos) - 0.5) * 2.0;
+  // Between an ellipse and a rounded rectangle, which is how a lens darkens a frame.
+  float d = pow(pow(q.x, 2.4) + pow(q.y, 2.4), 1.0 / 2.4);
+  float k = smoothstep(uStart, uEnd, d) * abs(uAmount);
+  c.rgb = uAmount > 0.0 ? c.rgb * (1.0 - k) : mix(c.rgb, vec3(c.a), k);
+  outColor = dithered(c);
+}`);
+
+const LEAK = shader('light leak', `
+uniform float uAmount, uHue, uSpeed;
+void main() {
+  vec4 c = at(vPos);
+  vec2 uv = toFrame(vPos);
+  vec2 q = (vPos - uFrame.xy) / min(uFrame.z, uFrame.w);
+  float t = uTime * uSpeed + 3.0;
+  float wander = clouds(q * 0.9 + vec2(t * 0.35, -t * 0.22), 5);
+  float veil = clouds(q * vec2(1.6, 0.7) + vec2(-t * 0.5, t * 0.3), 9);
+  // One wide leak breathes along the side, a second, hotter one crosses the frame every few seconds.
+  float side = 0.5 + 0.5 * sin(t * 0.9);
+  float edge = mix(uv.x, 1.0 - uv.x, step(0.5, fract(t * 0.143 + 0.25)));
+  float wide = exp(-pow(max(edge + (wander - 0.5) * 0.9, 0.0) / 0.42, 1.6)) * (0.55 + 0.45 * side);
+  float path = (uv.x - uv.y * 0.35) - (fract(t * 0.21) * 2.6 - 0.9) + (veil - 0.5) * 0.55;
+  float hot = exp(-path * path * 9.0) * (0.35 + 0.9 * veil) * 0.85;
+  float heat = (wide * (0.55 + 0.75 * veil) + hot) * uAmount;
+  vec3 deep = mix(hueColor(uHue - 16.0), vec3(0.5), 0.05), glow = mix(hueColor(uHue + 8.0), vec3(1.0), 0.18), core = mix(hueColor(uHue + 22.0), vec3(1.0), 0.62);
+  vec3 light = deep * smoothstep(0.0, 0.55, heat) * 0.62 + glow * smoothstep(0.25, 1.0, heat) * 0.5 + core * smoothstep(0.75, 1.7, heat) * 0.6;
+  // Fogged film loses its own colour before the light covers it. Without this, orange light over a blue sky turns pink.
+  vec3 fogged = bare(c) * mix(vec3(1.0), glow, min(1.0, heat) * 0.55);
+  outColor = dithered(vec4(screen(fogged, clamp(light, 0.0, 1.0)) * c.a, c.a));
+}`);
+
+const FLASH = shader('flash', `
+uniform float uLight;
+void main() {
+  vec4 c = at(vPos);
+  // Highlights blow out first, as they do under a real flash.
+  vec3 lit = bare(c) * (1.0 + uLight * 0.8);
+  outColor = dithered(vec4(min(mix(lit, vec3(1.0), uLight * 0.9), 1.0) * c.a, c.a));
+}`);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Stylise
+
+const recolour = (name: string, uniforms: string, body: string): Shader =>
+  shader(name, `
+uniform float uAmount;
+${uniforms}
+vec3 change(vec3 c) { ${body} }
+void main() {
+  vec4 c = at(vPos);
+  vec3 rgb = bare(c);
+  outColor = dithered(vec4(clamp(mix(rgb, change(rgb), uAmount), 0.0, 1.0) * c.a, c.a));
+}`);
+
+const MONO = recolour('black and white', '', `
+  float y = dot(c, vec3(0.34, 0.52, 0.14));
+  return vec3(mix(y, y * y * (3.0 - 2.0 * y), 0.35));`);
+
+const DUOTONE = recolour('duotone', 'uniform vec3 uDark, uLight;', `
+  float y = luma(c);
+  return mix(uDark, uLight, smoothstep(0.04, 0.94, y));`);
+
+const INVERT = recolour('invert', '', 'return 1.0 - c;');
+
+const POSTERIZE = shader('posterise', `
+uniform float uLevels;
+vec3 stepped(vec3 v, float size) {
+  vec3 k = v / size, soft = clamp(fwidth(k) * 0.75, 0.001, 0.49);
+  return (floor(k) + smoothstep(0.5 - soft, 0.5 + soft, fract(k))) * size;
+}
+void main() {
+  // Averaged first with neighbours of nearly the same colour: noise would leave specks along the bands, and a plain blur
+  // would draw a line of in-between colour around everything.
+  vec4 c = at(vPos), sum = c;
+  for (int i = 0; i < 20; i++) {
+    float a = float(i) * 2.39996;
+    vec4 n = at(vPos + vec2(cos(a), sin(a)) * sqrt(float(i) + 1.0) * uPx);
+    vec4 d = n - c;
+    float w = exp(-dot(d, d) * 350.0);
+    sum += n * w;
+  }
+  vec3 rgb = bare(sum);
+  // Brightness and tint are stepped separately. Stepping red, green and blue on their own turns skin green and purple.
+  float y = luma(rgb);
+  float level = stepped(vec3(y), 1.0 / (uLevels - 1.0)).x;
+  vec3 tint = stepped((rgb - y) / max(y, 0.12), 0.3 / uLevels);
+  outColor = dithered(vec4(clamp(level + tint * max(level, 0.12), 0.0, 1.0) * c.a, c.a));
+}`);
+
+const HALFTONE = shader('halftone', `
+uniform sampler2D uSoft;
+uniform float uCell, uAmount;
+// How much of this spot is ink when a square grid of dots has to cover the share "ink" of the paper.
+float dot_(float ink, float degrees) {
+  float a = radians(degrees);
+  vec2 p = mat2(cos(a), -sin(a), sin(a), cos(a)) * (vPos - uFrame.xy - uFrame.zw * 0.5) / uCell;
+  vec2 q = abs(fract(p) - 0.5);
+  float light = length(q), dark = length(0.5 - q);
+  // Up to three quarters the dots are round and grow; past that the gaps between them are round and shrink.
+  float grown = sqrt(clamp(ink, 0.0, 1.0) / 3.14159);
+  float gap = sqrt(clamp(1.0 - ink, 0.0, 1.0) / 3.14159);
+  float edge = ink < 0.6 ? light - grown : gap - dark;
+  float soft = 0.75 / uCell;
+  return ink < 0.004 ? 0.0 : 1.0 - smoothstep(-soft, soft, edge);
+}
+void main() {
+  vec4 c = at(vPos), s = textureLod(uSoft, vPos / uSize, 0.0);
+  vec3 wanted = 1.0 - bare(s);
+  float key = min(wanted.r, min(wanted.g, wanted.b));
+  float black = smoothstep(0.35, 1.0, key);
+  vec3 ink = clamp((wanted - black * 0.85) / max(1.0 - black * 0.85, 0.05), 0.0, 1.0);
+  vec3 paper = vec3(0.985, 0.97, 0.935);
+  paper *= mix(vec3(1.0), vec3(0.05, 0.66, 0.9), dot_(ink.r, 15.0));
+  paper *= mix(vec3(1.0), vec3(0.93, 0.13, 0.5), dot_(ink.g, 75.0));
+  paper *= mix(vec3(1.0), vec3(1.0, 0.89, 0.08), dot_(ink.b, 0.0));
+  paper *= mix(vec3(1.0), vec3(0.09, 0.08, 0.1), dot_(black, 45.0));
+  outColor = dithered(vec4(mix(bare(c), paper, uAmount) * c.a, c.a));
+}`);
+
+const PIXELATE = shader('pixelate', `
+uniform float uCell;
+void main() {
+  vec2 middle = uFrame.xy + uFrame.zw * 0.5;
+  outColor = dithered(at(middle + (floor((vPos - middle) / uCell) + 0.5) * uCell));
+}`);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Distort
+
+const SPLIT = shader('rgb split', `
+uniform vec2 uShift;
+void main() {
+  vec4 r = at(vPos - uShift), g = at(vPos), b = at(vPos + uShift);
+  outColor = dithered(vec4(r.r, g.g, b.b, max(g.a, max(r.a, b.a))));
+}`);
+
+const GLITCH = shader('glitch', `
+uniform float uAmount, uClock;
+void main() {
+  vec2 uv = toFrame(vPos);
+  // Bursts: each half second or so has one, somewhere, of its own length and strength.
+  int beat = int(floor(uClock * 1.7));
+  float phase = fract(uClock * 1.7) - rand(beat, 11) * 0.35;
+  float burst = step(0.0, phase) * (1.0 - smoothstep(0.2, 0.55, phase)) * (0.45 + 0.55 * rand(beat, 12));
+  int slot = int(floor(uClock * 16.0));
+  float power = uAmount * (0.12 + 0.88 * burst);
+  float shift = 0.0;
+  for (int i = 0; i < 3; i++) {
+    float rows = 5.0 * pow(2.7, float(i));
+    int row = int(floor(uv.y * rows + rand(slot, 20 + i) * 7.0));
+    if (rand(ivec3(row, slot, 30 + i)) < 0.42 * power) shift += (rand(ivec3(row, slot, 40 + i)) - 0.5) * 0.42 / float(i + 1);
+  }
+  shift *= uFrame.z * uAmount;
+  // Blocks that failed to update: they hold a piece from somewhere else.
+  ivec2 cell = ivec2(floor(uv * vec2(9.0, 9.0 * uFrame.w / uFrame.z * 1.8)));
+  float lost = rand(ivec3(cell, slot * 7 + 3));
+  vec2 p = vPos - vec2(shift, 0.0);
+  if (lost < 0.07 * power) p += (vec2(rand(ivec3(cell, slot + 51)), rand(ivec3(cell, slot + 52))) - 0.5) * uFrame.zw * vec2(0.3, 0.12);
+  float split = (2.0 + 20.0 * burst * rand(slot, 60)) * uPx * uAmount + shift * 0.12;
+  vec4 r = at(p - vec2(split, 0.0)), g = at(p), b = at(p + vec2(split, 0.0));
+  vec4 c = vec4(r.r, g.g, b.b, max(g.a, max(r.a, b.a)));
+  if (lost > 1.0 - 0.02 * power) c.rgb = (1.0 - bare(c)).gbr * c.a;
+  outColor = dithered(c);
+}`);
+
+const WAVE = shader('wave', `
+uniform float uHeight, uLength, uSpeed;
+void main() {
+  vec2 p = (vPos - uFrame.xy) / uLength * 6.28318;
+  float t = uTime * uSpeed * 3.0;
+  vec2 move = vec2(sin(p.y + t) + 0.35 * sin(p.y * 2.3 - t * 1.4 + 1.0), 0.45 * sin(p.x * 0.8 + t * 0.9) + 0.2 * sin(p.x * 1.9 - t * 1.2));
+  outColor = dithered(at(vPos + move * uHeight * 0.75));
+}`);
+
+const BULGE = shader('bulge', `
+uniform vec2 uCentre;
+uniform float uBend;
+void main() {
+  vec2 centre = fromFrame(uCentre), d = vPos - centre;
+  vec2 far = max(centre - uFrame.xy, uFrame.xy + uFrame.zw - centre);
+  float r = length(d) / length(far);
+  // Both keep the furthest corner where it is, so nothing from outside the picture is needed.
+  float to = uBend > 0.0 ? tan(r * uBend) / tan(uBend) : atan(r * tan(-uBend)) / -uBend;
+  outColor = dithered(at(centre + d * (r > 1e-4 ? to / r : 1.0)));
+}`);
+
+const MIRROR = shader('mirror', `
+uniform bool uAcross;
+void main() {
+  vec2 middle = uFrame.xy + uFrame.zw * 0.5;
+  vec2 p = vPos;
+  if (uAcross) p.x = middle.x - abs(p.x - middle.x);
+  else p.y = middle.y - abs(p.y - middle.y);
+  outColor = dithered(at(p));
+}`);
+
+const KALEIDOSCOPE = shader('kaleidoscope', `
+uniform float uSegments, uTurn;
+void main() {
+  vec2 d = vPos - uFrame.xy - uFrame.zw * 0.5;
+  float wedge = 6.28318 / uSegments;
+  float a = abs(mod(atan(d.y, d.x) - uTurn, wedge) - wedge * 0.5) + uTurn - 1.5708;
+  vec2 uv = 0.5 + vec2(cos(a), sin(a)) * length(d) / uFrame.zw;
+  outColor = dithered(at(fromFrame(1.0 - abs(1.0 - mod(uv, 2.0)))) * within(vPos));
+}`);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Retro
+
+const GRAIN = shader('grain', `
+uniform float uAmount, uCell;
+void main() {
+  vec4 c = at(vPos);
+  vec3 rgb = bare(c);
+  vec2 p = (vPos - uFrame.xy) / uCell;
+  mat2 lean = mat2(0.8, 0.6, -0.6, 0.8);
+  // Two layers at an angle to each other hide the grid the noise is made on.
+  vec3 n = vec3(0.0);
+  for (int i = 0; i < 3; i++) n[i] = noise(p, uTick * 9 + i) + noise(lean * p * 1.31 + 17.0, uTick * 9 + 4 + i) - 1.0;
+  float grey = n.r;
+  // Film shows its grain in the middle tones; the deepest black and the brightest white stay clean.
+  float y = luma(rgb);
+  float strength = (0.35 + 0.65 * smoothstep(0.0, 0.28, y)) * (1.0 - 0.75 * smoothstep(0.55, 1.0, y));
+  // Grain finer than a pixel averages out, just as it does when a larger frame is scaled down.
+  float fine = min(1.0, uCell / 1.1);
+  rgb += (grey * 0.85 + (n - grey) * 0.22) * strength * fine * uAmount * 0.52;
+  outColor = dithered(vec4(clamp(rgb, 0.0, 1.0) * c.a, c.a));
+}`);
+
+const VHS = shader('vhs', `
+uniform float uAmount;
+vec3 toYiq(vec3 c) { return vec3(dot(c, vec3(0.299, 0.587, 0.114)), dot(c, vec3(0.596, -0.274, -0.322)), dot(c, vec3(0.211, -0.523, 0.312))); }
+vec3 toRgb(vec3 c) { return vec3(dot(c, vec3(1.0, 0.956, 0.621)), dot(c, vec3(1.0, -0.272, -0.647)), dot(c, vec3(1.0, -1.106, 1.703))); }
+void main() {
+  vec2 uv = toFrame(vPos);
+  float height = uFrame.w / uPx;
+  float line = floor(uv.y * height / 4.0);
+  int beat = int(floor(uTime * 30.0));
+  float wobble = (noise(vec2(uv.y * 4.0, uTime * 1.7), 1) - 0.5) * 7.0 + (rand(ivec3(int(line), beat, 2)) - 0.5) * 1.6;
+  // A crease in the tape wanders up the picture, and the last lines are torn where the tape heads change over.
+  float crease = exp(-pow((fract(uv.y + uTime * 0.13) - 0.31) * 26.0, 2.0));
+  float torn = smoothstep(height - 46.0, height - 14.0, uv.y * height);
+  wobble += crease * (noise(vec2(line * 0.4, uTime * 14.0), 3) - 0.3) * 26.0 + torn * (18.0 + 46.0 * noise(vec2(line * 0.21, uTime * 11.0), 4));
+  vec2 p = vPos + vec2(wobble * uPx * uAmount, 0.0);
+
+  float reach = uPx * uAmount;
+  vec4 c = at(p);
+  // Brightness is recorded a little soft and rings after hard edges; colour is far blurrier and arrives late.
+  float y = 0.0;
+  for (int i = -2; i <= 2; i++) y += luma(at(p + vec2(float(i) * 1.3 * reach, 0.0)).rgb) * 0.2;
+  y += (y - luma(at(p - vec2(5.0 * reach, 0.0)).rgb)) * 0.22 * uAmount;
+  vec2 iq = vec2(0.0);
+  for (int i = 0; i < 10; i++) iq += toYiq(at(p - vec2((float(i) - 1.5) * 3.2 * reach, 0.0)).rgb).yz * 0.1;
+  float below = dot(at(p + vec2(0.0, 2.0 * reach)).rgb, vec3(0.299, 0.587, 0.114));
+  y = mix(y, below, 0.25 * uAmount);
+  vec3 tape = toRgb(vec3(y, iq * vec2(1.22, 1.16)));
+  // Tape cannot hold a real black, and its whites are dull.
+  tape = tape * 0.9 + c.a * vec3(0.045, 0.035, 0.055);
+
+  float seen = min(1.0, uPx * 1.6);
+  tape *= 1.0 - (0.5 + 0.5 * cos(uv.y * height * 1.5708)) * 0.13 * seen;
+  float hiss = rand(ivec3(ivec2(floor((vPos - uFrame.xy) / max(uPx * vec2(3.0, 2.0), vec2(1.0)))), beat * 3 + 7)) - 0.5;
+  tape += hiss * (0.09 + 0.5 * crease * 0.6 + torn * 0.5) * seen * c.a;
+  // Dropouts: short white dashes where the coating is gone.
+  float dash = floor(uv.x * 9.0 + rand(int(line), beat) * 5.0);
+  float gone = step(rand(ivec3(int(line), int(dash), beat * 5 + 1)), 0.0008 + crease * 0.03 + torn * 0.04);
+  tape = mix(tape, vec3(0.92) * c.a, gone * 0.75);
+  outColor = dithered(vec4(clamp(mix(at(p).rgb, tape, min(1.0, uAmount * 1.4)), 0.0, c.a), c.a));
+}`);
+
+const OLD_FILM = shader('old film', `
+uniform float uAmount;
+void main() {
+  // The projector shows sixteen pictures a second, whatever the video runs at.
+  int beat = int(floor(uTime * 16.0));
+  vec2 weave = vec2(noise(vec2(uTime * 2.3, 0.5), 1) - 0.5, noise(vec2(uTime * 2.9, 4.5), 2) - 0.5) * vec2(9.0, 7.0) + (vec2(rand(beat, 3), rand(beat, 4)) - 0.5) * 2.4;
+  vec4 c = at(vPos + weave * uPx * uAmount);
+  vec2 uv = toFrame(vPos), q = (vPos - uFrame.xy) / uPx;
+  vec3 rgb = bare(c);
+  float y = dot(rgb, vec3(0.36, 0.5, 0.14));
+  // Faded print: brown shadows, cream highlights, some of the original colour left.
+  vec3 aged = mix(vec3(0.075, 0.055, 0.04), vec3(0.98, 0.93, 0.8), y * y * (3.0 - 2.0 * y) * 0.6 + y * 0.4);
+  aged = mix(aged, rgb * vec3(1.04, 0.98, 0.86), 0.22);
+  float flicker = 1.0 + (rand(beat, 7) - 0.5) * 0.16 + (noise(vec2(uTime * 5.0, 0.0), 8) - 0.5) * 0.14;
+  aged *= flicker;
+  vec2 v = abs(uv - 0.5) * 2.0;
+  aged *= 1.0 - 0.42 * smoothstep(0.55, 1.45, length(v));
+  float grain = noise(q / 2.2, beat * 5 + 11) + noise(q / 1.3 + 40.0, beat * 5 + 12) - 1.0;
+  aged += grain * 0.1 * min(1.0, uPx * 1.8);
+
+  float dark = 0.0, light = 0.0;
+  // Scratches run with the film: they stay in place for a moment, drift and break up.
+  for (int i = 0; i < 3; i++) {
+    int life = int(floor(uTime * 1.3 + float(i) * 0.37));
+    if (rand(ivec3(i, life, 21)) > 0.62) continue;
+    float x = rand(ivec3(i, life, 22)) + (noise(vec2(uTime * 6.0, uv.y * 1.5), 23 + i) - 0.5) * 0.006;
+    float width = mix(0.7, 1.6, rand(ivec3(i, life, 24)));
+    float mark = (1.0 - smoothstep(width * 0.5, width * 0.5 + 0.9, abs(uv.x - x) * uFrame.z / uPx)) * smoothstep(0.38, 0.6, noise(vec2(uv.y * 5.0, float(beat)), 25 + i));
+    if (i == 1) dark += mark * 0.5;
+    else light += mark * 0.45;
+  }
+  // Dust and a hair or two, new on every picture.
+  for (int i = 0; i < 9; i++) {
+    if (rand(ivec3(i, beat, 31)) > 0.5) continue;
+    vec2 at_ = vec2(rand(ivec3(i, beat, 32)), rand(ivec3(i, beat, 33))) * uFrame.zw / uPx;
+    float size = mix(1.4, 6.5, pow(rand(ivec3(i, beat, 34)), 3.0));
+    vec2 d = q - at_;
+    float speck;
+    if (i < 7) speck = 1.0 - smoothstep(size * 0.55, size, length(d) + (noise(d * 0.45, i + beat) - 0.5) * size * 0.9);
+    else {
+      float a = rand(ivec3(i, beat, 35)) * 6.28, along = dot(d, vec2(cos(a), sin(a))), across = dot(d, vec2(-sin(a), cos(a)));
+      float bend = along * along * 0.012 * (rand(ivec3(i, beat, 36)) - 0.5) * 2.0;
+      speck = (1.0 - smoothstep(0.5, 1.5, abs(across - bend))) * (1.0 - smoothstep(22.0, 26.0, abs(along)));
+    }
+    if (i % 3 == 0) light += speck * 0.7;
+    else dark += speck * 0.75;
+  }
+  aged = mix(mix(aged, vec3(0.03), min(1.0, dark)), vec3(1.0, 0.97, 0.9), min(1.0, light));
+  outColor = dithered(vec4(clamp(mix(rgb, aged, min(1.0, uAmount * 1.35)), 0.0, 1.0) * c.a, c.a));
+}`);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Camera
+
+const SHUTTER = 12;
+
+/** Averages where the camera was while the shutter was open. */
+const CAMERA = shader('camera', `
+uniform vec3 uPath[${SHUTTER}];
+uniform int uCount;
+void main() {
+  vec2 middle = uFrame.xy + uFrame.zw * 0.5;
+  vec4 sum = vec4(0.0);
+  for (int i = 0; i < uCount; i++) {
+    float s = sin(uPath[i].z), k = cos(uPath[i].z);
+    vec2 d = vPos - middle - uPath[i].xy;
+    sum += at(middle + vec2(d.x * k + d.y * s, d.y * k - d.x * s));
+  }
+  outColor = dithered(sum / float(uCount));
+}`);
+
+/** -1..1, the same on every machine. */
+function chance(n: number, seed: number): number {
+  let x = Math.imul(n ^ Math.imul(seed, 0x9e3779b1), 0x85ebca6b);
+  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+  return (((x ^ (x >>> 16)) >>> 0) / 0xffffffff) * 2 - 1;
+}
+
+/** Wanders smoothly between random values, one per unit of time. */
+function drift(t: number, seed: number): number {
+  const i = Math.floor(t);
+  const f = t - i;
+  const s = f * f * f * (f * (f * 6 - 15) + 10);
+  return chance(i, seed) * (1 - s) + chance(i + 1, seed) * s;
+}
+
+type Path = (time: number) => [x: number, y: number, angle: number];
+
+function camera(fx: Fx, source: Texture, path: Path): Layer2D {
+  // Open for half of each frame, like a film camera. A slow drift needs one sample, a hard shake all of them.
+  const moments = Array.from({ length: SHUTTER }, (_, i) => path(fx.time + (i / (SHUTTER - 1) - 0.5) * (0.5 / fx.fps)));
+  const [first, last] = [moments[0]!, moments[SHUTTER - 1]!];
+  const travel = Math.hypot(first[0] - last[0], first[1] - last[1]) + (Math.abs(first[2] - last[2]) * fx.frame.height) / 2;
+  const used = travel < 0.75 ? [path(fx.time)] : moments;
+  return pass(fx, CAMERA, source, { uPath: used.flat(), uCount: used.length });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Frame
+
+const LETTERBOX = shader('cinema bars', `
+uniform float uBar;
+void main() {
+  vec4 c = at(vPos);
+  float y = vPos.y - uFrame.y;
+  float bar = clamp(max(uBar - y, y - uFrame.w + uBar) + 0.5, 0.0, 1.0) * within(vPos);
+  outColor = dithered(mix(c, vec4(0.0, 0.0, 0.0, 1.0), bar));
+}`);
+
+const ROUNDED = shader('rounded frame', `
+uniform float uInset, uRadius;
+uniform vec4 uColor;
+void main() {
+  vec2 middle = uFrame.xy + uFrame.zw * 0.5, half_ = max(uFrame.zw * 0.5 - uInset, 0.0);
+  float shrink = max(half_.x / (uFrame.z * 0.5), half_.y / (uFrame.w * 0.5));
+  vec2 d = vPos - middle, q = abs(d) - half_ + min(uRadius, min(half_.x, half_.y));
+  float edge = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - min(uRadius, min(half_.x, half_.y));
+  vec4 c = at(middle + d / max(shrink, 0.01)) * clamp(0.5 - edge, 0.0, 1.0);
+  vec4 card = vec4(uColor.rgb, 1.0) * uColor.a * within(vPos);
+  outColor = dithered(c + card * (1.0 - c.a));
+}`);
+
+/** Spreads of the three layers of a glow, as shares of its radius. */
+const GLOW_LAYERS = { Near: 0.16, Mid: 0.5, Wide: 1.3 };
+
+export const EFFECT_PROGRAMS: Record<string, Program> = {
+  blur: { reach: (p) => p('amount') * 1.5, run: ({ gpu, px }, source, p) => blur(gpu, source, (p('amount') * px) / 2) },
+  'motion-blur': { reach: (p) => p('amount') / 2, run: ({ gpu, px }, source, p) => streak(gpu, source, ...scaled(turn(p('angle')), p('amount') * px)) },
+  'zoom-blur': {
+    reach: (p, frame) => p('amount') * 0.6 * Math.hypot(frame.width, frame.height),
+    whole: true,
+    run: (fx, source, p) => {
+      const uCentre = [fx.frame.x + p('x') * fx.frame.width, fx.frame.y + p('y') * fx.frame.height];
+      const rate = (p('amount') * 0.6) / 16;
+      const fine = pass(fx, RAYS, source, { uCentre, uRate: rate / 16, uFrom: 0.5 });
+      const out = pass(fx, RAYS, fine.texture, { uCentre, uRate: rate, uFrom: 0 });
+      fx.gpu.release(fine);
+      return out;
+    },
+  },
+  'tilt-shift': {
+    reach: (p) => p('amount') * 1.5,
+    run: (fx, source, p) => {
+      const widest = Math.max(0.3, (p('amount') * fx.px) / 2);
+      const spreads = [22, 8, 2.8, 1].map((share) => Math.max(0.12, widest / share));
+      const soft = spreads.map((spread) => blur(fx.gpu, source, spread));
+      const out = pass(fx, FOCUS, source, { ...Object.fromEntries(soft.map((s, i) => [`uSoft${i + 1}`, s.texture])), uSpread: spreads, uY: p('y'), uBand: p('size') });
+      for (const s of soft) fx.gpu.release(s);
+      return out;
+    },
+  },
+  sharpen: simple(SHARPEN),
+
+  glow: {
+    reach: (p) => p('radius') * 3.5,
+    run: (fx, source, p) => {
+      const { gpu } = fx;
+      const bright = gpu.acquire(Math.ceil(source.width / 2), Math.ceil(source.height / 2));
+      gpu.draw(BRIGHT, bright, { uTex: source, uSize: [source.width, source.height], uThreshold: p('threshold') });
+      const uniforms: Record<string, Uniforms[string]> = { uAmount: p('amount') };
+      const layers = Object.entries(GLOW_LAYERS).map(([name, share]) => {
+        const spread = Math.max(0.3, (p('radius') * share * fx.px) / 2);
+        const steps = halvings(spread, bright.width, bright.height);
+        const layer = blurSmall(gpu, bright.texture, spread, steps);
+        Object.assign(uniforms, { [`u${name}`]: layer.texture, [`u${name}Size`]: [layer.width, layer.height], [`u${name}Shrink`]: 2 ** (steps + 1) });
+        return layer;
+      });
+      const out = pass(fx, GLOW, source, uniforms);
+      for (const used of [bright, ...layers]) gpu.release(used);
+      return out;
+    },
+  },
+  vignette: simple(VIGNETTE, (p) => ({ uStart: 0.25 + p('size') * 0.9 - p('softness') * 0.75, uEnd: 0.25 + p('size') * 0.9 + p('softness') * 0.85 })),
+  'light-leak': simple(LEAK, (p) => ({ uHue: p('hue'), uSpeed: p('speed') })),
+  flash: simple(FLASH, (p, fx) => ({ uLight: p('amount') * (1 - fraction(fx.time / p('period'))) ** 4 })),
+
+  mono: simple(MONO),
+  duotone: simple(DUOTONE, (p) => ({ uDark: rgb(p.text('dark')), uLight: rgb(p.text('light')) })),
+  posterize: simple(POSTERIZE, (p) => ({ uLevels: Math.round(p('levels')) })),
+  halftone: {
+    run: (fx, source, p) => {
+      const cell = Math.max(2, p('size') * fx.px);
+      const soft = blur(fx.gpu, source, cell * 0.28);
+      const out = pass(fx, HALFTONE, source, { uSoft: soft.texture, uCell: cell, uAmount: p('amount') });
+      fx.gpu.release(soft);
+      return out;
+    },
+  },
+  invert: simple(INVERT),
+  pixelate: {
+    reach: (p) => p('size'),
+    run: (fx, source, p) => {
+      const cell = Math.max(1, p('size') * fx.px);
+      const soft = blur(fx.gpu, source, cell * 0.3);
+      const out = pass(fx, PIXELATE, soft.texture, { uCell: cell });
+      fx.gpu.release(soft);
+      return out;
+    },
+  },
+
+  'rgb-split': simple(SPLIT, (p, fx) => ({ uShift: scaled(turn(p('angle')), p('amount') * fx.px) }), { reach: (p) => p('amount') }),
+  glitch: simple(GLITCH, (p, fx) => ({ uClock: Math.max(0, fx.time) * p('speed') }), { reach: (p, frame) => p('amount') * frame.width * 0.25 }),
+  wave: simple(WAVE, (p, fx) => ({ uHeight: p('amount') * fx.px, uLength: p('length') * fx.px, uSpeed: p('speed') }), { reach: (p) => p('amount') }),
+  bulge: simple(BULGE, (p) => ({ uCentre: [p('x'), p('y')], uBend: p('amount') * 1.25 }), { whole: true }),
+  mirror: simple(MIRROR, (p) => ({ uAcross: p.text('axis') !== 'y' }), { whole: true }),
+  kaleidoscope: simple(KALEIDOSCOPE, (p) => ({ uSegments: Math.round(p('segments')), uTurn: (p('angle') * Math.PI) / 180 }), { whole: true }),
+
+  grain: simple(GRAIN, (p, fx) => ({ uCell: Math.max(0.05, p('size') * fx.px * 1.15) })),
+  vhs: simple(VHS, undefined, { reach: (p) => p('amount') * 40 }),
+  'old-film': simple(OLD_FILM, undefined, { reach: (p) => p('amount') * 8 }),
+
+  shake: {
+    reach: (p) => p('amount') * 1.8,
+    run: (fx, source, p) => {
+      const size = p('amount') * fx.px;
+      const move = (t: number, seed: number) => drift(t, seed) * 0.8 + drift(t * 2.1, seed + 9) * 0.35;
+      return camera(fx, source, (time) => {
+        const t = time * p('speed');
+        return [move(t, 1) * size, move(t, 2) * size, move(t * 0.8, 3) * p('amount') * 0.00055];
+      });
+    },
+  },
+  handheld: {
+    reach: (p) => p('amount') * 1.6,
+    run: (fx, source, p) => {
+      const size = p('amount') * fx.px;
+      const move = (t: number, seed: number) => drift(t * 0.55, seed) * 0.8 + drift(t * 1.4, seed + 9) * 0.28 + drift(t * 3.7, seed + 17) * 0.06;
+      return camera(fx, source, (time) => [move(time + 5, 4) * size, move(time + 9, 5) * size * 0.8, move(time * 0.8, 6) * p('amount') * 0.0006]);
+    },
+  },
+
+  letterbox: simple(LETTERBOX, (p, fx) => ({ uBar: p('size') * fx.frame.height }), { whole: true }),
+  rounded: simple(ROUNDED, (p, fx) => ({ uInset: p('inset') * fx.framePx, uRadius: p('radius') * fx.framePx, uColor: parseColor(p.text('color')) }), { whole: true }),
+};
+
+/** An effect of a clip that will do something, with its settings checked. */
+export interface Step {
+  program: Program;
+  values: Values;
+}
+
+/** Leaves out effects at zero, and those this version does not know, so a project from a newer version still plays. */
+export function stepsOf(effects: readonly Effect[]): Step[] {
+  return effects.flatMap(({ type, enabled, params }) => {
+    const program = EFFECT_PROGRAMS[type];
+    const all = { ...defaultParams(type), ...sanitizeParams(type, params) };
+    if (!enabled || !program || all.amount === 0) return [];
+    return [{ program, values: Object.assign((key: string) => Number(all[key]) || 0, { text: (key: string) => String(all[key] ?? '') }) }];
+  });
+}

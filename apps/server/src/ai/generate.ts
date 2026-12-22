@@ -1,0 +1,174 @@
+/** Answers "what would this cost" and "make it": picks a model, checks the request, the price and the limits, reserves a place in the library and starts the job. */
+import type { Asset, AssetKind, AssetRole, Capability, Estimate, GenerateRequest, GenerateResponse, ModelInfo } from '@cutroom/core';
+import { z } from 'zod';
+import { ServerError, type Services } from '../contracts';
+import { toApiError } from '../errors';
+import { Lock } from '../files';
+import { hasSyntheticPerson, quote, readAsk, rightsOf, type Quote, type Reading } from './ask';
+import { CAPABILITIES, describe, listModels, pickModel, vendorOf } from './catalog';
+import type { Connections } from './connections';
+import type { Ask, Model } from './model';
+import type { SettingsStore } from './settings';
+import { usd, type SpendLedger } from './spend';
+import { spokenText } from './words';
+import { newState } from './work';
+
+const ROLES: Record<AssetRole, true> = {
+  product: true, cutout: true, logo: true, 'talking-head': true, broll: true, testimonial: true, 'screen-recording': true, voiceover: true, music: true, sfx: true, reference: true, export: true,
+};
+const id = z.string().min(1).max(100);
+
+export const Request = z.object({
+  projectId: id,
+  capability: z.enum(CAPABILITIES),
+  modelId: id.optional(),
+  prompt: z.string().max(100_000).optional(),
+  inputs: z.strictObject({ image: id.optional(), endImage: id.optional(), video: id.optional(), audio: id.optional(), mask: id.optional(), references: z.array(id).max(50).optional() }).optional(),
+  params: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
+  name: z.string().trim().max(200).optional(),
+  role: z.enum(Object.keys(ROLES) as [AssetRole, ...AssetRole[]]).optional(),
+  tags: z.array(z.string().max(100)).max(100).optional(),
+  binId: id.nullable().optional(),
+  approvedUsd: z.number().min(0).optional(),
+}) satisfies z.ZodType<GenerateRequest>;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The library entry
+
+interface Result {
+  kind: AssetKind;
+  /** Left out: the role of what went in. */
+  role?: AssetRole;
+  /** Added to the name of what went in, or put in front of a description. */
+  label: string;
+}
+
+const RESULTS: Partial<Record<Capability, Result>> = {
+  'text-to-image': { kind: 'image', label: 'Picture' },
+  'edit-image': { kind: 'image', label: 'edited' },
+  'remove-background': { kind: 'image', role: 'cutout', label: 'cut-out' },
+  'upscale-image': { kind: 'image', label: 'enlarged' },
+  'text-to-video': { kind: 'video', role: 'broll', label: 'Clip' },
+  'image-to-video': { kind: 'video', role: 'broll', label: 'in motion' },
+  'edit-video': { kind: 'video', label: 'edited' },
+  'upscale-video': { kind: 'video', label: 'enlarged' },
+  'remove-video-background': { kind: 'video', label: 'cut-out' },
+  lipsync: { kind: 'video', role: 'talking-head', label: 'new voice' },
+  avatar: { kind: 'video', role: 'talking-head', label: 'talking' },
+  voiceover: { kind: 'audio', role: 'voiceover', label: 'Voice' },
+  'sound-effect': { kind: 'audio', role: 'sfx', label: 'Sound' },
+  music: { kind: 'audio', role: 'music', label: 'Music' },
+  'clean-voice': { kind: 'audio', label: 'clean' },
+};
+/** What people write there is spoken or an instruction, and does not say what can be seen or heard in the result. */
+const TELLS_NOTHING = new Set<Capability>(['voiceover', 'avatar', 'edit-image', 'edit-video', 'remove-background']);
+const MAX_NAME = 48;
+const MAX_DESCRIPTION = 500;
+
+const shorten = (text: string, most: number): string => (text.length <= most ? text : `${text.slice(0, most - 1).replace(/\s+\S*$/, '')}…`);
+
+function nameFor({ prompt, params, model }: Ask, { label }: Result, [source]: Asset[]): string {
+  if (source) return `${source.name.replace(/\.[^.]{1,5}$/, '')} ${label}`;
+  const picked = model.params.find((p) => p.key === 'sound' || p.key === 'mood')?.options?.find((o) => o.value === (params.sound ?? params.mood) && o.value !== 'auto');
+  const about = picked?.label.split(':')[0] ?? shorten(spokenText(prompt), MAX_NAME);
+  return about ? `${label}: ${about}` : label;
+}
+
+function entryFor(request: GenerateRequest, { ask, sources }: Reading, result: Result): Partial<Asset> & Pick<Asset, 'kind' | 'name'> {
+  const { model, prompt, params } = ask;
+  const { provider, capability } = model;
+  const role = request.role ?? result.role ?? sources[0]?.role;
+  const rights = rightsOf(ask, sources);
+  return {
+    kind: result.kind,
+    name: request.name || nameFor(ask, result, sources),
+    tags: request.tags ?? [],
+    binId: request.binId === undefined ? (sources[0]?.binId ?? null) : request.binId,
+    ...(role && { role }),
+    ...(prompt && !TELLS_NOTHING.has(capability) && { description: shorten(prompt, MAX_DESCRIPTION) }),
+    ...(rights && { rights }),
+    ...(hasSyntheticPerson(ask, sources) && { syntheticPerson: true }),
+    ai: { provider, model: model.id, capability, ...(prompt && { prompt }), params },
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** How far the price may move between the question and the start. */
+const PRICE_SLACK = 1.1;
+const SMALL_CHANGE = 0.01;
+
+function checkApproval(price: number | null, approved: number | undefined, askAbove: number): void {
+  if (!price || (approved === undefined && price <= askAbove)) return;
+  if (approved === undefined) throw new ServerError('conflict', `This costs about ${usd(price)}, and nobody has agreed to that yet.`, 'Look at the price first, then confirm it.', 409);
+  if (price > approved * PRICE_SLACK + SMALL_CHANGE) throw new ServerError('conflict', `This now costs about ${usd(price)}, which is more than the ${usd(approved)} you agreed to.`, 'Look at the new price and confirm it again.', 409);
+}
+
+export interface GeneratorOptions {
+  services: Services;
+  connections: Connections;
+  spend: SpendLedger;
+  settings: SettingsStore;
+}
+
+export class Generator {
+  private readonly starts = new Lock();
+
+  constructor(private readonly options: GeneratorOptions) {}
+
+  models(capability?: Capability): ModelInfo[] {
+    return listModels(this.options.connections.has, capability);
+  }
+
+  async estimate(request: GenerateRequest): Promise<Estimate> {
+    const { model, reading, price } = await this.read(request);
+    const estimate = { model: describe(model, this.options.connections.has), usd: price.usd, explain: [price.explain, ...reading.notes].join(' ') };
+    try {
+      this.allow(model, price);
+      return estimate;
+    } catch (error) {
+      return { ...estimate, blocked: toApiError(error) };
+    }
+  }
+
+  async generate(request: GenerateRequest): Promise<GenerateResponse> {
+    const { model, reading, price } = await this.read(request);
+    if (model.inBrowser) throw new ServerError('unsupported', `${model.name} runs in the browser, not on the server.`, 'Start it from the Cutroom window. The result is added to your library like any other file.', 422);
+    if (model.capability === 'clone-voice') throw new ServerError('unsupported', 'Copying a voice makes a voice, not a file.', 'Use “Copy a voice” in the voice picker (POST /api/ai/voices).', 422);
+    // One after the other, so that each sees what the one before it is going to cost.
+    return this.starts.run('start', async () => {
+      this.allow(model, price);
+      checkApproval(price.usd, request.approvedUsd, this.options.settings.value.askAbove);
+      return this.start({ ...request, modelId: model.id }, model, reading, price);
+    });
+  }
+
+  private async read(request: GenerateRequest): Promise<{ model: Model; reading: Reading; price: Quote }> {
+    const { connections, settings, services } = this.options;
+    const model = pickModel(request.capability, request.modelId, settings.value.defaults[request.capability], connections.has);
+    const reading = await readAsk(model, request, services.media);
+    return { model, reading, price: quote(reading.ask) };
+  }
+
+  /** Throws when a key is missing or the monthly limit would be passed. */
+  private allow(model: Model, price: Quote): void {
+    this.options.connections.open(vendorOf(model.provider)!);
+    this.options.spend.check(price.usd ?? 0);
+  }
+
+  private async start(request: GenerateRequest, model: Model, reading: Reading, price: Quote): Promise<GenerateResponse> {
+    const { jobs, media } = this.options.services;
+    const { projectId } = request;
+    const result = RESULTS[model.capability];
+    const asset = result ? await media.reserve(projectId, entryFor(request, reading, result)) : reading.sources[0]!;
+    const fields = { projectId, assetId: asset.id, provider: model.provider, modelId: model.id, request, ...(price.usd !== null && { estimateUsd: price.usd }) };
+    const state = newState(reading.ask, reading.notes);
+    if (!result) return { job: await jobs.start({ ...fields, kind: 'transcribe', title: `Transcribing "${asset.name}"` }, state), asset };
+    try {
+      return { job: await jobs.start({ ...fields, kind: 'generate', title: `Making "${asset.name}"` }, state), asset };
+    } catch (error) {
+      await media.fail(projectId, asset.id, 'This could not be started. Remove it and try again.');
+      throw error;
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { BrandButton } from '../../brandkit';
+
 export function TextPanel() {
-  return null;
+  return <BrandButton />;
 }

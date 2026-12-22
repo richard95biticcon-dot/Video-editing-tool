@@ -1,0 +1,126 @@
+/**
+ * How each kind of export is written. The picture is encoded while its frames arrive; when the sound is there too, both
+ * are put into the final file without touching the picture again.
+ */
+import type { ExportRequest } from '@cutroom/core';
+import { fromUs, type FfmpegInfo } from './ffmpeg';
+
+type Quality = ExportRequest['quality'];
+
+export interface Recipe {
+  /** Encoders this ffmpeg must have, with the name people know them by. */
+  needs: Record<string, string>;
+  /** Writes the frames that arrive on standard input. Null when there are none, or when they arrive already encoded. */
+  picture: { file: string; args: string[] } | null;
+  /** The runs that make the final file `out`. */
+  finish(parts: { picture: string; sound: string | null; folder: string; out: string }): string[][];
+}
+
+/**
+ * Chosen by measuring 1080 x 1920 on four cores: x264 writes 104, 67 and 22 frames per second with these, and "medium"
+ * would take half as long again as "fast" for the same picture. The last number limits the bit rate for noisy footage.
+ */
+const H264: Record<Quality, [preset: string, crf: number, cap: number]> = { draft: ['superfast', 26, 0.35], standard: ['veryfast', 20, 0.8], high: ['fast', 18, 1.8] };
+/** Looks like the H.264 of the same name in a file about a quarter smaller, at a third of the speed. */
+const H265: Record<Quality, [preset: string, crf: number, cap: number]> = { draft: ['ultrafast', 28, 0.25], standard: ['veryfast', 22, 0.55], high: ['faster', 19, 1.2] };
+const VP9: Record<Quality, [deadline: string, speed: number, crf: number]> = { draft: ['realtime', 8, 36], standard: ['realtime', 6, 30], high: ['good', 5, 24] };
+/** LT, 422 and HQ. With transparency it is always 4444. */
+const PRORES: Record<Quality, number> = { draft: 1, standard: 2, high: 3 };
+const SOUND: Record<Quality, string> = { draft: '128k', standard: '192k', high: '256k' };
+const KEY_SECONDS = 2;
+const SAMPLE_RATE = 48_000;
+
+const COLOUR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+const TAG = 'setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709';
+const FROM_RGB = 'scale=flags=bicubic+accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv';
+/** Browsers write no colour description into the stream, and players would have to guess. */
+const DESCRIBE = 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0';
+const PLAIN = ['-map_metadata', '-1', '-map_chapters', '-1'];
+
+export const frameRate = ({ fps: [num, den] }: ExportRequest): number => num / den;
+export const seconds = (request: ExportRequest): number => request.frames / frameRate(request);
+export const hasPicture = ({ format }: Pick<ExportRequest, 'format'>): boolean => format !== 'wav' && format !== 'mp3';
+export const bytesPerFrame = ({ transport, width, height }: ExportRequest): number => (transport === 'nv12' ? (width * height * 3) / 2 : width * height * 4);
+
+export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
+  const { format, quality, transport, width, height, fps } = request;
+  const alpha = transport === 'rgba';
+  const input = ['-protocol_whitelist', 'pipe', '-f', 'rawvideo', '-pix_fmt', transport, ...(alpha ? [] : COLOUR), '-video_size', `${width}x${height}`, '-framerate', fps.join('/'), '-i', 'pipe:0'];
+  const video = (pixels: string, ...encoder: string[]) => [...input, '-vf', `${alpha ? `${FROM_RGB},` : ''}format=${pixels},setsar=1,${TAG}`, ...encoder, ...COLOUR];
+  // Exactly as long as the picture, whatever the browser sent.
+  const fit = `aresample=${SAMPLE_RATE},apad,atrim=end_sample=${Math.round(seconds(request) * SAMPLE_RATE)}`;
+  const sound = (...encoder: string[]) => ['-af', fit, '-ac', '2', '-ar', String(SAMPLE_RATE), ...encoder];
+  const pcm = ['-c:a', quality === 'high' ? 'pcm_s24le' : 'pcm_s16le'];
+  const join = (picture: string[], encoder: string[], ...container: string[]): Recipe['finish'] => (parts) => [[
+    ...picture, ...fromUs(parts.picture), ...(parts.sound ? fromUs(parts.sound) : []), '-map', '0:v:0', ...(parts.sound ? ['-map', '1:a:0', ...sound(...encoder)] : []), '-c:v', 'copy', ...PLAIN, ...container, parts.out,
+  ]];
+  const gop = String(Math.max(1, Math.round(frameRate(request) * KEY_SECONDS)));
+  const capped = (cap: number) => {
+    const rate = Math.round(Math.max(500_000, width * height * frameRate(request) ** 0.75 * cap));
+    return ['-maxrate', String(rate), '-bufsize', String(rate * 2)];
+  };
+
+  switch (format) {
+    case 'mp4': {
+      const aac = ['-c:a', 'aac', '-b:a', SOUND[quality]];
+      const container = ['-movflags', '+faststart', '-f', 'mp4'];
+      if (transport === 'h264') return { needs: {}, picture: null, finish: join(['-f', 'h264', '-framerate', fps.join('/')], aac, '-bsf:v', DESCRIBE, ...container) };
+      if (request.codec === 'h265') {
+        const [preset, crf, cap] = H265[quality];
+        return {
+          needs: { libx265: 'H.265' },
+          picture: { file: 'picture.mp4', args: [...video('yuv420p', '-c:v', 'libx265', '-preset', preset, '-crf', String(crf), ...capped(cap), '-g', gop, '-x265-params', 'log-level=error', '-tag:v', 'hvc1'), '-f', 'mp4'] },
+          // Apple devices only play H.265 with this label.
+          finish: join([], aac, '-tag:v', 'hvc1', ...container),
+        };
+      }
+      const [preset, crf, cap] = H264[quality];
+      // NV12 is what x264 uses inside, so it is passed on as it is.
+      return {
+        needs: { libx264: 'H.264' },
+        picture: { file: 'picture.mp4', args: [...video(alpha ? 'yuv420p' : 'nv12', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), ...capped(cap), '-g', gop), '-f', 'mp4'] },
+        finish: join([], aac, ...container),
+      };
+    }
+    case 'mov': {
+      // This encoder is three times as fast as prores_ks. Some programs refuse files that do not name Apple as the maker.
+      const encoder = ['-c:v', 'prores_aw', '-profile:v', String(alpha ? 4 : PRORES[quality]), '-vendor', 'apl0'];
+      const container = ['-movflags', '+write_colr', '-f', 'mov'];
+      return { needs: { prores_aw: 'ProRes' }, picture: { file: 'picture.mov', args: [...video(alpha ? 'yuva444p10le' : 'yuv422p10le', ...encoder), ...container] }, finish: join([], pcm, ...container) };
+    }
+    case 'webm': {
+      const [deadline, speed, crf] = VP9[quality];
+      const encoder = ['-c:v', 'libvpx-vp9', '-deadline', deadline, '-cpu-used', String(speed), '-crf', String(crf), '-b:v', '0', '-row-mt', '1', '-tile-columns', '2', '-g', gop, ...(alpha ? ['-auto-alt-ref', '0'] : [])];
+      return {
+        needs: { 'libvpx-vp9': 'VP9', libopus: 'Opus' },
+        picture: { file: 'picture.webm', args: [...video(alpha ? 'yuva420p' : 'yuv420p', ...encoder), '-f', 'webm'] },
+        finish: join([], ['-c:a', 'libopus', '-b:a', SOUND[quality]], '-f', 'webm'),
+      };
+    }
+    case 'gif': {
+      const colours = quality === 'draft' ? 128 : 256;
+      const dither = { draft: 'bayer:bayer_scale=5', standard: 'bayer:bayer_scale=3', high: 'sierra2_4a' }[quality];
+      return {
+        needs: { gif: 'GIF', ffv1: 'FFV1' },
+        // Kept without loss first: a good palette can only be chosen when all frames are known.
+        picture: { file: 'picture.nut', args: [...input, '-vf', `${alpha ? '' : 'scale=in_color_matrix=bt709:in_range=tv,'}format=bgra`, '-c:v', 'ffv1', '-level', '3', '-slices', '4', '-f', 'nut'] },
+        finish: ({ picture, folder, out }) => [
+          [...fromUs(picture), '-vf', `palettegen=max_colors=${colours}:stats_mode=diff:reserve_transparent=1`, '-frames:v', '1', '-f', 'image2', '-update', '1', `${folder}/palette.png`],
+          [...fromUs(picture), ...fromUs(`${folder}/palette.png`), '-lavfi', `paletteuse=dither=${dither}:diff_mode=rectangle:alpha_threshold=128`, '-loop', '0', '-f', 'gif', out],
+        ],
+      };
+    }
+    case 'png':
+      return {
+        needs: { png: 'PNG' },
+        picture: { file: 'picture.nut', args: [...input, '-vf', alpha ? 'format=rgba' : 'scale=in_color_matrix=bt709:in_range=tv,format=rgb24', '-c:v', 'png', '-f', 'nut'] },
+        finish: ({ picture, out }) => [[...fromUs(picture), '-frames:v', '1', '-c:v', 'copy', '-f', 'image2', '-update', '1', out]],
+      };
+    case 'wav':
+      return { needs: {}, picture: null, finish: ({ sound: wav, out }) => [[...fromUs(wav!), ...sound(...pcm), ...PLAIN, '-f', 'wav', out]] };
+    case 'mp3': {
+      const encoder = info.encoders.has('libmp3lame') ? 'libmp3lame' : 'libshine';
+      return { needs: { [encoder]: 'MP3' }, picture: null, finish: ({ sound: wav, out }) => [[...fromUs(wav!), ...sound('-c:a', encoder, '-b:a', quality === 'high' ? '320k' : SOUND[quality]), ...PLAIN, '-f', 'mp3', out]] };
+    }
+  }
+}

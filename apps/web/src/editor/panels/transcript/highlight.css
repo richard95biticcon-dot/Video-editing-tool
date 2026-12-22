@@ -1,0 +1,34 @@
+/* Not a CSS module: highlight names live in one registry for the whole page. */
+::highlight(words-moment) {
+  background-color: var(--accent-soft);
+  color: var(--text);
+}
+::highlight(words-kept) {
+  background-color: var(--bg-3);
+}
+::highlight(words-teaser) {
+  color: var(--accent);
+}
+::highlight(words-filler) {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+::highlight(words-doubt) {
+  text-decoration: underline wavy var(--warn) 1px;
+}
+::highlight(words-found) {
+  background-color: color-mix(in srgb, var(--warn) 26%, transparent);
+  color: var(--text);
+}
+::highlight(words-now-found) {
+  background-color: var(--warn);
+  color: var(--bg-0);
+}
+::highlight(words-selected) {
+  background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text);
+}
+::highlight(words-spoken) {
+  background-color: var(--text);
+  color: var(--bg-0);
+}
