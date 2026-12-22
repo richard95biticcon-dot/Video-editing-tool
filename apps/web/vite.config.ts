@@ -11,6 +11,8 @@ export default defineConfig({
     strictPort: true,
     proxy: { '/api': { target: server, ws: true }, '/media': { target: server } },
   },
+  // Only the workers use these. Found late, they would make the page reload the first time somebody cuts out a person.
+  optimizeDeps: { include: ['@mediapipe/tasks-vision', '@huggingface/transformers'] },
   worker: { format: 'es' },
   build: { target: 'es2023', chunkSizeWarningLimit: 2500 },
 });

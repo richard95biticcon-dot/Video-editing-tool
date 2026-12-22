@@ -59,8 +59,11 @@ function Planner({ ad, onBuilt }: { ad: AdWorkspace; onBuilt: (sequenceIds: stri
     ? { tone: 'warn', title: `${plural(making, 'picture or voice', 'pictures or voices')} still on the way.`, text: 'Ads that are built now go without. Wait for a moment, or build them again later.' }
     : judgePlan(front, scripts.length, chosen.length);
   const reason = !ad.scripts.length ? 'Write a script first' : !scripts.length ? 'Pick a script' : !chosen.length ? 'Pick a shape' : count > 60 ? 'That is over 60 ads. Pick fewer.' : null;
-  const build = () => {
-    const made = buildAds({ scriptIds: scripts.map((s) => s.id), hookIds: front.map((h) => h.id), aspects: chosen });
+  const [building, setBuilding] = useState(false);
+  const build = async () => {
+    setBuilding(true);
+    const made = await buildAds({ scriptIds: scripts.map((s) => s.id), hookIds: front.map((h) => h.id), aspects: chosen });
+    setBuilding(false);
     if (made.length) onBuilt(made);
   };
   const platform = (id: string) => {
@@ -98,7 +101,7 @@ function Planner({ ad, onBuilt }: { ad: AdWorkspace; onBuilt: (sequenceIds: stri
       <div className={css.advice} data-tone={advice.tone}>
         {advice.tone === 'good' ? <Check size={15} /> : <Info size={15} />}
         <p><b>{advice.title}</b> {advice.text}</p>
-        <Tip label={reason ?? 'Each one becomes a timeline that you can edit'}><span><Button variant="primary" disabled={!!reason} onClick={build}>{reason ? 'Build the ads' : `Build ${plural(count, 'ad')}`}</Button></span></Tip>
+        <Tip label={reason ?? 'Each one becomes a timeline that you can edit'}><span><Button variant="primary" disabled={!!reason} busy={building} onClick={() => void build()}>{reason ? 'Build the ads' : building ? 'Finding people in your footage' : `Build ${plural(count, 'ad')}`}</Button></span></Tip>
       </div>
     </div>
   );

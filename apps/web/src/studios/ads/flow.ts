@@ -1,7 +1,8 @@
 /** What the main button of each step does, with the library of this app or with Claude. */
-import type { AdAngle, AdHook, AdScript, AdWorkspace, BeatSource, ModelInfo, ScriptBeat } from '@cutroom/core';
+import { ASPECTS, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type ModelInfo, type Range, type ScriptBeat } from '@cutroom/core';
 import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
+import { ensureFaces } from '../../ai/actions';
 import { makeMany, type MakeRequest } from '../../ai/generate';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
@@ -10,6 +11,7 @@ import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
 import { fillPictures, type Wanted } from './craft/match';
 import { fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
+import { beatTimes } from './craft/timing';
 import { cardOfBeat, cardOfHook, follow, isMaking, type Card as StoryCard } from './media/card';
 import { pictureRequest, voiceRequest } from './media/requests';
 import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By } from './state';
@@ -388,11 +390,35 @@ export interface Plan {
   aspects: string[];
 }
 
+/** Footage of another shape gets cropped, so it has to be known where people are in the parts that are used. The ads are built without it when that fails. */
+async function locatePeople({ scriptIds, hookIds, aspects }: Plan): Promise<void> {
+  const { ad, assets } = getProject();
+  const used = new Map<string, Range[]>();
+  const use = (assetId: string | null, start: number, seconds: number) => {
+    const asset = assets[assetId ?? ''];
+    const cropped = asset && aspects.some((a) => Math.abs(Math.log((asset.width / asset.height) / (ASPECTS[a]!.width / ASPECTS[a]!.height))) > 0.05);
+    if (cropped && asset.kind === 'video' && asset.status === 'ready') used.set(asset.id, [...(used.get(asset.id) ?? []), { start, end: start + seconds }]);
+  };
+  const hooks = ad.hooks.filter((h) => hookIds.includes(h.id));
+  for (const script of ad.scripts.filter((s) => scriptIds.includes(s.id))) {
+    for (const hook of hooks.length ? hooks : [null]) {
+      const times = beatTimes(ad, assets, script, hook);
+      script.beats.forEach((beat, i) => {
+        const { assetId, sourceIn } = i === 0 && hook?.assetId ? hook : beat;
+        use(assetId, sourceIn, times[i]!.seconds);
+      });
+    }
+  }
+  await ensureFaces([...used.keys()], undefined, (id) => used.get(id)!).catch(() => {});
+}
+
 /** Builds one ad for every combination, in place of `replaced` when that is given. A sequence that was being worked on stays open. */
-export function buildAds({ scriptIds, hookIds, aspects }: Plan, replaced?: string): string[] {
-  const { activeSequenceId } = getProject();
+export async function buildAds(plan: Plan, replaced?: string): Promise<string[]> {
+  const { id, activeSequenceId } = getProject();
+  await locatePeople(plan);
+  if (getProject().id !== id) return [];
   const step = oneStep('Build ads');
-  const made = run('build_ads', { scriptIds, hookIds, aspects }, step);
+  const made = run('build_ads', plan, step);
   if (!made) return [];
   if (replaced) run('delete_sequence', { sequenceId: replaced }, step);
   // Whoever goes to the editor next should see an ad, not the empty sequence every project starts with.
