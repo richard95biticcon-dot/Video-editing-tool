@@ -340,6 +340,13 @@
   gap: 6px;
   padding-bottom: 8px;
 }
+.follow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  margin-bottom: 8px;
+}
 .write {
   display: grid;
   gap: 4px;

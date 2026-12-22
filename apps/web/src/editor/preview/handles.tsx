@@ -54,7 +54,9 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     const box = root.current!.getBoundingClientRect();
     return { x: e.clientX - box.left, y: e.clientY - box.top };
   };
-  const under = (p: Point): DrawnLayer[] => [...layers].reverse().filter((l) => l.kind !== 'adjustment' && boxContains(scaled(l.box, k), p.x, p.y));
+  /** What was cut out to stand in front of a title goes along by itself, so a click on it means the words or the picture. */
+  const means = ({ kind, clipId }: DrawnLayer) => kind !== 'adjustment' && (selection.includes(clipId) || !findClip(getSequence(), clipId)?.clip.front);
+  const under = (p: Point): DrawnLayer[] => [...layers].reverse().filter((l) => means(l) && boxContains(scaled(l.box, k), p.x, p.y));
 
   const live = (e: Down, move: (p: Point, event: PointerEvent) => void, click?: () => void) =>
     dragPointer(e, {

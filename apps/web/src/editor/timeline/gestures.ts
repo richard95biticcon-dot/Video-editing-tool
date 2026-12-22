@@ -374,7 +374,9 @@ export function dragMarker(e: Down, id: string): void {
   const points = snapPoints(getProject(), { ...seq, markers: [] }, new Set(), currentFrame());
   gesture(e, ({ x, event }) => {
     const { delta, at } = snapped([marker.at], moved(x), points, event.shiftKey);
-    updateGesture('set_marker', { markerId: id, at: secondsOf(Math.max(0, marker.at + delta)) });
+    const to = secondsOf(Math.max(0, marker.at + delta));
+    if (marker.feedback) updateGesture('set_note', { noteIds: [id], at: to });
+    else updateGesture('set_marker', { markerId: id, at: to });
     ui({ guide: at });
   }, () => seek(marker.at));
 }

@@ -1,6 +1,7 @@
 /** What each key action does. Which keys those are, and what they are called, is in keys/catalog.ts. */
 import { sequenceDuration } from '@cutroom/core';
 import type { Shortcut } from '../lib/shortcuts';
+import { startNote } from '../notes/store';
 import { toggleSearch } from '../search/store';
 import { openSettings, useApp } from '../state/app';
 import { getSequence, redo, saveNow, select, undo } from '../state/project';
@@ -75,6 +76,7 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.closed-up', run: toggleClosedUp },
 
   { id: 'edit.marker', run: addMarker },
+  { id: 'edit.note', run: startNote },
   { id: 'edit.mark-in', run: () => markRange('in') },
   { id: 'edit.mark-out', run: () => markRange('out') },
   { id: 'edit.mark-clip', run: () => markRange('clip') },

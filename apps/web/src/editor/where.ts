@@ -5,7 +5,7 @@ import { allClips, clipEnd, exactFps, frameOfSourceTime, mainTrack, positionOfSo
 export function shownAt(seq: Sequence, frame: number, selection: readonly string[]): Clip | null {
   const here = allClips(seq).filter(({ clip }) => (clip.assetId || clip.sequenceId) && clip.start <= frame && clipEnd(clip) > frame);
   const chosen = here.find(({ clip }) => selection.includes(clip.id));
-  const seen = here.filter(({ clip, track }) => clip.enabled && !track.hidden && track.kind === 'video');
+  const seen = here.filter(({ clip, track }) => clip.enabled && !track.hidden && track.kind === 'video' && !clip.front);
   return (chosen ?? seen.at(-1) ?? here[0])?.clip ?? null;
 }
 

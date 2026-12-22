@@ -4,11 +4,12 @@
  */
 import { cardPictures } from './cards';
 import { neutralGrade } from './defaults';
+import { forgetRemarks } from './notes';
 import { coverOverflow } from './reframe';
 import { sameName } from './speakers';
 import { exactFps, framesToSeconds } from './time';
 import { allClips, clipEnd, sequenceDuration, withPartners } from './timeline';
-import type { Asset, BrandKit, CaptionStyle, CardContent, Clip, ColorGrade, Ease, Effect, MotionRef, Project, ProjectKind, Sequence, TextStyle } from './types';
+import type { Asset, BrandKit, CaptionStyle, CardContent, Clip, ColorGrade, Ease, Effect, MotionRef, Product, Project, ProjectKind, Sequence, TextStyle } from './types';
 import { clone } from './util';
 
 /** In seconds, because the next project may run at another frame rate. */
@@ -57,6 +58,7 @@ export interface ShelfContents {
   effects: SavedEffect[];
   piece: SavedPiece;
   brand: BrandKit;
+  product: Product;
   template: Project;
 }
 
@@ -68,7 +70,8 @@ export function titleOf(clip: Clip, fps: number): SavedTitle | null {
   if (!clip.text) return null;
   const [start, end, loop] = [clip.motionIn, clip.motionOut, clip.motionLoop].map((motion) => motionOf(motion, fps));
   const { x, y, scale, rotation } = clip.transform;
-  return { ...clone(clip.text), x, y, ...(scale !== 1 ? { scale } : {}), ...(rotation ? { rotation } : {}), ...(start ? { in: start } : {}), ...(end ? { out: end } : {}), ...(loop ? { loop } : {}) };
+  const { follows: _style, ...text } = clone(clip.text);
+  return { ...text, x, y, ...(scale !== 1 ? { scale } : {}), ...(rotation ? { rotation } : {}), ...(start ? { in: start } : {}), ...(end ? { out: end } : {}), ...(loop ? { loop } : {}) };
 }
 
 export function effectsOf(clip: Pick<Clip, 'effects' | 'keyframes'>, fps: number): SavedEffect[] {
@@ -85,6 +88,12 @@ export const isGraded = (grade: ColorGrade): boolean => {
   const { enabled: _on, lutMix: _mix, ...neutral } = neutralGrade();
   return Object.entries(neutral).some(([key, value]) => JSON.stringify(grade[key as keyof ColorGrade]) !== JSON.stringify(value));
 };
+
+/** What is being sold, with everything that is known about it. A picture whose file is gone must not stand in the way of the rest. */
+export function productOf({ ad: { product }, assets }: Pick<Project, 'ad' | 'assets'>): Product {
+  const here = (id: string): boolean => Object.hasOwn(assets, id) && assets[id]!.status !== 'offline' && assets[id]!.status !== 'error';
+  return { ...clone(product), imageAssetIds: product.imageAssetIds.filter(here) };
+}
 
 /** Every sequence that is nested in this one, also inside others. */
 function nestedIn(project: Project, seq: Sequence, found: Record<string, Sequence> = {}): Record<string, Sequence> {
@@ -114,6 +123,8 @@ export function pieceOf(project: Project, seq: Sequence, clipIds: Iterable<strin
   const kept = new Set(all.flatMap(allClips).flatMap(({ clip }) => clip.assetId ?? []));
   for (const { clip } of all.flatMap(allClips)) {
     delete clip.pendingJobId;
+    // The style belongs to this project. Its look is on the title already.
+    delete clip.text?.follows;
     // The words were heard in a file that does not come along.
     for (const word of clip.caption?.words ?? []) if (word.ref && !kept.has(heardIn(word.ref))) delete word.ref;
   }
@@ -157,7 +168,9 @@ export function templateOf(project: Project, keeps: (asset: Asset) => boolean): 
     if (clip.caption) return !clip.caption.words.some((word) => word.ref && !has(heardIn(word.ref)));
     return clip.kind !== 'audio' || has(clip.assetId);
   };
+  delete copy.pages;
   for (const seq of Object.values(copy.sequences)) {
+    forgetRemarks(seq);
     for (const track of seq.tracks) track.clips = track.clips.filter(stays);
     for (const { clip } of allClips(seq)) {
       delete clip.pendingJobId;

@@ -2,9 +2,11 @@
 import { mergeRanges, packShake, type Appearance, type FaceBox, type Range, type ShakeTrack, type Sighting } from '@cutroom/core';
 import { CanvasSink, VideoSampleSink } from 'mediabunny';
 import { Refusal, serve, type Tell } from './calls';
+import { chase, type Chased, type Frame as Shown, type Loss } from './chase';
 import { glance, greyOf, isCut, pyramid, type Grey, type Pyramid } from './flow';
 import { ShakeMeter } from './shake';
-import { Tracker, type Lost, type Place } from './tracker';
+import { tonesOf, type Tones } from './tint';
+import { Tracker, type Place } from './tracker';
 import { Trails } from './trails';
 import { openFilm, type Film } from './video';
 
@@ -14,23 +16,22 @@ export interface Copies {
   proxy: string | undefined;
 }
 
-/** Why something could not be followed any further, and when: seconds of the file. */
-export interface End {
-  t: number;
-  why: Lost | 'cut';
-}
-
 export interface Followed {
-  run: Sighting[];
-  before?: End;
-  after?: End;
+  /** Unbroken stretches from the first to the last. */
+  runs: Sighting[][];
+  lost: Loss[];
+  /** Where nothing says any more that it is still the same thing. Seconds of the file. */
+  unsure: Range[];
 }
 
 interface Frame {
   t: number;
   picture: Pyramid;
   sight: Float32Array;
+  tones: Tones | undefined;
 }
+
+type Read = { t: number; grey: Grey; tones: Tones | undefined };
 
 /** Pixels along the longer side. Movement is found to a small part of one of them. */
 const LONG = 640;
@@ -61,6 +62,7 @@ class Reader {
     private readonly film: Film,
     long: number,
     private readonly cuts: readonly number[],
+    private readonly colours = false,
   ) {
     const { displayWidth, displayHeight } = film.track;
     const scale = Math.min(1, long / Math.max(displayWidth, displayHeight));
@@ -69,28 +71,29 @@ class Reader {
     this.context.imageSmoothingQuality = 'medium';
   }
 
-  private async *greys(start: number, end: number): AsyncGenerator<{ t: number; grey: Grey }> {
-    const { width, height, context } = this;
+  private async *greys(start: number, end: number): AsyncGenerator<Read> {
+    const { width, height, context, colours } = this;
     for await (const sample of new VideoSampleSink(this.film.track).samples(start, end)) {
       sample.draw(context, 0, 0, width, height);
       const t = sample.timestamp;
       sample.close();
-      yield { t, grey: greyOf(context.getImageData(0, 0, width, height)) };
+      const picture = context.getImageData(0, 0, width, height);
+      yield { t, grey: greyOf(picture), tones: colours ? tonesOf(picture) : undefined };
     }
   }
 
   /** From the frame that is on screen at `start` to the last one that begins before `end`. */
   async *forwards(start: number, end: number): AsyncGenerator<Frame> {
-    for await (const { t, grey } of this.greys(start, end)) yield frameOf(t, grey);
+    for await (const read of this.greys(start, end)) yield frameOf(read);
   }
 
   /** The other way round. A film can only be read forwards, so this takes one short piece after the other. */
   async *backwards(start: number, end: number): AsyncGenerator<Frame> {
     for (let to = end, from = end; from > start; ) {
       from = Math.max(start, to - PIECE);
-      const piece: { t: number; grey: Grey }[] = [];
+      const piece: Read[] = [];
       for await (const read of this.greys(from, to)) if (read.t < to) piece.push(read);
-      for (const { t, grey } of piece.reverse()) yield frameOf(t, grey);
+      for (const read of piece.reverse()) yield frameOf(read);
       to = piece.length ? piece[piece.length - 1]!.t : from;
     }
   }
@@ -104,45 +107,28 @@ class Reader {
   cut = (a: Frame, b: Frame): boolean => this.known(a, b) || isCut(a.sight, b.sight);
 }
 
-const frameOf = (t: number, grey: Grey): Frame => {
+const frameOf = ({ t, grey, tones }: Read): Frame => {
   const picture = pyramid(grey, LEVELS);
-  return { t, picture, sight: glance(picture) };
+  return { t, picture, sight: glance(picture), tones };
 };
 
-/** Follows from the first of these frames on, until they end or it is lost. */
-async function chase(frames: AsyncGenerator<Frame>, reader: Reader, mark: Omit<Sighting, 't'>, seen: (t: number) => void): Promise<{ run: Sighting[]; end?: End }> {
+/** Follows what was marked in the first of these frames. */
+async function followIn(frames: AsyncGenerator<Frame>, reader: Reader, mark: Omit<Sighting, 't'>, seen: (t: number) => void): Promise<Chased> {
   const { width, height } = reader;
-  const run: Sighting[] = [];
-  const note = (t: number, place: Place) => run.push({ t, x: (place.x + 0.5) / width, y: (place.y + 0.5) / height, width: place.width / width, height: place.height / height, turn: (place.turn * 180) / Math.PI });
-  let tracker: Tracker | undefined;
-  let before: Frame | undefined;
-  let leaving: Place[] | undefined;
-  let end: End | undefined;
-  for await (const frame of frames) {
-    seen(frame.t);
-    if (!tracker || !before) {
-      const place = { x: mark.x * width - 0.5, y: mark.y * height - 0.5, width: mark.width * width, height: mark.height * height, turn: (mark.turn * Math.PI) / 180 };
-      if (!Tracker.canFollow(frame.picture, place)) throw new Refusal('There is nothing in the box to hold on to.', 'Draw it around something with edges or detail, or make it larger.');
-      tracker = new Tracker(frame.picture, place);
-      note(frame.t, place);
-    } else if (leaving) {
-      const place = leaving.shift();
-      if (!place || reader.cut(before, frame)) break;
-      note(frame.t, place);
-    } else {
-      const place = reader.known(before, frame) ? null : tracker.next(frame.picture);
-      if (place) note(frame.t, place);
-      else {
-        end = { t: frame.t, why: reader.cut(before, frame) ? 'cut' : tracker.lost! };
-        leaving = end.why === 'cut' ? [] : tracker.leaving(60);
-        const next = leaving.shift();
-        if (!next) break;
-        note(frame.t, next);
-      }
+  async function* shown(): AsyncGenerator<Shown> {
+    let before: Frame | undefined;
+    for await (const { t, picture, sight, tones } of frames) {
+      seen(t);
+      const now = { t, picture, sight, tones };
+      const cut = !before ? undefined : reader.known(before, now) ? ('sure' as const) : isCut(before.sight, sight) ? ('maybe' as const) : undefined;
+      yield { t, picture, ...(tones ? { tones } : {}), ...(cut ? { cut } : {}) };
+      before = now;
     }
-    before = frame;
   }
-  return { run, ...(end ? { end } : {}) };
+  const place = { x: mark.x * width - 0.5, y: mark.y * height - 0.5, width: mark.width * width, height: mark.height * height, turn: (mark.turn * Math.PI) / 180 };
+  return chase(shown(), place, ({ picture }) => {
+    if (!Tracker.canFollow(picture, place)) throw new Refusal('There is nothing in the box to hold on to.', 'Draw it around something with edges or detail, or make it larger.');
+  });
 }
 
 const jobs = {
@@ -152,17 +138,23 @@ const jobs = {
     const film = await open(copies, (small) => short(small) >= SHORT / 2);
     const { displayWidth, displayHeight } = film.track;
     const long = Math.max(displayWidth, displayHeight);
-    const reader = new Reader(film, Math.min(LONGEST, Math.max(LONG, (long * SHORT) / Math.max(1, short(film)))), cuts);
+    const reader = new Reader(film, Math.min(LONGEST, Math.max(LONG, (long * SHORT) / Math.max(1, short(film)))), cuts, true);
     const spans = [ways.on ? end - mark.t : 0, ways.back ? mark.t - start : 0].map((s) => Math.max(0, s));
     const total = spans[0]! + spans[1]! || 1;
     const told = (before: number) => (t: number) => tell.progress(Math.min(1, (before + Math.abs(t - mark.t)) / total), 'Following it');
-    const on = await chase(reader.forwards(mark.t, ways.on ? end : mark.t + 1e-6), reader, mark, told(0));
-    const [first] = on.run;
+    const on = await followIn(reader.forwards(mark.t, ways.on ? end : mark.t + 1e-6), reader, mark, told(0));
+    const first = on.runs[0]?.[0];
     if (!first) throw refusal();
-    if (!ways.back || first.t <= start) return { run: on.run, ...(on.end ? { after: on.end } : {}) };
     // It starts from the marked frame again, and only then goes back.
-    const back = await chase(reader.backwards(start, first.t + 1e-6), reader, mark, told(spans[0]!));
-    return { run: [...back.run.slice(1).reverse(), ...on.run], ...(back.end ? { before: back.end } : {}), ...(on.end ? { after: on.end } : {}) };
+    const back = ways.back && first.t > start ? await followIn(reader.backwards(start, first.t + 1e-6), reader, mark, told(spans[0]!)) : { runs: [[first]], lost: [], unsure: [] };
+    const [near = [], ...far] = back.runs.map((run) => [...run].reverse());
+    const sighting = ({ t, place }: { t: number; place: Place }): Sighting => ({
+      t, x: (place.x + 0.5) / reader.width, y: (place.y + 0.5) / reader.height, width: place.width / reader.width, height: place.height / reader.height, turn: (place.turn * 180) / Math.PI,
+    });
+    return {
+      runs: [...far.reverse(), [...near.slice(0, -1), ...on.runs[0]!], ...on.runs.slice(1)].map((run) => run.map(sighting)),
+      lost: [...back.lost.reverse(), ...on.lost], unsure: [...back.unsure.reverse(), ...on.unsure],
+    };
   },
 
   shake: async (tell: Tell, copies: Copies, { start, end }: Range, cuts: readonly number[]): Promise<ShakeTrack> => {

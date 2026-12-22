@@ -1,7 +1,7 @@
 /** The menu of whatever is selected in the library. */
-import type { Asset, AssetRole, Bin } from '@cutroom/core';
+import { LABEL_COLORS, type Asset, type AssetRole, type Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, ListChecks, ListEnd, Package, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, Layers2, ListChecks, ListEnd, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
 import { placeBoth } from '../../../record';
@@ -12,8 +12,10 @@ import { mayTalk } from '../../paper/lines';
 import { openPaper } from '../../paper/PaperDialog';
 import { showSubclip } from '../../sourceLink';
 import * as act from './actions';
-import { ROLES, binPath, binsInside, byName } from './listing';
-import { openFolder, openSource, setMedia } from './store';
+import { hasLayers, placeLayers } from './layers/work';
+import { LABELS, ROLES, binPath, binsInside, byName } from './listing';
+import css from './media.module.css';
+import { openFolder, openSearch, openSource, setMedia } from './store';
 
 const pathName = (bins: Record<string, Bin>, bin: Bin): string => binPath(bins, bin.id).map((b) => b.name).join(' / ');
 
@@ -40,11 +42,29 @@ function roleEntries(ids: string[], files: Asset[]): MenuEntry[] {
   ];
 }
 
+function labelEntries(ids: string[], files: Asset[]): MenuEntry[] {
+  const labels = new Set(files.map((a) => a.label));
+  const only = (label: Asset['label']) => labels.size === 1 && labels.has(label);
+  return [
+    ...LABEL_COLORS.map((label): MenuEntry => ({ label: LABELS[label], icon: <i className={css.dot} data-label={label} />, ...(only(label) ? { checked: true } : {}), run: () => act.setLabel(ids, label) })),
+    'line',
+    { label: 'None', checked: only(undefined), run: () => act.setLabel(ids, null) },
+  ];
+}
+
 /** Leaves out what does not apply, and lines with nothing between them. */
 const tidy = (entries: MenuEntry[]): MenuEntry[] => entries.filter(Boolean).filter((entry, i, all) => entry !== 'line' || (i > 0 && i < all.length - 1 && all[i - 1] !== 'line'));
 
 export function entriesFor(ids: string[]): MenuEntry[] {
-  const { assets, bins } = getProject();
+  const { assets, bins, searches } = getProject();
+  const search = ids.length === 1 ? searches?.[ids[0]!] : undefined;
+  if (search) {
+    return [
+      { label: 'Open', icon: <Folder size={14} />, shortcut: 'enter', run: () => openSearch(search) },
+      { label: 'Rename', icon: <PencilLine size={14} />, shortcut: 'f2', run: () => setMedia({ renaming: search.id }) },
+      { label: 'Delete the search', icon: <Trash2 size={14} />, tone: 'danger', shortcut: 'del', run: () => act.remove(ids) },
+    ];
+  }
   const inside = act.allFiles(ids);
   const files = inside.map((id) => assets[id]!);
   const folders = ids.filter((id) => bins[id]);
@@ -71,6 +91,8 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     place && { label: 'Insert and push later clips', icon: <ArrowRightToLine size={14} />, run: () => act.add(ids, 'insert') },
     place && { label: 'Overwrite what is there', icon: <Replace size={14} />, run: () => act.add(ids, 'overwrite') },
     place && { label: 'Add at the end', icon: <ListEnd size={14} />, run: () => act.add(ids, 'append') },
+    single && hasLayers(single) && { label: 'Take the layers apart…', icon: <Layers2 size={14} />, run: () => setMedia({ dialog: { type: 'layers', id: single.id } }) },
+    files.length > 0 && files.every((a) => a.layer) && { label: single ? 'Add where it is in the design' : 'Put together as in the design', icon: <Layers2 size={14} />, run: () => placeLayers(inside) },
     screen && camera && { label: 'Add as screen with camera', icon: <PictureInPicture2 size={14} />, run: () => placeBoth(screen, camera) },
     heard.some(mayTalk) && { label: `First cut from ${single ? 'this' : 'these'}…`, icon: <ListChecks size={14} />, run: () => openPaper(files.filter((a) => a.status === 'ready').map((a) => a.id)) },
     heard.filter((a) => a.kind === 'video').length > 1 && { label: 'Cut between these cameras…', icon: <SwitchCamera size={14} />, run: () => openCameras(heard.map((a) => a.id)) },
@@ -103,6 +125,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
       ],
     },
     files.length > 0 && { label: 'What it is', icon: <Tag size={14} />, items: roleEntries(ids, files) },
+    files.length > 0 && { label: 'Colour', icon: <Palette size={14} />, items: labelEntries(ids, files) },
     { label: 'Move to', icon: <FolderInput size={14} />, items: moveEntries(ids) },
     files.length > 0 && !folders.length && { label: files.every((a) => a.favorite) ? 'Remove from favourites' : 'Favourite', icon: <Star size={14} />, run: () => act.toggleFavorite(ids) },
     'line',

@@ -18,13 +18,13 @@ const capability = z.enum(CAPABILITIES);
 const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference']);
 const params = z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]));
 
-const failure = (error: unknown): string => {
+export const failure = (error: unknown): string => {
   if ((error as Error).name === 'AbortError') throw error;
   const { message, hint } = error as Partial<ApiFailure>;
   return [message, hint].filter(Boolean).join(' ');
 };
 
-const REFUSED = 'The person said no to this price. Do not ask for the same again. Say what could be done without it, or for less, and let them choose.';
+export const REFUSED = 'The person said no to this price. Do not ask for the same again. Say what could be done without it, or for less, and let them choose.';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Models

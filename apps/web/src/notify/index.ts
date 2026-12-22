@@ -53,7 +53,7 @@ function show({ kind, title, body, tag }: News): void {
     message.onclick = () => {
       window.focus();
       message.close();
-      if (kind === 'export') void import('../export/queue').then((m) => m.showFiles(), showError);
+      if (kind === 'export' || kind === 'page') void import('../export/queue').then((m) => m.showFiles(), showError);
       else if (kind === 'generate') openLeft('media');
     };
   } catch {

@@ -7,17 +7,22 @@ import { getProject } from '../../state/project';
 import { aroundTools } from './around';
 import { checkingTools } from './checking';
 import { fileTools } from './files';
+import { finishingTools } from './finishing';
+import { layerTools } from './layers';
 import { lookingTools } from './looking';
 import { makingTools } from './making';
 import { readingTools } from './reading';
 import { recordingTools } from './recording';
+import { repairTools } from './repair';
 import { resultTools } from './results';
 import { seeingTools } from './seeing';
 import { shelfTools } from './shelf';
+import { showingTools, staysInside } from './showing';
 import { soundTools } from './sound';
+import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...aroundTools, ...seeingTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...finishingTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**
@@ -51,7 +56,7 @@ export function toolbox(kind: ProjectKind): BetaToolUnion[] {
 /** They have their own way of showing plans, and write files themselves. */
 const NOT_OUTSIDE = ['propose_plan', 'open_export'];
 /** Of the tools in this folder, those that leave no trace. */
-const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'save_to_shelf', 'save_version', 'read_ad_results', 'start_over'].includes(name);
+const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'make_page', 'save_to_shelf', 'save_version', 'read_ad_results', 'start_over'].includes(name);
 
 /** The same tools for assistants outside of the app. */
 export function outsideTools(): OfferedTool[] {
@@ -99,6 +104,7 @@ const CLIP_ID = /\bclp_[A-Za-z0-9]+/g;
 export async function call(name: string, input: unknown, hands: Hands): Promise<Answer> {
   const own = OWN.get(name);
   if (own) {
+    staysInside(name, hands);
     if (own.changes && hands.held()) throw planFirst();
     const checked = own.input.safeParse(input ?? {});
     if (!checked.success) throw new ApiFailure('invalid', checked.error.issues.slice(0, 6).map((i) => `${i.path.join('.') || 'input'}: ${i.message}`).join('; '), 'Fix those fields and call it again.', 422);

@@ -222,7 +222,8 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
     ctx.note(`"${clip.name}" lay over all of "${target.name}" and is gone, because "${source.name}" has nothing like it.`);
   }
 
-  target.markers = [...target.markers.filter((m) => m.at < cut), ...part.markers];
+  // What people said about this one stays with it.
+  target.markers = [...target.markers.filter((m) => m.at < cut || m.feedback), ...part.markers].sort((a, b) => a.at - b.at);
   if (target.inPoint !== null && target.inPoint >= end) target.inPoint = null;
   if (target.outPoint !== null && target.outPoint > end) target.outPoint = null;
   Object.assign(target, { background: source.background, loudness: source.loudness, masterVolume: source.masterVolume });
@@ -240,10 +241,10 @@ function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): { o
   assertOpen(ctx, target, 0);
   if (holds(ctx.project, source.tracks.flatMap((t) => t.clips), target.id)) throw new CommandError(`"${target.name}" is used inside "${source.name}", so it cannot be made from it.`, 'Leave it out.');
   const replaced = sequenceDuration(target) / exactFps(target.fps);
-  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row } = clone(target);
+  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts } = clone(target);
   const { madeFrom: _made, variant: _tag, placement: _place, posts: _posts, row: _row, ...copy } = copySequence(source, ctx.newId, ctx.now);
   const next: Sequence = {
-    ...copy, id, name, width, height, createdAt, inPoint: null, outPoint: null,
+    ...copy, id, name, width, height, createdAt, inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
     ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}),
   };
   ctx.project.sequences[id] = next;

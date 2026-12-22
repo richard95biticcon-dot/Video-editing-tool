@@ -15,6 +15,7 @@ import { openPaper } from '../paper/PaperDialog';
 import { Panel } from './parts';
 import { Bleep } from './transcript/Bleep';
 import { pauseOf, secondsOf } from './transcript/cut';
+import { Differently, Respoken, reword, useRewording, WaitForWords } from './transcript/Differently';
 import { FindBar, useFind } from './transcript/Find';
 import { saveFix } from './transcript/fixes';
 import { GetTimelineWords } from './transcript/GetTimelineWords';
@@ -91,8 +92,10 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
   /** The name in the script that was clicked: its first word, and where it stands on the page. */
   const [naming, setNaming] = useState<{ position: number; x: number; y: number } | null>(null);
   const [asking, setAsking] = useState(false);
+  const rewording = useRewording((s) => s.now);
 
   const pick = (span: Span | null) => {
+    if (chosen.current && !span && rewording === 'yes') reword('no');
     chosen.current = span;
     setSelection(span);
     setAsking(false);
@@ -123,6 +126,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
     return [
       { label: 'Cut out', shortcut: 'del', tone: 'danger', run: () => cut(span) },
       { label: 'Keep only this', run: () => keepOnly(words, span, clips) && pick(null) },
+      { label: 'Say it differently…', tone: 'ai', run: () => reword('yes') },
       { label: 'Put on the paper cut', run: () => toPaper(words, span) },
       'line',
       {
@@ -176,18 +180,19 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
           />
         </div>
       </RightClick>
-      {shown ? (
+      {rewording === 'waiting' ? <WaitForWords selected={shown !== null} /> : shown && rewording === 'yes' ? <Differently words={words} span={shown} onClose={() => reword('no')} onStarted={() => pick(null)} /> : shown ? (
         <div className={wordsCss.actions} role="toolbar" aria-label="With the selected words">
           <small>{plural(shown.to - shown.from + 1, 'word')}, {seconds(secondsOf([cutOf(words, shown, clips)]))} <IconButton size="sm" label="Clear the selection" shortcut="esc" icon={<X size={12} />} onClick={() => pick(null)} /></small>
           {asking ? <AskWho onName={(name) => saysThis(words, shown, name) && setAsking(false)} onClose={() => setAsking(false)} /> : (
             <>
               <Tip label="Cuts these words out of the video and closes the gap" shortcut="del"><Button size="sm" variant="primary" onClick={() => cut(shown)}>Cut out</Button></Tip>
               <Button size="sm" icon={<Play size={11} fill="currentColor" />} onClick={() => play(words, shown)}>Play</Button>
+              <Tip label="Type other words, and a voice says them in place of these"><Button size="sm" variant="aiSoft" onClick={() => reword('yes')}>Say it differently</Button></Tip>
               <Menu align="end" trigger={<Button size="sm" icon={<Ellipsis size={13} />}>More</Button>} entries={() => entries().slice(1)} />
             </>
           )}
         </div>
-      ) : <p className={css.tip}>Select words and press Delete to cut the video. Double-click a word to correct it.</p>}
+      ) : <Respoken><p className={css.tip}>Select words and press Delete to cut the video. Double-click a word to correct it.</p></Respoken>}
       {naming && speaking && (
         <Popover open width={270} onOpenChange={(open) => !open && setNaming(null)} trigger={<span className={css.anchor} style={{ left: naming.x, top: naming.y }} />}>
           <SpeakerForm voice={speaking} assetId={words[naming.position]!.assetId} others={voices.filter((v) => v !== speaking)} onDone={() => setNaming(null)} />

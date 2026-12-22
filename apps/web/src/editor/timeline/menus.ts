@@ -1,4 +1,7 @@
 import { TRANSITIONS, clipEnd, findClip, type Clip, type Track, type Transition } from '@cutroom/core';
+import { noteEntries } from '../../notes/entries';
+import { showNotes, startNote } from '../../notes/store';
+import { writerOf } from '../../notes/words';
 import { saveEntry } from '../../shelf';
 import { useApp } from '../../state/app';
 import { getProject, getSequence, run, select, setFocus, useProjectStore } from '../../state/project';
@@ -6,10 +9,12 @@ import { currentFrame, seek } from '../../state/transport';
 import { askCopilot, openGenerate, openLeft, setView, showInLibrary } from '../../state/view';
 import { openSearch } from '../../search/store';
 import type { MenuEntry } from '../../ui';
+import { behindEntries } from '../behind';
 import { recordingEntries } from '../cameras/actions';
 import { partEntries } from '../cameraScreen';
 import { addMarker, canPaste, copiedClips, copy, cut, duplicate, extendToPlayhead, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
+import { titleEntry } from '../titleStyles';
 import { gapAt } from '../where';
 import { frameAt, secondsOf } from './view';
 
@@ -56,6 +61,8 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     clip.kind === 'video' && asset?.hasAudio && !clip.linkId && !many && { label: 'Detach audio', shortcut: 'edit.detach', run: () => void run('detach_audio', { clipId: clip.id }) },
     ...recordingEntries(clip, ids),
     partEntries(ids),
+    titleEntry(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
+    ...behindEntries(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     clip.kind !== 'audio' && { label: joined ? 'Transition from previous clip' : 'Fade or wipe in', items: transitionEntries((type) => void run('set_transition', { clipIds: ids, type }), clip.transitionIn?.type) },
     'line',
     many && { label: 'Group', run: () => void run('link_clips', { clipIds: ids, action: 'group' }) },
@@ -102,6 +109,10 @@ function gapMenu(track: Track | undefined, frame: number): MenuEntry[] {
       seek(frame);
       addMarker();
     } },
+    { label: 'Write a note here', run: () => {
+      seek(frame);
+      startNote();
+    } },
     { label: 'Fill this space with AI', tone: 'ai', run: () => {
       seek(before ? clipEnd(before) : after ? 0 : frame);
       openGenerate({ capability: 'text-to-video', ...(gap ? { params: { seconds: Math.round((gap.end - gap.start) * 10) / 10 } } : {}) });
@@ -131,6 +142,7 @@ function markerMenu(id: string): MenuEntry[] {
   const marker = getSequence().markers.find((m) => m.id === id);
   if (!marker) return [];
   setFocus({ type: 'marker', id });
+  if (marker.feedback) return [{ heading: `${writerOf(marker.feedback)}: ${marker.feedback.text.slice(0, 60)}` }, { label: 'Show the notes', run: showNotes }, ...noteEntries(marker)];
   return [
     { heading: marker.name || 'Marker' },
     { label: 'Edit in the inspector', run: () => setView({ rightTab: 'inspector' }) },
@@ -148,6 +160,10 @@ const rulerMenu = (frame: number): MenuEntry[] => {
     { label: 'Clear in and out', shortcut: 'edit.mark-clear', disabled: inPoint === null && outPoint === null, why: 'Neither is set.', run: () => markRange('clear') },
     'line',
     { label: 'Add marker here', shortcut: 'edit.marker', run: () => void run('add_marker', { at: secondsOf(frame) }) },
+    { label: 'Write a note here', shortcut: 'edit.note', run: () => {
+      seek(frame);
+      startNote();
+    } },
     { label: 'Find anything', shortcut: 'app.search', run: openSearch },
     { label: 'Keyboard shortcuts', shortcut: 'app.keys', run: () => useApp.setState({ shortcutsOpen: true }) },
   ];

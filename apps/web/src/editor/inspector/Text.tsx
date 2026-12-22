@@ -8,19 +8,23 @@ import { endLive, liveEdit, run } from '../../state/project';
 import { Button, Popover, TextArea } from '../../ui';
 import { setProperty, useProperty } from '../properties';
 import { Actions, SliderRow, type Bind } from './fields';
+import { BehindGroup } from './Behind';
 import css from './inspector.module.css';
 import { Part, Section } from './section';
 import { StyleRows, defaultStyle } from './TextStyle';
+import { FollowedStyle } from './TitleStyle';
 import { toggleAccent } from './words';
 
 export function TextSection({ clips }: { clips: Clip[] }) {
   const bind = ((key: string) => ({ clips, path: `text.style.${key}`, neutral: defaultStyle(key) })) as Bind;
   return (
     <Section id="text" title="Text" words="title font words" open summary={clips.length === 1 ? clips[0]!.text!.style.font : undefined}>
+      <FollowedStyle clips={clips} />
       <Words clips={clips} />
       <StyleRows bind={bind}>
         <SliderRow clips={clips} path="text.width" label="Wrap at" words="width line break" title="How wide the text may get before it breaks into a new line" min={0.05} max={1} neutral={0.86} scale={100} unit="%" />
       </StyleRows>
+      {clips.length === 1 && <BehindGroup clip={clips[0]!} />}
     </Section>
   );
 }

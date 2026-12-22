@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { describeClip } from '../describe';
 import { clipAtFrame, makeLayer } from '../evaluate';
-import { keysFor, sightingAt, spotPaths, type Sighting } from '../follow';
+import { hiddenBetween, keysFor, sightingAt, spotPaths, type Sighting } from '../follow';
 import { sampleKeyframes } from '../ease';
 import { croppedBox, clipSize, layerBox } from '../layout';
 import { applyMap, pictureOnCanvas, spotOnCanvas, type Spot } from '../picture';
 import { packShake } from '../steady';
 import { sourceTimeAt } from '../timeline';
 import type { Clip } from '../types';
+import { clone } from '../util';
 import { Editor } from './testing';
 
 const FPS = 30;
@@ -99,6 +100,67 @@ describe('hiding something that moves', () => {
     ed.run('slip_clip', { clipId: id, by: 0.5 });
     const clip = ed.clip(id);
     for (let f = 0; f < 100; f++) expect(Math.abs(spotAt(clip, effectId, f)[0]! - truth(shownTime(clip, f)).x)).toBeLessThan(0.003);
+  });
+
+  it('knows its whole path again after the film was moved away under the clip and back', () => {
+    const { ed, id } = start();
+    const { effectId } = ed.run<{ effectId: string }>('hide_spot', { clipId: id, runs: [film(2, 6)], grow: 1 });
+    const before = clone(ed.clip(id).keyframes);
+    for (const by of [1, -2, 1]) ed.run('slip_clip', { clipId: id, by });
+    expect(ed.clip(id).keyframes).toEqual(before);
+    // At this speed a slip is no whole number of frames, so the points have to be worked out again every time.
+    ed.run('set_speed', { clipId: id, speed: 1.7, reversed: true });
+    for (const by of [0.4, 1.3, -0.5]) ed.run('slip_clip', { clipId: id, by });
+    expect(hiddenBetween(ed.clip(id), effectId)).toMatchObject({ before: true });
+    for (const by of [-1, -0.7, 0.5]) ed.run('slip_clip', { clipId: id, by });
+    expect(hiddenBetween(ed.clip(id), effectId)).toMatchObject({ before: false, after: false });
+    expect(worst(ed.clip(id), effectId)).toBeLessThan(0.01);
+  });
+
+  it('says where nobody looked when the clip is made longer', () => {
+    const { ed, id } = start({ at: 3 });
+    const { effectId } = ed.run<{ effectId: string }>('hide_spot', { clipId: id, runs: [film(0, 12)], grow: 1 });
+    const now = () => hiddenBetween(ed.clip(id), effectId);
+    const known = { before: false, after: false };
+    expect(now()).toEqual({ from: 0, to: 120, ...known });
+    ed.run('trim_clip', { clipId: id, start: 4, end: 5 });
+    expect(now()).toEqual({ from: 0, to: 30, ...known });
+    ed.run('trim_clip', { clipId: id, start: 1, end: 8 });
+    expect(now()).toEqual({ from: 60, to: 180, before: true, after: true });
+    // Going on at the end leaves nothing standing where it was before, and says nothing about the start.
+    ed.run('hide_spot', { clipId: id, runs: [film(6, 6.5)], effectId, grow: 1 });
+    expect(now()).toEqual({ from: 60, to: 195, before: true, after: false });
+    ed.run('hide_spot', { clipId: id, runs: [film(0, 2)], effectId, grow: 1 });
+    expect(now()).toEqual({ from: 0, to: 195, ...known });
+    const clip = ed.clip(id);
+    for (let f = 0; f < 195; f++) expect(Math.abs(spotAt(clip, effectId, f)[0]! - truth(shownTime(clip, f)).x), `frame ${f}`).toBeLessThan(0.003);
+  });
+
+  it('does not ask for more where it was lost or was set by hand', () => {
+    const { ed, id } = start();
+    const lost = ed.run<{ effectId: string }>('hide_spot', { clipId: id, runs: [film(3, 5)], grow: 1 }).effectId;
+    ed.run('trim_clip', { clipId: id, end: 6 });
+    expect(hiddenBetween(ed.clip(id), lost)).toEqual({ from: 30, to: 90, before: false, after: false });
+    const [{ effectId }] = ed.run<{ added: [{ effectId: string }] }>('add_effect', { clipIds: [id], type: 'spot' }).added;
+    const all = { from: 0, to: 180, before: false, after: false };
+    expect(hiddenBetween(ed.clip(id), effectId)).toEqual(all);
+    ed.run('set_keyframes', { clipId: id, path: `effects.${effectId}.x`, keys: [{ t: 1, v: 0.2 }, { t: 2, v: 0.6 }] });
+    expect(hiddenBetween(ed.clip(id), effectId)).toEqual(all);
+  });
+
+  it('goes along with what only moves sideways, and remembers how far it looked at what stands still', () => {
+    const sideways = (t: number): Spot => ({ x: 0.2 + 0.1 * (t - 2) ** 1.5, y: 0.5, width: 0.1, height: 0.1, turn: 0 });
+    const { ed, id } = start();
+    const { effectId } = ed.run<{ effectId: string }>('hide_spot', { clipId: id, runs: [film(2, 8, sideways)], grow: 1 });
+    expect(ed.clip(id).keyframes[`effects.${effectId}.y`]).toBeUndefined();
+    ed.run('set_speed', { clipId: id, speed: 2 });
+    const fast = ed.clip(id);
+    for (let f = 0; f < fast.duration; f++) expect(Math.abs(spotAt(fast, effectId, f)[0]! - sideways(shownTime(fast, f)).x)).toBeLessThan(0.003);
+
+    const parked = start();
+    const still = parked.ed.run<{ effectId: string }>('hide_spot', { clipId: parked.id, runs: [film(2, 8, () => sideways(2))] }).effectId;
+    parked.ed.run('trim_clip', { clipId: parked.id, end: 6 });
+    expect(hiddenBetween(parked.ed.clip(parked.id), still)).toMatchObject({ from: 0, to: 120, after: true });
   });
 
   it('stays where it is in a frozen frame', () => {

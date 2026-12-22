@@ -11,7 +11,7 @@ import css from './scopes.module.css';
 
 const PER_SECOND = 8;
 
-export const toggleScope = (kind: ScopeKind): void => void setView(({ scopes }) => ({ scopes: SCOPE_KINDS.filter((k) => (k === kind) !== scopes.includes(k)) }));
+export const toggleScope = (kind: ScopeKind): void => void setView(({ scopes }) => ({ notes: false, scopes: SCOPE_KINDS.filter((k) => (k === kind) !== scopes.includes(k)) }));
 
 export function Scopes({ player }: { player: Player }) {
   const kinds = useView((s) => s.scopes);

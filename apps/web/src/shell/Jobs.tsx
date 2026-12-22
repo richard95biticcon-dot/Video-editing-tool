@@ -23,7 +23,7 @@ export function JobsButton() {
     .filter((j) => j.projectId === projectId && (j.kind !== 'export' || j.id.startsWith('here_') || j.status === 'done'))
     .sort((a, b) => b.createdAt - a.createdAt);
   // Import steps are only worth a line while they run or when they fail; the media itself shows the result.
-  const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'generate' || j.kind === 'transcribe').slice(0, 60);
+  const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'page' || j.kind === 'generate' || j.kind === 'transcribe').slice(0, 60);
   const running = jobs.filter(active).length + uploads.filter((u) => !u.error).length;
   useNews(jobs);
   useSystemNews();

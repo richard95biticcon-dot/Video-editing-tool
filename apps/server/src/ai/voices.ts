@@ -1,5 +1,5 @@
 /** Who can speak: ready-made voices, copies of real ones, and presenters with a face. */
-import type { CloneVoiceBody, Presenter, ProviderId, Voice } from '@cutroom/core';
+import type { Asset, CloneVoiceBody, Presenter, ProviderId, Voice } from '@cutroom/core';
 import { randomUUID } from 'node:crypto';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -21,6 +21,7 @@ export const CloneBody = z.strictObject({
   projectId: z.string().max(100),
   name: z.string().trim().min(1, 'the voice needs a name').max(100),
   assetIds: z.array(z.string().max(100)).min(1, 'pick a recording').max(10),
+  parts: z.record(z.string().max(100), z.array(z.tuple([z.number().min(0), z.number().min(0)])).min(1).max(1000)).default({}),
   description: z.string().trim().max(500).optional(),
   consent: z.boolean().default(false),
   removeNoise: z.boolean().default(false),
@@ -72,20 +73,22 @@ export class Voices {
     return this.faces.get(heygen.id, () => listPresenters(http));
   }
 
-  async clone({ projectId, assetIds, consent, ...request }: z.infer<typeof CloneBody>): Promise<Voice> {
+  async clone({ projectId, assetIds, parts, consent, ...request }: z.infer<typeof CloneBody>): Promise<Voice> {
     if (!consent) throw new ServerError('invalid', 'Nobody has confirmed that the owner of this voice agrees.', 'Ask the person first, then confirm it and try again.', 422);
     const { connections, media, ffmpeg, tempDir } = this.options;
     const http = connections.open(elevenlabs);
     const recordings = await Promise.all(assetIds.map((id) => media.asset(projectId, id)));
     const silent = recordings.find((a) => !a.hasAudio);
     if (silent) throw new ServerError('invalid', `“${silent.name}” has no sound.`, 'Pick a recording in which the person speaks.', 422);
-    if (recordings.reduce((sum, a) => sum + a.duration, 0) < SHORTEST) throw new ServerError('invalid', 'That is too short to copy a voice.', 'Use at least ten seconds. One or two minutes of clean speech work best.', 422);
+    const heard = ({ id, duration }: Asset): number => parts[id]?.reduce((sum, [start, end]) => sum + Math.max(0, Math.min(end, duration) - start), 0) ?? duration;
+    if (recordings.reduce((sum, a) => sum + heard(a), 0) < SHORTEST) throw new ServerError('invalid', 'That is too short to copy a voice.', 'Use at least ten seconds. One or two minutes of clean speech work best.', 422);
     const samples: { path: string; type: string }[] = [];
     try {
       for (const { id } of recordings) {
         const path = join(tempDir, `voice-${randomUUID()}.mp3`);
         samples.push({ path, type: 'audio/mpeg' });
-        await ffmpeg.run(['-t', String(SAMPLE_SECONDS), ...fromUs(await media.file(projectId, id, 'audio')), '-vn', '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '128k', path]);
+        const only = parts[id] ? ['-af', `aselect='${parts[id].map(([start, end]) => `between(t,${start},${end})`).join('+')}',asetpts=N/SR/TB`] : [];
+        await ffmpeg.run([...fromUs(await media.file(projectId, id, 'audio')), '-vn', ...only, '-t', String(SAMPLE_SECONDS), '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '128k', path]);
       }
       return await cloneVoice(http, { ...request, samples });
     } finally {

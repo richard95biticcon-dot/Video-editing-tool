@@ -3,7 +3,7 @@ import type { Asset, Capability, Job, ModelInfo } from '@cutroom/core';
 import { useMemo, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
 import { fittingSettings } from '../../ai/fitting';
-import type { Made, MakeRequest } from '../../ai/generate';
+import type { Made, MakeOptions, MakeRequest } from '../../ai/generate';
 import { MakeButton, ModelSelect, ModelSettings, NeedsKey, useModel, type Settings } from '../../kit';
 import { showError } from '../../state/app';
 import { cancelJob } from '../../state/tasks';
@@ -53,16 +53,24 @@ interface MakeFormProps {
   complete: (request: MakeRequest) => MakeRequest;
   /** What is still to do before it can start. */
   missing?: string | undefined;
+  /** Leaves out models that cannot do this. */
+  fits?: (model: ModelInfo) => boolean;
+  /** Settings that are not for the person to choose here. */
+  omit?: readonly string[];
+  /** Makes what the request still needs, once the price is agreed. */
+  prepare?: MakeOptions['prepare'];
+  /** What the person should know about what they are asking for. */
+  note?: (request: MakeRequest) => string | null;
   action: string;
-  onMade: (made: Made) => void;
+  onMade: (made: Made, request: MakeRequest) => void;
   /** Whatever else has to be chosen. */
   children?: ReactNode;
 }
 
-export function MakeForm({ id, target, capability, words, start, fitting, seconds, picture, complete, missing, action, onMade, children }: MakeFormProps) {
+export function MakeForm({ id, target, capability, words, start, fitting, seconds, picture, complete, missing, fits, omit = [], prepare, note, action, onMade, children }: MakeFormProps) {
   const draft = useDrafts((s) => s[id]) ?? { ...EMPTY, ...start };
   const change = (patch: Partial<Draft>) => useDrafts.setState({ [id]: { ...draft, ...patch } });
-  const model = useModel(capability, draft.modelId);
+  const model = useModel(capability, draft.modelId, fits);
   const [points, setPoints] = useState('');
   const key = `${target} ${id}`;
   const job = useStartedJob(key);
@@ -75,6 +83,7 @@ export function MakeForm({ id, target, capability, words, start, fitting, second
   const pointing = picture && model.params.some((p) => p.key === 'points');
   const why = missing ?? (words && model.needsPrompt && !prompt ? 'Write what it should be first' : pointing && !points ? 'Click on the picture first' : undefined);
   const request = why ? null : complete({ capability, modelId: model.id, params: { ...shown, ...(pointing ? { points } : {}) }, ...(prompt ? { prompt } : {}) });
+  const told = request && note?.(request);
   return (
     <div className={css.form}>
       {words && (
@@ -84,14 +93,15 @@ export function MakeForm({ id, target, capability, words, start, fitting, second
         </>
       )}
       {children}
-      <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={(modelId) => change({ modelId, values: {} })} /></Row>
+      <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={(modelId) => change({ modelId, values: {} })} fits={fits} /></Row>
       {pointing && <Points asset={picture} value={points} onChange={setPoints} />}
-      <ModelSettings model={model} values={shown} omit={NOT_SHOWN} onChange={(next) => change({ values: Object.fromEntries(Object.entries(next).filter(([name, value]) => name in known || value !== base[name])) })} />
+      <ModelSettings model={model} values={shown} omit={[...NOT_SHOWN, ...omit]} onChange={(next) => change({ values: Object.fromEntries(Object.entries(next).filter(([name, value]) => name in known || value !== base[name])) })} />
+      {told && <p className={css.why}>{told}</p>}
       {job ? <Making job={job} /> : (
         <MakeButton
-          block request={request} why={why} onMade={(made) => {
+          block request={request} prepare={prepare} why={why} onMade={(made) => {
             follow(key, made.jobId);
-            onMade(made);
+            onMade(made, request!);
           }}
         >
           {action}

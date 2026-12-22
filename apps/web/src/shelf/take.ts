@@ -1,5 +1,5 @@
 /** Takes something out of the open project, to put it on the shelf. The clips to look at are the selected ones, or the one under the playhead. */
-import { CAPTION_PRESETS, captionPreset, clone, effectDef, effectsOf, isGraded, look, pieceOf, titleOf, type Clip, type Project, type Sequence, type ShelfContents, type ShelfKind } from '@cutroom/core';
+import { CAPTION_PRESETS, captionPreset, clone, effectDef, effectsOf, isGraded, look, pieceOf, productOf, titleOf, type Clip, type Project, type Sequence, type ShelfContents, type ShelfKind } from '@cutroom/core';
 import { captionTrack } from '../editor/panels/captions/lines';
 
 /** Everything that is made in the editor. A template is made by the server, out of the saved project. */
@@ -9,7 +9,7 @@ export type Taken = { [K in Takeable]: { kind: K; content: ShelfContents[K]; /**
 const hasLook = (clip: Clip): boolean => clip.kind !== 'audio' && isGraded(clip.color);
 
 /** Says what is missing. Null when there is something to save. */
-export function lacks(kind: Takeable, seq: Sequence, clips: Clip[]): string | null {
+export function lacks(kind: Takeable, project: Project, seq: Sequence, clips: Clip[]): string | null {
   const seen = clips.some((c) => c.kind !== 'audio');
   switch (kind) {
     case 'caption': return captionTrack(seq)?.clips.length ? null : 'Write captions first, and set them the way you like them';
@@ -18,6 +18,7 @@ export function lacks(kind: Takeable, seq: Sequence, clips: Clip[]): string | nu
     case 'effects': return clips.some((c) => c.effects.length) ? null : seen ? 'This clip has no effects yet' : 'Select a clip with effects first';
     case 'piece': return clips.length ? null : 'Select the clips on the timeline first';
     case 'brand': return null;
+    case 'product': return project.ad.product.name.trim() ? null : 'Give the product a name first';
   }
 }
 
@@ -50,5 +51,6 @@ export function take(kind: Takeable, project: Project, seq: Sequence, clips: Cli
     }
     case 'piece': return { kind, content: pieceOf(project, seq, clips.map((c) => c.id))!, name: words(clips.find((c) => c.text)?.text!.text ?? plainName(clips[0]!.name)) || 'Piece' };
     case 'brand': return { kind, content: clone(project.brand), name: words(project.brand.name || project.name) };
+    case 'product': return { kind, content: productOf(project), name: words(project.ad.product.name, 80) };
   }
 }

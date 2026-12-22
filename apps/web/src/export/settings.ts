@@ -1,5 +1,5 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { ASPECTS, aspectOf, captionCues, exactFps, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type Track } from '@cutroom/core';
+import { ASPECTS, aspectOf, captionCues, exactFps, footprintOf, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type Track } from '@cutroom/core';
 import { differences } from '../lib/names';
 import { aiShare } from '../review/made';
 
@@ -191,7 +191,8 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
   const every = settings.format === 'gif' ? settings.every : 1;
   const original = project.sequences[sequenceId]!;
   const madeWithAi = settings.aiNote ? aiIn(project, original, settings) : null;
-  const beside = part === 'video' && settings.format !== 'gif' && (settings.captions === 'file' || settings.captions === 'both') ? cuesOf(project, original, stretchOf(original, settings.range)) : [];
+  const shown = stretchOf(original, settings.range);
+  const beside = part === 'video' && settings.format !== 'gif' && (settings.captions === 'file' || settings.captions === 'both') ? cuesOf(project, original, shown) : [];
   return {
     project: ready, stretch, every,
     request: {
@@ -201,6 +202,8 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
       hasAudio: settings.format !== 'gif' && hasSound(project, seq),
       transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && !encoders.includes('libx264') ? 'h264' : 'nv12',
       ...(beside.length ? { subtitles: toFile(beside) } : {}), ...(madeWithAi ? { madeWithAi } : {}),
+      // So that notes on this video still find their place when the timeline has changed.
+      ...(part === 'video' ? { footprint: footprintOf(original, shown.from, shown.to) } : {}),
     },
   };
 }

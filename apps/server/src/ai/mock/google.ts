@@ -116,7 +116,7 @@ export function google(host: Host): StandIn {
       made = await studio.refilm(paths[clip]!, { words });
     } else {
       if (given.length > 6) throw new No('input', 'At most 6 images are supported.', 'input');
-      made = await studio.film(frame(format.aspect_ratio ?? '16:9', lines(format.resolution ?? '720p')), seconds, { words, still: paths[0] });
+      made = await studio.film(frame(format.aspect_ratio ?? '16:9', lines(format.resolution ?? '720p')), seconds, { words, still: paths[0], last: words.includes('as the final frame') ? paths[1] : undefined });
     }
     if (words.includes('mock:empty')) return answer(model, []);
     const content = format.delivery === 'uri' ? { type: 'video', uri: `${uri(keep(made, 'video/mp4'))}:download?alt=media`, mime_type: 'video/mp4' } : await block('video', made, 'video/mp4');

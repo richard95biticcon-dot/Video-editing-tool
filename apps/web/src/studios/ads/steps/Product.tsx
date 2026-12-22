@@ -5,6 +5,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { BrandButton } from '../../../brandkit';
 import { useDrop } from '../../../kit';
 import { cx } from '../../../lib/format';
+import { YourProducts } from '../../../shelf';
 import { endLive, liveEdit, run } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { Button, Dialog, IconButton, Menu, Select, TextArea, Tip } from '../../../ui';
@@ -39,6 +40,7 @@ export function ProductStep() {
       </div>
       <aside className={css.side}>
         <Material />
+        <div className={css.box}><YourProducts keep /></div>
         <Pictures />
         <section className={css.box}>
           <h3>Brand</h3>
@@ -61,6 +63,7 @@ function Start({ onType }: { onType: () => void }) {
         <h1>What are you selling?</h1>
         <p>Paste the link of the product page. Price, facts, reviews and pictures are read from it, and you check them before anything is used.</p>
         <LinkField large />
+        <YourProducts />
         <div className={css.ways}>
           <button type="button" onClick={onType}>
             <PenLine size={16} />

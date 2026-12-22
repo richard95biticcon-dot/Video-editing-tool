@@ -2,7 +2,7 @@
  * What it takes to put something from the shelf to use, written as ordinary edits, so that undo and everything after it work as always. The
  * buttons and the copilot both go through here, each with its own way to run an edit.
  */
-import { clone, type BrandKit, type CaptionStyle, type Clip, type ColorGrade, type CommandInput, type Effect, type SavedEffect, type SavedMotion, type SavedPiece, type SavedTitle } from '@cutroom/core';
+import { clone, emptyProduct, type BrandKit, type CaptionStyle, type Clip, type ColorGrade, type CommandInput, type Effect, type Product, type SavedEffect, type SavedMotion, type SavedPiece, type SavedTitle } from '@cutroom/core';
 import { captionTrack } from '../editor/panels/captions/lines';
 import { again } from '../editor/panels/captions/edits';
 import type { Act } from '../editor/panels/elements/build';
@@ -74,6 +74,9 @@ export function wearBrand(act: Act, { name, logoAssetId, colors, headingFont, bo
   act('set_brand', clone({ name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId }));
 }
 
+/** Every field, so that nothing of another product is left in between. Its pictures have to be in the project. */
+export const wearProduct = (act: Act, product: Product): void => void act('set_product', { ...emptyProduct(), ...clone(product) });
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Whether it is in use
 
@@ -85,6 +88,9 @@ export function alike(a: unknown, b: unknown): boolean {
   return [...new Set([...Object.keys(one), ...Object.keys(other)])].every((key) => alike(one[key], other[key]));
 }
 
+/** Every project numbers its people and its proof anew. */
+const unnumbered = ({ proof, audiences, ...rest }: Product) => ({ ...rest, proof: proof.map(({ id: _id, ...p }) => p), audiences: audiences.map(({ id: _id, ...a }) => a) });
+export const wearsProduct = (now: Product, saved: Product): boolean => alike(unnumbered(now), unnumbered(saved));
 export const wearsCaptions = (now: CaptionStyle | undefined, saved: CaptionStyle): boolean => !!now && alike({ ...now, speakerColors: undefined }, { ...saved, speakerColors: undefined });
 export const wearsLook = (clips: Clip[], grade: ColorGrade): boolean => clips.length > 0 && clips.every((c) => alike({ ...c.color, enabled: true }, { ...grade, enabled: true }));
 

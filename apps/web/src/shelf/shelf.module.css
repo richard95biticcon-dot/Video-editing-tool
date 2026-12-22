@@ -180,3 +180,82 @@
   background: var(--bg-3);
   color: var(--text);
 }
+
+/* Products, where one is entered */
+.products {
+  display: grid;
+  gap: 9px;
+}
+.products > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 26px;
+}
+.products h3 {
+  font-size: 12px;
+  font-weight: 620;
+}
+.products > p {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.products ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 8px 10px;
+  /* Five and a half, so that a longer list shows that it goes on. */
+  max-height: 356px;
+  overflow-y: auto;
+}
+.products li {
+  position: relative;
+  min-width: 0;
+}
+.product {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-content: center;
+  gap: 1px 10px;
+  padding: 6px 32px 6px 6px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+.product:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-2);
+}
+.product.worn {
+  border-color: var(--accent);
+}
+.product > span {
+  position: relative;
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  overflow: hidden;
+}
+.product > b,
+.product > small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.product > b {
+  align-self: end;
+  font-weight: 600;
+}
+.product > small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.products .dots {
+  right: 6px;
+  bottom: calc(50% - 12px);
+}

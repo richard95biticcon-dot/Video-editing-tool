@@ -1,6 +1,6 @@
 /** Files and folders of the project: a list that can hold thousands, chosen from like in any file manager. */
-import type { Asset, AssetKind } from '@cutroom/core';
-import { ChevronRight, FilePlus2, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Trash2, Upload, Video, X } from 'lucide-react';
+import { LABEL_COLORS, type Asset, type AssetKind, type SavedSearch } from '@cutroom/core';
+import { Bookmark, ChevronRight, Copy, FilePlus2, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Tags, Trash2, Upload, Video, X } from 'lucide-react';
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from 'react';
 import { bytes, clock, cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
@@ -9,17 +9,17 @@ import { record } from '../../../record';
 import { getProject, useProject } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { useReveal } from '../../../state/view';
-import { Button, Empty, IconButton, Menu, Popover, RightClick, Segmented, Slider, Toggle, type MenuEntry } from '../../../ui';
+import { Button, Empty, IconButton, Menu, Popover, RightClick, Segmented, Slider, Tip, Toggle, type MenuEntry } from '../../../ui';
 import { SearchBox, useSize } from '../parts';
 import * as act from './actions';
 import { boxOf, gridOf, inRect, inView, scrollFor, stepFrom, type Box, type Grid } from './layout';
-import { KINDS, NO_FILTERS, ROLES, SORTS, binPath, filtered, listLibrary, usedKey, type Filters, type SortKey } from './listing';
+import { LABELS, NO_FILTERS, ROLES, SORTS, binPath, filterNames, filtered, listLibrary, listSearches, questionOf, sameQuestion, usedKey, type Filters, type SortKey } from './listing';
 import css from './media.module.css';
 import { entriesFor } from './menu';
 import { useFolderDrop } from './moving';
 import { controls } from './SourceViewer';
-import { openFolder, openSource, setMedia, useMedia } from './store';
-import { FileTile, FolderTile } from './tiles';
+import { openFolder, openSearch, openSource, setMedia, useMedia } from './store';
+import { FileTile, FolderTile, NameField, SearchTile } from './tiles';
 
 const upload = (folder: boolean) => void pickAndImport({ folder, binId: act.currentFolder() }).catch(reportImport);
 
@@ -35,6 +35,7 @@ export const importEntries = (): MenuEntry[] => [
 function useShown() {
   const assets = useProject((p) => p.assets);
   const bins = useProject((p) => p.bins);
+  const searches = useProject((p) => p.searches);
   const key = useProject(usedKey);
   const used = useMemo(() => new Set(key.split(' ')), [key]);
   const wanted = useMedia((s) => s.binId);
@@ -44,13 +45,16 @@ function useShown() {
   // Typing stays smooth in a library of thousands: the list may lag a moment behind.
   const query = useDeferredValue(useMedia((s) => s.query));
   const shown = useMemo(() => listLibrary({ assets, bins }, used, { binId, query, filters, sort }), [assets, bins, used, binId, query, filters, sort]);
-  const ids = useMemo(() => [...shown.bins.map((b) => b.id), ...shown.assets.map((a) => a.id)], [shown]);
+  const open = useMedia((s) => s.search);
+  const kept = useMemo(() => listSearches({ searches: searches ?? {} }, { binId, query, filters }, open), [searches, binId, query, filters, open]);
+  const ids = useMemo(() => [...shown.bins.map((b) => b.id), ...kept.map((s) => s.id), ...shown.assets.map((a) => a.id)], [shown, kept]);
   const counts = useMemo(() => {
     const all = new Map<string, number>();
     for (const asset of Object.values(assets)) for (const bin of binPath(bins, asset.binId)) all.set(bin.id, (all.get(bin.id) ?? 0) + 1);
+    for (const search of kept) all.set(search.id, listLibrary({ assets, bins }, used, { ...questionOf(search, bins), sort: 'newest' }).assets.length);
     return all;
-  }, [assets, bins]);
-  return { ...shown, ids, used, binId, allBins: bins, counts, total: Object.keys(assets).length };
+  }, [assets, bins, kept, used]);
+  return { ...shown, ids, used, binId, allBins: bins, searches: kept, open: open ? searches?.[open] : undefined, counts, total: Object.keys(assets).length };
 }
 
 export function Library() {
@@ -72,6 +76,8 @@ type Shown = ReturnType<typeof useShown>;
 function Tools({ shown }: { shown: Shown }) {
   const { query, filters, sort, layout } = useMedia();
   const active = Object.entries(filters).filter(([, value]) => value).length;
+  // A search finds files in all folders below already.
+  const here = shown.deep ? shown.assets.map((a) => a.id) : act.allFiles([...shown.bins, ...shown.assets].map(({ id }) => id));
   return (
     <div className={css.tools}>
       <div className={css.toolRow}>
@@ -79,6 +85,7 @@ function Tools({ shown }: { shown: Shown }) {
         <Popover width={264} align="end" trigger={<Button size="sm" variant="ghost" className={cx(css.square, active > 0 && css.lit)} icon={<ListFilter size={15} />} aria-label={active ? `Filters, ${active} on` : 'Filters'} title="Show only some of it">{active || null}</Button>}>
           <FilterForm filters={filters} />
         </Popover>
+        <Keep shown={shown} />
         <Menu
           align="end"
           trigger={<IconButton size="sm" label="Order and view" icon={<SlidersHorizontal size={15} />} />}
@@ -88,12 +95,23 @@ function Tools({ shown }: { shown: Shown }) {
             { heading: 'View' },
             { label: 'Pictures', checked: layout === 'grid', run: () => setMedia({ layout: 'grid' }) },
             { label: 'List', checked: layout === 'list', run: () => setMedia({ layout: 'list' }) },
+            { heading: 'Tidy up' },
+            { label: 'Find doubles…', icon: <Copy size={14} />, disabled: !here.length, run: () => act.tidyUp('doubles', here) },
+            { label: 'Say what each file is…', icon: <Tags size={14} />, disabled: !here.length, run: () => act.tidyUp('roles', here) },
           ]}
         />
       </div>
       <Trail shown={shown} />
     </div>
   );
+}
+
+/** Turns what is being looked for into an entry beside the folders, or keeps a change to the one that is open. */
+function Keep({ shown: { deep, open, allBins } }: { shown: Shown }) {
+  const { query, filters, binId } = useMedia();
+  if (!deep || (open && sameQuestion(questionOf(open, allBins), { query, filters, binId }))) return null;
+  const label = open ? `Keep the change to "${open.name}"` : 'Keep this search beside the folders';
+  return <IconButton size="sm" label={label} className={css.lit} icon={<Bookmark size={15} />} onClick={() => act.keepSearch(open)} />;
 }
 
 function FilterForm({ filters }: { filters: Filters }) {
@@ -104,6 +122,9 @@ function FilterForm({ filters }: { filters: Filters }) {
       <Segmented label="Used or not" value={filters.use ?? 'any'} onChange={(use) => set({ use: use === 'any' ? null : (use as 'used') })} options={[{ value: 'any', label: 'Any' }, { value: 'used', label: 'Used' }, { value: 'unused', label: 'Not used yet' }]} />
       <div className={css.chips} role="group" aria-label="What it is">
         {(Object.entries(ROLES) as [keyof typeof ROLES, string][]).map(([role, label]) => <button key={role} type="button" aria-pressed={filters.role === role} onClick={() => set({ role: filters.role === role ? null : role })}>{label}</button>)}
+      </div>
+      <div className={css.dots} role="group" aria-label="Colour">
+        {LABEL_COLORS.map((label) => <Tip key={label} label={LABELS[label]}><button type="button" aria-label={LABELS[label]} aria-pressed={filters.label === label} onClick={() => set({ label: filters.label === label ? null : label })}><i data-label={label} /></button></Tip>)}
       </div>
       <Toggle label="Favourites" checked={filters.favorite} onChange={(favorite) => set({ favorite })} />
       <Toggle label="Made with AI" checked={filters.ai} onChange={(ai) => set({ ai })} />
@@ -116,20 +137,15 @@ function FilterForm({ filters }: { filters: Filters }) {
 function Trail({ shown }: { shown: Shown }) {
   const filters = useMedia((s) => s.filters);
   const path = binPath(shown.allBins, shown.binId);
-  const chips: [keyof Filters, string][] = [];
-  if (filters.kind) chips.push(['kind', KINDS[filters.kind]]);
-  if (filters.role) chips.push(['role', ROLES[filters.role]]);
-  if (filters.use) chips.push(['use', filters.use === 'used' ? 'Used' : 'Not used yet']);
-  if (filters.favorite) chips.push(['favorite', 'Favourites']);
-  if (filters.ai) chips.push(['ai', 'Made with AI']);
-  if (filters.trouble) chips.push(['trouble', 'Needs attention']);
-  if (!shown.binId && !chips.length) return null;
+  const chips = filterNames(filters);
+  if (!shown.binId && !shown.open && !chips.length) return null;
   return (
     <div className={css.trail}>
-      {shown.binId && (
+      {(shown.binId || shown.open) && (
         <nav aria-label="Folder">
           <Crumb binId={null} name="All media" />
-          {path.map((bin, i) => <Crumb key={bin.id} binId={bin.id} name={bin.name} current={i === path.length - 1} />)}
+          {path.map((bin, i) => <Crumb key={bin.id} binId={bin.id} name={bin.name} current={!shown.open && i === path.length - 1} />)}
+          {shown.open && <OpenSearch search={shown.open} />}
         </nav>
       )}
       {chips.map(([key, label]) => <button key={key} type="button" className={css.chip} title="Take this filter off" onClick={() => setMedia((s) => ({ filters: { ...s.filters, [key]: NO_FILTERS[key] } }))}>{label}<X size={11} /></button>)}
@@ -143,6 +159,16 @@ function Crumb({ binId, name, current = false }: { binId: string | null; name: s
     <>
       {binId && <ChevronRight size={12} />}
       <button type="button" aria-current={current || undefined} title={name} data-over={over || undefined} data-folder-drop {...target} onClick={() => openFolder(binId)}>{name}</button>
+    </>
+  );
+}
+
+function OpenSearch({ search }: { search: SavedSearch }) {
+  const renaming = useMedia((s) => s.renaming === search.id);
+  return (
+    <>
+      <ChevronRight size={12} />
+      {renaming ? <NameField id={search.id} name={search.name} /> : <button type="button" aria-current title={`${search.name}. Double-click for another name.`} onDoubleClick={() => setMedia({ renaming: search.id })}>{search.name}</button>}
     </>
   );
 }
@@ -169,13 +195,14 @@ function useScroll(ref: RefObject<HTMLElement | null>): number {
 }
 
 function List({ shown }: { shown: Shown }) {
-  const { ids, bins, assets, used, deep, binId, allBins, counts, total } = shown;
+  const { ids, bins, searches, assets, used, deep, binId, allBins, counts, total } = shown;
+  const first = bins.length + searches.length;
   const { layout, size, picked, lead, renaming, query } = useMedia();
   const scroller = useRef<HTMLDivElement>(null);
   const view = useSize(scroller);
   const top = useScroll(scroller);
   const [band, setBand] = useState<Box | null>(null);
-  const grid = useMemo(() => gridOf(Math.max(0, view.width - PAD * 2), bins.length, assets.length, layout, size), [view.width, bins.length, assets.length, layout, size]);
+  const grid = useMemo(() => gridOf(Math.max(0, view.width - PAD * 2), first, assets.length, layout, size), [view.width, first, assets.length, layout, size]);
   const chosen = useMemo(() => new Set(picked), [picked]);
   const onPick = usePicking(ids);
 
@@ -267,7 +294,9 @@ function List({ shown }: { shown: Shown }) {
               const common = { domId: `media-${id}`, box, picked: chosen.has(id), lead: lead === id, renaming: renaming === id, onPick };
               const bin = bins[i];
               if (bin) return <FolderTile key={id} bin={bin} count={counts.get(id) ?? 0} {...common} />;
-              const asset = assets[i - bins.length]!;
+              const search = searches[i - bins.length];
+              if (search) return <SearchTile key={id} search={search} count={counts.get(id) ?? 0} {...common} />;
+              const asset = assets[i - first]!;
               return <FileTile key={id} asset={asset} used={used.has(id)} list={layout === 'list'} folder={deep && asset.binId && asset.binId !== binId ? allBins[asset.binId]?.name : undefined} {...common} />;
             })}
             {band && <i className={css.band} style={{ transform: `translate(${band.x}px, ${band.y}px)`, width: band.width, height: band.height }} />}
@@ -315,11 +344,13 @@ function takeKey(combo: string, ids: string[], grid: Grid, page: number, follow:
     follow(next);
     return true;
   }
-  const { assets, bins } = getProject();
+  const { assets, bins, searches } = getProject();
   const one = lead && picked.includes(lead) ? lead : picked[0];
+  const search = picked.length === 1 ? searches?.[picked[0]!] : undefined;
   switch (combo) {
     case 'enter':
       if (picked.length === 1 && bins[picked[0]!]) openFolder(picked[0]!);
+      else if (search) openSearch(search);
       else if (picked.length) act.add(picked);
       return true;
     case 'space':

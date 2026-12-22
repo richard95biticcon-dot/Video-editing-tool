@@ -75,13 +75,20 @@ function corners(values: readonly (readonly number[])[], tolerance: readonly num
 
 const round = (v: number): number => Math.round(v * 1e5) / 1e5;
 
+/** Values of a clip at rest, and their points in time. */
+export interface Path {
+  base: number[];
+  keys: Keyframe[][];
+}
+
 /**
- * Points in time for values that are known at every frame. While nothing is seen, the values in `gone` are 0 and the others
- * stay as they were. A value that never changes gets no points.
+ * Points in time for values that are known at every frame from `first` on. While nothing is seen, the values in `gone` are 0
+ * and the others stay as they were. A value that never changes gets no points. When none does, the first one has two, which
+ * say from when to when somebody looked.
  */
-export function keysFor(moments: Moments, tolerance: readonly number[], gone: ReadonlySet<number> = new Set()): { base: number[]; keys: Keyframe[][] } {
+export function keysFor(moments: Moments, tolerance: readonly number[], gone: ReadonlySet<number> = new Set(), first = 0): Path {
   const keys: Keyframe[][] = tolerance.map(() => []);
-  const vanish = (t: number) => gone.forEach((c) => keys[c]!.push({ t, v: 0, ease: 'hold' }));
+  const vanish = (i: number) => gone.forEach((c) => keys[c]!.push({ t: first + i, v: 0, ease: 'hold' }));
   let base: readonly number[] | undefined;
   for (let start = 0; start < moments.length; start++) {
     if (!moments[start]) continue;
@@ -92,15 +99,15 @@ export function keysFor(moments: Moments, tolerance: readonly number[], gone: Re
     if (start > 0 && !keys[0]!.length) vanish(0);
     for (const i of corners(seen, tolerance)) {
       const ease = start + i === end && end < moments.length - 1 ? 'hold' : 'linear';
-      seen[i]!.forEach((v, c) => keys[c]!.push({ t: start + i, v: round(v), ease }));
+      seen[i]!.forEach((v, c) => keys[c]!.push({ t: first + start + i, v: round(v), ease }));
     }
     if (end < moments.length - 1) vanish(end + 1);
     start = end;
   }
-  return {
-    base: (base ?? tolerance.map(() => 0)).map(round),
-    keys: keys.map((list, c) => (list.some((k) => Math.abs(k.v - list[0]!.v) > tolerance[c]!) ? list : [])),
-  };
+  const rest = (base ?? tolerance.map(() => 0)).map(round);
+  const moving = keys.map((list, c) => (list.some((k) => Math.abs(k.v - list[0]!.v) > tolerance[c]!) ? list : []));
+  if (moments.length > 1 && !moving.some((list) => list.length)) moving[0] = [first, first + moments.length - 1].map((t) => ({ t, v: rest[0]!, ease: 'linear' }));
+  return { base: rest, keys: moving };
 }
 
 /** Lays what was seen now over what is there already. A new stretch counts for its own frames only. */
@@ -180,7 +187,7 @@ export function alongMoments(target: Clip, followed: { clip: Clip; track: Track;
 }
 
 /** Gives a clip the values and the points in time that were worked out for these properties, and takes the ones it had. */
-export function putKeys(clip: Clip, paths: readonly string[], { base, keys }: { base: readonly number[]; keys: readonly Keyframe[][] }, seen = true): void {
+export function putKeys(clip: Clip, paths: readonly string[], { base, keys }: Path, seen = true): void {
   paths.forEach((path, c) => {
     writeProperty(clip, path, base[c]!);
     if (keys[c]!.length) clip.keyframes[path] = keys[c]!.map((key) => (seen ? { ...key, seen } : key));
@@ -200,6 +207,8 @@ export const spotPaths = (effectId: string): string[] => spotKeys.map((key) => `
 /** Width and height: where they are 0, a place is hidden. */
 export const SIZES: ReadonlySet<number> = new Set([2, 3]);
 export const TOLERANCE = [PLACE, PLACE, PLACE * 2, PLACE * 2, TURN];
+/** For a path that is worked out from another one. This can happen many times, and each time adds what it is off. */
+const FINE = TOLERANCE.map((v) => v / 6);
 /** Frames at an end of a clip in which nothing moves far. */
 const SLACK = 2;
 
@@ -222,6 +231,20 @@ function reach(clip: Clip, paths: readonly string[]): { first: number; last: num
   return { first: sizes.some((keys) => keys[0]?.v === 0) ? Math.min(0, first) : first, last: sizes.some((keys) => keys[keys.length - 1]?.v === 0) ? Math.max(clip.duration - 1, last) : last };
 }
 
+/**
+ * A path with a new stretch in it, which counts for its own frames only. Film that nobody has looked at stays that way, on a
+ * side where the new stretch does not reach further than what was known.
+ */
+export function addStretch(clip: Clip, paths: readonly string[], now: Moments): Path {
+  const whole = { first: 0, last: clip.duration - 1 };
+  const known = (paths.some((path) => isFollowed(clip.keyframes[path])) && reach(clip, paths)) || whole;
+  const seen = seenBetween(now) ?? known;
+  const [first, last] = [seen.first < known.first ? 0 : known.first, seen.last > known.last ? whole.last : known.last];
+  const frames = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const old = momentsOf(clip, paths, SIZES, frames);
+  return keysFor(frames.map((frame, i) => now[frame] ?? (frame < known.first || frame > known.last ? null : old[i]!)), TOLERANCE, SIZES, first);
+}
+
 /** More frames than any clip has, in either direction. */
 const FAR = 1e8;
 
@@ -232,57 +255,68 @@ const FAR = 1e8;
  */
 export function keepOnFilm({ project, fps }: Pick<CommandContext, 'project' | 'fps'>, clip: Clip, before: Clip): void {
   if (!(sourceSpan(before, fps) > 0 && sourceSpan(clip, fps) > 0)) return;
-  const moves = (paths: readonly string[]) => clip.keyframes[paths[0]!]?.length && clip.keyframes[paths[1]!]?.length;
-  // A mask that moves both ways follows something. One that only slides or grows is how the clip comes in.
+  // A mask that was moved by hand follows something when it goes both ways. One that only slides or grows is how the clip comes in.
+  const moves = (paths: readonly string[]) => (clip.keyframes[paths[0]!]?.length && clip.keyframes[paths[1]!]?.length) || paths.some((path) => isFollowed(clip.keyframes[path]));
   const followers = [MASK, ...clip.effects.filter((e) => e.type === 'spot').map((e) => spotPaths(e.id))].filter(moves);
   const film = exactFps((clip.sequenceId ? project.sequences[clip.sequenceId]?.fps : project.assets[clip.assetId ?? '']?.fps) || fps);
+  /** Seconds of the film in the middle of a frame, and which frame of the film that is. Counted the way the clip ran before, so that both rise. */
   const way = before.reversed ? -1 : 1;
-  /** Which frame of the film is shown, counted the way the clip ran before. */
-  const shown = (of: Clip, frame: number) => {
+  const time = (of: Clip, frame: number) => {
     const into = consumed(of, frame + 0.5, fps);
-    return way * Math.floor((of.sourceIn + (of.reversed ? sourceSpan(of, fps) - into : into)) * film + 1e-3);
+    return way * (of.sourceIn + (of.reversed ? sourceSpan(of, fps) - into : into));
   };
+  const shown = (of: Clip, frame: number) => way * Math.floor(way * time(of, frame) * film + 1e-3);
   const turned = clip.reversed === before.reversed ? 1 : -1;
+  const slipped = turned > 0 && clip.speed === before.speed && !clip.ramp?.length && !before.ramp?.length ? ((time(clip, 0) - time(before, 0)) / clip.speed) * exactFps(fps) : NaN;
+  if (Math.abs(slipped - Math.round(slipped)) < 0.01) {
+    for (const path of followers.flat()) for (const key of clip.keyframes[path] ?? []) key.t -= Math.round(slipped);
+    return;
+  }
+  const step = (of: Clip) => sourceSpan(of, fps) / of.duration;
   for (const paths of followers) {
     const { first, last } = reach(before, paths)!;
     const known = Array.from({ length: last - first + 1 }, (_, i) => shown(before, first + i));
-    // All frames that show something of that stretch now, whether they are in the clip or not.
-    const from = firstWhere(-FAR, FAR, (i) => shown(clip, turned * i) >= known[0]!);
-    const to = firstWhere(from, FAR, (i) => shown(clip, turned * i) > known[known.length - 1]!) - 1;
+    // All frames that show that stretch now, whether they are in the clip or not. Its ends are taken to the nearest frame, or every change would make it shorter.
+    const near = Math.max(step(before), step(clip)) / 2;
+    const from = firstWhere(-FAR, FAR, (i) => time(clip, turned * i) >= time(before, first) - near);
+    const to = firstWhere(from, FAR, (i) => time(clip, turned * i) > time(before, last) + near) - 1;
     const start = turned > 0 ? from : -to;
     // The frame in which the clip showed the same before, or a place between two when it ran faster and left that one out.
     const old = Array.from({ length: to - from + 1 }, (_, i) => {
       const wanted = shown(clip, start + i);
       const next = firstWhere(0, known.length, (k) => known[k]! >= wanted);
-      return first + (known[next] === wanted ? next : next - (known[next]! - wanted) / (known[next]! - known[next - 1]!));
+      if (!next || next === known.length || known[next] === wanted) return first + Math.min(next, known.length - 1);
+      return first + next - (known[next]! - wanted) / (known[next]! - known[next - 1]!);
     });
-    if (old.length === known.length && old.every((frame, i) => frame === first + i)) {
-      for (const path of paths) for (const key of clip.keyframes[path] ?? []) key.t += start - first;
-      continue;
-    }
     const moments = momentsOf(before, paths, SIZES, old);
     if (!moments.some(Boolean)) continue;
-    const { base, keys } = keysFor(moments, TOLERANCE, SIZES);
-    putKeys(clip, paths, { base, keys: keys.map((list) => list.map((key) => ({ ...key, t: key.t + start }))) }, paths.some((path) => isFollowed(before.keyframes[path])));
+    putKeys(clip, paths, keysFor(moments, FINE, SIZES, start), paths.some((path) => isFollowed(before.keyframes[path])));
   }
 }
 
-/**
- * The frames of a clip in which a place is hidden. `open` is the first one that nobody looked at, because the clip was made
- * longer afterwards: the place does not move there, whatever is in it.
- */
-export function hiddenBetween(clip: Clip, effectId: string): { from: number; to: number; open: number | null } {
+export interface Hidden {
+  /** Frames of the clip. `to` is the first one after it. */
+  from: number;
+  to: number;
+  /** Whether the clip goes on there with film that nobody looked at, because it was made longer afterwards. The place does not move there, whatever is in it. */
+  before: boolean;
+  after: boolean;
+}
+
+/** When a place in a clip is hidden. */
+export function hiddenBetween(clip: Clip, effectId: string): Hidden {
   const paths = spotPaths(effectId);
   const [end, sizes, known] = [clip.duration, clip.keyframes[paths[2]!] ?? [], reach(clip, paths)];
   const [first, last] = [sizes.findIndex((k) => k.v > 0), sizes.findLastIndex((k) => k.v > 0)];
   const inside = (frame: number) => Math.min(end, Math.max(0, frame));
-  const from = first > 0 ? inside(sizes[first]!.t) : 0;
-  const to = last >= 0 && sizes[last + 1] ? inside(sizes[last + 1]!.t) : end;
   // Points that were set by hand say themselves what happens before and after them.
-  if (!known || !paths.some((path) => isFollowed(clip.keyframes[path]))) return { from, to, open: null };
-  if (known.last < end - 1 - SLACK) return { from, to: inside(known.last + 1), open: Math.max(0, known.last + 1) };
-  if (known.first > SLACK) return { from: inside(known.first), to, open: inside(known.first - 1) };
-  return { from, to, open: null };
+  const followed = known && paths.some((path) => isFollowed(clip.keyframes[path]));
+  const [before, after] = followed ? [known.first > SLACK, known.last < end - 1 - SLACK] : [false, false];
+  return {
+    from: before ? inside(known!.first) : first > 0 ? inside(sizes[first]!.t) : 0,
+    to: after ? inside(known!.last + 1) : last >= 0 && sizes[last + 1] ? inside(sizes[last + 1]!.t) : end,
+    before, after,
+  };
 }
 
 /** When something is first and last seen, in frames of the clip. */

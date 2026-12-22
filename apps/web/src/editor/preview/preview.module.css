@@ -380,7 +380,7 @@
 .time {
   font-family: var(--mono);
   font-size: 12px;
-  width: 104px;
+  width: 92px;
   background: none;
   border: 0;
   outline: 0;
@@ -434,8 +434,13 @@
   overflow: hidden;
 }
 
+/* The inspector says how long the video is as well, so this is the first to give way. */
+@container (max-width: 724px) {
+  .length {
+    display: none;
+  }
+}
 @container (max-width: 640px) {
-  .length,
   .meter {
     display: none;
   }

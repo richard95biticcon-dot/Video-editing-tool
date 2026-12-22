@@ -11,14 +11,14 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Group | Built | Partly | Not yet | Left out |
 | - | -: | -: | -: | -: |
-| [Media and ingest](#media-and-ingest) | 17 | 8 | 2 | 3 |
+| [Media and ingest](#media-and-ingest) | 22 | 3 | 2 | 3 |
 | [Timeline editing](#timeline-editing) | 36 | 1 | 1 | 0 |
 | [Trimming](#trimming) | 14 | 2 | 1 | 0 |
 | [Speed and time](#speed-and-time) | 8 | 1 | 1 | 0 |
-| [Transform and layout](#transform-and-layout) | 13 | 2 | 3 | 0 |
-| [Compositing, masks and keying](#compositing-masks-and-keying) | 6 | 4 | 5 | 3 |
-| [Color](#color) | 9 | 3 | 4 | 2 |
-| [Effects](#effects) | 9 | 3 | 3 | 1 |
+| [Transform and layout](#transform-and-layout) | 15 | 1 | 2 | 0 |
+| [Compositing, masks and keying](#compositing-masks-and-keying) | 8 | 4 | 3 | 3 |
+| [Color](#color) | 12 | 1 | 3 | 2 |
+| [Effects](#effects) | 10 | 2 | 3 | 1 |
 | [Transitions](#transitions) | 6 | 2 | 0 | 0 |
 | [Titles and graphics](#titles-and-graphics) | 19 | 2 | 2 | 0 |
 | [Captions](#captions) | 16 | 1 | 0 | 0 |
@@ -26,7 +26,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [AI assist](#ai-assist) | 25 | 5 | 1 | 0 |
 | [Generative](#generative) | 14 | 4 | 2 | 0 |
 | [Export and delivery](#export-and-delivery) | 14 | 2 | 4 | 1 |
-| [Project and workflow](#project-and-workflow) | 9 | 5 | 6 | 0 |
+| [Project and workflow](#project-and-workflow) | 10 | 4 | 6 | 0 |
 | [Shortcuts](#shortcuts) | 7 | 0 | 2 | 0 |
 | **All 345** | **195** | **70** | **67** | **13** |
 
@@ -45,11 +45,11 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Proxy media | Light copies for smooth scrubbing | Automatic |  | must | Built |
 | Export from originals | Swaps proxies for full quality at render | Automatic |  | must | Built |
 | Bins and folders | Organize media | Folders in the library | Sorts media into folders | must | Built |
-| Smart bins, saved searches | Folders that fill themselves by rule | Filters for kind, use, role, favourites, made with AI, needs attention. Saved searches are not there |  | should | Partly |
-| Metadata, color labels, ratings | Sort and filter takes | Roles, tags, notes and favourites. Colours are not | Tags and describes what it sees | should | Partly |
+| Smart bins, saved searches | Folders that fill themselves by rule | The bookmark beside the search field keeps a search with its filters beside the folders. It fills itself | `save_search` | should | Built |
+| Metadata, color labels, ratings | Sort and filter takes | Roles, tags, notes, favourites, and seven colours to sort and filter by. No stars | Tags and describes what it sees; `set_asset` | should | Built |
 | Automatic transcription with word times | Text for every spoken file | Read what is said, or drop an .srt file | Five services, or a free model in the browser | must | Built |
 | Speaker identification | Labels who is talking | The script shows who speaks. Click a name to change it, to join two voices, or to choose a colour; mark words for "Who says this". Telling voices apart by itself needs ElevenLabs | `name_speaker`, `set_speaker` | must | Built |
-| Search footage by content | Find "hands opening the box" or a spoken phrase | Search by name, tag, description and spoken words | The copilot looks at footage and finds what fits a description | should | Partly |
+| Search footage by content | Find "hands opening the box" or a spoken phrase | Search by name, tag, description and spoken words | `sort_media` lets Claude look at the files and write down what they show, with the price first; then the search finds it | should | Built |
 | People bins | Groups footage by face |  |  | could | Not yet |
 | Shot detection | Splits a long file at its existing cuts | Automatic; cut points show in the source viewer |  | must | Built |
 | Slate reading | Reads clapperboards | Film-set workflow; clip and ad footage is rarely slated |  | - | Left out |
@@ -60,10 +60,10 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Stock library | Footage, music, images | Free stock tab: Pexels and Pixabay, with your keys | Finds stock for a line of the script | should | Built |
 | Record camera, screen, voice | Capture inside the app | The camera button beside Import: camera, screen or both, with microphone and prompter. Takes are saved every second. In the storyboard: Film the script | `open_recorder`, `add_recording`; camera and microphone stay off until the person clicks | should | Built |
 | Remote multi-guest recording | Studio-quality remote interviews | A separate product; import its files instead |  | - | Left out |
-| Take scoring, duplicate detection | Ranks takes and flags near-identical ones | In the first cut the last good take stays, with the reason. Judged by what was said, not by the picture | `first_cut` | should | Partly |
+| Take scoring, duplicate detection | Ranks takes and flags near-identical ones | Find doubles compares files by picture and sound, and says which one is best and why. In the first cut the last good take stays | `find_doubles`, `first_cut` | should | Built |
 | Live capture, tape, tethering | Ingest from hardware | These workflows start from files |  | - | Left out |
 | License and rights field per asset | Records source, license, allowed destinations, expiry | Details and rights, with an expiry date | Warned about before export | must | Built |
-| Auto-tag shots by role | Product, demo, talking head, B-roll, testimonial | Set the role yourself | Sounds are recognised by themselves; the copilot sorts pictures and videos | must | Partly |
+| Auto-tag shots by role | Product, demo, talking head, B-roll, testimonial | Say what each file is: a free guess from the picture and sound, or Claude looks, with the price first. You confirm | `sort_media` | must | Built |
 
 ## Timeline editing
 
@@ -155,14 +155,14 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Auto reframe | Follows the subject into a new shape | Follow people | `auto_reframe`, free in the browser | must | Built |
 | Active-speaker framing | Crops to whoever is talking; stacks when two talk | Follows whoever is speaking when several faces are found; two faces can be split | Clips studio | must | Partly |
 | Split, stack, picture-in-picture | Two or more pictures at once | Place clips by the nine-point grid; split layouts in the Clips studio. For a screen recording with a small camera picture in it: Inspector, Camera and screen shows the two apart, each large | `set_clip`, `camera_and_screen`, `find_camera_picture` | must | Built |
-| Screen plus face | Demo on top, presenter below | Two tracks and the grid | Asked for in words | should | Partly |
+| Screen plus face | Demo on top, presenter below | Inspector, Camera and screen; "Add as screen with camera" in the library; the framing "Screen" in Clips | `camera_and_screen`, `find_camera_picture` | should | Built |
 | Blurred or colored fill | Fills the space around wide footage | Background: blur or colour | `set_clip` | must | Built |
 | Platform safe-zone overlay | Shows where app buttons cover the picture | Eye menu above the timeline | Titles and captions keep clear by themselves | must | Built |
 | Guides, alignment, canvas snapping | Line things up | Guides; edges snap in the picture |  | should | Built |
 | Keyframed motion | Animate any transform | The diamond next to a value | `set_keyframes` | must | Built |
 | Automatic punch-ins | Small zoom on emphasis | Punch in | `punch_ins` | must | Built |
 | Slow zoom on stills | Keeps product photos moving | Motion presets for stills | `set_motion` | should | Built |
-| Stabilize | Removes shake |  |  | should | Not yet |
+| Stabilize | Removes shake | Inspector, Steady the shot, with strength. It says how much closer the picture comes | `steady_shot` | should | Built |
 | Lens correction | Straightens wide-angle bend |  |  | could | Not yet |
 | Linked multi-format versions | One edit in four shapes; changes carry over | "Update the others" makes the other shapes again from the changed one, when asked | `update_versions` | should | Built |
 | Flip, mirror | Reverses the picture | Flip buttons | `set_clip` | should | Built |
@@ -175,13 +175,13 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Opacity, blend modes | Mix layers | 18 blend modes | `set_clip` | must | Built |
 | Shape masks with feather | Show part of a picture | Inspector, Mask | `set_clip` | should | Built |
 | Pen mask | Hand-drawn mask |  |  | could | Not yet |
-| Mask tracking | The mask follows the subject |  |  | should | Not yet |
+| Mask tracking | The mask follows the subject | Inspector, Follow something, then Show only this | `follow_thing` | should | Built |
 | AI object mask | Click a subject to cut it out | Pictures: click the thing to keep | Free in the browser | should | Partly |
 | Video background removal | No green screen needed | Cut out people, free in the browser, or a paid model for more | `remove_background` | should | Built |
 | Product image background removal | Clean cut-out from a photo | Same; plain backdrops need no model | `remove_background` | must | Built |
 | Chroma key | Green screen | Inspector, Green screen | `set_clip` | should | Built |
 | Track matte, luma matte | One layer masks another |  |  | could | Not yet |
-| Motion tracking | Pins a label or sticker to a moving thing |  |  | should | Not yet |
+| Motion tracking | Pins a label or sticker to a moving thing | Draw a box, and a title, sticker or picture stays with it, grows and turns with it. It finds the thing again after it was covered, and leaves a note where it is not sure | `follow_thing` | should | Built |
 | Object removal | Erases a thing from a shot | Pictures only, by describing the change | Image edit models | could | Partly |
 | Text behind the subject | Headline between person and background | Cut-out copy of the clip above the title | Asked for in words | should | Partly |
 | Extend the frame | Paints beyond the edges to fit a new shape | Pictures only | Image edit models | should | Partly |
@@ -196,15 +196,15 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
 | Basic correction | Exposure, contrast, temperature, tint, saturation | Inspector, Colour | `set_color` | must | Built |
-| Auto color | One-click balance |  | The copilot looks at the frame and corrects it | should | Partly |
+| Auto color | One-click balance | Balance, beside the colours | `match_color` | should | Built |
 | Color wheels | Lift, gamma, gain | Three wheels | `set_color` | should | Built |
 | Curves | Tone and per-channel curves | Four curves | `set_color` | should | Built |
 | One-color adjustment (HSL) | Change only the greens, or the brand red | Eight colour bands | `set_color` | could | Built |
 | Shaped color windows | Corrects one area |  |  | could | Not yet |
 | LUT import | Loads a .cube look | .cube files | `set_color` | should | Built |
 | Looks with strength | Named styles and a strength slider | 11 looks with strength | `set_color` | must | Built |
-| Scopes | Waveform, vectorscope, histogram |  |  | should | Not yet |
-| Match shots | Makes two shots look alike | Copy and paste a grade | The copilot compares two frames and matches them | should | Partly |
+| Scopes | Waveform, vectorscope, histogram | Waveform, parade, vectorscope and histogram beside the picture | `look` with numbers | should | Built |
+| Match shots | Makes two shots look alike | Match to: a clip, or a picture or video from your media | `match_color` | should | Built |
 | HDR phone and log handling | Converts HDR phone video so it does not look washed out | Automatic |  | must | Built |
 | HDR and Dolby Vision mastering | Delivers in HDR | Social clips and ads deliver in standard range |  | - | Left out |
 | Node grading | Color as a graph | Specialist tool; an effect stack covers the need |  | - | Left out |
@@ -218,13 +218,13 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| Effect library | Blur, glow, distort, stylize | 28 effects | `add_effect` | must | Built |
+| Effect library | Blur, glow, distort, stylize | 29 effects | `add_effect` | must | Built |
 | Effect stack | Reorder, bypass, remove | Order, switch off, remove | `set_effect` | must | Built |
 | Keyframe any setting, with easing | Animate effects over time | Every number | `set_keyframes` | must | Built |
 | Graph editor | Shape motion by curve | Curve editor for every step | `set_keyframes` with easing | should | Built |
 | Saved effect presets | Reuse a look | Looks and sets of effects are kept under "Yours" in the Effects panel | `save_to_shelf`, `use_from_shelf` | should | Built |
 | In, out and loop animations | One-click entrances and exits | 26 motions | `set_motion` | must | Built |
-| Blur a face or number plate | Privacy | Pixelate or blur with a mask; it does not follow | `add_effect` | should | Partly |
+| Blur a face or number plate | Privacy | Follow something: blur, pixelate or cover it wherever it goes. Hide faces: everybody, or only those you choose. The face finder has not run on real footage here | `follow_thing`, `hide_faces`, `follow_rest` | should | Built |
 | Social effects | Glitch, shake, VHS, light leak | Glitch, shake, VHS, light leak | `add_effect` | should | Built |
 | Beauty and retouch | Skin and face changes |  |  | could | Not yet |
 | Stickers, GIFs, emoji | Social graphics | Shapes and pictures with transparency. No sticker library | Makes a sticker as a picture | should | Partly |
@@ -442,7 +442,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Credits and cost ledger | What was spent, and on what | Spending page |  | must | Built |
 | Plug-in and script access | Automate from outside |  |  | could | Not yet |
 | Phone version | Edit or capture on mobile |  |  | could | Not yet |
-| Alerts for long jobs | Know when it is done | A message in the app, not from the system |  | should | Partly |
+| Alerts for long jobs | Know when it is done | A system notification when the window is not in front. Settings, This computer |  | should | Built |
 | Clear data terms | Who owns it, and no training on it | Keys and files stay on the computer; each request says who gets it |  | must | Built |
 | Record of AI actions | Who or what changed this | AI steps are named in the undo list; AI-made files carry their record |  | should | Partly |
 

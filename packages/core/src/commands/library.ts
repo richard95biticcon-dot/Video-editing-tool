@@ -6,13 +6,13 @@ import { emptyBrand } from '../defaults';
 import { fontsOf, ownFonts } from '../fonts';
 import { markInset } from '../pieces';
 import { removeClip } from '../timeline';
-import type { Asset, Bin, MediaRights } from '../types';
+import { LABEL_COLORS, type Asset, type Bin, type MediaRights } from '../types';
 import { command, CommandError } from './define';
 import { inset } from './pieces';
 import { font, hex } from './schemas';
 import { holdWords } from './seam';
 
-const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference', 'export']);
+export const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference', 'export']);
 
 export const libraryCommands = [
   command({
@@ -44,8 +44,8 @@ export const libraryCommands = [
 
   command({
     name: 'set_asset', title: 'Edit media details', group: 'library',
-    description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, its bin, where it came from and what it may be used for, or whether it shows an AI-made person. Good labels are what lets the ad builder pick the right shot.',
-    input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), binId: z.string().nullable().optional(),
+    description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, a colour, its bin, where it came from and what it may be used for, or whether it shows an AI-made person. Good labels are what lets the ad builder pick the right shot.',
+    input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), label: z.enum(LABEL_COLORS).nullable().optional().describe('A colour to sort by. The person decides what it stands for.'), binId: z.string().nullable().optional(),
       rights: z.object({ source: z.string().max(300), author: z.string().max(300).optional(), url: z.string().max(2000).optional(), license: z.string().max(300).optional(), limits: z.string().max(500).optional(), expires: z.iso.date().optional() }).nullable().optional(),
       syntheticPerson: z.boolean().optional().describe('True when it shows an AI-made person. Ads with one may have to say so.'),
       filmedFor: z.string().nullable().optional().describe('Id of the hook or beat this is a take of. The person can switch between the takes on its card.'),
@@ -61,6 +61,8 @@ export const libraryCommands = [
         if (input.addTags) asset.tags = [...new Set([...asset.tags, ...input.addTags])];
         if (input.description !== undefined) asset.description = input.description;
         if (input.favorite !== undefined) asset.favorite = input.favorite;
+        if (input.label === null) delete asset.label;
+        else if (input.label) asset.label = input.label;
         if (input.binId !== undefined) asset.binId = input.binId;
         if (input.rights === null) delete asset.rights;
         else if (input.rights) asset.rights = Object.fromEntries(Object.entries(input.rights).filter(([, v]) => v !== undefined)) as unknown as MediaRights;

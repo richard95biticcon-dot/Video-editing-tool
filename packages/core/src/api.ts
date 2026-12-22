@@ -4,13 +4,13 @@
  */
 import type { AiShare } from './mark';
 import type { ShelfContents, ShelfFacts, ShelfKind } from './shelf';
-import type { Asset, AssetRole, Bin, Project, ProjectKind, Transcript } from './types';
+import type { Asset, AssetRole, Bin, Footprint, Project, ProjectKind, SharedPage, Transcript } from './types';
 
 /**
  * Asset fields a person or the AI edits in the project. After the import, the project's value wins for these; every other
  * field describes the file and is the server's to say.
  */
-export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'binId', 'rights', 'syntheticPerson', 'subclips', 'filmedFor', 'inset'] as const satisfies readonly (keyof Asset)[];
+export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'label', 'binId', 'rights', 'syntheticPerson', 'subclips', 'filmedFor', 'inset'] as const satisfies readonly (keyof Asset)[];
 
 export interface ApiError {
   /** Stable, for code: "not_found", "conflict", "no_key", "budget", "vendor", "invalid", "busy", "unsupported". */
@@ -91,7 +91,7 @@ export interface PackFacts {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// The shelf: styles, looks, effects, pieces, brand kits and templates, kept on this computer for every project
+// The shelf: styles, looks, effects, pieces, brand kits, products and templates, kept on this computer for every project
 //
 // GET    /api/shelf -> ShelfItem[]                 newest first; pieces and templates without their content and media
 // GET    /api/shelf/:id -> ShelfItem
@@ -162,7 +162,47 @@ export interface ShelfUse {
 // PUT    /api/projects/:id/assets/:assetId/transcript   Transcript -> { asset }
 // POST   /api/projects/:id/assets/:assetId/retry -> { asset }            runs the import steps again
 // POST   /api/projects/:id/assets/:assetId/cutout?name=   raw mp4 body   a grayscale H.264 matte made in the browser, same
-//        size, length and frame times as the picture -> ImportResult: a new asset with the same picture, now see-through
+//        size, length and frame times as the picture -> ImportResult: a new asset with the same picture, now see-through.
+//        &from=&to= (seconds): only this part was cut out, and one empty frame stands for all before it, one for the rest
+// GET    /api/projects/:id/assets/:assetId/layers -> LayersOfFile        what a Photoshop file is made of
+// GET    /api/projects/:id/assets/:assetId/layers/:layer                 a small PNG of one layer or group, for lists
+// POST   /api/projects/:id/assets/:assetId/layers/:layer -> ImportResult one layer or group as a PNG of its own, in a folder named after the file
+
+/** "board" is an artboard: one design of several in the same file. "smart" is what Photoshop calls a smart object. */
+export type LayerKind = 'group' | 'board' | 'picture' | 'text' | 'shape' | 'smart' | 'fill' | 'adjustment' | 'empty';
+
+export interface LayerInfo {
+  /** Its number in the file. A higher one lies further up. */
+  id: number;
+  name: string;
+  kind: LayerKind;
+  /** It can be seen in the file: its eye is open, and so are those of its groups. */
+  shown: boolean;
+  /** 0 to 1. */
+  opacity: number;
+  /** How it is mixed with what is below, in Photoshop's words. Missing when it simply covers. */
+  blend?: string;
+  /** Points of its rectangle in the design. */
+  width: number;
+  height: number;
+  /** What Photoshop shows of it and a picture of it does not have. */
+  lacks: string[];
+  /** Filters of a smart object. Its picture has them as they were when the file was saved. */
+  filters?: string[];
+  /** Why there can be no picture of it. */
+  reason?: string;
+  /** What is in a group, from the top down. */
+  layers?: LayerInfo[];
+}
+
+export interface LayersOfFile {
+  width: number;
+  height: number;
+  /** From the top down, as Photoshop lists them. */
+  layers: LayerInfo[];
+  /** What is good to know about the file as a whole. */
+  notes: string[];
+}
 
 export interface ImportResult {
   assets: Asset[];
@@ -179,7 +219,7 @@ export type MediaFile = (typeof MEDIA_FILES)[number];
 // ---------------------------------------------------------------------------------------------------------------------
 // Jobs: anything slow
 
-export type JobKind = 'import' | 'analyze' | 'generate' | 'transcribe' | 'export' | 'download';
+export type JobKind = 'import' | 'analyze' | 'generate' | 'transcribe' | 'export' | 'download' | 'page';
 
 /**
  * "unknown" is deliberate. When the connection drops while a paid request is being sent, the vendor may or may not have
@@ -356,7 +396,13 @@ export interface GenerateRequest {
   approvedUsd?: number;
 }
 
-/** POST /api/ai/estimate  GenerateRequest -> Estimate */
+/** What would this cost? */
+export interface EstimateRequest extends GenerateRequest {
+  /** Pictures of this size that are only made once the price is agreed. */
+  later?: { inputs: ('image' | 'endImage')[]; width: number; height: number };
+}
+
+/** POST /api/ai/estimate  EstimateRequest -> Estimate */
 export interface Estimate {
   model: ModelInfo;
   usd: number | null;
@@ -389,8 +435,10 @@ export interface Voice {
 export interface CloneVoiceBody {
   projectId: string;
   name: string;
-  /** Recordings or videos in which only this person speaks. One or two minutes together are enough. */
+  /** Recordings or videos in which this person speaks. One or two minutes together are enough. */
   assetIds: string[];
+  /** The seconds to use of a recording in which others speak as well. */
+  parts?: Record<string, [start: number, end: number][]>;
   description?: string;
   /** The person to whom the voice belongs has agreed. Refused without it. */
   consent: boolean;
@@ -563,6 +611,8 @@ export interface ExportRequest {
   subtitles?: string;
   /** Says inside an MP4 or MOV file that AI made all or some of it. */
   madeWithAi?: AiShare;
+  /** The cut that is in the file. Notes that somebody writes on it find their place by it when the timeline has changed. */
+  footprint?: Footprint;
 }
 
 export interface ExportAck {
@@ -572,5 +622,59 @@ export interface ExportAck {
 }
 
 /** GET /api/projects/:id/exports -> Job[]  (finished exports, newest first)      GET /api/exports/:jobId/file */
+
+// ---------------------------------------------------------------------------------------------------------------------
+// A page to show to somebody: finished exports in one HTML file that needs neither internet nor this server
+//
+// GET  /api/projects/:id/pages -> ProjectPages
+// POST /api/projects/:id/pages PageOrder -> { job, page: SharedPage }       the job turns "done" and gets downloadUrl
+// GET  /api/pages/:jobId/file      with ?show=1 to look at it instead of saving it
+
+export interface PageChoice {
+  /** The export. */
+  jobId: string;
+  sequenceId: string;
+  fileName: string;
+  /** To look at it. */
+  url: string;
+  /** When it was exported. */
+  at: number;
+  seconds: number;
+  width: number;
+  height: number;
+  sizeBytes: number;
+  /** What a small copy of it takes at most. */
+  smallBytes: number;
+  /** Every browser plays the file as it is. Of the others only a small copy can go in. */
+  plays: boolean;
+}
+
+export interface PageOrder {
+  title: string;
+  /** What the people who open it read first. */
+  words: string;
+  videos: { jobId: string; name: string; small: boolean }[];
+}
+
+export interface PageMade {
+  job: Job;
+  /** What the project has to remember of it. */
+  page: SharedPage;
+}
+
+export interface ProjectPages {
+  /** What can go into one, newest first. */
+  videos: PageChoice[];
+  /** Finished pages, newest first. */
+  made: Job[];
+  /** By job, what each was made from: also for a project that went back to an earlier version and does not know them any more. */
+  pages: Record<string, SharedPage>;
+}
+
+/** Bytes of a whole page. More takes phones too long to open, and most browsers give up on far more. */
+export const PAGE_LIMIT = 200 * 2 ** 20;
+export const PAGE_VIDEOS = 40;
+/** What a page with these videos in it takes. It is text, so three bytes become four, and each comes with a picture. */
+export const pageBytes = (sizes: readonly number[]): number => sizes.reduce((sum, size) => sum + Math.ceil(size / 3) * 4 + 120_000, 40_000);
 
 export type { Transcript };

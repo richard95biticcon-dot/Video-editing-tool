@@ -90,8 +90,8 @@ export function forget(entry: Entry): void {
   void dismissJob(entry.id);
 }
 
-/** Which page of the window to show when it opens. */
-export const useExportPage = create<{ page: 'new' | 'files' }>(() => ({ page: 'new' }));
+/** Which page of the window to show when it opens. "show" is the one for making something to show to others. */
+export const useExportPage = create<{ page: 'new' | 'files' | 'show' }>(() => ({ page: 'new' }));
 
 export function showFiles(): void {
   useExportPage.setState({ page: 'files' });

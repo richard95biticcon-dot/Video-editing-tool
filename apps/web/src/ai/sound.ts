@@ -62,19 +62,24 @@ function alone(project: Project, seq: Sequence, clips: Clip[]): { project: Proje
   return { project: { ...project, sequences: { ...project.sequences, [id]: { ...seq, id, masterVolume: 0, tracks: [makeTrack('audio', { clips: laid })] } }, activeSequenceId: id }, end };
 }
 
+/** How loud clips of the open sequence are together, before anybody turned them up or down. LUFS, -Infinity when they are silent. */
+export async function levelOf(clips: Clip[], signal?: AbortSignal): Promise<{ integrated: number; loudest: number }> {
+  const [project, seq] = [getProject(), getSequence()];
+  const { renderMix, measureLoudness } = await loadEngine();
+  const { project: single, end } = alone(project, seq, clips);
+  return measureLoudness(await renderMix({ project: single, sequenceId: single.activeSequenceId, mediaUrl, from: 0, to: end + Math.ceil(TAIL * exactFps(seq.fps)), master: false, ...(signal ? { signal } : {}) }));
+}
+
 type Levels = CommandInput<'balance_mix'>['levels'];
 
 /** How loud everything on the open sequence is, before anybody turned it up or down. */
 async function listen({ signal, progress }: Work): Promise<Levels> {
   const [project, seq] = [getProject(), getSequence()];
-  const { renderMix, measureLoudness } = await loadEngine();
   const groups = alike(project, seq, useProjectStore.getState().transcripts);
   const levels: Levels = [];
   for (const [i, clips] of groups.entries()) {
     progress(i / groups.length, `Listening to ${project.assets[clips[0]!.assetId ?? '']?.name ?? clips[0]!.name}`);
-    const { project: single, end } = alone(project, seq, clips);
-    const sound = await renderMix({ project: single, sequenceId: single.activeSequenceId, mediaUrl, from: 0, to: end + Math.ceil(TAIL * exactFps(seq.fps)), master: false, signal });
-    const { integrated, loudest } = measureLoudness(sound);
+    const { integrated, loudest } = await levelOf(clips, signal);
     if (Number.isFinite(integrated)) levels.push({ clipIds: clips.map((c) => c.id), loudness: integrated, loudest });
   }
   return levels;

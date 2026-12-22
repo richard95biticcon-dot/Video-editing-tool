@@ -1,5 +1,5 @@
 /** What the library shows: which files, in which order, in which folder, and where each one is used. */
-import { cardPictures, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type Project } from '@cutroom/core';
+import { LABEL_COLORS, cardPictures, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type LabelColor, type MediaFilter, type Project, type SavedSearch } from '@cutroom/core';
 import { matches } from '../match';
 
 export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font' };
@@ -8,23 +8,37 @@ export const ROLES: Record<AssetRole, string> = {
   music: 'Music', sfx: 'Sound effect', logo: 'Logo', cutout: 'Cutout', reference: 'Reference', export: 'Export',
 };
 
+export const LABELS: Record<LabelColor, string> = { red: 'Red', orange: 'Orange', yellow: 'Yellow', green: 'Green', teal: 'Teal', blue: 'Blue', pink: 'Pink' };
+
 export interface Filters {
   kind: AssetKind | null;
   role: AssetRole | null;
+  label: LabelColor | null;
   use: 'used' | 'unused' | null;
   ai: boolean;
   favorite: boolean;
   /** Failed, missing, or no longer allowed to be used. */
   trouble: boolean;
 }
-export const NO_FILTERS: Filters = { kind: null, role: null, use: null, ai: false, favorite: false, trouble: false };
-export const filtered = (f: Filters): boolean => Boolean(f.kind || f.role || f.use || f.ai || f.favorite || f.trouble);
+export const NO_FILTERS: Filters = { kind: null, role: null, label: null, use: null, ai: false, favorite: false, trouble: false };
+export const filtered = (f: Filters): boolean => Object.values(f).some(Boolean);
 
-export type SortKey = 'newest' | 'oldest' | 'name' | 'length' | 'size' | 'kind';
-export const SORTS: Record<SortKey, string> = { newest: 'Newest first', oldest: 'Oldest first', name: 'Name', length: 'Longest first', size: 'Largest first', kind: 'Kind' };
+/** The filters that are on, in words, and what each one belongs to. */
+export function filterNames(f: Filters): [keyof Filters, string][] {
+  const names: [keyof Filters, string | null | false][] = [
+    ['kind', f.kind && KINDS[f.kind]], ['role', f.role && ROLES[f.role]], ['label', f.label && LABELS[f.label]], ['use', f.use && (f.use === 'used' ? 'Used' : 'Not used yet')],
+    ['favorite', f.favorite && 'Favourites'], ['ai', f.ai && 'Made with AI'], ['trouble', f.trouble && 'Needs attention'],
+  ];
+  return names.filter((entry): entry is [keyof Filters, string] => Boolean(entry[1]));
+}
+
+export type SortKey = 'newest' | 'oldest' | 'name' | 'length' | 'size' | 'kind' | 'label';
+export const SORTS: Record<SortKey, string> = { newest: 'Newest first', oldest: 'Oldest first', name: 'Name', length: 'Longest first', size: 'Largest first', kind: 'Kind', label: 'Colour' };
 
 export const byName = (a: { name: string }, b: { name: string }): number => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
 const KIND_ORDER = Object.keys(KINDS);
+/** Files without a colour come last. */
+const labelOrder = ({ label }: Asset): number => (label ? LABEL_COLORS.indexOf(label) : LABEL_COLORS.length);
 const ORDER: Record<SortKey, (a: Asset, b: Asset) => number> = {
   newest: (a, b) => b.createdAt - a.createdAt || byName(a, b),
   oldest: (a, b) => a.createdAt - b.createdAt || byName(a, b),
@@ -32,6 +46,7 @@ const ORDER: Record<SortKey, (a: Asset, b: Asset) => number> = {
   length: (a, b) => b.duration - a.duration || byName(a, b),
   size: (a, b) => b.sizeBytes - a.sizeBytes || byName(a, b),
   kind: (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || byName(a, b),
+  label: (a, b) => labelOrder(a) - labelOrder(b) || byName(a, b),
 };
 
 type Bins = Record<string, Bin>;
@@ -85,12 +100,38 @@ export function listLibrary({ assets, bins }: Pick<Project, 'assets' | 'bins'>, 
     if (inside && !(a.binId && inside.has(a.binId))) return false;
     if (filters.kind && a.kind !== filters.kind) return false;
     if (filters.role && a.role !== filters.role) return false;
+    if (filters.label && a.label !== filters.label) return false;
     if (filters.use && used.has(a.id) !== (filters.use === 'used')) return false;
     if ((filters.ai && !a.ai) || (filters.favorite && !a.favorite) || (filters.trouble && !inTrouble(a))) return false;
     return matches(query.trim(), a.name, a.tags.join(' '), a.description, a.role && ROLES[a.role], a.ai?.prompt, a.subclips?.map((part) => part.name).join(' '));
   });
   const folders = !deep ? childBins(bins, binId) : filtered(filters) ? [] : Object.values(bins).filter((b) => b.id !== binId && (!inside || inside.has(b.id)) && matches(query.trim(), b.name)).sort(byName);
   return { bins: folders, assets: files.sort(ORDER[sort]), deep };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Searches with a name
+
+type Question = Pick<Look, 'query' | 'filters'> & { binId: string | null };
+
+/** What a saved search asks for, as the panel shows it. A folder that is gone no longer narrows it. */
+export const questionOf = ({ query, filter, binId }: SavedSearch, bins: Bins): Question => ({ query, filters: { ...NO_FILTERS, ...filter }, binId: binId && bins[binId] ? binId : null });
+
+/** Only the filters that are on. */
+export const askedFor = (filters: Filters): MediaFilter => Object.fromEntries(Object.entries(filters).filter(([, value]) => value)) as MediaFilter;
+
+export const sameQuestion = (a: Question, b: Question): boolean => a.query.trim() === b.query.trim() && a.binId === b.binId && (Object.keys(NO_FILTERS) as (keyof Filters)[]).every((key) => a.filters[key] === b.filters[key]);
+
+/** A name to begin with: Bottle, b-roll, not used yet. */
+export function searchName(query: string, filters: Filters): string {
+  const name = [...(query.trim() ? [query.trim()] : []), ...filterNames(filters).map(([, name]) => `${name[0]!.toLowerCase()}${name.slice(1)}`)].join(', ');
+  return `${name[0]!.toUpperCase()}${name.slice(1)}`.slice(0, 120);
+}
+
+/** Saved searches stand beside the folders at the top. While searching, those with a fitting name do. */
+export function listSearches({ searches = {} }: Pick<Project, 'searches'>, { binId, query, filters }: Pick<Look, 'binId' | 'query' | 'filters'>, open: string | null): SavedSearch[] {
+  if (filtered(filters) || binId) return [];
+  return Object.values(searches).filter((s) => s.id !== open && matches(query.trim(), s.name)).sort(byName);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

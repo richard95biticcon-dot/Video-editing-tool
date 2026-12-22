@@ -10,6 +10,7 @@
  *  - levels: decibels, 0 = unchanged, SILENCE_DB or lower = silent
  */
 import type { Awareness, BeatRole } from './marketing/types';
+import type { SavedTitle } from './shelf';
 
 export const SCHEMA_VERSION = 1;
 export const SILENCE_DB = -60;
@@ -34,6 +35,10 @@ export type AssetRole =
   | 'sfx'
   | 'reference'
   | 'export';
+
+/** Colours a person gives to files to find them again. What they stand for is up to them. No violet, which means made by AI. */
+export const LABEL_COLORS = ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'pink'] as const;
+export type LabelColor = (typeof LABEL_COLORS)[number];
 
 export interface AssetFiles {
   /** URL paths served by the media server. Absent until that derivative exists. */
@@ -105,6 +110,7 @@ export interface Asset {
   /** One or two sentences describing the content, written by AI vision or the user. */
   description?: string;
   favorite?: boolean;
+  label?: LabelColor;
   /** Integrated loudness in LUFS, measured at import. */
   loudness?: number;
   hasTranscript?: boolean;
@@ -129,6 +135,8 @@ export interface Asset {
   filmedFor?: string;
   /** Where the small camera picture lies in a recording of a screen, a stream or a call. */
   inset?: Area;
+  /** The place of a picture that was taken out of a layered file. */
+  layer?: LayerPlace;
 }
 
 /** A rectangle as fractions of what it lies in, from the top left. */
@@ -137,6 +145,26 @@ export interface Area {
   y: number;
   width: number;
   height: number;
+}
+
+/** What a layer was in its file. With this the pictures of several layers can be put together again. */
+export interface LayerPlace {
+  /** The layered file. */
+  fileId: string;
+  /** Its number in the file. A higher one lies further up. */
+  order: number;
+  /** The numbers of the groups it is in. A picture of one of those shows it as well. */
+  groups?: number[];
+  /** The artboard it is on, when the file has several designs side by side. */
+  board?: number;
+  /** The part of the design, or of the artboard, that it takes up. */
+  area: Area;
+  /** Width of the design for one unit of its height. */
+  aspect: number;
+  opacity: number;
+  blend: BlendMode;
+  /** Switched off in the file. */
+  off?: true;
 }
 
 /** What a shaky picture did, frame by frame. Whole numbers keep the project file small. */
@@ -218,6 +246,29 @@ export interface Bin {
   id: string;
   name: string;
   parentId: string | null;
+}
+
+/** What a search in the library asks for besides words. */
+export interface MediaFilter {
+  kind?: AssetKind;
+  role?: AssetRole;
+  label?: LabelColor;
+  use?: 'used' | 'unused';
+  ai?: boolean;
+  favorite?: boolean;
+  /** Failed, missing, or no longer allowed to be used. */
+  trouble?: boolean;
+}
+
+/** A search worth keeping. It always shows what fits at the moment, like a folder that fills itself. */
+export interface SavedSearch {
+  id: string;
+  name: string;
+  /** Words from names, tags and descriptions. */
+  query: string;
+  filter: MediaFilter;
+  /** Only in this folder and below it. */
+  binId?: string;
 }
 
 export interface TranscriptWord {
@@ -474,6 +525,17 @@ export interface TextContent {
   /** Wrap width as a fraction of canvas width. */
   width: number;
   style: TextStyle;
+  /** Id of the style of the project (Project.textStyles) this title goes along with. */
+  follows?: string;
+}
+
+/**
+ * How titles look, under a name such as "Big hook". Those that follow it change with its letters and its movement, in every timeline. Its
+ * words, place and size are only what a new title begins with: every title keeps its own.
+ */
+export interface TitleStyle extends SavedTitle {
+  id: string;
+  name: string;
 }
 
 export type CaptionAnimation =
@@ -657,16 +719,44 @@ export interface Clip {
   groupId?: string;
   /** Job for the generation that will fill this clip. */
   pendingJobId?: string;
+  /**
+   * Only while that is being made: `sourceIn` and `speed` are already meant for it. `seconds` is the length it was ordered in, when all of it has to
+   * play in the time of this clip, however long it turns out.
+   */
+  timed?: { seconds?: number };
   /** Story beat, used by variants and Creative QA. */
   beat?: BeatRole;
   /** The column of a table whose picture takes this one's place, see fill_table. */
   column?: string;
+  /** Only on a title: what was cut out of the picture below it, to stand in front of these words. See behind.ts. */
+  behind?: CutOut[];
+  /** Only on a clip that stands in front of a title. It shows part of the clip below, so it moves by the clock of that one. */
+  front?: FrontOf;
   /** Who made it. The timeline marks AI work so a person can always see what was touched. */
   origin: 'human' | 'ai';
   note?: string;
 }
 
-export type TrackRole = 'main' | 'broll' | 'overlay' | 'captions' | 'voice' | 'music' | 'sfx';
+/** A see-through file, and what of another file is cut out in it. All times are seconds of that other file. */
+export interface CutOut {
+  assetId: string;
+  /** The file it was cut out of. */
+  of: string;
+  /** Where the see-through file begins. */
+  at: number;
+  /** The part that was cut out. The see-through file can be longer than that, and is empty there. */
+  start: number;
+  end: number;
+}
+
+export interface FrontOf {
+  /** Frames of the clip below that have passed when this one begins. */
+  into: number;
+  /** Length of the clip below in frames. */
+  length: number;
+}
+
+export type TrackRole ='main' | 'broll' | 'overlay' | 'captions' | 'voice' | 'music' | 'sfx';
 
 export interface Track {
   id: string;
@@ -698,7 +788,40 @@ export interface Marker {
   duration: number;
   name: string;
   color: string;
-  kind: 'note' | 'chapter' | 'beat' | 'todo';
+  kind: 'note' | 'chapter' | 'beat' | 'todo' | 'feedback';
+  /** Only with the kind "feedback", whose words stand here and never in `name`: see notes.ts. */
+  feedback?: Feedback;
+}
+
+/** A remark about a moment of the video, made here or on a page that was sent to somebody. */
+export interface Feedback {
+  text: string;
+  /** Who wrote it. Empty: the person at this computer, or with `ai` the copilot. */
+  by: string;
+  ai?: boolean;
+  /** Milliseconds. */
+  at: number;
+  /** The spot in the picture it is about, as fractions of the frame from its centre, y down. */
+  x?: number;
+  y?: number;
+  done?: boolean;
+  answers?: Pick<Feedback, 'text' | 'by' | 'ai' | 'at'>[];
+  /** The page and the note on it. Only then the words are those of somebody else. */
+  from?: string;
+  /** Seconds in the file they watched. */
+  seen?: number;
+  /** What it was about has been cut out since. The marker stands where that was. */
+  gone?: boolean;
+}
+
+/** What somebody said about a whole video on a page that was sent to them. */
+export interface Verdict {
+  ok: boolean;
+  by: string;
+  at: number;
+  pageId: string;
+  /** Tells two people with the same name apart. */
+  reader: string;
 }
 
 export interface VariantTag {
@@ -745,6 +868,43 @@ export interface Sequence {
   madeFrom?: string;
   /** What a row of a table put into this copy, by the name of the field in the original. */
   row?: Record<string, string>;
+  /** What the people it was shown to said last, one entry for each of them. */
+  verdicts?: Verdict[];
+}
+
+/** Just enough of a clip to find a moment of it again. What is left out has its starting value. */
+export interface Trace extends Pick<Clip, 'id' | 'start' | 'duration'>, Partial<Pick<Clip, 'sourceIn' | 'speed' | 'reversed' | 'ramp'>> {
+  /** The file or the timeline it shows. */
+  of?: string;
+  /** 0 for the story itself, more for what lies over it or runs under it. */
+  rank?: number;
+}
+
+/** The cut as it was when a file was made from it. */
+export interface Footprint {
+  fps: number;
+  /** The first frame of the timeline that is in the file, and the first that is not any more. */
+  from: number;
+  to: number;
+  clips: Trace[];
+}
+
+export interface SharedVideo {
+  /** All that the page says about where it comes from. */
+  id: string;
+  name: string;
+  sequenceId: string;
+  footprint?: Footprint;
+}
+
+/** A page that was made for somebody to watch and to write on, kept so that what comes back finds its place. */
+export interface SharedPage {
+  id: string;
+  title: string;
+  at: number;
+  videos: SharedVideo[];
+  /** Who sent something back, and what they said about all of it. */
+  answers?: { reader: string; by: string; at: number; words: string }[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -1071,9 +1231,11 @@ export interface Project {
   updatedAt: number;
   assets: Record<string, Asset>;
   bins: Record<string, Bin>;
+  searches?: Record<string, SavedSearch>;
   sequences: Record<string, Sequence>;
   activeSequenceId: string;
   brand: BrandKit;
+  textStyles?: Record<string, TitleStyle>;
   /** Corrected transcript words, keyed "assetId:word number". An empty string means the word was merged into the one before. */
   fixes: Record<string, string>;
   /** Who is heard in the recordings, by person id. */
@@ -1085,6 +1247,8 @@ export interface Project {
   bleep?: Bleep;
   /** The cut on paper: lines from the recordings in the order in which they will be heard. */
   paper?: PaperLine[];
+  /** What was sent to people to watch, by the id of the page. */
+  pages?: Record<string, SharedPage>;
   ad: AdWorkspace;
   clip: ClipWorkspace;
 }

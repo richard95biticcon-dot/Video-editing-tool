@@ -1,6 +1,6 @@
 /**
- * The shelf: styles, looks, effects, pieces, brand kits and templates that a person wants to have in every project. Each one is a folder with
- * everything it needs, so that deleting the project it came from takes nothing away from it, and deleting it takes nothing from a project.
+ * The shelf: styles, looks, effects, pieces, brand kits, products and templates that a person wants to have in every project. Each one is a folder
+ * with everything it needs, so that deleting the project it came from takes nothing away from it, and deleting it takes nothing from a project.
  */
 import {
   EDITABLE_ASSET_FIELDS, emptyBrand, factsOf, isId, makeId, makeProject, mediaIn, ownName, templateOf, type Asset, type BrandKit, type CreateProjectBody, type Project, type SavedPiece, type SaveToShelfBody, type ShelfChange, type ShelfItem,

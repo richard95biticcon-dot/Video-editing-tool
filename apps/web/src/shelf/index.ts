@@ -6,4 +6,5 @@ export { ShelfWindows } from './ShelfWindows';
 export { useShelf } from './store';
 export { wearsCaptions } from './use';
 export { YourBrands } from './YourBrands';
+export { YourProducts } from './YourProducts';
 export { YourCaptions, YourEffects, YourLooks, YourPieces, YourTitles, useFindsYours } from './Yours';

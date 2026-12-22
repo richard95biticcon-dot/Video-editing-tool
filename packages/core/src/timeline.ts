@@ -124,7 +124,7 @@ export const sourceSpan = (clip: Pick<Clip, 'duration' | 'speed' | 'ramp'>, fps:
  * It aims at the middle of the frame: aiming at its start lands exactly on the boundary between two source frames,
  * where rounding picks the wrong one about as often as the right one.
  */
-export function sourceTimeAt(clip: Clip, frame: number, fps: number): number {
+export function sourceTimeAt(clip: Pick<Clip, 'duration' | 'sourceIn' | 'speed' | 'reversed' | 'ramp'>, frame: number, fps: number): number {
   const into = consumed(clip, frame + 0.5, fps);
   return Math.max(0, clip.reversed ? clip.sourceIn + sourceSpan(clip, fps) - into : clip.sourceIn + into);
 }
@@ -183,6 +183,7 @@ function rebase(clip: Clip, frames: number, fps: number): void {
   // Keyframes may end up before 0 or past the end. That is deliberate: they keep shaping the visible part,
   // so splitting or trimming never changes how the remaining picture moves, and extending brings them back.
   for (const keys of Object.values(clip.keyframes)) for (const key of keys) key.t -= frames;
+  if (clip.front) clip.front.into += frames;
   if (clip.caption) {
     const shift = frames / exactFps(fps);
     for (const word of clip.caption.words) {

@@ -61,7 +61,7 @@ export const smartCommands = [
     description: 'Keeps the person in shot when footage is wider or taller than the frame, by panning to follow the face. Uses the face track measured on the media (analyze_media tool). Works on video clips with fit "cover".',
     input: z.object({ clipIds: z.array(z.string()).optional().describe('Omit for every video clip on the sequence.'), subject: z.number().int().min(0).max(5).default(0).describe('0 = most prominent face, 1 = the next.'), zoom: z.number().min(1).max(3).default(1) }),
     run(ctx, input) {
-      const targets = input.clipIds ? input.clipIds.map((id) => ctx.clip(id)) : ctx.editableTracks().flatMap((track) => track.clips.filter((c) => c.kind === 'video').map((clip) => ({ track, clip })));
+      const targets = input.clipIds ? input.clipIds.map((id) => ctx.clip(id)) : ctx.editableTracks().flatMap((track) => track.clips.filter((c) => c.kind === 'video' && !c.front).map((clip) => ({ track, clip })));
       let done = 0;
       const missing = new Set<string>();
       for (const { clip } of targets) {

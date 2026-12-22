@@ -8,11 +8,13 @@ import { nearestWeight } from '../fonts';
 import { refScale } from '../layout';
 import { motionPreset } from '../motion';
 import { captionHeight, captionsCovered, keepSafe, safeArea, targetPlatforms } from '../safe';
+import type { SavedTitle } from '../shelf';
 import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
 import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
+import { titleStyles } from '../titleStyles';
 import { timelineWords, type TimelineWord } from '../transcripts';
-import type { CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, Track, TranscriptWord } from '../types';
+import type { CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle } from './schemas';
@@ -93,13 +95,13 @@ function styleCaptions(ctx: CommandContext, track: Track, preset: string | undef
 /** Below this the transcriber was guessing, and the caption marks the word for a look. */
 const UNSURE = 0.55;
 
-/** Lays spoken words out as caption clips on a track, replacing what was there in the same time span. */
-export function layCaptions(ctx: CommandContext, track: Track, words: (TranscriptWord & Partial<Pick<TimelineWord, 'assetId' | 'index'>>)[], maxWords: number): string[] {
+/** Lays spoken words out as caption clips on a track, replacing what was there in the same time span. None of them goes on after the frame `until`. */
+export function layCaptions(ctx: CommandContext, track: Track, words: (TranscriptWord & Partial<Pick<TimelineWord, 'assetId' | 'index'>>)[], maxWords: number, until = Infinity): string[] {
   const style = track.captionStyle!;
   const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;
   const ids: string[] = [];
   // A page stays up a moment after its last word, but never past everything else: that would end the video on black.
-  const last = Math.max(0, ...ctx.seq.tracks.filter((t) => t !== track).flatMap((t) => t.clips.map(clipEnd))) || Infinity;
+  const last = Math.min(until, Math.max(0, ...ctx.seq.tracks.filter((t) => t !== track).flatMap((t) => t.clips.map(clipEnd))) || Infinity);
   let cursor = 0;
   const dress = dresser(ctx.project, ctx.transcripts);
   for (const page of pageWords(words, { maxWords, maxChars: Math.max(8, maxChars) })) {
@@ -133,6 +135,20 @@ export function textHeight(clip: Clip, seq: { width: number; height: number }): 
   return (lines * style.size * style.lineHeight * refScale(seq) + (style.box.mode === 'none' ? 0 : style.box.padY * 2 * refScale(seq))) / seq.height;
 }
 
+export function titleStyle(ctx: CommandContext, id: string): TitleStyle {
+  const style = ctx.project.textStyles?.[id];
+  if (style) return style;
+  const all = titleStyles(ctx.project);
+  throw new CommandError(`No title style "${id}" in this project.`, all.length ? `There is ${all.map((s) => `${s.id} (${s.name})`).join(', ')}.` : 'Make one from a title with add_text_style.');
+}
+
+/** What a new title begins with: a style of the project, or a preset. */
+function startOf(ctx: CommandContext, follows: string | undefined, preset: string): Pick<SavedTitle, 'y' | 'width' | 'scale' | 'rotation'> & { x?: number; style: Partial<TextStyle> } & Parameters<typeof motions>[2] {
+  if (follows !== undefined) return titleStyle(ctx, follows);
+  const { motionIn: start, motionOut: end, motionLoop: loop, ...rest } = titlePreset(preset);
+  return { ...rest, in: start ? { id: start } : undefined, out: end ? { id: end } : undefined, loop: loop ? { id: loop } : undefined };
+}
+
 export const graphicsCommands = [
   command({
     name: 'add_text', title: 'Add text', group: 'text',
@@ -142,6 +158,7 @@ export const graphicsCommands = [
       at,
       duration: z.number().min(0.1).max(3600).default(3),
       preset: preset.default('headline'),
+      follows: z.string().optional().describe('Id of a title style of this project, instead of a preset: the text begins with its look, size and place, and changes with it later.'),
       x: z.number().min(-1).max(1).optional(),
       y: z.number().min(-1).max(1).optional().describe('Fraction of the frame from its centre, down is positive. Omit it to keep the text clear of the buttons the apps draw; on vertical video those cover roughly everything above -0.35 and below 0.14.'),
       width: z.number().min(0.05).max(1).optional().describe('Wrap width as a fraction of the frame.'),
@@ -154,19 +171,15 @@ export const graphicsCommands = [
     }),
     run(ctx, input) {
       if (input.style?.font) input.style.font = ctx.font(input.style.font);
-      const p = titlePreset(input.preset);
+      const p = startOf(ctx, input.follows, input.preset);
       const clip = makeClip('text', {
         id: ctx.clipId(), name: input.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor,
-        text: { text: input.text, width: input.width ?? p.width, style: mergeStyle(mergeStyle(DEFAULT_TEXT_STYLE, p.style), input.style ?? {}) },
+        text: { text: input.text, width: input.width ?? p.width, style: mergeStyle(mergeStyle(DEFAULT_TEXT_STYLE, p.style), input.style ?? {}), ...(input.follows ? { follows: input.follows } : {}) },
         ...(input.beat ? { beat: input.beat } : {}),
       });
-      clip.transform.x = input.x ?? p.x ?? 0;
-      clip.transform.y = input.y ?? keepSafe(p.y, textHeight(clip, ctx.seq), safeArea(ctx.seq, targetPlatforms(ctx.project)));
-      motions(ctx, clip, {
-        in: input.in === undefined && p.motionIn ? { id: p.motionIn } : input.in,
-        out: input.out === undefined && p.motionOut ? { id: p.motionOut } : input.out,
-        loop: input.loop === undefined && p.motionLoop ? { id: p.motionLoop } : input.loop,
-      });
+      const { scale = 1, rotation = 0 } = p;
+      Object.assign(clip.transform, { x: input.x ?? p.x ?? 0, y: input.y ?? keepSafe(p.y, textHeight(clip, ctx.seq), safeArea(ctx.seq, targetPlatforms(ctx.project))), scale, rotation });
+      motions(ctx, clip, { in: input.in === undefined ? p.in : input.in, out: input.out === undefined ? p.out : input.out, loop: input.loop === undefined ? p.loop : input.loop });
       putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       return ctx.describe(clip.id);
     },

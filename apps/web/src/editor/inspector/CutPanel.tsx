@@ -10,7 +10,8 @@ import { ChoiceRow, ColorRow, Line, SelectRow, SliderRow, plain, type Value } fr
 import { BezierPlot, EasingPicker } from './Easing';
 import { HeadBar, Name, type Finding } from './Head';
 import css from './inspector.module.css';
-import { MARKER_KINDS } from './marks';
+import { MARKER_KINDS, PLAIN_KINDS, type PlainKind } from './marks';
+import { NoteHead, NotePanel } from './Notes';
 import { ParamRow } from './Param';
 import { Part, Section } from './section';
 
@@ -85,8 +86,6 @@ export function CutPanel({ clipId, where }: { clipId: string; where: Where }) {
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-const KIND_OPTIONS = (Object.keys(MARKER_KINDS) as Marker['kind'][]).map((value) => ({ value, label: MARKER_KINDS[value] }));
-
 function useMarker(id: string): Marker | undefined {
   return useSequence((s) => s.markers.find((m) => m.id === id));
 }
@@ -96,6 +95,7 @@ export function MarkerHead({ id, ...finding }: { id: string } & Finding) {
   const fps = useSequence((s) => exactFps(s.fps));
   const markers = useSequence((s) => s.markers);
   if (!marker) return null;
+  if (marker.feedback) return <NoteHead note={marker} {...finding} />;
   const step = (by: number) => () => {
     const sorted = [...markers].sort((a, b) => a.at - b.at);
     const next = sorted[sorted.findIndex((m) => m.id === id) + by];
@@ -118,6 +118,7 @@ export function MarkerPanel({ id }: { id: string }) {
   const marker = useMarker(id);
   const fps = useSequence((s) => exactFps(s.fps));
   if (!marker) return null;
+  if (marker.feedback) return <NotePanel note={marker} />;
   const change = (key: string, fields: Omit<CommandInput<'set_marker'>, 'markerId'>) => liveEdit(`marker ${id} ${key}`, [{ name: 'set_marker', input: { markerId: id, ...fields } }]);
   return (
     <Section id="marker" title="Marker" words="note chapter" open>
@@ -127,7 +128,7 @@ export function MarkerPanel({ id }: { id: string }) {
           if (e.key === 'Enter' || e.key === 'Escape') e.currentTarget.blur();
         }} />
       </Line>
-      <ChoiceRow label="Kind" words="type note chapter beat to do" options={KIND_OPTIONS} property={plain<Marker['kind']>(marker.kind, (kind) => run('set_marker', { markerId: id, kind }), settled)} />
+      <ChoiceRow label="Kind" words="type note chapter beat to do" options={PLAIN_KINDS} property={plain<PlainKind>(marker.kind as PlainKind, (kind) => run('set_marker', { markerId: id, kind }), settled)} />
       <ColorRow label="Colour" property={plain<string>(marker.color, (color) => change('color', { color }))} alpha={false} />
       <SliderRow label="Length" words="duration range" title="0 marks a single moment" min={0} max={10} limits={[0, 3600]} step={0.1} digits={1} unit="s" neutral={0} property={plain<number>(marker.duration / fps, (duration) => change('length', { duration }))} />
       <Part words="move to playhead go">

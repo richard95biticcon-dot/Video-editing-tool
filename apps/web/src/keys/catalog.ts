@@ -95,6 +95,7 @@ export const ACTIONS: readonly KeyAction[] = [
   ]),
   ...table('edit', 'Marks', BOTH, [
     ['marker', 'm', 'Add a marker', 'note flag', { places: ['timeline'] }],
+    ['note', 'shift+n', 'Write a note', 'comment feedback annotation remark change request', { places: ['timeline'] }],
     ['mark-in', 'i', 'Set the in point', 'start range mark in'],
     ['mark-out', 'o', 'Set the out point', 'end range mark out'],
     ['mark-clip', 'x', 'Mark the clip', 'in and out range selection', { places: ['timeline'] }],

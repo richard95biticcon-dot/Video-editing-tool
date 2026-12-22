@@ -140,5 +140,5 @@ export function clipUnderPlayhead(): Clip | null {
   const at = currentFrame();
   const { selection } = useProjectStore.getState();
   const here = allClips(seq).filter(({ clip }) => clip.start <= at && clipEnd(clip) > at);
-  return (here.find(({ clip }) => selection.includes(clip.id)) ?? here.filter(({ track }) => track.kind === 'video' && track.role !== 'captions').at(-1) ?? here[0])?.clip ?? null;
+  return (here.find(({ clip }) => selection.includes(clip.id)) ?? here.filter(({ clip, track }) => track.kind === 'video' && track.role !== 'captions' && !clip.front).at(-1) ?? here[0])?.clip ?? null;
 }

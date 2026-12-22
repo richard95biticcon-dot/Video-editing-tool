@@ -13,6 +13,7 @@ import type { RunOptions } from './ffmpeg';
 import { moveInto, tempPath } from './files';
 import { withTiles } from './heif';
 import { isFinished, type JobQueue } from './jobs';
+import { withWhole } from './layerDraw';
 import type { AssetRecord, Library, Step } from './library';
 import { PRIORITY, type Pool } from './pool';
 import { measure, probe } from './probe';
@@ -102,14 +103,18 @@ export class Importer implements MediaCare {
     const record = await this.library.find(projectId, assetId);
     const path = this.library.path(projectId, record, 'original');
     if (!path) throw new ServerError('not_found', 'The original file is not here any more.', 'Import it again.', 404);
-    const found = await sniff(path);
-    if (found.type !== 'still' && found.type !== 'media') throw new ServerError('unsupported', 'This is not a picture, video or sound.', undefined, 415);
-    const facts = await probe(this.convert.ffmpeg, path, found.type === 'still' ? found : undefined);
+    const facts = await this.look(path);
     const { size } = await stat(path);
     return this.library.change(projectId, assetId, (r) => {
       r.facts = facts;
       Object.assign(r.asset, describe(facts, size));
     });
+  }
+
+  private async look(path: string): Promise<Source['facts']> {
+    const found = await sniff(path);
+    if (found.type !== 'still' && found.type !== 'media') throw new ServerError('unsupported', 'This is not a picture, video or sound.', undefined, 415);
+    return probe(this.convert.ffmpeg, path, found.type === 'still' ? found : undefined);
   }
 
   /** Runs the import again: whatever is missing, or everything when nothing is. */
@@ -235,7 +240,9 @@ export class Importer implements MediaCare {
     const path = this.library.path(projectId, record, 'original');
     if (!facts || !path) throw new ServerError('not_found', 'The original file is not here any more.', 'Import it again.', 404);
     const work = (source: Source) => this.everything(projectId, assetId, record, source, signal, tell);
-    await (facts.video?.tiles ? withTiles(path, (stream) => work({ path: stream, facts })) : work({ path, facts }));
+    if (facts.video?.tiles) return withTiles(path, (stream) => work({ path: stream, facts }));
+    if (facts.ext !== 'psd') return work({ path, facts });
+    return withWhole(path, signal, () => this.convert.canRead({ path, facts }, { signal }), async (whole) => work({ path: whole, facts: whole === path ? facts : await this.look(whole) }));
   }
 
   private async everything(projectId: string, assetId: string, record: AssetRecord, source: Source, signal: AbortSignal, tell: (done: number, message?: string) => void): Promise<void> {

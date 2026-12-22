@@ -1,0 +1,57 @@
+.box {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  max-height: 70%;
+  padding: 8px 10px 10px;
+  overflow: hidden auto;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+  animation: var(--fade);
+}
+.box header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.box header b {
+  font-weight: 600;
+}
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  color: var(--ai);
+}
+.copy:hover {
+  color: var(--ai-hover);
+}
+/* In view however low the window is. */
+.go {
+  position: sticky;
+  bottom: -10px;
+  margin: 0 -10px -10px;
+  padding: 2px 10px 10px;
+  background: var(--bg-1);
+}
+.quote {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.quiet {
+  color: var(--text-3);
+}
+.offers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}

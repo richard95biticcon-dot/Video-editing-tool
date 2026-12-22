@@ -1,10 +1,12 @@
 /**
  * Follows one thing through a film. The points in it say how it moved since the last frame, and what it looks like keeps the
  * small errors of every step from adding up. For every spot of it is known whether it still looks like itself, so what
- * passes in front never becomes a part of it.
+ * passes in front never becomes a part of it. When it turns round and nothing looks as it did, its colours say where all of
+ * it is.
  */
 import { solveEquations } from '@cutroom/core';
 import { agree, corners, flow, moved, sample, type Move, type Point, type Pyramid } from './flow';
+import { Tint, type Tones } from './tint';
 
 /** Centre and size in pixels of the frames that are looked at, turned in radians clockwise. */
 export interface Place {
@@ -69,6 +71,8 @@ interface Match {
   place: Place;
   /** 1 when it looks exactly the same, 0 when it has nothing in common. Changes of light do not count. */
   likeness: number;
+  /** Which share of it that is said of. What does not fit at all is left out. */
+  share: number;
   /** What lies in the place, in the light of the view that was looked for. */
   seen: View;
 }
@@ -85,8 +89,8 @@ function settle(wanted: View, trust: Float32Array, frame: Pyramid, start: Place,
   const scale = 2 ** level;
   const n = SPOTS.length;
   const [now, gx, gy, fits] = [new Float32Array(n), new Float32Array(n), new Float32Array(n), Float32Array.from(trust)];
-  const nothing = { place: start, likeness: 0, seen: now };
-  let [meanNow, meanWanted, light] = [0, 0, 1];
+  const nothing = { place: start, likeness: 0, share: 0, seen: now };
+  let [meanNow, meanWanted, light, share] = [0, 0, 1, 0];
   const turns = held ? 4 : 12;
   for (let turn = 0; turn < turns; turn++) {
     const [c, s] = [Math.cos(place.turn), Math.sin(place.turn)];
@@ -110,6 +114,7 @@ function settle(wanted: View, trust: Float32Array, frame: Pyramid, start: Place,
       meanWanted += w * wanted[i]!;
     }
     if (total < n * 0.05) return nothing;
+    share = total / WHOLE;
     meanNow /= total;
     meanWanted /= total;
     let [varNow, varWanted, both] = [0, 0, 0];
@@ -159,7 +164,43 @@ function settle(wanted: View, trust: Float32Array, frame: Pyramid, start: Place,
     place = { x: place.x + mx, y: place.y + my, width: place.width * larger, height: place.height * larger, turn: place.turn + limited(by, 0.15) };
     if (Math.hypot(mx, my) < 0.01 * scale && Math.abs(grow) + Math.abs(by) < 1e-4) turn = turns - 2;
   }
-  return { place, likeness, seen: now.map((v) => (v - meanNow) * light + meanWanted) };
+  return { place, likeness, share, seen: now.map((v) => (v - meanNow) * light + meanWanted) };
+}
+
+/** Every fourth spot is enough to find something again. */
+const FEW: readonly number[] = SPOTS.flatMap((_, i) => (i % 4 ? [] : [i]));
+
+/** Where around a place something looks most like the view: `reach` sizes far, in steps of a twelfth of them. Null when nothing does. */
+function search(wanted: View, frame: Pyramid, place: Place, reach: number): Place | null {
+  const level = Math.min(frame.length - 1, levelFor(frame, place) + 1);
+  const grey = frame[level]!;
+  const scale = 2 ** level;
+  const [c, s] = [Math.cos(place.turn), Math.sin(place.turn)];
+  const spots = FEW.filter((i) => !Number.isNaN(wanted[i]!));
+  const at = spots.map((i) => {
+    const [dx, dy] = [(SPOTS[i]!.u * place.width) / 2, (SPOTS[i]!.v * place.height) / 2];
+    return { x: (c * dx - s * dy) / scale, y: (s * dx + c * dy) / scale, v: wanted[i]! };
+  });
+  const mean = at.reduce((sum, p) => sum + p.v, 0) / at.length;
+  const contrast = Math.sqrt(at.reduce((sum, p) => sum + (p.v - mean) ** 2, 0));
+  let best = { likeness: 0.5, x: 0, y: 0 };
+  const steps = Math.ceil(reach * 12);
+  for (let row = -steps; row <= steps; row++) {
+    for (let col = -steps; col <= steps; col++) {
+      const [x, y] = [place.x + (col * place.width) / 12, place.y + (row * place.height) / 12];
+      if (x < 0 || y < 0 || x > frame[0]!.width || y > frame[0]!.height) continue;
+      let [sum, squares, both] = [0, 0, 0];
+      for (const p of at) {
+        const v = sample(grey, x / scale + p.x, y / scale + p.y);
+        sum += v;
+        squares += v * v;
+        both += v * (p.v - mean);
+      }
+      const likeness = both / contrast / Math.sqrt(Math.max(1, squares - (sum * sum) / at.length));
+      if (likeness > best.likeness) best = { likeness, x, y };
+    }
+  }
+  return best.likeness > 0.5 ? { ...place, x: best.x, y: best.y } : null;
 }
 
 const limited = (v: number, most: number): number => Math.max(-most, Math.min(most, v));
@@ -217,28 +258,82 @@ export function moveOf(from: Pyramid, to: Pyramid, place: Place, { guess = STILL
   return (other?.sure ?? 0) > (found?.sure ?? 0) ? other : found;
 }
 
+/** From this likeness on a spot looks as it did at first. With less of it than the first share something has turned round, and with more than the second it is back. */
+const SAME = 0.8;
+const [TURNED, BACK] = [0.72, 0.88];
+/** How much of its colours there has to be so that nobody doubts it, to go by them at all, and with how little it is gone. */
+const [SOUND, CLEAR, GONE] = [0.8, 0.72, 0.2];
+/** The points in something that turns round slide to its side. When they are this far off, in halves of its size, they are given up for new ones. */
+const SLID = 0.3;
+
 export class Tracker {
   private before: Pyramid;
+  /** Where the points are that it holds on to. */
   private now: Place;
   private speed = STILL;
+  /** Where it was and how fast, the last time there was no doubt about it, and how many frames ago that is. */
+  private safe: { place: Place; pace: Point; ago: number };
   /** What it looked like at the start, and what it looks like by now. */
   private readonly first: View;
-  private readonly look: View;
+  private look: View;
   /** 0..1 for every spot: whether it has looked like itself lately. */
-  private readonly trust: Float32Array;
+  private trust: Float32Array;
   /** Spots that something moved in front of. It may stop there, but it never becomes a part of the thing. */
   private readonly hidden = new Uint8Array(SPOTS.length);
   /** By how many contrasts it misses its look when nothing is wrong. */
   private usual = 0;
+  /** Its colours, when it has some of its own. */
+  private readonly tint: Tint | undefined;
+  /** Where all of it is, seen from its points: in halves of their place, how much larger, and turned by how much. */
+  private beside = { x: 0, y: 0, size: 1, turn: 0 };
+  /** Whether it no longer looks as it did at first. */
+  private turned = false;
+  /** Whether nothing says any more that it is still the same thing: neither its first look nor its colours. */
+  unsure = false;
   /** Why the last call of `next` found nothing. */
   lost: Lost | undefined;
 
-  constructor(frame: Pyramid, place: Place) {
+  constructor(frame: Pyramid, place: Place, tones?: Tones) {
     this.before = frame;
     this.now = place;
+    this.safe = { place, pace: STILL, ago: 0 };
     this.first = view(frame, place);
     this.look = this.first.slice();
-    this.trust = this.first.map((v) => (Number.isNaN(v) ? 0 : 1));
+    this.trust = known(this.first);
+    const tint = tones && new Tint(tones, place);
+    this.tint = tint?.useful ? tint : undefined;
+  }
+
+  /**
+   * Looks for it after it was lost: for what it looked like last and at first, by turns around the place where it went out
+   * of sight and where it would be if it went on. `missed` is for how many frames nobody has seen it. In another shot, which
+   * is full of other things, it has to be more like it. The tracker that comes back goes on from there, and this one can look
+   * again when that was something else.
+   */
+  find(frame: Pyramid, missed: number, tones: Tones | undefined, elsewhere: boolean): Tracker | null {
+    const [alike, whole] = elsewhere ? [0.93, 0.85] : [0.85, 0.7];
+    const { safe: { place: last, pace, ago }, look, first, tint } = this;
+    const on = ago + (missed % 4 < 2 ? missed : Math.min(missed, BEHIND));
+    const near = { ...last, x: last.x + pace.x * on, y: last.y + pace.y * on };
+    const reach = Math.min(1.5, 0.4 + missed * 0.05);
+    for (const wanted of [look, first]) {
+      const guess = search(wanted, frame, near, reach);
+      if (!guess) continue;
+      const trust = known(wanted);
+      const free = Math.min(last.width, last.height) >= TINY;
+      const { place, likeness, share } = settle(wanted, trust, frame, settle(wanted, trust, frame, guess, { free: false, coarse: 1 }).place, { free });
+      if (likeness < alike || share < whole || (tint && (!tones || tint.look(tones, place).sure < 0.8))) continue;
+      return Object.assign(this.copy(), {
+        now: place, before: frame, speed: STILL, safe: { place, pace: STILL, ago: 0 }, look: wanted.slice(), trust, hidden: new Uint8Array(SPOTS.length), beside: { x: 0, y: 0, size: 1, turn: 0 }, turned: wanted !== first, unsure: false, lost: undefined,
+      });
+    }
+    return null;
+  }
+
+  /** One that can go on without changing this one. */
+  copy(): Tracker {
+    const { look, trust, hidden } = this;
+    return Object.assign(Object.create(Tracker.prototype) as Tracker, this, { look: look.slice(), trust: trust.slice(), hidden: hidden.slice() });
   }
 
   /** Whether there is anything in the place to hold on to. */
@@ -249,7 +344,73 @@ export class Tracker {
   }
 
   /** Where it is in the frame that comes next, or null when it was lost. */
-  next(frame: Pyramid): Place | null {
+  next(frame: Pyramid, tones?: Tones): Place | null {
+    if (!this.step(frame)) return null;
+    const colours = tones && this.tint ? this.compare(this.tint, frame, tones) : null;
+    this.unsure = this.turned && !(colours && colours > SOUND);
+    // It neither looks like itself nor has its colours: these are the points of something else.
+    if (this.turned && colours !== null && colours < GONE) return this.lose(frame, this.place);
+    const { place, speed, safe } = this;
+    this.safe = this.unsure ? { ...safe, ago: safe.ago + 1 } : { place, pace: { x: (safe.pace.x + speed.x) / 2, y: (safe.pace.y + speed.y) / 2 }, ago: 0 };
+    return place;
+  }
+
+  /** Where all of it is. */
+  get place(): Place {
+    return this.all(this.now);
+  }
+
+  /** Where it goes on to when nobody sees it. */
+  private get heading(): Point {
+    return this.unsure ? this.safe.pace : this.speed;
+  }
+
+  /** The whole of it, when its points are in this place. */
+  private all(place: Place): Place {
+    const { x, y, size, turn } = this.beside;
+    const [c, s] = [Math.cos(place.turn), Math.sin(place.turn)];
+    const [dx, dy] = [(x * place.width) / 2, (y * place.height) / 2];
+    return { x: place.x + c * dx - s * dy, y: place.y + s * dx + c * dy, width: place.width * size, height: place.height * size, turn: place.turn + turn };
+  }
+
+  /**
+   * While it looks as it did at first, its points are right. After that its colours say how far they have slid. All of its
+   * colours beside the place mean that it turned, however well some of its points still fit. Where a part of them is
+   * missing, something is in front of it or it leaves the picture, and then the points know better. Says how much there is
+   * of its colours, or null when it is not all in the picture.
+   */
+  private compare(tint: Tint, frame: Pyramid, tones: Tones): number | null {
+    const at = this.place;
+    const seen = inPicture(frame[0]!, at) > 0.9 ? tint.look(tones, at) : null;
+    const far = seen ? Math.hypot(seen.x, seen.y) : 0;
+    if (seen && seen.sure > 0.92 && far > SLID * 0.7) this.turned = true;
+    const { beside, turned } = this;
+    // What is left of something half covered is smaller. What turned is as large as before.
+    const clear = seen ? Math.min(1, Math.max(0, (seen.sure - (seen.size < 0.94 ? 0.9 : CLEAR)) / 0.1)) : 0;
+    if (!turned) this.beside = { x: beside.x * 0.8, y: beside.y * 0.8, size: beside.size ** 0.8, turn: beside.turn * 0.8 };
+    else if (seen && clear) {
+      const share = Math.min(0.4, 0.1 + far) * clear;
+      this.beside = {
+        x: beside.x + seen.x * beside.size * share, y: beside.y + seen.y * beside.size * share, size: beside.size * seen.size ** (share / 2),
+        // Which way up it is nobody can say any more. Most things are upright again soon.
+        turn: beside.turn - (this.now.turn + beside.turn) * 0.04,
+      };
+    }
+    tint.keep(tones, this.place, turned && clear > 0);
+    if (Math.hypot(this.beside.x, this.beside.y) > SLID || Math.abs(Math.log(this.beside.size)) > SLID / 2) this.settleAt(frame, this.place);
+    return seen && seen.sure;
+  }
+
+  /** Holds on to the points that are in a place now. */
+  private settleAt(frame: Pyramid, place: Place): void {
+    this.now = place;
+    this.beside = { x: 0, y: 0, size: 1, turn: 0 };
+    this.look = view(frame, place);
+    this.trust = known(this.look);
+    this.hidden.fill(0);
+  }
+
+  private step(frame: Pyramid): Place | null {
     const { now, speed, before, look } = this;
     // What lies in front goes on over its edge in the next moment, so the spots beside it do not count either.
     const trust = lowest(this.trust);
@@ -264,7 +425,9 @@ export class Tracker {
     let place = solid ? towards(guess, found.place, 1) : found.place;
     // The first look is the only one that never wanders off. It pulls gently, so that nothing jumps when it fits again.
     const back = settle(this.first, trust, frame, place, { free });
-    if (back.likeness > 0.8) place = towards(place, back.place, Math.min(1, (back.likeness - 0.8) / 0.1) / 2);
+    const fits = back.likeness > SAME ? back.share / (1 - hiddenShare(this.hidden)) : 0;
+    this.turned = fits < (this.turned ? BACK : TURNED);
+    if (!this.turned) place = towards(place, back.place, Math.min(1, (back.likeness - SAME) / 0.1) / 2);
     // Without points that agree, more of it has to look like itself.
     if (this.remember(settle(look, trust, frame, place, { held: true }).seen, frame, place) < (solid ? 0.3 : 0.5)) return this.lose(frame, guess);
     this.speed = { x: place.x - now.x, y: place.y - now.y };
@@ -340,7 +503,7 @@ export class Tracker {
    * something else it goes on for a moment, or the last of it would come out from under a blur.
    */
   leaving(frames: number): Place[] {
-    const { now, speed, before } = this;
+    const { heading: speed, before, place: now } = this;
     const at = (i: number): Place => ({ ...now, x: now.x + speed.x * i, y: now.y + speed.y * i });
     if (this.lost === 'covered') return Array.from({ length: Math.min(frames, BEHIND) }, (_, i) => at(i + 1));
     if (Math.hypot(speed.x, speed.y) < 0.2) return [];
@@ -355,11 +518,13 @@ export class Tracker {
 }
 
 /** Frames until what was half covered is most likely covered altogether. */
-const BEHIND = 12;
+export const BEHIND = 12;
 
 /** From this many contrasts on a patch no longer looks like itself, or from this many times what grain and noise make of it. */
 const UNLIKE = 0.5;
 const GRAIN = 2.5;
+
+const known = (seen: View): Float32Array => seen.map((v) => (Number.isNaN(v) ? 0 : 1));
 
 /** The average of every spot and those around it. What is not known does not count. */
 const evened = (values: Float32Array): Float32Array => values.map((_, i) => {
@@ -372,6 +537,8 @@ const evened = (values: Float32Array): Float32Array => values.map((_, i) => {
   }
   return count ? sum / count : NaN;
 });
+
+const hiddenShare = (hidden: Uint8Array): number => SPOTS.reduce((sum, { weight }, i) => sum + (hidden[i] ? weight : 0), 0) / WHOLE;
 
 /** The lowest of every spot and those around it. */
 const lowest = (values: Float32Array): Float32Array => values.map((v, i) => {

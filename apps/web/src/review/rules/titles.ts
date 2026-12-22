@@ -1,6 +1,6 @@
 /** Can the text on screen be read, everywhere it will run? */
 import {
-  TITLE_PRESETS, captionHeight, cardFields, cardSeconds, cardSize, cardTexts, clipEnd, fieldsInUse, keepSafe, refScale, sourceSpan, type CardField, type Clip, type Sequence, type Track,
+  TITLE_PRESETS, captionHeight, cardFields, cardSeconds, cardSize, cardTexts, clipEnd, fieldsInUse, keepSafe, refScale, sourceSpan, standing, type CardField, type Clip, type Sequence, type Track,
 } from '@cutroom/core';
 import { contrast, readableOn } from '../../brandkit/colors';
 import type { Edit } from '../../state/project';
@@ -235,6 +235,16 @@ const unfilled: Rule = (c) => titles(c).flatMap(({ clip, text }): Finding[] => {
   }];
 });
 
+/** Words that were put behind somebody, and come out in front for a while. */
+const cameForward: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Finding[] => {
+  const stand = clip.behind && standing(c.project, c.seq, clip.id);
+  if (!stand || (!stand.missing.length && !stand.moved)) return [];
+  const bare = stand.missing.reduce((sum, m) => sum + m.end - m.start, 0);
+  const base: Omit<Finding, 'detail'> = { id: `came-forward:${clip.id}`, severity: 'problem', area: 'text', title: 'Text comes out in front of the person', at: c.seconds(stand.missing[0]?.start ?? clip.start), clipIds: [clip.id] };
+  if (bare) return [{ ...base, detail: `${quote(text)} stands behind the picture, but for ${lasts(c.seconds(bare))} of it nothing was cut out. "Put behind the person" in its menu cuts out the rest.` }];
+  return [{ ...base, detail: `What was cut out to stand in front of ${quote(text)} was moved or taken away.`, ...c.fix('Put it back', [{ name: 'set_text_behind', input: { clipId: clip.id } }], [track]) }];
+});
+
 /** Where new text of a certain height fits: clear of the buttons, the captions and the other titles. The first wish that is free wins. */
 export function freeSpot(c: Context, height: number, start: number, end: number, wishes: number[]): number {
   const taken = [
@@ -247,7 +257,7 @@ export function freeSpot(c: Context, height: number, start: number, end: number,
   return Math.round(free * 1000) / 1000;
 }
 
-export const titleRules: Rule[] = [underButtons, offFrame, onCaptions, tooShort, cutOff, tooSmall, cardContrasts, contrasts, unfilled];
+export const titleRules: Rule[] = [underButtons, offFrame, onCaptions, tooShort, cutOff, tooSmall, cardContrasts, contrasts, unfilled, cameForward];
 
 /** Text that is part of the picture, for the rules that read it. */
 export const onScreenText = (c: Context): (Placed & Pick<Title, 'text' | 'words'>)[] => titles(c).map(({ clip, track, text, words }) => ({ clip, track, text, words }));

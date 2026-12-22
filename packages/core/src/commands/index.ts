@@ -1,7 +1,9 @@
 import { enablePatches, produceWithPatches, type Patch } from 'immer';
 import { z } from 'zod';
+import { behindNews, keepBehind } from '../behind';
 import { closeUp } from '../closed';
 import { makeId, type IdPrefix } from '../ids';
+import { carryRemarks } from '../notes';
 import { checkSequence, findClip } from '../timeline';
 import type { Project } from '../types';
 import { buildCommands } from './build';
@@ -9,9 +11,11 @@ import { cardCommands } from './cards';
 import { closest, CommandContext, CommandError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
 import { editCommands } from './edit';
 import { graphicsCommands } from './graphics';
+import { findingCommands } from './finding';
 import { libraryCommands } from './library';
 import { lookCommands } from './look';
 import { recordCommands } from './record';
+import { repairCommands } from './repair';
 import { shelfCommands } from './shelf';
 import { smartCommands } from './smart';
 import { structureCommands } from './structure';
@@ -26,10 +30,14 @@ import { wordCommands } from './words';
 import { soundCommands } from './sound';
 import { cameraCommands } from './cameras';
 import { pieceCommands } from './pieces';
+import { noteCommands } from './notes';
+import { styleCommands } from './styles';
+import { behindCommands } from './behind';
+import { layerCommands } from './layers';
 
 enablePatches();
 
-const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...smartCommands, ...libraryCommands, ...studioCommands, ...buildCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...cameraCommands, ...pieceCommands] as const;
+const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...smartCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...cameraCommands, ...pieceCommands, ...noteCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...repairCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
@@ -48,6 +56,8 @@ export interface CommandResult {
   /** What the command returned: ids and times of what it made. */
   output: unknown;
   notes: string[];
+  /** Those of the notes that are about other clips than the edit itself. */
+  aside: string[];
   title: string;
   undoable: boolean;
 }
@@ -90,7 +100,7 @@ export function runCommand(project: Project, name: string, input: unknown, optio
   const { actor = 'human', transcripts = {}, newId = makeId, now = Date.now() } = options;
   let output: unknown;
   let notes: string[] = [];
-  const [next, patches, inverse] = produceWithPatches(project, (draft) => {
+  const [edited, patches, inverse] = produceWithPatches(project, (draft) => {
     const ctx = new CommandContext(draft as Project, actor, newId, now, transcripts);
     output = def.run(ctx, parsed.data);
     for (const seq of Object.values(ctx.project.sequences)) if (seq.closedUp) closeUp(seq, project.sequences[seq.id], (track) => ctx.canEdit(track));
@@ -99,12 +109,15 @@ export function runCommand(project: Project, name: string, input: unknown, optio
     notes = [...new Set(ctx.notes)];
     draft.updatedAt = now;
   });
+  const [stepped, steps, unstep] = keepBehind(project, edited, { newId, canEdit: (track) => !track.locked && !(actor === 'ai' && track.aiLocked) });
+  const [next, more, back] = carryRemarks(project, stepped);
   for (const [id, seq] of Object.entries(next.sequences)) {
     if (seq === project.sequences[id]) continue;
     const problems = checkSequence(seq, next);
     if (problems.length) throw new CommandError(`${name} would have damaged the timeline (${problems[0]}), so nothing was changed.`, 'This is a bug in the editor. Try a different way of making the same edit.');
   }
-  return { project: next, patches, inverse, output, notes, title: def.title, undoable: def.undoable };
+  const aside = behindNews(project, next);
+  return { project: next, patches: [...patches, ...steps, ...more], inverse: [...back, ...unstep, ...inverse], output, notes: [...notes, ...aside], aside, title: def.title, undoable: def.undoable };
 }
 
 export interface ToolDefinition {

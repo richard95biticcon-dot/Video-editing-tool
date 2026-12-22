@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { captionPreset } from './captions';
 import { Editor } from './commands/testing';
 import { makeAsset, neutralGrade } from './defaults';
-import { effectsOf, factsOf, isEmptyPlace, isGraded, mediaIn, pieceOf, tellingFrame, templateOf, titleOf } from './shelf';
+import { effectsOf, factsOf, isEmptyPlace, isGraded, mediaIn, pieceOf, productOf, tellingFrame, templateOf, titleOf } from './shelf';
 import { allClips, checkSequence } from './timeline';
 import type { Asset, Project } from './types';
 import { clone } from './util';
@@ -266,6 +266,25 @@ describe('templates', () => {
     expect(full.ad.hooks[0]).toMatchObject({ assetId: 'ast_wide', sourceIn: 4, jobId: null });
     expect(full.clip).toMatchObject({ step: 'moments', candidates: [{ id: 'cnd_1' }] });
     expect(full.fixes).toEqual(project.fixes);
+  });
+});
+
+describe('what is saved of a product', () => {
+  it('is all that is known about it, without pictures whose files are gone', () => {
+    const e = new Editor();
+    e.project = plus(e.project, ...['pan', 'old', 'lost'].map((name) => makeAsset({ id: `ast_${name}`, kind: 'image', name: `${name}.png` })));
+    e.run('set_product', {
+      name: 'Halden pan', price: '$79', offer: '20% off until Sunday', benefits: ['Eggs slide off'], proof: [{ kind: 'stat', text: '4.8 out of 5', source: 'Shop page' }],
+      audiences: [{ name: 'Home cooks', pains: ['Eggs stick'] }], imageAssetIds: ['ast_pan', 'ast_old', 'ast_lost'],
+    });
+    const { ast_old: _deleted, ...rest } = e.project.assets;
+    const assets = { ...rest, ast_lost: { ...rest.ast_lost!, status: 'offline' as const } };
+    const saved = productOf({ ...e.project, assets });
+    expect(saved).toMatchObject({ name: 'Halden pan', price: '$79', offer: '20% off until Sunday', proof: [{ text: '4.8 out of 5' }], audiences: [{ pains: ['Eggs stick'] }], imageAssetIds: ['ast_pan'] });
+    expect(mediaIn(saved, assets)).toEqual(['ast_pan']);
+    // The copy is its own.
+    e.run('set_product', { benefits: [] });
+    expect(saved.benefits).toEqual(['Eggs slide off']);
   });
 });
 

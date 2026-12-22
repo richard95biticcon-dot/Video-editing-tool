@@ -57,6 +57,15 @@ describe('voices', () => {
     expect((await lab.api<Voice[]>('GET', '/ai/voices?provider=elevenlabs')).map((v) => v.id)).toContain(made.id);
   });
 
+  it('are copied from what one person says, where others speak in the recording as well', async () => {
+    const body = { projectId: lab.projectId, name: 'Ana', assetIds: [voice.id], consent: true };
+    await expect(lab.api('POST', '/ai/voices', { ...body, parts: { [voice.id]: [[0, 3], [5, 9.5]] } })).rejects.toMatchObject({ message: expect.stringContaining('too short') });
+    await lab.api<Voice>('POST', '/ai/voices', { ...body, parts: { [voice.id]: [[0, 6], [8, 14]] } });
+    const sent = JSON.stringify(lab.mock.seen.findLast((s) => s.what.endsWith('/voices/add'))!.body);
+    // 16 kB for every second.
+    expect(Number(/\d{5,}/.exec(sent)![0]) / 16_000).toBeCloseTo(12, 0);
+  });
+
   it('have presenters beside them', async () => {
     const presenters = await lab.api<Presenter[]>('GET', '/ai/avatars');
     expect(presenters.length).toBeGreaterThan(50);
@@ -96,4 +105,10 @@ it('says what a request needs before it costs anything', async () => {
   expect(await lab.api('POST', '/ai/estimate', { projectId: lab.projectId, capability: 'text-to-video', modelId: 'fal/kling-v4-text-to-video', prompt: 'a pan' })).toMatchObject({ usd: expect.closeTo(1.175), blocked: { code: 'no_key', hint: expect.stringContaining('Settings') } });
   await expect(lab.generate({ capability: 'text-to-video', modelId: 'fal/kling-v4-text-to-video', prompt: 'a pan' })).rejects.toMatchObject({ code: 'no_key' });
   await expect(lab.api('POST', '/ai/generate', { projectId: lab.projectId, capability: 'telepathy' })).rejects.toMatchObject({ code: 'invalid' });
+});
+
+it('prices pictures that are still to be made, and starts nothing without them', async () => {
+  const request = { projectId: lab.projectId, capability: 'image-to-video', modelId: 'fal/kling-v4-image-to-video', later: { inputs: ['image', 'endImage'], width: 1280, height: 720 } };
+  expect(await lab.api('POST', '/ai/estimate', request)).toMatchObject({ usd: expect.closeTo(1.175) });
+  await expect(lab.api('POST', '/ai/generate', request)).rejects.toMatchObject({ code: 'invalid', message: 'Kling 4 needs a picture.' });
 });

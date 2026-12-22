@@ -11,6 +11,7 @@ import { useApp } from '../../state/app';
 import { run, useProject, useSequence } from '../../state/project';
 import { askCopilot, openGenerate } from '../../state/view';
 import { Button, Dialog, IconButton, Input } from '../../ui';
+import { BadSeconds } from './BadSeconds';
 import { KIND_NAMES, assetOf } from './clips';
 import { ChoiceRow, SliderRow, plain } from './fields';
 import { MakeForm, Making, type Words } from './MakeForm';
@@ -20,7 +21,7 @@ import { follow, swapIn, swapSound, useStartedJob, whenMade } from './remake';
 import { aimAt, bareName, requestAgain, shapeLike } from './requests';
 import { Group, Part, Section } from './section';
 
-interface Task {
+export interface Task {
   id: string;
   title: string;
   /** Inside a sentence about what needs a key. */
@@ -63,6 +64,11 @@ const TASKS: Task[] = [
         ],
       },
     },
+  },
+  {
+    id: 'stretch', title: 'Make the bad seconds again', short: 'new shots for bad seconds', words: 'regenerate only part of a clip fix repair glitch artifact morph hand face wrong redo inpaint in between end frame', action: 'Make them again', suffix: 'mended',
+    about: 'The good pictures before and after them stay. A new shot goes from the one to the other and lies exactly over the bad part.',
+    does: { video: 'image-to-video' },
   },
   {
     id: 'animate', title: 'Bring it to life', short: 'moving pictures', words: 'animate still image to video', action: 'Animate it', suffix: 'moving',
@@ -112,7 +118,7 @@ export function AiSection({ clips }: { clips: Clip[] }) {
     <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={asset?.ai ? 'Made with AI' : undefined}>
       <Ask clips={clips} />
       {clip && asset?.ai && <Origin key={clip.id} clip={clip} asset={asset} />}
-      {clip && asset && fitting.map(({ task, capability, ready }) => ready && <TaskGroup key={`${clip.id} ${task.id}`} task={task} capability={capability} clip={clip} asset={asset} />)}
+      {clip && asset && fitting.map(({ task, capability, ready }) => ready && (task.id === 'stretch' ? <BadSeconds key={`${clip.id} ${task.id}`} task={task} clip={clip} asset={asset} /> : <TaskGroup key={`${clip.id} ${task.id}`} task={task} capability={capability} clip={clip} asset={asset} />))}
       {filmed && <Follow clips={clips} />}
       {locked.length > 0 && (
         <Part words={`key ${locked.map(({ task }) => `${task.title} ${task.words}`).join(' ')}`}>

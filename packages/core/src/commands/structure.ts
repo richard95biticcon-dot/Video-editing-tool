@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { openedBy } from '../closed';
 import { ASPECTS, aspectOf, makeSequence } from '../defaults';
+import { forgetRemarks, remarksOf } from '../notes';
 import { placementsFor } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, openGap, sequenceDuration } from '../timeline';
@@ -24,6 +25,7 @@ export function copySequence(source: Sequence, newId: (prefix: 'seq' | 'trk' | '
   const copy = clone(source);
   copy.id = newId('seq');
   copy.createdAt = now;
+  forgetRemarks(copy);
   const ids = new Map<string, string>();
   const renew = (old: string, prefix: 'lnk' | 'grp') => {
     if (!ids.has(old)) ids.set(old, newId(prefix));
@@ -185,6 +187,7 @@ export const structureCommands = [
     run(ctx, input) {
       const marker = ctx.seq.markers.find((m) => m.id === input.markerId);
       if (!marker) throw new CommandError(`No marker "${input.markerId}".`);
+      if (marker.feedback) throw new CommandError(`"${input.markerId}" is a note.`, 'Change it with set_note.');
       if (input.at !== undefined) marker.at = ctx.frames(input.at);
       if (input.duration !== undefined) marker.duration = ctx.frames(input.duration);
       if (input.name !== undefined) marker.name = input.name;
@@ -197,11 +200,11 @@ export const structureCommands = [
 
   command({
     name: 'remove_markers', title: 'Remove markers', group: 'sequence',
-    description: 'Removes markers by id, or all of one kind, or all.',
+    description: 'Removes markers by id, or all of one kind, or all. The notes of people (add_note) only go when they are named.',
     input: z.object({ markerIds: z.array(z.string()).optional(), kind: z.enum(['note', 'chapter', 'beat', 'todo']).optional() }),
     run(ctx, input) {
       const before = ctx.seq.markers.length;
-      ctx.seq.markers = ctx.seq.markers.filter((m) => (input.markerIds ? !input.markerIds.includes(m.id) : input.kind ? m.kind !== input.kind : false));
+      ctx.seq.markers = ctx.seq.markers.filter((m) => (input.markerIds ? !input.markerIds.includes(m.id) : input.kind ? m.kind !== input.kind : m.feedback));
       return { removed: before - ctx.seq.markers.length };
     },
   }),
@@ -247,6 +250,8 @@ export const structureCommands = [
       const size = input.aspect ? ASPECTS[input.aspect]! : null;
       if (size) Object.assign(copy, { width: size.width, height: size.height });
       copy.name = freeName(ctx.project, input.name ?? copyName(source, copy));
+      // This may be where they are worked through. In another shape the spots in the picture would be wrong.
+      if (sameShape(source, copy)) copy.markers.push(...clone(remarksOf(source)).map((m) => ({ ...m, id: ctx.newId('mrk') })));
       addCopy(ctx, source, copy);
       refit(ctx, copy, copy.tracks.flatMap((t) => t.clips), source);
       if (input.activate) ctx.project.activeSequenceId = copy.id;

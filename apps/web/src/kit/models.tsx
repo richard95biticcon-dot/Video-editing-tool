@@ -2,7 +2,7 @@ import type { Capability, ModelInfo, ModelParam, Presenter, ProviderId, Voice } 
 import { KeyRound, Pause, Play, Search, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
-import { estimate, make, modelsFor, useModels, type Made, type MakeRequest } from '../ai/generate';
+import { estimate, make, modelsFor, useModels, type Made, type MakeOptions, type MakeRequest } from '../ai/generate';
 import { api, type ApiFailure } from '../lib/api';
 import { cx, money } from '../lib/format';
 import { openSettings, showError, useApp } from '../state/app';
@@ -33,8 +33,9 @@ export function NeedsKey({ capability, children }: { capability: Capability; chi
   );
 }
 
-export function ModelSelect({ capability, value, onChange, id }: { capability: Capability; value: string | null; onChange: (modelId: string) => void; id?: string }) {
-  const models = useModels(capability);
+/** `fits` leaves out models that cannot do the job at hand. */
+export function ModelSelect({ capability, value, onChange, id, fits = () => true }: { capability: Capability; value: string | null; onChange: (modelId: string) => void; id?: string; fits?: ((model: ModelInfo) => boolean) | undefined }) {
+  const models = useModels(capability).filter(fits);
   return (
     <Select
       label="Model"
@@ -72,8 +73,8 @@ function Setting({ param: p, model, value, onChange }: { param: ModelParam; mode
 }
 
 /** The model that will run for this choice, or null when none can. */
-export function useModel(capability: Capability, modelId: string | null): ModelInfo | null {
-  const models = useModels(capability);
+export function useModel(capability: Capability, modelId: string | null, fits: (model: ModelInfo) => boolean = () => true): ModelInfo | null {
+  const models = useModels(capability).filter(fits);
   return models.find((m) => m.id === modelId) ?? models.find((m) => m.available) ?? null;
 }
 
@@ -200,10 +201,11 @@ export interface Quote {
   error: ApiFailure | null;
 }
 
-/** The price of a request, kept up to date while it is being written. */
-export function useEstimate(request: MakeRequest | null): Quote {
+/** The price of a request, or of several together, kept up to date while it is being written. */
+export function useEstimate(request: MakeRequest | MakeRequest[] | null): Quote {
   const [quote, setQuote] = useState<Quote>({ usd: undefined, explain: '', error: null });
-  const key = request ? JSON.stringify(request) : '';
+  const all = request ? [request].flat() : [];
+  const key = all.length ? JSON.stringify(all) : '';
   const settings = useApp((s) => s.settings);
   useEffect(() => {
     if (!key) {
@@ -212,8 +214,8 @@ export function useEstimate(request: MakeRequest | null): Quote {
     }
     let live = true;
     const timer = setTimeout(() => {
-      estimate(JSON.parse(key) as MakeRequest).then(
-        (e) => live && setQuote({ usd: e.usd, explain: e.explain, error: (e.blocked as ApiFailure | undefined) ?? null }),
+      Promise.all((JSON.parse(key) as MakeRequest[]).map(estimate)).then(
+        (each) => live && setQuote({ usd: each.some((e) => e.usd === null) ? null : each.reduce((sum, e) => sum + e.usd!, 0), explain: [...new Set(each.map((e) => e.explain))].join(' '), error: (each.find((e) => e.blocked)?.blocked as ApiFailure | undefined) ?? null }),
         (error: ApiFailure) => live && setQuote({ usd: undefined, explain: '', error }),
       );
     }, 250);
@@ -226,7 +228,7 @@ export function useEstimate(request: MakeRequest | null): Quote {
 }
 
 /** Starts a generation. Shows what it will cost, and pressing it is the go-ahead for that price. */
-export function MakeButton({ request, onMade, children, disabled, why, ...rest }: Omit<ButtonProps, 'onClick' | 'busy' | 'icon'> & { request: MakeRequest | null; onMade?: (made: Made) => void; why?: string | undefined }) {
+export function MakeButton({ request, prepare, onMade, children, disabled, why, ...rest }: Omit<ButtonProps, 'onClick' | 'busy' | 'icon'> & Pick<MakeOptions, 'prepare'> & { request: MakeRequest | null; onMade?: (made: Made) => void; why?: string | undefined }) {
   const quote = useEstimate(request);
   const [busy, setBusy] = useState(false);
   const known = useMemo(() => (request ? modelsFor(request.capability).some((m) => m.available) : true), [request, quote]);
@@ -235,7 +237,7 @@ export function MakeButton({ request, onMade, children, disabled, why, ...rest }
   const press = () => {
     if (!request) return;
     setBusy(true);
-    make(request, typeof quote.usd === 'number' ? { approvedUsd: quote.usd } : {})
+    make(request, { ...(typeof quote.usd === 'number' ? { approvedUsd: quote.usd } : {}), ...(prepare ? { prepare } : {}) })
       .then((made) => made && latest.current?.(made))
       .catch(showError)
       .finally(() => setBusy(false));

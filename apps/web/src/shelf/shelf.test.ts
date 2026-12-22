@@ -1,4 +1,4 @@
-import { captionPreset, emptyBrand, emptyHistory, makeAsset, makeClip, makeId, makeProject, makeSequence, makeTrack, neutralGrade, type CaptionStyle, type Clip, type Project, type Sequence, type ShelfItem, type ShelfItemOf } from '@cutroom/core';
+import { captionPreset, emptyBrand, emptyHistory, emptyProduct, makeAsset, makeClip, makeId, makeProject, makeSequence, makeTrack, neutralGrade, type CaptionStyle, type Clip, type Product, type Project, type Sequence, type ShelfItem, type ShelfItemOf } from '@cutroom/core';
 import { beforeEach, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {
@@ -17,11 +17,11 @@ vi.mock('../lib/api', async (original) => {
 });
 
 const { getProject, getSequence, run, undo, useProjectStore } = await import('../state/project');
-const { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, captionsIn, draftOf, restyleTitles, toggleEffects, toggleLook } = await import('./actions');
+const { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, applyProduct, captionsIn, draftOf, restyleTitles, toggleEffects, toggleLook } = await import('./actions');
 const { fillPlaces } = await import('../editor/places');
 const { useApp } = await import('../state/app');
 const { lacks, take } = await import('./take');
-const { wearsCaptions, wearsEffects, wearsLook } = await import('./use');
+const { wearsCaptions, wearsEffects, wearsLook, wearsProduct } = await import('./use');
 
 const FAMILY = 'House Sans';
 const font = makeAsset({ id: 'ast_font', kind: 'font', name: 'House.woff2', font: { family: FAMILY, weight: 700, italic: false }, files: { original: '/font' } });
@@ -161,6 +161,39 @@ it('brings the files of a brand kit along before it is used', async () => {
   expect(getProject().brand).toEqual(emptyBrand());
 });
 
+const pan: Product = {
+  ...emptyProduct(), name: 'Halden pan', price: '$79', offer: '20% off until Sunday', benefits: ['Eggs slide off'], imageAssetIds: ['ast_pan'],
+  proof: [{ id: 'prf_1', kind: 'stat', text: '4.8 out of 5', source: 'Shop page' }], audiences: [{ id: 'aud_1', name: 'Home cooks', pains: ['Eggs stick'], desires: [], language: [], awareness: 'problem' }],
+};
+
+it('brings a kept product with its pictures, and leaves nothing of the one before', async () => {
+  run('set_product', { name: 'Osmo tea', features: ['Loose leaves'], objections: ['Too fiddly'], price: '$12' });
+  const before = getProject().ad.product;
+  server.assets = [makeAsset({ id: 'ast_pan', kind: 'image', name: 'pan.png', role: 'product', files: { original: '/pan' } })];
+  const item = saved('product', pan, { name: 'Halden pan', files: 1 });
+  expect(wearsProduct(before, pan)).toBe(false);
+  const past = steps();
+  await applyProduct(item);
+  expect(getProject().ad.product).toMatchObject({ name: 'Halden pan', features: [], objections: [], price: '$79', proof: [{ text: '4.8 out of 5' }], audiences: [{ name: 'Home cooks', pains: ['Eggs stick'] }], imageAssetIds: ['ast_pan'] });
+  expect(getProject().assets.ast_pan).toMatchObject({ role: 'product' });
+  // Its people and proof have other numbers here, and it is the same product all the same.
+  expect(getProject().ad.product.proof[0]!.id).not.toBe('prf_1');
+  expect(wearsProduct(getProject().ad.product, pan)).toBe(true);
+  expect(steps()).toBe(past + 1);
+  expect(useApp.getState().toasts.at(-1)).toMatchObject({ title: 'This project sells "Halden pan" now.', detail: expect.stringContaining('Its price and offer may have changed') });
+  undo();
+  expect(getProject().ad.product).toEqual(before);
+});
+
+it('keeps a product under its name once it has one, without the pictures that are lost', () => {
+  const assets = Object.fromEntries([makeAsset({ id: 'ast_pan', kind: 'image', name: 'pan.png' }), makeAsset({ id: 'ast_lost', kind: 'image', name: 'lost.png', status: 'offline' })].map((a) => [a.id, a]));
+  open(projectOf([], 30, { assets }));
+  run('set_product', { price: '$79', imageAssetIds: ['ast_pan', 'ast_lost'] });
+  expect(() => draftOf('product')).toThrow('Give the product a name first.');
+  run('set_product', { name: 'Halden 26 cm carbon steel pan with a lid and a brush' });
+  expect(draftOf('product')).toMatchObject({ kind: 'product', name: 'Halden 26 cm carbon steel pan with a lid and a brush', content: { price: '$79', imageAssetIds: ['ast_pan'] } });
+});
+
 it('changes nothing when another project was opened while the files were on their way', async () => {
   const other = makeProject('Other', 'edit');
   server.before = () => open(other);
@@ -170,13 +203,13 @@ it('changes nothing when another project was opened while the files were on thei
 });
 
 it('says what is missing before something can be saved', () => {
-  const seq = getSequence();
   const plain = [clip('clp_a')];
-  expect([lacks('caption', seq, plain), lacks('title', seq, plain), lacks('look', seq, plain), lacks('effects', seq, plain), lacks('piece', seq, []), lacks('brand', seq, [])]).toEqual([
-    'Write captions first, and set them the way you like them', 'Select a title on the timeline first', 'This clip has no look and no colour correction yet', 'This clip has no effects yet', 'Select the clips on the timeline first', null,
+  const missing = (kind: Parameters<typeof lacks>[0], clips = plain) => lacks(kind, getProject(), getSequence(), clips);
+  expect([missing('caption'), missing('title'), missing('look'), missing('effects'), missing('piece', []), missing('brand', []), missing('product', [])]).toEqual([
+    'Write captions first, and set them the way you like them', 'Select a title on the timeline first', 'This clip has no look and no colour correction yet', 'This clip has no effects yet', 'Select the clips on the timeline first', null, 'Give the product a name first',
   ]);
   expect(() => draftOf('title', plain)).toThrow('Select a title on the timeline first.');
-  expect(lacks('piece', seq, plain)).toBeNull();
+  expect(missing('piece')).toBeNull();
 });
 
 it('fills the places a template left, all pieces of one shot together, one after the other through the file', () => {

@@ -1,6 +1,6 @@
 /** One file and one folder of the library, as a picture or as a line. */
-import type { Asset, Bin } from '@cutroom/core';
-import { Clock3, Folder, Play, Plus, Sparkles, Star } from 'lucide-react';
+import type { Asset, Bin, SavedSearch } from '@cutroom/core';
+import { Clock3, Folder, FolderSearch, Play, Plus, Sparkles, Star } from 'lucide-react';
 import { memo, type DragEvent, type MouseEvent, type PointerEvent } from 'react';
 import { Thumb } from '../../../kit';
 import { endDrag, startDrag } from '../../../lib/drag';
@@ -9,10 +9,10 @@ import { getProject } from '../../../state/project';
 import { Input, Tip } from '../../../ui';
 import * as act from './actions';
 import type { Box } from './layout';
-import { KINDS, ROLES, rightsState } from './listing';
+import { KINDS, LABELS, ROLES, rightsState } from './listing';
 import css from './media.module.css';
 import { useFolderDrop } from './moving';
-import { openFolder, openSource, setMedia, useMedia } from './store';
+import { openFolder, openSearch, openSource, setMedia, useMedia } from './store';
 
 interface TileProps {
   /** The list id of the row, so that a screen reader can follow the arrow keys. */
@@ -58,7 +58,7 @@ const handlers = (id: string, onPick: TileProps['onPick']) => ({
   },
 });
 
-function NameField({ id, name }: { id: string; name: string }) {
+export function NameField({ id, name }: { id: string; name: string }) {
   const done = (value?: string) => {
     if (value !== undefined) act.rename(id, value);
     setMedia({ renaming: null });
@@ -115,7 +115,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, folder, domI
         </span>
       </Thumb>
       <span className={css.label}>
-        {renaming ? <NameField id={asset.id} name={asset.name} /> : <b title={asset.name}>{asset.name}</b>}
+        {renaming ? <NameField id={asset.id} name={asset.name} /> : <b title={asset.name}>{asset.label && <i className={css.dot} data-label={asset.label} role="img" aria-label={LABELS[asset.label]} />}{asset.name}</b>}
         <small data-warn={rights ?? undefined}>{rights === 'over' ? 'Rights have ended' : about}</small>
       </span>
       {list && (
@@ -153,6 +153,28 @@ export const FolderTile = memo(function FolderTile({ bin, count, domId, box, pic
     >
       <Folder size={15} />
       {renaming ? <NameField id={bin.id} name={bin.name} /> : <b title={bin.name}>{bin.name}</b>}
+      {!renaming && <small>{count}</small>}
+    </div>
+  );
+});
+
+/** A search that was given a name. It looks like a folder, but nothing can be put into it. */
+export const SearchTile = memo(function SearchTile({ search, count, domId, box, picked, lead, renaming, onPick }: TileProps & { search: SavedSearch; count: number }) {
+  return (
+    <div
+      id={domId}
+      role="option"
+      aria-selected={picked}
+      aria-label={`Search ${search.name}, ${plural(count, 'file')}`}
+      className={css.folder}
+      data-lead={lead || undefined}
+      style={place(box)}
+      {...handlers(search.id, onPick)}
+      draggable={false}
+      onDoubleClick={() => openSearch(search)}
+    >
+      <FolderSearch size={15} />
+      {renaming ? <NameField id={search.id} name={search.name} /> : <b title={search.name}>{search.name}</b>}
       {!renaming && <small>{count}</small>}
     </div>
   );

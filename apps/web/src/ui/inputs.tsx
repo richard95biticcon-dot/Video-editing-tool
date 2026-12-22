@@ -151,6 +151,32 @@ export function Slider({ value, min, max, step = 0.01, onChange, onDone, label, 
   );
 }
 
+export interface EndsProps {
+  value: readonly [from: number, to: number];
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (value: [from: number, to: number]) => void;
+  /** Called when a drag or a key press is over. */
+  onDone?: () => void;
+  /** What the two ends are called, and how a value is read out. */
+  labels: readonly [string, string];
+  say?: (value: number) => string;
+  /** What the stretch is marked on: a strip of film, for one. */
+  children: ReactNode;
+}
+
+/** The two ends of a stretch. What lies outside of it is dimmed. */
+export function Ends({ value, min, max, step = 1, onChange, onDone, labels, say = String, children }: EndsProps) {
+  return (
+    <RSlider.Root className={css.ends} value={[...value]} min={min} max={max} step={step} minStepsBetweenThumbs={1} onValueChange={([from, to]) => onChange([from!, to!])} onValueCommit={onDone} onKeyDown={keepOwnKeys}>
+      {children}
+      <RSlider.Track className={css.stretch}><RSlider.Range className={css.marked} /></RSlider.Track>
+      {labels.map((label, i) => <RSlider.Thumb key={label} className={css.end} data-end={i ? 'to' : 'from'} aria-label={label} aria-valuetext={say(value[i]!)} />)}
+    </RSlider.Root>
+  );
+}
+
 /** The usual inspector control: a slider with its number beside it. */
 export function SliderNumber({ scale = 1, unit, digits, prefix: _prefix, value, ...rest }: Omit<SliderProps, 'value'> & Pick<NumberFieldProps, 'scale' | 'unit' | 'digits' | 'prefix'> & { value: number | null }) {
   return (

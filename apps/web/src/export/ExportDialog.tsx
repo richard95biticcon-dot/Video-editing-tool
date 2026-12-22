@@ -1,11 +1,12 @@
 /** The export window: ready-made settings on the left, what will be made on the right, and the files that were made. */
-import { FolderOutput } from 'lucide-react';
+import { FolderOutput, MessageSquareShare } from 'lucide-react';
 import { useEffect } from 'react';
 import { bytes, plural } from '../lib/format';
 import { PagedDialog } from '../settings/PagedDialog';
 import { openSettings, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { Button, Tip } from '../ui';
+import { ClientPage, StartPage } from './ClientPage';
 import css from './export.module.css';
 import { Files, FolderLine } from './Files';
 import { pickPreset, useForm, type Form } from './form';
@@ -13,6 +14,7 @@ import { NewExport } from './NewExport';
 import { PRESETS } from './presets';
 import { startExports, useExportPage, useKept, useQueue } from './queue';
 import { kindOf } from './settings';
+import { usePageForm } from './showing';
 
 const GROUPS = [['video', 'Video'], ['platform', 'For a platform'], ['part', 'Parts of it']] as const;
 const FORM = 'export-form';
@@ -25,9 +27,10 @@ export function ExportDialog({ open, onClose, sequenceIds }: { open: boolean; on
 function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string[] | undefined }) {
   const page = useExportPage((s) => s.page);
   const form = useForm(wanted);
+  const toShow = usePageForm();
   // The next time it opens, it is for something new.
   useEffect(() => () => useExportPage.setState({ page: 'new' }), []);
-  const go = (next: 'new' | 'files') => useExportPage.setState({ page: next });
+  const go = (next: 'new' | 'files' | 'show') => useExportPage.setState({ page: next });
   const start = () => {
     const ready = form.files.filter((f) => !f.stop);
     if (!ready.length || form.impossible) return;
@@ -40,9 +43,12 @@ function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string
       width={980}
       page={page}
       onClose={onClose}
-      footer={page === 'new' ? <Start form={form} /> : <><FolderLine /><Button size="lg" onClick={() => go('new')}>Export something else</Button></>}
+      footer={page === 'new' ? <Start form={form} /> : page === 'show' ? <StartPage form={toShow} formId={FORM} /> : <><FolderLine /><Button size="lg" onClick={() => go('new')}>Export something else</Button></>}
       list={<>
-        <FilesEntry on={page === 'files'} onClick={() => go('files')} />
+        <div>
+          <FilesEntry on={page === 'files'} onClick={() => go('files')} />
+          <button type="button" aria-current={page === 'show' || undefined} onClick={() => go('show')}><MessageSquareShare size={14} />Show it to someone</button>
+        </div>
         {GROUPS.map(([group, title]) => (
           <div key={group}>
             <h3>{title}</h3>
@@ -53,8 +59,12 @@ function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string
         ))}
       </>}
     >
-      {page === 'files' ? <Files /> : (
-        <form id={FORM} className={css.form} onSubmit={(e) => { e.preventDefault(); start(); }}>
+      {page === 'files' ? <Files pages={toShow.found} /> : page === 'show' ? (
+        <form key="show" id={FORM} className={css.form} onSubmit={(e) => { e.preventDefault(); void toShow.start().then((made) => made && go('files')); }}>
+          <ClientPage form={toShow} onExport={() => go('new')} />
+        </form>
+      ) : (
+        <form key="new" id={FORM} className={css.form} onSubmit={(e) => { e.preventDefault(); start(); }}>
           <NewExport form={form} onClose={onClose} />
         </form>
       )}
@@ -65,7 +75,7 @@ function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string
 function FilesEntry({ on, onClick }: { on: boolean; onClick: () => void }) {
   const projectId = useProject((p) => p.id);
   const entries = useQueue((s) => s.entries);
-  const running = useApp((s) => entries.filter((e) => e.projectId === projectId && ['queued', 'running'].includes(s.jobs[e.id]?.status ?? '')).length);
+  const running = useApp((s) => [...entries.filter((e) => e.projectId === projectId).map((e) => s.jobs[e.id]), ...Object.values(s.jobs).filter((j) => j.kind === 'page' && j.projectId === projectId)].filter((j) => j?.status === 'queued' || j?.status === 'running').length);
   return (
     <button type="button" aria-current={on || undefined} onClick={onClick}>
       <FolderOutput size={14} />

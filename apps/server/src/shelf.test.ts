@@ -1,4 +1,4 @@
-import { captionPreset, emptyBrand, makeAsset, neutralGrade, pieceOf, runCommand, type Asset, type FontFile, type Project, type SaveToShelfBody, type SavedPiece } from '@cutroom/core';
+import { captionPreset, emptyBrand, makeAsset, neutralGrade, pieceOf, productOf, runCommand, type Asset, type FontFile, type Project, type SaveToShelfBody, type SavedPiece } from '@cutroom/core';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -229,6 +229,35 @@ describe('brand kits', () => {
     const { id } = await full();
     const item = await shelf.save(captionBody(id));
     await expect(shelf.change(item.id, { standard: true })).rejects.toMatchObject({ code: 'invalid' });
+  });
+});
+
+describe('products', () => {
+  it('come with their pictures into another ad, also after the first one is gone', async () => {
+    const { id } = await created();
+    const pan = await arrive(id, { name: 'pan.png', kind: 'image', role: 'product', duration: 0, hasAudio: false });
+    const box = await arrive(id, { name: 'box.png', kind: 'image', role: 'product', duration: 0, hasAudio: false });
+    const project = await edit(id, ['set_product', {
+      name: 'Halden pan', price: '$79', offer: '20% off until Sunday', benefits: ['Eggs slide off'], proof: [{ kind: 'stat', text: '4.8 out of 5', source: 'Shop page' }], audiences: [{ name: 'Home cooks', pains: ['Eggs stick'] }],
+      imageAssetIds: [pan.id, box.id],
+    }]);
+    const item = await shelf.save({ kind: 'product', projectId: id, name: 'Halden pan', content: productOf(project) });
+    expect(item).toMatchObject({ kind: 'product', files: 2, content: { price: '$79', audiences: [{ pains: ['Eggs stick'] }] } });
+    expect((await shelf.list())[0]).toMatchObject({ content: { name: 'Halden pan' }, assets: [{ id: pan.id }, { id: box.id }] });
+    await projects.remove(id);
+    restart();
+    const other = await created('Other');
+    const { item: used, assets } = await shelf.use(item.id, other.id);
+    const next = await edit(other.id, ['add_assets', { assets }], ['set_product', used.content]);
+    expect(next.ad.product).toMatchObject({ name: 'Halden pan', offer: '20% off until Sunday', proof: [{ text: '4.8 out of 5', source: 'Shop page' }], imageAssetIds: [pan.id, box.id] });
+    expect([film(other.id, pan.id), film(other.id, box.id)]).toEqual(['film pan.png', 'film box.png']);
+  });
+
+  it('are what a new project may start with only when they are chosen', async () => {
+    const { id, project } = await full();
+    const item = await shelf.save({ kind: 'product', projectId: id, name: 'Halden pan', content: productOf(project) });
+    await expect(shelf.change(item.id, { standard: true })).rejects.toMatchObject({ code: 'invalid' });
+    expect((await created('Next')).ad.product.name).toBe('');
   });
 });
 

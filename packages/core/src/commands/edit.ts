@@ -6,6 +6,7 @@ import { clipAtFrame } from '../evaluate';
 import { keepOnFilm } from '../follow';
 import { motionPreset } from '../motion';
 import { RAMPS } from '../properties';
+import { settleTimed } from '../repair';
 import {
   clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, freeTrack, handles, insertClip, isFree,
   openGap, removeClip, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, withPartners,
@@ -207,6 +208,11 @@ export const editCommands = [
             }
             clip.assetId = asset.id;
             clip.kind = asset.kind === 'audio' ? 'audio' : asset.kind === 'image' ? 'image' : 'video';
+            filled++;
+            if (clip.timed) {
+              settleTimed(clip, asset, seq.fps);
+              continue;
+            }
             clip.sourceIn = 0;
             if (asset.kind !== 'image' && asset.duration) {
               const whole = Math.max(1, Math.round(asset.duration * exactFps(seq.fps)));
@@ -214,7 +220,6 @@ export const editCommands = [
               // Keep the reserved slot, because the edit around it was timed to it. Only a spoken line may outgrow it: how long it takes to say was a guess, and cutting off its end is worse.
               clip.duration = track.role === 'voice' ? Math.min(whole, next ? next.start - clip.start : whole) : Math.min(clip.duration, whole);
             }
-            filled++;
           }
         }
       }
@@ -518,6 +523,9 @@ export const editCommands = [
         clip.assetId = asset.id;
         clip.name = asset.name;
         delete clip.pendingJobId;
+        // It was timed for something else that never came.
+        if (clip.timed) clip.speed = 1;
+        delete clip.timed;
         if (kind === 'image') Object.assign(clip, { sourceIn: 0, speed: 1, reversed: false, ramp: undefined });
         else {
           const span = sourceSpan(clip, ctx.fps);

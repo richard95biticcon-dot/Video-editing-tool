@@ -1,5 +1,5 @@
 import { SILENCE_DB, sampleKeyframes, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
-import { Diamond, Gauge, Link2, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
+import { Diamond, Gauge, Link2, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
 import { memo, type CSSProperties } from 'react';
 import { useApp } from '../../state/app';
 import { nameOfClip } from '../clipRows';
@@ -66,6 +66,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
           {clip.origin === 'ai' && <Sparkles size={11} className={css.made} aria-label="Made by AI" />}
           {waiting ? <PendingLabel jobId={waiting} name={clip.name} /> : <span>{missing ? `Needs media: ${clip.name}` : offline ? `Missing: ${clip.name}` : nameOfClip(clip, nested)}</span>}
           {clip.speed === 0 && <Snowflake size={11} aria-label="Frozen" />}
+          {(clip.behind ?? clip.front) && <PersonStanding size={11} aria-label={clip.behind ? 'Behind the person' : 'In front of a title'} />}
           {speed && (
             <b>
               {clip.ramp ? <Gauge size={9} /> : null}

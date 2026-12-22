@@ -177,6 +177,11 @@ export class Converter {
     return false;
   }
 
+  /** Whether a still picture can be read at all. */
+  canRead({ path, facts }: Source, options: RunOptions = {}): Promise<boolean> {
+    return this.ffmpeg.run(['-xerror', ...fromUser(path, facts.demuxer), '-map', `0:${facts.video!.index}`, '-frames:v', '1', '-f', 'null', '-'], options).then(() => true, () => false);
+  }
+
   async poster(source: Source, clear: boolean, out: string, options: RunOptions = {}): Promise<void> {
     const { facts } = source;
     const v = facts.video!;

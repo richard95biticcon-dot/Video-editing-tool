@@ -2,7 +2,7 @@
  * From what someone asked for to what a model accepts: inputs checked, settings moved to the nearest allowed value (and
  * said so), and a price before anything is sent.
  */
-import type { Asset, GenerateRequest, MediaRights, ModelInput, ModelParam } from '@cutroom/core';
+import { makeAsset, type Asset, type EstimateRequest, type GenerateRequest, type MediaRights, type ModelInput, type ModelParam } from '@cutroom/core';
 import { ServerError, type Media } from '../contracts';
 import type { Ask, Model, Params } from './model';
 import { usd } from './spend';
@@ -108,8 +108,8 @@ export function slim(asset: Asset): Asset {
   return rest;
 }
 
-async function loadInputs(model: Model, request: GenerateRequest, media: Media, sources: Asset[]): Promise<Ask['inputs']> {
-  const given = request.inputs ?? {};
+async function loadInputs(model: Model, request: EstimateRequest, media: Media, sources: Asset[]): Promise<Ask['inputs']> {
+  const { inputs: given = {}, later } = request;
   const { required, optional, maxReferences = 1 } = model.inputs;
   const out: Ask['inputs'] = { references: [] };
   const load = async (input: ModelInput, id: string) => {
@@ -121,12 +121,15 @@ async function loadInputs(model: Model, request: GenerateRequest, media: Media, 
   for (const input of ['image', 'endImage', 'video', 'audio', 'mask', 'references'] as const) {
     const value = given[input];
     const ids = Array.isArray(value) ? value : value ? [value] : [];
-    if (!ids.length) {
+    const planned = later && (input === 'image' || input === 'endImage') && later.inputs.includes(input);
+    if (!ids.length && !planned) {
       if (required.includes(input)) throw invalid(`${model.name} needs ${WANTS[input]}.`, `Pick ${WANTS[input]} from your library.`);
       continue;
     }
     if (!required.includes(input) && !optional.includes(input)) throw invalid(`${model.name} cannot use ${WANTS[input]}.`, 'Leave it out, or pick another model.');
-    if (input !== 'references') out[input] = await load(input, ids[0]!);
+    // Of this one only the size is known, which is enough for the price and for what the model refuses.
+    if (planned) out[input] = makeAsset({ kind: 'image', name: input === 'image' ? 'The first picture' : 'The last picture', width: later.width, height: later.height });
+    else if (input !== 'references') out[input] = await load(input, ids[0]!);
     else if (ids.length > maxReferences) throw invalid(`${model.name} takes at most ${maxReferences} reference pictures, and you picked ${ids.length}.`, 'Remove some of them.');
     else out.references = await Promise.all(ids.map((id) => load(input, id)));
   }
@@ -143,7 +146,7 @@ export interface Reading {
   sources: Asset[];
 }
 
-export async function readAsk(model: Model, request: GenerateRequest, media: Media): Promise<Reading> {
+export async function readAsk(model: Model, request: EstimateRequest, media: Media): Promise<Reading> {
   const notes: string[] = [];
   const sources: Asset[] = [];
   const params = fitParams(model, request.params, notes);

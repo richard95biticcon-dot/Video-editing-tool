@@ -1,4 +1,5 @@
 /** Separates people from the background of a video, frame by frame, and writes the result as a grey video. */
+import type { Range } from '@cutroom/core';
 import { ImageSegmenter } from '@mediapipe/tasks-vision';
 import { BufferTarget, Mp4OutputFormat, Output, QUALITY_HIGH, VideoSample, VideoSampleSink, VideoSampleSource } from 'mediabunny';
 import { Refusal, serve, type Tell } from './calls';
@@ -23,8 +24,11 @@ const MODELS = {
 const even = (v: number): number => Math.max(2, Math.round(v / 2) * 2);
 
 const jobs = {
-  /** Reads `full`, or `proxy` when the two do not hold the same number of frames. */
-  matte: async (tell: Tell, full: string, proxy: string | undefined): Promise<Blob> => {
+  /**
+   * Reads `full`, or `proxy` when the two do not hold the same number of frames. With a part only that is looked at, and one empty picture
+   * stands for all that comes before it, and one for the rest: a clip of a long recording would take hours otherwise.
+   */
+  matte: async (tell: Tell, full: string, proxy: string | undefined, part?: Range): Promise<Blob> => {
     let film = await openFilm(full);
     let { packetCount: frames } = await film.track.computePacketStats();
     if (proxy && proxy !== full) {
@@ -97,16 +101,30 @@ const jobs = {
       return { luma, stride: width };
     };
 
+    const colorSpace = { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709', fullRange: false } as const;
+    const empty = async (from: number, to: number): Promise<void> => {
+      if (to - from < 1e-3) return;
+      const black = new Uint8Array((width * height * 3) / 2).fill(128).fill(16, 0, width * height);
+      const still = new VideoSample(black, { format: 'I420', codedWidth: width, codedHeight: height, timestamp: from, duration: to - from, colorSpace });
+      await source.add(still);
+      still.close();
+    };
+
     const finder = new CutFinder();
+    if (part) frames = Math.max(1, (frames * (part.end - part.start)) / Math.max(0.01, film.end));
+    let reached = 0;
     let window: Window | null = null;
     let before: Float32Array | undefined;
     let done = 0;
-    for await (const sample of new VideoSampleSink(film.track).samples()) {
+    let somebody = false;
+    for await (const sample of new VideoSampleSink(film.track).samples(part?.start, part?.end)) {
+      if (part && !done) await empty(0, sample.timestamp);
       sample.draw(small, 0, 0, w, h);
       if (finder.isCut(small.canvas)) [window, before] = [null, undefined];
       const seen = people(window ?? WHOLE);
       const mask = before ? settle(before, seen) : seen;
       before = mask;
+      somebody ||= mask.some((v) => v > 0.5);
       const around = windowAround(mask, w, h, window);
       const { luma, stride } = await lightOf(sample);
       // The small copy of the brightness has to match the large one, so it is taken from it.
@@ -119,13 +137,16 @@ const jobs = {
       applyLines(linesOf(mask, light, w, h, 4, 0.06), luma, stride, width, height, picture);
       const { timestamp, duration } = sample;
       sample.close();
-      const grey = new VideoSample(picture, { format: 'I420', codedWidth: width, codedHeight: height, timestamp: Math.max(0, timestamp), duration, colorSpace: { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709', fullRange: false } });
+      const grey = new VideoSample(picture, { format: 'I420', codedWidth: width, codedHeight: height, timestamp: Math.max(0, timestamp), duration, colorSpace });
       await source.add(grey);
       grey.close();
       window = around;
+      reached = timestamp + duration;
       tell.progress(Math.min(1, ++done / frames), 'Separating people from the background');
     }
-    if (!done) throw new Refusal('This video has no frames.', 'Import it again.');
+    if (!done) throw new Refusal(part ? 'This part of the video has no frames.' : 'This video has no frames.', 'Import it again.');
+    if (!somebody) throw new Refusal(`Nobody was found in this ${part ? 'part of the video' : 'video'}.`, 'The free way knows people only. For a product or an animal, choose another model.');
+    if (part) await empty(reached, film.end);
     await output.finalize();
     return new Blob([output.target.buffer!], { type: 'video/mp4' });
   },

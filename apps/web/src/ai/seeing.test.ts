@@ -11,6 +11,8 @@ vi.mock('../state/tasks', () => ({ runTask: (_: object, work: (w: object) => unk
 /** Somewhere else in every frame of the film, and never at the same speed. */
 const truth = (t: number) => ({ x: 0.2 + 0.05 * t * t, y: 0.4 + 0.06 * t, width: 0.1, height: 0.2, turn: 0 });
 const film = (from: number, to: number): Sighting[] => Array.from({ length: Math.round((to - from) * 30) }, (_, i) => ({ t: from + i / 30, ...truth(from + i / 30) }));
+/** What the worker answers: where it was seen, and what went wrong on the way. */
+const seen = (runs: Sighting[][], more: object = {}) => ({ runs, lost: [], unsure: [], ...more });
 const looked = vi.hoisted(() => ({ mark: undefined as unknown, stretch: undefined as unknown, ways: undefined as unknown, answer: undefined as unknown }));
 vi.mock('../local', () => ({
   followThing: (_: Asset, mark: Sighting, stretch: Range, ways: object) => {
@@ -21,8 +23,8 @@ vi.mock('../local', () => ({
 }));
 
 const { useProjectStore, getSequence, run } = await import('../state/project');
-const { follow, lastSeen, lostWords } = await import('./seeing');
-const { findClip } = await import('@cutroom/core');
+const { follow, followRest, lastSeen, lostWords } = await import('./seeing');
+const { findClip, hiddenBetween } = await import('@cutroom/core');
 
 const clip = (id: string) => findClip(getSequence(), id)!.clip;
 /** The middle of what was filmed, on the frame, when all of it is shown: 1280 by 720 in 1920 by 1080. */
@@ -34,7 +36,7 @@ beforeEach(() => {
   useProjectStore.setState({ status: 'ready', project: makeProject('Launch', 'edit', { assets: { ast_film: asset } }), history: emptyHistory(), transcripts: {}, selection: [], focus: null });
   run('set_sequence', { width: 1920, height: 1080, fps: 30 }, { strict: true });
   shot = run('add_clip', { assetId: 'ast_film', at: 2, from: 0, to: 3 }, { strict: true })!.output.clipId;
-  looked.answer = { run: film(0, 3) };
+  looked.answer = seen([film(0, 3)]);
 });
 
 describe('following something', () => {
@@ -58,7 +60,7 @@ describe('following something', () => {
 
   it('turns the ways round in a clip that runs backwards, and says on the timeline where it was lost', async () => {
     run('set_speed', { clipId: shot, reversed: true }, { strict: true });
-    looked.answer = { run: film(1, 3), before: { t: 1, why: 'covered' } };
+    looked.answer = seen([film(1, 3)], { lost: [{ t: 1, why: 'covered' }] });
     const done = await follow({ clipId: shot, frame: 60, box: boxAt(2.96) }, { for: 'hide' }, { back: false, on: true });
     expect(looked.ways).toEqual({ back: true, on: false });
     // The clip begins with second 3 of the film. Second 1 comes 2 seconds later.
@@ -66,12 +68,67 @@ describe('following something', () => {
     expect(lostWords(done!)).toBe('From 0:04.0: it is covered or looks too different.');
   });
 
+  it('hides nothing while the thing is covered, and goes on when it comes back', async () => {
+    looked.answer = seen([film(0, 1), film(2, 3)], { lost: [{ t: 1, why: 'covered', back: 2 }] });
+    const done = (await follow({ clipId: shot, frame: 75, box: boxAt(0.5) }, { for: 'hide' }))!;
+    expect(lostWords(done)).toBe('From 0:03.0 to 0:04.0: it is covered or looks too different.');
+    const strength = (frame: number) => clipAtFrame(clip(shot), frame).effects.find((e) => e.id === done.effectId)!.params;
+    expect(strength(15)).not.toEqual(strength(45));
+    expect(strength(75).strength).toBe(strength(15).strength);
+    // It is back, so nobody has to look at anything.
+    expect(getSequence().markers).toEqual([]);
+  });
+
+  it('leaves a note where it may be something else by now, in the same step', async () => {
+    looked.answer = seen([film(0, 3)], { unsure: [{ start: 1.5, end: 2.2 }] });
+    const steps = () => useProjectStore.getState().history.past.length;
+    const before = steps();
+    const done = (await follow({ clipId: shot, frame: 75, box: boxAt(0.5) }, { for: 'hide' }))!;
+    expect(steps()).toBe(before + 1);
+    expect(getSequence().markers).toMatchObject([{ at: 105, kind: 'todo', name: 'Look here: does the blur still fit?' }]);
+    expect(lostWords(done)).toBe('At 0:03.5 it no longer looks like what was marked. See whether it still fits there.');
+    // Following it once more replaces the note, and does not add another.
+    looked.answer = seen([film(0, 3)], { lost: [{ t: 2, why: 'covered' }] });
+    await follow({ clipId: shot, frame: 75, box: boxAt(0.5) }, { for: 'hide', effectId: done.effectId! });
+    expect(getSequence().markers).toMatchObject([{ at: 120, name: 'Look here: the blur ends, because it was lost.' }]);
+  });
+
   it('offers the box again where the thing was seen last', async () => {
-    looked.answer = { run: film(0, 1), after: { t: 1, why: 'covered' } };
+    looked.answer = seen([film(0, 1)], { lost: [{ t: 1, why: 'covered' }] });
     const { effectId } = (await follow({ clipId: shot, frame: 75, box: boxAt(0.5) }, { for: 'hide' }))!;
     const box = lastSeen(shot, effectId!, 140)!;
     const last = boxAt(29 / 30);
     for (const key of ['cx', 'cy', 'width', 'height'] as const) expect(Math.abs(box[key] - last[key])).toBeLessThan(3);
+  });
+
+  it('follows the rest of a clip that was made longer at both ends, as one step', async () => {
+    run('trim_clip', { clipId: shot, start: 3, end: 4 }, { strict: true });
+    looked.answer = seen([film(1, 2)]);
+    const { effectId } = (await follow({ clipId: shot, frame: 105, box: boxAt(1.5) }, { for: 'hide' }))!;
+    const steps = () => useProjectStore.getState().history.past.length;
+    run('trim_clip', { clipId: shot, start: 2, end: 5 }, { strict: true });
+    const before = steps();
+    looked.answer = seen([film(0, 3)]);
+    await followRest(shot, effectId!);
+    expect(steps()).toBe(before + 1);
+    expect(hiddenBetween(clip(shot), effectId!)).toEqual({ from: 0, to: 90, before: false, after: false });
+  });
+
+  it('starts into the new part from where it was last, turned as it was then', async () => {
+    const turned = (from: number, to: number) => film(from, to).map((s) => ({ ...s, turn: 10 * s.t }));
+    looked.answer = seen([turned(0, 3)]);
+    const { effectId } = (await follow({ clipId: shot, frame: 90, box: boxAt(1) }, { for: 'hide' }))!;
+    run('trim_clip', { clipId: shot, end: 6 }, { strict: true });
+    looked.answer = seen([turned(3, 4)]);
+    expect(await followRest(shot, effectId!)).toMatchObject({ from: 5, to: 6 });
+    expect(looked.ways).toEqual({ back: false, on: true });
+    const mark = looked.mark as Sighting;
+    expect(mark.t).toBeCloseTo(3 - 0.5 / 30, 6);
+    for (const [key, real] of Object.entries({ ...truth(3 - 1 / 30), turn: 10 * (3 - 1 / 30) })) expect(Math.abs(mark[key as keyof Sighting] - real), key).toBeLessThan(key === 'turn' ? 0.5 : 0.003);
+    // Nothing is left to follow.
+    looked.mark = undefined;
+    expect(await followRest(shot, effectId!)).toBeNull();
+    expect(looked.mark).toBeUndefined();
   });
 
   it('does not look at sound or at what is gone', async () => {

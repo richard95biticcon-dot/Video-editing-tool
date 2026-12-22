@@ -22,6 +22,7 @@ const saving = z.discriminatedUnion('kind', [
   z.object({ ...common, kind: z.literal('effects'), content: z.array(z.looseObject({ type: z.string(), enabled: z.boolean(), params: z.looseObject({}) })).min(1).max(100) }),
   z.object({ ...common, kind: z.literal('piece'), content: z.object({ from: timeline, sequences: z.record(z.string(), timeline) }) }),
   z.object({ ...common, kind: z.literal('brand'), content: z.looseObject({ name: z.string(), colors: z.array(z.string()), headingFont: font, bodyFont: font, captionPreset: z.string() }) }),
+  z.object({ ...common, kind: z.literal('product'), content: z.looseObject({ name: z.string().trim().min(1, 'Give the product a name'), price: z.string(), offer: z.string(), proof: z.array(z.looseObject({})), audiences: z.array(z.looseObject({})), imageAssetIds: z.array(z.string()) }) }),
   z.object({ ...common, kind: z.literal('template'), withMedia: z.boolean() }),
 ]);
 const change = z.object({ name: name.optional(), note: note.optional(), standard: z.boolean().optional() });

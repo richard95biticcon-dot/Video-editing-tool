@@ -1,4 +1,4 @@
-import { adNamed, clipEnd, sequenceDuration } from '@cutroom/core';
+import { adNamed, clipEnd, footprintOf, sequenceDuration } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
@@ -28,7 +28,17 @@ describe('what the server is asked for', () => {
     const f = film();
     expect(request(f)).toEqual({
       sequenceId: f.seq.id, name: 'Test', format: 'mp4', codec: 'h264', quality: 'high', width: 1080, height: 1920, fps: [30, 1], frames: sequenceDuration(f.seq), hasAudio: true, transport: 'nv12',
+      footprint: footprintOf(f.seq),
     });
+  });
+
+  it('the cut that goes into the file, for notes on it, and none where there is nothing to watch', () => {
+    const f = film();
+    f.run('set_range', { in: 4, out: 9 });
+    expect(request(f, { range: 'marked' }).footprint).toMatchObject({ fps: 30, from: 120, to: 270 });
+    // The rate and the captions of the file are other ones. The cut is that of the timeline.
+    expect(request(f, { range: 'marked', fps: 60, captions: 'none' }).footprint).toEqual(request(f, { range: 'marked' }).footprint);
+    expect(request(f, { format: 'mp3' })).not.toHaveProperty('footprint');
   });
 
   it('a stretch, with its captions counted from its beginning', () => {

@@ -102,17 +102,23 @@ export class Studio {
     return this.once('png', ['enlarge', picture, factor], async () => [...fromUs(picture), '-vf', `scale=iw*${factor}:ih*${factor}`, '-frames:v', '1']);
   }
 
-  /** A film of this shape: over a still that drifts by, or over moving colours. */
-  film(shape: Size, seconds: number, { words = '', still, sound = 'tone' }: { words?: string; still?: string; sound?: string | null } = {}): Promise<string> {
-    return this.once('mp4', ['film', shape, seconds, words, still, sound], async () => {
+  /** A film of this shape: from one still to another, over a still that drifts by, or over moving colours. */
+  film(shape: Size, seconds: number, { words = '', still, last, sound = 'tone' }: { words?: string; still?: string; last?: string; sound?: string | null } = {}): Promise<string> {
+    return this.once('mp4', ['film', shape, seconds, words, still, last, sound], async () => {
       const scale = Math.min(1, this.side / Math.min(shape.width, shape.height));
       const [w, h] = [even(shape.width * scale), even(shape.height * scale)];
-      const picture = still
-        ? ['-loop', '1', '-framerate', String(FPS), ...fromUs(still)]
-        : ['-f', 'lavfi', '-i', `gradients=s=${w}x${h}:${colours(words)}:speed=0.03:r=${FPS}:d=${seconds}`];
+      const hold = (picture: string) => ['-loop', '1', '-framerate', String(FPS), '-t', String(seconds), ...fromUs(picture)];
+      const picture = still ? hold(still) : ['-f', 'lavfi', '-i', `gradients=s=${w}x${h}:${colours(words)}:speed=0.03:r=${FPS}:d=${seconds}`];
       const heard = sound === null ? [] : sound === 'tone' ? ['-f', 'lavfi', '-i', `sine=frequency=196:sample_rate=48000:duration=${seconds}`] : fromUs(sound);
+      const label = await this.label(words, w, still && last ? TOP : undefined);
+      if (still && last) {
+        const whole = `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},setsar=1,format=yuv420p,fps=${FPS}`;
+        // The very first frame is the one picture and the very last frame the other, as the vendors promise.
+        const change = `[a][b]xfade=transition=fade:offset=${1 / FPS}:duration=${seconds - 2 / FPS}`;
+        return [...picture, ...hold(last), ...heard, '-filter_complex', `[0:v]${whole}[a];[1:v]${whole}[b];${change},${label}setsar=1[v]`, '-map', '[v]', ...(sound === null ? [] : ['-map', '2:a']), ...FAST, '-t', String(seconds)];
+      }
       const drift = still ? `scale=${even(w * 1.2)}:${even(h * 1.2)}:force_original_aspect_ratio=increase,crop=${w}:${h}:'(iw-ow)*t/${seconds}':'(ih-oh)/2',` : '';
-      return [...picture, ...heard, '-vf', `${drift}${await this.label(words, w)}setsar=1`, ...FAST, '-t', String(seconds)];
+      return [...picture, ...heard, '-vf', `${drift}${label}setsar=1`, ...FAST, '-t', String(seconds)];
     });
   }
 

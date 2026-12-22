@@ -2,7 +2,7 @@
  * The one way to make media with AI, for buttons, studios and the copilot alike: pick a model, say what it costs, ask when
  * that is more than the person allows without asking, then start it. Free models that run in this browser go the same way.
  */
-import type { Asset, Capability, Estimate, GenerateRequest, ModelInfo } from '@cutroom/core';
+import type { Asset, Capability, Estimate, EstimateRequest, ModelInfo } from '@cutroom/core';
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
@@ -12,7 +12,7 @@ import { fetchTranscript, getProject, importAssets, run } from '../state/project
 import { quietJobs, runTask, type Work } from '../state/tasks';
 import { importFiles, whenUsable } from '../state/uploads';
 
-export type MakeRequest = Omit<GenerateRequest, 'projectId' | 'approvedUsd'>;
+export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
 
 /** What each capability is called where people read it. */
 export const CAPABILITY_NAMES: Record<Capability, string> = {
@@ -109,6 +109,8 @@ export interface MakeOptions {
   quiet?: boolean;
   /** Asks in another way than with the dialog. The copilot asks inside the chat. */
   approve?: (title: string, lines: PriceLine[]) => Promise<boolean>;
+  /** Makes what the request still needs, see its `later`. Called once the price is agreed, so that a no leaves nothing behind. */
+  prepare?: (request: MakeRequest) => Promise<MakeRequest>;
 }
 
 export interface Made {
@@ -153,10 +155,15 @@ export async function makeMany(title: string, requests: MakeRequest[], options: 
   return quotes && Promise.allSettled(requests.map((request, i) => start(request, quotes[i]!, options)));
 }
 
-async function start(request: MakeRequest, quote: Estimate, { signal, quiet }: MakeOptions): Promise<Made> {
+async function start(planned: MakeRequest, quote: Estimate, { signal, quiet, prepare }: MakeOptions): Promise<Made> {
   const { model, usd } = quote;
+  const request = prepare ? await prepare(planned) : planned;
   const full: MakeRequest = { ...request, modelId: model.id };
-  if (model.inBrowser) return { ...makeHere(model.id, full, titleOf(request), signal), asset: null, estimate: quote };
+  if (model.inBrowser) {
+    const task = makeHere(model.id, full, titleOf(request), signal);
+    if (quiet) quietJobs.add(task.jobId);
+    return { ...task, asset: null, estimate: quote };
+  }
 
   const projectId = getProject().id;
   const { job, asset } = await api.generate({ ...full, projectId, ...(usd === null ? {} : { approvedUsd: usd }) });
@@ -216,8 +223,10 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
       case 'local/magic-cut':
         return keepPicture(await cutOutObject(asset, parsePoints(String(params.points ?? '0.5,0.5')), tools));
       case 'local/person-matte': {
-        const matte = await mattePerson(asset, tools);
-        const result = await api.cutout(getProject().id, asset.id, matte, request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`, { signal: tools.signal });
+        // The file is as long as the whole video either way, so only who asks for it gets one that is empty outside a part.
+        const part = params.part === true ? { from: Number(params.from) || 0, to: Number(params.to) || asset.duration } : undefined;
+        const matte = await mattePerson(asset, tools, part && { start: part.from, end: part.to });
+        const result = await api.cutout(getProject().id, asset.id, matte, request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`, { signal: tools.signal }, part);
         importAssets(result.assets, result.bins);
         return whenUsable(result.assets[0]!.id, tools.signal);
       }

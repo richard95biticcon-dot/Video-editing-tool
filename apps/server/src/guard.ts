@@ -42,6 +42,9 @@ export const COMMON_HEADERS = {
 /** Media can be a drawing with scripts inside, so nothing in it may run when someone opens it on its own. */
 export const MEDIA_POLICY = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
 
+/** A page that was made to be shown to others, opened from here to see what they will see: it may run, but it counts as a stranger to the app. */
+export const SHOWN_POLICY = 'sandbox allow-scripts allow-downloads allow-modals';
+
 /** Where the speech and face models are downloaded from. */
 const MODELS = ['https://storage.googleapis.com', 'https://huggingface.co', 'https://cdn-lfs.huggingface.co', 'https://*.hf.co'];
 

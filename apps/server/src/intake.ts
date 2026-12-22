@@ -1,5 +1,5 @@
 /** The ways media gets into a project: uploads, folders, links to files on this computer, addresses on the web and cut-outs. */
-import { isId, makeAsset, makeId, type Asset, type AssetRole, type Bin, type Cue, type ImportResult, type TranscriptWord } from '@cutroom/core';
+import { isId, makeAsset, makeId, type Asset, type AssetRole, type Bin, type Cue, type ImportResult, type LayerPlace, type MediaRights, type TranscriptWord } from '@cutroom/core';
 import { mkdir, readdir, realpath, rm, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, extname, isAbsolute, join } from 'node:path';
@@ -26,6 +26,9 @@ export interface Arrival {
   path?: string;
   role?: AssetRole;
   binId?: string | null;
+  /** What is known about a picture that comes out of another file of the project. */
+  layer?: LayerPlace;
+  rights?: MediaRights;
 }
 
 type Response = Awaited<ReturnType<SafeFetch>>;
@@ -140,8 +143,11 @@ export class Intake {
     return only([asset]);
   }
 
-  /** Makes a see-through copy of a video from a matte the browser worked out. The picture itself is shared, not copied. */
-  async cutout(projectId: string, assetId: string, body: Readable, name?: string): Promise<ImportResult> {
+  /**
+   * Makes a see-through copy of a video from a matte the browser worked out. The picture itself is shared, not copied. With only a part of it
+   * cut out, the matte has one empty picture for everything before that part and one for the rest.
+   */
+  async cutout(projectId: string, assetId: string, body: Readable, name?: string, part?: { from: number; to: number }): Promise<ImportResult> {
     const source = await this.library.find(projectId, assetId);
     const { facts, asset } = source;
     if (!facts?.video || facts.kind !== 'video' || !source.files.proxy) throw new ServerError('conflict', `"${asset.name}" is not ready for this yet.`, 'Wait until its import has finished.', 409);
@@ -151,8 +157,9 @@ export class Intake {
       const matte = await probe(this.convert.ffmpeg, temp).catch(() => null);
       if (matte?.video?.codec !== 'h264' || matte.video.pixels !== 'yuv420p') throw new ServerError('invalid', 'The cut-out did not arrive as a video that can be used.', 'Run the background removal again.', 422);
       const [made, wanted] = await Promise.all([measure(this.convert.ffmpeg, temp), this.media.file(projectId, assetId, 'proxy').then((path) => measure(this.convert.ffmpeg, path))]);
-      if (made.frames !== wanted.frames) throw new ServerError('invalid', `The cut-out has ${made.frames} frames, but the video has ${wanted.frames}.`, 'Run the background removal again.', 422);
-      return only([await this.addCutout(projectId, source, temp, name)]);
+      if (part ? !made.frames || made.frames > wanted.frames + 2 : made.frames !== wanted.frames) throw new ServerError('invalid', `The cut-out has ${made.frames} frames, but the video has ${wanted.frames}.`, 'Run the background removal again.', 422);
+      if (part && Math.abs(made.duration - wanted.duration) > 1) throw new ServerError('invalid', `The cut-out is ${made.duration.toFixed(1)} seconds long, but the video ${wanted.duration.toFixed(1)}.`, 'Run the background removal again.', 422);
+      return only([await this.addCutout(projectId, source, temp, name, part)]);
     } finally {
       await rm(temp, { force: true });
     }
@@ -160,7 +167,7 @@ export class Intake {
 
   // -------------------------------------------------------------------------------------------------------------------
 
-  private async addCutout(projectId: string, source: AssetRecord, matte: string, name?: string): Promise<Asset> {
+  private async addCutout(projectId: string, source: AssetRecord, matte: string, name?: string, part?: { from: number; to: number }): Promise<Asset> {
     const id = makeId('ast');
     const [from, to] = [this.library.folder(projectId, source.asset.id), this.library.folder(projectId, id)];
     await mkdir(to, { recursive: true });
@@ -169,19 +176,19 @@ export class Intake {
     await moveInto(matte, join(to, 'matte.mp4'));
     const { asset } = source;
     const files = { ...shared, matte: 'matte.mp4', poster: 'poster.png' };
-    await this.convert.cutoutPoster(join(to, shared.proxy!), join(to, 'matte.mp4'), Math.min(1, asset.duration * 0.1), asset, join(to, 'poster.png'));
+    await this.convert.cutoutPoster(join(to, shared.proxy!), join(to, 'matte.mp4'), part ? (part.from + part.to) / 2 : Math.min(1, asset.duration * 0.1), asset, join(to, 'poster.png'));
     const { description: _description, hasTranscript: _hasTranscript, ...facts } = asset;
     return this.library.add(projectId, {
       ...source, files, clear: true, edition: 0,
       asset: {
         ...facts, id, name: tidyName(name || `${asset.name.replace(/\.[^.]+$/, '')} cut-out`), createdAt: Date.now(), hasAlpha: true, role: 'cutout', status: 'ready',
-        ai: { provider: 'local', model: 'background removal in the browser', capability: 'remove-video-background', sourceAssetIds: [asset.id] },
+        ai: { provider: 'local', model: 'background removal in the browser', capability: 'remove-video-background', ...(part ? { params: part } : {}), sourceAssetIds: [asset.id] },
       },
     });
   }
 
   /** Adds a file that is complete on disk. What cannot be used is reported, not thrown, so that the rest of a folder goes on. */
-  private async take(projectId: string, file: string, arrival: Arrival, linked = false): Promise<ImportResult> {
+  async take(projectId: string, file: string, arrival: Arrival, linked = false): Promise<ImportResult> {
     const { name } = arrival;
     try {
       const found = await sniff(file);
@@ -194,6 +201,7 @@ export class Intake {
       const asset = makeAsset({
         kind: 'video', ...('audio' in facts ? describe(facts, info.size) : { ...facts.asset, sizeBytes: info.size }), id, name, status: 'processing',
         binId: bins.at(-1)?.id ?? arrival.binId ?? null, ...(arrival.role ? { role: arrival.role } : {}), ...(linked ? { linkedPath: file } : {}),
+        ...(arrival.layer ? { layer: arrival.layer } : {}), ...(arrival.rights ? { rights: arrival.rights } : {}),
       });
       const record: AssetRecord = {
         asset, files: { original: stored }, edition: 0, bins, ...('audio' in facts ? { facts } : {}),
@@ -214,7 +222,8 @@ export class Intake {
     }
   }
 
-  private async incoming(projectId: string): Promise<string> {
+  /** Where a file can lie until it is taken in. */
+  async incoming(projectId: string): Promise<string> {
     await this.library.all(projectId);
     const folder = this.paths.project(projectId, 'incoming');
     await mkdir(folder, { recursive: true });

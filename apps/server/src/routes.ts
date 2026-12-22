@@ -1,5 +1,5 @@
 /** The addresses of the media half, as described in @cutroom/core api.ts. */
-import type { AnalysisKind, AssetRole, MediaFile } from '@cutroom/core';
+import type { AnalysisKind, AssetRole, MediaFile, ProjectPages } from '@cutroom/core';
 import type { HttpBindings } from '@hono/node-server';
 import { Hono, type Context } from 'hono';
 import type { Readable } from 'node:stream';
@@ -7,7 +7,7 @@ import { finished } from 'node:stream/promises';
 import { z } from 'zod';
 import { ServerError } from './contracts';
 import { notFound } from './errors';
-import { MEDIA_POLICY } from './guard';
+import { MEDIA_POLICY, SHOWN_POLICY } from './guard';
 import { transcriptShape, type AssetRecord } from './library';
 import { sendFile, sendMade } from './serve';
 import type { MediaServices } from './services';
@@ -51,7 +51,7 @@ async function heard<T>(body: Readable, work: Promise<T>): Promise<T> {
   }
 }
 
-export function apiRoutes({ projects, packer, media, intake, importer, analyzer, exporter, jobs, library, config }: MediaServices): Hono<Env> {
+export function apiRoutes({ projects, packer, media, intake, layers, importer, analyzer, exporter, pages, jobs, library, config }: MediaServices): Hono<Env> {
   const app = new Hono<Env>();
   const one = '/projects/:id/assets/:assetId';
   const ids = (c: Context): [projectId: string, assetId: string] => [c.req.param('id')!, c.req.param('assetId')!];
@@ -105,7 +105,19 @@ export function apiRoutes({ projects, packer, media, intake, importer, analyzer,
   });
   app.put(`${one}/transcript`, async (c) => c.json({ asset: await media.setTranscript(...ids(c), await read(c, transcriptShape)) }));
   app.post(`${one}/retry`, async (c) => c.json({ asset: await importer.retry(...ids(c)) }));
-  app.post(`${one}/cutout`, async (c) => c.json(await heard(c.env.incoming, intake.cutout(...ids(c), c.env.incoming, c.req.query('name')))));
+  app.post(`${one}/cutout`, async (c) => {
+    const { name, from, to } = c.req.query();
+    const part = to === undefined ? undefined : z.object({ from: z.coerce.number().min(0), to: z.coerce.number() }).refine((p) => p.to > p.from).parse({ from, to });
+    return c.json(await heard(c.env.incoming, intake.cutout(...ids(c), c.env.incoming, name, part)));
+  });
+  app.get(`${one}/layers`, async (c) => c.json(await layers.list(...ids(c))));
+  app.get(`${one}/layers/:layer`, async (c) => {
+    const picture = await layers.small(...ids(c), Number(c.req.param('layer')), c.req.raw.signal);
+    if (!picture) throw notFound('A picture of this layer', 'Nothing of it can be seen in the design.');
+    // The file of a media id never changes.
+    return new Response(new Uint8Array(picture), { headers: { 'content-type': 'image/png', 'cache-control': 'private, max-age=86400', 'content-security-policy': MEDIA_POLICY } });
+  });
+  app.post(`${one}/layers/:layer`, async (c) => c.json(await layers.take(...ids(c), Number(c.req.param('layer')), c.req.raw.signal)));
 
   app.get('/projects/:id/exports', async (c) => c.json(await exporter.list(c.req.param('id'))));
   app.post('/projects/:id/exports', async (c) => c.json({ job: await exporter.start(c.req.param('id'), await read(c, z.unknown())) }));
@@ -120,6 +132,17 @@ export function apiRoutes({ projects, packer, media, intake, importer, analyzer,
       return sendFile(c, { path, mime, cache: 'no-store', saveAs: name });
     });
   }
+
+  app.get('/projects/:id/pages', async (c) => {
+    const id = c.req.param('id');
+    return c.json({ videos: await pages.choices(id), made: await pages.made(id), pages: pages.sent(id) } satisfies ProjectPages);
+  });
+  app.post('/projects/:id/pages', async (c) => c.json(await pages.start(c.req.param('id'), await read(c, z.unknown()))));
+  app.get('/pages/:jobId/file', async (c) => {
+    const { path, name } = await pages.file(c.req.param('jobId'));
+    const show = c.req.query('show') === '1';
+    return sendFile(c, { path, mime: 'text/html; charset=utf-8', cache: 'no-store', ...(show ? {} : { saveAs: name }), headers: { 'content-security-policy': SHOWN_POLICY } });
+  });
 
   app.post('/jobs/:id/cancel', async (c) => c.json({ job: await jobs.cancel(c.req.param('id')) }));
   app.post('/jobs/:id/retry', async (c) => c.json({ job: await jobs.retry(c.req.param('id')) }));

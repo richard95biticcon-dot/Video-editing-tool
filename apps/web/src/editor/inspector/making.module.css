@@ -63,6 +63,12 @@
   color: var(--text-3);
   text-wrap: pretty;
 }
+.price {
+  margin-left: 2px;
+  opacity: 0.72;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
 
 /* On its way */
 .making {

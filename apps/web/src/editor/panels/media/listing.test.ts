@@ -1,6 +1,6 @@
-import { makeAsset, makeProject, runCommand, type Asset, type Project } from '@cutroom/core';
+import { makeAsset, makeProject, runCommand, type Asset, type Project, type SavedSearch } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { NO_FILTERS, binPath, binsInside, childBins, filesInside, listLibrary, rightsState, summariseUses, usedKey, usesOf, type Filters } from './listing';
+import { NO_FILTERS, askedFor, binPath, binsInside, childBins, filesInside, filterNames, listLibrary, listSearches, questionOf, rightsState, sameQuestion, searchName, summariseUses, usedKey, usesOf, type Filters } from './listing';
 
 const file = (id: string, fields: Partial<Asset> = {}): Asset => makeAsset({ id, name: `${id}.mp4`, kind: 'video', status: 'ready', duration: 5, width: 1080, height: 1920, hasVideo: true, ...fields });
 
@@ -86,5 +86,42 @@ describe('where media is used', () => {
     ({ project } = runCommand(project, 'add_card', { template: 'review', at: 0, fields: { picture: 'ast_3' } }));
     expect(summariseUses(usesOf(project, new Set(['ast_3'])))).toEqual([`The picture on 1 graphic in "${project.sequences[project.activeSequenceId]!.name}"`, 'Logo in Brand kit']);
     expect(usedKey(project)).toBe('ast_1 ast_3');
+  });
+});
+
+describe('colours and saved searches', () => {
+  const kept = (project: Project, fields: Omit<SavedSearch, 'id' | 'filter' | 'query'> & Partial<SavedSearch>): Project => runCommand(project, 'save_search', fields).project;
+
+  it('filter by colour and put what has one first', () => {
+    const teal = runCommand(library(), 'set_asset', { assetIds: ['ast_1', 'ast_4'], label: 'teal' }).project;
+    const { project } = runCommand(teal, 'set_asset', { assetIds: ['ast_2'], label: 'red' });
+    expect(look(project, { filters: only({ label: 'teal' }) }).files).toEqual(['ast_1', 'ast_4']);
+    expect(look(project, { filters: only({ use: 'unused' }), sort: 'label' }).files).toEqual(['ast_2', 'ast_1', 'ast_4', 'ast_3']);
+    expect(filterNames(only({ label: 'teal', role: 'broll' })).map(([, name]) => name)).toEqual(['B-roll', 'Teal']);
+  });
+
+  it('are named after what is asked, and only keep that', () => {
+    expect(searchName(' bottle ', only({ role: 'broll', use: 'unused' }))).toBe('Bottle, b-roll, not used yet');
+    expect(searchName('', only({ favorite: true }))).toBe('Favourites');
+    expect(askedFor(only({ favorite: true }))).toEqual({ favorite: true });
+  });
+
+  it('stand beside the folders at the top, and answer to their name', () => {
+    const project = kept(kept(library(), { name: 'Unused shots', filter: { use: 'unused' } }), { name: 'Bottle', query: 'bottle', binId: 'bin_a' });
+    const names = (fields: Partial<{ binId: string; query: string; filters: Filters }> = {}, open: string | null = null) => listSearches(project, { binId: null, query: '', filters: NO_FILTERS, ...fields }, open).map((s) => s.name);
+    expect(names()).toEqual(['Bottle', 'Unused shots']);
+    expect(names({ query: 'unus' })).toEqual(['Unused shots']);
+    expect(names({ binId: 'bin_a' })).toEqual([]);
+    expect(names({ filters: only({ ai: true }) })).toEqual([]);
+  });
+
+  it('ask the same again, also after their folder is gone', () => {
+    const project = kept(library(), { name: 'Bottle', query: 'bottle', binId: 'bin_a' });
+    const [search] = Object.values(project.searches!);
+    const question = questionOf(search!, project.bins);
+    expect(question).toEqual({ query: 'bottle', filters: NO_FILTERS, binId: 'bin_a' });
+    expect(sameQuestion(question, { ...question, query: 'bottle ' })).toBe(true);
+    expect(sameQuestion(question, { ...question, filters: only({ ai: true }) })).toBe(false);
+    expect(questionOf(search!, {}).binId).toBeNull();
   });
 });

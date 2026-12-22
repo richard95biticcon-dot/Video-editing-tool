@@ -52,6 +52,26 @@ describe('titles', () => {
     expect(f.found('off-frame')).toMatchObject([{ severity: 'problem', clipIds: [id] }]);
   });
 
+  it('says when words that stand behind the person come out in front', () => {
+    const { f, id } = film();
+    const cut = { ...f.project.assets.talk!, id: 'cut', name: 'cut.webm', hasAlpha: true, hasTranscript: false, createdAt: 5, role: 'cutout' as const };
+    f.asset('cut', { ...cut, ai: { provider: 'x', model: 'y', capability: 'remove-video-background', sourceAssetIds: ['talk'], params: { from: 0, to: 9 } } });
+    const before = f.check().map((found) => found.id);
+    f.run('set_text_behind', { clipId: id });
+    // What lies in front is no fault of its own.
+    expect(f.check().map((found) => found.id)).toEqual(before);
+    f.run('move_clips', { clipIds: [id], by: 1 });
+    expect(f.found('came-forward')).toMatchObject([{ severity: 'problem', clipIds: [id] }]);
+    expect(f.found('came-forward')[0]!.fix).toBeUndefined();
+    f.run('move_clips', { clipIds: [id], by: -1 });
+    expect(f.found('came-forward')).toEqual([]);
+    const front = () => f.seq.tracks.flatMap((t) => t.clips).filter((c) => c.front);
+    const there = front().length;
+    f.run('delete_clips', { clipIds: [front()[0]!.id] });
+    expect(f.fix('came-forward')).toEqual([]);
+    expect(front()).toHaveLength(there);
+  });
+
   it('separates a title from the captions', () => {
     const { f, id } = film();
     f.run('set_clip', { clipIds: [id], y: f.track('captions').captionStyle!.y });

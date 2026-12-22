@@ -1,4 +1,4 @@
-import type { Asset, GenerateRequest, Project } from '@cutroom/core';
+import type { Asset, EstimateRequest, GenerateRequest, Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { ServerError, type Media } from '../contracts';
 import { fitParams, hasSyntheticPerson, nearestAspect, quote, readAsk, rightsOf, slim } from './ask';
@@ -14,7 +14,7 @@ const media = {
   asset: async (_project: string, id: string) => library[id] ?? Promise.reject(new ServerError('not_found', 'That file does not exist.', undefined, 404)),
   project: async () => ({ brand: { spellings: [{ heard: 'cut room', write: 'Cutroom' }, { heard: 'cutrum', write: 'Cutroom' }, { heard: 'x', write: ' ' }] } }) as Project,
 } as unknown as Media;
-const read = (id: string, request: Partial<GenerateRequest>) => readAsk(model(id), { projectId: 'prj', capability: model(id).capability, ...request }, media);
+const read = (id: string, request: Partial<EstimateRequest>) => readAsk(model(id), { projectId: 'prj', capability: model(id).capability, ...request }, media);
 
 describe('settings', () => {
   it('move to the nearest shape, counted as a proportion', () => {
@@ -90,6 +90,15 @@ describe('a request', () => {
     expect(quote(ask).usd).toBeCloseTo(0.35);
     // An end behind the end of the recording means the end of the recording.
     expect((await read('fal/bria-video-cutout', { inputs: { video: 'clip' }, params: { from: 5, to: 500 } })).ask.length).toBe(15);
+  });
+
+  it('has a price before its pictures are made, and says at once when they will not do', async () => {
+    const later = (width: number, height: number) => ({ later: { inputs: ['image', 'endImage'], width, height } }) as Partial<EstimateRequest>;
+    const { ask, sources } = await read('fal/kling-v4-image-to-video', { params: { seconds: 4 }, ...later(1920, 1080) });
+    expect(quote(ask).usd).toBeCloseTo(4 * 0.235);
+    expect(sources).toEqual([]);
+    await expect(read('fal/kling-v4-image-to-video', later(426, 240))).rejects.toThrow('“The first picture” is too small');
+    await expect(read('google/omni-1.2-image-to-video', { prompt: 'go', params: { seconds: 12 }, ...later(1920, 1080) })).rejects.toThrow('at most 10 seconds');
   });
 
   it('takes the sound of a video, and names from the brand kit', async () => {

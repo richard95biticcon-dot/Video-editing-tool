@@ -13,6 +13,7 @@ import { TableHost } from './editor/table/TableDialog';
 import { VersionsHost } from './editor/versions/VersionsDialog';
 import { AssetPicker } from './kit';
 import { CutOutHost } from './local/cutout';
+import { NotesHost } from './notes/Arrivals';
 import { RecordHost } from './record';
 import { ShelfWindows } from './shelf';
 import { ErrorBoundary } from './shell/ErrorBoundary';
@@ -99,6 +100,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <TableHost />
       <CutOutHost />
       <RecordHost />
+      <NotesHost />
     </div>
   );
 }

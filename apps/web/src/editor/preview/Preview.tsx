@@ -5,6 +5,9 @@ import {
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
+import { NotesColumn } from '../../notes/Column';
+import { NotesButton } from '../../notes/NotesButton';
+import { Pins } from '../../notes/Pins';
 import { Button, IconButton, Menu, Slider, Spinner } from '../../ui';
 import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, useProject, useProjectStore, useSelectedClip, useSequence } from '../../state/project';
@@ -36,6 +39,7 @@ export function Preview() {
   const empty = useSequence((s) => sequenceDuration(s) === 0);
   const waiting = useTransport((s) => s.waiting);
   const scopes = useView((s) => s.scopes.length > 0);
+  const notes = useView((s) => s.notes);
 
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setRoom({ width: entry!.contentRect.width - 32, height: entry!.contentRect.height - 32 }));
@@ -93,6 +97,7 @@ export function Preview() {
           {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={setEditing} />}
           {overlay === 'pick' && <Picker canvas={canvas} />}
           {shown.width > 0 && overlay === 'mark' && <Marker width={shown.width} height={shown.height} />}
+          {notes && overlay === 'transform' && <Pins />}
           {editing && <TextEditor clipId={editing} onClose={() => setEditing(null)} />}
           {empty && <div className={css.empty}>Your video appears here</div>}
         </div>
@@ -102,7 +107,8 @@ export function Preview() {
           </div>
         )}
       </div>
-      {player && scopes && <Scopes player={player} />}
+      {/* There is room for one of them beside the picture. */}
+      {notes ? <NotesColumn /> : player && scopes && <Scopes player={player} />}
       <TransportBar player={player} />
     </section>
   );
@@ -229,6 +235,7 @@ function TransportBar({ player }: { player: Player | null }) {
       <div>
         <Timecode />
         <span className={css.length}>/ {timecode(length, seq.fps)}</span>
+        <NotesButton />
       </div>
       <div>
         <IconButton label="Go to the start" shortcut="edit.start" icon={<ChevronFirst size={16} />} onClick={() => seek(0)} side="top" />

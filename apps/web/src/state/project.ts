@@ -250,6 +250,8 @@ export function finishGesture(): void {
     set({ history: record(history, last, { actor: 'human', now: Date.now() }) });
     tidySelection();
     scheduleSave();
+    // What a drag does is plain to see, what it did to another clip may not be.
+    if (last.aside.length) toast(last.aside[0]!);
   }
   for (const work of waiting.splice(0)) work();
 }

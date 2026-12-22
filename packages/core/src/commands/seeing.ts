@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { sampleKeyframes } from '../ease';
 import { defaultParams, sanitizeParams } from '../effects';
 import { clipSource } from '../faces';
-import { ALONG, MASK, PLACE, ROOMY, SIZES, TOLERANCE, TURN, alongMoments, grown, keysFor, maskMoments, momentsOf, overlay, putKeys, seenBetween, spotPaths, spotsOf, type Run } from '../follow';
+import { ALONG, MASK, PLACE, ROOMY, SIZES, TOLERANCE, TURN, addStretch, alongMoments, grown, keysFor, maskMoments, momentsOf, overlay, putKeys, seenBetween, spotPaths, spotsOf, type Path, type Run } from '../follow';
 import type { Size } from '../layout';
 import { animatable, readProperty, writeProperty } from '../properties';
 import { STEADY_ZOOM, fitSteady } from '../steady';
@@ -38,6 +38,9 @@ function followed(ctx: CommandContext, clipId: string, found: readonly Run[]) {
   return { clip, now, track: clone(track), spots, natural: naturalOf(ctx, clip), span };
 }
 
+/** Nothing moves in a still picture, so a place in it needs no points in time. */
+const place = (clip: Clip, paths: readonly string[], path: Path): void => putKeys(clip, paths, clip.kind === 'image' ? { ...path, keys: paths.map(() => []) } : path);
+
 export const seeingCommands = [
   command({
     name: 'hide_spot', title: 'Hide and follow', group: 'clip', ai: false,
@@ -55,8 +58,7 @@ export const seeingCommands = [
       if (!before) clip.effects.push({ id, type: 'spot', enabled: true, params: { ...defaultParams('spot'), ...sanitizeParams('spot', look) } });
       const paths = spotPaths(id);
       const moments = spots.map((spot) => spot && [spot.x, spot.y, spot.width * by, spot.height * by, spot.turn]);
-      const known = before ? momentsOf(now, paths, SIZES) : [];
-      putKeys(clip, paths, keysFor(overlay(known, moments), TOLERANCE, SIZES));
+      place(clip, paths, before ? addStretch(now, paths, moments) : keysFor(moments, TOLERANCE, SIZES));
       return { clipId, effectId: id, ...span, points: clip.keyframes[paths[0]!]?.length ?? 0 };
     },
   }),
@@ -70,7 +72,7 @@ export const seeingCommands = [
       Object.assign(clip.mask, { shape: shape ?? (goOn && now.mask.shape !== 'none' ? now.mask.shape : 'ellipse'), ...(feather === undefined ? {} : { feather }), ...(invert === undefined ? {} : { invert }) });
       const moments = maskMoments(now, track, spots.map((s) => s && grown(s, by)), natural, ctx.seq, ctx.fps);
       const known = goOn && now.mask.shape !== 'none' ? momentsOf(now, MASK) : [];
-      putKeys(clip, MASK, keysFor(overlay(known, moments), TOLERANCE));
+      place(clip, MASK, keysFor(overlay(known, moments), TOLERANCE));
       return { clipId, ...span, points: clip.keyframes[MASK[0]]?.length ?? 0 };
     },
   }),

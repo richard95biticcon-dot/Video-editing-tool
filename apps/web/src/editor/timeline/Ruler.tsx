@@ -1,5 +1,6 @@
 import { clockTime, exactFps, sequenceDuration, timecode, type Marker } from '@cutroom/core';
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { writerOf } from '../../notes/words';
 import { useProjectStore, useSequence } from '../../state/project';
 import { RULER, rulerStep } from './geometry';
 import { dragMarker, dragRange, scrub } from './gestures';
@@ -52,15 +53,17 @@ export function Ruler({ from, width, zoom, ppf }: { from: number; width: number;
           {outPoint !== null && <div className={css.rangeEdge} style={{ left: outPoint * ppf - 5 }} title="Out point" onPointerDown={(e) => dragRange(e, 'out')} />}
         </>
       )}
-      {markers.filter((m) => (m.at + m.duration) * ppf > from - 200 && m.at * ppf < from + width).map((m) => <MarkerFlag key={m.id} marker={m} x={m.at * ppf} on={m.id === focus} />)}
+      {markers.filter((m) => (m.at + m.duration) * ppf > from - 200 && m.at * ppf < from + width).map((m) => <MarkerFlag key={m.id} marker={m} ppf={ppf} on={m.id === focus} />)}
     </div>
   );
 }
 
-function MarkerFlag({ marker, x, on }: { marker: Marker; x: number; on: boolean }) {
+function MarkerFlag({ marker, ppf, on }: { marker: Marker; ppf: number; on: boolean }) {
+  const { name, feedback } = marker;
   return (
-    <div className={css.marker} data-marker={marker.id} data-on={on} style={{ left: x, '--c': marker.color } as CSSProperties} title={marker.name || 'Marker'} onPointerDown={(e) => dragMarker(e, marker.id)}>
-      {marker.name && <span>{marker.name}</span>}
+    <div className={css.marker} data-marker={marker.id} data-on={on} data-done={feedback?.done} style={{ left: marker.at * ppf, '--c': marker.color } as CSSProperties} title={feedback ? `${writerOf(feedback)}: ${feedback.text}` : name || 'Marker'} onPointerDown={(e) => dragMarker(e, marker.id)}>
+      {feedback && marker.duration > 0 && <i style={{ width: marker.duration * ppf }} />}
+      {name && <span>{name}</span>}
     </div>
   );
 }

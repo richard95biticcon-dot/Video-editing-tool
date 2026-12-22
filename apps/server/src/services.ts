@@ -11,10 +11,12 @@ import { Ffmpeg } from './ffmpeg';
 import { Importer } from './importer';
 import { Intake } from './intake';
 import { JobQueue } from './jobs';
+import { LayerTaker } from './layerList';
 import { Library } from './library';
 import { MediaService } from './media';
 import { safeFetch } from './net';
 import { Packer } from './pack';
+import { Pages } from './pages';
 import { Paths } from './paths';
 import { Pool } from './pool';
 import { Preparer } from './prepare';
@@ -33,8 +35,10 @@ export interface MediaServices extends Services {
   packer: Packer;
   importer: Importer;
   intake: Intake;
+  layers: LayerTaker;
   analyzer: Analyzer;
   exporter: Exporter;
+  pages: Pages;
   convert: Converter;
   pool: Pool;
   /** Starts the queues. Call it once every kind of job has its handler. */
@@ -63,8 +67,10 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const preparer = new Preparer(ffmpeg, pool);
   const media = new MediaService(library, projects, importer, preparer, ffmpeg, events, options.fetch ?? safeFetch);
   const intake = new Intake(paths, library, projects, media, importer, convert, jobs);
+  const layers = new LayerTaker(library, intake, pool);
   const analyzer = new Analyzer(library, jobs, ffmpeg, pool);
   const exporter = new Exporter(paths, jobs, ffmpeg, events);
+  const pages = new Pages(paths, jobs, exporter, ffmpeg);
   await jobs.load();
 
   const clean = async () => {
@@ -73,7 +79,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   };
   let timer: NodeJS.Timeout | undefined;
   return {
-    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, packer, importer, intake, analyzer, exporter, convert, pool,
+    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, packer, importer, intake, layers, analyzer, exporter, pages, convert, pool,
     async open() {
       // Uploads and exports that were cut off when the server stopped.
       await rm(paths.opening, { recursive: true, force: true });

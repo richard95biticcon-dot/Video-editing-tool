@@ -137,5 +137,12 @@ function fill(save: (body: core.SaveToShelfBody, at: number) => core.ShelfItem, 
   save({ ...base, kind: 'piece', name: 'Pour with headline', picture: '/media/tall.poster.jpg', content: core.pieceOf(project, seq, [overlay![0]!.id, broll![0]!.id])! }, ago(7));
   save({ ...base, kind: 'brand', name: 'Halden', content: { ...core.emptyBrand(), name: 'Halden', colors: ['#ffffff', '#14213d', '#ff7a1a'], headingFont: 'Anton', bodyFont: 'Inter', tone: 'Plain, dry, a little proud', logoAssetId: 'ast_product', website: 'halden.example', captionPreset: 'slider' } }, ago(8));
   save({ ...base, kind: 'brand', name: 'Osmo Tea', content: { ...core.emptyBrand(), name: 'Osmo Tea', colors: ['#fff7e8', '#23422c', '#e5a13d'], headingFont: 'Playfair Display' } }, ago(9));
+  save({ ...base, kind: 'product', name: 'Halden bottle', content: {
+    ...core.emptyProduct(), name: 'Halden steel bottle, 750 ml', callIt: 'the Halden bottle', url: 'https://halden.example/bottle', category: 'Drinkware', description: 'A steel bottle that keeps water cold for a day and fits every cup holder.', price: '$34',
+    offer: 'Two for $58 until Sunday', benefits: ['Still cold at the end of the day', 'Does not leak in a bag'], features: ['Double wall of 18/8 steel', 'Lid with one seal'], objections: ['Another bottle?'], competitors: ['plastic bottles', 'a cup from the kiosk'], imageAssetIds: ['ast_product'],
+    proof: [{ id: 'prf_1', kind: 'stat', text: '4.8 out of 5 from 2,140 reviews', source: 'Product page' }, { id: 'prf_2', kind: 'testimonial', text: 'I forgot it in the car and the ice was still there.', source: 'Review by Anna, March 2026' }],
+    audiences: [{ id: 'aud_1', name: 'People who commute', pains: ['Lukewarm water by noon'], desires: ['One bottle for work and sport'], language: ['Why does every bottle leak?'], awareness: 'problem' }],
+  } }, ago(8.5));
+  save({ ...base, kind: 'product', name: 'Osmo loose leaf sampler, twelve teas in a tin with a very long name', note: 'For the winter campaign', content: { ...core.emptyProduct(), name: 'Osmo loose leaf sampler', category: 'Tea', benefits: ['Twelve teas to try'] } }, ago(9.5));
   save({ ...base, kind: 'template', name: 'Founder story, 13 seconds', withMedia: false, picture: '/media/tall.poster.jpg', note: 'Hook, two shots, product, offer' }, ago(10));
 }

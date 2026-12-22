@@ -37,12 +37,12 @@ const safe = { enable_safety_checker: bool.optional() };
 const inline = { sync_mode: z.literal(false) };
 
 function endpoints({ studio }: Host): Record<string, Endpoint> {
-  const film = async (shape: Size, seconds: number, words: string, still?: string, sound = true) => new Result(await studio.film(shape, seconds, { words, still, sound: sound ? 'tone' : null }), { content_type: 'video/mp4' });
+  const film = async (shape: Size, seconds: number, words: string, still?: string, sound = true, last?: string) => new Result(await studio.film(shape, seconds, { words, still, last, sound: sound ? 'tone' : null }), { content_type: 'video/mp4' });
   /** The shape of the first frame decides. */
-  const moving = async (still: string, resolution: string, seconds: number, words: string, sound = true) => {
+  const moving = async (still: string, resolution: string, seconds: number, words: string, sound = true, last?: string) => {
     const { width, height } = await studio.facts(still);
     const scale = lines(resolution) / Math.min(width, height);
-    return film({ width: Math.round(width * scale), height: Math.round(height * scale) }, seconds, words, still, sound);
+    return film({ width: Math.round(width * scale), height: Math.round(height * scale) }, seconds, words, still, sound, last);
   };
   const picture = async (size: Size, words: string, clear = false) => new Result(await studio.picture(size, words, clear), { content_type: 'image/png', ...size });
   const needsLength = async (path: string, low: number, high: number, field: string) => {
@@ -102,7 +102,7 @@ function endpoints({ studio }: Host): Record<string, Endpoint> {
     'kling/v4/image-to-video': endpoint(z.strictObject({ start_image_url: file, end_image_url: file.optional(), prompt: text.optional(), ...kling }), async (i, { open }) => {
       await klingFrame(open(i.start_image_url), 'start_image_url');
       if (i.end_image_url) await klingFrame(open(i.end_image_url), 'end_image_url');
-      return { video: await moving(open(i.start_image_url), i.resolution ?? '1080p', i.duration ?? 5, i.prompt ?? '') };
+      return { video: await moving(open(i.start_image_url), i.resolution ?? '1080p', i.duration ?? 5, i.prompt ?? '', true, i.end_image_url && open(i.end_image_url)) };
     }),
     'kling/v4/video-to-video/edit': endpoint(z.strictObject({ prompt: text, video_url: file, resolution: z.enum(['720p', '1080p']).optional(), keep_audio: bool.optional() }), async (i, { open }) => {
       const source = open(i.video_url);
@@ -120,7 +120,8 @@ function endpoints({ studio }: Host): Record<string, Endpoint> {
     }),
     'minimax/h3-max-turbo/image-to-video': endpoint(z.strictObject({ ...h3, image_url: file.optional(), end_image_url: file.optional() }), async (i, { open }) => {
       const still = i.image_url ?? i.end_image_url;
-      return { video: still ? await moving(open(still), i.resolution ?? '768P', (i.duration ?? 5) + 0.4, i.prompt) : (await h3Film(i)).video, expanded_prompt: i.prompt, timings: { inference: 1.54 } };
+      const last = i.image_url && i.end_image_url && open(i.end_image_url);
+      return { video: still ? await moving(open(still), i.resolution ?? '768P', (i.duration ?? 5) + 0.4, i.prompt, true, last) : (await h3Film(i)).video, expanded_prompt: i.prompt, timings: { inference: 1.54 } };
     }),
     'alibaba/wan-3.0/text-to-video': endpoint(z.strictObject({ prompt: text, ...wan }), async (i) => {
       const seconds = i.duration ?? 5;
@@ -128,8 +129,7 @@ function endpoints({ studio }: Host): Record<string, Endpoint> {
     }),
     'alibaba/wan-3.0/image-to-video': endpoint(z.strictObject({ start_image_url: file, end_image_url: file.optional(), prompt: z.string().optional(), ...wan }), async (i, { open }) => {
       const seconds = i.duration ?? 5;
-      if (i.end_image_url) open(i.end_image_url);
-      return { video: await moving(open(i.start_image_url), i.resolution ?? '1080p', seconds, i.prompt ?? '', i.audio ?? true), duration: seconds, seed: i.seed ?? 184467, actual_prompt: i.prompt };
+      return { video: await moving(open(i.start_image_url), i.resolution ?? '1080p', seconds, i.prompt ?? '', i.audio ?? true, i.end_image_url && open(i.end_image_url)), duration: seconds, seed: i.seed ?? 184467, actual_prompt: i.prompt };
     }),
     'fal-ai/bytedance-upscaler/upscale/video': endpoint(
       z.strictObject({

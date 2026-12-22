@@ -1,10 +1,12 @@
 /** What the media panel is showing. Kept outside the component, so that it is still there after a visit to another panel. */
+import type { SavedSearch } from '@cutroom/core';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { NO_FILTERS, type Filters, type SortKey } from './listing';
+import { getProject } from '../../../state/project';
+import { filtered, NO_FILTERS, questionOf, type Filters, type SortKey } from './listing';
 import type { Marks } from './source';
 
-export type MediaDialog = { type: 'details'; ids: string[] } | { type: 'delete'; ids: string[] } | { type: 'link' };
+export type MediaDialog = { type: 'details'; ids: string[] } | { type: 'delete'; ids: string[] } | { type: 'link' } | { type: 'doubles'; ids: string[] } | { type: 'roles'; ids: string[] } | { type: 'layers'; id: string };
 
 interface MediaState {
   tab: 'library' | 'stock';
@@ -16,7 +18,9 @@ interface MediaState {
   binId: string | null;
   query: string;
   filters: Filters;
-  /** Files and folders. */
+  /** The saved search that is open. */
+  search: string | null;
+  /** Files, folders and saved searches. */
   picked: string[];
   /** Where the arrow keys are. */
   lead: string | null;
@@ -37,16 +41,24 @@ interface MediaState {
 export const useMedia = create<MediaState>()(
   persist(
     (): MediaState => ({
-      tab: 'library', layout: 'grid', size: 100, sort: 'newest', viewerHeight: 300, binId: null, query: '', filters: NO_FILTERS,
+      tab: 'library', layout: 'grid', size: 100, sort: 'newest', viewerHeight: 300, binId: null, query: '', filters: NO_FILTERS, search: null,
       picked: [], lead: null, anchor: null, renaming: null, source: null, moment: null, large: false, marks: {}, dialog: null,
     }),
     { name: 'cutroom.media', version: 1, partialize: ({ layout, size, sort, viewerHeight }) => ({ layout, size, sort, viewerHeight }) },
   ),
 );
 export const setMedia = useMedia.setState;
+// Whoever empties the field has left the saved search. What is typed next is another one, and no change to it.
+useMedia.subscribe(({ search, query, filters }) => {
+  if (search && !query.trim() && !filtered(filters)) setMedia({ search: null });
+});
 
 export function openFolder(binId: string | null): void {
-  setMedia({ binId, query: '', filters: NO_FILTERS, picked: [], lead: null, anchor: null });
+  setMedia({ binId, query: '', filters: NO_FILTERS, search: null, picked: [], lead: null, anchor: null });
+}
+
+export function openSearch(search: SavedSearch): void {
+  setMedia({ ...questionOf(search, getProject().bins), search: search.id, picked: [], lead: null, anchor: null });
 }
 
 /** Where the source viewer stood in each file, in seconds, so that coming back to one goes on from there. */

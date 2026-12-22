@@ -58,12 +58,12 @@ export function hedra(host: Host): StandIn {
     },
     'veo-31'({ prompt: words, aspect_ratio, resolution, duration_ms = 8000, generate_audio = true, quality = 'standard', start_image, end_image, images = [] }) {
       const still = start_image && open(start_image, 'start_image');
-      if (end_image) open(end_image, 'end_image');
+      const last = end_image && open(end_image, 'end_image');
       images.forEach((image, i) => open(image, `images.${i}`));
       const seconds = duration_ms / 1000;
       return {
         cost: async () => seconds * (quality === 'fast' ? 0.143 : generate_audio ? 0.393 : 0.196),
-        make: async () => ({ path: await studio.film(frame(aspect_ratio, lines(resolution)), seconds, { words, still, sound: generate_audio ? 'tone' : null }), type: 'video/mp4', seconds }),
+        make: async () => ({ path: await studio.film(frame(aspect_ratio, lines(resolution)), seconds, { words, still, last, sound: generate_audio ? 'tone' : null }), type: 'video/mp4', seconds }),
       };
     },
     'veed-video-background-removal'({ source_video }) {

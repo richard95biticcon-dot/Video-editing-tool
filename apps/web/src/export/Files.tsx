@@ -1,19 +1,22 @@
 /** The files of this project: being made, failed, and done. */
-import type { Job, Project, Sequence } from '@cutroom/core';
-import { Check, CircleAlert, Copy, Download, Ellipsis, FileText, Film, Image, Music, Play, RotateCw, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
+import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Inbox, MessageSquareShare, MessageSquareText, RotateCw, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
+import { openArrivals } from '../notes/store';
 import { auditRecord } from '../review';
 import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
-import { cancelJob, retryJob } from '../state/tasks';
+import { cancelJob, dismissJob, retryJob } from '../state/tasks';
 import { Button, Empty, IconButton, Menu, Progress, Spinner, Tip } from '../ui';
 import css from './export.module.css';
 import { exportFolder } from './facts';
+import { endingOf, Look } from './Look';
 import { postsOf, printPosts, type Post } from './posts';
 import { forget, useKept, useQueue, type Entry, type Facts } from './queue';
 import { save } from './run';
+import { openPage } from './showing';
 
 interface Finished {
   key: string;
@@ -29,7 +32,7 @@ interface Finished {
   entry?: Entry;
 }
 
-export function Files() {
+export function Files({ pages }: { pages: ProjectPages | null }) {
   const project = useProject((p) => p);
   const jobs = useApp((s) => s.jobs);
   const entries = useQueue((s) => s.entries).filter((e) => e.projectId === project.id);
@@ -42,23 +45,29 @@ export function Files() {
     ...entries.flatMap((entry) => (entry.made && !entry.made.jobId ? [fromHere(project, entry)] : [])),
     ...(files ?? []).map((job) => fromServer(project, folder, job, facts[job.id])),
   ].sort((a, b) => b.at - a.at);
+  const making = Object.values(jobs).filter((j) => j.kind === 'page' && j.projectId === project.id && j.status !== 'done').sort((a, b) => b.createdAt - a.createdAt);
+  const rows = [
+    ...done.map((file) => ({ at: file.at, row: <Ready key={file.key} file={file} canShow={pages?.videos.some((v) => v.jobId === file.key) ?? false} /> })),
+    ...(pages?.made ?? []).map((job) => ({ at: job.updatedAt, row: <ReadyPage key={job.id} job={job} page={pages!.pages[job.id]} folder={folder} /> })),
+  ].sort((a, b) => b.at - a.at);
   const written = useMemo(() => [...new Map(done.flatMap((f) => (f.seq && postsOf(f.seq).length ? [[f.seq.id, { file: f, posts: postsOf(f.seq) }] as const] : []))).values()], [done]);
 
-  if (!open.length && !done.length) {
+  if (!open.length && !making.length && !rows.length) {
     if (error) return <Empty icon={<CircleAlert size={22} />} title="The list of your exports did not load" actions={<Button onClick={reload}>Try again</Button>}>{error.message}</Empty>;
     return files ? <Empty icon={<Film size={22} />} title="Nothing exported yet">What you export from this project is listed here, to play, download and post.</Empty> : <div className={css.waiting}><Spinner size={18} /></div>;
   }
   return (
     <div className={css.files}>
-      {open.map((entry) => <Making key={entry.id} entry={entry} job={jobs[entry.id]!} />)}
+      {making.map((job) => <Making key={job.id} name={job.title} job={job} onForget={() => void dismissJob(job.id).catch(showError)} />)}
+      {open.map((entry) => <Making key={entry.id} name={entry.fileName} job={jobs[entry.id]!} onForget={() => forget(entry)} />)}
       {written.length > 1 && (
         <div className={css.together}>
           <p>{plural(written.length, 'video')} here come with a text for the post.</p>
           <Button size="sm" icon={<FileText size={13} />} onClick={() => save(new Blob([written.map(({ file, posts }) => `${file.fileName}\n\n${printPosts(posts)}`).join('\n\n\n')], { type: 'text/plain' }), `${project.name} posts.txt`)}>Save them as one file</Button>
         </div>
       )}
-      {done.slice(0, shown).map((file) => <Ready key={file.key} file={file} />)}
-      {done.length > shown && <button type="button" className={css.more} onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, done.length - shown)} more</button>}
+      {rows.slice(0, shown).map(({ row }) => row)}
+      {rows.length > shown && <button type="button" className={css.more} onClick={() => setShown(shown + PAGE)}>Show {Math.min(PAGE, rows.length - shown)} more</button>}
     </div>
   );
 }
@@ -94,17 +103,17 @@ const fromHere = (project: Project, entry: Entry): Finished => ({
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-function Making({ entry, job }: { entry: Entry; job: Job }) {
+function Making({ name, job, onForget }: { name: string; job: Job; onForget: () => void }) {
   const busy = job.status === 'queued' || job.status === 'running';
   const act = (work: Promise<unknown>) => void work.catch(showError);
   return (
     <article className={css.making} data-bad={job.status === 'failed' || undefined}>
       <div>
-        <b title={entry.fileName}>{entry.fileName}</b>
-        {busy ? <Button size="sm" variant="ghost" onClick={() => act(cancelJob(entry.id))}>Cancel</Button> : (
+        <b title={name}>{name}</b>
+        {busy ? <Button size="sm" variant="ghost" onClick={() => act(cancelJob(job.id))}>Cancel</Button> : (
           <>
-            <Button size="sm" icon={<RotateCw size={12} />} onClick={() => act(retryJob(entry.id))}>{job.status === 'failed' ? 'Try again' : 'Start again'}</Button>
-            <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={() => forget(entry)} />
+            <Button size="sm" icon={<RotateCw size={12} />} onClick={() => act(retryJob(job.id))}>{job.status === 'failed' ? 'Try again' : 'Start again'}</Button>
+            <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={onForget} />
           </>
         )}
       </div>
@@ -118,15 +127,14 @@ function Making({ entry, job }: { entry: Entry; job: Job }) {
   );
 }
 
-const ICONS: Record<string, ReactNode> = { mp3: <Music size={18} />, wav: <Music size={18} />, srt: <FileText size={18} />, vtt: <FileText size={18} />, txt: <FileText size={18} />, xml: <FileText size={18} />, jpg: <Image size={18} />, png: <Image size={18} /> };
 const PLAYABLE = ['mp4', 'webm', 'mov', 'gif', 'jpg', 'png', 'mp3', 'wav'];
 
-function Ready({ file }: { file: Finished }) {
+function Ready({ file, canShow }: { file: Finished; canShow: boolean }) {
   const { fileName, url, facts, seq, path } = file;
   const [open, setOpen] = useState(false);
   const project = useProject((p) => p);
   const models = useApp((s) => s.models);
-  const ext = fileName.split('.').at(-1)!.toLowerCase();
+  const ext = endingOf(fileName);
   const stem = fileName.replace(/\.\w+$/, '');
   const record = () => save(new Blob([auditRecord(project, seq!.id, (id) => models?.find((m) => m.id === id)?.name ?? id)], { type: 'text/plain' }), `${stem} record.txt`);
   // Exports from another browser say nothing about themselves, but the file does.
@@ -136,9 +144,7 @@ function Ready({ file }: { file: Finished }) {
   return (
     <article className={css.ready}>
       <button type="button" className={css.poster} disabled={!PLAYABLE.includes(ext)} aria-expanded={open} aria-label={`${open ? 'Close' : 'Play'} ${fileName}`} onClick={() => setOpen(!open)}>
-        {(ext === 'mp4' || ext === 'webm') && <video src={`${url}#t=0.1`} preload="metadata" muted playsInline tabIndex={-1} onLoadedMetadata={({ currentTarget: v }) => setSeen({ width: v.videoWidth, height: v.videoHeight, seconds: v.duration })} />}
-        {(ext === 'gif' || ext === 'jpg' || ext === 'png') && <img src={url} alt="" loading="lazy" />}
-        {ICONS[ext] ?? <Play size={16} />}
+        <Look url={url} name={fileName} onFacts={setSeen} />
       </button>
       <div className={css.about}>
         <b title={fileName}>{fileName}</b>
@@ -156,6 +162,7 @@ function Ready({ file }: { file: Finished }) {
       </div>
       <a className={css.download} href={url} download={fileName}><Download size={13} />{path ? 'Download' : 'Save again'}</a>
       <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
+        canShow ? { label: 'Show it to someone', icon: <MessageSquareShare size={14} />, run: () => openPage([file.key]) } : null,
         path ? { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(path, 'The path of the file is copied.') } : null,
         file.subtitles ? { label: 'Save the captions (.srt)', icon: <FileText size={14} />, run: () => fetchAndSave(file.subtitles!, `${stem}.srt`) } : null,
         seq ? { label: 'Save a record of AI and sources', icon: <FileText size={14} />, run: record } : null,
@@ -164,6 +171,30 @@ function Ready({ file }: { file: Finished }) {
       ]} />
       {open && <Player url={url} ext={ext} name={fileName} />}
       {seq && <Posts seq={seq} />}
+    </article>
+  );
+}
+
+/** A page to show to someone. */
+function ReadyPage({ job, page, folder }: { job: Job; page: SharedPage | undefined; folder: string }) {
+  const name = job.fileName!;
+  const answers = useProject((p) => p.pages?.[page?.id ?? '']?.answers);
+  return (
+    <article className={css.ready}>
+      <span className={css.poster}><MessageSquareText size={18} /></span>
+      <div className={css.about}>
+        <b title={name}>{name}</b>
+        <small>A page to send, {[page && plural(page.videos.length, 'video'), bytes(job.sizeBytes ?? 0), ago(job.updatedAt)].filter(Boolean).join(', ')}</small>
+        {answers?.length ? <small>Notes came back from {answers.map((a) => a.by || 'someone').join(', ')}</small> : null}
+      </div>
+      <span className={css.both}>
+        <a className={css.download} href={`${job.downloadUrl}?show=1`} target="_blank" rel="noreferrer"><ExternalLink size={13} />Look at it</a>
+        <a className={css.download} href={job.downloadUrl} download={name}><Download size={13} />Download</a>
+      </span>
+      <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
+        { label: 'Add notes that came back', icon: <Inbox size={14} />, run: () => openArrivals() },
+        { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(`${folder}${name}`, 'The path of the file is copied.') },
+      ]} />
     </article>
   );
 }

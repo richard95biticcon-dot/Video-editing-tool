@@ -302,6 +302,19 @@ describe('a cut-out', () => {
     expect(levels(folder('proxy.mp4'))).toHaveLength(45);
   });
 
+  it('of a part is empty before and behind it, and shows that part in its small picture', async () => {
+    const { assets: [source] } = await upload(film);
+    await settled();
+    const half = make(at('part.mp4'), '-f', 'lavfi', '-i', "nullsrc=s=160x120:r=30:d=1.5,geq=lum='if(lt(X,80)+lt(N,15)+gte(N,30),16,235)':cb=128:cr=128,select='eq(n,0)+gte(n,15)*lte(n,30)',format=yuv420p", '-fps_mode', 'vfr', '-c:v', 'libx264');
+    expect(await times(half)).toHaveLength(17);
+    const part = { from: 0.5, to: 1 };
+    const { assets: [cut] } = await services.intake.cutout(projectId, source!.id, createReadStream(half), 'One moment', part);
+    expect(cut).toMatchObject({ name: 'One moment', hasAlpha: true, duration: source!.duration, ai: { params: part, sourceAssetIds: [source!.id] } });
+    const poster = services.paths.asset(projectId, cut!.id, 'poster.png');
+    expect([pixel(poster, 20, 60)[3], pixel(poster, 140, 60)[3]]).toEqual([0, 255]);
+    await expect(services.intake.cutout(projectId, source!.id, createReadStream(matte('long.mp4', 60)), undefined, part)).rejects.toThrow(/60 frames, but the video has 45/);
+  });
+
   it('that does not fit is refused', async () => {
     const { assets: [source] } = await upload(film);
     await settled();

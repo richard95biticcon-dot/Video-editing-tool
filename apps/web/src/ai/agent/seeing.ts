@@ -1,5 +1,5 @@
 /** Tools for what is in the picture: things to follow, faces to hide, shaky shots, and colours by numbers. All of it is free and stays on this computer. */
-import { bestLook, clipEnd, exactFps, findClip, secondsToFrames, type Clip } from '@cutroom/core';
+import { bestLook, clipEnd, exactFps, findClip, hiddenBetween, secondsToFrames, type Clip } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
@@ -8,7 +8,7 @@ import { getProject, getSequence, run } from '../../state/project';
 import { runTask } from '../../state/tasks';
 import { balance, match } from '../colors';
 import { findCamera } from '../inset';
-import { follow, footage, hideFaces, lostWords, peopleIn, steady, type Use } from '../seeing';
+import { follow, followRest, footage, hideFaces, lostWords, peopleIn, steady, type Use } from '../seeing';
 import { id, short, tool } from './tool';
 
 const clipIds = z.array(id).min(1).max(40);
@@ -23,6 +23,7 @@ const spanOf = (clip: Clip): [number, number] => {
 };
 
 const THEN = { blur: 'blur', pixelate: 'pixels', cover: 'solid' } as const;
+const refused = (): ApiFailure => new ApiFailure('refused', 'The path could not be written down.', 'Look at the clip again: it may have been changed or deleted meanwhile.', 409);
 const NOBODY = 'No face was found. Faces that are small, turned away or half covered are missed. follow_thing hides them too.';
 
 export const seeingTools = [
@@ -30,7 +31,7 @@ export const seeingTools = [
     name: 'follow_thing',
     changes: true,
     description:
-      'Follows one thing in a video through every frame, forwards and backwards from the moment you point it out, and lets something go along with it: blur, pixelate or cover it (number plates, screens, logos, names), a mask that shows nothing else, clips from a track above that stick to it (texts, stickers, pictures), or a new title that is a label for it. Point at it with a box: look at the frame first, at a moment when all of it can be seen well. It says where the thing was lost and why. For faces use hide_faces. The path becomes ordinary keyframes.',
+      'Follows one thing in a video through every frame, forwards and backwards from the moment you point it out, and lets something go along with it: blur, pixelate or cover it (number plates, screens, logos, names), a mask that shows nothing else, clips from a track above that stick to it (texts, stickers, pictures), or a new title that is a label for it. Point at it with a box: look at the frame first, at a moment when all of it can be seen well. It finds the thing again after it was covered for a while, and says where it was lost, why, and from when on it may be something else. For faces use hide_faces. The path becomes ordinary keyframes.',
     input: z.object({
       clipId: id.describe('The video or picture clip that shows the thing.'),
       at: z.number().min(0).describe('Seconds on the timeline: the moment the box belongs to.'),
@@ -39,7 +40,7 @@ export const seeingTools = [
       width: z.number().min(0.01).max(1).describe('Of the box, as a fraction of the frame. Close around the thing.'),
       height: z.number().min(0.01).max(1),
       then: z.enum(['blur', 'pixelate', 'cover', 'mask', 'stick', 'title']),
-      shape: z.enum(['oval', 'box']).default('oval').describe('Of a blur or a mask. A box suits plates and screens.'),
+      shape: z.enum(['oval', 'box']).default('box').describe('Of a blur or a mask. A box also covers the corners of plates and screens. An oval suits heads and round things.'),
       clipIds: clipIds.optional().describe('For "stick": the clips that go along. Put them in place first.'),
       grow: z.boolean().default(true).describe('For "stick": they get larger when the thing comes closer.'),
       turn: z.boolean().default(false).describe('For "stick": they turn with it.'),
@@ -62,16 +63,42 @@ export const seeingTools = [
         : { for: 'hide', style: THEN[then], shape, ...(goOn ? { effectId: goOn } : {}) };
       const box = { cx: (x + 0.5) * seq.width, cy: (y + 0.5) * seq.height, width: width * seq.width, height: height * seq.height, rotation: 0 };
       const done = await follow({ clipId, frame, box }, use, { back: direction !== 'after', on: direction !== 'before' }, { run: how, signal });
-      if (!done) throw new ApiFailure('refused', 'The path could not be written down.', 'Look at the clip again: it may have been changed or deleted meanwhile.', 409);
-      const covered = done.lost.find((l) => l.why === 'covered');
+      if (!done) throw refused();
+      const covered = done.lost.find((l) => l.why === 'covered' && l.back === undefined);
+      const [odd] = done.unsure;
       return {
         text: [
           `It goes along from ${inSeconds(done.from)} to ${inSeconds(done.to)}.`, lostWords(done, inSeconds),
           done.effectId ? `effectId ${done.effectId}.` : then === 'title' ? `The title is ${done.clipIds[0]}.` : '',
-          covered ? `If it can be seen again ${covered.before ? 'before' : 'after'} ${inSeconds(covered.at)}, put a box around it there and call this with goOn.` : '', 'Look at two or three moments to be sure.',
+          covered ? `If it can be seen again ${covered.before ? 'before' : 'after'} ${inSeconds(covered.at)}, put a box around it there and call this with goOn.` : '',
+          odd === undefined ? 'Look at two or three moments to be sure.'
+            : `Look at ${inSeconds(odd)} and a few moments after it. Where it slides off, call this again from there with goOn, a new box and direction "after". The markers named "Look here" are notes about this for the person: remove those that are settled.`,
         ].filter(Boolean).join(' '),
         clipIds: done.clipIds, at: done.from,
       };
+    },
+  }),
+
+  tool({
+    name: 'follow_rest',
+    changes: true,
+    description: 'Goes on hiding what is hidden in a clip already where that clip was made longer afterwards. It knows where those things were last, so there is nothing to point at. Use it after you made such a clip longer, and when a check says that something hidden may show again. New faces in the longer part need hide_faces.',
+    input: z.object({ clipId: id }),
+    title: ({ clipId }) => `Following the rest of "${nameOf(clipId)}"`,
+    async run({ clipId }, { how, signal }) {
+      const { clip } = footage(clipId);
+      const open = clip.effects.filter((e) => {
+        const { before, after } = hiddenBetween(clip, e.id);
+        return e.type === 'spot' && (before || after);
+      });
+      if (!open.length) return { text: 'What is hidden in it was followed to both ends already.', clipIds: [clipId] };
+      const lines: string[] = [];
+      for (const { id: effectId } of open) {
+        const done = await followRest(clipId, effectId, { run: how, signal });
+        if (!done) throw refused();
+        lines.push(`${effectId} goes on from ${inSeconds(done.from)} to ${inSeconds(done.to)}. ${lostWords(done, inSeconds)}`.trim());
+      }
+      return { text: `${lines.join(' ')} Look at two or three moments to be sure.`, clipIds: [clipId] };
     },
   }),
 

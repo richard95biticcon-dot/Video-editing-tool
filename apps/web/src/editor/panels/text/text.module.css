@@ -130,3 +130,31 @@
   padding: 6px;
   color: var(--ai);
 }
+
+/* One style of the project */
+.styling {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0 8px;
+}
+.styling > input {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.sample {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+}
+.stylingNote {
+  padding: 8px 0;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+/* The rows of the Inspector bring their own space at the sides. */
+.stylingRows {
+  margin-inline: -12px;
+}

@@ -5,7 +5,7 @@ import { plural } from '../lib/format';
 /** Whoever waited less than this is still there. Milliseconds. */
 export const LONG = 8000;
 
-const NAMES: Partial<Record<Job['kind'], string>> = { export: 'export', generate: 'file', transcribe: 'transcript' };
+const NAMES: Partial<Record<Job['kind'], string>> = { export: 'export', page: 'page', generate: 'file', transcribe: 'transcript' };
 /** An export is drawn by this window and written by the server. The window's own entry stands for both. */
 export const isLong = ({ kind, id }: Pick<Job, 'kind' | 'id'>): boolean => kind in NAMES && (kind !== 'export' || id.startsWith('here_'));
 export const isActive = ({ status }: Pick<Job, 'status'>): boolean => status === 'queued' || status === 'running';

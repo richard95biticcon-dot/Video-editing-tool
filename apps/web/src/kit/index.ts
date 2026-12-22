@@ -4,6 +4,7 @@ export * from './FontSelect';
 export * from './models';
 export * from './picker';
 export * from './PostCard';
+export * from './Still';
 export * from './TakeTable';
 export * from './TextSample';
 export * from './Thumb';

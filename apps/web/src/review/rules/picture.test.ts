@@ -160,3 +160,17 @@ describe('sharpness', () => {
     expect(film.found('soft')).toEqual([]);
   });
 });
+
+describe('what is hidden', () => {
+  it('may show again where a clip was made longer afterwards', () => {
+    const film = silent();
+    const { clipId } = film.run('add_clip', { assetId: 'broll', at: 1, duration: 3 }) as { clipId: string };
+    const run = Array.from({ length: 360 }, (_, i) => ({ t: i / 30, x: i / 400, y: 0.5, width: 0.1, height: 0.1, turn: 0 }));
+    film.run('hide_spot', { clipId, runs: [run] });
+    expect(film.found('uncovered')).toEqual([]);
+    film.run('trim_clip', { clipId, end: 6 });
+    expect(film.found('uncovered')).toMatchObject([{ severity: 'problem', at: 4, clipIds: [clipId] }]);
+    film.run('trim_clip', { clipId, end: 3.5 });
+    expect(film.found('uncovered')).toEqual([]);
+  });
+});

@@ -1,5 +1,5 @@
 /** Answers "what would this cost" and "make it": picks a model, checks the request, the price and the limits, reserves a place in the library and starts the job. */
-import type { Asset, AssetKind, AssetRole, Capability, Estimate, GenerateRequest, GenerateResponse, ModelInfo } from '@cutroom/core';
+import type { Asset, AssetKind, AssetRole, Capability, Estimate, EstimateRequest, GenerateRequest, GenerateResponse, ModelInfo } from '@cutroom/core';
 import { z } from 'zod';
 import { ServerError, type Services } from '../contracts';
 import { toApiError } from '../errors';
@@ -31,6 +31,10 @@ export const Request = z.object({
   binId: id.nullable().optional(),
   approvedUsd: z.number().min(0).optional(),
 }) satisfies z.ZodType<GenerateRequest>;
+
+export const Question = Request.extend({
+  later: z.strictObject({ inputs: z.array(z.enum(['image', 'endImage'])).max(2), width: z.number().positive(), height: z.number().positive() }).optional(),
+}) satisfies z.ZodType<EstimateRequest>;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The library entry
@@ -123,7 +127,7 @@ export class Generator {
     return listModels(this.options.connections.has, capability);
   }
 
-  async estimate(request: GenerateRequest): Promise<Estimate> {
+  async estimate(request: EstimateRequest): Promise<Estimate> {
     const model = this.pick(request);
     const { reading, price } = await this.read(model, request);
     const estimate = { model: describe(model, this.options.connections.has), usd: price.usd, explain: [price.explain, ...reading.notes].join(' ') };
@@ -153,7 +157,7 @@ export class Generator {
     return pickModel(capability, modelId, settings.value.defaults[capability], connections.has);
   }
 
-  private async read(model: Model, request: GenerateRequest): Promise<{ reading: Reading; price: Quote }> {
+  private async read(model: Model, request: EstimateRequest): Promise<{ reading: Reading; price: Quote }> {
     const reading = await readAsk(model, request, this.options.services.media);
     return { reading, price: quote(reading.ask) };
   }

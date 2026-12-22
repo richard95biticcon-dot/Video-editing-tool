@@ -1,9 +1,9 @@
 /** What needs a look at every frame: following something in the picture, hiding faces and holding a shaky shot still. */
-import { ALONG, STEADY_ZOOM, bestLook, clipEnd, clipSource, clockTime, exactFps, isFollowed, spotPaths, unmeasured, type Appearance, type Clip, type Job, type Keyframe } from '@cutroom/core';
+import { ALONG, STEADY_ZOOM, bestLook, clipEnd, clipSource, clockTime, exactFps, hiddenBetween, isFollowed, unmeasured, type Appearance, type Clip, type Job } from '@cutroom/core';
 import { Check, Crosshair, ScanFace, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
-import { follow, footageUnder, hideFaces, lastSeen, lostWords, peopleIn, steady, type Followed, type Use } from '../../ai/seeing';
+import { follow, followRest, footageUnder, hideFaces, lastSeen, lostWords, peopleIn, steady, type Followed, type Use } from '../../ai/seeing';
 import { plural } from '../../lib/format';
 import { facePictures } from '../../local';
 import { showError, toast, useApp } from '../../state/app';
@@ -66,14 +66,13 @@ function Looking({ clips, ai }: { clips: Clip[]; ai?: boolean }) {
 
 /** Says what came of it, and offers what to do next. */
 function tell(what: string, done: Followed, again?: () => void): void {
-  const covered = done.lost.find((l) => l.why === 'covered');
+  const covered = done.lost.find((l) => l.why === 'covered' && l.back === undefined);
+  const [odd] = done.unsure;
+  const go = (at: number) => seek(Math.round(at * exactFps(getSequence().fps)));
   toast(`${what} from ${clockTime(done.from)} to ${clockTime(done.to)}.`, {
-    tone: 'ok', life: 12000, detail: lostWords(done),
-    action: covered && again
-      ? { label: 'Mark it again there', run: () => {
-        seek(covered.at * exactFps(getSequence().fps));
-        again();
-      } }
+    tone: odd === undefined ? 'ok' : 'info', life: 12000, detail: lostWords(done),
+    action: covered && again ? { label: 'Mark it again there', run: () => { go(covered.at); again(); } }
+      : odd !== undefined ? { label: 'Look there', run: () => go(odd) }
       : { label: 'Undo', run: undo },
   });
 }
@@ -88,13 +87,6 @@ function Follower({ name, from, to, onGoOn, end, onEnd }: { name: string; from: 
       <IconButton size="sm" label={end} icon={<X size={13} />} onClick={onEnd} />
     </div>
   );
-}
-
-/** The frames of the timeline in which something can be seen. A size of 0 hides it. */
-function shownBetween(clip: Clip, sizes: Keyframe[] = []): { from: number; to: number } {
-  const last = sizes.findLastIndex((k) => k.v > 0);
-  const [first, gone] = [sizes.find((k) => k.v > 0), sizes[last + 1]];
-  return { from: clip.start + (first?.t ?? 0), to: last >= 0 && gone ? clip.start + gone.t : clipEnd(clip) };
 }
 
 type Ways = 'both' | 'on' | 'back';
@@ -112,10 +104,10 @@ const DOES: { value: Does; label: string; about: string }[] = [
   { value: 'title', label: 'Put a title on it', about: 'A label that stays with it.' },
 ];
 const DONE: Record<Does, string> = { blur: 'Blurred', pixels: 'Pixelated', solid: 'Covered', mask: 'Shown alone', title: 'The title follows it' };
-const SHAPES = [{ value: 'oval' as const, label: 'Oval' }, { value: 'box' as const, label: 'Box' }];
+const SHAPES = [{ value: 'box' as const, label: 'Box' }, { value: 'oval' as const, label: 'Oval' }];
 
 /** What was chosen last, for the next thing. */
-const useWish = create<{ does: Does; shape: 'oval' | 'box'; words: string }>(() => ({ does: 'blur', shape: 'oval', words: '' }));
+const useWish = create<{ does: Does; shape: 'oval' | 'box'; words: string }>(() => ({ does: 'blur', shape: 'box', words: '' }));
 const wish = useWish.setState;
 
 /** Asks for a box in the picture. Once there is one, its settings and the button that follows what is in it take the place of the first button. */
@@ -162,10 +154,19 @@ function Marking({ by, clips, action, about, why, begin, work, more, film = true
 function Things({ clip, open }: { clip: Clip; open: boolean }) {
   const { does, shape, words } = useWish();
   const film = clip.kind === 'video';
-  const spots = clip.effects.filter((e) => e.type === 'spot');
+  const spots = clip.effects.filter((e) => e.type === 'spot').map((e) => ({ id: e.id, name: DONE[e.params.style as Does] ?? 'Hidden', ...hiddenBetween(clip, e.id) }));
+  const fps = useSequence((s) => exactFps(s.fps));
+  const [busy, start] = useWork(`follow ${clip.id}`);
+  const marking = useMark((s) => s.by === clip.id && s.mark !== null);
+  const rest = marking || busy ? undefined : spots.find((s) => s.before || s.after);
   const masked = clip.mask.shape !== 'none' && isFollowed(clip.keyframes['mask.x'] ?? clip.keyframes['mask.y']);
   const count = spots.length + Number(masked);
   const goOn = (what: string) => startMark(clip.id, { goOn: what, ...(what === 'mask' ? {} : { box: lastSeen(clip.id, what, currentFrame()) }) });
+
+  const followOn = (id: string) => start(async () => {
+    const done = await followRest(clip.id, id);
+    if (done) tell('It goes on', done, () => goOn(id));
+  });
 
   const work = async (ways: { back: boolean; on: boolean }): Promise<boolean> => {
     const { mark, goOn: more } = useMark.getState();
@@ -184,13 +185,16 @@ function Things({ clip, open }: { clip: Clip; open: boolean }) {
     <Group id="seeing.follow" title="Follow something" words="object blur censor pixelate licence license number plate logo hide mask label" open={open} summary={count ? plural(count, 'thing') : undefined}>
       {count > 0 && (
         <Part words="blur mask" className={css.list}>
-          {spots.map((e) => (
-            <Follower
-              key={e.id} name={DONE[e.params.style as Does] ?? 'Hidden'} {...shownBetween(clip, clip.keyframes[spotPaths(e.id)[2]!])} onGoOn={() => goOn(e.id)}
-              end="Show it again" onEnd={() => run('remove_effects', { clipIds: [clip.id], effectId: e.id })}
-            />
+          {spots.map(({ id, name, from, to }) => (
+            <Follower key={id} name={name} from={clip.start + from} to={clip.start + to} onGoOn={() => goOn(id)} end="Show it again" onEnd={() => run('remove_effects', { clipIds: [clip.id], effectId: id })} />
           ))}
           {masked && <Follower name="Mask" from={clip.start} to={clipEnd(clip)} onGoOn={() => goOn('mask')} end="Take the mask away" onEnd={() => run('set_clip', { clipIds: [clip.id], mask: { shape: 'none' } })} />}
+        </Part>
+      )}
+      {rest && (
+        <Part className={making.form}>
+          <p className={making.why}>The clip is longer now than when this was followed. It does not go along {[rest.before && `before ${clockTime((clip.start + rest.from) / fps)}`, rest.after && `after ${clockTime((clip.start + rest.to) / fps)}`].filter(Boolean).join(' and ')}.</p>
+          <Button block onClick={() => followOn(rest.id)}>Follow the rest</Button>
         </Part>
       )}
       <Marking

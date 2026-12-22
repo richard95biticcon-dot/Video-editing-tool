@@ -11,6 +11,7 @@ import { save as saveCaptions } from '../editor/panels/CaptionsPanel';
 import { setEffects } from '../editor/panels/effects/store';
 import { setMedia } from '../editor/panels/media/store';
 import { setText } from '../editor/panels/text/store';
+import { reword } from '../editor/panels/transcript/Differently';
 import { SCOPES, SCOPE_KINDS } from '../editor/preview/plots';
 import { fullScreen } from '../editor/preview/Preview';
 import { toggleScope } from '../editor/preview/Scopes';
@@ -33,9 +34,11 @@ const PAGES: [id: string, label: string, words: string, tab: LeftTab, turn?: () 
   ['sounds', 'Sound effects to choose from', 'sfx free built in', 'audio', () => setAudio({ tab: 'sounds' })],
   ['voice', 'Record your voice', 'voiceover narration recording microphone', 'audio', () => setAudio({ tab: 'record' })],
   ['ideas', 'Ideas for titles', 'hooks offers call to action words lines suggestions', 'text', () => setText({ tab: 'ideas' })],
+  ['title-styles', 'Title styles of this project', 'linked master style follow same look change all titles at once consistent', 'text', () => setText({ tab: 'styles', styling: null })],
   ['luts', 'Looks from .cube files', 'lut luts import own colour table', 'effects', () => setEffects({ tab: 'looks', query: '' })],
   ['speakers', 'Who speaks: names and colours', 'speakers colors people diarization', 'transcript'],
   ['bleep', 'Bleep words', 'swearing swear curse censor beep mute', 'transcript'],
+  ['differently', 'Say it differently', 'change replace fix word words sentence respeak overdub retake rewrite new voice said wrong mistake', 'transcript', () => reword('waiting')],
 ];
 
 export const panels = (): Entry[] => under('Panels', PanelLeft, [
@@ -86,7 +89,7 @@ const heard = (clip: Clip): boolean => hasSound(getProject(), clip);
 const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) => boolean][] = [
   ['frame', 'Position and size', 'transform place scale zoom rotate flip mirror opacity transparency blend mode multiply center centre fit fill frame pip picture in picture', seen], ['frame.crop', 'Crop', 'trim edges cut off', isMedia],
   ['frame.stretch', 'Stretch and anchor', 'anchor point pivot squeeze width height', seen], ['text', 'Text settings', 'font size letters weight bold capitals uppercase align center centre colour color gradient fill tracking spacing line height import own font', written],
-  ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['speed', 'Speed', 'slow motion fast time ramp duration', hasSpeed],
+  ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['text.behind', 'Words behind the person', 'text depth layer 3d in front of subject product cut out sandwich', written], ['speed', 'Speed', 'slow motion fast time ramp duration', hasSpeed],
   ['color', 'Colour', 'color grade lumetri correct exposure brightness contrast white balance temperature saturation', graded], ['color.wheels', 'Colour wheels', 'color lift gamma gain shadows midtones highlights', graded], ['color.curves', 'Curves', 'color rgb luma contrast', graded], ['color.hues', 'Hues', 'color hsl secondary single range', graded],
   ['sound', 'Sound', 'volume audio gain louder quieter fade pan channels stereo mono left right compressor compress even out dynamics', heard], ['sound.repair', 'Repair a voice', 'noise reduction hum echo reverb de-esser sibilance clean denoise', heard], ['sound.tone', 'Equaliser', 'eq equalizer bass treble tone', heard],
   ['motion', 'Motion', 'animate entrance exit camera ken burns', seen], ['seeing.steady', 'Steady the shot', 'stabilise stabilize shake shaky warp handheld smooth', film],
@@ -96,7 +99,7 @@ const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) 
 ];
 const LINE_PARTS: [id: string, label: string, words: string][] = [
   ['seq.frame', 'Frame, size and frame rate', 'resolution aspect ratio fps background colour safe zone'], ['seq.sound', 'Loudness of the whole timeline', 'master volume lufs normalise'],
-  ['seq.markers', 'All markers', 'notes chapters to do list'], ['seq.versions', 'Versions of this timeline', 'variants formats shapes hooks update'],
+  ['seq.notes', 'Notes', 'feedback comments client review approval'], ['seq.markers', 'All markers', 'notes chapters to do list'], ['seq.versions', 'Versions of this timeline', 'variants formats shapes hooks update'],
 ];
 
 export function inspector(): Entry[] {

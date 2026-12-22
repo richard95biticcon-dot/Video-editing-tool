@@ -3,6 +3,7 @@ import type { Asset, AssetRole } from '@cutroom/core';
 import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
+import { notesIn, openArrivals } from '../notes/store';
 import { isPack } from '../pack/open';
 import { showError, toast, useApp } from './app';
 import { getProject, importAssets, useProjectStore } from './project';
@@ -79,6 +80,13 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
         try {
           if (await isPack(file)) {
             skipped.push({ name: file.name, reason: 'It is a whole project. Go to the start page and open it there.' });
+            drop(id);
+            resolve([]);
+            return;
+          }
+          const notes = await notesIn(file);
+          if (notes !== null) {
+            openArrivals(notes);
             drop(id);
             resolve([]);
             return;

@@ -1,6 +1,6 @@
 /** Tools that look things up: the timeline, single clips, the library, what was said, the studios and the marketing library. */
 import {
-  correctedWords, describeAsset, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip, timelineWords,
+  LABEL_COLORS, correctedWords, describeAsset, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip, timelineWords,
   type ClipCandidate, type Project,
 } from '@cutroom/core';
 import {
@@ -146,10 +146,11 @@ export const readingTools = [
       query: z.string().max(200).optional().describe('Words from the name, tags, description or the prompt it was made with.'),
       kind: z.enum(['video', 'audio', 'image', 'lut', 'font']).optional(),
       role: z.string().optional().describe('product, cutout, logo, talking-head, broll, testimonial, screen-recording, voiceover, music, sfx, reference.'),
+      label: z.enum(LABEL_COLORS).optional().describe('The colour somebody marked files with.'),
       limit: z.number().int().min(1).max(200).default(60),
     }),
-    title: ({ query, role, kind }) => (query ? `Looking for "${short(query, 30)}" in the library` : `Going through the ${role ?? kind ?? 'media'} files`),
-    run: ({ query, kind, role, limit }) => material('media library', describeLibrary(getProject(), { ...(query ? { query } : {}), ...(kind ? { kind } : {}), ...(role ? { role } : {}), limit })),
+    title: ({ query, role, kind, label }) => (query ? `Looking for "${short(query, 30)}" in the library` : `Going through the ${label ? `${label} ` : ''}${role ?? kind ?? 'media'} files`),
+    run: ({ query, kind, role, label, limit }) => material('media library', describeLibrary(getProject(), { ...(query ? { query } : {}), ...(kind ? { kind } : {}), ...(role ? { role } : {}), ...(label ? { label } : {}), limit })),
   }),
 
   tool({

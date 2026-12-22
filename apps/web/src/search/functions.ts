@@ -1,12 +1,14 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
-import { clipEnd, findClip, mainTrack } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, Bot, Command, Copy, FolderInput, Gauge, Home, Import, Keyboard, KeyRound, Layers, Link, ListChecks, ListVideo, Megaphone, MousePointerClick, Palette, PanelLeft, PenLine, Scissors, Settings2, Sparkles, Video, type LucideIcon } from 'lucide-react';
+import { clipEnd, findClip, mainTrack, openRemarks } from '@cutroom/core';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Command, Copy, FolderInput, Gauge, Home, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Palette, PanelLeft, PenLine, Scissors, Settings2, Sparkles, Tags, Video, type LucideIcon } from 'lucide-react';
 import { openBrandKit } from '../brandkit';
 import { selectedIds, targets } from '../editor/actions';
 import { openCameras } from '../editor/cameras/CamerasDialog';
 import { balanceNow } from '../editor/panels/audio/Mixer';
 import { GROUPS } from '../editor/panels/generate/jobs';
 import { controls } from '../editor/panels/media/SourceViewer';
+import { tidyUp } from '../editor/panels/media/actions';
+import { hasLayers } from '../editor/panels/media/layers/work';
 import { setMedia } from '../editor/panels/media/store';
 import { openPaper } from '../editor/paper/PaperDialog';
 import { EDITOR_SHORTCUTS, APP_SHORTCUTS } from '../editor/shortcuts';
@@ -14,11 +16,14 @@ import { openShorter } from '../editor/shorter/ShorterDialog';
 import { clipEntries } from '../editor/timeline/menus';
 import { sequenceEntries } from '../editor/timeline/Toolbar';
 import { trackMenu } from '../editor/timeline/TrackHeader';
+import { openPage } from '../export/showing';
 import { ACTIONS } from '../keys/catalog';
 import { go, type Mode } from '../lib/router';
+import { askAboutNotes, openArrivals, showNotes } from '../notes/store';
 import { record } from '../record';
 import { versionEntries } from '../shelf';
-import { openWindow } from '../shelf/windows';
+import { lacks } from '../shelf/take';
+import { openWindow, saveThis } from '../shelf/windows';
 import { openSettings, type SettingsPage } from '../state/app';
 import { getProject, getSequence, run, select } from '../state/project';
 import { useTransport } from '../state/transport';
@@ -148,7 +153,10 @@ const ai = (mode: Mode): Entry[] => [
     { id: 'cut.paper', label: 'Cut on paper', detail: 'Choose what was said, line by line, and get a timeline from it.', words: 'edit first rough cut transcript interview takes assembly order', run: () => on('edit', () => openPaper()) },
     { id: 'cut.cameras', label: 'One cut from several cameras', detail: 'Lined up by their sound. The picture goes to whoever speaks.', words: 'multicam multi camera sync angle switch podcast', run: () => on('edit', () => openCameras()) },
   ]),
-  ...under('With AI', Sparkles, [{ id: 'ai.ask', label: 'Write to the copilot', words: 'chat assistant claude help question', ai: true, run: () => askCopilot('') }]),
+  ...under('With AI', Sparkles, [
+    { id: 'ai.ask', label: 'Write to the copilot', words: 'chat assistant claude help question', ai: true, run: () => askCopilot('') },
+    { id: 'ai.notes', label: 'Let the copilot do the notes', detail: 'One after the other, and it marks what it has done.', words: 'feedback comments client changes revision work through', ai: true, blocked: !openRemarks(getSequence()).length && 'No note on this timeline is open.', run: () => on('edit', () => askAboutNotes()) },
+  ]),
 ];
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -168,6 +176,12 @@ function places(mode: Mode): Entry[] {
   const { id, name, kind } = getProject();
   const project = { id, name, kind };
   const bring = (folder: boolean) => () => void pickAndImport({ folder }).catch(reportImport);
+  const tidy = (what: 'doubles' | 'roles') => () => on('edit', () => {
+    openLeft('media');
+    tidyUp(what);
+  });
+  const designs = Object.values(getProject().assets).filter(hasLayers);
+  const apart = 'photoshop psd layers layered design designer separate split extract product cut out';
   return [
     ...under('Settings', Settings2, PAGES.map(([page, label, words, icon]) => ({ id: `settings.${page}`, label: `Settings: ${label}`, words: `preferences options ${words}`, icon, run: () => openSettings(page) }))),
     ...under('Go to', AppWindow, [
@@ -183,9 +197,20 @@ function places(mode: Mode): Entry[] {
         openLeft('media');
         setMedia({ dialog: { type: 'link' } });
       }) },
+      { id: 'project.doubles', label: 'Find doubles in the library', detail: 'Files that show or play the same.', words: 'duplicate copy twice same similar takes clean tidy up space media', icon: Copy, run: tidy('doubles') },
+      { id: 'project.roles', label: 'Say what each file is', detail: 'B-roll, talking to camera, product and so on.', words: 'sort tag label role describe classify organise organize tidy up media library', icon: Tags, run: tidy('roles') },
+      ...designs.slice(0, 8).map((file): Row => ({ id: `project.layers.${file.id}`, label: `Take the layers of "${file.name}" apart`, detail: 'Each layer or group as a picture, and back together on the timeline.', words: apart, icon: Layers, run: () => on('edit', () => {
+        openLeft('media');
+        setMedia({ dialog: { type: 'layers', id: file.id } });
+      }) })),
+      ...(designs.length ? [] : [{ id: 'project.layers', label: 'Take the layers of a Photoshop file apart', words: apart, icon: Layers, blocked: 'Import a Photoshop file first.', run: () => {} }]),
       { id: 'project.record', label: 'Record the camera, the screen or a voice', words: 'recording webcam microphone voiceover capture teleprompter', icon: Video, run: record },
       { id: 'project.brand', label: 'Brand kit', detail: 'Logo, colours, fonts and voice, used by titles, captions and the AI.', words: 'branding colors tone spelling words style guide', icon: Palette, run: openBrandKit },
+      { id: 'project.product', label: 'Keep this product for the next project', detail: 'Its facts, offer, proof, people and pictures.', words: 'save product library catalogue catalog reuse again other projects ads shelf yours brief', icon: BookmarkPlus, blocked: lacks('product', getProject(), getSequence(), []) ?? false, run: () => saveThis('product') },
       { id: 'project.check', label: 'Check for problems before it goes out', detail: 'The export window lists them.', words: 'review platform rules policy compliance safe zones claims loudness mistakes warnings', icon: ListChecks, run: () => openExport() },
+      { id: 'project.show', label: 'Show it to someone', detail: 'One file with finished videos in it. Notes and approvals come back.', words: 'client customer feedback review link approve approval sign off comments send share page html proof', icon: MessageSquareShare, run: () => openPage() },
+      { id: 'project.notes', label: 'Notes on this timeline', detail: 'What should change, each at its moment, beside the picture.', words: 'feedback comments client review approval annotations remarks list', icon: MessageSquareText, run: () => on('edit', showNotes) },
+      { id: 'project.arrivals', label: 'Add notes that came back', detail: 'A file or a text from somebody you sent a page to.', words: 'client customer feedback comments review approval import read answer paste', icon: Inbox, run: () => openArrivals() },
       { id: 'project.name', label: 'Rename this project', words: 'name title', icon: PenLine, run: () => document.querySelector<HTMLElement>('input[aria-label="Project name"]')?.focus() },
       { id: 'project.version', label: 'Save a version', words: 'snapshot backup history', icon: Copy, run: () => openWindow({ type: 'version', project }) },
       ...flat(versionEntries(project)).map((e): Row => ({ id: `project.${e.label}`, label: e.label === 'Versions' ? 'Versions of this project' : e.label, words: 'project backup snapshot restore history template package archive', icon: Copy, run: e.run })),

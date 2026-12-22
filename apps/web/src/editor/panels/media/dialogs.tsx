@@ -9,9 +9,12 @@ import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { openGenerate, type MakeDraft } from '../../../state/view';
 import { Button, Chips, Dialog, Field, Input, Select, TextArea, Toggle } from '../../../ui';
 import { addLines, allFiles, currentFolder, goToUse, isLink, moveTo, removeNow, setRole } from './actions';
+import { LayersDialog } from './layers/LayersDialog';
 import { KINDS, ROLES, binPath, byName, rightsState, summariseUses, usesOf } from './listing';
 import css from './media.module.css';
 import { setMedia, useMedia } from './store';
+import { Doubles } from './tidy/Doubles';
+import { Roles } from './tidy/Roles';
 
 const close = (): void => void setMedia({ dialog: null });
 
@@ -20,6 +23,9 @@ export function MediaDialogs() {
   if (dialog?.type === 'link') return <LinkDialog />;
   if (dialog?.type === 'delete') return <DeleteDialog ids={dialog.ids} />;
   if (dialog?.type === 'details') return <DetailsDialog ids={dialog.ids} />;
+  if (dialog?.type === 'doubles') return <Doubles ids={dialog.ids} />;
+  if (dialog?.type === 'roles') return <Roles ids={dialog.ids} />;
+  if (dialog?.type === 'layers') return <LayersDialog id={dialog.id} />;
   return null;
 }
 

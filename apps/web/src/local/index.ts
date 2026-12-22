@@ -50,10 +50,10 @@ export async function cutOutObject(asset: Asset, points: CutPoint[], work: Work)
   });
 }
 
-/** Separates people from the background of a video. Returns a grayscale H.264 MP4 whose frames have the same times as the picture. */
-export async function mattePerson(asset: Asset, work: Work): Promise<Blob> {
+/** Separates people from the background of a video, or of a part of it. Returns a grayscale H.264 MP4 whose frames have the same times as the picture. */
+export async function mattePerson(asset: Asset, work: Work, part?: Range): Promise<Blob> {
   const { full, proxy } = filmOf(asset);
-  return once(matte(), work, ({ call }) => call('matte', [full, proxy], work.progress));
+  return once(matte(), work, ({ call }) => call('matte', [full, proxy, part], work.progress));
 }
 
 /** Where faces are and how much each mouth moves, for reframing that follows whoever speaks. In a video only these parts are looked at. */

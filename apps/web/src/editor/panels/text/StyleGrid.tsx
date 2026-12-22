@@ -7,6 +7,7 @@ import { TextArea, Tip } from '../../../ui';
 import { useSelectedClips } from '../../properties';
 import { Card, Cards, PanelBody, Section } from '../parts';
 import { addTitle, restyle, titleDrag } from './place';
+import { ProjectStyles } from './ProjectStyles';
 import { setText, useText } from './store';
 import css from './text.module.css';
 import { TitlePicture, useFontLoads } from './TitlePicture';
@@ -26,6 +27,7 @@ export function StyleGrid() {
         <TextArea rows={2} value={words} aria-label="Your words" placeholder="Your words, to see them in every style" onChange={(e) => setText({ words: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
         {words && <p>Stars colour a word: *like this*</p>}
       </div>
+      <ProjectStyles words={shown} fonts={fonts} />
       <YourTitles words={shown} titles={titles} />
       {Object.entries(GROUPS).map(([group, title]) => (
         <Section key={group} title={title} fold={`text ${group}`}>

@@ -22,6 +22,7 @@ import { HeadBar, Name, type Finding } from './Head';
 import css from './inspector.module.css';
 import { SequenceJobs } from './Jobs';
 import { MARKER_KINDS } from './marks';
+import { NotesSection } from './Notes';
 import { Part, Section, foldAll } from './section';
 
 const live = (key: string, input: CommandInput<'set_sequence'>): void => liveEdit(`sequence ${key}`, [{ name: 'set_sequence', input }]);
@@ -36,6 +37,7 @@ export function SequencePanel() {
       <FrameSection seq={seq} />
       <SoundSection seq={seq} />
       <RangeSection seq={seq} />
+      <NotesSection />
       <MarkerSection markers={seq.markers} fps={exactFps(seq.fps)} />
       <VersionSection seq={seq} />
     </>
@@ -147,9 +149,9 @@ function RangeSection({ seq }: { seq: Sequence }) {
 }
 
 function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
-  const sorted = useMemo(() => [...markers].sort((a, b) => a.at - b.at), [markers]);
+  const sorted = useMemo(() => markers.filter((m) => !m.feedback).sort((a, b) => a.at - b.at), [markers]);
   return (
-    <Section id="seq.markers" title="Markers" words="notes chapters to do" summary={markers.length || undefined} aside={<IconButton size="sm" label="Add a marker at the playhead" shortcut="edit.marker" icon={<Flag size={13} />} onClick={addMarker} />}>
+    <Section id="seq.markers" title="Markers" words="notes chapters to do" summary={sorted.length || undefined} aside={<IconButton size="sm" label="Add a marker at the playhead" shortcut="edit.marker" icon={<Flag size={13} />} onClick={addMarker} />}>
       <Part words={sorted.map((m) => m.name).join(' ')}>
         {!sorted.length && <p className={css.note}>Notes at a moment of the video. Drop them while it plays{withKeys('edit.marker')}.</p>}
         <div className={css.list}>

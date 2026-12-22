@@ -10,7 +10,7 @@ import { getProject } from '../state/project';
 import { Button, Dialog, Field, Input, Spinner, TextArea, Toggle } from '../ui';
 import { drawDraft, putOnShelf, saveFirst, type Draft } from './actions';
 import css from './shelf.module.css';
-import { ShownBrand, ShownCaptions, ShownEffects, ShownLook, ShownTitle, Stored } from './Shown';
+import { ShownBrand, ShownCaptions, ShownEffects, ShownLook, ShownProduct, ShownTitle, Stored } from './Shown';
 import { useShelf } from './store';
 import { Versions } from './VersionsWindow';
 import { closeWindow, openWindow, useWindow, type OfProject, type Window } from './windows';
@@ -90,16 +90,17 @@ function Naming({ title, about, name: first, placeholder, note: before = '', not
 // ---------------------------------------------------------------------------------------------------------------------
 // Putting something on the shelf
 
-const TITLE: Record<ShelfKind, string> = { caption: 'Save this caption style', title: 'Save this title style', look: 'Save this look', effects: 'Save these effects', piece: 'Save these clips as a piece', brand: 'Save this brand kit', template: 'Save this project as a template' };
+const TITLE: Record<ShelfKind, string> = { caption: 'Save this caption style', title: 'Save this title style', look: 'Save this look', effects: 'Save these effects', piece: 'Save these clips as a piece', brand: 'Save this brand kit', product: 'Keep this product', template: 'Save this project as a template' };
 const ABOUT: Record<ShelfKind, string> = {
   caption: 'Letters, colours, place, and how the spoken word is marked.', title: 'Letters, place and movement. Its words are only kept as an example.', look: 'Every colour setting of this clip, together with its look.',
   effects: 'All effects of this clip, with their settings and animation.', piece: 'The clips with their texts, movement and media, to add to another video in one go.', brand: 'Logo, colours, fonts, tone and voice, for your other projects.',
+  product: 'Its facts, offer, proof, people and pictures. The next project can start with them.',
   template: 'New projects can start from it: its timelines, styles, brand kit and studio settings.',
 };
 /** Where it is found again. */
 const WHERE: Record<Exclude<ShelfKind, 'brand'>, string> = {
   caption: 'It is under "Yours" in Captions, in every project.', title: 'It is under "Yours" in Text, in every project.', look: 'It is under "Yours" in Effects, in every project.', effects: 'It is under "Yours" in Effects, in every project.',
-  piece: 'It is under "Yours" in Elements, in every project.', template: 'The home page offers it when you start something new.',
+  piece: 'It is under "Yours" in Elements, in every project.', product: 'It is under "Yours" in the first step of the Ads studio, in every project.', template: 'The home page offers it when you start something new.',
 };
 
 function Save({ draft }: { draft: Draft }) {
@@ -151,6 +152,7 @@ function Preview({ draft, address }: { draft: Draft; address: string | null | un
     case 'look': return <ShownLook grade={draft.content} assets={Object.values(getProject().assets)} still={person()} />;
     case 'effects': return <ShownEffects effects={draft.content} still={person()} active />;
     case 'brand': return <ShownBrand brand={draft.content} assets={Object.values(getProject().assets)} />;
+    case 'product': return <ShownProduct product={draft.content} assets={Object.values(getProject().assets)} />;
     default: return address === null ? <Spinner /> : <Stored kind={draft.kind} url={address} />;
   }
 }
@@ -185,7 +187,7 @@ function Edit({ item }: { item: ShelfItem }) {
 
 const KEEPS: Record<ShelfKind, string> = {
   caption: 'Captions that use it stay as they are.', title: 'Titles that use it stay as they are.', look: 'Clips that use it stay as they are.', effects: 'Clips that use them stay as they are.', piece: 'Videos that use it stay as they are.',
-  brand: 'Projects that use it keep their brand kit.', template: 'Projects that began with it stay as they are.',
+  brand: 'Projects that use it keep their brand kit.', product: 'Projects that sell it keep everything they know about it.', template: 'Projects that began with it stay as they are.',
 };
 function Delete({ item }: { item: ShelfItem }) {
   const remove = () => {

@@ -55,7 +55,7 @@ Done when a product address and a folder of footage give twelve different ads th
 
 ## 4. The editor
 
-Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **195 built, 70 partly built, 67 not yet, 13 left out on
+Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **253 built, 41 partly built, 38 not yet, 13 left out on
 purpose.** Of the features clips and ads cannot do without, 120 are built, 11 partly, and none is missing.
 
 | Group | What it has to do |

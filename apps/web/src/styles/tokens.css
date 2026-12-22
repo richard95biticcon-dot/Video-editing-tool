@@ -36,6 +36,14 @@
   --clip-adjustment: #5c616d;
   --clip-sequence: #a35c3a;
 
+  --label-red: #ef5f5c;
+  --label-orange: #f0893c;
+  --label-yellow: #f0c640;
+  --label-green: #4fb86a;
+  --label-teal: #37b6b2;
+  --label-blue: #4f8df5;
+  --label-pink: #ee70ae;
+
   --radius-s: 4px;
   --radius: 6px;
   --radius-l: 10px;

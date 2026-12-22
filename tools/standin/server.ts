@@ -12,12 +12,14 @@ import { WebSocketServer } from 'ws';
 import { findTools } from '../../apps/server/src/locate';
 import { tar, untar } from '../../apps/server/src/tar';
 import * as core from '../../packages/core/src/index';
+import { makePoster, posterLayer, posterLayers, takePosterLayer } from './layers';
 import { makeShelf } from './shelf';
 
 const here = dirname(fileURLToPath(import.meta.url));
 /** Made by start.ts, and thrown away without loss. */
 const work = join(here, '.work');
 const media = join(work, 'media');
+await makePoster(media);
 const peaks = new Map<string, Uint8Array>();
 const pcm = (name: string) => {
   const f = new Float32Array(new Uint8Array(readFileSync(join(media, `${name}.pcm`))).buffer);
@@ -43,6 +45,7 @@ function make(kind: core.ProjectKind, name: string): core.Project {
     core.makeAsset({ id: 'ast_music', kind: 'audio', name: 'late night.mp3', duration: 30, hasAudio: true, mime: 'audio/mpeg', sizeBytes: 240429, files: { original: '/media/music.mp3', peaks: '/media/music.peaks' }, role: 'music', bpm: 120, beats: Array.from({ length: 60 }, (_, i) => i * 0.5), binId: 'bin_music' }),
     core.makeAsset({ id: 'ast_voice', kind: 'audio', name: 'voiceover take 2.mp3', duration: 9, hasAudio: true, mime: 'audio/mpeg', sizeBytes: 72533, files: { original: '/media/voice.mp3', peaks: '/media/voice.peaks' }, role: 'voiceover', ai: { provider: 'elevenlabs', model: 'eleven_multilingual_v2', capability: 'voiceover', prompt: 'warm, unhurried', at: Date.now() } as never }),
     core.makeAsset({ id: 'ast_busy', kind: 'video', name: 'big export.mkv', duration: 95, width: 3840, height: 2160, fps: 24, hasAudio: true, status: 'processing', files: {} }),
+    ...(kind === 'clip' ? [] : [core.makeAsset({ id: 'ast_poster', kind: 'image', name: 'Halden launch poster.psd', width: 800, height: 1000, mime: 'image/psd', sizeBytes: statSync(join(media, 'poster.psd')).size, files: { original: '/media/poster.psd', mezzanine: '/media/poster.png', poster: '/media/poster.png' } })]),
     core.makeAsset({ id: 'ast_bad', kind: 'video', name: 'broken clip.mp4', status: 'error', error: 'This file is damaged or is not a video.', files: {} }),
   ];
   const run = (n: string, input: unknown, actor: 'human' | 'ai' = 'human') => { const r = core.runCommand(p, n, input, { actor, transcripts: { ast_wide: transcript('ast_wide') } }); p = r.project; return r.output as Record<string, string>; };
@@ -69,6 +72,8 @@ const projects = new Map((['edit', 'ad', 'clip'] as const).map((k) => [`prj_${k}
 projects.get('prj_edit')!.jobs.push(
   { id: 'job_1', projectId: 'prj_edit', kind: 'generate', title: 'Pour shot, slow push-in', status: 'running', progress: 0.4, createdAt: Date.now() - 40000, updatedAt: Date.now(), provider: 'fal', modelId: 'fal/kling', estimateUsd: 1.18, message: 'Rendering at the vendor' },
   { id: 'job_2', projectId: 'prj_edit', kind: 'export', title: 'Launch film 9x16', status: 'done', progress: 1, createdAt: Date.now() - 400000, updatedAt: Date.now() - 300000, downloadUrl: '/media/tall.mp4', fileName: 'Launch film 9x16.mp4', sizeBytes: 8512000 },
+  { id: 'job_4', projectId: 'prj_edit', kind: 'export', title: 'Launch film 16x9', status: 'done', progress: 1, createdAt: Date.now() - 7600000, updatedAt: Date.now() - 7500000, downloadUrl: '/media/wide.mp4', fileName: 'Launch film 16x9.mp4', sizeBytes: 3120000 },
+  { id: 'job_5', projectId: 'prj_edit', kind: 'export', title: 'Launch film master', status: 'done', progress: 1, createdAt: Date.now() - 9600000, updatedAt: Date.now() - 9500000, downloadUrl: '/media/tall.mp4', fileName: 'Launch film master.mov', sizeBytes: 412000000 },
   { id: 'job_3', projectId: 'prj_edit', kind: 'generate', title: 'Voiceover take 3', status: 'failed', progress: null, createdAt: Date.now() - 500000, updatedAt: Date.now() - 450000, error: { code: 'vendor', message: 'ElevenLabs refused the request: this voice was removed.', hint: 'Pick another voice and try again.' } },
 );
 const provider = (id: core.ProviderId, name: string, unlocks: string, hasKey = false): core.ProviderStatus => ({ id, name, unlocks, keyUrl: `https://example.com/${id}`, keyHint: 'sk-…', hasKey, source: hasKey ? 'saved' : null, last4: hasKey ? '9f2c' : null });
@@ -131,7 +136,7 @@ async function generate(entry: Entry, r: core.GenerateRequest) {
     await wait(1200); move({ progress: 0.6, message: 'Rendering at the vendor' }); await wait(1200);
     if (/\bfail\b/i.test(r.prompt ?? '')) { change(entry, asset.id, { status: 'error', error: 'The vendor refused this.' }); move({ status: 'failed', error: { code: 'vendor', message: 'The vendor refused this.', hint: 'Change the wording and try again.' } }); return; }
     if (transcribing) { spoken.add(asset.id); change(entry, asset.id, { hasTranscript: true }); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
-    else change(entry, asset.id, { ...stand(kind), status: 'ready', ...(r.capability === 'voiceover' ? { hasTranscript: true } : {}), ...(r.capability === 'remove-background' ? { hasAlpha: true, role: 'cutout' } : {}) });
+    else change(entry, asset.id, { ...stand(kind), status: 'ready', ...(r.capability === 'voiceover' ? { hasTranscript: true } : {}), ...(/^remove-(video-)?background$/.test(r.capability) ? { hasAlpha: true, role: 'cutout' } : {}) });
     if (r.capability === 'voiceover') { spoken.set(asset.id, r.prompt ?? ''); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
     move({ status: 'done', progress: 1, costUsd: quote.usd });
   })();
@@ -275,6 +280,7 @@ const server = createServer((req, res) => {
       projects.set(opened.project.id, opened);
       return json(opened);
     }
+    if (parts[1] === 'pages') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(`<h1>${sentPages.get(parts[2]!)?.title.replace(/</g, '&lt;')}</h1><p>The real server puts the videos in here, and everything to write notes on them.`); return; }
     const entry = projects.get(parts[2] ?? '');
     if (!entry) return json({ error: { code: 'not_found', message: 'This project does not exist.' } }, 404);
     if (parts[3] === 'pack') {
@@ -299,6 +305,18 @@ const server = createServer((req, res) => {
       if (parts[4] === 'stock') { const { item } = JSON.parse(body) as { item: core.StockItem }; const asset = core.makeAsset({ id: core.makeId('ast'), name: item.title, kind: 'video', ...stand('video'), role: 'broll', rights: { source: 'Pexels', author: item.author, url: item.pageUrl, license: 'Pexels License' } }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
       if (parts[5] === 'faces') return json({ asset: change(entry, parts[4]!, { faces: JSON.parse(body) }) });
       if (parts[5] === 'retry') return json({ asset: change(entry, parts[4]!, { status: 'processing', error: undefined }) });
+      if (parts[5] === 'layers') {
+        const [fileId, id] = [parts[4]!, Number(parts[6])];
+        if (!parts[6]) return json(await posterLayers(media));
+        if (req.method === 'GET') { const small = await posterLayer(media, id); res.writeHead(small ? 200 : 404, { 'content-type': 'image/png' }); res.end(small); return; }
+        await wait(250);
+        const made = await takePosterLayer(media, fileId, id, join(uploads, `layer-${id}.png`));
+        if (!made) return json({ assets: [], bins: [], skipped: [{ name: 'This layer', reason: 'Nothing of it can be seen in the design.' }] });
+        const taken = receive(entry, new URL(`http://x/?${new URLSearchParams({ name: made.name, path: assetOf(entry, fileId).name.replace(/\.psd$/, '') })}`), made.bytes);
+        const asset = { ...taken.assets[0]!, layer: made.layer, hasAlpha: true };
+        entry.assets.set(asset.id, asset);
+        return json({ ...taken, assets: [asset] });
+      }
       if (parts[5] === 'cutout') { const asset = core.makeAsset({ ...assetOf(entry, parts[4]!), id: core.makeId('ast'), name: url.searchParams.get('name') ?? 'cutout', hasAlpha: true, role: 'cutout' }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
       if (parts[5] === 'analyze') { const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'analyze', title: 'Looking at the footage', status: 'done', progress: 1, createdAt: Date.now(), updatedAt: Date.now(), assetId: parts[4]! }; entry.jobs.push(job); change(entry, parts[4]!, { silences: [[3.2, 4.1], [9, 9.8]], scenes: [6, 12, 18], loudness: -18, beats: Array.from({ length: 48 }, (_, i) => i * 0.5), bpm: 120 }); setTimeout(() => publish({ type: 'job', job }), 200); return json({ job: { ...job, status: 'running', progress: null } }); }
     }
@@ -308,6 +326,18 @@ const server = createServer((req, res) => {
       const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'export', title: r.name, status: 'running', progress: 0, createdAt: Date.now(), updatedAt: Date.now() };
       entry.jobs.push(job); publish({ type: 'job', job }); return json({ job });
     }
+    if (parts[3] === 'pages') {
+      const { id: projectId, activeSequenceId } = entry.project;
+      const [made, videos] = [entry.jobs.filter((j) => j.kind === 'page' && j.status === 'done'), entry.jobs.filter((j) => j.kind === 'export' && j.status === 'done')];
+      if (req.method === 'GET') return json({ made: made.reverse(), pages: Object.fromEntries(made.map((j) => [j.id, sentPages.get(j.id)!])), videos: videos.map((j) => { const wide = /16x9/.test(j.fileName!); const plays = !/mov$/.test(j.fileName!); return { jobId: j.id, sequenceId: activeSequenceId, fileName: j.fileName!, url: j.downloadUrl!, at: j.updatedAt, seconds: wide ? 24 : 12, width: wide ? 1920 : 1080, height: wide ? 1080 : 1920, sizeBytes: j.sizeBytes!, smallBytes: Math.min(plays ? j.sizeBytes! : Infinity, wide ? 6_200_000 : 3_300_000), plays }; }) } satisfies core.ProjectPages);
+      const order = JSON.parse(body) as core.PageOrder;
+      const page: core.SharedPage = { id: core.makeId('pag'), title: order.title, at: Date.now(), videos: order.videos.map(({ name }) => ({ id: core.makeId('vid'), name, sequenceId: activeSequenceId })) };
+      let job: core.Job = { id: core.makeId('job'), projectId, kind: 'page', title: `Page "${order.title}"`, status: 'running', progress: 0.2, message: `Video 1 of ${order.videos.length}`, createdAt: Date.now(), updatedAt: Date.now() };
+      sentPages.set(job.id, page);
+      entry.jobs.push(job); publish({ type: 'job', job });
+      setTimeout(() => { job = { ...job, status: 'done', progress: 1, message: undefined, title: `${order.title}.html`, fileName: `${order.title}.html`, sizeBytes: 9_400_000, downloadUrl: `/api/pages/${job.id}/file`, updatedAt: Date.now() } as core.Job; entry.jobs = entry.jobs.map((j) => (j.id === job.id ? job : j)); publish({ type: 'job', job }); }, 2500);
+      return json({ job, page } satisfies core.PageMade);
+    }
     if (parts.length === 3 && req.method === 'PUT') { const put = JSON.parse(body); if (put.rev !== entry.rev) return json({ error: { code: 'conflict', message: 'Changed elsewhere.' } }, 409); entry.project = put.project; return json({ rev: ++entry.rev }); }
     if (parts.length === 3) return json({ project: { ...entry.project, assets: { ...entry.project.assets, ...Object.fromEntries(entry.assets) } }, rev: entry.rev, jobs: entry.jobs });
     json({ error: { code: 'not_found', message: `The stand-in server has no ${req.method} ${url.pathname}.` } }, 404);
@@ -315,6 +345,7 @@ const server = createServer((req, res) => {
 });
 const outside: core.OutsideStatus = { on: false, command: { program: '/usr/local/bin/node', args: ['/Users/you/Cutroom/scripts/mcp.mjs'], env: {} }, last: { client: 'Claude Code', at: Date.now() - 4 * 60_000 } };
 const saved = new Map<string, core.Transcript>();
+const sentPages = new Map<string, core.SharedPage>();
 const wss = new WebSocketServer({ server, path: '/api/events' });
 wss.on('connection', (socket) => { sockets.add(socket); socket.on('close', () => sockets.delete(socket)); socket.send(JSON.stringify({ type: 'hello', version: 'fixture' })); });
 const port = Number(process.env.PORT ?? 4390);

@@ -39,6 +39,8 @@ interface ViewState {
   /** The searchable list of every clip, beside the timeline. */
   clipList: boolean;
   clipListWidth: number;
+  /** What was said about the video, beside the picture. */
+  notes: boolean;
 }
 
 export const useView = create<ViewState>()(
@@ -46,7 +48,7 @@ export const useView = create<ViewState>()(
     (): ViewState => ({
       leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, copilotWidth: 380, rightWidth: 330, timelineHeight: 340,
       zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1, bypass: false, scopes: [], planFirst: false,
-      clipList: false, clipListWidth: 300,
+      clipList: false, clipListWidth: 300, notes: false,
     }),
     { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, overlay: _overlay, bypass: _bypass, ...rest }) => rest },
   ),

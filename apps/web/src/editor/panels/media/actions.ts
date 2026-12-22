@@ -1,5 +1,5 @@
 /** What the menus, buttons and keys of the library do. Ids can be files and folders mixed. */
-import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole, type ImportResult } from '@cutroom/core';
+import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole, type ImportResult, type LabelColor, type SavedSearch } from '@cutroom/core';
 import { create } from 'zustand';
 import { ensureTranscripts, measure, removeBackground } from '../../../ai/actions';
 import { makeAndWait } from '../../../ai/generate';
@@ -11,7 +11,7 @@ import { currentFrame, seek } from '../../../state/transport';
 import { importFiles, pickFiles, whenUsable } from '../../../state/uploads';
 import { openGenerate, openLeft, showInLibrary } from '../../../state/view';
 import { addToTimeline, targets } from '../../actions';
-import { filesInside, usesOf, type Use } from './listing';
+import { askedFor, filesInside, searchName, usesOf, type Use } from './listing';
 import { setMedia, useMedia } from './store';
 
 /** For work that goes on by itself: a failure is told, never lost. */
@@ -19,8 +19,15 @@ const attempt = (work: Promise<unknown>): void => void work.catch((error) => sho
 
 const filesOf = (ids: readonly string[]): Asset[] => ids.flatMap((id) => getProject().assets[id] ?? []);
 const foldersOf = (ids: readonly string[]): string[] => ids.filter((id) => getProject().bins[id]);
+const searchesOf = (ids: readonly string[]): string[] => ids.filter((id) => getProject().searches?.[id]);
 /** The files among these, with everything that lies inside the folders among them. */
 export const allFiles = (ids: readonly string[]): string[] => [...new Set([...filesOf(ids).map((a) => a.id), ...filesInside(getProject(), foldersOf(ids))])];
+
+/** Opens a window for tidying up. It is about the files that are picked, when there are several, else about all of these. */
+export function tidyUp(type: 'doubles' | 'roles', all: readonly string[] = Object.keys(getProject().assets)): void {
+  const picked = allFiles(useMedia.getState().picked);
+  setMedia({ dialog: { type, ids: picked.length > 1 ? picked : [...all] } });
+}
 
 /** The open folder, or the top one when it has been deleted since. */
 export function currentFolder(): string | null {
@@ -99,13 +106,24 @@ export function newFolder(parentId: string | null, ids: readonly string[] = []):
 
 export function rename(id: string, name: string): void {
   const text = name.trim();
-  const { assets, bins } = getProject();
-  if (!text || text === (assets[id] ?? bins[id])?.name) return;
+  const { assets, bins, searches } = getProject();
+  if (!text || text === (assets[id] ?? bins[id] ?? searches?.[id])?.name) return;
   if (bins[id]) run('set_bin', { binId: id, name: text.slice(0, 120) });
+  else if (searches?.[id]) run('save_search', { searchId: id, name: text.slice(0, 120) });
   else if (assets[id]) run('set_asset', { assetIds: [id], name: text.slice(0, 300) });
 }
 
 export const setRole = (ids: readonly string[], role: AssetRole | null): void => void run('set_asset', { assetIds: allFiles(ids), role });
+
+export const setLabel = (ids: readonly string[], label: LabelColor | null): void => void run('set_asset', { assetIds: allFiles(ids), label });
+
+/** Gives the search that is open in the panel a name of its own, or keeps what was changed about it. */
+export function keepSearch(open?: SavedSearch): void {
+  const { query, filters } = useMedia.getState();
+  const question = { query, filter: askedFor(filters), binId: currentFolder() };
+  const kept = run('save_search', open ? { searchId: open.id, ...question } : { name: searchName(query, filters), ...question });
+  if (kept) setMedia({ search: kept.output.searchId, ...(open ? {} : { renaming: kept.output.searchId }) });
+}
 
 export function toggleFavorite(ids: readonly string[]): void {
   const files = filesOf(ids);
@@ -115,7 +133,7 @@ export function toggleFavorite(ids: readonly string[]): void {
 /** Deletes what nothing depends on at once. Anything else is asked about first, in a window that says where it is used. */
 export function remove(ids: readonly string[]): void {
   const files = allFiles(ids);
-  if (!files.length && !foldersOf(ids).length) return;
+  if (!files.length && !foldersOf(ids).length && !searchesOf(ids).length) return;
   if (usesOf(getProject(), new Set(files)).length || (foldersOf(ids).length && files.length)) setMedia({ dialog: { type: 'delete', ids: [...ids] } });
   else removeNow(ids, true);
 }
@@ -126,10 +144,12 @@ export function removeNow(ids: readonly string[], withContents: boolean): void {
   const { bins } = getProject();
   // Folders inside a deleted folder go too, or they would turn up one level higher.
   const doomed = withContents ? Object.keys(bins).filter((id) => { for (let b: string | null = id; b; b = bins[b]?.parentId ?? null) if (folders.includes(b)) return true; return false; }) : folders;
-  const what = [files.length && plural(files.length, 'file'), folders.length && plural(folders.length, 'folder')].filter(Boolean).join(' and ');
+  const searches = searchesOf(ids);
+  const what = [files.length && plural(files.length, 'file'), folders.length && plural(folders.length, 'folder'), searches.length && plural(searches.length, 'search', 'searches')].filter(Boolean).join(' and ');
   const done = runTogether(`Delete ${what}`, (o) => {
     if (files.length) run('remove_assets', { assetIds: files, removeClips: true }, o);
     for (const binId of doomed) run('remove_bin', { binId }, o);
+    for (const searchId of searches) run('remove_search', { searchId }, o);
   });
   if (!done) return;
   setMedia((s) => ({ picked: s.picked.filter((id) => !ids.includes(id)), lead: null, anchor: null, dialog: null, ...(s.source && files.includes(s.source) ? { source: null, large: false } : {}) }));

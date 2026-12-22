@@ -16,11 +16,12 @@ import { choose, hasType } from '../editor/panels/transitions/apply';
 import { currentCut, selectedCuts, type Cut } from '../editor/panels/transitions/cuts';
 import { clock } from '../lib/format';
 import type { Mode } from '../lib/router';
-import { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, toggleEffects, toggleLook } from '../shelf/actions';
+import { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, applyProduct, toggleEffects, toggleLook } from '../shelf/actions';
 import { wearsEffects, wearsLook } from '../shelf/use';
 import { getProject, getSequence, useProjectStore } from '../state/project';
 import { currentFrame } from '../state/transport';
-import { inEditor, under, type Entry, type Row } from './entries';
+import { goTo } from '../studios/ads/state';
+import { inEditor, on as onPage, under, type Entry, type Row } from './entries';
 import { ALSO } from './names';
 
 /** The clips a look or an effect goes on. */
@@ -39,18 +40,22 @@ const state = (on: boolean, about: string): string => (on ? `${OFF} ${about}` : 
 const NOBODY = 'Select a clip with a picture first, or put the playhead on one.';
 const SILENT = 'There are no captions on this timeline yet.';
 
-/** What the person saved for every project. A brand can be put on anywhere; templates are for starting a project, on the page with all of them. */
+/** What the person saved for every project. A brand and a product can be used anywhere; templates are for starting a project, on the page with all of them. */
 export function yours(items: readonly ShelfItem[], mode: Mode): Entry[] {
   const clips = subjects();
   const nobody = !clips.length && NOBODY;
   const captioned = captionTrack(getSequence())?.clips.length;
   return items.flatMap((item): Entry[] => {
     const row = (words: string, detail: string, run: () => unknown, blocked: Row['blocked'] = false): Entry[] =>
-      inEditor(item.kind === 'brand' ? 'edit' : mode, under('Yours', Bookmark, [{ id: `yours.${item.id}`, label: item.name, detail, words: `own saved ${words} ${item.note ?? ''}`, blocked, run: () => void run() }]));
+      inEditor(item.kind === 'brand' || item.kind === 'product' ? 'edit' : mode, under('Yours', Bookmark, [{ id: `yours.${item.id}`, label: item.name, detail, words: `own saved ${words} ${item.note ?? ''}`, blocked, run: () => void run() }]));
     if (item.kind === 'title') return row('title text style', 'Your title. Goes to the playhead.', () => addSavedTitle(item));
     if (item.kind === 'piece') return row('piece clips', 'Your piece. Goes to the playhead.', () => addPiece(item));
     if (item.kind === 'caption') return row('caption style subtitles', 'Your caption style.', () => applyCaptionStyle(item), !captioned && SILENT);
     if (item.kind === 'brand') return row('brand kit logo colours colors fonts', 'Your brand. Its logo, colours and fonts come into this project.', () => applyBrand(item));
+    if (item.kind === 'product') return row(`product sell advertise ad facts offer price packshot ${item.content!.name} ${item.content!.category}`, 'Your product, with everything you know about it.', () => onPage('ads', () => {
+      goTo('product');
+      void applyProduct(item);
+    }));
     if (item.kind === 'template') return [];
     const on = item.kind === 'look' ? wearsLook(clips, item.content!) : wearsEffects(clips, item.content!);
     return item.kind === 'look' ? row('look colour color grade', on ? OFF : 'Your look.', () => toggleLook(item, subjects(), on), nobody)

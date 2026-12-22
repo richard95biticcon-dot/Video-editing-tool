@@ -3,7 +3,7 @@
  * without a key, and writes down what it found as ordinary edits. Buttons and the copilot both use this.
  */
 import {
-  ROOMY, allClips, appearances, clipEnd, clipSource, clockTime, exactFps, findClip, makeLayer, mergeRanges, pictureOnCanvas, positionOfSourceTime, spotFromCanvas, spotOnCanvas,
+  ROOMY, allClips, appearances, clipEnd, clipSource, clockTime, exactFps, findClip, hiddenBetween, makeLayer, mergeRanges, pictureOnCanvas, positionOfSourceTime, spotFromCanvas, spotOnCanvas,
   takingTurns, unmeasured, type Appearance, type Asset, type Box, type Clip, type Sighting, type Spot, type Track,
 } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
@@ -33,8 +33,10 @@ export interface Followed {
   /** Seconds of the timeline between which it was seen. */
   from: number;
   to: number;
-  /** Where it could not be followed any further, before and after the mark. */
-  lost: { at: number; why: 'left' | 'covered' | 'cut'; before: boolean }[];
+  /** From when on it was out of sight, going away from the mark. Without `back` it was not found again. */
+  lost: { at: number; why: 'left' | 'covered' | 'cut'; before: boolean; back?: number }[];
+  /** Seconds of the timeline from which on it may be something else. */
+  unsure: number[];
 }
 
 type Extra = { run?: RunOptions; signal?: AbortSignal };
@@ -56,15 +58,22 @@ export function footageUnder(frame: number, clipId?: string): Clip | null {
   return (top < 0 ? layers : layers.slice(0, top)).findLast(({ clip }) => clip.kind === 'video')?.clip ?? null;
 }
 
-/** Where something that is hidden already was seen last, up to a frame, as a box to mark it with again. */
-export function lastSeen(clipId: string, effectId: string, frame: number): Box | undefined {
+/** The thing that is hidden in a frame, without the room around it. */
+function hiddenIn(clipId: string, effectId: string, frame: number): Box | undefined {
   const { clip, track, asset } = footage(clipId);
   const seq = getSequence();
+  const layer = makeLayer(clip, track, frame, seq.fps);
+  const spot = layer.clip.effects.find((e) => e.id === effectId)?.params as unknown as Spot | undefined;
+  return spot && spotOnCanvas(pictureOnCanvas(layer, asset, seq), { ...spot, width: spot.width / ROOMY, height: spot.height / ROOMY });
+}
+
+/** Where something that is hidden already was seen last, up to a frame, as a box to mark it with again. */
+export function lastSeen(clipId: string, effectId: string, frame: number): Box | undefined {
+  const { clip } = footage(clipId);
   const sizes = clip.keyframes[`effects.${effectId}.width`]?.filter((k) => k.v > 0) ?? [];
   const seen = sizes.findLast((k) => clip.start + k.t <= frame) ?? sizes[0];
-  const layer = makeLayer(clip, track, seen ? clip.start + seen.t : frame, seq.fps);
-  const spot = layer.clip.effects.find((e) => e.id === effectId)?.params as unknown as Spot | undefined;
-  return spot && { ...spotOnCanvas(pictureOnCanvas(layer, asset, seq), { ...spot, width: spot.width / ROOMY, height: spot.height / ROOMY }), rotation: 0 };
+  const box = hiddenIn(clipId, effectId, seen ? clip.start + seen.t : frame);
+  return box && { ...box, rotation: 0 };
 }
 
 const both = { back: true, on: true };
@@ -75,52 +84,92 @@ export async function follow({ clipId, frame, box }: Marked, use: Use, ways = bo
   const seq = getSequence();
   const layer = makeLayer(clip, track, frame, seq.fps);
   const mark: Sighting = { t: layer.sourceTime, ...spotFromCanvas(pictureOnCanvas(layer, asset, seq), box) };
-  const { run: seen, before, after } = clip.kind === 'image'
-    ? { run: [mark] }
+  const seen = clip.kind === 'image'
+    ? { runs: [[mark]], lost: [], unsure: [] }
     : await runTask({ title: `Following something in ${asset.name}`, kind: 'analyze', assetId: asset.id, ...(signal ? { signal } : {}) }, (work) =>
         followThing(asset, mark, clipSource(clip, seq.fps), clip.reversed ? { back: ways.on, on: ways.back } : ways, work)).done;
+  const { runs } = seen;
   // The clip may have been moved while the film was watched.
   const now = footage(clipId).clip;
   const fps = exactFps(seq.fps);
   const seconds = (t: number) => positionOfSourceTime(now, t, seq.fps) / fps;
-  const lost = [before, after].flatMap((end) => (end ? [{ at: seconds(end.t), why: end.why, before: seconds(end.t) < seconds(mark.t) }] : [])).sort((a, b) => a.at - b.at);
-  const runs = [seen];
+  const lost = seen.lost.map(({ t, why, back }) => ({ at: seconds(t), why, before: seconds(t) < seconds(mark.t), ...(back === undefined ? {} : { back: seconds(back) }) })).sort((a, b) => a.at - b.at);
+  const unsure = seen.unsure.map(({ start, end }) => seconds(start < mark.t ? end : start)).sort((a, b) => a - b);
+  const group: RunOptions = how ?? { group: `follow ${clipId} ${Date.now()}`, groupTitle: use.for === 'title' ? 'Title that follows' : 'Follow something' };
+  const finish = (clipIds: string[], done: { from: number; to: number; effectId?: string }): Followed => {
+    const followed = { clipIds, ...done, lost, unsure };
+    remind(use, followed, group);
+    return followed;
+  };
   // The mark was looked up in the middle of its frame.
   const at = clip.kind === 'image' ? frame / fps : seconds(mark.t) - 0.5 / fps;
   switch (use.for) {
     case 'hide': {
       const { for: _what, ...look } = use;
-      const done = run('hide_spot', { clipId, runs, ...look }, how)?.output;
-      return done ? { clipIds: [clipId], effectId: done.effectId, from: done.from, to: done.to, lost } : null;
+      const done = run('hide_spot', { clipId, runs, ...look }, group)?.output;
+      return done ? finish([clipId], { effectId: done.effectId, from: done.from, to: done.to }) : null;
     }
     case 'mask': {
       const { for: _what, ...look } = use;
-      const done = run('follow_with_mask', { clipId, runs, ...look }, how)?.output;
-      return done ? { clipIds: [clipId], from: done.from, to: done.to, lost } : null;
+      const done = run('follow_with_mask', { clipId, runs, ...look }, group)?.output;
+      return done ? finish([clipId], { from: done.from, to: done.to }) : null;
     }
     case 'pin': {
       const { clipIds, size, turn, goOn = false } = use;
-      const done = run('pin_clips', { clipId, runs, clipIds, at, size, turn, goOn }, how)?.output;
-      return done ? { clipIds, from: done.from, to: done.to, lost } : null;
+      const done = run('pin_clips', { clipId, runs, clipIds, at, size, turn, goOn }, group)?.output;
+      return done ? finish(clipIds, { from: done.from, to: done.to }) : null;
     }
     case 'title': {
-      const group: RunOptions = how ?? { group: `title ${clipId} ${Date.now()}`, groupTitle: 'Title that follows' };
-      const ends = clip.kind === 'image' ? [now.start / fps, clipEnd(now) / fps] : [seconds(seen[0]!.t), seconds(seen[seen.length - 1]!.t) + 1 / fps];
+      const all = runs.flat();
+      const ends = clip.kind === 'image' ? [now.start / fps, clipEnd(now) / fps] : [seconds(all[0]!.t), seconds(all[all.length - 1]!.t) + 1 / fps];
       const [from, to] = [Math.min(...ends), Math.max(...ends)];
       // Above the thing, or below it where there is no room.
       const above = box.cy - box.height / 2 - seq.height * 0.05;
       const y = above > seq.height * 0.06 ? above : box.cy + box.height / 2 + seq.height * 0.05;
       const title = run('add_text', { text: use.text, preset: 'native', style: { size: 40 }, at: from, duration: Math.max(0.5, to - from), x: box.cx / seq.width - 0.5, y: y / seq.height - 0.5, in: null, out: null, loop: null }, group)?.output as { clipId: string } | undefined;
       const done = title && run('pin_clips', { clipId, runs, clipIds: [title.clipId], at }, group)?.output;
-      return done ? { clipIds: [title.clipId], from: done.from, to: done.to, lost } : null;
+      return done ? finish([title.clipId], { from: done.from, to: done.to }) : null;
     }
   }
 }
 
-/** What happened where something was lost, in words. */
-export function lostWords({ lost }: Followed, time = clockTime): string {
-  const words = { left: 'it leaves the picture', covered: 'it is covered or looks too different', cut: 'another shot begins' };
-  return lost.map(({ at, why, before }) => `${before ? 'Before' : 'From'} ${time(at)}: ${words[why]}.`).join(' ');
+const REMINDER = 'Look here: ';
+const FITS = { hide: 'does the blur still fit?', mask: 'does the mask still fit?', pin: 'does it still go along?', title: 'does the title still go along?' };
+
+/** Leaves a note on the timeline wherever somebody should look: where it may be something else by now, and where a blur ends although the thing may still be there. */
+function remind(use: Use, { from, to, lost, unsure }: Followed, how: RunOptions): void {
+  const old = getSequence().markers.filter((m) => {
+    const at = m.at / exactFps(getSequence().fps);
+    return m.kind === 'todo' && m.name.startsWith(REMINDER) && at > from - 0.1 && at < to + 0.1;
+  });
+  if (old.length) run('remove_markers', { markerIds: old.map((m) => m.id) }, how);
+  const notes = unsure.map((at) => ({ at, name: FITS[use.for] }));
+  if (use.for === 'hide') notes.push(...lost.filter((l) => l.why === 'covered' && l.back === undefined).map(({ at, before }) => ({ at, name: before ? 'the blur begins only now, because it was lost before.' : 'the blur ends, because it was lost.' })));
+  for (const { at, name } of notes) run('add_marker', { at: Math.max(0, at), name: REMINDER + name, kind: 'todo' }, how);
+}
+
+/** Goes on with something that is hidden already where the clip was made longer afterwards, from the outermost frames in which its place is known. */
+export async function followRest(clipId: string, effectId: string, { run: how = { group: `rest ${effectId} ${Date.now()}`, groupTitle: 'Follow the rest' }, signal }: Extra = {}): Promise<Followed | null> {
+  let done: Followed | null = null;
+  for (const side of ['after', 'before'] as const) {
+    const { clip } = footage(clipId);
+    const hidden = hiddenBetween(clip, effectId);
+    if (!hidden[side]) continue;
+    const frame = clip.start + (side === 'after' ? hidden.to - 1 : hidden.from);
+    const next = await follow({ clipId, frame, box: hiddenIn(clipId, effectId, frame)! }, { for: 'hide', effectId }, { back: side === 'before', on: side === 'after' }, { run: how, ...(signal ? { signal } : {}) });
+    if (!next) return null;
+    done = done ? { ...next, from: Math.min(done.from, next.from), to: Math.max(done.to, next.to), lost: [...next.lost, ...done.lost], unsure: [...next.unsure, ...done.unsure] } : next;
+  }
+  return done;
+}
+
+/** What happened where something was lost, or where it may be something else, in words. */
+export function lostWords({ lost, unsure }: Followed, time = clockTime): string {
+  const words = { left: 'it is out of the picture', covered: 'it is covered or looks too different', cut: 'another shot is shown' };
+  return [
+    ...lost.map(({ at, why, before, back }) => (back === undefined ? `${before ? 'Before' : 'From'} ${time(at)}: ${words[why]}.` : `From ${time(Math.min(at, back))} to ${time(Math.max(at, back))}: ${words[why]}.`)),
+    ...unsure.map((at) => `At ${time(at)} it no longer looks like what was marked. See whether it still fits there.`),
+  ].join(' ');
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

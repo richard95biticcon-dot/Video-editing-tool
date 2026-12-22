@@ -1,0 +1,161 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.bar > span {
+  flex: 1;
+}
+.wait {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 60px 0 70px;
+  color: var(--text-2);
+}
+.rows {
+  max-height: min(52vh, 480px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 4px 8px;
+}
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+.row:hover,
+.row:focus-within {
+  background: var(--bg-2);
+}
+.row > input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+.row > i,
+.fold {
+  flex: none;
+  width: 18px;
+}
+.fold {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: var(--radius-s);
+  color: var(--text-2);
+}
+.fold:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.fold svg {
+  transition: transform 120ms var(--ease);
+}
+.fold[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.row label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.small {
+  flex: none;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: 52px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  /* Light enough for dark letters, and dark enough for white ones. */
+  background: repeating-conic-gradient(var(--text-3) 0 25%, var(--line-strong) 0 50%) 0 0 / 10px 10px;
+  color: var(--text-3);
+}
+.small:has(svg) {
+  background: var(--bg-3);
+}
+.small img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.text b,
+.text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.text b {
+  font-weight: 500;
+}
+.text b svg {
+  margin-right: 5px;
+  vertical-align: -2px;
+  color: var(--text-3);
+}
+.text small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+.text .lacks {
+  color: var(--warn);
+}
+.row[data-off] .small img,
+.row[data-off] b {
+  opacity: 0.55;
+}
+.eye {
+  flex: none;
+  color: var(--text-3);
+}
+.only {
+  opacity: 0;
+}
+.row:hover .only,
+.row:focus-within .only {
+  opacity: 1;
+}
+.note {
+  margin-top: 10px;
+  color: var(--text-2);
+}
+.shape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--text-2);
+}
+.sum,
+.working {
+  flex: 1;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.working {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.working > :first-child {
+  width: 160px;
+}

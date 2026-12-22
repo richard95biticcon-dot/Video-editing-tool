@@ -1,4 +1,4 @@
-import { captionPreset, emptyBrand, neutralGrade, type ImportResult, type OpenProject, type ProjectBackup, type ShelfItem, type ShelfItemOf, type ShelfUse } from '@cutroom/core';
+import { captionPreset, emptyBrand, emptyProduct, neutralGrade, type ImportResult, type OpenProject, type ProjectBackup, type ShelfItem, type ShelfItemOf, type ShelfUse } from '@cutroom/core';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
@@ -60,15 +60,16 @@ it('keeps a brand kit with its logo, shows both, and brings them into the next p
   expect((await send('GET', item.pictureUrl!)).status).toBe(404);
 });
 
-it('takes styles, looks and effects, and refuses what is none', async () => {
+it('takes styles, looks, effects and products, and refuses what is none', async () => {
   const save = (kind: string, content: unknown) => send('POST', '/api/shelf', JSON.stringify({ kind, projectId: project.id, name: 'Mine', content }));
   const effects = [{ type: 'grain', enabled: true, params: { amount: 0.4 } }];
-  for (const [kind, content] of [['caption', captionPreset('punch')], ['look', neutralGrade()], ['effects', effects]] as const) {
+  const product = { ...emptyProduct(), name: 'Halden pan', price: '$79' };
+  for (const [kind, content] of [['caption', captionPreset('punch')], ['look', neutralGrade()], ['effects', effects], ['product', product]] as const) {
     const answer = await save(kind, content);
     expect(answer.status, kind).toBe(200);
     expect(((await answer.json()) as ShelfItem).content).toEqual(content);
   }
-  for (const [kind, content] of [['caption', { fill: 'red' }], ['look', 'warm'], ['effects', []], ['piece', { from: {} }], ['nothing', {}]] as const) expect((await save(kind, content)).status, kind).toBe(422);
+  for (const [kind, content] of [['caption', { fill: 'red' }], ['look', 'warm'], ['effects', []], ['piece', { from: {} }], ['product', { ...product, name: ' ' }], ['nothing', {}]] as const) expect((await save(kind, content)).status, kind).toBe(422);
   expect((await send('POST', '/api/shelf', JSON.stringify({ kind: 'look', projectId: project.id, name: ' ', content: neutralGrade() }))).status).toBe(422);
   expect((await send('POST', '/api/shelf', JSON.stringify({ kind: 'look', projectId: project.id, name: 'Mine', content: neutralGrade(), picture: 'https://example.com/a.png' }))).status).toBe(422);
 });

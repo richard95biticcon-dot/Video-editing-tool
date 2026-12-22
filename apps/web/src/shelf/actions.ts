@@ -1,15 +1,15 @@
 /** Between the shelf and the open project: saving what was made there, and putting saved things to use, each as one undo step. */
-import { findClip, type CaptionStyle, type Clip, type CommandInput, type CommandName, type Project, type ShelfContents, type ShelfItem, type ShelfItemOf, type ShelfKind } from '@cutroom/core';
+import { findClip, type CaptionStyle, type Clip, type CommandInput, type CommandName, type Product, type Project, type ShelfContents, type ShelfItem, type ShelfItemOf, type ShelfKind } from '@cutroom/core';
 import type { Act } from '../editor/panels/elements/build';
 import { nothingChosen } from '../editor/panels/subject';
 import { api, ApiFailure } from '../lib/api';
-import { showError } from '../state/app';
-import { getProject, getSequence, importAssets, run, runTogether, saveNow, select, unsaved, useProjectStore, type RunOptions } from '../state/project';
+import { showError, toast } from '../state/app';
+import { getProject, getSequence, importAssets, run, runTogether, saveNow, select, undo, unsaved, useProjectStore, type RunOptions } from '../state/project';
 import { clipUnderPlayhead, currentSeconds } from '../state/transport';
 import { pictureOf } from './picture';
 import { savedAs } from './store';
 import { lacks, take, type Takeable, type Taken } from './take';
-import { dressCaptions, putPiece, putTitle, takeOffEffects, wearBrand, wearCaptions, wearEffects, wearLook, wearsEffects, wearTitle, type Place } from './use';
+import { dressCaptions, putPiece, putTitle, takeOffEffects, wearBrand, wearCaptions, wearEffects, wearLook, wearProduct, wearsEffects, wearTitle, type Place } from './use';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Saving
@@ -32,7 +32,7 @@ export function chosenClips(kind: Takeable): Clip[] {
 
 /** Throws with what is missing. */
 export function draftOf(kind: Takeable, clips = chosenClips(kind)): Draft {
-  const missing = lacks(kind, getSequence(), clips);
+  const missing = lacks(kind, getProject(), getSequence(), clips);
   if (missing) throw new ApiFailure('nothing_to_save', `${missing}.`, undefined, 422);
   return { ...take(kind, getProject(), getSequence(), clips), projectId: getProject().id };
 }
@@ -134,3 +134,12 @@ export async function addPiece(item: ShelfItemOf<'piece'>, place: Place = { at: 
 }
 
 export const applyBrand = (item: ShelfItemOf<'brand'>): Promise<boolean> => put(item, `Brand kit "${item.name}"`, wearBrand);
+
+/** What may have changed since a product was kept, to be looked at before an ad says it. Null when nothing can have. */
+export const mayBeOld = ({ price, offer }: Pick<Product, 'price' | 'offer'>): string | null => (price && offer ? 'price and offer' : price ? 'price' : offer ? 'offer' : null);
+
+export async function applyProduct(item: ShelfItemOf<'product'>): Promise<void> {
+  if (!(await put(item, `Product "${item.name}"`, wearProduct))) return;
+  const old = mayBeOld(item.content!);
+  toast(`This project sells "${item.name}" now.`, { tone: 'ok', life: 9000, ...(old ? { detail: `Its ${old} may have changed since you kept it. Check before an ad says it.` } : {}), action: { label: 'Undo', run: undo } });
+}

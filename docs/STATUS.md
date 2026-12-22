@@ -28,11 +28,10 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Other assistants (MCP): Claude Code or the Claude app work in the open project | `scripts/mcp.mjs`, `apps/server/src/outside`, `apps/web/src/ai/agent/outside.ts` | Claude Code connects. A whole conversation with it, and the Claude app, were not tried |
 | Settings, export window, check before export | `apps/web/src/settings`, `export`, `review` | Opening the exported timeline in Premiere or Resolve |
 
-## Under way: the second round (phase 9)
+## The second round (phase 9)
 
-Eight parts, described in `docs/briefs/second-round.md`, and two that came up on the way. The code of all of them is in the repository. Types are clean and
-all 2196 tests pass. "Finished" means: looked at in the page, by hand and through the edits. The others work in large parts, but were not yet gone through
-from start to finish.
+Eight parts, described in `docs/briefs/second-round.md`, and some that came up on the way. "Finished" means: tested, and looked at in the page, by hand and
+through the edits.
 
 | Part | Where | State |
 | - | - | - |
@@ -44,8 +43,20 @@ from start to finish.
 | B. Recording camera and screen, prompter, messages when something is done | `web/src/record`, `web/src/notify` | Finished, with a pretend camera |
 | D. Own keys, search for everything the app can do, more timeline tools, clip list | `web/src/keys`, `web/src/search`, `core/src/commands/tools.ts` | Finished |
 | E. Speakers, captions per speaker, bleep, first cut from the transcript | `core/src/speakers.ts`, `paper.ts`, `web/src/editor/paper` | Finished |
-| F. Follow something, hide faces, steady, match colours, scopes | `core/src/follow.ts`, `steady.ts`, `web/src/ai/seeing.ts`, `web/src/local` | Being finished |
+| F. Follow something, hide faces, steady, match colours, scopes | `core/src/follow.ts`, `steady.ts`, `web/src/ai/seeing.ts`, `web/src/local` | Finished. The face finder has not seen a real face here |
 | G. More versions of an ad at once, tables, post texts, results that come back | `core/src/versions.ts`, `fill.ts`, `results.ts`, `web/src/editor/versions`, `table` | Finished |
+| Library: colours, saved searches, doubles, what each file is | `core/src/commands/finding.ts`, `web/src/editor/panels/media` | Finished. Claude's look at the files only with a pretend answer |
+
+## Under way: the third round
+
+Four parts, described in `docs/briefs/third-round.md`. Their code is in the repository as far as it is written.
+
+| Part | Where | State |
+| - | - | - |
+| K. Photoshop files as layers, products kept for every project, links to shared folders | `server/src`, `web/src/shelf`, `web/src/editor/panels/media` | Being written |
+| L. Titles that change together, words behind the person, music that fits, cover pictures, studio voice | `web/src/editor/panels/text`, `web/src/export` | Being written |
+| M. A page for the client, notes that come back, what changed, comparing takes | `web/src/notes`, `server/src` | Being written |
+| N. Say it differently, make only the bad seconds again, another language, takes for a script | `web/src/ai` | Being written |
 
 ## Next, in this order
 

@@ -2,7 +2,7 @@
  * Exports. The browser draws the frames and mixes the sound; this side turns them into a file. Everything is written in a
  * folder of its own, and the result only gets its final name after its frames were counted.
  */
-import { aiNoteForVideo, makeId, type ApiError, type ExportAck, type ExportFormat, type ExportRequest, type Job } from '@cutroom/core';
+import { aiNoteForVideo, footprintShape, makeId, type ApiError, type ExportAck, type ExportFormat, type ExportRequest, type Job } from '@cutroom/core';
 import { createWriteStream } from 'node:fs';
 import { appendFile, mkdir, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -46,6 +46,7 @@ const requestShape = z.object({
   transport: z.enum(['nv12', 'rgba', 'h264']),
   subtitles: z.string().max(20_000_000).optional(),
   madeWithAi: z.enum(['all', 'part']).optional(),
+  footprint: footprintShape.optional(),
 });
 
 const invalid = (message: string, hint?: string): ServerError => new ServerError('invalid', message, hint, 422);

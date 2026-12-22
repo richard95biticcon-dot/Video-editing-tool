@@ -15,7 +15,7 @@ import { readBody } from './body';
 import { CAPABILITIES, VENDORS } from './catalog';
 import { Claude, anthropic } from './claude';
 import { Connections } from './connections';
-import { Generator, Request } from './generate';
+import { Generator, Question, Request } from './generate';
 import { KeyStore } from './keys';
 import type { Provider, Vendor } from './model';
 import { readProductPage } from './productPage';
@@ -94,7 +94,7 @@ export const createAi: CreateAi = async ({ config, events, jobs, media }) => {
   app.get('/spend', (c) => c.json({ ...spend.summary(), entries: spend.newest(SHOWN_CHARGES) }));
 
   app.get('/ai/models', (c) => c.json(generator.models(z.enum(CAPABILITIES).optional().parse(c.req.query('capability')))));
-  app.post('/ai/estimate', async (c) => c.json(await generator.estimate(await readBody(c, Request))));
+  app.post('/ai/estimate', async (c) => c.json(await generator.estimate(await readBody(c, Question))));
   app.post('/ai/generate', async (c) => c.json(await generator.generate(await readBody(c, Request))));
   app.get('/ai/voices', async (c) => c.json(await voices.list(c.req.query('provider') as ProviderId | undefined)));
   app.post('/ai/voices', async (c) => c.json(await voices.clone(await readBody(c, CloneBody))));

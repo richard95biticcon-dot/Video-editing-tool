@@ -11,7 +11,7 @@ import type { Paths } from './paths';
 interface Saved {
   job: Job;
   state: unknown;
-  /** Taken off the job list. A finished export stays in the list of exports. */
+  /** Taken off the job list. A finished export stays in the list of exports, and a page in that of pages. */
   dismissed?: boolean;
 }
 
@@ -26,7 +26,8 @@ const CANCEL_WAIT_MS = 3_000;
 const KEEP_FINISHED_MS = 14 * 86_400_000;
 
 export const isFinished = (status: JobStatus): boolean => status !== 'queued' && status !== 'running';
-const isExport = ({ job }: Entry): boolean => job.kind === 'export' && job.status === 'done';
+/** Exports, and pages made of them. Their files stay until the person deletes them, so what is known about them stays as well. */
+const isKept = ({ job }: Entry): boolean => (job.kind === 'export' || job.kind === 'page') && job.status === 'done';
 
 export class JobQueue implements Jobs {
   private readonly entries = new Map<string, Entry>();
@@ -66,9 +67,14 @@ export class JobQueue implements Jobs {
     return this.newest((e) => !e.dismissed && (!projectId || e.job.projectId === projectId));
   }
 
-  /** Finished exports of a project, including those taken off the job list. */
-  exports(projectId: string): Job[] {
-    return this.newest((e) => isExport(e) && e.job.projectId === projectId);
+  /** Finished exports or pages of a project, including those taken off the job list. */
+  exports(projectId: string, kind: 'export' | 'page' = 'export'): Job[] {
+    return this.newest((e) => isKept(e) && e.job.kind === kind && e.job.projectId === projectId);
+  }
+
+  /** What was saved with a job for doing its work. */
+  state<S>(id: string): S | undefined {
+    return this.entries.get(id)?.state as S | undefined;
   }
 
   async cancel(id: string): Promise<Job> {
@@ -97,7 +103,7 @@ export class JobQueue implements Jobs {
   async dismiss(id: string): Promise<void> {
     const entry = this.entry(id);
     if (!isFinished(entry.job.status)) throw new ServerError('conflict', 'That job is still running.', 'Cancel it first.', 409);
-    if (isExport(entry)) {
+    if (isKept(entry)) {
       entry.dismissed = true;
       await this.persist(entry);
     } else await this.forget(entry);
@@ -122,7 +128,7 @@ export class JobQueue implements Jobs {
       }
     }
     for (const saved of found.sort((a, b) => a.job.createdAt - b.job.createdAt)) {
-      if (isFinished(saved.job.status) && !isExport(saved) && Date.now() - saved.job.updatedAt > KEEP_FINISHED_MS) await this.forget(saved);
+      if (isFinished(saved.job.status) && !isKept(saved) && Date.now() - saved.job.updatedAt > KEEP_FINISHED_MS) await this.forget(saved);
       else this.entries.set(saved.job.id, { ...saved });
     }
   }

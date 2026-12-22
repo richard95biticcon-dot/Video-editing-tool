@@ -1,5 +1,5 @@
 /** What people look at: is there always something, does it move, is it sharp? */
-import { clipEnd, clipSize, halfShown, handles, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
+import { clipEnd, clipSize, halfShown, handles, hiddenBetween, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
 import type { Edit } from '../../state/project';
 import { during, speaks, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
@@ -10,7 +10,7 @@ const isPicture = ({ clip }: Placed): boolean => clip.kind !== 'caption' && clip
 export const isDrawn = ({ clip }: Placed): boolean => clip.kind === 'text' || clip.kind === 'shape' || clip.kind === 'card';
 
 /** Whether nothing below this clip can be seen. */
-function fillsFrame({ clip }: Placed, c: Context): boolean {
+export function fillsFrame({ clip }: Pick<Placed, 'clip'>, c: Pick<Context, 'project'>): boolean {
   const { transform: t, crop } = clip;
   const asset = clip.assetId ? c.project.assets[clip.assetId] : undefined;
   const whole = clip.opacity === 1 && clip.blend === 'normal' && clip.mask.shape === 'none' && !clip.key.enabled && !Object.keys(clip.keyframes).length;
@@ -131,6 +131,19 @@ const standstill: Rule = (c) => {
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Privacy
+
+/** A face or a number plate is hidden for as long as it was followed. A clip that was made longer later shows more. */
+const uncovered: Rule = (c) => c.shown.flatMap(({ clip }) => clip.effects.flatMap((effect): Finding[] => {
+  const { to, before, after } = hiddenBetween(clip, effect.id);
+  if (effect.type !== 'spot' || !effect.enabled || !(before || after)) return [];
+  return [{
+    id: `uncovered:${clip.id}:${effect.id}`, severity: 'problem', area: 'picture', title: 'Something hidden may show again', at: c.seconds(clip.start + (before ? 0 : to)), clipIds: [clip.id],
+    detail: `${quote(clip.name)} was made longer after something in it was hidden. From here it is not followed. Select the clip, and press Follow the rest under Follow and steady in the Inspector.`,
+  }];
+}));
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Sharpness
 
 /** Output pixels per source pixel. HD footage filling an upright frame is at 1.8 and still looks fine. */
@@ -171,4 +184,4 @@ const enlarged: Rule = (c) => {
   });
 };
 
-export const pictureRules: Rule[] = [gaps, scraps, standstill, enlarged];
+export const pictureRules: Rule[] = [gaps, scraps, standstill, uncovered, enlarged];

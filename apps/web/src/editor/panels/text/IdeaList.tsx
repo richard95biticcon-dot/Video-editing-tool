@@ -1,4 +1,4 @@
-import { TITLE_PRESETS } from '@cutroom/core';
+import { TITLE_PRESETS, titleStyles } from '@cutroom/core';
 import { Paintbrush, PencilLine, Sparkles, Square, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef } from 'react';
 import { endDrag, startDrag } from '../../../lib/drag';
@@ -33,9 +33,12 @@ export function IdeaList() {
   const key = `${project.id} ${purpose}`;
   const mine = written[key] ?? [];
   const busy = writing === key;
+  const looks = useMemo(() => [...titleStyles(project).map(({ id, name, style }) => ({ value: id, label: name, about: 'Style of this project', style: { fontFamily: `'${style.font}'`, fontWeight: style.weight } })), ...STYLES], [project.textStyles]);
+  // The one that was chosen can be a style of another project, or gone.
+  const look = looks.some((l) => l.value === styles[purpose]) ? styles[purpose] : 'headline';
   const { product } = ad;
 
-  const row = (idea: Idea) => <IdeaRow key={idea.text} idea={idea} preset={styles[purpose]} titles={titles} warning={kind === 'ad' && !hasBlank(idea.text) ? objection(idea.text, ad.platforms) : null} />;
+  const row = (idea: Idea) => <IdeaRow key={idea.text} idea={idea} preset={look} titles={titles} warning={kind === 'ad' && !hasBlank(idea.text) ? objection(idea.text, ad.platforms) : null} />;
   return (
     <PanelBody>
       <div className={css.ask}>
@@ -48,7 +51,7 @@ export function IdeaList() {
           {busy
             ? <Button icon={<Square size={12} />} onClick={stopWriting}>Stop writing</Button>
             : <Button variant="ai" icon={<Sparkles size={14} />} onClick={() => writeTitles(purpose) || field.current?.focus()}>{mine.length ? 'Write 6 more' : 'Write 6 for me'}</Button>}
-          <Select label="Style for new titles" value={styles[purpose]} options={STYLES} onChange={(id) => setText({ styles: { ...styles, [purpose]: id } })} className={css.style!} />
+          <Select label="Style for new titles" value={look} options={looks} onChange={(id) => setText({ styles: { ...styles, [purpose]: id } })} className={css.style!} />
         </div>
       </div>
       {(mine.length > 0 || busy) && (
@@ -72,7 +75,7 @@ const words = (text: string) => text.split(/(\*[^*]+\*)/).map((part, i) => (part
 
 function IdeaRow({ idea, preset, titles, warning }: { idea: Idea; preset: string; titles: string[]; warning: string | null }) {
   const blank = hasBlank(idea.text);
-  const edit = () => setText({ tab: 'styles', words: idea.text });
+  const edit = () => setText({ tab: 'styles', styling: null, words: idea.text });
   const use = () => (blank ? edit() : addTitle(idea.text, preset));
   return (
     <div className={css.idea}>

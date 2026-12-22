@@ -328,7 +328,7 @@ export class Painter {
       frame: { x: (frame.x - x) / pixel, y: (frame.y - y) / pixel, width: frame.width / pixel, height: frame.height / pixel },
       picture: chainMaps(pictureInBox(layer.clip, layer.sourceTime), { x: [box.width / pixel, 0, (-box.width / 2 - x) / pixel], y: [0, box.height / pixel, (-box.height / 2 - y) / pixel] }),
       ends: cutout ? ALL_SIDES : framed ? NO_SIDES : sides,
-      px: unit / pixel, framePx: line / pixel, time: layer.time, tick: layer.frame, fps: stage.fps,
+      px: unit / pixel, framePx: line / pixel, time: layer.time, tick: layer.frame + (layer.clip.front?.into ?? 0), fps: stage.fps,
     };
     const become = (next: Layer2D) => {
       gpu.release(current);

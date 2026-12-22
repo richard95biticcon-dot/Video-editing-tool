@@ -1,7 +1,7 @@
 /** What the menus of a clip and of a project offer for the shelf. */
 import type { Clip, ShelfItem } from '@cutroom/core';
 import { History, LayoutTemplate, Package } from 'lucide-react';
-import { getSequence } from '../state/project';
+import { getProject, getSequence } from '../state/project';
 import type { MenuEntry } from '../ui';
 import { lacks, type Takeable } from './take';
 import { openWindow, saveAsTemplate, saveThis, type OfProject } from './windows';
@@ -11,7 +11,7 @@ const AS: [Takeable, string][] = [['piece', 'As a piece…'], ['title', 'Its tit
 /** For the selected clips. */
 export function saveEntry(clips: Clip[]): MenuEntry {
   const seq = getSequence();
-  return { label: 'Save for every project', items: AS.filter(([kind]) => !lacks(kind, seq, clips)).map(([kind, label]) => ({ label: kind === 'piece' && clips.length > 1 ? 'Together, as a piece…' : label, run: () => saveThis(kind) })) };
+  return { label: 'Save for every project', items: AS.filter(([kind]) => !lacks(kind, getProject(), seq, clips)).map(([kind, label]) => ({ label: kind === 'piece' && clips.length > 1 ? 'Together, as a piece…' : label, run: () => saveThis(kind) })) };
 }
 
 /** For one thing on the shelf. */

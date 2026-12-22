@@ -81,13 +81,14 @@ export function clipAtFrame(clip: Clip, frame: number): Clip {
 export function makeLayer(clip: Clip, track: Track, timelineFrame: number, fps: number): Layer {
   const frame = timelineFrame - clip.start;
   const inside = Math.min(clip.duration - 1, Math.max(0, frame));
+  const { into, length } = clip.front ?? { into: 0, length: clip.duration };
   return {
     clip: clipAtFrame(clip, frame),
     track,
     frame,
-    time: framesToSeconds(frame, fps),
+    time: framesToSeconds(frame + into, fps),
     sourceTime: sourceTimeAt(clip, frame, fps),
-    motion: motionState(clip, inside),
+    motion: motionState(clip.front ? { ...clip, duration: length } : clip, inside + into),
   };
 }
 

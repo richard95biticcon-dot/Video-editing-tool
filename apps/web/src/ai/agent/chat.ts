@@ -408,7 +408,7 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
     const step = steps.get(tool_use_id)!;
     /** `problem` is what the person reads. Ids and hints on what to call instead are for Claude. */
     const failed = (text: string, problem = text) => {
-      change(step, { state: 'failed', problem: problem.replace(/ ?"?\b(?:ast|bin|clp|seq|trk|job)_\w+"?/g, '') });
+      change(step, { state: 'failed', problem: problem.replace(/ ?"?\b(?:ast|bin|clp|seq|trk|mrk|job)_\w+"?/g, '') });
       results.push({ type: 'tool_result', tool_use_id, is_error: true, content: text });
     };
     const stopped = (text: string) => {

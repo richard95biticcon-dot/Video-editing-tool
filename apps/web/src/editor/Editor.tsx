@@ -20,7 +20,7 @@ const PREVIEW = { width: 380, height: 220 };
 export function Editor() {
   const root = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 1440, height: 850 });
-  const { leftTab, leftOpen, leftWidth, rightTab, rightWidth, timelineHeight, clipList, clipListWidth } = useView();
+  const { leftTab, leftOpen, leftWidth, rightTab, rightWidth, timelineHeight, clipList, clipListWidth, notes } = useView();
   useEffect(() => listen(EDITOR_SHORTCUTS), []);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
@@ -28,7 +28,8 @@ export function Editor() {
     return () => observer.disconnect();
   }, []);
 
-  const free = size.width - RAIL - PREVIEW.width;
+  // Notes stand beside the picture, which stays large enough to see what they are about.
+  const free = size.width - RAIL - PREVIEW.width - (notes ? 170 : 0);
   const right = Math.max(280, Math.min(rightWidth, free - (leftOpen ? 260 : 0)));
   const left = Math.max(240, Math.min(leftWidth, free - right));
   const timeline = Math.max(140, Math.min(timelineHeight, size.height - PREVIEW.height));

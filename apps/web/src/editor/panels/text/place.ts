@@ -5,12 +5,14 @@ import { getProject, run, select } from '../../../state/project';
 import { currentSeconds } from '../../../state/transport';
 import { secondsFor } from './words';
 
-export function addTitle(text: string, preset: string, { at, trackId }: { at: number; trackId?: string } = { at: currentSeconds() }): void {
-  const made = run('add_text', { text, at, preset, duration: secondsFor(text), style: brandStyle(preset, getProject().brand), ...(trackId ? { trackId } : {}) });
+/** `look` is a preset, or the id of a style of this project, which the title follows from then on. */
+export function addTitle(text: string, look: string, { at, trackId }: { at: number; trackId?: string } = { at: currentSeconds() }): void {
+  const { textStyles, brand } = getProject();
+  const made = run('add_text', { text, at, duration: secondsFor(text), ...(textStyles?.[look] ? { follows: look } : { preset: look, style: brandStyle(look, brand) }), ...(trackId ? { trackId } : {}) });
   if (made) select([made.output.clipId]);
 }
 
-export const titleDrag = (text: string, preset: string): DragPayload => ({ type: 'build', kind: 'video', seconds: secondsFor(text), build: (place) => addTitle(text, preset, place) });
+export const titleDrag = (text: string, look: string): DragPayload => ({ type: 'build', kind: 'video', seconds: secondsFor(text), build: (place) => addTitle(text, look, place) });
 
 /** Changes how titles on the timeline look and keeps what they say. */
 export const restyle = (clipIds: string[], preset: string): void => void run('set_text', { clipIds, preset, style: brandStyle(preset, getProject().brand) });

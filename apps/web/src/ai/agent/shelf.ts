@@ -5,18 +5,18 @@ import { captionTrack } from '../../editor/panels/captions/lines';
 import type { Act } from '../../editor/panels/elements/build';
 import { api, ApiFailure } from '../../lib/api';
 import { clock, plural } from '../../lib/format';
-import { chosenClips, draftOf, drawDraft, fetchContent, putOnShelf, saveFirst, templateDraft } from '../../shelf/actions';
+import { chosenClips, draftOf, drawDraft, fetchContent, mayBeOld, putOnShelf, saveFirst, templateDraft } from '../../shelf/actions';
 import { readShelf } from '../../shelf/store';
 import { dayAndTime } from '../../shelf/versions';
-import { putPiece, putTitle, wearBrand, wearCaptions, wearEffects, wearLook, wearTitle } from '../../shelf/use';
+import { putPiece, putTitle, wearBrand, wearCaptions, wearEffects, wearLook, wearProduct, wearTitle } from '../../shelf/use';
 import { getProject, getSequence } from '../../state/project';
 import { currentSeconds } from '../../state/transport';
 import { material } from '../claude';
 import { id, tool, type Answer, type Hands } from './tool';
 
-const KINDS = ['caption', 'title', 'look', 'effects', 'piece', 'brand', 'template'] as const satisfies ShelfKind[];
+const KINDS = ['caption', 'title', 'look', 'effects', 'piece', 'brand', 'product', 'template'] as const satisfies ShelfKind[];
 const kindOf = z.enum(KINDS);
-const WHAT: Record<ShelfKind, string> = { caption: 'caption style', title: 'title style', look: 'look', effects: 'set of effects', piece: 'piece', brand: 'brand kit', template: 'project template' };
+const WHAT: Record<ShelfKind, string> = { caption: 'caption style', title: 'title style', look: 'look', effects: 'set of effects', piece: 'piece', brand: 'brand kit', product: 'product', template: 'project template' };
 
 /** What is in it, in a few words. */
 function about(item: ShelfItem): string {
@@ -27,6 +27,10 @@ function about(item: ShelfItem): string {
     case 'look': return [look(item.content!.lut)?.name ?? (item.content!.lut ? 'a look from a file' : ''), 'colour settings'].filter(Boolean).join(', ');
     case 'effects': return item.content!.map((e) => effectDef(e.type)?.name ?? e.type).join(', ');
     case 'brand': return [item.content!.name, item.content!.colors.join(' '), item.content!.headingFont, item.standard && 'new projects start with it'].filter(Boolean).join(', ');
+    case 'product': {
+      const { name, price, offer, benefits, proof, audiences } = item.content!;
+      return [!sameName(name, item.name) && name, price, offer && `offer "${offer}"`, benefits.length && plural(benefits.length, 'benefit'), proof.length && `${plural(proof.length, 'piece')} of proof`, audiences.length && `for ${audiences.map((a) => a.name).join(' and ')}`, item.files && plural(item.files, 'picture')].filter(Boolean).join(', ');
+    }
     default: return [`${clock(item.facts!.seconds)} at ${item.facts!.width}x${item.facts!.height}`, plural(item.facts!.clips, 'clip'), item.facts!.places ? `${plural(item.facts!.places, 'shot')} still to be put in` : '', content === null && item.files ? `${plural(item.files, 'file')} with it` : ''].filter(Boolean).join(', ');
   }
 }
@@ -99,6 +103,12 @@ async function use(item: ShelfItem, { clipIds = [], at = currentSeconds(), text,
     case 'brand':
       wearBrand(act, await content(item, hands));
       return done('This project uses that brand kit now. Titles that are there already keep their look.');
+    case 'product': {
+      const product = await content(item, hands);
+      wearProduct(act, product);
+      const old = mayBeOld(product);
+      return done(`This project sells it now, with everything that was known about it when it was kept. That replaced what was entered here before.${old ? ` The ${old} may have changed since: ask the person before an ad says so.` : ''}`);
+    }
     case 'template': throw new ApiFailure('invalid', 'A template is for a new project, not for one that is open.', 'Tell the person that the home page offers it.', 422);
   }
 }
@@ -113,7 +123,7 @@ async function content<I extends ShelfItem>(item: I, { signal }: Hands): Promise
 export const shelfTools = [
   tool({
     name: 'get_shelf',
-    description: 'Lists what the person keeps for every project on this computer: their own caption styles, title styles, looks, sets of effects, pieces (clips that belong together, such as an end card), brand kits and project templates. Call it when they speak of "my", "our" or "the usual" style, look, end card or brand.',
+    description: 'Lists what the person keeps for every project on this computer: their own caption styles, title styles, looks, sets of effects, pieces (clips that belong together, such as an end card), brand kits, products (facts, offer, proof, audiences and pictures) and project templates. Call it when they speak of "my", "our" or "the usual" style, look, end card, brand or product, and before you ask for facts about a product they may have advertised before.',
     input: z.object({ kind: kindOf.optional() }),
     title: () => 'Looking at what you have saved',
     async run({ kind }) {
@@ -125,7 +135,7 @@ export const shelfTools = [
   tool({
     name: 'use_from_shelf',
     description:
-      'Puts something the person saved to use, by its name. A caption style dresses all captions of the open sequence. A title style is added as a new title with your text, or given to the titles in clipIds. A look and a set of effects go on clipIds. A piece is added with all its clips and media. A brand kit replaces the one of this project. The files it needs come along.',
+      'Puts something the person saved to use, by its name. A caption style dresses all captions of the open sequence. A title style is added as a new title with your text, or given to the titles in clipIds. A look and a set of effects go on clipIds. A piece is added with all its clips and media. A brand kit replaces the one of this project. A product replaces everything that is known here about what is being sold. The files it needs come along.',
     input: z.object({
       name: z.string().min(1).max(200), kind: kindOf.optional().describe('Needed when two kinds of things have the same name.'), clipIds: z.array(id).max(500).optional(),
       at: z.number().min(0).optional().describe('Seconds on the timeline, for a new title or a piece. Left out: the playhead.'), text: z.string().min(1).max(2000).optional().describe('What a new title says.'),
@@ -139,7 +149,7 @@ export const shelfTools = [
   tool({
     name: 'save_to_shelf',
     description:
-      'Saves something from this project for every other project: the caption style, the style of a title, the look or the effects of a clip, clips as a piece, the brand kit, or the whole project as a template. Only when the person asks for it. It changes nothing in the video.',
+      'Saves something from this project for every other project: the caption style, the style of a title, the look or the effects of a clip, clips as a piece, the brand kit, the product with its facts, offer, proof, audiences and pictures, or the whole project as a template. Only when the person asks for it. It changes nothing in the video.',
     input: z.object({
       kind: kindOf, name: z.string().min(1).max(120).describe('Short, the way the person would look for it.'), note: z.string().max(2000).optional().describe('What it is good for, in their words.'),
       clipIds: z.array(id).min(1).max(500).optional().describe('What to save: the clips of a piece, or the clip whose title style, look or effects it is. Left out: what is selected.'),
