@@ -478,6 +478,25 @@ test('what a newer version added, or a file that is gone, is skipped without an 
   assert(report.layers.length === 2, 'a picture that is still loading keeps its handles');
 });
 
+test('a clip that has no size for a moment is not mistaken for a missing file', async () => {
+  const blank = await draw(only(), library, 270, 480);
+  const effects = [{ id: 'e', type: 'blur', enabled: true, params: { amount: 20 } }];
+  const tiny = (scale: number, fields: Partial<Clip> = {}) => shown('photo', { effects, transform: { ...defaultTransform(), scale }, ...fields });
+  const cases: Record<string, Clip> = {
+    'scaled to nothing': tiny(0),
+    'a thousandth of a pixel': tiny(1e-6),
+    'thinner than a pixel': tiny(1, { transform: { ...defaultTransform(), scaleX: 1e-4 } }),
+    'cropped away': tiny(1, { crop: { left: 0.6, right: 0.6, top: 0, bottom: 0 }, backdrop: { type: 'blur', color: '#ffffff', blur: 40, dim: 0 } }),
+    'popping in at full strength': shown('photo', { motionIn: { id: 'pop', duration: 10, strength: 2 } }),
+  };
+  for (const [name, c] of Object.entries(cases)) {
+    const s = only(c);
+    const gl = compositor(270, 480);
+    near(gl.render(s.project, s.seq.id, 0, library).missing.length, 0, 0, `${name}: files reported missing`);
+    assert(new Pixels(await gl.readRgba(), 270, 480).difference(blank) < 0.5, `${name} draws something`);
+  }
+});
+
 test('a sequence inside a sequence draws, and one inside itself stops', async () => {
   const inner = scene([shown('photo')], library.assets, small).seq;
   const nested = clip('sequence', { sequenceId: 'inner' });

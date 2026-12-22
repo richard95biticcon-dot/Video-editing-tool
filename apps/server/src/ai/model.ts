@@ -52,6 +52,8 @@ export interface Model extends Omit<ModelInfo, 'available'> {
   vocabulary?: boolean;
   /** Reads the prompt out word for word, as every voiceover model does, unless it is given a sound. */
   script?: boolean;
+  /** Voices known by name, for a model that also takes others. */
+  voices?: [id: string, name: string][];
   /** Left out for models that run in the browser and for the ones with a route of their own. */
   run?(task: Task): Promise<Made>;
   /** Transcription instead: the words of one piece of sound, timed from the start of that piece. */

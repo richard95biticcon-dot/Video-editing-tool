@@ -42,6 +42,14 @@ export function withPush(wheel: Wheel, x: number, y: number): Pick<Wheel, 'r' | 
 export const speedToY = (speed: number): number => clamp((Math.log10(Math.max(speed, 0.001)) + 1) / 2, 0, 1);
 export const yToSpeed = (y: number): number => Number((10 ** (clamp(y, 0, 1) * 2 - 1)).toFixed(2));
 
+/** Speed at a place in a ramp, straight from point to point. */
+export function rampAt(points: readonly { t: number; speed: number }[], t: number): number {
+  const i = points.findIndex((p) => p.t >= t);
+  if (i <= 0) return points[i < 0 ? points.length - 1 : 0]!.speed;
+  const [a, b] = [points[i - 1]!, points[i]!];
+  return a.speed + ((b.speed - a.speed) * (t - a.t)) / Math.max(1e-6, b.t - a.t);
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Easing
 

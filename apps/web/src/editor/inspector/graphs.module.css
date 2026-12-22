@@ -57,3 +57,184 @@
 .point:active {
   cursor: grabbing;
 }
+.hint {
+  color: var(--text-3);
+}
+
+/* Colour wheels */
+.wheels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 104px));
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 4px 2px;
+}
+.wheel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  text-align: center;
+  color: var(--text-2);
+}
+.wheel > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+.wheel > button {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--bg-3) 0 10%, rgb(36 38 43 / 0.72) 62%, rgb(36 38 43 / 0.3) 87%, transparent 88%),
+    conic-gradient(#ff4d4d, #ff4de1, #4d6bff, #4de8ff, #4dff6b, #ffe94d, #ff4d4d);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35);
+  touch-action: none;
+  cursor: grab;
+}
+.wheel > button:active {
+  cursor: grabbing;
+}
+.wheel > button::before,
+.wheel > button::after {
+  content: '';
+  position: absolute;
+  background: rgb(255 255 255 / 0.13);
+}
+.wheel > button::before {
+  inset: 10% calc(50% - 0.5px);
+}
+.wheel > button::after {
+  inset: calc(50% - 0.5px) 10%;
+}
+.wheel i {
+  position: absolute;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px;
+  border-radius: 50%;
+  border: 2px solid var(--text-2);
+  background: var(--bg-2);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+.wheel i[data-moved] {
+  border-color: #fff;
+}
+
+/* Curves */
+.curves {
+  display: grid;
+  gap: 8px;
+  padding-block: 2px;
+}
+.curves > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.square {
+  height: auto;
+  aspect-ratio: 1.45;
+}
+.plane [data-channel='master'] {
+  stroke: var(--text);
+}
+.plane [data-channel='r'] {
+  stroke: #ff6d6d;
+}
+.plane [data-channel='g'] {
+  stroke: #5fd07e;
+}
+.plane [data-channel='b'] {
+  stroke: #6f9bff;
+}
+.plane .other {
+  opacity: 0.4;
+  stroke-width: 1;
+}
+
+/* Hues */
+.hues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px 6px;
+}
+.hues button {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+}
+.hues button[aria-pressed] {
+  background: hsl(var(--hue) 78% 58%);
+  scale: 0.78;
+  transition: scale 90ms;
+}
+.hues button[aria-pressed]:hover {
+  scale: 0.9;
+}
+.hues button[aria-pressed='true'] {
+  scale: 0.78;
+  box-shadow: 0 0 0 3px var(--bg-1), 0 0 0 5px var(--text);
+}
+.hues button[data-used]::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Labels in and under graphs */
+.scale {
+  position: relative;
+  height: 15px;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--text-3);
+}
+.scale > span {
+  position: absolute;
+  translate: -50% 0;
+}
+.levels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.levels > span {
+  position: absolute;
+  left: 0;
+  translate: 0 -100%;
+  font-size: 9.5px;
+  line-height: 11px;
+  color: var(--text-3);
+}
+.level {
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 2px;
+  color: var(--text-3);
+}
+.wide {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.wide.wide button {
+  min-width: 0;
+  height: 20px;
+  padding: 0 4px;
+}

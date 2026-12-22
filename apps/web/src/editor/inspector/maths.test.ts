@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bezierOf, hzToX, placeOffset, pushOf, speedToY, toneResponse, viewRange, withPush, xToHz, yToSpeed } from './maths';
+import { bezierOf, hzToX, placeOffset, pushOf, rampAt, speedToY, toneResponse, viewRange, withPush, xToHz, yToSpeed } from './maths';
 
 const flat = { eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0 };
 
@@ -41,6 +41,11 @@ describe('scales', () => {
     expect(xToHz(hzToX(440))).toBeCloseTo(440, 6);
     expect(speedToY(1)).toBeCloseTo(0.5);
     expect(yToSpeed(speedToY(2.5))).toBeCloseTo(2.5, 2);
+  });
+
+  it('reads a ramp between and beyond its points', () => {
+    const ramp = [{ t: 0.2, speed: 1 }, { t: 0.6, speed: 3 }];
+    expect([0, 0.2, 0.4, 0.6, 1].map((t) => rampAt(ramp, t))).toEqual([1, 1, expect.closeTo(2), 3, 3]);
   });
 
   it('shows a value that never changes in the middle of some room', () => {

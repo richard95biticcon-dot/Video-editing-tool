@@ -424,6 +424,12 @@ const PICTURES: Model[] = [
 // Sound
 
 const VOICE = line('voiceId', 'Voice', 'Rachel', 'Rachel, Aria, or the id of any ElevenLabs voice.');
+const ELEVEN_VOICES: Model['voices'] = [['Rachel', 'Rachel'], ['Aria', 'Aria'], ['EXAVITQu4vr4xnSDxMaL', 'Sarah'], ['JBFqnCBsd6RMkjVDRZzb', 'George'], ['onwK4e9ZLuTAKqWW03F9', 'Daniel']];
+const GEMINI_NAMES = new Set(GEMINI_VOICES.options!.map((o) => o.value));
+/** One list holds the voices of all fal models, so it is easy to pick one that this model does not have. */
+function notGemini({ model: { name }, params: { voiceId } }: Ask): void {
+  if (GEMINI_NAMES.has(String(voiceId))) throw new ServerError('invalid', `“${voiceId}” is a voice of Gemini 3.8 Speech, and ${name} does not have it.`, 'Pick another voice, or Gemini 3.8 Speech as the model.', 422);
+}
 const ELEVEN_LIMITS = 'ElevenLabs itself excludes film, TV, radio and studio games for its music. Check fal.ai’s terms before such a use';
 const eleven = (endpoint: string) =>
   make(endpoint, ({ prompt, params }) => ({ text: prompt, voice: params.voiceId, stability: params.stability, similarity_boost: 0.75, apply_text_normalization: 'auto', output_format: 'mp3_44100_192', timestamps: false, ...SAFE, ...(languageOf(params) && { language_code: languageOf(params) }), ...seedOf(params) }));
@@ -433,13 +439,13 @@ const SOUND: Model[] = [
   {
     id: 'fal/eleven-v4', provider: 'fal', capability: 'voiceover', name: 'Eleven v4', tier: 'best', isDefault: true, needsPrompt: true, inputs: NOTHING,
     about: 'ElevenLabs’ most expressive voice without a second account. Takes directions such as [excited] or [whispers]. Caption times are estimated; use your own ElevenLabs key for exact ones.',
-    params: ELEVEN_SETTINGS, price: { unit: 'thousand characters', usd: 0.08 }, limits: { prompt: 10_000 }, run: eleven('elevenlabs/tts/eleven-v4'),
+    params: ELEVEN_SETTINGS, price: { unit: 'thousand characters', usd: 0.08 }, limits: { prompt: 10_000 }, voices: ELEVEN_VOICES, check: notGemini, run: eleven('elevenlabs/tts/eleven-v4'),
   },
   {
     id: 'fal/minimax-speech-2.8', provider: 'fal', capability: 'voiceover', name: 'MiniMax Speech 2.8 HD', tier: 'standard', needsPrompt: true, inputs: NOTHING,
     about: 'Lets you set speed, pitch and mood. Takes pauses such as <#0.4#>. Caption times are estimated.',
     params: [line('voiceId', 'Voice', 'Wise_Woman', 'Wise_Woman, or the id of another MiniMax voice.'), amount('speed', 'Speed', 1, 0.5, 2, 0.05), amount('pitch', 'Pitch', 0, -12, 12, 1), oneOf('emotion', 'Mood', 'neutral', ['neutral', 'happy', 'surprised', 'sad', 'angry', 'fearful', 'disgusted']), LANGUAGE],
-    price: { unit: 'thousand characters', usd: 0.1 }, limits: { prompt: 10_000 },
+    price: { unit: 'thousand characters', usd: 0.1 }, limits: { prompt: 10_000 }, voices: [['Wise_Woman', 'Wise Woman']], check: notGemini,
     run: make('fal-ai/minimax/speech-2.8-hd', ({ prompt, params }) => ({
       prompt: withoutDirections(prompt), voice_setting: { voice_id: params.voiceId, speed: params.speed, vol: 1, pitch: params.pitch, emotion: params.emotion }, audio_setting: { format: 'mp3', sample_rate: 44100, bitrate: 256000, channel: 1 }, output_format: 'url', ...SAFE, ...(languageOf(params) && { language_boost: languageName(languageOf(params)!) }),
     })),

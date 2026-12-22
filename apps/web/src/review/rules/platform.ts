@@ -5,7 +5,7 @@ import { clock } from '../../lib/format';
 import { appName, type Context, type Rule } from '../context';
 import type { Finding } from '../finding';
 import { lasts, listed, quote } from '../say';
-import { onScreenText } from './titles';
+import { freeSpot, onScreenText } from './titles';
 
 /** Instagram takes longer Reels, but does not show them to people who do not follow the account yet. */
 const REEL_SECONDS = 180;
@@ -30,7 +30,7 @@ const length: Rule = (c) => {
   const over = places.map((d) => ({ ...d, limit: Math.max(...d.slots.map(limitOf)) })).filter((d) => seconds > d.limit + 0.05);
   if (over.length) {
     const limit = Math.min(...over.map((d) => d.limit));
-    const names = over.map(({ platform, slots }) => (slots.length === 1 && slots[0]!.id.startsWith('yt-') ? slots[0]!.name : appName(platform)));
+    const names = over.map(({ platform, slots }) => (platform.id === 'youtube' && slots.length === 1 ? `YouTube ${slots[0]!.name}` : appName(platform)));
     return [{
       id: 'too-long', severity: 'problem', area: 'platform', title: 'The video is too long', at: limit,
       detail: `${listed(names)} ${over.length > 1 ? 'take' : 'takes'} up to ${lasts(limit)}, and this runs ${clock(seconds)}.`,
@@ -40,7 +40,7 @@ const length: Rule = (c) => {
   const sweet = places.flatMap((d) => d.slots.map((p) => p.sweetSpot));
   const [low, high] = [Math.min(...sweet.map((s) => s[0])), Math.max(...sweet.map((s) => s[1]))];
   const base = { id: 'length', severity: 'tip' as const, area: 'platform' as const };
-  if (seconds > high * 1.75) return [{ ...base, title: 'Longer than what usually works', at: high, detail: `It runs ${clock(seconds)}. On ${listed(places.map((d) => appName(d.platform)))}, videos of ${low} to ${high} seconds are watched to the end most often. Keep it if every part earns its place.` }];
+  if (seconds > high * 1.75) return [{ ...base, title: 'Longer than what usually works', at: high, detail: `It runs ${clock(seconds)}. On ${listed(places.map((d) => appName(d.platform)))}, videos of ${low} to ${high} seconds usually do best. Keep it if every part earns its place.` }];
   if (seconds < Math.max(3, low * 0.4)) return [{ ...base, title: 'Very short', at: 0, detail: `It runs only ${lasts(seconds)}. ${low} to ${high} seconds is usual on ${listed(places.map((d) => appName(d.platform)))}.` }];
   return [];
 };
@@ -81,9 +81,10 @@ const callToAction: Rule = (c) => {
   const planned = script?.beats.find((b) => b.role === 'cta')?.overlay.trim();
   const text = planned || 'Shop now';
   const duration = Math.min(3, c.seconds(c.end));
+  const y = freeSpot(c, 0.08, c.end - Math.round(duration * c.rate), c.end, [0.24, 0]);
   return [{
     id: 'no-cta', severity: 'problem', area: 'platform', title: 'The ad does not ask for anything', at: Math.max(0, from), detail: 'Nobody is told what to do next, neither in words nor on screen. End on one clear step.',
-    ...c.fix(`Add ${quote(text, 28)}`, [{ name: 'add_text', input: { text, at: Math.max(0, c.seconds(c.end) - duration), duration, preset: 'button', beat: 'cta' } }]),
+    ...c.fix(`Add ${quote(text, 28)}`, [{ name: 'add_text', input: { text, at: Math.max(0, c.seconds(c.end) - duration), duration, y, preset: 'button', beat: 'cta' } }]),
   }];
 };
 

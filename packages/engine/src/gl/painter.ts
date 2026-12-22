@@ -153,7 +153,7 @@ export class Painter {
         const asset = job.project.assets[clip.assetId];
         if (!asset) return null;
         const placed = this.subjects.media(layer, asset, job.pictures, stage);
-        if (placed) return placed;
+        if (placed !== undefined) return placed;
         job.report.missing.push({ clipId: clip.id, assetId: asset.id });
         if (asset.width && asset.height) this.note(layer, pictureBox(layer, asset, canvas, stage.pixelScale), job);
         return null;
@@ -238,15 +238,18 @@ export class Painter {
       drawLayer(this.gpu, stage.target, subject, edges, look, { rect: grow(subject.content, 1), box, opacity }, this.shrink);
       return;
     }
-    const reach = 2 + (outline ? outline.width * unit : 0) + (shadow ? shadow.blur * unit * 1.5 + Math.max(Math.abs(shadow.x), Math.abs(shadow.y)) * unit : 0);
+    // On a clip scaled up a lot they could need more room than the graphics card has. Half a canvas around is plenty.
+    const most = Math.max(stage.canvas.width, stage.canvas.height) / 2;
+    const lineWidth = outline ? Math.min(most, outline.width * unit) : 0;
+    const reach = 2 + Math.min(most, lineWidth + (shadow ? (shadow.blur * 1.5 + Math.max(Math.abs(shadow.x), Math.abs(shadow.y))) * unit : 0));
     const seen = overlap(grow(onCanvas(box, framed ? frame : subject.content), reach), grow({ x: 0, y: 0, ...stage.canvas }, reach));
     if (!seen) return;
     const at = { x: Math.floor(seen.x), y: Math.floor(seen.y) };
-    let sheet = this.gpu.acquire(inSteps(seen.width + 1), inSteps(seen.height + 1));
+    let sheet = this.gpu.acquire(Math.min(this.gpu.maxSize, inSteps(seen.width + 1)), Math.min(this.gpu.maxSize, inSteps(seen.height + 1)));
     this.gpu.clear(sheet);
     drawLayer(this.gpu, sheet, subject, edges, look, { rect: grow(subject.content, 1), box: { ...box, cx: box.cx - at.x, cy: box.cy - at.y } }, this.shrink);
     if (outline) {
-      const lined = outlined(this.gpu, sheet.texture, outline.width * unit, parseColor(outline.color));
+      const lined = outlined(this.gpu, sheet.texture, lineWidth, parseColor(outline.color));
       this.gpu.release(sheet);
       sheet = lined;
     }
@@ -284,7 +287,7 @@ export class Painter {
     if (!area) return null;
     const upright = box.rotation === 0;
     const [x, y] = upright ? [Math.floor(box.cx + area.x + 1e-3) - box.cx, Math.floor(box.cy + area.y + 1e-3) - box.cy] : [area.x, area.y];
-    const [w, h] = [Math.ceil(area.x + area.width - x - 1e-3), Math.ceil(area.y + area.height - y - 1e-3)];
+    const [w, h] = [Math.max(1, Math.ceil(area.x + area.width - x - 1e-3)), Math.max(1, Math.ceil(area.y + area.height - y - 1e-3))];
     const { canvas } = stage;
     const pixel = Math.max(1, Math.sqrt((w * h) / Math.max(2 ** 20, canvas.width * canvas.height * 2.6)), w / gpu.maxSize, h / gpu.maxSize);
     const exact = pixel === 1 && w === canvas.width && h === canvas.height;

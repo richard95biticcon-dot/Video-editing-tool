@@ -20,20 +20,14 @@ import { controls } from './SourceViewer';
 import { openFolder, openSource, setMedia, useMedia } from './store';
 import { FileTile, FolderTile } from './tiles';
 
-const upload = (folder: boolean) => void pickAndImport({ folder, binId: currentFolder() }).catch(reportImport);
-
-/** The open folder, or the top one when it has been deleted since. */
-export function currentFolder(): string | null {
-  const { binId } = useMedia.getState();
-  return binId && getProject().bins[binId] ? binId : null;
-}
+const upload = (folder: boolean) => void pickAndImport({ folder, binId: act.currentFolder() }).catch(reportImport);
 
 export const importEntries = (): MenuEntry[] => [
   { label: 'Files…', icon: <Upload size={14} />, run: () => upload(false) },
   { label: 'A whole folder…', icon: <FolderOpen size={14} />, run: () => upload(true) },
   { label: 'From a link or a path…', icon: <Link size={14} />, run: () => setMedia({ dialog: { type: 'link' } }) },
   'line',
-  { label: 'New folder', icon: <FolderPlus size={14} />, run: () => act.newFolder(currentFolder()) },
+  { label: 'New folder', icon: <FolderPlus size={14} />, run: () => act.newFolder(act.currentFolder()) },
 ];
 
 function useShown() {
@@ -326,9 +320,8 @@ function takeKey(combo: string, ids: string[], grid: Grid, page: number, follow:
       else if (picked.length) act.add(picked);
       return true;
     case 'space':
-      if (!one || !assets[one]) return false;
-      if (source === one) controls.toggle();
-      else openSource(one);
+      if (one && assets[one] && source !== one) openSource(one);
+      else return controls.key(combo);
       return true;
     case 'mod+up': {
       const { binId } = useMedia.getState();
@@ -351,7 +344,7 @@ function takeKey(combo: string, ids: string[], grid: Grid, page: number, follow:
       if (one) setMedia({ renaming: one });
       return true;
     default:
-      return false;
+      return controls.key(combo);
   }
 }
 

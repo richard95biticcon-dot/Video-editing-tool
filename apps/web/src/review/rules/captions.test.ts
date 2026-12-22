@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest';
+import { Film, speech } from '../testing';
+
+describe('captions', () => {
+  it('asks for them when someone speaks', () => {
+    const film = Film.finished();
+    film.run('delete_clips', { clipIds: film.track('captions').clips.map((c) => c.id) });
+    expect(film.found('no-captions')).toMatchObject([{ severity: 'problem', title: 'There are no captions', fix: { label: 'Add captions' } }]);
+    expect(film.fix('no-captions')).toEqual([]);
+  });
+
+  it('finds speech that was left without', () => {
+    const film = Film.finished();
+    film.run('delete_clips', { clipIds: film.track('captions').clips.filter((c) => c.start > 120 && c.start < 300).map((c) => c.id) });
+    const [found] = film.found('no-captions');
+    expect(found!.title).toBe('Some speech has no captions');
+    expect(found!.at).toBeGreaterThan(3.5);
+    expect(film.fix('no-captions')).toEqual([]);
+  });
+
+  it('cannot offer them before there is a transcript, and is less sure when nobody may speak', () => {
+    const film = Film.finished();
+    film.run('delete_clips', { clipIds: film.track('captions').clips.map((c) => c.id) });
+    film.transcripts = {};
+    expect(film.found('no-captions')[0]).toMatchObject({ severity: 'problem' });
+    expect(film.found('no-captions')[0]!.fix).toBeUndefined();
+    const { role: _, hasTranscript: __, ...plain } = film.project.assets.talk!;
+    film.project = { ...film.project, assets: { ...film.project.assets, talk: plain } };
+    expect(film.found('no-captions')).toMatchObject([{ severity: 'tip' }]);
+  });
+
+  it('shows hidden ones again', () => {
+    const film = Film.finished();
+    film.run('set_track', { trackId: film.track('captions').id, hidden: true });
+    expect(film.found('no-captions')).toMatchObject([{ title: 'Captions are hidden' }]);
+    expect(film.fix('no-captions')).toEqual([]);
+  });
+
+  it('is only a tip for long landscape videos', () => {
+    const film = new Film('edit');
+    film.run('set_sequence', { aspect: '16:9' });
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 0.95, to: 18 });
+    expect(film.found('no-captions')).toMatchObject([{ severity: 'tip' }]);
+  });
+
+  it('lifts them off the app\'s buttons, all of them or only the odd ones', () => {
+    const film = Film.finished();
+    film.run('set_caption_style', { style: { y: 0.42 } });
+    expect(film.found('captions-covered')).toMatchObject([{ severity: 'problem', fix: { label: 'Move them up' } }]);
+    expect(film.fix('captions-covered')).toEqual([]);
+    const odd = film.track('captions').clips[2]!.id;
+    film.run('set_caption_style', { clipIds: [odd], style: { y: 0.45 } });
+    expect(film.found('captions-covered')).toMatchObject([{ clipIds: [odd] }]);
+    const shared = film.track('captions').captionStyle!.y;
+    expect(film.fix('captions-covered')).toEqual([]);
+    expect(film.track('captions').captionStyle!.y).toBe(shared);
+  });
+
+  it('notices that a cut has left them behind', () => {
+    const film = Film.finished();
+    film.run('delete_clips', { clipIds: [film.track('main').clips[0]!.id], ripple: 'track' });
+    expect(film.found('captions-late')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.fix('captions-late')).toEqual([]);
+  });
+
+  it('does not mind words that were corrected', () => {
+    const film = Film.finished();
+    film.run('fix_words', { words: [{ assetId: 'talk', index: 1, text: 'skillet' }, { assetId: 'talk', index: 2, text: '' }] });
+    expect(film.found('captions-late')).toEqual([]);
+  });
+
+  it('lists the words the transcriber was not sure about', () => {
+    const film = Film.finished();
+    film.transcripts = { talk: { ...film.transcripts.talk!, words: film.transcripts.talk!.words.map((w) => (w.text === 'pan' ? { ...w, confidence: 0.3 } : w)) } };
+    film.run('add_captions', {});
+    expect(film.found('unsure-words')[0]!.detail).toContain('"pan"');
+  });
+
+  it('checks size and colours', () => {
+    const film = Film.finished();
+    film.run('set_caption_style', { style: { size: 28 } });
+    expect(film.found('captions-small')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.fix('captions-small')).toEqual([]);
+    film.run('set_caption_style', { preset: 'slider', style: { activeColor: '#d7f64a' } });
+    expect(film.found('captions-contrast')).toMatchObject([{ fix: { label: 'Make it black' } }]);
+    expect(film.fix('captions-contrast')).toEqual([]);
+  });
+});
+
+describe('names and words', () => {
+  it('writes a brand name the way the brand does', () => {
+    const film = Film.finished();
+    film.run('set_brand', { name: 'Halden' });
+    film.run('add_text', { text: 'The Haldin pan', at: 5, duration: 2 });
+    film.run('add_text', { text: 'Holden\'s promise', at: 8, duration: 2 });
+    expect(film.found('misspelled').map((f) => f.detail)).toEqual(['"Haldin" should be "Halden". It is written like this once.', '"Holden" should be "Halden". It is written like this once.']);
+    expect(film.fix('misspelled')).toHaveLength(1);
+    expect(film.fix('misspelled')).toEqual([]);
+  });
+
+  it('knows spellings that were noted, and does not trip over names inside names', () => {
+    const film = new Film();
+    film.transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: speech('I love my hall den pan and the Halden Pan bag', 1) } };
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 0.95, to: 6 });
+    film.run('add_captions', { preset: 'clean' });
+    film.run('set_brand', { spellings: [{ heard: 'hall den', write: 'Halden' }, { heard: 'Halden', write: 'Halden Pan' }] });
+    expect(film.found('misspelled').map((f) => f.fix!.label)).toContain('Write "Halden"');
+  });
+
+  it('leaves everyday words and plurals alone', () => {
+    const film = Film.finished();
+    film.run('set_brand', { name: 'Apple' });
+    film.run('add_text', { text: 'Apply today', at: 5, duration: 2 });
+    film.run('set_brand', { name: 'Halden' });
+    film.run('add_text', { text: 'Two Haldens and a garden', at: 8, duration: 2 });
+    expect(film.found('misspelled')).toEqual([]);
+  });
+
+  it('finds words the brand avoids, in the voice and on screen', () => {
+    const film = Film.finished();
+    film.run('set_brand', { avoid: ['sticks', 'cheap'] });
+    film.run('add_text', { text: 'CHEAP and cheerful', at: 1, duration: 2 });
+    const found = film.found('avoided');
+    expect(found.map((f) => f.id)).toEqual(['avoided:cheap', 'avoided:sticks']);
+    // Said and captioned at the same moment is one place.
+    expect(found[1]!.detail).toMatch(/used at \d:\d\d\.$/);
+  });
+});

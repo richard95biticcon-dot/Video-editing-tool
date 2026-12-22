@@ -161,3 +161,30 @@ export function stretchOf(lines: Line[], { start, end }: Times): Stretch | null 
   const to = lines.findLastIndex((l) => (l.start + l.end) / 2 <= end);
   return from >= 0 && to >= from ? { from, to } : null;
 }
+
+type Edge = 'start' | 'end';
+
+/** The place nearest to `seconds` where a clip can begin or end without cutting into a word. */
+export function snapToWord(words: readonly TranscriptWord[], edge: Edge, seconds: number): number {
+  let best = seconds;
+  let distance = Infinity;
+  for (const word of words) {
+    const away = Math.abs(word[edge] - seconds);
+    if (away < distance) {
+      distance = away;
+      best = word[edge];
+    }
+  }
+  return best;
+}
+
+/** The next possible place in a direction, by word or by whole line. Stays where it is at the end of the recording. */
+export function stepEdge(places: readonly Pick<TranscriptWord, Edge>[], edge: Edge, seconds: number, direction: 1 | -1): number {
+  const at = places.map((p) => p[edge]);
+  return (direction > 0 ? at.find((t) => t > seconds + 0.01) : at.findLast((t) => t < seconds - 0.01)) ?? seconds;
+}
+
+/** What a moment plays, in order: the teaser, then the moment. */
+export const rangesOf = ({ start, end, opening }: Pick<ClipCandidate, 'start' | 'end' | 'opening'>): { start: number; end: number }[] => [...(opening ? [{ ...opening }] : []), { start, end }];
+
+export const lengthOf = (moment: Pick<ClipCandidate, 'start' | 'end' | 'opening'>): number => rangesOf(moment).reduce((sum, r) => sum + r.end - r.start, 0);

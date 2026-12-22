@@ -202,12 +202,21 @@ export function suits(patternId: string, kind: ProductKind): boolean {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Small talk that needs a figure but claims nothing
+// Figures
 
-/** On-screen jokes with a number in them. Any other line that needs a number or a time waits for the person to fill it in. */
-export const JOKES: Record<string, Partial<Record<'number' | 'time', string>>> = {
+/**
+ * A line may need a number or a time nobody has given. A joke can carry any figure; a statement gets one that promises
+ * nothing ("a few"). Whatever is not listed here stays out until the person fills it in.
+ */
+export const HARMLESS: Record<string, Partial<Record<'number' | 'time', string>>> = {
   'odd-object/1': { number: '3' },
   'you-do-this-too/2': { number: '12' },
   'perfect-landing/0': { number: '9' },
   'how-long-since/0': { time: 'two years' },
+  'fair-trade/2': { time: 'an hour' },
+  'worst-to-best/1': { number: 'a few' },
+  'years-on-the-job/0': { number: 'a lot' },
+  'almost-quit/0': { number: 'a few' },
 };
+/** Reads well in every other line: "It's been a while.", "after a while of owning it". */
+export const SOME_TIME = 'a while';

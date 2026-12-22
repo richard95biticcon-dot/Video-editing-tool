@@ -1,7 +1,7 @@
 import { CAPTION_ANIMATIONS, CAPTION_PRESETS, EFFECTS, LOOKS, MOTIONS, TITLE_PRESETS, TRANSITIONS, captionPreset, defaultParams, defaultTransform, makeTrack, makeTransition, neutralGrade, type BlendMode, type Clip, type ClipKind } from '@cutroom/core';
-import { createCompositor, loadFonts } from '../src/gl';
-import { clip, contactSheet, draw, drawing, Library, photo, Pixels, scene, title } from './compositor-kit';
-import { assert, shot, test } from './harness';
+import { createCompositor } from '../src/gl';
+import { clip, drawing, Library, photo, scene } from './compositor-kit';
+import { assert, test } from './harness';
 
 const library = new Library();
 await document.fonts.load('700 20px "Inter Variable"');
@@ -12,14 +12,24 @@ library.add('disc', drawing(200, 200, (ctx) => { ctx.fillStyle = '#ffffff'; ctx.
 const seedOf = (seed: number) => { let s = seed; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 2 ** 32; }; };
 const BLENDS: BlendMode[] = ['normal', 'normal', 'normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion', 'add', 'subtract', 'hue', 'saturation', 'color', 'luminosity'];
 
+const FIRST = 1;
 test('fuzz', async () => {
   const canvas = new OffscreenCanvas(270, 480);
   const c = createCompositor(canvas);
   const gl = canvas.getContext('webgl2')!;
   const problems: string[] = [];
+  let odd: string[] = [];
+  for (const name of ['uniform1f', 'uniform2f', 'uniform4f', 'uniform1fv', 'uniform2fv', 'uniform3fv', 'uniform4fv', 'uniformMatrix3fv'] as const) {
+    const original = gl[name] as (...a: unknown[]) => void;
+    (gl as unknown as Record<string, unknown>)[name] = function (this: unknown, ...args: unknown[]) {
+      const values = args.slice(1).flatMap((v) => (typeof v === 'number' ? [v] : v && typeof v === 'object' ? [...(v as number[])] : []));
+      if (values.some((v) => !Number.isFinite(Math.fround(v)))) odd.push(`${name}(${values.join()}) ${new Error().stack!.split('\n').slice(3, 7).map((l) => l.trim().replace(/http.*\//, '')).join(' < ')}`);
+      return original.apply(gl, args);
+    };
+  }
   const started = performance.now();
   let count = 0;
-  for (let seed = 1; performance.now() - started < 45000 && seed < 2500; seed++) {
+  for (let seed = FIRST; performance.now() - started < 46000 && seed < FIRST + 2500; seed++) {
     count++;
     const r = seedOf(seed);
     const pick = <T>(list: readonly T[]): T => list[Math.floor(r() * list.length)]!;
@@ -64,6 +74,7 @@ test('fuzz', async () => {
       c.render(s.project, s.seq.id, frame, library, { transparent: maybe(0.2) });
       const e = gl.getError();
       if (e) problems.push(`seed ${seed} frame ${frame}: GL error ${e} ${s.seq.tracks.flatMap((t) => t.clips.map((k) => k.kind + ' ' + k.effects.map((f) => f.type))).join(' | ')}`);
+      if (odd.length) { problems.push(`seed ${seed} frame ${frame}: ${odd[0]}`); odd = []; }
       if (gl.isContextLost()) { problems.push(`seed ${seed}: context lost`); break; }
     } catch (error) {
       problems.push(`seed ${seed} frame ${frame}: ${(error as Error).stack!.split('\n').slice(0, 6).join(' < ')}`);
@@ -72,25 +83,4 @@ test('fuzz', async () => {
   }
   console.log(`::  ${count} scenes, ${problems.length} problems\n${problems.slice(0, 12).join('\n')}`);
   assert(!problems.length, 'see above');
-});
-
-test('eight bits', async () => {
-  const proto = WebGL2RenderingContext.prototype;
-  const original = proto.getExtension;
-  const s = scene([clip('image', { assetId: 'day', fit: 'cover', effects: [{ id: 'g', type: 'glow', enabled: true, params: defaultParams('glow') }, { id: 'v', type: 'vignette', enabled: true, params: defaultParams('vignette') }] }), title('Eight *bits*', { shadow: { enabled: true, color: '#000000', blur: 40, x: 0, y: 10 } })], library.assets, { width: 270, height: 480 });
-  await loadFonts(s.project, s.seq.id);
-  const fine = await draw(s, library, 270, 480);
-  proto.getExtension = function (this: WebGL2RenderingContext, name: string) { return name.startsWith('EXT_color_buffer') ? null : original.call(this, name); } as typeof original;
-  const c = createCompositor(new OffscreenCanvas(270, 480));
-  proto.getExtension = original;
-  c.render(s.project, s.seq.id, 0, library);
-  const coarse = new Pixels(await c.readRgba(), 270, 480);
-  console.log(`::  8-bit: mean ${coarse.difference(fine).toFixed(3)}, largest ${coarse.largest(fine)}`);
-  const grey = scene([clip('solid', { fill: '#303238', effects: [{ id: 'v', type: 'vignette', enabled: true, params: { ...defaultParams('vignette'), amount: 0.6 } }] })], {}, { width: 1080, height: 1920 });
-  const stretch = (p: Pixels) => { const d = Uint8Array.from(p.data); for (let i = 0; i < d.length; i++) if (i % 4 !== 3) d[i] = Math.min(255, d[i]! * 5); return new Pixels(d, p.width, p.height).canvas(); };
-  const smooth = await draw(grey, library, 540, 960);
-  const c2 = (() => { proto.getExtension = function (this: WebGL2RenderingContext, name: string) { return name.startsWith('EXT_color_buffer') ? null : original.call(this, name); } as typeof original; const k = createCompositor(new OffscreenCanvas(540, 960)); proto.getExtension = original; return k; })();
-  c2.render(grey.project, 'seq', 0, library);
-  const rough = new Pixels(await c2.readRgba(), 540, 960);
-  await shot('tmp.png', contactSheet([{ name: '16-bit, 5x contrast', image: stretch(smooth) }, { name: '8-bit, 5x contrast', image: stretch(rough) }], 2, 540));
 });

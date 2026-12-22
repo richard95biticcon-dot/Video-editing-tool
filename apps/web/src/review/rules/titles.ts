@@ -177,6 +177,18 @@ const unfilled: Rule = (c) => titles(c).flatMap(({ clip, text }): Finding[] => {
   }];
 });
 
+/** Where new text of a certain height fits: clear of the buttons, the captions and the other titles. The first wish that is free wins. */
+export function freeSpot(c: Context, height: number, start: number, end: number, wishes: number[]): number {
+  const taken = [
+    ...during(titles(c), start, end).map(({ clip }) => ({ y: clip.transform.y, height: textBox(clip, c.seq).height })),
+    ...during(c.shown.filter(({ clip }) => clip.caption), start, end).slice(0, 1).map((p) => ({ y: captionStyleOf(p).y, height: captionHeight(captionStyleOf(p), c.seq) })),
+  ];
+  const beside = taken.flatMap((t) => [t.y - (t.height + height) / 2 - 0.02, t.y + (t.height + height) / 2 + 0.02]);
+  const spots = [...wishes, ...beside].map((y) => keepSafe(y, height, c.area));
+  const free = spots.find((y) => taken.every((t) => Math.abs(t.y - y) >= (t.height + height) / 2)) ?? spots[0]!;
+  return Math.round(free * 1000) / 1000;
+}
+
 export const titleRules: Rule[] = [underButtons, offFrame, onCaptions, tooShort, tooSmall, contrasts, unfilled];
 
 /** Text that is part of the picture, for the rules that read it. */

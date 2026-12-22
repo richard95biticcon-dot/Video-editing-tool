@@ -99,11 +99,11 @@ export interface LineProps {
   onReset?: (() => void) | undefined;
 }
 
-export function Line({ label, words, title, changed, onReset, clip, paths = [], of = [], children }: LineProps & { clip?: Clip | undefined; paths?: string[]; of?: Keyed[]; children: ReactNode }) {
+export function Line({ label, words, title, changed, onReset, clip, paths = [], of = [], track, children }: LineProps & { clip?: Clip | undefined; track?: string | undefined; paths?: string[]; of?: Keyed[]; children: ReactNode }) {
   if (!useHit(label, words, title)) return null;
   const moves = of.some((p) => p.animated);
   return (
-    <div className={css.line} data-hit>
+    <div className={css.line} data-hit data-track={track}>
       {clip && of.some((p) => p.canAnimate) && <Diamond label={label} clip={clip} paths={paths} of={of} />}
       <Row label={label} title={title} changed={changed} onReset={onReset}>
         {children}
@@ -153,13 +153,15 @@ type Range = Pick<NumberFieldProps, 'step' | 'unit' | 'scale' | 'digits'> & { mi
 export interface SliderRowProps extends Source<number>, LineProps, Range {
   /** The number may go further than the slider. */
   limits?: [min: number, max: number];
+  /** Paints the slider with what its two ends do to the picture. */
+  track?: string | undefined;
   disabled?: boolean;
 }
 
-export function SliderRow({ min, max, limits = [min, max], step = 0.01, unit, scale, digits, disabled, ...source }: SliderRowProps) {
+export function SliderRow({ min, max, limits = [min, max], step = 0.01, unit, scale, digits, track, disabled, ...source }: SliderRowProps) {
   const { p, base, line } = useLine(source);
   return (
-    <Line {...line}>
+    <Line {...line} track={track}>
       <Slider value={p.value ?? base ?? min} min={min} max={max} step={step} onChange={p.set} onDone={p.done} label={source.label} disabled={disabled} />
       <NumberField value={p.value} min={limits[0]} max={limits[1]} step={step} onChange={p.set} onDone={p.done} label={source.label} fixed unit={unit} scale={scale} digits={digits} disabled={disabled} />
     </Line>

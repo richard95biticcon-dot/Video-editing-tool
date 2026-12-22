@@ -166,16 +166,30 @@ interface Picture3 {
   data: Float32Array;
 }
 
-/** The surface plus the mean difference of the plain pixels nearby, which fades out underneath the product. */
+/**
+ * The surface plus how far the plain pixels nearby are off it. Where there are none nearby, wider and wider surroundings
+ * answer, so the correction carries on underneath the product and past the rim of what is known.
+ */
 function corrected(surface: Float32Array, pixels: Uint16Array, plain: Uint8Array, width: number, height: number): Float32Array {
-  const r = Math.max(3, Math.round(Math.max(width, height) / 50));
-  const spread = (values: Float32Array) => boxMean(boxMean(values, width, height, r), width, height, r);
-  const weight = spread(Float32Array.from(plain));
   const out = surface.slice();
-  for (let c = 0; c < 3; c++) {
-    const mean = spread(Float32Array.from(plain, (is, i) => (is ? pixels[i * 3 + c]! / 16 - surface[i * 3 + c]! : 0)));
-    for (let i = 0; i < plain.length; i++) out[i * 3 + c]! += mean[i]! / (weight[i]! + 0.01);
+  const known = Float32Array.from(plain);
+  const off = [0, 1, 2].map((c) => Float32Array.from(plain, (is, i) => (is ? pixels[i * 3 + c]! / 16 - surface[i * 3 + c]! : 0)));
+  const total = Math.max(1, known.reduce((sum, is) => sum + is, 0));
+  const change = off.map((plane) => new Float32Array(plane.length).fill(plane.reduce((sum, v) => sum + v, 0) / total));
+  const finest = Math.max(2, Math.round(Math.max(width, height) / 80));
+  for (let r = finest * 16; r >= finest; r >>= 1) {
+    const spread = (values: Float32Array) => boxMean(boxMean(values, width, height, r), width, height, r);
+    const weight = spread(known);
+    off.forEach((plane, c) => {
+      const mean = spread(plane);
+      const at = change[c]!;
+      for (let i = 0; i < at.length; i++) {
+        const w = weight[i]!;
+        if (w > 1e-4) at[i]! += (mean[i]! / w - at[i]!) * (w / (w + 0.05));
+      }
+    });
   }
+  for (let i = 0; i < plain.length; i++) for (let c = 0; c < 3; c++) out[i * 3 + c]! += change[c]![i]!;
   return out;
 }
 
@@ -214,35 +228,38 @@ export function study(picture: Picture): Study {
 }
 
 /**
- * While the tolerance goes up, first the backdrop disappears, then for a while nothing changes, then the product is eaten.
- * The best value lies in that quiet stretch.
+ * While the tolerance goes up, first the backdrop disappears, then for a while hardly anything changes, then a piece of the
+ * product goes all at once. The best value lies in the quiet stretch before that.
  */
 export function suggest(level: Uint8Array, width: number, height: number, share: number): number {
-  const all = new Float64Array(101);
-  const border = new Float64Array(101);
+  const goes = new Float64Array(102);
+  const border = new Float64Array(102);
   for (let i = 0; i < level.length; i++) {
-    const t = Math.ceil(level[i]! / LEVELS_PER_TOLERANCE);
-    if (t > 100) continue;
-    all[t]!++;
+    const t = Math.min(101, Math.ceil(level[i]! / LEVELS_PER_TOLERANCE));
+    goes[t]!++;
     const x = i % width;
     if (x === 0 || x === width - 1 || i < width || i >= level.length - width) border[t]!++;
   }
-  for (let t = 1; t <= 100; t++) {
-    all[t]! += all[t - 1]!;
-    border[t]! += border[t - 1]!;
-  }
-  const cleared = 0.85 * share * 2 * (width + height);
-  const from = Math.max(6, border.findIndex((n) => n >= cleared));
-  const growth = (t: number) => (all[Math.min(100, t + 1)]! - all[t - 1]!) / 2 / Math.max(0.01 * level.length, level.length - all[t]!);
-  for (const quiet of [0.004, 0.008, 0.016, 0.03, 0.06, 0.12]) {
-    let best = { start: 0, length: 0 };
-    for (let t = from, start = from; t <= 80; t++) {
-      if (growth(t) > quiet) start = t + 1;
-      else if (t - start + 1 > best.length) best = { start, length: t - start + 1 };
+  let left = level.length;
+  let toClear = 0.85 * share * 2 * (width + height);
+  let best = { start: 30, length: 0, score: 0 };
+  let start = -1;
+  let area = 0;
+  for (let t = 0; t <= 80; t++) {
+    const step = goes[t]! / Math.max(left, level.length * 0.005);
+    left -= goes[t]!;
+    toClear -= border[t]!;
+    if (toClear > 0 || t < 6) continue;
+    if (step > 0.03) start = -1;
+    else if (start < 0 && step < 0.015) {
+      start = t;
+      area = left;
     }
-    if (best.length >= 7) return Math.round(best.start + best.length * 0.4);
+    // A long quiet stretch is convincing, but not when next to nothing is left by then.
+    const score = start < 0 ? 0 : (t - start + 1) * Math.sqrt(area);
+    if (score > best.score) best = { start, length: t - start + 1, score };
   }
-  return Math.min(60, from + 4);
+  return Math.round(best.start + best.length * 0.4);
 }
 
 export interface FlatOptions {

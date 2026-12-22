@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'vitest';
+import { Film, speech } from '../testing';
+
+const volume = (film: Film, role: string) => film.track(role).clips[0]!.audio.volume;
+
+describe('sound', () => {
+  it('asks for sound where people hear it', () => {
+    const film = new Film('clip');
+    film.run('add_clip', { assetId: 'still', at: 0, duration: 3, role: 'main' });
+    expect(film.found('silent')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.found('silent')[0]!.detail).toContain('TikTok and YouTube');
+    const long = new Film('edit');
+    long.run('set_sequence', { aspect: '16:9' });
+    long.run('add_clip', { assetId: 'still', at: 0, duration: 3, role: 'main' });
+    expect(long.found('silent')).toMatchObject([{ severity: 'tip' }]);
+  });
+
+  it('notices holes', () => {
+    const film = new Film('clip');
+    film.run('add_clip', { assetId: 'still', at: 0, duration: 9, role: 'main' });
+    film.run('add_clip', { assetId: 'music', at: 0, duration: 3 });
+    film.run('add_clip', { assetId: 'music', at: 5, duration: 4 });
+    expect(film.found('quiet')).toMatchObject([{ at: 3, severity: 'tip' }]);
+  });
+
+  it('knows how loud feeds play', () => {
+    const film = Film.finished();
+    film.run('set_sequence', { loudness: -24 });
+    expect(film.found('loudness')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.fix('loudness')).toEqual([]);
+    film.run('set_sequence', { loudness: -8 });
+    expect(film.found('loudness')).toMatchObject([{ severity: 'tip' }]);
+  });
+
+  it('turns down music that covers the voice, also when it already makes way', () => {
+    const film = Film.finished();
+    const { id: trackId } = film.track('music');
+    film.run('set_audio', { clipIds: film.track('music').clips.map((c) => c.id), volume: 0 });
+    // -16 against -14 minus 14 of ducking.
+    expect(film.found('music-over-voice')).toEqual([]);
+    film.run('set_track', { trackId, duck: { enabled: false } });
+    expect(film.found('music-over-voice')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.found('music-over-voice')[0]!.detail).toContain('does not make way');
+    expect(film.fix('music-over-voice')).toEqual([]);
+    expect(film.track('music').duck.enabled).toBe(true);
+    film.run('set_audio', { clipIds: film.track('music').clips.map((c) => c.id), volume: 6 });
+    expect(film.found('music-over-voice')).toMatchObject([{ severity: 'tip' }]);
+    expect(film.fix('music-over-voice')).toEqual([]);
+    expect(volume(film, 'music')).toBeLessThan(0);
+  });
+
+  it('matches voices that were recorded at different levels', () => {
+    const film = Film.finished();
+    film.run('add_assets', { assets: [{ ...film.project.assets.talk!, id: 'guest', name: 'guest.mp4', loudness: -30 }] });
+    film.transcripts = { ...film.transcripts, guest: { ...film.transcripts.talk!, assetId: 'guest' } };
+    film.run('add_clip', { assetId: 'guest', from: 0.95, to: 4 });
+    expect(film.found('uneven')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.found('uneven')[0]!.detail).toBe('"guest.mp4" is 14 dB quieter than "talk.mp4".');
+    film.asset('guest', { loudness: -26 });
+    expect(film.fix('uneven')).toEqual([]);
+  });
+
+  it('warns about clips that are turned up until they distort', () => {
+    const film = Film.finished();
+    film.run('set_audio', { clipIds: film.track('music').clips.map((c) => c.id), volume: 9 });
+    expect(film.found('hot')).toMatchObject([{ severity: 'tip' }]);
+    expect(film.fix('hot')).toEqual([]);
+  });
+
+  it('completes a word that is cut near its end, and drops a snippet of one', () => {
+    const film = new Film('clip');
+    film.transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: speech('one two three four five six seven eight', 1, 1) } };
+    // "four" lasts from 4 to 4.85.
+    const { clipId } = film.run('add_clip', { assetId: 'talk', at: 0, from: 0.9, to: 4.6 });
+    film.run('add_clip', { assetId: 'still', duration: 2, role: 'main', mode: 'append' });
+    expect(film.found('cut-word')).toMatchObject([{ id: `cut-word:${String(clipId)}:out`, severity: 'problem', fix: { label: 'Let it finish' } }]);
+    expect(film.fix('cut-word')).toEqual([]);
+    expect(film.found('gap')).toEqual([]);
+
+    film.run('trim_clip', { clipId: clipId as string, endBy: -0.72, ripple: 'all' });
+    expect(film.found('cut-word')).toMatchObject([{ fix: { label: 'Cut it out' } }]);
+    expect(film.fix('cut-word')).toEqual([]);
+
+    film.run('trim_clip', { clipId: clipId as string, startBy: 0.4, ripple: 'all' });
+    expect(film.found('cut-word')).toMatchObject([{ id: `cut-word:${String(clipId)}:in`, at: 0 }]);
+    expect(film.fix('cut-word')).toEqual([]);
+  });
+
+  it('does not mistake a split for a cut', () => {
+    const film = Film.finished();
+    film.run('split_clip', { at: 5.17 });
+    expect(film.found('cut-word')).toEqual([]);
+  });
+
+  it('listens to how the music ends', () => {
+    const film = Film.finished();
+    const ids = film.track('music').clips.map((c) => c.id);
+    film.run('set_audio', { clipIds: ids, fadeOut: 0 });
+    expect(film.found('music-stops')).toMatchObject([{ severity: 'tip' }]);
+    expect(film.fix('music-stops')).toEqual([]);
+    film.run('set_audio', { clipIds: ids, fadeOut: 0 });
+    film.run('trim_clip', { clipId: ids[0]!, end: 9 });
+    expect(film.found('music-short')).toMatchObject([{ fix: { label: 'Let it play to the end' } }]);
+    expect(film.fix('music-short')).toEqual([]);
+    film.run('trim_clip', { clipId: ids[0]!, end: 9 });
+    film.asset('music', { duration: 9 });
+    expect(film.found('music-short')).toMatchObject([{ fix: { label: 'Fade it out' } }]);
+    expect(film.fix('music-short')).toEqual([]);
+  });
+
+  it('does not let the computer voice out', () => {
+    const film = Film.finished();
+    film.asset('talk', { ai: { provider: 'local', model: 'local/computer-voice', capability: 'voiceover' } });
+    expect(film.found('stand-in-voice')).toMatchObject([{ severity: 'problem', at: 0 }]);
+  });
+});

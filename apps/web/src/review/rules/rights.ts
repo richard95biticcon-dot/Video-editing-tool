@@ -4,6 +4,7 @@ import { PLATFORMS } from '@cutroom/core/marketing';
 import { appName, type Context, type Rule, type Use } from '../context';
 import type { Finding } from '../finding';
 import { listed, quote } from '../say';
+import { freeSpot } from './titles';
 import { written } from './wording';
 
 const DAY = 86_400_000;
@@ -97,10 +98,11 @@ const undisclosed: Rule = (c) => {
   const uses = (people.length ? people : heardVoices(c)).flatMap((x) => x.uses);
   const at = Math.min(...uses.map((u) => u.at));
   const until = Math.max(...uses.map((u) => Math.min(c.end, u.at + u.outer.duration)));
+  const y = freeSpot(c, 0.04, at, until, [0.33, -0.36]);
   return [{
     id: 'undisclosed-ai', severity: people.length && c.project.kind === 'ad' ? 'problem' : 'tip', area: 'rights', title: people.length ? 'Say that the person was made with AI' : 'Say that the voice was made with AI', ...spot(c, uses),
     detail: `${people.length ? 'TikTok, YouTube, Meta, New York and the EU want viewers to know' : 'Some platforms and countries want viewers to know'}. Show this sentence, and switch on the AI label when you post: "${sentence}"`,
-    ...c.fix('Add the sentence', [{ name: 'add_text', input: { text: sentence, at: c.seconds(at), duration: Math.max(1, Math.min(c.seconds(until - at), 60)), preset: 'disclaimer' } }]),
+    ...c.fix('Add the sentence', [{ name: 'add_text', input: { text: sentence, at: c.seconds(at), duration: Math.max(1, c.seconds(until - at)), y, preset: 'disclaimer' } }]),
   }];
 };
 

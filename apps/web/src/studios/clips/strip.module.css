@@ -1,0 +1,70 @@
+.strip {
+  position: relative;
+  height: 62px;
+  margin: 0 7px;
+  background: var(--bg-2);
+  cursor: pointer;
+  touch-action: none;
+}
+.strip canvas {
+  width: 100%;
+  height: 100%;
+  color: var(--text-3);
+}
+.dim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
+}
+.frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-shadow: inset 0 2px var(--accent), inset 0 -2px var(--accent);
+}
+.teaser {
+  position: absolute;
+  bottom: 2px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.needle {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: -1px;
+  width: 2px;
+  background: var(--text);
+  pointer-events: none;
+}
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  background: var(--accent);
+  cursor: ew-resize;
+  touch-action: none;
+}
+/* Reaches beyond its looks, so it is easy to catch. */
+.handle::before {
+  content: '';
+  position: absolute;
+  inset: -4px -6px;
+}
+.handle::after {
+  content: '';
+  position: absolute;
+  inset: 22px 3.5px;
+  background: var(--accent-ink);
+  border-radius: 1px;
+}
+.handle[data-edge='start'] {
+  margin-left: -9px;
+  border-radius: 5px 0 0 5px;
+}
+.handle[data-edge='end'] {
+  border-radius: 0 5px 5px 0;
+}

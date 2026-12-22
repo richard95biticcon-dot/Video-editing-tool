@@ -28,8 +28,8 @@ interface Area {
 
 type Context = OffscreenCanvasRenderingContext2D;
 
-/** Bigger pictures than this are painted smaller and scaled up. */
-const MAX_SIDE = 4096;
+/** Bigger pictures than this are painted smaller and scaled up. Rounded up to steps of 64 they still fit on every graphics card. */
+const MAX_SIDE = 4030;
 
 /** Painted in software: these are small, drawn once, and must come out the same on every graphics card. */
 export function sheet(width: number, height: number): Context {

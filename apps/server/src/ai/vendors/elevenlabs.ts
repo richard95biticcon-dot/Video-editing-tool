@@ -263,6 +263,7 @@ export interface CloneRequest {
 export async function cloneVoice(http: VendorHttp, { name, description, removeNoise, samples }: CloneRequest): Promise<Voice> {
   const fields: FormField[] = [['name', name], ['remove_background_noise', String(removeNoise)], ...samples.map((file): FormField => ['files', file])];
   if (description) fields.push(['description', description]);
-  const { voice_id } = parse<{ voice_id: string }>(await http.submit('/v1/voices/add', { body: await form(fields), timeoutMs: 300_000 }));
-  return { id: voice_id, provider: 'elevenlabs', name, about: ['your cloned voice', description].filter(Boolean).join(' · '), labels: { category: 'cloned' } };
+  const { voice_id, requires_verification: locked } = parse<{ voice_id: string; requires_verification: boolean }>(await http.submit('/v1/voices/add', { body: await form(fields), timeoutMs: 300_000 }));
+  const about = [locked ? 'has to be verified at elevenlabs.io before it can speak' : 'your cloned voice', description].filter(Boolean).join(' · ');
+  return { id: voice_id, provider: 'elevenlabs', name, about, labels: { category: 'cloned' } };
 }

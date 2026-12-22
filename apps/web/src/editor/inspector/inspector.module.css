@@ -329,3 +329,27 @@
 .spoken > span[data-now] {
   background: var(--bg-3);
 }
+.ends {
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+}
+
+/* Sliders that show what their ends do. They fill with colour instead of a bar. */
+.line[data-track] [data-orientation] > [data-orientation]:first-child {
+  background: linear-gradient(to right, var(--from), var(--bg-4) 50%, var(--to));
+}
+.line[data-track] [data-orientation] > [data-orientation]:first-child > span {
+  display: none;
+}
+.line[data-track='warmth'] {
+  --from: #4c8dff;
+  --to: #ff9a3d;
+}
+.line[data-track='tint'] {
+  --from: #35b65b;
+  --to: #d252d8;
+}
+.line[data-track='saturation'] [data-orientation] > [data-orientation]:first-child {
+  background: linear-gradient(to right, #7d7f86, #a58fd0 30%, #4f9be0 50%, #54c06a 65%, #f0c23c 82%, #ff5a4d);
+}

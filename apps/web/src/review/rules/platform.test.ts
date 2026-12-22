@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest';
+import { Film, speech } from '../testing';
+
+const plain = (seconds: number, kind: 'clip' | 'ad' = 'clip'): Film => {
+  const film = new Film(kind).asset('broll', { duration: 3600 });
+  film.run('add_clip', { assetId: 'broll', at: 0, duration: seconds });
+  return film;
+};
+
+describe('length', () => {
+  it('names the platforms that refuse a long video', () => {
+    const [found] = plain(200).found('too-long');
+    expect(found).toMatchObject({ severity: 'problem', at: 180 });
+    expect(found!.detail).toBe('Instagram and YouTube Shorts take up to 3 minutes, and this runs 3:20.');
+  });
+
+  it('goes by the placement when one is chosen', () => {
+    const film = plain(20, 'ad');
+    film.run('set_sequence', { aspect: '16:9', placement: 'yt-bumper' });
+    expect(film.found('too-long')).toMatchObject([{ at: 6 }]);
+  });
+
+  it('says what usually works', () => {
+    expect(plain(150).found('length')).toEqual([]);
+    expect(plain(170).found('length')).toMatchObject([{ severity: 'tip', title: 'Longer than what usually works' }]);
+    expect(plain(4).found('length')).toMatchObject([{ title: 'Very short' }]);
+    expect(plain(30).found('length')).toEqual([]);
+  });
+});
+
+describe('shape', () => {
+  it('makes a version for a platform that does not take this one', () => {
+    const film = plain(20, 'ad');
+    film.run('set_ad_settings', { platforms: ['tiktok', 'linkedin'] });
+    const [found] = film.found('no-slot');
+    expect(found).toMatchObject({ severity: 'tip', title: 'LinkedIn does not take this shape', fix: { label: 'Make a 4:5 version' } });
+    const before = film.seq.id;
+    expect(film.fix('no-slot')).toEqual([]);
+    expect(film.seq.id).toBe(before);
+    expect(Object.values(film.project.sequences).map((s) => s.width / s.height)).toEqual([1080 / 1920, 1080 / 1350]);
+  });
+
+  it('does not like sizes in between', () => {
+    const film = plain(20);
+    film.run('set_sequence', { width: 1000, height: 1400 });
+    expect(film.found('odd-shape')).toMatchObject([{ fix: { label: 'Change it to 2:3' } }]);
+    expect(film.fix('odd-shape')).toEqual([]);
+  });
+});
+
+describe('ads', () => {
+  it('have to ask for something at the end', () => {
+    const film = plain(20, 'ad');
+    expect(film.found('no-cta')).toMatchObject([{ severity: 'problem', fix: { label: 'Add "Shop now"' } }]);
+    expect(film.fix('no-cta')).toEqual([]);
+    expect(plain(20).found('no-cta')).toEqual([]);
+  });
+
+  it('may ask in words', () => {
+    const film = Film.finished();
+    film.run('delete_clips', { clipIds: film.track('overlay').clips.filter((c) => c.beat === 'cta').map((c) => c.id) });
+    expect(film.found('no-cta')).toEqual([]);
+  });
+
+  it('get a button that does not cover the captions', () => {
+    const film = new Film();
+    film.transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: speech('My pan is light and it heats up very fast every single morning now', 1) } };
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 0.95, to: 6.6 });
+    film.run('add_captions', {});
+    expect(film.fix('no-cta')).toEqual([]);
+    expect(film.found('on-captions')).toEqual([]);
+    expect(film.found('under-buttons')).toEqual([]);
+  });
+
+  it('show the price of the product', () => {
+    const film = plain(20, 'ad');
+    film.run('set_product', { price: '$1,079.00', offer: 'Now $979' });
+    film.run('add_text', { text: 'Only $979', at: 3, duration: 3 });
+    film.run('add_text', { text: 'Was $1079, now *$879*', at: 8, duration: 3 });
+    expect(film.found('price')).toMatchObject([{ at: 8, severity: 'tip' }]);
+    expect(film.found('price')[0]!.detail).toContain('The screen says $879');
+  });
+});

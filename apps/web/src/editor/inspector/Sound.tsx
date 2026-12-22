@@ -1,0 +1,148 @@
+/** The sound of clips and of the track they are on. */
+import { exactFps, findClip, type Clip, type Track } from '@cutroom/core';
+import { Gauge, Volume2, VolumeX } from 'lucide-react';
+import { liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
+import { Button, IconButton } from '../../ui';
+import { useProperty } from '../properties';
+import { assetOf } from './clips';
+import { Actions, ChoiceRow, PairRow, SliderRow, ToggleRow, plain, resettable, useSource } from './fields';
+import css from './graphs.module.css';
+import { EQ_BANDS, clamp, curvePath, hzToX, toneResponse, xToHz, type Point } from './maths';
+import { Plot } from './Plot';
+import { Group, Part, Section } from './section';
+
+const TONE = ['audio.eqLow', 'audio.eqMid', 'audio.eqHigh', 'audio.highpass'];
+const PATHS = ['audio.volume', 'audio.pan', 'audio.channels', 'audio.muted', 'audio.fadeIn', 'audio.fadeOut', 'audio.compress', ...TONE];
+
+const CHANNELS = [
+  { value: 'stereo' as const, label: 'Stereo' }, { value: 'left' as const, label: 'Left', title: 'The left side in both ears' },
+  { value: 'right' as const, label: 'Right', title: 'The right side in both ears' }, { value: 'mono' as const, label: 'Mono', title: 'Both sides mixed' },
+];
+
+/** What a recording of a voice should measure, in LUFS, so clips from different places sound equally loud. */
+const VOICE_LEVEL = -16;
+
+const signed = (db: number): string => `${db > 0 ? '+' : ''}${Math.round(db * 10) / 10} dB`;
+
+export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean }) {
+  const ids = clips.map((c) => c.id);
+  const muted = useProperty<boolean>(clips, 'audio.muted');
+  const volume = useProperty(clips, 'audio.volume');
+  const flip = () => {
+    muted.set(!muted.value);
+    muted.done();
+  };
+  return (
+    <Section
+      id="sound" title="Sound" words="audio volume" open={open} summary={muted.value ? 'Muted' : volume.value === null || volume.value === 0 ? undefined : signed(volume.value)} {...resettable('Sound', clips, PATHS)}
+      onReset={() => runEdits('Reset sound', [{ name: 'set_audio', input: { clipIds: ids, volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0 } }])}
+      aside={<IconButton size="sm" label={muted.value ? 'Unmute' : 'Mute'} icon={muted.value ? <VolumeX size={13} /> : <Volume2 size={13} />} on={!!muted.value} onClick={flip} />}
+    >
+      <SliderRow clips={clips} path="audio.volume" label="Volume" words="level gain loud db" min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" />
+      <SliderRow clips={clips} path="audio.pan" label="Pan" words="left right balance" title="Left is negative, right is positive" min={-1} max={1} scale={100} />
+      <Fades clips={clips} />
+      <ChoiceRow clips={clips} path="audio.channels" label="Channels" words="stereo mono left right" options={CHANNELS} />
+      <SliderRow clips={clips} path="audio.compress" label="Even out" words="compressor compress voice dynamics" title="Compressor: brings quiet and loud words closer together. 40 to 60% suits a phone recording." min={0} max={1} scale={100} unit="%" />
+      <Leveller clips={clips} />
+      <Group id="sound.tone" title="Equaliser" words="eq bass treble tone high-pass rumble" {...resettable('Equaliser', clips, TONE)}><Tone clips={clips} /></Group>
+      <TrackGroup clips={clips} />
+    </Section>
+  );
+}
+
+/** Fades are stored in frames and set in seconds. */
+function Fades({ clips }: { clips: Clip[] }) {
+  const fps = useSequence((s) => exactFps(s.fps));
+  const ids = clips.map((c) => c.id);
+  const fade = (key: 'fadeIn' | 'fadeOut', prefix: string, label: string) => {
+    const frames = clips.map((c) => c.audio[key]);
+    const same = frames.every((f) => f === frames[0]);
+    return { prefix, label, min: 0, max: 30, step: 0.05, digits: 2, unit: 's', property: plain<number>(same ? frames[0]! / fps : null, (seconds) => liveEdit(`${key} ${ids.join()}`, [{ name: 'set_audio', input: { clipIds: ids, [key]: seconds } }])) };
+  };
+  return <PairRow label="Fade" words="fade in out" items={[fade('fadeIn', 'In', 'Fade in'), fade('fadeOut', 'Out', 'Fade out')]} />;
+}
+
+function Leveller({ clips }: { clips: Clip[] }) {
+  const assets = useProject((p) => p.assets);
+  const measured = clips.flatMap((clip) => {
+    const loudness = clip.assetId ? assets[clip.assetId]?.loudness : undefined;
+    return loudness === undefined ? [] : [{ clip, loudness }];
+  });
+  if (!measured.length) return null;
+  const [one] = measured;
+  const level = () => runEdits('Level the volume', measured.map(({ clip, loudness }): Edit => ({ name: 'set_audio', input: { clipIds: [clip.id], volume: Math.round(clamp(VOICE_LEVEL - loudness, -60, 12) * 10) / 10 } })));
+  return (
+    <Part words="loudness lufs normalise match level">
+      <Actions className={css.level}>
+        <span>{clips.length === 1 ? `Recorded at ${one!.loudness.toFixed(1)} LUFS` : `${measured.length} recordings`}</span>
+        <Button size="sm" icon={<Gauge size={13} />} title={`Sets the volume so that ${clips.length > 1 ? 'they all measure' : 'it measures'} ${VOICE_LEVEL} LUFS, a normal level for a voice`} onClick={level}>{clips.length > 1 ? 'Make equally loud' : 'To voice level'}</Button>
+      </Actions>
+    </Part>
+  );
+}
+
+const GAIN = 24;
+const BANDS = [
+  { key: 'eqLow' as const, name: 'Bass', title: 'Bass, 120 Hz and below' }, { key: 'eqMid' as const, name: 'Middle', title: 'Middle, around 1.8 kHz, where speech is understood' }, { key: 'eqHigh' as const, name: 'Treble', title: 'Treble, 7 kHz and above' },
+];
+
+function Tone({ clips }: { clips: Clip[] }) {
+  const { audio } = clips[0]!;
+  const ids = clips.map((c) => c.id);
+  const respond = toneResponse(audio);
+  const toY = (db: number) => clamp(0.5 + db / (GAIN * 2), 0, 1);
+  const move = (i: number, to: Point | null): Edit[] => [{ name: 'set_audio', input: { clipIds: ids, [BANDS[i]!.key]: to ? Math.round((to.y - 0.5) * GAIN * 2 * 2) / 2 : 0 } }];
+  return (
+    <>
+      <Part words="curve graph">
+        <Plot
+          label="Equaliser. Drag a point up or down, double-click to flatten it" points={BANDS.map(({ key }) => ({ x: hzToX(EQ_BANDS[key]), y: toY(audio[key]) }))}
+          name={(i) => `${BANDS[i]!.title}: ${signed(audio[BANDS[i]!.key])}`} move={move}
+        >
+          <path className={css.grid} d={[100, 1000, 10000].map((hz) => `M${hzToX(hz) * 100} 0V100`).join('') + 'M0 25H100M0 75H100'} />
+          <path className={css.axis} d="M0 50H100" />
+          <path d={curvePath((x) => toY(respond(xToHz(x))), 120)} />
+        </Plot>
+        <div className={css.scale}>{[['100 Hz', 100], ['1 kHz', 1000], ['10 kHz', 10000]].map(([text, hz]) => <span key={text} style={{ left: `calc(7px + ${hzToX(Number(hz))} * (100% - 14px))` }}>{text}</span>)}</div>
+      </Part>
+      {BANDS.map(({ key, name, title }) => <SliderRow key={key} clips={clips} path={`audio.${key}`} label={name} words="eq" title={title} min={-GAIN / 2} max={GAIN / 2} limits={[-GAIN, GAIN]} step={0.5} digits={1} unit="dB" />)}
+      <SliderRow clips={clips} path="audio.highpass" label="Cut rumble" words="high-pass highpass low cut" title="High-pass: takes away everything below. 80 to 100 Hz frees a voice from rumble." min={0} max={400} limits={[0, 1000]} step={5} unit="Hz" />
+    </>
+  );
+}
+
+function TrackGroup({ clips }: { clips: Clip[] }) {
+  const track = useSequence((seq): Track | null => {
+    const tracks = clips.map((c) => findClip(seq, c.id)?.track);
+    return tracks.every((t) => t === tracks[0]) ? (tracks[0] ?? null) : null;
+  });
+  const speaks = useProject((p) => clips.some((c) => assetOf(p, c)?.role === 'voiceover')) || track?.role === 'voice';
+  if (!track) return null;
+  const { duck } = track;
+  const set = <T extends number | boolean>(value: T, change: (value: T) => Omit<Extract<Edit, { name: 'set_track' }>['input'], 'trackId'>, key: string) => ({
+    property: plain<T>(value, (next) => liveEdit(`track ${track.id} ${key}`, [{ name: 'set_track', input: { trackId: track.id, ...change(next) } }])),
+  });
+  return (
+    <Group id="sound.track" title={`Whole track: ${track.name}`} words="track volume pan duck" changed={track.volume !== 0 || track.pan !== 0} onReset={() => run('set_track', { trackId: track.id, volume: 0, pan: 0 })}>
+      <SliderRow {...set(track.volume, (volume) => ({ volume }), 'volume')} label="Volume" words="track level" neutral={0} min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" />
+      <SliderRow {...set(track.pan, (pan) => ({ pan }), 'pan')} label="Pan" words="track balance" neutral={0} min={-1} max={1} scale={100} />
+      {!speaks && (
+        <>
+          <ToggleRow {...set(duck.enabled, (enabled) => ({ duck: { enabled } }), 'duck')} label="Duck" words="ducking music voice lower" title="Gets quieter by itself whenever someone speaks" />
+          {duck.enabled && (
+            <>
+              <SliderRow {...set(duck.amount, (amount) => ({ duck: { amount } }), 'amount')} label="By" words="ducking amount" min={0} max={30} limits={[0, 40]} step={0.5} digits={1} unit="dB" />
+              <PairRow
+                label="Speed" words="ducking attack release" title="How fast it goes down and comes back"
+                items={[
+                  { ...set(duck.attack, (attack) => ({ duck: { attack } }), 'attack'), prefix: 'Down', label: 'Goes down in', min: 0.01, max: 2, step: 0.01, unit: 's' },
+                  { ...set(duck.release, (release) => ({ duck: { release } }), 'release'), prefix: 'Up', label: 'Comes back in', min: 0.01, max: 4, step: 0.01, unit: 's' },
+                ]}
+              />
+            </>
+          )}
+        </>
+      )}
+    </Group>
+  );
+}

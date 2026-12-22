@@ -13,7 +13,7 @@ import { importFiles, pickFiles, whenUsable } from '../../../state/uploads';
 import { openGenerate, openLeft, showInLibrary } from '../../../state/view';
 import { addToTimeline, targets } from '../../actions';
 import { filesInside, usesOf, type Use } from './library';
-import { setMedia } from './store';
+import { setMedia, useMedia } from './store';
 
 /** For work that goes on by itself: a failure is told, never lost. */
 const attempt = (work: Promise<unknown>): void => void work.catch((error) => showError(error));
@@ -22,6 +22,12 @@ const filesOf = (ids: readonly string[]): Asset[] => ids.flatMap((id) => getProj
 const foldersOf = (ids: readonly string[]): string[] => ids.filter((id) => getProject().bins[id]);
 /** The files among these, with everything that lies inside the folders among them. */
 export const allFiles = (ids: readonly string[]): string[] => [...new Set([...filesOf(ids).map((a) => a.id), ...filesInside(getProject(), foldersOf(ids))])];
+
+/** The open folder, or the top one when it has been deleted since. */
+export function currentFolder(): string | null {
+  const { binId } = useMedia.getState();
+  return binId && getProject().bins[binId] ? binId : null;
+}
 
 export const canPlace = (asset: Asset): boolean => asset.kind !== 'lut' && asset.kind !== 'font' && asset.status !== 'error' && asset.status !== 'offline';
 

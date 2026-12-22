@@ -1,0 +1,153 @@
+import { clipEnd } from '@cutroom/core';
+import { describe, expect, it } from 'vitest';
+import { Film } from '../testing';
+
+/** Pictures only, so nothing but the edit itself is judged. */
+const silent = (): Film => new Film('clip');
+
+describe('gaps', () => {
+  it('closes a gap where nobody speaks', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 3 });
+    film.run('add_clip', { assetId: 'still', at: 4, duration: 3, role: 'main' });
+    expect(film.found('gap')).toMatchObject([{ severity: 'problem', at: 3, fix: { label: 'Close the gap' } }]);
+    expect(film.fix('gap')).toEqual([]);
+    expect(film.track('main').clips.map((c) => c.start)).toEqual([0, 90]);
+  });
+
+  it('stretches a neighbour when someone speaks, so no word is lost', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 1, to: 9, role: 'voice', part: 'sound' });
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 3, role: 'main' });
+    film.run('add_clip', { assetId: 'still', at: 4, duration: 4, role: 'main' });
+    expect(film.found('gap')).toMatchObject([{ fix: { label: 'Stretch a clip over it' } }]);
+    expect(film.found('gap')[0]!.detail).toContain('while someone speaks');
+    expect(film.fix('gap')).toEqual([]);
+    expect(film.track('voice').clips).toHaveLength(1);
+  });
+
+  it('offers nothing when the footage is not long enough', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 1, to: 14, role: 'voice', part: 'sound' });
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 12, role: 'main' });
+    const [found] = film.found('gap');
+    expect(found).toMatchObject({ id: 'gap:end', at: 12 });
+    expect(found!.fix).toBeUndefined();
+    expect(found!.detail).toContain('Put footage over it');
+  });
+
+  it('ends the video with its picture when only music goes on', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 5 });
+    film.run('add_clip', { assetId: 'music', at: 0, duration: 8 });
+    expect(film.found('gap')).toMatchObject([{ id: 'gap:end', fix: { label: 'End with the picture' } }]);
+    expect(film.fix('gap')).toEqual([]);
+    expect(clipEnd(film.track('music').clips[0]!)).toBe(150);
+  });
+
+  it('leaves locked tracks alone', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'still', at: 0, duration: 3, role: 'main' });
+    film.run('add_clip', { assetId: 'still', at: 4, duration: 3, role: 'main' });
+    film.run('set_track', { trackId: film.track('main').id, locked: true });
+    expect(film.found('gap')).toHaveLength(1);
+    expect(film.found('gap')[0]!.fix).toBeUndefined();
+  });
+
+  it('says so when there is no picture at all', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'music', at: 0, duration: 8 });
+    expect(film.found('no-picture')).toHaveLength(1);
+    expect(film.found('gap')).toEqual([]);
+  });
+});
+
+describe('leftover pieces', () => {
+  it('removes a single frame and lets the shot before it take over', () => {
+    const film = Film.finished();
+    const before = film.track('main').clips.length;
+    const first = film.track('main').clips[0]!;
+    film.run('split_clip', { at: (clipEnd(first) - 1) / 30, clipIds: [first.id] });
+    expect(film.found('scrap')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.fix('scrap')).toEqual([]);
+    expect(film.track('main').clips).toHaveLength(before);
+    expect(film.found('gap')).toEqual([]);
+  });
+
+  it('ignores one that is hidden under other footage', () => {
+    const film = Film.finished();
+    const first = film.track('main').clips[0]!;
+    const at = clipEnd(first) / 30;
+    film.run('split_clip', { at: at - 1 / 30, clipIds: [first.id] });
+    film.run('add_clip', { assetId: 'broll', at: at - 1, duration: 2, role: 'broll' });
+    expect(film.found('scrap')).toEqual([]);
+  });
+});
+
+describe('movement', () => {
+  it('gets a still moving, and calls a long one a problem', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 3 });
+    const { clipId } = film.run('add_clip', { assetId: 'still', at: 3, duration: 4, role: 'main' });
+    expect(film.found('static')).toMatchObject([{ severity: 'tip', at: 3 }]);
+    film.run('trim_clip', { clipId: clipId as string, end: 9 });
+    expect(film.found('static')).toMatchObject([{ severity: 'problem' }]);
+    expect(film.fix('static')).toEqual([]);
+  });
+
+  it('counts text that appears as a change', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'still', at: 0, duration: 6, role: 'main' });
+    film.run('add_text', { text: 'And this?', at: 3, duration: 3 });
+    expect(film.found('static')).toEqual([]);
+  });
+
+  it('breaks up a long talking shot between sentences', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 0.95, to: 18 });
+    expect(film.found('static')).toMatchObject([{ severity: 'tip', fix: { label: 'Zoom in between sentences' } }]);
+    expect(film.fix('static')).toEqual([]);
+  });
+
+  it('knows about cuts inside the footage, and says nothing when it does not know the footage', () => {
+    const film = silent();
+    film.asset('broll', { duration: 60 }).run('add_clip', { assetId: 'broll', at: 0, duration: 20 });
+    expect(film.found('static')).toEqual([]);
+    expect(film.asset('broll', { scenes: [] }).found('static')).toHaveLength(1);
+    expect(film.asset('broll', { scenes: [5, 11, 16] }).found('static')).toEqual([]);
+  });
+
+  it('lets long landscape videos take their time', () => {
+    const film = new Film('edit');
+    film.run('set_sequence', { aspect: '16:9' });
+    film.run('add_clip', { assetId: 'still', at: 0, duration: 12, role: 'main' });
+    expect(film.found('static')).toEqual([]);
+  });
+});
+
+describe('sharpness', () => {
+  it('reports each soft file once, with the clip that is worst', () => {
+    const film = silent().asset('broll', { width: 1280, height: 720 });
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 2 });
+    film.run('add_clip', { assetId: 'broll', at: 2, duration: 2 });
+    expect(film.found('soft')).toMatchObject([{ severity: 'tip' }]);
+    expect(film.found('soft')[0]!.detail).toContain('2.7 times');
+    expect(film.found('soft')[0]!.fix).toBeUndefined();
+    film.run('set_clip', { clipIds: [film.track('main').clips[1]!.id], scale: 1.3 });
+    expect(film.found('soft')).toMatchObject([{ severity: 'problem' }]);
+  });
+
+  it('takes back a zoom that is the only reason', () => {
+    const film = silent();
+    const { clipId } = film.run('add_clip', { assetId: 'broll', at: 0, duration: 2 });
+    film.run('set_clip', { clipIds: [clipId as string], scale: 2.4 });
+    expect(film.found('soft')).toHaveLength(1);
+    expect(film.fix('soft')).toEqual([]);
+  });
+
+  it('knows that drawings have no pixels', () => {
+    const film = silent().asset('logo', { width: 40, height: 40, mime: 'image/svg+xml' });
+    film.run('add_clip', { assetId: 'logo', at: 0, duration: 2, fit: 'cover' });
+    expect(film.found('soft')).toEqual([]);
+  });
+});

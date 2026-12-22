@@ -1,6 +1,6 @@
 /** What is known about the product, in the shapes the templates can use. Anything not known stays empty, so no line claims it. */
-import type { AwarenessStage, Product, ProofPoint } from '@cutroom/core';
-import { fillSlots } from '@cutroom/core/marketing';
+import type { Product, ProofPoint } from '@cutroom/core';
+import { fillSlots, type Awareness } from '@cutroom/core/marketing';
 import { asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, spokenName } from './wording';
 
 export type ProductKind = 'thing' | 'consumable' | 'software' | 'service';
@@ -36,7 +36,7 @@ export interface Facts {
   features: string[];
   /** A duration the product itself promises: "10 minutes". */
   quick: string | null;
-  awareness: AwarenessStage;
+  awareness: Awareness;
 }
 
 const known = <T>(list: (T | null | undefined)[]): T[] => [...new Set(list.filter((v): v is T => v !== null && v !== undefined && v !== ''))];

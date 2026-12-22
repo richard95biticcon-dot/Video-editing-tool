@@ -1,3 +1,97 @@
+import { Plus, Upload } from 'lucide-react';
+import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
+import { hasFiles } from '../../lib/drag';
+import { cx } from '../../lib/format';
+import { showError, toast } from '../../state/app';
+import { useProject } from '../../state/project';
+import { filesFromDrop, importFiles, reportImport } from '../../state/uploads';
+import { useReveal } from '../../state/view';
+import { Button, Dialog, Menu, Splitter } from '../../ui';
+import { addLines, currentFolder, isLink } from './media/actions';
+import { MediaDialogs } from './media/dialogs';
+import { Library, importEntries } from './media/Library';
+import css from './media/media.module.css';
+import { SourceViewer } from './media/SourceViewer';
+import { Stock } from './media/Stock';
+import { openSource, setMedia, useMedia } from './media/store';
+import { Uploads } from './media/Uploads';
+import { Panel, PanelTabs, useSize } from './parts';
+
+/** Below this the viewer is too small to judge a picture by, so it opens as a window. */
+const NARROW = 280;
+/** Below this there is no room for the viewer and the library together. */
+const LOW = 400;
+
 export function MediaPanel() {
-  return null;
+  const root = useRef<HTMLDivElement>(null);
+  const { width, height } = useSize(root);
+  const { tab, source: sourceId, large, viewerHeight } = useMedia();
+  const source = useProject((p) => (sourceId ? p.assets[sourceId] : undefined));
+  const wanted = useReveal((s) => s.assetId);
+  const [over, setOver] = useState(false);
+  useEffect(() => {
+    if (wanted) setMedia({ tab: 'library' });
+  }, [wanted]);
+
+  const close = () => openSource(null);
+  const windowed = source && (large || (width > 0 && width < NARROW));
+  const inline = source && !windowed && tab === 'library';
+  const alone = inline && height < LOW;
+  const max = Math.max(200, height - 150);
+
+  const drop = {
+    // On the way down, so that a folder which takes the drop itself still switches this highlight off.
+    onDragOverCapture: (event: DragEvent) => setOver(hasFiles(event) && !(event.target as HTMLElement).closest('[data-folder-drop]')),
+    onDragOver: (event: DragEvent) => {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+    },
+    onDragLeave: (event: DragEvent) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOver(false);
+    },
+    onDropCapture: () => setOver(false),
+    onDrop: (event: DragEvent) => {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      filesFromDrop(event.dataTransfer).then((files) => importFiles(files, { binId: currentFolder() })).catch(reportImport);
+      setMedia({ tab: 'library' });
+    },
+  };
+
+  /** A copied picture, or the address of a file. */
+  const paste = (event: ClipboardEvent) => {
+    if ((event.target as HTMLElement).closest('input, textarea')) return;
+    const files = [...event.clipboardData.files];
+    const lines = event.clipboardData.getData('text').split('\n').map((line) => line.trim()).filter(isLink);
+    if (!files.length && !lines.length) return;
+    event.preventDefault();
+    if (files.length) void importFiles(files.map((file) => ({ file })), { binId: currentFolder() }).catch(reportImport);
+    else addLines(lines, currentFolder()).then(([bad]) => bad && toast('That link could not be added.', { tone: 'error', detail: bad.reason })).catch((error) => showError(error));
+  };
+
+  return (
+    <Panel className={css.media} onPaste={paste} {...drop}>
+      <PanelTabs label="Media" value={tab} onChange={(next) => setMedia({ tab: next })} options={[{ value: 'library', label: 'Library' }, { value: 'stock', label: 'Free stock' }]}>
+        <Menu align="end" trigger={<Button size="sm" icon={<Plus size={13} />}>Import</Button>} entries={importEntries} />
+      </PanelTabs>
+      <div ref={root} className={css.views}>
+        {inline && (
+          <div className={css.viewerSpace} style={alone ? { flex: 1 } : { height: Math.min(viewerHeight, max) }}>
+            <SourceViewer key={source.id} asset={source} onClose={close} />
+          </div>
+        )}
+        {inline && !alone && <Splitter axis="y" label="Height of the source viewer" value={Math.min(viewerHeight, max)} min={200} max={max} onChange={(next) => setMedia({ viewerHeight: next })} onReset={() => setMedia({ viewerHeight: 300 })} />}
+        {tab === 'library' ? !alone && <Library /> : <Stock />}
+        <Uploads />
+      </div>
+      <div className={cx(css.dropHint, over && css.shown)} aria-hidden>
+        <span><Upload size={20} />Drop files or folders here</span>
+      </div>
+      <Dialog open={Boolean(windowed)} onClose={() => (width < NARROW ? close() : setMedia({ large: false }))} title={source?.name ?? ''} width={960}>
+        {source && <SourceViewer key={source.id} asset={source} large onClose={close} />}
+      </Dialog>
+      <MediaDialogs />
+    </Panel>
+  );
 }

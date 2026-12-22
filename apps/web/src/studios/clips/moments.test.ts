@@ -1,7 +1,7 @@
 import type { ClipCandidate } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
 import { describe, expect, it } from 'vitest';
-import { fromPicked, linesOf, overlap, partsOf, replaces, stretchOf, totalScore, type Found, type Line, type Picked } from './moments';
+import { fromPicked, lengthOf, linesOf, overlap, partsOf, rangesOf, replaces, snapToWord, stepEdge, stretchOf, totalScore, type Found, type Line, type Picked } from './moments';
 
 const line = (start: number, end: number, more: Partial<Line> = {}): Line => ({ text: `Line at ${start}.`, start, end, speaker: undefined, words: 8, gap: 0.2, level: null, reaction: false, ...more });
 const row = (count: number, each = 5): Line[] => Array.from({ length: count }, (_, i) => line(i * each, i * each + each - 0.3));
@@ -103,4 +103,24 @@ it('measures overlap against the shorter one', () => {
 it('finds the lines of a stretch of time', () => {
   expect(stretchOf(row(10), { start: 5, end: 14.8 })).toEqual({ from: 1, to: 2 });
   expect(stretchOf(row(10), { start: 500, end: 600 })).toBeNull();
+});
+
+describe('edges', () => {
+  const words = [[1, 1.4], [1.5, 2], [4, 4.6]].map(([start, end]) => ({ text: 'x', start: start!, end: end! }));
+  it('snaps to the beginning or the end of a word', () => {
+    expect(snapToWord(words, 'start', 1.9)).toBe(1.5);
+    expect(snapToWord(words, 'end', 1.9)).toBe(2);
+    expect(snapToWord([], 'end', 1.9)).toBe(1.9);
+  });
+  it('steps from word to word and stops at the last', () => {
+    expect(stepEdge(words, 'start', 1.5, 1)).toBe(4);
+    expect(stepEdge(words, 'end', 2, -1)).toBe(1.4);
+    expect(stepEdge(words, 'end', 4.6, 1)).toBe(4.6);
+  });
+});
+
+it('plays the teaser before the moment', () => {
+  const moment = { start: 10, end: 40, opening: { start: 30, end: 33 } };
+  expect(rangesOf(moment)).toEqual([{ start: 30, end: 33 }, { start: 10, end: 40 }]);
+  expect(lengthOf(moment)).toBe(33);
 });

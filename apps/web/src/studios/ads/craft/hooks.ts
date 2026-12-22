@@ -1,8 +1,8 @@
 /** Hooks without AI: the library's lines, filled with this product's facts, sorted by how well they would do. */
-import type { AdAngle, AwarenessStage } from '@cutroom/core';
-import type { HookFamily, HookPattern } from '@cutroom/core/marketing';
+import type { AdAngle } from '@cutroom/core';
+import type { Awareness, HookFamily, HookPattern } from '@cutroom/core/marketing';
 import { fill, missingSlots, type Facts } from './facts';
-import { conditionOf, JOKES, patternOf, PATTERNS, suggestable, suits, type Condition } from './patterns';
+import { conditionOf, HARMLESS, patternOf, PATTERNS, SOME_TIME, suggestable, suits, type Condition } from './patterns';
 import { scoreHook, type HookScore, type ScoreContext } from './score';
 import { countWords, isPlural, sameLine, upper } from './wording';
 
@@ -24,7 +24,7 @@ export interface LibraryLine extends HookDraft {
 type Values = Partial<Record<string, string[]>>;
 
 function valuesFor(pattern: HookPattern, line: number, facts: Facts): Values {
-  const joke = JOKES[`${pattern.id}/${line}`] ?? {};
+  const harmless = HARMLESS[`${pattern.id}/${line}`] ?? {};
   const one = (value: string | null | undefined) => (value ? [value.replace(/[.\s]+$/, '')] : []);
   return {
     ...facts.slots,
@@ -33,8 +33,8 @@ function valuesFor(pattern: HookPattern, line: number, facts: Facts): Values {
     language: facts.language.filter((l) => countWords(l) <= 14),
     guarantee: one(facts.guarantee?.text), offer: one(facts.offer), benefit: facts.benefits.filter((b) => countWords(b) <= 9),
     rating: one(facts.rating), reviews: one(facts.reviews),
-    number: pattern.id === 'number-first' && line === 0 ? one(facts.reviews) : one(joke.number),
-    time: pattern.id === 'one-take-timer' ? one(facts.quick) : one(joke.time),
+    number: pattern.id === 'number-first' && line === 0 ? one(facts.reviews) : one(harmless.number),
+    time: pattern.id === 'one-take-timer' ? one(facts.quick) : [harmless.time ?? SOME_TIME],
   };
 }
 
@@ -85,11 +85,20 @@ export function unlocks(facts: Facts): { slot: string; lines: number }[] {
 
 type AngleLike = Pick<AdAngle, 'patternId' | 'awareness'>;
 
-function relevance(line: LibraryLine, angle: AngleLike | null, families: readonly HookFamily[]): number {
-  const { pattern, condition, score } = line;
+/** The facts an angle turns on. A line that uses one of them argues the angle; the others only get attention. */
+const TURNS_ON: Record<string, string[]> = {
+  'us-vs-them': ['competitor'], 'cost-math': ['price', 'competitor'], 'new-mechanism': ['benefit', 'ingredient'], 'ingredient-truth': ['ingredient'], 'time-back': ['pain', 'time'], 'failed-alternatives': ['competitor', 'pain'],
+  'social-proof-scale': ['quote', 'reviews', 'number'], 'expert-pick': ['competitor'], 'founder-mission': ['pain'], 'hidden-cost': ['pain', 'competitor'], 'identity-fit': ['audience', 'language'], 'first-use-moment': ['outcome', 'benefit', 'quote'],
+  'myth-bust': ['pain', 'competitor'], 'ritual-upgrade': ['quote'], 'gift-worthy': ['price', 'quote'], 'safe-to-try': ['guarantee', 'objection'], newness: ['offer'], 'real-scarcity': ['offer'], 'same-spec-less-money': ['price', 'competitor', 'ingredient'],
+  'unnamed-problem': ['pain', 'language'], 'season-moment': ['offer', 'pain'], 'craft-and-care': ['benefit', 'ingredient'], 'easy-switch': ['competitor'], 'doubter-convinced': ['objection', 'quote'],
+};
+
+function relevance({ pattern, line, condition, score }: LibraryLine, angle: AngleLike | null, families: readonly HookFamily[]): number {
+  const about = angle ? (TURNS_ON[angle.patternId] ?? []) : [];
+  const used = (template: string | undefined) => about.some((slot) => template?.includes(`{${slot}}`));
   return score.total * 0.6
     + (angle && pattern.angles.includes(angle.patternId) ? 14 : 0) + (families.includes(pattern.family) ? 7 : 0)
-    + (!angle || pattern.awareness.includes(angle.awareness) ? 8 : -12)
+    + (used(pattern.verbal[line]) ? 12 : used(pattern.onScreen[line]) ? 4 : 0)
     - (condition ? { shot: 3, person: 9, business: 14 }[condition.by] : 0);
 }
 
@@ -104,7 +113,11 @@ export interface WriteOptions {
 /** The best lines for an angle, spread over as many families as possible: a test teaches more when the openings work in different ways. */
 export function writeHooks(context: ScoreContext, angle: AngleLike | null, { count, families = [], existing = [] }: WriteOptions): LibraryLine[] {
   const taken = new Set(existing.map(sameLine));
-  const ranked = libraryLines(context).filter((l) => !taken.has(sameLine(l.verbal))).map((line) => ({ line, worth: relevance(line, angle, families) })).sort((a, b) => b.worth - a.worth);
+  const fits = (l: LibraryLine) => Number(!angle || l.pattern.awareness.includes(angle.awareness));
+  const all = libraryLines(context).filter((l) => !taken.has(sameLine(l.verbal))).map((line) => ({ line, worth: relevance(line, angle, families) })).sort((a, b) => b.worth - a.worth);
+  // Lines for people at another stage only fill up what is left over.
+  const suited = all.filter(({ line }) => fits(line));
+  const ranked = suited.length >= count ? suited : all.sort((a, b) => fits(b.line) - fits(a.line));
   const chosen: LibraryLine[] = [];
   const used = { family: new Map<string, number>(), pattern: new Set<string>(), hard: 0 };
   // Each round allows one more hook per family, so breadth comes before depth.
@@ -158,8 +171,8 @@ export function trims(verbal: string): string[] {
   return [...new Set(found)].filter((s) => countWords(s) >= 3 && countWords(s) < countWords(line)).sort((a, b) => countWords(b) - countWords(a));
 }
 
-const COLD_STAGES: readonly AwarenessStage[] = ['unaware', 'problem'];
-const WARM_STAGES: readonly AwarenessStage[] = ['product', 'most'];
+const COLD_STAGES: readonly Awareness[] = ['unaware', 'problem'];
+const WARM_STAGES: readonly Awareness[] = ['product', 'most'];
 const SHARP: readonly HookFamily[] = ['negative', 'contrarian', 'curiosity', 'question', 'proof', 'comparison'];
 
 /** Up to `count` ways to take a hook further in one direction, from the library and from the line itself. */
@@ -171,7 +184,7 @@ export function varyFromLibrary(hook: HookDraft, direction: Direction, context: 
   const near = (l: LibraryLine) => (l.pattern.id === hook.patternId ? 40 : 0) + (l.pattern.family === family ? 25 : 0) + (angle && l.pattern.angles.includes(angle.patternId) ? 12 : 0) + relevance(l, null, []) * 0.5;
   const best = (list: LibraryLine[], worth: (l: LibraryLine) => number) => list.map((l) => ({ l, w: worth(l) })).sort((a, b) => b.w - a.w).map(({ l }) => l);
   const stop = (l: { score: HookScore }) => l.score.parts[0]!.points;
-  const names = (l: LibraryLine) => (facts.product !== 'it' && l.verbal.toLowerCase().includes(facts.product.toLowerCase())) || /[$€£]\s?\d/.test(l.verbal);
+  const names = ({ verbal, onScreen }: LibraryLine) => (facts.product !== 'it' && `${verbal} ${onScreen}`.toLowerCase().includes(facts.product.toLowerCase())) || /[$€£]\s?\d/.test(`${verbal} ${onScreen}`);
 
   const own = direction === 'shorter' ? trims(hook.verbal).map((verbal) => ({ ...hook, verbal })) : [];
   const found = ((): LibraryLine[] => {

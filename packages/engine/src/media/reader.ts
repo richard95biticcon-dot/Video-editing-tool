@@ -109,7 +109,10 @@ export class FrameReader {
   private async goal(): Promise<Goal | null> {
     const { wants } = this;
     // All of them are looked up first, so that `trim` recognises the ones that come out ahead of their turn.
-    for (const time of wants) if (!this.track.known(time)) await this.track.locate(time);
+    let here = false;
+    for (const time of wants) if (!this.track.known(time)) here = this.held.has(stamp(await this.track.locate(time))) || here;
+    // Neighbouring moments often fall into one frame, which then does not have to be decoded again.
+    if (here) this.changed();
     const seen = new Set<number>();
     for (const time of wants) {
       const packet = this.track.known(time) ?? (await this.track.locate(time));
@@ -147,7 +150,9 @@ export class FrameReader {
     // Twice is enough to tell a damaged file from a decoder that was merely interrupted.
     if (starts >= 2) {
       this.starts.delete(goal.time);
-      return fault ? this.track.skipGroup(goal.packet, fault.lastGood) : this.track.skip(goal.packet);
+      await (fault ? this.track.skipGroup(goal.packet, fault.lastGood) : this.track.skip(goal.packet));
+      // The frame shown instead may have been here all along.
+      return this.changed();
     }
     this.starts.set(goal.time, starts + 1);
     if (fault && starts) await this.retreat();
@@ -212,7 +217,10 @@ export class FrameReader {
     };
     decoder.flush().then(settled, settled);
     while (!done && decoder === this.decoder) await this.event();
-    if (decoder === this.decoder) this.fed = null;
+    if (decoder !== this.decoder) return;
+    // One that swallows everything is as good as dead.
+    if (this.newest === null) this.broken();
+    this.fed = null;
   }
 
   /** Resolves when the decoder or the caller did something. A decoder that stays quiet for too long is replaced. */

@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { Film } from '../testing';
+
+describe('media', () => {
+  it('stops on media that is gone, once per file, and can leave it out', () => {
+    const film = Film.finished();
+    film.run('add_clip', { assetId: 'broll', at: 4, duration: 2, role: 'broll' });
+    film.run('add_clip', { assetId: 'broll', at: 9, duration: 2, role: 'broll' });
+    film.asset('broll', { status: 'offline', error: 'The drive is not connected.' });
+    const [found, ...rest] = film.found('missing');
+    expect(rest).toEqual([]);
+    expect(found).toMatchObject({ severity: 'blocker', at: 4 });
+    expect(found!.detail).toContain('0:04 and 0:09');
+    expect(found!.detail).toContain('The drive is not connected.');
+    expect(film.fix('missing')).toEqual([]);
+  });
+
+  it('does not care about missing media nobody sees or hears', () => {
+    const film = Film.finished();
+    const { clipId } = film.run('add_clip', { assetId: 'broll', at: 4, duration: 2, role: 'broll' });
+    film.run('set_clip', { clipIds: [clipId as string], enabled: false });
+    expect(film.asset('broll', { status: 'error' }).check()).toEqual([]);
+  });
+
+  it('waits for imports only while the files the export reads are not there', () => {
+    const film = Film.finished();
+    film.run('add_clip', { assetId: 'broll', at: 4, duration: 2, role: 'broll' });
+    film.run('set_audio', { clipIds: film.track('broll').clips.map((c) => c.id), muted: true });
+    expect(film.asset('broll', { status: 'processing', files: {} }).found('importing')).toMatchObject([{ severity: 'blocker', at: 4 }]);
+    expect(film.asset('broll', { status: 'processing', files: { original: 'x' } }).found('importing')).toEqual([]);
+  });
+
+  it('looks inside nested sequences', () => {
+    const film = Film.finished();
+    film.run('add_clip', { assetId: 'broll', at: 4, duration: 2, role: 'broll' });
+    film.run('nest_clips', { clipIds: film.track('broll').clips.map((c) => c.id) });
+    film.asset('broll', { status: 'error' });
+    const [found] = film.found('missing');
+    expect(found).toMatchObject({ severity: 'blocker', at: 4 });
+    expect(found!.fix).toBeUndefined();
+    expect(film.seq.tracks.some((t) => t.clips.some((c) => c.id === found!.clipIds![0]))).toBe(true);
+  });
+
+  it('tells unfinished media from media that failed', () => {
+    const film = Film.finished();
+    film.run('add_placeholder', { kind: 'video', at: 4, duration: 2, jobId: 'job_a', name: 'Pour shot' });
+    expect(film.found('making')).toMatchObject([{ severity: 'problem', at: 4 }]);
+    film.run('resolve_job', { jobId: 'job_a', assetId: null });
+    expect(film.found('making')).toEqual([]);
+    expect(film.found('unmade')[0]!.detail).toContain('"Pour shot" has nothing to show');
+    expect(film.fix('unmade')).toEqual([]);
+  });
+
+  it('notices a solo button that was left on', () => {
+    const film = Film.finished();
+    film.run('set_track', { trackId: film.track('music').id, solo: true });
+    expect(film.found('solo')).toEqual([]);
+    film.run('add_clip', { assetId: 'talk', at: 0, duration: 3, role: 'voice', part: 'sound' });
+    expect(film.found('solo')[0]!.detail).toContain('"Voice" will be left out');
+    expect(film.fix('solo')).toEqual([]);
+  });
+
+  it('mentions open notes, but not the ones that repeat a missing shot', () => {
+    const film = Film.finished();
+    film.run('add_marker', { at: 2, name: 'Check the price', kind: 'todo' });
+    film.run('add_marker', { at: 3, name: 'Shot needed: a pan', kind: 'todo' });
+    expect(film.found('todo')).toMatchObject([{ severity: 'tip', title: 'A note is still open', at: 2 }]);
+  });
+});

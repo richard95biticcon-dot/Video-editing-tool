@@ -1,0 +1,112 @@
+import { CAPTION_PRESETS, TITLE_PRESETS } from '@cutroom/core';
+import { describe, expect, it } from 'vitest';
+import { ruleOf } from '../finding';
+import { Film } from '../testing';
+
+const RULES = ['under-buttons', 'off-frame', 'on-captions', 'too-short', 'too-small', 'contrast'];
+
+describe('the app\'s own styles', () => {
+  it.each(TITLE_PRESETS.map((p) => [p.id, p.sample]))('title "%s" passes', (preset, text) => {
+    const film = new Film();
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 8 });
+    film.run('add_text', { text, at: 0, duration: 4, preset: preset as 'headline' });
+    expect(film.check().filter((f) => RULES.includes(ruleOf(f)))).toEqual([]);
+  });
+
+  it.each(CAPTION_PRESETS.map((p) => p.id))('captions "%s" pass', (preset) => {
+    const film = new Film();
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 0.95, to: 18 });
+    film.run('add_captions', { preset: preset as 'punch' });
+    expect(film.check().filter((f) => f.id.startsWith('captions'))).toEqual([]);
+  });
+});
+
+describe('titles', () => {
+  const film = () => {
+    const f = Film.finished();
+    const { clipId } = f.run('add_text', { text: 'Half the weight', at: 5, duration: 3 });
+    return { f, id: clipId as string };
+  };
+
+  it('moves text out from under the app\'s buttons, both ways', () => {
+    const { f, id } = film();
+    f.run('set_clip', { clipIds: [id], y: 0.4 });
+    expect(f.found('under-buttons')).toMatchObject([{ severity: 'problem', at: 5, fix: { label: 'Move it up' } }]);
+    expect(f.found('under-buttons')[0]!.detail).toContain('Meta and TikTok draw the caption and buttons there');
+    expect(f.fix('under-buttons')).toEqual([]);
+    f.run('set_clip', { clipIds: [id], y: -0.45 });
+    expect(f.found('under-buttons')[0]!.fix!.label).toBe('Move it down');
+    expect(f.fix('under-buttons')).toEqual([]);
+  });
+
+  it('does not offer to move text that is animated or on a locked track', () => {
+    const { f, id } = film();
+    f.run('set_clip', { clipIds: [id], y: 0.4 });
+    f.run('set_track', { trackId: f.seq.tracks.find((t) => t.clips.some((c) => c.id === id))!.id, locked: true });
+    expect(f.found('under-buttons')[0]!.fix).toBeUndefined();
+  });
+
+  it('finds text outside the frame', () => {
+    const { f, id } = film();
+    f.run('set_clip', { clipIds: [id], x: 0.4 });
+    expect(f.found('off-frame')).toMatchObject([{ severity: 'problem', clipIds: [id] }]);
+  });
+
+  it('separates a title from the captions', () => {
+    const { f, id } = film();
+    f.run('set_clip', { clipIds: [id], y: f.track('captions').captionStyle!.y });
+    expect(f.found('on-captions')).toHaveLength(1);
+    expect(f.fix('on-captions')).toEqual([]);
+    expect(f.found('under-buttons')).toEqual([]);
+  });
+
+  it('gives people time to read', () => {
+    const { f } = film();
+    f.run('add_text', { text: 'It heats up in one minute and nothing ever sticks to it', at: 9, duration: 1 });
+    expect(f.found('too-short')).toMatchObject([{ severity: 'problem', at: 9 }]);
+    expect(f.fix('too-short')).toEqual([]);
+  });
+
+  it('adds up the same words in clips that follow each other', () => {
+    const { f } = film();
+    const { clipId } = f.run('add_text', { text: 'It heats up in one minute flat', at: 9, duration: 2.4 });
+    f.run('split_clip', { at: 10, clipIds: [clipId as string] });
+    expect(f.found('too-short')).toEqual([]);
+  });
+
+  it('wants text large enough for a phone, but leaves legal lines small', () => {
+    const { f, id } = film();
+    f.run('set_text', { clipIds: [id], style: { size: 20 } });
+    expect(f.found('too-small')).toMatchObject([{ severity: 'problem' }]);
+    expect(f.fix('too-small')).toEqual([]);
+    f.run('add_text', { text: 'Results vary. Based on a study of 104 people.', at: 9, duration: 5, preset: 'disclaimer' });
+    expect(f.found('too-small')).toEqual([]);
+  });
+
+  it('compares text with the box or the card behind it', () => {
+    const { f, id } = film();
+    f.run('set_text', { clipIds: [id], style: { fill: '#e8e8e8', box: { mode: 'block', color: '#ffffff' } } });
+    expect(f.found('contrast')).toMatchObject([{ severity: 'problem', fix: { label: 'Make it black' } }]);
+    expect(f.fix('contrast')).toEqual([]);
+
+    const card = new Film();
+    card.run('add_solid', { color: '#ffffff', at: 0, duration: 4, role: 'main' });
+    card.run('add_text', { text: 'White on *white*', at: 0, duration: 4 });
+    expect(card.fix('contrast')).toEqual([]);
+  });
+
+  it('warns about bare text over footage', () => {
+    const { f, id } = film();
+    f.run('set_text', { clipIds: [id], style: { shadow: { enabled: false } } });
+    expect(f.found('contrast')).toMatchObject([{ severity: 'tip', fix: { label: 'Add a shadow' } }]);
+    expect(f.fix('contrast')).toEqual([]);
+  });
+
+  it('finds blanks and samples that were left in', () => {
+    const { f, id } = film();
+    f.run('set_text', { clipIds: [id], text: 'Only {price} today' });
+    expect(f.found('unfilled')[0]!.detail).toContain('"{price}"');
+    f.run('set_text', { clipIds: [id], text: TITLE_PRESETS.find((p) => p.id === 'question')!.sample });
+    expect(f.found('unfilled')).toMatchObject([{ title: 'Sample text was left in' }]);
+  });
+});

@@ -54,6 +54,9 @@ function croppedRect(box: Size, crop: Clip['crop']): Rect {
   };
 }
 
+/** Clips that grow from nothing, or are cropped away, have moments without a size. */
+const isSeen = ({ width, height }: Size): boolean => width > 0.01 && height > 0.01;
+
 const MOVING = ['transform.scale', 'transform.scaleX', 'transform.scaleY'];
 const PLACING = [...MOVING, 'transform.x', 'transform.y', 'transform.rotation', 'text.style.size', 'text.style.tracking', 'shape.width', 'shape.height'];
 
@@ -94,8 +97,8 @@ export function nestedSize({ clip }: Layer, seq: Size, { canvas, pixelScale }: S
 export function placePicture(layer: Layer, texture: PictureTexture, natural: Size | null, canvas: Size, pixelScale: number, turn: Turn, cutout: boolean): Placed | null {
   const { clip } = layer;
   const box = pictureBox(layer, natural, canvas, pixelScale);
-  if (!(box.width > 0.01 && box.height > 0.01)) return null;
   const rect = croppedRect(box, clip.crop);
+  if (!isSeen(rect)) return null;
   return { layer, box, unit: unitOf(layer, canvas), subject: { texture, ...mapping(clip, box, turn, [0, 0, 1, 1]), content: rect, box: rect, cutout } };
 }
 
@@ -106,7 +109,7 @@ export function placePainted(layer: Layer, texture: PictureTexture, info: BoxInP
   const size = { width: info.width * ref, height: info.height * ref };
   const moved = offsetY ? { ...layer, clip: { ...clip, transform: { ...clip.transform, y: clip.transform.y + offsetY } } } : layer;
   const box = settle(layerBox(moved, size, canvas), moved, size, canvas);
-  if (!(box.width > 0.01 && box.height > 0.01)) return null;
+  if (!isSeen(box)) return null;
   const part = [info.left / texture.width, info.top / texture.height, (info.width * info.scale) / texture.width, (info.height * info.scale) / texture.height] as const;
   const { u, v } = mapping(clip, box, 0, part);
   const xs = [-u[2] / u[0], (1 - u[2]) / u[0]].sort((a, b) => a - b) as [number, number];
@@ -117,7 +120,8 @@ export function placePainted(layer: Layer, texture: PictureTexture, info: BoxInP
   if (crop.right > 0) xs[1] = rect.x + rect.width;
   if (crop.top > 0) ys[0] = rect.y;
   if (crop.bottom > 0) ys[1] = rect.y + rect.height;
-  const content = { x: xs[0], y: ys[0], width: Math.max(0, xs[1] - xs[0]), height: Math.max(0, ys[1] - ys[0]) };
+  const content = { x: xs[0], y: ys[0], width: xs[1] - xs[0], height: ys[1] - ys[0] };
+  if (!isSeen(content)) return null;
   return { layer, box, unit: unitOf(layer, canvas), subject: { texture, u, v, content, box: rect, cutout: true } };
 }
 
@@ -138,11 +142,11 @@ export class Subjects {
     return placePicture(layer, flat(texture), null, canvas, 1, 0, rgba[3] < 1);
   }
 
-  /** Null when the picture is not there yet. */
-  media(layer: Layer, asset: Asset, source: PictureSource, around: Surroundings): Placed | null {
+  /** Undefined when the picture is not there yet; null when it is, but the clip has no size right now. */
+  media(layer: Layer, asset: Asset, source: PictureSource, around: Surroundings): Placed | null | undefined {
     const picture = source.picture(asset, layer.clip, layer.sourceTime);
     const texture = picture && this.pictures.get(picture, asset, `${around.path}/${layer.clip.id}`);
-    if (!picture || !texture) return null;
+    if (!picture || !texture) return undefined;
     const natural = asset.width && asset.height ? asset : picture;
     const cutout = asset.hasAlpha || Boolean(picture.matte) || layer.clip.key.enabled;
     return placePicture(layer, texture, natural, around.canvas, around.pixelScale, picture.rotation, cutout);

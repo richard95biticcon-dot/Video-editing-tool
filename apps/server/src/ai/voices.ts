@@ -1,0 +1,114 @@
+/** Who can speak: ready-made voices, copies of real ones, and presenters with a face. */
+import type { ProviderId, Voice } from '@cutroom/core';
+import { randomUUID } from 'node:crypto';
+import { rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { z } from 'zod';
+import { ServerError, type Media } from '../contracts';
+import { fromUs, type Ffmpeg } from '../ffmpeg';
+import { Cache } from './cache';
+import { VENDORS, vendorOf } from './catalog';
+import type { Connections } from './connections';
+import type { Vendor } from './model';
+import { cloneVoice, elevenlabs } from './vendors/elevenlabs';
+import { heygen, listPresenters, type Presenter } from './vendors/heygen';
+
+/**
+ * POST /api/ai/voices -> Voice. Makes a voice from recordings of one person. It costs a voice slot of the ElevenLabs plan
+ * and no money, and it makes no media, which is why it is not a generation. The new voice is in GET /api/ai/voices at once.
+ */
+export const CloneBody = z.strictObject({
+  projectId: z.string().max(100),
+  name: z.string().trim().min(1, 'the voice needs a name').max(100),
+  /** Recordings or videos in which only this person speaks. One or two minutes together are enough. */
+  assetIds: z.array(z.string().max(100)).min(1, 'pick a recording').max(10),
+  description: z.string().trim().max(500).optional(),
+  /** Set when the person to whom the voice belongs has agreed. */
+  consent: z.boolean().default(false),
+  removeNoise: z.boolean().default(false),
+});
+
+const KEEP_MS = 10 * 60_000;
+/** Longer recordings make the upload slower and the copy no better. */
+const SAMPLE_SECONDS = 180;
+const SHORTEST = 10;
+
+/** Voices that belong to single models. `labels.model` says which, because one vendor can have several sets. */
+const named = ({ id: provider, models }: Vendor): Voice[] =>
+  models.flatMap(({ id, name: model, params, voices }) => {
+    const list = voices ?? params.find((p) => p.key === 'voiceId')?.options?.map(({ value, label }) => [String(value), label] as const) ?? [];
+    return list.map(([voice, label]) => {
+      const [name, manner] = label.split(', ');
+      return { id: voice, provider, name: name!, about: [manner, model].filter(Boolean).join(' · '), labels: { model: id } };
+    });
+  });
+
+export interface VoicesOptions {
+  connections: Connections;
+  media: Media;
+  ffmpeg: Ffmpeg;
+  tempDir: string;
+}
+
+export class Voices {
+  private readonly voices = new Cache<Voice[]>(KEEP_MS);
+  private readonly faces = new Cache<Presenter[]>(KEEP_MS);
+
+  constructor(private readonly options: VoicesOptions) {}
+
+  /** Of one service, or of every one that is connected. One that does not answer is left out as long as others do. */
+  async list(provider?: ProviderId): Promise<Voice[]> {
+    const { connections } = this.options;
+    if (provider) return this.of(vendorOf(provider) ?? unknownService(provider));
+    const speaking = VENDORS.filter((v) => connections.has(v.id));
+    const found = await Promise.allSettled(speaking.map((v) => this.of(v)));
+    const voices = found.flatMap((f) => (f.status === 'fulfilled' ? f.value : []));
+    const failed = found.find((f) => f.status === 'rejected');
+    if (!voices.length && failed) throw failed.reason;
+    return voices;
+  }
+
+  /** GET /api/ai/avatars -> Presenter[]: who can be named as `avatarId` for heygen/presenter. */
+  presenters(): Promise<Presenter[]> {
+    const http = this.options.connections.open(heygen);
+    return this.faces.get(heygen.id, () => listPresenters(http));
+  }
+
+  async clone({ projectId, assetIds, consent, ...request }: z.infer<typeof CloneBody>): Promise<Voice> {
+    if (!consent) throw new ServerError('invalid', 'Nobody has confirmed that the owner of this voice agrees.', 'Ask the person first, then confirm it and try again.', 422);
+    const { connections, media, ffmpeg, tempDir } = this.options;
+    const http = connections.open(elevenlabs);
+    const recordings = await Promise.all(assetIds.map((id) => media.asset(projectId, id)));
+    const silent = recordings.find((a) => !a.hasAudio);
+    if (silent) throw new ServerError('invalid', `“${silent.name}” has no sound.`, 'Pick a recording in which the person speaks.', 422);
+    if (recordings.reduce((sum, a) => sum + a.duration, 0) < SHORTEST) throw new ServerError('invalid', 'That is too short to copy a voice.', 'Use at least ten seconds. One or two minutes of clean speech work best.', 422);
+    const samples: { path: string; type: string }[] = [];
+    try {
+      for (const { id } of recordings) {
+        const path = join(tempDir, `voice-${randomUUID()}.mp3`);
+        samples.push({ path, type: 'audio/mpeg' });
+        await ffmpeg.run(['-t', String(SAMPLE_SECONDS), ...fromUs(await media.file(projectId, id, 'audio')), '-vn', '-ac', '1', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '128k', path]);
+      }
+      return await cloneVoice(http, { ...request, samples });
+    } finally {
+      this.forget('elevenlabs');
+      await Promise.all(samples.map(({ path }) => rm(path, { force: true })));
+    }
+  }
+
+  /** After the key was changed, another account's voices apply. */
+  forget(provider: ProviderId): void {
+    this.voices.forget(provider);
+    this.faces.forget(provider);
+  }
+
+  private async of(vendor: Vendor): Promise<Voice[]> {
+    if (!vendor.voices) return named(vendor);
+    const http = this.options.connections.open(vendor);
+    return this.voices.get(vendor.id, () => vendor.voices!(http));
+  }
+}
+
+function unknownService(id: string): never {
+  throw new ServerError('not_found', `There is no service called “${id}”.`, undefined, 404);
+}

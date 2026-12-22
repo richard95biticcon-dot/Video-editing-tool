@@ -159,6 +159,9 @@ export function asDoubt(typed: string): string | null {
   return `what about ${/^(?:the|a|an)\s/i.test(text) ? lower(text) : `the ${lower(text)}`}?`;
 }
 
+/** Measurements, wherever they are written. */
+const SIZES = /\b\d+(?:[.,]\d+)?\s?(?:cm|mm|m|in|inch(?:es)?|ft|g|kg|oz|lbs?|ml|l|lit(?:re|er)s?|w|v|mah|gb|tb|packs?|pcs|pieces|count|ct|x)\b\.?|\b\d+(?:[.,]\d+)?["”]/gi;
+
 /** A benefit from a list as something a person would say: "Heats evenly" becomes "It heats evenly." */
 export function asSentence(typed: string): string {
   const text = tidy(typed);
@@ -169,6 +172,8 @@ export function asSentence(typed: string): string {
   const say = (start: string) => `${start} ${lower(text)}${end}`;
   if (/^(?:it|they|you|we|this|that|there|no|never|i|every|each|nothing)$/i.test(head)) return upper(text) + end;
   if (/^(?:made|built|designed|half|twice|as|so|now|also|pre-\w+|ready|less)$/i.test(head) || /ly$/i.test(head)) return say("It's");
+  // "1.4 kg" is what it is, "100 days to return it" is what you get.
+  if (new RegExp(`^${SIZES.source}$`, 'i').test(text)) return say("It's");
   if (/^(?:a|an|one|two|three|free|lifetime|\d+)$/i.test(head) || /^\d/.test(text)) return say('You get');
   if (clauseOf(lower(text))) return upper(text) + end;
   const verb = verbOf(head) ?? (/^(?:saves?|works?|heats?|locks?|charges?|connects?|removes?|keeps?|lets?|uses?|needs?|lasts?)$/i.test(head) ? head.toLowerCase().replace(/s$/, '') : null);
@@ -178,7 +183,6 @@ export function asSentence(typed: string): string {
   return describes ? say("It's") : upper(text) + end;
 }
 
-const SIZES = /\b\d+(?:[.,]\d+)?\s?(?:cm|mm|m|in|inch(?:es)?|ft|g|kg|oz|lbs?|ml|l|lit(?:re|er)s?|w|v|mah|gb|tb|packs?|pcs|pieces|count|ct|x)\b\.?|\b\d+(?:[.,]\d+)?["”]/gi;
 const GENERIC = /^(?:organic|premium|natural|wireless|smart|mini|portable|electric|handmade|new|classic|original|professional|adjustable|reusable|stainless|genuine|luxury|ultra|super|the|our|a|an)$/i;
 /** Words that are never part of a brand, so a title in Capitals can be said in lowercase. */
 const THINGS = new Set(('app bag balm bar bars bed belt bike blanket blender board book boots bottle bowl box bra bracelet brush butter cable camera candle cap case chair charger cleaner coat coffee comb course cover cream cup cushion dress drink drops earbuds filter frame gloves grill gum gummies hat headphones hoodie jacket jar jeans kettle kit knife '
