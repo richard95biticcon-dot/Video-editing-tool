@@ -1,9 +1,9 @@
-import { makeTransition, sourceTimeAt, type Clip, type Sequence, type Track } from '@cutroom/core';
+import { makeTransition, sourceTimeAt, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
 import { measureLoudness } from '../src/audio/loudness';
 import { renderMix } from '../src/audio/render';
 import { encodeWav } from '../src/audio/wav';
 import { assert, near, test } from './harness';
-import { audioTrack, clip, crackle, edit, inDb, manifest, media, mediaUrl, pitch, RATE, rms, soundAsset, videoAsset, videoTrack } from './playback-kit';
+import { audioTrack, clip, crackle, edit, inDb, manifest, media, mediaUrl, network, pitch, RATE, rms, soundAsset, videoAsset, videoTrack } from './playback-kit';
 
 const tone = soundAsset('tone.wav', 12);
 const chirp = soundAsset('chirp.wav', 20);
@@ -197,6 +197,32 @@ test('an export lands on its target loudness with safe peaks', async () => {
   }
   const empty = measureLoudness(await renderMix({ project, sequenceId: seq.id, mediaUrl, from: 500, to: 560 }));
   assert(empty.integrated === -Infinity, 'silence stays silent');
+});
+
+test('a long recording is read in small pieces, only where it is needed', async () => {
+  const long = soundAsset('long.wav', 180);
+  const { project, seq } = edit([long], [audioTrack([clip(long, 0, 60, { sourceIn: 100 }), clip(long, 60, 60, { sourceIn: 20 })])]);
+  network.requests.length = 0;
+  await renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: 120 });
+  const bytes = network.requests.map(({ range }) => /bytes=(\d+)-(\d+)/.exec(range ?? '')!).reduce((sum, [, from, to]) => sum + Number(to) - Number(from) + 1, 0);
+  console.log(`::       ${network.requests.length} requests, ${(bytes / 1e6).toFixed(1)} of 34.6 MB`);
+  assert(network.requests.every(({ range }) => range), 'every request asks for a range');
+  assert(bytes < 6e6, `${bytes} bytes for four seconds of sound`);
+});
+
+test('sound that cannot be read stops an export with the name of the file', async () => {
+  const why = async (asset: Asset): Promise<string> => {
+    const { project, seq } = edit([tone, asset], [audioTrack([clip(tone, 0, 30), clip(asset, 30, 30)])]);
+    return renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: 60 }).then(() => 'no error', (e: Error) => e.message);
+  };
+  const seen = [await why(soundAsset('gone.wav', 5)), await why(soundAsset('not-a-video.mp4', 5)), await why(soundAsset('later.wav', 5, { files: {}, status: 'processing' }))];
+  for (const text of seen) console.log(`::       ${text}`);
+  assert(seen.every((text) => /^".+" cannot be used: .+\.$/.test(text)), 'every message names the file');
+  const stop = new AbortController();
+  const { project, seq } = edit([music], [audioTrack([clip(music, 0, 900)])]);
+  const job = renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: 900, signal: stop.signal }).then(() => null, (e: DOMException) => e);
+  stop.abort();
+  assert((await job)?.name === 'AbortError', 'can be stopped');
 });
 
 test('a WAV file holds the samples', async () => {

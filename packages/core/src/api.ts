@@ -178,6 +178,8 @@ export interface ModelInfo {
   /** Used when nobody picks a model; the first default with a working key wins. */
   isDefault?: boolean;
   needsPrompt: boolean;
+  /** The prompt is what will be said, word for word. True for every voiceover model and for presenters that read a text. */
+  script?: boolean;
   inputs: { required: ModelInput[]; optional: ModelInput[]; maxReferences?: number };
   params: ModelParam[];
   /** `usd` per unit. null when the vendor does not publish it. */
@@ -238,6 +240,31 @@ export interface Voice {
 }
 
 /** GET /api/ai/voices?provider= -> Voice[] */
+
+/** POST /api/ai/voices  CloneVoiceBody -> Voice */
+export interface CloneVoiceBody {
+  projectId: string;
+  name: string;
+  /** Recordings or videos in which only this person speaks. One or two minutes together are enough. */
+  assetIds: string[];
+  description?: string;
+  /** The person to whom the voice belongs has agreed. Refused without it. */
+  consent: boolean;
+  removeNoise?: boolean;
+}
+
+/** Somebody ready-made who can read a script on camera. GET /api/ai/avatars -> Presenter[] */
+export interface Presenter {
+  /** For the `avatarId` setting. */
+  id: string;
+  name: string;
+  about: string;
+  orientation: string | null;
+  /** Speaks when no other voice is picked. */
+  voiceId: string | null;
+  previewUrl?: string;
+  previewVideoUrl?: string;
+}
 
 export interface StockItem {
   id: string;

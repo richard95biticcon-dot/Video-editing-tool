@@ -8,7 +8,9 @@ import { getProject, getSequence, importAssets, settleJob, useProjectStore } fro
 import { whenUsable } from '../../state/uploads';
 import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, spokenAssets } from '../actions';
 import { material } from '../claude';
+import { expectedSeconds, fittingSettings } from '../fitting';
 import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, type MakeRequest } from '../generate';
+import { resultKind, ROLES } from '../outcome';
 import { id, short, tool, type Hands } from './tool';
 
 const CAPABILITIES = Object.keys(CAPABILITY_NAMES) as [Capability, ...Capability[]];
@@ -79,54 +81,19 @@ const item = z.object({
 });
 type Item = z.output<typeof item>;
 
-const SOUND = new Set<Capability>(['voiceover', 'music', 'sound-effect', 'clean-voice']);
-const STILL = new Set<Capability>(['text-to-image', 'edit-image', 'remove-background', 'upscale-image']);
-const kindOf = (c: Capability): 'audio' | 'image' | 'video' => (SOUND.has(c) ? 'audio' : STILL.has(c) ? 'image' : 'video');
-const DEFAULT_ROLE: Partial<Record<Capability, AssetRole>> = { voiceover: 'voiceover', music: 'music', 'sound-effect': 'sfx', 'remove-background': 'cutout', avatar: 'talking-head', 'text-to-video': 'broll', 'image-to-video': 'broll' };
-
-/** The shortest length on offer that still covers what is wanted. */
-function lengthFor(param: ModelParam, wanted: number): string | number {
-  if (param.type === 'select') {
-    const lengths = (param.options ?? []).filter((o) => Number.isFinite(parseFloat(String(o.value)))).sort((a, b) => parseFloat(String(a.value)) - parseFloat(String(b.value)));
-    return (lengths.find((o) => parseFloat(String(o.value)) >= wanted - 0.01) ?? lengths.at(-1))?.value ?? (param.default as number);
-  }
-  const step = param.step ?? 1;
-  return Math.min(param.max ?? Infinity, Math.max(param.min ?? 0, Math.ceil(wanted / step - 0.001) * step));
-}
-
 /** Fills in what a person would expect without saying: the shape of the open video, its voice, a length that covers the gap. */
 function request(i: Item, project: Project): MakeRequest {
   const model = pickModel(i.capability, i.modelId);
-  const has = (key: string) => model.params.find((p) => p.key === key);
-  const { width, height } = getSequence();
-  const wanted = i.place?.duration;
-  const settings: Record<string, string | number | boolean> = {};
-  const shapes = has('aspect')?.options?.map((o) => String(o.value));
-  if (shapes) {
-    const ratio = (shape: string) => Number(shape.split(':')[0]) / Number(shape.split(':')[1]);
-    const nearest = shapes.filter((s) => ratio(s)).sort((a, b) => Math.abs(Math.log(ratio(a) / (width / height))) - Math.abs(Math.log(ratio(b) / (width / height))))[0];
-    if (nearest) settings.aspect = nearest;
-  }
-  const seconds = has('seconds');
-  if (seconds && wanted) settings.seconds = lengthFor(seconds, wanted);
-  const voice = project.ad.voice.voiceId && project.ad.voice.provider === model.provider ? project.ad.voice.voiceId : project.brand.voiceId;
-  if (has('voiceId') && voice) settings.voiceId = voice;
-  if (has('speed') && i.capability === 'voiceover' && project.ad.voice.speed !== 1) settings.speed = project.ad.voice.speed;
+  const settings = fittingSettings(model, i.place?.duration);
   const { image, endImage, video, audio, references } = i;
   const inputs = Object.fromEntries(Object.entries({ image, endImage, video, audio, references }).filter(([, v]) => v !== undefined));
   for (const used of [image, endImage, video, audio, ...(references ?? [])]) if (used && !project.assets[used]) throw new ApiFailure('not_found', `There is no media "${used}".`, 'Take ids from get_library.', 404);
-  const made = i.role ?? DEFAULT_ROLE[i.capability];
+  const made = i.role ?? ROLES[i.capability];
   return {
     capability: i.capability, modelId: model.id, name: i.name, params: { ...settings, ...i.params },
     ...(i.prompt ? { prompt: i.prompt } : {}), ...(Object.keys(inputs).length ? { inputs } : {}), ...(made ? { role: made } : {}), ...(i.tags ? { tags: i.tags } : {}),
   };
 }
-
-const guessLength = (i: Item, params: MakeRequest['params'] = {}): number => {
-  if (i.place?.duration) return i.place.duration;
-  if (i.capability === 'voiceover') return Math.max(1, (i.prompt?.split(/\s+/).length ?? 5) / 2.6);
-  return Number(params.seconds) || (i.capability === 'music' ? 30 : i.capability === 'sound-effect' ? 2 : 4);
-};
 
 /** Ties the job to the hook or beat it is for, which fills itself in when the job is done. */
 function attach(i: Item, jobId: string, { edit }: Hands): void {
@@ -192,7 +159,7 @@ export const makingTools = [
         }
         let line = `${name}: being made, job ${jobId}${asset ? `, will be ${asset.id}` : ''}.${forIdea}`;
         if (i.place) {
-          const clip = clipOf(hands.edit('add_placeholder', { kind: kindOf(i.capability), duration: guessLength(i, requests[n]!.params), jobId, name: i.name, ...seat(i.place) }).output);
+          const clip = clipOf(hands.edit('add_placeholder', { kind: resultKind(i.capability), duration: i.place.duration ?? expectedSeconds(requests[n]!), jobId, name: i.name, ...seat(i.place) }).output);
           clipIds.push(clip);
           line += ` Its place on the timeline is ${clip}.`;
         }

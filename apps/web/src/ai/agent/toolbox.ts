@@ -5,12 +5,13 @@ import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { getProject } from '../../state/project';
 import { aroundTools } from './around';
+import { checkingTools } from './checking';
 import { lookingTools } from './looking';
 import { makingTools } from './making';
 import { readingTools } from './reading';
 import { short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...makingTools, ...aroundTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...aroundTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**
@@ -18,7 +19,7 @@ const EDITS = commandTools();
  * on the kind of project, so it stays the same for a whole conversation.
  */
 const ALWAYS = [
-  'get_timeline', 'get_clip', 'get_library', 'get_transcript', 'look', 'get_craft', 'generate', 'wait_for_media', 'get_models', 'transcribe', 'remove_background', 'show',
+  'get_timeline', 'get_clip', 'get_library', 'get_transcript', 'look', 'check_video', 'get_craft', 'generate', 'wait_for_media', 'get_models', 'transcribe', 'remove_background', 'show',
   'add_clip', 'trim_clip', 'split_clip', 'move_clips', 'delete_clips', 'delete_ranges', 'cut_words', 'tighten_speech', 'set_clip', 'set_audio', 'add_text', 'set_text', 'add_captions', 'create_sequence', 'duplicate_sequence',
 ];
 const STUDIO: Record<ProjectKind, string[]> = {

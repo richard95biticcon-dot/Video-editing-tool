@@ -77,7 +77,7 @@ function settle(placed: Box, layer: Layer, size: Size, canvas: Size): Box {
   return { ...placed, cx: placed.cx + Math.round(left) - left, cy: placed.cy + Math.round(top) - top };
 }
 
-export function unitOf(layer: Layer, canvas: Size): number {
+function unitOf(layer: Layer, canvas: Size): number {
   const { scale, scaleX, scaleY } = layer.clip.transform;
   return refScale(canvas) * scale * layer.motion.scale * Math.sqrt(scaleX * scaleY);
 }

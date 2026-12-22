@@ -40,6 +40,8 @@ float luma(vec3 c) { return dot(c, LUMA); }
 vec3 bare(vec4 c) { return c.rgb / max(c.a, 1e-4); }
 vec3 hueColor(float degrees) { return clamp(abs(mod(degrees / 60.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); }
 vec3 screen(vec3 a, vec3 b) { return a + b - a * b; }
+// The direction of nothing is undefined, and graphics cards make a black or white dot of it.
+float angleOf(vec2 d) { return dot(d, d) > 0.0 ? atan(d.y, d.x) : 0.0; }
 `;
 
 /** What every effect shader gets: the clip's picture so far, and where the clip's frame lies in it. All in pixels. */

@@ -1,4 +1,4 @@
-import type { Capability, ModelInfo, ModelParam, ProviderId, Voice } from '@cutroom/core';
+import type { Capability, ModelInfo, ModelParam, Presenter, ProviderId, Voice } from '@cutroom/core';
 import { KeyRound, Pause, Play, Search, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
@@ -55,6 +55,7 @@ export function ModelSettings({ model, values, onChange, omit = [] }: { model: M
 
 function Setting({ param: p, model, value, onChange }: { param: ModelParam; model: ModelInfo; value: string | number | boolean; onChange: (value: string | number | boolean) => void }) {
   const title = p.about ? { title: p.about } : {};
+  if (p.key === 'avatarId') return <Row label={p.label} {...title}><PresenterPicker value={String(value)} onChange={(someone) => onChange(someone.id)} /></Row>;
   if (p.key === 'voiceId') return <Row label={p.label} {...title}><VoicePicker provider={model.provider} value={String(value)} onChange={(v) => onChange(v.id)} /></Row>;
   if (p.type === 'toggle') return <Toggle label={p.label} {...(p.about ? { about: p.about } : {})} checked={value === true} onChange={onChange} />;
   if (p.type === 'number') {
@@ -79,19 +80,23 @@ export function useModel(capability: Capability, modelId: string | null): ModelI
 // ---------------------------------------------------------------------------------------------------------------------
 // Voices
 
-const useVoiceLists = create<{ lists: Partial<Record<ProviderId | 'all', Voice[]>>; error: string | null }>(() => ({ lists: {}, error: null }));
+const useVoiceLists = create<{ lists: Partial<Record<ProviderId | 'all', Voice[]>>; error: string | null; round: number }>(() => ({ lists: {}, error: null, round: 0 }));
 
 /** Loaded once per vendor and window. */
 export function useVoices(provider?: ProviderId): Voice[] | null {
   const key = provider ?? 'all';
   const list = useVoiceLists((s) => s.lists[key]);
+  const round = useVoiceLists((s) => s.round);
   const settings = useApp((s) => s.settings);
   useEffect(() => {
     api.voices(provider).then((voices) => useVoiceLists.setState((s) => ({ lists: { ...s.lists, [key]: voices }, error: null })), (error: ApiFailure) => useVoiceLists.setState({ error: error.message }));
     // Again when a key is added.
-  }, [provider, key, settings]);
+  }, [provider, key, settings, round]);
   return list ?? null;
 }
+
+/** After a voice was added. */
+export const reloadVoices = (): void => useVoiceLists.setState((s) => ({ round: s.round + 1 }));
 
 let player: HTMLAudioElement | null = null;
 
@@ -145,6 +150,39 @@ export function VoicePicker({ provider, value, onChange }: { provider?: Provider
               <small>{[v.about, several && providerName(v.provider)].filter(Boolean).join(' · ')}</small>
             </button>
           </div>
+        ))}
+      </div>
+    </Popover>
+  );
+}
+
+/** Choose somebody ready-made to read a script on camera. */
+export function PresenterPicker({ value, onChange }: { value: string; onChange: (someone: Presenter) => void }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [people, setPeople] = useState<Presenter[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const wanted = open || value !== '';
+  useEffect(() => {
+    if (!wanted || people) return;
+    api.presenters().then(setPeople, (failure: ApiFailure) => setError([failure.message, failure.hint].filter(Boolean).join(' ')));
+  }, [wanted, people]);
+  const current = people?.find((p) => p.id === value);
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = (people ?? []).filter((p) => words.every((w) => `${p.name} ${p.about} ${p.orientation ?? ''}`.toLowerCase().includes(w)));
+  return (
+    <Popover open={open} onOpenChange={setOpen} width={340} trigger={<button type="button" className={css.voiceButton}><span>{current?.name ?? (value || 'Choose a presenter')}</span>{current && <small>{current.about}</small>}</button>}>
+      <div className={css.search}><Search size={14} /><Input placeholder="Name, look, setting…" aria-label="Find a presenter" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus /></div>
+      <div className={css.faces}>
+        {!people && !error && <Spinner />}
+        {error && <p className={css.quiet}>{error}</p>}
+        {people && !shown.length && <p className={css.quiet}>{people.length ? 'Nobody fits these words.' : 'This account has no presenters yet.'}</p>}
+        {shown.slice(0, 60).map((p) => (
+          <button key={p.id} type="button" data-on={p.id === value || undefined} onClick={() => { onChange(p); setOpen(false); }}>
+            <span className={css.face}>{p.previewUrl && <img src={p.previewUrl} alt="" loading="lazy" referrerPolicy="no-referrer" />}</span>
+            <b>{p.name}</b>
+            <small>{p.about}</small>
+          </button>
         ))}
       </div>
     </Popover>

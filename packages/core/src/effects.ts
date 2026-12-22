@@ -1,6 +1,6 @@
 /**
  * What effects exist and which knobs they have. The inspector builds its controls from this, the AI gets it as
- * reference, and the renderer (packages/engine/src/shaders) implements each id. A test fails if the two drift apart.
+ * reference, and the renderer (packages/engine/src/gl) implements each id. A test fails if the two drift apart.
  * Sizes are reference pixels: they scale with the canvas so an effect looks the same at 720p and 4K.
  */
 export interface ParamDef {

@@ -4,7 +4,7 @@ import {
   type BlendMode, type Box, type Clip, type ColorGrade, type Mask,
 } from '@cutroom/core';
 import { createCompositor, cubeLut, loadFonts } from '../src/gl';
-import type { Picture } from '../src/contract';
+import type { Compositor, Picture } from '../src/contract';
 import { clip, compositor, draw, drawing, Library, photo, Pixels, scene, title, type Scene } from './compositor-kit';
 import { assert, near, test } from './harness';
 
@@ -59,6 +59,9 @@ test('every kind of source arrives the same way up and in the same colours', asy
   }
   assert(frame.format !== null && bitmap.width > 0, 'pictures must not be closed by the compositor');
   frame.close();
+  library.replace('frame', frame, 'the same, closed');
+  const s = only(shown('frame'));
+  near(compositor(270, 480).render(s.project, s.seq.id, 0, library).missing.length, 1, 0, 'a picture that was closed too early is reported');
 });
 
 test('rotation from the file is applied clockwise', async () => {
@@ -269,7 +272,12 @@ test('a full-frame picture keeps its edges under blur, shake and shadow: nothing
 // See-through pictures
 
 test('cut-outs have no dark fringe and come back with straight colour', async () => {
-  const cases: Partial<Clip>[] = [{}, { transform: { ...defaultTransform(), scale: 0.43, rotation: 14 } }, { effects: [{ id: 'e', type: 'blur', enabled: true, params: { amount: 30 } }] }, { effects: [{ id: 'e', type: 'motion-blur', enabled: true, params: { amount: 60, angle: 30 } }] }];
+  const cases: Partial<Clip>[] = [
+    {},
+    { transform: { ...defaultTransform(), scale: 0.43, rotation: 14 } },
+    { effects: [{ id: 'e', type: 'blur', enabled: true, params: { amount: 30 } }] },
+    { effects: [{ id: 'e', type: 'motion-blur', enabled: true, params: { amount: 60, angle: 30 } }] },
+  ];
   for (const fields of cases) {
     const c = shown('disc', { fit: 'contain', ...fields });
     const onWhite = await draw(only(clip('solid', { fill: '#ffffff' }), c), library, 270, 480);
@@ -347,7 +355,10 @@ async function busy(): Promise<Scene> {
   const caption = clip('caption', { caption: { words: ['made', 'for', 'you'].map((text, i) => ({ text, start: i * 0.2, end: i * 0.2 + 0.2 })), style: {} } });
   const s = scene(
     [
-      shown('photo', { fit: 'contain', transform: { ...defaultTransform(), scale: 0.8 }, radius: 60, stroke: { color: '#ffd23f', width: 14 }, shadow: { enabled: true, color: '#000000cc', blur: 60, x: 10, y: 30 }, backdrop: { type: 'blur', color: '#000000', blur: 60, dim: 0.35 } }),
+      shown('photo', {
+        fit: 'contain', transform: { ...defaultTransform(), scale: 0.8 }, radius: 60, stroke: { color: '#ffd23f', width: 14 },
+        shadow: { enabled: true, color: '#000000cc', blur: 60, x: 10, y: 30 }, backdrop: { type: 'blur', color: '#000000', blur: 60, dim: 0.35 },
+      }),
       title('Any size *looks* the same', { transform: { ...defaultTransform(), y: -0.3 } }),
       clip('shape', { shape: { shape: 'star', width: 0.2, height: 0.12, fill: '#ff5fa2', fillTo: '#ffd23f', stroke: { color: '#ffffff', width: 8 }, radius: 10 }, transform: { ...defaultTransform(), x: 0.3, y: 0.05, rotation: 12 } }),
       makeTrack('video', { role: 'captions', captionStyle: captionPreset('punch'), clips: [caption] }),
@@ -478,6 +489,9 @@ test('what a newer version added, or a file that is gone, is skipped without an 
   assert(report.layers.length === 2, 'a picture that is still loading keeps its handles');
 });
 
+/** What went wrong on the graphics card since this was last asked, 0 for nothing. */
+const errorOf = (c: Compositor): number => (c.canvas.getContext('webgl2') as WebGL2RenderingContext).getError();
+
 test('a clip that has no size for a moment is not mistaken for a missing file', async () => {
   const blank = await draw(only(), library, 270, 480);
   const effects = [{ id: 'e', type: 'blur', enabled: true, params: { amount: 20 } }];
@@ -487,14 +501,24 @@ test('a clip that has no size for a moment is not mistaken for a missing file', 
     'a thousandth of a pixel': tiny(1e-6),
     'thinner than a pixel': tiny(1, { transform: { ...defaultTransform(), scaleX: 1e-4 } }),
     'cropped away': tiny(1, { crop: { left: 0.6, right: 0.6, top: 0, bottom: 0 }, backdrop: { type: 'blur', color: '#ffffff', blur: 40, dim: 0 } }),
-    'popping in at full strength': shown('photo', { motionIn: { id: 'pop', duration: 10, strength: 2 } }),
+    'the first frame of a slow, strong pop': shown('photo', { motionIn: { id: 'pop', duration: 60, strength: 2 } }),
   };
-  for (const [name, c] of Object.entries(cases)) {
-    const s = only(c);
-    const gl = compositor(270, 480);
-    near(gl.render(s.project, s.seq.id, 0, library).missing.length, 0, 0, `${name}: files reported missing`);
-    assert(new Pixels(await gl.readRgba(), 270, 480).difference(blank) < 0.5, `${name} draws something`);
+  const c = compositor(270, 480);
+  for (const [name, odd] of Object.entries(cases)) {
+    const s = only(odd);
+    near(c.render(s.project, s.seq.id, 0, library).missing.length, 0, 0, `${name}: files reported missing`);
+    near(errorOf(c), 0, 0, `${name}: graphics error`);
+    assert(new Pixels(await c.readRgba(), 270, 480).difference(blank) < 0.5, `${name} draws something`);
   }
+});
+
+test('a clip blown up as far as it goes asks for no texture the graphics card cannot hold', async () => {
+  const s = scene([title('Big', { transform: { ...defaultTransform(), scale: 20 }, stroke: { color: '#ff0000', width: 80 }, shadow: { enabled: true, color: '#000000', blur: 200, x: 200, y: 200 } })], {}, small);
+  await loadFonts(s.project, s.seq.id);
+  const c = compositor(540, 960);
+  c.render(s.project, s.seq.id, 0, library);
+  near(errorOf(c), 0, 0, 'graphics error');
+  near(new Pixels(await c.readRgba(), 540, 960).at(270, 480)[0], 255, 1, 'the middle of the canvas, inside the letter or its red outline');
 });
 
 test('a sequence inside a sequence draws, and one inside itself stops', async () => {
@@ -580,6 +604,23 @@ test('a canvas on the page can be handed to a second compositor, and the first l
       near(alive(), 0, 0, 'textures left behind');
     }
   }));
+
+test('a title is drawn in a stand-in font until its own has come by itself, and then painted again', async () => {
+  const font = 'Caveat';
+  const faces = [...document.fonts].filter((f) => f.family.includes(font));
+  assert(faces.length > 0 && faces.every((f) => f.status === 'unloaded'), `${font} has to be new to this page`);
+  const s = only(title('Handwritten', {}, { font, weight: 700 }));
+  const arrived = new Promise<boolean>((done) => {
+    document.fonts.addEventListener('loadingdone', () => done(true), { once: true });
+    setTimeout(() => done(false), 4000);
+  });
+  const standIn = await draw(s, library, 270, 480);
+  assert(await arrived, 'painting did not make the browser fetch the font');
+  const real = await draw(s, library, 270, 480);
+  assert(real.difference(standIn) > 0.5, 'still the stand-in');
+  await loadFonts(s.project, s.seq.id);
+  near((await draw(s, library, 270, 480)).largest(real), 0, 0, 'after loadFonts()');
+});
 
 test('text is painted once, not again on every frame', async () => {
   const words = ['quick', 'little', 'words'].map((text, i) => ({ text, start: i * 0.3, end: i * 0.3 + 0.3 }));

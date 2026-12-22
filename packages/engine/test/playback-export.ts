@@ -1,6 +1,6 @@
 import { exactFps, sequenceDuration, sourceTimeAt, type Clip, type Project, type Sequence } from '@cutroom/core';
-import type { ExportOptions } from '../src/contract';
-import { assetSheet, contactSheet, exportFrames, renderStills } from '../src/exporter';
+import { renderMix } from '../src/audio/render';
+import { assetSheet, contactSheet, exportFrames, renderStills, type FrameOptions } from '../src/exporter';
 import { assert, near, shot, test } from './harness';
 import { clip, edit, expected, imageAsset, mediaUrl, network, numberIn, pause, readBlocks, videoAsset, videoTrack, WatchedDecoder } from './playback-kit';
 
@@ -13,7 +13,7 @@ const vfr = videoAsset('vfr.mp4');
 const phone = videoAsset('phone.mp4');
 const all = [n30, n24, n60, n2997, longGop, vfr, phone];
 
-type Extra = Partial<ExportOptions>;
+type Extra = Partial<FrameOptions>;
 
 /** Runs an export and hands every chunk to `each`. */
 async function write(project: Project, seq: Sequence, extra: Extra, each: (chunk: Uint8Array<ArrayBuffer>, index: number) => Promise<void> | void): Promise<number> {
@@ -92,6 +92,31 @@ test('a clip that reaches past its media holds the last frame', async () => {
   assert(numbers.slice(15).every((n) => n === 299), `holds: ${numbers.slice(12)}`);
 });
 
+test('picture and sound of an export belong together, at every speed', async () => {
+  const sync = videoAsset('sync.mp4', { hasAudio: true, files: { original: '/media/sync.mp4', audio: '/media/sync.wav' } });
+  for (const [speed, sourceIn] of [[1, 0.5], [1.5, 0.2], [0.5, 1.7]] as const) {
+    const { project, seq } = edit([sync], [videoTrack([clip(sync, 7, 113, { sourceIn, speed })], { role: 'main' })]);
+    const flashes: number[] = [];
+    let white = false;
+    await write(project, seq, {}, (chunk, i) => {
+      const now = chunk.subarray(320 * 100, 320 * 170).reduce((sum, y) => sum + y, 0) / (320 * 70) > 200;
+      if (now && !white) flashes.push((i * 1000) / 30);
+      white = now;
+    });
+    const sound = (await renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: 120, master: false })).getChannelData(0);
+    const late = flashes.map((at) => {
+      const from = Math.max(0, Math.round((at - 200) * 48));
+      const beep = sound.subarray(from, from + 400 * 48).findIndex((x) => Math.abs(x) > 0.05);
+      assert(beep >= 0, `a beep near the flash at ${at} ms`);
+      return at - (from + beep) / 48;
+    });
+    console.log(`::       ${speed}x: picture minus sound ${late.map((ms) => ms.toFixed(1)).join(', ')} ms`);
+    assert(flashes.length >= 2, 'flashes');
+    // A frame lasts 33 ms, so the flash can come up to that much after the beep.
+    for (const ms of late) near(ms, 12, 25, 'picture against sound in ms');
+  }
+});
+
 test('stopping half way stops at once', async () => {
   const { project, seq } = edit(all, [videoTrack([clip(n30, 0, 300)])]);
   const stop = new AbortController();
@@ -155,6 +180,25 @@ test('decoders that die and a graphics card that is reset do not cost a frame', 
   }
 });
 
+test('an export does not need a visible tab', async () => {
+  const [frame, timeout] = [globalThis.requestAnimationFrame, globalThis.setTimeout];
+  const { project, seq } = edit(all, [videoTrack([clip(n30, 0, 60), clip(n24, 60, 60)])]);
+  // What a browser does to a page nobody looks at: no animation frames, and timers once a second.
+  globalThis.requestAnimationFrame = () => 1;
+  globalThis.setTimeout = ((run: () => void, ms = 0) => timeout(run, Math.max(1000, ms))) as typeof setTimeout;
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+  const started = performance.now();
+  try {
+    await write(project, seq, { transport: 'h264' }, () => {});
+  } finally {
+    globalThis.requestAnimationFrame = frame;
+    globalThis.setTimeout = timeout;
+    Reflect.deleteProperty(document, 'hidden');
+  }
+  console.log(`::       120 frames in ${(performance.now() - started).toFixed(0)} ms`);
+  assert(performance.now() - started < 6000, 'as fast as in a visible tab');
+});
+
 test('RGBA frames and progress', async () => {
   const { project, seq } = edit(all, [videoTrack([clip(n30, 0, 30)])]);
   const progress: number[] = [];
@@ -165,6 +209,10 @@ test('RGBA frames and progress', async () => {
     image.close();
   });
   assert(progress.join() === Array.from({ length: 30 }, (_, i) => i + 1).join(), `progress ${progress}`);
+  const empty = edit(all, [videoTrack([])], { background: '#ff0000' });
+  for (const [transparent, alpha] of [[undefined, 0], [false, 255]] as const) {
+    await write(empty.project, empty.seq, { transport: 'rgba', to: 1, ...(transparent === undefined ? {} : { transparent }) }, (chunk) => near(chunk[3]!, alpha, 0, `alpha of the background when transparent is ${transparent}`));
+  }
 });
 
 test('stills, and sheets of frames to look at', async () => {

@@ -48,6 +48,7 @@ ${WORK[kind]}
 - Build in this order: story and voice, then pictures, then titles, music and effects, and captions last, because they are made from what can be heard.
 - For another version, use duplicate_sequence first and work on the copy.
 - Look at what you made, at the moments you changed, before you say it is done, and fix what is wrong: text over a face, words cut off, an empty frame, a wrong shot.
+- After building or changing a whole video, run check_video too. Repair what must be fixed and what your own work caused. Tell the person about the rest in a sentence or two and let them choose.
 - When a tool fails, read why and change your approach. When the same thing fails three times, stop and tell the person what does not work.
 - Calls run one after the other in the order you give them, so several edits can go in one turn.
 

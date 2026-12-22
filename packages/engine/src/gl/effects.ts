@@ -79,7 +79,7 @@ uniform sampler2D uSoft1, uSoft2, uSoft3, uSoft4;
 uniform vec4 uSpread;
 uniform float uY, uBand;
 // Between two blurs, mix so the result spreads as far as a blur in between would.
-vec4 between(vec4 a, vec4 b, float low, float high, float want) { return mix(a, b, clamp((want * want - low * low) / (high * high - low * low), 0.0, 1.0)); }
+vec4 between(vec4 a, vec4 b, float low, float high, float want) { return mix(a, b, clamp((want * want - low * low) / max(high * high - low * low, 1e-4), 0.0, 1.0)); }
 void main() {
   float away = max(0.0, abs(toFrame(vPos).y - uY) - uBand * 0.5);
   float want = uSpread.w * smoothstep(0.0, 0.42, away);
@@ -347,7 +347,7 @@ uniform float uSegments, uTurn;
 void main() {
   vec2 d = vPos - uFrame.xy - uFrame.zw * 0.5;
   float wedge = 6.28318 / uSegments;
-  float a = abs(mod(atan(d.y, d.x) - uTurn, wedge) - wedge * 0.5) + uTurn - 1.5708;
+  float a = abs(mod(angleOf(d) - uTurn, wedge) - wedge * 0.5) + uTurn - 1.5708;
   vec2 uv = 0.5 + vec2(cos(a), sin(a)) * length(d) / uFrame.zw;
   outColor = dithered(at(fromFrame(1.0 - abs(1.0 - mod(uv, 2.0)))) * within(vPos));
 }`);
@@ -386,7 +386,7 @@ void main() {
   int beat = int(floor(uTime * 30.0));
   float wobble = (noise(vec2(uv.y * 4.0, uTime * 1.7), 1) - 0.5) * 7.0 + (rand(ivec3(int(line), beat, 2)) - 0.5) * 1.6;
   // A crease in the tape wanders up the picture, and the last lines are torn where the tape heads change over.
-  float crease = exp(-pow((fract(uv.y + uTime * 0.13) - 0.31) * 26.0, 2.0));
+  float fold = (fract(uv.y + uTime * 0.13) - 0.31) * 26.0, crease = exp(-fold * fold);
   float torn = smoothstep(height - 46.0, height - 14.0, uv.y * height);
   wobble += crease * (noise(vec2(line * 0.4, uTime * 14.0), 3) - 0.3) * 26.0 + torn * (18.0 + 46.0 * noise(vec2(line * 0.21, uTime * 11.0), 4));
   vec2 p = vPos + vec2(wobble * uPx * uAmount, 0.0);
@@ -541,7 +541,7 @@ void main() {
 /** Spreads of the three layers of a glow, as shares of its radius. */
 const GLOW_LAYERS = { Near: 0.16, Mid: 0.5, Wide: 1.3 };
 
-export const EFFECT_PROGRAMS: Record<string, Program> = {
+const EFFECT_PROGRAMS: Record<string, Program> = {
   blur: { reach: (p) => p('amount') * 1.5, run: ({ gpu, px }, source, p) => blur(gpu, source, (p('amount') * px) / 2) },
   'motion-blur': { reach: (p) => p('amount') / 2, run: ({ gpu, px }, source, p) => streak(gpu, source, ...scaled(turn(p('angle')), p('amount') * px)) },
   'zoom-blur': {

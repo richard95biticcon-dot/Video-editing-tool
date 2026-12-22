@@ -97,7 +97,7 @@ test('contact sheet: captions', async () => {
 
 test('contact sheet: caption animations, frame by frame', async () => {
   const cells = [];
-  const presets = { none: 'clean', highlight: 'clean', box: 'slider', pop: 'punch', reveal: 'build', single: 'one-word' };
+  const presets = { none: 'clean', highlight: 'slab', box: 'slider', pop: 'punch', reveal: 'build', single: 'one-word' };
   for (const { id } of CAPTION_ANIMATIONS) {
     const s = captioned({ ...captionPreset(presets[id]), animation: id }, WORDS.slice(0, 4).map((w) => ({ ...w, emphasis: false })));
     const top = Math.round(960 + s.seq.tracks[1]!.captionStyle!.y * 1920 - 170);
@@ -172,6 +172,10 @@ test('contact sheet: layers', async () => {
     shape({ shape: 'arrow', height: 0.09 }, -0.24, 0.1), shape({ shape: 'line', height: 0.006 }, 0.24, 0.1), shape({ shape: 'progress', width: 0.84, height: 0.03, radius: 99 }, 0, 0.26, { duration: 60 }),
     shape({ width: 0.84, height: 0.08, fill: '#ffffff22', stroke: { color: '#d7f64a', width: 6 }, fillTo: undefined }, 0, 0.38),
   );
-  await add('letters and words', clip('solid', { fill: '#24324a' }), title('Typed out letter by letter', { transform: at({ y: -0.25 }), motionIn: { id: 'typewriter', duration: 48, strength: 1 } }), title('One word after another here', { transform: at({ y: 0.05 }), motionIn: { id: 'words', duration: 48, strength: 1 } }), title('Written by hand', { transform: at({ y: 0.32 }), motionIn: { id: 'write', duration: 48, strength: 1 } }));
+  const arriving = (text: string, y: number, id: string) => title(text, { transform: at({ y }), motionIn: { id, duration: 48, strength: 1 } });
+  await add(
+    'letters and words', clip('solid', { fill: '#24324a' }),
+    arriving('Typed out letter by letter', -0.25, 'write'), arriving('One word after another here', 0.05, 'words'), arriving('Wiped on from the left', 0.32, 'wipe'),
+  );
   await shot('layers.png', contactSheet(cells, 10, 270));
 });

@@ -46,13 +46,13 @@ export function Preview() {
   const pixels = { width: Math.max(2, Math.round(Math.min(width, shown.width * dpr * quality) / 2) * 2), height: Math.max(2, Math.round(Math.min(height, shown.height * dpr * quality) / 2) * 2) };
 
   useEffect(() => {
-    let made: Player | null = null;
+    let made: Player;
     try {
       made = makePlayer(canvas.current!);
     } catch (error) {
       showError(error, 'The preview could not start.');
+      return;
     }
-    if (!made) return;
     setPlayer(made);
     return attachPlayer(made);
   }, []);

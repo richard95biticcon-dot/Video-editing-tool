@@ -151,7 +151,7 @@ const CLOCK = shader('clock wipe', `
 void main() {
   vec2 d = vPos - uSize * 0.5;
   // Distance to the moving hand in pixels, counted clockwise from twelve.
-  float ahead = (mod(atan(d.x, -d.y), 6.28318) - uProgress * 6.28318) * length(d);
+  float ahead = (mod(angleOf(vec2(-d.y, d.x)), 6.28318) - uProgress * 6.28318) * length(d);
   vec4 a = from(vPos);
   a.rgb *= 1.0 - 0.3 * exp(-max(ahead, 0.0) / (22.0 * uPx)) * smoothstep(0.0, 0.05, uProgress);
   outColor = dithered(mix(a, to(vPos), clamp(0.5 - ahead, 0.0, 1.0)));
@@ -339,7 +339,7 @@ void main() {
   outColor = dithered(mix(a, b, k) / 16.0);
 }`);
 
-export const TRANSITION_PROGRAMS: Record<string, Run> = {
+const TRANSITION_PROGRAMS: Record<string, Run> = {
   dissolve: simple(DISSOLVE),
   dip: simple(DIP, (settings) => ({ uColor: parseColor(settings.text('color')) })),
   blur: (mix) => prepared(mix, (side) => blur(mix.gpu, side, 34 * mix.px * Math.sin(Math.PI * mix.progress)), THROUGH),

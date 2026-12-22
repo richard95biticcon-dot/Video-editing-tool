@@ -2,7 +2,7 @@
  * Colour grading. Everything that treats red, green and blue separately is worked out once on the CPU and baked into a
  * small table; the shader looks colours up there and does the rest, which needs all three channels at once.
  */
-import type { ColorGrade, CurvePoint, Wheel } from '@cutroom/core';
+import { toneCurve, type ColorGrade, type CurvePoint, type Wheel } from '@cutroom/core';
 import type { Lut } from '../contract';
 import type { Gpu, Texture, UniformValue } from './gpu';
 
@@ -96,33 +96,6 @@ vec3 grade(vec3 c) {
 
 const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
 
-/**
- * A smooth curve through control points that never overshoots them, so a gentle bend cannot clip or fold back.
- * The first and last points hold outside their range.
- */
-export function curve(points: readonly CurvePoint[]): (x: number) => number {
-  const p = [...points].sort((a, b) => a[0] - b[0]).filter((q, i, all) => !i || q[0] > all[i - 1]![0] + 1e-6);
-  if (p.length < 2) return p.length ? () => p[0]![1] : (x) => x;
-  const slope = p.slice(1).map((q, i) => (q[1] - p[i]![1]) / (q[0] - p[i]![0]));
-  const tangent = p.map((_, i) => {
-    const [before, after] = [slope[i - 1], slope[i]];
-    if (before === undefined) return after!;
-    if (after === undefined) return before;
-    return before * after <= 0 ? 0 : (2 * before * after) / (before + after);
-  });
-  return (x) => {
-    if (x <= p[0]![0]) return p[0]![1];
-    const last = p.length - 1;
-    if (x >= p[last]![0]) return p[last]![1];
-    let i = 0;
-    while (x > p[i + 1]![0]) i++;
-    const h = p[i + 1]![0] - p[i]![0];
-    const t = (x - p[i]![0]) / h;
-    const [t2, t3] = [t * t, t * t * t];
-    return p[i]![1] * (2 * t3 - 3 * t2 + 1) + tangent[i]! * h * (t3 - 2 * t2 + t) + p[i + 1]![1] * (3 * t2 - 2 * t3) + tangent[i + 1]! * h * (t3 - t2);
-  };
-}
-
 /** Multiplies without clipping: brighter tones bend into white instead of hitting it. */
 function gainTone(x: number, gain: number): number {
   if (gain <= 1) return x * gain;
@@ -144,9 +117,9 @@ function bake(g: ColorGrade): Float32Array {
   const level = balance[0]! * 0.2126 + balance[1]! * 0.7152 + balance[2]! * 0.0722;
   const exposure = 2 ** (g.exposure / 2.2);
   const [lift, gamma, gain] = [wheel(g.lift), wheel(g.gamma), wheel(g.gain)];
-  const master = curve(g.curves.master);
-  const own = [curve(g.curves.r), curve(g.curves.g), curve(g.curves.b)];
-  const range = curve([
+  const master = toneCurve(g.curves.master);
+  const own = [toneCurve(g.curves.r), toneCurve(g.curves.g), toneCurve(g.curves.b)];
+  const range = toneCurve([
     [0, clamp01(g.blacks * 0.14)],
     [0.25, 0.25 + g.shadows * 0.13 + g.blacks * 0.07],
     [0.5, 0.5 + (g.shadows + g.highlights) * 0.045],

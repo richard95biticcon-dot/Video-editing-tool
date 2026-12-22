@@ -50,7 +50,8 @@ export function NumberField({ value, onChange, onDone, label, min = -Infinity, m
   const emit = (next: number) => onChange(clamp(Math.round(next / step) * step, min, max));
   const commit = () => {
     if (draft === null) return;
-    const parsed = evaluate(draft);
+    // The text is rounded. Leaving it alone must not round the value too.
+    const parsed = draft === shown ? null : evaluate(draft);
     if (parsed !== null) onChange(clamp(parsed / scale, min, max));
     setDraft(null);
     onDone?.();

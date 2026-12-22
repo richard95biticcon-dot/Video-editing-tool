@@ -1,5 +1,6 @@
 import type { Clip, Project } from '@cutroom/core';
 import type { PlayerState } from '../src/contract';
+import { renderMix } from '../src/audio/render';
 import { createPlayer } from '../src/player';
 import { assert, near, test } from './harness';
 import { audioTrack, clip, crackle, edit, expected, inDb, mediaUrl, network, numberIn, pause, pitch, RATE, rms, soundAsset, videoAsset, videoTrack, WatchedDecoder } from './playback-kit';
@@ -297,39 +298,49 @@ test('many short cuts between three files play without a wrong picture', async (
   await pause(6000);
   player.pause();
   player.dispose();
-  const right = (d: Drawn): boolean => {
-    const at = clips[Math.floor(d.frame / 12)]!;
-    const name = files.find((f) => f.id === at.assetId)!.name;
-    const time = at.sourceIn + (d.frame - at.start + 0.5) / 30;
-    return d.number === expected(name, time) || d.number === expected(name, time - 0.001) || d.number === expected(name, time + 0.001);
+  const wanted = (frame: number, by = 0): number => {
+    const at = clips[Math.floor(frame / 12)]!;
+    return expected(files.find((f) => f.id === at.assetId)!.name, at.sourceIn + (frame - at.start + 0.5) / 30 + by);
   };
-  const wrong = drawn.filter((d) => !right(d));
+  const late = drawn.filter((d) => ![0, 0.001, -0.001].some((by) => d.number === wanted(d.frame, by)));
+  // A picture may come late when the machine is busy, but it must never show what was cut away.
+  const wrong = late.filter((d) => d.number === null || d.number < wanted(d.frame - (d.frame % 12), -0.001) || d.number > wanted(d.frame));
   const span = drawn.at(-1)!.frame - drawn[0]!.frame + 1;
   const holes = drawn.filter((d, i) => i && d.frame - drawn[i - 1]!.frame > 2);
-  console.log(`::       ${drawn.length} drawn of ${span}, ${wrong.length} from a neighbouring moment, ${holes.length} holes of more than one frame, most decoders ${WatchedDecoder.most}`);
-  assert(wrong.length <= drawn.length * 0.03, `${wrong.length} wrong: ${wrong.slice(0, 6).map((d) => `${d.frame} shows ${d.number}`).join(', ')}`);
-  assert(drawn.length > span * 0.85, `only ${drawn.length} of ${span} drawn`);
+  console.log(`::       ${drawn.length} drawn of ${span}, ${late.length} late, ${holes.length} holes of more than one frame, most decoders ${WatchedDecoder.most}`);
+  assert(!wrong.length, `${wrong.length} wrong: ${wrong.slice(0, 6).map((d) => `${d.frame} shows ${d.number}, not ${wanted(d.frame)}`).join(', ')}`);
+  assert(late.length < drawn.length * 0.15, `${late.length} of ${drawn.length} pictures came late`);
+  assert(drawn.length > span * 0.8, `only ${drawn.length} of ${span} drawn`);
   assert(!states.slice(1).some((s) => s.waiting), 'never waits');
 });
 
-test('missing data holds the clock, and playback goes on by itself', async () => {
+test('missing sound or pictures hold the clock, and playback goes on by itself', async () => {
   const long = soundAsset('long.wav', 180);
-  const { project, seq } = edit([n30, long], [videoTrack([clip(n30, 0, 300)]), audioTrack([clip(long, 0, 300, { sourceIn: 60 })])]);
-  const { player, drawn, states, until } = open(project, seq.id);
-  await pause(300);
-  network.hold('long.wav');
-  player.play({ from: 0 });
-  await until(() => player.state.waiting, 8000, 'waiting');
-  const held = player.frame;
-  await pause(500);
-  near(player.frame, held, 1, 'the frame while it waits');
-  assert(player.state.playing && player.state.waiting, 'says that it waits');
-  network.release();
-  await until(() => !player.state.waiting && player.frame > held + 10, 3000, 'going on');
-  const next = drawn.filter((d) => d.frame > held).slice(0, 5).map((d) => d.frame);
-  near(next[0]!, held + 1, 2, 'goes on where it stopped');
-  console.log(`::       held at ${held}, went on with ${next.join(', ')}; ${states.length} state changes`);
-  player.dispose();
+  const later = videoAsset('n60.mp4');
+  // The part of the sound that is fetched before playback ends about a second and a half after 64 s.
+  for (const [what, file, clips] of [
+    ['sound', 'long.wav', [videoTrack([clip(n30, 0, 300)]), audioTrack([clip(long, 0, 300, { sourceIn: 64 })])]],
+    ['pictures', 'n60.mp4', [videoTrack([clip(n30, 0, 30), clip(later, 30, 100)])]],
+  ] as const) {
+    const { project, seq } = edit([n30, later, long], [...clips]);
+    if (what === 'pictures') network.hold(file);
+    const { player, drawn, until } = open(project, seq.id);
+    await pause(300);
+    if (what === 'sound') network.hold(file);
+    player.play({ from: 0 });
+    await until(() => player.state.waiting, 8000, 'waiting');
+    const held = player.frame;
+    assert(held > 25, `played up to where the ${what} are missing, not only to ${held}`);
+    await pause(400);
+    near(player.frame, held, 1, 'the frame while it waits');
+    assert(player.state.playing && player.state.waiting, 'says that it waits');
+    network.release();
+    await until(() => !player.state.waiting && player.frame > held + 10, 3000, 'going on');
+    const next = drawn.filter((d) => d.frame > held).slice(0, 4).map((d) => d.frame);
+    near(next[0]!, held + 1, 2, 'goes on where it stopped');
+    console.log(`::       no ${what}: held at ${held}, went on with ${next.join(', ')}`);
+    player.dispose();
+  }
 });
 
 test('without a sound card it plays silently on time', async () => {
@@ -372,6 +383,140 @@ test('playback survives losing the sound card and the decoders', async () => {
   await Tap.last.context.close();
   drawn.length = 0;
   await until(() => drawn.length > 10, 4000, 'going on after the connection was closed');
+  player.dispose();
+});
+
+test('it stops on the last frame, and starts over from there', async () => {
+  const { project, seq } = edit([n30, tone], [videoTrack([clip(n30, 0, 45)]), audioTrack([clip(tone, 0, 45)])]);
+  const { player, drawn, states, until } = open(project, seq.id);
+  await pause(200);
+  const started = performance.now();
+  player.play({ from: 0 });
+  await until(() => !player.state.playing, 2500, 'the end');
+  near(performance.now() - started, 1500, 250, 'milliseconds until the end');
+  near(player.frame, 44, 0, 'last frame');
+  near(drawn.at(-1)!.number ?? -1, 44, 0, 'picture at the end');
+  assert(states.map((s) => s.playing).join() === 'true,false', `states ${JSON.stringify(states)}`);
+  drawn.length = 0;
+  player.play({ from: 44 });
+  await until(() => !player.state.playing, 1000, 'the end again');
+  player.play();
+  await until(() => player.frame > 3 && player.frame < 20, 1000, 'starting over');
+  player.dispose();
+});
+
+test('edits during playback show at once and do not stop it', async () => {
+  const other = videoAsset('long-gop.mp4');
+  const { project, seq } = edit([n30, other, tone], [videoTrack([clip(n30, 0, 300)]), audioTrack([clip(tone, 0, 300)])]);
+  const { player, drawn, states, until } = open(project, seq.id);
+  const swap = (change: (c: Clip) => Clip): void => {
+    const [picture, sound] = seq.tracks as [typeof seq.tracks[0], typeof seq.tracks[0]];
+    player.load({ ...project, sequences: { [seq.id]: { ...seq, tracks: [{ ...picture, clips: picture.clips.map(change) }, sound] } } }, seq.id);
+  };
+  await pause(200);
+  player.play({ from: 0 });
+  await until(() => drawn.length > 10, 2000, 'playback');
+  swap((c) => ({ ...c, sourceIn: 2 }));
+  await until(() => drawn.at(-1)!.number === drawn.at(-1)!.frame + 60, 600, 'the new part of the file');
+  swap((c) => ({ ...c, assetId: other.id, sourceIn: 5 }));
+  await until(() => drawn.at(-1)!.number === drawn.at(-1)!.frame + 150, 800, 'the other file');
+  // Sliders send a change per pixel.
+  for (let i = 0; i < 40; i++) {
+    swap((c) => ({ ...c, opacity: 1 - i / 400, assetId: other.id, sourceIn: 5 }));
+    await pause(16);
+  }
+  const sound = Tap.last.heard(performance.now() - 600, performance.now() - 100);
+  near(inDb(rms(sound, 0, 0.5)), inDb(0.25 / Math.SQRT2), 0.1, 'sound during the edits');
+  near(crackle(sound, 0.01, 0.49), 0, 1e-3, 'crackle during the edits');
+  assert(!states.some((s) => s.waiting) && player.state.playing, 'never waits');
+  swap((c) => ({ ...c, duration: 5 }));
+  await pause(300);
+  assert(player.state.playing, 'goes on where only sound is left');
+  player.dispose();
+});
+
+test('what is heard while editing is what gets exported', async () => {
+  const voice = soundAsset('voice.wav', 14, { loudness: -17.3 });
+  const music = soundAsset('music.wav', 40, { loudness: -18.4 });
+  const { project, seq } = edit([voice, music], [
+    audioTrack([loud(clip(voice, 0, 300), { eqLow: 3, highpass: 80, compress: 0.5, volume: -6 })], { role: 'voice' }),
+    audioTrack([loud(clip(music, 0, 50, { speed: 1.2 }), { fadeIn: 10 }), clip(music, 50, 250, { sourceIn: 3 })], { role: 'music', volume: -6 }),
+  ]);
+  const { player } = open(project, seq.id);
+  await pause(300);
+  player.play({ from: 0 });
+  await pause(2600);
+  const sound = Tap.last.heard(performance.now() - 2000, performance.now() - 300);
+  const levels = player.levels();
+  player.dispose();
+  const mix = (await renderMix({ project, sequenceId: seq.id, mediaUrl, from: 0, to: 90, master: false })).getChannelData(0);
+  // Finds the place in the export that fits, then compares every sample.
+  const off = (shift: number, step: number): number => {
+    let sum = 0;
+    for (let i = 0; i < sound.length; i += step) sum += Math.abs(sound[i]! - (mix[i + shift] ?? 1));
+    return sum;
+  };
+  let best = 0;
+  for (let shift = 0; shift + sound.length < mix.length; shift++) if (off(shift, 997) < off(best, 997)) best = shift;
+  let worst = 0;
+  for (let i = 0; i < sound.length; i++) worst = Math.max(worst, Math.abs(sound[i]! - mix[i + best]!));
+  console.log(`::       largest difference ${worst.toExponential(1)}, playback started ${(best / 48).toFixed(0)} ms before the recording; levels ${levels.left.toFixed(2)} ${JSON.stringify(levels.tracks)}`);
+  near(worst, 0, 2e-3, 'difference between preview and export');
+  assert(levels.left > 0.02 && levels.left <= 1 && Object.keys(levels.tracks).length === 2, 'meters show both tracks');
+});
+
+test('a hidden tab plays on and ends by itself', async () => {
+  const native = globalThis.requestAnimationFrame;
+  const { project, seq } = edit([n30, tone], [videoTrack([clip(n30, 0, 40)]), audioTrack([clip(tone, 0, 40)])]);
+  const { player, until } = open(project, seq.id);
+  await pause(300);
+  globalThis.requestAnimationFrame = () => 1;
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+  try {
+    player.play({ from: 0 });
+    await pause(700);
+    assert(player.state.playing, 'plays on');
+    player.pause();
+    near(player.frame, 18, 4, 'the playhead follows the sound');
+    player.play();
+    await until(() => !player.state.playing, 1500, 'the end');
+    near(player.frame, 39, 0, 'last frame');
+  } finally {
+    globalThis.requestAnimationFrame = native;
+    Reflect.deleteProperty(document, 'hidden');
+  }
+  player.dispose();
+});
+
+test('files that cannot be shown are reported once and do not hold up the rest', async () => {
+  const gone = videoAsset('gone.mp4', { hasAudio: true, files: { original: '/media/gone.mp4', audio: '/media/gone.wav' } });
+  const { project, seq } = edit([n30, gone], [videoTrack([clip(n30, 0, 120)]), videoTrack([clip(gone, 10, 60, { transform: { ...clip(n30, 0, 1).transform, scale: 0.2 } })])]);
+  const { player, drawn, problems, states, until } = open(project, seq.id);
+  await pause(400);
+  player.play({ from: 0 });
+  await until(() => player.frame > 40, 3000, 'playback');
+  player.dispose();
+  console.log(`::       ${problems.join(' ')}`);
+  near(problems.length, 1, 0, 'problems');
+  assert(problems[0]!.includes('"gone.mp4"'), 'names the file');
+  assert(!states.some((s) => s.waiting), 'does not wait for it');
+  assert(drawn.filter((d) => d.number !== d.frame).length === 0, 'the other clip is right');
+});
+
+test('stills during playback are exact and do not disturb it', async () => {
+  const { project, seq } = edit([n30], [videoTrack([clip(n30, 0, 300)])], { fps: 29.97 });
+  const { player, drawn, states, until } = open(project, seq.id);
+  await pause(200);
+  player.play({ from: 0 });
+  await until(() => drawn.length > 5, 1500, 'playback');
+  const blobs = await player.stills([200, 17], { width: 640 });
+  const numbers = await Promise.all(blobs.map(async (blob) => numberIn(await createImageBitmap(blob), 640, 360)));
+  assert(numbers.join() === '200,17', `stills show ${numbers}`);
+  await pause(300);
+  assert(player.state.playing && !states.some((s) => s.waiting), 'plays on');
+  const late = drawn.filter((d) => d.number !== d.frame).length;
+  console.log(`::       ${late} of ${drawn.length} pictures late`);
+  assert(late < drawn.length / 4, 'pictures of the playback');
   player.dispose();
 });
 

@@ -173,7 +173,7 @@ export function drawLabel(ctx: Context, style: TextStyle, lines: { left: number;
 }
 
 /** Puts a finished drawing on a new sheet with its shadow under it. Drawing them together keeps overlapping parts from casting twice. */
-export function withShadow(ctx: Context, style: Pick<TextStyle, 'shadow'>, scale: number): Context {
+function withShadow(ctx: Context, style: Pick<TextStyle, 'shadow'>, scale: number): Context {
   const { shadow } = style;
   if (!shadow.enabled || alphaOf(shadow.color) === 0) return ctx;
   const out = sheet(ctx.canvas.width, ctx.canvas.height);

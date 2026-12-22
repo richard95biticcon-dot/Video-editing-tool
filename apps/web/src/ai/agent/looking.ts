@@ -1,17 +1,10 @@
 /** Tools that let the copilot see: finished frames of the timeline, or moments of a media file. */
 import { clipEnd, exactFps, findClip, secondsToFrames, sequenceDuration, timecode, type Asset, type Project } from '@cutroom/core';
-import * as engine from '@cutroom/engine';
-import type { MediaUrl } from '@cutroom/engine';
+import { assetSheet, contactSheet } from '@cutroom/engine';
 import { z } from 'zod';
 import { ApiFailure, mediaUrl } from '../../lib/api';
 import { getProject, getSequence } from '../../state/project';
 import { id, short, tool } from './tool';
-
-interface Drawing {
-  contactSheet?: (o: { project: Project; sequenceId: string; mediaUrl: MediaUrl; frames: number[]; columns: number; cellWidth: number; signal?: AbortSignal }) => Promise<Blob>;
-  assetSheet?: (o: { asset: Asset; mediaUrl: MediaUrl; times: number[]; columns: number; cellWidth: number; signal?: AbortSignal }) => Promise<Blob>;
-}
-const { contactSheet, assetSheet } = engine as unknown as Drawing;
 
 /** Big enough to read a caption, small enough that a sheet of twelve stays one ordinary picture. */
 const SHEET = 1500;
@@ -24,10 +17,6 @@ function grid(count: number, aspect: number): { columns: number; cellWidth: numb
 }
 
 const spread = (from: number, to: number, count: number): number[] => Array.from({ length: count }, (_, i) => from + ((to - from) * (i + 0.5)) / count);
-
-const notYet = (): never => {
-  throw new ApiFailure('unsupported', 'Pictures cannot be drawn in this browser.', undefined, 0);
-};
 
 export const lookingTools = [
   tool({
@@ -53,7 +42,7 @@ export const lookingTools = [
         const asset = project.assets[assetId];
         if (!asset) throw new ApiFailure('not_found', `There is no media "${assetId}".`, undefined, 404);
         const times = asset.kind === 'image' ? [0] : (at?.length ? at : spread(from ?? 0, Math.min(to ?? asset.duration, asset.duration), count)).map((t) => Math.min(t, Math.max(0, asset.duration - 0.05)));
-        const picture = await (assetSheet ?? notYet)({ asset, mediaUrl, times, ...grid(times.length, asset.width / asset.height || 1), signal });
+        const picture = await assetSheet({ asset, mediaUrl, times, ...grid(times.length, asset.width / asset.height || 1), signal });
         return { text: asset.kind === 'image' ? `"${asset.name}", ${asset.width}x${asset.height}.` : `"${asset.name}" at ${times.map((t) => t.toFixed(1)).join(', ')} s, left to right, top to bottom.`, pictures: [picture] };
       }
       const seq = getSequence();
@@ -66,7 +55,7 @@ export const lookingTools = [
       const end = to ?? (clip ? clipEnd(clip) / fps : length / fps);
       const times = at?.length ? at : spread(start, Math.min(end, length / fps), count);
       const frames = [...new Set(times.map((t) => Math.min(length - 1, secondsToFrames(t, seq.fps))))];
-      const picture = await (contactSheet ?? notYet)({ project, sequenceId: seq.id, mediaUrl, frames, ...grid(frames.length, seq.width / seq.height), signal });
+      const picture = await contactSheet({ project, sequenceId: seq.id, mediaUrl, frames, ...grid(frames.length, seq.width / seq.height), signal });
       return { text: `"${seq.name}" at ${frames.map((f) => `${(f / fps).toFixed(2)} s (${timecode(f, seq.fps)})`).join(', ')}, left to right, top to bottom.`, pictures: [picture], at: frames[0]! / fps, ...(clip ? { clipIds: [clip.id] } : {}) };
     },
   }),

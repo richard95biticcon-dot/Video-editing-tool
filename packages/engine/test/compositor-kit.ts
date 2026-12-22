@@ -164,7 +164,7 @@ export function photo(width: number, height: number, variant = 0): OffscreenCanv
     for (let layer = 0; layer < 3; layer++) {
       fill(night ? ['#472a5e', '#2c1c47', '#170f2c'][layer]! : ['#7fa88b', '#4f8258', '#2d5b38'][layer]!, () => {
         ctx.moveTo(0, h);
-        for (let x = 0; x <= w; x += 2) ctx.lineTo(x, h * (0.56 + layer * 0.09) + Math.sin(x * 0.07 * (layer + 1) + layer * 2 + variant) * 5 + Math.sin(x * 0.31 + layer) * 1.2);
+        for (let x = 0; x < w + 2; x += 2) ctx.lineTo(x, h * (0.56 + layer * 0.09) + Math.sin(x * 0.07 * (layer + 1) + layer * 2 + variant) * 5 + Math.sin(x * 0.31 + layer) * 1.2);
         ctx.lineTo(w, h);
       });
     }

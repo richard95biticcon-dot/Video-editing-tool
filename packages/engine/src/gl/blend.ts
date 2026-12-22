@@ -14,8 +14,8 @@ float sat(vec3 c) { return max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b)); }
 vec3 withLum(vec3 c, float l) {
   c += l - lum(c);
   float n = min(c.r, min(c.g, c.b)), x = max(c.r, max(c.g, c.b));
-  if (n < 0.0) c = l + (c - l) * l / (l - n);
-  if (x > 1.0) c = l + (c - l) * (1.0 - l) / (x - l);
+  if (n < 0.0) c = l + (c - l) * l / max(l - n, 1e-6);
+  if (x > 1.0) c = l + (c - l) * (1.0 - l) / max(x - l, 1e-6);
   return c;
 }
 vec3 withSat(vec3 c, float s) {

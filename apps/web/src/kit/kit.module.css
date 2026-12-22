@@ -368,6 +368,55 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 340px;
+  margin-top: 8px;
+  padding: 2px;
+  overflow: auto;
+}
+.faces > p {
+  grid-column: 1 / -1;
+}
+.faces button {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+}
+.face {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+}
+.face > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.faces button:hover .face {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.faces button[data-on] .face {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.faces b,
+.faces small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.faces b {
+  font-weight: 550;
+}
+.faces small {
+  color: var(--text-3);
+}
 .quiet {
   padding: 8px;
   color: var(--text-3);

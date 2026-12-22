@@ -1,5 +1,5 @@
 /** Textures made from decoded pictures and from Canvas2D drawings. Both keep what is still in use and recycle the rest. */
-import type { Asset } from '@cutroom/core';
+import type { Asset, Size } from '@cutroom/core';
 import type { Picture } from '../contract';
 import type { Gpu, Shader, Texture } from './gpu';
 
@@ -33,6 +33,9 @@ void main() {
 }`,
 };
 
+/** Zero once the picture was closed, which is the only sign of it: WebGL would draw nothing and carry on. */
+const sizeOf = (source: Picture['source']): Size => (source instanceof VideoFrame ? { width: source.displayWidth, height: source.displayHeight } : source);
+
 /** Drops entries by age, then oldest first until the rest fits. Nothing used in this render is ever dropped. */
 function evict<T extends { lastUsed: number; bytes: number }>(entries: Map<string, T>, tick: number, limit: number, keepFor: number, drop: (entry: T) => void): void {
   let total = 0;
@@ -58,6 +61,7 @@ export class Pictures {
   get(picture: Picture, asset: Asset, owner: string): PictureTexture | null {
     let entry = this.entries.get(picture.key);
     if (!entry) {
+      if (!sizeOf(picture.source).width || (picture.matte && !sizeOf(picture.matte).width)) return null;
       const old = this.shownBy.get(owner);
       const reuse = old && old.lastUsed !== this.tick && this.entries.get(old.key) === old ? old : undefined;
       try {
@@ -114,8 +118,7 @@ export class Pictures {
   /** Canvases are converted to straight or premultiplied colour as asked; bitmaps and frames always arrive as they are. */
   private load(source: Picture['source'], handle: WebGLTexture, premultiplied: boolean): Texture {
     const { gl, maxSize } = this.gpu;
-    let width = source instanceof VideoFrame ? source.displayWidth : source.width;
-    let height = source instanceof VideoFrame ? source.displayHeight : source.height;
+    let { width, height } = sizeOf(source);
     let pixels: TexImageSource = source;
     if (width > maxSize || height > maxSize) {
       const ratio = maxSize / Math.max(width, height);
