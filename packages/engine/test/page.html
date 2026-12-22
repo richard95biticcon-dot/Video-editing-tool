@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>engine tests</title>
+<body></body>
+<script type="module">
+  const suite = new URLSearchParams(location.search).get('suite');
+  await import(`./${suite}.ts`);
+  const { runAll } = await import('./harness.ts');
+  globalThis.__result = await runAll();
+</script>

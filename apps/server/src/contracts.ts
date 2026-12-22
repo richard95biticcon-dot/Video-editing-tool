@@ -127,3 +127,10 @@ export interface Services {
 
 /** src/ai/index.ts exports this. It registers the "generate" and "transcribe" jobs and returns routes to mount at /api. */
 export type CreateAi = (services: Services) => Promise<{ routes: Hono; keys: Keys; spend: Spend }>;
+
+/**
+ * src/net.ts exports this for anything a user or a web page supplied. It refuses private, loopback, link-local and
+ * metadata addresses (IPv4, IPv6, mapped and NAT64), re-checks every redirect, connects only to the address it checked,
+ * and stops at the size and time limits.
+ */
+export type SafeFetch = (url: string, options?: { headers?: Record<string, string>; maxBytes?: number; timeoutMs?: number; signal?: AbortSignal }) => Promise<{ url: string; status: number; headers: Headers; body: AsyncIterable<Uint8Array>; bytes(): Promise<Uint8Array> }>;

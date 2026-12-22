@@ -59,6 +59,8 @@ export interface ProjectBackup {
 // GET    /api/projects/:id/assets/:assetId/transcript -> Transcript
 // PUT    /api/projects/:id/assets/:assetId/transcript   Transcript -> { asset }
 // POST   /api/projects/:id/assets/:assetId/retry -> { asset }            runs the import steps again
+// POST   /api/projects/:id/assets/:assetId/cutout?name=   raw mp4 body   a grayscale H.264 matte made in the browser, same
+//        size, length and frame times as the picture -> ImportResult: a new asset with the same picture, now see-through
 
 export interface ImportResult {
   assets: Asset[];
@@ -250,6 +252,23 @@ export interface StockItem {
 }
 
 /** GET /api/stock?q=&kind=&aspect=&page= -> { items, page, more }     POST /api/projects/:id/assets/stock { item } -> ImportResult */
+
+/**
+ * POST /api/ai/product-page { url } -> ProductPage. Read from the page's own metadata, no AI involved.
+ * Pictures are imported afterwards with POST /api/projects/:id/assets/url.
+ */
+export interface ProductPage {
+  url: string;
+  title: string;
+  description: string;
+  brand: string;
+  price: string;
+  images: string[];
+  rating: string;
+  reviews: string[];
+  /** Readable text of the page, at most 20 000 characters, for the AI to work from. */
+  text: string;
+}
 
 /**
  * POST /api/ai/claude

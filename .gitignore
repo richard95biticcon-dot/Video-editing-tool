@@ -9,3 +9,5 @@ data/
 .vite/
 coverage/
 test-results/
+packages/engine/test/media/
+.vite-test-*/
