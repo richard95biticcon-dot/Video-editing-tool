@@ -1,6 +1,6 @@
 /** Tracks, markers and sequences. */
 import { z } from 'zod';
-import { ASPECTS, aspectOf, makeSequence, makeTrack } from '../defaults';
+import { ASPECTS, aspectOf, makeSequence } from '../defaults';
 import { placementsFor } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, openGap, sequenceDuration } from '../timeline';
@@ -84,8 +84,7 @@ export const structureCommands = [
     description: 'Adds a video or audio track. Video tracks stack upward: later ones cover earlier ones. Placing a clip already creates tracks when needed, so this is rarely necessary.',
     input: z.object({ kind: z.enum(['video', 'audio']), role: trackRole.optional(), name: z.string().max(60).optional(), index: z.number().int().min(0).optional().describe('0 = bottom of the stack.') }),
     run(ctx, input) {
-      const track = makeTrack(input.kind, { id: ctx.newId('trk'), ...(input.role ? { role: input.role } : {}) });
-      if (input.name) track.name = input.name;
+      const track = ctx.newTrack(input.kind, { ...(input.role && { role: input.role }), ...(input.name && { name: input.name }) });
       const videoCount = ctx.seq.tracks.filter((t) => t.kind === 'video').length;
       const [lo, hi] = input.kind === 'video' ? [0, videoCount] : [videoCount, ctx.seq.tracks.length];
       ctx.seq.tracks.splice(input.index === undefined ? hi : Math.min(hi, Math.max(lo, lo + input.index)), 0, track);

@@ -55,11 +55,11 @@ export const TITLE_PRESETS: TitlePreset[] = [
   },
   {
     id: 'button', name: 'CTA button', group: 'Offer', sample: 'Shop now', y: 0.24, width: 0.8, motionIn: 'pop', motionLoop: 'pulse',
-    style: { font: 'Inter', weight: 800, size: 64, fill: '#101010', shadow: { enabled: true, color: '#00000066', blur: 26, x: 0, y: 10 }, box: { mode: 'block', color: '#d7f64a', padX: 72, padY: 34, radius: 999 } },
+    style: { font: 'Inter', weight: 800, size: 64, fill: '#101010', accent: '#101010', shadow: { enabled: true, color: '#00000066', blur: 26, x: 0, y: 10 }, box: { mode: 'block', color: '#d7f64a', padX: 72, padY: 34, radius: 999 } },
   },
   {
     id: 'badge', name: 'Badge', group: 'Offer', sample: 'FREE SHIPPING', y: -0.36, width: 0.7, motionIn: 'slide-down',
-    style: { font: 'Space Grotesk', weight: 700, size: 40, uppercase: true, tracking: 60, fill: '#101010', shadow: { enabled: false, color: '#00000000', blur: 0, x: 0, y: 0 }, box: { mode: 'block', color: '#ffffff', padX: 30, padY: 16, radius: 999 } },
+    style: { font: 'Space Grotesk', weight: 700, size: 40, uppercase: true, tracking: 60, fill: '#101010', accent: '#e0245e', shadow: { enabled: false, color: '#00000000', blur: 0, x: 0, y: 0 }, box: { mode: 'block', color: '#ffffff', padX: 30, padY: 16, radius: 999 } },
   },
   {
     id: 'quote', name: 'Testimonial', group: 'Proof', sample: '“My skin has never\nlooked like this.”\n*★★★★★ Dana R.*', y: 0.16, width: 0.8, motionIn: 'slide-up',

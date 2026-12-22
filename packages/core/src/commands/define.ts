@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { makeTrack, numbered } from '../defaults';
 import { type IdPrefix } from '../ids';
 import { framesToSeconds, secondsToFrames } from '../time';
 import { allClips, clipEnd, findClip, type ClipLocation } from '../timeline';
@@ -101,6 +102,13 @@ export class CommandContext {
   }
 
   clipId = (): string => this.newId('clp');
+
+  /** A track for the open sequence, with a name that no other track there has. The caller decides where it goes. */
+  newTrack(kind: Track['kind'], fields: Partial<Track> = {}): Track {
+    const track = makeTrack(kind, { ...fields, id: this.newId('trk') });
+    track.name = numbered(track.name, this.seq.tracks);
+    return track;
+  }
 
   /** Finds a clip on the open sequence and checks that this actor may change it. */
   clip(id: string): ClipLocation {

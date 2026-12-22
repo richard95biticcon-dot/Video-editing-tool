@@ -29,7 +29,7 @@ function boxed(style: TextStyle, scale: number): CSSProperties {
 /** `scale` is screen pixels per style pixel; styles are written for a 1080px wide picture. */
 export function TextSample({ style, text, scale, className }: { style: TextStyle; text: string; scale: number; className?: string | undefined }) {
   const lines = text.split('\n').map((line, i) => (
-    <span key={i} className={css.sampleLine} style={style.box.mode === 'line' ? boxed(style, scale) : undefined}>
+    <span key={i} className={css.sampleLine} style={{ marginInline: style.align === 'left' ? '0 auto' : style.align === 'right' ? 'auto 0' : 'auto', ...(style.box.mode === 'line' ? boxed(style, scale) : {}) }}>
       {line.split(/(\*[^*]+\*)/).map((part, k) => (part.startsWith('*') && part.endsWith('*') && part.length > 2 ? <b key={k} style={{ color: style.accent }}>{part.slice(1, -1)}</b> : part))}
     </span>
   ));

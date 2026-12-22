@@ -1,7 +1,7 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
-import { CAPTION_PRESETS, captionFixes, captionPreset, pageWords, retimeWords, wordsText } from '../captions';
-import { makeClip, makeTrack } from '../defaults';
+import { CAPTION_PRESETS, captionFixes, captionPreset, inkOn, pageWords, retimeWords, wordsText } from '../captions';
+import { makeClip } from '../defaults';
 import { nearestWeight } from '../fonts';
 import { refScale } from '../layout';
 import { motionPreset } from '../motion';
@@ -29,6 +29,18 @@ export function mergeStyle<T extends TextStyle>(base: T, changes: StylePatch & R
   return out;
 }
 
+/**
+ * Picking an animation that colours the spoken word does nothing on a style whose spoken word looks like the rest, so
+ * the word gets a colour of its own unless the change names one.
+ */
+function restyleCaptions(base: CaptionStyle, changes: z.output<typeof captionStyle>): CaptionStyle {
+  const style = mergeStyle(base, changes);
+  if (!changes.animation || changes.activeColor || style.activeColor !== style.fill) return style;
+  if (style.animation === 'highlight' || style.animation === 'pop') style.activeColor = style.accent;
+  else if (style.animation === 'box') style.activeColor = inkOn(style.activeBox);
+  return style;
+}
+
 const preset = z.enum(TITLE_PRESETS.map((p) => p.id) as [string, ...string[]]);
 const captionPresetId = z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]);
 const presetList = TITLE_PRESETS.map((p) => `${p.id} (${p.group.toLowerCase()}, e.g. "${p.sample.replace(/\n/g, ' / ')}")`).join('; ');
@@ -46,7 +58,7 @@ function motions(ctx: CommandContext, clip: Clip, input: { in?: z.output<typeof 
 function captionTrack(ctx: CommandContext): Track {
   const existing = ctx.seq.tracks.find((t) => t.role === 'captions' && ctx.canEdit(t));
   if (existing) return existing;
-  const track = makeTrack('video', { id: ctx.newId('trk'), role: 'captions' });
+  const track = ctx.newTrack('video', { role: 'captions' });
   ctx.seq.tracks.splice(ctx.seq.tracks.filter((t) => t.kind === 'video').length, 0, track);
   return ctx.seq.tracks.find((t) => t.id === track.id)!;
 }
@@ -228,10 +240,10 @@ export const graphicsCommands = [
       const clip = makeClip('adjustment', { id: ctx.clipId(), name: 'Adjustment', start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), origin: ctx.actor });
       const { tracks } = ctx.seq;
       // It has to sit above the picture but below text and captions, or it would grade the type as well.
-      const free = tracks.find((t) => t.kind === 'video' && t.name === 'Adjustment' && ctx.canEdit(t) && t.clips.every((c) => clipEnd(c) <= clip.start || c.start >= clipEnd(clip)));
+      const free = tracks.find((t) => t.kind === 'video' && t.name.startsWith('Adjustment') && ctx.canEdit(t) && t.clips.every((c) => clipEnd(c) <= clip.start || c.start >= clipEnd(clip)));
       if (free) insertClip(free, clip);
       else {
-        const track = makeTrack('video', { id: ctx.newId('trk'), name: 'Adjustment', height: 32 });
+        const track = ctx.newTrack('video', { name: 'Adjustment', height: 32 });
         const overlay = tracks.findIndex((t) => t.role === 'overlay' || t.role === 'captions');
         tracks.splice(overlay < 0 ? tracks.filter((t) => t.kind === 'video').length : overlay, 0, track);
         insertClip(tracks.find((t) => t.id === track.id)!, clip);
@@ -299,8 +311,10 @@ export const graphicsCommands = [
           if (input.preset) clip.caption.style = captionPreset(input.preset);
           if (input.style) {
             const shared = track.captionStyle ?? captionPreset('punch');
-            const merged = mergeStyle({ ...shared, ...clip.caption.style } as CaptionStyle, input.style);
-            const own: Partial<CaptionStyle> = { ...clip.caption.style, ...Object.fromEntries(Object.keys(input.style).map((k) => [k, merged[k as keyof CaptionStyle]])) };
+            const before = { ...shared, ...clip.caption.style } as CaptionStyle;
+            const merged = restyleCaptions(before, input.style);
+            const fields = [...Object.keys(input.style), ...(merged.activeColor === before.activeColor ? [] : ['activeColor'])] as (keyof CaptionStyle)[];
+            const own: Partial<CaptionStyle> = { ...clip.caption.style, ...Object.fromEntries(fields.map((k) => [k, merged[k]])) };
             if (input.style.fillTo === null) {
               // Leaving the field out would let the gradient of the other captions through again.
               if (shared.fillTo) own.fillTo = merged.fill;
@@ -315,7 +329,7 @@ export const graphicsCommands = [
       if (!tracks.length) throw new CommandError('There is no caption track.', 'Use add_captions first.');
       for (const track of tracks) {
         if (input.preset) setTrackPreset(track, input.preset);
-        if (input.style) track.captionStyle = mergeStyle(track.captionStyle ?? captionPreset('punch'), input.style);
+        if (input.style) track.captionStyle = restyleCaptions(track.captionStyle ?? captionPreset('punch'), input.style);
         // A whole-track restyle should be visible everywhere, so one-off overrides of the same fields go.
         for (const clip of track.clips) if (clip.caption) clip.caption.style = input.preset ? {} : Object.fromEntries(Object.entries(clip.caption.style).filter(([k]) => !(k in (input.style ?? {}))));
       }

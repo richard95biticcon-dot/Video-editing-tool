@@ -43,6 +43,8 @@ describe('placing clips', () => {
     for (const role of ['broll', 'main', 'broll'] as const) e.run('add_clip', { assetId: 'ast_tall', at: 1, duration: 2, role });
     const used = e.seq.tracks.filter((t) => t.kind === 'video' && t.clips.length);
     expect(used.map((t) => t.role)).toEqual(['main', 'broll', 'broll', 'broll', 'overlay', 'overlay']);
+    // Two tracks of one name could not be told apart.
+    expect(used.map((t) => t.name)).toEqual(['Main', 'B-roll', 'B-roll 2', 'B-roll 3', 'Overlay', 'Overlay 2']);
   });
 
   it('insert pushes everything later, overwrite replaces it', () => {
@@ -554,6 +556,27 @@ describe('captions by hand', () => {
     expect(spoken(e).join(' ')).toBe('Hello Cutroom friends. It really works.');
     e.run('fix_words', { words: [{ assetId: 'ast_voice', index: 1, text: 'cut' }, { assetId: 'ast_voice', index: 2, text: 'room' }] });
     expect(e.project.fixes).toEqual({});
+  });
+
+  it('shows the spoken word when an animation that marks it is chosen', () => {
+    const e = session();
+    const style = () => e.track('captions').captionStyle!;
+    e.run('set_caption_style', { preset: 'clean' });
+    expect(style().activeColor).toBe(style().fill);
+    e.run('set_caption_style', { style: { animation: 'highlight' } });
+    expect(style().activeColor).toBe(style().accent);
+    e.run('set_caption_style', { preset: 'clean' });
+    e.run('set_caption_style', { style: { animation: 'box' } });
+    // White letters on the lime box could not be read.
+    expect(style().activeColor).toBe('#101010');
+    e.run('set_caption_style', { style: { animation: 'pop', activeColor: '#ff0000' } });
+    expect(style().activeColor).toBe('#ff0000');
+    const { id } = e.track('captions').clips[0]!;
+    e.run('set_caption_style', { preset: 'clean' });
+    e.run('set_caption_style', { clipIds: [id], style: { animation: 'highlight' } });
+    expect(e.clip(id).caption!.style).toEqual({ animation: 'highlight', activeColor: style().accent });
+    e.run('set_caption_style', { clipIds: [id], style: { size: 80 } });
+    expect(Object.keys(e.clip(id).caption!.style).sort()).toEqual(['activeColor', 'animation', 'size']);
   });
 
   it('lets one caption drop its own look, and takes a gradient away again', () => {

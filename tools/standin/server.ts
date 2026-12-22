@@ -140,12 +140,13 @@ const spoken = Object.assign(new Map<string, string>(), { add(id: string) { spok
  * over after the last. What the app sent is saved as .work/last-<purpose>.json.
  */
 const turn = new Map<string, number>();
-async function claude(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, body: { model: string }) {
+async function claude(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, body: { model: string; messages?: unknown[] }) {
   const purpose = String(req.headers['x-cutroom-purpose'] ?? 'copilot');
   writeFileSync(join(work, `last-${purpose}.json`), JSON.stringify(body, null, 2));
   const file = join(here, 'replies', `${purpose}.json`);
   const script = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [{ text: `There is no scripted reply for "${purpose}".` }];
-  const n = turn.get(purpose) ?? 0;
+  // A new conversation starts at the first turn, wherever the last one was left.
+  const n = (body.messages?.length ?? 0) < 2 ? 0 : (turn.get(purpose) ?? 0);
   const step = Array.isArray(script) ? script[n % script.length] : { text: JSON.stringify(script) };
   turn.set(purpose, n + 1);
   res.writeHead(200, { 'content-type': 'application/x-ndjson' });

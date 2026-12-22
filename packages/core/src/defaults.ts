@@ -97,6 +97,14 @@ const TRACK_NAMES: Record<TrackRole, string> = {
   main: 'Main', broll: 'B-roll', overlay: 'Overlay', captions: 'Captions', voice: 'Voice', music: 'Music', sfx: 'SFX',
 };
 
+/** "Overlay", then "Overlay 2": two tracks of one name cannot be told apart, by a person or by the AI. */
+export function numbered(name: string, taken: readonly { name: string }[]): string {
+  let n = 1;
+  let own = name;
+  while (taken.some((t) => t.name === own)) own = `${name} ${++n}`;
+  return own;
+}
+
 export function makeTrack(kind: Track['kind'], fields: Partial<Track> = {}): Track {
   const role = fields.role;
   return {

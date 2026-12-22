@@ -53,7 +53,8 @@ export function ghostFor(e: DragEvent): DropPlace {
   const frame = Math.max(0, raw + delta);
   const under = trackAt(e.clientY);
   const mode = e.ctrlKey || e.metaKey ? 'insert' : e.altKey ? 'overwrite' : 'place';
-  const fits = typeof under === 'object' && !under.locked && (kind === null || under.kind === kind);
+  // The captions' own track is for captions: a title dropped there would sit between the spoken lines.
+  const fits = typeof under === 'object' && !under.locked && under.role !== 'captions' && (kind === null || under.kind === kind);
   const newTrack = kind && under === 'above' && kind === 'video' ? 'video' : kind && under === 'below' && kind === 'audio' ? 'audio' : undefined;
   const fallback = seq.tracks.find((t) => t.kind === (kind ?? 'video') && t.role === (kind === 'audio' ? 'music' : 'main'));
   useDragUi.setState({

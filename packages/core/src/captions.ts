@@ -64,6 +64,12 @@ export const CAPTION_PRESETS: { id: string; name: string; use: string; style: Ca
 
 export const DEFAULT_CAPTION_PRESET = 'punch';
 
+/** Black or white, whichever can be read on this colour. */
+export function inkOn(color: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255) as [number, number, number];
+  return 0.299 * r + 0.587 * g + 0.114 * b > 0.55 ? '#101010' : '#ffffff';
+}
+
 export function captionPreset(id: string): CaptionStyle {
   return clone((CAPTION_PRESETS.find((p) => p.id === id) ?? CAPTION_PRESETS[0]!).style);
 }

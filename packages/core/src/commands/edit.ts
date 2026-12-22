@@ -45,7 +45,7 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
       const own = seq.tracks.findLastIndex((t) => t.kind === kind && role !== undefined && t.role === role);
       const highest = seq.tracks.findLastIndex((t) => t.kind === kind && t.role !== 'captions');
       const index = kind === 'audio' ? seq.tracks.length : (own >= 0 || preferred ? Math.max(own, row(preferred)) : highest) + 1;
-      seq.tracks.splice(index, 0, makeTrack(kind, { id: ctx.newId('trk'), ...(role ? { role } : {}) }));
+      seq.tracks.splice(index, 0, ctx.newTrack(kind, role ? { role } : {}));
       track = seq.tracks[index]!;
     }
     if (preferred) ctx.note(`"${preferred.name}" was occupied there, so it went on "${track.name}".`);

@@ -1,0 +1,45 @@
+// The copilot's other states: no account, saying no to a price, stopping, writing while it works, coming back after a reload.
+const key = (page, value) => page.evaluate((k) => fetch('/api/settings/keys/anthropic', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: k }) }).then((r) => r.status), value);
+export default async (page, shot) => {
+  const field = page.locator('[data-copilot-input]');
+  const open = () => page.getByRole('tab', { name: 'Copilot' }).click();
+  console.log('key taken away:', await key(page, null));
+  await page.reload();
+  await page.waitForTimeout(1500);
+  await open();
+  await page.waitForTimeout(300);
+  await shot('more-1-no-account');
+  await key(page, 'sk-stand-in-0000');
+  await page.reload();
+  await page.waitForTimeout(1500);
+  await open();
+  // A clip is selected: the chat should offer it as "this".
+  await page.locator('[data-clip]').filter({ hasText: 'phone b-roll' }).click({ position: { x: 30, y: 30 } });
+  await open();
+  await page.waitForTimeout(200);
+  await shot('more-2-selection');
+  await field.fill('Tighten this and add a shot.');
+  await page.keyboard.press('Enter');
+  const no = page.getByRole('button', { name: 'Not now' });
+  await no.waitFor({ timeout: 12000 });
+  await field.fill('And keep the music as it is.');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  await shot('more-3-price-and-more-words');
+  await no.click();
+  await page.getByText('I left the music alone').first().waitFor({ timeout: 12000 });
+  await page.waitForTimeout(400);
+  await shot('more-4-said-no');
+  await page.waitForTimeout(1200);
+  await page.reload();
+  await page.waitForTimeout(1500);
+  await open();
+  await page.waitForTimeout(300);
+  console.log('still there after a reload:', await page.getByText('I left the music alone').count());
+  await field.fill('Once more please.');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(350);
+  await page.getByRole('button', { name: 'Stop' }).click();
+  await page.waitForTimeout(400);
+  await shot('more-5-stopped');
+};
