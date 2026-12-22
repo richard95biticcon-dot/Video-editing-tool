@@ -309,7 +309,7 @@ export function suggest(level: Uint8Array, likeness: Uint8Array, width: number, 
     } else score += 1 - t / 90;
     if (score > best.score && t - start >= 2) best = { start, length: t - start + 1, score };
   }
-  return Math.round(best.start + best.length * 0.3);
+  return Math.round(best.start + best.length * 0.45);
 }
 
 /** What can be reached from the seeds without crossing anything above the limit. */

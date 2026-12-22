@@ -291,6 +291,9 @@
   justify-items: start;
   padding: 14px 16px 20px;
 }
+.all {
+  margin-top: -8px;
+}
 .hint {
   margin-top: -6px;
   color: var(--text-3);
@@ -339,10 +342,12 @@
   .list {
     grid-column: 1 / -1;
     max-height: 104px;
+    overflow: auto;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
   .list ol {
+    grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 220px;
   }

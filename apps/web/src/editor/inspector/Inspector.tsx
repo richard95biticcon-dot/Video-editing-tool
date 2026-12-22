@@ -1,3 +1,5 @@
+/** The panel on the right: every setting of what is selected, or of the open sequence when nothing is. */
+import type { Clip } from '@cutroom/core';
 import { useEffect, useState } from 'react';
 import { cx } from '../../lib/format';
 import { useProject, useProjectStore } from '../../state/project';
@@ -6,41 +8,74 @@ import { useSelectedClips } from '../properties';
 import { AnimationSection } from './Animation';
 import { CaptionSection, CaptionStyleSection } from './Caption';
 import { hasSound, hasSpeed, isMedia } from './clips';
-import { ColorSection } from './Color';
+import { ColorSection, isGraded } from './Color';
+import { CutHead, CutPanel, MarkerHead, MarkerPanel } from './CutPanel';
 import { EffectsSection } from './Effects';
 import { CutoutSection, FrameSection } from './Frame';
+import { ClipHead } from './Head';
 import css from './inspector.module.css';
 import { MotionSection } from './Motion';
 import { Searching } from './section';
+import { SequenceHead, SequencePanel } from './SequencePanel';
+import { CardSection, ShapeSection } from './Shape';
 import { SoundSection } from './Sound';
+import { SourceSection } from './Source';
 import { SpeedSection } from './Speed';
 import { TextSection } from './Text';
+import { AiSection } from './WithAi';
 
 export function Inspector() {
   const clips = useSelectedClips();
-  const [query] = useState('');
-  const loud = useProject((p) => clips.length > 0 && clips.every((c) => hasSound(p, c)));
-  const key = useProjectStore((s) => s.selection.join());
-  useEffect(() => () => void setView({ overlay: 'transform' }), [key]);
-  const every = (...kinds: string[]) => clips.length > 0 && clips.every((c) => kinds.includes(c.kind));
-  const visible = clips.length > 0 && clips.every((c) => c.kind !== 'audio');
+  const focus = useProjectStore((s) => (s.selection.length ? null : s.focus));
+  const selected = useProjectStore((s) => s.selection.join());
+  const [query, setQuery] = useState<string | null>(null);
+  // Cropping and masking on the picture are about one clip, so they end when another one is picked.
+  useEffect(() => () => void setView({ overlay: 'transform' }), [selected]);
+
+  const finding = { query, onQuery: setQuery };
+  const [head, body] = clips.length
+    ? [<ClipHead clips={clips} {...finding} />, <ClipSections clips={clips} />]
+    : focus?.type === 'transition'
+      ? [<CutHead clipId={focus.clipId} where={focus.where} {...finding} />, <CutPanel clipId={focus.clipId} where={focus.where} />]
+      : focus?.type === 'marker'
+        ? [<MarkerHead id={focus.id} {...finding} />, <MarkerPanel key={focus.id} id={focus.id} />]
+        : [<SequenceHead {...finding} />, <SequencePanel />];
   return (
     <div className={css.inspector}>
-      <div className={cx(css.scroll, query && css.searching)}>
-        <Searching query={query}>
-          {every('text') && <TextSection clips={clips} />}
-          {every('caption') && <CaptionSection clips={clips} />}
-          {every('caption') && <CaptionStyleSection clips={clips} />}
-          {visible && <FrameSection clips={clips} open />}
-          {clips.length > 0 && clips.every(hasSpeed) && <SpeedSection clips={clips} />}
-          {visible && (clips.every((c) => isMedia(c) || c.kind === 'adjustment')) && <ColorSection clips={clips} />}
-          {loud && <SoundSection clips={clips} />}
-          {visible && <MotionSection clips={clips} />}
-          {visible && <EffectsSection clips={clips} />}
-          {visible && !every('caption') && <CutoutSection clips={clips} />}
-          {clips.length > 0 && <AnimationSection clips={clips} />}
-        </Searching>
+      {head}
+      <div className={cx(css.scroll, query?.trim() && css.searching)}>
+        <Searching query={query ?? ''}>{body}</Searching>
+        <p className={css.nothing}>There is no setting called "{query}" here.</p>
       </div>
     </div>
+  );
+}
+
+/** What the selected clips have in common, the settings people reach for first at the top. */
+function ClipSections({ clips }: { clips: Clip[] }) {
+  const loud = useProject((p) => clips.every((c) => hasSound(p, c)));
+  const all = (...kinds: Clip['kind'][]) => clips.every((c) => kinds.includes(c.kind));
+  const visible = clips.every((c) => c.kind !== 'audio');
+  const footage = clips.every(isMedia);
+  const drawn = all('text') || all('shape') || all('solid') || all('caption');
+  return (
+    <>
+      <AiSection clips={clips} />
+      {all('text') && <TextSection clips={clips} />}
+      {all('caption') && <><CaptionSection clips={clips} /><CaptionStyleSection clips={clips} /></>}
+      {all('shape') && <ShapeSection clips={clips} />}
+      {all('solid') && <CardSection clips={clips} />}
+      {all('adjustment') && <ColorSection clips={clips} open />}
+      {visible && <FrameSection clips={clips} open={!drawn && !all('adjustment')} />}
+      {loud && !visible && <SoundSection clips={clips} open />}
+      {clips.every(hasSpeed) && <SpeedSection clips={clips} />}
+      {(footage || (visible && !all('adjustment') && clips.some(isGraded))) && <ColorSection clips={clips} />}
+      {loud && visible && <SoundSection clips={clips} />}
+      {visible && <MotionSection clips={clips} />}
+      {visible && <EffectsSection clips={clips} />}
+      {visible && !all('caption') && <CutoutSection clips={clips} />}
+      <AnimationSection clips={clips} />
+      {clips.length === 1 && <SourceSection clip={clips[0]!} />}
+    </>
   );
 }

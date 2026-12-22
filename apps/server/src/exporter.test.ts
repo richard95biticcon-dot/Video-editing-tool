@@ -7,7 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
 import { startServer, type RunningServer } from './server';
 import { samples } from './sound';
-import { beep, levels, make, numbered, passthrough, pixel, tempDir, testConfig, testFfmpeg, times, tools, until } from './testing';
+import { beep, inspect, levels, make, numbered, passthrough, pixel, tempDir, testConfig, times, tools, trusted, until } from './testing';
 
 const dir = tempDir('exporter');
 for (const name of Object.keys(process.env)) if (/^ANTHROPIC_|_API_KEY$|_TOKEN$/.test(name)) delete process.env[name];
@@ -95,7 +95,7 @@ interface Found {
   streams: Record<string, string | number>[];
   format: { duration: string };
 }
-const inspect = (path: string) => testFfmpeg.probe<Found>(['-count_packets', '-show_streams', '-show_format', '-i', path]);
+const look = (path: string) => inspect<Found>(['-count_packets', '-show_streams', '-show_format', '-i', path]);
 const folderOf = (name: string) => server.services.paths.project(project.id, name);
 const inFolder = (name: string) => (existsSync(folderOf(name)) ? readdirSync(folderOf(name)) : []);
 const encoders = () => execFileSync('ps', ['-eo', 'args']).toString().split('\n').filter((line) => line.startsWith(tools.ffmpeg) && line.includes(folderOf('exporting')));
@@ -110,7 +110,7 @@ beforeEach(async () => {
 afterAll(() => server.close());
 
 describe('a finished export', () => {
-  const sound = () => execFileSync(tools.ffmpeg, ['-v', 'error', ...beep(0.5, 1.5), '-ac', '2', '-c:a', 'pcm_s16le', '-f', 'wav', 'pipe:1']);
+  const sound = () => execFileSync(trusted.ffmpeg, ['-v', 'error', ...beep(0.5, 1.5), '-ac', '2', '-c:a', 'pcm_s16le', '-f', 'wav', 'pipe:1']);
 
   it('has every frame in its place, the right colours, rate and length, and sound on time', async () => {
     const job = await start({ name: 'Summer: "Sale" 50%/ünï', quality: 'standard', fps: [30_000, 1001], frames: 45, hasAudio: true, subtitles: '1\n00:00:00,000 --> 00:00:01,000\nHello\n' });
@@ -123,7 +123,7 @@ describe('a finished export', () => {
 
     const { path, name, type } = await download(done);
     expect([name, type]).toEqual([done.fileName, 'video/mp4']);
-    const { streams, format } = await inspect(path);
+    const { streams, format } = await look(path);
     expect(streams).toMatchObject([
       { codec_name: 'h264', pix_fmt: 'yuv420p', width: W, height: H, r_frame_rate: '30000/1001', avg_frame_rate: '30000/1001', nb_read_packets: '45', start_time: '0.000000', color_range: 'tv', color_space: 'bt709', color_transfer: 'bt709', color_primaries: 'bt709' },
       { codec_name: 'aac', sample_rate: '48000', channels: 2 },
@@ -154,7 +154,7 @@ describe('a finished export', () => {
     const job = await start({ frames: 20, ...request });
     await stream(job.id, frames('nv12', 20));
     const { path } = await download(await finish(job.id));
-    expect((await inspect(path)).streams[0]).toMatchObject({ width: W, height: H, ...wanted });
+    expect((await look(path)).streams[0]).toMatchObject({ width: W, height: H, ...wanted });
     expectLevels(path, inOrder(20));
   });
 
@@ -179,7 +179,7 @@ describe('a finished export', () => {
     for (const [format, codec] of [['wav', 'pcm_s16le'], ['mp3', 'mp3']] as const) {
       const job = await start({ format, codec: undefined, width: 0, height: 0, frames: 45, hasAudio: true });
       await call('PUT', `/exports/${job.id}/audio`, sound());
-      const { streams, format: { duration } } = await inspect((await download(await finish(job.id))).path);
+      const { streams, format: { duration } } = await look((await download(await finish(job.id))).path);
       expect(streams).toMatchObject([{ codec_name: codec, sample_rate: '48000', channels: 2 }]);
       expect(Number(duration)).toBeCloseTo(1.5, 1);
     }
@@ -188,7 +188,7 @@ describe('a finished export', () => {
   describe('encoded in the browser', () => {
     /** One message per frame. The stream says it has 25 frames per second, which must not matter. */
     function encode(frames: number, ...options: string[]): Buffer[] {
-      const stream = execFileSync(tools.ffmpeg, ['-v', 'error', ...numbered(frames), '-c:v', 'libx264', ...options, '-x264-params', 'aud=1', '-bsf:v', 'h264_metadata=tick_rate=50', ...passthrough(), '-f', 'h264', 'pipe:1']);
+      const stream = execFileSync(trusted.ffmpeg, ['-v', 'error', ...numbered(frames), '-c:v', 'libx264', ...options, '-x264-params', 'aud=1', '-bsf:v', 'h264_metadata=tick_rate=50', ...passthrough(), '-f', 'h264', 'pipe:1']);
       const beginning = Buffer.from([0, 0, 0, 1, 9]);
       const starts: number[] = [];
       for (let at = stream.indexOf(beginning); at >= 0; at = stream.indexOf(beginning, at + 5)) starts.push(at);
@@ -201,7 +201,7 @@ describe('a finished export', () => {
       const whole = await start({ transport: 'h264', frames: 40, hasAudio: true });
       await Promise.all([stream(whole.id, units), call('PUT', `/exports/${whole.id}/audio`, sound())]);
       const { path } = await download(await finish(whole.id));
-      const { streams: [picture, tone] } = await inspect(path);
+      const { streams: [picture, tone] } = await look(path);
       expect(picture).toMatchObject({ codec_name: 'h264', nb_read_packets: '40', r_frame_rate: '30/1', color_space: 'bt709' });
       expect(Number(picture!.duration)).toBeCloseTo(40 / 30, 1);
       expect(Number(tone!.duration)).toBeCloseTo(40 / 30, 1);

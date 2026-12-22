@@ -7,6 +7,7 @@ import { ASPECTS, makeSequence } from '../defaults';
 import { keepSafe, safeArea, targetPlatforms } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
+import { speakingSeconds } from '../transcripts';
 import type { AdHook, AdScript, Asset, Clip, ScriptBeat, Sequence } from '../types';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
@@ -153,7 +154,9 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
     const voice = beat.voAssetId ? assets[beat.voAssetId] : undefined;
     const hasVoice = usable(voice) && voice.kind !== 'image';
     const last = index === script.beats.length - 1;
-    const seconds = Math.max(hasVoice ? voice.duration + (last ? 0.6 : 0.1) : beat.seconds, beat.role === 'cta' ? 1.8 : 0.5);
+    // The script gave its first beat the time its own opening needs. Another hook may take longer to say.
+    const planned = swap ? Math.max(beat.seconds, speakingSeconds(beat.vo, ctx.project.ad.voice.speed) + 0.3) : beat.seconds;
+    const seconds = Math.max(hasVoice ? voice.duration + (last ? 0.6 : 0.1) : planned, beat.role === 'cta' ? 1.8 : 0.5);
     // Work from whole frames so beats meet exactly and rounding never adds up.
     const start = Math.round(at * exactFps(seq.fps)) / exactFps(seq.fps);
     const length = Math.round(seconds * exactFps(seq.fps)) / exactFps(seq.fps);

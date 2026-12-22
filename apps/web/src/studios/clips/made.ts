@@ -1,5 +1,5 @@
 /** Finished clips, each with the other versions there are of it. */
-import { sourceSpan, type ClipCandidate, type Project, type Sequence } from '@cutroom/core';
+import { mergeRanges, sourceSpan, type ClipCandidate, type Project, type Range, type Sequence } from '@cutroom/core';
 import { rangesOf } from './moments';
 
 export interface Made {
@@ -9,15 +9,18 @@ export interface Made {
   versions: Sequence[];
 }
 
-/** How much of a sequence's picture comes out of a moment, 0 to 1. */
-function share(seq: Sequence, moment: ClipCandidate): number {
+const shots = (seq: Sequence): (Range & { assetId: string | undefined })[] =>
+  seq.tracks.filter((t) => t.role === 'main').flatMap((t) => t.clips).map((c) => ({ assetId: c.assetId, start: c.sourceIn, end: c.sourceIn + sourceSpan(c, seq.fps) }));
+
+/** How much of a sequence's picture is also in a finished clip, or in the moment it came from, 0 to 1. */
+function share(seq: Sequence, { moment, sequence }: Made): number {
+  // The moment counts too: it is where the pauses are that the clip left out. Clips reach a breath past the words at both ends.
+  const known = mergeRanges([...rangesOf(moment).map((r) => ({ start: r.start - 0.3, end: r.end + 0.3 })), ...shots(sequence).filter((s) => s.assetId === moment.assetId)]);
   let inside = 0;
   let total = 0;
-  for (const clip of seq.tracks.filter((t) => t.role === 'main').flatMap((t) => t.clips)) {
-    const seconds = sourceSpan(clip, seq.fps);
-    total += seconds;
-    // Finished clips reach a breath past the words at both ends.
-    if (clip.assetId === moment.assetId) inside += Math.max(0, ...rangesOf(moment).map((r) => Math.min(r.end + 0.3, clip.sourceIn + seconds) - Math.max(r.start - 0.3, clip.sourceIn)));
+  for (const { assetId, start, end } of shots(seq)) {
+    total += end - start;
+    if (assetId === moment.assetId) inside += known.reduce((sum, r) => sum + Math.max(0, Math.min(r.end, end) - Math.max(r.start, start)), 0);
   }
   return total ? inside / total : 0;
 }
@@ -30,8 +33,8 @@ export function madeClips({ clip, sequences }: Pick<Project, 'clip' | 'sequences
   });
   const own = new Set(made.map((m) => m.sequence.id));
   for (const seq of Object.values(sequences).filter((s) => !own.has(s.id)).sort((a, b) => a.createdAt - b.createdAt)) {
-    const [best] = made.map((m) => ({ m, share: share(seq, m.moment) })).sort((a, b) => b.share - a.share);
-    if (best && best.share > 0.8) best.m.versions.push(seq);
+    const [best] = made.map((m) => ({ m, share: share(seq, m) })).sort((a, b) => b.share - a.share);
+    if (best && best.share > 0.7) best.m.versions.push(seq);
   }
   return made;
 }

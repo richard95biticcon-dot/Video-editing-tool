@@ -237,18 +237,18 @@ export const heygen: Vendor = {
     {
       id: 'heygen/avatar-6-turbo', provider: 'heygen', capability: 'avatar', name: 'Avatar 6 Turbo', tier: 'fast', isDefault: true, needsPrompt: false, inputs: PHOTO,
       about: 'A photo of a person speaks your voiceover, with gestures. Describe how they should act if you like. The voice sets the length.',
-      params: photoSettings, price: { unit: 'minute', usd: 3, note: 'at 1080p' }, rate: perMinute('heygen-avatar-6-turbo'), run: photo('heygen-avatar-6-turbo'),
+      params: photoSettings, price: { unit: 'minute', usd: 3, note: 'at 1080p' }, rate: perMinute('heygen-avatar-6-turbo'), limits: { length: SCENE }, run: photo('heygen-avatar-6-turbo'),
     },
     {
       id: 'heygen/avatar-6', provider: 'heygen', capability: 'avatar', name: 'Avatar 6', tier: 'best', needsPrompt: false, inputs: PHOTO,
       about: 'The most natural face and hands HeyGen has, at twice the price of Turbo. For the version that goes live.',
-      params: photoSettings, price: { unit: 'minute', usd: 6, note: 'at 1080p, as listed for the same model on fal.ai' }, rate: perMinute('heygen-avatar-6'), run: photo('heygen-avatar-6'),
+      params: photoSettings, price: { unit: 'minute', usd: 6, note: 'at 1080p, as listed for the same model on fal.ai' }, rate: perMinute('heygen-avatar-6'), limits: { length: SCENE }, run: photo('heygen-avatar-6'),
     },
     {
       id: 'heygen/presenter', provider: 'heygen', capability: 'avatar', name: 'HeyGen Presenter', tier: 'standard', needsPrompt: false, script: true, inputs: { required: [], optional: ['audio'] },
       about: 'One of HeyGen’s ready-made presenters reads your script, no photo needed. Give it a voiceover instead of a text to use another voice.',
       params: [line('avatarId', 'Presenter', '', 'Id of a presenter from your HeyGen account or its public list.'), line('voiceId', 'Voice', '', 'Id of a HeyGen voice. Empty means the presenter’s own.'), aspect('9:16', SHAPES), resolution('1080p', ['1080p', '2k']), flag('calm', 'Calmer gestures', false)],
-      price: { unit: 'minute', usd: 3, note: 'at 1080p; presenters made for the older Avatar IV cost $4.83' }, rate: perMinute('heygen-avatar-6-turbo'), limits: { prompt: 5000 },
+      price: { unit: 'minute', usd: 3, note: 'at 1080p; presenters made for the older Avatar IV cost $4.83' }, rate: perMinute('heygen-avatar-6-turbo'), limits: { prompt: 5000, length: SCENE },
       units: ({ prompt, inputs }) => (inputs.audio ? inputs.audio.duration / 60 : prompt.split(/\s+/).length / WORDS_PER_MINUTE),
       check({ prompt, params, inputs }) {
         if (!params.avatarId) throw new ServerError('invalid', 'No presenter was picked.', 'Pick one of HeyGen’s presenters first.', 422);

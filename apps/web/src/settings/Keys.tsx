@@ -1,0 +1,126 @@
+/** One row for every company whose models can be used, with the way to a key and back. */
+import type { ProviderId, ProviderStatus, Settings } from '@cutroom/core';
+import { CircleAlert, CircleCheck, ExternalLink, KeyRound } from 'lucide-react';
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { CAPABILITY_NAMES } from '../ai/generate';
+import { api, type ApiFailure } from '../lib/api';
+import { useApp } from '../state/app';
+import { Button, Input, Tag } from '../ui';
+import css from './settings.module.css';
+
+const FIRST: ProviderId[] = ['anthropic', 'fal'];
+const USEFUL: ProviderId[] = ['elevenlabs', 'pexels'];
+
+export function Keys() {
+  const providers = useApp((s) => s.settings!.providers);
+  const pick = (ids: ProviderId[]) => ids.flatMap((id) => providers.find((p) => p.id === id) ?? []);
+  const rest = providers.filter((p) => !FIRST.includes(p.id) && !USEFUL.includes(p.id));
+  return (
+    <div className={css.page}>
+      <p className={css.lead}>Keys stay on this computer, in a file that only you can read. Each one is sent to its own company and to nobody else, and that company bills you directly.</p>
+      <Free />
+      <Group title="Start with these two" about="Claude writes, plans and edits. fal.ai makes videos, pictures, voices and music, all with one key.">{pick(FIRST)}</Group>
+      <Group title="Good to have" about="More natural voices, and free stock footage.">{pick(USEFUL)}</Group>
+      <Group title="If you already have an account">{rest}</Group>
+    </div>
+  );
+}
+
+function Group({ title, about, children }: { title: string; about?: string; children: ProviderStatus[] }) {
+  if (!children.length) return null;
+  return (
+    <section>
+      <h4>{title}</h4>
+      {about && <p>{about}</p>}
+      <ul className={css.vendors}>{children.map((p) => <Vendor key={p.id} provider={p} />)}</ul>
+    </section>
+  );
+}
+
+/** What can be done before the first key. */
+function Free() {
+  const models = useApp((s) => s.models);
+  const names = useMemo(() => [...new Set((models ?? []).filter((m) => m.free && m.available).map((m) => CAPABILITY_NAMES[m.capability].toLowerCase()))], [models]);
+  return (
+    <div className={css.free}>
+      <CircleCheck size={15} />
+      <p><b>Works without any key:</b> the whole editor, exports, and the templates in both studios{names.length > 0 && `. In a simple version also: ${names.join(', ')}`}.</p>
+    </div>
+  );
+}
+
+type Answer = { ok: boolean; message: string };
+
+function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source, last4 } }: { provider: ProviderStatus }) {
+  const [step, setStep] = useState<'typing' | 'removing' | null>(null);
+  const [busy, setBusy] = useState<'save' | 'test' | 'remove' | null>(null);
+  const [key, setKey] = useState('');
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const during = async (what: NonNullable<typeof busy>, work: () => Promise<Answer | null>) => {
+    setBusy(what);
+    setAnswer(null);
+    setAnswer(await work().catch(({ message, hint }: ApiFailure) => ({ ok: false, message: [message, hint].filter(Boolean).join(' ') })));
+    setBusy(null);
+  };
+  const store = async (value: string | null): Promise<Settings> => {
+    const settings = await api.setKey(id, value);
+    useApp.setState({ settings });
+    setKey('');
+    setStep(null);
+    return settings;
+  };
+  const test = () => during('test', () => api.testKey(id));
+  const save = (event: FormEvent) => {
+    event.preventDefault();
+    if (key.trim()) void during('save', async () => (await store(key), api.testKey(id)));
+  };
+  return (
+    <li data-connected={hasKey || undefined}>
+      <div className={css.vendor}>
+        <div>
+          <b>{name}</b>
+          <State source={source} last4={last4} />
+        </div>
+        <p>{unlocks}</p>
+      </div>
+      <div className={css.actions}>
+        {hasKey ? (
+          <>
+            <Button size="sm" busy={busy === 'test'} disabled={busy !== null} onClick={() => void test()}>Test</Button>
+            {step !== 'typing' && <Button size="sm" onClick={() => setStep('typing')}>{source === 'saved' ? 'Change' : 'Use another key'}</Button>}
+            {source === 'saved' && step !== 'removing' && <Button size="sm" variant="ghost" onClick={() => setStep('removing')}>Remove</Button>}
+          </>
+        ) : step !== 'typing' && (
+          <>
+            <KeyLink url={keyUrl} />
+            <Button size="sm" variant={FIRST.includes(id) ? 'primary' : 'secondary'} icon={<KeyRound size={13} />} onClick={() => setStep('typing')}>Add key</Button>
+          </>
+        )}
+      </div>
+      {step === 'typing' && (
+        <form className={css.typing} onSubmit={save}>
+          <Input type="password" autoFocus autoComplete="off" aria-label={`Key for ${name}`} placeholder={`Paste the key, ${keyHint}`} value={key} invalid={answer?.ok === false} onChange={(e) => setKey(e.target.value)} />
+          <Button type="submit" variant="primary" busy={busy === 'save'} disabled={!key.trim()}>Save</Button>
+          <Button variant="ghost" onClick={() => { setStep(null); setKey(''); setAnswer(null); }}>Cancel</Button>
+          <KeyLink url={keyUrl} />
+        </form>
+      )}
+      {step === 'removing' && (
+        <div className={css.typing}>
+          <span>Remove the key for {name} from this computer? To use it again you have to paste it again.</span>
+          <Button variant="danger" busy={busy === 'remove'} onClick={() => void during('remove', async () => (await store(null), null))}>Remove</Button>
+          <Button variant="ghost" onClick={() => setStep(null)}>Keep it</Button>
+        </div>
+      )}
+      {answer && <p className={css.answer} data-ok={answer.ok || undefined} role="status">{answer.ok ? <CircleCheck size={14} /> : <CircleAlert size={14} />}{answer.message}</p>}
+    </li>
+  );
+}
+
+const KeyLink = ({ url }: { url: string }) => <a className={css.link} href={url} target="_blank" rel="noreferrer">Get a key <ExternalLink size={12} /></a>;
+
+function State({ source, last4 }: Pick<ProviderStatus, 'source' | 'last4'>): ReactNode {
+  if (!source) return null;
+  const said = { saved: 'Connected', environment: 'Set in the environment', login: 'Signed in on this computer' }[source];
+  return <><Tag tone="accent">{said}</Tag>{last4 && <small title="The last four characters of the key">ends in {last4}</small>}</>;
+}

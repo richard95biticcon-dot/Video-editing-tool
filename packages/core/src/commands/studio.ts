@@ -142,12 +142,13 @@ export const studioCommands = [
   command({
     name: 'set_hook', title: 'Edit hook', group: 'ads',
     description: 'Changes a hook, picks it for the variants, or gives it its own opening shot and voice take.',
-    input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
+    input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional(), angleId: z.string().nullable().optional(), patternId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
     run(ctx, { hookId, ...v }) {
       const hook = ctx.project.ad.hooks.find((h) => h.id === hookId);
       if (!hook) throw new CommandError(`No hook "${hookId}".`, `Hooks: ${ctx.project.ad.hooks.map((h) => h.id).join(', ') || 'none yet; use add_hooks'}.`);
       if (v.assetId) ctx.asset(v.assetId);
       if (v.voAssetId) ctx.asset(v.voAssetId);
+      if (v.angleId && !ctx.project.ad.angles.some((a) => a.id === v.angleId)) throw new CommandError(`No angle "${v.angleId}".`, `Angles: ${ctx.project.ad.angles.map((a) => a.id).join(', ') || 'none yet; use add_angles'}.`);
       // A recorded line no longer matches once the words change.
       if (v.verbal !== undefined && v.verbal !== hook.verbal && v.voAssetId === undefined) hook.voAssetId = null;
       merge(hook, v);

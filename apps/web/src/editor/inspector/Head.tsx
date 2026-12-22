@@ -2,7 +2,7 @@
 import { clipEnd, exactFps, findClip, type Clip } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { AudioLines, Blend, Captions, Clapperboard, Eye, EyeOff, Image, MoreHorizontal, Palette, Search, Shapes, SquareStack, Type, Video, X, type LucideIcon } from 'lucide-react';
-import { useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Thumb } from '../../kit';
 import { plural } from '../../lib/format';
 import { run, useProject, useSequence } from '../../state/project';
@@ -55,11 +55,10 @@ export function HeadBar({ picture, title, meta, query, onQuery, children }: { pi
 }
 
 /** A name that turns into a field when it is clicked. */
-export function Name({ value, label, onChange }: { value: string; label: string; onChange: (name: string) => void }) {
-  const field = useRef<HTMLInputElement>(null);
+export function Name({ value, label, placeholder, onChange }: { value: string; label: string; placeholder?: string; onChange: (name: string) => void }) {
   return (
     <input
-      key={value} ref={field} className={css.name} aria-label={label} title={value} defaultValue={value} maxLength={200} spellCheck={false}
+      key={value} className={css.name} aria-label={label} title={value} placeholder={placeholder} defaultValue={value} maxLength={200} spellCheck={false}
       onBlur={(e) => {
         const name = e.target.value.trim();
         if (name && name !== value) onChange(name);

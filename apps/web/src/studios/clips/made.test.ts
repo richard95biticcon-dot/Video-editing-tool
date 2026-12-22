@@ -27,6 +27,14 @@ it('puts copies of a clip with the clip they were made from, whatever they are c
   expect(made.map((m) => m.versions.map((v) => v.name))).toEqual([[], ['Para LinkedIn']]);
 });
 
+it('keeps the versions of a clip when its moment is trimmed afterwards', () => {
+  const project = show();
+  const [first] = project.clip.candidates;
+  const copied = edit(project, 'duplicate_sequence', { sequenceId: first!.sequenceId!, name: 'Square', aspect: '1:1' });
+  const trimmed = edit(copied, 'set_candidate', { candidateId: first!.id, start: 118 });
+  expect(madeClips(trimmed)[0]!.versions.map((v) => v.name)).toEqual(['Square']);
+});
+
 it('forgets a clip whose sequence is gone', () => {
   const project = show();
   expect(madeClips(edit(project, 'delete_sequence', { sequenceId: project.clip.candidates[0]!.sequenceId! })).length).toBe(1);

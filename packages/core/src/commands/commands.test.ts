@@ -495,6 +495,19 @@ describe('studios', () => {
     expect(e.project.ad.variants).toHaveLength(4);
   });
 
+  it('gives a hook without a recording the time it takes to say it, and lets a hook change its pattern', () => {
+    const e = new Editor();
+    const { scriptId } = e.run<{ scriptId: string }>('add_script', { title: 'Short', beats: [{ role: 'hook', vo: 'Stop.', seconds: 1.5 }, { role: 'cta', vo: 'Get yours.', seconds: 2 }] });
+    const { hooks } = e.run<{ hooks: { id: string }[] }>('add_hooks', { hooks: [{ verbal: 'Look.' }, { verbal: 'I threw out four creams the week I found out what they were really doing to my skin.' }] });
+    const { sequences } = e.run<{ sequences: { sequenceId: string }[] }>('build_ads', { scriptIds: [scriptId], hookIds: hooks.map((h) => h.id), aspects: ['9:16'] });
+    const opening = sequences.map(({ sequenceId }) => e.project.sequences[sequenceId]!.tracks.find((t) => t.role === 'main')!.clips[0]!.duration / 30);
+    expect(opening[0]).toBeCloseTo(1.5, 1);
+    expect(opening[1]).toBeGreaterThan(6);
+    e.run('set_hook', { hookId: hooks[0]!.id, patternId: 'confession', verbal: 'I was wrong.' });
+    expect(e.project.ad.hooks[0]).toMatchObject({ patternId: 'confession', verbal: 'I was wrong.' });
+    expect(() => e.run('set_hook', { hookId: hooks[0]!.id, angleId: 'ang_none' })).toThrow(/No angle/);
+  });
+
   it('turns a moment into a finished vertical clip that follows the speaker', () => {
     const e = new Editor({ transcripts: { ast_wide: { assetId: 'ast_wide', language: 'en', provider: 'test', words: Array.from({ length: 60 }, (_, i) => ({ text: i % 10 === 9 ? 'end.' : `w${i}`, start: 10 + i * 0.4 + (i > 30 ? 2 : 0), end: 10.35 + i * 0.4 + (i > 30 ? 2 : 0) })) } } });
     // The speaker sits left, then moves right half-way through.

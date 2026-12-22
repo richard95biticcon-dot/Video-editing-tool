@@ -15,10 +15,10 @@ const CURVES: { id: EaseName; name: string }[] = [
 /** Curves that overshoot need room above and below. */
 const icon = (id: EaseName): string => curvePath((x) => 0.12 + ease(id, x) * 0.68, 40);
 
-export function EasingPicker({ value, onChange }: { value: Ease; onChange: (ease: Ease) => void }) {
+export function EasingPicker({ value, onChange, label = 'How it gets to the next keyframe' }: { value: Ease; onChange: (ease: Ease) => void; label?: string }) {
   const own = typeof value !== 'string';
   return (
-    <div className={css.easings} role="group" aria-label="How it gets to the next keyframe">
+    <div className={css.easings} role="group" aria-label={label}>
       {CURVES.map(({ id, name }) => (
         <Tip key={id} label={name}>
           <button type="button" aria-label={name} aria-pressed={value === id} onClick={() => onChange(id)}><svg viewBox="-4 -4 108 108" preserveAspectRatio="none" aria-hidden><path d={icon(id)} /></svg></button>

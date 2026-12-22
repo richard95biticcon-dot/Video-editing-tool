@@ -22,7 +22,7 @@ const musicOf = (seq: Sequence): string[] => [...new Set(seq.tracks.filter((t) =
 
 export function SequenceJobs() {
   const empty = useSequence((s) => sequenceDuration(s) === 0);
-  const talks = useProject((p) => p.id !== '' && spokenAssets().length > 0);
+  const talks = useProject(() => spokenAssets().length > 0);
   const filmed = useSequence((s) => s.tracks.some((t) => t.clips.some((c) => c.kind === 'video' && c.assetId)));
   const nothing = empty ? 'The timeline is still empty.' : undefined;
   const silent = nothing ?? (talks ? undefined : 'Nobody can be heard on this timeline.');
@@ -50,8 +50,8 @@ function useUnheard(): string {
 const listen = (): Promise<boolean> => ensureTranscripts(spokenAssets());
 
 function Pauses({ why }: { why: string | undefined }) {
-  const [maxPause, longer] = useSetting(0.5);
-  const [fillers, words] = useSetting(true);
+  const [maxPause, longer] = useSetting<number>(0.5);
+  const [fillers, words] = useSetting<boolean>(true);
   const work = async () => {
     if (!(await listen())) return;
     const done = run('tighten_speech', { maxPause, fillers });
@@ -86,8 +86,8 @@ function Captions({ why }: { why: string | undefined }) {
 }
 
 function PunchIns({ why }: { why: string | undefined }) {
-  const [strength, zoom] = useSetting(1);
-  const [splitSentences, split] = useSetting(true);
+  const [strength, zoom] = useSetting<number>(1);
+  const [splitSentences, split] = useSetting<boolean>(true);
   const work = async () => {
     if (!splitSentences || (await listen())) run('punch_ins', { strength, splitSentences });
   };
@@ -103,8 +103,8 @@ const EVERY = [{ value: '1', label: 'Every' }, { value: '2', label: '2nd' }, { v
 
 function Beat({ why }: { why: string | undefined }) {
   const music = useSequence((s) => musicOf(s).length > 0);
-  const [every, beats] = useSetting('2');
-  const [within, reach] = useSetting(0.4);
+  const [every, beats] = useSetting<string>('2');
+  const [within, reach] = useSetting<number>(0.4);
   const work = async () => {
     for (const id of musicOf(getSequence())) if (!getProject().assets[id]?.beats) await measure(id, ['beats']);
     run('snap_cuts_to_beat', { every: Number(every), within });
@@ -120,7 +120,7 @@ function Beat({ why }: { why: string | undefined }) {
 const LENGTHS = ['15', '30', '60'].map((value) => ({ value, label: `${value} s` }));
 
 function Shorter({ why }: { why: string | undefined }) {
-  const [seconds, length] = useSetting(30);
+  const [seconds, length] = useSetting<number>(30);
   const work = async () => askCopilot(`Make a version of this sequence that is about ${seconds} seconds long. Duplicate the sequence first and work on the copy. Keep the strongest hook, the core of the argument and the ending, and cut whole sentences rather than words.`, true);
   return (
     <QuickJob id="jobs.shorter" title="Cut it down" words="shorten length seconds version cutdown" why={why} action={`Make a ${seconds} s version`} work={work} about="The copilot decides what can go and works on a copy, so this one stays as it is.">

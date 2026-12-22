@@ -56,7 +56,7 @@ function Moments({ asset, words, lines }: { asset: Asset; words: NonNullable<Ret
       const next = shown[Math.max(0, Math.min(shown.length - 1, at + by))];
       if (next) setClips({ chosen: next.id });
     };
-    const edge = (side: 'start' | 'end') => moment && moment.status !== 'made' && setEdge(moment.id, side, snapToWord(words, side, useStage.getState().time), lines);
+    const edge = (side: 'start' | 'end') => moment && setEdge(moment.id, side, snapToWord(words, side, useStage.getState().time), lines);
     const open = (work: (id: string) => void) => () => moment && work(moment.id);
     const group = 'Moments';
     const table: Shortcut[] = [

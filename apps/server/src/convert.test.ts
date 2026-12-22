@@ -6,7 +6,7 @@ import { toSdr } from './hdr';
 import { probe } from './probe';
 import { samples } from './sound';
 import { sniff } from './sniff';
-import { beep, levels, make, numbered, oriented, passthrough, pixel, tempDir, testFfmpeg, times, turned } from './testing';
+import { beep, inspect, levels, make, numbered, oriented, passthrough, pixel, tempDir, testFfmpeg, times, turned } from './testing';
 
 const dir = tempDir('convert');
 mkdirSync(join(dir, 'tables'));
@@ -70,7 +70,7 @@ describe('copies have the frames and the times of the original', () => {
   });
 
   it('has a key frame every 15 frames and none that depends on a later one', async () => {
-    const { packets } = await testFfmpeg.probe<{ packets: { pts_time: string; dts_time: string; flags: string }[] }>(['-select_streams', 'v:0', '-show_entries', 'packet=pts_time,dts_time,flags', '-i', at('plain.mp4.proxy.mp4')]);
+    const { packets } = await inspect<{ packets: { pts_time: string; dts_time: string; flags: string }[] }>(['-select_streams', 'v:0', '-show_entries', 'packet=pts_time,dts_time,flags', '-i', at('plain.mp4.proxy.mp4')]);
     expect(packets.flatMap((p, i) => (p.flags.startsWith('K') ? [i] : []))).toEqual([0, 15, 30, 45]);
     expect(packets.every((p) => p.pts_time === p.dts_time)).toBe(true);
   });

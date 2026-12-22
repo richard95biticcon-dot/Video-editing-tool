@@ -1,9 +1,9 @@
-import { exactFps, type Asset, type ModelInfo } from '@cutroom/core';
+import { exactFps, speakingSeconds, type Asset, type ModelInfo } from '@cutroom/core';
 import { CornerUpLeft, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fittingSettings, videoSeconds } from '../../../ai/fitting';
 import { useModels } from '../../../ai/generate';
-import { speakingSeconds, type Params } from '../../../ai/outcome';
+import type { Params } from '../../../ai/outcome';
 import { writePrompt } from '../../../ai/prompts';
 import { AssetRow, AssetSlot, ModelSelect, ModelSettings, NeedsKey, useEstimate, useModel } from '../../../kit';
 import { clock, money } from '../../../lib/format';

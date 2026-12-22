@@ -1,9 +1,9 @@
 /** What a request should look like when nobody says: the shape of the open video, its voice, a length that covers the gap. */
-import { exactFps, sequenceDuration, type ModelInfo } from '@cutroom/core';
+import { exactFps, sequenceDuration, speakingSeconds, type ModelInfo } from '@cutroom/core';
 import { useApp } from '../state/app';
 import { getProject, getSequence, run, settleJob } from '../state/project';
 import { CAPABILITY_NAMES, type Made, type MakeRequest } from './generate';
-import { LANES, lengthFor, resultKind, speakingSeconds, type Params } from './outcome';
+import { LANES, lengthFor, resultKind, type Params } from './outcome';
 
 const ratio = (shape: string): number => Number(shape.split(':')[0]) / Number(shape.split(':')[1]);
 

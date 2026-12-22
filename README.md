@@ -7,7 +7,7 @@ It is being built. `docs/STATUS.md` says what works today.
 
 ## Set up on a Mac
 
-You need [Node](https://nodejs.org) 20.19 or newer.
+You need [Node](https://nodejs.org) 22.12 or newer.
 
 ```bash
 git clone https://github.com/richard95biticcon-dot/video-editing-tool.git

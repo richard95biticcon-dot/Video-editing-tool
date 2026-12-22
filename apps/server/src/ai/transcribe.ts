@@ -59,8 +59,9 @@ export function join(heard: Heard[], pieces: Piece[]): Heard {
   let out = parts[0] ?? [];
   for (const [i, part] of parts.entries()) {
     if (i === 0) continue;
-    const names = nameLike(out, part, () => `Speaker ${++count}`);
-    const cut = seam(out, pieces[i]!.from, pieces[i - 1]!.to);
+    const { from } = pieces[i]!;
+    const names = nameLike(out.filter((w) => w.end > from), part, () => `Speaker ${++count}`);
+    const cut = seam(out, from, pieces[i - 1]!.to);
     const next = part.filter((w) => (w.start + w.end) / 2 >= cut).map((w) => ({ ...w, speaker: names.get(w.speaker)! }));
     out = [...out.filter((w) => (w.start + w.end) / 2 < cut), ...next];
   }

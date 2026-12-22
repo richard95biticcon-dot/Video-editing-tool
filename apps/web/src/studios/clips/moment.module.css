@@ -46,11 +46,24 @@
 }
 .made {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
-  padding: 0 8px;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 7px 8px 7px 10px;
+  border-radius: 7px;
+  background: var(--bg-2);
+}
+.made p {
+  flex: 1 1 200px;
+  color: var(--text-2);
+}
+.made svg {
+  vertical-align: -2px;
+}
+.made p svg {
+  margin-right: 3px;
   color: var(--accent);
-  white-space: nowrap;
 }
 
 /* As large as the height allows, so everything needed to judge a moment fits on the screen. */

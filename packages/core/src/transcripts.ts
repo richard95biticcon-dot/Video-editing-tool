@@ -180,6 +180,9 @@ export function fillerRanges(words: TimelineWord[]): Range[] {
   );
 }
 
+/** How long it takes to say this. Voices in ads run at 2.2 to 2.8 words a second. */
+export const speakingSeconds = (text: string, speed = 1): number => (text.trim() ? Math.max(0.6, text.trim().split(/\s+/).length / 2.6 / speed) : 0);
+
 export interface Sentence<W extends TranscriptWord = TranscriptWord> {
   text: string;
   start: number;

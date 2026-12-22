@@ -16,7 +16,7 @@ const windowFor = ({ start, end }: ClipCandidate, duration: number) => {
 
 /** The moment on a strip of film and sound, with a bit of what lies around it. Both ends can be dragged; they snap to words. */
 export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: ClipCandidate; words: TranscriptWord[]; lines: Line[] }) {
-  const { id, start, end, opening, status } = moment;
+  const { id, start, end, opening } = moment;
   const box = useRef<HTMLDivElement>(null);
   const width = useWidth(box);
   const [dragging, setDragging] = useState(false);
@@ -95,7 +95,8 @@ export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: C
           <i className={css.frame} style={{ left: x(start), width: Math.max(0, x(end) - x(start)) }} />
           {opening && <i className={css.teaser} style={{ left: x(opening.start), width: Math.max(3, (opening.end - opening.start) * perSecond) }} title="Played first, as a teaser" />}
           <Needle from={view.from} to={view.to} width={width} />
-          {status !== 'made' && <>{handle('start')}{handle('end')}</>}
+          {handle('start')}
+          {handle('end')}
         </>
       )}
     </div>

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { findBeats } from './beats';
 import { measureSound, SAMPLE_RATE } from './sound';
-import { make, tempDir, tools } from './testing';
+import { make, tempDir, trusted } from './testing';
 
 const dir = tempDir('sound');
 
@@ -58,7 +58,7 @@ describe('waveform', () => {
 });
 
 describe('loudness', () => {
-  const reference = (path: string) => Number(/I:\s+(-?[\d.]+) LUFS/.exec(spawnSync(tools.ffmpeg!, ['-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-']).stderr.toString().split('Summary:')[1]!)![1]);
+  const reference = (path: string) => Number(/I:\s+(-?[\d.]+) LUFS/.exec(spawnSync(trusted.ffmpeg, ['-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-']).stderr.toString().split('Summary:')[1]!)![1]);
 
   it('agrees with the EBU R128 meter of ffmpeg', async () => {
     const hiss = noise();

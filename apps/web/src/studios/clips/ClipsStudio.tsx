@@ -78,6 +78,7 @@ function Next({ step, kept, files }: { step: Step; kept: number; files: string[]
       if (!found && !searching && !claude) void findMoments(source.id, { by: 'local' });
     }}>{found ? 'To the moments' : 'Find moments'}</Button>;
   }
+  if (step === 'moments' && !kept && files.length) return <Button variant="primary" onClick={() => goTo('review')}>To the clips</Button>;
   if (step === 'moments') return <Button variant="primary" disabled={!kept} title={kept ? undefined : 'Keep at least one moment first'} onClick={() => goTo('style')}>{kept ? `Style ${kept === 1 ? 'the clip' : `${kept} clips`}` : 'Style'}</Button>;
   if (step === 'style') return <MakeClips count={kept} />;
   if (!files.length) return null;

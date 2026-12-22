@@ -25,6 +25,3 @@ export function lengthFor(param: ModelParam, wanted: number): string | number {
   const steps = Math.ceil(wanted / step - 0.001);
   return Math.min(param.max ?? Infinity, Math.max(param.min ?? 0, Number((steps * step).toFixed(4))));
 }
-
-/** Seconds it takes to say this, at the pace of a relaxed ad. */
-export const speakingSeconds = (text: string, speed = 1): number => (text.trim() ? Math.max(0.6, text.trim().split(/\s+/).length / 2.6 / speed) : 0);

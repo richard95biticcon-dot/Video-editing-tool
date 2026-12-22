@@ -11,8 +11,13 @@ import { EventHub } from './events';
 import { Ffmpeg } from './ffmpeg';
 import { findTools } from './locate';
 
+/** What is tested. FFMPEG_PATH and FFPROBE_PATH choose another one, for example the old build that comes with npm install. */
 export const tools = findTools();
 export const testFfmpeg = new Ffmpeg(tools.ffmpeg, tools.ffprobe);
+/** Makes the samples and judges the results, so that the tested one cannot hide its own mistakes. */
+export const trusted = findTools({ ...process.env, FFMPEG_PATH: '', FFPROBE_PATH: '' });
+const judge = new Ffmpeg(trusted.ffmpeg, trusted.ffprobe);
+export const inspect = <T>(args: string[]): Promise<T> => judge.probe<T>(args, { limitMs: 60_000 });
 
 export function tempDir(label: string): string {
   const base = process.env.CUTROOM_TEST_TMP ?? tmpdir();
@@ -42,7 +47,7 @@ export function recorder(): { hub: EventHub; events: ServerEvent[] } {
   return { hub, events };
 }
 
-const ffmpeg = (args: string[]): Buffer => execFileSync(tools.ffmpeg!, ['-v', 'error', '-nostdin', '-y', ...args], { maxBuffer: 1 << 28 });
+const ffmpeg = (args: string[]): Buffer => execFileSync(trusted.ffmpeg, ['-v', 'error', '-nostdin', '-y', ...args], { maxBuffer: 1 << 28 });
 
 /** Runs ffmpeg and returns the path of the file it made. */
 export function make(out: string, ...args: string[]): string {
@@ -72,7 +77,7 @@ export function passthrough(): string[] {
 
 /** Seconds at which each frame is shown. */
 export async function times(path: string, stream = 'v:0'): Promise<number[]> {
-  const { frames } = await testFfmpeg.probe<{ frames: { best_effort_timestamp_time: string }[] }>(['-select_streams', stream, '-show_entries', 'frame=best_effort_timestamp_time', '-i', path], { limitMs: 60_000 });
+  const { frames } = await inspect<{ frames: { best_effort_timestamp_time: string }[] }>(['-select_streams', stream, '-show_entries', 'frame=best_effort_timestamp_time', '-i', path]);
   return frames.map((f) => Number(f.best_effort_timestamp_time));
 }
 

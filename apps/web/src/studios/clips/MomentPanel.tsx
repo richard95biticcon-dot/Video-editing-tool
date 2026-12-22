@@ -1,10 +1,10 @@
 import type { Asset, ClipCandidate, TranscriptWord } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
-import { Check, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, Merge, Pause, Play, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { placeText } from '../../editor/panels/transcript/text';
 import { cx, plural } from '../../lib/format';
-import { endCoalescing, run, useProject } from '../../state/project';
+import { endCoalescing, getProject, run, useProject } from '../../state/project';
 import { Button, IconButton, Input, Menu, Segmented, Spinner, Tip } from '../../ui';
 import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
 import { findMoments, useSearch } from './find';
@@ -14,7 +14,9 @@ import css from './moment.module.css';
 import { useClaude } from './MomentList';
 import { lengthOf, rangesOf, stepEdge, stretchOf, type Line } from './moments';
 import { playStage, seekStage, toggleStage, useStage } from './playback';
+import { makeAgain } from './produce';
 import { RunningWords, SourcePlayer } from './SourcePlayer';
+import { goTo } from './state';
 import { Strip } from './Strip';
 
 interface Props {
@@ -30,6 +32,7 @@ export function MomentPanel({ asset, moment, words, lines }: Props) {
   return (
     <section className={css.moment} aria-label={moment.title}>
       <Head key={`name ${moment.id}`} moment={moment} lines={lines} />
+      {moment.status === 'made' && <AlreadyMade moment={moment} />}
       <div className={css.screen}><SourcePlayer asset={asset} ranges={ranges} /></div>
       <RunningWords lines={lines} words={words} />
       <Strip key={`strip ${moment.id}`} asset={asset} moment={moment} words={words} lines={lines} />
@@ -60,7 +63,7 @@ function Head({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
         onBlur={endCoalescing}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === 'Escape') && e.currentTarget.blur()}
       />
-      {made ? <span className={css.made}><Check size={13} /> Already a clip</span> : (
+      {!made && (
         <>
           <Tip label={status === 'rejected' ? 'Take it back' : 'Not this one'} shortcut="x">
             <Button variant="ghost" icon={status === 'rejected' ? <Undo2 size={14} /> : <X size={14} />} onClick={() => decide(id, 'rejected')}>{status === 'rejected' ? 'Take back' : 'Reject'}</Button>
@@ -82,6 +85,24 @@ function Head({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
         ]}
       />
     </header>
+  );
+}
+
+/** Trimming on after having seen the clip is normal work, so everything here stays open. */
+function AlreadyMade({ moment }: { moment: ClipCandidate }) {
+  const show = () => {
+    const { sequenceId } = getProject().clip.candidates.find((c) => c.id === moment.id) ?? moment;
+    if (sequenceId) run('activate_sequence', { sequenceId });
+    goTo('review');
+  };
+  return (
+    <div className={css.made}>
+      <p><Check size={13} /> Already a clip. What you change here reaches it when you make it again.</p>
+      <Button size="sm" onClick={show}>Show the clip</Button>
+      <Tip label="Builds it anew from what is marked here, in the style as it is now. Changes made on its timeline are lost; undo brings them back.">
+        <Button size="sm" icon={<RefreshCw size={12} />} onClick={() => makeAgain(moment) && show()}>Make again</Button>
+      </Tip>
+    </div>
   );
 }
 

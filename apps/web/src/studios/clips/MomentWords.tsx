@@ -51,7 +51,7 @@ export function MomentWords({ asset, moment, words, lines, className }: { asset:
         onWord={(at) => words[at] && seekStage(words[at].start)}
         marks={marks}
         fix={{ others: (span) => sameElsewhere(words, span).length, save: (span, text, everywhere) => saveFix(words, span, text, everywhere) }}
-        grips={moment && chosen && moment.status !== 'made' ? {
+        grips={moment && chosen ? {
           span: chosen, onDone: endLive,
           onMove: (edge, at) => words[at] && trim(moment.id, edge, words[at][edge], lines),
         } : undefined}
@@ -70,8 +70,7 @@ function Selected({ asset, moment, words, lines, selection, onDone }: { asset: A
     work();
     onDone();
   };
-  const open = moment && moment.status !== 'made' ? moment : undefined;
-  const inside = open && start >= open.start - 0.05 && end <= open.end + 0.05 && start > open.start + 0.05;
+  const inside = moment && start >= moment.start - 0.05 && end <= moment.end + 0.05 && start > moment.start + 0.05;
   const short = end - start < 1;
   return (
     <div className={wordsCss.actions} role="toolbar" aria-label="With the selected words">
@@ -79,12 +78,12 @@ function Selected({ asset, moment, words, lines, selection, onDone }: { asset: A
       <Tip label={short ? 'Select at least a second of speech' : 'Adds these words as a moment you keep'}>
         <span><Button size="sm" variant="primary" disabled={short} onClick={act(() => mark(asset.id, start, end, text, lines))}>New moment</Button></span>
       </Tip>
-      {open && (
+      {moment && (
         <>
-          <Button size="sm" disabled={start >= open.end - 1} onClick={act(() => setEdge(open.id, 'start', start, lines))}>Start here</Button>
-          <Button size="sm" disabled={end <= open.start + 1} onClick={act(() => setEdge(open.id, 'end', end, lines))}>End here</Button>
-          {inside && <Tip label="Plays these words first, as a teaser"><Button size="sm" onClick={act(() => openOn(open.id, { start, end }))}>Open on this</Button></Tip>}
-          <Tip label="Shows these words on screen at the start"><Button size="sm" onClick={act(() => void run('set_candidate', { candidateId: open.id, headline: plain(text).slice(0, 120) }))}>As headline</Button></Tip>
+          <Button size="sm" disabled={start >= moment.end - 1} onClick={act(() => setEdge(moment.id, 'start', start, lines))}>Start here</Button>
+          <Button size="sm" disabled={end <= moment.start + 1} onClick={act(() => setEdge(moment.id, 'end', end, lines))}>End here</Button>
+          {inside && <Tip label="Plays these words first, as a teaser"><Button size="sm" onClick={act(() => openOn(moment.id, { start, end }))}>Open on this</Button></Tip>}
+          <Tip label="Shows these words on screen at the start"><Button size="sm" onClick={act(() => void run('set_candidate', { candidateId: moment.id, headline: plain(text).slice(0, 120) }))}>As headline</Button></Tip>
         </>
       )}
     </div>
