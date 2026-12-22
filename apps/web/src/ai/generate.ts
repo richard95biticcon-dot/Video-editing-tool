@@ -8,7 +8,7 @@ import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
 import { cutOutFlat, cutOutObject, mattePerson, transcribeHere, type CutPoint, type WhisperSize } from '../local';
 import { jobDone, setJobs, useApp } from '../state/app';
-import { getProject, importAssets, loadTranscript, run } from '../state/project';
+import { fetchTranscript, getProject, importAssets, run } from '../state/project';
 import { runTask, type Work } from '../state/tasks';
 import { importFiles, whenUsable } from '../state/uploads';
 
@@ -119,30 +119,49 @@ export interface Made {
   done: Promise<Asset>;
 }
 
+const titleOf = (request: MakeRequest): string => request.name || CAPABILITY_NAMES[request.capability];
+
+/** Prices everything and gets one yes or no for the total. Null when the person said no. */
+async function agree(title: string, requests: MakeRequest[], { approvedUsd, signal, approve }: MakeOptions): Promise<Estimate[] | null> {
+  const quotes = await Promise.all(requests.map(estimate));
+  signal?.throwIfAborted();
+  const stopped = quotes.find((q) => q.blocked)?.blocked;
+  if (stopped) throw new ApiFailure(stopped.code, stopped.message, stopped.hint, 402);
+  const total = quotes.some((q) => q.usd === null) ? null : quotes.reduce((sum, q) => sum + q.usd!, 0);
+  const agreed = approvedUsd !== undefined && total !== null && total <= approvedUsd * 1.05 + 0.005;
+  if (agreed || freely(total)) return quotes;
+  const lines = quotes.map((q, i) => ({ name: `${titleOf(requests[i]!)}, ${q.model.name}`, usd: q.usd, explain: q.explain }));
+  const yes = await (approve ? approve(title, lines) : askPrice(title, lines, signal));
+  signal?.throwIfAborted();
+  return yes ? quotes : null;
+}
+
 /** Starts one generation. Null when the person said no to the price. Throws when it cannot start. */
 export async function make(request: MakeRequest, options: MakeOptions = {}): Promise<Made | null> {
-  const { approvedUsd, signal, approve } = options;
-  const quote = await estimate(request);
-  signal?.throwIfAborted();
-  if (quote.blocked) throw new ApiFailure(quote.blocked.code, quote.blocked.message, quote.blocked.hint, 402);
-  const { model, usd, explain } = quote;
-  const title = request.name || CAPABILITY_NAMES[request.capability];
-  const agreed = approvedUsd !== undefined && usd !== null && usd <= approvedUsd * 1.05 + 0.005;
-  if (!agreed && !freely(usd)) {
-    const lines = [{ name: `${title}, ${model.name}`, usd, explain }];
-    const yes = await (approve ? approve(title, lines) : askPrice(title, lines, signal));
-    signal?.throwIfAborted();
-    if (!yes) return null;
-  }
+  const quotes = await agree(titleOf(request), [request], options);
+  return quotes && start(request, quotes[0]!, options.signal);
+}
+
+/**
+ * Starts several after one question about the total. One that cannot start does not stop the others: it comes back as
+ * "rejected", in the same place. Null when the person said no.
+ */
+export async function makeMany(title: string, requests: MakeRequest[], options: MakeOptions = {}): Promise<PromiseSettledResult<Made>[] | null> {
+  const quotes = await agree(title, requests, options);
+  return quotes && Promise.allSettled(requests.map((request, i) => start(request, quotes[i]!, options.signal)));
+}
+
+async function start(request: MakeRequest, quote: Estimate, signal: AbortSignal | undefined): Promise<Made> {
+  const { model, usd } = quote;
   const full: MakeRequest = { ...request, modelId: model.id };
-  if (model.inBrowser) return { ...makeHere(model.id, full, title, signal), asset: null, estimate: quote };
+  if (model.inBrowser) return { ...makeHere(model.id, full, titleOf(request), signal), asset: null, estimate: quote };
 
   const projectId = getProject().id;
   const { job, asset } = await api.generate({ ...full, projectId, ...(usd === null ? {} : { approvedUsd: usd }) });
   setJobs([job]);
   importAssets([asset], []);
   const done = jobDone(job.id, signal).then(async () => {
-    if (request.capability === 'transcribe') await loadTranscript(asset.id);
+    if (request.capability === 'transcribe') await fetchTranscript(asset.id);
     return whenUsable(asset.id, signal);
   });
   // Whoever does not wait for it still sees the failure in the task list.
@@ -186,7 +205,7 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
       case 'local/whisper': {
         const transcript = await transcribeHere(asset, { ...(params.language && params.language !== 'auto' ? { language: String(params.language) } : {}), ...(params.size ? { size: params.size as WhisperSize } : {}) }, tools);
         await api.saveTranscript(getProject().id, asset.id, transcript);
-        await loadTranscript(asset.id);
+        await fetchTranscript(asset.id);
         return getProject().assets[asset.id] ?? asset;
       }
       case 'local/flat-background':

@@ -311,3 +311,21 @@
   display: flex;
   gap: 3px;
 }
+
+.studio {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.studio > div:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+.studio > aside {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-1);
+}

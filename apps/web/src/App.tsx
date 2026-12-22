@@ -1,15 +1,18 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { Copilot } from './ai/Copilot';
 import { PriceDialog } from './ai/PriceDialog';
 import { APP_NAME } from './brand';
 import { Home } from './home/Home';
 import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
+import { AssetPicker } from './kit';
 import { ErrorBoundary } from './shell/ErrorBoundary';
 import { ShortcutsDialog } from './shell/ShortcutsDialog';
 import { TopBar } from './shell/TopBar';
 import { showError, useApp } from './state/app';
 import { closeProject, openProject, resolveConflict, useProjectStore } from './state/project';
-import { Button, Dialog, Empty, OverlayProvider, Spinner, Toasts } from './ui';
+import { setView, useView } from './state/view';
+import { Button, Dialog, Empty, OverlayProvider, Spinner, Splitter, Toasts } from './ui';
 import css from './shell/shell.module.css';
 
 const AdsStudio = lazy(() => import('./studios/ads/AdsStudio').then((m) => ({ default: m.AdsStudio })));
@@ -74,9 +77,26 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
     <div className={css.page}>
       <TopBar mode={mode} />
       <ErrorBoundary key={mode}>
-        <Suspense fallback={waiting}>{mode === 'ads' ? <AdsStudio /> : mode === 'clips' ? <ClipsStudio /> : <Editor />}</Suspense>
+        {mode === 'edit' ? <Editor /> : <WithCopilot>{mode === 'ads' ? <AdsStudio /> : <ClipsStudio />}</WithCopilot>}
       </ErrorBoundary>
       <Conflict />
+      <AssetPicker />
+    </div>
+  );
+}
+
+/** The studios use the whole width; the copilot opens beside them. In the editor it has its own tab. */
+function WithCopilot({ children }: { children: ReactNode }) {
+  const { copilotOpen, copilotWidth } = useView();
+  return (
+    <div className={css.studio}>
+      <div><Suspense fallback={waiting}>{children}</Suspense></div>
+      {copilotOpen && (
+        <>
+          <Splitter axis="x" flip label="Width of the copilot" value={copilotWidth} min={300} max={620} onChange={(copilotWidth) => setView({ copilotWidth })} onReset={() => setView({ copilotWidth: 380 })} />
+          <aside style={{ width: copilotWidth }}><ErrorBoundary small><Copilot /></ErrorBoundary></aside>
+        </>
+      )}
     </div>
   );
 }

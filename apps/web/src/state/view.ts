@@ -13,6 +13,7 @@ interface ViewState {
   rightTab: RightTab;
   /** The copilot beside the Ads and Clips studios. In the editor it is a tab. */
   copilotOpen: boolean;
+  copilotWidth: number;
   rightWidth: number;
   timelineHeight: number;
   /** Pixels per second. */
@@ -32,7 +33,7 @@ interface ViewState {
 export const useView = create<ViewState>()(
   persist(
     (): ViewState => ({
-      leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, rightWidth: 330, timelineHeight: 340,
+      leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, copilotWidth: 380, rightWidth: 330, timelineHeight: 340,
       zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1,
     }),
     { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, overlay: _overlay, ...rest }) => rest },
@@ -51,6 +52,15 @@ export function finishPick(hex: string | null): void {
   if (hex) picked?.(hex);
   picked = null;
   setView({ overlay: 'transform' });
+}
+
+/** A request on its way to the copilot. It takes it as soon as it is on screen. */
+export const useDraft = create<{ draft: { text: string; send: boolean } | null }>(() => ({ draft: null }));
+
+/** Opens the copilot with a request filled in, or sends it right away. */
+export function askCopilot(text: string, send = false): void {
+  useDraft.setState({ draft: { text, send } });
+  setView({ rightTab: 'copilot', copilotOpen: true });
 }
 
 export function openLeft(tab: LeftTab): void {

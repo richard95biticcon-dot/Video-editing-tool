@@ -2,7 +2,7 @@ import { TRANSITIONS, clipEnd, findClip, type Clip, type Track, type Transition 
 import { useApp } from '../../state/app';
 import { getProject, getSequence, run, select, setFocus, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
-import { openLeft, setView } from '../../state/view';
+import { askCopilot, openLeft, setView } from '../../state/view';
 import type { MenuEntry } from '../../ui';
 import { addMarker, canPaste, copiedClips, copy, cut, duplicate, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
 import { frameAt, secondsOf } from './view';
@@ -55,7 +55,7 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
     'line',
     asset && !many && { label: 'Show in media library', run: () => openLeft('media') },
     asset?.hasTranscript && !many && { label: 'Edit by transcript', run: () => openLeft('transcript') },
-    { label: 'Ask the AI about this clip', tone: 'ai', run: () => setView({ rightTab: 'copilot' }) },
+    { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') },
     'line',
     { label: 'Select everything after', run: () => selectForward(clip, null) },
     { label: clip.enabled ? 'Turn off' : 'Turn on', shortcut: 'shift+e', run: toggleEnabled },

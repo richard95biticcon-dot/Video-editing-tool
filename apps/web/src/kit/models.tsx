@@ -1,0 +1,213 @@
+import type { Capability, ModelInfo, ModelParam, ProviderId, Voice } from '@cutroom/core';
+import { KeyRound, Pause, Play, Search, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { create } from 'zustand';
+import { estimate, make, modelsFor, useModels, type Made, type MakeRequest } from '../ai/generate';
+import { api, type ApiFailure } from '../lib/api';
+import { cx, money } from '../lib/format';
+import { openSettings, showError, useApp } from '../state/app';
+import { Button, Input, Popover, Row, Segmented, Select, SliderNumber, Spinner, TextArea, Tip, Toggle, type ButtonProps } from '../ui';
+import css from './kit.module.css';
+
+export type Settings = Record<string, string | number | boolean>;
+
+const providerName = (id: ProviderId): string => useApp.getState().settings?.providers.find((p) => p.id === id)?.name ?? id;
+
+/** "23¢ per second", "Free". */
+export function priceTag(model: ModelInfo): string {
+  if (model.free || !model.price) return model.free ? 'Free' : 'Price not published';
+  const { usd, unit } = model.price;
+  return `${usd < 0.01 ? `$${usd}` : money(usd)} per ${unit}`;
+}
+
+/** Offers the way to a key when nothing for this job has one. */
+export function NeedsKey({ capability, children }: { capability: Capability; children?: ReactNode }) {
+  const models = useModels(capability);
+  const names = [...new Set(models.map((m) => providerName(m.provider)))];
+  return (
+    <div className={css.needsKey}>
+      <KeyRound size={14} />
+      <p>{children ?? 'This needs a key.'} {names.length > 0 && `Works with ${names.join(' or ')}.`}</p>
+      <Button size="sm" variant="ai" onClick={() => openSettings('keys')}>Add a key</Button>
+    </div>
+  );
+}
+
+export function ModelSelect({ capability, value, onChange, id }: { capability: Capability; value: string | null; onChange: (modelId: string) => void; id?: string }) {
+  const models = useModels(capability);
+  return (
+    <Select
+      label="Model"
+      {...(id ? { id } : {})}
+      value={value ?? models.find((m) => m.available)?.id ?? null}
+      placeholder="Needs a key"
+      onChange={onChange}
+      options={models.map((m) => ({ value: m.id, label: m.name, about: m.available ? `${m.about}. ${priceTag(m)}.` : `${m.about}. Needs a ${providerName(m.provider)} key.`, disabled: !m.available }))}
+    />
+  );
+}
+
+/** Controls for whatever settings a model has. `omit` lists the ones the caller shows itself. */
+export function ModelSettings({ model, values, onChange, omit = [] }: { model: ModelInfo; values: Settings; onChange: (values: Settings) => void; omit?: string[] }) {
+  const set = (key: string, value: string | number | boolean) => onChange({ ...values, [key]: value });
+  return model.params.filter((p) => !omit.includes(p.key)).map((p) => <Setting key={p.key} param={p} model={model} value={values[p.key] ?? p.default} onChange={(v) => set(p.key, v)} />);
+}
+
+function Setting({ param: p, model, value, onChange }: { param: ModelParam; model: ModelInfo; value: string | number | boolean; onChange: (value: string | number | boolean) => void }) {
+  const title = p.about ? { title: p.about } : {};
+  if (p.key === 'voiceId') return <Row label={p.label} {...title}><VoicePicker provider={model.provider} value={String(value)} onChange={(v) => onChange(v.id)} /></Row>;
+  if (p.type === 'toggle') return <Toggle label={p.label} {...(p.about ? { about: p.about } : {})} checked={value === true} onChange={onChange} />;
+  if (p.type === 'number') {
+    const { min = 0, max = 100, step = 1 } = p;
+    return <Row label={p.label} {...title}><SliderNumber label={p.label} min={min} max={max} step={step} value={Number(value)} digits={step < 0.1 ? 2 : step < 1 ? 1 : 0} {...(p.key === 'seconds' ? { unit: 's' } : {})} onChange={onChange} /></Row>;
+  }
+  if (p.type === 'select') {
+    const options = (p.options ?? []).map((o) => ({ value: String(o.value), label: o.label }));
+    const pick = (v: string) => onChange(p.options!.find((o) => String(o.value) === v)!.value);
+    const short = options.length <= 4 && options.reduce((n, o) => n + o.label.length, 0) <= 18;
+    return <Row label={p.label} {...title}>{short ? <Segmented label={p.label} value={String(value)} options={options} onChange={pick} /> : <Select label={p.label} value={String(value)} options={options} onChange={pick} />}</Row>;
+  }
+  return <Row label={p.label} {...title}>{String(p.default).length > 60 || p.key.toLowerCase().includes('prompt') ? <TextArea rows={2} aria-label={p.label} value={String(value)} onChange={(e) => onChange(e.target.value)} /> : <Input aria-label={p.label} value={String(value)} onChange={(e) => onChange(e.target.value)} />}</Row>;
+}
+
+/** The model that will run for this choice, or null when none can. */
+export function useModel(capability: Capability, modelId: string | null): ModelInfo | null {
+  const models = useModels(capability);
+  return models.find((m) => m.id === modelId) ?? models.find((m) => m.available) ?? null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Voices
+
+const useVoiceLists = create<{ lists: Partial<Record<ProviderId | 'all', Voice[]>>; error: string | null }>(() => ({ lists: {}, error: null }));
+
+/** Loaded once per vendor and window. */
+export function useVoices(provider?: ProviderId): Voice[] | null {
+  const key = provider ?? 'all';
+  const list = useVoiceLists((s) => s.lists[key]);
+  const settings = useApp((s) => s.settings);
+  useEffect(() => {
+    api.voices(provider).then((voices) => useVoiceLists.setState((s) => ({ lists: { ...s.lists, [key]: voices }, error: null })), (error: ApiFailure) => useVoiceLists.setState({ error: error.message }));
+    // Again when a key is added.
+  }, [provider, key, settings]);
+  return list ?? null;
+}
+
+let player: HTMLAudioElement | null = null;
+
+/** Choose a voice by listening to it. */
+export function VoicePicker({ provider, value, onChange }: { provider?: ProviderId; value: string | null; onChange: (voice: Voice) => void }) {
+  const voices = useVoices(provider);
+  const error = useVoiceLists((s) => s.error);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [playing, setPlaying] = useState<string | null>(null);
+  const stop = () => {
+    player?.pause();
+    setPlaying(null);
+  };
+  useEffect(() => stop, []);
+  const listen = (voice: Voice) => {
+    const again = playing !== voice.id;
+    stop();
+    if (!again || !voice.previewUrl) return;
+    player = new Audio(voice.previewUrl);
+    player.onended = () => setPlaying(null);
+    player.play().catch(() => setPlaying(null));
+    setPlaying(voice.id);
+  };
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = (voices ?? []).filter((v) => words.every((w) => `${v.name} ${v.about} ${Object.values(v.labels).join(' ')} ${v.languages?.join(' ') ?? ''}`.toLowerCase().includes(w)));
+  const current = voices?.find((v) => v.id === value);
+  const several = new Set(voices?.map((v) => v.provider)).size > 1;
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (!next) stop();
+      }}
+      width={320}
+      trigger={<button type="button" className={css.voiceButton}><span>{current?.name ?? (value ? value : 'Choose a voice')}</span>{current && <small>{current.about}</small>}</button>}
+    >
+      <div className={css.search}><Search size={14} /><Input placeholder="warm, British, male, 40s…" aria-label="Find a voice" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus /></div>
+      <div className={css.voices}>
+        {!voices && !error && <Spinner />}
+        {!voices && error && <p className={css.quiet}>{error}</p>}
+        {voices && !shown.length && <p className={css.quiet}>{voices.length ? 'No voice sounds like that.' : 'No voices yet. Add a key for ElevenLabs or OpenAI in settings.'}</p>}
+        {shown.slice(0, 80).map((v) => (
+          <div key={`${v.provider}/${v.id}`} className={css.voice} data-on={v.id === value || undefined}>
+            <Tip label={v.previewUrl ? (playing === v.id ? 'Stop' : 'Listen') : 'This voice has no preview'}>
+              <button type="button" aria-label={`Listen to ${v.name}`} disabled={!v.previewUrl} onClick={() => listen(v)}>{playing === v.id ? <Pause size={13} /> : <Play size={13} />}</button>
+            </Tip>
+            <button type="button" onClick={() => { onChange(v); setOpen(false); stop(); }}>
+              <b>{v.name}</b>
+              <small>{[v.about, several && providerName(v.provider)].filter(Boolean).join(' · ')}</small>
+            </button>
+          </div>
+        ))}
+      </div>
+    </Popover>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Prices on buttons
+
+export interface Quote {
+  /** null: the vendor does not publish it. undefined: not known yet. */
+  usd: number | null | undefined;
+  explain: string;
+  error: ApiFailure | null;
+}
+
+/** The price of a request, kept up to date while it is being written. */
+export function useEstimate(request: MakeRequest | null): Quote {
+  const [quote, setQuote] = useState<Quote>({ usd: undefined, explain: '', error: null });
+  const key = request ? JSON.stringify(request) : '';
+  const settings = useApp((s) => s.settings);
+  useEffect(() => {
+    if (!key) {
+      setQuote({ usd: undefined, explain: '', error: null });
+      return;
+    }
+    let live = true;
+    const timer = setTimeout(() => {
+      estimate(JSON.parse(key) as MakeRequest).then(
+        (e) => live && setQuote({ usd: e.usd, explain: e.explain, error: (e.blocked as ApiFailure | undefined) ?? null }),
+        (error: ApiFailure) => live && setQuote({ usd: undefined, explain: '', error }),
+      );
+    }, 250);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [key, settings]);
+  return quote;
+}
+
+/** Starts a generation. Shows what it will cost, and pressing it is the go-ahead for that price. */
+export function MakeButton({ request, onMade, children, disabled, why, ...rest }: Omit<ButtonProps, 'onClick' | 'busy' | 'icon'> & { request: MakeRequest | null; onMade?: (made: Made) => void; why?: string | undefined }) {
+  const quote = useEstimate(request);
+  const [busy, setBusy] = useState(false);
+  const known = useMemo(() => (request ? modelsFor(request.capability).some((m) => m.available) : true), [request, quote]);
+  const latest = useRef(onMade);
+  latest.current = onMade;
+  const press = () => {
+    if (!request) return;
+    setBusy(true);
+    make(request, typeof quote.usd === 'number' ? { approvedUsd: quote.usd } : {})
+      .then((made) => made && latest.current?.(made))
+      .catch(showError)
+      .finally(() => setBusy(false));
+  };
+  const reason = why ?? (quote.error && known ? quote.error.message : undefined);
+  const button = (
+    <Button variant="ai" {...rest} icon={<Sparkles size={14} />} busy={busy} disabled={disabled || !request || !!why} onClick={press}>
+      {children}
+      {quote.usd !== undefined && <span className={css.price}>{quote.usd === null ? 'price unknown' : quote.usd === 0 ? 'free' : money(quote.usd)}</span>}
+    </Button>
+  );
+  const tip = reason ?? quote.explain;
+  return tip ? <Tip label={tip}><span className={cx(css.tipWrap, rest.block && css.wide)}>{button}</span></Tip> : button;
+}

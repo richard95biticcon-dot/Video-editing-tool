@@ -73,7 +73,7 @@ export const APP_SHORTCUTS: Shortcut[] = [
   { group: 'App', keys: 'mod+shift+z', also: ['mod+y'], label: 'Redo', run: redo },
   { group: 'App', keys: 'mod+s', label: 'Save now (it also saves by itself)', always: true, run: () => void saveNow() },
   { group: 'App', keys: 'mod+j', label: 'Ask the AI', always: true, run: () => {
-    setView({ rightTab: 'copilot' });
+    setView({ rightTab: 'copilot', copilotOpen: true });
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-copilot-input]')?.focus());
   } },
   { group: 'App', keys: '?', label: 'Show these shortcuts', run: () => useApp.setState({ shortcutsOpen: true }) },

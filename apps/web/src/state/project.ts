@@ -437,7 +437,8 @@ export const importAssets = (assets: Asset[], bins: Bin[]): void => {
 
 const MINE = new Set<string>(EDITABLE_ASSET_FIELDS);
 
-function mergeAsset(asset: Asset, bins: Bin[] = []): void {
+/** What the server knows about a file wins. Names, tags and folders belong to this window. */
+export function mergeAsset(asset: Asset, bins: Bin[] = []): void {
   const current = get().project?.assets[asset.id];
   if (!current) {
     if (!get().history.past.some((entry) => entry.inverse.some((p) => p.path[0] === 'assets' && p.path[1] === asset.id))) importAssets([asset], bins);
@@ -455,17 +456,16 @@ export function settleJob(job: Job): void {
   if (waitingFor) system('resolve_job', { jobId: job.id, assetId: job.status === 'done' ? (job.assetId ?? null) : null });
 }
 
-export async function loadTranscript(assetId: string): Promise<Transcript | null> {
-  const { project } = get();
-  if (!project?.assets[assetId]?.hasTranscript) return null;
-  const transcript = await api.transcript(project.id, assetId);
+export async function fetchTranscript(assetId: string): Promise<Transcript> {
+  const transcript = await api.transcript(getProject().id, assetId);
   set((s) => ({ transcripts: { ...s.transcripts, [assetId]: transcript } }));
+  if (!get().project?.assets[assetId]?.hasTranscript) system('patch_asset', { assetId, fields: { hasTranscript: true } });
   return transcript;
 }
 
 async function loadTranscripts(project: Project): Promise<void> {
   for (const asset of Object.values(project.assets)) {
-    if (asset.hasTranscript && get().project?.id === project.id) await loadTranscript(asset.id).catch(() => null);
+    if (asset.hasTranscript && get().project?.id === project.id) await fetchTranscript(asset.id).catch(() => null);
   }
 }
 
@@ -474,7 +474,7 @@ onServerEvent((event) => {
   if (!project) return;
   if (event.type === 'asset' && event.projectId === project.id) mergeAsset(event.asset, event.bins);
   else if (event.type === 'job') settleJob(event.job);
-  else if (event.type === 'transcript' && event.projectId === project.id) void loadTranscript(event.assetId).catch(showError);
+  else if (event.type === 'transcript' && event.projectId === project.id) void fetchTranscript(event.assetId).catch(showError);
 });
 
 /** After the connection was lost, catch up on whatever was missed. */

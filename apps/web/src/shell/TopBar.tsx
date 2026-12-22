@@ -102,7 +102,7 @@ function UndoButtons() {
   const history = useProjectStore((s) => s.history);
   const [open, setOpen] = useState(false);
   const last = history.past[history.past.length - 1];
-  const next = history.future[history.future.length - 1];
+  const next = history.future[0];
   return (
     <div className={css.undo}>
       <IconButton label={last ? `Undo: ${last.title}` : 'Nothing to undo'} shortcut="mod+z" icon={<Undo2 size={16} />} disabled={!last} onClick={undo} />
