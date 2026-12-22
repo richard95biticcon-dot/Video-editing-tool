@@ -41,12 +41,17 @@ export function toast(title: string, options: Partial<Omit<Toast, 'id' | 'title'
   return id;
 }
 
+/** A failed job is reported by whoever waited for it or by the task list, whichever is first. Not by both. */
+export const alreadyTold = (message: string | undefined): boolean =>
+  Boolean(message) && useApp.getState().toasts.some((t) => t.tone === 'error' && `${t.title} ${t.detail ?? ''}`.includes(message!));
+
 export const closeToast = (id: number): void => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
 
 /** Shows any thrown thing in a form a person can act on. Cancelled work is not an error. */
 export function showError(error: unknown, title?: string): void {
   if ((error as Error)?.name === 'AbortError') return;
   const { message, hint, code } = error as Partial<ApiFailure>;
+  if (alreadyTold(message)) return;
   toast(title ?? message ?? 'Something went wrong.', {
     tone: 'error',
     detail: [title ? message : undefined, hint].filter(Boolean).join(' '),

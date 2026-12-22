@@ -7,6 +7,7 @@ import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
 import { ShorterHost } from './editor/shorter/ShorterDialog';
 import { AssetPicker } from './kit';
+import { CutOutHost } from './local/cutout';
 import { ErrorBoundary } from './shell/ErrorBoundary';
 import { ShortcutsDialog } from './shell/ShortcutsDialog';
 import { TopBar } from './shell/TopBar';
@@ -83,6 +84,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <Conflict />
       <AssetPicker />
       <ShorterHost />
+      <CutOutHost />
     </div>
   );
 }

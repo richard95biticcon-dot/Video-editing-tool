@@ -49,7 +49,7 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
       seq.tracks.splice(index, 0, ctx.newTrack(kind, role ? { role } : {}));
       track = seq.tracks[index]!;
     }
-    if (preferred) ctx.note(`"${preferred.name}" was occupied there, so it went on "${track.name}".`);
+    if (preferred) ctx.note(`"${preferred.name}" was occupied there, so it went on ${track.name === preferred.name ? 'another track like it' : `"${track.name}"`}.`);
   }
   insertClip(track!, clip);
 }

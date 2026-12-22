@@ -2,7 +2,7 @@ import type { Job } from '@cutroom/core';
 import { Activity, CircleAlert, Download, RotateCw, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { ago, bytes, money } from '../lib/format';
-import { showError, toast, useApp } from '../state/app';
+import { alreadyTold, showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { cancelJob, dismissJob, quietJobs, retryJob } from '../state/tasks';
 import { dismissUpload, useUploads } from '../state/uploads';
@@ -88,8 +88,9 @@ function useNews(jobs: Job[]): void {
       const before = seen.current.get(job.id);
       seen.current.set(job.id, job.status);
       if (!before || before === job.status) continue;
-      if (job.status === 'failed' || job.status === 'unknown') toast(`${job.title} did not finish.`, { tone: 'error', detail: [job.error?.message, job.error?.hint].filter(Boolean).join(' ') });
-      else if (job.status === 'done' && job.kind === 'generate' && !quietJobs.has(job.id)) toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
+      if (job.status === 'failed' || job.status === 'unknown') {
+        if (!alreadyTold(job.error?.message)) toast(`${job.title} did not finish.`, { tone: 'error', detail: [job.error?.message, job.error?.hint].filter(Boolean).join(' ') });
+      } else if (job.status === 'done' && job.kind === 'generate' && !quietJobs.has(job.id)) toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
     }
   }, [jobs]);
 }

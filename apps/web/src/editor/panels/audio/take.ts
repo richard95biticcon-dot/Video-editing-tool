@@ -119,6 +119,7 @@ export async function record(): Promise<void> {
     const lead = playAlong(from, began);
     await finished;
     pause();
+    seek(from);
     if (!keep) return;
     set({ phase: 'saving' });
     await save(new Blob(pieces, { type: recorder.mimeType }), { from, lead: await lead, projectId });
@@ -166,7 +167,6 @@ async function save(blob: Blob, { from, lead, projectId }: { from: number; lead:
   const done = run('add_clip', { assetId: asset.id, at, role: 'voice', name, ...(lead > 0 && lead < seconds - 0.1 ? { from: lead } : {}) });
   if (!done) return;
   select([done.output.clipId]);
-  seek(from);
   if (quiet) toast(`${name} is nearly silent.`, { tone: 'error', detail: 'Check that the right microphone is chosen and that it is not muted, then record again.', action: { label: 'Take it off', run: undo } });
   else toast(`${name} is on the timeline.`, { tone: 'ok', action: { label: 'Undo', run: undo } });
 }

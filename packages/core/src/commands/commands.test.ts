@@ -527,6 +527,11 @@ describe('studios', () => {
     const { sequences } = e.run<{ sequences: { sequenceId: string }[] }>('build_ads', { scriptIds: [scriptId], hookIds: hooks.map((h) => h.id), aspects: ['9:16'] });
     const opening = sequences.map(({ sequenceId }) => e.project.sequences[sequenceId]!.tracks.find((t) => t.role === 'main')!.clips[0]!.duration / 30);
     expect(opening[0]).toBeCloseTo(1.5, 1);
+    // Nobody has spoken these lines yet, so the captions come from the script.
+    const written = sequences.map(({ sequenceId }) => e.project.sequences[sequenceId]!.tracks.find((t) => t.role === 'captions')!.clips);
+    expect(written[0]!.map((c) => c.name)).toEqual(['Look.', 'Get yours.']);
+    expect(written[1]!.length).toBeGreaterThan(3);
+    expect(checkSequence(e.project.sequences[sequences[1]!.sequenceId]!, e.project)).toEqual([]);
     expect(opening[1]).toBeGreaterThan(6);
     e.run('set_hook', { hookId: hooks[0]!.id, patternId: 'confession', verbal: 'I was wrong.' });
     expect(e.project.ad.hooks[0]).toMatchObject({ patternId: 'confession', verbal: 'I was wrong.' });

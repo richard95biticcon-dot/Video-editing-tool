@@ -137,11 +137,11 @@ export function Slider({ value, min, max, step = 0.01, onChange, onDone, label, 
   const zero = at(min < 0 && max > 0 ? 0 : min);
   const here = at(value);
   return (
-    <RSlider.Root className={css.slider} value={[clamp(value, min, max)]} min={min} max={max} step={step} disabled={disabled} onValueChange={([v]) => v !== undefined && onChange(v)} onValueCommit={onDone}>
+    <RSlider.Root className={css.slider} value={[clamp(value, min, max)]} min={min} max={max} step={step} disabled={disabled} onValueChange={([v]) => v !== undefined && onChange(v)} onValueCommit={onDone} onKeyDown={(e) => e.stopPropagation()}>
       <RSlider.Track className={css.track}>
         <span className={css.fill} style={{ left: `${Math.min(zero, here)}%`, width: `${Math.abs(here - zero)}%` }} />
       </RSlider.Track>
-      <RSlider.Thumb className={css.thumb} aria-label={label} onKeyDown={(e) => e.stopPropagation()} />
+      <RSlider.Thumb className={css.thumb} aria-label={label} />
     </RSlider.Root>
   );
 }

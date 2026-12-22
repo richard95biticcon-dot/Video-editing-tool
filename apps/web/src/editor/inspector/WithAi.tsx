@@ -6,6 +6,7 @@ import { followPeople } from '../../ai/actions';
 import { CAPABILITY_NAMES, useModels, type Made, type MakeRequest } from '../../ai/generate';
 import { AssetSlot, MakeButton, NeedsKey, priceTag, useModel } from '../../kit';
 import { ago, money } from '../../lib/format';
+import { openCutOut } from '../../local/cutout';
 import { useApp } from '../../state/app';
 import { run, useProject, useSequence } from '../../state/project';
 import { askCopilot, openGenerate } from '../../state/view';
@@ -186,6 +187,11 @@ function TaskGroup({ task, capability, clip, asset }: { task: Task; capability: 
             </>
           )}
         </MakeForm>
+        {capability === 'remove-background' && (
+          <div className={css.ideas}>
+            <button type="button" title="Free, on this computer" onClick={() => void openCutOut(asset.id).then((made) => made && swapIn(clip.id, asset, made))}>Choose what stays by hand</button>
+          </div>
+        )}
       </Part>
     </Group>
   );

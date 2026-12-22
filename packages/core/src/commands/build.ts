@@ -3,6 +3,7 @@
  * The result is an ordinary timeline made with the same commands a person uses, so everything in it can be edited.
  */
 import { z } from 'zod';
+import { captionPreset } from '../captions';
 import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges } from '../faces';
 import { keepSafe, safeArea, targetPlatforms } from '../safe';
@@ -131,6 +132,13 @@ function placeCard(ctx: CommandContext, beat: ScriptBeat, at: number, seconds: n
   run(ctx, 'add_marker', { at, name: `Shot needed: ${beat.visual.slice(0, 200)}`, kind: 'todo', duration: seconds });
 }
 
+/** Splits a line into captions of a few words each, timed evenly. */
+function captionPages({ text, start, end }: { text: string; start: number; end: number }, most: number): { text: string; start: number; end: number }[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const each = (end - start) / words.length;
+  return Array.from({ length: Math.ceil(words.length / most) }, (_, i) => ({ text: words.slice(i * most, (i + 1) * most).join(' '), start: start + i * most * each, end: start + Math.min(words.length, (i + 1) * most) * each }));
+}
+
 function adName(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string, bodyNumber: number): string {
   const { ad, name } = ctx.project;
   const angle = ad.angles.find((a) => a.id === (hook?.angleId ?? script.angleId));
@@ -146,6 +154,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
   let at = 0;
   let shotsNeeded = 0;
   const spoken = new Set<string>();
+  const unspoken: { text: string; start: number; end: number }[] = [];
 
   script.beats.forEach((original, index) => {
     const swap = hook && index === 0;
@@ -175,7 +184,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
       const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: voice.id, at: start, role: 'voice', mode: 'overwrite', beat: beat.role }));
       clip.audio.compress = 0.3;
       spoken.add(voice.id);
-    }
+    } else if (beat.vo.trim()) unspoken.push({ text: beat.vo, start, end: start + Math.min(length, speakingSeconds(beat.vo, ad.voice.speed)) });
     if (beat.overlay.trim()) {
       const { preset, y, seconds: hold } = overlayPreset(beat);
       const style = preset === 'button' ? { box: { color: brandColors(ctx).accent } } : preset === 'native' || preset === 'quote' ? {} : brandStyle(ctx);
@@ -202,6 +211,9 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
     if ([...spoken].some((id) => ctx.transcripts[id]?.words.length)) run(ctx, 'add_captions', { preset: ad.captionPreset, trackIds: seq.tracks.filter((t) => t.role === 'voice').map((t) => t.id) });
     else ctx.note('No word timings for the voiceover yet, so captions were left out. Transcribe it and run add_captions.');
   }
+  // What nobody has spoken yet is shown at speaking pace, so that an ad can be read and timed before a cent was spent on voices.
+  const written = opts.captions ? unspoken.flatMap((line) => captionPages(line, captionPreset(ad.captionPreset).maxWords)) : [];
+  if (written.length) run(ctx, 'write_captions', { lines: written, preset: ad.captionPreset, replace: false });
   const angleId = hook?.angleId ?? script.angleId;
   const version = ad.variants.filter((v) => v.scriptId === script.id && v.hookId === (hook?.id ?? null) && v.aspect === aspect).length + 1;
   seq.variant = { scriptId: script.id, aspect, version, ...(hook ? { hookId: hook.id } : {}), ...(angleId ? { angleId } : {}) };

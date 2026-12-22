@@ -11,7 +11,6 @@ import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraf
 import { fillPictures, type Wanted } from './craft/match';
 import { fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
 import { cardOfBeat, cardOfHook, follow, isMaking, type Card as StoryCard } from './media/card';
-import { silentCaptions } from './media/draft';
 import { pictureRequest, voiceRequest } from './media/requests';
 import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By } from './state';
 import { askForAngles } from './writer/angles';
@@ -395,15 +394,6 @@ export function buildAds({ scriptIds, hookIds, aspects }: Plan, replaced?: strin
   const step = oneStep('Build ads');
   const made = run('build_ads', { scriptIds, hookIds, aspects }, step);
   if (!made) return [];
-  const project = getProject();
-  for (const { sequenceId } of made.output.sequences) {
-    const variant = project.ad.variants.find((v) => v.sequenceId === sequenceId);
-    const script = project.ad.scripts.find((s) => s.id === variant?.scriptId);
-    const captions = script && silentCaptions(project, script, project.ad.hooks.find((h) => h.id === variant?.hookId) ?? null);
-    if (!captions) continue;
-    run('activate_sequence', { sequenceId }, step);
-    run('write_captions', captions, step);
-  }
   if (replaced) run('delete_sequence', { sequenceId: replaced }, step);
   // Whoever goes to the editor next should see an ad, not the empty sequence every project starts with.
   const inUse = getProject().sequences[activeSequenceId]?.tracks.some((t) => t.clips.length);
