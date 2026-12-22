@@ -163,7 +163,7 @@ export const editCommands = [
 
   command({
     name: 'resolve_job', title: 'Generated media ready', group: 'edit', ai: false, undoable: false,
-    description: 'Fills every placeholder waiting on a job, on every sequence.',
+    description: 'Fills every placeholder waiting on a job, on every sequence, and the hooks and script beats it was made for.',
     input: z.object({ jobId: z.string(), assetId: z.string().nullable() }),
     run(ctx, { jobId, assetId }) {
       let filled = 0;
@@ -190,7 +190,15 @@ export const editCommands = [
           }
         }
       }
-      for (const script of ctx.project.ad.scripts) for (const b of script.beats) if (b.jobId === jobId) { b.jobId = null; if (assetId) b.assetId = assetId; }
+      const made = assetId ? ctx.project.assets[assetId] : undefined;
+      // A failed job stays on its hook or beat, so that the card can say what went wrong and offer another try.
+      if (made) for (const idea of [...ctx.project.ad.hooks, ...ctx.project.ad.scripts.flatMap((s) => s.beats)]) {
+        if (idea.jobId !== jobId) continue;
+        idea.jobId = null;
+        if (made.kind === 'audio') idea.voAssetId = made.id;
+        else Object.assign(idea, { assetId: made.id, sourceIn: 0 });
+        filled++;
+      }
       return { filled };
     },
   }),

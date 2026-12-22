@@ -147,7 +147,7 @@ export const emptyBrand = (): BrandKit => ({
 });
 
 export const emptyProduct = (): Product => ({
-  name: '', url: '', category: '', description: '', price: '', offer: '',
+  name: '', callIt: '', url: '', category: '', description: '', price: '', offer: '',
   benefits: [], features: [], objections: [], proof: [], audiences: [], competitors: [], imageAssetIds: [],
 });
 

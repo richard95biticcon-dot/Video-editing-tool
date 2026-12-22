@@ -689,6 +689,8 @@ export interface ProofPoint {
 
 export interface Product {
   name: string;
+  /** What people call it in the middle of a sentence: "the Halden pan", not the full shop title. */
+  callIt: string;
   url: string;
   category: string;
   description: string;

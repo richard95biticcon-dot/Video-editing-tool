@@ -106,7 +106,7 @@ export function describeProduct(project: Project): string {
   const { brand } = project;
   const lines: string[] = [];
   const add = (label: string, value: string | string[]) => { const v = Array.isArray(value) ? value.join('; ') : value; if (v.trim()) lines.push(`${label}: ${v}`); };
-  add('Product', product.name); add('Website', product.url); add('Category', product.category); add('Description', product.description); add('Price', product.price); add('Offer', product.offer);
+  add('Product', product.name); add('Called in speech', product.callIt); add('Website', product.url); add('Category', product.category); add('Description', product.description); add('Price', product.price); add('Offer', product.offer);
   add('Benefits', product.benefits); add('Features', product.features); add('Objections', product.objections); add('Competitors', product.competitors);
   add('Proof', product.proof.map((p) => `[${p.kind}] ${p.text}${p.source ? ` (${p.source})` : ''}`));
   for (const a of product.audiences) add(`Audience ${a.id}`, `${a.name}, ${a.awareness}-aware. Pains: ${a.pains.join(', ') || '-'}. Wants: ${a.desires.join(', ') || '-'}. Says: ${a.language.join(', ') || '-'}`);

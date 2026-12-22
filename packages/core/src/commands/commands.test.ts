@@ -586,6 +586,24 @@ describe('media that arrives later', () => {
   });
 });
 
+describe('media made for a hook or a beat', () => {
+  it('goes where it was asked for, and a failure stays visible on its card', () => {
+    const e = new Editor();
+    const { hooks } = e.run<{ hooks: { id: string }[] }>('add_hooks', { hooks: [{ verbal: 'Stop scrolling' }, { verbal: 'Second' }] });
+    const { scriptId } = e.run<{ scriptId: string }>('add_script', { title: 'S', structureId: 'custom', beats: [{ role: 'demo', vo: 'Line', seconds: 3 }] });
+    const beat = e.project.ad.scripts[0]!.beats[0]!;
+    e.run('set_hook', { hookId: hooks[0]!.id, jobId: 'job_a', sourceIn: 4 });
+    e.run('set_hook', { hookId: hooks[1]!.id, jobId: 'job_b' });
+    e.run('set_beat', { scriptId, beatId: beat.id, jobId: 'job_c' });
+    e.run('resolve_job', { jobId: 'job_a', assetId: 'ast_wide' });
+    e.run('resolve_job', { jobId: 'job_b', assetId: null });
+    e.run('resolve_job', { jobId: 'job_c', assetId: 'ast_voice' });
+    expect(e.project.ad.hooks[0]).toMatchObject({ assetId: 'ast_wide', sourceIn: 0, jobId: null });
+    expect(e.project.ad.hooks[1]).toMatchObject({ assetId: null, jobId: 'job_b' });
+    expect(e.project.ad.scripts[0]!.beats[0]).toMatchObject({ assetId: null, voAssetId: 'ast_voice', jobId: null });
+  });
+});
+
 describe('only part of a video', () => {
   it('brings in the sound without the picture, or the picture without the sound', () => {
     const e = new Editor();

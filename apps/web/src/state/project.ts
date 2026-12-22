@@ -452,8 +452,10 @@ export function mergeAsset(asset: Asset, bins: Bin[] = []): void {
 export function settleJob(job: Job): void {
   const { project } = get();
   if (!project || job.projectId !== project.id || job.kind !== 'generate' || job.status === 'queued' || job.status === 'running') return;
-  const waitingFor = Object.values(project.sequences).some((seq) => seq.tracks.some((t) => t.clips.some((c) => c.pendingJobId === job.id)));
-  if (waitingFor) system('resolve_job', { jobId: job.id, assetId: job.status === 'done' ? (job.assetId ?? null) : null });
+  const assetId = job.status === 'done' ? (job.assetId ?? null) : null;
+  const clips = Object.values(project.sequences).some((seq) => seq.tracks.some((t) => t.clips.some((c) => c.pendingJobId === job.id)));
+  const ideas = assetId !== null && [...project.ad.hooks, ...project.ad.scripts.flatMap((s) => s.beats)].some((idea) => idea.jobId === job.id);
+  if (clips || ideas) system('resolve_job', { jobId: job.id, assetId });
 }
 
 export async function fetchTranscript(assetId: string): Promise<Transcript> {
