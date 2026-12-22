@@ -14,6 +14,7 @@ export * from './looks';
 export * from './properties';
 export * from './timeline';
 export * from './evaluate';
+export * from './layout';
 export * from './transcripts';
 export * from './reframe';
 export * from './history';

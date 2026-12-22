@@ -178,6 +178,8 @@ export interface ModelInfo {
   available: boolean;
   /** Runs without any key. */
   free?: boolean;
+  /** Runs inside the browser instead of through POST /api/ai/generate; the app uploads the result as a normal file. */
+  inBrowser?: boolean;
 }
 
 /** GET /api/ai/models?capability= -> ModelInfo[] */
