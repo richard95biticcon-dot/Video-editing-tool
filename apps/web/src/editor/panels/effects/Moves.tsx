@@ -38,7 +38,7 @@ function Grid({ slot, clips, still, query }: ShownProps & { slot: (typeof SLOTS)
         {found.map((m) => (
           <Card
             key={m.id} name={m.name} about={TEXT_ONLY.has(m.id) && !titles ? `${m.about} Select a title to use it.` : m.about} disabled={TEXT_ONLY.has(m.id) && !titles}
-            on={hasMotion(clips, slot.value, m.id)} onUse={() => applyMotion(clips, slot.value, m.id)} {...(slot.value === 'out' ? {} : { drag: () => ({ type: 'motion' as const, id: m.id }) })}
+            on={hasMotion(clips, slot.value, m.id)} onUse={() => applyMotion(clips, slot.value, m.id)} drag={() => ({ type: 'motion', id: m.id, ...(slot.value === 'out' ? { slot: 'out' } : {}) })}
           >
             {(active) => <Shown preset={m} slot={slot.value} still={still} title={title} active={active} />}
           </Card>

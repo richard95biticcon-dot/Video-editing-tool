@@ -1,5 +1,5 @@
-/** Finds the whole thing that a click lies on. Runs in a worker; the model looks at the picture once and then answers clicks quickly. */
-import { InteractiveSegmenter, type BrushMode } from '@mediapipe/tasks-vision';
+/** Finds the whole thing that a click lies on. Runs in a worker, because every click takes the model a few seconds without a graphics card. */
+import { InteractiveSegmenter, type BrushMode, type Stroke } from '@mediapipe/tasks-vision';
 import type { Tell } from './calls';
 import type { CutPoint } from './index';
 import { files, modelAt } from './mediapipe';
@@ -11,6 +11,16 @@ const KEEP = 1 as BrushMode;
 const LEAVE_OUT = 2 as BrushMode;
 /** The model works on a small copy anyway. */
 const LONGEST = 1024;
+/** Radius of the mark for "this should go". A single dot of that kind hardly counts for the model, a small ring does. */
+const RING = 20;
+
+const within = (v: number): number => Math.min(1, Math.max(0, v));
+
+function markOf({ x, y, keep }: CutPoint, width: number, height: number): Stroke {
+  if (keep) return { brushMode: KEEP, point: [{ x, y }], isCompleted: true };
+  const ring = Array.from({ length: 13 }, (_, i) => ({ x: within(x + (Math.cos((i * Math.PI) / 6) * RING) / width), y: within(y + (Math.sin((i * Math.PI) / 6) * RING) / height) }));
+  return { brushMode: LEAVE_OUT, point: ring, isCompleted: true };
+}
 
 let segmenter: InteractiveSegmenter | undefined;
 
@@ -30,7 +40,7 @@ export async function selectIn(source: ImageBitmap, tell: Tell): Promise<(points
   segmenter.setImage(new ImageData(data, canvas.width, canvas.height));
   const eye = segmenter;
   return (points) => {
-    const mask = eye.segment(points.map(({ x, y, keep }) => ({ brushMode: keep ? KEEP : LEAVE_OUT, point: [{ x, y }], isCompleted: true })));
+    const mask = eye.segment(points.map((point) => markOf(point, canvas.width, canvas.height)));
     const { width, height } = mask;
     const result = { width, height, data: mask.getAsFloat32Array().slice() };
     mask.close();

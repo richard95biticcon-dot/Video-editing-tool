@@ -20,7 +20,8 @@ export interface DropPlace {
 }
 
 const clipUnder = (e: DragEvent): Clip | null => {
-  const id = (e.target as HTMLElement).closest<HTMLElement>('[data-clip]')?.dataset.clip;
+  const at = (e.target as HTMLElement).closest<HTMLElement>('[data-clip], [data-transition]')?.dataset;
+  const id = at?.clip ?? at?.transition;
   return id ? (findClip(getSequence(), id)?.clip ?? null) : null;
 };
 
@@ -108,7 +109,7 @@ export function dropPayload(payload: DragPayload, e: DragEvent, place: DropPlace
   }
   if (payload.type === 'effect') run('add_effect', { clipIds: [clip.id], type: payload.id });
   else if (payload.type === 'look') run('set_color', { clipIds: [clip.id], lut: payload.id });
-  else if (payload.type === 'motion') run('set_motion', { clipIds: [clip.id], [motionPreset(payload.id)?.kind === 'inout' ? 'in' : 'loop']: { id: payload.id } });
+  else if (payload.type === 'motion') run('set_motion', { clipIds: [clip.id], [payload.slot ?? (motionPreset(payload.id)?.kind === 'inout' ? 'in' : 'loop')]: { id: payload.id } });
   else {
     // Dropped on the right half of a clip it belongs to the cut after it, which the next clip owns.
     const { track, index } = findClip(getSequence(), clip.id)!;

@@ -110,17 +110,20 @@ export const smartCommands = [
         targets.length = 0;
         for (const track of ctx.editableTracks()) for (const clip of track.clips) if (wanted.has(clip.id)) targets.push({ clip, track, asset: ctx.project.assets[clip.assetId!]! });
       }
-      let tight = false;
       let changed = 0;
-      let previous: { clip: Clip; track: Track } | null = null;
-      for (const { clip, track } of targets.sort((a, b) => a.clip.start - b.clip.start)) {
-        if (previous && previous.clip.assetId !== clip.assetId) tight = false;
-        if (tight) {
-          clip.motionLoop = { id: 'punch-in', duration: clip.duration, strength: input.strength };
-          changed++;
-        } else if (clip.motionLoop?.id === 'punch-in') delete clip.motionLoop;
-        tight = !tight;
-        previous = { clip, track };
+      // Along each track by itself: a cutaway with sound in between must not break the rhythm.
+      for (const track of new Set(targets.map((t) => t.track))) {
+        let tight = false;
+        let previous: Clip | null = null;
+        for (const { clip } of targets.filter((t) => t.track === track).sort((a, b) => a.clip.start - b.clip.start)) {
+          if (previous && previous.assetId !== clip.assetId) tight = false;
+          if (tight) {
+            clip.motionLoop = { id: 'punch-in', duration: clip.duration, strength: input.strength };
+            changed++;
+          } else if (clip.motionLoop?.id === 'punch-in') delete clip.motionLoop;
+          tight = !tight;
+          previous = clip;
+        }
       }
       return { clips: targets.length, punchedIn: changed };
     },

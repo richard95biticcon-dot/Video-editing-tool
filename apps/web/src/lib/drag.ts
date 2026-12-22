@@ -9,7 +9,7 @@ export type DragPayload =
   | { type: 'transition'; id: string }
   | { type: 'effect'; id: string }
   | { type: 'look'; id: string }
-  | { type: 'motion'; id: string }
+  | { type: 'motion'; id: string; slot?: 'in' | 'out' | 'loop' }
   | { type: 'text'; preset: string }
   | { type: 'shape'; shape: string }
   | { type: 'adjustment' }

@@ -6,14 +6,14 @@ import { z } from 'zod';
 import { captionPreset } from '../captions';
 import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges } from '../faces';
-import { keepSafe, safeArea, targetPlatforms } from '../safe';
+import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { speakingSeconds } from '../transcripts';
 import type { AdHook, AdScript, Asset, Clip, ScriptBeat, Sequence } from '../types';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
-import { graphicsCommands } from './graphics';
+import { graphicsCommands, textHeight } from './graphics';
 import { lookCommands } from './look';
 import { smartCommands } from './smart';
 import { structureCommands } from './structure';
@@ -151,6 +151,9 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
   const area = safeArea(seq, targetPlatforms(ctx.project));
   const cutout = ad.product.imageAssetIds.map((id) => assets[id]).find((a) => a && (a.hasAlpha || a.role === 'cutout'));
   const packshot = cutout ?? ad.product.imageAssetIds.map((id) => assets[id]).find(usable);
+  // Text on screen stays above the place where the captions will be.
+  const look = captionPreset(ad.captionPreset);
+  const floor = opts.captions ? keepSafe(look.y, captionHeight(look, seq), area) - captionHeight(look, seq) / 2 - 0.015 : 0.5;
   let at = 0;
   let shotsNeeded = 0;
   const spoken = new Set<string>();
@@ -190,6 +193,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
       const style = preset === 'button' ? { box: { color: brandColors(ctx).accent } } : preset === 'native' || preset === 'quote' ? {} : brandStyle(ctx);
       const text = clipOf(ctx, run(ctx, 'add_text', { text: beat.overlay, at: start, duration: Math.min(length, hold ?? length), preset, y: keepSafe(y, preset === 'button' ? 0.06 : 0.12, area), beat: beat.role, style }));
       text.beat = beat.role;
+      text.transform.y = Math.min(text.transform.y, floor - textHeight(text, seq) / 2);
     }
     if (beat.role === 'cta' && brand.logoAssetId && usable(assets[brand.logoAssetId])) {
       const logo = clipOf(ctx, run(ctx, 'add_clip', { assetId: brand.logoAssetId, at: start, duration: length, role: 'overlay', fit: 'contain' }));
@@ -212,7 +216,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
     else ctx.note('No word timings for the voiceover yet, so captions were left out. Transcribe it and run add_captions.');
   }
   // What nobody has spoken yet is shown at speaking pace, so that an ad can be read and timed before a cent was spent on voices.
-  const written = opts.captions ? unspoken.flatMap((line) => captionPages(line, captionPreset(ad.captionPreset).maxWords)) : [];
+  const written = opts.captions ? unspoken.flatMap((line) => captionPages(line, look.maxWords)) : [];
   if (written.length) run(ctx, 'write_captions', { lines: written, preset: ad.captionPreset, replace: false });
   const angleId = hook?.angleId ?? script.angleId;
   const version = ad.variants.filter((v) => v.scriptId === script.id && v.hookId === (hook?.id ?? null) && v.aspect === aspect).length + 1;

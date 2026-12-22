@@ -79,6 +79,14 @@ export function clearCaptions(ctx: CommandContext, track: Track): boolean {
   return true;
 }
 
+/** The look new captions get: the wanted one, or what the track has, or the brand's. Moved up when the app's buttons would cover them. */
+function styleCaptions(ctx: CommandContext, track: Track, preset: string | undefined): CaptionStyle {
+  if (preset) setTrackPreset(track, preset);
+  const style = (track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset));
+  if (style.y === captionPreset(style.preset).y && clearCaptions(ctx, track)) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
+  return style;
+}
+
 /** Below this the transcriber was guessing, and the caption marks the word for a look. */
 const UNSURE = 0.55;
 
@@ -113,7 +121,7 @@ export function layCaptions(ctx: CommandContext, track: Track, words: (Transcrip
 }
 
 /** A close enough guess at how tall a title is, for placing it. The renderer measures the real thing. */
-function textHeight(clip: Clip, seq: { width: number; height: number }): number {
+export function textHeight(clip: Clip, seq: { width: number; height: number }): number {
   const { text, style, width } = clip.text!;
   const perLine = Math.max(1, Math.floor((width * seq.width) / (style.size * refScale(seq) * (style.uppercase ? 0.66 : 0.54))));
   const lines = text.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil(line.length / perLine)), 0);
@@ -267,17 +275,15 @@ export const graphicsCommands = [
       const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts, input.trackIds);
       if (!words.length) throw new CommandError('Nothing spoken was found on the timeline.', 'Transcribe the speaking media first (transcribe tool), and check that those clips are not muted.');
       const track = captionTrack(ctx);
-      if (input.preset) setTrackPreset(track, input.preset);
-      track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset);
-      if (input.maxWords) track.captionStyle.maxWords = input.maxWords;
-      if (track.captionStyle.y === captionPreset(track.captionStyle.preset).y && clearCaptions(ctx, track)) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
+      const style = styleCaptions(ctx, track, input.preset);
+      if (input.maxWords) style.maxWords = input.maxWords;
       track.clips = [];
-      const ids = layCaptions(ctx, track, words, track.captionStyle.maxWords);
+      const ids = layCaptions(ctx, track, words, style.maxWords);
       if (input.emphasize?.length) {
         const wanted = new Set(input.emphasize.flatMap((w) => w.toLowerCase().split(/\s+/)).map((w) => w.replace(/[^\p{L}\p{N}%$€£]/gu, '')).filter(Boolean));
         for (const clip of track.clips) for (const word of clip.caption!.words) if (wanted.has(word.text.toLowerCase().replace(/[^\p{L}\p{N}%$€£]/gu, ''))) word.emphasis = true;
       }
-      return { trackId: track.id, captions: ids.length, words: words.length, preset: track.captionStyle.preset };
+      return { trackId: track.id, captions: ids.length, words: words.length, preset: style.preset };
     },
   }),
 
@@ -287,8 +293,7 @@ export const graphicsCommands = [
     input: z.object({ lines: z.array(z.object({ text: z.string().min(1), start: z.number().min(0), end: z.number().min(0) })).min(1).max(2000), preset: captionPresetId.optional(), replace: z.boolean().default(true) }),
     run(ctx, input) {
       const track = captionTrack(ctx);
-      if (input.preset) setTrackPreset(track, input.preset);
-      track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset);
+      styleCaptions(ctx, track, input.preset);
       if (input.replace) track.clips = [];
       for (const line of input.lines) {
         const start = ctx.frames(line.start);
