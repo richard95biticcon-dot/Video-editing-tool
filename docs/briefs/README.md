@@ -14,3 +14,4 @@ anything on screen, then the part itself. `docs/STATUS.md` says which parts are 
 | ads.md | Ads studio |
 | settings-export.md | Settings, export window, check before export |
 | local.md | AI that runs free in the browser |
+| second-round.md | The features after the first build: graphics, recording, saved styles, keys, words, following, ad versions, sound |
