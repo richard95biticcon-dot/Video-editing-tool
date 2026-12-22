@@ -1,0 +1,121 @@
+/** Talking to Claude through the local server, which holds the key and keeps count of the cost. */
+import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
+import { BetaMessageStream } from '@anthropic-ai/sdk/lib/BetaMessageStream';
+import type { BetaContentBlockParam, BetaMessage, BetaRawMessageStreamEvent, MessageCreateParamsBase } from '@anthropic-ai/sdk/resources/beta/messages/messages';
+import { CLAUDE_MODELS } from '@cutroom/core';
+import type { z } from 'zod';
+import { ApiFailure, request, toFailure } from '../lib/api';
+import { useApp } from '../state/app';
+import { useProjectStore } from '../state/project';
+import { finishedItems } from './partial';
+
+export type ClaudeBody = Omit<MessageCreateParamsBase, 'model' | 'max_tokens'> & { model?: string; max_tokens?: number };
+
+export interface Listening {
+  /** Names the spend: "copilot", "hooks", "script"… */
+  purpose: string;
+  signal?: AbortSignal;
+  /** The reply so far, each time it grows. */
+  onText?: (soFar: string) => void;
+  onEvent?: (event: BetaRawMessageStreamEvent, soFar: BetaMessage) => void;
+}
+
+/** Ends the stream with a proper error when the server says the reply broke off. */
+function watchForFailure(): TransformStream<Uint8Array, Uint8Array> {
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  let rest = '';
+  const pass = (line: string, out: TransformStreamDefaultController<Uint8Array>) => {
+    if (line.startsWith('{"type":"cutroom-error"')) out.error(toFailure(502, line));
+    else if (line.trim()) out.enqueue(encoder.encode(`${line}\n`));
+  };
+  return new TransformStream({
+    transform(chunk, out) {
+      const lines = (rest + decoder.decode(chunk, { stream: true })).split('\n');
+      rest = lines.pop()!;
+      for (const line of lines) pass(line, out);
+    },
+    flush: (out) => pass(rest, out),
+  });
+}
+
+/** One request, streamed. Resolves with the whole reply; check its `stop_reason`. */
+export async function streamClaude(body: ClaudeBody, { purpose, signal, onText, onEvent }: Listening): Promise<BetaMessage> {
+  const project = useProjectStore.getState().project?.id;
+  const model = body.model ?? useApp.getState().settings?.claudeModel ?? CLAUDE_MODELS[0].id;
+  const response = await request('POST', '/api/ai/claude', { max_tokens: 64_000, ...body, model }, {
+    headers: { 'x-cutroom-purpose': purpose, ...(project ? { 'x-cutroom-project': project } : {}) },
+    ...(signal ? { signal } : {}),
+  });
+  const stream = BetaMessageStream.fromReadableStream(response.body!.pipeThrough(watchForFailure()));
+  if (onText) stream.on('text', (_new, soFar) => onText(soFar));
+  if (onEvent) stream.on('streamEvent', onEvent);
+  try {
+    return await stream.finalMessage();
+  } catch (error) {
+    if (signal?.aborted) throw new DOMException('Stopped', 'AbortError');
+    // The SDK wraps whatever broke the stream.
+    const { cause } = error as Error;
+    if (cause instanceof ApiFailure) throw cause;
+    throw new ApiFailure('vendor', 'The reply from Claude broke off.', 'Try again.', 502);
+  }
+}
+
+/** Why a reply cannot be used, or null when it is fine. */
+export function badEnding(message: BetaMessage): ApiFailure | null {
+  switch (message.stop_reason) {
+    case 'refusal':
+      return new ApiFailure('refused', 'Claude declined to write this.', 'Change the wording or the claim it is about, then try again.', 200);
+    case 'max_tokens':
+    case 'model_context_window_exceeded':
+      return new ApiFailure('too_long', 'The reply was too long and was cut off.', 'Ask for less at once.', 200);
+    default:
+      return null;
+  }
+}
+
+export interface Ask<T> {
+  purpose: string;
+  /** What stays the same between calls: the job, the craft, the rules. Put changing facts in `prompt`, so this part is billed at the cached price. */
+  system: string;
+  prompt: string | BetaContentBlockParam[];
+  schema: z.ZodType<T>;
+  effort?: 'low' | 'medium' | 'high';
+  signal?: AbortSignal;
+  /** Called while the reply arrives with the finished entries of its first list, so results can appear one by one. Not checked against the schema yet. */
+  onItems?: (items: unknown[]) => void;
+}
+
+/** One question whose answer is data in the given shape. */
+export async function ask<T>({ purpose, system, prompt, schema, effort = 'medium', signal, onItems }: Ask<T>): Promise<T> {
+  const { schema: shape } = betaZodOutputFormat(schema as never);
+  let seen = 0;
+  for (let attempt = 1; ; attempt++) {
+    const message = await streamClaude({
+      system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+      messages: [{ role: 'user', content: prompt }],
+      thinking: { type: 'adaptive' },
+      output_config: { effort, format: { type: 'json_schema', schema: shape as Record<string, unknown> } },
+    }, {
+      purpose, ...(signal ? { signal } : {}),
+      ...(onItems ? { onText: (text) => {
+        const items = finishedItems(text);
+        if (items.length === seen) return;
+        seen = items.length;
+        onItems(items);
+      } } : {}),
+    });
+    const bad = badEnding(message);
+    if (bad) throw bad;
+    const text = message.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
+    let data: unknown;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = undefined;
+    }
+    const checked = schema.safeParse(data);
+    if (checked.success && message.stop_reason === 'end_turn') return checked.data;
+    if (attempt === 2) throw new ApiFailure('vendor', 'Claude answered in a shape this app cannot read.', 'Try again.', 200);
+  }
+}

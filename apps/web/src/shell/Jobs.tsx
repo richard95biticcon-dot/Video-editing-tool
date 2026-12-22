@@ -1,10 +1,10 @@
 import type { Job } from '@cutroom/core';
 import { Activity, CircleAlert, Download, RotateCw, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { api } from '../lib/api';
 import { ago, bytes, money } from '../lib/format';
 import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
+import { cancelJob, dismissJob, retryJob } from '../state/tasks';
 import { dismissUpload, useUploads } from '../state/uploads';
 import { openLeft } from '../state/view';
 import { IconButton, Popover, Progress, Tag } from '../ui';
@@ -59,9 +59,9 @@ function JobLine({ job }: { job: Job }) {
       <div>
         <strong title={job.title}>{job.title}</strong>
         {job.kind === 'generate' && <Tag tone="ai">AI</Tag>}
-        {active(job) && <IconButton size="sm" label="Cancel" icon={<X size={13} />} onClick={() => act(api.cancelJob(job.id))} />}
-        {(bad || job.status === 'cancelled') && <IconButton size="sm" label={job.status === 'unknown' ? 'Send it again. This may be charged twice' : 'Try again'} icon={<RotateCw size={12} />} onClick={() => act(api.retryJob(job.id))} />}
-        {!active(job) && <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={() => act(api.dismissJob(job.id))} />}
+        {active(job) && <IconButton size="sm" label="Cancel" icon={<X size={13} />} onClick={() => act(cancelJob(job.id))} />}
+        {(bad || job.status === 'cancelled') && <IconButton size="sm" label={job.status === 'unknown' ? 'Send it again. This may be charged twice' : 'Try again'} icon={<RotateCw size={12} />} onClick={() => act(retryJob(job.id))} />}
+        {!active(job) && <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={() => act(dismissJob(job.id))} />}
       </div>
       {active(job) && <Progress value={job.status === 'queued' ? 0 : job.progress} {...(job.kind === 'generate' ? { tone: 'ai' as const } : {})} />}
       {bad && <p data-bad><CircleAlert size={12} /> {job.error?.message} {job.error?.hint}</p>}

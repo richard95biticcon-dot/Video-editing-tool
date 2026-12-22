@@ -447,7 +447,8 @@ function mergeAsset(asset: Asset, bins: Bin[] = []): void {
   if (Object.keys(fields).length) system('patch_asset', { assetId: asset.id, fields });
 }
 
-function settleJob(job: Job): void {
+/** Puts the result of a finished generation into the clips that were waiting for it. */
+export function settleJob(job: Job): void {
   const { project } = get();
   if (!project || job.projectId !== project.id || job.kind !== 'generate' || job.status === 'queued' || job.status === 'running') return;
   const waitingFor = Object.values(project.sequences).some((seq) => seq.tracks.some((t) => t.clips.some((c) => c.pendingJobId === job.id)));

@@ -1,0 +1,213 @@
+/**
+ * The one way to make media with AI, for buttons, studios and the copilot alike: pick a model, say what it costs, ask when
+ * that is more than the person allows without asking, then start it. Free models that run in this browser go the same way.
+ */
+import type { Asset, Capability, Estimate, GenerateRequest, ModelInfo } from '@cutroom/core';
+import { useMemo } from 'react';
+import { create } from 'zustand';
+import { api, ApiFailure } from '../lib/api';
+import { cutOutFlat, cutOutObject, mattePerson, transcribeHere, type CutPoint, type WhisperSize } from '../local';
+import { jobDone, setJobs, useApp } from '../state/app';
+import { getProject, importAssets, loadTranscript, run } from '../state/project';
+import { runTask, type Work } from '../state/tasks';
+import { importFiles, whenUsable } from '../state/uploads';
+
+export type MakeRequest = Omit<GenerateRequest, 'projectId' | 'approvedUsd'>;
+
+/** What each capability is called where people read it. */
+export const CAPABILITY_NAMES: Record<Capability, string> = {
+  'text-to-image': 'Image', 'edit-image': 'Edit an image', 'remove-background': 'Remove a background', 'upscale-image': 'Sharpen an image',
+  'text-to-video': 'Video', 'image-to-video': 'Animate an image', 'edit-video': 'Restyle a video', 'upscale-video': 'Sharpen a video', 'remove-video-background': 'Remove a video background',
+  lipsync: 'Lip sync', avatar: 'Presenter', voiceover: 'Voiceover', transcribe: 'Transcript', 'sound-effect': 'Sound effect', music: 'Music', 'clean-voice': 'Clean up a voice', 'clone-voice': 'Copy a voice',
+};
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Models
+
+/** Best first: the person's favourite, then the default that has a key, then the rest that can run, then those that need a key. */
+function ranked(models: ModelInfo[], capability: Capability, favourite: string | undefined): ModelInfo[] {
+  const rank = (m: ModelInfo) => (m.available ? 0 : 100) + (m.id === favourite ? -10 : 0) + (m.isDefault ? 0 : 1) + (m.free ? 2 : 0);
+  return models.filter((m) => m.capability === capability).sort((a, b) => rank(a) - rank(b));
+}
+
+export function modelsFor(capability: Capability): ModelInfo[] {
+  const { models, settings } = useApp.getState();
+  return ranked(models ?? [], capability, settings?.defaults[capability]);
+}
+
+/** For pickers. The first one is what runs when nobody chooses. */
+export function useModels(capability: Capability): ModelInfo[] {
+  const models = useApp((s) => s.models);
+  const favourite = useApp((s) => s.settings?.defaults[capability]);
+  return useMemo(() => ranked(models ?? [], capability, favourite), [models, capability, favourite]);
+}
+
+export const canMake = (capability: Capability): boolean => modelsFor(capability).some((m) => m.available);
+
+export function pickModel(capability: Capability, modelId?: string): ModelInfo {
+  const models = modelsFor(capability);
+  const model = modelId ? models.find((m) => m.id === modelId) : models[0];
+  const names = [...new Set(models.map((m) => useApp.getState().settings?.providers.find((p) => p.id === m.provider)?.name ?? m.provider))];
+  if (!model) {
+    throw modelId && models.length
+      ? new ApiFailure('not_found', `There is no model "${modelId}" for this.`, `Use one of: ${models.map((m) => m.id).join(', ')}.`, 404)
+      : new ApiFailure('unsupported', `Nothing here can do this yet: ${CAPABILITY_NAMES[capability].toLowerCase()}.`, undefined, 404);
+  }
+  if (!model.available) throw new ApiFailure('no_key', `${CAPABILITY_NAMES[capability]} needs a key.`, `Connect ${names.join(' or ')} in settings.`, 401);
+  return model;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Price
+
+export async function estimate(request: MakeRequest): Promise<Estimate> {
+  const model = pickModel(request.capability, request.modelId);
+  if (model.inBrowser) return { model, usd: 0, explain: 'Free: this runs in your browser.' };
+  return api.estimate({ ...request, modelId: model.id, projectId: getProject().id });
+}
+
+export interface PriceLine {
+  name: string;
+  usd: number | null;
+  explain: string;
+}
+
+interface PriceQuestion {
+  title: string;
+  lines: PriceLine[];
+  answer: (yes: boolean) => void;
+}
+
+export const usePriceQuestion = create<{ question: PriceQuestion | null }>(() => ({ question: null }));
+
+/** Shows the price and waits for a yes or no. Several at once are one question with a total. */
+export function askPrice(title: string, lines: PriceLine[], signal?: AbortSignal): Promise<boolean> {
+  return new Promise((resolve) => {
+    usePriceQuestion.getState().question?.answer(false);
+    const answer = (yes: boolean) => {
+      signal?.removeEventListener('abort', no);
+      usePriceQuestion.setState({ question: null });
+      resolve(yes);
+    };
+    const no = () => answer(false);
+    signal?.addEventListener('abort', no, { once: true });
+    usePriceQuestion.setState({ question: { title, lines, answer } });
+  });
+}
+
+/** Whether this much may be spent without asking. A price nobody knows is always asked about. */
+export const freely = (usd: number | null): boolean => usd === 0 || (usd !== null && usd <= (useApp.getState().settings?.askAbove ?? 0));
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Making
+
+export interface MakeOptions {
+  /** The price on the button that was pressed. Skips the question unless the real price turned out noticeably higher. */
+  approvedUsd?: number;
+  signal?: AbortSignal;
+  /** Asks in another way than with the dialog. The copilot asks inside the chat. */
+  approve?: (title: string, lines: PriceLine[]) => Promise<boolean>;
+}
+
+export interface Made {
+  /** For add_placeholder and progress. */
+  jobId: string;
+  /** Already in the library, its file still on the way. Null while the browser itself is making it. */
+  asset: Asset | null;
+  estimate: Estimate;
+  /** Resolves when the file is there and can be used. Rejects with a reason a person can read. */
+  done: Promise<Asset>;
+}
+
+/** Starts one generation. Null when the person said no to the price. Throws when it cannot start. */
+export async function make(request: MakeRequest, options: MakeOptions = {}): Promise<Made | null> {
+  const { approvedUsd, signal, approve } = options;
+  const quote = await estimate(request);
+  signal?.throwIfAborted();
+  if (quote.blocked) throw new ApiFailure(quote.blocked.code, quote.blocked.message, quote.blocked.hint, 402);
+  const { model, usd, explain } = quote;
+  const title = request.name || CAPABILITY_NAMES[request.capability];
+  const agreed = approvedUsd !== undefined && usd !== null && usd <= approvedUsd * 1.05 + 0.005;
+  if (!agreed && !freely(usd)) {
+    const lines = [{ name: `${title}, ${model.name}`, usd, explain }];
+    const yes = await (approve ? approve(title, lines) : askPrice(title, lines, signal));
+    signal?.throwIfAborted();
+    if (!yes) return null;
+  }
+  const full: MakeRequest = { ...request, modelId: model.id };
+  if (model.inBrowser) return { ...makeHere(model.id, full, title, signal), asset: null, estimate: quote };
+
+  const projectId = getProject().id;
+  const { job, asset } = await api.generate({ ...full, projectId, ...(usd === null ? {} : { approvedUsd: usd }) });
+  setJobs([job]);
+  importAssets([asset], []);
+  const done = jobDone(job.id, signal).then(async () => {
+    if (request.capability === 'transcribe') await loadTranscript(asset.id);
+    return whenUsable(asset.id, signal);
+  });
+  // Whoever does not wait for it still sees the failure in the task list.
+  done.catch(() => {});
+  return { jobId: job.id, asset, estimate: quote, done };
+}
+
+/** Starts one generation and waits for the result. */
+export async function makeAndWait(request: MakeRequest, options: MakeOptions = {}): Promise<Asset | null> {
+  return (await (await make(request, options))?.done) ?? null;
+}
+
+/** "0.5,0.4; -0.1,0.9": points to keep, and with a minus in front, points to leave out. */
+export function parsePoints(text: string): CutPoint[] {
+  return text.split(';').flatMap((part) => {
+    const keep = !part.trim().startsWith('-');
+    const [x, y] = part.replace('-', '').split(',').map(Number);
+    return x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y) ? [{ x, y, keep }] : [];
+  });
+}
+
+function source(request: MakeRequest): Asset {
+  const { image, video, audio } = request.inputs ?? {};
+  const id = image ?? video ?? audio;
+  const asset = id ? getProject().assets[id] : undefined;
+  if (!asset) throw new ApiFailure('invalid', 'This needs something to work on.', 'Pick it from your library first.', 422);
+  return asset;
+}
+
+function makeHere(modelId: string, request: MakeRequest, title: string, signal?: AbortSignal): Pick<Made, 'jobId' | 'done'> {
+  const asset = source(request);
+  const { params = {} } = request;
+  const keepPicture = async (blob: Blob): Promise<Asset> => {
+    const name = request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`;
+    const [made] = await importFiles([{ file: new File([blob], `${name}.png`, { type: 'image/png' }) }], { role: request.role ?? 'cutout', binId: request.binId ?? asset.binId });
+    if (!made) throw new ApiFailure('browser', 'The cutout could not be saved.', undefined, 0);
+    return made;
+  };
+  const work = async (tools: Work): Promise<Asset> => {
+    switch (modelId) {
+      case 'local/whisper': {
+        const transcript = await transcribeHere(asset, { ...(params.language && params.language !== 'auto' ? { language: String(params.language) } : {}), ...(params.size ? { size: params.size as WhisperSize } : {}) }, tools);
+        await api.saveTranscript(getProject().id, asset.id, transcript);
+        await loadTranscript(asset.id);
+        return getProject().assets[asset.id] ?? asset;
+      }
+      case 'local/flat-background':
+        return keepPicture(await cutOutFlat(asset, params.tolerance === undefined ? {} : { tolerance: Number(params.tolerance) }, tools));
+      case 'local/magic-cut':
+        return keepPicture(await cutOutObject(asset, parsePoints(String(params.points ?? '0.5,0.5')), tools));
+      case 'local/person-matte': {
+        const matte = await mattePerson(asset, tools);
+        const result = await api.cutout(getProject().id, asset.id, matte, request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`, { signal: tools.signal });
+        importAssets(result.assets, result.bins);
+        return whenUsable(result.assets[0]!.id, tools.signal);
+      }
+      default:
+        throw new ApiFailure('unsupported', `"${modelId}" cannot run in this browser.`, undefined, 0);
+    }
+  };
+  const task = runTask({ title, kind: request.capability === 'transcribe' ? 'transcribe' : 'generate', modelId, ...(signal ? { signal } : {}) }, work, (made) => made.id);
+  const done = task.done.then((made) => {
+    if (request.tags?.length) run('set_asset', { assetIds: [made.id], tags: [...new Set([...made.tags, ...request.tags])] });
+    return made;
+  });
+  done.catch(() => {});
+  return { jobId: task.jobId, done };
+}

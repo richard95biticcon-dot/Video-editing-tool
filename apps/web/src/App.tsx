@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { PriceDialog } from './ai/PriceDialog';
+import { APP_NAME } from './brand';
 import { Home } from './home/Home';
 import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
@@ -28,6 +30,7 @@ export function App() {
           </Suspense>
         )}
         <ShortcutsDialog />
+        <PriceDialog />
       </ErrorBoundary>
       <Toasts />
     </OverlayProvider>
@@ -53,7 +56,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
   useEffect(() => {
     if (name) document.title = name;
     return () => {
-      document.title = 'Cutroom';
+      document.title = APP_NAME;
     };
   }, [name]);
 

@@ -1,0 +1,84 @@
+/**
+ * Slow work that runs in this window instead of on the server, such as transcribing with a model in the browser. It shows
+ * up in the task list like any other job, and can be cancelled and tried again the same way.
+ */
+import type { Job, JobKind } from '@cutroom/core';
+import { api, ApiFailure } from '../lib/api';
+import { useApp } from './app';
+import { getProject, settleJob } from './project';
+
+export interface Work {
+  signal: AbortSignal;
+  /** 0..1, or null while it cannot be measured. */
+  progress: (value: number | null, message?: string) => void;
+}
+
+interface Running {
+  stop: AbortController;
+  again: () => void;
+}
+
+const here = new Map<string, Running>();
+let nextId = 1;
+
+const put = (job: Job): void => useApp.setState((s) => ({ jobs: { ...s.jobs, [job.id]: job } }));
+
+/** Starts the work and returns at once. `done` rejects with a reason a person can read. */
+export function runTask<T>(fields: { title: string; kind: JobKind; assetId?: string; modelId?: string; signal?: AbortSignal }, work: (tools: Work) => Promise<T>, assetOf?: (result: T) => string): { jobId: string; done: Promise<T> } {
+  const { signal, ...rest } = fields;
+  const jobId = `here_${nextId++}`;
+  const projectId = getProject().id;
+  const attempt = async (): Promise<T> => {
+    const stop = new AbortController();
+    signal?.addEventListener('abort', () => stop.abort(signal.reason), { once: true, signal: stop.signal });
+    if (signal?.aborted) stop.abort(signal.reason);
+    here.set(jobId, { stop, again: () => void attempt().catch(() => {}) });
+    let job: Job = { ...rest, id: jobId, projectId, status: 'running', progress: null, provider: 'local', createdAt: Date.now(), updatedAt: Date.now(), costUsd: 0 };
+    const change = (next: Partial<Job>) => put((job = { ...job, ...next, updatedAt: Date.now() }));
+    put(job);
+    try {
+      const result = await work({ signal: stop.signal, progress: (progress, message) => !stop.signal.aborted && change({ progress, ...(message ? { message } : {}) }) });
+      stop.signal.throwIfAborted();
+      change({ status: 'done', progress: 1, ...(assetOf ? { assetId: assetOf(result) } : {}) });
+      return result;
+    } catch (error) {
+      if (stop.signal.aborted) change({ status: 'cancelled' });
+      else {
+        const { code = 'browser', message, hint } = error as Partial<ApiFailure>;
+        change({ status: 'failed', error: { code, message: message ?? 'This did not work in your browser.', ...(hint ? { hint } : {}) } });
+      }
+      throw error;
+    } finally {
+      settleJob(job);
+    }
+  };
+  return { jobId, done: attempt() };
+}
+
+export async function cancelJob(id: string): Promise<void> {
+  const local = here.get(id);
+  if (local) local.stop.abort(new DOMException('Cancelled', 'AbortError'));
+  else await api.cancelJob(id);
+}
+
+export async function retryJob(id: string): Promise<void> {
+  const local = here.get(id);
+  if (local) local.again();
+  else await api.retryJob(id);
+}
+
+export async function dismissJob(id: string): Promise<void> {
+  if (!here.delete(id)) {
+    await api.dismissJob(id);
+    return;
+  }
+  useApp.setState((s) => {
+    const { [id]: _gone, ...jobs } = s.jobs;
+    return { jobs };
+  });
+}
+
+/** Closing the window would lose what is running in it. */
+window.addEventListener('beforeunload', (event) => {
+  if ([...here.keys()].some((id) => useApp.getState().jobs[id]?.status === 'running')) event.preventDefault();
+});
