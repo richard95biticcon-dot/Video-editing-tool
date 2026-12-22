@@ -1,0 +1,92 @@
+import type { Job } from '@cutroom/core';
+import { Activity, CircleAlert, Download, RotateCw, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { api } from '../lib/api';
+import { ago, bytes, money } from '../lib/format';
+import { showError, toast, useApp } from '../state/app';
+import { useProject } from '../state/project';
+import { dismissUpload, useUploads } from '../state/uploads';
+import { openLeft } from '../state/view';
+import { IconButton, Popover, Progress, Tag } from '../ui';
+import css from './shell.module.css';
+
+const active = (job: Job): boolean => job.status === 'queued' || job.status === 'running';
+const act = (work: Promise<unknown>) => void work.catch(showError);
+
+export function JobsButton() {
+  const projectId = useProject((p) => p.id);
+  const all = useApp((s) => s.jobs);
+  const uploads = useUploads((s) => s.items);
+  const jobs = Object.values(all).filter((j) => j.projectId === projectId).sort((a, b) => b.createdAt - a.createdAt);
+  // Import steps are only worth a line while they run or when they fail; the media itself shows the result.
+  const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'generate' || j.kind === 'transcribe').slice(0, 60);
+  const running = jobs.filter(active).length + uploads.filter((u) => !u.error).length;
+  useNews(jobs);
+  return (
+    <Popover
+      align="end"
+      width={360}
+      trigger={
+        <button type="button" className={css.jobsButton} data-busy={running > 0 || undefined} aria-label={running ? `${running} tasks running` : 'Tasks'}>
+          <Activity size={15} />
+          {running > 0 && <b>{running}</b>}
+        </button>
+      }
+    >
+      <div className={css.jobs}>
+        <h3>Tasks</h3>
+        {!listed.length && !uploads.length && <p>Uploads, AI generations and exports appear here while they run.</p>}
+        {uploads.map((u) => (
+          <article key={u.id}>
+            <div>
+              <strong title={u.name}>{u.name}</strong>
+              <IconButton size="sm" label={u.error ? 'Dismiss' : 'Cancel this upload'} icon={<X size={13} />} onClick={() => (u.error ? dismissUpload(u.id) : u.cancel())} />
+            </div>
+            {u.error ? <p data-bad>{u.error}</p> : <Progress value={u.progress} />}
+          </article>
+        ))}
+        {listed.map((job) => <JobLine key={job.id} job={job} />)}
+      </div>
+    </Popover>
+  );
+}
+
+function JobLine({ job }: { job: Job }) {
+  const bad = job.status === 'failed' || job.status === 'unknown';
+  const cost = job.costUsd ?? job.estimateUsd;
+  return (
+    <article>
+      <div>
+        <strong title={job.title}>{job.title}</strong>
+        {job.kind === 'generate' && <Tag tone="ai">AI</Tag>}
+        {active(job) && <IconButton size="sm" label="Cancel" icon={<X size={13} />} onClick={() => act(api.cancelJob(job.id))} />}
+        {(bad || job.status === 'cancelled') && <IconButton size="sm" label={job.status === 'unknown' ? 'Send it again. This may be charged twice' : 'Try again'} icon={<RotateCw size={12} />} onClick={() => act(api.retryJob(job.id))} />}
+        {!active(job) && <IconButton size="sm" label="Remove from this list" icon={<X size={13} />} onClick={() => act(api.dismissJob(job.id))} />}
+      </div>
+      {active(job) && <Progress value={job.status === 'queued' ? 0 : job.progress} {...(job.kind === 'generate' ? { tone: 'ai' as const } : {})} />}
+      {bad && <p data-bad><CircleAlert size={12} /> {job.error?.message} {job.error?.hint}</p>}
+      {job.status === 'done' && job.downloadUrl ? (
+        <a href={job.downloadUrl} download={job.fileName}><Download size={13} /> {job.fileName}{job.sizeBytes ? ` (${bytes(job.sizeBytes)})` : ''}</a>
+      ) : (
+        <small>
+          {active(job) ? (job.message ?? (job.status === 'queued' ? 'Waiting for its turn' : 'Working')) : job.status === 'cancelled' ? 'Cancelled' : job.status === 'done' ? `Done ${ago(job.updatedAt)}` : ''}
+          {cost ? `${active(job) || job.status === 'done' ? ' · ' : ''}${job.costUsd === undefined ? 'about ' : ''}${money(cost)}` : ''}
+        </small>
+      )}
+    </article>
+  );
+}
+
+/** Tells the user when something they were waiting for is ready or has failed. */
+function useNews(jobs: Job[]): void {
+  const seen = useRef(new Map<string, Job['status']>());
+  useEffect(() => {
+    for (const job of jobs) {
+      const before = seen.current.get(job.id);
+      seen.current.set(job.id, job.status);
+      if (!before || before === job.status) continue;
+      if (job.status === 'failed' || job.status === 'unknown') toast(`${job.title} did not finish.`, { tone: 'error', detail: [job.error?.message, job.error?.hint].filter(Boolean).join(' ') });
+      else if (job.status === 'done' && job.kind === 'generate') toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
+    }
+  }, [jobs]);
+}

@@ -322,6 +322,7 @@
 }
 
 .transport {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -395,4 +396,16 @@
   background: var(--bg-3);
   border-radius: 2px;
   overflow: hidden;
+}
+
+@container (max-width: 640px) {
+  .length,
+  .meter {
+    display: none;
+  }
+}
+@container (max-width: 560px) {
+  .volume {
+    display: none;
+  }
 }

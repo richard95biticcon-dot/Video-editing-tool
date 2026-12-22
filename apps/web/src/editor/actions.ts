@@ -6,6 +6,8 @@ import { toast } from '../state/app';
 import { getProject, getSequence, run, runTogether, select, useProjectStore } from '../state/project';
 import { clipUnderPlayhead, currentFrame, currentSeconds, seek } from '../state/transport';
 import { useView } from '../state/view';
+import { HEADER, MAX_ZOOM, MIN_ZOOM } from './timeline/geometry';
+import { getScroller } from './timeline/view';
 
 export const selectedIds = (): string[] => useProjectStore.getState().selection;
 
@@ -194,8 +196,10 @@ export function addToTimeline(assetIds: string[], mode: 'place' | 'insert' | 'ov
 }
 
 export function zoomToFit(): void {
-  const width = document.querySelector('[data-timeline-lanes]')?.clientWidth ?? 800;
+  const scroller = getScroller();
   const seq = getSequence();
   const length = sequenceDuration(seq) / exactFps(seq.fps);
-  if (length) useView.setState({ zoom: Math.min(400, Math.max(0.5, (width - 60) / length)) });
+  if (!length || !scroller) return;
+  useView.setState({ zoom: Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, (scroller.clientWidth - HEADER - 60) / length)) });
+  scroller.scrollLeft = 0;
 }

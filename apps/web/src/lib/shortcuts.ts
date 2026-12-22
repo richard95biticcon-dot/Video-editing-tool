@@ -30,6 +30,8 @@ export function comboOf(event: KeyboardEvent): string {
 
 const PRINT: Record<string, string> = { mod: mac ? '⌘' : 'Ctrl', shift: mac ? '⇧' : 'Shift', alt: mac ? '⌥' : 'Alt', ctrl: 'Ctrl', left: '←', right: '→', up: '↑', down: '↓', space: 'Space', del: '⌫', esc: 'Esc', enter: '↵', home: 'Home', end: 'End' };
 export const printKeys = (keys: string): string[] => keys.split('+').map((k) => PRINT[k] ?? k.toUpperCase());
+/** "⌘Z" on a Mac, "Ctrl+Z" elsewhere. */
+export const printCombo = (keys: string): string => printKeys(keys).join(mac ? '' : '+');
 
 const typing = (target: EventTarget | null): boolean => target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) && !(target instanceof HTMLInputElement && /^(checkbox|radio|button|range)$/.test(target.type));
 

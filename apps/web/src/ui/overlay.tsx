@@ -1,9 +1,11 @@
 import { Check, ChevronDown, CircleAlert, CircleCheck, Info, Sparkles, X } from 'lucide-react';
 import { ContextMenu, Dialog as RDialog, DropdownMenu, Popover as RPopover, Select as RSelect, Tooltip } from 'radix-ui';
-import { Fragment, type ReactElement, type ReactNode } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
+import { printCombo } from '../lib/shortcuts';
 import { closeToast, useApp } from '../state/app';
 import css from './overlay.module.css';
 
+/** `shortcut` is written as in the shortcut tables, e.g. "mod+shift+z". */
 export function Tip({ label, shortcut, side = 'bottom', children }: { label: ReactNode; shortcut?: string; side?: 'top' | 'bottom' | 'left' | 'right'; children: ReactElement }) {
   return (
     <Tooltip.Root>
@@ -11,7 +13,7 @@ export function Tip({ label, shortcut, side = 'bottom', children }: { label: Rea
       <Tooltip.Portal>
         <Tooltip.Content className={css.tip} side={side} sideOffset={6} collisionPadding={8}>
           {label}
-          {shortcut && <kbd>{shortcut}</kbd>}
+          {shortcut && <kbd>{printCombo(shortcut)}</kbd>}
         </Tooltip.Content>
       </Tooltip.Portal>
     </Tooltip.Root>
@@ -94,19 +96,21 @@ function renderEntries(entries: MenuEntry[], M: typeof DropdownMenu | typeof Con
       <M.Item key={i} className={css.item} data-tone={entry.tone} disabled={entry.disabled} onSelect={entry.run}>
         {entry.checked !== undefined ? entry.checked ? <Check size={14} /> : <i style={{ width: 14 }} /> : entry.icon}
         <span>{entry.label}</span>
-        {entry.shortcut && <kbd>{entry.shortcut}</kbd>}
+        {entry.shortcut && <kbd>{printCombo(entry.shortcut)}</kbd>}
       </M.Item>
     );
   });
 }
 
+/** `entries` may be a function; it runs once, each time the menu opens. */
 export function Menu({ trigger, entries, align = 'start', side = 'bottom' }: { trigger: ReactElement; entries: MenuEntry[] | (() => MenuEntry[]); align?: 'start' | 'center' | 'end'; side?: 'top' | 'bottom' | 'left' | 'right' }) {
+  const [made, setMade] = useState<MenuEntry[]>([]);
   return (
-    <DropdownMenu.Root modal={false}>
+    <DropdownMenu.Root modal={false} onOpenChange={(open) => open && typeof entries === 'function' && setMade(entries())}>
       <DropdownMenu.Trigger asChild>{trigger}</DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content className={css.menu} align={align} side={side} sideOffset={5} collisionPadding={8} onCloseAutoFocus={(e) => e.preventDefault()}>
-          <Entries entries={entries} M={DropdownMenu} />
+          {renderEntries(typeof entries === 'function' ? made : entries, DropdownMenu)}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
@@ -115,20 +119,23 @@ export function Menu({ trigger, entries, align = 'start', side = 'bottom' }: { t
 
 /** Right-click menu for whatever it wraps. `entries` is only worked out when it opens. */
 export function RightClick({ children, entries, onOpen }: { children: ReactElement; entries: () => MenuEntry[]; onOpen?: (open: boolean) => void }) {
+  const [made, setMade] = useState<MenuEntry[]>([]);
   return (
-    <ContextMenu.Root modal={false} {...(onOpen ? { onOpenChange: onOpen } : {})}>
+    <ContextMenu.Root
+      modal={false}
+      onOpenChange={(open) => {
+        if (open) setMade(entries());
+        onOpen?.(open);
+      }}
+    >
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
       <ContextMenu.Portal>
         <ContextMenu.Content className={css.menu} collisionPadding={8}>
-          <Entries entries={entries} M={ContextMenu} />
+          {renderEntries(made, ContextMenu)}
         </ContextMenu.Content>
       </ContextMenu.Portal>
     </ContextMenu.Root>
   );
-}
-
-function Entries({ entries, M }: { entries: MenuEntry[] | (() => MenuEntry[]); M: typeof DropdownMenu | typeof ContextMenu }) {
-  return <Fragment>{renderEntries(typeof entries === 'function' ? entries() : entries, M)}</Fragment>;
 }
 
 export interface SelectOption {

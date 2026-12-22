@@ -10,7 +10,7 @@
   align-items: center;
   max-width: 260px;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
-  animation: fade 90ms;
+  animation: var(--fade);
   z-index: 100;
   text-wrap: pretty;
 }
@@ -22,7 +22,7 @@
   position: fixed;
   inset: 0;
   background: rgb(5 6 8 / 0.66);
-  animation: fade 120ms;
+  animation: var(--fade);
   z-index: 50;
 }
 .dialog {
@@ -37,7 +37,7 @@
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  animation: rise 160ms var(--ease);
+  animation: var(--rise);
   z-index: 51;
   outline: none;
 }
@@ -81,7 +81,7 @@
   border-radius: 9px;
   box-shadow: var(--shadow);
   z-index: 60;
-  animation: fade 80ms;
+  animation: var(--fade);
 }
 .popover {
   padding: 12px;
@@ -230,7 +230,7 @@
   background: var(--bg-3);
   border-radius: 9px;
   box-shadow: var(--shadow);
-  animation: rise 160ms var(--ease);
+  animation: var(--rise);
 }
 .toast > svg {
   flex: none;

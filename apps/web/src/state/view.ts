@@ -11,6 +11,8 @@ interface ViewState {
   leftOpen: boolean;
   leftWidth: number;
   rightTab: RightTab;
+  /** The copilot beside the Ads and Clips studios. In the editor it is a tab. */
+  copilotOpen: boolean;
   rightWidth: number;
   timelineHeight: number;
   /** Pixels per second. */
@@ -30,7 +32,7 @@ interface ViewState {
 export const useView = create<ViewState>()(
   persist(
     (): ViewState => ({
-      leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', rightWidth: 330, timelineHeight: 340,
+      leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, rightWidth: 330, timelineHeight: 340,
       zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1,
     }),
     { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, overlay: _overlay, ...rest }) => rest },

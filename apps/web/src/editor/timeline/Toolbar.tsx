@@ -15,13 +15,13 @@ import css from './timeline.module.css';
 import { zoomTo } from './view';
 
 export const TOOLS: { id: Tool; label: string; about: string; shortcut: string; icon: ReactNode }[] = [
-  { id: 'select', label: 'Select', about: 'Move and trim clips', shortcut: 'V', icon: <MousePointer2 size={15} /> },
-  { id: 'blade', label: 'Blade', about: 'Click to cut; Shift cuts every track', shortcut: 'B', icon: <Scissors size={15} /> },
-  { id: 'forward', label: 'Select forward', about: 'Everything from here on', shortcut: 'A', icon: <ArrowRightFromLine size={15} /> },
-  { id: 'roll', label: 'Roll', about: 'Move a cut without changing the length', shortcut: 'N', icon: <SplitSquareHorizontal size={15} /> },
-  { id: 'slip', label: 'Slip', about: 'Show a different part of the shot', shortcut: 'Y', icon: <MoveHorizontal size={15} /> },
-  { id: 'slide', label: 'Slide', about: 'Move a clip between its neighbours', shortcut: 'U', icon: <UnfoldHorizontal size={15} /> },
-  { id: 'stretch', label: 'Stretch', about: 'Drag the end to change speed', shortcut: 'R', icon: <StretchHorizontal size={15} /> },
+  { id: 'select', label: 'Select', about: 'Move and trim clips', shortcut: 'v', icon: <MousePointer2 size={15} /> },
+  { id: 'blade', label: 'Blade', about: 'Click to cut; Shift cuts every track', shortcut: 'b', icon: <Scissors size={15} /> },
+  { id: 'forward', label: 'Select forward', about: 'Everything from here on', shortcut: 'a', icon: <ArrowRightFromLine size={15} /> },
+  { id: 'roll', label: 'Roll', about: 'Move a cut without changing the length', shortcut: 'n', icon: <SplitSquareHorizontal size={15} /> },
+  { id: 'slip', label: 'Slip', about: 'Show a different part of the shot', shortcut: 'y', icon: <MoveHorizontal size={15} /> },
+  { id: 'slide', label: 'Slide', about: 'Move a clip between its neighbours', shortcut: 'u', icon: <UnfoldHorizontal size={15} /> },
+  { id: 'stretch', label: 'Stretch', about: 'Drag the end to change speed', shortcut: 'r', icon: <StretchHorizontal size={15} /> },
 ];
 
 export function Toolbar() {
@@ -36,20 +36,20 @@ export function Toolbar() {
       <i />
       {TOOLS.map((t) => <IconButton key={t.id} label={`${t.label}: ${t.about}`} shortcut={t.shortcut} icon={t.icon} on={tool === t.id} onClick={() => setView({ tool: t.id })} />)}
       <i />
-      <IconButton label="Split at the playhead" shortcut="S" icon={<Scissors size={15} style={{ transform: 'rotate(-90deg)' }} />} onClick={() => split()} />
-      <IconButton label="Add a transition" shortcut="T" icon={<Diamond size={15} />} onClick={() => addTransition()} />
-      <IconButton label="Add a marker" shortcut="M" icon={<Flag size={15} />} onClick={addMarker} />
-      <IconButton label="Delete" shortcut="⌫" icon={<Trash2 size={15} />} disabled={!anything} onClick={() => remove(false)} />
+      <IconButton label="Split at the playhead" shortcut="s" icon={<Scissors size={15} style={{ transform: 'rotate(-90deg)' }} />} onClick={() => split()} />
+      <IconButton label="Add a transition" shortcut="t" icon={<Diamond size={15} />} onClick={() => addTransition()} />
+      <IconButton label="Add a marker" shortcut="m" icon={<Flag size={15} />} onClick={addMarker} />
+      <IconButton label="Delete" shortcut="del" icon={<Trash2 size={15} />} disabled={!anything} onClick={() => remove(false)} />
       <div className={css.spacer} />
-      <IconButton label={ripple ? 'Later clips follow when you trim' : 'Later clips stay when you trim'} shortcut="Q" icon={<Rows3 size={15} />} on={ripple} onClick={() => setView({ rippleTrim: !ripple })} />
-      <IconButton label="Snapping" shortcut="⇧S" icon={<Magnet size={15} />} on={snapping} onClick={() => setView({ snapping: !snapping })} />
+      <IconButton label={ripple ? 'Later clips follow when you trim' : 'Later clips stay when you trim'} shortcut="q" icon={<Rows3 size={15} />} on={ripple} onClick={() => setView({ rippleTrim: !ripple })} />
+      <IconButton label="Snapping" shortcut="shift+s" icon={<Magnet size={15} />} on={snapping} onClick={() => setView({ snapping: !snapping })} />
       <i />
-      <IconButton label="Zoom out" shortcut="−" icon={<ZoomOut size={15} />} onClick={() => zoomTo(zoom / 1.4, undefined, currentFrame())} />
+      <IconButton label="Zoom out" shortcut="-" icon={<ZoomOut size={15} />} onClick={() => zoomTo(zoom / 1.4, undefined, currentFrame())} />
       <div className={css.zoom}>
         <Slider label="Timeline zoom" value={Math.log(zoom)} min={Math.log(MIN_ZOOM)} max={Math.log(MAX_ZOOM)} step={0.01} onChange={(v) => zoomTo(Math.exp(v), undefined, currentFrame())} />
       </div>
       <IconButton label="Zoom in" shortcut="=" icon={<ZoomIn size={15} />} onClick={() => zoomTo(zoom * 1.4, undefined, currentFrame())} />
-      <IconButton label="Fit everything" shortcut="⇧Z" icon={<Maximize2 size={15} />} onClick={zoomToFit} />
+      <IconButton label="Fit everything" shortcut="shift+z" icon={<Maximize2 size={15} />} onClick={zoomToFit} />
     </div>
   );
 }

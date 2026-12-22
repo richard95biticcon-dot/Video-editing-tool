@@ -19,6 +19,8 @@ interface Props {
   from: number;
   to: number;
   selected: boolean;
+  /** Covered by a transition at the start, in pixels. The name begins after it. */
+  lead: number;
 }
 
 function speedLabel(clip: Clip): string | null {
@@ -33,7 +35,7 @@ function label(clip: Clip, nested: Sequence | undefined): string {
   return nested?.name ?? clip.name;
 }
 
-export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps, ppf, height, from, to, selected }: Props) {
+export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps, ppf, height, from, to, selected, lead }: Props) {
   const width = clip.duration * ppf;
   const inner = height - 4;
   const slim = height < 40 || !asset;
@@ -60,8 +62,8 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       onPointerDown={(e) => pressClip(e, clip, track)}
     >
       {asset && !offline && inner > 10 && to > from && <ClipPicture clip={clip} asset={asset} fps={fps} ppf={ppf} height={inner} from={from} to={to} />}
-      {width > 26 && (
-        <div className={css.title} style={from > 0 ? { left: from } : undefined}>
+      {width - lead > 26 && (
+        <div className={css.title} style={from > 0 || lead > 0 ? { left: Math.max(from, lead) } : undefined}>
           {clip.origin === 'ai' && <Sparkles size={11} className={css.made} aria-label="Made by AI" />}
           {waiting ? <PendingLabel jobId={waiting} name={clip.name} /> : <span>{missing ? `Needs media: ${clip.name}` : offline ? `Missing: ${clip.name}` : label(clip, nested)}</span>}
           {clip.speed === 0 && <Snowflake size={11} aria-label="Frozen" />}

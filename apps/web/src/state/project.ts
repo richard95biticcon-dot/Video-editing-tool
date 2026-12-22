@@ -1,5 +1,6 @@
 import {
   CommandError,
+  EDITABLE_ASSET_FIELDS,
   allClips,
   emptyHistory,
   findClip,
@@ -434,8 +435,7 @@ export const importAssets = (assets: Asset[], bins: Bin[]): void => {
   if (assets.length || bins.length) system('add_assets', { assets, bins });
 };
 
-/** Things a person edits stay as they are in the open project; everything else is the server's to say. */
-const MINE = new Set(['name', 'tags', 'role', 'description', 'favorite', 'binId']);
+const MINE = new Set<string>(EDITABLE_ASSET_FIELDS);
 
 function mergeAsset(asset: Asset, bins: Bin[] = []): void {
   const current = get().project?.assets[asset.id];

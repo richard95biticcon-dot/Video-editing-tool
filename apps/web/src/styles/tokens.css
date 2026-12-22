@@ -44,4 +44,10 @@
   --font: 'Inter Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* CSS Modules rename animation names, so a module can only reach the shared keyframes in base.css through these. */
+  --fade: fade 100ms;
+  --rise: rise 160ms var(--ease);
+  --spin: spin 0.7s linear infinite;
+  --sheen: sheen 1.6s linear infinite;
 }

@@ -30,11 +30,11 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
   const joined = !!previous && clipEnd(previous) === clip.start;
   const copied = copiedClips()[0];
   return [
-    { label: 'Split at playhead', shortcut: 'S', disabled: !inside, run: () => split() },
-    { label: 'Copy', shortcut: '⌘C', run: () => void copy() },
-    { label: 'Cut', shortcut: '⌘X', run: cut },
-    { label: 'Duplicate', shortcut: '⌘D', run: duplicate },
-    { label: 'Paste look', shortcut: '⌘⇧V', disabled: !copied || ids.includes(copied.id), run: () => pasteAttributes() },
+    { label: 'Split at playhead', shortcut: 's', disabled: !inside, run: () => split() },
+    { label: 'Copy', shortcut: 'mod+c', run: () => void copy() },
+    { label: 'Cut', shortcut: 'mod+x', run: cut },
+    { label: 'Duplicate', shortcut: 'mod+d', run: duplicate },
+    { label: 'Paste look', shortcut: 'mod+shift+v', disabled: !copied || ids.includes(copied.id), run: () => pasteAttributes() },
     'line',
     timed && !many && { label: 'Speed', items: [
       ...SPEEDS.map((s): MenuEntry => ({ label: `${s * 100}%`, checked: !clip.ramp && clip.speed === s, run: () => void run('set_speed', { clipId: clip.id, speed: s }) })),
@@ -58,10 +58,10 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
     { label: 'Ask the AI about this clip', tone: 'ai', run: () => setView({ rightTab: 'copilot' }) },
     'line',
     { label: 'Select everything after', run: () => selectForward(clip, null) },
-    { label: clip.enabled ? 'Turn off' : 'Turn on', shortcut: '⇧E', run: toggleEnabled },
-    (asset?.hasAudio || clip.kind === 'sequence') && { label: clip.audio.muted ? 'Unmute' : 'Mute', shortcut: '⇧M', run: toggleMuted },
-    { label: 'Delete', shortcut: '⌫', tone: 'danger', run: () => remove(false) },
-    { label: 'Delete and close gap', shortcut: '⇧⌫', tone: 'danger', run: () => remove(true) },
+    { label: clip.enabled ? 'Turn off' : 'Turn on', shortcut: 'shift+e', run: toggleEnabled },
+    (asset?.hasAudio || clip.kind === 'sequence') && { label: clip.audio.muted ? 'Unmute' : 'Mute', shortcut: 'shift+m', run: toggleMuted },
+    { label: 'Delete', shortcut: 'del', tone: 'danger', run: () => remove(false) },
+    { label: 'Delete and close gap', shortcut: 'shift+del', tone: 'danger', run: () => remove(true) },
   ];
 }
 
@@ -70,7 +70,7 @@ function gapMenu(track: Track | undefined, frame: number): MenuEntry[] {
   const after = track?.clips.find((c) => c.start > frame);
   const gap = track && after ? { start: secondsOf(before ? clipEnd(before) : 0), end: secondsOf(after.start) } : null;
   return [
-    { label: 'Paste here', shortcut: '⌘V', disabled: !canPaste(), run: () => {
+    { label: 'Paste here', shortcut: 'mod+v', disabled: !canPaste(), run: () => {
       seek(frame);
       paste();
     } },
@@ -126,11 +126,11 @@ function markerMenu(id: string): MenuEntry[] {
 const rulerMenu = (frame: number): MenuEntry[] => {
   const { inPoint, outPoint } = getSequence();
   return [
-    { label: 'Set in point here', shortcut: 'I', run: () => void run('set_range', { in: secondsOf(frame) }) },
-    { label: 'Set out point here', shortcut: 'O', run: () => void run('set_range', { out: secondsOf(frame) }) },
-    { label: 'Clear in and out', shortcut: '⇧X', disabled: inPoint === null && outPoint === null, run: () => markRange('clear') },
+    { label: 'Set in point here', shortcut: 'i', run: () => void run('set_range', { in: secondsOf(frame) }) },
+    { label: 'Set out point here', shortcut: 'o', run: () => void run('set_range', { out: secondsOf(frame) }) },
+    { label: 'Clear in and out', shortcut: 'shift+x', disabled: inPoint === null && outPoint === null, run: () => markRange('clear') },
     'line',
-    { label: 'Add marker here', shortcut: 'M', run: () => void run('add_marker', { at: secondsOf(frame) }) },
+    { label: 'Add marker here', shortcut: 'm', run: () => void run('add_marker', { at: secondsOf(frame) }) },
     { label: 'Keyboard shortcuts', shortcut: '?', run: () => useApp.setState({ shortcutsOpen: true }) },
   ];
 };

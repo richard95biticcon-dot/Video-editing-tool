@@ -246,7 +246,7 @@
 }
 .clip[data-pending] {
   background: linear-gradient(100deg, #2b2745 40%, #4a4180 50%, #2b2745 60%) 0 0 / 200% 100%;
-  animation: sheen 2s linear infinite;
+  animation: var(--sheen);
 }
 .title {
   position: absolute;

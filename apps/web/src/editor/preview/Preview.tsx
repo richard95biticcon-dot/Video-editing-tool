@@ -1,7 +1,7 @@
 import { aspectOf, parseTimecode, placementsFor, safeArea, sequenceDuration, targetPlatforms, timecode } from '@cutroom/core';
 import type { Player } from '@cutroom/engine';
 import {
-  Camera, ChevronFirst, ChevronLast, Contrast, Grid3x3, Maximize, Pause, Play, Repeat, ScanLine, SkipBack, SkipForward, Smartphone, StepBack, StepForward, Volume2, VolumeX,
+  Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, StepBack, StepForward, Volume2, VolumeX,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
@@ -205,6 +205,8 @@ function TransportBar({ player }: { player: Player | null }) {
   const selection = useProjectStore((s) => s.selection);
   const [bypass, setBypass] = useState(false);
   const length = sequenceDuration(seq);
+  const placements = () => placementsFor(getSequence(), targetPlatforms(getProject()));
+  const placement = seq.placement ? placements().find((p) => p.id === seq.placement) : undefined;
 
   useEffect(() => {
     const ids = selection.length ? selection : seq.tracks.flatMap((t) => t.clips.map((c) => c.id));
@@ -218,16 +220,16 @@ function TransportBar({ player }: { player: Player | null }) {
         <span className={css.length}>/ {timecode(length, seq.fps)}</span>
       </div>
       <div>
-        <IconButton label="Go to the start" shortcut="Home" icon={<ChevronFirst size={16} />} onClick={() => seek(0)} side="top" />
-        <IconButton label="Previous cut" shortcut="↑" icon={<SkipBack size={14} />} onClick={() => jumpToEdit(-1)} side="top" />
-        <IconButton label="One frame back" shortcut="←" icon={<StepBack size={14} />} onClick={() => step(-1)} side="top" />
+        <IconButton label="Go to the start" shortcut="home" icon={<ChevronFirst size={16} />} onClick={() => seek(0)} side="top" />
+        <IconButton label="Previous cut" shortcut="up" icon={<SkipBack size={14} />} onClick={() => jumpToEdit(-1)} side="top" />
+        <IconButton label="One frame back" shortcut="left" icon={<StepBack size={14} />} onClick={() => step(-1)} side="top" />
         <button type="button" className={css.play} onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'}>
           {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" style={{ marginLeft: 2 }} />}
         </button>
-        <IconButton label="One frame forward" shortcut="→" icon={<StepForward size={14} />} onClick={() => step(1)} side="top" />
-        <IconButton label="Next cut" shortcut="↓" icon={<SkipForward size={14} />} onClick={() => jumpToEdit(1)} side="top" />
-        <IconButton label="Go to the end" shortcut="End" icon={<ChevronLast size={16} />} onClick={() => seek(length)} side="top" />
-        <IconButton label="Loop" shortcut="⇧L" icon={<Repeat size={14} />} on={loop} onClick={() => setLoop(!loop)} side="top" />
+        <IconButton label="One frame forward" shortcut="right" icon={<StepForward size={14} />} onClick={() => step(1)} side="top" />
+        <IconButton label="Next cut" shortcut="down" icon={<SkipForward size={14} />} onClick={() => jumpToEdit(1)} side="top" />
+        <IconButton label="Go to the end" shortcut="end" icon={<ChevronLast size={16} />} onClick={() => seek(length)} side="top" />
+        <IconButton label="Loop" shortcut="shift+l" icon={<Repeat size={14} />} on={loop} onClick={() => setLoop(!loop)} side="top" />
       </div>
       <div>
         <Meter player={player} />
@@ -242,31 +244,29 @@ function TransportBar({ player }: { player: Player | null }) {
           side="top"
         />
         <Menu
-          trigger={<IconButton label="Show what the app covers" shortcut="G" icon={<Smartphone size={15} />} on={safeZones} side="top" />}
+          trigger={<IconButton label="View" icon={<Eye size={15} />} on={safeZones || guides || bypass} side="top" />}
           align="end"
           side="top"
           entries={() => [
-            { label: 'Show safe zones', shortcut: 'G', checked: safeZones, run: () => setView({ safeZones: !safeZones }) },
+            { label: 'Show what the app covers', shortcut: 'g', checked: safeZones, run: () => setView({ safeZones: !safeZones }) },
+            { label: `Covered by: ${placement?.name ?? 'everywhere it will run'}`, items: [
+              { label: 'Everywhere it will run', checked: !seq.placement, run: () => {
+                if (seq.placement) run('set_sequence', { placement: null });
+                setView({ safeZones: true });
+              } },
+              ...placements().map((p) => ({ label: p.name, checked: seq.placement === p.id, run: () => {
+                run('set_sequence', { placement: p.id });
+                setView({ safeZones: true });
+              } })),
+            ] },
+            { label: 'Guides', shortcut: "'", checked: guides, run: () => setView({ guides: !guides }) },
+            { label: 'Without colour and effects', checked: bypass, run: () => setBypass(!bypass) },
             'line',
-            { label: 'Everywhere it will run', checked: !seq.placement, run: () => {
-              if (seq.placement) run('set_sequence', { placement: null });
-              setView({ safeZones: true });
-            } },
-            ...placementsFor(getSequence(), targetPlatforms(getProject())).map((p) => ({ label: p.name, checked: seq.placement === p.id, run: () => {
-              run('set_sequence', { placement: p.id });
-              setView({ safeZones: true });
-            } })),
+            { heading: 'Preview detail (exports are always full)' },
+            ...([1, 0.5, 0.25] as const).map((q) => ({ label: { 1: 'Full', 0.5: 'Half', 0.25: 'Quarter' }[q], checked: quality === q, run: () => setView({ quality: q }) })),
           ]}
         />
-        <IconButton label="Guides" shortcut="'" icon={<Grid3x3 size={15} />} on={guides} onClick={() => setView({ guides: !guides })} side="top" />
-        <IconButton label="See it without colour and effects" icon={<Contrast size={15} />} on={bypass} onClick={() => setBypass(!bypass)} side="top" />
         <IconButton label="Save this frame as a picture" icon={<Camera size={15} />} disabled={!player || !length} onClick={() => void saveStill().catch(showError)} side="top" />
-        <Menu
-          trigger={<IconButton label="Preview detail" icon={<ScanLine size={15} />} side="top" />}
-          align="end"
-          side="top"
-          entries={[{ heading: 'Preview detail (exports are always full)' }, ...([1, 0.5, 0.25] as const).map((q) => ({ label: { 1: 'Full', 0.5: 'Half', 0.25: 'Quarter' }[q], checked: quality === q, run: () => setView({ quality: q }) }))]}
-        />
         <IconButton label="Full screen" icon={<Maximize size={15} />} side="top" onClick={() => void document.querySelector('[data-stage]')?.closest('section')?.requestFullscreen().catch(() => toast('This browser does not allow full screen here.'))} />
       </div>
     </div>

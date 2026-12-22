@@ -203,6 +203,7 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
               from={Math.max(0, Math.floor((from - x) / STEP) * STEP)}
               to={Math.min(Math.ceil(w), Math.ceil((to - x) / STEP) * STEP)}
               selected={chosen.has(clip.id)}
+              lead={Math.max(0, ((windows.find((t) => t.to?.id === clip.id)?.end ?? clip.start) - clip.start) * ppf)}
             />
           );
         })}

@@ -1,0 +1,119 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Home } from './home/Home';
+import { go, useRoute, type Mode } from './lib/router';
+import { Editor } from './editor/Editor';
+import { ErrorBoundary } from './shell/ErrorBoundary';
+import { ShortcutsDialog } from './shell/ShortcutsDialog';
+import { TopBar } from './shell/TopBar';
+import { showError, useApp } from './state/app';
+import { closeProject, openProject, resolveConflict, useProjectStore } from './state/project';
+import { Button, Dialog, Empty, OverlayProvider, Spinner, Toasts } from './ui';
+import css from './shell/shell.module.css';
+
+const AdsStudio = lazy(() => import('./studios/ads/AdsStudio').then((m) => ({ default: m.AdsStudio })));
+const ClipsStudio = lazy(() => import('./studios/clips/ClipsStudio').then((m) => ({ default: m.ClipsStudio })));
+const SettingsDialog = lazy(() => import('./settings/SettingsDialog').then((m) => ({ default: m.SettingsDialog })));
+
+export function App() {
+  const route = useRoute();
+  const settings = useApp((s) => s.settingsOpen);
+  return (
+    <OverlayProvider>
+      <ErrorBoundary key={route.page === 'project' ? route.id : 'home'}>
+        <Offline />
+        {route.page === 'home' ? <Home /> : <ProjectPage id={route.id} mode={route.mode} />}
+        {settings && (
+          <Suspense>
+            <SettingsDialog />
+          </Suspense>
+        )}
+        <ShortcutsDialog />
+      </ErrorBoundary>
+      <Toasts />
+    </OverlayProvider>
+  );
+}
+
+const waiting = (
+  <div className={css.center}>
+    <Spinner size={22} />
+  </div>
+);
+
+function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
+  const status = useProjectStore((s) => s.status);
+  const error = useProjectStore((s) => s.error);
+  const name = useProjectStore((s) => s.project?.name);
+  const open = useProjectStore((s) => s.project?.id === id);
+
+  useEffect(() => {
+    void openProject(id);
+    return () => void closeProject();
+  }, [id]);
+  useEffect(() => {
+    if (name) document.title = name;
+    return () => {
+      document.title = 'Cutroom';
+    };
+  }, [name]);
+
+  if (status === 'error') {
+    return (
+      <div className={css.center}>
+        <Empty title={error?.code === 'not_found' ? 'This project is not on this computer.' : (error?.message ?? 'The project could not be opened.')} actions={<><Button variant="primary" onClick={() => go('/')}>All projects</Button><Button onClick={() => void openProject(id)}>Try again</Button></>}>
+          {error?.hint}
+        </Empty>
+      </div>
+    );
+  }
+  if (status !== 'ready' || !open) return waiting;
+  return (
+    <div className={css.page}>
+      <TopBar mode={mode} />
+      <ErrorBoundary key={mode}>
+        <Suspense fallback={waiting}>{mode === 'ads' ? <AdsStudio /> : mode === 'clips' ? <ClipsStudio /> : <Editor />}</Suspense>
+      </ErrorBoundary>
+      <Conflict />
+    </div>
+  );
+}
+
+function Conflict() {
+  const conflict = useProjectStore((s) => s.save === 'conflict');
+  const [busy, setBusy] = useState(false);
+  const settle = async (keep: 'mine' | 'theirs') => {
+    setBusy(true);
+    await resolveConflict(keep).catch(showError);
+    setBusy(false);
+  };
+  return (
+    <Dialog
+      open={conflict}
+      onClose={() => {}}
+      title="This project was changed in another window"
+      footer={
+        <>
+          <Button disabled={busy} onClick={() => void settle('theirs')}>Use the other window's version</Button>
+          <Button variant="primary" busy={busy} onClick={() => void settle('mine')}>Keep this version</Button>
+        </>
+      }
+    >
+      <p>Both windows were editing at once, so only one version can stay. Earlier saves are kept as backups on the home page either way.</p>
+    </Dialog>
+  );
+}
+
+/** Says so when the server stops answering, but not for the blink it takes to reconnect. */
+function Offline() {
+  const connected = useApp((s) => s.connected);
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    if (connected) {
+      setLate(false);
+      return;
+    }
+    const timer = setTimeout(() => setLate(true), 2500);
+    return () => clearTimeout(timer);
+  }, [connected]);
+  return late ? <div className={css.offline} role="status"><Spinner size={12} /> The app's local server is not answering. Trying again. Your work is kept in this window.</div> : null;
+}

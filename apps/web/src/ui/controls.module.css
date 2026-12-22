@@ -109,7 +109,7 @@
   border-radius: 50%;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  animation: spin 0.7s linear infinite;
+  animation: var(--spin);
   flex: none;
 }
 
@@ -267,7 +267,7 @@
 .progress[data-busy] i {
   width: 100%;
   background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 50% 100% no-repeat;
-  animation: sheen 1.3s linear infinite;
+  animation: var(--sheen);
 }
 .progress[data-busy][data-tone='ai'] i {
   background: linear-gradient(90deg, transparent, var(--ai), transparent) 0 0 / 50% 100% no-repeat;

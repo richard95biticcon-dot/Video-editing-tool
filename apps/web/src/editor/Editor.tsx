@@ -1,0 +1,77 @@
+import { SlidersHorizontal, Sparkles } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Copilot } from '../ai/Copilot';
+import { listen } from '../lib/shortcuts';
+import { ErrorBoundary } from '../shell/ErrorBoundary';
+import { setView, useView } from '../state/view';
+import { Splitter } from '../ui';
+import css from './editor.module.css';
+import { Inspector } from './inspector/Inspector';
+import { PANELS } from './panels';
+import { Preview } from './preview/Preview';
+import { EDITOR_SHORTCUTS } from './shortcuts';
+import { Timeline } from './timeline/Timeline';
+
+const RAIL = 60;
+/** The picture never gets narrower or lower than this, whatever the panels want. */
+const PREVIEW = { width: 380, height: 220 };
+
+export function Editor() {
+  const root = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ width: 1440, height: 850 });
+  const { leftTab, leftOpen, leftWidth, rightTab, rightWidth, timelineHeight } = useView();
+  useEffect(() => listen(EDITOR_SHORTCUTS), []);
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
+    observer.observe(root.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  const free = size.width - RAIL - PREVIEW.width;
+  const right = Math.max(280, Math.min(rightWidth, free - (leftOpen ? 260 : 0)));
+  const left = Math.max(240, Math.min(leftWidth, free - right));
+  const timeline = Math.max(140, Math.min(timelineHeight, size.height - PREVIEW.height));
+  const panel = PANELS.find((p) => p.id === leftTab)!;
+
+  return (
+    <div className={css.editor} ref={root}>
+      <div className={css.top}>
+        <nav className={css.rail} style={{ width: RAIL }} aria-label="Panels">
+          {PANELS.map(({ id, label, icon: Icon, ai }) => (
+            <button key={id} type="button" data-ai={ai} aria-pressed={leftOpen && leftTab === id} onClick={() => setView(leftOpen && leftTab === id ? { leftOpen: false } : { leftTab: id, leftOpen: true })}>
+              <Icon size={18} strokeWidth={1.8} />
+              {label}
+            </button>
+          ))}
+        </nav>
+        {leftOpen && (
+          <>
+            <aside className={css.panel} style={{ width: left }} aria-label={panel.label}>
+              <ErrorBoundary key={panel.id} small>
+                <panel.component />
+              </ErrorBoundary>
+            </aside>
+            <Splitter axis="x" label="Width of the left panel" value={left} min={240} max={Math.max(240, free - right)} onChange={(leftWidth) => setView({ leftWidth })} onReset={() => setView({ leftWidth: 340 })} />
+          </>
+        )}
+        <main className={css.centre}>
+          <Preview />
+        </main>
+        <Splitter axis="x" flip label="Width of the right panel" value={right} min={280} max={Math.max(280, free - (leftOpen ? 240 : 0))} onChange={(rightWidth) => setView({ rightWidth })} onReset={() => setView({ rightWidth: 330 })} />
+        <aside className={css.right} style={{ width: right }}>
+          <div className={css.tabs} role="tablist">
+            <button type="button" role="tab" aria-selected={rightTab === 'inspector'} onClick={() => setView({ rightTab: 'inspector' })}><SlidersHorizontal size={13} /> Inspector</button>
+            <button type="button" role="tab" data-ai aria-selected={rightTab === 'copilot'} onClick={() => setView({ rightTab: 'copilot' })}><Sparkles size={13} /> Copilot</button>
+          </div>
+          <div className={css.panel} role="tabpanel">
+            <ErrorBoundary key={rightTab} small>{rightTab === 'copilot' ? <Copilot /> : <Inspector />}</ErrorBoundary>
+          </div>
+        </aside>
+      </div>
+      <Splitter axis="y" flip label="Height of the timeline" value={timeline} min={140} max={Math.max(140, size.height - PREVIEW.height)} onChange={(timelineHeight) => setView({ timelineHeight })} onReset={() => setView({ timelineHeight: 340 })} />
+      <div className={css.bottom} style={{ height: timeline }}>
+        <ErrorBoundary small><Timeline /></ErrorBoundary>
+      </div>
+    </div>
+  );
+}

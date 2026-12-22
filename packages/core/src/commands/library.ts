@@ -1,5 +1,6 @@
 /** The media library, bins and the brand kit. */
 import { z } from 'zod';
+import { EDITABLE_ASSET_FIELDS } from '../api';
 import { CAPTION_PRESETS } from '../captions';
 import { FONT_NAMES } from '../fonts';
 import { removeClip } from '../timeline';
@@ -19,7 +20,8 @@ export const libraryCommands = [
       for (const asset of input.assets) {
         const existing = ctx.project.assets[asset.id];
         // A person may already have renamed or tagged it while it was still importing.
-        ctx.project.assets[asset.id] = existing ? { ...asset, name: existing.name, binId: existing.binId, tags: existing.tags, ...(existing.role ? { role: existing.role } : {}), ...(existing.description ? { description: existing.description } : {}) } : asset;
+        const edited = existing ? Object.fromEntries(EDITABLE_ASSET_FIELDS.filter((key) => existing[key] !== undefined).map((key) => [key, existing[key]])) : {};
+        ctx.project.assets[asset.id] = { ...asset, ...edited };
       }
       return { added: input.assets.length };
     },

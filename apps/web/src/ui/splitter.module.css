@@ -1,0 +1,37 @@
+.splitter {
+  position: relative;
+  flex: none;
+  background: var(--line);
+  z-index: 5;
+  touch-action: none;
+  outline: none;
+}
+.splitter::after {
+  content: '';
+  position: absolute;
+  transition: background 120ms;
+}
+.splitter[data-axis='x'] {
+  width: 1px;
+  cursor: col-resize;
+}
+.splitter[data-axis='x']::after {
+  inset: 0 -4px;
+}
+.splitter[data-axis='y'] {
+  height: 1px;
+  cursor: row-resize;
+}
+.splitter[data-axis='y']::after {
+  inset: -4px 0;
+}
+.splitter:hover::after,
+.splitter:active::after,
+.splitter:focus-visible::after {
+  background: linear-gradient(var(--accent), var(--accent)) center / 2px 100% no-repeat;
+}
+.splitter[data-axis='y']:hover::after,
+.splitter[data-axis='y']:active::after,
+.splitter[data-axis='y']:focus-visible::after {
+  background: linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat;
+}
