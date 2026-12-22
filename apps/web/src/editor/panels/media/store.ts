@@ -1,7 +1,7 @@
 /** What the media panel is showing. Kept outside the component, so that it is still there after a visit to another panel. */
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { NO_FILTERS, type Filters, type SortKey } from './library';
+import { NO_FILTERS, type Filters, type SortKey } from './listing';
 import type { Marks } from './source';
 
 export type MediaDialog = { type: 'details'; ids: string[] } | { type: 'delete'; ids: string[] } | { type: 'link' };

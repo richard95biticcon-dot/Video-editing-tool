@@ -91,6 +91,8 @@ export function readPage(html: string): Page {
   const page: Page = { title: '', heading: '', base: '', canonical: '', meta: new Map(), data: [], items: [], pictures: [], text: '' };
   const [main, content, everything] = [new Growing(), new Growing(), new Growing()];
   const stack: Open[] = [];
+  /** The things being described at this point, from the outside in. */
+  const scopes: Item[] = [];
   const open = new Map<string, number>();
   let skipped = 0;
   let unreadable = 0;
@@ -99,6 +101,7 @@ export function readPage(html: string): Page {
   let captures: Capture[] = [];
 
   const write = (text: string) => {
+    for (const capture of captures) if (capture.text.length < MAX_VALUE) capture.text += text;
     if (unreadable) return;
     everything.add(text);
     if (skipped) return;
@@ -111,6 +114,7 @@ export function readPage(html: string): Page {
     skipped -= Number(last.skipped);
     unreadable -= Number(last.unreadable);
     inMain -= Number(last.main);
+    if (last.item) scopes.pop();
     if (last.capture) {
       captures = captures.filter((c) => c !== last.capture);
       last.capture.done(tidy(last.capture.text).replace(/\n/g, ' '));
@@ -124,7 +128,7 @@ export function readPage(html: string): Page {
   /** What an element says about the thing around it. Returns what has to be remembered until the element ends. */
   function describe(name: string, attributes: Attributes): Pick<Open, 'item' | 'capture'> {
     const props = attributes.get('itemprop')?.split(/\s+/).filter(Boolean) ?? [];
-    const around = stack.findLast((e) => e.item)?.item;
+    const around = scopes.at(-1);
     if (attributes.has('itemscope')) {
       const item: Item = { type: attributes.get('itemtype') ?? '', props: new Map() };
       if (around && props.length) add(around, props, item);
@@ -169,6 +173,7 @@ export function readPage(html: string): Page {
     skipped += Number(entry.skipped);
     unreadable += Number(entry.unreadable);
     inMain += Number(entry.main);
+    if (entry.item) scopes.push(entry.item);
     if (entry.capture) captures.push(entry.capture);
   }
 
@@ -185,8 +190,7 @@ export function readPage(html: string): Page {
       if (inside?.name === 'script') {
         if (inside.capture) page.data.push(token.text);
       } else {
-        for (const capture of captures) if (capture.text.length < MAX_VALUE) capture.text += token.text;
-        write(token.text);
+        write(token.text.replace(/\s+/g, ' ')); // A line break in the source is only a space.
       }
     }
   }

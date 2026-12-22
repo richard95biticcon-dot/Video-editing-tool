@@ -37,8 +37,8 @@ export function Curves({ clips }: { clips: Clip[] }) {
   };
 
   return (
-    <Part words="curves rgb luma contrast points" className={css.curves}>
-      <div>
+    <Part words="curves rgb luma contrast points" className={css.graph}>
+      <div className={css.channels}>
         <Segmented label="Curve" value={channel} options={CHANNELS} onChange={setChannel} />
         {!isStraight(points) && <IconButton size="sm" label="Make this curve straight" icon={<RotateCcw size={12} />} onClick={() => runEdits('Reset curve', write(STRAIGHT))} />}
       </div>

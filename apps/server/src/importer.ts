@@ -72,6 +72,7 @@ export class Importer implements MediaCare {
         const starts = (state.starts ?? 0) + 1;
         if (starts > MAX_STARTS) throw await this.giveUp(job.projectId, job.assetId!, new ServerError('unsupported', 'Cutroom stopped several times while it worked on this file, so the file was left alone.', 'Convert it to MP4 (H.264) and import that.', 422));
         await save({ starts });
+        await this.library.change(job.projectId, job.assetId!, begin);
         await this.run(job.projectId, job.assetId!, signal, progress);
         await save({});
       },
@@ -86,11 +87,7 @@ export class Importer implements MediaCare {
     const record = await this.library.find(projectId, assetId);
     if (this.liveJob(projectId, assetId, 'import')) return this.library.asset(projectId, record);
     if (!missing(record).length && (record.clear !== undefined || !record.facts?.video)) return this.library.change(projectId, assetId, settle);
-    const asset = await this.library.change(projectId, assetId, (r) => {
-      r.asset.status = 'processing';
-      delete r.asset.error;
-      delete r.problems;
-    });
+    const asset = await this.library.change(projectId, assetId, begin);
     await this.queue.start({ projectId, kind: 'import', title: `Preparing "${asset.name}"`, assetId }, {});
     return asset;
   }
@@ -179,11 +176,21 @@ export class Importer implements MediaCare {
     }
   }
 
-  /** Entries reserved for a job must not wait for ever when that job ends without a file, for example because the app was closed. */
+  /** Media must not look busy for ever when its job ends early, for example because it was cancelled or the app was closed. */
   private async follow(job: Job): Promise<void> {
-    if (!job.assetId || (job.kind !== 'generate' && job.kind !== 'download')) return;
+    if (!job.assetId || !['import', 'generate', 'download'].includes(job.kind)) return;
     const record = (await this.library.all(job.projectId).catch(() => null))?.get(job.assetId);
-    if (!record || record.files.original || record.linked) return;
+    if (!record) return;
+    if (job.kind === 'import') {
+      if (!isFinished(job.status) || !busyStatus(record.asset) || this.liveJob(job.projectId, job.assetId, 'import')) return;
+      const why = job.status === 'cancelled' ? 'The import was cancelled. Try again to finish it.' : job.error?.message;
+      await this.library.change(job.projectId, job.assetId, (r) => {
+        settle(r);
+        if (why) r.asset.error = why;
+      });
+      return;
+    }
+    if (record.files.original || record.linked) return;
     if (!isFinished(job.status)) {
       if (record.asset.status === 'error') await this.library.change(job.projectId, job.assetId, (r) => {
         r.asset.status = 'processing';
@@ -210,7 +217,6 @@ export class Importer implements MediaCare {
 
   private async run(projectId: string, assetId: string, signal: AbortSignal, tell: (done: number, message?: string) => void): Promise<void> {
     const record = await this.library.find(projectId, assetId);
-    await this.library.tidy(projectId, assetId);
     const { facts } = record;
     const path = this.library.path(projectId, record, 'original');
     if (!facts || !path) throw new ServerError('not_found', 'The original file is not here any more.', 'Import it again.', 404);
@@ -259,17 +265,7 @@ export class Importer implements MediaCare {
       await attempt('thumbs', () => this.thumbs(run, source));
       await Promise.all([attempt('mezzanine', () => this.mezzanine(run, source, clear)), attempt('matte', () => this.matte(run, source))]);
     };
-    try {
-      await Promise.all([picture(), attempt('sound', () => this.sound(run, source))]);
-    } catch (error) {
-      if (signal.aborted && (signal.reason as { code?: string } | undefined)?.code !== 'closing') {
-        await this.library.change(projectId, assetId, (r) => {
-          settle(r);
-          r.asset.error = 'The import was cancelled. Try again to finish it.';
-        });
-      }
-      throw error;
-    }
+    await Promise.all([picture(), attempt('sound', () => this.sound(run, source))]);
     const asset = await this.library.change(projectId, assetId, settle);
     if (asset.status === 'error') throw new ServerError('unsupported', asset.error ?? 'This file could not be used.', undefined, 422);
   }
@@ -354,9 +350,8 @@ export class Importer implements MediaCare {
   }
 
   private async thumbs(run: Run, source: Source): Promise<(r: AssetRecord) => void> {
-    const { facts } = source;
     const proxy = join(this.library.folder(run.projectId, run.assetId), 'proxy.mp4');
-    const sheet = await this.make(run, 'thumbs', 'thumbs.jpg', 0, (out, options) => this.convert.thumbs(proxy, facts.duration, facts.video!, facts.video!.colour, out, options));
+    const sheet = await this.make(run, 'thumbs', 'thumbs.jpg', 0, (out, options) => this.convert.thumbs(proxy, source.facts, out, options));
     return (r) => {
       r.files.thumbs = 'thumbs.jpg';
       r.asset.thumbs = sheet;
@@ -386,6 +381,13 @@ export function describe(facts: NonNullable<AssetRecord['facts']>, sizeBytes: nu
 export function fail(record: AssetRecord, message: string): void {
   record.asset.status = 'error';
   record.asset.error = message;
+}
+
+/** A new attempt: what went wrong before does not count any more. */
+function begin(record: AssetRecord): void {
+  record.asset.status = 'processing';
+  delete record.asset.error;
+  delete record.problems;
 }
 
 /** Decides whether an asset can be used the way it is now. */

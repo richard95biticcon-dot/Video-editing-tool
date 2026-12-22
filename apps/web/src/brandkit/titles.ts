@@ -28,7 +28,7 @@ export function brandStyle(presetId: string, brand: BrandKit): StyleChanges {
   if (font && brand[font] !== plain[font]) changes.font = brand[font];
   if (presetId === 'price' && (background !== plain.colors[1] || text !== plain.colors[0]) && contrast(text, background) >= 4.5) Object.assign(changes, { fill: text, box: { color: background } });
   if (accent === plain.colors[2]) return changes;
-  if (presetId === 'button') return { ...changes, fill: readableOn(accent), box: { color: accent } };
+  if (presetId === 'button') return { ...changes, fill: readableOn(accent), accent: readableOn(accent), box: { color: accent } };
   const behind = base.box.mode === 'none' ? null : (changes.box?.color ?? base.box.color);
   return behind && contrast(accent, behind) < 3 ? changes : { ...changes, accent };
 }

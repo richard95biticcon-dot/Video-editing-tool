@@ -1,0 +1,128 @@
+/* Title pictures */
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* A fixed cell keeps a title in the middle while it is still larger than the card. */
+  grid-template: 100% / 100%;
+  place-items: center;
+  overflow: hidden;
+  contain: strict;
+}
+.stage > span {
+  display: grid;
+  place-items: center;
+}
+.fit {
+  display: grid;
+  place-items: center;
+}
+/* A word that does not fit makes the title smaller instead of breaking apart. */
+.fit > span {
+  max-width: none;
+  overflow-wrap: normal;
+}
+
+/* Styles */
+.words {
+  display: grid;
+  gap: 5px;
+  padding-top: 12px;
+}
+.words p {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+/* Ideas */
+.ask {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+}
+.ask + section {
+  border-top: 1px solid var(--line);
+}
+.wide {
+  display: flex;
+}
+.wide > * {
+  flex: 1;
+}
+.askLine {
+  display: flex;
+  gap: 8px;
+}
+.style {
+  flex: 1;
+  min-width: 0;
+}
+.ideas {
+  display: grid;
+  gap: 1px;
+  margin: 0 -6px;
+}
+.idea {
+  position: relative;
+}
+.idea > [role='button'] {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+}
+.idea:hover > [role='button'] {
+  background: var(--bg-2);
+}
+.idea p {
+  white-space: pre-line;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.idea p b {
+  font-weight: 750;
+}
+.idea small {
+  color: var(--text-3);
+  font-size: 11px;
+  text-wrap: pretty;
+}
+.idea small[data-check] {
+  color: var(--warn);
+}
+.idea small svg {
+  vertical-align: -1px;
+}
+.ideaTools {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+}
+.idea:hover .ideaTools,
+.ideaTools:focus-within {
+  opacity: 1;
+}
+.ideaTools button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--bg-3);
+  color: var(--text-2);
+}
+.ideaTools button:hover {
+  background: var(--bg-4);
+  color: var(--text);
+}
+.writing {
+  padding: 6px;
+  color: var(--ai);
+}

@@ -128,8 +128,8 @@ function integrated(energy: number[]): number | null {
 
 /** Shorter gaps are part of normal speech. */
 const MIN_QUIET = 0.2;
-/** Clicks and lip noises this short do not end a quiet stretch, as long as it is quiet on both sides. */
-const BLIP = 0.05;
+/** Clicks and lip noises of up to 50 ms do not end a quiet stretch, as long as it is quiet on both sides. The smoothing makes them 40 ms longer. */
+const BLIP = 0.09;
 
 /**
  * What counts as quiet depends on the recording: a street has a louder background than a studio. The line is drawn a

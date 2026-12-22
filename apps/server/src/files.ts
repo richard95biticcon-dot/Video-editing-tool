@@ -109,14 +109,6 @@ export function safeName(name: string, fallback = 'Untitled'): string {
   return trimmed ? (RESERVED.test(trimmed) ? `_${trimmed}` : trimmed) : fallback;
 }
 
-/** "Ad.mp4", then "Ad 2.mp4", "Ad 3.mp4"… `taken` also covers names that are promised but not written yet. */
-export async function uniqueName(folder: string, stem: string, extension: string, taken: (name: string) => boolean = () => false): Promise<string> {
-  for (let n = 1; ; n++) {
-    const name = `${stem}${n > 1 ? ` ${n}` : ''}.${extension}`;
-    if (!taken(name) && !(await exists(join(folder, name)))) return name;
-  }
-}
-
 /** Runs tasks that share a key one after another. */
 export class Lock {
   private readonly tails = new Map<string, Promise<void>>();

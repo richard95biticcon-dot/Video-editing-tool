@@ -17,8 +17,9 @@ export function TextSection({ clips }: { clips: Clip[] }) {
   return (
     <Section id="text" title="Text" words="title font words" open summary={clips.length === 1 ? clips[0]!.text!.style.font : undefined}>
       <Words clips={clips} />
-      <StyleRows bind={bind} />
-      <SliderRow clips={clips} path="text.width" label="Wrap at" words="width line break" title="How wide the text may get before it breaks into a new line" min={0.05} max={1} neutral={0.86} scale={100} unit="%" />
+      <StyleRows bind={bind}>
+        <SliderRow clips={clips} path="text.width" label="Wrap at" words="width line break" title="How wide the text may get before it breaks into a new line" min={0.05} max={1} neutral={0.86} scale={100} unit="%" />
+      </StyleRows>
     </Section>
   );
 }

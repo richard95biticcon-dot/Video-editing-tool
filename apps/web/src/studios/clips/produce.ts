@@ -1,0 +1,94 @@
+/** From kept moments to finished clips: fetches what is missing, then builds. */
+import { runCommand, type ClipCandidate, type CommandOutput, type Project, type Transcripts } from '@cutroom/core';
+import { create } from 'zustand';
+import { ensureFaces, ensureTranscripts } from '../../ai/actions';
+import { plural } from '../../lib/format';
+import { showError, toast } from '../../state/app';
+import { getProject, run, runTogether } from '../../state/project';
+import type { Look } from './Screen';
+import { goTo } from './state';
+
+/** What is being done right now, in words, and a way to stop it. */
+export const useProducing = create<{ now: { doing: string; stop: () => void } | null }>(() => ({ now: null }));
+
+/** Following a face needs to know where the faces are. */
+export const needsFaces = ({ clip, assets }: Pick<Project, 'clip' | 'assets'>, assetId: string): boolean =>
+  (clip.recipe.layout === 'follow' || clip.recipe.layout === 'split') && assets[assetId]?.kind === 'video' && !assets[assetId].faces;
+
+/** Locates people in these recordings. False when that did not work; the reason has been shown. */
+export async function findPeople(assetIds: string[], signal?: AbortSignal): Promise<boolean> {
+  try {
+    await ensureFaces(assetIds, signal);
+    return true;
+  } catch (error) {
+    if ((error as Error).name === 'AbortError') throw error;
+    showError(error, 'People could not be located in the picture.');
+    return false;
+  }
+}
+
+export async function makeClips(candidateIds: string[]): Promise<void> {
+  if (useProducing.getState().now || !candidateIds.length) return;
+  const control = new AbortController();
+  const say = (doing: string) => useProducing.setState({ now: { doing, stop: () => control.abort() } });
+  const projectId = getProject().id;
+  const chosen = getProject().clip.candidates.filter((c) => candidateIds.includes(c.id));
+  const assetIds = [...new Set(chosen.map((c) => c.assetId))];
+  say('Getting ready');
+  try {
+    const { recipe } = getProject().clip;
+    if (recipe.captions || recipe.removeFillers) {
+      say('Listening to the recording');
+      if (!(await ensureTranscripts(assetIds, { signal: control.signal }))) return;
+    }
+    const unseen = assetIds.filter((id) => needsFaces(getProject(), id));
+    if (unseen.length) {
+      say('Finding people in the picture');
+      await findPeople(unseen, control.signal);
+    }
+    control.signal.throwIfAborted();
+    if (getProject().id !== projectId) return;
+    say(`Cutting ${plural(chosen.length, 'clip')}`);
+    // Lets the button show what is going on before the work starts.
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    const made = run('build_clips', { candidateIds: chosen.map((c) => c.id) });
+    if (!made) return;
+    goTo('review');
+    if (!made.notes.length) toast(`${plural(made.output.sequences.length, 'clip')} made.`, { tone: 'ok' });
+  } catch (error) {
+    showError(error);
+  } finally {
+    useProducing.setState({ now: null });
+  }
+}
+
+/** Makes a clip once more, from its moment and the recipe as they are now. Its name and post texts stay; changes made on its timeline are lost. */
+export function makeAgain({ id, sequenceId }: ClipCandidate): boolean {
+  const old = sequenceId ? getProject().sequences[sequenceId] : undefined;
+  return runTogether('Make the clip again', (o) => {
+    // The new one first: a project cannot be left without any sequence.
+    const [made] = run('build_clips', { candidateIds: [id] }, o).output.sequences;
+    if (!old) return;
+    run('set_sequence', { sequenceId: made!.sequenceId, name: old.name, ...(old.posts ? { posts: old.posts } : {}) }, o);
+    run('delete_sequence', { sequenceId: old.id }, o);
+  });
+}
+
+export interface Preview {
+  look: Look | null;
+  seconds: number;
+  notes: string[];
+}
+
+/** What the recipe would make of a moment, without touching the project. */
+export function lookAt(project: Project, transcripts: Transcripts, candidateId: string): Preview {
+  let n = 0;
+  try {
+    // The same ids every time, so the player keeps the video it has already opened.
+    const { project: next, output, notes } = runCommand(project, 'build_clips', { candidateIds: [candidateId] }, { transcripts, newId: (prefix) => `${prefix}_look${n++}` });
+    const [made] = (output as CommandOutput<'build_clips'>).sequences;
+    return { look: { project: next, sequenceId: made!.sequenceId, subject: candidateId }, seconds: made!.seconds, notes };
+  } catch (error) {
+    return { look: null, seconds: 0, notes: [(error as Error).message] };
+  }
+}

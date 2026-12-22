@@ -1,6 +1,7 @@
 /** What the panels on the left are put together from. */
 import { ChevronDown, Search, X } from 'lucide-react';
-import { useLayoutEffect, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
+import { useLayoutEffect, useState, type ComponentProps, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { endDrag, startDrag, type DragPayload } from '../../lib/drag';
 import { cx } from '../../lib/format';
 import { Input } from '../../ui';
 import css from './parts.module.css';
@@ -41,6 +42,61 @@ export function Section({ title, about, count, action, fold, children }: { title
       {open && about && <p className={css.about}>{about}</p>}
       {open && children}
     </section>
+  );
+}
+
+/** `least` is the narrowest a card may get, in pixels; `ratio` the shape of its picture. */
+export const Cards = ({ least = 96, ratio = '4 / 3', className, children, ...rest }: ComponentProps<'div'> & { least?: number; ratio?: string }) => (
+  <div className={cx(css.cards, className)} style={{ '--least': `${least}px`, '--ratio': ratio } as CSSProperties} {...rest}>{children}</div>
+);
+
+interface CardProps {
+  name: string;
+  /** Longer explanation, shown when the pointer rests on it. */
+  about?: string;
+  /** Already in use on what is selected. */
+  on?: boolean;
+  disabled?: boolean;
+  onUse: () => void;
+  /** Worked out when the drag begins. */
+  drag?: () => DragPayload;
+  /** Small buttons in the corner while the pointer is on the card. */
+  tools?: ReactNode;
+  className?: string | undefined;
+  /** The picture. It learns whether the pointer or the keyboard is on the card, so that it can move then. */
+  children: (active: boolean) => ReactNode;
+}
+
+/** Something to use with a click or by dragging it onto the timeline, shown by a picture of what it does. */
+export function Card({ name, about, on, disabled, onUse, drag, tools, className, children }: CardProps) {
+  const [active, setActive] = useState(false);
+  return (
+    <div className={cx(css.card, className)} data-on={on || undefined} onPointerEnter={() => setActive(true)} onPointerLeave={() => setActive(false)}>
+      <div
+        role="button"
+        tabIndex={0}
+        aria-pressed={on}
+        aria-disabled={disabled || undefined}
+        aria-label={name}
+        title={about ? `${name}: ${about}` : name}
+        draggable={Boolean(drag) && !disabled}
+        onDragStart={(e) => drag && startDrag(e, drag(), name)}
+        onDragEnd={endDrag}
+        onClick={() => !disabled && onUse()}
+        onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActive(true)}
+        onBlur={() => setActive(false)}
+        onKeyDown={(e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (!disabled) onUse();
+        }}
+      >
+        <span className={css.picture}>{children(active)}</span>
+        <b>{name}</b>
+      </div>
+      {tools && <span className={css.cardTools}>{tools}</span>}
+    </div>
   );
 }
 

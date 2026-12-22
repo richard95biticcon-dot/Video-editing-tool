@@ -1,0 +1,261 @@
+.moment {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 12px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.moment > * {
+  flex: none;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  margin-left: -7px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  outline: 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.title:hover {
+  background: var(--bg-2);
+}
+.title:focus {
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.keep {
+  min-width: 78px;
+}
+.kept,
+.kept:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.made {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* As large as the height allows, so everything needed to judge a moment fits on the screen. */
+.screen {
+  display: flex;
+  justify-content: center;
+}
+.screen > div {
+  width: min(100%, calc(38vh * 16 / 9));
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.push {
+  flex: 1;
+}
+.times {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.length {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--bg-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.length[data-odd] {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.ends {
+  display: grid;
+  border-block: 1px solid var(--line);
+}
+.end {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+.end + .end {
+  border-top: 1px solid var(--line);
+}
+.end small {
+  font-size: inherit;
+  color: var(--text-3);
+}
+.end p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The sentence before the start is cut off at its beginning, so the line the clip opens on stays in view. */
+.end[data-edge='start'] p {
+  display: flex;
+  justify-content: flex-start;
+}
+.end p span {
+  color: var(--text-3);
+}
+.end[data-edge='start'] p span {
+  flex: none;
+  max-width: 34%;
+  margin-right: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+.end > span {
+  display: flex;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 0 28px;
+}
+.section {
+  display: grid;
+  gap: 7px;
+  padding: 10px 0;
+}
+.section > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+.section h3 {
+  font-weight: 600;
+}
+.note {
+  font-size: 11px;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.note[data-odd] {
+  color: var(--warn);
+}
+.ideas {
+  display: grid;
+  gap: 1px;
+}
+.ideas button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px;
+  text-align: left;
+  border-radius: 5px;
+  color: var(--text-2);
+}
+.ideas button:hover {
+  background: var(--bg-2);
+  color: var(--text);
+}
+.ideas button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.ideas small {
+  flex: none;
+  max-width: 45%;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.teaser {
+  color: var(--text-2);
+}
+
+.verdict {
+  display: flex;
+  gap: 12px;
+  color: var(--text-2);
+}
+.verdict b {
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.verdict[data-ai] b {
+  color: var(--ai-hover);
+}
+.verdict p {
+  text-wrap: pretty;
+}
+.warnings {
+  display: grid;
+  gap: 4px;
+  color: var(--warn);
+}
+.warnings li {
+  display: flex;
+  gap: 7px;
+}
+.warnings svg {
+  flex: none;
+  margin-top: 2px;
+}
+.parts {
+  margin: 2px 0 0;
+  display: grid;
+  gap: 1px;
+}
+.parts > div {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 10px;
+  height: 20px;
+}
+.parts dt {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.parts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text-3);
+}
+.parts dd:nth-of-type(1) {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-3);
+  overflow: hidden;
+}
+.parts i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--text-2);
+}
+.parts[data-ai] i {
+  background: var(--ai);
+}

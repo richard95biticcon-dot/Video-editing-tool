@@ -93,6 +93,81 @@
   text-wrap: pretty;
 }
 
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--least), 1fr));
+  gap: 8px 6px;
+}
+.card {
+  position: relative;
+  min-width: 0;
+}
+.card > [role='button'] {
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  user-select: none;
+}
+.card > [aria-disabled] {
+  cursor: default;
+  opacity: 0.4;
+}
+.card > [role='button'] > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+  font-weight: 450;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.card:hover > [role='button'] > b,
+.card[data-on] > [role='button'] > b {
+  color: var(--text);
+}
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  overflow: hidden;
+  container-type: size;
+}
+.card:hover .picture {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.card[data-on] .picture {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.cardTools {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+}
+.card:hover .cardTools,
+.cardTools:focus-within {
+  opacity: 1;
+}
+.cardTools button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: rgb(0 0 0 / 0.74);
+  color: var(--text);
+}
+.cardTools button:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .search {
   position: relative;
   flex: 1;

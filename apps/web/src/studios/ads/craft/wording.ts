@@ -178,6 +178,8 @@ export function asSentence(typed: string): string {
   if (clauseOf(lower(text))) return upper(text) + end;
   const verb = verbOf(head) ?? (/^(?:saves?|works?|heats?|locks?|charges?|connects?|removes?|keeps?|lets?|uses?|needs?|lasts?)$/i.test(head) ? head.toLowerCase().replace(/s$/, '') : null);
   if (verb) return say(head.toLowerCase() === verb ? 'You' : 'It');
+  // "Sorts every purchase", "Shows what is left": whatever comes before one of these is a verb, known or not.
+  if (/[^s]s$/i.test(head) && /^(?:a|an|the|every|each|all|any|your|you|its|itself|what|how|when|where|who|up|down|out|off|away|back|evenly|faster|quickly|automatically|twice|less|more)$/i.test(words[1] ?? '')) return say('It');
   // "Oven safe to 260 °C" describes it; "stainless handle" names a part, which is said as it stands.
   const describes = words.some((w, i) => isAdjective(w) && (i === words.length - 1 || /^(?:to|for|in|on|and|after|with|enough|up)$/i.test(words[i + 1]!)));
   return describes ? say("It's") : upper(text) + end;
@@ -225,7 +227,7 @@ export function secondsToSay(text: string, pace: number = PACE.creator): number 
 
 export const countWords = (text: string): number => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
-const SMALL = new Set(("a an and are as at be been but by can did do does don't for from get go got had has have he her his how i i'm i've if in is it it's its just like me my no not of on one or our out she so than that that's the their them then there there's these "
+const SMALL = new Set(("a an and are as at be been but by can did do does don't every for from get go got had has have he her his how i i'm i've if in is it it's its just like me my no not of on one or our out she so than that that's the their them then there there's these "
   + "they this to too up us was we were what when which who will with would you your you're").split(' '));
 /** The words that carry meaning, for comparing two texts. */
 export function keywords(text: string): string[] {

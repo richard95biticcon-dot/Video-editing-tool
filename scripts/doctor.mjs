@@ -59,7 +59,7 @@ function checkFolder(folder) {
   const { bavail, bsize } = statfsSync(folder);
   const free = (bavail * bsize) / GB;
   const text = `${free.toFixed(free < 10 ? 1 : 0)} GB free on that disk`;
-  const fix = 'An hour of footage needs roughly 5 to 20 GB. Free some space, or move the folder to a larger disk with CUTROOM_DATA.';
+  const fix = 'An hour of footage can need 10 GB and more. Free some space, or move the folder to a larger disk with CUTROOM_DATA.';
   if (free < 2) problem(`Only ${text}.`, fix);
   else if (free < 15) note(`Only ${text}.`, fix);
   else ok(text);

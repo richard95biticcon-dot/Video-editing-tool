@@ -1,0 +1,207 @@
+import type { Asset, ClipCandidate, ClipRecipe } from '@cutroom/core';
+import { getPlacement } from '@cutroom/core/marketing';
+import { ChevronLeft, ChevronRight, CircleAlert, Palette, ScanFace } from 'lucide-react';
+import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
+import { cx, plural } from '../../lib/format';
+import { listen } from '../../lib/shortcuts';
+import { useApp } from '../../state/app';
+import { endLive, liveEdit, run, useProject, useProjectStore } from '../../state/project';
+import { Button, Empty, IconButton, Progress, Segmented, SliderNumber, Switch, Tip } from '../../ui';
+import { AppButtons, APPS, type AppId } from './AppButtons';
+import { findPeople, lookAt, makeClips, needsFaces, useProducing } from './produce';
+import { Screen, ScreenBar, toggleScreen } from './Screen';
+import { goTo } from './state';
+import css from './style.module.css';
+
+const set = (recipe: Partial<ClipRecipe>): void => void run('set_clip_settings', { recipe });
+
+const SHAPES: { value: ClipRecipe['aspect']; label: string; about: string }[] = [
+  { value: '9:16', label: 'Vertical', about: 'TikTok, Reels, Shorts' }, { value: '4:5', label: 'Portrait', about: 'Facebook, LinkedIn' },
+  { value: '1:1', label: 'Square', about: 'Feeds' }, { value: '16:9', label: 'Wide', about: 'YouTube, X' },
+];
+const LAYOUTS: { value: ClipRecipe['layout']; label: string; about: string }[] = [
+  { value: 'follow', label: 'Follow', about: 'Fills the frame and moves with whoever is speaking' },
+  { value: 'fill', label: 'Fill', about: 'Fills the frame from the middle of the picture' },
+  { value: 'split', label: 'Split', about: 'Two people, one above the other' },
+  { value: 'blur', label: 'Blur', about: 'The whole picture, on a blurred copy of itself' },
+  { value: 'letterbox', label: 'Bars', about: 'The whole picture, on black' },
+];
+
+export function StyleStep() {
+  const candidates = useProject((p) => p.clip.candidates);
+  const ready = useMemo(() => candidates.filter((c) => c.status === 'kept'), [candidates]);
+  const [chosen, setChosen] = useState<string | null>(null);
+  // Without a kept moment, the best suggestion still shows what the style looks like.
+  const list = ready.length ? ready : candidates.filter((c) => c.status === 'suggested').slice(0, 1);
+  const moment = list.find((c) => c.id === chosen) ?? list[0];
+  const asset = useProject((p) => (moment ? p.assets[moment.assetId] : undefined));
+  if (!moment || !asset) {
+    return <Empty icon={<Palette size={24} strokeWidth={1.6} />} title="Keep a moment first." actions={<Button variant="primary" onClick={() => goTo('moments')}>To the moments</Button>}>The style is shown on one of your own moments, so you see what you get.</Empty>;
+  }
+  const step = (by: 1 | -1) => setChosen(list[(list.indexOf(moment) + by + list.length) % list.length]!.id);
+  return (
+    <div className={css.style}>
+      <Recipe asset={asset} moment={moment} />
+      <Stage moment={moment} place={list.indexOf(moment) + 1} of={list.length} onStep={step} />
+    </div>
+  );
+}
+
+function Recipe({ asset, moment }: { asset: Asset; moment: ClipCandidate }) {
+  const recipe = useProject((p) => p.clip.recipe);
+  const { aspect, layout, captions, captionPreset, headline, removeSilences, silenceSeconds, removeFillers, punchIns, progressBar } = recipe;
+  const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
+  return (
+    <section className={css.recipe} aria-label="Recipe for every clip">
+      <Part title="Shape">
+        <div className={css.tiles} role="radiogroup" aria-label="Shape">
+          {SHAPES.map((s) => (
+            <button key={s.value} type="button" role="radio" aria-checked={s.value === aspect} onClick={() => set({ aspect: s.value })}>
+              <i style={{ aspectRatio: s.value.replace(':', '/') }} data-wide={s.value === '16:9' || undefined} />
+              <b>{s.label}</b><small>{s.about}</small>
+            </button>
+          ))}
+        </div>
+      </Part>
+      <Part title="Framing">
+        <div className={css.tiles} role="radiogroup" aria-label="Framing">
+          {LAYOUTS.map((l) => (
+            <button key={l.value} type="button" role="radio" aria-checked={l.value === layout} title={l.about} onClick={() => set({ layout: l.value })}><Framing layout={l.value} /><b>{l.label}</b></button>
+          ))}
+        </div>
+        <p className={css.note}>{LAYOUTS.find((l) => l.value === layout)!.about}.</p>
+        <People asset={asset} />
+      </Part>
+      <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
+        {captions && <PresetGrid value={captionPreset} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']} onChange={(id) => set({ captionPreset: id })} />}
+      </Part>
+      <Part title="Headline" on={headline} onToggle={(value) => set({ headline: value })} about="On screen for the first four seconds. Each moment has its own." />
+      <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })}>
+        {removeSilences && (
+          <div className={css.slider}>
+            <span>Longer than</span>
+            <SliderNumber label="Pauses longer than" min={0.2} max={2} step={0.1} digits={1} unit="s" value={silenceSeconds} onChange={(value) => liveEdit('silence', [{ name: 'set_clip_settings', input: { recipe: { silenceSeconds: value } } }])} onDone={endLive} />
+          </div>
+        )}
+      </Part>
+      <Part title="Cut out filler words" on={removeFillers} onToggle={(value) => set({ removeFillers: value })} about="Um, uh, er, and the like." />
+      <Part title="Punch in on strong lines" on={punchIns} onToggle={(value) => set({ punchIns: value })} about="Small zooms from sentence to sentence, so a single camera feels like two." />
+      <Part title="Progress bar" on={progressBar} onToggle={(value) => set({ progressBar: value })} about="A thin line along the bottom that fills up." />
+    </section>
+  );
+}
+
+function Part({ title, on, onToggle, about, children }: { title: string; on?: boolean; onToggle?: (on: boolean) => void; about?: string; children?: ReactNode }) {
+  return (
+    <section className={css.part}>
+      <header><h3>{title}</h3>{onToggle && <Switch label={title} checked={!!on} onChange={onToggle} />}</header>
+      {about && <p className={css.note}>{about}</p>}
+      {children}
+    </section>
+  );
+}
+
+/** A wide picture with two people, framed the way each layout does it. */
+function Framing({ layout }: { layout: ClipRecipe['layout'] }) {
+  const person = (x: number, y: number, r: number, on = false) => (
+    <g className={on ? css.speaker : css.person}><circle cx={x} cy={y} r={r} /><path d={`M${x - r * 2} ${y + r * 4}a${r * 2} ${r * 2.4} 0 0 1 ${r * 4} 0z`} /></g>
+  );
+  return (
+    <svg viewBox="0 0 27 48" aria-hidden>
+      {layout === 'follow' && <>{person(13.5, 20, 6, true)}<path className={css.aim} d="M3 11V7h4M24 11V7h-4M3 37v4h4M24 37v4h-4" /></>}
+      {layout === 'fill' && <>{person(2, 21, 5.4)}{person(25, 21, 5.4)}</>}
+      {layout === 'split' && <>{person(13.5, 8, 4, true)}{person(13.5, 32, 4)}<path className={css.line} d="M0 24h27" /></>}
+      {layout === 'blur' && <><g opacity=".3">{person(-2, 6, 7)}{person(29, 6, 7)}<path className={css.person} d="M0 48V38q13-10 27 0v10z" /></g><rect className={css.sheet} x="0" y="16.4" width="27" height="15.2" />{person(8.5, 22, 1.9)}{person(18.5, 22, 1.9)}</>}
+      {layout === 'letterbox' && <><rect className={css.sheet} x="0" y="16.4" width="27" height="15.2" />{person(8.5, 22, 1.9)}{person(18.5, 22, 1.9)}</>}
+    </svg>
+  );
+}
+
+function People({ asset }: { asset: Asset }) {
+  const missing = useProject((p) => needsFaces(p, asset.id));
+  const job = useApp((s) => Object.values(s.jobs).find((j) => j.assetId === asset.id && j.kind === 'analyze' && (j.status === 'running' || j.status === 'queued') && j.provider === 'local'));
+  const [busy, setBusy] = useState(false);
+  if (!missing) return null;
+  return (
+    <div className={css.people}>
+      <ScanFace size={15} />
+      <p>{job ? (job.message ?? 'Looking for people in the picture') : 'This needs to know where people are in the picture. It runs on this computer and is free.'}</p>
+      {job ? <Progress value={job.progress} tone="ai" /> : (
+        <Button size="sm" busy={busy} onClick={() => {
+          setBusy(true);
+          void findPeople([asset.id]).catch(() => {}).finally(() => setBusy(false));
+        }}>Find people</Button>
+      )}
+    </div>
+  );
+}
+
+const PLACEMENTS: Record<AppId, string> = { tiktok: 'tiktok-spark', instagram: 'ig-reels', youtube: 'yt-shorts' };
+
+/** What each app makes of this length, from the ranges that tend to work there. */
+function lengthNote(seconds: number): { text: string; odd: boolean } {
+  const judged = APPS.map(({ id, name }) => {
+    const { sweetSpot: [from, to], maxSeconds } = getPlacement(PLACEMENTS[id])!;
+    return { name, from, to, fits: seconds >= from - 1 && seconds <= to + 1, tooLong: maxSeconds !== null && seconds > maxSeconds };
+  });
+  const bad = judged.find((j) => j.tooLong);
+  if (bad) return { text: `Too long for ${bad.name}.`, odd: true };
+  const good = judged.filter((j) => j.fits).map((j) => j.name);
+  if (good.length === judged.length) return { text: 'A good length for TikTok, Reels and Shorts.', odd: false };
+  if (good.length) return { text: `A good length for ${good.join(' and ')}. ${judged.filter((j) => !j.fits).map((j) => `${j.name} works best at ${j.from} to ${j.to} seconds`).join(', ')}.`, odd: false };
+  return { text: seconds < judged[0]!.from ? `Short. ${judged[0]!.from} seconds and more tends to do better.` : `Long. Up to ${Math.max(...judged.map((j) => j.to))} seconds tends to do better.`, odd: true };
+}
+
+/** Notes about what could not be done begin with the name of the clip. The others only say what was done. */
+const OF_CLIP = /^"[^"]*": /;
+const isProblem = (note: string): boolean => OF_CLIP.test(note);
+
+function Stage({ moment, place, of, onStep }: { moment: ClipCandidate; place: number; of: number; onStep: (by: 1 | -1) => void }) {
+  const project = useProject((p) => p);
+  const transcripts = useProjectStore((s) => s.transcripts);
+  // Rebuilt from scratch on every change of the recipe, a moment later when a slider is being dragged.
+  const { clip, assets, brand, fixes } = useDeferredValue(project);
+  const [app, setApp] = useState<AppId | 'none'>('tiktok');
+  const { look, seconds, notes } = useMemo(() => lookAt(project, transcripts, moment.id), [clip.recipe, moment, assets, brand, fixes, transcripts]);
+  const tall = clip.recipe.aspect === '9:16';
+  const length = lengthNote(seconds);
+  const before = moment.end - moment.start + (moment.opening ? moment.opening.end - moment.opening.start : 0);
+  useEffect(() => listen([{ group: 'Style', keys: 'space', label: 'Play or pause', run: toggleScreen }]), []);
+
+  return (
+    <section className={css.stage} aria-label="Preview">
+      <header>
+        <IconButton label="Previous moment" icon={<ChevronLeft size={15} />} disabled={of < 2} onClick={() => onStep(-1)} />
+        <h2 title={moment.title}>{moment.title}</h2>
+        <small>{of > 1 && `${place} of ${of}`}</small>
+        <IconButton label="Next moment" icon={<ChevronRight size={15} />} disabled={of < 2} onClick={() => onStep(1)} />
+      </header>
+      {look ? (
+        <>
+          <Screen look={look} project={project} round={tall}>{tall && app !== 'none' && <AppButtons app={app} text={moment.headline || moment.hookLine} />}</Screen>
+          <ScreenBar look={look} project={project} />
+        </>
+      ) : <Empty icon={<CircleAlert size={22} />} title="This moment cannot be made into a clip.">{notes[0]}</Empty>}
+      <footer>
+        {tall && <Segmented<AppId | 'none'> label="Show the buttons of" value={app} onChange={setApp} options={[...APPS.map((a) => ({ value: a.id, label: a.name })), { value: 'none', label: 'No buttons' }]} />}
+        <p>
+          <b>{seconds.toFixed(1)} s</b>{before - seconds > 0.4 && <Tip label="Pauses and filler words cut out"><span>, {(before - seconds).toFixed(1)} s tighter</span></Tip>}. <span className={cx(length.odd && css.odd)}>{length.text}</span>
+        </p>
+        {look && notes.filter((note) => !note.includes(' was occupied ')).map((note) => <p key={note} className={cx(isProblem(note) && css.odd)}>{note.replace(OF_CLIP, '').replace(/^./, (c) => c.toUpperCase())}</p>)}
+      </footer>
+    </section>
+  );
+}
+
+/** The one button that turns kept moments into clips. While it works, it says what it is doing. */
+export function MakeClips({ count }: { count: number }) {
+  const now = useProducing((s) => s.now);
+  const ids = useProject((p) => p.clip.candidates.filter((c) => c.status === 'kept').map((c) => c.id).join(' '));
+  return (
+    <span className={css.make}>
+      {now && <Button variant="ghost" onClick={now.stop}>Stop</Button>}
+      <Button variant="primary" busy={!!now} disabled={!count} title={count ? undefined : 'Keep at least one moment first'} onClick={() => void makeClips(ids.split(' ').filter(Boolean))}>{now?.doing ?? (count ? `Make ${plural(count, 'clip')}` : 'Make clips')}</Button>
+    </span>
+  );
+}

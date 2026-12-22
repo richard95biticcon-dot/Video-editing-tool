@@ -71,7 +71,6 @@
 .grip {
   position: absolute;
   width: 11px;
-  margin-left: -5px;
   cursor: ew-resize;
   touch-action: none;
 }
@@ -90,6 +89,12 @@
   height: 9px;
   border-radius: 50%;
   background: var(--accent);
+}
+.grip[data-edge='start'] {
+  margin-left: -8px;
+}
+.grip[data-edge='end'] {
+  margin-left: -3px;
 }
 .grip[data-edge='start']::after {
   top: -7px;
@@ -128,4 +133,57 @@
 }
 .fix small {
   color: var(--text-3);
+}
+
+.find {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.find > svg {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.find input {
+  padding-left: 27px;
+}
+.find > span {
+  position: absolute;
+  right: 3px;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  background: var(--bg-0);
+  border-radius: 4px;
+}
+.find small {
+  margin-right: 4px;
+  color: var(--text-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What can be done with the selected words. It sits below the text instead of floating over it. */
+.actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.actions > small {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
 }

@@ -24,6 +24,8 @@ const POSTER_SIDE = 640;
 const CELL_SIDE = 160;
 const MAX_CELLS = 120;
 const CELL_SECONDS = 0.5;
+/** Frames from one key frame to the next in every copy. */
+const KEY_EVERY = 15;
 /** Lossy formats never give back a perfectly solid 255. */
 const CLEAR_BELOW = 250;
 
@@ -103,7 +105,7 @@ export class Converter {
     const { index, timeBase } = source.facts.video!;
     await this.ffmpeg.run([
       ...this.input(source), '-map', `0:${index}`, '-an', '-sn', '-dn', '-map_metadata', '-1', '-map_chapters', '-1', '-vf', filters.join(','), ...passthrough, '-enc_time_base', timeBase,
-      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(crf), '-g', '15', '-keyint_min', '15', '-sc_threshold', '0', '-bf', '0', '-pix_fmt', 'yuv420p', ...tags(colour),
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(crf), '-g', String(KEY_EVERY), '-keyint_min', String(KEY_EVERY), '-sc_threshold', '0', '-bf', '0', '-pix_fmt', 'yuv420p', ...tags(colour),
       ...(await this.exactStart(source)), '-movflags', '+faststart', '-f', 'mp4', out,
       ...this.together(source, source.facts.audio[0]?.index),
     ], { cwd: this.tables, ...options });
@@ -199,15 +201,15 @@ export class Converter {
   }
 
   /** Small pictures in one image: tile n shows the frame at n x interval. Made from the small copy, which is quick to read. */
-  async thumbs(proxy: string, duration: number, size: Size, colour: VideoFacts['colour'], out: string, options: RunOptions = {}): Promise<ThumbSheet> {
+  async thumbs(proxy: string, { duration, fps, video }: Facts, out: string, options: RunOptions = {}): Promise<ThumbSheet> {
     const count = Math.max(1, Math.min(MAX_CELLS, Math.ceil(duration / CELL_SECONDS)));
     const interval = duration > 0 ? duration / count : 1;
-    const cell = longSide(size, CELL_SIDE);
+    const cell = longSide(video!, CELL_SIDE);
     const cols = Math.min(count, 10);
     const rows = Math.ceil(count / cols);
-    const matrix = colour && COMMON.has(colour.matrix) ? MATRIX[colour.matrix] : 'bt709';
-    // With tiles this far apart the nearest key frame is close enough, and reading only those is many times faster.
-    const quick = interval >= 2 ? ['-skip_frame', 'nokey'] : [];
+    const matrix = video!.colour && COMMON.has(video!.colour.matrix) ? MATRIX[video!.colour.matrix] : 'bt709';
+    // With tiles this far apart the key frame before is close enough, and reading only those is many times faster.
+    const quick = interval >= (4 * KEY_EVERY) / fps ? ['-skip_frame', 'nokey'] : [];
     await this.ffmpeg.run([
       '-copyts', ...quick, ...fromUs(proxy), '-an', '-frames:v', '1',
       '-vf', `fps=fps=${count}/${duration.toFixed(6)}:round=up:start_time=0,scale=${cell.width}:${cell.height}:flags=area:in_color_matrix=${matrix}:out_color_matrix=bt601:out_range=pc,format=yuvj420p,setsar=1,tile=${cols}x${rows}:nb_frames=${count}`,

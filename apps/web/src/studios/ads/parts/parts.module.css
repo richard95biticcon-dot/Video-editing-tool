@@ -1,0 +1,198 @@
+/* A textarea as tall as its text: an invisible copy of the text sets the height. */
+.grow {
+  display: grid;
+  min-width: 0;
+}
+.grow::after {
+  content: attr(data-value) ' ';
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+.grow > textarea,
+.grow::after {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 6px 8px;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+}
+.grow > textarea {
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  color: inherit;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.grow::after {
+  border: 1px solid transparent;
+}
+.grow > textarea:hover {
+  border-color: var(--line-strong);
+}
+.grow > textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.grow > textarea::placeholder {
+  color: var(--text-3);
+}
+.bare > textarea {
+  background: none;
+  border-color: transparent;
+}
+
+.lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.lines:focus-within {
+  border-color: var(--line-strong);
+}
+.lines li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.lines li + li {
+  border-top: 1px solid var(--line);
+}
+.lines input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 9px;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-overflow: ellipsis;
+}
+.lines input:focus {
+  outline: none;
+}
+.lines input::placeholder {
+  color: var(--text-3);
+}
+.lines li:focus-within {
+  background: var(--bg-2);
+}
+.lines li:first-child:focus-within {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.lines li button {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  margin-right: 2px;
+  color: var(--text-3);
+  border-radius: var(--radius-s);
+  opacity: 0;
+}
+.lines li:hover button,
+.lines li button:focus-visible,
+.lines li:focus-within button {
+  opacity: 1;
+}
+.lines li button:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+.newLine > svg {
+  flex: none;
+  margin-left: 9px;
+  color: var(--text-3);
+}
+.newLine input {
+  padding-left: 6px;
+}
+
+.stage {
+  display: grid;
+  gap: 8px;
+}
+.stage > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.stage button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-3);
+}
+.stage button::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--line-strong);
+}
+.stage button:first-child::before {
+  display: none;
+}
+.stage button:hover {
+  color: var(--text);
+}
+.stage button i {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 2px solid var(--line-strong);
+}
+.stage button:hover i {
+  border-color: var(--text-3);
+}
+.stage button[aria-checked='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+.stage button[aria-checked='true'] i {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.stage p {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bg-4);
+}
+.dots i:nth-of-type(5) {
+  margin-right: 3px;
+}
+.dots i[data-on] {
+  background: var(--text);
+}

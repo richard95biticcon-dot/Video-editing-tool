@@ -76,10 +76,25 @@ export function keywords(text: string): string[] {
   return [...new Set(words.filter((w) => w.length > 3 && !COMMON.has(w)).map((w) => w.slice(0, Math.max(4, Math.min(6, w.length - 2)))))];
 }
 
+/** What a text is about in single words, as they are written, the most used first. */
+export function subjects(text: string, count: number): string[] {
+  const seen = new Map<string, { word: string; times: number }>();
+  for (const word of text.toLowerCase().normalize('NFKC').replace(/’/g, "'").match(/[\p{L}\p{N}]+/gu) ?? []) {
+    if (word.length < 5 || COMMON.has(word) || VAGUE.test(word)) continue;
+    // "price" and "prices" are one subject.
+    const key = word.slice(0, Math.max(5, word.length - 2));
+    const known = seen.get(key);
+    seen.set(key, { word: known && known.word.length <= word.length ? known.word : word, times: (known?.times ?? 0) + 1 });
+  }
+  return [...seen.values()].sort((a, b) => b.times - a.times || b.word.length - a.word.length).slice(0, count).map((s) => s.word);
+}
+/** Long words that say nothing about the subject: numbers, adverbs, and what people say about anything. */
+const VAGUE = /^(three|seven|eight|eleven|twelve|\w+teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|\w+ly|almost|always|anybody|anything|around|asked|another|better|between|bought|called|couldn|doesn|everybody|everyone|everything|first|happen(ed)?|little|maybe|months?|never|nobody|nothing|other|people|place|right|second|shouldn|somebody|someone|something|sometimes|started|still|tells?|thought|through|times?|today|tomorrow|under|until|wasn|weeks?|wouldn|years?|yesterday)$/;
+
 /** A phrase cannot stop on one of these. */
 const DANGLES = /^(a|an|the|to|of|in|on|at|for|from|with|by|than|and|or|but|so|that|which|who|if|as|is|are|was|were|be|has|have|had|do|does|did|didn't|don't|can|could|will|would|i|he|she|it|we|they|you|my|your|his|her|our|their|not|just|about|because|when|into)$/i;
 
-function shorten(text: string, words: number): string {
+export function shorten(text: string, words: number): string {
   const all = text.trim().split(/\s+/);
   if (all.length <= words) return text.trim();
   let cut = all.slice(0, words);
@@ -200,5 +215,5 @@ const push = (sums: number[], value: number): number[] => {
   return sums;
 };
 
-/** How many moments a recording of this length can be expected to hold: about one every two and a half minutes. */
-export const usualCount = (seconds: number): number => Math.max(3, Math.min(24, Math.round(seconds / 150)));
+/** How many moments a recording of this length can be expected to hold: about one every hundred seconds. */
+export const usualCount = (seconds: number): number => Math.max(3, Math.min(24, Math.round(seconds / 100)));

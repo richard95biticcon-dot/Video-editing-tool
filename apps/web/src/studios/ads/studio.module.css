@@ -1,0 +1,107 @@
+.studio {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  container: ads / inline-size;
+}
+
+.path {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 5px 12px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+.path ol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.path li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.arrow {
+  flex: none;
+  margin: 0 2px;
+  color: var(--text-3);
+}
+.path li button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 11px 0 8px;
+  border-radius: 8px;
+  text-align: left;
+}
+.path li button:hover {
+  background: var(--bg-2);
+}
+.path li button[aria-current] {
+  background: var(--bg-3);
+}
+.path i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  background: var(--bg-3);
+  color: var(--text-2);
+}
+.path [aria-current] i {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.path [data-done] i {
+  color: var(--accent);
+}
+.path [aria-current][data-done] i {
+  color: var(--accent-ink);
+}
+.path span {
+  min-width: 0;
+  display: grid;
+}
+.path b {
+  font-weight: 600;
+}
+.path small {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.next {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@container ads (max-width: 1130px) {
+  .path small {
+    display: none;
+  }
+  .path li button {
+    padding-right: 8px;
+  }
+}
+@container ads (max-width: 800px) {
+  .path li button:not([aria-current]) span {
+    display: none;
+  }
+}

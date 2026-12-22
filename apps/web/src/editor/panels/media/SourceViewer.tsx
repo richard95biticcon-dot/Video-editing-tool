@@ -272,7 +272,7 @@ function Stage({ asset, deck }: { asset: Asset; deck: ReturnType<typeof useDeck>
   const waiting = !picture || (failed && asset.status !== 'ready');
   return (
     <div className={css.stage} data-sound={asset.kind === 'audio' || undefined} onClick={toggle}>
-      {picture && !failed && (asset.kind === 'audio' ? <audio src={asset.files.audio ?? picture} preload="auto" {...element} /> : <video src={picture} preload="auto" playsInline muted={Boolean(sound)} poster={asset.files.poster} {...element} />)}
+      {picture && !failed && (asset.kind === 'audio' ? <audio src={asset.files.audio ?? picture} preload="auto" {...element} /> : <video src={picture} preload="auto" playsInline muted={Boolean(sound)} {...element} />)}
       {sound && asset.kind === 'video' && <audio ref={deck.sound} src={sound} preload="auto" />}
       {asset.kind === 'audio' && <Volume2 size={26} />}
       {waiting ? <p><Spinner /> Still being prepared…</p> : failed && <p>This file cannot be played here. It can still go on the timeline.</p>}

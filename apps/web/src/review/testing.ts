@@ -36,9 +36,6 @@ export class Film {
     film.run('punch_ins', { splitSentences: true });
     film.run('add_text', { text: 'My eggs kept *burning*', at: 0, duration: 3, preset: 'headline' });
     film.run('add_captions', { preset: 'punch' });
-    // The last caption is held a little longer than its word.
-    const last = film.track('captions').clips.at(-1)!;
-    film.run('trim_clip', { clipId: last.id, end: length });
     film.run('add_clip', { assetId: 'music', at: 0, duration: length, role: 'music', volume: -10 });
     film.run('set_audio', { clipIds: film.track('music').clips.map((c) => c.id), fadeOut: 0.8 });
     film.run('add_text', { text: 'Shop now', at: length - 3, duration: 3, y: -0.1, preset: 'button', beat: 'cta' });

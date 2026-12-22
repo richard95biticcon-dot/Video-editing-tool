@@ -3,11 +3,14 @@ import { cx } from '../../lib/format';
 import { useProject, useProjectStore } from '../../state/project';
 import { setView } from '../../state/view';
 import { useSelectedClips } from '../properties';
+import { AnimationSection } from './Animation';
 import { CaptionSection, CaptionStyleSection } from './Caption';
 import { hasSound, hasSpeed, isMedia } from './clips';
 import { ColorSection } from './Color';
+import { EffectsSection } from './Effects';
 import { CutoutSection, FrameSection } from './Frame';
 import css from './inspector.module.css';
+import { MotionSection } from './Motion';
 import { Searching } from './section';
 import { SoundSection } from './Sound';
 import { SpeedSection } from './Speed';
@@ -32,7 +35,10 @@ export function Inspector() {
           {clips.length > 0 && clips.every(hasSpeed) && <SpeedSection clips={clips} />}
           {visible && (clips.every((c) => isMedia(c) || c.kind === 'adjustment')) && <ColorSection clips={clips} />}
           {loud && <SoundSection clips={clips} />}
+          {visible && <MotionSection clips={clips} />}
+          {visible && <EffectsSection clips={clips} />}
           {visible && !every('caption') && <CutoutSection clips={clips} />}
+          {clips.length > 0 && <AnimationSection clips={clips} />}
         </Searching>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { makeAsset, makeProject, runCommand, type Asset, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { NO_FILTERS, binPath, binsInside, childBins, filesInside, listLibrary, rightsState, summariseUses, usedKey, usesOf, type Filters } from './library';
+import { NO_FILTERS, binPath, binsInside, childBins, filesInside, listLibrary, rightsState, summariseUses, usedKey, usesOf, type Filters } from './listing';
 
 const file = (id: string, fields: Partial<Asset> = {}): Asset => makeAsset({ id, name: `${id}.mp4`, kind: 'video', status: 'ready', duration: 5, width: 1080, height: 1920, hasVideo: true, ...fields });
 

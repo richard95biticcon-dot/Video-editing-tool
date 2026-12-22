@@ -85,38 +85,48 @@ function slide(from: Float32Array, to: Float32Array, start: number, step: number
   }
 }
 
-/** For every pixel the index of the closest marked one, or -1 when nothing is marked. Exact to a fraction of a pixel. */
-export function nearestMarked(marked: Uint8Array, width: number, height: number): Int32Array {
-  const near = new Int32Array(marked.length).fill(-1);
-  for (let i = 0; i < marked.length; i++) if (marked[i]) near[i] = i;
-  const away = (at: number, x: number, y: number) => (at < 0 ? Infinity : (at % width - x) ** 2 + (((at / width) | 0) - y) ** 2);
-  const relax = (x: number, y: number, dx: number, dy: number) => {
-    const nx = x + dx;
-    const ny = y + dy;
-    if (nx < 0 || ny < 0 || nx >= width || ny >= height) return;
-    const i = y * width + x;
-    const other = near[ny * width + nx]!;
-    if (other >= 0 && away(other, x, y) < away(near[i]!, x, y)) near[i] = other;
-  };
+/** The highest or lowest value in a square of side 2r + 1 around every pixel. */
+export function extreme(values: Uint8Array, width: number, height: number, r: number, highest: boolean): Uint8Array {
+  // Lowest is highest upside down, so one loop does both.
+  const flip = highest ? 0 : 255;
+  const across = new Uint8Array(values.length);
+  for (let y = 0; y < height; y++) {
+    const start = y * width;
+    for (let x = 0; x < width; x++) {
+      let v = 0;
+      for (let k = Math.max(0, x - r), end = Math.min(width - 1, x + r); k <= end; k++) v = Math.max(v, values[start + k]! ^ flip);
+      across[start + x] = v;
+    }
+  }
+  const out = new Uint8Array(values.length);
+  for (let y = 0; y < height; y++) {
+    const row = out.subarray(y * width, (y + 1) * width);
+    for (let k = Math.max(0, y - r), end = Math.min(height - 1, y + r); k <= end; k++) {
+      const from = k * width;
+      for (let x = 0; x < width; x++) row[x] = Math.max(row[x]!, across[from + x]!);
+    }
+    for (let x = 0; x < width; x++) row[x]! ^= flip;
+  }
+  return out;
+}
+
+/** How far the closest marked pixel is, in steps of 1 straight and 1.4 across. */
+export function distanceTo(marked: Uint8Array, width: number, height: number): Float32Array {
+  const far = Float32Array.from(marked, (is) => (is ? 0 : 1e9));
+  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= width || y >= height ? 1e9 : far[y * width + x]!);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      relax(x, y, -1, 0);
-      relax(x, y, 0, -1);
-      relax(x, y, -1, -1);
-      relax(x, y, 1, -1);
+      const i = y * width + x;
+      if (far[i]! > 0) far[i] = Math.min(far[i]!, at(x - 1, y) + 1, at(x, y - 1) + 1, at(x - 1, y - 1) + 1.4, at(x + 1, y - 1) + 1.4);
     }
-    for (let x = width - 1; x >= 0; x--) relax(x, y, 1, 0);
   }
   for (let y = height - 1; y >= 0; y--) {
     for (let x = width - 1; x >= 0; x--) {
-      relax(x, y, 1, 0);
-      relax(x, y, 0, 1);
-      relax(x, y, 1, 1);
-      relax(x, y, -1, 1);
+      const i = y * width + x;
+      if (far[i]! > 0) far[i] = Math.min(far[i]!, at(x + 1, y) + 1, at(x, y + 1) + 1, at(x + 1, y + 1) + 1.4, at(x - 1, y + 1) + 1.4);
     }
-    for (let x = 0; x < width; x++) relax(x, y, -1, 0);
   }
-  return near;
+  return far;
 }
 
 export interface Region {

@@ -1,13 +1,12 @@
 /** Other headlines and other openings for one moment, from Claude or worked out from what is said. Kept until the page is closed. */
 import type { ClipCandidate } from '@cutroom/core';
 import { create } from 'zustand';
-import { ask } from '../../ai/claude';
+import { ask, material } from '../../ai/claude';
 import { hasKey, showError } from '../../state/app';
 import { getProject } from '../../state/project';
 import { headlinesFrom, openingsFrom } from './finder';
 import { stretchOf, type Line, type Stretch } from './moments';
 import { about, HEADLINE_SYSTEM, headlineSchema, numbered, OPENING_SYSTEM, openingSchema } from './prompts';
-import { material } from '../../ai/claude';
 
 export interface Headline {
   text: string;

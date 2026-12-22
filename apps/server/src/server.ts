@@ -99,13 +99,22 @@ async function page(c: Context, webDir: string | null, port: number): Promise<Re
   const { path } = c.req;
   if (/^\/(api|media)(\/|$)/.test(path)) throw nothingAt(c);
   if (!webDir) throw new ServerError('not_found', 'The web app has not been built.', `Run "npm start", or open http://localhost:${DEV_PORT} while "npm run dev" is running.`, 404);
-  const wanted = join(webDir, decodeURIComponent(path));
+  const wanted = join(webDir, readable(path));
   const isFile = wanted.startsWith(webDir + sep) && statSync(wanted, { throwIfNoEntry: false })?.isFile();
   if (!isFile && extname(path)) throw notFound(path);
   const file = isFile ? wanted : join(webDir, 'index.html');
   const mime = PAGE_TYPES[extname(file).slice(1).toLowerCase()] ?? 'application/octet-stream';
   // Vite puts a fingerprint into the names of everything under /assets.
   return sendFile(c, { path: file, mime, cache: isFile && path.startsWith('/assets/') ? 'immutable' : 'no-cache', headers: { 'content-security-policy': pagePolicy(port) } });
+}
+
+/** An address with a broken escape such as "%zz", or with a null byte, cannot belong to a file. */
+function readable(path: string): string {
+  try {
+    const text = decodeURIComponent(path);
+    if (!text.includes('\0')) return text;
+  } catch {}
+  throw notFound(path);
 }
 
 async function listen(server: Server, { host, port }: Config, tries: number): Promise<number> {

@@ -6,7 +6,7 @@ import { endLive, getSequence, liveEdit, run, runEdits, useSequence, type Edit }
 import { useTransport } from '../../state/transport';
 import { Button, IconButton, NumberField, Segmented, Slider } from '../../ui';
 import { hasSpeed } from './clips';
-import { Actions, Line, SelectRow, plain } from './fields';
+import { Actions, Amount, Line, SelectRow, plain } from './fields';
 import css from './graphs.module.css';
 import { clamp, curvePath, rampAt, speedToY, yToSpeed, type Point } from './maths';
 import { Plot } from './Plot';
@@ -14,6 +14,7 @@ import { Part, Section } from './section';
 
 type Change = Omit<CommandInput<'set_speed'>, 'clipId'>;
 const PRESETS = [0.25, 0.5, 1, 1.5, 2, 4];
+const LEVELS = [8, 4, 2, 1, 0.5, 0.25];
 const GAP = 0.02;
 
 /** The edits for these clips and for the sound or picture they are linked to, which would drift apart otherwise. */
@@ -40,7 +41,7 @@ export function SpeedSection({ clips, open }: { clips: Clip[]; open?: boolean })
     <Section id="speed" title="Speed" words="slow motion fast time ramp" open={open} changed={changed} summary={summary} onReset={() => now('Reset speed', { speed: 1, reversed: false, preservePitch: true })}>
       <Line label="Speed" words="rate slow fast" changed={speed !== 1} onReset={() => now('Normal speed', { speed: 1 })}>
         <Slider value={Math.log2(speed || 1)} min={-3} max={3} step={0.02} label="Speed" onChange={(v) => set(Math.abs(v) < 0.07 ? 1 : Math.round(2 ** v * 100) / 100)} onDone={endLive} />
-        <NumberField value={speed} min={0.05} max={20} step={0.01} scale={100} unit="%" fixed label="Speed" placeholder={ramped ? 'Ramp' : '–'} onChange={set} onDone={endLive} />
+        <Amount><NumberField value={speed} min={0.05} max={20} step={0.01} scale={100} unit={ramped ? undefined : '%'} label="Speed" placeholder={ramped ? 'Ramp' : undefined} onChange={set} onDone={endLive} /></Amount>
       </Line>
       <Part words="speed presets slow motion fast">
         <Segmented className={css.wide} label="Speed" value={speed === null ? null : String(speed)} options={PRESETS.map((s) => ({ value: String(s), label: `${s}×`.replace('0.', '.') }))} onChange={(value) => now('Change speed', { speed: Number(value) })} />
@@ -109,12 +110,12 @@ function Ramp({ clips, ripple }: { clips: Clip[]; ripple: 'track' | 'none' }) {
     <>
       <SelectRow label="Ramp" words="speed ramp curve time remapping" options={options} property={property} onReset={() => ramp && runEdits('Remove the ramp', change(null))} />
       {ramp && (
-        <Part words="speed ramp curve" className={css.curves}>
+        <Part words="speed ramp curve" className={css.graph}>
           <Plot
             label="Speed over the clip. Click to add a point, drag it out to remove it" points={points.map((p) => ({ x: p.t, y: speedToY(p.speed) }))} fixed={(i) => i === 0 || i === points.length - 1} move={move} add={add}
-            name={(i) => `${percent(points[i]!.speed)} at ${((points[i]!.t * duration) / fps).toFixed(2)} s`} over={<div className={css.levels}>{[4, 2, 1, 0.5, 0.25].map((s) => <span key={s} style={{ top: `${(1 - speedToY(s)) * 100}%` }}>{s}×</span>)}</div>}
+            name={(i) => `${percent(points[i]!.speed)} at ${((points[i]!.t * duration) / fps).toFixed(2)} s`} className={css.gutter} over={LEVELS.map((s) => <span key={s} style={{ top: `${(1 - speedToY(s)) * 100}%` }}>{s}×</span>)}
           >
-            <path className={css.grid} d={[4, 2, 0.5, 0.25].map((s) => `M0 ${(1 - speedToY(s)) * 100}H100`).join('')} />
+            <path className={css.grid} d={LEVELS.map((s) => `M0 ${(1 - speedToY(s)) * 100}H100`).join('')} />
             <path className={css.axis} d="M0 50H100" />
             <path d={curvePath((x) => speedToY(rampAt(points, x)), 160)} />
           </Plot>

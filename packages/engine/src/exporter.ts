@@ -304,8 +304,9 @@ class Encoder {
     const frame = new VideoFrame(pixels, { format: 'NV12', codedWidth, codedHeight, timestamp: at(i), duration: at(i + 1) - at(i), colorSpace });
     try {
       this.encoder.encode(frame, { keyFrame: i % Math.round((KEY_SECONDS * num) / den) === 0 });
-    } catch {
-      await this.failed;
+    } catch (error) {
+      // After a failure, the reason the encoder gave says more than being told that it is closed.
+      await Promise.race([this.failed, Promise.reject(error as Error)]);
     } finally {
       frame.close();
     }
@@ -328,8 +329,13 @@ class Encoder {
   }
 }
 
+export interface FrameOptions extends ExportOptions {
+  /** Leaves the background out. Unless told otherwise, RGBA frames do, because carrying alpha is what they are for. */
+  transparent?: boolean;
+}
+
 /** Draws every frame between `from` and `to` and hands them to the sink in order. Throws, naming the media, rather than leave anything out. */
-export async function exportFrames({ project, sequenceId, mediaUrl, width, height, from, to, transport, bitrate, signal, onProgress }: ExportOptions, sink: ExportSink): Promise<{ frames: number }> {
+export async function exportFrames({ project, sequenceId, mediaUrl, width, height, from, to, transport, bitrate, signal, onProgress, transparent = transport === 'rgba' }: FrameOptions, sink: ExportSink): Promise<{ frames: number }> {
   signal?.throwIfAborted();
   if (transport !== 'rgba' && (width % 2 || height % 2)) throw new Error(`Video files need even sides, but the export is ${width} x ${height}. Pick a size with even numbers.`);
   const frames = Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
@@ -349,7 +355,7 @@ export async function exportFrames({ project, sequenceId, mediaUrl, width, heigh
   };
   let room: Darkroom | null = null;
   try {
-    room = new Darkroom({ project, sequenceId, mediaUrl, width, height, quality: 'full', transparent: transport === 'rgba', signal });
+    room = new Darkroom({ project, sequenceId, mediaUrl, width, height, quality: 'full', transparent, signal });
     for await (const frame of room.develop(frames, transport === 'rgba' ? 'rgba' : 'nv12')) {
       for (const chunk of encoder ? await orStop(encoder.encode(frame), signal) : [frame]) await write(chunk);
     }

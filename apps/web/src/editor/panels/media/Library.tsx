@@ -12,7 +12,7 @@ import { Button, Empty, IconButton, Menu, Popover, RightClick, Segmented, Slider
 import { SearchBox, useSize } from '../parts';
 import * as act from './actions';
 import { boxOf, gridOf, inRect, inView, scrollFor, stepFrom, type Box, type Grid } from './layout';
-import { KINDS, NO_FILTERS, ROLES, SORTS, binPath, filtered, listLibrary, usedKey, type Filters, type SortKey } from './library';
+import { KINDS, NO_FILTERS, ROLES, SORTS, binPath, filtered, listLibrary, usedKey, type Filters, type SortKey } from './listing';
 import css from './media.module.css';
 import { entriesFor } from './menu';
 import { useFolderDrop } from './moving';
@@ -89,7 +89,7 @@ function Tools({ shown }: { shown: Shown }) {
           ]}
         />
       </div>
-      {(shown.binId || shown.deep) && <Trail shown={shown} />}
+      <Trail shown={shown} />
     </div>
   );
 }
@@ -121,6 +121,7 @@ function Trail({ shown }: { shown: Shown }) {
   if (filters.favorite) chips.push(['favorite', 'Favourites']);
   if (filters.ai) chips.push(['ai', 'Made with AI']);
   if (filters.trouble) chips.push(['trouble', 'Needs attention']);
+  if (!shown.binId && !chips.length) return null;
   return (
     <div className={css.trail}>
       {shown.binId && (

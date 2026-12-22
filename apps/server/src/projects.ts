@@ -105,7 +105,8 @@ export class Projects {
       const id = name.replace(/\.json$/, '');
       return isBackupId(id) ? [stat(this.backup(projectId, id)).then(({ size }) => ({ id, savedAt: Number(id.split('-')[0]), sizeBytes: size }), () => null)] : [];
     }));
-    return list.filter((b) => b !== null).sort((a, b) => b.savedAt - a.savedAt);
+    // By time, then by revision: two saves can fall into the same millisecond.
+    return list.filter((b) => b !== null).sort((a, b) => b.id.localeCompare(a.id, 'en', { numeric: true }));
   }
 
   async restore(projectId: string, id: string): Promise<OpenProject> {
@@ -295,11 +296,12 @@ export class Projects {
     throw new ServerError('damaged', 'This project file is damaged, and there is no earlier version to go back to.', `The file is ${path}. The media next to it is untouched.`, 500);
   }
 
-  /** Keeps the version on disk before it is replaced. Skipped while the newest backup is fresh, unless it has to be kept. */
+  /** Keeps the version on disk before it is replaced: one every two minutes, and always the last one before a break. */
   private async backUp(before: Saved, always = false): Promise<void> {
     const { id } = before.project;
     const list = await this.backups(id);
-    if (!always && list[0] && before.savedAt - list[0].savedAt < BACKUP_EVERY_MS) return;
+    const keep = always || !list[0] || Math.max(before.savedAt - list[0].savedAt, Date.now() - before.savedAt) >= BACKUP_EVERY_MS;
+    if (!keep) return;
     await mkdir(this.paths.project(id, 'history'), { recursive: true });
     const [from, to] = [this.paths.project(id, DOCUMENT), this.backup(id, backupId(before))];
     // The document is always replaced as a whole, never changed in place, so a second name for it is a full backup.

@@ -76,8 +76,9 @@ const NETWORK_ERRORS: Record<string, string> = {
 function explain(error: unknown, url: URL): Error {
   if (error instanceof ServerError || (error as Error)?.name === 'AbortError') return error as Error;
   if ((error as Error)?.name === 'TimeoutError') return new ServerError('timeout', `${url.host} took too long.`, 'Check your connection and try again.', 502);
-  const code = (error as NodeJS.ErrnoException)?.code ?? '';
-  return new ServerError('unreachable', `${url.host} ${NETWORK_ERRORS[code] ?? 'could not be read'}.`, 'Check the address and your internet connection, then try again.', 502);
+  const { code } = error as NodeJS.ErrnoException;
+  if (!code) return error as Error;
+  return new ServerError('unreachable', `${url.host} ${NETWORK_ERRORS[code] ?? `could not be read (${code})`}.`, 'Check the address and your internet connection, then try again.', 502);
 }
 
 const aborted = (signal: AbortSignal): Promise<never> => new Promise((_, fail) => signal.addEventListener('abort', () => fail(signal.reason), { once: true }));

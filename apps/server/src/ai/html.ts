@@ -118,7 +118,7 @@ export function plainText(html: string): string {
   let out = '';
   let hidden = false;
   for (const token of tokenize(html)) {
-    if (token.type === 'text') out += hidden ? '' : token.text;
+    if (token.type === 'text') out += hidden ? '' : token.text.replace(/\s+/g, ' ');
     else {
       if (token.name === 'script' || token.name === 'style') hidden = token.type === 'open';
       if (BLOCKS.has(token.name)) out += '\n';

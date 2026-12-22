@@ -1,0 +1,114 @@
+/** What the steps of the studio share: where the person is, what the facts are, and what is being written at the moment. */
+import type { AdAngle, AdHook, AdScript, AdWorkspace, Product } from '@cutroom/core';
+import type { Awareness } from '@cutroom/core/marketing';
+import { create } from 'zustand';
+import { showError } from '../../state/app';
+import { getProject, run, useProject, useProjectStore } from '../../state/project';
+import { factsOf, type Facts } from './craft/facts';
+import { scoreOf, type HookScore, type ScoreContext } from './craft/score';
+
+export type Step = AdWorkspace['step'];
+export const goTo = (step: Step): void => {
+  if (getProject().ad.step !== step) run('set_ad_settings', { step });
+};
+
+export const useAd = (): AdWorkspace => useProject((p) => p.ad);
+export const getAd = (): AdWorkspace => getProject().ad;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Facts and scores. Both are worked out from the project and kept as long as what they came from stays the same.
+
+const contexts = new WeakMap<Product, Map<string, ScoreContext>>();
+
+/** Who an angle talks to and what is known for them. Without an angle: the first audience. */
+export function contextFor(ad: AdWorkspace, angle: Pick<AdAngle, 'awareness' | 'audienceId'> | null): ScoreContext {
+  const audience = ad.product.audiences.find((a) => a.id === angle?.audienceId) ?? ad.product.audiences[0];
+  const awareness: Awareness = angle?.awareness ?? audience?.awareness ?? 'problem';
+  const key = `${audience?.id ?? ''} ${awareness} ${ad.platforms.join(' ')}`;
+  const known = contexts.get(ad.product) ?? new Map<string, ScoreContext>();
+  contexts.set(ad.product, known);
+  const context = known.get(key) ?? { facts: factsOf(ad.product, audience?.id ?? null), awareness, platforms: ad.platforms };
+  known.set(key, context);
+  return context;
+}
+
+export const factsFor = (ad: AdWorkspace, angle: Pick<AdAngle, 'awareness' | 'audienceId'> | null = null): Facts => contextFor(ad, angle).facts;
+export const angleOf = (ad: AdWorkspace, id: string | null): AdAngle | null => ad.angles.find((a) => a.id === id) ?? null;
+
+const scores = new WeakMap<AdHook, { context: ScoreContext; score: HookScore }>();
+export function scoreIn(ad: AdWorkspace, hook: AdHook): HookScore {
+  const context = contextFor(ad, angleOf(ad, hook.angleId));
+  const known = scores.get(hook);
+  if (known?.context === context) return known.score;
+  const score = scoreOf(hook, context);
+  scores.set(hook, { context, score });
+  return score;
+}
+
+/** The angles that count: the picked ones, best first as they stand. */
+export const pickedAngles = (ad: AdWorkspace): AdAngle[] => ad.angles.filter((a) => a.picked);
+export const pickedHooks = (ad: AdWorkspace): AdHook[] => ad.hooks.filter((h) => h.picked);
+/** "H3", counted the way ad names count. */
+export const hookNumber = (ad: AdWorkspace, hookId: string): string => `H${ad.hooks.findIndex((h) => h.id === hookId) + 1}`;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What is open. Not part of the project: two windows may look at different things.
+
+interface Open {
+  hookId: string | null;
+  scriptId: string | null;
+  /** Hook step: only this angle, "none" for hooks without one. */
+  angleId: string | null;
+  /** The product field to put the cursor in. */
+  field: string | null;
+}
+export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, angleId: null, field: null }));
+export const setOpen = useOpen.setState;
+
+export const openScript = (ad: AdWorkspace, scriptId: string | null): AdScript | null => ad.scripts.find((s) => s.id === scriptId) ?? ad.scripts[0] ?? null;
+
+/** To a field of the product page, with the cursor in it. */
+export function goToField(field: string): void {
+  setOpen({ field });
+  goTo('product');
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Work that takes a while. It belongs to the project, not to a screen, so changing steps does not stop it.
+
+export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'script' | 'beat' | 'storyboard' | 'voices' | 'pictures' | 'posts' | 'build';
+
+export interface Doing {
+  label: string;
+  /** How many have come in so far. */
+  count: number;
+  /** What it is about, when only one of several is being worked on. */
+  about: string | null;
+  stop: () => void;
+}
+export const useDoing = create<Partial<Record<Task, Doing>>>(() => ({}));
+
+export interface Tools {
+  signal: AbortSignal;
+  count: (n: number) => void;
+}
+
+/** Runs one kind of work at a time, shows failures, and stops when the project is closed. False when it failed or was stopped. */
+export async function doing(task: Task, label: string, work: (tools: Tools) => Promise<unknown>, about: string | null = null): Promise<boolean> {
+  if (useDoing.getState()[task]) return false;
+  const control = new AbortController();
+  const { id } = getProject();
+  const unwatch = useProjectStore.subscribe((s) => s.project?.id !== id && control.abort());
+  const stop = () => control.abort();
+  useDoing.setState({ [task]: { label, count: 0, about, stop } });
+  try {
+    await work({ signal: control.signal, count: (count) => useDoing.setState((s) => (s[task] ? { [task]: { ...s[task], count } } : s)) });
+    return !control.signal.aborted;
+  } catch (error) {
+    if (!control.signal.aborted) showError(error);
+    return false;
+  } finally {
+    unwatch();
+    useDoing.setState((s) => ({ ...s, [task]: undefined }));
+  }
+}

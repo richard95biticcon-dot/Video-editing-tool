@@ -1,7 +1,7 @@
 /** Which arguments this product can make today: every angle of the library, checked against what is known about the product. */
 import type { Product } from '@cutroom/core';
 import { ANGLES, type Angle, type Awareness } from '@cutroom/core/marketing';
-import { fill, type Facts } from './facts';
+import { fill, mechanismIn, type Facts } from './facts';
 import { countWords, lower, upper } from './wording';
 
 export const STAGES: { id: Awareness; name: string; about: string; seconds: string }[] = [
@@ -29,13 +29,11 @@ export type ProductField = 'price' | 'offer' | 'description' | 'benefits' | 'fea
 const first = (list: string[]): string | null => list[0] ?? null;
 const matching = (list: string[], test: RegExp): string | null => list.find((text) => test.test(text)) ?? null;
 const everything = (p: Product): string[] => [...p.features, ...p.benefits, ...p.proof.map((x) => x.text), p.offer].filter(Boolean);
-/** "1.4 kg" is a feature, but it explains nothing. */
-const explains = (text: string): boolean => countWords(text) >= 3 && !/^\d/.test(text);
 
 const NEEDS = {
   rival: { has: (f) => first(f.slots.competitor), so: (x) => `they use ${x} today`, ask: 'what people use today', field: 'competitors' },
   price: { has: (f) => first(f.slots.price), so: (x) => `${x} is a price you can do sums with`, ask: 'the price', field: 'price' },
-  how: { has: (_, p) => matching(p.features, /\b(?:made (?:of|from|with)|because|instead of|unlike|core|layers?|coat(?:ed|ing)|pre-?\w+ed|patent\w*|sensor|motor|weave|filter|built.in|without|no \w+)\b/i) ?? p.features.find(explains) ?? null, so: (x) => `you can show why: ${lower(x)}`, ask: 'what makes it work differently', field: 'features' },
+  how: { has: (_, p) => mechanismIn(p.features), so: (x) => `you can show why: ${lower(x)}`, ask: 'what makes it work differently', field: 'features' },
   material: { has: (f, p) => first(f.slots.ingredient) ?? matching(p.features, /\b(?:made|steel|cotton|wool|leather|wood|glass|organic|%|mg|ingredient)\b/i), so: (x) => `what it is made of is worth saying: ${lower(x)}`, ask: 'what it is made of', field: 'features' },
   minutes: { has: (f, p) => f.quick ?? matching(everything(p), /\b(?:minutes?|seconds?|hours?|faster|quick(?:er|ly)?|half the time)\b/i), so: (x) => `the time is known: ${lower(x)}`, ask: 'how much time it saves', field: 'benefits' },
   pain: { has: (f) => first(f.slots.pain), so: (x) => `people complain about ${x}`, ask: 'what bothers these people', field: 'audiences' },
@@ -56,7 +54,7 @@ const NEEDS = {
 type NeedId = keyof typeof NEEDS;
 
 /** What each angle cannot do without, what makes it stronger, and how often it is a sensible first test, 0..10. */
-const STANDS_ON: Record<string, [must: NeedId[], helps: NeedId[], first: number]> = {
+export const STANDS_ON: Record<string, [must: NeedId[], helps: NeedId[], first: number]> = {
   'us-vs-them': [['rival'], ['how'], 10], 'first-use-moment': [['effect'], ['quote'], 9], 'failed-alternatives': [['rival', 'pain'], ['guarantee'], 9], 'social-proof-scale': [['crowd'], ['quote'], 8],
   'hidden-cost': [['pain'], ['rival', 'price'], 7], 'unnamed-problem': [['pain'], ['group'], 7], 'time-back': [['minutes'], ['pain'], 8], 'doubter-convinced': [['doubt'], ['quote', 'guarantee'], 7],
   'new-mechanism': [['how'], ['rival'], 6], 'cost-math': [['price', 'rival'], [], 6], 'safe-to-try': [['guarantee'], ['crowd'], 7], 'identity-fit': [['group'], ['how'], 5], 'myth-bust': [['pain'], ['expert', 'how'], 5],

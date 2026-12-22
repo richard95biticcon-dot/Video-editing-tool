@@ -1,5 +1,5 @@
 import { Plus, Upload } from 'lucide-react';
-import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
+import { useEffect, useRef, type ClipboardEvent, type DragEvent } from 'react';
 import { hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
 import { showError, toast } from '../../state/app';
@@ -11,6 +11,7 @@ import { addLines, currentFolder, isLink } from './media/actions';
 import { MediaDialogs } from './media/dialogs';
 import { Library, importEntries } from './media/Library';
 import css from './media/media.module.css';
+import { useHovering } from './media/moving';
 import { SourceViewer } from './media/SourceViewer';
 import { Stock } from './media/Stock';
 import { openSource, setMedia, useMedia } from './media/store';
@@ -25,10 +26,11 @@ const LOW = 400;
 export function MediaPanel() {
   const root = useRef<HTMLDivElement>(null);
   const { width, height } = useSize(root);
-  const { tab, source: sourceId, large, viewerHeight } = useMedia();
+  const { tab, binId, source: sourceId, large, viewerHeight } = useMedia();
   const source = useProject((p) => (sourceId ? p.assets[sourceId] : undefined));
+  const folder = useProject((p) => (binId ? p.bins[binId]?.name : undefined));
   const wanted = useReveal((s) => s.assetId);
-  const [over, setOver] = useState(false);
+  const [over, setOver] = useHovering();
   useEffect(() => {
     if (wanted) setMedia({ tab: 'library' });
   }, [wanted]);
@@ -86,7 +88,7 @@ export function MediaPanel() {
         <Uploads />
       </div>
       <div className={cx(css.dropHint, over && css.shown)} aria-hidden>
-        <span><Upload size={20} />Drop files or folders here</span>
+        <span><Upload size={14} />Drop to add {folder ? `to "${folder}"` : 'to your media'}</span>
       </div>
       <Dialog open={Boolean(windowed)} onClose={() => (width < NARROW ? close() : setMedia({ large: false }))} title={source?.name ?? ''} width={960}>
         {source && <SourceViewer key={source.id} asset={source} large onClose={close} />}

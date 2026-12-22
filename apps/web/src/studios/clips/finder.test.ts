@@ -89,4 +89,4 @@ it('offers stronger openings from inside, never the first line', () => {
 
 it('reduces a request to the words that matter', () => expect(keywords('What about raising the prices?')).toEqual(['raisi', 'pric']));
 
-it('expects more from longer recordings', () => expect([60, 600, 3600, 36000].map(usualCount)).toEqual([3, 4, 24, 24]));
+it('expects more from longer recordings', () => expect([60, 600, 3600, 36000].map(usualCount)).toEqual([3, 6, 24, 24]));

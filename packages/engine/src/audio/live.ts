@@ -272,6 +272,7 @@ export class Run {
     });
     this.raw.set(index, out);
     this.peaks.set(index, { left: loudest(out.left), right: loudest(out.right), tracks });
+    this.peaks.delete(index - 1000);
     return out;
   }
 }

@@ -9,7 +9,7 @@ import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { openGenerate, type MakeDraft } from '../../../state/view';
 import { Button, Chips, Dialog, Field, Input, Select, TextArea, Toggle } from '../../../ui';
 import { addLines, allFiles, currentFolder, goToUse, isLink, moveTo, removeNow, setRole } from './actions';
-import { KINDS, ROLES, binPath, byName, rightsState, summariseUses, usesOf } from './library';
+import { KINDS, ROLES, binPath, byName, rightsState, summariseUses, usesOf } from './listing';
 import css from './media.module.css';
 import { setMedia, useMedia } from './store';
 
@@ -109,7 +109,7 @@ function DeleteDialog({ ids }: { ids: string[] }) {
       }
     >
       <div className={css.deleting}>
-        {inside > 0 && <p>{folders.length === 1 ? 'There are' : 'The folders hold'} {plural(inside, 'file')} {folders.length === 1 ? 'inside' : ''}.</p>}
+        {inside > 0 && <p>{folders.length === 1 ? 'The folder holds' : 'The folders hold'} {plural(inside, 'file')}.</p>}
         {uses.length > 0 ? (
           <>
             <p>{files.length === 1 ? 'This file is' : 'These files are'} still used. Deleting {files.length === 1 ? 'it' : 'them'} takes this away too:</p>

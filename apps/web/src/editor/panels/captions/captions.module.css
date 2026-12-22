@@ -1,0 +1,37 @@
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+.presets button {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  text-align: center;
+  color: var(--text-2);
+}
+.presets button > span {
+  height: 66px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 0 4px;
+  border-radius: 7px;
+  background: var(--bg-4);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.presets button:hover > span {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.presets [aria-checked='true'] > span {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.presets [aria-checked='true'] {
+  color: var(--text);
+}
+.presets small {
+  font-size: 11px;
+}
+.sample {
+  max-width: 100%;
+}

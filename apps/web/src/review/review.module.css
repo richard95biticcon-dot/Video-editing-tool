@@ -1,0 +1,165 @@
+.list {
+  container-type: inline-size;
+  display: grid;
+  gap: 2px;
+}
+.group {
+  padding: 10px 0;
+}
+.group + .group {
+  border-top: 1px solid var(--line);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+.group h4 {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 12px;
+}
+.group h4 span {
+  margin-left: 6px;
+  color: var(--text-3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.group ul {
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.group li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.group li p {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-2);
+  line-height: 1.45;
+  padding: 3px 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.group li > button {
+  flex: none;
+}
+.icon {
+  flex: none;
+  color: var(--text-3);
+}
+.icon[data-severity='blocker'] {
+  color: var(--danger);
+}
+.icon[data-severity='problem'] {
+  color: var(--warn);
+}
+.ok {
+  color: var(--ok);
+  flex: none;
+}
+.leave {
+  opacity: 0;
+}
+.group:hover .leave,
+.leave:focus-visible {
+  opacity: 1;
+}
+.time {
+  height: 20px;
+  margin-top: 2px;
+  min-width: 34px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--bg-3);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.time:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.more {
+  justify-self: start;
+  margin: 6px 0 0 22px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+.more:hover {
+  color: var(--text);
+}
+.fixed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 10px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  animation: var(--fade);
+}
+.fixed > svg {
+  color: var(--ok);
+  flex: none;
+}
+.fixed span {
+  flex: 1;
+}
+.clean {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+}
+.clean > svg {
+  color: var(--ok);
+  flex: none;
+}
+.clean strong {
+  font-weight: 600;
+}
+.clean p {
+  margin-top: 2px;
+  color: var(--text-2);
+  line-height: 1.45;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.open {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+}
+.open:hover {
+  background: var(--bg-3);
+}
+.popover {
+  max-height: min(520px, 70vh);
+  overflow: auto;
+  margin: -4px -6px;
+  padding: 0 6px;
+}
+
+/* In a narrow panel the button goes under the sentence instead of squeezing it. */
+@container (max-width: 360px) {
+  .group li {
+    flex-wrap: wrap;
+  }
+  .group li p {
+    flex-basis: calc(100% - 50px);
+  }
+}

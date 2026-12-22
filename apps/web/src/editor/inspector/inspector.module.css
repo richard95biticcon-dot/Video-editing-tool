@@ -158,6 +158,13 @@
 .diamond[aria-pressed='true'] > i {
   background: var(--accent);
 }
+.keys {
+  display: flex;
+  align-items: center;
+}
+.keys .diamond {
+  position: static;
+}
 .steps {
   flex: none;
   display: flex;
@@ -180,6 +187,11 @@
 }
 
 /* Controls */
+.amount {
+  flex: none;
+  display: flex;
+  width: 66px;
+}
 .body .choice {
   flex: 1;
   min-width: 0;
@@ -352,4 +364,74 @@
 }
 .line[data-track='saturation'] [data-orientation] > [data-orientation]:first-child {
   background: linear-gradient(to right, #7d7f86, #a58fd0 30%, #4f9be0 50%, #54c06a 65%, #f0c23c 82%, #ff5a4d);
+}
+
+/* A list to pick from by typing */
+.finder {
+  display: grid;
+  gap: 8px;
+}
+.found {
+  max-height: 380px;
+  margin: 0 -6px -6px;
+  overflow: auto;
+  scroll-padding-block: 28px 6px;
+}
+.found h4 {
+  position: sticky;
+  top: 0;
+  padding: 6px 8px 4px;
+  background: var(--bg-2);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.found button {
+  display: grid;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 5px;
+  text-align: left;
+}
+.found button[data-at] {
+  background: var(--bg-3);
+}
+.found small {
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.found p {
+  padding: 10px 8px 14px;
+  color: var(--text-3);
+}
+
+/* Motion: each of the three moves keeps its own settings close */
+.slot {
+  display: grid;
+  gap: 2px;
+}
+.slot + .slot:has(.line + .line),
+.slot:has(.line + .line) + .slot {
+  margin-top: 8px;
+}
+
+/* Effects */
+.card[data-off] > * > .body,
+.card[data-off] > * > .bar > button > span {
+  opacity: 0.45;
+}
+.card[data-lifted] {
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.card[data-lifted] > * > .bar {
+  background: none;
+}
+.body .grip {
+  cursor: grab;
+  touch-action: none;
+}
+.body .grip:active {
+  cursor: grabbing;
 }

@@ -6,7 +6,7 @@ import { mediaUrl } from '../../lib/api';
 import { clock } from '../../lib/format';
 import { Empty, Spinner } from '../../ui';
 import type { Line } from './moments';
-import { attachVideo, seekStage, toggleStage, useStage } from './playback';
+import { attachVideo, toggleStage, useStage } from './playback';
 import css from './player.module.css';
 
 /** The recording with a play button. `ranges` are what it plays; without them, all of it. */
@@ -65,5 +65,3 @@ export function StageTime({ of }: { of: number }) {
   const time = useStage((s) => Math.floor(s.time));
   return <span className={css.time}>{clock(time)} <small>/ {clock(of)}</small></span>;
 }
-
-export { seekStage };

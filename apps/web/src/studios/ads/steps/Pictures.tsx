@@ -1,0 +1,95 @@
+import type { Asset } from '@cutroom/core';
+import { Film, FolderOpen, ImagePlus, Images, LibraryBig, Star, Trash2, Upload } from 'lucide-react';
+import { useState } from 'react';
+import { pickAssets, Thumb, useDrop } from '../../../kit';
+import { cx, plural } from '../../../lib/format';
+import { run, useProject } from '../../../state/project';
+import { pickAndImport, reportImport } from '../../../state/uploads';
+import { showInLibrary } from '../../../state/view';
+import { Button, IconButton, Menu, RightClick, type MenuEntry } from '../../../ui';
+import { addPictures } from '../reading';
+import { getAd, useAd, useDoing } from '../state';
+import { PictureDialog, type PictureTab } from './PictureDialog';
+import css from './product.module.css';
+
+const remove = (id: string): void => void run('set_product', { imageAssetIds: getAd().product.imageAssetIds.filter((x) => x !== id) });
+export const makeMain = (id: string): void => void run('set_product', { imageAssetIds: [id, ...getAd().product.imageAssetIds.filter((x) => x !== id)] });
+
+/** The pictures of the product, and the footage the ads can use. */
+export function Pictures() {
+  const { product } = useAd();
+  const assets = useProject((p) => p.assets);
+  const fetching = useDoing((s) => s.pictures);
+  const [open, setOpen] = useState<{ id: string; tab: PictureTab } | null>(null);
+  const { over, target } = useDrop({ kinds: ['image', 'video'], onAssets: (ids) => addPictures(ids.filter((id) => assets[id]?.kind !== 'video')) });
+  const pictures = product.imageAssetIds.flatMap((id) => assets[id] ?? []);
+  const footage = Object.values(assets).filter((a) => a.kind === 'video' && a.role !== 'export');
+  const upload = (folder: boolean) => void pickAndImport({ folder, multiple: true, accept: 'image/*,video/*' }).then((made) => made.length && addPictures(made.filter((a) => a.kind === 'image').map((a) => a.id)), reportImport);
+  const choose = () => void pickAssets({ title: 'Pictures of the product', about: 'The first one is used on offer and closing shots.', kinds: ['image'], multiple: true, role: 'product' }).then((ids) => ids.length && addPictures(ids));
+  const entries = (asset: Asset, at: number): MenuEntry[] => [
+    { label: 'Clear the background', run: () => setOpen({ id: asset.id, tab: 'cut' }) },
+    { label: 'Put it in a new scene', tone: 'ai', run: () => setOpen({ id: asset.id, tab: 'scene' }) },
+    { label: 'Show it from another side', tone: 'ai', run: () => setOpen({ id: asset.id, tab: 'side' }) },
+    'line',
+    at > 0 && { label: 'Make it the main picture', icon: <Star size={14} />, run: () => makeMain(asset.id) },
+    { label: 'Show in the library', icon: <LibraryBig size={14} />, run: () => showInLibrary(asset.id) },
+    { label: 'Take it out of the product', icon: <Trash2 size={14} />, tone: 'danger', run: () => remove(asset.id) },
+  ];
+  return (
+    <>
+      <section className={cx(css.box, over && css.over)} {...target}>
+        <header>
+          <h3>Pictures of the product</h3>
+          <Menu align="end" trigger={<IconButton size="sm" label="Add pictures" icon={<ImagePlus size={14} />} />} entries={[
+            { label: 'Upload pictures', icon: <Upload size={14} />, run: () => upload(false) },
+            { label: 'Upload a folder', icon: <FolderOpen size={14} />, run: () => upload(true) },
+            { label: 'Choose from the library', icon: <LibraryBig size={14} />, run: choose },
+          ]} />
+        </header>
+        {pictures.length > 0 || fetching ? (
+          <div className={css.gallery}>
+            {pictures.map((asset, i) => (
+              <RightClick key={asset.id} entries={() => entries(asset, i)}>
+                <button type="button" onClick={() => setOpen({ id: asset.id, tab: 'cut' })} aria-label={`${asset.name}: open`} title={asset.name}>
+                  <Thumb asset={asset} fit="contain" badge={false} className={css.picture}>
+                    {i === 0 && <small>Main</small>}
+                    {asset.ai && <small data-ai>AI</small>}
+                  </Thumb>
+                </button>
+              </RightClick>
+            ))}
+            {fetching && <span className={css.waiting} />}
+          </div>
+        ) : (
+          <button type="button" className={css.dropHere} onClick={() => upload(false)}>
+            <Images size={18} />
+            <span>Drop photos here, or choose them. A clean picture of the product is the one thing every ad needs.</span>
+          </button>
+        )}
+        {pictures[0] && (
+          <div className={css.pictureActions}>
+            <Button size="sm" onClick={() => setOpen({ id: pictures[0]!.id, tab: 'cut' })}>Clear background</Button>
+            <Button size="sm" variant="aiSoft" onClick={() => setOpen({ id: pictures[0]!.id, tab: 'scene' })}>New scene</Button>
+            <Button size="sm" variant="aiSoft" onClick={() => setOpen({ id: pictures[0]!.id, tab: 'side' })}>Other side</Button>
+          </div>
+        )}
+      </section>
+      <section className={css.box}>
+        <header>
+          <h3>Footage</h3>
+          <Menu align="end" trigger={<IconButton size="sm" label="Add footage" icon={<Film size={14} />} />} entries={[
+            { label: 'Upload footage', icon: <Upload size={14} />, run: () => upload(false) },
+            { label: 'Upload a folder', icon: <FolderOpen size={14} />, run: () => upload(true) },
+          ]} />
+        </header>
+        {footage.length ? (
+          <>
+            <div className={css.reel}>{footage.slice(0, 6).map((a) => <button key={a.id} type="button" title={a.name} aria-label={`${a.name}: show in the library`} onClick={() => showInLibrary(a.id)}><Thumb asset={a} badge={false} className={css.picture} /></button>)}</div>
+            <p>{plural(footage.length, 'video')} in the library. The storyboard picks from them by name, tags and what is said, so names like "egg slides off" help.</p>
+          </>
+        ) : <p>Nothing yet. Phone clips of someone using it do more for an ad than anything else.</p>}
+      </section>
+      {open && <PictureDialog key={open.id} assetId={open.id} tab={open.tab} onChange={(id) => setOpen((o) => o && { ...o, id })} onClose={() => setOpen(null)} />}
+    </>
+  );
+}

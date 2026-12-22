@@ -1,5 +1,5 @@
 /** What the menus, buttons and keys of the library do. Ids can be files and folders mixed. */
-import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole } from '@cutroom/core';
+import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole, type ImportResult } from '@cutroom/core';
 import { create } from 'zustand';
 import { ensureTranscripts, measure, removeBackground } from '../../../ai/actions';
 import { makeAndWait } from '../../../ai/generate';
@@ -12,7 +12,7 @@ import { currentFrame, seek } from '../../../state/transport';
 import { importFiles, pickFiles, whenUsable } from '../../../state/uploads';
 import { openGenerate, openLeft, showInLibrary } from '../../../state/view';
 import { addToTimeline, targets } from '../../actions';
-import { filesInside, usesOf, type Use } from './library';
+import { filesInside, usesOf, type Use } from './listing';
 import { setMedia, useMedia } from './store';
 
 /** For work that goes on by itself: a failure is told, never lost. */
@@ -52,10 +52,13 @@ export function addShots(asset: Asset): void {
   const made: string[] = [];
   runTogether(`Add ${cuts.length - 1} shots`, (o) => {
     let at = currentFrame() / exactFps(getSequence().fps);
+    let track = {};
     for (let i = 1; i < cuts.length; i++) {
-      const { output } = run('add_clip', { assetId: asset.id, at, from: cuts[i - 1]!, to: cuts[i]!, name: `${asset.name}, shot ${i}` }, o);
+      const { output } = run('add_clip', { assetId: asset.id, at, from: cuts[i - 1]!, to: cuts[i]!, name: `${asset.name}, shot ${i}`, ...track }, o);
       made.push(output.clipId);
       at = output.end;
+      // The rest follow the first, wherever there was room for it.
+      track = { trackId: output.trackId };
     }
   });
   if (made.length) select(made);
@@ -181,24 +184,29 @@ function swapEverywhere(lost: Asset, freshId: string): void {
 
 export const isLink = (line: string): boolean => /^https?:\/\/\S+$/i.test(line);
 
+/** Media the server has just made, put into the open folder. */
+export function takeIn({ assets, bins }: Pick<ImportResult, 'assets' | 'bins'>, binId: string | null): void {
+  importAssets(assets.map((a) => ({ ...a, binId: a.binId ?? binId })), bins);
+  // News of a file can overtake the answer to the request that made it. Then it is here already, outside the folder.
+  const outside = assets.filter((a) => !a.binId && binId && getProject().assets[a.id]?.binId !== binId).map((a) => a.id);
+  if (outside.length) run('set_asset', { assetIds: outside, binId });
+}
+
 /** Adds files from web addresses and from places on this computer, one per line. Returns the lines that did not work, with the reason. */
 export async function addLines(lines: readonly string[], binId: string | null): Promise<{ line: string; reason: string }[]> {
   const projectId = getProject().id;
   const failed: { line: string; reason: string }[] = [];
-  const homeless: string[] = [];
   for (const line of lines) {
     try {
       const { assets, bins, skipped } = await (isLink(line) ? api.importUrl(projectId, { url: line, binId }) : api.linkPath(projectId, line));
       if (getProject().id !== projectId) return failed;
-      importAssets(assets, bins);
-      homeless.push(...assets.filter((a) => !a.binId && binId).map((a) => a.id));
+      takeIn({ assets, bins }, binId);
       if (!assets.length || skipped.length) failed.push(...(skipped.length ? skipped.map((s) => ({ line: s.name, reason: s.reason })) : [{ line, reason: 'Nothing usable was found there.' }]));
     } catch (error) {
       if (!(error instanceof ApiFailure)) throw error;
       failed.push({ line, reason: [error.message, error.hint].filter(Boolean).join(' ') });
     }
   }
-  if (homeless.length && getProject().bins[binId!]) run('set_asset', { assetIds: homeless, binId });
   return failed;
 }
 

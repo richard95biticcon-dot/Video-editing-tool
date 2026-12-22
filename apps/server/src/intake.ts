@@ -30,6 +30,7 @@ export interface Arrival {
 
 type Response = Awaited<ReturnType<SafeFetch>>;
 
+const MAX_NAME = 200;
 const MAX_LINKED = 5_000;
 const MAX_DEPTH = 8;
 const AT_ONCE = 4;
@@ -48,7 +49,13 @@ function junk(name: string, path = ''): string | null {
   return null;
 }
 
-const tidyName = (name: string): string => (name.split(/[\\/]/).at(-1) ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 200) || 'Untitled';
+/** The name without folders and control characters, and short enough to be shown. */
+function tidyName(name: string): string {
+  const clean = (name.split(/[\\/]/).at(-1) ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  const ending = clean.length > MAX_NAME ? extname(clean).slice(0, 10) : '';
+  // An emoji takes two places and must not be cut in half.
+  return clean.slice(0, MAX_NAME - ending.length).replace(/[\ud800-\udbff]$/, '').trim() + ending || 'Untitled';
+}
 const stem = (name: string): string => tidyName(name).slice(0, -extname(tidyName(name)).length || undefined).toLowerCase();
 const only = (assets: Asset[], bins: Bin[] = []): ImportResult => ({ assets, bins, skipped: [] });
 const skip = (name: string, reason: string): ImportResult => ({ assets: [], bins: [], skipped: [{ name, reason }] });

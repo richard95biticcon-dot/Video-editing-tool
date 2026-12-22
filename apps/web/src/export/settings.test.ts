@@ -1,0 +1,185 @@
+import { clipEnd, sequenceDuration } from '@cutroom/core';
+import { describe, expect, it } from 'vitest';
+import { Film } from '../review/testing';
+import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
+import { DEFAULTS, FORMATS, cuesOf, estimate, fileName, fits, formatOf, hasSound, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
+
+const film = () => Film.finished('clip');
+const plan = (f: Film, extra: Partial<ExportSettings> = {}) => planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, ...extra });
+const request = (f: Film, extra: Partial<ExportSettings> = {}) => plan(f, extra).request;
+
+describe('size', () => {
+  it('keeps the shape and gives even sides', () => {
+    expect(sizeOf({ width: 1080, height: 1920 }, null)).toEqual({ width: 1080, height: 1920 });
+    expect(sizeOf({ width: 1080, height: 1920 }, 720)).toEqual({ width: 720, height: 1280 });
+    expect(sizeOf({ width: 1920, height: 1080 }, 540)).toEqual({ width: 960, height: 540 });
+    expect(sizeOf({ width: 1080, height: 1350 }, 540)).toEqual({ width: 540, height: 676 });
+    expect(sizeOf({ width: 1001, height: 777 }, null)).toEqual({ width: 1002, height: 778 });
+  });
+
+  it('knows what is too large to export', () => {
+    expect(fits({ width: 1080, height: 1920 }, 2160)).toBe(true);
+    expect(fits({ width: 4320, height: 1080 }, 2160)).toBe(false);
+  });
+});
+
+describe('what the server is asked for', () => {
+  it('a video for posting', () => {
+    const f = film();
+    expect(request(f)).toEqual({
+      sequenceId: f.seq.id, name: 'Test', format: 'mp4', codec: 'h264', quality: 'high', width: 1080, height: 1920, fps: [30, 1], frames: sequenceDuration(f.seq), hasAudio: true, transport: 'nv12',
+    });
+  });
+
+  it('a stretch, with its captions counted from its beginning', () => {
+    const f = film();
+    f.run('set_range', { in: 4, out: 9 });
+    const marked = request(f, { range: 'marked', captions: 'both' });
+    expect(marked.frames).toBe(150);
+    const cues = cuesOf(f.seq, stretchOf(f.seq, 'marked'));
+    expect(cues[0]!.start).toBe(0);
+    expect(cues.at(-1)!.end).toBeLessThanOrEqual(5);
+    expect(marked.subtitles).toContain('1\n00:00:00,000 --> ');
+    expect(request(f, { captions: 'both' }).frames).toBeGreaterThan(400);
+  });
+
+  it('marks outside of the video never make an empty export', () => {
+    const f = film();
+    f.run('set_range', { in: 500, out: 600 });
+    expect(stretchOf(f.seq, 'marked')).toEqual({ from: sequenceDuration(f.seq) - 1, to: sequenceDuration(f.seq) });
+  });
+
+  it('a GIF of every third frame, without sound', () => {
+    const f = film();
+    f.run('set_range', { in: 0, out: 1.4 });
+    expect(request(f, { format: 'gif', every: 3, range: 'marked', captions: 'both' })).toMatchObject({ format: 'gif', fps: [30, 3], frames: 14, hasAudio: false });
+    expect(request(f, { format: 'gif', every: 3 })).not.toHaveProperty('subtitles');
+  });
+
+  it('a see-through background only where the format can hold it', () => {
+    expect(request(film(), { format: 'prores', clear: true }).transport).toBe('rgba');
+    expect(request(film(), { format: 'mp4', clear: true }).transport).toBe('nv12');
+  });
+
+  it('no sound when nothing makes any, also not inside', () => {
+    const f = new Film('clip');
+    f.run('add_clip', { assetId: 'still', at: 0, duration: 3, role: 'main' });
+    expect(hasSound(f.project, f.seq)).toBe(false);
+    f.run('add_clip', { assetId: 'broll', at: 0, duration: 3, role: 'broll' });
+    expect(hasSound(f.project, f.seq)).toBe(true);
+    f.run('nest_clips', { clipIds: f.track('broll').clips.map((c) => c.id) });
+    expect(hasSound(f.project, f.seq)).toBe(true);
+  });
+});
+
+describe('the project as it goes into the file', () => {
+  const captions = (f: Film, extra: Partial<ExportSettings>) => plan(f, extra).project.sequences[f.seq.id]!.tracks.flatMap((t) => t.clips).filter((c) => c.caption && c.enabled).length;
+
+  it('leaves captions out of the picture, and the project alone', () => {
+    const f = film();
+    const before = JSON.stringify(f.project);
+    expect(captions(f, { captions: 'file' })).toBe(0);
+    expect(captions(f, { captions: 'none' })).toBe(0);
+    expect(captions(f, {})).toBeGreaterThan(5);
+    expect(JSON.stringify(f.project)).toBe(before);
+    expect(request(f, { captions: 'file' }).subtitles).toContain('-->');
+    expect(request(f, { captions: 'none' })).not.toHaveProperty('subtitles');
+  });
+
+  it('changes the frame rate and keeps the timing', () => {
+    const f = film();
+    const seconds = clipEnd(f.track('main').clips.at(-1)!) / 30;
+    const changed = request(f, { fps: 23.976 });
+    expect(changed.fps).toEqual([24000, 1001]);
+    expect((changed.frames * 1001) / 24000).toBeCloseTo(seconds, 1);
+  });
+});
+
+describe('file names', () => {
+  const name = (pattern: string, index = 1, count = 1) => {
+    const f = film();
+    f.run('set_sequence', { name: 'Hook 3: "price?" 9:16' });
+    return fileName(pattern, { project: f.project, seq: f.seq, settings: { ...DEFAULTS, side: 720 }, index, count, now: new Date(2026, 5, 9) });
+  };
+
+  it('fills in the parts and leaves out what no disk takes', () => {
+    expect(name('{sequence}')).toBe('Hook 3- -price- 9-16');
+    expect(name('{number}_{shape}_{size}_{date}', 3, 12)).toBe('03_9x16_720x1280_2026-06-09');
+    expect(name('{project} {nonsense}')).toBe('Test {nonsense}');
+    expect(name(' ../ ')).toBe('Untitled');
+  });
+});
+
+describe('captions as files', () => {
+  it('writes text with paragraphs where the speaker pauses', () => {
+    const cues = [{ start: 0, end: 1, text: 'One two' }, { start: 1.1, end: 2, text: 'three.' }, { start: 4, end: 5, text: 'Four' }];
+    expect(toFile(cues, 'txt')).toBe('One two three.\n\nFour\n');
+    expect(toFile(cues, 'vtt')).toMatch(/^WEBVTT/);
+  });
+});
+
+describe('what to expect', () => {
+  const megabytes = (settings: Partial<ExportSettings>) => estimate(plan(film(), settings), { ...DEFAULTS, ...settings })!.bytes / 1e6;
+
+  it('is in the right region', () => {
+    // 16 seconds of 1080 x 1920.
+    expect(megabytes({})).toBeGreaterThan(10);
+    expect(megabytes({})).toBeLessThan(30);
+    expect(megabytes({ quality: 'draft', side: 540 })).toBeLessThan(2);
+    expect(megabytes({ format: 'prores' })).toBeGreaterThan(300);
+    expect(megabytes({ format: 'wav' })).toBeCloseTo(4.7, 0);
+  });
+
+  it('learns from what came out before', () => {
+    const settings = DEFAULTS;
+    const plain = estimate(plan(film()), settings)!;
+    const learned = estimate(plan(film()), settings, { size: 0.5, pace: 450 })!;
+    expect(learned.bytes).toBeCloseTo(plain.bytes / 2);
+    expect(learned.seconds!).toBeCloseTo(plain.seconds! / 10);
+  });
+});
+
+describe('presets', () => {
+  it('only use what a format can do', () => {
+    for (const { settings } of PRESETS) {
+      const format = formatOf(settings.format);
+      expect(settings.clear && !format.clear).toBe(false);
+    }
+    expect(new Set(PRESETS.map((p) => p.id)).size).toBe(PRESETS.length);
+    expect(presetOf('gone').id).toBe('post');
+  });
+
+  it('know the limits of the platforms', () => {
+    expect(printLimits(presetOf('tiktok').limits!)).toBe('9:16, up to 10:00, up to 500 MB');
+    expect(printLimits(presetOf('linkedin').limits!)).toBe('4:5, 1:1 or 16:9, up to 30:00, up to 500 MB');
+    expect(printLimits(presetOf('x').limits!)).toBe('Any shape, up to 2:20, up to 512 MB');
+    expect(printLimits(presetOf('youtube').limits!)).toBe('16:9, up to 12 hours, up to 256 GB');
+  });
+
+  it('offer the nearest shape a platform takes', () => {
+    expect(shapeFor({ width: 1080, height: 1920 }, presetOf('linkedin').limits!)).toBe('4:5');
+    expect(shapeFor({ width: 1920, height: 1080 }, presetOf('tiktok').limits!)).toBe('9:16');
+    expect(shapeFor({ width: 1080, height: 1920 }, presetOf('tiktok').limits!)).toBeNull();
+    expect(shapeFor({ width: 1080, height: 1920 }, presetOf('x').limits!)).toBeNull();
+  });
+});
+
+describe('ffmpeg', () => {
+  it('lets the browser encode when it cannot', () => {
+    const f = film();
+    expect(planOf(f.project, f.seq.id, 'Test', DEFAULTS, ['aac']).request.transport).toBe('h264');
+    expect(planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, format: 'hevc' }, ['libx265']).request.transport).toBe('nv12');
+  });
+
+  const why = (id: string, encoders: string[] | null) => unavailable(FORMATS.find((f) => f.id === id)!, encoders && { version: '7', encoders });
+
+  it('says what cannot be written here', () => {
+    expect(why('mp4', null)).toContain('ffmpeg');
+    expect(why('mp4', ['aac'])).toBeNull();
+    expect(why('hevc', ['libx264'])).toContain('full build');
+    expect(why('mp3', ['libshine'])).toBeNull();
+    expect(why('webm', ['libvpx-vp9'])).not.toBeNull();
+    // These need nothing but this window.
+    for (const id of ['wav', 'jpg', 'png', 'srt', 'xml']) expect(why(id, null)).toBeNull();
+  });
+});

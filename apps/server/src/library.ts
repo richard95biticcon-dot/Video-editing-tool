@@ -119,19 +119,15 @@ export class Library {
 
   private async read(projectId: string, assetId: string): Promise<AssetRecord | null> {
     const folder = this.paths.asset(projectId, assetId);
+    const names = await readdir(folder).catch(() => []);
+    // What a crash left half written. This is the only safe moment: nobody writes into the folder before it has been read.
+    for (const name of names) if (name.endsWith(TEMP_SUFFIX)) await rm(join(folder, name), { force: true });
     const record = await readJson<AssetRecord>(join(folder, FILE));
     if (record?.asset?.id === assetId) return record;
-    const names = await readdir(folder).catch(() => []);
     if (!names.some((name) => name.startsWith('original.'))) return null;
     // Never thrown away without being asked: a person may still want to rescue the file by hand.
     console.warn(`The notes about ${folder} are damaged, so this media was left out. Its files are still there.`);
     await rename(join(folder, FILE), join(folder, `${FILE}.damaged`)).catch(() => {});
     return null;
-  }
-
-  /** Removes what a crash left half written. */
-  async tidy(projectId: string, assetId: string): Promise<void> {
-    const folder = this.paths.asset(projectId, assetId);
-    for (const name of await readdir(folder).catch(() => [])) if (name.endsWith(TEMP_SUFFIX)) await rm(join(folder, name), { force: true });
   }
 }

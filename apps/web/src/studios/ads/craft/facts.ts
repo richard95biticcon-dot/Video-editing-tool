@@ -1,7 +1,7 @@
 /** What is known about the product, in the shapes the templates can use. Anything not known stays empty, so no line claims it. */
 import type { Product, ProofPoint } from '@cutroom/core';
 import { fillSlots, type Awareness } from '@cutroom/core/marketing';
-import { asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, spokenName } from './wording';
+import { asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, countWords, spokenName } from './wording';
 
 export type ProductKind = 'thing' | 'consumable' | 'software' | 'service';
 /** The slots of the marketing data that a product can answer. {time} and {number} mean something else in every line, see `lines.ts`. */
@@ -34,6 +34,8 @@ export interface Facts {
   /** Said out loud: "It heats evenly." */
   benefits: string[];
   features: string[];
+  /** The feature that explains why it works, as opposed to one that only measures it. */
+  mechanism: string | null;
   /** A duration the product itself promises: "10 minutes". */
   quick: string | null;
   awareness: Awareness;
@@ -49,6 +51,10 @@ function kindOf(product: Product): ProductKind {
   return 'thing';
 }
 
+const EXPLAINS = /\b(?:made (?:of|from|with)|because|instead of|unlike|core|layers?|coat(?:ed|ing)|pre-?\w+ed|patent\w*|sensor|motor|weave|filter|built.in|without|by itself|automatic\w*|no \w+)\b/i;
+/** "1.4 kg" is a feature, but it explains nothing. */
+export const mechanismIn = (features: string[]): string | null => features.find((f) => EXPLAINS.test(f)) ?? features.find((f) => countWords(f) >= 3 && !/^(?:It's )?\d/.test(f)) ?? null;
+
 const REVIEWS = /(\d[\d.,]*\+?)\s*(?:k\+?\s*)?(?:verified |customer |five-star |5-star )?(?:reviews?|ratings?)/i;
 const RATING = /\b([1-5](?:[.,]\d)?)\s*(?:\/\s*5|out of (?:5|five)|stars?|★)/i;
 
@@ -63,6 +69,7 @@ export function factsOf(product: Product, audienceId: string | null = null): Fac
   const numbers = stats.map((s) => s.text).join(' · ');
   const guarantee = proof('guarantee')[0] ?? null;
   const promise = [...product.benefits, ...product.features, product.description].join(' · ');
+  const features = known(product.features.map(asSentence));
   const material = /\b(?:made (?:of|from|with)|with|contains?|100%)\s+((?:[a-z-]+ ){0,2}(?:steel|iron|cotton|linen|wool|leather|wood|oak|bamboo|ceramic|glass|silicone|titanium|aluminium|aluminum|copper|cashmere|silk|down|foam|magnesium|zinc|retinol|niacinamide|collagen|caffeine|protein|oats|honey|cocoa|vitamin [a-z]\d*|acid))\b/i.exec(promise)?.[1];
   return {
     product: callIt(product),
@@ -87,7 +94,7 @@ export function factsOf(product: Product, audienceId: string | null = null): Fac
     guarantee,
     offer: product.offer.trim(),
     benefits: known(product.benefits.map(asSentence)),
-    features: known(product.features.map(asSentence)),
+    features, mechanism: mechanismIn(features),
     quick: /\b(?:in|under|only|just|takes?|within)\s+(?:about |under |only |just )?(\d+\s?(?:seconds?|minutes?|mins?))\b/i.exec(promise)?.[1]?.replace(/mins?$/i, 'minutes') ?? null,
     awareness: audiences[0]?.awareness ?? 'problem',
   };

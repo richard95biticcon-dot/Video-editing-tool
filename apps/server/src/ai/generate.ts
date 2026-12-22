@@ -39,25 +39,27 @@ interface Result {
   kind: AssetKind;
   /** Left out: the role of what went in. */
   role?: AssetRole;
-  /** Added to the name of what went in, or put in front of a description. */
+  /** Follows the name of what went in ("Packshot in motion"), or stands before a description ("Music: calm piano"). */
   label: string;
+  /** The description says more about the result than the name of what went in. */
+  fromWords?: boolean;
 }
 
 const RESULTS: Partial<Record<Capability, Result>> = {
-  'text-to-image': { kind: 'image', label: 'Picture' },
+  'text-to-image': { kind: 'image', label: 'picture', fromWords: true },
   'edit-image': { kind: 'image', label: 'edited' },
   'remove-background': { kind: 'image', role: 'cutout', label: 'cut-out' },
   'upscale-image': { kind: 'image', label: 'enlarged' },
-  'text-to-video': { kind: 'video', role: 'broll', label: 'Clip' },
+  'text-to-video': { kind: 'video', role: 'broll', label: 'clip', fromWords: true },
   'image-to-video': { kind: 'video', role: 'broll', label: 'in motion' },
   'edit-video': { kind: 'video', label: 'edited' },
   'upscale-video': { kind: 'video', label: 'enlarged' },
   'remove-video-background': { kind: 'video', label: 'cut-out' },
   lipsync: { kind: 'video', role: 'talking-head', label: 'new voice' },
   avatar: { kind: 'video', role: 'talking-head', label: 'talking' },
-  voiceover: { kind: 'audio', role: 'voiceover', label: 'Voice' },
-  'sound-effect': { kind: 'audio', role: 'sfx', label: 'Sound' },
-  music: { kind: 'audio', role: 'music', label: 'Music' },
+  voiceover: { kind: 'audio', role: 'voiceover', label: 'voice', fromWords: true },
+  'sound-effect': { kind: 'audio', role: 'sfx', label: 'sound', fromWords: true },
+  music: { kind: 'audio', role: 'music', label: 'music', fromWords: true },
   'clean-voice': { kind: 'audio', label: 'clean' },
 };
 /** What people write there is spoken or an instruction, and does not say what can be seen or heard in the result. */
@@ -67,11 +69,12 @@ const MAX_DESCRIPTION = 500;
 
 const shorten = (text: string, most: number): string => (text.length <= most ? text : `${text.slice(0, most - 1).replace(/\s+\S*$/, '')}…`);
 
-function nameFor({ prompt, params, model }: Ask, { label }: Result, [source]: Asset[]): string {
-  if (source) return `${source.name.replace(/\.[^.]{1,5}$/, '')} ${label}`;
+function nameFor({ prompt, params, model }: Ask, { label, fromWords }: Result, [source]: Asset[]): string {
   const picked = model.params.find((p) => p.key === 'sound' || p.key === 'mood')?.options?.find((o) => o.value === (params.sound ?? params.mood) && o.value !== 'auto');
   const about = picked?.label.split(':')[0] ?? shorten(spokenText(prompt), MAX_NAME);
-  return about ? `${label}: ${about}` : label;
+  if (source && !(fromWords && about)) return `${source.name.replace(/\.[^.]{1,5}$/, '')} ${label}`;
+  const what = label[0]!.toUpperCase() + label.slice(1);
+  return about ? `${what}: ${about}` : what;
 }
 
 function entryFor(request: GenerateRequest, { ask, sources }: Reading, result: Result): Partial<Asset> & Pick<Asset, 'kind' | 'name'> {

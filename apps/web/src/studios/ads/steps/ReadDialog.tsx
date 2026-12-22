@@ -1,0 +1,125 @@
+import type { Awareness } from '@cutroom/core/marketing';
+import { Check, Sparkles } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { cx, plural } from '../../../lib/format';
+import { Button, Dialog, Spinner, Tag, TextArea } from '../../../ui';
+import { alreadyThere, type FactField, type FoundFact } from '../craft/found';
+import { hostOf } from '../craft/page';
+import { StageScale } from '../parts/Stage';
+import { closeReading, setFact, setPeople, takeFound, togglePicture, useReading } from '../reading';
+import { useAd, useDoing } from '../state';
+import css from './product.module.css';
+
+const GROUPS: { title: string; fields: FactField[] }[] = [
+  { title: 'The product', fields: ['name', 'callIt', 'price', 'category', 'description'] },
+  { title: 'The offer', fields: ['offer'] },
+  { title: 'What it does for people', fields: ['benefits'] },
+  { title: 'What makes it work', fields: ['features'] },
+  { title: 'What they use today', fields: ['competitors'] },
+  { title: 'What makes them hesitate', fields: ['objections'] },
+  { title: 'Proof', fields: ['proof'] },
+  { title: 'About the people', fields: ['pains', 'desires', 'language'] },
+];
+const LABELS: Partial<Record<FactField, string>> = { name: 'Name', callIt: 'Said out loud', price: 'Price', category: 'Kind', description: 'Description', pains: 'Bothers them', desires: 'They want', language: 'In their words' };
+const KINDS = { testimonial: 'Review', stat: 'Number', guarantee: 'Guarantee', award: 'Award', study: 'Study', press: 'Press' };
+
+/** What was found on the page, for the person to say yes to. Nothing gets into the ads without passing here. */
+export function ReadDialog() {
+  const { open, page, facts, people, pictures } = useReading();
+  const ad = useAd();
+  const claude = useDoing((s) => s.product);
+  const [who, setWho] = useState('');
+  const [bothers, setBothers] = useState('');
+  const [awareness, setAwareness] = useState<Awareness>('problem');
+  const groups = useMemo(() => GROUPS.map((g) => ({ ...g, facts: facts.filter((f) => g.fields.includes(f.field)) })).filter((g) => g.facts.length), [facts]);
+  if (!open || !page) return null;
+  const chosen = facts.filter((f) => f.on).length + people.filter((p) => p.on).length;
+  const shots = pictures.filter((p) => p.on).length;
+  const asks = !ad.product.audiences.length && !people.length;
+  return (
+    <Dialog
+      open
+      onClose={closeReading}
+      title={page.url ? `What ${hostOf(page.url)} says` : 'What the text says'}
+      about="Untick what is wrong or old. An ad may only say what is ticked here, so it is worth a minute."
+      width={1040}
+      footer={
+        <>
+          <Button variant="ghost" onClick={closeReading}>Cancel</Button>
+          <Button variant="primary" disabled={!chosen && !shots && !who.trim()} onClick={() => void takeFound({ who, bothers, awareness })}>
+            Use {[chosen && plural(chosen, 'fact'), shots && plural(shots, 'picture')].filter(Boolean).join(' and ') || 'this'}
+          </Button>
+        </>
+      }
+    >
+      <div className={css.found}>
+        <div className={css.facts}>
+          {claude && <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p>}
+          {groups.map((group) => (
+            <section key={group.title}>
+              <h3>{group.title}</h3>
+              <ul>{group.facts.map((fact) => <FactRow key={fact.id} fact={fact} replaces={alreadyThere(ad.product, fact).replaces} />)}</ul>
+            </section>
+          ))}
+          {people.map((person, i) => (
+            <section key={person.name}>
+              <h3>{i ? 'Another group' : 'Who it is for'}</h3>
+              <button type="button" className={cx(css.fact, css.foundPerson)} aria-pressed={person.on} onClick={() => setPeople(i, !person.on)}>
+                <i>{person.on && <Check size={11} strokeWidth={3} />}</i>
+                <span>
+                  <strong>{person.name}</strong>
+                  {person.pains.length > 0 && <small>Bothered by: {person.pains.join('; ')}</small>}
+                  {person.desires.length > 0 && <small>Want: {person.desires.join('; ')}</small>}
+                  {person.language.length > 0 && <small>Say: "{person.language.join('", "')}"</small>}
+                  <small>{person.why}</small>
+                </span>
+              </button>
+            </section>
+          ))}
+          {!facts.length && !people.length && !claude && <p className={css.note}>Nothing new was found in the text. {pictures.length ? 'The pictures can still be used.' : 'Type the facts in, or paste the text of the page.'}</p>}
+        </div>
+        <div className={css.more}>
+          {asks && (
+            <section className={css.ask}>
+              <h3>Two things no page knows</h3>
+              <label>Who is it for?<input className={css.input} value={who} placeholder="People who cook every evening" onChange={(e) => setWho(e.target.value)} onKeyDown={(e) => e.stopPropagation()} /></label>
+              <label>What bothers them today?<TextArea rows={2} value={bothers} placeholder={'Eggs stick to the pan\nA new pan every two years'} onChange={(e) => setBothers(e.target.value)} onKeyDown={(e) => e.stopPropagation()} /></label>
+              <div>How much do they know already?<StageScale value={awareness} onChange={setAwareness} /></div>
+            </section>
+          )}
+          <section>
+            <h3>Pictures{pictures.length > 0 && <span>{shots} of {pictures.length}</span>}</h3>
+            {pictures.length ? (
+              <div className={css.pictures}>
+                {pictures.map((p) => (
+                  <button key={p.url} type="button" aria-pressed={p.on} aria-label={p.on ? 'Leave this picture out' : 'Use this picture'} onClick={() => togglePicture(p.url)}>
+                    <img src={p.url} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                    {p.on && <i><Check size={11} strokeWidth={3} /></i>}
+                  </button>
+                ))}
+              </div>
+            ) : <p className={css.note}>The page gave no pictures. Save one from it and drop it on the product page.</p>}
+          </section>
+        </div>
+      </div>
+    </Dialog>
+  );
+}
+
+function FactRow({ fact, replaces }: { fact: FoundFact; replaces: string | null }) {
+  const label = LABELS[fact.field] ?? (fact.field === 'proof' ? KINDS[fact.kind ?? 'testimonial'] : null);
+  return (
+    <li>
+      <div className={css.fact} data-off={!fact.on || undefined}>
+        <button type="button" role="checkbox" aria-checked={fact.on} aria-label={fact.text} onClick={() => setFact(fact.id, { on: !fact.on })}>{fact.on && <Check size={11} strokeWidth={3} />}</button>
+        <span>
+          <input value={fact.text} aria-label={label ?? 'Fact'} onChange={(e) => setFact(fact.id, { text: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
+          {replaces && <small>Would replace "{replaces}"</small>}
+          {fact.evidence && <small title={fact.evidence}>From: "{fact.evidence}"</small>}
+        </span>
+        {label && <em>{label}</em>}
+        {fact.by === 'claude' && <Tag tone="ai"><Sparkles size={10} /></Tag>}
+      </div>
+    </li>
+  );
+}

@@ -1,0 +1,253 @@
+/** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
+import { aspectOf, captionCues, exactFps, fpsRational, runCommand, sequenceDuration, toSrt, toVtt, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type Track } from '@cutroom/core';
+
+export type FormatId = 'mp4' | 'hevc' | 'prores' | 'webm' | 'gif' | 'png' | 'jpg' | 'mp3' | 'wav' | 'srt' | 'vtt' | 'txt' | 'xml';
+export type Quality = ExportRequest['quality'];
+/** What kind of thing comes out. Decides which settings mean something. */
+export type Part = 'video' | 'still' | 'sound' | 'captions' | 'edit';
+
+export interface Format {
+  id: FormatId;
+  name: string;
+  about: string;
+  ext: string;
+  part: Part;
+  /** How the server calls it. Left out: this window writes the file by itself. */
+  server?: Pick<ExportRequest, 'format' | 'codec'>;
+  /** Encoders ffmpeg must have for it, any one of each group. */
+  encoders?: string[][];
+  /** This window can write it too, when there is no ffmpeg. */
+  alone?: boolean;
+  /** Can keep the background see-through. */
+  clear?: boolean;
+}
+
+export const FORMATS: readonly Format[] = [
+  // Without libx264 the browser encodes the picture, and ffmpeg only packs it.
+  { id: 'mp4', name: 'MP4, H.264', about: 'Plays everywhere, and is what every platform wants.', ext: 'mp4', part: 'video', server: { format: 'mp4', codec: 'h264' } },
+  { id: 'hevc', name: 'MP4, H.265 (HEVC)', about: 'About a quarter smaller, but takes three times as long. Some older computers cannot play it.', ext: 'mp4', part: 'video', server: { format: 'mp4', codec: 'h265' }, encoders: [['libx265']] },
+  { id: 'prores', name: 'MOV, ProRes', about: 'Hardly any loss and very large. For archives and for more work in another editor.', ext: 'mov', part: 'video', server: { format: 'mov', codec: 'prores' }, encoders: [['prores_aw']], clear: true },
+  { id: 'webm', name: 'WebM, VP9', about: 'For websites. Can keep the background see-through.', ext: 'webm', part: 'video', server: { format: 'webm', codec: 'vp9' }, encoders: [['libvpx-vp9'], ['libopus']], clear: true },
+  { id: 'gif', name: 'GIF', about: 'For emails and chats. No sound, at most 256 colours.', ext: 'gif', part: 'video', server: { format: 'gif' }, encoders: [['gif'], ['ffv1']], clear: true },
+  { id: 'jpg', name: 'JPG', about: 'Small. For covers and thumbnails.', ext: 'jpg', part: 'still' },
+  { id: 'png', name: 'PNG', about: 'No loss. Can keep the background see-through.', ext: 'png', part: 'still', clear: true },
+  { id: 'mp3', name: 'MP3', about: 'Small, plays everywhere.', ext: 'mp3', part: 'sound', server: { format: 'mp3' }, encoders: [['libmp3lame', 'libshine']] },
+  { id: 'wav', name: 'WAV', about: 'No loss. For more work in another program.', ext: 'wav', part: 'sound', server: { format: 'wav' }, alone: true },
+  { id: 'srt', name: 'SRT', about: 'For YouTube, Meta, LinkedIn and most players.', ext: 'srt', part: 'captions' },
+  { id: 'vtt', name: 'VTT', about: 'For websites.', ext: 'vtt', part: 'captions' },
+  { id: 'txt', name: 'Plain text', about: 'Only the words, to read or to paste somewhere.', ext: 'txt', part: 'captions' },
+  { id: 'xml', name: 'Final Cut Pro 7 XML', about: 'Read by Premiere Pro and DaVinci Resolve.', ext: 'xml', part: 'edit' },
+];
+
+export const formatOf = (id: FormatId): Format => FORMATS.find((f) => f.id === id)!;
+
+/** Why a format cannot be written on this computer, or null when it can. */
+export function unavailable({ server, encoders = [], alone }: Format, ffmpeg: Settings['ffmpeg'] | undefined): string | null {
+  if (!server || alone) return null;
+  if (!ffmpeg) return 'Needs ffmpeg, which was not found on this computer.';
+  return encoders.every((any) => any.some((name) => ffmpeg.encoders.includes(name))) ? null : 'The ffmpeg on this computer cannot write it. A full build can.';
+}
+
+export interface ExportSettings {
+  format: FormatId;
+  quality: Quality;
+  /** Length of the shorter side in pixels. Null: as edited. */
+  side: number | null;
+  /** Frames per second. Null: as edited. */
+  fps: number | null;
+  /** A GIF shows every n-th frame. */
+  every: number;
+  /** Leave the background see-through instead of filling it. */
+  clear: boolean;
+  captions: 'picture' | 'file' | 'both' | 'none';
+  range: 'all' | 'marked';
+  /** Seconds on the timeline, for stills. */
+  at: number;
+}
+
+export const DEFAULTS: ExportSettings = { format: 'mp4', quality: 'high', side: null, fps: null, every: 1, clear: false, captions: 'picture', range: 'all', at: 0 };
+
+/** Sides a picture may be exported with. The largest is what the server and most graphics cards still take. */
+export const SIDES = [360, 480, 540, 720, 1080, 1440, 2160];
+const MAX_SIDE = 8192;
+export const FRAME_RATES = [23.976, 24, 25, 29.97, 30, 50, 59.94, 60] as const;
+
+export interface Size {
+  width: number;
+  height: number;
+}
+
+/** Keeps the shape. Video needs even sides. */
+export function sizeOf(seq: Size, side: number | null): Size {
+  const scale = side === null ? 1 : side / Math.min(seq.width, seq.height);
+  const even = (n: number) => Math.max(2, Math.round((n * scale) / 2) * 2);
+  return { width: even(seq.width), height: even(seq.height) };
+}
+
+export const fits = (seq: Size, side: number): boolean => {
+  const { width, height } = sizeOf(seq, side);
+  return Math.max(width, height) <= MAX_SIDE;
+};
+
+const inside = (project: Project, seq: Sequence, seen = new Set<string>()): Sequence[] => {
+  if (seen.has(seq.id)) return [];
+  seen.add(seq.id);
+  return [seq, ...seq.tracks.flatMap((t) => t.clips.flatMap((c) => (c.sequenceId && project.sequences[c.sequenceId] ? inside(project, project.sequences[c.sequenceId]!, seen) : [])))];
+};
+
+/** Whether anything in it can make a sound. */
+export const hasSound = (project: Project, seq: Sequence): boolean =>
+  inside(project, seq).some((s) => s.tracks.some((t) => !t.muted && t.clips.some((c) => c.enabled && !c.audio.muted && !!c.assetId && !!project.assets[c.assetId]?.hasAudio)));
+
+export const hasCaptions = (seq: Sequence): boolean => captionCues(seq).length > 0;
+
+export interface Stretch {
+  /** Frames; the end is not part of it. */
+  from: number;
+  to: number;
+}
+
+export function stretchOf(seq: Sequence, range: ExportSettings['range']): Stretch {
+  const end = sequenceDuration(seq);
+  if (range === 'all') return { from: 0, to: end };
+  const from = Math.min(seq.inPoint ?? 0, Math.max(0, end - 1));
+  return { from, to: Math.max(from + 1, Math.min(seq.outPoint ?? end, end)) };
+}
+
+/** Captions of a stretch, counted from its beginning. */
+export function cuesOf(seq: Sequence, { from, to }: Stretch): Cue[] {
+  const rate = exactFps(seq.fps);
+  const [start, end] = [from / rate, to / rate];
+  return captionCues(seq).filter((c) => c.end > start && c.start < end).map((c) => ({ ...c, start: Math.max(0, c.start - start), end: Math.min(end, c.end) - start }));
+}
+
+/** The project as it should look in the file: without captions in the picture, or at another frame rate. */
+function prepare(project: Project, sequenceId: string, { captions, fps, format }: ExportSettings): Project {
+  const seq = project.sequences[sequenceId]!;
+  let next = project;
+  if (captions === 'file' || captions === 'none') {
+    const bare = (track: Track): Track => (track.clips.some((c) => c.caption) ? { ...track, clips: track.clips.map((c) => (c.caption ? { ...c, enabled: false } : c)) } : track);
+    const sequences = Object.fromEntries(inside(project, seq).map((s) => [s.id, { ...s, tracks: s.tracks.map(bare) }]));
+    next = { ...project, sequences: { ...project.sequences, ...sequences } };
+  }
+  if (fps !== null && fps !== seq.fps && formatOf(format).part === 'video' && format !== 'gif') next = runCommand(next, 'set_sequence', { sequenceId, fps: fps as 30 }).project;
+  return next;
+}
+
+/** Everything needed to make one file: what to draw, and what to tell the server about it. */
+export interface Plan {
+  project: Project;
+  stretch: Stretch;
+  /** Every n-th frame goes into the file. */
+  every: number;
+  request: ExportRequest;
+}
+
+export function planOf(project: Project, sequenceId: string, name: string, settings: ExportSettings, encoders: string[] = ['libx264']): Plan {
+  const { server, part, clear } = formatOf(settings.format);
+  const ready = prepare(project, sequenceId, settings);
+  const seq = ready.sequences[sequenceId]!;
+  const stretch = stretchOf(seq, settings.range);
+  const [num, den] = fpsRational(seq.fps);
+  const every = settings.format === 'gif' ? settings.every : 1;
+  const original = project.sequences[sequenceId]!;
+  const beside = part === 'video' && settings.format !== 'gif' && (settings.captions === 'file' || settings.captions === 'both') ? cuesOf(original, stretchOf(original, settings.range)) : [];
+  return {
+    project: ready, stretch, every,
+    request: {
+      // Stills are drawn the same way, only that this window writes the file.
+      sequenceId, name, ...(server ?? { format: 'png' }), quality: settings.quality, ...sizeOf(seq, settings.side),
+      fps: [num, den * every], frames: Math.ceil((stretch.to - stretch.from) / every),
+      hasAudio: settings.format !== 'gif' && hasSound(project, seq),
+      transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && !encoders.includes('libx264') ? 'h264' : 'nv12',
+      ...(beside.length ? { subtitles: toFile(beside) } : {}),
+    },
+  };
+}
+
+/** Seconds of silence after which plain text starts a new paragraph. */
+const PARAGRAPH = 1.2;
+
+export function toFile(cues: Cue[], format: FormatId = 'srt'): string {
+  if (format === 'vtt') return toVtt(cues);
+  if (format !== 'txt') return toSrt(cues);
+  return cues.map((c, i) => `${i ? (c.start - cues[i - 1]!.end > PARAGRAPH ? '\n\n' : ' ') : ''}${c.text}`).join('') + '\n';
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// File names
+
+export const NAME_PARTS = { sequence: 'Sequence', project: 'Project', shape: 'Shape', size: 'Size', date: 'Date', number: 'Number' };
+export type NamePart = keyof typeof NAME_PARTS;
+
+export interface NameFacts {
+  project: Project;
+  seq: Sequence;
+  settings: ExportSettings;
+  /** Place among the files of one export, from 1, and how many there are. */
+  index: number;
+  count: number;
+  now: Date;
+}
+
+/** Fills in "{sequence} {date}". What no file system takes becomes a hyphen, as the server does it too. */
+export function fileName(pattern: string, { project, seq, settings, index, count, now }: NameFacts): string {
+  const { width, height } = sizeOf(seq, settings.side);
+  const parts: Record<NamePart, string> = {
+    sequence: seq.name, project: project.name, shape: aspectOf(seq.width, seq.height).replace(':', 'x'), size: `${width}x${height}`,
+    date: [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-'), number: String(index).padStart(String(count).length, '0'),
+  };
+  const name = pattern.replace(/\{(\w+)\}/g, (whole, part: string) => parts[part as NamePart] ?? whole);
+  return name.replace(/[<>:"/\\|?*]+/g, '-').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s]+$/g, '') || 'Untitled';
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Expected size and time
+
+/**
+ * Bits for each pixel at 30 frames per second in ordinary footage. Noise and fast movement take twice as much, slides
+ * and drawings a fraction. ProRes is the exception: its rates are fixed.
+ */
+const WEIGHT: Partial<Record<FormatId, Record<Quality, number>>> = {
+  mp4: { draft: 0.04, standard: 0.09, high: 0.14 }, hevc: { draft: 0.03, standard: 0.065, high: 0.1 }, webm: { draft: 0.035, standard: 0.07, high: 0.11 },
+  prores: { draft: 1.64, standard: 2.36, high: 3.54 }, gif: { draft: 1.2, standard: 1.8, high: 2.6 },
+};
+const PRORES_4444 = 5.3;
+/** Millions of pixels a second, drawn and encoded, on an ordinary computer. */
+const PACE: Partial<Record<FormatId, Record<Quality, number>>> = {
+  mp4: { draft: 120, standard: 100, high: 45 }, hevc: { draft: 60, standard: 40, high: 15 }, webm: { draft: 90, standard: 55, high: 12 },
+  prores: { draft: 60, standard: 55, high: 50 }, gif: { draft: 60, standard: 60, high: 40 },
+};
+const SOUND_BITS: Record<Quality, number> = { draft: 128_000, standard: 192_000, high: 256_000 };
+const wavBits = (quality: Quality): number => 48_000 * 2 * (quality === 'high' ? 24 : 16);
+
+/** What earlier exports of the same kind on this computer turned out to be. */
+export interface Experience {
+  /** Real size divided by the expected one. */
+  size: number;
+  /** Millions of pixels a second. */
+  pace: number;
+}
+
+export const kindOf = ({ format, quality }: Pick<ExportSettings, 'format' | 'quality'>): string => `${format}/${quality}`;
+
+export interface Estimate {
+  bytes: number;
+  /** Null when it is over before anyone could read it. */
+  seconds: number | null;
+}
+
+/** Null for what is too small to be worth a number. */
+export function estimate({ request: { width, height, fps: [num, den], frames, hasAudio, transport }, every }: Plan, { format, quality }: ExportSettings, learned?: Experience): Estimate | null {
+  const { part } = formatOf(format);
+  const seconds = (frames * den) / num;
+  if (part === 'sound') return { bytes: (seconds * (format === 'wav' ? wavBits(quality) : quality === 'high' ? 320_000 : SOUND_BITS[quality])) / 8, seconds: null };
+  const weight = WEIGHT[format]?.[quality];
+  if (part !== 'video' || !weight) return null;
+  const rate = num / den;
+  // Neighbouring frames differ less at a higher rate, so twice the frames are not twice the size.
+  const spread = format === 'prores' || format === 'gif' ? 1 : (rate / 30) ** -0.25;
+  const picture = width * height * frames * (format === 'prores' && transport === 'rgba' ? PRORES_4444 : weight) * spread;
+  const sound = hasAudio ? seconds * (format === 'prores' ? wavBits(quality) : SOUND_BITS[quality]) : 0;
+  return { bytes: ((picture + sound) / 8) * (learned?.size ?? 1), seconds: (width * height * frames * every) / 1e6 / (learned?.pace ?? PACE[format]![quality]) };
+}

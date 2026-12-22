@@ -113,6 +113,27 @@ function distances(samples: Samples, surface: Surface): Float32Array {
   return out;
 }
 
+/** How far colours stray from the smooth surface that fits them best, in levels. `at` holds x and y in turn, `color` red, green and blue. */
+export function roughness(at: ArrayLike<number>, color: ArrayLike<number>): number {
+  const count = at.length / 2;
+  const samples: Samples = { x: new Float32Array(count), y: new Float32Array(count), color: Float32Array.from(color), side: new Uint8Array(count) };
+  const range = [0, 1].map((k) => {
+    let low = Infinity;
+    let high = -Infinity;
+    for (let i = k; i < at.length; i += 2) {
+      low = Math.min(low, at[i]!);
+      high = Math.max(high, at[i]!);
+    }
+    return { middle: (low + high) / 2, half: Math.max(1, (high - low) / 2) };
+  });
+  for (let i = 0; i < count; i++) {
+    samples.x[i] = (at[i * 2]! - range[0]!.middle) / range[0]!.half;
+    samples.y[i] = (at[i * 2 + 1]! - range[1]!.middle) / range[1]!.half;
+  }
+  const off = distances(samples, fit(samples, new Float32Array(count).fill(1), TERMS));
+  return Math.sqrt(off.reduce((sum, d) => sum + d * d, 0) / count);
+}
+
 const quantile = (values: Float32Array | number[], q: number): number => {
   const sorted = Float32Array.from(values).sort();
   return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))] ?? 0;

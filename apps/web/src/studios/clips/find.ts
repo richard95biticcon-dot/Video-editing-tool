@@ -1,10 +1,10 @@
 /** Looks for moments, with Claude or with the finder on this computer, and puts them on the list as they turn up. */
-import type { ClipCandidate } from '@cutroom/core';
+import { CLAUDE_MODELS, type ClipCandidate } from '@cutroom/core';
 import { create } from 'zustand';
 import { ask } from '../../ai/claude';
 import { ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
-import { showError, toast } from '../../state/app';
+import { showError, toast, useApp } from '../../state/app';
 import { gestureActive, getProject, run, useProjectStore, type RunOptions } from '../../state/project';
 import { findLocally, usualCount } from './finder';
 import { fromPicked, partsOf, replaces, stretchOf, type Found, type Line } from './moments';
@@ -12,6 +12,15 @@ import { FIND_SYSTEM, findPrompt, findSchema, readPicked, type Search } from './
 import { readLines, setClips, useClips } from './state';
 
 export type Finder = 'claude' | 'local';
+
+/** Roughly what a search with Claude costs, in dollars: every word is read once, and a few lines are written about each moment. */
+export function searchCost(lines: Line[], count: number): number {
+  const id = useApp.getState().settings?.claudeModel;
+  const { input, output } = CLAUDE_MODELS.find((m) => m.id === id) ?? CLAUDE_MODELS[0];
+  const parts = partsOf(lines).length;
+  const words = lines.reduce((n, l) => n + l.words, 0);
+  return ((words * 1.7 + parts * 3500) * input + (count * 300 + parts * 2500) * output) / 1e6;
+}
 
 export interface Look {
   by: Finder;
@@ -146,9 +155,10 @@ export async function findMoments(assetId: string, look: Look): Promise<void> {
       const { minSeconds, maxSeconds } = getProject().clip.recipe;
       const subject = look.subject ?? (look.like ? textOfMoment(lines, look.like) : undefined);
       // Asks for more than are wanted, because those already on the list are found again.
-      const found = findLocally(lines, { minSeconds, maxSeconds, count: (look.count ?? usualCount(getProject().assets[assetId]!.duration)) + mine(assetId).length, ...(subject ? { about: subject } : {}) });
+      const count = look.count ?? usualCount(getProject().assets[assetId]!.duration);
+      const found = findLocally(lines, { minSeconds, maxSeconds, count: count + mine(assetId).length, ...(subject ? { about: subject } : {}) });
       const fresh = found.filter((f) => replaces(f, mine(assetId)));
-      add(fresh.slice(0, look.count ?? usualCount(getProject().assets[assetId]!.duration)));
+      add(fresh.slice(0, count));
     }
     const added = await done();
     over();

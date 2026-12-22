@@ -1,7 +1,7 @@
 /** The lines a section is made of: a name, a control for one property of the selected clips, and its keyframe buttons. */
 import { exactFps, makeClip, type Clip } from '@cutroom/core';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { cx } from '../../lib/format';
 import { endLive, getSequence, runEdits, useProject, type Edit } from '../../state/project';
 import { seek } from '../../state/transport';
@@ -87,6 +87,18 @@ function KeySteps({ of }: { of: Keyed[] }) {
   );
 }
 
+/** The keyframe buttons of one property, for places that are not a line. */
+export function KeyButtons({ clip, path, label }: { clip: Clip; path: string; label: string }) {
+  const clips = useMemo(() => [clip], [clip]);
+  const of = [useProperty(clips, path)];
+  return (
+    <span className={css.keys}>
+      <KeySteps of={of} />
+      <Diamond label={label} clip={clip} paths={[path]} of={of} />
+    </span>
+  );
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Lines
 
@@ -158,12 +170,15 @@ export interface SliderRowProps extends Source<number>, LineProps, Range {
   disabled?: boolean;
 }
 
+/** The number beside a slider: as wide as "-12.6 dB". */
+export const Amount = ({ children }: { children: ReactNode }) => <span className={css.amount}>{children}</span>;
+
 export function SliderRow({ min, max, limits = [min, max], step = 0.01, unit, scale, digits, track, disabled, ...source }: SliderRowProps) {
   const { p, base, line } = useLine(source);
   return (
     <Line {...line} track={track}>
       <Slider value={p.value ?? base ?? min} min={min} max={max} step={step} onChange={p.set} onDone={p.done} label={source.label} disabled={disabled} />
-      <NumberField value={p.value} min={limits[0]} max={limits[1]} step={step} onChange={p.set} onDone={p.done} label={source.label} fixed unit={unit} scale={scale} digits={digits} disabled={disabled} />
+      <Amount><NumberField value={p.value} min={limits[0]} max={limits[1]} step={step} onChange={p.set} onDone={p.done} label={source.label} unit={unit} scale={scale} digits={digits} disabled={disabled} /></Amount>
     </Line>
   );
 }

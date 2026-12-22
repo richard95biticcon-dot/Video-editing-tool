@@ -110,7 +110,8 @@ class ScreenPlayer implements Player {
     this.range = to === undefined ? null : { from: from ?? 0, to };
     const { first, last } = this.bounds();
     if (last <= first) return;
-    const start = from ?? this.at;
+    // At rest on the last picture there is nothing left to play, so it starts over.
+    const start = from ?? (this.at >= last - 1 && this.status.rate > 0 ? first : this.at);
     if (this.status.rate < 0) this.begin(start <= first ? last - 1 : start);
     else this.begin(start >= last ? first : start);
   }

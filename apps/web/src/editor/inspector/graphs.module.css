@@ -125,13 +125,13 @@
   border-color: #fff;
 }
 
-/* Curves */
-.curves {
+/* A graph with its own controls above or below */
+.graph {
   display: grid;
   gap: 8px;
   padding-block: 2px;
 }
-.curves > div:first-child {
+.channels {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -209,18 +209,18 @@
   position: absolute;
   translate: -50% 0;
 }
-.levels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.gutter {
+  padding-left: 34px;
 }
-.levels > span {
+.gutter .plane span {
   position: absolute;
-  left: 0;
-  translate: 0 -100%;
-  font-size: 9.5px;
-  line-height: 11px;
+  left: -28px;
+  translate: 0 -50%;
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--text-3);
+  pointer-events: none;
 }
 .level {
   align-items: center;
@@ -237,4 +237,62 @@
   min-width: 0;
   height: 20px;
   padding: 0 4px;
+}
+
+/* Keyframes */
+.playhead {
+  position: absolute;
+  inset-block: -7px;
+  width: 1px;
+  background: var(--accent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.top,
+.bottom {
+  position: absolute;
+  left: -2px;
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.top {
+  top: -1px;
+}
+.bottom {
+  bottom: -1px;
+}
+.easings {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+}
+.easings button {
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--bg-2);
+  color: var(--text-3);
+}
+.easings button:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.easings button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.easings path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.easings svg:not([width]) {
+  width: 16px;
+  height: 12px;
+  overflow: visible;
 }

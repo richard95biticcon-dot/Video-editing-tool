@@ -1,8 +1,9 @@
 /** What this studio shows, and the one search that can be running. None of it belongs to the project. */
 import type { Asset, ClipCandidate, ClipWorkspace, Peaks, Project } from '@cutroom/core';
-import { decodePeaks } from '@cutroom/core';
+import { correctedWords, decodePeaks } from '@cutroom/core';
 import { useMemo } from 'react';
 import { create } from 'zustand';
+import type { SpokenWord } from '../../editor/panels/transcript/text';
 import { usePeaks } from '../../lib/media';
 import { getProject, run, useProject, useProjectStore } from '../../state/project';
 import { linesOf, type Line } from './moments';
@@ -53,6 +54,14 @@ export function useLines(asset: Asset | undefined): Line[] | null {
   const brand = useProject((p) => p.brand);
   const peaks = usePeaks(asset);
   return useMemo(() => (asset && words ? linesOf({ fixes, brand }, asset.id, words, peaks) : null), [asset?.id, words, fixes, brand.spellings, peaks]);
+}
+
+/** What is said in the recording, as corrected in this project. Null while it has no transcript. */
+export function useSpoken(asset: Asset | undefined): SpokenWord[] | null {
+  const words = useProjectStore((s) => (asset ? s.transcripts[asset.id]?.words : undefined));
+  const fixes = useProject((p) => p.fixes);
+  const brand = useProject((p) => p.brand);
+  return useMemo(() => (asset && words ? correctedWords({ fixes, brand }, asset.id, words).map((w) => ({ ...w, assetId: asset.id })) : null), [asset?.id, words, fixes, brand.spellings]);
 }
 
 const RANK: Record<Sort, (a: ClipCandidate, b: ClipCandidate) => number> = {

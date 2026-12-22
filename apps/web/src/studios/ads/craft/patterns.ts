@@ -69,7 +69,7 @@ export const FAMILY_NAMES: Record<HookFamily, string> = {
  * b - it is a fact about the business; x - only fits particular products or stories, so it is never suggested unasked.
  */
 type Letter = 'a' | 's' | 'p' | 'b' | 'x';
-const BEHIND: Record<string, [string, string?]> = {
+export const BEHIND: Record<string, [string, string?]> = {
   'stop-the-habit': ['apa', 'The next line has to name the one thing to stop.'],
   'dont-buy-yet': ['aaa', 'Name who should not buy it, and mean it.'],
   'sent-it-back': ['ppp', 'Only if the person on camera really sent one back.'],

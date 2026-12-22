@@ -7,7 +7,7 @@ import { modelsFor } from '../../../ai/generate';
 import { getProject, useProjectStore } from '../../../state/project';
 import type { MenuEntry } from '../../../ui';
 import * as act from './actions';
-import { ROLES, binPath, binsInside, byName } from './library';
+import { ROLES, binPath, binsInside, byName } from './listing';
 import { openFolder, openSource, setMedia } from './store';
 
 const pathName = (bins: Record<string, Bin>, bin: Bin): string => binPath(bins, bin.id).map((b) => b.name).join(' / ');
@@ -35,6 +35,9 @@ function roleEntries(ids: string[], files: Asset[]): MenuEntry[] {
   ];
 }
 
+/** Leaves out what does not apply, and lines with nothing between them. */
+const tidy = (entries: MenuEntry[]): MenuEntry[] => entries.filter(Boolean).filter((entry, i, all) => entry !== 'line' || (i > 0 && i < all.length - 1 && all[i - 1] !== 'line'));
+
 export function entriesFor(ids: string[]): MenuEntry[] {
   const { assets, bins } = getProject();
   const inside = act.allFiles(ids);
@@ -51,7 +54,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
   const hasModel = (kind: string) => modelsFor(kind === 'image' ? 'upscale-image' : 'upscale-video').length > 0;
   const place = files.some(act.canPlace);
 
-  return [
+  return tidy([
     ids.length === 1 && folders.length === 1 && { label: 'Open', icon: <Folder size={14} />, shortcut: 'enter', run: () => openFolder(folders[0]!) },
     lost.length > 0 && { label: 'Try again', icon: <RefreshCw size={14} />, run: () => act.retry(lost.map((a) => a.id)) },
     single && lost.length > 0 && { label: 'Use another file instead…', icon: <Unplug size={14} />, run: () => act.relink(single) },
@@ -94,5 +97,5 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     ids.length === 1 && { label: 'Rename', icon: <PencilLine size={14} />, shortcut: 'f2', run: () => setMedia({ renaming: ids[0]! }) },
     files.length > 0 && !folders.length && { label: 'Details and rights…', icon: <Info size={14} />, run: () => setMedia({ dialog: { type: 'details', ids: inside } }) },
     { label: 'Delete…', icon: <Trash2 size={14} />, tone: 'danger', shortcut: 'del', run: () => act.remove(ids) },
-  ];
+  ]);
 }

@@ -4,6 +4,7 @@
  */
 import { execFile, spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import type { Writable } from 'node:stream';
 import { ServerError } from './contracts';
 
@@ -147,12 +148,12 @@ export class Ffmpeg {
 
   /** Stops encodes that a crashed server left behind. Checks the command first: the number may belong to another program by now. */
   async reap(): Promise<void> {
-    if (!this.pidFile || WINDOWS || !existsSync(this.pidFile)) return;
+    if (!this.pidFile || !this.ffmpeg || WINDOWS || !existsSync(this.pidFile)) return;
     const pids = readFileSync(this.pidFile, 'utf8').split('\n').map(Number).filter((pid) => pid > 1);
     rmSync(this.pidFile, { force: true });
     for (const pid of pids) {
       const command = await new Promise<string>((done) => execFile('ps', ['-o', 'args=', '-p', String(pid)], (_error, stdout) => done(stdout)));
-      if ([this.ffmpeg, this.ffprobe].some((program) => program && command.startsWith(program))) killPid(pid);
+      if (command.startsWith(this.ffmpeg) && command.includes(dirname(this.pidFile))) killPid(pid);
     }
   }
 

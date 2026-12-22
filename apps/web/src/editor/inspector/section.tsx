@@ -35,6 +35,8 @@ export interface FoldProps {
   title: string;
   /** Other names people look for. */
   words?: string;
+  /** What it is for, shown over the title. */
+  about?: string;
   /** How things stand, in two or three words, for when it is folded. */
   summary?: ReactNode;
   /** Something in here is not as it was when the clip was new. */
@@ -51,11 +53,11 @@ export interface FoldProps {
 
 const sections = new Set<string>();
 
-function Fold({ id, title, words = '', summary, changed, onReset, aside, open = false, ai, group, children }: FoldProps & { group?: boolean }) {
+function Fold({ id, title, words = '', about, summary, changed, onReset, aside, open = false, ai, group, children }: FoldProps & { group?: boolean }) {
   const { parts, trail } = useContext(Search);
   const searching = parts.length > 0;
   const shown = useFolds((s) => s.open[id] ?? open) || searching;
-  const inner = useMemo(() => ({ parts, trail: `${trail} ${title} ${words}` }), [parts, trail, title, words]);
+  const inner = useMemo(() => ({ parts, trail: `${trail} ${title} ${words} ${about ?? ''}` }), [parts, trail, title, words, about]);
   useEffect(() => {
     if (group) return;
     sections.add(id);
@@ -68,7 +70,7 @@ function Fold({ id, title, words = '', summary, changed, onReset, aside, open = 
   return (
     <section className={cx(css.fold, group && css.group)} data-ai={ai}>
       <header className={css.bar}>
-        <button type="button" aria-expanded={shown} onClick={toggle} title={group ? undefined : 'Alt-click opens this one and folds the others'}>
+        <button type="button" aria-expanded={shown} onClick={toggle} title={about ?? (group ? undefined : 'Alt-click opens this one and folds the others')}>
           <ChevronRight size={12} />
           <span>{title}</span>
           {changed && <i title="Something here was changed" />}

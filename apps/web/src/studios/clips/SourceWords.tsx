@@ -1,0 +1,187 @@
+import type { Asset, Job } from '@cutroom/core';
+import { Captions, Check, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ensureTranscripts } from '../../ai/actions';
+import { make, type MakeRequest } from '../../ai/generate';
+import { inPlaceOf, saveFix } from '../../editor/panels/transcript/fixes';
+import { doubtsIn, sameElsewhere, textOf, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
+import { ModelSelect, useEstimate, useModel } from '../../kit';
+import { money, plural } from '../../lib/format';
+import { showError, toast, useApp } from '../../state/app';
+import { endCoalescing, fetchTranscript, run, useProject, useProjectStore } from '../../state/project';
+import { cancelJob } from '../../state/tasks';
+import { Button, Chips, Field, Input, Popover, Progress, Row, Select, Spinner, Tag, TextArea } from '../../ui';
+import { languageName, LANGUAGES } from './languages';
+import { pauseStage, playStage } from './playback';
+import css from './source.module.css';
+
+const nameOf = (asset: Asset): string => `Transcript of ${asset.name}`;
+
+/** The transcription of this recording, while it runs. A model in the browser names its task but not the file. */
+const useWordsJob = (asset: Asset): Job | undefined =>
+  useApp((s) => Object.values(s.jobs).find((j) => (j.status === 'running' || j.status === 'queued') && j.kind === 'transcribe' && (j.assetId === asset.id || j.request?.inputs?.audio === asset.id || j.title === nameOf(asset))));
+
+/** Gets the transcript: where nobody has listened to the recording yet, or once more with another model. */
+export function GetWords({ asset, again, onStarted }: { asset: Asset; again?: boolean; onStarted?: () => void }) {
+  const job = useWordsJob(asset);
+  const [modelId, setModelId] = useState<string | null>(null);
+  const [language, setLanguage] = useState('auto');
+  const [busy, setBusy] = useState(false);
+  const model = useModel('transcribe', modelId);
+  const ready = asset.hasAudio && asset.duration > 0;
+  const request = useMemo((): MakeRequest | null => (model && ready ? { capability: 'transcribe', name: nameOf(asset), modelId: model.id, inputs: { audio: asset.id }, ...(language === 'auto' ? {} : { params: { language } }) } : null), [model?.id, ready, asset.id, asset.name, language]);
+  const { usd, error } = useEstimate(request);
+  const start = async () => {
+    if (!model || !request) return;
+    setBusy(true);
+    onStarted?.();
+    const approved = typeof usd === 'number' ? { approvedUsd: usd } : {};
+    try {
+      if (again) {
+        const made = await make(request, approved);
+        await made?.done;
+        if (made) await fetchTranscript(asset.id);
+      } else await ensureTranscripts([asset.id], { modelId: model.id, ...(language === 'auto' ? {} : { language }), ...approved });
+    } catch (e) {
+      showError(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (job) {
+    return (
+      <div className={css.getting} role="status">
+        <span><Spinner size={13} /> {job.status === 'queued' ? 'Waiting for its turn' : job.message ?? 'Listening to the recording'}</span>
+        <Button size="sm" variant="ghost" onClick={() => void cancelJob(job.id).catch(showError)}>Stop</Button>
+        <Progress value={job.progress} tone="ai" />
+        <small>You can go on with something else. It keeps running while this window is open.</small>
+      </div>
+    );
+  }
+  return (
+    <div className={css.form}>
+      {!again && <p>Moments are found by what is said, so the recording needs a transcript first.</p>}
+      <Row label="Listen with"><ModelSelect capability="transcribe" value={model?.id ?? null} onChange={setModelId} /></Row>
+      <Row label="Language"><Select label="Language" value={language} onChange={setLanguage} options={[{ value: 'auto', label: 'Find out by itself' }, ...LANGUAGES]} /></Row>
+      <Button variant="ai" block busy={busy} disabled={!request || !!error} icon={<Sparkles size={14} />} onClick={() => void start()}>
+        {again ? 'Listen again' : 'Get the words'}{usd !== undefined && usd !== null && <span className={css.price}>{usd === 0 ? 'free' : money(usd)}</span>}
+      </Button>
+      <small>
+        {error ? error.message : !asset.hasAudio ? 'This recording has no sound.' : !ready ? 'You can start as soon as the file is ready.'
+          : model?.inBrowser ? 'Runs on this computer: nothing is uploaded and it costs nothing. It is slower, and does not tell speakers apart.' : 'Tells speakers apart. Names you enter below are passed along, so they are spelled right.'}
+      </small>
+    </div>
+  );
+}
+
+/** What was heard, and the words the transcriber was unsure about. */
+export function WordsCard({ asset, words }: { asset: Asset; words: SpokenWord[] | null }) {
+  const transcript = useProjectStore((s) => s.transcripts[asset.id]);
+  const [again, setAgain] = useState(false);
+  const people = useMemo(() => new Set(words?.map((w) => w.speaker).filter(Boolean)).size, [words]);
+  // The same name is usually misheard the same way each time: one entry for all of them.
+  const doubts = useMemo(() => {
+    const seen = new Map<string, Span>();
+    for (const span of words ? doubtsIn(words) : []) {
+      const key = textOf(words!, span).toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+      if (key.length > 1 && !seen.has(key)) seen.set(key, span);
+    }
+    return [...seen.values()];
+  }, [words]);
+
+  return (
+    <section className={css.card}>
+      <header>
+        <h3><Captions size={14} /> Words</h3>
+        {words && <Popover open={again} onOpenChange={setAgain} align="end" width={320} trigger={<Button size="sm" variant="ghost" icon={<RotateCcw size={12} />}>Listen again</Button>}><GetWords asset={asset} again onStarted={() => setAgain(false)} /></Popover>}
+      </header>
+      {!words || !transcript ? <GetWords asset={asset} /> : (
+        <>
+          <p className={css.heard}><Check size={13} /> {words.length.toLocaleString()} words{people > 1 ? `, ${people} speakers` : ''}{transcript.language ? `, ${languageName(transcript.language)}` : ''}</p>
+          {doubts.length > 0 && (
+            <div className={css.doubts}>
+              <p>Not sure about {plural(doubts.length, 'word')}. Click one to hear it and correct it.</p>
+              <div>{doubts.slice(0, 24).map((span) => <Doubt key={words[span.from]!.index} words={words} span={span} />)}</div>
+              {doubts.length > 24 && <small>And {doubts.length - 24} more, underlined in the transcript.</small>}
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function Doubt({ words, span }: { words: SpokenWord[]; span: Span }) {
+  const heard = textOf(words, span).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  const others = sameElsewhere(words, span).length;
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState(heard);
+  const word = (at: number) => words[Math.max(0, Math.min(words.length - 1, at))]!;
+  const listen = () => playStage([{ start: word(span.from - 4).start, end: word(span.to + 2).end }]);
+  const save = (next: string) => {
+    saveFix(words, span, inPlaceOf(textOf(words, span), next), true);
+    setOpen(false);
+    toast(`Written as "${next}"${others ? ` in ${others + 1} places` : ''}.`, { tone: 'ok' });
+  };
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        setText(heard);
+        if (next) listen();
+        else pauseStage();
+      }}
+      width={250}
+      trigger={<button type="button" className={css.doubt}>{heard}{others > 0 && <small>{others + 1}</small>}</button>}
+    >
+      <form
+        className={css.fixing}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (text.trim()) save(text.trim());
+        }}
+      >
+        <p>{words.slice(Math.max(0, span.from - 5), span.from).map((w) => w.text).join(' ')} <b>{textOf(words, span)}</b> {words.slice(span.to + 1, span.to + 6).map((w) => w.text).join(' ')}</p>
+        <Input value={text} autoFocus aria-label="What was really said" onFocus={(e) => e.target.select()} onChange={(e) => setText(e.target.value)} />
+        <footer>
+          <Button size="sm" icon={<Play size={11} fill="currentColor" />} onClick={listen}>Hear it</Button>
+          <Button size="sm" type="submit" variant="primary" disabled={!text.trim()}>{text.trim() === heard ? 'It is right' : others ? `Correct in ${others + 1} places` : 'Correct'}</Button>
+        </footer>
+      </form>
+    </Popover>
+  );
+}
+
+/** What the show is about, for judging moments and writing headlines. */
+export function AboutCard() {
+  const topic = useProject((p) => p.clip.topic);
+  const spellings = useProject((p) => p.brand.spellings);
+  const names = useMemo(() => [...new Set(spellings.map((s) => s.write))], [spellings]);
+  const setNames = (next: string[]) => {
+    const kept = spellings.filter((s) => next.includes(s.write));
+    const added = next.filter((name) => !names.includes(name)).map((name) => ({ heard: name, write: name }));
+    run('set_brand', { spellings: [...kept, ...added].slice(0, 300) });
+  };
+  return (
+    <section className={css.card}>
+      <header><h3>About it</h3><Tag>Optional</Tag></header>
+      <Field label="Who is talking, and who should watch?" hint="Makes for better moments, headlines and post texts.">
+        {(id) => (
+          <TextArea
+            id={id}
+            rows={3}
+            value={topic}
+            maxLength={1000}
+            placeholder="Maya interviews founders. Tom runs a bakery that sells online. For people who want to start a small business."
+            onChange={(e) => run('set_clip_settings', { topic: e.target.value }, { coalesce: 'topic' })}
+            onBlur={endCoalescing}
+          />
+        )}
+      </Field>
+      <Field label="Names to spell right" hint="People, companies, products. Press Enter after each.">
+        {(id) => <Chips id={id} label="Names to spell right" values={names} onChange={setNames} placeholder="Okafor, Ledgerly" />}
+      </Field>
+    </section>
+  );
+}

@@ -1,0 +1,238 @@
+import type { Asset, ClipCandidate, TranscriptWord } from '@cutroom/core';
+import { CLIP_CRITERIA } from '@cutroom/core/marketing';
+import { Check, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, Merge, Pause, Play, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { clock, cx, plural } from '../../lib/format';
+import { endCoalescing, run, useProject } from '../../state/project';
+import { Button, IconButton, Input, Menu, Segmented, Spinner, Tip } from '../../ui';
+import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
+import { findMoments, useSearch } from './find';
+import { openingsFrom } from './finder';
+import { otherHeadlines, otherOpenings, useIdeas } from './ideas';
+import css from './moment.module.css';
+import { useClaude } from './MomentList';
+import { lengthOf, rangesOf, stepEdge, stretchOf, type Line } from './moments';
+import { playStage, seekStage, toggleStage, useStage } from './playback';
+import { RunningWords, SourcePlayer } from './SourcePlayer';
+import { Strip } from './Strip';
+
+interface Props {
+  asset: Asset;
+  moment: ClipCandidate;
+  words: TranscriptWord[];
+  lines: Line[];
+}
+
+export function MomentPanel({ asset, moment, words, lines }: Props) {
+  const ranges = useMemo(() => rangesOf(moment), [moment]);
+  useEffect(() => seekStage(rangesOf(moment)[0]!.start), [moment.id]);
+  return (
+    <section className={css.moment} aria-label={moment.title}>
+      <Head key={`name ${moment.id}`} moment={moment} lines={lines} />
+      <div className={css.screen}><SourcePlayer asset={asset} ranges={ranges} /></div>
+      <RunningWords lines={lines} words={words} />
+      <Strip key={`strip ${moment.id}`} asset={asset} moment={moment} words={words} lines={lines} />
+      <Transport moment={moment} />
+      <Ends moment={moment} lines={lines} />
+      <div className={css.details}>
+        <div>
+          <HeadlineEditor moment={moment} lines={lines} />
+          <OpeningEditor moment={moment} lines={lines} />
+        </div>
+        <Judgement moment={moment} />
+      </div>
+    </section>
+  );
+}
+
+function Head({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
+  const { id, title, status } = moment;
+  const next = following(moment);
+  const made = status === 'made';
+  return (
+    <header className={css.head}>
+      <input
+        className={css.title}
+        value={title}
+        aria-label="Name of this moment"
+        onChange={(e) => run('set_candidate', { candidateId: id, title: e.target.value.slice(0, 200) }, { coalesce: `title ${id}` })}
+        onBlur={endCoalescing}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === 'Escape') && e.currentTarget.blur()}
+      />
+      {made ? <span className={css.made}><Check size={13} /> Already a clip</span> : (
+        <>
+          <Tip label={status === 'rejected' ? 'Take it back' : 'Not this one'} shortcut="x">
+            <Button variant="ghost" icon={status === 'rejected' ? <Undo2 size={14} /> : <X size={14} />} onClick={() => decide(id, 'rejected')}>{status === 'rejected' ? 'Take back' : 'Reject'}</Button>
+          </Tip>
+          <Tip label={status === 'kept' ? 'Kept. Press again to undo' : 'Make a clip of it'} shortcut="k">
+            <Button className={cx(css.keep, status === 'kept' && css.kept)} aria-pressed={status === 'kept'} icon={<Check size={14} />} onClick={() => decide(id, 'kept')}>{status === 'kept' ? 'Kept' : 'Keep'}</Button>
+          </Tip>
+        </>
+      )}
+      <Menu
+        align="end"
+        trigger={<IconButton label="More" icon={<Ellipsis size={16} />} />}
+        entries={() => [
+          { label: 'Split at the voice', icon: <Scissors size={14} />, disabled: made, run: () => split(id, useStage.getState().time, lines) },
+          { label: next ? `Join with "${next.title.slice(0, 40)}"` : 'Join with the next moment', icon: <Merge size={14} />, disabled: made || !next, run: () => join(id) },
+          { label: 'Copy, to try another opening', icon: <CopyPlus size={14} />, run: () => duplicate(id) },
+          'line',
+          { label: 'Remove from the list', icon: <Trash2 size={14} />, tone: 'danger', disabled: made, run: () => remove(id) },
+        ]}
+      />
+    </header>
+  );
+}
+
+function Transport({ moment }: { moment: ClipCandidate }) {
+  const playing = useStage((s) => s.playing);
+  const { minSeconds, maxSeconds } = useProject((p) => p.clip.recipe);
+  const seconds = lengthOf(moment);
+  const odd = seconds > maxSeconds * 1.02 ? `Longer than the ${maxSeconds} seconds you asked for.` : seconds < minSeconds * 0.98 ? `Shorter than the ${minSeconds} seconds you asked for.` : '';
+  return (
+    <div className={css.transport}>
+      <IconButton label={playing ? 'Pause' : 'Play the moment'} shortcut="space" variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage(rangesOf(moment))} />
+      <Tip label="Play the last four seconds"><Button variant="ghost" icon={<StepForward size={14} />} onClick={() => playStage([{ start: Math.max(moment.start, moment.end - 4), end: moment.end }])}>Hear the end</Button></Tip>
+      <span className={css.push} />
+      <span className={css.times}>{clock(moment.start)} to {clock(moment.end)}</span>
+      <Tip label={odd || 'Before pauses and filler words are cut out'}><b className={css.length} data-odd={odd ? true : undefined}>{seconds.toFixed(1)} s</b></Tip>
+    </div>
+  );
+}
+
+/** The first and last line, and buttons to take in or give up one more. */
+function Ends({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
+  const inside = stretchOf(lines, moment);
+  if (!inside) return null;
+  const row = (edge: 'start' | 'end') => {
+    const at = edge === 'start' ? inside.from : inside.to;
+    const outer = lines[edge === 'start' ? at - 1 : at + 1];
+    const move = (direction: 1 | -1) => setEdge(moment.id, edge, stepEdge(lines, edge, moment[edge], direction), lines);
+    return (
+      <div className={css.end} data-edge={edge}>
+        <small>{edge === 'start' ? 'Starts with' : 'Ends with'}</small>
+        <p>
+          {edge === 'start' && outer && <span title="Said just before. Not in the clip.">{outer.text} </span>}
+          {lines[at]!.text}
+          {edge === 'end' && outer && <span title="Said just after. Not in the clip."> {outer.text}</span>}
+        </p>
+        <span>
+          <IconButton size="sm" label={edge === 'start' ? 'Start one sentence earlier' : 'End one sentence earlier'} icon={<ChevronLeft size={14} />} onClick={() => move(-1)} />
+          <IconButton size="sm" label={edge === 'start' ? 'Start one sentence later' : 'End one sentence later'} icon={<ChevronRight size={14} />} onClick={() => move(1)} />
+        </span>
+      </div>
+    );
+  };
+  return <div className={css.ends}>{row('start')}{row('end')}</div>;
+}
+
+const Section = ({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) => (
+  <section className={css.section}>
+    <header><h3>{title}</h3>{action}</header>
+    {children}
+  </section>
+);
+
+/** The button that asks for more: Claude with a key, the words themselves without. */
+function IdeasButton({ busy, onClick, children }: { busy: boolean; onClick: () => void; children: ReactNode }) {
+  const claude = useClaude();
+  return <Button size="sm" variant={claude ? 'aiSoft' : 'secondary'} busy={busy} icon={claude ? <Sparkles size={12} /> : <WandSparkles size={12} />} onClick={onClick}>{children}</Button>;
+}
+
+function HeadlineEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
+  const { id, headline } = moment;
+  const ideas = useIdeas((s) => s.headlines[id]);
+  const busy = useIdeas((s) => !!s.busy[`headlines ${id}`]);
+  const count = headline.trim().split(/\s+/).filter(Boolean).length;
+  const set = (text: string, coalesce?: string) => run('set_candidate', { candidateId: id, headline: text.slice(0, 120) }, coalesce ? { coalesce } : {});
+  return (
+    <Section title="Headline on screen" action={<IdeasButton busy={busy} onClick={() => void otherHeadlines(moment, lines)}>{ideas?.length ? 'Five more' : 'Five others'}</IdeasButton>}>
+      <Input value={headline} placeholder="Who is talking, or what is at stake" aria-label="Headline on screen" onChange={(e) => set(e.target.value, `headline ${id}`)} onBlur={endCoalescing} />
+      <small className={css.note} data-odd={count > 9 || undefined}>{count > 9 ? `${count} words. Nine or fewer can be read in two seconds.` : 'Shown for the first seconds. It tells a stranger what this is about.'}</small>
+      {ideas && (
+        <ul className={css.ideas}>
+          {ideas.map((idea) => (
+            <li key={idea.text}><button type="button" aria-pressed={idea.text === headline} onClick={() => set(idea.text)}><span>{idea.text}</span><small>{idea.way}</small></button></li>
+          ))}
+          {!ideas.length && <li className={css.note}>Nothing else in this moment is short enough for a headline.</li>}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
+function OpeningEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
+  const { id, opening } = moment;
+  const ideas = useIdeas((s) => s.openings[id]);
+  const busy = useIdeas((s) => !!s.busy[`openings ${id}`]);
+  const claude = useClaude();
+  const [choosing, setChoosing] = useState(false);
+  const inside = stretchOf(lines, moment);
+  const local = useMemo(() => (inside ? openingsFrom(lines, inside, 3).map((line) => ({ line, why: '' })) : []), [lines, inside?.from, inside?.to]);
+  const list = ideas ?? local;
+  const spoken = opening && (lines.find((l) => Math.abs(l.start - opening.start) < 0.05)?.text ?? 'Your own choice of words');
+  const open = choosing || !!opening;
+  return (
+    <Section title="Opening" action={open && claude ? <IdeasButton busy={busy} onClick={() => void otherOpenings(moment, lines)}>Let Claude choose</IdeasButton> : undefined}>
+      <Segmented
+        label="Opening"
+        value={open ? 'teaser' : 'plain'}
+        onChange={(value) => {
+          setChoosing(value === 'teaser');
+          if (value === 'plain' && opening) openOn(id, null);
+          else if (value === 'teaser' && !opening && list[0]) openOn(id, list[0].line);
+        }}
+        options={[{ value: 'plain', label: 'From its first line' }, { value: 'teaser', label: 'Teaser first', title: 'Teaser first, also called a cold open', disabled: !list.length }]}
+      />
+      {open && (
+        <>
+          {spoken && <p className={css.teaser}>Plays first: "{spoken}"</p>}
+          <ul className={css.ideas}>
+            {list.map(({ line, why }) => (
+              <li key={line.start}><button type="button" aria-pressed={opening?.start === line.start} onClick={() => openOn(id, line)}><span>{line.text}</span>{why && <small>{why}</small>}</button></li>
+            ))}
+            {!list.length && <li className={css.note}>The first line is already the strongest.</li>}
+          </ul>
+          <small className={css.note}>You can also select any words in the transcript and open on them.</small>
+        </>
+      )}
+      {!open && <small className={css.note}>A strong line from later, played first, makes people wait for the rest.</small>}
+    </Section>
+  );
+}
+
+function Judgement({ moment }: { moment: ClipCandidate }) {
+  const { score, scores, why, warnings, origin, assetId } = moment;
+  const claude = useClaude();
+  const searching = useSearch((s) => s.now !== null);
+  const parts = CLIP_CRITERIA.filter((c) => scores[c.id] !== undefined);
+  return (
+    <Section
+      title={origin === 'ai' ? 'What Claude thinks' : parts.length ? 'How it scores' : 'About it'}
+      action={<Button size="sm" variant="ghost" disabled={searching} icon={searching ? <Spinner size={11} /> : claude ? <Sparkles size={12} /> : <WandSparkles size={12} />} onClick={() => void findMoments(assetId, { by: claude ? 'claude' : 'local', like: moment, count: 4 })}>More like this</Button>}
+    >
+      <div className={css.verdict} data-ai={origin === 'ai' || undefined}>
+        {score > 0 && <b>{score}</b>}
+        <p>{why}</p>
+      </div>
+      {warnings.length > 0 && <ul className={css.warnings} aria-label={plural(warnings.length, 'thing to check', 'things to check')}>{warnings.map((w) => <li key={w}><TriangleAlert size={12} /> {w}</li>)}</ul>}
+      {parts.length > 0 && (
+        <dl className={css.parts} data-ai={origin === 'ai' || undefined}>
+          {parts.map((c) => {
+            const mark = scores[c.id]!;
+            return (
+              <Tip key={c.id} side="left" label={`${c.question} ${mark >= 5 ? c.high : c.low}`}>
+                <div>
+                  <dt>{c.name}</dt>
+                  <dd><i style={{ width: `${mark * 10}%` }} /></dd>
+                  <dd>{Math.round(mark)}</dd>
+                </div>
+              </Tip>
+            );
+          })}
+        </dl>
+      )}
+      {origin !== 'ai' && parts.length > 0 && <small className={css.note}>Estimated from wording, pauses and loudness. Whether it is interesting is for you to judge.</small>}
+    </Section>
+  );
+}

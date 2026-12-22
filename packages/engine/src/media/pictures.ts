@@ -54,6 +54,13 @@ class Feed {
     return this.matteUrl ? 2 : 1;
   }
 
+  /** Works for another clip of the same file from now on. */
+  move(clipId: string): void {
+    this.clipId = clipId;
+    this.colour?.forget();
+    this.matte?.forget();
+  }
+
   want(times: number[]): void {
     if (times.length === this.times.length && times.every((time, i) => time === this.times[i])) return;
     this.times = times;
@@ -300,9 +307,10 @@ export class Pictures implements PictureSource {
     const idle = [...this.feeds].filter(([key]) => !wanted.has(key));
     const same = idle.find(([, feed]) => feed.url === url && feed.matteUrl === matteUrl && !feed.failure);
     if (same) {
-      this.feeds.delete(same[0]);
-      same[1].clipId = clipId;
-      return same[1];
+      const [key, feed] = same;
+      this.feeds.delete(key);
+      feed.move(clipId);
+      return feed;
     }
     if (!this.makeRoom(matteUrl ? 2 : 1, wanted) && !urgent) return null;
     const feed: Feed = new Feed(clipId, asset, url, matteUrl, (from) => this.track(from), () => {

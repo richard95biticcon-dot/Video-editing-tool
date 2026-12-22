@@ -9,7 +9,7 @@ import { getProject } from '../../../state/project';
 import { Input, Tip } from '../../../ui';
 import * as act from './actions';
 import type { Box } from './layout';
-import { KINDS, ROLES, rightsState } from './library';
+import { KINDS, ROLES, rightsState } from './listing';
 import css from './media.module.css';
 import { useFolderDrop } from './moving';
 import { openFolder, openSource, setMedia, useMedia } from './store';
@@ -111,12 +111,12 @@ export const FileTile = memo(function FileTile({ asset, used, list, folder, domI
         )}
         <span className={css.quick}>
           {viewable && <Tip label="Open in the source viewer"><button type="button" tabIndex={-1} aria-label={`Open ${asset.name} in the source viewer`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); openSource(asset.id); }} onDoubleClick={(e) => e.stopPropagation()}><Play size={12} /></button></Tip>}
-          <Tip label="Add at the playhead"><button type="button" tabIndex={-1} aria-label={`Add ${asset.name} at the playhead`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); act.add([asset.id]); }} onDoubleClick={(e) => e.stopPropagation()}><Plus size={13} /></button></Tip>
+          {(asset.kind === 'lut' || act.canPlace(asset)) && <Tip label={asset.kind === 'lut' ? 'Use on the selected clips' : 'Add at the playhead'}><button type="button" tabIndex={-1} aria-label={`Add ${asset.name} at the playhead`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); act.add([asset.id]); }} onDoubleClick={(e) => e.stopPropagation()}><Plus size={13} /></button></Tip>}
         </span>
       </Thumb>
       <span className={css.label}>
         {renaming ? <NameField id={asset.id} name={asset.name} /> : <b title={asset.name}>{asset.name}</b>}
-        <small data-warn={rights ?? undefined}>{rights === 'over' ? 'May no longer be used' : about}</small>
+        <small data-warn={rights ?? undefined}>{rights === 'over' ? 'Rights have ended' : about}</small>
       </span>
       {list && (
         <>

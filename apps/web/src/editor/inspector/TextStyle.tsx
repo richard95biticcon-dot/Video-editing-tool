@@ -1,6 +1,7 @@
 /** The look of letters, for titles and captions alike. */
 import { DEFAULT_TEXT_STYLE, FONTS, type TextStyle } from '@cutroom/core';
 import { AlignCenter, AlignLeft, AlignRight, Blend, CaseUpper, Italic } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { IconButton } from '../../ui';
 import { ChoiceRow, ColorRow, PairRow, SelectRow, SliderRow, useSource, type Bind, type Source, type Value } from './fields';
 import { ShadowRows } from './Frame';
@@ -22,7 +23,8 @@ export function readStyle(style: Partial<TextStyle>, key: string): Value | undef
   return node as Value | undefined;
 }
 
-export function StyleRows({ bind }: { bind: Bind }) {
+/** `children` are lines of the caller's own, before the parts that fold. */
+export function StyleRows({ bind, children }: { bind: Bind; children?: ReactNode }) {
   const font = useSource<string>(bind('font')).value;
   const family = FONTS.find((f) => f.family === font);
   const italic = useSource<boolean>(bind('italic'));
@@ -47,6 +49,7 @@ export function StyleRows({ bind }: { bind: Bind }) {
       </ChoiceRow>
       <FillRows fill={bind('fill')} fillTo={bind('fillTo')} />
       <ColorRow {...bind<string>('accent')} label="Accent" words="highlight colour" title="Colour of the words that are picked out" />
+      {children}
       <Group id="text.edges" title="Outline and shadow" words="stroke border">
         <SliderRow {...bind<number>('stroke.width')} label="Outline" words="stroke width" min={0} max={40} limits={[0, 80]} step={1} unit="px" />
         <ColorRow {...bind<string>('stroke.color')} label="Outline colour" words="stroke" />

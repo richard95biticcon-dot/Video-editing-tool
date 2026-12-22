@@ -163,7 +163,16 @@ export const fillersIn = (words: readonly SpokenWord[]): Span[] => spansWhere(wo
 
 /** Below this, the transcriber was guessing. */
 export const DOUBT = 0.55;
-export const doubtsIn = (words: readonly SpokenWord[]): Span[] => spansWhere(words, (w) => w.confidence !== undefined && w.confidence < DOUBT);
+export const doubtsIn = (words: readonly SpokenWord[]): Span[] => spansWhere(words, (w) => w.confidence !== undefined && w.confidence < DOUBT).flatMap((span) => {
+  // Two unsure words side by side are one name, unless a sentence or a comma ends between them.
+  const out: Span[] = [{ ...span }];
+  for (let i = span.from; i < span.to; i++) {
+    if (!/[.,;:!?…]["”’)]*$/.test(words[i]!.text.trim())) continue;
+    out[out.length - 1]!.to = i;
+    out.push({ from: i + 1, to: span.to });
+  }
+  return out;
+});
 
 /** First word of the sentence before or after a position. */
 export function nextSentence(words: SpokenWord[], position: number, direction: 1 | -1): number {

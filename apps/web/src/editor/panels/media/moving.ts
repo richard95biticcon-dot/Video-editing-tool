@@ -1,10 +1,10 @@
 /** Dragging files and folders around inside the library, and dropping files from the computer onto a folder. */
-import { useState, type DragEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { hasFiles } from '../../../lib/drag';
 import { getProject } from '../../../state/project';
 import { filesFromDrop, importFiles, reportImport } from '../../../state/uploads';
 import { moveTo, useMoving } from './actions';
-import { binsInside } from './library';
+import { binsInside } from './listing';
 
 /** Whether anything would change, and nothing would end up inside itself. */
 function canMove(ids: readonly string[], binId: string | null): boolean {
@@ -13,9 +13,22 @@ function canMove(ids: readonly string[], binId: string | null): boolean {
   return ids.some((id) => (assets[id] ? (assets[id].binId ?? null) : bins[id]?.parentId) !== binId);
 }
 
+/** While something hovers over a place, its events keep coming. Browsers do not always say when it was given up, so their silence ends it. */
+export function useHovering(): [over: boolean, setOver: (over: boolean) => void] {
+  const [over, setOver] = useState(false);
+  const timer = useRef(0);
+  const set = useCallback((next: boolean) => {
+    clearTimeout(timer.current);
+    if (next) timer.current = window.setTimeout(() => setOver(false), 900);
+    setOver(next);
+  }, []);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  return [over, set];
+}
+
 /** Makes an element a way into a folder. */
 export function useFolderDrop(binId: string | null) {
-  const [over, setOver] = useState(false);
+  const [over, setOver] = useHovering();
   const welcome = (event: DragEvent): boolean => hasFiles(event) || (useMoving.getState().ids.length > 0 && canMove(useMoving.getState().ids, binId));
   const target = {
     onDragOver: (event: DragEvent) => {

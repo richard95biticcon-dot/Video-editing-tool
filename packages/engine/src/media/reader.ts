@@ -27,6 +27,7 @@ export class FrameReader {
 
   private readonly held = new Map<number, VideoFrame>();
   private wants: number[] = [];
+  private earliest = Infinity;
   private rewanted = false;
   private running = false;
   private closed = false;
@@ -55,10 +56,16 @@ export class FrameReader {
   /** What to decode, most urgent first. Replaces the previous request. */
   want(times: number[]): void {
     this.wants = times;
+    this.earliest = Math.min(this.earliest, ...times);
     this.rewanted = true;
     for (const time of this.starts.keys()) if (!times.includes(time)) this.starts.delete(time);
     this.wake();
     void this.run();
+  }
+
+  /** From now on it works for another part of the file. */
+  forget(): void {
+    this.earliest = Infinity;
   }
 
   frameAt(time: number): VideoFrame | null {
@@ -66,12 +73,15 @@ export class FrameReader {
     return (packet && this.held.get(stamp(packet))) ?? null;
   }
 
-  /** The best frame at hand within a second of `time`: the latest one before it, else the first one after. */
+  /**
+   * The best frame at hand within a second of `time`: the latest one before it, else the first one after. Frames from
+   * before everything that was asked for stay out, because what was cut away must not flash up at a cut.
+   */
   near(time: number): VideoFrame | null {
     const at = time * 1e6;
     let best: VideoFrame | null = null;
     for (const frame of this.held.values()) {
-      if (Math.abs(frame.timestamp - at) > 1e6) continue;
+      if (Math.abs(frame.timestamp - at) > 1e6 || frame.timestamp + (frame.duration ?? 0) <= this.earliest * 1e6) continue;
       if (!best || (frame.timestamp <= at ? best.timestamp > at || frame.timestamp > best.timestamp : best.timestamp > at && frame.timestamp < best.timestamp)) best = frame;
     }
     return best;

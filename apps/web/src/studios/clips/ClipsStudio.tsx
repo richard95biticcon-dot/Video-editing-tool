@@ -1,3 +1,78 @@
+import { Check, ChevronRight } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { clock } from '../../lib/format';
+import { useProject } from '../../state/project';
+import { Button } from '../../ui';
+import { findMoments, useSearch } from './find';
+import { useClaude } from './MomentList';
+import { MomentsStep } from './MomentsStep';
+import { SourceStep } from './SourceStep';
+import { goTo, useSource, type Step } from './state';
+import { MakeClips, StyleStep } from './StyleStep';
+import css from './studio.module.css';
+
 export function ClipsStudio() {
+  const step = useProject((p) => p.clip.step);
+  return (
+    <div className={css.studio}>
+      <Path step={step} />
+      {step === 'source' && <SourceStep />}
+      {step === 'moments' && <MomentsStep />}
+      {step === 'style' && <StyleStep />}
+    </div>
+  );
+}
+
+const count = (n: number, word: string): string => (n ? `${n} ${word}` : '');
+
+/** The four steps, free to jump between, each with where it stands. */
+function Path({ step }: { step: Step }) {
+  const source = useSource();
+  const candidates = useProject((p) => p.clip.candidates);
+  const { aspect, layout } = useProject((p) => p.clip.recipe);
+  const found = candidates.filter((c) => c.assetId === source?.id && c.status !== 'rejected');
+  const kept = candidates.filter((c) => c.status === 'kept').length;
+  const made = candidates.filter((c) => c.status === 'made').length;
+  const steps: { id: Step; label: string; state: string; done: boolean }[] = [
+    { id: 'source', label: 'Source', state: source ? `${source.name.replace(/\.[^.]+$/, '')}, ${clock(source.duration)}` : 'Pick a long video', done: !!source?.hasTranscript },
+    { id: 'moments', label: 'Moments', state: [count(found.length, 'found'), count(kept, 'kept')].filter(Boolean).join(', ') || 'What is worth posting', done: kept + made > 0 },
+    { id: 'style', label: 'Style', state: `${aspect}, ${LAYOUT[layout]}`, done: made > 0 },
+    { id: 'review', label: 'Clips', state: made ? `${made} made` : 'Finished clips', done: false },
+  ];
+  return (
+    <nav className={css.path} aria-label="Steps">
+      <ol>
+        {steps.map((s, i) => (
+          <li key={s.id}>
+            {i > 0 && <ChevronRight size={14} className={css.arrow} />}
+            <button type="button" aria-current={s.id === step ? 'step' : undefined} data-done={s.done || undefined} onClick={() => goTo(s.id)}>
+              <i>{s.done && s.id !== step ? <Check size={12} strokeWidth={3} /> : i + 1}</i>
+              <span><b>{s.label}</b><small title={s.state}>{s.state}</small></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <Next step={step} kept={kept} />
+    </nav>
+  );
+}
+
+const LAYOUT = { follow: 'follows the speaker', fill: 'filled', blur: 'blurred edges', split: 'split screen', letterbox: 'bars' };
+
+/** What to do next, always in the same corner. */
+function Next({ step, kept }: { step: Step; kept: number }): ReactNode {
+  const source = useSource();
+  const claude = useClaude();
+  const searching = useSearch((s) => s.now !== null);
+  const found = useProject((p) => p.clip.candidates.some((c) => c.assetId === source?.id));
+  if (step === 'source') {
+    if (!source?.hasTranscript) return null;
+    return <Button variant="primary" onClick={() => {
+      goTo('moments');
+      if (!found && !searching && !claude) void findMoments(source.id, { by: 'local' });
+    }}>{found ? 'To the moments' : 'Find moments'}</Button>;
+  }
+  if (step === 'moments') return <Button variant="primary" disabled={!kept} title={kept ? undefined : 'Keep at least one moment first'} onClick={() => goTo('style')}>{kept ? `Style ${kept === 1 ? 'the clip' : `${kept} clips`}` : 'Style'}</Button>;
+  if (step === 'style') return <MakeClips count={kept} />;
   return null;
 }

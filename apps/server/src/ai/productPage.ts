@@ -15,10 +15,12 @@ interface Facts {
   description: string;
   brand: string;
   price: string;
+  currency: string;
   rating: string;
   reviews: string[];
   images: Picture[];
 }
+const NOTHING: Facts = { title: '', description: '', brand: '', price: '', currency: '', rating: '', reviews: [], images: [] };
 
 const MAX_BYTES = 8 << 20;
 const MAX_IMAGES = 12;
@@ -62,8 +64,8 @@ function prices(amounts: unknown[], currency: string): string {
 function ratingText(value: unknown, best: unknown, count: unknown): string {
   const stars = toNumber(value);
   if (!stars) return '';
-  const reviews = toNumber(count);
-  return `${Number(stars.toFixed(2))} out of ${toNumber(best) || 5}${reviews ? ` (${Math.round(reviews).toLocaleString('en-US')} reviews)` : ''}`;
+  const reviews = Math.round(toNumber(count) ?? 0);
+  return `${Number(stars.toFixed(2))} out of ${toNumber(best) || 5}${reviews ? ` (${reviews.toLocaleString('en-US')} review${reviews === 1 ? '' : 's'})` : ''}`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -116,14 +118,15 @@ const imageOf = (value: unknown): Picture[] =>
     return url ? [{ url: decode(String(url)), width: toNumber(textOf(one.width)) ?? 0, height: toNumber(textOf(one.height)) ?? 0 }] : [];
   });
 
-function offerPrice(offers: unknown[]): string {
+function offerPrice(offers: unknown[]): Pick<Facts, 'price' | 'currency'> {
   const found = offers.filter(isObject).flatMap((offer) => {
     const specified = list(offer.priceSpecification).filter(isObject);
     const currency = textOf(offer.priceCurrency) || textOf(specified[0]?.priceCurrency);
     const amounts = [offer.lowPrice, offer.highPrice, offer.price ?? specified[0]?.price].filter((a) => a !== undefined && a !== '');
     return amounts.length ? [{ currency, amounts }] : list(offer.offers).filter(isObject).map((o) => ({ currency: textOf(o.priceCurrency), amounts: [o.price] }));
   });
-  return prices(found.flatMap((f) => f.amounts), found[0]?.currency ?? '');
+  const currency = found[0]?.currency ?? '';
+  return { price: prices(found.flatMap((f) => f.amounts), currency), currency };
 }
 
 function fromJson(product: Json): Facts {
@@ -134,7 +137,7 @@ function fromJson(product: Json): Facts {
     title: textOf(product.name),
     description: textOf(product.description),
     brand: textOf(product.brand) || textOf(product.manufacturer),
-    price: offerPrice(offers),
+    ...offerPrice(offers),
     rating: rating ? ratingText(textOf(rating.ratingValue), textOf(rating.bestRating), textOf(rating.reviewCount) || textOf(rating.ratingCount)) : '',
     reviews: [...list(product.review), ...list(product.reviews)].filter(isObject).map((r) => textOf(r.reviewBody) || textOf(r.description)),
     images: [...imageOf(product.image), ...variants.flatMap((v) => imageOf(v.image))],
@@ -169,11 +172,13 @@ function fromMicrodata(items: Item[]): Facts | null {
   const [rating] = things('aggregateRating');
   const offers = things('offers');
   const amounts = [...offers.flatMap((o) => ['price', 'lowPrice', 'highPrice'].map((name) => text(o, name)).filter(Boolean)), ...(offers.length ? [] : [text(product, 'price')])];
+  const currency = text(offers[0], 'priceCurrency') || text(product, 'priceCurrency');
   return {
     title: text(product, 'name'),
     description: text(product, 'description'),
     brand: text(product, 'brand') || text(product, 'manufacturer'),
-    price: prices(amounts, text(offers[0], 'priceCurrency') || text(product, 'priceCurrency')),
+    price: prices(amounts, currency),
+    currency,
     rating: rating ? ratingText(text(rating, 'ratingValue'), text(rating, 'bestRating'), text(rating, 'reviewCount') || text(rating, 'ratingCount')) : '',
     reviews: [...things('review'), ...things('reviews')].map((r) => text(r, 'reviewBody') || text(r, 'description')),
     images: all(product, 'image').flatMap((v) => (typeof v === 'string' ? [{ url: v, width: 0, height: 0 }] : [{ url: text(v, 'url') || text(v, 'contentUrl'), width: 0, height: 0 }])),
@@ -183,6 +188,7 @@ function fromMicrodata(items: Item[]): Facts | null {
 function fromTags({ meta, title, heading }: Page): Facts {
   const get = (...names: string[]) => names.map((name) => meta.get(name)?.[0]).find(Boolean) ?? '';
   const site = get('og:site_name');
+  const currency = get('product:price:currency', 'og:price:currency');
   const named = get('og:title', 'twitter:title') || heading || title;
   const images = [...(meta.get('og:image') ?? []), ...(meta.get('og:image:secure_url') ?? []), ...(meta.get('twitter:image') ?? []), ...(meta.get('twitter:image:src') ?? [])];
   return {
@@ -190,7 +196,8 @@ function fromTags({ meta, title, heading }: Page): Facts {
     title: site && named.endsWith(site) ? named.slice(0, -site.length).replace(/[\s|:·–—-]+$/, '') || named : named,
     description: get('og:description', 'description', 'twitter:description'),
     brand: get('product:brand', 'og:brand') || site,
-    price: money(get('product:price:amount', 'og:price:amount'), get('product:price:currency', 'og:price:currency')),
+    price: money(get('product:price:amount', 'og:price:amount'), currency),
+    currency,
     rating: '',
     reviews: [],
     images: images.map((url, i) => ({ url, width: i === 0 ? toNumber(get('og:image:width')) ?? 0 : 0, height: i === 0 ? toNumber(get('og:image:height')) ?? 0 : 0 })),
@@ -230,6 +237,7 @@ async function fromShopify(fetch: SafeFetch, page: URL, currency: string): Promi
     description: product.body_html ? plainText(product.body_html) : '',
     brand: product.vendor ?? '',
     price: now && before ? `${now} (before: ${before})` : now,
+    currency: code,
     rating: '',
     reviews: [],
     images: images.flatMap(({ src, width = 0, height = 0 }) => (src ? [{ url: src, width, height }] : [])),
@@ -243,6 +251,7 @@ function together(a: Facts, b: Facts): Facts {
     description: b.description.length > a.description.length ? b.description : a.description,
     brand: a.brand || b.brand,
     price: a.price || b.price,
+    currency: a.currency || b.currency,
     rating: a.rating || b.rating,
     reviews: [...a.reviews, ...b.reviews],
     images: [...a.images, ...b.images],
@@ -265,10 +274,10 @@ const withoutSize = (path: string): string => path.replace(/(?:_\d{2,4}x\d{0,4}(
 function choosePictures(found: Picture[], base: string): string[] {
   const kept = new Map<string, { url: string; size: number }>();
   for (const { url, width, height } of found) {
-    if (!URL.canParse(url, base)) continue;
+    if (!url.trim() || !URL.canParse(url, base)) continue;
     const full = new URL(url, base);
     if (!/^https?:$/.test(full.protocol) || /\.(svg|gif|ico)$/i.test(full.pathname)) continue;
-    const shopify = /(^|\.)shopify\.com$|\/cdn\/shop\//.test(full.hostname + full.pathname);
+    const shopify = /(^|\.)shopify\.com$/.test(full.hostname) || full.pathname.includes('/cdn/shop/');
     const asked = Number(full.searchParams.get('width') ?? full.searchParams.get('w')) || Number(/[_-](\d{2,4})x\d{0,4}(?=[._@])/.exec(full.pathname)?.[1]) || 0;
     const side = Math.max(width, height, asked);
     if (side && side < SMALLEST && !shopify) continue;
@@ -281,7 +290,8 @@ function choosePictures(found: Picture[], base: string): string[] {
       full.pathname = withoutSize(full.pathname);
       for (const name of settings) if (name !== 'v') full.searchParams.delete(name);
     }
-    const id = `${key.hostname}${key.pathname}${key.search}`.toLowerCase();
+    // Shopify serves the same file from its own address and from the shop's.
+    const id = (shopify ? key.pathname.split('/').at(-1)! : `${key.hostname}${key.pathname}${key.search}`).toLowerCase();
     const size = side || USUAL_SIDE;
     const known = kept.get(id);
     if (!known || size > known.size) kept.set(id, { url: full.href, size });
@@ -336,15 +346,13 @@ export async function readProductPage(fetch: SafeFetch, typed: string): Promise<
   const readable = status < 400;
   const page = readPage(readable ? html : '');
   const tags = fromTags(page);
-  const structured = [bestProduct(page), fromMicrodata(page.items)].filter((f) => f !== null);
-  const currency = page.meta.get('og:price:currency')?.[0] ?? page.meta.get('product:price:currency')?.[0] ?? '';
+  const structured = [bestProduct(page), fromMicrodata(page.items)].filter((f) => f !== null).reduce(together, NOTHING);
   const isShopify = /cdn\.shopify\.com|\/cdn\/shop\/|Shopify\.(shop|theme)/.test(html);
-  const shop = isShopify || !readable ? await fromShopify(fetch, url, currency) : null;
+  const shop = isShopify || !readable ? await fromShopify(fetch, url, structured.currency || tags.currency) : null;
   if (!readable && !shop) throw new ServerError('unsupported', status === 429 || status === 503 ? 'The shop is refusing visitors right now.' : `The shop does not let programs read this page (${status}).`, BY_HAND, 422);
 
-  // Shopify's own numbers know the old price and every variant; its currency is only known from the page.
-  const facts = [...(shop && /\D/.test(shop.price[0] ?? '') ? [shop] : []), ...structured, ...(shop ? [shop] : [])].reduce(together, { title: '', description: '', brand: '', price: '', rating: '', reviews: [], images: [] });
-  const base = URL.canParse(page.base, url) ? new URL(page.base, url).href : url.href;
+  const facts = shop ? together(shop, structured) : structured;
+  const base = URL.canParse(page.base, url.href) ? new URL(page.base, url.href).href : url.href;
   const main = choosePictures([...facts.images, ...tags.images], base);
   const others = page.pictures.filter((p) => !DECORATION.test(p.url.split(/[?#]/)[0]!.split('/').at(-1)!));
   const images = main.length >= 4 ? main : [...new Set([...main, ...choosePictures([...facts.images, ...tags.images, ...others], base)])].slice(0, MAX_IMAGES);
