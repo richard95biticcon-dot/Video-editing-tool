@@ -19,6 +19,8 @@ const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structure
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
+export type CommandInput<N extends CommandName> = z.input<Extract<Def, { name: N }>['input']>;
+export type CommandOutput<N extends CommandName> = ReturnType<Extract<Def, { name: N }>['run']>;
 
 /** Every edit the product can make. The editor and the AI both go through this table and nothing else. */
 export const COMMANDS: ReadonlyMap<string, CommandDef> = new Map(ALL.map((c) => [c.name, c as unknown as CommandDef]));

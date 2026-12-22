@@ -1,0 +1,201 @@
+/** What the keyboard, the toolbar and the menus do. Each action works out what the user means from the selection and playhead. */
+import {
+  allClips, clipEnd, exactFps, findClip, framesToSeconds, sequenceDuration, withPartners, type Clip, type CommandInput, type Sequence,
+} from '@cutroom/core';
+import { toast } from '../state/app';
+import { getProject, getSequence, run, runTogether, select, useProjectStore } from '../state/project';
+import { clipUnderPlayhead, currentFrame, currentSeconds, seek } from '../state/transport';
+import { useView } from '../state/view';
+
+export const selectedIds = (): string[] => useProjectStore.getState().selection;
+
+/** The selection, or the clip under the playhead when nothing is selected. */
+export function targets(): string[] {
+  const ids = selectedIds();
+  if (ids.length) return ids;
+  const clip = clipUnderPlayhead();
+  return clip ? [clip.id] : [];
+}
+
+const seconds = (frames: number, seq: Sequence = getSequence()): number => framesToSeconds(frames, seq.fps);
+
+export function split(everything = false): void {
+  const at = currentFrame();
+  const seq = getSequence();
+  const inside = (clip: Clip) => at > clip.start && at < clipEnd(clip);
+  const chosen = selectedIds().filter((id) => inside(findClip(seq, id)!.clip));
+  if (!everything && chosen.length) run('split_clip', { at: seconds(at), clipIds: chosen });
+  else run('split_clip', { at: seconds(at) });
+}
+
+/** Cuts away everything before or after the playhead on the clip under it, and closes the hole. */
+export function trimToPlayhead(side: 'start' | 'end'): void {
+  const at = currentFrame();
+  const seq = getSequence();
+  const clip = [...selectedIds().map((id) => findClip(seq, id)!.clip), clipUnderPlayhead()].find((c) => c && at > c.start && at < clipEnd(c));
+  if (!clip) {
+    toast('Put the playhead inside a clip first.');
+    return;
+  }
+  const result = run('trim_clip', { clipId: clip.id, [side]: seconds(at), ripple: 'all' });
+  if (result && side === 'start') seek(clip.start);
+}
+
+export function remove(ripple: boolean): void {
+  const { selection, focus } = useProjectStore.getState();
+  if (focus?.type === 'transition') run('set_transition', { clipIds: [focus.clipId], type: null, where: focus.where });
+  else if (focus?.type === 'marker') run('remove_markers', { markerIds: [focus.id] });
+  else if (selection.length) run('delete_clips', { clipIds: selection, ripple: ripple ? 'all' : 'none' });
+  else {
+    const seq = getSequence();
+    if (seq.inPoint === null && seq.outPoint === null) {
+      toast('Select something to delete.');
+      return;
+    }
+    const start = seconds(seq.inPoint ?? 0);
+    const end = seconds(seq.outPoint ?? sequenceDuration(seq));
+    if (run('delete_ranges', { ranges: [{ start, end }], close: ripple })) run('set_range', { in: null, out: null });
+  }
+}
+
+export function nudge(frames: number): void {
+  const clipIds = selectedIds();
+  if (clipIds.length) run('move_clips', { clipIds, by: seconds(frames) }, { coalesce: 'nudge' });
+}
+
+export function slip(frames: number): void {
+  const [clipId] = selectedIds();
+  if (clipId) run('slip_clip', { clipId, by: seconds(frames) }, { coalesce: `slip ${clipId}` });
+}
+
+export function duplicate(): void {
+  const clipIds = selectedIds();
+  const made = clipIds.length ? run('duplicate_clips', { clipIds }) : null;
+  if (made) select(made.output.newClipIds);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Copy and paste. The clipboard holds the clips themselves, so they can be pasted after the originals are gone, into
+// another sequence, or into another project that has the same media.
+
+let clipboard: Sequence | null = null;
+
+export const canPaste = (): boolean => clipboard !== null;
+export const copiedClips = (): Clip[] => clipboard?.tracks.flatMap((t) => t.clips) ?? [];
+
+export function copy(quiet = false): boolean {
+  const ids = withPartners(getSequence(), selectedIds());
+  if (!ids.size) return false;
+  const seq = getSequence();
+  clipboard = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => ids.has(c.id)) })) };
+  if (!quiet) toast(ids.size === 1 ? 'Clip copied.' : `${ids.size} clips copied.`, { life: 1500 });
+  return true;
+}
+
+export function cut(): void {
+  if (copy(true)) run('delete_clips', { clipIds: selectedIds() });
+}
+
+export function paste(mode: 'place' | 'insert' | 'overwrite' = 'place'): void {
+  if (!clipboard) {
+    toast('Nothing to paste yet. Copy a clip first.');
+    return;
+  }
+  const made = run('paste_clips', { from: clipboard, at: currentSeconds(), mode });
+  if (!made) return;
+  const ids = made.output.newClipIds;
+  select(ids);
+  const seq = getSequence();
+  seek(Math.max(...ids.map((id) => clipEnd(findClip(seq, id)!.clip))));
+}
+
+export function pasteAttributes(what?: CommandInput<'paste_attributes'>['what']): void {
+  const source = copiedClips()[0];
+  const clipIds = selectedIds();
+  if (!source || !clipIds.length || !findClip(getSequence(), source.id)) {
+    toast('Copy one clip on this timeline, select the others, then paste its look.');
+    return;
+  }
+  run('paste_attributes', { fromClipId: source.id, clipIds, ...(what ? { what } : {}) });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+export function selectAll(): void {
+  select(allClips(getSequence()).map((c) => c.clip.id));
+}
+
+/** Everything from here on, on this track or on all of them. */
+export function selectForward(from: Clip, trackId: string | null): void {
+  select(allClips(getSequence()).filter(({ clip, track }) => clip.start >= from.start && (!trackId || track.id === trackId)).map((c) => c.clip.id));
+}
+
+export function addMarker(): void {
+  run('add_marker', { at: currentSeconds() });
+}
+
+export function markRange(edge: 'in' | 'out' | 'clear' | 'clip'): void {
+  const seq = getSequence();
+  if (edge === 'clear') run('set_range', { in: null, out: null });
+  else if (edge === 'clip') {
+    const clips = targets().map((id) => findClip(seq, id)!.clip);
+    if (clips.length) run('set_range', { in: seconds(Math.min(...clips.map((c) => c.start))), out: seconds(Math.max(...clips.map(clipEnd))) });
+  } else if (edge === 'in') run('set_range', { in: currentSeconds() });
+  else run('set_range', { out: seconds(currentFrame() + 1) });
+}
+
+export function toggleEnabled(): void {
+  const seq = getSequence();
+  const ids = targets();
+  if (ids.length) run('set_clip', { clipIds: ids, enabled: !findClip(seq, ids[0]!)!.clip.enabled });
+}
+
+export function toggleMuted(): void {
+  const seq = getSequence();
+  const ids = targets().filter((id) => {
+    const { clip } = findClip(seq, id)!;
+    return clip.assetId && getProject().assets[clip.assetId]?.hasAudio;
+  });
+  if (ids.length) run('set_audio', { clipIds: ids, muted: !findClip(seq, ids[0]!)!.clip.audio.muted });
+}
+
+/** Adds a plain dissolve at the cut nearest to the playhead, or at the start of the selected clips. */
+export function addTransition(type = 'dissolve'): void {
+  const chosen = selectedIds();
+  if (chosen.length) {
+    run('set_transition', { clipIds: chosen, type });
+    return;
+  }
+  const at = currentFrame();
+  const cuts = getSequence().tracks.filter((t) => t.kind === 'video' && t.role !== 'captions').flatMap((t) => t.clips.filter((c, i) => i > 0 && clipEnd(t.clips[i - 1]!) === c.start));
+  const nearest = cuts.sort((a, b) => Math.abs(a.start - at) - Math.abs(b.start - at))[0];
+  if (nearest) run('set_transition', { clipIds: [nearest.id], type });
+  else toast('There is no cut to put a transition on yet.');
+}
+
+export function freeze(): void {
+  const clip = clipUnderPlayhead();
+  if (clip) run('freeze_frame', { clipId: clip.id, at: currentSeconds() });
+}
+
+/** Adds media at the playhead: into free space, or by pushing or replacing what is there. */
+export function addToTimeline(assetIds: string[], mode: 'place' | 'insert' | 'overwrite' | 'append' = 'place', trackId?: string, atFrame = currentFrame()): string[] {
+  const made: string[] = [];
+  runTogether(assetIds.length > 1 ? `Add ${assetIds.length} clips` : 'Add clip', (options) => {
+    let at = seconds(atFrame);
+    for (const assetId of assetIds) {
+      const { output } = run('add_clip', { assetId, mode, ...(mode === 'append' ? {} : { at }), ...(trackId ? { trackId } : {}) }, options);
+      made.push(output.clipId);
+      at = output.end;
+    }
+  });
+  if (made.length) select(made);
+  return made;
+}
+
+export function zoomToFit(): void {
+  const width = document.querySelector('[data-timeline-lanes]')?.clientWidth ?? 800;
+  const seq = getSequence();
+  const length = sequenceDuration(seq) / exactFps(seq.fps);
+  if (length) useView.setState({ zoom: Math.min(400, Math.max(0.5, (width - 60) / length)) });
+}

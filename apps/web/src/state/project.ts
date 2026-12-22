@@ -1,0 +1,434 @@
+import {
+  CommandError,
+  allClips,
+  emptyHistory,
+  findClip,
+  record,
+  redo as redoHistory,
+  runCommand,
+  seal,
+  undo as undoHistory,
+  type Actor,
+  type Asset,
+  type Bin,
+  type Clip,
+  type CommandInput,
+  type CommandName,
+  type CommandOutput,
+  type CommandResult,
+  type History,
+  type Job,
+  type Project,
+  type Sequence,
+  type Transcript,
+} from '@cutroom/core';
+import { create } from 'zustand';
+import { api, ApiFailure } from '../lib/api';
+import { onServerEvent } from '../lib/events';
+import { setJobs, showError, toast, useApp } from './app';
+
+export type SaveState = 'saved' | 'dirty' | 'saving' | 'retrying' | 'conflict';
+
+/** A single thing in the timeline, other than clips, whose settings are open. */
+export type Focus = { type: 'transition'; clipId: string; where: 'start' | 'end' } | { type: 'marker'; id: string } | null;
+
+interface ProjectState {
+  status: 'idle' | 'loading' | 'ready' | 'error';
+  error: ApiFailure | null;
+  project: Project | null;
+  history: History;
+  save: SaveState;
+  transcripts: Record<string, Transcript>;
+  selection: string[];
+  focus: Focus;
+}
+
+export const useProjectStore = create<ProjectState>(() => ({
+  status: 'idle', error: null, project: null, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null,
+}));
+
+const get = useProjectStore.getState;
+const set = useProjectStore.setState;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Reading
+
+/** For components inside an open project. */
+export function useProject<T>(select: (project: Project) => T): T {
+  return useProjectStore((s) => select(s.project!));
+}
+
+export const activeSequence = (project: Project): Sequence => project.sequences[project.activeSequenceId]!;
+
+export function useSequence<T>(select: (seq: Sequence) => T): T {
+  return useProjectStore((s) => select(activeSequence(s.project!)));
+}
+
+/** The one selected clip, or null when none or several are selected. */
+export function useSelectedClip(): Clip | null {
+  return useProjectStore((s) => (s.selection.length === 1 && s.project ? (findClip(activeSequence(s.project), s.selection[0]!)?.clip ?? null) : null));
+}
+
+export const getProject = (): Project => {
+  const { project } = get();
+  if (!project) throw new Error('No project is open');
+  return project;
+};
+export const getSequence = (): Sequence => activeSequence(getProject());
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Editing
+
+export interface RunOptions {
+  actor?: Actor;
+  /** Folds rapid repeats of one gesture (a slider being dragged) into one undo step. */
+  coalesce?: string;
+  /** Folds a whole AI turn or a multi-step action into one undo step. */
+  group?: string;
+  groupTitle?: string;
+  /** Throw instead of showing a message. */
+  strict?: boolean;
+}
+
+export type RunResult<N extends CommandName> = { output: CommandOutput<N>; notes: string[] };
+
+function apply(result: CommandResult, options: RunOptions): void {
+  set((s) => ({
+    project: result.project,
+    history: record(s.history, result, {
+      actor: options.actor ?? 'human', now: Date.now(),
+      ...(options.coalesce ? { coalesce: options.coalesce } : {}), ...(options.group ? { group: options.group } : {}), ...(options.groupTitle ? { groupTitle: options.groupTitle } : {}),
+    }),
+  }));
+  tidySelection();
+  scheduleSave();
+}
+
+/** Makes an edit. Returns null, after telling the user why, when it could not be done. */
+export function run<N extends CommandName>(name: N, input: CommandInput<N>, options: RunOptions & { strict: true }): RunResult<N>;
+export function run<N extends CommandName>(name: N, input: CommandInput<N>, options?: RunOptions): RunResult<N> | null;
+export function run<N extends CommandName>(name: N, input: CommandInput<N>, options: RunOptions = {}): RunResult<N> | null {
+  finishGesture();
+  try {
+    const result = runCommand(getProject(), name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
+    apply(result, options);
+    if (!options.strict && result.notes.length) toast(result.notes[0]!, result.notes[1] ? { detail: result.notes.slice(1, 3).join(' ') } : {});
+    return { output: result.output as CommandOutput<N>, notes: result.notes };
+  } catch (error) {
+    if (options.strict || !(error instanceof CommandError)) throw error;
+    showError(error);
+    return null;
+  }
+}
+
+/** The same, for callers that only have a name and data, such as the AI. Always throws on failure. */
+export function runByName(name: string, input: unknown, options: RunOptions = {}): { output: unknown; notes: string[]; title: string } {
+  finishGesture();
+  const result = runCommand(getProject(), name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
+  apply(result, options);
+  return { output: result.output, notes: result.notes, title: result.title };
+}
+
+let groupId = 0;
+/** Runs several edits as one undo step. If one fails, everything before it is taken back. */
+export function runTogether(title: string, work: (options: RunOptions & { strict: true }) => void): boolean {
+  const before = get();
+  try {
+    work({ group: `h${++groupId}`, groupTitle: title, strict: true });
+    return true;
+  } catch (error) {
+    set({ project: before.project, history: before.history, selection: before.selection });
+    if (!(error instanceof CommandError)) throw error;
+    showError(error);
+    return false;
+  }
+}
+
+/**
+ * Live feedback while the mouse is down: each update replays one command on the project as it was when the drag began,
+ * so what you see mid-drag is exactly what letting go will do, and it becomes a single undo step.
+ */
+interface Gesture {
+  base: Project;
+  history: History;
+  last: CommandResult | null;
+}
+let gesture: Gesture | null = null;
+const waiting: (() => void)[] = [];
+
+export function beginGesture(): void {
+  finishGesture();
+  gesture = { base: getProject(), history: get().history, last: null };
+}
+
+/** Returns false when the edit is not possible from here; the picture stays at the last possible state. */
+export function updateGesture<N extends CommandName>(name: N, input: CommandInput<N>): RunResult<N> | null {
+  if (!gesture) return null;
+  try {
+    const result = runCommand(gesture.base, name, input, { transcripts: get().transcripts });
+    gesture.last = result;
+    set({ project: result.project });
+    return { output: result.output as CommandOutput<N>, notes: result.notes };
+  } catch (error) {
+    if (!(error instanceof CommandError)) throw error;
+    return null;
+  }
+}
+
+/** Puts the project back as it was when the drag began, without ending the drag. */
+export function resetGesture(): void {
+  if (!gesture) return;
+  gesture.last = null;
+  set({ project: gesture.base });
+}
+
+export function finishGesture(): void {
+  if (!gesture) return;
+  const { last, history } = gesture;
+  gesture = null;
+  if (last) {
+    set({ history: record(history, last, { actor: 'human', now: Date.now() }) });
+    tidySelection();
+    scheduleSave();
+  }
+  for (const work of waiting.splice(0)) work();
+}
+
+export function cancelGesture(): void {
+  if (!gesture) return;
+  const { base } = gesture;
+  gesture = null;
+  set({ project: base });
+  for (const work of waiting.splice(0)) work();
+}
+
+export const gestureActive = (): boolean => gesture !== null;
+
+/** Facts that arrive from outside (an upload finished, a job ended). They never enter the undo history. */
+function system<N extends CommandName>(name: N, input: CommandInput<N>): void {
+  if (gesture) {
+    waiting.push(() => system(name, input));
+    return;
+  }
+  const { project, transcripts } = get();
+  if (!project) return;
+  try {
+    const result = runCommand(project, name, input, { transcripts });
+    set({ project: result.project });
+    scheduleSave();
+  } catch (error) {
+    if (!(error instanceof CommandError)) throw error;
+  }
+}
+
+export function undo(): void {
+  finishGesture();
+  step(undoHistory, 'Nothing to undo.');
+}
+
+export function redo(): void {
+  finishGesture();
+  step(redoHistory, 'Nothing to redo.');
+}
+
+function step(move: typeof undoHistory, empty: string): void {
+  const { project, history } = get();
+  const result = project && move(project, history);
+  if (!result) {
+    toast(empty);
+    return;
+  }
+  set({ project: result.project, history: result.history });
+  // The step may have brought back a clip that was still waiting for media that has since arrived.
+  for (const job of Object.values(useApp.getState().jobs)) settleJob(job);
+  tidySelection();
+  scheduleSave();
+}
+
+/** Undoes steps until this entry is the newest one left. */
+export function undoTo(entryId: number): void {
+  finishGesture();
+  while (get().history.past.length && get().history.past[get().history.past.length - 1]!.id > entryId) undo();
+}
+
+export const endCoalescing = (): void => set((s) => ({ history: seal(s.history) }));
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Selection
+
+export function select(ids: string[], mode: 'replace' | 'toggle' | 'add' = 'replace'): void {
+  set((s) => {
+    if (mode === 'replace') return { selection: ids, focus: null };
+    const next = new Set(s.selection);
+    for (const id of ids) {
+      if (mode === 'toggle' && next.has(id)) next.delete(id);
+      else next.add(id);
+    }
+    return { selection: [...next], focus: null };
+  });
+}
+
+export const setFocus = (focus: Focus): void => set({ focus, selection: [] });
+
+function tidySelection(): void {
+  const { project, selection, focus } = get();
+  if (!project || (!selection.length && !focus)) return;
+  const seq = activeSequence(project);
+  const ids = new Set(allClips(seq).map((c) => c.clip.id));
+  const kept = selection.filter((id) => ids.has(id));
+  const focusGone = focus && (focus.type === 'transition' ? !findClip(seq, focus.clipId)?.clip[focus.where === 'start' ? 'transitionIn' : 'transitionOut'] : !seq.markers.some((m) => m.id === focus.id));
+  if (kept.length !== selection.length || focusGone) set({ selection: kept, ...(focusGone ? { focus: null } : {}) });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Opening and saving
+
+let rev = 0;
+let saved: Project | null = null;
+let timer: ReturnType<typeof setTimeout> | undefined;
+let saving: Promise<void> | null = null;
+
+export async function openProject(id: string): Promise<void> {
+  await closeProject();
+  set({ status: 'loading', error: null, project: null });
+  try {
+    const opened = await api.openProject(id);
+    rev = opened.rev;
+    saved = opened.project;
+    setJobs(opened.jobs);
+    set({ status: 'ready', project: opened.project, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null });
+    for (const job of opened.jobs) settleJob(job);
+    void loadTranscripts(opened.project);
+  } catch (error) {
+    set({ status: 'error', error: error as ApiFailure });
+  }
+}
+
+export async function closeProject(): Promise<void> {
+  if (!get().project) return;
+  finishGesture();
+  await saveNow();
+  set({ status: 'idle', project: null, history: emptyHistory(), selection: [], focus: null, transcripts: {} });
+}
+
+function scheduleSave(): void {
+  if (get().save === 'conflict') return;
+  if (get().save !== 'saving') set({ save: 'dirty' });
+  clearTimeout(timer);
+  timer = setTimeout(() => void saveNow(), 700);
+}
+
+export async function saveNow(): Promise<void> {
+  clearTimeout(timer);
+  await saving;
+  const { project, save } = get();
+  if (!project || project === saved || save === 'conflict') return;
+  saving = (async () => {
+    set({ save: 'saving' });
+    try {
+      ({ rev } = await api.saveProject(project, rev));
+      saved = project;
+      set({ save: get().project === project ? 'saved' : 'dirty' });
+      if (get().project !== project) scheduleSave();
+    } catch (error) {
+      const { code } = error as ApiFailure;
+      if (code === 'conflict') set({ save: 'conflict' });
+      else {
+        if (code !== 'offline') showError(error, 'Your project could not be saved.');
+        set({ save: 'retrying' });
+        timer = setTimeout(() => void saveNow(), 3000);
+      }
+    } finally {
+      saving = null;
+    }
+  })();
+  await saving;
+}
+
+/** Settles a conflict: either keep what this window has, or load what the other window saved. */
+export async function resolveConflict(keep: 'mine' | 'theirs'): Promise<void> {
+  const mine = getProject();
+  const opened = await api.openProject(mine.id);
+  rev = opened.rev;
+  if (keep === 'mine') {
+    saved = opened.project;
+    set({ save: 'dirty' });
+    await saveNow();
+  } else {
+    saved = opened.project;
+    set({ project: opened.project, history: emptyHistory(), save: 'saved', selection: [], focus: null });
+  }
+}
+
+export const unsaved = (): boolean => get().project !== null && get().project !== saved;
+
+window.addEventListener('beforeunload', (event) => {
+  if (unsaved()) {
+    void saveNow();
+    event.preventDefault();
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') void saveNow();
+});
+
+// ---------------------------------------------------------------------------------------------------------------------
+// News from the server
+
+export const importAssets = (assets: Asset[], bins: Bin[]): void => {
+  if (assets.length || bins.length) system('add_assets', { assets, bins });
+};
+
+/** Things a person edits stay as they are in the open project; everything else is the server's to say. */
+const MINE = new Set(['name', 'tags', 'role', 'description', 'favorite', 'binId']);
+
+function mergeAsset(asset: Asset, bins: Bin[] = []): void {
+  const current = get().project?.assets[asset.id];
+  if (!current) {
+    if (!get().history.past.some((entry) => entry.inverse.some((p) => p.path[0] === 'assets' && p.path[1] === asset.id))) importAssets([asset], bins);
+    return;
+  }
+  const fields = Object.fromEntries(Object.entries(asset).filter(([key, value]) => key !== 'id' && !MINE.has(key) && (current as unknown as Record<string, unknown>)[key] !== value));
+  if (Object.keys(fields).length) system('patch_asset', { assetId: asset.id, fields });
+}
+
+function settleJob(job: Job): void {
+  const { project } = get();
+  if (!project || job.projectId !== project.id || job.kind !== 'generate' || job.status === 'queued' || job.status === 'running') return;
+  const waitingFor = Object.values(project.sequences).some((seq) => seq.tracks.some((t) => t.clips.some((c) => c.pendingJobId === job.id)));
+  if (waitingFor) system('resolve_job', { jobId: job.id, assetId: job.status === 'done' ? (job.assetId ?? null) : null });
+}
+
+export async function loadTranscript(assetId: string): Promise<Transcript | null> {
+  const { project } = get();
+  if (!project?.assets[assetId]?.hasTranscript) return null;
+  const transcript = await api.transcript(project.id, assetId);
+  set((s) => ({ transcripts: { ...s.transcripts, [assetId]: transcript } }));
+  return transcript;
+}
+
+async function loadTranscripts(project: Project): Promise<void> {
+  for (const asset of Object.values(project.assets)) {
+    if (asset.hasTranscript && get().project?.id === project.id) await loadTranscript(asset.id).catch(() => null);
+  }
+}
+
+onServerEvent((event) => {
+  const { project } = get();
+  if (!project) return;
+  if (event.type === 'asset' && event.projectId === project.id) mergeAsset(event.asset, event.bins);
+  else if (event.type === 'job') settleJob(event.job);
+  else if (event.type === 'transcript' && event.projectId === project.id) void loadTranscript(event.assetId).catch(showError);
+});
+
+/** After the connection was lost, catch up on whatever was missed. */
+export async function resync(): Promise<void> {
+  const { project } = get();
+  if (!project) return;
+  const opened = await api.openProject(project.id);
+  setJobs(opened.jobs);
+  importAssets([], Object.values(opened.project.bins).filter((bin) => !project.bins[bin.id]));
+  for (const asset of Object.values(opened.project.assets)) mergeAsset(asset);
+  for (const job of opened.jobs) settleJob(job);
+  if (get().save === 'retrying') await saveNow();
+}

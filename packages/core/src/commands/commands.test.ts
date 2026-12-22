@@ -238,6 +238,31 @@ describe('time', () => {
   });
 });
 
+describe('copy and paste', () => {
+  it('pastes after the original is gone, into another sequence at another frame rate, keeping links and tracks', () => {
+    const e = new Editor();
+    const a = e.run('add_clip', { assetId: 'ast_wide', from: 0, to: 2 });
+    e.run('detach_audio', { clipId: a.clipId });
+    e.run('add_text', { text: 'Hi', at: 0.5, duration: 1 });
+    const copied = { ...e.seq, markers: [] };
+    e.run('delete_clips', { clipIds: e.seq.tracks.flatMap((t) => t.clips.map((c) => c.id)) });
+    const there = e.run<{ newClipIds: string[] }>('paste_clips', { from: copied, at: 1 });
+    expect(there.newClipIds).toHaveLength(3);
+    expect(e.track('main').clips[0]).toMatchObject({ start: 30, duration: 60, assetId: 'ast_wide' });
+    expect(e.track('main').clips[0]!.linkId).toBe(e.track('voice').clips[0]!.linkId);
+
+    e.run('create_sequence', { name: 'Other', fps: 60 });
+    e.run('paste_clips', { from: copied, at: 0 });
+    expect(e.track('main').clips[0]).toMatchObject({ start: 0, duration: 120 });
+    expect(e.track('overlay').clips[0]).toMatchObject({ start: 30, duration: 60 });
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+    // The two copies are linked within themselves, not to each other.
+    const links = Object.values(e.project.sequences).flatMap((s) => s.tracks.flatMap((t) => t.clips.map((c) => c.linkId))).filter(Boolean);
+    expect(new Set(links).size).toBe(2);
+    expect(() => e.run('paste_clips', { from: { ...copied, tracks: copied.tracks.map((t) => ({ ...t, clips: t.clips.map((c) => ({ ...c, ...(c.assetId ? { assetId: 'ast_other' } : {}) })) })) }, at: 0 })).toThrow('not in this project');
+  });
+});
+
 describe('safety', () => {
   it('protects locked tracks from the AI and tells it what to do', () => {
     const e = new Editor();

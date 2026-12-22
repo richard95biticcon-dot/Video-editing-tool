@@ -1,0 +1,47 @@
+:root {
+  --bg-0: #0d0e10;
+  --bg-1: #141518;
+  --bg-2: #1b1c20;
+  --bg-3: #24262b;
+  --bg-4: #2e3037;
+  --line: #26282d;
+  --line-strong: #383b42;
+  --text: #ececef;
+  --text-2: #a3a5ad;
+  --text-3: #71737c;
+
+  --accent: #d7f64a;
+  --accent-hover: #e3fb71;
+  --accent-ink: #171c05;
+  --accent-soft: rgb(215 246 74 / 0.14);
+  /* Violet means one thing everywhere: the AI made this, or the AI will do this. */
+  --ai: #a594ff;
+  --ai-hover: #b8aaff;
+  --ai-ink: #130c33;
+  --ai-soft: rgb(165 148 255 / 0.15);
+  --ai-line: rgb(165 148 255 / 0.4);
+  --danger: #ff6d6d;
+  --danger-soft: rgb(255 109 109 / 0.13);
+  --warn: #f2bb4f;
+  --warn-soft: rgb(242 187 79 / 0.13);
+  --ok: #4fcb8f;
+
+  --clip-video: #3d63b8;
+  --clip-image: #4a55b0;
+  --clip-audio: #2a8a68;
+  --clip-music: #2f7f8f;
+  --clip-text: #8d4fb8;
+  --clip-caption: #b07f2b;
+  --clip-shape: #a34a6b;
+  --clip-adjustment: #5c616d;
+  --clip-sequence: #a35c3a;
+
+  --radius-s: 4px;
+  --radius: 6px;
+  --radius-l: 10px;
+  --shadow: 0 12px 40px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.06);
+
+  --font: 'Inter Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

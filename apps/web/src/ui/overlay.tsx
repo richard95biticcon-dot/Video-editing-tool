@@ -1,0 +1,213 @@
+import { Check, ChevronDown, CircleAlert, CircleCheck, Info, Sparkles, X } from 'lucide-react';
+import { ContextMenu, Dialog as RDialog, DropdownMenu, Popover as RPopover, Select as RSelect, Tooltip } from 'radix-ui';
+import { Fragment, type ReactElement, type ReactNode } from 'react';
+import { closeToast, useApp } from '../state/app';
+import css from './overlay.module.css';
+
+export function Tip({ label, shortcut, side = 'bottom', children }: { label: ReactNode; shortcut?: string; side?: 'top' | 'bottom' | 'left' | 'right'; children: ReactElement }) {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content className={css.tip} side={side} sideOffset={6} collisionPadding={8}>
+          {label}
+          {shortcut && <kbd>{shortcut}</kbd>}
+        </Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  );
+}
+
+export function Dialog({ open, onClose, title, about, width = 520, footer, children }: { open: boolean; onClose: () => void; title: string; about?: ReactNode; width?: number; footer?: ReactNode; children: ReactNode }) {
+  return (
+    <RDialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
+      <RDialog.Portal>
+        <RDialog.Overlay className={css.scrim} />
+        <RDialog.Content className={css.dialog} style={{ maxWidth: width }} {...(about ? {} : { 'aria-describedby': undefined })}>
+          <header>
+            <div>
+              <RDialog.Title asChild>
+                <h2>{title}</h2>
+              </RDialog.Title>
+              {about && (
+                <RDialog.Description asChild>
+                  <p>{about}</p>
+                </RDialog.Description>
+              )}
+            </div>
+            <RDialog.Close aria-label="Close" className={css.close}>
+              <X size={16} />
+            </RDialog.Close>
+          </header>
+          <div className={css.body}>{children}</div>
+          {footer && <footer>{footer}</footer>}
+        </RDialog.Content>
+      </RDialog.Portal>
+    </RDialog.Root>
+  );
+}
+
+export function Popover({ trigger, children, side = 'bottom', align = 'start', width, open, onOpenChange }: { trigger: ReactElement; children: ReactNode; side?: 'top' | 'bottom' | 'left' | 'right'; align?: 'start' | 'center' | 'end'; width?: number; open?: boolean; onOpenChange?: (open: boolean) => void }) {
+  return (
+    <RPopover.Root {...(open === undefined ? {} : { open })} {...(onOpenChange ? { onOpenChange } : {})}>
+      <RPopover.Trigger asChild>{trigger}</RPopover.Trigger>
+      <RPopover.Portal>
+        <RPopover.Content className={css.popover} side={side} align={align} sideOffset={6} collisionPadding={8} style={width ? { width } : undefined}>
+          {children}
+        </RPopover.Content>
+      </RPopover.Portal>
+    </RPopover.Root>
+  );
+}
+
+export type MenuEntry =
+  | { label: string; icon?: ReactNode; shortcut?: string; tone?: 'danger' | 'ai'; disabled?: boolean; checked?: boolean; run: () => void }
+  | { label: string; icon?: ReactNode; items: MenuEntry[]; disabled?: boolean }
+  | { heading: string }
+  | 'line'
+  | false
+  | null
+  | undefined;
+
+function renderEntries(entries: MenuEntry[], M: typeof DropdownMenu | typeof ContextMenu): ReactNode {
+  return entries.map((entry, i) => {
+    if (!entry) return null;
+    if (entry === 'line') return <hr key={i} />;
+    if ('heading' in entry) return <div key={i} className={css.menuLabel}>{entry.heading}</div>;
+    if ('items' in entry) {
+      return (
+        <M.Sub key={i}>
+          <M.SubTrigger className={css.item} disabled={entry.disabled}>
+            {entry.icon}
+            <span>{entry.label}</span>
+            <ChevronDown size={13} style={{ transform: 'rotate(-90deg)' }} />
+          </M.SubTrigger>
+          <M.Portal>
+            <M.SubContent className={css.menu} sideOffset={6} collisionPadding={8}>
+              {renderEntries(entry.items, M)}
+            </M.SubContent>
+          </M.Portal>
+        </M.Sub>
+      );
+    }
+    return (
+      <M.Item key={i} className={css.item} data-tone={entry.tone} disabled={entry.disabled} onSelect={entry.run}>
+        {entry.checked !== undefined ? entry.checked ? <Check size={14} /> : <i style={{ width: 14 }} /> : entry.icon}
+        <span>{entry.label}</span>
+        {entry.shortcut && <kbd>{entry.shortcut}</kbd>}
+      </M.Item>
+    );
+  });
+}
+
+export function Menu({ trigger, entries, align = 'start', side = 'bottom' }: { trigger: ReactElement; entries: MenuEntry[] | (() => MenuEntry[]); align?: 'start' | 'center' | 'end'; side?: 'top' | 'bottom' | 'left' | 'right' }) {
+  return (
+    <DropdownMenu.Root modal={false}>
+      <DropdownMenu.Trigger asChild>{trigger}</DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content className={css.menu} align={align} side={side} sideOffset={5} collisionPadding={8} onCloseAutoFocus={(e) => e.preventDefault()}>
+          <Entries entries={entries} M={DropdownMenu} />
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
+
+/** Right-click menu for whatever it wraps. `entries` is only worked out when it opens. */
+export function RightClick({ children, entries, onOpen }: { children: ReactElement; entries: () => MenuEntry[]; onOpen?: (open: boolean) => void }) {
+  return (
+    <ContextMenu.Root modal={false} {...(onOpen ? { onOpenChange: onOpen } : {})}>
+      <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
+      <ContextMenu.Portal>
+        <ContextMenu.Content className={css.menu} collisionPadding={8}>
+          <Entries entries={entries} M={ContextMenu} />
+        </ContextMenu.Content>
+      </ContextMenu.Portal>
+    </ContextMenu.Root>
+  );
+}
+
+function Entries({ entries, M }: { entries: MenuEntry[] | (() => MenuEntry[]); M: typeof DropdownMenu | typeof ContextMenu }) {
+  return <Fragment>{renderEntries(typeof entries === 'function' ? entries() : entries, M)}</Fragment>;
+}
+
+export interface SelectOption {
+  value: string;
+  label: string;
+  about?: string | undefined;
+  disabled?: boolean;
+  /** Font to preview the option in, or other styling. */
+  style?: React.CSSProperties;
+}
+
+export function Select({ value, options, onChange, label, placeholder = 'Choose', id, className }: { value: string | null; options: SelectOption[]; onChange: (value: string) => void; label: string; placeholder?: string; id?: string; className?: string }) {
+  return (
+    <RSelect.Root value={value ?? ''} onValueChange={(v) => v && onChange(v)}>
+      <RSelect.Trigger className={`${css.select} ${className ?? ''}`} aria-label={label} id={id}>
+        <RSelect.Value placeholder={placeholder}>{options.find((o) => o.value === value)?.label}</RSelect.Value>
+        <ChevronDown size={13} />
+      </RSelect.Trigger>
+      <RSelect.Portal>
+        <RSelect.Content className={css.options} position="popper" sideOffset={4} collisionPadding={8}>
+          <RSelect.Viewport>
+            {options.map((o) => (
+              <RSelect.Item key={o.value} value={o.value} disabled={o.disabled} className={css.option}>
+                <div>
+                  <RSelect.ItemText>
+                    <span style={o.style}>{o.label}</span>
+                  </RSelect.ItemText>
+                  {o.about && <small>{o.about}</small>}
+                </div>
+                <RSelect.ItemIndicator>
+                  <Check size={13} />
+                </RSelect.ItemIndicator>
+              </RSelect.Item>
+            ))}
+          </RSelect.Viewport>
+        </RSelect.Content>
+      </RSelect.Portal>
+    </RSelect.Root>
+  );
+}
+
+const TOAST_ICONS = { info: Info, ok: CircleCheck, error: CircleAlert, ai: Sparkles };
+
+export function Toasts() {
+  const toasts = useApp((s) => s.toasts);
+  return (
+    <div className={css.toasts} role="status" aria-live="polite">
+      {toasts.map((t) => {
+        const Icon = TOAST_ICONS[t.tone];
+        return (
+          <div key={t.id} className={css.toast} data-tone={t.tone}>
+            <Icon size={16} />
+            <div>
+              <strong>{t.title}</strong>
+              {t.detail && <p>{t.detail}</p>}
+              {t.action && (
+                <button
+                  className={css.action}
+                  onClick={() => {
+                    t.action!.run();
+                    closeToast(t.id);
+                  }}
+                >
+                  {t.action.label}
+                </button>
+              )}
+            </div>
+            <button className={css.close} onClick={() => closeToast(t.id)} aria-label="Dismiss">
+              <X size={14} />
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export const OverlayProvider = ({ children }: { children: ReactNode }) => (
+  <Tooltip.Provider delayDuration={450} skipDelayDuration={200}>
+    {children}
+  </Tooltip.Provider>
+);

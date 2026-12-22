@@ -1,0 +1,342 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--radius);
+  font-weight: 550;
+  white-space: nowrap;
+  user-select: none;
+  background: var(--bg-3);
+  color: var(--text);
+  transition: background 90ms, color 90ms, opacity 90ms;
+}
+.button:hover:not(:disabled) {
+  background: var(--bg-4);
+}
+.button:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+.button:disabled {
+  opacity: 0.42;
+}
+.button svg {
+  flex: none;
+}
+.sm {
+  height: 24px;
+  padding: 0 8px;
+  gap: 5px;
+  border-radius: 5px;
+}
+.lg {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.ai {
+  background: var(--ai);
+  color: var(--ai-ink);
+  font-weight: 650;
+}
+.ai:hover:not(:disabled) {
+  background: var(--ai-hover);
+}
+.aiSoft {
+  background: var(--ai-soft);
+  color: var(--ai-hover);
+}
+.aiSoft:hover:not(:disabled) {
+  background: rgb(165 148 255 / 0.25);
+}
+.ghost {
+  background: transparent;
+  color: var(--text-2);
+}
+.ghost:hover:not(:disabled) {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.outline:hover:not(:disabled) {
+  background: var(--bg-3);
+}
+.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.danger:hover:not(:disabled) {
+  background: rgb(255 109 109 / 0.22);
+}
+.block {
+  width: 100%;
+}
+.icon {
+  width: 28px;
+  padding: 0;
+}
+.icon.sm {
+  width: 24px;
+}
+.icon.lg {
+  width: 36px;
+}
+.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.on:hover:not(:disabled) {
+  background: rgb(215 246 74 / 0.22);
+  color: var(--accent);
+}
+.spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  flex: none;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  outline: none;
+  transition: border-color 90ms, background 90ms;
+}
+.input {
+  height: 28px;
+  padding: 0 9px;
+}
+.inputLg {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.textarea {
+  padding: 8px 10px;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+  min-height: 60px;
+  max-height: 320px;
+}
+.input:hover,
+.textarea:hover {
+  border-color: var(--line-strong);
+}
+.input:focus,
+.textarea:focus {
+  border-color: var(--accent);
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-3);
+}
+.invalid,
+.invalid:hover {
+  border-color: var(--danger);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+.fieldLabel {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.fieldHint {
+  color: var(--text-3);
+  line-height: 1.4;
+}
+.fieldError {
+  color: var(--danger);
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--bg-2);
+  border-radius: var(--radius);
+  padding: 2px;
+  gap: 1px;
+}
+.segmented button {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 4px;
+  color: var(--text-2);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  white-space: nowrap;
+}
+.segmented button:hover {
+  color: var(--text);
+}
+.segmented button[data-state='on'] {
+  background: var(--bg-4);
+  color: var(--text);
+}
+.segmented button:disabled {
+  opacity: 0.4;
+}
+
+.switch {
+  width: 30px;
+  height: 17px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--bg-4);
+  position: relative;
+  transition: background 120ms;
+}
+.switch[data-state='checked'] {
+  background: var(--accent);
+}
+.switch span {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateX(2px);
+  transition: transform 120ms var(--ease);
+}
+.switch[data-state='checked'] span {
+  transform: translateX(15px);
+  background: var(--accent-ink);
+}
+.switch:disabled {
+  opacity: 0.4;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.check > span:last-child {
+  display: grid;
+  gap: 1px;
+}
+.check small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-4);
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 200ms linear;
+}
+.progress[data-tone='ai'] i {
+  background: var(--ai);
+}
+.progress[data-busy] i {
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 50% 100% no-repeat;
+  animation: sheen 1.3s linear infinite;
+}
+.progress[data-busy][data-tone='ai'] i {
+  background: linear-gradient(90deg, transparent, var(--ai), transparent) 0 0 / 50% 100% no-repeat;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--bg-3);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.tag[data-tone='ai'] {
+  background: var(--ai-soft);
+  color: var(--ai-hover);
+}
+.tag[data-tone='accent'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tag[data-tone='danger'] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.tag[data-tone='warn'] {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--text-2);
+  height: 100%;
+}
+.empty > svg {
+  color: var(--text-3);
+}
+.empty h3 {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+}
+.empty p {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.empty > div {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.kbd {
+  font: 500 10.5px var(--font);
+  color: var(--text-3);
+  background: var(--bg-3);
+  border-radius: 4px;
+  padding: 1px 5px;
+}

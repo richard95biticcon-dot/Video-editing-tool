@@ -1,0 +1,162 @@
+import {
+  CLIENT_HEADER,
+  type AnalysisKind,
+  type ApiError,
+  type Asset,
+  type AssetRole,
+  type CreateProjectBody,
+  type Estimate,
+  type ExportRequest,
+  type FaceTrack,
+  type GenerateRequest,
+  type GenerateResponse,
+  type ImportResult,
+  type Job,
+  type MediaFile,
+  type ModelInfo,
+  type OpenProject,
+  type ProductPage,
+  type Project,
+  type ProjectBackup,
+  type ProjectSummary,
+  type ProviderId,
+  type Settings,
+  type SettingsPatch,
+  type SpendEntry,
+  type SpendSummary,
+  type StockItem,
+  type Transcript,
+  type Voice,
+} from '@cutroom/core';
+
+export class ApiFailure extends Error implements ApiError {
+  constructor(
+    readonly code: string,
+    message: string,
+    readonly hint: string | undefined,
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = 'ApiFailure';
+  }
+}
+
+export const offline = (): ApiFailure => new ApiFailure('offline', 'The local server is not answering.', 'Check that the window running the app is still open, then try again.', 0);
+
+export function toFailure(status: number, body: string): ApiFailure {
+  try {
+    const { error } = JSON.parse(body) as { error: ApiError };
+    return new ApiFailure(error.code, error.message, error.hint, status);
+  } catch {
+    // A proxy with nothing behind it answers with its own page.
+    return status === 502 || status === 504 ? offline() : new ApiFailure('server', `The server answered with an error (${status}).`, 'Try again. If it keeps happening, restart the app.', status);
+  }
+}
+
+export async function request(method: string, path: string, body?: unknown, init: RequestInit = {}): Promise<Response> {
+  const json = body !== undefined && !(body instanceof Blob) && !(body instanceof ArrayBuffer) && !ArrayBuffer.isView(body);
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      ...init,
+      method,
+      headers: { [CLIENT_HEADER]: '1', ...(json ? { 'content-type': 'application/json' } : {}), ...init.headers },
+      ...(body === undefined ? {} : { body: json ? JSON.stringify(body) : (body as BodyInit) }),
+    });
+  } catch (error) {
+    if ((error as Error).name === 'AbortError') throw error;
+    throw offline();
+  }
+  if (!response.ok) throw toFailure(response.status, await response.text());
+  return response;
+}
+
+const call = async <T>(method: string, path: string, body?: unknown, init?: RequestInit): Promise<T> => (await request(method, path, body, init)).json() as Promise<T>;
+
+const query = (values: Record<string, string | number | null | undefined>): string => {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(values)) if (value !== undefined && value !== null && value !== '') params.set(key, String(value));
+  const text = params.toString();
+  return text ? `?${text}` : '';
+};
+
+export interface UploadOptions {
+  /** Folder path of the file inside a dropped folder. */
+  path?: string;
+  role?: AssetRole;
+  binId?: string | null;
+  onProgress?: (fraction: number) => void;
+  signal?: AbortSignal;
+}
+
+/** XMLHttpRequest because fetch cannot report upload progress. */
+function upload(url: string, file: Blob, { onProgress, signal }: UploadOptions): Promise<ImportResult> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url);
+    xhr.setRequestHeader(CLIENT_HEADER, '1');
+    xhr.setRequestHeader('content-type', 'application/octet-stream');
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
+    xhr.onload = () => (xhr.status < 300 ? resolve(JSON.parse(xhr.responseText) as ImportResult) : reject(toFailure(xhr.status, xhr.responseText)));
+    xhr.onerror = () => reject(offline());
+    xhr.onabort = () => reject(new DOMException('Upload cancelled', 'AbortError'));
+    signal?.addEventListener('abort', () => xhr.abort(), { once: true });
+    xhr.send(file);
+  });
+}
+
+const p = (id: string) => `/api/projects/${id}`;
+
+export const api = {
+  projects: () => call<ProjectSummary[]>('GET', '/api/projects'),
+  createProject: (body: CreateProjectBody) => call<OpenProject>('POST', '/api/projects', body),
+  openProject: (id: string) => call<OpenProject>('GET', p(id)),
+  saveProject: (project: Project, rev: number, keepalive = false) => call<{ rev: number }>('PUT', p(project.id), { project, rev }, { keepalive }),
+  deleteProject: (id: string) => call<unknown>('DELETE', p(id)),
+  duplicateProject: (id: string) => call<OpenProject>('POST', `${p(id)}/duplicate`, {}),
+  backups: (id: string) => call<ProjectBackup[]>('GET', `${p(id)}/backups`),
+  restore: (id: string, backup: string) => call<OpenProject>('POST', `${p(id)}/restore`, { backup }),
+
+  upload: (projectId: string, file: File | Blob, name: string, options: UploadOptions = {}) =>
+    upload(`${p(projectId)}/assets${query({ name, path: options.path, role: options.role, binId: options.binId })}`, file, options),
+  importUrl: (projectId: string, body: { url: string; name?: string; role?: AssetRole; binId?: string | null }) => call<ImportResult>('POST', `${p(projectId)}/assets/url`, body),
+  linkPath: (projectId: string, path: string) => call<ImportResult>('POST', `${p(projectId)}/assets/link`, { path }),
+  analyze: (projectId: string, assetId: string, what: AnalysisKind[]) => call<{ job: Job }>('POST', `${p(projectId)}/assets/${assetId}/analyze`, { what }),
+  saveFaces: (projectId: string, assetId: string, faces: FaceTrack) => call<{ asset: Asset }>('PUT', `${p(projectId)}/assets/${assetId}/faces`, faces),
+  transcript: (projectId: string, assetId: string) => call<Transcript>('GET', `${p(projectId)}/assets/${assetId}/transcript`),
+  saveTranscript: (projectId: string, assetId: string, transcript: Transcript) => call<{ asset: Asset }>('PUT', `${p(projectId)}/assets/${assetId}/transcript`, transcript),
+  retryAsset: (projectId: string, assetId: string) => call<{ asset: Asset }>('POST', `${p(projectId)}/assets/${assetId}/retry`, {}),
+  cutout: (projectId: string, assetId: string, matte: Blob, name: string, options: UploadOptions = {}) => upload(`${p(projectId)}/assets/${assetId}/cutout${query({ name })}`, matte, options),
+
+  cancelJob: (id: string) => call<{ job: Job }>('POST', `/api/jobs/${id}/cancel`, {}),
+  retryJob: (id: string) => call<{ job: Job }>('POST', `/api/jobs/${id}/retry`, {}),
+  dismissJob: (id: string) => call<unknown>('DELETE', `/api/jobs/${id}`),
+
+  models: () => call<ModelInfo[]>('GET', '/api/ai/models'),
+  estimate: (body: GenerateRequest) => call<Estimate>('POST', '/api/ai/estimate', body),
+  generate: (body: GenerateRequest) => call<GenerateResponse>('POST', '/api/ai/generate', body),
+  voices: (provider?: ProviderId) => call<Voice[]>('GET', `/api/ai/voices${query({ provider })}`),
+  productPage: (url: string) => call<ProductPage>('POST', '/api/ai/product-page', { url }),
+  stock: (q: string, kind: 'video' | 'image', aspect: string, page: number) => call<{ items: StockItem[]; page: number; more: boolean }>('GET', `/api/stock${query({ q, kind, aspect, page })}`),
+  importStock: (projectId: string, item: StockItem) => call<ImportResult>('POST', `${p(projectId)}/assets/stock`, { item }),
+
+  settings: () => call<Settings>('GET', '/api/settings'),
+  saveSettings: (patch: SettingsPatch) => call<Settings>('PUT', '/api/settings', patch),
+  setKey: (provider: ProviderId, key: string | null) => call<Settings>('PUT', `/api/settings/keys/${provider}`, { key }),
+  testKey: (provider: ProviderId) => call<{ ok: boolean; message: string }>('POST', `/api/settings/keys/${provider}/test`, {}),
+  spend: () => call<SpendSummary & { entries: SpendEntry[] }>('GET', '/api/spend'),
+
+  exports: (projectId: string) => call<Job[]>('GET', `${p(projectId)}/exports`),
+  startExport: (projectId: string, body: ExportRequest) => call<{ job: Job }>('POST', `${p(projectId)}/exports`, body),
+  exportAudio: (jobId: string, wav: Uint8Array) => call<unknown>('PUT', `/api/exports/${jobId}/audio`, wav),
+  finishExport: (jobId: string) => call<{ job: Job }>('POST', `/api/exports/${jobId}/finish`, {}),
+};
+
+/** URL of a file belonging to an asset, or null when that file does not exist (yet). */
+export function mediaUrl(asset: Asset, file: MediaFile): string | null {
+  return asset.files[file] ?? null;
+}
+
+export function socketUrl(path: string): string {
+  return `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${path}`;
+}

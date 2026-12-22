@@ -31,8 +31,8 @@ export interface CommandDef<S extends z.ZodType = z.ZodType, R = unknown> {
   run(ctx: CommandContext, input: z.output<S>): R;
 }
 
-/** Typed identity function, so `run` gets its input type from the schema. */
-export function command<S extends z.ZodType, R>(def: Omit<CommandDef<S, R>, 'ai' | 'undoable'> & { ai?: boolean; undoable?: boolean }): CommandDef<S, R> {
+/** Typed identity function, so `run` gets its input type from the schema and callers get the command's name and input. */
+export function command<const N extends string, S extends z.ZodType, R>(def: Omit<CommandDef<S, R>, 'ai' | 'undoable' | 'name'> & { name: N; ai?: boolean; undoable?: boolean }): CommandDef<S, R> & { name: N } {
   return { ai: true, undoable: true, ...def };
 }
 

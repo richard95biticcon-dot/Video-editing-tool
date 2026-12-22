@@ -2,10 +2,11 @@
 import { z } from 'zod';
 import { ASPECTS, aspectOf, makeSequence, makeTrack } from '../defaults';
 import { exactFps } from '../time';
-import { clipEnd, sequenceDuration } from '../timeline';
+import { clipEnd, openGap, sequenceDuration } from '../timeline';
 import type { Sequence } from '../types';
 import { clone } from '../util';
 import { command, CommandError } from './define';
+import { putClip } from './edit';
 import { at, hex, trackRole } from './schemas';
 
 const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
@@ -286,6 +287,37 @@ export const structureCommands = [
       ctx.project.ad.variants = ctx.project.ad.variants.filter((v) => v.sequenceId !== seq.id);
       for (const c of ctx.project.clip.candidates) if (c.sequenceId === seq.id) { c.sequenceId = null; c.status = 'kept'; }
       return { deleted: seq.id };
+    },
+  }),
+
+  command({
+    name: 'paste_clips', title: 'Paste', group: 'edit', ai: false,
+    description: 'Puts copied clips on the open sequence. "from" is the sequence they were copied from, holding only those clips, so a copy survives deleting the original and works across sequences with other frame rates.',
+    input: z.object({
+      from: z.custom<Sequence>((v) => typeof v === 'object' && v !== null && 'tracks' in v),
+      at,
+      mode: z.enum(['place', 'insert', 'overwrite']).default('place'),
+    }),
+    run(ctx, input) {
+      const source = copySequence(input.from, ctx.newId, ctx.now);
+      conformFps(source, ctx.fps);
+      const found = source.tracks.flatMap((track, i) => track.clips.map((clip, j) => ({ clip, track, originalTrackId: input.from.tracks[i]!.id, joined: j > 0 && clipEnd(track.clips[j - 1]!) === clip.start })));
+      if (!found.length) throw new CommandError('There is nothing to paste.', 'Select clips and copy them first.');
+      for (const { clip } of found) {
+        if ((clip.assetId && !ctx.project.assets[clip.assetId]) || (clip.sequenceId && !ctx.project.sequences[clip.sequenceId])) throw new CommandError(`"${clip.name}" uses media that is not in this project.`, 'Import that file here first, then paste again.');
+      }
+      const start = Math.min(...found.map(({ clip }) => clip.start));
+      const length = Math.max(...found.map(({ clip }) => clipEnd(clip))) - start;
+      const target = ctx.frames(input.at);
+      if (input.mode === 'insert') openGap(ctx.editableTracks(), target, length, ctx.fps, ctx.clipId);
+      for (const { clip, track, originalTrackId, joined } of found) {
+        const home = ctx.seq.tracks.find((t) => t.id === originalTrackId && ctx.canEdit(t));
+        clip.start += target - start;
+        clip.origin = ctx.actor;
+        if (!joined) delete clip.transitionIn;
+        putClip(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode === 'insert' ? 'overwrite' : input.mode });
+      }
+      return { newClipIds: found.map(({ clip }) => clip.id) };
     },
   }),
 ];

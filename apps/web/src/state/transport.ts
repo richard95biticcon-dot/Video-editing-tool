@@ -1,0 +1,142 @@
+/** The playhead and everything that moves it. Kept apart from the project so playing does not re-render the editor. */
+import { allClips, clipEnd, exactFps, sequenceDuration, type Clip, type Sequence } from '@cutroom/core';
+import type { DrawnLayer, Player, PlayerState } from '@cutroom/engine';
+import { create } from 'zustand';
+import { toast } from './app';
+import { getSequence, useProjectStore } from './project';
+
+interface TransportState extends PlayerState {
+  frame: number;
+  layers: DrawnLayer[];
+  volume: number;
+}
+
+export const useTransport = create<TransportState>(() => ({ frame: 0, playing: false, waiting: false, rate: 1, loop: false, layers: [], volume: 1 }));
+
+const set = useTransport.setState;
+let player: Player | null = null;
+/** Where each sequence was left, so switching back returns to the same spot. */
+const places = new Map<string, number>();
+
+export const getPlayer = (): Player | null => player;
+
+/** Called by the preview once its canvas exists. Returns the clean-up. */
+export function attachPlayer(next: Player): () => void {
+  player = next;
+  const reported = new Set<string>();
+  const stops = [
+    next.on('frame', (frame) => set({ frame })),
+    next.on('state', (state) => set(state)),
+    next.on('layers', (layers) => set({ layers })),
+    next.on('problem', ({ assetId, message }) => {
+      if (reported.has(assetId)) return;
+      reported.add(assetId);
+      toast(message, { tone: 'error' });
+    }),
+  ];
+  let sequenceId = '';
+  const sync = () => {
+    const { project } = useProjectStore.getState();
+    if (!project) return;
+    if (sequenceId && sequenceId !== project.activeSequenceId) places.set(sequenceId, useTransport.getState().frame);
+    const changed = sequenceId !== project.activeSequenceId;
+    sequenceId = project.activeSequenceId;
+    next.load(project, sequenceId);
+    if (changed) next.seek(Math.min(places.get(sequenceId) ?? 0, Math.max(0, sequenceDuration(getSequence()) - 1)));
+  };
+  let last = useProjectStore.getState().project;
+  sync();
+  next.setVolume(useTransport.getState().volume);
+  stops.push(
+    useProjectStore.subscribe((s) => {
+      if (s.project === last) return;
+      last = s.project;
+      sync();
+    }),
+  );
+  return () => {
+    for (const stop of stops) stop();
+    if (player === next) player = null;
+    next.dispose();
+  };
+}
+
+export const currentFrame = (): number => useTransport.getState().frame;
+export const currentSeconds = (): number => currentFrame() / exactFps(getSequence().fps);
+
+/** The playhead may rest one frame past the last picture, which is where the next clip gets added. */
+export function seek(frame: number): void {
+  const at = Math.max(0, Math.round(frame));
+  set({ frame: at });
+  player?.seek(at);
+}
+
+export const seekSeconds = (seconds: number): void => seek(seconds * exactFps(getSequence().fps));
+
+export function togglePlay(): void {
+  if (!player) return;
+  if (useTransport.getState().playing) player.pause();
+  else play();
+}
+
+export function play(): void {
+  const seq = getSequence();
+  const end = sequenceDuration(seq);
+  if (!end || !player) return;
+  if (useTransport.getState().rate !== 1) player.setRate(1);
+  const { frame, loop } = useTransport.getState();
+  const from = loop && seq.inPoint !== null ? seq.inPoint : frame >= end - 1 ? 0 : frame;
+  player.play(loop ? { from, to: seq.outPoint ?? end } : { from });
+}
+
+export const pause = (): void => player?.pause();
+
+export function step(frames: number): void {
+  pause();
+  seek(currentFrame() + frames);
+}
+
+/** J and L: each press doubles the speed in that direction, as on an edit deck. */
+export function shuttle(direction: 1 | -1): void {
+  if (!player) return;
+  const { rate, playing } = useTransport.getState();
+  const next = playing && Math.sign(rate) === direction ? Math.min(8, Math.abs(rate) * 2) * direction : direction;
+  player.setRate(next);
+  if (!playing) player.play({ from: currentFrame() });
+}
+
+export function setLoop(loop: boolean): void {
+  set({ loop });
+  player?.setLoop(loop);
+}
+
+export function setVolume(volume: number): void {
+  set({ volume });
+  player?.setVolume(volume);
+}
+
+/** Every place a cut happens, sorted, for jumping between edits. */
+export function editPoints(seq: Sequence): number[] {
+  const points = new Set<number>([0]);
+  for (const { clip, track } of allClips(seq)) {
+    if (track.role === 'captions') continue;
+    points.add(clip.start).add(clipEnd(clip));
+  }
+  return [...points].sort((a, b) => a - b);
+}
+
+export function jumpToEdit(direction: 1 | -1): void {
+  const at = currentFrame();
+  const points = editPoints(getSequence());
+  const next = direction > 0 ? points.find((p) => p > at) : points.findLast((p) => p < at);
+  if (next !== undefined) seek(next);
+}
+
+/** The clip a person most likely means at the playhead: the selected one, else the topmost picture. */
+export function clipUnderPlayhead(): Clip | null {
+  const seq = getSequence();
+  const at = currentFrame();
+  const { selection } = useProjectStore.getState();
+  const here = allClips(seq).filter(({ clip }) => clip.start <= at && clipEnd(clip) > at);
+  return (here.find(({ clip }) => selection.includes(clip.id)) ?? here.filter(({ track }) => track.kind === 'video' && track.role !== 'captions').at(-1) ?? here[0])?.clip ?? null;
+}
