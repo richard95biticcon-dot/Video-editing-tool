@@ -183,13 +183,14 @@ class Memory {
   private readonly seen = new Set<string>();
 
   read({ model: name, tools = [], system = [], messages, cache_control: automatic }: Request): Tokens {
-    const parts = [...tools, ...(typeof system === 'string' ? [{ type: 'text', text: system }] : system), ...messages.flatMap(blocksOf)] as { type?: string; cache_control?: { ttl?: string } | null }[];
+    const parts = [...tools, ...(typeof system === 'string' ? [{ type: 'text', text: system }] : system), ...messages.flatMap(blocksOf)] as { type?: string; defer_loading?: boolean; cache_control?: { ttl?: string } | null }[];
     let beginning = name;
     let tokens = 0;
     const points = parts.map((part, i) => {
       const text = canonical(part);
       beginning = sha(beginning + text);
-      tokens += part.type === 'image' ? PRICED_AS_PICTURE : Math.ceil(text.length / 4);
+      // A tool that waits to be searched for is not read, and not paid for, until it is found.
+      tokens += part.defer_loading ? 0 : part.type === 'image' ? PRICED_AS_PICTURE : Math.ceil(text.length / 4);
       const mark = part.cache_control ?? (i === parts.length - 1 ? automatic : null);
       return { beginning, tokens, ttl: mark && (mark.ttl ?? '5m') };
     });
