@@ -27,3 +27,4 @@ export * from './subtitles';
 export * from './xmeml';
 export * from './peaks';
 export * from './api';
+export * from './mark';

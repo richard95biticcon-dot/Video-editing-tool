@@ -65,7 +65,7 @@ function audibleTracks(seq: Sequence): Set<Track> {
   return new Set(seq.tracks.filter((t) => !t.muted && t.volume > SILENCE_DB && (t.solo || !(sound || (picture && t.kind === 'video')))));
 }
 
-function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
+export function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
   const visible = new Set(visibleTracks(seq));
   const audible = audibleTracks(seq);
   return seq.tracks.flatMap((track) => track.clips.flatMap((clip): Use[] => {

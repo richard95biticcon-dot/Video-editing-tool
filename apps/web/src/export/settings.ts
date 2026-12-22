@@ -1,5 +1,6 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { aspectOf, captionCues, exactFps, fpsRational, runCommand, sequenceDuration, toSrt, toVtt, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type Track } from '@cutroom/core';
+import { aspectOf, captionCues, exactFps, fpsRational, runCommand, secondsToFrames, sequenceDuration, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type Track } from '@cutroom/core';
+import { aiShare } from '../review/made';
 
 export type FormatId = 'mp4' | 'hevc' | 'prores' | 'webm' | 'gif' | 'png' | 'jpg' | 'mp3' | 'wav' | 'srt' | 'vtt' | 'txt' | 'xml';
 export type Quality = ExportRequest['quality'];
@@ -41,6 +42,8 @@ export const FORMATS: readonly Format[] = [
 
 export const formatOf = (id: FormatId): Format => FORMATS.find((f) => f.id === id)!;
 
+const WITH_NOTES: ReadonlySet<FormatId> = new Set(['mp4', 'hevc', 'prores', 'jpg', 'png']);
+
 /** Why a format cannot be written on this computer, or null when it can. */
 export function unavailable({ server, encoders = [], alone }: Format, ffmpeg: Settings['ffmpeg'] | undefined): string | null {
   if (!server || alone) return null;
@@ -60,12 +63,14 @@ export interface ExportSettings {
   /** Leave the background see-through instead of filling it. */
   clear: boolean;
   captions: 'picture' | 'file' | 'both' | 'none';
+  /** Say inside the file that it was made with AI, when it was. */
+  aiNote: boolean;
   range: 'all' | 'marked';
   /** Seconds on the timeline, for stills. */
   at: number;
 }
 
-export const DEFAULTS: ExportSettings = { format: 'mp4', quality: 'high', side: null, fps: null, every: 1, clear: false, captions: 'picture', range: 'all', at: 0 };
+export const DEFAULTS: ExportSettings = { format: 'mp4', quality: 'high', side: null, fps: null, every: 1, clear: false, captions: 'picture', aiNote: true, range: 'all', at: 0 };
 
 /** Sides a picture may be exported with. The largest is what the server and most graphics cards still take. */
 export const SIDES = [360, 480, 540, 720, 1080, 1440, 2160];
@@ -114,6 +119,17 @@ export function stretchOf(seq: Sequence, range: ExportSettings['range']): Stretc
   return { from, to: Math.max(from + 1, Math.min(seq.outPoint ?? end, end)) };
 }
 
+/** The frame of a still, or the last one when `at` lies behind the end. */
+export const stillFrame = (seq: Sequence, at: number): number => Math.min(secondsToFrames(at, seq.fps), Math.max(0, sequenceDuration(seq) - 1));
+
+/** How much of the media in a file was made with AI. Null: nothing, or this kind of file has no place to say so. */
+export function aiIn(project: Project, seq: Sequence, { format, range, at }: ExportSettings): AiShare | null {
+  if (!WITH_NOTES.has(format)) return null;
+  if (formatOf(format).part === 'video') return aiShare(project, seq, stretchOf(seq, range));
+  const frame = stillFrame(seq, at);
+  return aiShare(project, seq, { from: frame, to: frame + 1 }, false);
+}
+
 /** Captions of a stretch, counted from its beginning. */
 export function cuesOf(seq: Sequence, { from, to }: Stretch): Cue[] {
   const rate = exactFps(seq.fps);
@@ -151,6 +167,7 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
   const [num, den] = fpsRational(seq.fps);
   const every = settings.format === 'gif' ? settings.every : 1;
   const original = project.sequences[sequenceId]!;
+  const madeWithAi = settings.aiNote ? aiIn(project, original, settings) : null;
   const beside = part === 'video' && settings.format !== 'gif' && (settings.captions === 'file' || settings.captions === 'both') ? cuesOf(original, stretchOf(original, settings.range)) : [];
   return {
     project: ready, stretch, every,
@@ -160,7 +177,7 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
       fps: [num, den * every], frames: Math.ceil((stretch.to - stretch.from) / every),
       hasAudio: settings.format !== 'gif' && hasSound(project, seq),
       transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && !encoders.includes('libx264') ? 'h264' : 'nv12',
-      ...(beside.length ? { subtitles: toFile(beside) } : {}),
+      ...(beside.length ? { subtitles: toFile(beside) } : {}), ...(madeWithAi ? { madeWithAi } : {}),
     },
   };
 }

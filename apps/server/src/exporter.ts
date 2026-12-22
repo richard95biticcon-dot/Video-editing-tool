@@ -2,9 +2,9 @@
  * Exports. The browser draws the frames and mixes the sound; this side turns them into a file. Everything is written in a
  * folder of its own, and the result only gets its final name after its frames were counted.
  */
-import { makeId, type ApiError, type ExportAck, type ExportFormat, type ExportRequest, type Job } from '@cutroom/core';
+import { aiNoteForVideo, makeId, type ApiError, type ExportAck, type ExportFormat, type ExportRequest, type Job } from '@cutroom/core';
 import { createWriteStream } from 'node:fs';
-import { mkdir, rm, stat } from 'node:fs/promises';
+import { appendFile, mkdir, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Readable, Writable } from 'node:stream';
 import type { RawData, WebSocket } from 'ws';
@@ -45,6 +45,7 @@ const requestShape = z.object({
   hasAudio: z.boolean(),
   transport: z.enum(['nv12', 'rgba', 'h264']),
   subtitles: z.string().max(20_000_000).optional(),
+  madeWithAi: z.enum(['all', 'part']).optional(),
 });
 
 const invalid = (message: string, hint?: string): ServerError => new ServerError('invalid', message, hint, 422);
@@ -369,6 +370,7 @@ export class Exporter {
       for (const [i, args] of runs.entries()) {
         await this.ffmpeg.run(args, { signal: session.stop.signal, onTime: (t) => progress(FRAMES_SHARE + (1 - FRAMES_SHARE) * Math.min(1, (i + Math.min(1, t / length)) / runs.length)) });
       }
+      if (request.madeWithAi && ['mp4', 'mov'].includes(request.format)) await appendFile(out, aiNoteForVideo(request.madeWithAi));
       await this.inspect(out, request);
       signal.throwIfAborted();
       await mkdir(exports, { recursive: true });

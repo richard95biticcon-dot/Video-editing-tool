@@ -1,5 +1,5 @@
 /** What the person has chosen in the export window, and what follows from it for every file. */
-import { aspectOf, type Project, type Sequence } from '@cutroom/core';
+import { aspectOf, type AiShare, type Project, type Sequence } from '@cutroom/core';
 import { useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -11,7 +11,7 @@ import { currentSeconds } from '../state/transport';
 import { whyNot } from './facts';
 import { presetOf, type Preset } from './presets';
 import { useKept } from './queue';
-import { estimate, fileName, formatOf, kindOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
+import { aiIn, estimate, fileName, formatOf, kindOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
 
 interface Choice {
   preset: string;
@@ -35,6 +35,8 @@ export interface OutFile {
   expected: Estimate | null;
   /** Why it cannot be made, or null. */
   stop: string | null;
+  /** How much of it was made with AI, when its format has a place to say so. */
+  ai: AiShare | null;
 }
 
 export interface Form {
@@ -97,7 +99,7 @@ export function useForm(wanted: string[] | undefined): Form {
       taken.set(wish.toLowerCase(), times);
       const title = times > 1 ? `${wish} ${times}` : wish;
       const plan = planOf(project, seq.id, title, settings, encoders);
-      return { seq, name: title, plan, expected: estimate(plan, settings, experience[kindOf(settings)]), stop: whyNot(project, seq, format, settings.range, reviews.get(seq.id)?.open ?? []) };
+      return { seq, name: title, plan, expected: estimate(plan, settings, experience[kindOf(settings)]), stop: whyNot(project, seq, format, settings.range, reviews.get(seq.id)?.open ?? []), ai: aiIn(project, seq, settings) };
     });
   }, [project, chosen, settings, name, encoders, experience, format, reviews]);
 

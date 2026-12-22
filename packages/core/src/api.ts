@@ -2,6 +2,7 @@
  * The contract between the browser and the local server. Both sides import these types, so a mismatch is a compile
  * error. Every route is under /api, speaks JSON unless noted, and answers errors as { error: ApiError }.
  */
+import type { AiShare } from './mark';
 import type { Asset, AssetRole, Bin, Project, ProjectKind, Transcript } from './types';
 
 /**
@@ -464,6 +465,8 @@ export interface ExportRequest {
   transport: 'nv12' | 'rgba' | 'h264';
   /** Also write captions next to the video. */
   subtitles?: string;
+  /** Says inside an MP4 or MOV file that AI made all or some of it. */
+  madeWithAi?: AiShare;
 }
 
 export interface ExportAck {

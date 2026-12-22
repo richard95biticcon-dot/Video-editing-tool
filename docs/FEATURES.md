@@ -24,7 +24,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Captions](#captions) | 12 | 3 | 2 | 0 |
 | [Audio](#audio) | 15 | 6 | 7 | 3 |
 | [AI assist](#ai-assist) | 22 | 8 | 1 | 0 |
-| [Generative](#generative) | 13 | 5 | 2 | 0 |
+| [Generative](#generative) | 14 | 4 | 2 | 0 |
 | [Export and delivery](#export-and-delivery) | 13 | 3 | 4 | 1 |
 | [Project and workflow](#project-and-workflow) | 5 | 8 | 7 | 0 |
 | [Shortcuts](#shortcuts) | 4 | 0 | 5 | 0 |
@@ -392,7 +392,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Compare takes | Side by side, keep all | Results stay next to each other in the library |  | should | Partly |
 | Upscale generated shots | 720p to 1080p or 4K | Sharpen | upscale-image, upscale-video | should | Built |
 | Queue, retry, fair charging | Jobs survive a refresh; failures cost nothing | Queue, stop, retry; survives a reload | Same | must | Built |
-| Provenance record | Model, prompt, date, C2PA | Record of model, prompt and date per file, saved as text. No C2PA |  | must | Partly |
+| Provenance record | Model, prompt, date, C2PA | Record of model, prompt and date per file, saved as text. Exported MP4, MOV, JPG and PNG say inside the file that AI was used, in the words of the IPTC. No C2PA signature, which needs a certificate |  | must | Built |
 | Synthetic-person flag and disclosure | Marks AI performers and adds the notice | Flag on presenters; the notice is checked before export | Adds it | must | Built |
 
 ## Export and delivery

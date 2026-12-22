@@ -11,6 +11,9 @@ import { FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, s
 const QUALITY: Record<ExportSettings['quality'], string> = { draft: 'Draft', standard: 'Standard', high: 'High' };
 const PRORES: Record<ExportSettings['quality'], string> = { draft: 'LT', standard: '422', high: '422 HQ' };
 
+/** It does not take the place of the switch that platforms show when something is posted. */
+const AI_NOTE = 'Platforms look for it, and some then show their AI label.';
+
 export function Options({ form }: { form: Form }) {
   const { settings, format, files, change } = form;
   const ffmpeg = useApp((s) => s.settings?.ffmpeg);
@@ -48,6 +51,7 @@ export function Options({ form }: { form: Form }) {
         {picture && <Captions form={form} />}
         {part !== 'still' && part !== 'edit' && <Range form={form} />}
         {format.clear && picture && <Row label="Background"><Toggle label="See-through" about={settings.clear ? 'Only what lies on the timeline is in the file.' : 'Filled with the colour of the sequence.'} checked={settings.clear} onChange={(clear) => change({ clear })} /></Row>}
+        {files.some((f) => f.ai) && <Row label="AI note"><Toggle label="Written into the file" about={settings.aiNote ? AI_NOTE : 'The file does not say that AI was used.'} checked={settings.aiNote} onChange={(aiNote) => change({ aiNote })} /></Row>}
       </div>
       <Name form={form} />
     </section>

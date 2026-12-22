@@ -56,6 +56,26 @@ describe('what the server is asked for', () => {
     expect(request(f, { format: 'gif', every: 3 })).not.toHaveProperty('subtitles');
   });
 
+  it('a note about AI only when AI made something, and only where the file has a place for it', () => {
+    const made = (provider: string, capability: string, sourceAssetIds: string[] = []) => ({ ai: { provider, model: 'm', capability, sourceAssetIds } });
+    const note = (f: Film, extra: Partial<ExportSettings> = {}) => request(f, extra).madeWithAi;
+    expect(note(film())).toBeUndefined();
+    const some = film().asset('talk', made('heygen', 'avatar'));
+    expect(note(some)).toBe('part');
+    expect(note(some, { aiNote: false })).toBeUndefined();
+    expect(['mp4', 'hevc', 'prores', 'jpg', 'png'].map((format) => note(some, { format: format as 'mp4' }))).toEqual(['part', 'part', 'part', 'all', 'all']);
+    expect(['webm', 'gif', 'mp3', 'wav', 'srt'].map((format) => note(some, { format: format as 'mp4' }))).toEqual(Array(5).fill(undefined));
+    expect(note(some.asset('music', made('elevenlabs', 'music')))).toBe('all');
+    // Cleaning, cutting out and the free sounds of this computer make nothing up. What is cut out of an AI picture was still made by it.
+    expect(note(film().asset('talk', made('elevenlabs', 'clean-voice')).asset('music', made('local', 'music')))).toBeUndefined();
+    expect(note(film().asset('talk', made('local', 'remove-video-background', ['broll'])).asset('broll', made('fal', 'text-to-video')))).toBe('part');
+    // Only what is in the stretch counts.
+    const late = film();
+    late.run('add_clip', { assetId: 'still', at: 10, duration: 2, role: 'overlay' });
+    late.asset('still', made('fal', 'text-to-image')).run('set_range', { in: 0, out: 5 });
+    expect([note(late), note(late, { range: 'marked' }), note(late, { format: 'jpg', at: 11 }), note(late, { format: 'jpg', at: 1 })]).toEqual(['part', undefined, 'part', undefined]);
+  });
+
   it('a see-through background only where the format can hold it', () => {
     expect(request(film(), { format: 'prores', clear: true }).transport).toBe('rgba');
     expect(request(film(), { format: 'mp4', clear: true }).transport).toBe('nv12');

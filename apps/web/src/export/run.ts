@@ -1,9 +1,9 @@
 /** Makes one file. The only place that talks to the engine and to the export addresses of the server. */
-import { exactFps, secondsToFrames, sequenceDuration, toXmeml, type Asset, type ExportAck, type ExportRequest, type Project, type Settings } from '@cutroom/core';
+import { exactFps, toXmeml, withAiNote, type Asset, type ExportAck, type ExportRequest, type Project, type Settings } from '@cutroom/core';
 import type { ExportSink } from '@cutroom/engine';
 import { api, ApiFailure, mediaUrl, offline, socketUrl } from '../lib/api';
 import type { Work } from '../state/tasks';
-import { cuesOf, formatOf, planOf, stretchOf, toFile, type ExportSettings, type Quality } from './settings';
+import { cuesOf, formatOf, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Quality } from './settings';
 
 export interface Order {
   /** As it was when the person asked for the file, so editing can go on. */
@@ -206,15 +206,15 @@ async function sound(order: Order, { signal, progress }: Work): Promise<Made> {
 export async function stillOf(project: Project, sequenceId: string, { at, format, clear }: ExportSettings, size: { width: number; height: number }, signal: AbortSignal): Promise<Blob> {
   const { ext, clear: canBeClear } = formatOf(format);
   const seq = project.sequences[sequenceId]!;
-  const frame = Math.min(secondsToFrames(at, seq.fps), Math.max(0, sequenceDuration(seq) - 1));
   const { renderStills } = await loadEngine();
-  const [picture] = await renderStills({ project, sequenceId, mediaUrl, frames: [frame], ...size, type: ext === 'jpg' ? 'image/jpeg' : 'image/png', transparent: !!canBeClear && clear, signal });
+  const [picture] = await renderStills({ project, sequenceId, mediaUrl, frames: [stillFrame(seq, at)], ...size, type: ext === 'jpg' ? 'image/jpeg' : 'image/png', transparent: !!canBeClear && clear, signal });
   return picture!;
 }
 
 async function still({ project: original, sequenceId, name, settings }: Order, { signal }: Work): Promise<Made> {
-  const { project, request: { width, height } } = planOf(original, sequenceId, name, settings);
-  const picture = await stillOf(project, sequenceId, settings, { width, height }, signal);
+  const { project, request: { width, height, madeWithAi } } = planOf(original, sequenceId, name, settings);
+  let picture = await stillOf(project, sequenceId, settings, { width, height }, signal);
+  if (madeWithAi) picture = new Blob([withAiNote(new Uint8Array(await picture.arrayBuffer()), madeWithAi)], { type: picture.type });
   return { ...save(picture, `${name}.${formatOf(settings.format).ext}`), width, height };
 }
 

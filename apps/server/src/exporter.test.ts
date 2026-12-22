@@ -175,6 +175,19 @@ describe('a finished export', () => {
     expect(clear[3]).toBeLessThan(5);
   });
 
+  it.each<[Wish]>([[{ format: 'mp4', codec: 'h264' }], [{ format: 'mov', codec: 'prores' }]])('says that AI made it, where other programs look for that: %o', async (wish) => {
+    const note = async (madeWithAi?: 'all' | 'part') => {
+      const job = await start({ ...wish, frames: 5, madeWithAi });
+      await stream(job.id, frames('nv12', 5));
+      const { path } = await download(await finish(job.id));
+      expect((await look(path)).streams).toMatchObject([{ nb_read_packets: '5' }]);
+      const { format } = await inspect<{ format: { tags?: { xmp?: string } } }>(['-export_xmp', '1', '-show_entries', 'format_tags=xmp', '-i', path]);
+      return format.tags?.xmp;
+    };
+    expect(await note('part')).toContain('digitalsourcetype/compositeWithTrainedAlgorithmicMedia"');
+    expect(await note()).toBeUndefined();
+  });
+
   it('can be sound only', async () => {
     for (const [format, codec] of [['wav', 'pcm_s16le'], ['mp3', 'mp3']] as const) {
       const job = await start({ format, codec: undefined, width: 0, height: 0, frames: 45, hasAudio: true });
