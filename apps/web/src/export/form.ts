@@ -1,5 +1,5 @@
 /** What the person has chosen in the export window, and what follows from it for every file. */
-import { aspectOf, type AiShare, type Project, type Sequence } from '@cutroom/core';
+import type { AiShare, Project, Sequence } from '@cutroom/core';
 import { useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -11,7 +11,7 @@ import { currentSeconds } from '../state/transport';
 import { whyNot } from './facts';
 import { presetOf, type Preset } from './presets';
 import { useKept } from './queue';
-import { aiIn, estimate, fileName, formatOf, kindOf, partsOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
+import { aiIn, estimate, fileNames, formatOf, isPattern, kindOf, partsOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
 
 interface Choice {
   preset: string;
@@ -66,12 +66,6 @@ export const wholeSequences = (project: Project): Sequence[] => {
   return Object.values(project.sequences).filter((s) => !nested.has(s.id) && s.tracks.some((t) => t.clips.length > 0));
 };
 
-/** "Launch film 9x16" in 4:5 is "Launch film 4x5". */
-export function renamed(name: string, from: string, to: string): string {
-  const next = name.replace(from.replace(':', 'x'), to.replace(':', 'x')).replace(from, to);
-  return next === name ? `${name} ${to.replace(':', 'x')}` : next;
-}
-
 const NO_ENCODERS: string[] = [];
 
 export function useForm(wanted: string[] | undefined): Form {
@@ -92,16 +86,11 @@ export function useForm(wanted: string[] | undefined): Form {
   const name = typed ?? pattern;
 
   const files = useMemo(() => {
-    const date = new Date();
-    const taken = new Map<string, number>();
     const sequences = chosen.flatMap((id) => project.sequences[id] ?? []);
+    const names = fileNames(name ?? '{sequence}', sequences, { project, settings, now: new Date() });
     return sequences.flatMap((seq, i): OutFile[] => {
-      const wish = fileName(name ?? '{sequence}', { project, seq, settings, index: i + 1, count: sequences.length, now: date });
-      const times = (taken.get(wish.toLowerCase()) ?? 0) + 1;
-      taken.set(wish.toLowerCase(), times);
-      const title = times > 1 ? `${wish} ${times}` : wish;
       const stop = whyNot(project, seq, format, settings.range, reviews.get(seq.id)?.open ?? []);
-      return partsOf(project, seq, title, settings).map((part) => {
+      return partsOf(project, seq, names[i]!, settings).map((part) => {
         const plan = planOf(project, seq.id, part.name, part.settings, encoders);
         return { seq, ...part, plan, expected: estimate(plan, settings, experience[kindOf(settings)]), stop, ai: aiIn(project, seq, settings) };
       });
@@ -115,16 +104,16 @@ export function useForm(wanted: string[] | undefined): Form {
       if (range !== undefined || at !== undefined) setNow((n) => ({ range: range ?? n.range, at: at ?? n.at }));
       if (Object.keys(rest).length) useChoice.setState((s) => ({ changes: { ...s.changes, ...rest } }));
     },
-    // A name typed out is about these files. Only one that follows the sequence suits the next ones too.
+    // A name typed out is about these files. Only one that follows the video suits the next ones too.
     rename: (next) => {
       setTyped(next);
-      useChoice.setState({ pattern: next?.includes('{sequence}') ? next : null });
+      useChoice.setState({ pattern: next && isPattern(next) ? next : null });
     },
     reshape: (sequences, shape) => {
       const swapped = new Map<string, string>();
       const done = runTogether(`Make ${plural(sequences.length, `${shape} version`)}`, (options) => {
-        for (const { id, name: old, width, height } of sequences) {
-          const { output } = run('duplicate_sequence', { sequenceId: id, name: renamed(old, aspectOf(width, height), shape), aspect: shape as '9:16', activate: false }, options);
+        for (const { id } of sequences) {
+          const { output } = run('duplicate_sequence', { sequenceId: id, aspect: shape as '9:16', activate: false }, options);
           swapped.set(id, output.sequenceId as string);
         }
       });

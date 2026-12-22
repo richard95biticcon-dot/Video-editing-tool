@@ -5,6 +5,7 @@ import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } fro
 import { useMemo } from 'react';
 import { followPeople } from '../../ai/actions';
 import { clock, plural } from '../../lib/format';
+import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
 import { showError, toast } from '../../state/app';
 import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
@@ -175,7 +176,8 @@ function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
 function VersionSection({ seq }: { seq: Sequence }) {
   const project = useProject((p) => p);
   const versions = useMemo(() => versionsOf(project, seq).filter((v) => v.related), [project, seq]);
-  const others = versions.map((v) => v.seq);
+  const others = versions.map((v) => v.seq).sort((a, b) => inOrder(a.name, b.name));
+  const [, ...names] = shortNames([seq, ...others].map((s) => s.name));
   const behind = versions.filter((v) => v.expected).map((v) => v.seq);
   const shape = shapeOf(seq);
   const { angles, hooks, scripts } = project.ad;
@@ -191,7 +193,7 @@ function VersionSection({ seq }: { seq: Sequence }) {
       {facts.map(([label, text]) => <Part key={label} words={`${label} ${text}`}><p className={css.told}><b>{label}</b><span title={text}>{text}</span></p></Part>)}
       {others.length > 0 && (
         <Part words={others.map((s) => s.name).join(' ')} className={css.list}>
-          {others.map((s) => <div key={s.id}><button type="button" title={`Open "${s.name}"`} onClick={() => run('activate_sequence', { sequenceId: s.id })}><span>{s.name}</span><small>{shapeOf(s) ?? `${s.width} × ${s.height}`}, {clock(Math.max(0, ...s.tracks.flatMap((t) => t.clips.map(clipEnd))) / exactFps(s.fps))}</small></button></div>)}
+          {others.map((s, i) => <div key={s.id}><button type="button" title={`Open "${s.name}"`} onClick={() => run('activate_sequence', { sequenceId: s.id })}><span>{names[i]}</span><small>{shapeOf(s) ?? `${s.width} × ${s.height}`}, {clock(Math.max(0, ...s.tracks.flatMap((t) => t.clips.map(clipEnd))) / exactFps(s.fps))}</small></button></div>)}
         </Part>
       )}
       {others.length > 0 && (

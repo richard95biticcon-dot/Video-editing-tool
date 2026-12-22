@@ -63,7 +63,7 @@ function Path({ step }: { step: Step }) {
   );
 }
 
-const LAYOUT = { follow: 'follows the speaker', fill: 'filled', blur: 'blurred edges', split: 'split screen', letterbox: 'bars' };
+const LAYOUT = { follow: 'follows the speaker', fill: 'filled', blur: 'blurred edges', split: 'split screen', screen: 'camera and screen', letterbox: 'bars' };
 
 /** What to do next, always in the same corner. */
 function Next({ step, kept, files }: { step: Step; kept: number; files: string[] }): ReactNode {

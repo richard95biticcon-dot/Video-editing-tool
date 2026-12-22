@@ -45,6 +45,7 @@ export function JobsButton() {
           <article key={u.id}>
             <div>
               <strong title={u.name}>{u.name}</strong>
+              {u.error && u.retry && <IconButton size="sm" label="Try again" icon={<RotateCw size={12} />} onClick={u.retry} />}
               <IconButton size="sm" label={u.error ? 'Dismiss' : 'Cancel this upload'} icon={<X size={13} />} onClick={() => (u.error ? dismissUpload(u.id) : u.cancel())} />
             </div>
             {u.error ? <p data-bad>{u.error}</p> : <Progress value={u.progress} />}

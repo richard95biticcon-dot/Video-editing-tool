@@ -7,6 +7,7 @@ import type { Asset, Clip, Sequence } from '../types';
 import { sameShape } from '../versions';
 import type { CommandContext } from './define';
 import { textHeight } from './graphics';
+import { refitParts } from './seam';
 import { placeSound } from './soundPicture';
 
 type Frame = Pick<Sequence, 'width' | 'height'>;
@@ -41,6 +42,7 @@ function recrop(clip: Clip, asset: Asset, seq: Sequence, was: Frame): void {
 export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[], was: Frame): void {
   if (sameShape(was, seq)) return;
   const area = safeArea(seq, targetPlatforms(ctx.project));
+  const settle = refitParts(ctx, seq, clips, was);
   const captions = seq.tracks.find((t) => t.captionStyle && t.clips.some((c) => c.caption));
   const style = captions?.captionStyle;
   if (style) style.y = Math.round(keepSafe(style.y, captionHeight(style, seq), area) * 1000) / 1000;
@@ -55,6 +57,7 @@ export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[]
     const floor = style && clip.transform.y < style.y ? style.y - captionHeight(style, seq) / 2 - 0.015 - height / 2 : y;
     clip.transform.y = Math.round(Math.max(Math.min(y, floor), keepSafe(-1, height, area)) * 10000) / 10000;
   }
+  settle();
   // A picture shown whole above a sound wave shares the room with it, and that is another room now.
   const wave = clips.find((c) => c.card?.template === 'wave');
   const [back, ...others] = seq.tracks.find((t) => t.role === 'main')?.clips ?? [];

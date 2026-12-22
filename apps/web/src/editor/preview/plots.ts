@@ -109,14 +109,14 @@ function histogram({ data }: Pixels): Plot {
     }
   }
   const [dark, bright] = [black, white].map((count) => count / (data.length / 4));
-  return { ...plot, note: [dark! > 0.005 && `${percent(dark!)} pure black`, bright! > 0.005 && `${percent(bright!)} pure white`].filter(Boolean).join(', ') };
+  return { ...plot, note: [dark! > 0.005 && `${percent(dark!)} black`, bright! > 0.005 && `${percent(bright!)} white`].filter(Boolean).join(', ') };
 }
 
 export const SCOPES: Readonly<Record<ScopeKind, { name: string; about: string; plot: (pixels: Pixels) => Plot }>> = {
   waveform: { name: 'Waveform', about: 'Brightness from left to right through the picture: black at the bottom, white at the top.', plot: waveform },
   parade: { name: 'RGB parade', about: 'The same for red, green and blue. A grey or white thing is at the same height in all three when the light is right.', plot: parade },
   vectors: { name: 'Vectorscope', about: 'Which colours are in the picture. Grey is in the middle, strong colours lie outside. Skin of every tone lies along the skin line.', plot: vectors },
-  histogram: { name: 'Histogram', about: 'How much of the picture is dark, on the left, and bright, on the right.', plot: histogram },
+  histogram: { name: 'Histogram', about: 'How much of the picture is dark, on the left, and bright, on the right. The numbers say how much is pure black or white and has no detail left.', plot: histogram },
 };
 export const SCOPE_KINDS = Object.keys(SCOPES) as ScopeKind[];
 

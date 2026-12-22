@@ -52,6 +52,9 @@ function points(word: string, { label, names, words, around }: Reading): number 
   return word.length > 2 && names.some((n) => inOrder(word, n)) ? 2 : 0;
 }
 
+/** Words that may be missing: "remove the background", "how do I split a clip". */
+const SMALL: ReadonlySet<string> = new Set(['a', 'an', 'and', 'can', 'do', 'for', 'how', 'i', 'in', 'is', 'it', 'me', 'my', 'of', 'on', 'the', 'this', 'to', 'with']);
+
 /** Null when one of the typed words is nowhere to be found. */
 export function score(query: string, item: Findable): number | null {
   const wanted = split(query);
@@ -60,9 +63,10 @@ export function score(query: string, item: Findable): number | null {
   let sum = 0;
   for (const word of wanted) {
     const got = points(word, reading);
-    if (!got) return null;
+    if (!got && !SMALL.has(word)) return null;
     sum += got;
   }
+  if (!sum) return null;
   const all = plain(query).trim();
   // An average, so that a second word narrows the list down instead of lifting whatever has many words.
   return sum / wanted.length + (reading.label === all ? 8 : reading.label.startsWith(all) ? 4 : 0) - (item.blocked ? 3 : 0);

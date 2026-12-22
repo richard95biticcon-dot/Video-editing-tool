@@ -1,4 +1,4 @@
-/** A box that is put around something in the picture. Dragging beside it draws a new one. */
+/** A box that is put around something in the picture. Dragging beside it draws a new one, and so does the first drag anywhere. */
 import { clockTime, exactFps, type Box } from '@cutroom/core';
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { dragPointer } from '../../lib/pointer';
@@ -20,7 +20,7 @@ const between = (a: { x: number; y: number }, b: { x: number; y: number }): Box 
 export function Marker({ width, height }: { width: number; height: number }) {
   const root = useRef<HTMLDivElement>(null);
   const outline = useRef<HTMLDivElement>(null);
-  const mark = useMark((s) => s.mark);
+  const { mark, placed } = useMark();
   const here = useTransport((s) => !s.playing && s.frame === mark?.frame);
   const seq = useSequence((s) => s);
   const k = width / seq.width;
@@ -41,7 +41,7 @@ export function Marker({ width, height }: { width: number; height: number }) {
 
   if (!mark) return null;
   const { box } = mark;
-  const put = (next: Box) => useMark.setState({ mark: { ...mark, frame: currentFrame(), box: { ...next, cx: Math.min(seq.width, Math.max(0, next.cx)), cy: Math.min(seq.height, Math.max(0, next.cy)) } } });
+  const put = (next: Box) => useMark.setState({ placed: true, mark: { ...mark, frame: currentFrame(), box: { ...next, cx: Math.min(seq.width, Math.max(0, next.cx)), cy: Math.min(seq.height, Math.max(0, next.cy)) } } });
   const at = (e: { clientX: number; clientY: number }) => {
     const area = root.current!.getBoundingClientRect();
     return { x: (e.clientX - area.left) / k, y: (e.clientY - area.top) / k };
@@ -69,9 +69,9 @@ export function Marker({ width, height }: { width: number; height: number }) {
       <p className={css.hint}>{here ? 'Put the box around what you mean, and close to it' : `Marked at ${clockTime(mark.frame / exactFps(seq.fps))}. Draw a box to mark it here instead`}</p>
       {here && (
         <div
-          className={css.markBox} tabIndex={0} role="group" aria-label="Box around something in the picture. Arrow keys move it, with Shift they change its size" onKeyDown={key} ref={outline}
+          className={css.markBox} data-placed={placed} tabIndex={0} role="group" aria-label="Box around something in the picture. Arrow keys move it, with Shift they change its size" onKeyDown={key} ref={outline}
           style={{ left: (box.cx - box.width / 2) * k, top: (box.cy - box.height / 2) * k, width: box.width * k, height: Math.min(height * 2, box.height * k) }}
-          onPointerDown={(e) => drag(e, (to, from) => ({ ...box, cx: box.cx + to.x - from.x, cy: box.cy + to.y - from.y }))}
+          onPointerDown={placed ? (e) => drag(e, (to, from) => ({ ...box, cx: box.cx + to.x - from.x, cy: box.cy + to.y - from.y })) : undefined}
         >
           {CORNERS.map(([name, sx, sy]) => (
             <i key={name} className={css.corner} data-corner={name} onPointerDown={(e) => drag(e, (to) => between(to, { x: box.cx - (sx * box.width) / 2, y: box.cy - (sy * box.height) / 2 }))} />

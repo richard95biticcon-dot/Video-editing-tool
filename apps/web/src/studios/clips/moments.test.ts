@@ -19,6 +19,12 @@ describe('linesOf', () => {
     expect(lines[0]!.level).toBeNull();
   });
 
+  it('says who speaks by the name they were given', () => {
+    const people = { maya: { id: 'maya', name: 'Maya', color: '#ffffff' } };
+    const voices = { a: [{ start: 0, end: 60, person: 'maya' }] };
+    expect(linesOf({ ...(project as object), people, voices } as never, 'a', words.map((w) => ({ ...w, speaker: 'Speaker 1' })))[0]!.speaker).toBe('Maya');
+  });
+
   it('hears laughter where nobody speaks', () => {
     const data = new Uint8Array(500).fill(10);
     const fill = (from: number, to: number, v: number) => data.fill(v, from * 100, to * 100);

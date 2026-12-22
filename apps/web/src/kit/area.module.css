@@ -1,0 +1,72 @@
+.picture {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.picture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.picture p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+}
+.box {
+  position: absolute;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), 0 0 0 999px rgb(0 0 0 / 0.38);
+  cursor: move;
+}
+.box:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.box i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -7px;
+  border: 1px solid rgb(0 0 0 / 0.6);
+  border-radius: 50%;
+  background: #fff;
+}
+/* Easier to grab than the dot that is seen. */
+.box i::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.box [data-corner='nw'] {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+.box [data-corner='ne'] {
+  left: 100%;
+  top: 0;
+  cursor: nesw-resize;
+}
+.box [data-corner='sw'] {
+  left: 0;
+  top: 100%;
+  cursor: nesw-resize;
+}
+.box [data-corner='se'] {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+.other {
+  border: 1.5px dashed var(--accent);
+  box-shadow: none;
+}

@@ -65,10 +65,15 @@ export function recordingEntries(clip: Clip, ids: string[]): MenuEntry[] {
   const at = currentFrame();
   const inside = ids.length === 1 && at > clip.start && at < clipEnd(clip);
   const again: MenuEntry = { label: 'Cut between these cameras…', run: () => openCameras(recordings.map((a) => a.id)) };
-  const entries = (from?: number) => cameras.map(({ asset, on, ran }): MenuEntry => ({ label: asset.name, checked: on, disabled: !ran, why: 'It did not run at this moment.', run: () => showCamera(asset.id, ids, from) }));
+  // The command search lists these without the menu around them, so every name says all of it.
+  const show = ({ asset, on, ran }: Camera, say: string, from?: number): MenuEntry => ({ label: `${say} ${asset.name}`, checked: on, disabled: !ran, why: 'It did not run at this moment.', run: () => showCamera(asset.id, ids, from) });
   return [
     recordingsIn(ids) > 1 && { label: 'Line up by sound', run: () => void lineUpNow(ids) },
-    cameras.length > 0 && { label: 'Show another camera', items: inside ? [{ heading: 'For the whole clip' }, ...entries(), { heading: 'From the playhead on' }, ...entries(at), 'line', again] : [...entries(), 'line', again] },
+    cameras.length > 0 && { label: 'Cameras', items: [
+      ...cameras.map((c) => show(c, 'Show')), 'line',
+      ...(inside ? [...cameras.filter((c) => !c.on).map((c) => show(c, 'From the playhead on, show', at)), 'line' as const] : []),
+      again,
+    ] },
     !cameras.length && recordings.filter((a) => a.kind === 'video').length > 1 && again,
   ];
 }

@@ -1,5 +1,5 @@
 /** Everything the mouse can do on the timeline. Each drag previews by running the real command, so letting go never surprises. */
-import { allClips, clipEnd, findClip, sourceSpan, withPartners, type Clip, type Track } from '@cutroom/core';
+import { allClips, clipEnd, findClip, isKeptClosed, sourceSpan, withPartners, type Clip, type Track } from '@cutroom/core';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { dragPointer } from '../../lib/pointer';
 import { toast } from '../../state/app';
@@ -88,10 +88,12 @@ function moveClips(e: Down, clip: Clip, track: Track, choose: boolean): void {
         resetGesture();
         return;
       }
-      const target = typeof under === 'object' && under.kind === track.kind && !under.locked ? under.id : track.id;
-      const where = target === track.id ? {} : { trackId: target };
+      const onto = typeof under === 'object' && under.kind === track.kind && !under.locked ? under : track;
+      const where = onto.id === track.id ? {} : { trackId: onto.id };
       if (copying) updateGesture('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
       else updateGesture('move_clips', { clipIds: ids, to: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
+      // On a track without gaps it goes between two others, which is not where the pointer is.
+      if (isKeptClosed(seq, onto)) ui({ guide: null, hint: { x, y, text: copying ? 'copy' : signed(findClip(getSequence(), clip.id)!.clip.start - clip.start) } });
     },
     end: () => {
       clearDragUi();

@@ -87,28 +87,43 @@ export function audibleClips(project: Pick<Project, 'assets'>, seq: Sequence, tr
   });
 }
 
+/**
+ * Finds the words that belong to a stretch of a recording: those whose middle lies in it, so a cut through a word never shows it twice. They are
+ * sorted into seconds first, because a long recording has thousands of words and a cut has hundreds of clips.
+ */
+export function wordFinder<W extends TranscriptWord>(words: readonly W[]): (stretch: Range) => W[] {
+  const seconds = new Map<number, { word: W; middle: number; at: number }[]>();
+  words.forEach((word, at) => {
+    const middle = (word.start + word.end) / 2;
+    const entry = { word, middle, at };
+    const second = seconds.get(Math.floor(middle));
+    if (second) second.push(entry);
+    else seconds.set(Math.floor(middle), [entry]);
+  });
+  return ({ start, end }) => {
+    const found: { word: W; at: number }[] = [];
+    for (let second = Math.floor(start); second < end; second++) found.push(...(seconds.get(second) ?? []).filter(({ middle }) => middle >= start && middle < end));
+    return found.sort((a, b) => a.at - b.at).map(({ word }) => word);
+  };
+}
+
 /** Every spoken word on the sequence in timeline seconds, in the order it is heard. */
 export function timelineWords(project: Pick<Project, 'assets' | 'fixes' | 'brand' | 'people' | 'voices'>, seq: Sequence, transcripts: Transcripts, trackIds?: string[]): TimelineWord[] {
   const rate = exactFps(seq.fps);
   const out: TimelineWord[] = [];
-  const corrected = new Map<string, (TranscriptWord & { index: number })[]>();
+  const finders = new Map<string, (stretch: Range) => (TranscriptWord & { index: number })[]>();
   for (const { clip, asset } of audibleClips(project, seq, trackIds)) {
     const heard = transcripts[asset.id]?.words;
     if (!heard) continue;
-    let words = corrected.get(asset.id);
-    if (!words) corrected.set(asset.id, (words = correctedWords(project, asset.id, heard)));
-    const from = clip.sourceIn;
-    const to = from + sourceSpan(clip, seq.fps);
-    words.forEach((word) => {
-      // A word belongs to the clip that contains its middle, so a cut through a word never shows it twice.
-      const middle = (word.start + word.end) / 2;
-      if (middle < from || middle >= to) return;
+    let find = finders.get(asset.id);
+    if (!find) finders.set(asset.id, (find = wordFinder(correctedWords(project, asset.id, heard))));
+    for (const word of find({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, seq.fps) })) {
       out.push({
         ...word, clipId: clip.id, assetId: asset.id,
         start: positionOfSourceTime(clip, word.start, seq.fps) / rate,
         end: positionOfSourceTime(clip, word.end, seq.fps) / rate,
       });
-    });
+    }
   }
   return out.sort((a, b) => a.start - b.start);
 }
@@ -148,8 +163,10 @@ export function pauseRanges(project: Pick<Project, 'assets'>, seq: Sequence, tra
   const rate = exactFps(seq.fps);
   const speech: Range[] = [];
   const covered: Range[] = [];
+  const speeches = new Map<string, Range[] | null>();
   for (const { clip, asset } of audibleClips(project, seq)) {
-    const spoken = speechInSource(asset, transcripts);
+    if (!speeches.has(asset.id)) speeches.set(asset.id, speechInSource(asset, transcripts));
+    const spoken = speeches.get(asset.id);
     if (!spoken) continue;
     const from = clip.sourceIn;
     const to = from + sourceSpan(clip, seq.fps);

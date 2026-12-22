@@ -1,4 +1,4 @@
-import { exactFps, sequenceDuration, type AdVariant, type AdWorkspace } from '@cutroom/core';
+import { aspectOf, exactFps, sequenceDuration, type AdVariant, type AdWorkspace } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { Check, Download, Info, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -8,7 +8,7 @@ import { expected, updateLabel } from '../../../editor/versions/update';
 import { openVersions } from '../../../editor/versions/VersionsDialog';
 import { useTableDrop } from '../../../kit';
 import { plural } from '../../../lib/format';
-import { shortNames } from '../../../lib/names';
+import { inOrder, shortNames } from '../../../lib/names';
 import { go, projectPath } from '../../../lib/router';
 import { ReviewButton, useReviews } from '../../../review';
 import { useApp } from '../../../state/app';
@@ -31,8 +31,9 @@ const toggled = <T,>(list: T[], item: T): T[] => (list.includes(item) ? list.fil
 export function VariantsStep() {
   const ad = useAd();
   const sequences = useProject((p) => p.sequences);
+  const nameOf = (v: AdVariant) => sequences[v.sequenceId]!.name;
   // Sequences can be deleted in the editor.
-  const built = ad.variants.filter((v) => sequences[v.sequenceId]);
+  const built = ad.variants.filter((v) => sequences[v.sequenceId]).sort((a, b) => inOrder(nameOf(a), nameOf(b)));
   const { view, adId } = useOpen();
   const [marked, setMarked] = useState<string[]>([]);
   const open = built.find((v) => v.sequenceId === adId) ?? built[0];
@@ -142,7 +143,7 @@ function Built({ built, open, marked, onOpen, onMark }: { built: AdVariant[]; op
         <span>{some.length ? `${some.length} marked` : 'Mark some to export only those'}</span>
         <Button variant="secondary" icon={<Download size={14} />} onClick={() => openExport(chosen.map((v) => v.sequenceId))}>{some.length ? `Export ${some.length}` : 'Export all'}</Button>
       </header>
-      <ul>{built.map((v, i) => <AdCard key={v.id} variant={v} name={names[i]!} open={v === open} marked={marked.includes(v.id)} wrong={reviews.get(v.sequenceId)?.open.filter((f) => f.severity !== 'tip').length ?? 0} onOpen={() => onOpen(v.sequenceId)} onMark={() => onMark(v.id)} />)}</ul>
+      <ul>{built.map((v, i) => <AdCard key={v.id} variant={v} name={names[i]!} open={v === open} marked={marked.includes(v.id)} wrong={reviews.get(v.sequenceId)?.open.filter((f) => f.severity !== 'tip').length ?? 0} onOpen={onOpen} onMark={() => onMark(v.id)} />)}</ul>
     </div>
   );
 }
@@ -166,7 +167,7 @@ function updateEntry(sequenceId: string): MenuEntry {
   return others.length > 0 && { label: updateLabel(others), icon: <Layers2 size={14} />, run: () => openVersions(sequenceId) };
 }
 
-function AdCard({ variant, name, open, marked, wrong, onOpen, onMark }: { variant: AdVariant; name: string; open: boolean; marked: boolean; wrong: number; onOpen: () => void; onMark: () => void }) {
+function AdCard({ variant, name, open, marked, wrong, onOpen, onMark }: { variant: AdVariant; name: string; open: boolean; marked: boolean; wrong: number; onOpen: (sequenceId: string) => void; onMark: () => void }) {
   const ad = useAd();
   const seq = useProject((p) => p.sequences[variant.sequenceId]);
   const poster = usePoster(variant.sequenceId, seq?.tracks);
@@ -174,11 +175,14 @@ function AdCard({ variant, name, open, marked, wrong, onOpen, onMark }: { varian
   const hook = ad.hooks.find((h) => h.id === variant.hookId);
   const missing = seq.markers.filter((m) => m.kind === 'todo').length;
   const possible = ad.scripts.some((s) => s.id === variant.scriptId) && (!variant.hookId || !!hook);
-  const again = () => void buildAds({ scriptIds: [variant.scriptId], hookIds: variant.hookId ? [variant.hookId] : [], aspects: [variant.aspect] }, variant.sequenceId);
+  const again = async () => {
+    const [made] = await buildAds({ scriptIds: [variant.scriptId], hookIds: variant.hookId ? [variant.hookId] : [], aspects: [aspectOf(seq.width, seq.height)] }, variant.sequenceId);
+    if (made) onOpen(made);
+  };
   return (
     <li className={css.ad} data-open={open || undefined}>
       <div className={css.picture}>
-        <button type="button" className={css.poster} style={{ aspectRatio: `${seq.width} / ${seq.height}` }} aria-label={`Show ${seq.name}`} onClick={onOpen}>{poster && <img src={poster} alt="" />}</button>
+        <button type="button" className={css.poster} style={{ aspectRatio: `${seq.width} / ${seq.height}` }} aria-label={`Show ${seq.name}`} onClick={() => onOpen(variant.sequenceId)}>{poster && <img src={poster} alt="" />}</button>
         <button type="button" role="checkbox" className={css.mark} aria-checked={marked} aria-label={`Mark ${seq.name}`} onClick={onMark}>{marked && <Check size={12} strokeWidth={3} />}</button>
       </div>
       <div>
@@ -195,7 +199,7 @@ function AdCard({ variant, name, open, marked, wrong, onOpen, onMark }: { varian
           { label: 'Make a shorter version', icon: <Scissors size={14} />, run: () => { run('activate_sequence', { sequenceId: variant.sequenceId }); openShorter(); } },
           { label: 'Fill from a table', icon: <Sheet size={14} />, run: () => openTable(variant.sequenceId) },
           updateEntry(variant.sequenceId),
-          { label: possible ? 'Build it again' : 'Its hook or script is gone', icon: <RefreshCw size={14} />, disabled: !possible, run: again },
+          { label: possible ? 'Build it again' : 'Its hook or script is gone', icon: <RefreshCw size={14} />, disabled: !possible, run: () => void again() },
           'line',
           { label: 'Remove', icon: <Trash2 size={14} />, tone: 'danger', run: () => remove(variant) },
         ]} />

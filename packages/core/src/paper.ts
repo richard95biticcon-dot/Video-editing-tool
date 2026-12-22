@@ -5,16 +5,13 @@
 import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { essence, judgeTakes, restartsIn, TO_THE_CREW, type Take, type TakeWord } from './takes';
-import { correctedWords, sentences, type Range } from './transcripts';
+import { correctedWords, sentences, wordFinder, type Range } from './transcripts';
 import type { Asset, PaperLine, Project, TranscriptWord } from './types';
 
 type Spoken = Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>;
 
 /** A recording's script, line by line. */
 export const linesIn = (project: Spoken, assetId: string, words: TranscriptWord[]): Take[] => sentences(correctedWords(project, assetId, words)).map((line) => ({ ...line, assetId }));
-
-/** The words that belong to a stretch of a recording: those whose middle lies in it. */
-export const wordsWithin = <W extends TranscriptWord>(words: readonly W[], { start, end }: { start: number; end: number }): W[] => words.filter((w) => { const middle = (w.start + w.end) / 2; return middle >= start && middle < end; });
 
 export interface Piece {
   assetId: string;
@@ -38,17 +35,20 @@ const AFTER = 0.14;
 
 /** What is used of each line, in order. Lines that follow each other in the recording stay in one piece, so that nothing is cut for nothing. */
 export function piecesOf(project: Spoken, transcripts: Transcripts, lines: readonly PaperLine[], { maxPause, stumbles }: Trim): Piece[] {
-  const scripts = new Map<string, TakeWord[]>();
-  const scriptOf = (assetId: string): TakeWord[] => {
-    let words = scripts.get(assetId);
-    if (!words) scripts.set(assetId, (words = correctedWords(project, assetId, transcripts[assetId]?.words ?? [])));
-    return words;
+  const scripts = new Map<string, { script: TakeWord[]; find: ReturnType<typeof wordFinder<TakeWord>> }>();
+  const scriptOf = (assetId: string) => {
+    const known = scripts.get(assetId);
+    if (known) return known;
+    const script: TakeWord[] = correctedWords(project, assetId, transcripts[assetId]?.words ?? []);
+    const fresh = { script, find: wordFinder(script) };
+    scripts.set(assetId, fresh);
+    return fresh;
   };
   const out: (Piece & { last: number })[] = [];
   for (const line of lines) {
     if (line.out !== undefined) continue;
-    const script = scriptOf(line.assetId);
-    const words = wordsWithin(script, line);
+    const { script, find } = scriptOf(line.assetId);
+    const words = find(line);
     if (!words.length) {
       out.push({ assetId: line.assetId, start: line.start, end: line.end, lines: [line.id], last: -2 });
       continue;
@@ -100,12 +100,13 @@ const telling = (words: Pick<TranscriptWord, 'text'>[]): Set<string> => new Set(
 const wordsAbout = (asset: Asset): Set<string> => telling([asset.name.replace(/\.[^.]+$/, ''), ...asset.tags, asset.description ?? ''].join(' ').split(/[\s_\-./]+/).map((text) => ({ text })));
 
 /**
- * Where other footage goes: over the lines it was chosen for, then over lines that mention what it shows, and what is left over the longest
- * stretches of one and the same picture. `bare` says that the recording has no picture, so that all of it needs covering.
+ * Where other footage goes: over the lines it was chosen for, then wherever there is no picture at all (`dark`: a voice that was recorded without
+ * one), over lines that mention what it shows, and what is left over the longest stretches of one and the same picture.
  */
-export function cutaways(lines: readonly Placed[], media: readonly Asset[], total: number, bare = false): Cutaway[] {
+export function cutaways(lines: readonly Placed[], media: readonly Asset[], total: number, dark: readonly Range[] = []): Cutaway[] {
   const out: Cutaway[] = [];
-  const longest = (asset: Asset, wanted: number): number => (asset.kind === 'image' ? wanted : Math.min(wanted, asset.duration));
+  // A little less than all of a video, because a clip that asks for a frame too many ends a frame too early.
+  const longest = (asset: Asset, wanted: number): number => (asset.kind === 'image' ? wanted : Math.min(wanted, Math.max(0.2, asset.duration - 0.1)));
   const free = (at: number, end: number, space: number): boolean => out.every((c) => c.at + c.seconds + space <= at || c.at >= end + space);
   const add = (asset: Asset, at: number, wanted: number): void => { out.push({ assetId: asset.id, at, seconds: longest(asset, wanted) }); };
   const byId = new Map(media.map((a) => [a.id, a]));
@@ -116,19 +117,27 @@ export function cutaways(lines: readonly Placed[], media: readonly Asset[], tota
     const next = i + 1 < lines.length ? lines[i + 1]!.start : total;
     if (asset) add(asset, line.start, (next - line.end < 0.6 ? Math.max(next, line.end) : line.end) - line.start);
   });
+  const about = new Map(media.map((a) => [a.id, wordsAbout(a)]));
+  const mentions = (line: Placed, asset: Asset): number => [...telling(line.words)].filter((w) => about.get(asset.id)!.has(w)).length;
   const rest = media.filter((a) => !lines.some((l) => l.over === a.id));
-  if (bare) {
-    let at = 0;
-    for (let i = 0; rest.length && at < total - 0.1; i++) {
-      const taken = out.find((c) => c.at <= at + 0.05 && c.at + c.seconds > at + 0.05);
+  const shown = new Set<string>();
+  // Taking turns, and the same file again when there are not enough: anything is better than black.
+  const queue = rest.length ? [...rest] : [...media];
+  for (const { start, end } of dark) {
+    for (let at = start; queue.length && at < end - 0.02; ) {
+      const taken = out.find((c) => c.at <= at + 0.02 && c.at + c.seconds > at + 0.02);
       if (taken) { at = taken.at + taken.seconds; continue; }
-      const next = Math.min(total, ...out.filter((c) => c.at > at).map((c) => c.at));
-      const asset = rest[i % rest.length]!;
-      const seconds = longest(asset, Math.min(LONGEST, next - at));
+      const room = Math.min(end, ...out.filter((c) => c.at > at).map((c) => c.at)) - at;
+      const line = lines.findLast((l) => l.start <= at + 0.02);
+      const asset = queue.find((a) => line && !shown.has(a.id) && mentions(line, a)) ?? queue[0]!;
+      queue.push(...queue.splice(queue.indexOf(asset), 1));
+      shown.add(asset.id);
+      const most = longest(asset, room < LONGEST + SHORTEST ? room : LONGEST);
+      // What is left must be long enough to be looked at.
+      const seconds = room > most && room - most < SHORTEST ? Math.min(most, Math.max(SHORTEST, room - SHORTEST)) : most;
       add(asset, at, seconds);
-      at += Math.max(0.2, seconds);
+      at += seconds;
     }
-    return out.sort((a, b) => a.at - b.at);
   }
 
   /** The room for a cutaway that begins with this line. */
@@ -138,9 +147,8 @@ export function cutaways(lines: readonly Placed[], media: readonly Asset[], tota
     return line.start >= OPENING && seconds >= SHORTEST && free(line.start, line.start + seconds, BETWEEN);
   };
   const left: Asset[] = [];
-  for (const asset of rest) {
-    const about = wordsAbout(asset);
-    const scored = lines.map((line) => ({ line, score: [...telling(line.words)].filter((w) => about.has(w)).length })).filter(({ line, score }) => score > 0 && fits(line, asset));
+  for (const asset of rest.filter((a) => !shown.has(a.id))) {
+    const scored = lines.map((line) => ({ line, score: mentions(line, asset) })).filter(({ line, score }) => score > 0 && fits(line, asset));
     const best = scored.sort((a, b) => b.score - a.score)[0]?.line;
     if (best) add(asset, best.start, Math.min(roomAt(best), Math.max(2, best.end - best.start)));
     else left.push(asset);

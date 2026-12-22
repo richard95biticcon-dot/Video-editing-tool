@@ -26,12 +26,13 @@ const spotAt = (clip: Clip, id: string, frame: number): number[] => {
   const { params } = clipAtFrame(clip, frame).effects.find((e) => e.id === id)!;
   return ['x', 'y', 'width', 'height', 'turn'].map((key) => Number(params[key]));
 };
-/** The largest distance between the blur and the thing, in fractions of the picture. */
-function worst(clip: Clip, id: string, at = truth): number {
+/** The largest distance between the blur and the thing from a second of the film on, in fractions of the picture. */
+function worst(clip: Clip, id: string, from = 0): number {
   let most = 0;
   for (let f = 0; f < clip.duration; f++) {
+    if (shownTime(clip, f) < from) continue;
     const [x, y] = spotAt(clip, id, f) as [number, number];
-    const real = at(shownTime(clip, f));
+    const real = truth(shownTime(clip, f));
     most = Math.max(most, Math.abs(x - real.x), Math.abs(y - real.y));
   }
   return most;
@@ -83,13 +84,13 @@ describe('hiding something that moves', () => {
     const { effectId } = ed.run<{ effectId: string }>('hide_spot', { clipId: id, runs: [film(0, 12)], grow: 1 });
     ed.run('set_speed', { clipId: id, speed: 2 });
     expect(worst(ed.clip(id), effectId), 'faster').toBeLessThan(0.004);
+    // What was left out at twice the speed comes back on a line between its neighbours. Only the very first frame has none.
     ed.run('set_speed', { clipId: id, speed: 0.5 });
-    // Slow motion shows a frame several times. A line goes on in between, by half a frame at most.
-    expect(worst(ed.clip(id), effectId), 'slower').toBeLessThan(0.012);
+    expect(worst(ed.clip(id), effectId, 2.03), 'slower').toBeLessThan(0.003);
     ed.run('set_speed', { clipId: id, speed: 1, reversed: true });
-    expect(worst(ed.clip(id), effectId), 'reversed').toBeLessThan(0.008);
+    expect(worst(ed.clip(id), effectId, 2.03), 'reversed').toBeLessThan(0.004);
     ed.run('set_speed', { clipId: id, reversed: false, ramp: 'hero' });
-    expect(worst(ed.clip(id), effectId), 'ramped').toBeLessThan(0.02);
+    expect(worst(ed.clip(id), effectId), 'ramped').toBeLessThan(0.005);
   });
 
   it('keeps to the film when another part of it is shown', () => {
@@ -182,14 +183,15 @@ describe('a title that is pinned', () => {
     return { ed, text, place };
   };
 
-  it('keeps its distance, and is where it was put at the moment it was put there', () => {
+  it('stays beside the same part of it, and is where it was put at the moment it was put there', () => {
     const { place } = pinned({}, { scale: 1.2 });
     const at = place(45);
     expect(at.now.x).toBeCloseTo(0.2, 2);
     for (const frame of [15, 30, 70, 100]) {
       const { spot, x, y, now } = place(frame);
-      expect(Math.abs(x - spot.cx - (at.x - at.spot.cx))).toBeLessThan(4);
-      expect(Math.abs(y - spot.cy - (at.y - at.spot.cy))).toBeLessThan(4);
+      const closer = Math.sqrt((spot.width * spot.height) / (at.spot.width * at.spot.height));
+      expect(Math.abs(x - spot.cx - (at.x - at.spot.cx) * closer)).toBeLessThan(4);
+      expect(Math.abs(y - spot.cy - (at.y - at.spot.cy) * closer)).toBeLessThan(4);
       expect(now.scale).toBe(1);
     }
   });

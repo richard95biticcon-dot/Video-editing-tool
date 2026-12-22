@@ -30,21 +30,22 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 ## Under way: the second round (phase 9)
 
-Eight parts, described in `docs/briefs/second-round.md`. The code of all of them is in the repository. Types are clean, and all but one of the 2126 tests
-pass: `apps/web/src/local/seeing.test.ts`, part F, about a followed thing that gets covered. "Finished" means: looked at in the page, by hand and through the
-edits. The others work in large parts, but were not yet gone through from start to finish.
+Eight parts, described in `docs/briefs/second-round.md`, and two that came up on the way. The code of all of them is in the repository. Types are clean and
+all 2187 tests pass. "Finished" means: looked at in the page, by hand and through the edits. The others work in large parts, but were not yet gone through
+from start to finish.
 
 | Part | Where | State |
 | - | - | - |
 | A. Ready-made graphics: comments, reviews, chats, countdowns, prices, sound waves; before and after; clips from recordings that are only sound | `core/src/cards`, `engine/src/raster/cards` | Finished |
 | C. Own styles, looks, pieces and brand kits for every project; templates; versions with a name | `core/src/shelf.ts`, `server/src/shelf.ts`, `web/src/shelf`, `web/src/home` | Finished |
 | A whole project as one file, to keep it or to take it to another computer | `server/src/pack.ts`, `tar.ts`, `web/src/pack` | Finished |
+| H. Better sound, music that fits, several cameras of one event | `core/src/cameras.ts`, `cutsound.ts`, `web/src/editor/cameras`, `web/src/ai/sound.ts` | Finished, with made-up voices and cameras |
+| Camera and screen: a recording with a small camera picture in it, shown as two large parts | `core/src/pieces.ts`, `commands/seam.ts`, `web/src/local/inset.ts`, `web/src/editor/cameraScreen.ts` | Finished |
 | B. Recording camera and screen, prompter, messages when something is done | `web/src/record`, `web/src/notify` | Being finished |
 | D. Own keys, search for everything the app can do, more timeline tools, clip list | `web/src/keys`, `web/src/search`, `core/src/commands/tools.ts` | Being finished |
 | E. Speakers, captions per speaker, bleep, first cut from the transcript | `core/src/speakers.ts`, `paper.ts`, `web/src/editor/paper` | Being finished |
 | F. Follow something, hide faces, steady, match colours, scopes | `core/src/follow.ts`, `steady.ts`, `web/src/ai/seeing.ts`, `web/src/local` | Being finished |
 | G. More versions of an ad at once, tables, results that come back | `core/src/versions.ts`, `fill.ts`, `results.ts`, `web/src/editor/versions`, `table` | Being finished |
-| H. Better sound, music that fits, several cameras of one event | `core/src/cameras.ts`, `cutsound.ts`, `web/src/editor/cameras`, `web/src/ai/sound.ts` | Being finished |
 
 ## Next, in this order
 
@@ -79,7 +80,8 @@ On Linux, without a graphics card and without real keys:
 - A result of the AI goes into its clip only while the page stays open. Otherwise it is in the library.
 - Free models in the browser look at a whole file, also when the clip uses a part of it. Finding people is the exception: it looks at the chosen moments.
 - `set_speed` leaves linked sound alone. There is no edit for the times of single caption words, and none for changing one shape into another.
-- A split screen made for one shape has to be cropped again in another. Speakers cannot be renamed.
+- Speakers cannot be renamed.
+- The camera picture of a stream is found by its straight edges. A round one, and one without a border in a game, needs the free face model, or two drags.
 - The script panel reads the timeline, not single library files.
 - Playing backwards and faster than four times is silent.
 

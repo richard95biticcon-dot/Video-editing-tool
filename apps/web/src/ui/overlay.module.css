@@ -262,6 +262,8 @@
   border-radius: 9px;
   box-shadow: var(--shadow);
   animation: var(--rise);
+  /* An open window switches off everything around it, but a message can still be answered. */
+  pointer-events: auto;
 }
 .toast > svg {
   flex: none;

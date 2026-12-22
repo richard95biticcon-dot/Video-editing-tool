@@ -1,5 +1,5 @@
 /** Tools for what is in the picture: things to follow, faces to hide, shaky shots, and colours by numbers. All of it is free and stays on this computer. */
-import { bestLook, clipEnd, clockTime, exactFps, findClip, secondsToFrames, type Clip } from '@cutroom/core';
+import { bestLook, clipEnd, exactFps, findClip, secondsToFrames, type Clip } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
@@ -7,6 +7,7 @@ import { facePictures } from '../../local';
 import { getProject, getSequence, run } from '../../state/project';
 import { runTask } from '../../state/tasks';
 import { balance, match } from '../colors';
+import { findCamera } from '../inset';
 import { follow, footage, hideFaces, lostWords, peopleIn, steady, type Use } from '../seeing';
 import { id, short, tool } from './tool';
 
@@ -15,12 +16,14 @@ const nameOf = (clipId: string): string => {
   const clip = findClip(getSequence(), clipId)?.clip;
   return short(getProject().assets[clip?.assetId ?? '']?.name ?? 'a clip', 32);
 };
+const inSeconds = (seconds: number): string => `${seconds.toFixed(2)} s`;
 const spanOf = (clip: Clip): [number, number] => {
   const fps = exactFps(getSequence().fps);
   return [clip.start / fps, clipEnd(clip) / fps];
 };
 
 const THEN = { blur: 'blur', pixelate: 'pixels', cover: 'solid' } as const;
+const NOBODY = 'No face was found. Faces that are small, turned away or half covered are missed. follow_thing hides them too.';
 
 export const seeingTools = [
   tool({
@@ -50,7 +53,7 @@ export const seeingTools = [
       const { clip } = footage(clipId);
       const [from, to] = spanOf(clip);
       const frame = secondsToFrames(at, seq.fps);
-      if (frame < clip.start || frame >= clipEnd(clip)) throw new ApiFailure('invalid', `That clip is on screen from ${from.toFixed(2)} to ${to.toFixed(2)} s, not at ${at} s.`, 'Give a moment in between.', 422);
+      if (frame < clip.start || frame >= clipEnd(clip)) throw new ApiFailure('invalid', `That clip is on screen from ${inSeconds(from)} to ${inSeconds(to)}, not at ${inSeconds(at)}.`, 'Give a moment in between.', 422);
       if (then === 'stick' && !along.length) throw new ApiFailure('invalid', 'Nothing was named that should go along.', 'Put a text, sticker or picture on a track above and give its id in clipIds.', 422);
       if (then === 'title' && !text) throw new ApiFailure('invalid', 'The title has no words.', 'Give them in text.', 422);
       const use: Use = then === 'mask' ? { for: 'mask', shape: shape === 'oval' ? 'ellipse' : 'rect', goOn: goOn !== undefined }
@@ -63,9 +66,9 @@ export const seeingTools = [
       const covered = done.lost.find((l) => l.why === 'covered');
       return {
         text: [
-          `It goes along from ${done.from.toFixed(2)} to ${done.to.toFixed(2)} s.`, lostWords(done),
+          `It goes along from ${inSeconds(done.from)} to ${inSeconds(done.to)}.`, lostWords(done, inSeconds),
           done.effectId ? `effectId ${done.effectId}.` : then === 'title' ? `The title is ${done.clipIds[0]}.` : '',
-          covered ? `If it comes back after ${clockTime(covered.at)}, look for a moment when it can be seen well and call this again with goOn.` : '', 'Look at two or three moments to be sure.',
+          covered ? `If it can be seen again ${covered.before ? 'before' : 'after'} ${inSeconds(covered.at)}, put a box around it there and call this with goOn.` : '', 'Look at two or three moments to be sure.',
         ].filter(Boolean).join(' '),
         clipIds: done.clipIds, at: done.from,
       };
@@ -73,37 +76,55 @@ export const seeingTools = [
   }),
 
   tool({
+    name: 'list_faces',
+    description: 'Shows who is in a video or a picture on the timeline, with a number for every person. For hide_faces, when only some people should be hidden. Changes nothing.',
+    input: z.object({ clipId: id }),
+    title: ({ clipId }) => `Looking who is in "${nameOf(clipId)}"`,
+    async run({ clipId }, { signal }) {
+      const people = await peopleIn(clipId, signal);
+      const { asset } = footage(clipId);
+      if (!people.length) return NOBODY;
+      const pictures = await runTask({ title: `Pictures of the faces in ${asset.name}`, kind: 'analyze', assetId: asset.id, signal }, (work) => facePictures(asset, people.slice(0, 12).map(bestLook), work)).done;
+      return { text: `${plural(people.length, 'person', 'people')}, in the order of the pictures: ${people.map((p, i) => `${i + 1} (seen ${plural(p.seen.length, 'time')})`).join(', ')}. Somebody who was out of the picture for a while counts again.`, pictures, clipIds: [clipId] };
+    },
+  }),
+
+  tool({
     name: 'hide_faces',
     changes: true,
-    description: 'Finds the faces in videos and pictures and hides them wherever they go, so that nobody can be recognised: everybody, or only some people. To choose, call it with list first: it shows every person with a number. Say afterwards that a face that is turned away or very small can be missed, and that the person should watch it once.',
+    description: 'Finds the faces in videos and pictures and hides them wherever they go, so that nobody can be recognised: everybody, or only some people, with their numbers from list_faces. Say afterwards that a face that is turned away or very small can be missed, and that the person should watch it once.',
     input: z.object({
       clipIds,
-      list: z.boolean().default(false).describe('Changes nothing. Shows who is in the first of these clips, with numbers.'),
-      faces: z.array(z.number().int().min(1)).optional().describe('Numbers from the list, to hide only these people. One clip only.'),
+      faces: z.array(z.number().int().min(1)).min(1).optional().describe('Numbers from list_faces, to hide only these people. One clip only.'),
       style: z.enum(['blur', 'pixelate', 'cover']).default('blur'),
       strength: z.number().min(0).max(1).default(0.6),
     }),
-    title: ({ clipIds: ids, list }) => (list ? `Looking who is in "${nameOf(ids[0]!)}"` : `Hiding faces in ${ids.length > 1 ? plural(ids.length, 'clip') : `"${nameOf(ids[0]!)}"`}`),
-    async run({ clipIds: ids, list, faces, style, strength }, { how, signal }) {
-      const missed = 'Faces that are small, turned away or half covered are missed. follow_thing hides them too.';
-      if (list) {
-        const people = await peopleIn(ids[0]!, signal);
-        const { clip, asset } = footage(ids[0]!);
-        if (!people.length) return `No face was found. ${missed}`;
-        const pictures = await runTask({ title: `Pictures of the faces in ${asset.name}`, kind: 'analyze', assetId: asset.id, signal }, (work) => facePictures(asset, people.slice(0, 12).map(bestLook), work)).done;
-        return { text: `${plural(people.length, 'person', 'people')}, in the order of the pictures: ${people.map((p, i) => `${i + 1} (seen ${plural(p.seen.length, 'time')})`).join(', ')}. The same person counts again after having been out of the picture.`, pictures, clipIds: [clip.id] };
-      }
+    title: ({ clipIds: ids }) => `Hiding faces in ${ids.length > 1 ? plural(ids.length, 'clip') : `"${nameOf(ids[0]!)}"`}`,
+    async run({ clipIds: ids, faces, style, strength }, { how, signal }) {
       if (faces && ids.length > 1) throw new ApiFailure('invalid', 'The numbers belong to one clip.', 'Hide the faces of each clip in a call of its own.', 422);
       let count = 0;
       for (const clipId of ids) {
         const people = await peopleIn(clipId, signal);
         const wrong = faces?.find((n) => n > people.length);
-        if (wrong) throw new ApiFailure('not_found', `There is no face ${wrong}, only ${people.length}.`, 'Call it with list to see who is there.', 404);
+        if (wrong) throw new ApiFailure('not_found', `There is no face ${wrong}, only ${people.length}.`, 'Call list_faces to see who is there.', 404);
         const done = await hideFaces(clipId, { people: faces ? faces.map((n) => people[n - 1]!) : people, style: THEN[style], strength }, { run: how, signal });
         if (!done) throw new ApiFailure('refused', 'The faces could not be hidden.', 'Look at the clip again: it may have been changed or deleted meanwhile.', 409);
         count += done.people;
       }
-      return { text: count ? `${plural(count, 'face')} hidden. Look at a few moments.` : `No face was found. ${missed}`, clipIds: ids };
+      return { text: count ? `${plural(count, 'face')} hidden. Look at a few moments.` : NOBODY, clipIds: ids };
+    },
+  }),
+
+  tool({
+    name: 'find_camera_picture',
+    changes: true,
+    description: 'Finds the small camera picture in a recording of a screen, a game, slides or a call, and remembers where it is. camera_and_screen and the clip layout "screen" need to know. Free, and nothing leaves this computer. Look at a frame of the recording afterwards: the box can be wrong, or around something else that moves. Then correct it with camera in camera_and_screen.',
+    input: z.object({ assetId: id }),
+    title: ({ assetId }) => `Looking for the camera picture in "${short(getProject().assets[assetId]?.name ?? 'a recording', 32)}"`,
+    async run({ assetId }, { how, signal }) {
+      const found = await findCamera(assetId, { run: how, signal });
+      if (!found) return 'No small camera picture was found. Look at a frame: if there is one, pass where it is as camera in camera_and_screen.';
+      return `It begins at x ${found.x}, y ${found.y} from the top left, ${found.width} wide and ${found.height} high, as fractions of the recording.`;
     },
   }),
 

@@ -10,6 +10,7 @@ import { askCopilot, openLeft } from '../../state/view';
 import { mark } from '../../studios/clips/edits';
 import { linesOf } from '../../studios/clips/moments';
 import { Button, Empty, IconButton, Menu, NumberField, Popover, RightClick, Row, Tip, type MenuEntry } from '../../ui';
+import { mayTalk } from '../paper/lines';
 import { openPaper } from '../paper/PaperDialog';
 import { Panel } from './parts';
 import { Bleep } from './transcript/Bleep';
@@ -52,7 +53,7 @@ export function TranscriptPanel() {
       <Panel>
         {missing.length ? <div className={css.first}><h3>Edit the video by editing its text</h3><GetTimelineWords assets={missing} /></div>
           : loading ? <Empty title="Loading the words…" />
-          : <Empty icon={<TextSelect size={22} strokeWidth={1.6} />} title="Nobody speaks on the timeline yet." actions={<Button onClick={() => openLeft('media')}>Go to the media</Button>}>Put a video with speech on it. Its words appear here, and cutting a word cuts the video.</Empty>}
+          : <Empty icon={<TextSelect size={22} strokeWidth={1.6} />} title="Nobody speaks on the timeline yet." actions={<><Button onClick={() => openLeft('media')}>Go to the media</Button>{Object.values(project.assets).some(mayTalk) && <Button icon={<ListOrdered size={13} />} onClick={() => openPaper()}>Cut on paper</Button>}</>}>Put a video with speech on it. Its words appear here, and cutting a word cuts the video. Or choose lines from your recordings first.</Empty>}
       </Panel>
     );
   }

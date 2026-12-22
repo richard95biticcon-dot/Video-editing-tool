@@ -3,7 +3,6 @@ import { mergeRanges, packShake, type Appearance, type FaceBox, type Range, type
 import { CanvasSink, VideoSampleSink } from 'mediabunny';
 import { Refusal, serve, type Tell } from './calls';
 import { glance, greyOf, isCut, pyramid, type Grey, type Pyramid } from './flow';
-import type { Picture } from './pixels';
 import { ShakeMeter } from './shake';
 import { Tracker, type Lost, type Place } from './tracker';
 import { Trails } from './trails';
@@ -135,7 +134,7 @@ async function chase(frames: AsyncGenerator<Frame>, reader: Reader, mark: Omit<S
       if (place) note(frame.t, place);
       else {
         end = { t: frame.t, why: reader.cut(before, frame) ? 'cut' : tracker.lost! };
-        leaving = end.why === 'left' ? tracker.leaving(60) : [];
+        leaving = end.why === 'cut' ? [] : tracker.leaving(60);
         const next = leaving.shift();
         if (!next) break;
         note(frame.t, next);
@@ -225,32 +224,6 @@ const jobs = {
       if (shot) out[i] = await cut(shot.canvas, shot.canvas.width, shot.canvas.height, box);
       tell.progress(k / order.length, 'Taking pictures of the faces');
     }
-    return out;
-  },
-
-  /** Small copies of frames in their own colours, for measuring them. Without times it is a still. */
-  pictures: async (tell: Tell, { full, proxy }: Copies, times: readonly number[] | null, long: number): Promise<Picture[]> => {
-    const small = (from: CanvasImageSource, width: number, height: number): Picture => {
-      const scale = Math.min(1, long / Math.max(width, height));
-      const canvas = new OffscreenCanvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
-      const context = canvas.getContext('2d', { willReadFrequently: true })!;
-      context.imageSmoothingQuality = 'medium';
-      context.drawImage(from, 0, 0, canvas.width, canvas.height);
-      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
-      return tell.give({ width: canvas.width, height: canvas.height, data }, data.buffer);
-    };
-    if (!times) {
-      const still = await createImageBitmap(await (await fetch(full)).blob());
-      return [small(still, still.width, still.height)];
-    }
-    const film = await openFilm(proxy ?? full);
-    const out: Picture[] = [];
-    const wanted = [...times].sort((a, b) => a - b).map((t) => Math.min(film.end - 1e-3, Math.max(film.start, t)));
-    for await (const shot of new CanvasSink(film.track, { poolSize: 1 }).canvasesAtTimestamps(wanted)) {
-      if (shot) out.push(small(shot.canvas, shot.canvas.width, shot.canvas.height));
-      tell.progress(out.length / wanted.length, 'Looking at the picture');
-    }
-    if (!out.length) throw refusal();
     return out;
   },
 };

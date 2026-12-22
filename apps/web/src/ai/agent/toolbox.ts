@@ -12,11 +12,12 @@ import { makingTools } from './making';
 import { readingTools } from './reading';
 import { recordingTools } from './recording';
 import { resultTools } from './results';
+import { seeingTools } from './seeing';
 import { shelfTools } from './shelf';
 import { soundTools } from './sound';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...aroundTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...aroundTools, ...seeingTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**

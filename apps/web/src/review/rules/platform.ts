@@ -63,7 +63,7 @@ const shape: Rule = (c) => {
   const names = listed(homeless.map(appName));
   return [{
     id: 'no-slot', severity: 'tip', area: 'platform', title: `${names} ${homeless.length > 1 ? 'do' : 'does'} not take this shape`, detail: `This video is ${named}. ${wanted ? `Make a ${wanted} version for ${names} as well.` : ''}`.trim(),
-    ...(wanted ? { fix: { label: `Make a ${wanted} version`, edits: [{ name: 'duplicate_sequence', input: { sequenceId: seq.id, name: `${seq.name} ${wanted}`, aspect: wanted as '9:16', activate: false } }] } } : {}),
+    ...(wanted ? { fix: { label: `Make a ${wanted} version`, edits: [{ name: 'duplicate_sequence', input: { sequenceId: seq.id, aspect: wanted as '9:16', activate: false } }] } } : {}),
   }];
 };
 

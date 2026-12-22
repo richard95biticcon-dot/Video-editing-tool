@@ -145,9 +145,9 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
             <p><b>{file || 'Pasted cells'}</b><small>{plural(table.rows.length, 'row')}, {plural(table.columns.length, 'column')}</small></p>
             <Button size="sm" onClick={() => useTable.setState({ table: null, file: '' })}>Other table</Button>
           </div>
+          <Columns matches={matches} columns={table.columns} onChoose={(field, column) => setByHand({ ...byHand, [fieldKey(field)]: column })} />
           <Texts seq={seq} columns={table.columns} onLook={setLook} />
           <Pictures seq={seq} columns={table.columns} matches={matches} onLook={setLook} />
-          <Columns matches={matches} columns={table.columns} onChoose={(field, column) => setByHand({ ...byHand, [fieldKey(field)]: column })} />
           <Field label={`Name of each ${kind}`} hint="A column in curly brackets is filled in here too.">{(id) => <Input id={id} value={name} maxLength={200} placeholder={`${seq.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0])?.name ?? 'Name'}}`} onChange={(e) => setName(e.target.value)} />}</Field>
         </div>
         <div className={css.out}>

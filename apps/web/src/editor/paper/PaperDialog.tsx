@@ -15,7 +15,7 @@ import { byName } from '../panels/media/listing';
 import { voicesIn } from '../panels/transcript/voices';
 import { chooseLines } from './choose';
 import { Cut } from './Cut';
-import { hasPicture, heardIn, isUsed, mayTalk, rowsOf, scriptOf, type Entry } from './lines';
+import { hasPicture, heardIn, isUsed, keepRows, mayTalk, rowsOf, scriptOf, type Entry, type Row } from './lines';
 import { hear, stopHearing } from './listening';
 import css from './paper.module.css';
 import { Said } from './Said';
@@ -40,6 +40,12 @@ function tellApart(ids: string[]): { recordings: string[]; footage: string[] } {
   return { recordings: files.filter(mayTalk).map((a) => a.id), footage: files.filter((a) => !mayTalk(a) && hasPicture(a)).map((a) => a.id) };
 }
 
+/** What there is to choose from when nobody named files: whoever is heard on the timeline, or before there is one, every recording that has been read. */
+function atHand(): string[] {
+  const heard = spokenAssets();
+  return heard.length ? heard : Object.values(getProject().assets).flatMap((a) => (a.hasTranscript && mayTalk(a) ? a.id : []));
+}
+
 /** Whether the last edit was about the list. Undo must not reach past it, to things that this window covers. */
 const aboutPaper = (patches: { path: (string | number)[] }[] | undefined): boolean => Boolean(patches?.length) && patches!.every(({ path }) => path[0] === 'paper' || path[0] === 'updatedAt');
 
@@ -50,7 +56,7 @@ function PaperDialog({ ids }: { ids: string[] }) {
   const ready = useApp((s) => s.settings?.providers.some((p) => p.id === 'anthropic' && p.hasKey) ?? false);
   const { assets, fixes, people, voices, brand } = project;
   const paper = useMemo(() => (project.paper ?? NONE).filter((l) => assets[l.assetId]), [project.paper, assets]);
-  const [files, setFiles] = useState(() => tellApart(ids.length ? ids : spokenAssets()));
+  const [files, setFiles] = useState(() => tellApart(ids.length ? ids : atHand()));
   const footage = files.footage.flatMap((id) => assets[id] ?? []);
   const shown = [...new Set([...files.recordings, ...paper.map((l) => l.assetId)])].filter((id) => assets[id]).join(' ');
   const scripts = useMemo(() => shown.split(' ').flatMap((id) => scriptOf(project, id, transcripts) ?? []), [shown, assets, fixes, people, voices, brand.spellings, transcripts]);
@@ -70,7 +76,8 @@ function PaperDialog({ ids }: { ids: string[] }) {
   const pieces = useMemo(() => piecesOf(project, transcripts, paper, how), [paper, transcripts, fixes, brand.spellings, how.maxPause, how.stumbles]);
   const seconds = pieces.reduce((sum, p) => sum + p.end - p.start, 0);
   const heard = useMemo(() => heardIn(pieces, paper), [pieces, paper]);
-  const rows = useMemo(() => rowsOf(paper, scripts, heard), [paper, scripts, heard]);
+  const drawn = useRef<Row[]>([]);
+  const rows = useMemo(() => (drawn.current = keepRows(drawn.current, rowsOf(paper, scripts, heard))), [paper, scripts, heard]);
   const lines = scripts.reduce((n, s) => n + s.lines.length, 0);
 
   const write = (entries: Entry[]) => run('set_paper_cut', { lines: entries });
@@ -84,11 +91,11 @@ function PaperDialog({ ids }: { ids: string[] }) {
   const suggest = (from = scripts) => {
     const done = run('first_cut', { assetIds: from.filter((s) => s.lines.length).map((s) => s.asset.id), build: false });
     if (!done) return;
-    const { lines: used, dropped } = done.output;
+    const { lines: used, leftOut } = done.output;
     const silent = scripts.filter((s) => s.read && !s.lines.length && hasPicture(s.asset)).map((s) => s.asset.id);
     setAfter(null);
     setFiles((f) => ({ recordings: f.recordings.filter((id) => !silent.includes(id)), footage: [...new Set([...f.footage, ...silent])] }));
-    setNote({ text: `${plural(used, 'line')} in the order they were recorded. ${dropped.length ? `${plural(dropped.length, 'line')} left out, with the reason. Take back what you need.` : 'Nothing was said twice.'}${paper.length ? ' Undo brings back the list you had before.' : ''}` });
+    setNote({ text: `${plural(used, 'line')} in the order they were recorded. ${leftOut ? `${plural(leftOut, 'line')} left out, with the reason. Take back what you need.` : 'Nothing was said twice.'}${paper.length ? ' Undo brings back the list you had before.' : ''}` });
   };
 
   const begin = async (kind: 'words' | 'claude', job: (signal: AbortSignal) => Promise<void>) => {

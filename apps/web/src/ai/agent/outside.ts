@@ -179,6 +179,7 @@ async function perform(callId: string, client: string, name: string, input: unkn
     edit: (command, data) => runByName(command, data, how),
     approve: (title, lines) => askPerson(callId, title.replace(/^./, (c) => c.toUpperCase()), lines, signal),
     propose: () => Promise.reject(planFirst()),
+    waitsFor: (what) => tellServer({ type: 'waiting', callId, what }),
     held: () => false,
     startOver: () => undoGroup(group),
   };

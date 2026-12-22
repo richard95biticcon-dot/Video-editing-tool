@@ -34,6 +34,14 @@ describe('names in an ad account', () => {
     expect(find('Broad | your pan is lying to you | v3')).toBe('Halden pan · PAS · H1 · 9:16');
   });
 
+  it('are found for the version they name, when an ad was built twice', () => {
+    const { e, build, script } = ads();
+    const scriptId = script('PAS');
+    build(scriptId);
+    expect(build(scriptId)[0]!.name).toBe('Halden pan · PAS · H1 · 9:16 v2');
+    expect(['H1 9x16', 'H1 9x16 v2', 'Halden pan · PAS · H1 · 9x16 v2.mp4'].map(nameOf(e))).toEqual(['Halden pan · PAS · H1 · 9:16', 'Halden pan · PAS · H1 · 9:16 v2', 'Halden pan · PAS · H1 · 9:16 v2']);
+  });
+
   it('stay open when they could be more than one ad', () => {
     expect(find('9:16 video')).toBeNull();
     expect(find('H11 9:16')).toBeNull();
@@ -43,6 +51,37 @@ describe('names in an ad account', () => {
     build(script('Story'));
     expect(nameOf(e)('H1 9:16')).toBeNull();
     expect(nameOf(e)('Story H1 9:16')).toBe('Halden pan · Story · H1 · 9:16');
+  });
+});
+
+describe('names of ads', () => {
+  it('differ, even when two scripts make the same argument', () => {
+    const { e, build, script } = ads();
+    build(script('PAS'));
+    const second = build(script('PAS')).map((s) => s.name);
+    expect(second[0]).toBe('Halden pan · PAS · H1 · B2 · 9:16');
+    build(e.project.ad.scripts[0]!.id);
+    const names = Object.values(e.project.sequences).map((s) => s.name);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('end between two words', () => {
+    const { e, build, script } = ads();
+    e.run('set_product', { name: 'Halden 26 cm carbon steel frying pan with lid' });
+    expect(build(script('PAS'))[0]!.name).toBe('Halden 26 cm carbon steel frying pan · PAS · H1 · 9:16');
+  });
+
+  it('say the shape that an ad has', () => {
+    const { e, build, script } = ads();
+    const { sequenceId } = build(script('PAS'))[0]!;
+    const copy = (input: object) => e.run<{ name: string }>('duplicate_sequence', { sequenceId, ...input }).name;
+    expect([copy({ aspect: '4:5' }), copy({ aspect: '4:5' }), copy({}), copy({ aspect: '9:16' })]).toEqual(
+      ['Halden pan · PAS · H1 · 4:5', 'Halden pan · PAS · H1 · 4:5 2', 'Halden pan · PAS · H1 · 9:16 copy', 'Halden pan · PAS · H1 · 9:16 copy 2']);
+    e.run('set_sequence', { sequenceId, aspect: '1:1' });
+    expect(e.project.sequences[sequenceId]!.name).toBe('Halden pan · PAS · H1 · 1:1 2');
+    e.run('set_sequence', { sequenceId, name: 'Sale 11:15', aspect: '16:9' });
+    e.run('set_sequence', { sequenceId, aspect: '1:1' });
+    expect(e.project.sequences[sequenceId]!.name).toBe('Sale 11:15');
   });
 });
 

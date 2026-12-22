@@ -11,22 +11,22 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Group | Built | Partly | Not yet | Left out |
 | - | -: | -: | -: | -: |
-| [Media and ingest](#media-and-ingest) | 13 | 9 | 5 | 3 |
-| [Timeline editing](#timeline-editing) | 27 | 4 | 7 | 0 |
+| [Media and ingest](#media-and-ingest) | 14 | 10 | 3 | 3 |
+| [Timeline editing](#timeline-editing) | 29 | 4 | 5 | 0 |
 | [Trimming](#trimming) | 12 | 4 | 1 | 0 |
 | [Speed and time](#speed-and-time) | 6 | 2 | 2 | 0 |
 | [Transform and layout](#transform-and-layout) | 12 | 3 | 3 | 0 |
 | [Compositing, masks and keying](#compositing-masks-and-keying) | 6 | 4 | 5 | 3 |
 | [Color](#color) | 9 | 3 | 4 | 2 |
-| [Effects](#effects) | 8 | 3 | 4 | 1 |
-| [Transitions](#transitions) | 5 | 2 | 1 | 0 |
-| [Titles and graphics](#titles-and-graphics) | 14 | 3 | 6 | 0 |
-| [Captions](#captions) | 12 | 3 | 2 | 0 |
-| [Audio](#audio) | 15 | 6 | 7 | 3 |
-| [AI assist](#ai-assist) | 22 | 8 | 1 | 0 |
+| [Effects](#effects) | 9 | 3 | 3 | 1 |
+| [Transitions](#transitions) | 6 | 2 | 0 | 0 |
+| [Titles and graphics](#titles-and-graphics) | 18 | 2 | 3 | 0 |
+| [Captions](#captions) | 13 | 2 | 2 | 0 |
+| [Audio](#audio) | 17 | 6 | 5 | 3 |
+| [AI assist](#ai-assist) | 23 | 7 | 1 | 0 |
 | [Generative](#generative) | 14 | 4 | 2 | 0 |
-| [Export and delivery](#export-and-delivery) | 13 | 3 | 4 | 1 |
-| [Project and workflow](#project-and-workflow) | 6 | 8 | 6 | 0 |
+| [Export and delivery](#export-and-delivery) | 14 | 2 | 4 | 1 |
+| [Project and workflow](#project-and-workflow) | 8 | 6 | 6 | 0 |
 | [Shortcuts](#shortcuts) | 4 | 0 | 5 | 0 |
 | **All 345** | **195** | **70** | **67** | **13** |
 
@@ -41,7 +41,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Stills with transparency, SVG, layered files | Logos, cut-outs, packaging art | PNG, WebP, SVG, photos from an iPhone (HEIC). Photoshop files come in as one picture, without their layers |  | must | Partly |
 | Import from a link | Paste a YouTube, Drive or podcast link | A direct link to a file, or a path on this computer. YouTube and Drive pages are not | The copilot fetches a link you give it | should | Partly |
 | Product page import | Reads name, price, images, claims and reviews from a store page | Ads studio: paste the address of the page | Claude fills in name, price, claims, reviews and pictures; you say yes to each | must | Built |
-| Brand and product library across projects | Reuse logos, packshots, music | Each project has its own brand kit and product |  | should | Not yet |
+| Brand and product library across projects | Reuse logos, packshots, music | Brand kits, logos, titles, caption styles and other pieces are kept for every project ("Yours"). Products are not yet | `use_from_shelf`, `save_to_shelf` | should | Partly |
 | Proxy media | Light copies for smooth scrubbing | Automatic |  | must | Built |
 | Export from originals | Swaps proxies for full quality at render | Automatic |  | must | Built |
 | Bins and folders | Organize media | Folders in the library | Sorts media into folders | must | Built |
@@ -55,7 +55,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Slate reading | Reads clapperboards | Film-set workflow; clip and ad footage is rarely slated |  | - | Left out |
 | Relink missing media | Repairs moved or renamed files | Use another file instead |  | should | Built |
 | Waveforms, thumbnails, hover scrub | See sound and picture at a glance | Move over a tile to skim it |  | must | Built |
-| Sync separate sound to picture | Lines up a lapel mic or second camera by waveform |  |  | should | Not yet |
+| Sync separate sound to picture | Lines up a lapel mic or second camera by waveform | Select the clips, right-click, Line up by sound. It says how sure it is, and moves nothing that does not fit | `line_up_recordings` | should | Built |
 | Source viewer with in and out, subclips | Pick the good part before it reaches the timeline | In and out points. Named subclips are not there |  | must | Partly |
 | Stock library | Footage, music, images | Free stock tab: Pexels and Pixabay, with your keys | Finds stock for a line of the script | should | Built |
 | Record camera, screen, voice | Capture inside the app | Voice. Camera and screen are not recorded here |  | should | Partly |
@@ -97,8 +97,8 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Sequence index | Searchable list of every edit | Search the script instead |  | could | Not yet |
 | Storyboard or beat view | The ad as cards: hook, problem, demo, proof, offer | Ads studio, script and storyboard | Claude writes it | should | Built |
 | Undo, redo, history panel | Step back through everything | With a list of steps | One step per request | must | Built |
-| Multicam sync | Groups angles by sound or timecode |  |  | should | Not yet |
-| Angle viewer, live switching | Cut between cameras while playing |  |  | could | Not yet |
+| Multicam sync | Groups angles by sound or timecode | Select the recordings, right-click, Cut between these cameras: whoever speaks is shown. By sound, not by timecode | `cut_between_cameras` | should | Built |
+| Angle viewer, live switching | Cut between cameras while playing | Inspector, Cameras: what every camera filmed at this moment. Press one, also while it plays | `show_camera` | could | Built |
 | AI speaker switching | Cuts to whoever is talking |  |  | should | Not yet |
 | Beat detection | Marks music beats for cutting | Beats show on music | `snap_cuts_to_beat` | should | Built |
 | Grouping | Treat several clips as one | Link | `link_clips` | should | Built |
@@ -154,7 +154,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Aspect presets | 9:16, 4:5, 1:1, 16:9 | 9:16, 4:5, 1:1, 16:9, 2:3 | Makes a version in every shape | must | Built |
 | Auto reframe | Follows the subject into a new shape | Follow people | `auto_reframe`, free in the browser | must | Built |
 | Active-speaker framing | Crops to whoever is talking; stacks when two talk | Follows whoever is speaking when several faces are found; two faces can be split | Clips studio | must | Partly |
-| Split, stack, picture-in-picture | Two or more pictures at once | Place clips by the nine-point grid; split layouts in the Clips studio | `set_clip` | must | Built |
+| Split, stack, picture-in-picture | Two or more pictures at once | Place clips by the nine-point grid; split layouts in the Clips studio. For a screen recording with a small camera picture in it: Inspector, Camera and screen shows the two apart, each large | `set_clip`, `camera_and_screen`, `find_camera_picture` | must | Built |
 | Screen plus face | Demo on top, presenter below | Two tracks and the grid | Asked for in words | should | Partly |
 | Blurred or colored fill | Fills the space around wide footage | Background: blur or colour | `set_clip` | must | Built |
 | Platform safe-zone overlay | Shows where app buttons cover the picture | Eye menu above the timeline | Titles and captions keep clear by themselves | must | Built |
@@ -222,7 +222,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Effect stack | Reorder, bypass, remove | Order, switch off, remove | `set_effect` | must | Built |
 | Keyframe any setting, with easing | Animate effects over time | Every number | `set_keyframes` | must | Built |
 | Graph editor | Shape motion by curve | Curve editor for every step | `set_keyframes` with easing | should | Built |
-| Saved effect presets | Reuse a look |  |  | should | Not yet |
+| Saved effect presets | Reuse a look | Looks and sets of effects are kept under "Yours" in the Effects panel | `save_to_shelf`, `use_from_shelf` | should | Built |
 | In, out and loop animations | One-click entrances and exits | 26 motions | `set_motion` | must | Built |
 | Blur a face or number plate | Privacy | Pixelate or blur with a mask; it does not follow | `add_effect` | should | Partly |
 | Social effects | Glitch, shake, VHS, light leak | Glitch, shake, VHS, light leak | `add_effect` | should | Built |
@@ -246,7 +246,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Fix missing handles | Fills frames that do not exist | The last frame is held |  | could | Partly |
 | Generated transition between two shots | AI move from the last frame to the next first frame | Generate with a first and last frame | Animate models | could | Partly |
 | Audio crossfade | No clicks at cuts | Automatic with a transition; fades by hand | `set_transition` | must | Built |
-| Transition with matched sound | Whoosh on the whip | Add a whoosh from the sounds |  | should | Not yet |
+| Transition with matched sound | Whoosh on the whip | Sound row under Cuts: a whoosh, click or hit whose loudest moment falls on the cut | `cut_sound` | should | Built |
 
 ## Titles and graphics
 
@@ -255,19 +255,19 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Text layers | Titles anywhere | 15 styles | `add_text` | must | Built |
 | Own fonts | Upload brand fonts | Add a .ttf, .otf or .woff2 file | Uses them by name | must | Built |
 | Shapes and lines | Boxes, arrows, bars | Rectangle, circle, arrow, star, line, progress bar | `add_shape` | must | Built |
-| Templates with editable fields | Prebuilt graphics | Styles in your brand | `add_text` | should | Built |
+| Templates with editable fields | Prebuilt graphics | Title styles and eleven graphics, every word and colour can be changed | `add_text`, `add_card`, `set_card` | should | Built |
 | Lower thirds | Name and role | Name and role | `add_text` | should | Built |
 | Animated text | Words that move | In, out and loop | `set_motion` | must | Built |
-| Brand kit | Fonts, colors and logo applied everywhere | Logo, colours, fonts, tone, words to avoid, spellings | Used in everything it writes and makes | must | Built |
+| Brand kit | Fonts, colors and logo applied everywhere | Logo, colours, fonts, tone, words to avoid, spellings. Several kits can be kept, one of them for new projects | Used in everything it writes and makes; `use_from_shelf` | must | Built |
 | Linked styles | Change once, update every title |  |  | should | Not yet |
 | Hook headline | Big line for the first 3 seconds | Hook styles and 79 hook patterns | Writes them for this video | must | Built |
 | End card and call to action | Button, offer, logo, web address | Button, end card, website | Part of every ad it builds | must | Built |
-| Price and offer badges | "$29 today only" | Price and offer badges | `add_text` | should | Built |
+| Price and offer badges | "$29 today only" | Price and offer badges, and a price that drops | `add_text`, `add_card` | should | Built |
 | Progress bar | Shows time left | Elements | `add_shape` | could | Built |
-| Audiogram | A moving waveform for a recording with no video |  |  | could | Not yet |
-| Countdown timer | Urgency or steps |  |  | could | Not yet |
-| Social post mock-ups | Comment bubble, chat, review card |  |  | should | Not yet |
-| Before and after | Split screen with a moving divider | Two pictures with a mask | Asked for in words | should | Partly |
+| Audiogram | A moving waveform for a recording with no video | Elements, Sound wave. The Clips studio makes whole clips from sound-only recordings | `add_card`, `build_clips` | could | Built |
+| Countdown timer | Urgency or steps | As a ring, a clock, or the days to a date | `add_card` | could | Built |
+| Social post mock-ups | Comment bubble, chat, review card | Comment, review, chat, notification, search bar and poll | `add_card` | should | Built |
+| Before and after | Split screen with a moving divider | Elements, Before and after: two clips or pictures with a line that moves between them | `before_after` | should | Built |
 | Callouts, arrows, highlights | Point at a feature | Arrows and circles | `add_shape` | should | Built |
 | Layouts that adapt to shape | Titles stay pinned when 9:16 becomes 1:1 | A version in another shape moves text and people to fit | `duplicate_sequence` with a shape | must | Built |
 | Fill from a spreadsheet | One template, many rows |  |  | should | Not yet |
@@ -285,7 +285,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Word-level timing | Each word has its own time | Automatic from the transcript | Always | must | Built |
 | Spoken-word highlight | The current word lights up | Styles with a moving highlight | `set_caption_style` | must | Built |
 | Single-word captions | One word at a time | Words per caption: 1 | `set_caption_style` | must | Built |
-| Caption style presets | Looks that can be saved | Ready-made styles, every setting can change, your brand sets the colours. Own styles cannot be saved by name | `set_caption_style` | must | Partly |
+| Caption style presets | Looks that can be saved | Ready-made styles, and your own under a name in every project. The studios offer only the ready-made ones | `set_caption_style`, `save_to_shelf`, `use_from_shelf` | must | Built |
 | Keyword emphasis, emoji | Colors or enlarges key words | Pick out words. Emoji are not drawn from a set | `add_captions` picks the words | must | Partly |
 | Speaker colors | One color per person |  |  | should | Not yet |
 | Keep clear of faces, product, app buttons | Captions move when they would cover something | Moves clear of app buttons; and of faces after "Follow people" looked at the video | Same | must | Built |
@@ -308,7 +308,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Equalizer | Shapes tone | Three bands | `set_audio` | should | Built |
 | Compressor, limiter, gate | Evens out level | "Even out" on a clip, limiter on the whole video | `set_audio` | must | Built |
 | Noise removal, voice isolation | Cleans up speech | Clean up the voice: a simple filter, or a paid service | clean-voice | must | Built |
-| De-reverb, de-ess | Reduces room echo and harsh S sounds | The paid voice service removes room sound |  | should | Not yet |
+| De-reverb, de-ess | Reduces room echo and harsh S sounds | Inspector, Sound, Repair, in this browser. Harsh S sounds go; of the echo mostly what rings on after words. The paid voice service removes more | `set_audio` | should | Partly |
 | One-click studio voice | All the speech fixes at once | One switch for cleaning, one for evening out | Asked for in words | should | Partly |
 | Auto ducking | Music drops under speech | Music drops under speech, amount per track | `set_track` | must | Built |
 | Loudness normalization | Consistent playback level | -14 LUFS and -1 dBTP on export | Always | must | Built |
@@ -328,8 +328,8 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Split voice, music, effects | Separates a mixed track |  |  | should | Not yet |
 | Separate overlapping voices | Two people on one track |  |  | could | Not yet |
 | Fix a word by typing | Replaces a misread word in the same voice |  |  | should | Not yet |
-| Sync drift correction | Fixes long recordings that slip out of sync |  |  | should | Not yet |
-| Automatic mix | Balances everything in one click | Ducking, evening out, loudness | Asked for in words | should | Partly |
+| Sync drift correction | Fixes long recordings that slip out of sync | Evened out while lining up by sound | `line_up_recordings` | should | Built |
+| Automatic mix | Balances everything in one click | Mixer, Balance everything: listens to every sound and sets its volume. Ducking, evening out, loudness | `balance_sound` | should | Built |
 | VST plug-ins | Third-party audio tools | Costly to host; the built-in chain covers speech and ads |  | - | Left out |
 | Surround and spatial sound | 5.1, Atmos | Feeds play in stereo or mono |  | - | Left out |
 | Dialogue replacement, foley | Film sound tools | Film post-production workflow |  | - | Left out |
@@ -362,7 +362,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Eye-contact correction | Turns eyes to the camera |  |  | could | Not yet |
 | Quality check before export | A second look for mistakes | Before export | `check_video`: Claude looks at the finished frames | must | Built |
 | Claims and ad-policy check | Flags risky wording | Before export and while writing | Same | should | Built |
-| Saved recipes | Reuse a whole editing setup | Style recipe of a clip project |  | should | Partly |
+| Saved recipes | Reuse a whole editing setup | Templates keep the style recipe, the brand and the settings of the studios | `save_to_shelf` | should | Built |
 | Match a reference video's style | Pace, captions, color |  | Attach the reference and describe what to match | could | Partly |
 | Batch operations | The same change over many clips | Select many, change once; combine as one undo | Same | should | Built |
 | Outside agents over MCP | Claude or ChatGPT can drive the editor | Settings, Other assistants: switch it on, copy one command | All tools of the copilot, for Claude Code, the Claude app and anything else that starts a local MCP server | should | Built |
@@ -416,7 +416,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Save a still | Cover image or packshot | Camera button, or Export |  | should | Built |
 | Pre-flight check | Length, size, safe zone, loudness, license, disclosure | Length, size, safe zones, loudness, claims, rights, notices | `check_video` | must | Built |
 | GIF or WebP | Short loops | GIF |  | could | Built |
-| Audio only, separate stems | Voice, music and effects apart | Sound as WAV or MP3. No separate stems |  | could | Partly |
+| Audio only, separate stems | Voice, music and effects apart | Sound as WAV or MP3, and voice, music and effects as files of their own | `export_video` | could | Built |
 | Review link | Share for comments |  |  | should | Not yet |
 | HDR, IMF, cinema packages | Broadcast and film delivery | Clips and ads never need it |  | - | Left out |
 | Export a range | In to out only | In to out |  | should | Built |
@@ -426,13 +426,13 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
 | Autosave, crash recovery | Never lose work | Every change; a copy every few minutes |  | must | Built |
-| Named versions | Save, compare, restore | Earlier versions by time, not by name |  | should | Partly |
-| Project templates | Start from a prepared project | Copy a project |  | should | Partly |
+| Named versions | Save, compare, restore | Name one, add a note, look at it, bring it back or open it as a copy | `save_version`, `get_versions` | should | Built |
+| Project templates | Start from a prepared project | Save any project as a template, with its media or with empty places | `save_to_shelf` | should | Built |
 | Linked variants | Change the body once; every hook version updates | Build the ads again from the changed script. Ads already built do not change by themselves | `build_ads` | should | Partly |
 | Comments and approval | Client feedback on a frame |  |  | should | Not yet |
 | Two people editing at once | Live co-editing |  |  | could | Not yet |
 | Roles and permissions | Viewer, editor, admin |  |  | could | Not yet |
-| Client workspaces | Keeps brands apart | One brand kit per project |  | should | Partly |
+| Client workspaces | Keeps brands apart | Several brand kits are kept, one per project. No separate workspaces | `use_from_shelf` | should | Partly |
 | Works on local files | No upload needed to start | Nothing is uploaded |  | should | Built |
 | Archive, collect files | Packs a project for storage | "Save as one file": timelines, named versions and all media, linked files too, in one .cutroom file, with or without the working copies. Opens on the start page of any computer. It is a TAR archive that other programs can unpack |  | could | Built |
 | Panel layouts | Arrange the workspace | Every panel can be resized or closed |  | should | Partly |

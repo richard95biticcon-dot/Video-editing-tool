@@ -7,6 +7,7 @@ import { askCopilot, openGenerate, openLeft, setView, showInLibrary } from '../.
 import { openSearch } from '../../search/store';
 import type { MenuEntry } from '../../ui';
 import { recordingEntries } from '../cameras/actions';
+import { partEntries } from '../cameraScreen';
 import { addMarker, canPaste, copiedClips, copy, cut, duplicate, extendToPlayhead, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
 import { gapAt } from '../where';
@@ -54,6 +55,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     clip.kind === 'video' && !many && { label: 'Freeze this frame', shortcut: 'edit.freeze', disabled: !inside, why: 'The playhead is not inside this clip.', run: freeze },
     clip.kind === 'video' && asset?.hasAudio && !clip.linkId && !many && { label: 'Detach audio', shortcut: 'edit.detach', run: () => void run('detach_audio', { clipId: clip.id }) },
     ...recordingEntries(clip, ids),
+    partEntries(ids),
     clip.kind !== 'audio' && { label: joined ? 'Transition from previous clip' : 'Fade or wipe in', items: transitionEntries((type) => void run('set_transition', { clipIds: ids, type }), clip.transitionIn?.type) },
     'line',
     many && { label: 'Group', run: () => void run('link_clips', { clipIds: ids, action: 'group' }) },

@@ -95,7 +95,7 @@ export function Timeline() {
     endDrag();
   };
 
-  const entries = (): MenuEntry[] => (menuAt.current ? menuFor(menuAt.current.target, menuAt.current.x, (track) => trackMenu(track, () => document.querySelector<HTMLElement>(`[data-track-header="${track.id}"] [title]`)?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })))) : []);
+  const entries = (): MenuEntry[] => (menuAt.current ? menuFor(menuAt.current.target, menuAt.current.x, trackMenu) : []);
 
   return (
     <section className={css.timeline} aria-label="Timeline" data-tool={tool} style={{ '--header': `${HEADER}px` } as CSSProperties}>

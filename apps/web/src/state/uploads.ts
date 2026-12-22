@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { isPack } from '../pack/open';
-import { showError, toast } from './app';
+import { showError, toast, useApp } from './app';
 import { getProject, importAssets, useProjectStore } from './project';
 
 export interface Upload {
@@ -13,6 +13,8 @@ export interface Upload {
   progress: number;
   status: 'waiting' | 'sending' | 'failed';
   error?: string;
+  /** Only because the server was gone. It is sent again as soon as that is back. */
+  waits?: boolean;
   retry?: () => void;
   cancel: () => void;
 }
@@ -20,7 +22,14 @@ export interface Upload {
 export const useUploads = create<{ items: Upload[] }>(() => ({ items: [] }));
 const set = useUploads.setState;
 const patch = (id: number, fields: Partial<Upload>) => set((s) => ({ items: s.items.map((u) => (u.id === id ? { ...u, ...fields } : u)) }));
-export const dismissUpload = (id: number): void => set((s) => ({ items: s.items.filter((u) => u.id !== id) }));
+const drop = (id: number): void => set((s) => ({ items: s.items.filter((u) => u.id !== id) }));
+/** Whoever waits for the file is told that it will not come. */
+export const dismissUpload = (id: number): void => useUploads.getState().items.find((u) => u.id === id)?.cancel();
+
+const sendAgain = (which: (upload: Upload) => boolean): void => {
+  for (const upload of useUploads.getState().items) if (upload.status === 'failed' && which(upload)) upload.retry?.();
+};
+useApp.subscribe(({ connected }, before) => { if (connected && !before.connected) sendAgain((u) => u.waits === true); });
 
 export interface PickedFile {
   file: File;
@@ -61,7 +70,7 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
       let abort = new AbortController();
       const cancel = () => {
         abort.abort();
-        dismissUpload(id);
+        drop(id);
         resolve([]);
       };
       const send = async (): Promise<void> => {
@@ -70,7 +79,7 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
         try {
           if (await isPack(file)) {
             skipped.push({ name: file.name, reason: 'It is a whole project. Go to the start page and open it there.' });
-            dismissUpload(id);
+            drop(id);
             resolve([]);
             return;
           }
@@ -80,7 +89,7 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
           });
           if (useProjectStore.getState().project?.id === projectId) importAssets(result.assets, result.bins);
           skipped.push(...result.skipped);
-          dismissUpload(id);
+          drop(id);
           resolve(result.assets);
         } catch (error) {
           if ((error as Error).name === 'AbortError') return;
@@ -88,15 +97,18 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
           if (failure.code === 'unsupported') {
             // One line per folder of documents is enough; see the summary below.
             skipped.push({ name: file.name, reason: failure.message });
-            dismissUpload(id);
+            drop(id);
             resolve([]);
             return;
           }
+          const waits = failure.code === 'offline';
+          // One message for all of them. While the server is gone, the page says so already.
+          if (!waits && !useUploads.getState().items.some((u) => u.status === 'failed')) toast(`"${file.name}" could not be added.`, { tone: 'error', detail: [failure.message, failure.hint].filter(Boolean).join(' '), action: { label: 'Try again', run: () => sendAgain(() => true) } });
           patch(id, {
-            status: 'failed', error: failure.message,
+            status: 'failed', error: failure.message, waits,
             retry: () => {
               abort = new AbortController();
-              patch(id, { status: 'waiting' });
+              patch(id, { status: 'waiting', error: undefined });
               queue.push(send);
               pump();
             },

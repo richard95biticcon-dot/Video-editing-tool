@@ -40,6 +40,14 @@ describe('finding', () => {
     expect(found('blur nonsense')).toEqual([]);
   });
 
+  it('does not stumble over small words, but counts them where they are', () => {
+    expect(found('how do i blur')).toEqual(['Gaussian blur', 'Zoom blur']);
+    expect(found('on the interview')).toEqual(['Café interview.mp4']);
+    expect(ranked('fade in', [item('Fade: goes out'), item('Fade: comes in')]).map((i) => i.label)).toEqual(['Fade: comes in', 'Fade: goes out']);
+    // Alone it does not bring up everything.
+    expect(found('the')).toHaveLength(3);
+  });
+
   it('forgives left out letters, but only from the first letter of a word on', () => {
     expect(found('dslv')).toContain('Dissolve');
     expect(found('zb')).toEqual(['Zoom blur']);

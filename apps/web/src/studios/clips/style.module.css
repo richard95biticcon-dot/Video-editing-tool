@@ -96,6 +96,11 @@
 .line {
   stroke: var(--bg-3);
 }
+.lines {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1.6;
+}
 .sheet {
   fill: var(--bg-4);
 }
@@ -111,6 +116,17 @@
 }
 .people > [role='progressbar'] {
   width: 70px;
+}
+.people > span {
+  display: grid;
+  gap: 6px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-2);
 }
 .slider {
   display: grid;

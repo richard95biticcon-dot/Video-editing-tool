@@ -6,7 +6,7 @@ import { clipSize, type Size } from './layout';
 import { chainMaps, pictureInBox, pictureOnCanvas, spotOnCanvas, type Spot } from './picture';
 import { readProperty, writeProperty } from './properties';
 import { exactFps } from './time';
-import { positionOfSourceTime, sourceTimeAt } from './timeline';
+import { sourceTimeAt } from './timeline';
 import type { Clip, Keyframe, Track } from './types';
 
 /** Where something was in one frame. `t` is when that frame begins, in seconds of the file. */
@@ -115,7 +115,8 @@ export function momentsOf(clip: Clip, paths: readonly string[], gone: ReadonlySe
   });
 }
 
-/** Sizes of a place to hide or to cut out, with some room around it. */
+/** How much larger than the thing itself a place to hide or to cut out is, so that its edge is covered as well. */
+export const ROOMY = 1.15;
 export const grown = <S extends Spot>(spot: S, by: number): S => ({ ...spot, width: spot.width * by, height: spot.height * by });
 
 /** Where a mask has to be so that it lies on the spots: masks are measured in what is left of the clip after cropping. */
@@ -170,10 +171,11 @@ export function alongMoments(target: Clip, followed: { clip: Clip; track: Track;
     const place = places[target.start + i - clip.start];
     if (!place) return null;
     const [x, y, size, turn] = place as [number, number, number, number];
-    const k = along.size ? size / size0 : 1;
+    // What comes closer pushes its label away, or the label would soon lie on top of it.
+    const k = size / size0;
     const by = along.turn ? turn - turn0 : 0;
     const [c, s] = [k * Math.cos((by * Math.PI) / 180), k * Math.sin((by * Math.PI) / 180)];
-    return [(x + c * awayX - s * awayY) / canvas.width - 0.5, (y + s * awayX + c * awayY) / canvas.height - 0.5, scale * k, rotation + by];
+    return [(x + c * awayX - s * awayY) / canvas.width - 0.5, (y + s * awayX + c * awayY) / canvas.height - 0.5, along.size ? scale * k : scale, rotation + by];
   });
 }
 
@@ -199,6 +201,17 @@ export const spotPaths = (effectId: string): string[] => spotKeys.map((key) => `
 export const SIZES: ReadonlySet<number> = new Set([2, 3]);
 export const TOLERANCE = [PLACE, PLACE, PLACE * 2, PLACE * 2, TURN];
 
+/** The first place in a rising list that is not below a number. */
+function firstFrom(list: readonly number[], least: number): number {
+  let [lo, hi] = [0, list.length];
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (list[mid]! < least) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
 /**
  * Keeps what follows something in the picture on the same moments of the film after a clip got another speed, direction or
  * starting point. Other animation belongs to the clip, not to its film, and stays where it is.
@@ -210,12 +223,16 @@ export function keepOnFilm({ project, fps }: Pick<CommandContext, 'project' | 'f
   const followers = [MASK, ...clip.effects.filter((e) => e.type === 'spot').map((e) => spotPaths(e.id))].filter(moves);
   if (!followers.length) return;
   const film = exactFps((clip.sequenceId ? project.sequences[clip.sequenceId]?.fps : project.assets[clip.assetId ?? '']?.fps) || fps);
-  const skipped = before.speed > 1 || before.ramp !== undefined;
+  const way = before.reversed ? -1 : 1;
+  /** Which frame of the film is shown, counted the way the clip ran before. */
+  const shown = (of: Clip, frame: number) => way * Math.floor(sourceTimeAt(of, frame, fps) * film + 1e-3);
+  const known = Array.from({ length: before.duration }, (_, frame) => shown(before, frame));
+  // The frame in which the clip showed the same before, or a place between two when it ran faster and left that one out.
   const old = Array.from({ length: clip.duration }, (_, frame) => {
-    // The middle of the frame of the film that is shown, and which frame of the clip showed it before.
-    const middle = (Math.floor(sourceTimeAt(clip, frame, fps) * film + 1e-3) + 0.5) / film;
-    const at = positionOfSourceTime(before, middle, fps) - before.start - 0.5;
-    return skipped ? at : Math.round(at);
+    const wanted = shown(clip, frame);
+    const next = firstFrom(known, wanted);
+    if (!next || known[next] === wanted) return next;
+    return next < known.length ? next - (known[next]! - wanted) / (known[next]! - known[next - 1]!) : known.length - 1;
   });
   for (const paths of followers) {
     const moments = momentsOf(before, paths, SIZES, old);

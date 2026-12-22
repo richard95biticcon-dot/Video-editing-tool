@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { sampleKeyframes } from '../ease';
 import { defaultParams, sanitizeParams } from '../effects';
 import { clipSource } from '../faces';
-import { ALONG, MASK, PLACE, SIZES, TOLERANCE, TURN, alongMoments, grown, keysFor, maskMoments, momentsOf, overlay, putKeys, seenBetween, spotPaths, spotsOf, type Run } from '../follow';
+import { ALONG, MASK, PLACE, ROOMY, SIZES, TOLERANCE, TURN, alongMoments, grown, keysFor, maskMoments, momentsOf, overlay, putKeys, seenBetween, spotPaths, spotsOf, type Run } from '../follow';
 import type { Size } from '../layout';
 import { animatable, readProperty, writeProperty } from '../properties';
 import { STEADY_ZOOM, fitSteady } from '../steady';
@@ -15,7 +15,7 @@ import { at, clipIds } from './schemas';
 const share = z.number().min(0).max(1);
 const sighting = z.object({ t: z.number(), x: z.number(), y: z.number(), width: z.number().min(0), height: z.number().min(0), turn: z.number() });
 const runs = z.array(z.array(sighting).min(1)).min(1).max(2000).describe('Where it was in the film: unbroken stretches, each with the seconds in the file and the place as fractions of the picture.');
-const grow = z.number().min(0.5).max(4).default(1.15).describe('How much larger than the thing itself.');
+const grow = z.number().min(0.5).max(4).default(ROOMY).describe('How much larger than the thing itself.');
 
 const PICTURES: ReadonlySet<Clip['kind']> = new Set(['video', 'image', 'sequence']);
 

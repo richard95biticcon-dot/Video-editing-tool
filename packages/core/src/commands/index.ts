@@ -25,10 +25,11 @@ import { paperCommands } from './paper';
 import { wordCommands } from './words';
 import { soundCommands } from './sound';
 import { cameraCommands } from './cameras';
+import { pieceCommands } from './pieces';
 
 enablePatches();
 
-const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...smartCommands, ...libraryCommands, ...studioCommands, ...buildCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...cameraCommands] as const;
+const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...smartCommands, ...libraryCommands, ...studioCommands, ...buildCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...cameraCommands, ...pieceCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];

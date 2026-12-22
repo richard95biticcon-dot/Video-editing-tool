@@ -33,8 +33,8 @@ export function Dialog({ open, onClose, title, about, width = 520, bare, footer,
     <RDialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <RDialog.Portal>
         <RDialog.Overlay className={css.scrim} />
-        {/* Without a field that takes the focus, the window itself does, not its close button. */}
-        <RDialog.Content className={css.dialog} data-full={full || undefined} data-bare={bare || undefined} style={full ? undefined : { maxWidth: width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} {...(about ? {} : { 'aria-describedby': undefined })}>
+        {/* Without a field that takes the focus, the window itself does, not its close button. A press on a message is meant for the message. */}
+        <RDialog.Content className={css.dialog} data-full={full || undefined} data-bare={bare || undefined} style={full ? undefined : { maxWidth: width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} onInteractOutside={(e) => { if ((e.target as Element).closest(`.${css.toast}`)) e.preventDefault(); }} {...(about ? {} : { 'aria-describedby': undefined })}>
           <header>
             <div>
               <RDialog.Title asChild>

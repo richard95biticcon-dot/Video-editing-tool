@@ -202,6 +202,8 @@ function TextEditor({ clipId, onClose }: { clipId: string; onClose: () => void }
   );
 }
 
+export const fullScreen = (): void => void document.querySelector('[data-stage]')?.closest('section')?.requestFullscreen().catch(() => toast('This browser does not allow full screen here.'));
+
 function TransportBar({ player }: { player: Player | null }) {
   const playing = useTransport((s) => s.playing);
   const loop = useTransport((s) => s.loop);
@@ -212,7 +214,7 @@ function TransportBar({ player }: { player: Player | null }) {
   const scopes = useView((s) => s.scopes);
   const seq = useSequence((s) => s);
   const selection = useProjectStore((s) => s.selection);
-  const [bypass, setBypass] = useState(false);
+  const bypass = useView((s) => s.bypass);
   const length = sequenceDuration(seq);
   const placements = () => placementsFor(getSequence(), targetPlatforms(getProject()));
   const placement = seq.placement ? placements().find((p) => p.id === seq.placement) : undefined;
@@ -269,7 +271,7 @@ function TransportBar({ player }: { player: Player | null }) {
               } })),
             ] },
             { label: 'Guides', shortcut: 'edit.guides', checked: guides, run: () => setView({ guides: !guides }) },
-            { label: 'Without colour and effects', checked: bypass, run: () => setBypass(!bypass) },
+            { label: 'Without colour and effects', checked: bypass, run: () => setView({ bypass: !bypass }) },
             { label: 'Scopes', items: SCOPE_KINDS.map((kind) => ({ label: SCOPES[kind].name, checked: scopes.includes(kind), run: () => toggleScope(kind) })) },
             'line',
             { heading: 'Preview detail (exports are always full)' },
@@ -277,7 +279,7 @@ function TransportBar({ player }: { player: Player | null }) {
           ]}
         />
         <IconButton label="Save this frame as a picture" icon={<Camera size={15} />} disabled={!player || !length} onClick={() => void saveStill().catch(showError)} side="top" />
-        <IconButton label="Full screen" icon={<Maximize size={15} />} side="top" onClick={() => void document.querySelector('[data-stage]')?.closest('section')?.requestFullscreen().catch(() => toast('This browser does not allow full screen here.'))} />
+        <IconButton label="Full screen" icon={<Maximize size={15} />} side="top" onClick={fullScreen} />
       </div>
     </div>
   );

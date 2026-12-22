@@ -49,9 +49,25 @@ describe('following a thing', () => {
   });
 
   it('stops when the thing is covered, before it is wrong', () => {
-    const { worst, lost } = follow((i) => ({ x: 120 + i, y: 90, width: 70, height: 80, turn: 0 }), 40, (x, y, i) => (Math.abs(x - (330 - i * 8)) < 70 ? texture(x + i * 8, y, 40) : null));
+    const { worst, lost, tracker } = follow((i) => ({ x: 120 + i, y: 90, width: 70, height: 80, turn: 0 }), 40, (x, y, i) => (Math.abs(x - (330 - i * 8)) < 70 ? texture(x + i * 8, y, 40) : null));
     expect(lost!.why).toBe('covered');
     expect(worst.pixels).toBeLessThan(3);
+    // The rest of it is covered in the next moments. Until then it goes on as it was.
+    const rest = tracker.leaving(60);
+    expect(rest).toHaveLength(12);
+    expect(Math.abs(rest[11]!.x - (120 + lost!.i + 11))).toBeLessThan(12);
+  });
+
+  it('does not mistake what stops in front of it, or a plain wall, for the thing', () => {
+    const still = { x: 150, y: 90, width: 70, height: 80, turn: 0 };
+    const guest = follow(() => still, 50, (x, y, i) => (x > 260 - Math.min(110, i * 5) ? texture(x + Math.min(110, i * 5), y, 40) : null));
+    expect(guest.lost).toBeUndefined();
+    expect(guest.worst.pixels).toBeLessThan(1);
+    const wall = follow((i) => ({ ...still, x: 100 + 1.5 * i }), 60, (x) => (x > 160 ? 118 : null));
+    expect(wall.lost!.why).toBe('covered');
+    // Most of it is behind the wall by then.
+    expect(100 + 1.5 * wall.lost!.i).toBeGreaterThan(160);
+    expect(wall.worst.pixels).toBeLessThan(6);
   });
 
   it('goes on to the edge with what leaves the picture', () => {

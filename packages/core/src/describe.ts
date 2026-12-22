@@ -2,6 +2,7 @@
 import { cardTexts } from './cards';
 import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults';
 import { ownFonts } from './fonts';
+import { halfShown } from './pieces';
 import { isEmptyPlace } from './shelf';
 import { exactFps } from './time';
 import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
@@ -48,6 +49,8 @@ function clipLine(clip: Clip, seq: Sequence, project: Project): string {
   else if (clip.assetId) parts.push(`${clip.assetId} ${quote(project.assets[clip.assetId]?.name ?? 'missing', 40)}`);
   else if (clip.sequenceId) parts.push(`${clip.sequenceId} ${quote(clip.name, 40)}`);
   else parts.push(quote(clip.name, 40));
+  const half = halfShown(clip, project.assets[clip.assetId ?? '']?.inset);
+  if (half) parts.push(`the ${half} part`);
   if (clip.pendingJobId) parts.push('GENERATING');
   else if (isEmptyPlace(clip)) parts.push('EMPTY: fill it with replace_media');
   if (clip.kind === 'video' || clip.kind === 'audio') parts.push(`src ${num(clip.sourceIn)}-${num(clip.sourceIn + sourceSpan(clip, seq.fps))}`);
@@ -167,7 +170,7 @@ export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
 
 export function describeAsset(asset: Asset): string {
   const size = asset.width ? `${asset.width}x${asset.height}` : '';
-  const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.ai ? 'AI made' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
+  const facts = [asset.kind, asset.font ? `family ${quote(asset.font.family, 80)}` : '', asset.role, asset.duration ? `${num(asset.duration)}s` : '', size, asset.kind === 'video' && !asset.hasAudio ? 'no sound' : '', asset.hasAlpha ? 'transparent' : '', asset.hasTranscript ? 'transcript' : '', asset.faces ? 'faces located' : '', asset.inset ? `small camera picture at x ${num(asset.inset.x)}, y ${num(asset.inset.y)}, ${num(asset.inset.width)} wide, ${num(asset.inset.height)} high` : '', asset.bpm ? `${Math.round(asset.bpm)}bpm` : '', asset.ai ? 'AI made' : '', asset.status !== 'ready' ? asset.status.toUpperCase() : ''];
   const parts = asset.subclips ?? [];
   const named = parts.slice(0, 12).map((s) => `${s.id} ${quote(s.name, 50)} ${num(s.in)}-${num(s.out)}`);
   return `${asset.id} ${quote(asset.name, 60)} (${facts.filter(Boolean).join(', ')})${asset.tags.length ? ` tags: ${asset.tags.join(', ')}` : ''}${asset.description ? ` - ${asset.description.slice(0, 300)}` : ''}${named.length ? ` subclips: ${named.join('; ')}${parts.length > named.length ? `; and ${parts.length - named.length} more` : ''}` : ''}`;

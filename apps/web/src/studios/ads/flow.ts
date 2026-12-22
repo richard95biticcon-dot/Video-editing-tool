@@ -427,9 +427,16 @@ export async function buildAds(plan: Plan, replaced?: string): Promise<string[]>
   const step = oneStep('Build ads');
   const made = run('build_ads', plan, step);
   if (!made) return [];
-  const posts = replaced && getProject().sequences[replaced]?.posts;
-  if (posts) run('set_sequence', { sequenceId: made.output.sequences[0]!.sequenceId, posts }, step);
-  if (replaced) run('delete_sequence', { sequenceId: replaced }, step);
+  const { sequences, ad } = getProject();
+  const old = replaced ? sequences[replaced] : undefined;
+  if (old) {
+    const { sequenceId, name } = made.output.sequences[0]!;
+    const plain = (text: string) => text.replace(/ v\d+$/, '');
+    // It only became the next version because the old one was still there. Once that has results, the two are different films.
+    const same = plain(name) === plain(old.name) && !ad.results?.rows.some((row) => row.sequenceId === old.id);
+    run('delete_sequence', { sequenceId: old.id }, step);
+    run('set_sequence', { sequenceId, ...(same ? { name: old.name } : {}), ...(old.posts ? { posts: old.posts } : {}) }, step);
+  }
   // Whoever goes to the editor next should see an ad, not the empty sequence every project starts with.
   const inUse = getProject().sequences[activeSequenceId]?.tracks.some((t) => t.clips.length);
   run('activate_sequence', { sequenceId: inUse ? activeSequenceId : made.output.sequences[0]!.sequenceId }, step);

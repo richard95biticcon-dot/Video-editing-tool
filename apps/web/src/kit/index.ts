@@ -1,3 +1,4 @@
+export * from './AreaPicker';
 export * from './drop';
 export * from './FontSelect';
 export * from './models';

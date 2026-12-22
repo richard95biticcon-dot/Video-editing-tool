@@ -1,12 +1,12 @@
 /** Cutting by the script: lines from the recordings put in order, a first cut from raw footage, and takes that were said twice. */
 import { z } from 'zod';
 import { makeSequence, numbered } from '../defaults';
-import { cutaways, cutOf, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, wordsWithin, type Placed } from '../paper';
+import { cutaways, cutOf, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
 import { inOrder, judgeTakes } from '../takes';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
-import { correctedWords, timelineWords } from '../transcripts';
-import type { Asset, Clip, PaperLine, Sequence } from '../types';
+import { correctedWords, subtractRanges, timelineWords, wordFinder } from '../transcripts';
+import type { Asset, PaperLine, Sequence } from '../types';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { cutTime, editCommands } from './edit';
 import { graphicsCommands } from './graphics';
@@ -71,31 +71,38 @@ function build(ctx: CommandContext, input: z.output<typeof options>, name: strin
     at = clipEnd(clip);
   }
   // A piece can carry several lines, and each begins where its first word is heard.
+  const find = new Map([...new Set(lines.map((l) => l.assetId))].map((id) => [id, wordFinder(correctedWords(project, id, ctx.transcripts[id]?.words ?? []))]));
+  const laid = seq.tracks.flatMap((t) => t.clips.map((c) => ({ assetId: c.assetId, kind: c.kind, start: c.start / rate, end: clipEnd(c) / rate, sourceIn: c.sourceIn })));
   const placed: Placed[] = [];
   for (const line of lines) {
     const spot = spots.get(line.id);
-    const words = wordsWithin(correctedWords(project, line.assetId, ctx.transcripts[line.assetId]?.words ?? []), line);
-    if (spot) placed.push({ ...within(ctx, line, spot), words, ...(line.over ? { over: line.over } : {}) });
+    if (spot) placed.push({ ...within(laid, line, spot), words: find.get(line.assetId)!(line), ...(line.over ? { over: line.over } : {}) });
   }
-  const bare = lines.every((l) => project.assets[l.assetId]!.kind === 'audio');
-  const over = cutaways(placed, footage, at / rate, bare);
+  const pictures = laid.filter((c) => c.kind !== 'audio');
+  const dark = subtractRanges([{ start: 0, end: at / rate }], pictures);
+  const over = cutaways(placed, footage, at / rate, dark);
   for (const { assetId, at: from, seconds } of over) {
     const asset = project.assets[assetId]!;
-    run(ctx, 'add_clip', { assetId, at: from, duration: seconds, role: bare ? 'main' : 'broll', mode: 'overwrite', fit: 'cover', ...(asset.kind === 'video' ? { part: 'picture', from: goodStart(asset, seconds) } : { motion: { id: 'push-in' } }) });
+    // Both ends on a frame, so that nothing flashes up between two of them.
+    const [first, end] = [Math.round(from * rate), Math.round((from + seconds) * rate)];
+    run(ctx, 'add_clip', { assetId, at: first / rate, duration: (end - first) / rate, role: pictures.length ? 'broll' : 'main', mode: 'overwrite', fit: 'cover', ...(asset.kind === 'video' ? { part: 'picture', from: goodStart(asset, seconds) } : { motion: { id: 'push-in' } }) });
   }
   if (input.captions && lines.some((l) => ctx.transcripts[l.assetId]?.words.length)) run(ctx, 'add_captions', {});
   const spare = footage.filter((a) => !over.some((c) => c.assetId === a.id));
   if (spare.length) ctx.note(`${spare.length === 1 ? `"${spare[0]!.name}" was` : `${spare.length} files were`} left out, because the cut is too short for more footage. To show ${spare.length === 1 ? 'it' : 'one'} anyway, choose it for a line in the cut on paper.`);
-  if (bare && !over.length) ctx.note('These recordings have no picture. Lay footage over them, or the video stays black.');
+  const black = subtractRanges(dark, over.map((c) => ({ start: c.at, end: c.at + c.seconds }))).reduce((sum, r) => sum + r.end - r.start, 0);
+  if (black > 0.5) {
+    const blind = [...new Set(lines.map((l) => project.assets[l.assetId]!))].filter((a) => a.kind === 'audio');
+    ctx.note(`The video is black for ${black.toFixed(1)} seconds, because ${blind.length === 1 ? `"${blind[0]!.name}" has` : 'some of these recordings have'} no picture. Add other footage and build it again, or lay something over it.`);
+  }
   return { sequenceId: seq.id, name: seq.name, seconds: ctx.seconds(sequenceDuration(seq)), clips: pieces.length, cutaways: over.length };
 }
 
-/** Where a line lies on the new timeline, from the clips that play it. */
-function within(ctx: CommandContext, line: PaperLine, spot: { start: number; end: number }): { start: number; end: number } {
-  const rate = exactFps(ctx.fps);
-  const inside = ctx.seq.tracks.flatMap((t) => t.clips.filter((c) => c.assetId === line.assetId && c.start / rate < spot.end && clipEnd(c) / rate > spot.start));
-  const at = (clip: Clip, seconds: number) => clip.start / rate + Math.min(clip.duration / rate, Math.max(0, seconds - clip.sourceIn));
-  const first = inside.find((c) => c.sourceIn + c.duration / rate > line.start) ?? inside[0];
+/** Where a line lies on the new timeline, from the clips that play it. Everything is in seconds. */
+function within(laid: readonly { assetId: string | undefined; start: number; end: number; sourceIn: number }[], line: PaperLine, spot: { start: number; end: number }): { start: number; end: number } {
+  const inside = laid.filter((c) => c.assetId === line.assetId && c.start < spot.end && c.end > spot.start);
+  const at = (clip: (typeof inside)[number], seconds: number) => Math.min(clip.end, clip.start + Math.max(0, seconds - clip.sourceIn));
+  const first = inside.find((c) => c.sourceIn + c.end - c.start > line.start) ?? inside[0];
   const last = inside.findLast((c) => c.sourceIn < line.end) ?? inside.at(-1);
   return first && last ? { start: at(first, line.start), end: Math.max(at(last, line.end), at(first, line.start)) } : spot;
 }
@@ -117,11 +124,16 @@ export const paperCommands = [
     run(ctx, input) {
       const known = new Map((ctx.project.paper ?? []).map((l) => [l.id, l]));
       const scripts = new Map<string, ReturnType<typeof correctedWords>>();
+      const taken = new Set<string>();
       ctx.project.paper = input.lines.map(({ id, assetId, from, to, out, over }): PaperLine => {
         const old = id ? known.get(id) : undefined;
         if (id && !old) throw new CommandError(`There is no line "${id}" on the list.`, 'Name new lines by assetId, from and to.');
+        // The same line twice is two lines, for example when the best one also opens the video.
+        const keeps = old !== undefined && !taken.has(old.id);
+        if (keeps) taken.add(old.id);
+        if (keeps && [from, to, out, over].every((given) => given === undefined)) return old;
         const words = old && from === undefined && to === undefined ? {} : stretchOf(ctx, scripts, assetId ?? old?.assetId, from, to);
-        const line = { ...(old ?? { id: ctx.newId('lin') }), ...words } as PaperLine;
+        const line = { ...old, ...(keeps ? {} : { id: ctx.newId('lin') }), ...words } as PaperLine;
         if (out === null) delete line.out;
         else if (out !== undefined) line.out = out;
         if (over === null) delete line.over;
@@ -159,7 +171,7 @@ export const paperCommands = [
       const dropped = judged.filter((l) => l.out !== undefined).map((l) => ({ text: l.text.slice(0, 160), why: l.out! }));
       const used = judged.length - dropped.length;
       if (!used) throw new CommandError('Every line looked like a false start.', 'Choose the lines yourself with set_paper_cut.');
-      return { lines: used, dropped: dropped.slice(0, 60), footage: rest.map((a) => a.id), ...(make ? build(ctx, { ...input, footage: rest.map((a) => a.id) }, 'First cut') : {}) };
+      return { lines: used, leftOut: dropped.length, dropped: dropped.slice(0, 60), footage: rest.map((a) => a.id), ...(make ? build(ctx, { ...input, footage: rest.map((a) => a.id) }, 'First cut') : {}) };
     },
   }),
 

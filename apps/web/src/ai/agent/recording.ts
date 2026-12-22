@@ -32,14 +32,16 @@ export const recordingTools = [
     }),
     changes: true,
     title: ({ cardIds }) => (cardIds ? `Filming ${plural(cardIds.length, 'line')} with you` : 'Recording with you'),
-    async run({ cardIds, words, source }, { how, signal }) {
+    async run({ cardIds, words, source }, { how, signal, waitsFor }) {
       if (isRecorderOpen()) throw new ApiFailure('invalid', 'The recording window is open already.', 'Wait until the person has closed it.', 409);
+      const cards = cardIds && cardsOf(cardIds);
       if (source) choose({ source });
+      waitsFor?.('the recording window is open, and only they can press Record');
       const stopped = new Promise<never>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason as Error), { once: true }));
-      if (cardIds) {
-        const filmed = await Promise.race([filmLines(cardsOf(cardIds), how), stopped]);
-        const silent = filmed.some((f) => f.speaks) ? '\nCall transcribe for the takes with speech before you build the ads: the captions come from their words.' : '';
-        return filmed.length ? `Filmed, and on their cards:\n${filmed.map(onCard).join('\n')}${silent}` : NOTHING;
+      if (cards) {
+        const filmed = await Promise.race([filmLines(cards, how), stopped]);
+        const next = filmed.some((f) => f.speaks) ? '\nCall transcribe for the takes with speech before you build the ads: the captions come from their words.' : '';
+        return filmed.length ? `Filmed, and on their cards:\n${filmed.map(onCard).join('\n')}${next}` : NOTHING;
       }
       const { width, height } = getSequence();
       const kept = await Promise.race([openRecorder({ title: 'Record', both: true, shape: width / height, ...(words ? { text: words } : {}) }), stopped]);

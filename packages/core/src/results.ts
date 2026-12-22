@@ -21,7 +21,9 @@ export function adNamed({ sequences, ad }: Pick<Project, 'sequences' | 'ad'>, na
     const scores = ads.map(score);
     const top = Math.max(0, ...scores);
     const found = ads.filter((_, i) => top > 0 && scores[i] === top);
-    return found.length && found.every((a) => a.same === found[0]!.same) ? found[0]!.id : null;
+    // "H1 9:16 v2" also holds all of "H1 9:16".
+    const words = (a: (typeof ads)[number]) => a.parts.filter((part) => holds(row, part)).join(' ').length;
+    return found.length && found.every((a) => a.same === found[0]!.same) ? found.reduce((a, b) => (words(b) > words(a) ? b : a)).id : null;
   };
   return best((a) => a.parts.filter((part) => telling(part) && holds(row, part)).length) ?? best((a) => Number([a.hook?.verbal, a.hook?.onScreen].some((line) => line && holds(row, plain(line)))));
 }

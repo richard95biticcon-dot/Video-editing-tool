@@ -10,7 +10,7 @@ import type { Asset, AssetRole, Bin, Project, ProjectKind, Transcript } from './
  * Asset fields a person or the AI edits in the project. After the import, the project's value wins for these; every other
  * field describes the file and is the server's to say.
  */
-export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'binId', 'rights', 'syntheticPerson', 'subclips', 'filmedFor'] as const satisfies readonly (keyof Asset)[];
+export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'binId', 'rights', 'syntheticPerson', 'subclips', 'filmedFor', 'inset'] as const satisfies readonly (keyof Asset)[];
 
 export interface ApiError {
   /** Stable, for code: "not_found", "conflict", "no_key", "budget", "vendor", "invalid", "busy", "unsupported". */

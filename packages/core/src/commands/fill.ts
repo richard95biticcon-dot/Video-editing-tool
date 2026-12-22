@@ -4,6 +4,7 @@ import { retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { fieldKey, fieldsOf, pictureNamed, readRow, writeLines, writeRow } from '../fill';
 import type { Clip, Sequence } from '../types';
+import { freeName } from '../versions';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
 import { clipIds } from './schemas';
@@ -113,7 +114,6 @@ export const fillCommands = [
         return column;
       });
       const label = input.name ?? (/\{[^{}]+\}/.test(source.name) ? source.name : `${source.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0]!).name}}`);
-      const taken = new Set(Object.values(ctx.project.sequences).map((s) => s.name));
       const made = input.rows.flatMap((cells, i) => {
         const row = Object.fromEntries(Object.entries(cells).map(([key, value]) => [key, String(value).trim()]));
         const values = Object.fromEntries(fields.map((field, n) => [field.name, (columns[n] && row[columns[n]]) || '']));
@@ -123,10 +123,7 @@ export const fillCommands = [
         }
         const copy = copySequence(source, ctx.newId, ctx.now);
         // The name may use columns that nothing in the picture needs.
-        const name = writeRow(label, readRow({ ...row, ...values })).text.replace(/\s+/g, ' ').trim().slice(0, 180) || `${source.name} ${i + 1}`;
-        copy.name = name;
-        for (let n = 2; taken.has(copy.name); n++) copy.name = `${name} ${n}`;
-        taken.add(copy.name);
+        copy.name = freeName(ctx.project, writeRow(label, readRow({ ...row, ...values })).text.replace(/\s+/g, ' ').trim().slice(0, 180) || `${source.name} ${i + 1}`);
         addCopy(ctx, source, copy);
         let gaps: string[];
         try {

@@ -1,5 +1,6 @@
 import { ChevronDown, History, Keyboard, Redo2, Search, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { BrandKitDialog, closeBrandKit, useBrandKit } from '../brandkit';
 import { ExportDialog } from '../export/ExportDialog';
 import { ago, money, plural } from '../lib/format';
 import { go, projectPath, type Mode } from '../lib/router';
@@ -25,7 +26,10 @@ const MODES = [
 export function TopBar({ mode }: { mode: Mode }) {
   const id = useProject((p) => p.id);
   const exporting = useExport();
+  const branding = useBrandKit((s) => s.open);
   useEffect(() => listen(APP_SHORTCUTS), []);
+  // A window about this project does not stay open for the next one.
+  useEffect(() => closeBrandKit, []);
   return (
     <header className={css.bar}>
       <div>
@@ -48,6 +52,7 @@ export function TopBar({ mode }: { mode: Mode }) {
         <Button variant="primary" icon={<Upload size={14} />} onClick={() => openExport()}>Export</Button>
       </div>
       <ExportDialog {...exporting} onClose={closeExport} />
+      <BrandKitDialog open={branding} onClose={closeBrandKit} />
       <CommandSearch mode={mode} />
     </header>
   );

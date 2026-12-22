@@ -119,6 +119,7 @@ function About() {
   const order = useRecord((s) => s.order);
   const kept = useRecord((s) => s.kept);
   const lines = order?.lines ?? [];
-  if (lines.length < 2) return 'Everything stays on this computer.';
+  if (!lines.length) return 'Everything stays on this computer.';
+  if (lines.length === 1) return 'The take you keep goes onto its card.';
   return `${lines.filter((l) => l.filmed || kept[l.id]?.takes || kept[l.id]?.saving).length} of ${lines.length} lines filmed`;
 }

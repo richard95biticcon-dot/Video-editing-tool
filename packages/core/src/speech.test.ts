@@ -5,11 +5,19 @@ import { Editor } from './commands/testing';
 import { reframe, speakers } from './reframe';
 import { captionHeight, keepSafe, safeArea } from './safe';
 import { clipEnd } from './timeline';
-import { audibleClips, correctedWords, respell, snapToSentences } from './transcripts';
+import { audibleClips, correctedWords, respell, snapToSentences, wordFinder } from './transcripts';
 import type { FaceBox, TranscriptWord } from './types';
 
 const words = (text: string, step = 0.4): TranscriptWord[] => text.split(' ').map((t, i) => ({ text: t, start: i * step, end: i * step + step * 0.8 }));
 const said = (list: { text: string }[]) => list.map((w) => w.text).join(' ');
+
+it('finds the words whose middle lies in a stretch, also where two people talk at once', () => {
+  const spoken: TranscriptWord[] = Array.from({ length: 300 }, (_, i) => ({ text: String(i), start: i * 0.31 + (i % 7) * 0.4, end: i * 0.31 + (i % 7) * 0.4 + 0.1 + (i % 5) * 0.9 }));
+  const find = wordFinder(spoken);
+  for (const [start, end] of [[0, 1], [3.2, 9.7], [12, 12.4], [50, 200], [7, 7]] as const) {
+    expect(find({ start, end })).toEqual(spoken.filter((w) => (w.start + w.end) / 2 >= start && (w.start + w.end) / 2 < end));
+  }
+});
 
 describe('spelling and corrections', () => {
   it('writes a name heard as two words as one, keeping punctuation and time', () => {

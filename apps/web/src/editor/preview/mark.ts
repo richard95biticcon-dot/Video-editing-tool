@@ -9,15 +9,17 @@ import { setView } from '../../state/view';
 interface Marking {
   /** Null while nothing is being marked. It ends with the overlay. */
   mark: Marked | null;
+  /** Whether the box is where someone wants it, or only waits in the middle of the picture. */
+  placed: boolean;
   /** The clip whose settings asked for it. It may lie above the footage in which something is marked. */
   by: string;
   /** What follows it already and only needs more frames: the id of an effect, or "mask". */
   goOn?: string | undefined;
 }
 
-export const useMark = create<Marking>(() => ({ mark: null, by: '' }));
+export const useMark = create<Marking>(() => ({ mark: null, placed: false, by: '' }));
 
-/** Shows a box in the middle of the picture, at the playhead or the closest moment the clip is on screen. */
+/** Shows a box, in the middle of the picture unless one is given, at the playhead or the closest moment the clip is on screen. */
 export function startMark(clipId: string, { by = clipId, goOn, box }: { by?: string; goOn?: string | undefined; box?: Box | undefined } = {}): void {
   const seq = getSequence();
   const clip = findClip(seq, clipId)?.clip;
@@ -26,7 +28,7 @@ export function startMark(clipId: string, { by = clipId, goOn, box }: { by?: str
   const frame = Math.min(clipEnd(clip) - 1, Math.max(clip.start, currentFrame()));
   if (frame !== currentFrame()) seek(frame);
   const side = Math.min(seq.width, seq.height) * 0.3;
-  useMark.setState({ mark: { clipId, frame, box: box ?? { cx: seq.width / 2, cy: seq.height / 2, width: side, height: side, rotation: 0 } }, by, goOn });
+  useMark.setState({ mark: { clipId, frame, box: box ?? { cx: seq.width / 2, cy: seq.height / 2, width: side, height: side, rotation: 0 } }, placed: box !== undefined, by, goOn });
   setView({ overlay: 'mark' });
 }
 

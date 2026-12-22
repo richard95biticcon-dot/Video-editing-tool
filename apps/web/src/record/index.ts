@@ -1,3 +1,4 @@
+export { placeBoth } from './keep';
 export { isRecorderOpen, openRecorder, record } from './open';
 export { RecordHost } from './RecordHost';
 export { onlyQuiet, spokenPart } from './spoken';

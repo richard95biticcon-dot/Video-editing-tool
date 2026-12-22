@@ -7,11 +7,13 @@ import { exactFps } from '../time';
 import { clipEnd, openGap, sequenceDuration } from '../timeline';
 import type { Sequence } from '../types';
 import { clone } from '../util';
+import { freeName, inShape, sameShape } from '../versions';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { clearCaptions } from './graphics';
 import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
+import { refitParts } from './seam';
 
 const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
 const frameSize = z.number().int().min(16).max(8192);
@@ -89,6 +91,13 @@ export function addCopy(ctx: CommandContext, source: Sequence, copy: Sequence): 
   sequences[copy.id] = copy;
   const listed = ad.variants.find((v) => v.sequenceId === source.id);
   if (listed) ad.variants.push({ ...listed, id: ctx.newId('var'), name: copy.name, aspect: shape, sequenceId: copy.id });
+}
+
+/** After its shape, when that is what makes the copy different. */
+function copyName(source: Sequence, copy: Sequence): string {
+  const [from, to] = [aspectOf(source.width, source.height), aspectOf(copy.width, copy.height)];
+  const named = inShape(source.name, from, to);
+  return named !== source.name ? named : `${source.name} ${from === to ? 'copy' : to}`;
 }
 
 export const structureCommands = [
@@ -237,7 +246,7 @@ export const structureCommands = [
       const copy = copySequence(source, ctx.newId, ctx.now);
       const size = input.aspect ? ASPECTS[input.aspect]! : null;
       if (size) Object.assign(copy, { width: size.width, height: size.height });
-      copy.name = input.name ?? `${source.name}${size ? ` ${input.aspect}` : ' copy'}`;
+      copy.name = freeName(ctx.project, input.name ?? copyName(source, copy));
       addCopy(ctx, source, copy);
       refit(ctx, copy, copy.tracks.flatMap((t) => t.clips), source);
       if (input.activate) ctx.project.activeSequenceId = copy.id;
@@ -261,10 +270,13 @@ export const structureCommands = [
     run(ctx, input) {
       const seq = ctx.sequence(input.sequenceId);
       if (input.posts) seq.posts = { ...seq.posts, ...input.posts };
-      if (input.name) seq.name = input.name;
+      const before = aspectOf(seq.width, seq.height);
+      const was = { width: seq.width, height: seq.height };
       if (input.aspect) Object.assign(seq, { width: ASPECTS[input.aspect]!.width, height: ASPECTS[input.aspect]!.height });
       if (input.width) seq.width = input.width;
       if (input.height) seq.height = input.height;
+      // What fills a part of the frame, such as one half of a split screen, fills the same part of the new one.
+      if (!sameShape(was, seq)) refitParts(ctx, seq, seq.tracks.flatMap((t) => t.clips), was)();
       if (input.fps) conformFps(seq, input.fps);
       if (input.background) seq.background = input.background;
       if (input.loudness !== undefined) seq.loudness = input.loudness;
@@ -276,7 +288,11 @@ export const structureCommands = [
         const open = seq.id === ctx.seq.id ? seq.tracks.find((t) => t.role === 'captions' && t.captionStyle && ctx.canEdit(t)) : undefined;
         if (open && clearCaptions(ctx, open)) ctx.note('The captions moved up so this placement does not cover them.');
       }
-      if (seq.variant) seq.variant.aspect = aspectOf(seq.width, seq.height);
+      const shape = aspectOf(seq.width, seq.height);
+      const named = inShape(seq.name, before, shape);
+      if (input.name) seq.name = input.name;
+      else if (named !== seq.name) seq.name = freeName(ctx.project, named);
+      if (seq.variant) seq.variant.aspect = shape;
       return { sequenceId: seq.id, width: seq.width, height: seq.height, fps: seq.fps };
     },
   }),

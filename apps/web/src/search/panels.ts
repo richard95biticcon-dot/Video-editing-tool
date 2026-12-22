@@ -1,0 +1,141 @@
+/** What lies in the panels: their pages, the captions, the settings of a clip and of the timeline, and how the picture is shown. */
+import { findClip, type Clip } from '@cutroom/core';
+import { Camera, Captions, Eye, Gauge, MonitorCog, PanelLeft, SlidersHorizontal, SquareActivity } from 'lucide-react';
+import { selectedIds, targets } from '../editor/actions';
+import { hasSound, hasSpeed, isMedia } from '../editor/inspector/clips';
+import { openSection } from '../editor/inspector/section';
+import { PANELS } from '../editor/panels';
+import { setAudio } from '../editor/panels/audio/store';
+import { captionTrack } from '../editor/panels/captions/lines';
+import { save as saveCaptions } from '../editor/panels/CaptionsPanel';
+import { setEffects } from '../editor/panels/effects/store';
+import { setMedia } from '../editor/panels/media/store';
+import { setText } from '../editor/panels/text/store';
+import { SCOPES, SCOPE_KINDS } from '../editor/preview/plots';
+import { fullScreen } from '../editor/preview/Preview';
+import { toggleScope } from '../editor/preview/Scopes';
+import { saveStill } from '../editor/preview/still';
+import { showError } from '../state/app';
+import { getProject, getSequence, run, select } from '../state/project';
+import { askCopilot, openLeft, setView, useView, type LeftTab } from '../state/view';
+import { on, under, type Entry, type Row } from './entries';
+
+const PANEL_WORDS: Record<LeftTab, string> = {
+  media: 'library files footage import bin project browser stock', generate: 'ai make create video image voice music', transcript: 'transcript text based editing words script find search', captions: 'subtitles import srt vtt', text: 'titles headline type font',
+  elements: 'shapes graphics stickers logo overlay adjustment', audio: 'music sound effects sfx voiceover record', effects: 'filters looks colour color motion animation presets', transitions: 'transitions dissolve wipe beat cut on',
+};
+
+/** What nobody would look for under the name of its panel. */
+const PAGES: [id: string, label: string, words: string, tab: LeftTab, turn?: () => void][] = [
+  ['stock', 'Free stock videos and pictures', 'pexels pixabay b-roll broll footage photos download', 'media', () => setMedia({ tab: 'stock' })],
+  ['mixer', 'Mixer', 'volume levels tracks solo mute duck loudness master', 'audio', () => setAudio({ tab: 'mixer' })],
+  ['music', 'Music to put under the video', 'song background free beds', 'audio', () => setAudio({ tab: 'music' })],
+  ['sounds', 'Sound effects to choose from', 'sfx free built in', 'audio', () => setAudio({ tab: 'sounds' })],
+  ['voice', 'Record your voice', 'voiceover narration recording microphone', 'audio', () => setAudio({ tab: 'record' })],
+  ['ideas', 'Ideas for titles', 'hooks offers call to action words lines suggestions', 'text', () => setText({ tab: 'ideas' })],
+  ['luts', 'Looks from .cube files', 'lut luts import own colour table', 'effects', () => setEffects({ tab: 'looks', query: '' })],
+  ['speakers', 'Who speaks: names and colours', 'speakers colors people diarization', 'transcript'],
+  ['bleep', 'Bleep words', 'swearing swear curse censor beep mute', 'transcript'],
+];
+
+export const panels = (): Entry[] => under('Panels', PanelLeft, [
+  ...PANELS.map(({ id, label, icon, ai }): Row => ({ id: `panel.${id}`, label: `${label} panel`, words: `open show ${PANEL_WORDS[id]}`, icon, ...(ai ? { ai } : {}), run: () => on('edit', () => openLeft(id)) })),
+  ...PAGES.map(([id, label, words, tab, turn]): Row => ({ id: `page.${id}`, label, words, detail: `In the ${PANELS.find((p) => p.id === tab)!.label} panel`, run: () => on('edit', () => {
+    turn?.();
+    openLeft(tab);
+  }) })),
+]);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Captions
+
+export function captions(): Entry[] {
+  const track = captionTrack(getSequence());
+  const none = !track?.clips.length && 'There are no captions on this timeline yet.';
+  const pictured = track?.clips.some((c) => c.caption?.words.some((w) => w.emoji));
+  const emoji = (clear: boolean) => () => {
+    openLeft('captions');
+    run('add_caption_emoji', { clear });
+  };
+  return under('Captions', Captions, [
+    { id: 'caption.emoji', label: 'Add emoji to the captions', words: 'emojis smiley icons', blocked: none, run: emoji(false) },
+    { id: 'caption.no-emoji', label: 'Take the emoji off the captions', words: 'emojis remove smiley icons', blocked: none || (!pictured && 'No caption has an emoji.'), run: emoji(true) },
+    { id: 'caption.translate', label: 'Translate the captions', words: 'translation language dub subtitles localise localize foreign', ai: true, blocked: none, run: () => askCopilot('Make a copy of this sequence with the captions translated into Spanish. Keep the times.') },
+    { id: 'caption.srt', label: 'Save the captions as .srt', words: 'subtitles export file youtube download', blocked: none, run: () => saveCaptions('srt') },
+    { id: 'caption.vtt', label: 'Save the captions as .vtt', words: 'subtitles export file web download', blocked: none, run: () => saveCaptions('vtt') },
+    { id: 'caption.delete', label: 'Delete all captions', words: 'subtitles remove', blocked: none, run: () => void run('delete_clips', { clipIds: track!.clips.map((c) => c.id), ripple: 'none' }) },
+  ]);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The inspector
+
+/** Opens a part of the inspector, and what it lies in, and brings it into view. */
+export function showSetting(...ids: string[]): void {
+  setView({ rightTab: 'inspector' });
+  ids.forEach((id, i) => openSection(id, i === ids.length - 1));
+}
+
+const graded = (clip: Clip): boolean => isMedia(clip) || clip.kind === 'adjustment';
+const filmed = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'image';
+const film = (clip: Clip): boolean => clip.kind === 'video';
+const written = (clip: Clip): boolean => clip.kind === 'text';
+const seen = (clip: Clip): boolean => clip.kind !== 'audio';
+const heard = (clip: Clip): boolean => hasSound(getProject(), clip);
+/** "color.curves" lies in "color". */
+const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) => boolean][] = [
+  ['frame', 'Position and size', 'transform place scale zoom rotate flip mirror opacity transparency blend mode multiply center centre fit fill frame pip picture in picture', seen], ['frame.crop', 'Crop', 'trim edges cut off', isMedia],
+  ['frame.stretch', 'Stretch and anchor', 'anchor point pivot squeeze width height', seen], ['text', 'Text settings', 'font size letters weight bold capitals uppercase align center centre colour color gradient fill tracking spacing line height import own font', written],
+  ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['speed', 'Speed', 'slow motion fast time ramp duration', hasSpeed],
+  ['color', 'Colour', 'color grade lumetri correct exposure brightness contrast white balance temperature saturation', graded], ['color.wheels', 'Colour wheels', 'color lift gamma gain shadows midtones highlights', graded], ['color.curves', 'Curves', 'color rgb luma contrast', graded], ['color.hues', 'Hues', 'color hsl secondary single range', graded],
+  ['sound', 'Sound', 'volume audio gain fade pan channels stereo mono left right compressor compress even out dynamics', heard], ['sound.repair', 'Repair a voice', 'noise reduction hum echo reverb de-esser sibilance clean denoise', heard], ['sound.tone', 'Equaliser', 'eq equalizer bass treble tone', heard],
+  ['motion', 'Motion', 'animate entrance exit camera ken burns', seen], ['seeing.steady', 'Steady the shot', 'stabilise stabilize shake shaky warp handheld smooth', film],
+  ['seeing.follow', 'Follow something', 'track tracking object blur hide licence license number plate logo mask', filmed], ['seeing.pin', 'Stick it to something', 'track tracking pin attach follow object', seen], ['seeing.faces', 'Hide faces', 'blur anonymise anonymize privacy censor pixelate', filmed],
+  ['effects', 'Effects on this clip', 'filter settings', seen], ['cutout.key', 'Green screen', 'chroma key remove background colour color', filmed], ['cutout.mask', 'Mask', 'shape cut out window circle', isMedia], ['cutout.backdrop', 'Blur or colour behind the picture', 'background backdrop fill black bars', isMedia],
+  ['animation', 'Keyframes', 'animation graph curve easing', () => true],
+];
+const LINE_PARTS: [id: string, label: string, words: string][] = [
+  ['seq.frame', 'Frame, size and frame rate', 'resolution aspect ratio fps background colour safe zone'], ['seq.sound', 'Loudness of the whole timeline', 'master volume lufs normalise'],
+  ['seq.markers', 'All markers', 'notes chapters to do list'], ['seq.versions', 'Versions of this timeline', 'variants formats shapes hooks update'],
+];
+
+export function inspector(): Entry[] {
+  const clips = targets().flatMap((id) => findClip(getSequence(), id)?.clip ?? []);
+  return under('Inspector', SlidersHorizontal, [
+    ...CLIP_PARTS.map(([id, label, words, fits]): Row => ({
+      id: `part.${id}`, label, words: `settings ${words}`, detail: 'Opens its settings', blocked: !clips.length ? 'Select a clip first.' : !clips.every(fits) && 'What is selected does not have this.',
+      run: () => {
+        if (!selectedIds().length) select(clips.map((c) => c.id));
+        showSetting(...new Set([id.split('.')[0]!, id]));
+      },
+    })),
+    ...LINE_PARTS.map(([id, label, words]): Row => ({ id: `part.${id}`, label, words: `sequence settings ${words}`, detail: 'Opens its settings', run: () => {
+      select([]);
+      showSetting(id);
+    } })),
+  ]);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The picture
+
+const SHAPES: [aspect: string, label: string, words: string][] = [['9:16', 'Vertical 9:16', 'portrait reels shorts tiktok stories'], ['4:5', 'Feed 4:5', 'tall instagram facebook linkedin'], ['1:1', 'Square 1:1', 'instagram linkedin'], ['16:9', 'Wide 16:9', 'landscape youtube horizontal'], ['2:3', 'Pin 2:3', 'pinterest tall']];
+const DETAIL = [[1, 'full'], [0.5, 'half'], [0.25, 'quarter']] as const;
+
+export function picture(): Entry[] {
+  const { width, height, tracks } = getSequence();
+  const { quality, scopes, bypass } = useView.getState();
+  return [
+    ...under('Frame', MonitorCog, SHAPES.map(([aspect, label, words]): Row => {
+      const [w, h] = aspect.split(':').map(Number) as [number, number];
+      return { id: `shape.${aspect}`, label: `Make the frame ${label.toLowerCase()}`, words: `aspect ratio shape resize ${words}`, detail: w * height === h * width ? 'It is now' : undefined, run: () => void run('set_sequence', { aspect }) };
+    })),
+    ...under('Preview', Eye, [
+      { id: 'preview.still', label: 'Save this frame as a picture', words: 'still thumbnail screenshot snapshot cover poster png export grab', icon: Camera, blocked: !tracks.some((t) => t.clips.length) && 'The timeline is still empty.', run: () => void saveStill().catch(showError) },
+      { id: 'preview.full', label: 'Full screen', words: 'fullscreen watch cinema large presentation', run: fullScreen },
+      { id: 'preview.bypass', label: 'Without colour and effects', words: 'bypass before after compare original disable grade look', detail: bypass ? 'On now' : 'Off now', run: () => setView({ bypass: !bypass }) },
+      ...SCOPE_KINDS.map((kind): Row => ({ id: `scope.${kind}`, label: `Scope: ${SCOPES[kind].name}`, words: 'scopes monitor measure levels colour color', icon: SquareActivity, detail: scopes.includes(kind) ? 'On now' : 'Off now', run: () => toggleScope(kind) })),
+      ...DETAIL.map(([value, name]): Row => ({ id: `detail.${name}`, label: `Preview in ${name} detail`, words: 'playback resolution quality proxy faster smooth', icon: Gauge, detail: quality === value ? 'In use' : undefined, run: () => setView({ quality: value }) })),
+    ]),
+  ];
+}

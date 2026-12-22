@@ -49,6 +49,9 @@ function peakAt({ data, sampleRate, bucket }: Peaks, seconds: number, span: numb
   return byteToPeak(byte);
 }
 
+/** The tone over a word that is bleeped: steady, and softer than the voice around it. */
+const TONE = 0.5;
+
 const isHeard = (clip: Clip): boolean => clip.enabled && !clip.audio.muted && (clip.speed > 0 || Boolean(clip.ramp?.length));
 
 /** `frame` may lie between two frames. 1 is as loud as the recording gets. */
@@ -60,7 +63,9 @@ function levelOf(hearing: Hearing, clip: Clip, frame: number, fps: number, span:
     const inner = hearing.project.sequences[clip.sequenceId ?? ''];
     return inner && depth < MAX_DEPTH ? levelAt(hearing, inner, seconds * exactFps(inner.fps), span, only, depth + 1) * loud : 0;
   }
-  const asset = hearing.project.assets[clip.assetId ?? ''];
+  const { assets, bleep } = hearing.project;
+  if (bleep?.on && bleep.words.some((word) => word.assetId === clip.assetId && word.start <= seconds && seconds < word.end)) return bleep.sound === 'tone' ? TONE * loud : 0;
+  const asset = assets[clip.assetId ?? ''];
   const peaks = asset?.hasAudio ? hearing.peaks(asset) : null;
   return peaks ? (peakAt(peaks, seconds, span) / loudest(peaks)) * loud : 0;
 }

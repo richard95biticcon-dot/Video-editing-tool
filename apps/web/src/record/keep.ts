@@ -98,25 +98,23 @@ export async function addLeft(tapes: Tape[]): Promise<void> {
   }
 }
 
-/** A plain recording: at the playhead when that is wanted, both files in step. */
-function toTimeline({ files: { camera, screen }, take }: Kept): void {
-  const { place, corner } = useChoices.getState();
-  const length = clock(take.seconds);
-  const [first] = [screen, camera].filter((a) => a !== undefined);
-  if (!place) {
-    toast('The recording is in your library.', { tone: 'ok', detail: length, action: { label: 'Show', run: () => showInLibrary(first!.id) } });
-    return;
-  }
-  if (!camera || !screen) {
-    add([first!.id], 'insert');
-    return;
-  }
+/** Screen and camera of one recording: at the playhead, in step and linked. */
+export function placeBoth(screen: Asset, camera: Asset): void {
   const { fps, tracks } = getSequence();
   const started = tracks.some((t) => t.clips.length);
-  const made = run('add_recording', { screenAssetId: screen.id, cameraAssetId: camera.id, corner, ...(started ? { at: currentFrame() / exactFps(fps) } : {}) });
+  const made = run('add_recording', { screenAssetId: screen.id, cameraAssetId: camera.id, corner: useChoices.getState().corner, ...(started ? { at: currentFrame() / exactFps(fps) } : {}) });
   if (!made) return;
-  select([made.output.screenClipId, made.output.cameraClipId]);
-  toast('Screen and camera are on the timeline.', { tone: 'ok', detail: `${length}. They are linked, so they move and are cut as one.`, action: { label: 'Undo', run: undo } });
+  const { screenClipId, cameraClipId, start, end } = made.output;
+  select([screenClipId, cameraClipId]);
+  toast('Screen and camera are on the timeline.', { tone: 'ok', detail: `${clock(end - start)}. They are linked, so they move and are cut as one.`, action: { label: 'Undo', run: undo } });
+}
+
+/** A plain recording goes where the person said: to the playhead, or only to the library. */
+function toTimeline({ files: { camera, screen }, take }: Kept): void {
+  const [first] = [screen, camera].filter((a) => a !== undefined);
+  if (!useChoices.getState().place) toast('The recording is in your library.', { tone: 'ok', detail: clock(take.seconds), action: { label: 'Show', run: () => showInLibrary(first!.id) } });
+  else if (camera && screen) placeBoth(screen, camera);
+  else add([first!.id], 'insert');
 }
 
 export const plainOrder = (): Order => ({ title: 'Record', both: true, timeline: true, shape: getSequence().width / getSequence().height, kept: toTimeline });

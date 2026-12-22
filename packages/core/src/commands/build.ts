@@ -8,16 +8,19 @@ import { apart, givenBy, readable } from '../cards';
 import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges } from '../faces';
 import { spokenSeconds, spokenShot } from '../filmed';
+import { CAMERA_SCREEN, largestPiece, seamOf, showPiece, turned } from '../pieces';
 import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { speakingSeconds } from '../transcripts';
 import type { AdHook, AdScript, Asset, Clip, ClipRecipe, ScriptBeat, Sequence } from '../types';
+import { freeName } from '../versions';
 import { cardCommands } from './cards';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
 import { graphicsCommands, textHeight } from './graphics';
 import { lookCommands } from './look';
+import { pieceCommands } from './pieces';
 import { smartCommands } from './smart';
 import { DIMMED, placeSound } from './soundPicture';
 import { structureCommands } from './structure';
@@ -29,7 +32,7 @@ const pick = <T extends { name: string }>(list: readonly T[], name: string): T =
 };
 // The builders speak in commands, which keeps them honest: they can do nothing a person could not do by hand.
 const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
-  const def = pick([...editCommands, ...graphicsCommands, ...cardCommands, ...lookCommands, ...smartCommands, ...structureCommands] as unknown as { name: string }[], name);
+  const def = pick([...editCommands, ...graphicsCommands, ...cardCommands, ...lookCommands, ...pieceCommands, ...smartCommands, ...structureCommands] as unknown as { name: string }[], name);
   const notes = ctx.notes.length;
   const result = invoke(ctx, def as never, input as never) as Record<string, unknown>;
   // What a single step has to say, such as which track it took, means nothing to somebody who asked for a whole ad.
@@ -148,15 +151,19 @@ function captionPages({ text, start, end }: { text: string; start: number; end: 
   return Array.from({ length: Math.ceil(words.length / most) }, (_, i) => ({ text: words.slice(i * most, (i + 1) * most).join(' '), start: start + i * most * each, end: start + Math.min(words.length, (i + 1) * most) * each }));
 }
 
-function adName(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string, bodyNumber: number): string {
-  const { ad, name } = ctx.project;
-  const angle = ad.angles.find((a) => a.id === (hook?.angleId ?? script.angleId));
-  return [ad.product.name || name, angle?.title ?? script.title, hook ? `H${hookNumber}` : 'H0', ...(bodyNumber ? [`B${bodyNumber}`] : []), aspect].map((part) => part.trim().slice(0, 40)).join(' · ');
+function adName({ project: { ad, name } }: CommandContext, script: AdScript, hook: AdHook | null, aspect: string, several: boolean): string {
+  const argument = (s: AdScript) => ad.angles.find((a) => a.id === (hook?.angleId ?? s.angleId))?.title ?? s.title;
+  // Two bodies for one argument are only told apart by their number.
+  const twin = several || ad.scripts.some((s) => s !== script && argument(s) === argument(script));
+  const short = (text: string) => (text.length <= 40 ? text : text.slice(0, 41).replace(/\s+\S*$/, '').slice(0, 40));
+  const parts = [ad.product.name || name, argument(script), `H${hook ? ad.hooks.indexOf(hook) + 1 : 0}`, ...(twin ? [`B${ad.scripts.indexOf(script) + 1}`] : []), aspect];
+  return parts.map((part) => short(part.trim())).join(' · ');
 }
 
-function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hookNumber: number, aspect: string, opts: { captions: boolean; music: boolean; bodies: number }): { sequenceId: string; name: string; seconds: number; shotsNeeded: number } {
+function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, aspect: string, opts: { captions: boolean; music: boolean; bodies: number }): { sequenceId: string; name: string; seconds: number; shotsNeeded: number } {
   const { ad, brand, assets } = ctx.project;
-  const seq = openSequence(ctx, adName(ctx, script, hook, hookNumber, aspect, opts.bodies > 1 ? ad.scripts.indexOf(script) + 1 : 0), aspect);
+  const name = adName(ctx, script, hook, aspect, opts.bodies > 1);
+  const seq = openSequence(ctx, freeName(ctx.project, name, ' v'), aspect);
   const area = safeArea(seq, targetPlatforms(ctx.project));
   const cutout = ad.product.imageAssetIds.map((id) => assets[id]).find((a) => a && (a.hasAlpha || a.role === 'cutout'));
   const packshot = cutout ?? ad.product.imageAssetIds.map((id) => assets[id]).find(usable);
@@ -234,9 +241,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
   const written = opts.captions ? unspoken.flatMap((line) => captionPages(line, look.maxWords)) : [];
   if (written.length) run(ctx, 'write_captions', { lines: written, preset: ad.captionPreset, replace: false });
   const angleId = hook?.angleId ?? script.angleId;
-  const version = ad.variants.filter((v) => v.scriptId === script.id && v.hookId === (hook?.id ?? null) && v.aspect === aspect).length + 1;
-  seq.variant = { scriptId: script.id, aspect, version, ...(hook ? { hookId: hook.id } : {}), ...(angleId ? { angleId } : {}) };
-  if (version > 1) seq.name += ` v${version}`;
+  seq.variant = { scriptId: script.id, aspect, version: Number(seq.name.slice(name.length + 2)) || 1, ...(hook ? { hookId: hook.id } : {}), ...(angleId ? { angleId } : {}) };
   ad.variants.push({ id: ctx.newId('var'), name: seq.name, scriptId: script.id, hookId: hook?.id ?? null, aspect, sequenceId: seq.id });
   return { sequenceId: seq.id, name: seq.name, seconds: Math.round(at * 100) / 100, shotsNeeded };
 }
@@ -244,28 +249,32 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, hoo
 // ---------------------------------------------------------------------------------------------------------------------
 // Clips
 
-/** Stacks two people from one wide shot, each cropped to half of the frame. */
+/** How tall a face may get in its half of the frame, and the least of the picture that is shown of somebody. */
+const FACE = 0.42;
+const LEAST = 0.3;
+
+/** Stacks two people from one wide shot, each in one half of the frame. */
 function splitLayout(ctx: CommandContext, clip: Clip, asset: Asset): boolean {
   const samples = (asset.faces?.samples ?? []).slice(Math.floor(clip.sourceIn / (asset.faces?.interval || 1)), Math.ceil((clip.sourceIn + clip.duration / exactFps(ctx.fps)) / (asset.faces?.interval || 1)) + 1).filter((s) => s.length >= 2);
   if (samples.length < 3) return false;
-  const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)]!;
   const pairs = samples.map((s) => [...s].sort((a, b) => b.w * b.h - a.w * a.h).slice(0, 2).sort((a, b) => a.x - b.x));
-  const centres = [0, 1].map((i) => median(pairs.map((p) => p[i]!.x)));
-  if (Math.abs(centres[0]! - centres[1]!) < 0.15) return false;
-  const half = ctx.seq.width / (ctx.seq.height / 2);
-  const width = Math.min(1, half / (asset.width / asset.height));
-  const height = Math.min(1, (asset.width / asset.height) / half);
-  const frame = (target: Clip, x: number, y: number) => {
-    const left = Math.min(1 - width, Math.max(0, x - width / 2));
-    target.fit = 'contain';
-    target.crop = { left, right: Math.max(0, 1 - left - width), top: (1 - height) / 2, bottom: (1 - height) / 2 };
-    target.transform.y = y;
-  };
+  const usual = (i: number, key: 'x' | 'y' | 'h') => pairs.map((p) => p[i]![key]).sort((a, b) => a - b)[Math.floor(pairs.length / 2)]!;
+  const apart = usual(1, 'x') - usual(0, 'x');
+  if (apart < 0.15) return false;
+  const shape = ctx.seq.width / (ctx.seq.height / 2);
   const second = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at: clip.start / exactFps(ctx.fps), from: clip.sourceIn, duration: clip.duration / exactFps(ctx.fps), role: 'broll' }));
   second.audio.muted = true;
   clip.linkId = second.linkId = ctx.newId('lnk');
-  frame(clip, centres[0]!, -0.25);
-  frame(second, centres[1]!, 0.25);
+  [clip, second].forEach((target, i) => {
+    const face = usual(i, 'h');
+    // As close as it gets without cutting into the face, so that the other person stays out of the picture.
+    const width = Math.min(1, Math.max(apart, LEAST, ((face / FACE) * shape * asset.height) / asset.width));
+    const height = Math.min(1, (width * asset.width) / asset.height / shape);
+    // Eyes belong above the middle.
+    const [x, y] = [usual(i, 'x'), usual(i, 'y') + height * 0.08];
+    const room = { x: Math.min(1 - width, Math.max(0, x - width / 2)), y: Math.min(1 - height, Math.max(0, y - height / 2)), width, height };
+    showPiece(target, asset, ctx.seq, { piece: largestPiece(room, asset, shape, { x, y }), part: { x: 0, y: i / 2, width: 1, height: 0.5 } });
+  });
   return true;
 }
 
@@ -319,7 +328,7 @@ export const buildCommands = [
       const built = [];
       for (const script of scripts) {
         for (const hook of hooks.length ? hooks : [null]) {
-          for (const aspect of input.aspects) built.push(buildAd(ctx, script, hook, hook ? ad.hooks.indexOf(hook) + 1 : 0, aspect, { ...input, bodies: scripts.length }));
+          for (const aspect of input.aspects) built.push(buildAd(ctx, script, hook, aspect, { ...input, bodies: scripts.length }));
         }
       }
       ctx.project.activeSequenceId = built[0]!.sequenceId;
@@ -353,6 +362,11 @@ export const buildCommands = [
           ctx.note(`"${candidate.title}": two faces were not visible for long enough to split the screen, so it follows one speaker.`);
           layout = 'follow';
         }
+        if (layout === 'screen' && !asset.inset) {
+          ctx.note(`"${candidate.title}": it is not known where the camera picture is in this recording, so all of it is shown.`);
+          layout = 'blur';
+        }
+        if (layout === 'screen') run(ctx, 'camera_and_screen', { clipIds: clips.map((c) => c.id), ...turned({ ...CAMERA_SCREEN, ...recipe.camera }, seq) });
         if (layout === 'blur' || layout === 'letterbox') {
           for (const clip of clips) {
             clip.fit = 'contain';
@@ -361,7 +375,8 @@ export const buildCommands = [
         }
         const heard = ctx.transcripts[asset.id] || asset.silences;
         if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && Boolean(ctx.transcripts[asset.id]) });
-        if (recipe.punchIns && layout !== 'split' && asset.hasAudio && asset.kind === 'video') run(ctx, 'punch_ins', { splitSentences: Boolean(ctx.transcripts[asset.id]), strength: layout === 'follow' || layout === 'fill' ? 0.8 : 0.5 });
+        const inParts = layout === 'split' || layout === 'screen';
+        if (recipe.punchIns && !inParts && asset.hasAudio && asset.kind === 'video') run(ctx, 'punch_ins', { splitSentences: Boolean(ctx.transcripts[asset.id]), strength: layout === 'follow' || layout === 'fill' ? 0.8 : 0.5 });
         if (layout === 'follow' && asset.kind === 'video') {
           if (facesKnown(asset, ranges)) run(ctx, 'auto_reframe', {});
           else ctx.note(`"${candidate.title}": faces have not been located in this video yet, so the crop is centred.`);
@@ -369,10 +384,16 @@ export const buildCommands = [
         const seconds = sequenceDuration(seq) / exactFps(seq.fps);
         const headline = recipe.headline && candidate.headline.trim() ? clipOf(ctx, run(ctx, 'add_text', { text: candidate.headline, at: 0, duration: onlySound ? seconds : Math.min(seconds, 4), preset: 'native', y: keepSafe(-0.29, 0.1, safeArea(seq, targetPlatforms(ctx.project))), style: { size: 62 }, beat: 'hook' })) : null;
         if (onlySound) soundPicture(ctx, recipe, seconds, headline);
+        // Between two pictures the words stand where these meet, clear of both faces: the headline above the line, captions below it.
+        const seam = inParts ? seamOf(clips[0]!, asset, seq) : null;
+        if (headline && seam !== null) headline.transform.y = seam - textHeight(headline, seq) / 2;
         if (recipe.progressBar) run(ctx, 'add_shape', { shape: 'progress', at: 0, duration: seconds, y: 0.496, width: 1, height: 0.008, fill: ctx.project.brand.colors[2] ?? '#d7f64a' });
         if (recipe.captions) {
-          if (ctx.transcripts[asset.id]?.words.length) run(ctx, 'add_captions', { preset: recipe.captionPreset });
-          else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
+          if (ctx.transcripts[asset.id]?.words.length) {
+            run(ctx, 'add_captions', { preset: recipe.captionPreset });
+            const style = seq.tracks.find((t) => t.captionStyle)?.captionStyle;
+            if (style && seam !== null) style.y = Math.round((seam + captionHeight(style, seq) / 2) * 1000) / 1000;
+          } else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
         }
         candidate.status = 'made';
         candidate.sequenceId = seq.id;

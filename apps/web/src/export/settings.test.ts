@@ -1,8 +1,8 @@
-import { clipEnd, sequenceDuration } from '@cutroom/core';
+import { adNamed, clipEnd, sequenceDuration } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
-import { DEFAULTS, FORMATS, cuesOf, estimate, fileName, fits, formatOf, hasSound, onlyIn, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
+import { DEFAULTS, FORMATS, cuesOf, estimate, fileName, fileNames, fits, formatOf, hasSound, onlyIn, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
 
 const film = () => Film.finished('clip');
 const plan = (f: Film, extra: Partial<ExportSettings> = {}) => planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, ...extra });
@@ -159,10 +159,58 @@ describe('file names', () => {
   };
 
   it('fills in the parts and leaves out what no disk takes', () => {
-    expect(name('{sequence}')).toBe('Hook 3- -price- 9-16');
+    expect(name('{sequence}')).toBe('Hook 3 - price 9x16');
     expect(name('{number}_{shape}_{size}_{date}', 3, 12)).toBe('03_9x16_720x1280_2026-06-09');
     expect(name('{project} {nonsense}')).toBe('Test {nonsense}');
     expect(name(' ../ ')).toBe('Untitled');
+    expect(name('Before/after | 10:30 11:15')).toBe('Before-after - 10-30 11-15');
+  });
+
+  it('drops what a video does not have, with the sign in front of it', () => {
+    expect(name('{date}_{number}_{shape}')).toBe('2026-06-09_1_9x16');
+    // The hook and the angle say nothing about a video that is no ad.
+    expect(name('{angle}_{hook}_{shape}')).toBe('Hook 3 - price 9x16');
+    expect(name('{sequence} {hook}')).toBe('Hook 3 - price 9x16');
+  });
+});
+
+describe('file names of ads', () => {
+  const f = new Film();
+  f.run('set_product', { name: 'Halden pan' });
+  const { angles } = f.run('add_angles', { angles: [{ patternId: 'x', title: 'Why does it stick?', premise: '' }] }) as { angles: { id: string }[] };
+  const { scriptId } = f.run('add_script', { title: 'PAS', angleId: angles[0]!.id, beats: [{ role: 'hook', vo: 'Stop.', seconds: 2 }, { role: 'demo', overlay: 'Only {price}', seconds: 3 }] }) as { scriptId: string };
+  const { hooks } = f.run('add_hooks', { hooks: [{ verbal: 'Your pan is lying to you.' }, { verbal: 'Which one of these four pans would you cook an egg in, honestly, if nobody was looking?' }] }) as { hooks: { id: string }[] };
+  const made = (output: Record<string, unknown>) => (output as { sequences: { sequenceId: string }[] }).sequences.map((s) => s.sequenceId);
+  const build = (hookIds: string[]) => made(f.run('build_ads', { scriptIds: [scriptId], hookIds, aspects: ['9:16', '1:1'] }));
+  const ads = build(hooks.map((h) => h.id));
+  const names = (pattern: string, ids = ads) => fileNames(pattern, ids.map((id) => f.project.sequences[id]!), { project: f.project, settings: DEFAULTS, now: new Date(2026, 5, 9) });
+
+  it('say the product, the angle, the hook and the shape', () => {
+    expect(names('{sequence}')).toEqual(['H1 · 9x16', 'H1 · 1x1', 'H2 · 9x16', 'H2 · 1x1'].map((end) => `Halden pan · Why does it stick · ${end}`));
+    expect(names('{angle}_{hook}_{shape}_{date}')[2]).toBe('Why does it stick_H2_9x16_2026-06-09');
+    expect(names('{hook} {line}_{shape}').filter((n) => n.endsWith('9x16'))).toEqual(['H1 Your pan is lying to you_9x16', 'H2 Which one of these four pans would you cook an egg in_9x16']);
+    expect(names('{script} {hook}', build([]))).toEqual(['PAS H0 9x16', 'PAS H0 1x1']);
+  });
+
+  it('are found again in the table of an ad account', () => {
+    for (const pattern of ['{sequence}', '{angle}_{hook}_{shape}_{date}']) names(pattern).forEach((name, i) => expect(adNamed(f.project, `${name}.mp4`)).toBe(ads[i]));
+  });
+
+  it('differ, and by what makes the ads different', () => {
+    expect(names('Launch')).toEqual(['Launch H1 · 9x16', 'Launch H1 · 1x1', 'Launch H2 · 9x16', 'Launch H2 · 1x1']);
+    expect(names('{angle} {shape}')).toEqual(['Why does it stick 9x16 H1', 'Why does it stick 1x1 H1', 'Why does it stick 9x16 H2', 'Why does it stick 1x1 H2']);
+    const rows = made(f.run('fill_table', { sequenceId: ads[0]!, rows: [{ price: '$59' }, { price: '$79' }] }));
+    expect(names('{hook} {shape}', rows)).toEqual(['H1 9x16 $59', 'H1 9x16 $79']);
+    for (const id of rows) f.run('set_sequence', { sequenceId: id, name: 'Same' });
+    expect(names('{sequence}', rows)).toEqual(['Same', 'Same 2']);
+  });
+
+  it('keep the end when they are too long, because that is where they differ', () => {
+    ads.forEach((id, i) => f.run('set_sequence', { sequenceId: id, name: `${'Сковорода из углеродистой стали '.repeat(3)}· ${'Почему всё пригорает '.repeat(3)}· H${i + 1} · 9:16` }));
+    const long = names('{sequence}');
+    expect(long[1]).toMatch(/^Сковорода .* · Почему .* · H2 · 9x16$/);
+    expect(Math.max(...long.map((n) => new TextEncoder().encode(n).length))).toBeLessThanOrEqual(150);
+    expect(new Set(long).size).toBe(4);
   });
 });
 

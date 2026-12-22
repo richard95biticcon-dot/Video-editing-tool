@@ -1,5 +1,5 @@
 /** Takes in what an ad account counted, and starts the test that follows from it. */
-import { adNamed, type CommandInput } from '@cutroom/core';
+import { adNamed, aspectOf, type CommandInput } from '@cutroom/core';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, run, runTogether } from '../../state/project';
@@ -52,7 +52,7 @@ function bestAd(): string | null {
 export const shapesTested = (hookId: string): string[] => {
   const { ad, sequences } = getProject();
   const ran = new Set(ad.results?.rows.map((row) => row.sequenceId));
-  return [...new Set(ad.variants.filter((v) => v.hookId === hookId && ran.has(v.sequenceId) && sequences[v.sequenceId]).map((v) => v.aspect))];
+  return [...new Set(ad.variants.filter((v) => v.hookId === hookId && ran.has(v.sequenceId)).flatMap(({ sequenceId }) => sequences[sequenceId] ?? []).map((seq) => aspectOf(seq.width, seq.height)))];
 };
 
 export async function startTest({ does, ids }: NextTest): Promise<void> {

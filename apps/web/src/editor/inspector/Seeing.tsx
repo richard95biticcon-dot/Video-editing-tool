@@ -1,15 +1,15 @@
 /** What needs a look at every frame: following something in the picture, hiding faces and holding a shaky shot still. */
 import { ALONG, STEADY_ZOOM, bestLook, clipEnd, clipSource, clockTime, exactFps, isFollowed, spotPaths, unmeasured, type Appearance, type Clip, type Job, type Keyframe } from '@cutroom/core';
 import { Check, Crosshair, ScanFace, X } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
-import { follow, footageUnder, hideFaces, lostWords, peopleIn, steady, type Followed, type Use } from '../../ai/seeing';
+import { follow, footageUnder, hideFaces, lastSeen, lostWords, peopleIn, steady, type Followed, type Use } from '../../ai/seeing';
 import { plural } from '../../lib/format';
 import { facePictures } from '../../local';
 import { showError, toast, useApp } from '../../state/app';
 import { getProject, getSequence, liveEdit, run, runEdits, undo, useSequence } from '../../state/project';
 import { cancelJob, runTask } from '../../state/tasks';
-import { seek } from '../../state/transport';
+import { currentFrame, seek } from '../../state/transport';
 import { Button, IconButton, Input, Progress } from '../../ui';
 import { endMark, startMark, useMark } from '../preview/mark';
 import { localFrame } from '../properties';
@@ -30,10 +30,13 @@ export function SeeingSection({ clips }: { clips: Clip[] }) {
   const films = footage && clips.every((c) => c.kind === 'video');
   const clip = clips.length === 1 ? clips[0]! : null;
   const over = useSequence(() => !footage || (clip !== null && footageUnder(clip.start, clip.id) !== null));
+  // A picture over a video is most likely a sticker or a logo.
+  const sticks = over && !films;
   return (
     <Section id="seeing" title="Follow and steady" words="track tracking motion" about="Looks at every frame in this browser. Free, and nothing is uploaded" summary={films && clips.every((c) => c.steady?.enabled) ? 'Steadied' : undefined}>
-      {footage && clip && <Things key={clip.id} clip={clip} />}
-      {over && <Pins key={`pin ${keyOf(clips)}`} clips={clips} open={!footage} />}
+      {sticks && <Pins key={`pin ${keyOf(clips)}`} clips={clips} open />}
+      {footage && clip && <Things key={clip.id} clip={clip} open={!sticks} />}
+      {over && !sticks && <Pins key={`pin ${keyOf(clips)}`} clips={clips} />}
       {footage && <Faces key={clips.map((c) => `faces ${c.id} ${c.assetId}`).join()} clips={clips} />}
       {films && <Steady clips={clips} />}
     </Section>
@@ -116,20 +119,23 @@ const useWish = create<{ does: Does; shape: 'oval' | 'box'; words: string }>(() 
 const wish = useWish.setState;
 
 /** Asks for a box in the picture. Once there is one, its settings and the button that follows what is in it take the place of the first button. */
-function Marking({ by, clips, action, about, why, begin, work, film = true, children }: {
-  by: string; clips: Clip[]; action: string; about: string; why?: string | undefined; begin: () => void; film?: boolean;
+function Marking({ by, clips, action, about, why, begin, work, more, film = true, children }: {
+  by: string; clips: Clip[]; action: string; about: string; why?: string | undefined; begin: () => void; more: boolean; film?: boolean;
   work: (ways: { back: boolean; on: boolean }) => Promise<boolean>; children: ReactNode;
 }) {
   const marked = useMark((s) => s.by === by && s.mark !== null);
   const again = useMark((s) => s.goOn !== undefined);
   const [ways, setWays] = useState<Ways>('both');
   const [busy, start] = useWork(`follow ${by}`);
+  const last = useRef<HTMLDivElement>(null);
+  // The form is longer than the button it replaces, and what starts it is at its end.
+  useEffect(() => void last.current?.scrollIntoView({ block: 'nearest' }), [marked]);
   if (busy) return <Looking clips={clips} />;
   if (!marked) {
     return (
       <Part words={about} className={making.form}>
         <p className={making.about}>{about}</p>
-        <Button variant="primary" block icon={<Crosshair size={14} />} onClick={begin}>Mark it in the picture</Button>
+        <Button variant={more ? 'secondary' : 'primary'} block icon={<Crosshair size={14} />} onClick={begin}>{more ? 'Mark something else' : 'Mark it in the picture'}</Button>
       </Part>
     );
   }
@@ -143,7 +149,7 @@ function Marking({ by, clips, action, about, why, begin, work, film = true, chil
       {!again && children}
       {film && <ChoiceRow label="Follow it" words="direction forwards backwards" options={WAYS} property={plain<Ways>(ways, setWays, still)} />}
       <Part className={making.form}>
-        <div className={own.go}>
+        <div ref={last} className={own.go}>
           <Button variant="primary" disabled={!!why && !again} onClick={go}>{action}</Button>
           <Button onClick={endMark}>Cancel</Button>
         </div>
@@ -153,41 +159,42 @@ function Marking({ by, clips, action, about, why, begin, work, film = true, chil
   );
 }
 
-function Things({ clip }: { clip: Clip }) {
+function Things({ clip, open }: { clip: Clip; open: boolean }) {
   const { does, shape, words } = useWish();
   const film = clip.kind === 'video';
-  const spots = clip.effects.filter((e) => e.type === 'spot' && spotPaths(e.id).some((path) => isFollowed(clip.keyframes[path])));
+  const spots = clip.effects.filter((e) => e.type === 'spot');
   const masked = clip.mask.shape !== 'none' && isFollowed(clip.keyframes['mask.x'] ?? clip.keyframes['mask.y']);
   const count = spots.length + Number(masked);
+  const goOn = (what: string) => startMark(clip.id, { goOn: what, ...(what === 'mask' ? {} : { box: lastSeen(clip.id, what, currentFrame()) }) });
 
   const work = async (ways: { back: boolean; on: boolean }): Promise<boolean> => {
-    const { mark, goOn } = useMark.getState();
+    const { mark, goOn: more } = useMark.getState();
     const style = does === 'pixels' || does === 'solid' ? does : 'blur';
-    const use: Use = goOn === 'mask' || (!goOn && does === 'mask') ? { for: 'mask', goOn: goOn === 'mask', ...(goOn ? {} : { shape: shape === 'oval' ? 'ellipse' : 'rect' }) }
-      : goOn ? { for: 'hide', effectId: goOn }
+    const use: Use = more === 'mask' || (!more && does === 'mask') ? { for: 'mask', goOn: more === 'mask', ...(more ? {} : { shape: shape === 'oval' ? 'ellipse' : 'rect' }) }
+      : more ? { for: 'hide', effectId: more }
       : does === 'title' ? { for: 'title', text: words.trim() }
       : { for: 'hide', style, shape };
     const done = mark && (await follow(mark, use, ways));
     if (!done) return false;
-    if (film) tell(goOn ? 'It goes on' : DONE[does], done, use.for === 'title' ? undefined : () => startMark(clip.id, { goOn: done.effectId ?? 'mask' }));
+    if (film) tell(more ? 'It goes on' : DONE[does], done, use.for === 'title' ? undefined : () => goOn(done.effectId ?? 'mask'));
     return true;
   };
 
   return (
-    <Group id="seeing.follow" title="Follow something" words="object blur censor pixelate licence license number plate logo hide mask label" open summary={count ? plural(count, 'thing') : undefined}>
+    <Group id="seeing.follow" title="Follow something" words="object blur censor pixelate licence license number plate logo hide mask label" open={open} summary={count ? plural(count, 'thing') : undefined}>
       {count > 0 && (
         <Part words="blur mask" className={css.list}>
           {spots.map((e) => (
             <Follower
-              key={e.id} name={DONE[e.params.style as Does] ?? 'Hidden'} {...shownBetween(clip, clip.keyframes[spotPaths(e.id)[2]!])} onGoOn={() => startMark(clip.id, { goOn: e.id })}
+              key={e.id} name={DONE[e.params.style as Does] ?? 'Hidden'} {...shownBetween(clip, clip.keyframes[spotPaths(e.id)[2]!])} onGoOn={() => goOn(e.id)}
               end="Show it again" onEnd={() => run('remove_effects', { clipIds: [clip.id], effectId: e.id })}
             />
           ))}
-          {masked && <Follower name="Mask" from={clip.start} to={clipEnd(clip)} onGoOn={() => startMark(clip.id, { goOn: 'mask' })} end="Take the mask away" onEnd={() => run('set_clip', { clipIds: [clip.id], mask: { shape: 'none' } })} />}
+          {masked && <Follower name="Mask" from={clip.start} to={clipEnd(clip)} onGoOn={() => goOn('mask')} end="Take the mask away" onEnd={() => run('set_clip', { clipIds: [clip.id], mask: { shape: 'none' } })} />}
         </Part>
       )}
       <Marking
-        by={clip.id} clips={[clip]} film={film} action={film ? 'Follow it' : 'Do it'} begin={() => startMark(clip.id)} work={work} why={does === 'title' && !words.trim() ? 'Write what the title says first.' : undefined}
+        by={clip.id} clips={[clip]} film={film} more={count > 0} action={film ? 'Follow it' : 'Do it'} begin={() => startMark(clip.id)} work={work} why={does === 'title' && !words.trim() ? 'Write what the title says first.' : undefined}
         about={film ? 'Draw a box around something in the picture. The blur, mask or title you choose then goes along with it.' : 'Draw a box around something in the picture, to blur or cover it or to show nothing else.'}
       >
         <SelectRow label="Then" words="do with it" options={film ? DOES : DOES.filter((d) => d.value !== 'title')} property={plain<Does>(does, (v) => wish({ does: v }), still)} />
@@ -200,7 +207,7 @@ function Things({ clip }: { clip: Clip }) {
 }
 
 /** Titles, stickers and pictures that stick to something in the footage below them. */
-function Pins({ clips, open }: { clips: Clip[]; open: boolean }) {
+function Pins({ clips, open = false }: { clips: Clip[]; open?: boolean }) {
   const by = `pin ${keyOf(clips)}`;
   const [size, setSize] = useState(clips.every((c) => c.kind !== 'text'));
   const [turn, setTurn] = useState(false);
@@ -228,7 +235,7 @@ function Pins({ clips, open }: { clips: Clip[]; open: boolean }) {
         </Part>
       )}
       <Marking
-        by={by} clips={clips} action="Follow it" begin={() => begin()} work={work}
+        by={by} clips={clips} more={pinned.length > 0} action="Follow it" begin={() => begin()} work={work}
         about={pinned.length ? 'Moving it moves its whole path, so it stays with what it follows.' : 'Put it where it belongs, then draw a box around something in the video below. It goes along with that.'}
       >
         <ToggleRow label="Grow with it" words="size scale" title="Gets larger when the thing comes closer" property={plain<boolean>(size, setSize, still)} />

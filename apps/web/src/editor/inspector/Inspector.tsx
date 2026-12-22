@@ -7,6 +7,7 @@ import { setView } from '../../state/view';
 import { CamerasSection } from '../cameras/CamerasSection';
 import { useSelectedClips } from '../properties';
 import { AnimationSection } from './Animation';
+import { CameraScreenSection } from './CameraScreen';
 import { CaptionSection, CaptionStyleSection } from './Caption';
 import { hasSound, hasSpeed, isMedia } from './clips';
 import { ColorSection, isGraded } from './Color';
@@ -75,6 +76,7 @@ function ClipSections({ clips }: { clips: Clip[] }) {
       {all('adjustment') && <ColorSection clips={clips} open />}
       {visible && <FrameSection clips={clips} open={!drawn && !all('adjustment')} />}
       {loud && !visible && <SoundSection clips={clips} open />}
+      {all('video') && <CameraScreenSection key={clips[0]!.assetId} clips={clips} />}
       {clips.every(hasSpeed) && <SpeedSection clips={clips} />}
       {(footage || (visible && !all('adjustment') && clips.some(isGraded))) && <ColorSection clips={clips} />}
       {loud && visible && <SoundSection clips={clips} />}

@@ -25,7 +25,7 @@ const pcm = (name: string) => {
   for (let i = 0; i < data.length; i++) { let m = 0; for (let j = i * core.PEAKS_BUCKET; j < Math.min(f.length, (i + 1) * core.PEAKS_BUCKET); j++) m = Math.max(m, Math.abs(f[j]!)); data[i] = core.peakToByte(m); }
   return core.encodePeaks({ sampleRate: 48000, bucket: core.PEAKS_BUCKET, data });
 };
-for (const n of ['wide', 'tall', 'music', 'voice']) peaks.set(`/media/${n}.peaks`, pcm(n));
+for (const n of ['wide', 'tall', 'tutorial', 'music', 'voice']) peaks.set(`/media/${n}.peaks`, pcm(n));
 
 const words = 'Most people cut their videos the slow way. I did too. Then I tried cut room and the first draft took four minutes. Here is exactly how it works. You drop the footage in and it finds the best line.'.split(' ');
 const transcript = (assetId: string): core.Transcript => ({ assetId, language: 'en', provider: 'fixture', words: words.map((text, i) => ({ text, start: 0.4 + i * 0.36 + (/[.]$/.test(words[i - 1] ?? '') ? 0.25 : 0), end: 0.4 + i * 0.36 + 0.3, speaker: i < 24 ? 'Ana' : 'Ben', confidence: text === 'cut' || text === 'room' ? 0.4 : 0.95 })) });
@@ -38,6 +38,7 @@ function make(kind: core.ProjectKind, name: string): core.Project {
   const assets = [
     core.makeAsset({ id: 'ast_wide', kind: 'video', name: 'interview wide.mp4', duration: 24, width: 1280, height: 720, fps: 30, hasAudio: true, mime: 'video/mp4', sizeBytes: 10202825, files: f('wide', 'mp4'), thumbs: sheet(24, 160, 90), hasTranscript: true, binId: 'bin_shoot', role: 'talking-head', scenes: [8, 16], loudness: -19 }),
     core.makeAsset({ id: 'ast_tall', kind: 'video', name: 'phone b-roll.mov', duration: 12, width: 720, height: 1280, fps: 30, hasAudio: true, mime: 'video/mp4', sizeBytes: 851199, files: f('tall', 'mp4'), thumbs: sheet(12, 160, 284), role: 'broll' }),
+    ...(kind === 'clip' ? [core.makeAsset({ id: 'ast_tutorial', kind: 'video', name: 'screen tutorial.mp4', duration: 20, width: 1280, height: 720, fps: 30, hasAudio: true, mime: 'video/mp4', sizeBytes: 1400000, files: f('tutorial', 'mp4'), thumbs: sheet(20, 160, 90), hasTranscript: true })] : []),
     core.makeAsset({ id: 'ast_product', kind: 'image', name: 'bottle.png', width: 1200, height: 1200, mime: 'image/png', sizeBytes: 12488, files: { original: '/media/product.png', poster: '/media/product.poster.jpg' }, role: 'product' }),
     core.makeAsset({ id: 'ast_music', kind: 'audio', name: 'late night.mp3', duration: 30, hasAudio: true, mime: 'audio/mpeg', sizeBytes: 240429, files: { original: '/media/music.mp3', peaks: '/media/music.peaks' }, role: 'music', bpm: 120, beats: Array.from({ length: 60 }, (_, i) => i * 0.5), binId: 'bin_music' }),
     core.makeAsset({ id: 'ast_voice', kind: 'audio', name: 'voiceover take 2.mp3', duration: 9, hasAudio: true, mime: 'audio/mpeg', sizeBytes: 72533, files: { original: '/media/voice.mp3', peaks: '/media/voice.peaks' }, role: 'voiceover', ai: { provider: 'elevenlabs', model: 'eleven_multilingual_v2', capability: 'voiceover', prompt: 'warm, unhurried', at: Date.now() } as never }),

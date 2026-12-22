@@ -7,17 +7,18 @@ import { useShownKey } from '../keys/store';
 import { clock } from '../lib/format';
 import type { Mode } from '../lib/router';
 import { printCombo } from '../lib/shortcuts';
+import { loadShelf, useShelfStore } from '../shelf/store';
 import { getSequence } from '../state/project';
 import { currentFrame, seekSeconds } from '../state/transport';
 import { askCopilot } from '../state/view';
 import { Dialog } from '../ui';
 import { inEditor, on, type Entry } from './entries';
 import { functions } from './functions';
-import { ingredients } from './ingredients';
+import { ingredients, yours } from './ingredients';
 import { ranked } from './rank';
 import { remember, useRecent } from './recent';
 import css from './search.module.css';
-import { closeSearch, useCommandSearch } from './store';
+import { closeSearch, giveBack, useCommandSearch } from './store';
 import { clips, things } from './things';
 import { readTime } from './time';
 
@@ -34,11 +35,14 @@ export function CommandSearch({ mode }: { mode: Mode }) {
   // The search is about the open project. It goes along with it.
   useEffect(() => closeSearch, []);
   useEffect(() => {
-    if (open || !chosen.current) return;
-    const { run } = chosen.current;
+    if (open) return;
+    const run = chosen.current?.run;
     chosen.current = null;
-    // The window gives the keyboard back to where it was, a moment after it closed. What is done now may want it for itself.
-    setTimeout(run);
+    // Once the window has let go of the keyboard. What is done then may want it for itself.
+    setTimeout(() => {
+      giveBack();
+      run?.();
+    });
   }, [open]);
   return (
     <Dialog open={open} onClose={closeSearch} title="Find anything" width={660} bare>
@@ -56,8 +60,12 @@ function Finder({ mode, onPick }: { mode: Mode; onPick: (entry: Entry) => void }
   const list = useRef<HTMLDivElement>(null);
   const id = useId();
   const recent = useRecent((s) => s.ids);
+  const saved = useShelfStore((s) => s.items);
+  useEffect(() => {
+    if (!saved) loadShelf();
+  }, []);
   // How things stand is read once: the list must not change under the pointer while the AI works behind it.
-  const all = useMemo(() => [...functions(mode), ...inEditor(mode, ingredients()), ...things(mode)], [mode]);
+  const all = useMemo(() => [...functions(mode), ...inEditor(mode, [...yours(saved ?? []), ...ingredients()]), ...things(mode)], [mode, saved]);
   const typed = query.trim();
   const onLine = useMemo(() => (typed.length > 1 ? clips() : []), [typed.length > 1]);
   const { hits, cut } = useMemo(() => {

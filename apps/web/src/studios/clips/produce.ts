@@ -2,6 +2,7 @@
 import { facesKnown, momentRanges, runCommand, type ClipCandidate, type CommandOutput, type Project, type Transcripts } from '@cutroom/core';
 import { create } from 'zustand';
 import { ensureFaces, ensureTranscripts } from '../../ai/actions';
+import { findCamera } from '../../ai/inset';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { getProject, run, runTogether } from '../../state/project';
@@ -15,6 +16,22 @@ export const useProducing = create<{ now: { doing: string; stop: () => void } | 
 export function needsFaces({ clip, assets }: Pick<Project, 'clip' | 'assets'>, moment: ClipCandidate): boolean {
   const asset = assets[moment.assetId];
   return (clip.recipe.layout === 'follow' || clip.recipe.layout === 'split') && asset?.kind === 'video' && !facesKnown(asset, momentRanges(moment));
+}
+
+/** Showing camera and screen apart needs to know where the small camera picture is. */
+export function needsCamera({ clip, assets }: Pick<Project, 'clip' | 'assets'>, moment: ClipCandidate): boolean {
+  const asset = assets[moment.assetId];
+  return clip.recipe.layout === 'screen' && asset?.kind === 'video' && !asset.inset;
+}
+
+/** Looks for the camera picture in the recordings of these moments. False when one of them does not seem to have any. */
+export async function findCameras(moments: ClipCandidate[], signal?: AbortSignal): Promise<boolean> {
+  let all = true;
+  for (const assetId of new Set(moments.filter((m) => needsCamera(getProject(), m)).map((m) => m.assetId))) {
+    const parts = moments.filter((m) => m.assetId === assetId).flatMap(momentRanges);
+    all = (await findCamera(assetId, { parts, ...(signal ? { signal } : {}) })) !== null && all;
+  }
+  return all;
 }
 
 /** What could not be done, out of the notes of `build_clips`: those begin with the name of the clip. The others only say what was done. */
@@ -49,6 +66,10 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
     if (unseen.length) {
       say('Finding people in the picture');
       await findPeople(unseen, control.signal);
+    }
+    if (chosen.some((moment) => needsCamera(getProject(), moment))) {
+      say('Finding the camera picture');
+      await findCameras(chosen, control.signal);
     }
     control.signal.throwIfAborted();
     if (getProject().id !== projectId) return;

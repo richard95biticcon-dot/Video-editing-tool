@@ -127,6 +127,16 @@ export interface Asset {
   subclips?: Subclip[];
   /** Id of the hook or beat this is a take of. */
   filmedFor?: string;
+  /** Where the small camera picture lies in a recording of a screen, a stream or a call. */
+  inset?: Area;
+}
+
+/** A rectangle as fractions of what it lies in, from the top left. */
+export interface Area {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
 /** What a shaky picture did, frame by frame. Whole numbers keep the project file small. */
@@ -941,9 +951,24 @@ export interface ClipCandidate {
   origin: 'human' | 'ai';
 }
 
+/** How a recording of a screen with a small camera picture in it is shown. */
+export interface CameraScreen {
+  show: 'both' | 'camera' | 'screen';
+  /** Where the camera goes when both are shown. */
+  side: 'top' | 'bottom' | 'left' | 'right';
+  /** How much of the frame the camera gets, 0..1. */
+  share: number;
+  /** Fill cuts the screen to its part of the frame. Whole shows all of it, smaller, and the camera gets what is left. */
+  screen: 'fill' | 'whole';
+  /** The spot of the screen that stays in the picture, as fractions of the recording from the top left. */
+  focus?: { x: number; y: number };
+}
+
 export interface ClipRecipe {
   aspect: '9:16' | '1:1' | '4:5' | '16:9';
-  layout: 'follow' | 'fill' | 'blur' | 'split' | 'letterbox';
+  layout: 'follow' | 'fill' | 'blur' | 'split' | 'letterbox' | 'screen';
+  /** For the layout "screen". Absent means the camera on top with two fifths of the frame. */
+  camera?: Partial<Pick<CameraScreen, 'side' | 'share' | 'screen'>>;
   captionPreset: string;
   captions: boolean;
   headline: boolean;

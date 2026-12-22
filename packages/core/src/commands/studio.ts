@@ -4,6 +4,7 @@ import { CAPTION_PRESETS } from '../captions';
 import { snapToSentences } from '../transcripts';
 import type { AdHook, AdScript, ScriptBeat } from '../types';
 import { command, CommandError, type CommandContext } from './define';
+import { cameraLook } from './pieces';
 import { beat as beatRole, hex } from './schemas';
 
 const awareness = z.enum(['unaware', 'problem', 'solution', 'product', 'most']).describe('How much the viewer already knows, coldest to warmest.');
@@ -269,7 +270,8 @@ export const studioCommands = [
     input: z.object({
       step: z.enum(['source', 'moments', 'style', 'review']), sourceAssetId: z.string().nullable(), topic: text(1000),
       recipe: z.object({
-        aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox']), captionPreset: captionPresetId,
+        aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('split: two people of a wide shot above each other. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
+        camera: z.object(cameraLook).partial().describe('For the layout "screen".'), captionPreset: captionPresetId,
         captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(), progressBar: z.boolean(),
         minSeconds: z.number().min(3).max(600), maxSeconds: z.number().min(5).max(900),
         backdropAssetId: z.string().nullable().describe('For recordings that are only sound: an image to show, such as the cover of the podcast.'),
@@ -282,7 +284,7 @@ export const studioCommands = [
       const image = recipe?.backdropAssetId ? ctx.asset(recipe.backdropAssetId) : null;
       if (image && image.kind !== 'image') throw new CommandError(`"${image.name}" is not a picture.`, 'Choose an image to show with the sound.');
       merge(ctx.project.clip, v);
-      if (recipe) merge(ctx.project.clip.recipe, recipe);
+      if (recipe) merge(ctx.project.clip.recipe, recipe.camera ? { ...recipe, camera: { ...ctx.project.clip.recipe.camera, ...recipe.camera } } : recipe);
       return { ok: true };
     },
   }),

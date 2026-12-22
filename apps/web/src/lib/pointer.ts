@@ -1,6 +1,8 @@
 /**
  * One mouse or pen drag from press to release. `move` starts only after a few pixels, so a click stays a click.
- * Escape cancels. The pointer is captured on the element, so the drag survives leaving the window.
+ * Escape cancels. The pointer is captured on the element, so the drag survives leaving the window. What is dragged can be
+ * drawn in another place meanwhile, a clip on another track for one, and the browser then takes the pointer away from the
+ * element. So it is the window that listens.
  */
 export interface DragMove {
   dx: number;
@@ -30,7 +32,8 @@ export function dragPointer(down: { clientX: number; clientY: number; pointerId:
   let moving = false;
   let last: PointerEvent | null = null;
   let queued = 0;
-  target.setPointerCapture?.(pointerId);
+  let holder = target;
+  holder.setPointerCapture?.(pointerId);
 
   const info = (event: PointerEvent): DragMove => ({ dx: event.clientX - clientX, dy: event.clientY - clientY, x: event.clientX, y: event.clientY, event });
   // Pointer events can arrive faster than the screen refreshes; one update per frame is all anyone can see.
@@ -48,8 +51,14 @@ export function dragPointer(down: { clientX: number; clientY: number; pointerId:
     fresh = true;
     queued ||= requestAnimationFrame(flush);
   };
+  /** Not another finger, and not what a second element has captured for a drag of its own. */
+  const ours = ({ pointerId: id, target: at }: PointerEvent): boolean => id === pointerId && (at === holder || !(at as Element).hasPointerCapture?.(pointerId));
   const onMove = (event: PointerEvent) => {
-    if (event.pointerId !== pointerId) return;
+    if (!ours(event)) return;
+    if (event.target !== holder) {
+      holder = target.isConnected ? target : document.body;
+      holder.setPointerCapture?.(pointerId);
+    }
     if (!moving) {
       if (Math.hypot(event.clientX - clientX, event.clientY - clientY) < threshold) return;
       moving = true;
@@ -59,14 +68,14 @@ export function dragPointer(down: { clientX: number; clientY: number; pointerId:
   };
   const stop = () => {
     cancelAnimationFrame(queued);
-    target.removeEventListener('pointermove', onMove);
-    target.removeEventListener('pointerup', onUp);
-    target.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('pointermove', onMove, true);
+    window.removeEventListener('pointerup', onUp, true);
+    window.removeEventListener('pointercancel', onCancel, true);
     window.removeEventListener('keydown', onKey, true);
     window.removeEventListener('keyup', onKey, true);
   };
   const onUp = (event: PointerEvent) => {
-    if (event.pointerId !== pointerId) return;
+    if (!ours(event)) return;
     stop();
     if (!moving) handlers.click?.(event);
     else {
@@ -74,24 +83,27 @@ export function dragPointer(down: { clientX: number; clientY: number; pointerId:
       handlers.end?.(info(event));
     }
   };
-  const onCancel = () => {
+  const cancel = () => {
     stop();
     if (moving) handlers.cancel?.();
+  };
+  const onCancel = (event: PointerEvent) => {
+    if (ours(event)) cancel();
   };
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && event.type === 'keydown') {
       event.preventDefault();
       event.stopPropagation();
-      onCancel();
+      cancel();
     } else if (['Alt', 'Shift', 'Control', 'Meta'].includes(event.key) && moving && last) {
       // Pressing or letting go of a modifier changes what the drag does, so show it at once.
       const { clientX: x, clientY: y } = last;
       update(new PointerEvent('pointermove', { clientX: x, clientY: y, pointerId, altKey: event.altKey, shiftKey: event.shiftKey, ctrlKey: event.ctrlKey, metaKey: event.metaKey }));
     }
   };
-  target.addEventListener('pointermove', onMove);
-  target.addEventListener('pointerup', onUp);
-  target.addEventListener('pointercancel', onCancel);
+  window.addEventListener('pointermove', onMove, true);
+  window.addEventListener('pointerup', onUp, true);
+  window.addEventListener('pointercancel', onCancel, true);
   window.addEventListener('keydown', onKey, true);
   window.addEventListener('keyup', onKey, true);
 }

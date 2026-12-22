@@ -2,6 +2,7 @@
 import type { Player } from '@cutroom/engine';
 import { X } from 'lucide-react';
 import { useEffect, useRef, type PointerEvent, type RefObject } from 'react';
+import { SKIN } from '../../ai/numbers';
 import { useSequence } from '../../state/project';
 import { setView, useView } from '../../state/view';
 import { IconButton, Tip } from '../../ui';
@@ -84,12 +85,12 @@ const TARGETS = (['R', 'Y', 'G', 'C', 'B', 'M'] as const).map((name, i) => {
   const rgb = [[1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1], [1, 0, 1]][i]!.map((v) => v * 0.75);
   return { name, at: vectorAt(rgb[0]!, rgb[1]!, rgb[2]!) };
 });
-/** Where skin lies, whether light or dark: the same angle, more or less far out. */
-const SKIN = (123 * Math.PI) / 180;
 const MID = VECTORS / 2;
+/** Skin lies along one line, more or less far out, whether it is light or dark. */
+const TOWARDS = (SKIN * Math.PI) / 180;
 
 function Wheel() {
-  const end = [MID + MID * Math.cos(SKIN), MID - MID * Math.sin(SKIN)] as const;
+  const end = [MID + MID * Math.cos(TOWARDS), MID - MID * Math.sin(TOWARDS)] as const;
   return (
     <svg className={css.wheel} viewBox={`0 0 ${VECTORS} ${VECTORS}`} aria-hidden>
       <circle cx={MID} cy={MID} r={MID - 0.5} />

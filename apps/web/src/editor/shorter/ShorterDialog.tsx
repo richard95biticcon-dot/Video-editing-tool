@@ -67,10 +67,10 @@ function ShorterDialog() {
   const left = kept(parts, keep, length);
   const now = lengthOf(left);
   const make = () => {
-    const name = `${seq.name}, ${Math.round(now)} s`;
+    let name = '';
     const ranges = subtractRanges([{ start: 0, end: length }], left).filter((r) => r.end - r.start > 0.01);
     const done = runTogether('Shorter version', (how) => {
-      run('duplicate_sequence', { name }, how);
+      ({ name } = run('duplicate_sequence', { name: `${seq.name}, ${Math.round(now)} s` }, how).output);
       if (ranges.length) run('delete_ranges', { ranges }, how);
     });
     if (!done) return;

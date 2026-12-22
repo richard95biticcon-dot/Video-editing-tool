@@ -3,8 +3,8 @@
  * without a key, and writes down what it found as ordinary edits. Buttons and the copilot both use this.
  */
 import {
-  allClips, appearances, clipEnd, clipSource, clockTime, exactFps, findClip, makeLayer, mergeRanges, pictureOnCanvas, positionOfSourceTime, spotFromCanvas, takingTurns, unmeasured,
-  type Appearance, type Asset, type Box, type Clip, type Sighting, type Track,
+  ROOMY, allClips, appearances, clipEnd, clipSource, clockTime, exactFps, findClip, makeLayer, mergeRanges, pictureOnCanvas, positionOfSourceTime, spotFromCanvas, spotOnCanvas,
+  takingTurns, unmeasured, type Appearance, type Asset, type Box, type Clip, type Sighting, type Spot, type Track,
 } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import { followFaces, followThing, measureShake } from '../local';
@@ -56,6 +56,17 @@ export function footageUnder(frame: number, clipId?: string): Clip | null {
   return (top < 0 ? layers : layers.slice(0, top)).findLast(({ clip }) => clip.kind === 'video')?.clip ?? null;
 }
 
+/** Where something that is hidden already was seen last, up to a frame, as a box to mark it with again. */
+export function lastSeen(clipId: string, effectId: string, frame: number): Box | undefined {
+  const { clip, track, asset } = footage(clipId);
+  const seq = getSequence();
+  const sizes = clip.keyframes[`effects.${effectId}.width`]?.filter((k) => k.v > 0) ?? [];
+  const seen = sizes.findLast((k) => clip.start + k.t <= frame) ?? sizes[0];
+  const layer = makeLayer(clip, track, seen ? clip.start + seen.t : frame, seq.fps);
+  const spot = layer.clip.effects.find((e) => e.id === effectId)?.params as unknown as Spot | undefined;
+  return spot && { ...spotOnCanvas(pictureOnCanvas(layer, asset, seq), { ...spot, width: spot.width / ROOMY, height: spot.height / ROOMY }), rotation: 0 };
+}
+
 const both = { back: true, on: true };
 
 /** Follows what was marked through the whole clip, and uses its path. `ways` are meant as seen on the timeline. */
@@ -74,7 +85,8 @@ export async function follow({ clipId, frame, box }: Marked, use: Use, ways = bo
   const seconds = (t: number) => positionOfSourceTime(now, t, seq.fps) / fps;
   const lost = [before, after].flatMap((end) => (end ? [{ at: seconds(end.t), why: end.why, before: seconds(end.t) < seconds(mark.t) }] : [])).sort((a, b) => a.at - b.at);
   const runs = [seen];
-  const at = clip.kind === 'image' ? frame / fps : seconds(mark.t);
+  // The mark was looked up in the middle of its frame.
+  const at = clip.kind === 'image' ? frame / fps : seconds(mark.t) - 0.5 / fps;
   switch (use.for) {
     case 'hide': {
       const { for: _what, ...look } = use;
@@ -106,9 +118,9 @@ export async function follow({ clipId, frame, box }: Marked, use: Use, ways = bo
 }
 
 /** What happened where something was lost, in words. */
-export function lostWords({ lost }: Followed): string {
+export function lostWords({ lost }: Followed, time = clockTime): string {
   const words = { left: 'it leaves the picture', covered: 'it is covered or looks too different', cut: 'another shot begins' };
-  return lost.map(({ at, why, before }) => `${before ? 'Before' : 'From'} ${clockTime(at)}: ${words[why]}.`).join(' ');
+  return lost.map(({ at, why, before }) => `${before ? 'Before' : 'From'} ${time(at)}: ${words[why]}.`).join(' ');
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

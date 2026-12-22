@@ -44,7 +44,7 @@ export function describeStudio(project: Project): string {
       ...describePosts(project),
     ].join('\n');
   }
-  const variants = ad.variants.map((v) => `${v.id} "${v.name}" ${v.aspect} ${v.sequenceId} (script ${v.scriptId}, hook ${v.hookId ?? "the script's own"})`);
+  const variants = ad.variants.map((v) => `${v.id} "${project.sequences[v.sequenceId]?.name ?? v.name}" ${v.aspect} ${v.sequenceId} (script ${v.scriptId}, hook ${v.hookId ?? "the script's own"})`);
   return [
     `Step: ${ad.step}. Runs on: ${ad.platforms.join(', ') || 'not chosen'}. Voice: ${ad.voice.voiceId ? `${ad.voice.provider} ${ad.voice.voiceId}, speed ${ad.voice.speed}` : 'not chosen'}. Music: ${ad.musicAssetId ?? 'none'}. Caption style: ${ad.captionPreset}.`,
     describeProduct(project),

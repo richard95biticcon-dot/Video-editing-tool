@@ -38,6 +38,8 @@ export const QUIET = 0.004;
 function mixed(tracks: MediaStreamTrack[]): MediaStreamTrack[] {
   if (tracks.length < 2) return tracks;
   mixer = new AudioContext();
+  // After the countdown the click is a while ago, and a browser may start this asleep. The file would be silent.
+  void mixer.resume();
   const out = mixer.createMediaStreamDestination();
   for (const track of tracks) mixer.createMediaStreamSource(new MediaStream([track])).connect(out);
   return out.stream.getAudioTracks();

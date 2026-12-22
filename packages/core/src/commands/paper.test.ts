@@ -71,6 +71,17 @@ describe('the cut on paper', () => {
     expect(() => e.run('set_paper_cut', { lines: [{ assetId: 'ast_still', from: 0, to: 1 }] })).toThrow('no transcript');
   });
 
+  it('takes a line twice, so that the best one can also open the video', () => {
+    const e = editor();
+    e.run('set_paper_cut', { lines: [0, 1].map((i) => ({ assetId: 'ast_tall', ...range(TALL, i) })) });
+    const [a, b] = paper(e).map((l) => l.id);
+    e.run('set_paper_cut', { lines: [{ id: b }, { id: a }, { id: b, over: 'ast_still' }] });
+    expect(new Set(paper(e).map((l) => l.id)).size).toBe(3);
+    expect(paper(e).map((l) => l.over)).toEqual([undefined, undefined, 'ast_still']);
+    e.run('build_paper_cut', {});
+    expect(said(e)).toBe(`${TALL[1]} ${TALL[0]} ${TALL[1]}`);
+  });
+
   it('keeps neighbours in one clip, cuts long pauses, and never lets a dropped word be heard', () => {
     const e = editor();
     const at = (i: number) => ({ assetId: 'ast_wide', ...range(WIDE, i) });
@@ -98,8 +109,28 @@ describe('the cut on paper', () => {
     expect(pictures.map((c) => c.assetId)).toContain('ast_still');
     // Nobody wants to look at black: the whole length is covered.
     let cursor = 0;
-    for (const c of pictures) { expect(Math.abs(c.start - cursor)).toBeLessThanOrEqual(1); cursor = clipEnd(c); }
-    expect(cursor).toBeGreaterThanOrEqual(total - 2);
+    for (const c of pictures) { expect(c.start).toBe(cursor); cursor = clipEnd(c); }
+    expect(cursor).toBe(Math.round(total));
+    expect(e.lastNotes).toEqual([]);
+  });
+
+  it('covers a voice without a picture in the middle of a cut first of all, or says how long the video is black', () => {
+    const e = new Editor({ transcripts: { ast_wide: transcript('ast_wide', ...WIDE), ast_voice: transcript('ast_voice', 'This one [0.4] was only recorded with a microphone while we walked through the whole workshop and talked.') } });
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_dog: { ...e.project.assets.ast_tall!, id: 'ast_dog', name: 'dog_running.mp4', duration: 3, hasAudio: false } } };
+    const lines = [{ assetId: 'ast_wide', ...range(WIDE, 1) }, { assetId: 'ast_voice', from: 0, to: 16 }, { assetId: 'ast_wide', ...range(WIDE, 3) }];
+    e.run('set_paper_cut', { lines });
+    e.run('build_paper_cut', {});
+    const voice = e.track('voice').clips;
+    expect(e.lastNotes.join()).toMatch(/^The video is black for \d\.\d seconds, because "[^"]+" has no picture\. Add other footage/);
+    e.run('build_paper_cut', { footage: ['ast_dog'] });
+    expect(e.lastNotes).toEqual([]);
+    const seen = new Set([...e.track('main').clips, ...e.track('broll').clips].flatMap((c) => Array.from({ length: c.duration }, (_, i) => c.start + i)));
+    expect(Array.from({ length: Math.round(sequenceDuration(e.seq)) }, (_, i) => i).filter((frame) => !seen.has(frame))).toEqual([]);
+    // Not one that only flashes up, and none over the people who can be seen.
+    const over = e.track('broll').clips;
+    expect(over.length).toBeGreaterThan(1);
+    expect(Math.min(...over.map((c) => c.duration))).toBeGreaterThanOrEqual(e.seq.fps);
+    expect([over[0]!.start, clipEnd(over.at(-1)!)]).toEqual([voice[0]!.start, clipEnd(voice.at(-1)!)]);
   });
 });
 

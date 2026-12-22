@@ -1,6 +1,6 @@
 import type { Asset, PaperLine } from '@cutroom/core';
 import { GripVertical, ImagePlus, ListChecks, Play, Plus, Redo2, Square, Undo2, X } from 'lucide-react';
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { Fragment, memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { pickAsset, Thumb } from '../../kit';
 import { clock, plural } from '../../lib/format';
 import { dragPointer } from '../../lib/pointer';
@@ -51,7 +51,7 @@ export function Cut({ paper, rows, colors, seconds, after, footage, note, back, 
     before.current = used.length;
   }, [used.length, after]);
 
-  const lift = (id: string) => (down: PointerEvent) => {
+  const lift = (id: string, down: PointerEvent) => {
     const box = list.current!;
     const inFront = (y: number): string | null => {
       const others = [...box.querySelectorAll<HTMLElement>('[data-id]')].filter((row) => row.dataset.id !== id);
@@ -73,17 +73,24 @@ export function Cut({ paper, rows, colors, seconds, after, footage, note, back, 
       cancel: () => setDrag(null),
     });
   };
-  const step = (id: string) => (event: KeyboardEvent) => {
+  const step = (id: string, event: KeyboardEvent) => {
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     event.preventDefault();
     const at = used.findIndex((l) => l.id === id);
     if (event.key === 'ArrowUp' ? at < 1 : at >= used.length - 1) return;
     onWrite(withMoved(paper, id, event.key === 'ArrowUp' ? used[at - 1]!.id : (used[at + 2]?.id ?? null)));
   };
-  const show = async (line: PaperLine) => {
-    const id = await pickAsset({ title: 'Footage over this line', kinds: ['video', 'image'], fits: hasPicture });
-    if (id) onWrite(withChange(paper, line.id, { over: id }));
+  const show = async (id: string) => {
+    const over = await pickAsset({ title: 'Footage over this line', kinds: ['video', 'image'], fits: hasPicture });
+    if (over) onWrite(withChange(paper, id, { over }));
   };
+  const does = useSteady<Does>({
+    choose: (id) => onAfter(after === id ? null : id),
+    lift, step,
+    show: (id) => void show(id),
+    bare: (id) => onWrite(withChange(paper, id, { over: null })),
+    remove: (id) => onWrite(asTheyAre(paper.filter((l) => l.id !== id))),
+  });
 
   return (
     <section className={css.side} aria-label="The cut">
@@ -98,11 +105,12 @@ export function Cut({ paper, rows, colors, seconds, after, footage, note, back, 
       {note}
       {paper.length ? (
         <ol ref={list} className={css.scroll} data-dragging={drag ? true : undefined}>
-          {rows.map(({ line, number, runs, speaker, seconds: long }) => {
+          {rows.map((row) => {
+            const { line, speaker } = row;
             const { id } = line;
             const landing = drag?.before === id || undefined;
-            if (!number) {
-              const text = runs.map((r) => r.text).join(' ');
+            if (!row.number) {
+              const text = row.runs.map((r) => r.text).join(' ');
               return showOut && (
                 <li key={id} data-id={id} data-out data-landing={landing}>
                   <span title={text}>{text}</span><small>{line.out}</small>
@@ -110,13 +118,7 @@ export function Cut({ paper, rows, colors, seconds, after, footage, note, back, 
                 </li>
               );
             }
-            return (
-              <Used
-                key={id} line={line} number={number} runs={runs} seconds={long} speaker={speaker} color={speaker && colors.get(speaker)} chosen={after === id} landing={landing} lifted={drag?.id === id || undefined}
-                onChoose={() => onAfter(after === id ? null : id)} onLift={lift(id)} onStep={step(id)} onOver={() => void show(line)} onNoOver={() => onWrite(withChange(paper, id, { over: null }))}
-                onRemove={() => onWrite(asTheyAre(paper.filter((l) => l.id !== id)))}
-              />
-            );
+            return <Used key={id} row={row} color={speaker && colors.get(speaker)} chosen={after === id} landing={landing} lifted={drag?.id === id || undefined} does={does} />;
           })}
           <li className={css.end} data-landing={(drag && drag.before === null) || undefined}>{after ? 'New lines go behind the marked one. Click it again to add at the end.' : 'New lines go here. Click a line to add behind it.'}</li>
         </ol>
@@ -132,36 +134,49 @@ export function Cut({ paper, rows, colors, seconds, after, footage, note, back, 
   );
 }
 
-interface UsedProps extends Pick<Row, 'line' | 'number' | 'runs' | 'seconds'> {
-  speaker: string | undefined;
-  color: string | undefined;
+/** What can be done with a line, by its id. */
+interface Does {
   /** New lines go behind it. */
+  choose: (id: string) => void;
+  lift: (id: string, down: PointerEvent) => void;
+  step: (id: string, event: KeyboardEvent) => void;
+  /** Asks for footage to show over it. */
+  show: (id: string) => void;
+  bare: (id: string) => void;
+  remove: (id: string) => void;
+}
+
+/** The same functions every time, so that rows are not drawn again because of them. A call reaches the newest version. */
+function useSteady<T extends object>(functions: T): T {
+  const latest = useRef(functions);
+  latest.current = functions;
+  return useMemo(() => Object.fromEntries(Object.keys(functions).map((key) => [key, (...args: unknown[]) => (latest.current as Record<string, (...args: unknown[]) => void>)[key]!(...args)])) as T, []);
+}
+
+interface UsedProps {
+  row: Row;
+  color: string | undefined;
   chosen: boolean;
   landing: boolean | undefined;
   lifted: boolean | undefined;
-  onChoose: () => void;
-  onLift: (down: PointerEvent) => void;
-  onStep: (event: KeyboardEvent) => void;
-  onOver: () => void;
-  onNoOver: () => void;
-  onRemove: () => void;
+  does: Does;
 }
 
-function Used({ line, number, runs, seconds, speaker, color, chosen, landing, lifted, onChoose, onLift, onStep, onOver, onNoOver, onRemove }: UsedProps) {
+const Used = memo(function Used({ row: { line, number, runs, seconds, speaker }, color, chosen, landing, lifted, does }: UsedProps) {
   const over = useProject((p) => (line.over ? p.assets[line.over] : undefined));
   const playing = useHearing((s) => s.id === line.id);
   return (
     <li data-id={line.id} data-chosen={chosen || undefined} data-landing={landing} data-lifted={lifted} data-playing={playing || undefined}>
-      <button type="button" className={css.grip} aria-label={`Line ${number}: drag it, or move it with the arrow keys`} title="Drag it, or move it with the arrow keys" onPointerDown={onLift} onKeyDown={onStep}><span>{number}</span><GripVertical size={13} /></button>
-      <div role="button" tabIndex={0} aria-pressed={chosen} onClick={onChoose} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onChoose(); } }}>
+      <button type="button" className={css.grip} aria-label={`Line ${number}: drag it, or move it with the arrow keys`} title="Drag it, or move it with the arrow keys" onPointerDown={(e) => does.lift(line.id, e)} onKeyDown={(e) => does.step(line.id, e)}><span>{number}</span><GripVertical size={13} /></button>
+      <div role="button" tabIndex={0} aria-pressed={chosen} onClick={() => does.choose(line.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); does.choose(line.id); } }}>
         {speaker && <b style={{ '--c': color } as CSSProperties}>{speaker}</b>}
         <p>{runs.length ? runs.map(({ text, on }, i) => <Fragment key={i}>{i > 0 && ' '}{on ? text : <s>{text}</s>}</Fragment>) : 'The words of this line are not in the transcript any more.'}</p>
       </div>
       {over ? (
-        <Menu align="end" trigger={<button type="button" className={css.over} aria-label={`${over.name} is shown over it`} title={`"${over.name}" is shown over it`}><Thumb asset={over} scrub={false} badge={false} /></button>} entries={[{ heading: over.name }, { label: 'Another file…', run: onOver }, { label: 'Nothing over it', run: onNoOver }]} />
-      ) : <IconButton size="sm" className={css.faint} label="Show other footage over this line" icon={<ImagePlus size={13} />} onClick={onOver} />}
+        <Menu align="end" trigger={<button type="button" className={css.over} aria-label={`${over.name} is shown over it`} title={`"${over.name}" is shown over it`}><Thumb asset={over} scrub={false} badge={false} /></button>} entries={[{ heading: over.name }, { label: 'Another file…', run: () => does.show(line.id) }, { label: 'Nothing over it', run: () => does.bare(line.id) }]} />
+      ) : <IconButton size="sm" className={css.faint} label="Show other footage over this line" icon={<ImagePlus size={13} />} onClick={() => does.show(line.id)} />}
       <small>{seconds.toFixed(1)} s</small>
-      <IconButton size="sm" className={css.faint} label="Take it off" icon={<X size={13} />} onClick={onRemove} />
+      <IconButton size="sm" className={css.faint} label="Take it off" icon={<X size={13} />} onClick={() => does.remove(line.id)} />
     </li>
   );
-}
+});

@@ -42,7 +42,8 @@ function VersionsDialog({ from }: { from: Sequence }) {
   /** Those the person decided otherwise about. */
   const [changed, setChanged] = useState<Set<string>>(new Set());
   const [all, setAll] = useState(false);
-  const [busy, setBusy] = useState(false);
+  /** Set while people are being found in the shots, which takes as long as it takes. */
+  const [work, setWork] = useState<AbortController | null>(null);
   const marked = versions.filter((v) => v.part && v.expected !== changed.has(v.seq.id));
   const chosen = marked.filter((v) => !outcomeOf(project, from, v).problem);
   const main = versions.filter((v) => v.expected || (v.part && changed.has(v.seq.id)));
@@ -51,15 +52,20 @@ function VersionsDialog({ from }: { from: Sequence }) {
   const longest = Math.max(1, ...main.map((v) => outcomeOf(project, from, v).seconds));
   const toggle = (v: Version) => setChanged(toggled(changed, v.seq.id));
   const go = async () => {
-    setBusy(true);
-    if (await update(from.id, chosen)) close();
-    else setBusy(false);
+    const control = new AbortController();
+    setWork(control);
+    if (await update(from.id, chosen, control.signal)) close();
+    else setWork(null);
+  };
+  const cancel = () => {
+    work?.abort();
+    close();
   };
   const row = (v: Version) => <Row key={v.seq.id} project={project} from={from} version={v} name={names.get(v.seq.id) ?? v.seq.name} on={marked.includes(v)} longest={longest} onToggle={() => toggle(v)} />;
   return (
     <Dialog
-      open onClose={busy ? () => {} : close} width={720} title="Update the others" about={<>What is in "{from.name}" goes into the ones marked here.</>}
-      footer={<><Button disabled={busy} onClick={close}>Cancel</Button><Button variant="primary" busy={busy} disabled={!chosen.length} onClick={() => void go()}>{chosen.length ? `Update ${countOf(chosen.map((v) => v.seq))}` : 'Mark at least one'}</Button></>}
+      open onClose={cancel} width={720} title="Update the others" about={<>What is in "{from.name}" goes into the ones marked here.</>}
+      footer={<>{work && <span className={css.wait}>Finding people in the shots, so that they stay in the picture.</span>}<Button onClick={cancel}>Cancel</Button><Button variant="primary" busy={!!work} disabled={!chosen.length} onClick={() => void go()}>{chosen.length ? `Update ${countOf(chosen.map((v) => v.seq))}` : 'Mark at least one'}</Button></>}
     >
       {bare.length > 0 && (bare.includes(from) || !main.length) && (
         <div className={css.notice}>

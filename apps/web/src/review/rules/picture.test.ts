@@ -126,6 +126,15 @@ describe('movement', () => {
 });
 
 describe('sharpness', () => {
+  it('speaks of the small camera picture of a recording in its own words, and offers no fix that would break the layout', () => {
+    const film = silent().asset('broll', { width: 1280, height: 720, inset: { x: 0.75, y: 0.7, width: 0.25, height: 0.3 } });
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 2 });
+    film.run('camera_and_screen', {});
+    expect(film.found('soft')).toMatchObject([{ severity: 'tip', title: 'The camera picture is small' }]);
+    expect(film.found('soft')[0]!.detail).toContain('only 320 pixels wide');
+    expect(film.found('soft')[0]!.fix).toBeUndefined();
+  });
+
   it('reports each soft file once, with the clip that is worst', () => {
     const film = silent().asset('broll', { width: 1280, height: 720 });
     film.run('add_clip', { assetId: 'broll', at: 0, duration: 2 });

@@ -1,5 +1,5 @@
 /** The two lists of the paper cut: what was said on the recordings, and what is used of it. */
-import { linesIn, type Asset, type CommandInput, type PaperLine, type Piece, type Project, type Take, type Transcripts } from '@cutroom/core';
+import { linesIn, wordFinder, type Asset, type CommandInput, type PaperLine, type Piece, type Project, type Take, type Transcripts } from '@cutroom/core';
 
 /** A line the way `set_paper_cut` takes it: by its id when it is on the list, else by its words. */
 export type Entry = CommandInput<'set_paper_cut'>['lines'][number];
@@ -143,16 +143,27 @@ export interface Row {
 
 /** The list the way it is shown. */
 export function rowsOf(paper: readonly PaperLine[], scripts: readonly Script[], heard: readonly { id: string; start: number; end: number }[]): Row[] {
-  const words = new Map(scripts.map((s) => [s.asset.id, s.words]));
+  const find = new Map(scripts.map((s) => [s.asset.id, wordFinder(s.words)]));
+  const stretchesOf = new Map<string, { start: number; end: number }[]>(paper.map((l) => [l.id, []]));
+  for (const stretch of heard) stretchesOf.get(stretch.id)?.push(stretch);
   let number = 0;
   let speaking: string | undefined;
   return paper.map((line) => {
-    const mine = (words.get(line.assetId) ?? []).filter((w) => overlap(w, line));
+    const mine = find.get(line.assetId)?.(line) ?? [];
     if (!isUsed(line)) return { line, number: 0, runs: runsOf(mine, ''), seconds: line.end - line.start };
-    const stretches = heard.filter((h) => h.id === line.id);
+    const stretches = stretchesOf.get(line.id)!;
     const { speaker } = mine[0] ?? {};
     const changes = speaker !== undefined && speaker !== speaking;
     speaking = speaker;
     return { line, number: ++number, runs: runsOf(mine, marksOf(mine, stretches)), ...(changes ? { speaker } : {}), seconds: stretches.reduce((sum, h) => sum + h.end - h.start, 0) };
+  });
+}
+
+/** Rows that say the same as before stay the same objects, so that a long list only draws what changed. */
+export function keepRows(before: readonly Row[], rows: readonly Row[]): Row[] {
+  const known = new Map(before.map((row) => [row.line.id, row]));
+  return rows.map((row) => {
+    const old = known.get(row.line.id);
+    return old && JSON.stringify(old) === JSON.stringify(row) ? old : row;
   });
 }

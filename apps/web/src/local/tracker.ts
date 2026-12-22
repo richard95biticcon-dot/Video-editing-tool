@@ -265,7 +265,8 @@ export class Tracker {
     // The first look is the only one that never wanders off. It pulls gently, so that nothing jumps when it fits again.
     const back = settle(this.first, trust, frame, place, { free });
     if (back.likeness > 0.8) place = towards(place, back.place, Math.min(1, (back.likeness - 0.8) / 0.1) / 2);
-    if (this.remember(settle(look, trust, frame, place, { held: true }).seen, frame, place) < 0.3) return this.lose(frame, guess);
+    // Without points that agree, more of it has to look like itself.
+    if (this.remember(settle(look, trust, frame, place, { held: true }).seen, frame, place) < (solid ? 0.3 : 0.5)) return this.lose(frame, guess);
     this.speed = { x: place.x - now.x, y: place.y - now.y };
     this.before = frame;
     this.now = place;
@@ -335,23 +336,26 @@ export class Tracker {
   }
 
   /**
-   * Something on its way out is hard to recognise long before it is gone. It keeps its speed until nothing of it is left in
-   * the picture. Empty when it was lost for another reason.
+   * What is lost is not gone at once. On its way out it keeps its speed until nothing of it is left in the picture. Behind
+   * something else it goes on for a moment, or the last of it would come out from under a blur.
    */
   leaving(frames: number): Place[] {
     const { now, speed, before } = this;
-    const picture = before[0]!;
-    if (this.lost !== 'left' || Math.hypot(speed.x, speed.y) < 0.2) return [];
+    const at = (i: number): Place => ({ ...now, x: now.x + speed.x * i, y: now.y + speed.y * i });
+    if (this.lost === 'covered') return Array.from({ length: Math.min(frames, BEHIND) }, (_, i) => at(i + 1));
+    if (Math.hypot(speed.x, speed.y) < 0.2) return [];
     const out: Place[] = [];
     for (let i = 1; i <= frames; i++) {
-      const place = { ...now, x: now.x + speed.x * i, y: now.y + speed.y * i };
-      if (!inPicture(picture, place)) return out;
-      out.push(place);
+      if (!inPicture(before[0]!, at(i))) return out;
+      out.push(at(i));
     }
     // Not gone in time: it is not leaving after all.
     return [];
   }
 }
+
+/** Frames until what was half covered is most likely covered altogether. */
+const BEHIND = 12;
 
 /** From this many contrasts on a patch no longer looks like itself, or from this many times what grain and noise make of it. */
 const UNLIKE = 0.5;

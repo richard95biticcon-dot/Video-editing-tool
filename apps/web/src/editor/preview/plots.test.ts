@@ -42,7 +42,7 @@ describe('scopes', () => {
 
   it('histogram: what is cut off at the ends is said and does not hide the rest', () => {
     const plot = SCOPES.histogram.plot(frame(100, 100, (x, y) => (y < 60 ? [0, 0, 0] : y < 62 ? [255, 255, 255] : [60 + x, 60 + x, 60 + x])));
-    expect(plot.note).toBe('60% pure black, 2% pure white');
+    expect(plot.note).toBe('60% black, 2% white');
     expect(levels(plot, 50).length).toBeGreaterThan(plot.height * 0.8);
     expect(levels(plot, 100)).toEqual([]);
   });

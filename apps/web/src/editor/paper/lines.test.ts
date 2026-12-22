@@ -1,6 +1,6 @@
 import { makeAsset, makeProject, type PaperLine } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { fatesOf, heardIn, marksOf, mayTalk, newEntry, rowsOf, runsOf, scriptOf, textOfLine, weave, withMoved, withNew, withWords, wordsTouched, type Script } from './lines';
+import { fatesOf, heardIn, keepRows, marksOf, mayTalk, newEntry, rowsOf, runsOf, scriptOf, textOfLine, weave, withMoved, withNew, withWords, wordsTouched, type Script } from './lines';
 
 const asset = makeAsset({ id: 'talk', kind: 'video', name: 'talk.mp4', duration: 60, hasAudio: true });
 const words = 'It took years. Then, one day, it was done. Nobody knew.'.split(' ').map((text, i) => ({ text, start: i, end: i + 0.8 }));
@@ -69,6 +69,14 @@ describe('what is used', () => {
     expect(rows.map((r) => [r.number, r.speaker, r.runs.map((run) => (run.on ? run.text : `-${run.text}-`)).join(' '), Number(r.seconds.toFixed(1))])).toEqual([
       [1, 'Ana', 'It took years.', 2.9], [2, 'Ben', 'Then, one -day, it- was done.', 3.8], [0, undefined, 'Nobody knew.', 1.8], [3, undefined, 'Nobody knew.', 2],
     ]);
+  });
+
+  it('only counts a row as new when something about it changed', () => {
+    const heard = [{ id: 'a', start: 0, end: 1 }, { id: 'b', start: 1, end: 2 }];
+    const before = rowsOf(paper, [script], heard);
+    const [a, b, c] = keepRows(before, rowsOf([{ ...paper[0]! }, { ...paper[1]!, over: 'dog' }, paper[2]!], [script], heard));
+    expect([a === before[0], b === before[1], c === before[2]]).toEqual([true, false, true]);
+    expect(b!.line.over).toBe('dog');
   });
 
   it('shows what was left out where it was said, however the used lines are ordered', () => {

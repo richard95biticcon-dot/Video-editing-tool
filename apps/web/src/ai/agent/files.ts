@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { exportFolder, sizeInWords, whyNot } from '../../export/facts';
 import { PRESETS, presetOf } from '../../export/presets';
 import { startExports, useKept, useQueue } from '../../export/queue';
-import { fileName, formatOf, partsOf, unavailable } from '../../export/settings';
+import { fileNames, formatOf, partsOf, unavailable } from '../../export/settings';
 import { api, ApiFailure } from '../../lib/api';
 import { clock, plural } from '../../lib/format';
 import { reviewSequence, ruleOf } from '../../review';
@@ -104,7 +104,7 @@ export const fileTools = [
     input: z.object({
       sequenceIds: z.array(id).min(1).max(200).optional().describe('Left out: the open one.'),
       preset: z.enum(presetIds).optional().describe(`Left out: post, one MP4 for every platform. ${PRESETS.filter((p) => p.group !== 'platform').map((p) => `${p.id}: ${p.name}`).join('. ')}.`),
-      name: z.string().min(1).max(120).optional().describe('The file name without its ending. May hold {sequence}, {project}, {shape}, {size}, {date} and {number}. Left out: the name of the sequence.'),
+      name: z.string().min(1).max(120).optional().describe('The file name without its ending. May hold {sequence}, {project}, {shape}, {size}, {date} and {number}, and for ads {hook} (its number, as H1), {line} (its words), {angle} and {script}. Left out: the name of the sequence.'),
     }),
     title: ({ sequenceIds = [] }) => (sequenceIds.length > 1 ? `Exporting ${sequenceIds.length} videos` : 'Exporting the video'),
     async run({ sequenceIds, preset, name = '{sequence}' }, { signal }) {
@@ -112,21 +112,18 @@ export const fileTools = [
       const format = formatOf(settings.format);
       const impossible = unavailable(format, useApp.getState().settings?.ffmpeg);
       if (impossible) throw new ApiFailure('unsupported', impossible, undefined, 422);
-      const now = new Date();
       const ids = [...new Set(sequenceIds ?? [getProject().activeSequenceId])];
       const check = (sequenceId: string) => (getProject().sequences[sequenceId] ? reviewSequence(getProject(), sequenceId, useProjectStore.getState().transcripts) : []);
       // Files that were just added are still being made ready.
       await until((listen) => useProjectStore.subscribe(listen), () => !ids.some((sequenceId) => check(sequenceId).some((f) => ruleOf(f) === 'importing')), signal);
       const project = getProject();
-      const taken = new Map<string, number>();
-      const files = ids.map((sequenceId, i) => {
+      const sequences = ids.map((sequenceId) => {
         const seq = project.sequences[sequenceId];
         if (!seq) throw new ApiFailure('not_found', `There is no sequence "${sequenceId}".`, undefined, 404);
-        const wish = fileName(name, { project, seq, settings, index: i + 1, count: ids.length, now });
-        const times = (taken.get(wish.toLowerCase()) ?? 0) + 1;
-        taken.set(wish.toLowerCase(), times);
-        return { seq, sequenceId, settings, name: times > 1 ? `${wish} ${times}` : wish, stop: whyNot(project, seq, format, settings.range, check(sequenceId)) };
+        return seq;
       });
+      const names = fileNames(name, sequences, { project, settings, now: new Date() });
+      const files = sequences.map((seq, i) => ({ seq, sequenceId: seq.id, settings, name: names[i]!, stop: whyNot(project, seq, format, settings.range, check(seq.id)) }));
       const stopped = files.filter((f) => f.stop);
       if (stopped.length) throw new ApiFailure('invalid', stopped.map((f) => `"${f.seq.name}" cannot be exported: ${f.stop}`).join(' '), 'Put that right, or leave it out. check_video says more.', 422);
       const orders = files.flatMap(({ seq, sequenceId, name: title }) => partsOf(project, seq, title, settings).map((part) => ({ sequenceId, ...part })));

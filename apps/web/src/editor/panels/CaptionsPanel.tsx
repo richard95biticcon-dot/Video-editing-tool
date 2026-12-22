@@ -43,7 +43,7 @@ async function importFrom(file: File, preset?: string, own?: ShelfItemOf<'captio
   if (done) toast(`${plural(lines.length, 'caption')} imported.`, { tone: 'ok' });
 }
 
-function save(kind: 'srt' | 'vtt'): void {
+export function save(kind: 'srt' | 'vtt'): void {
   const seq = getSequence();
   const url = URL.createObjectURL(new Blob([(kind === 'srt' ? toSrt : toVtt)(captionCues(seq, getProject().bleep))], { type: 'text/plain' }));
   Object.assign(document.createElement('a'), { href: url, download: `${seq.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'Captions'}.${kind}` }).click();

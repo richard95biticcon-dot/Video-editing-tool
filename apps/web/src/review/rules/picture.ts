@@ -1,5 +1,5 @@
 /** What people look at: is there always something, does it move, is it sharp? */
-import { clipEnd, clipSize, handles, motionPreset, subtractRanges, type Clip } from '@cutroom/core';
+import { clipEnd, clipSize, halfShown, handles, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
 import type { Edit } from '../../state/project';
 import { during, speaks, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
@@ -137,7 +137,8 @@ const standstill: Rule = (c) => {
 const SOFT = { tip: 2, problem: 3 };
 
 const enlarged: Rule = (c) => {
-  const worst = new Map<string, { factor: number; plain: number; at: number; uses: Placed[] }>();
+  /** By file. The small camera picture in a recording counts on its own: it has far fewer pixels, and nobody expects it to be sharp. */
+  const worst = new Map<string, { asset: Asset; camera: boolean; factor: number; plain: number; at: number; uses: Placed[] }>();
   for (const p of c.shown) {
     const { clip } = p;
     const asset = clip.assetId ? c.project.assets[clip.assetId] : undefined;
@@ -146,15 +147,24 @@ const enlarged: Rule = (c) => {
     const plain = (clipSize(clip, asset, c.seq).width / asset.width) * Math.max(t.scaleX, t.scaleY);
     const factor = plain * Math.max(t.scale, ...(clip.keyframes['transform.scale'] ?? []).map((k) => k.v));
     if (factor <= SOFT.tip) continue;
-    const known = worst.get(asset.id);
-    if (!known) worst.set(asset.id, { factor, plain, at: clip.start, uses: [p] });
-    else worst.set(asset.id, { factor: Math.max(known.factor, factor), plain: Math.max(known.plain, plain), at: Math.min(known.at, clip.start), uses: [...known.uses, p] });
+    const camera = halfShown(clip, asset.inset) === 'camera';
+    const id = camera ? `${asset.id}:camera` : asset.id;
+    const known = worst.get(id);
+    if (!known) worst.set(id, { asset, camera, factor, plain, at: clip.start, uses: [p] });
+    else worst.set(id, { ...known, factor: Math.max(known.factor, factor), plain: Math.max(known.plain, plain), at: Math.min(known.at, clip.start), uses: [...known.uses, p] });
   }
-  return [...worst].map(([id, { factor, plain, at, uses }]): Finding => {
-    const asset = c.project.assets[id]!;
-    const zoomed = uses.filter(({ clip }) => clip.transform.scale > 1 && !clip.keyframes['transform.scale']);
+  return [...worst].map(([id, { asset, camera, factor, plain, at, uses }]): Finding => {
+    const base = { id: `soft:${id}`, area: 'picture' as const, at: c.seconds(at), clipIds: uses.map(({ clip }) => clip.id) };
+    if (camera) {
+      return {
+        ...base, severity: 'tip', title: 'The camera picture is small',
+        detail: `In ${quote(asset.name)} it is only ${Math.round(asset.inset!.width * asset.width)} pixels wide, and it is shown ${factor.toFixed(1)} times as large, so it looks soft. Give it less of the frame, or make it larger in the next recording.`,
+      };
+    }
+    // Pieces that were cut out to fill a part of the frame would no longer fill it.
+    const zoomed = uses.filter(({ clip }) => clip.transform.scale > 1 && !clip.keyframes['transform.scale'] && !Object.values(clip.crop).some((side) => side > 0.01));
     return {
-      id: `soft:${id}`, severity: factor > SOFT.problem ? 'problem' : 'tip', area: 'picture', title: 'A picture is stretched beyond its size', at: c.seconds(at), clipIds: uses.map(({ clip }) => clip.id),
+      ...base, severity: factor > SOFT.problem ? 'problem' : 'tip', title: 'A picture is stretched beyond its size',
       detail: `${quote(asset.name)} has ${asset.width} x ${asset.height} pixels and is shown ${factor.toFixed(1)} times as large, so it will look soft. Use a larger original, or show it smaller.`,
       ...(plain <= SOFT.tip && zoomed.length === uses.length ? c.fix('Take the zoom out', [{ name: 'set_clip', input: { clipIds: zoomed.map(({ clip }) => clip.id), scale: 1 } }], tracksOf(zoomed)) : {}),
     };

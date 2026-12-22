@@ -1,5 +1,6 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { aspectOf, captionCues, exactFps, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type Track } from '@cutroom/core';
+import { ASPECTS, aspectOf, captionCues, exactFps, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type Track } from '@cutroom/core';
+import { differences } from '../lib/names';
 import { aiShare } from '../review/made';
 
 export type FormatId = 'mp4' | 'hevc' | 'prores' | 'webm' | 'gif' | 'png' | 'jpg' | 'mp3' | 'wav' | 'srt' | 'vtt' | 'txt' | 'xml';
@@ -217,7 +218,11 @@ export function toFile(cues: Cue[], format: FormatId = 'srt'): string {
 // File names
 
 export const NAME_PARTS = { sequence: 'Sequence', project: 'Project', shape: 'Shape', size: 'Size', date: 'Date', number: 'Number' };
-export type NamePart = keyof typeof NAME_PARTS;
+/** What only ads have. */
+export const AD_PARTS = { hook: 'Hook number', line: 'Hook in words', angle: 'Angle', script: 'Script' };
+export type NamePart = keyof typeof NAME_PARTS | keyof typeof AD_PARTS;
+/** Whether a pattern still suits the videos of the next export. A name that was typed out does not. */
+export const isPattern = (name: string): boolean => new RegExp(`\\{(?:sequence|${Object.keys(AD_PARTS).join('|')})\\}`).test(name);
 
 export interface NameFacts {
   project: Project;
@@ -229,15 +234,63 @@ export interface NameFacts {
   now: Date;
 }
 
-/** Fills in "{sequence} {date}". What no file system takes becomes a hyphen, as the server does it too. */
-export function fileName(pattern: string, { project, seq, settings, index, count, now }: NameFacts): string {
+function adParts({ ad }: Project, { name, variant }: Sequence): Record<keyof typeof AD_PARTS, string> {
+  const hook = ad.hooks.find((h) => h.id === variant?.hookId);
+  const script = ad.scripts.find((s) => s.id === variant?.scriptId);
+  return {
+    // The number an ad was given stays with it, also when a hook in front of its own is removed.
+    hook: / · (H\d+) · /.exec(name)?.[1] ?? (hook ? `H${ad.hooks.indexOf(hook) + 1}` : ''),
+    line: hook ? hook.verbal.replace(/^(.{1,60})(?:\s.*)?$/su, '$1').replace(/[\s.,;:!?…–-]+$/, '') : '',
+    angle: ad.angles.find((a) => a.id === variant?.angleId)?.title ?? script?.title ?? '',
+    script: script?.title ?? '',
+  };
+}
+
+const SHAPES = new RegExp(`(?<!\\d)(?:${Object.keys(ASPECTS).join('|')})(?!\\d)`, 'g');
+/** Leaves out what no file system takes, or puts a hyphen between the words it stood between. */
+const legal = (name: string): string =>
+  name.replace(SHAPES, (shape) => shape.replace(':', 'x')).replace(/["?*<>]+/g, '').replace(/\s*[:|/\\]+\s+/g, ' - ').replace(/[:|/\\]+/g, '-').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s]+$/g, '');
+
+/** The server cuts off what is longer, a little further on. */
+const MOST_BYTES = 150;
+const bytes = (text: string): number => new TextEncoder().encode(text).length;
+/** Ads differ at the end of their names, so it is the longest part that gives way. */
+function within(name: string): string {
+  let parts = name.split(' · ');
+  while (bytes(parts.join(' · ')) > MOST_BYTES) {
+    const longest = parts.reduce((a, b) => (bytes(b) > bytes(a) ? b : a));
+    parts = parts.flatMap((p) => (p === longest ? [...p].slice(0, -1).join('').trimEnd() || [] : p));
+  }
+  return parts.join(' · ');
+}
+
+/** Fills in "{sequence} {date}". A part that a video does not have goes together with the sign in front of it. */
+export function fileName(wish: string, { project, seq, settings, index, count, now }: NameFacts): string {
   const { width, height } = sizeOf(seq, settings.side);
-  const parts: Record<NamePart, string> = {
+  const parts: Record<string, string> & Record<NamePart, string> = {
     sequence: seq.name, project: project.name, shape: aspectOf(seq.width, seq.height).replace(':', 'x'), size: `${width}x${height}`,
     date: [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-'), number: String(index).padStart(String(count).length, '0'),
+    ...adParts(project, seq),
   };
-  const name = pattern.replace(/\{(\w+)\}/g, (whole, part: string) => parts[part as NamePart] ?? whole);
-  return name.replace(/[<>:"/\\|?*]+/g, '-').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s]+$/g, '') || 'Untitled';
+  // The hook and the angle say nothing about a video that is no ad.
+  const pattern = !seq.variant && isPattern(wish) && !wish.includes('{sequence}') ? '{sequence}' : wish;
+  const name = pattern.replace(/([\s_·.,-]*)\{(\w+)\}/g, (whole, sign: string, part: string) => (parts[part] === undefined ? whole : parts[part] && `${sign}${parts[part]}`));
+  return within(legal(pattern.startsWith('{') ? name.replace(/^[\s_·.,-]+/, '') : name)) || 'Untitled';
+}
+
+/** The names of all files of one export. Where two would be the same, what tells the videos apart is added, or else a number. */
+export function fileNames(pattern: string, sequences: readonly Sequence[], facts: Pick<NameFacts, 'project' | 'settings' | 'now'>): string[] {
+  const wishes = sequences.map((seq, i) => fileName(pattern, { ...facts, seq, index: i + 1, count: sequences.length }));
+  const taken = new Map<string, number>();
+  return wishes.map((wish, i) => {
+    const same = wishes.flatMap((w, n) => (w.toLowerCase() === wish.toLowerCase() ? [n] : []));
+    const own = differences(same.map((n) => sequences[n]!.name)).map(legal);
+    const telling = new Set(own).size > 1 && own.every((text) => text.length <= 40);
+    const name = telling ? `${wish} ${own[same.indexOf(i)]!}`.trim() : wish;
+    const times = (taken.get(name.toLowerCase()) ?? 0) + 1;
+    taken.set(name.toLowerCase(), times);
+    return times > 1 ? `${name} ${times}` : name;
+  });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

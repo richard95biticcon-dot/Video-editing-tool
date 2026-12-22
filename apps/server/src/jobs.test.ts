@@ -46,7 +46,8 @@ describe('running', () => {
     expect(most).toBe(2);
     // Two run at a time, so neighbours may reach their first line in either order.
     expect(order.every((title, i) => Math.abs('abcde'.indexOf(title) - i) <= 1), order.join()).toBe(true);
-    expect((await onDisk(started[4]!.id)).job.status).toBe('done');
+    // It is written down a moment after it is known.
+    await until(async () => (await onDisk(started[4]!.id)).job.status === 'done', 'the record on disk');
     expect(jobs.list(projectId).map((j) => j.title)).toEqual(['e', 'd', 'c', 'b', 'a']);
     expect(jobs.list('prj_other00001')).toEqual([]);
   });

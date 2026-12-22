@@ -1,9 +1,10 @@
 /** The menu of whatever is selected in the library. */
 import type { Asset, AssetRole, Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, ListChecks, ListEnd, Package, PencilLine, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, Image, Info, ListChecks, ListEnd, Package, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
+import { placeBoth } from '../../../record';
 import { getProject, useProjectStore } from '../../../state/project';
 import type { MenuEntry } from '../../../ui';
 import { openCameras } from '../../cameras/CamerasDialog';
@@ -57,6 +58,9 @@ export function entriesFor(ids: string[]): MenuEntry[] {
   const selected = useProjectStore.getState().selection.length > 0;
   const hasModel = (kind: string) => modelsFor(kind === 'image' ? 'upscale-image' : 'upscale-video').length > 0;
   const place = files.some(act.canPlace);
+  const pair = ids.length === 2 && visual.length === 2 && visual.every((a) => a.kind === 'video');
+  const screen = pair && visual.find((a) => a.role === 'screen-recording');
+  const camera = pair && visual.find((a) => a.role !== 'screen-recording');
 
   return tidy([
     ids.length === 1 && folders.length === 1 && { label: 'Open', icon: <Folder size={14} />, shortcut: 'enter', run: () => openFolder(folders[0]!) },
@@ -67,6 +71,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     place && { label: 'Insert and push later clips', icon: <ArrowRightToLine size={14} />, run: () => act.add(ids, 'insert') },
     place && { label: 'Overwrite what is there', icon: <Replace size={14} />, run: () => act.add(ids, 'overwrite') },
     place && { label: 'Add at the end', icon: <ListEnd size={14} />, run: () => act.add(ids, 'append') },
+    screen && camera && { label: 'Add as screen with camera', icon: <PictureInPicture2 size={14} />, run: () => placeBoth(screen, camera) },
     heard.some(mayTalk) && { label: `First cut from ${single ? 'this' : 'these'}…`, icon: <ListChecks size={14} />, run: () => openPaper(files.filter((a) => a.status === 'ready').map((a) => a.id)) },
     heard.filter((a) => a.kind === 'video').length > 1 && { label: 'Cut between these cameras…', icon: <SwitchCamera size={14} />, run: () => openCameras(heard.map((a) => a.id)) },
     single?.scenes && single.scenes.length > 0 && { label: `Add shot by shot (${single.scenes.length + 1})`, icon: <Scissors size={14} />, run: () => act.addShots(single) },

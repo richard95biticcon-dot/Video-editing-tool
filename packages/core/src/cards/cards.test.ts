@@ -123,6 +123,14 @@ describe('what the sound wave hears', () => {
     expect(levels(e.project, [3.5])).toEqual([0]);
   });
 
+  it('shows what is heard in the place of a bleeped word', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_voice', at: 0 });
+    const bleep = { on: true, sound: 'tone', mask: 'letters', words: [{ assetId: 'ast_voice', start: 3.2, end: 3.6, text: 'word' }] } as const;
+    const heard = (change: object) => levels({ ...e.project, bleep: { ...bleep, words: [...bleep.words], ...change } }, [3.1, 3.4, 3.8]);
+    expect([heard({}), heard({ sound: 'silence' }), heard({ on: false })]).toEqual([[1, 0.5, 1], [1, 0, 1], [1, 1, 1]]);
+  });
+
   it('leaves music out for "voice", unless there is only music', () => {
     const e = new Editor();
     e.run('add_clip', { assetId: 'ast_music', at: 0, role: 'music' });

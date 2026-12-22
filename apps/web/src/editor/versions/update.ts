@@ -48,18 +48,18 @@ export function outcomeOf(project: Project, from: Sequence, { seq, part }: Versi
 }
 
 /** A frame of another shape cuts footage off at other sides, so whoever is in it has to be known first. */
-async function findPeople(from: Sequence, targets: readonly Sequence[]): Promise<void> {
+async function findPeople(from: Sequence, targets: readonly Sequence[], signal: AbortSignal): Promise<void> {
   if (targets.every((t) => sameShape(from, t))) return;
   const shots = allClips(from).map(({ clip }) => clip).filter((c) => c.kind === 'video' && c.assetId && c.fit === 'cover');
   // Without them the same part of every shot stays in the middle.
-  await ensureFaces(shots.map((c) => c.assetId!), undefined, (id) => shots.filter((c) => c.assetId === id).map((c) => clipSource(c, from.fps))).catch(() => {});
+  await ensureFaces(shots.map((c) => c.assetId!), signal, (id) => shots.filter((c) => c.assetId === id).map((c) => clipSource(c, from.fps))).catch(() => {});
 }
 
-/** Updates all of these in one undo step. False when nothing was changed. */
-export async function update(fromId: string, versions: readonly Version[]): Promise<boolean> {
+/** Updates all of these in one undo step. False when nothing was changed, as after `signal` called it off. */
+export async function update(fromId: string, versions: readonly Version[], signal: AbortSignal): Promise<boolean> {
   const { id, sequences } = getProject();
-  await findPeople(sequences[fromId]!, versions.map((v) => v.seq));
-  if (getProject().id !== id || !getProject().sequences[fromId]) return false;
+  await findPeople(sequences[fromId]!, versions.map((v) => v.seq), signal);
+  if (signal.aborted || getProject().id !== id || !getProject().sequences[fromId]) return false;
   const notes: string[] = [];
   const done = runTogether('Update versions', (how) => {
     for (const part of ['body', 'all'] as const) {

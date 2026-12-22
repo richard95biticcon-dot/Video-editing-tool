@@ -7,7 +7,7 @@ import { useApp } from '../state/app';
 import { Button, IconButton, Input, Menu, Row, Segmented, Select, Toggle, type SelectOption } from '../ui';
 import css from './export.module.css';
 import type { Form, OutFile } from './form';
-import { FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, sizeOf, unavailable, type ExportSettings, type FormatId } from './settings';
+import { AD_PARTS, FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, sizeOf, unavailable, type ExportSettings, type FormatId } from './settings';
 
 const QUALITY: Record<ExportSettings['quality'], string> = { draft: 'Draft', standard: 'Standard', high: 'High' };
 const PRORES: Record<ExportSettings['quality'], string> = { draft: 'LT', standard: '422', high: '422 HQ' };
@@ -161,7 +161,7 @@ function Name({ form: { files, format, name, rename } }: { form: Form }) {
     <div className={css.name}>
       <Row label="File name" {...(name === null ? {} : { changed: true, onReset: () => rename(null) })}>
         <Input ref={input} aria-label="File name" value={value} onChange={(e) => set(e.target.value)} />
-        <Menu align="end" trigger={<Button icon={<Plus size={13} />}>Insert</Button>} entries={Object.entries(NAME_PARTS).map(([part, label]) => ({ label, run: () => insert(part) }))} />
+        <Menu align="end" trigger={<Button icon={<Plus size={13} />}>Insert</Button>} entries={Object.entries({ ...NAME_PARTS, ...(files.some((f) => f.seq.variant) ? AD_PARTS : {}) }).map(([part, label]) => ({ label, run: () => insert(part) }))} />
       </Row>
       {names.length > 0 && (names.length > 1 || value !== files[0]!.name) && <p title={names.join('\n')}>{names.slice(0, 2).join(', ')}{names.length > 2 && ` and ${names.length - 2} more`}</p>}
     </div>

@@ -17,6 +17,20 @@ export function openingEnd({ tracks }: Pick<Sequence, 'tracks'>): number {
   return end;
 }
 
+/** A name that no other timeline has: "Pan", then "Pan 2". Files and ad accounts know a timeline by nothing else. */
+export function freeName({ sequences }: Timelines, name: string, sign = ' '): string {
+  const taken = new Set(Object.values(sequences).map((s) => s.name.toLowerCase()));
+  let free = name;
+  for (let n = 2; taken.has(free.toLowerCase()); n++) free = `${name}${sign}${n}`;
+  return free;
+}
+
+/** "Pan 9:16" is "Pan 4:5" in that shape. A name that does not say its shape stays as it is. */
+export function inShape(name: string, from: string, to: string): string {
+  const [across, down] = from.split(':');
+  return name.replace(new RegExp(`(?<!\\d)${across}([:x])${down}(?!\\d)`, 'g'), (_, sign: string) => to.replace(':', sign));
+}
+
 const sameRow = (a: Sequence, b: Sequence): boolean => JSON.stringify(a.row) === JSON.stringify(b.row);
 const sameTag = ({ variant: a }: Sequence, { variant: b }: Sequence): boolean => a?.scriptId === b?.scriptId && a?.hookId === b?.hookId;
 

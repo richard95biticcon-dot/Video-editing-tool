@@ -6,7 +6,8 @@ import {
 import type { ReactNode } from 'react';
 import { actionOf } from '../../keys/catalog';
 import { clock } from '../../lib/format';
-import { getProject, getSequence, run, useProjectStore, useSequence } from '../../state/project';
+import { inOrder, shortNames } from '../../lib/names';
+import { getProject, getSequence, run, useProject, useProjectStore, useSequence } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import { setView, useView, type Tool } from '../../state/view';
 import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
@@ -71,13 +72,14 @@ export function sequenceEntries(): MenuEntry[] {
   const all = Object.values(sequences).sort((a, b) => a.createdAt - b.createdAt);
   const seq = getSequence();
   const made = new Set(variants.map((v) => v.sequenceId));
-  const line = (s: (typeof all)[number]): MenuEntry => ({ label: `${s.name}  ·  ${clock(sequenceDuration(s) / s.fps)}`, checked: s.id === activeId, run: () => void run('activate_sequence', { sequenceId: s.id }) });
+  const line = (s: (typeof all)[number], name = s.name): MenuEntry => ({ label: `${name}  ·  ${clock(sequenceDuration(s) / s.fps)}`, checked: s.id === activeId, run: () => void run('activate_sequence', { sequenceId: s.id }) });
   const plain = all.filter((s) => !made.has(s.id));
-  const ads = all.filter((s) => made.has(s.id));
+  const ads = all.filter((s) => made.has(s.id)).sort((a, b) => inOrder(a.name, b.name));
+  const names = shortNames(ads.map((s) => s.name));
   const others = expected(getProject(), seq).map((v) => v.seq);
   return [
-    ...plain.slice(0, 30).map(line),
-    ads.length > 0 && { label: `Ad versions (${ads.length})`, items: ads.map(line) },
+    ...plain.slice(0, 30).map((s) => line(s)),
+    ads.length > 0 && { label: `Ad versions (${ads.length})`, items: ads.map((s, i) => line(s, names[i])) },
     'line',
     { label: 'New sequence', icon: <Plus size={14} />, items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: { '9:16': 'Vertical 9:16', '4:5': 'Feed 4:5', '1:1': 'Square 1:1', '16:9': 'Wide 16:9' }[aspect]!, run: () => void run('create_sequence', { name: `Sequence ${all.length + 1}`, aspect }) })) },
     { label: 'Copy into another shape', items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: aspect, run: () => void run('duplicate_sequence', { aspect }) })) },
@@ -91,11 +93,16 @@ export function sequenceEntries(): MenuEntry[] {
 
 function SequencePicker() {
   const name = useSequence((s) => s.name);
+  // Ads share their beginning, and a narrow button would show nothing else.
+  const short = useProject(({ ad, sequences, activeSequenceId }) => {
+    const ads = ad.variants.flatMap((v) => sequences[v.sequenceId] ?? []);
+    return shortNames(ads.map((s) => s.name))[ads.findIndex((s) => s.id === activeSequenceId)];
+  });
   return (
     <Menu
       trigger={
-        <Button variant="ghost" size="sm" className={css.sequence} aria-label={`Sequence: ${name}`}>
-          <span>{name}</span>
+        <Button variant="ghost" size="sm" className={css.sequence} aria-label={`Sequence: ${name}`} title={name}>
+          <span>{short ?? name}</span>
           <ChevronDown size={13} />
         </Button>
       }

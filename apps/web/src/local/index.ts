@@ -2,7 +2,6 @@
 import type { Appearance, Asset, FaceBox, FaceTrack, Range, ShakeTrack, Sighting, Transcript } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import type { Work } from '../state/tasks';
-import type { Picture } from './pixels';
 import { faces, filmOf, matte, once, pictures, seeing, speech, stillOf } from './run';
 import type { Followed } from './seeing.worker';
 
@@ -83,11 +82,5 @@ export const facePictures = (asset: Asset, looks: { t: number; box: FaceBox }[],
   asset.kind === 'image'
     ? once(seeing(), work, ({ call }) => call('portraits', [{ full: stillOf(asset), proxy: undefined }, looks.map(({ box }) => ({ t: null, box })), 112]))
     : once(seeing(), work, ({ call }) => call('portraits', [filmOf(asset), looks, 112], work.progress));
-
-/** Small copies of what was filmed at these moments, or of a still, without anything that was done to it in a project. */
-export const asFilmed = (asset: Asset, times: number[], long: number, work: Work): Promise<Picture[]> =>
-  asset.kind === 'image'
-    ? once(seeing(), work, ({ call }) => call('pictures', [{ full: stillOf(asset), proxy: undefined }, null, long]))
-    : once(seeing(), work, ({ call }) => call('pictures', [filmOf(asset), times, long], work.progress));
 
 export { CutOutDialog, CutOutHost, openCutOut } from './cutout';

@@ -48,15 +48,17 @@ export function Mixer() {
 /** Listening takes a while, and the panel may be closed meanwhile. */
 const useListening = create(() => ({ busy: false }));
 
+export function balanceNow(): void {
+  if (useListening.getState().busy) return;
+  useListening.setState({ busy: true });
+  balanceSound().catch(showError).finally(() => useListening.setState({ busy: false }));
+}
+
 function Balance({ able }: { able: boolean }) {
   const { busy } = useListening();
-  const start = () => {
-    useListening.setState({ busy: true });
-    balanceSound().catch(showError).finally(() => useListening.setState({ busy: false }));
-  };
   return (
     <div className={css.balance}>
-      <Button block icon={<Scale size={14} />} busy={busy} disabled={!able} onClick={start}>Balance everything</Button>
+      <Button block icon={<Scale size={14} />} busy={busy} disabled={!able} onClick={balanceNow}>Balance everything</Button>
       <p>Listens to every sound, then makes voices equally loud, puts music under speech and keeps effects from covering the voice.</p>
     </div>
   );

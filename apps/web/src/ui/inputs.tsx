@@ -1,6 +1,6 @@
 import { Pipette, X } from 'lucide-react';
 import { Slider as RSlider } from 'radix-ui';
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { cx } from '../lib/format';
 import { evaluate } from './evaluate';
 import { Popover, Tip } from './overlay';
@@ -131,13 +131,18 @@ export interface SliderProps {
   disabled?: boolean;
 }
 
+/** The keys a slider moves with. All others, such as undo and play, go on to the app: a slider keeps the focus after a drag. */
+const keepOwnKeys = (e: ReactKeyboardEvent): void => {
+  if (/^(Arrow|Page|Home|End)/.test(e.key)) e.stopPropagation();
+};
+
 /** Fills from zero when the range crosses it, so a neutral setting looks neutral. */
 export function Slider({ value, min, max, step = 0.01, onChange, onDone, label, disabled }: SliderProps) {
   const at = (v: number) => ((clamp(v, min, max) - min) / (max - min)) * 100;
   const zero = at(min < 0 && max > 0 ? 0 : min);
   const here = at(value);
   return (
-    <RSlider.Root className={css.slider} value={[clamp(value, min, max)]} min={min} max={max} step={step} disabled={disabled} onValueChange={([v]) => v !== undefined && onChange(v)} onValueCommit={onDone} onKeyDown={(e) => e.stopPropagation()}>
+    <RSlider.Root className={css.slider} value={[clamp(value, min, max)]} min={min} max={max} step={step} disabled={disabled} onValueChange={([v]) => v !== undefined && onChange(v)} onValueCommit={onDone} onKeyDown={keepOwnKeys}>
       <RSlider.Track className={css.track}>
         <span className={css.fill} style={{ left: `${Math.min(zero, here)}%`, width: `${Math.abs(here - zero)}%` }} />
       </RSlider.Track>

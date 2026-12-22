@@ -7,10 +7,11 @@ import { AssetSlot } from '../../kit';
 import { cx, plural } from '../../lib/format';
 import { listen } from '../../lib/shortcuts';
 import { useApp } from '../../state/app';
-import { endLive, liveEdit, run, useProject, useProjectStore } from '../../state/project';
+import { endLive, getProject, liveEdit, run, useProject, useProjectStore } from '../../state/project';
 import { Button, ColorField, Empty, IconButton, Progress, Segmented, SliderNumber, Switch, Tip } from '../../ui';
 import { AppButtons, APPS, type AppId } from './AppButtons';
-import { findPeople, lookAt, makeClips, needsFaces, shortfalls, useProducing } from './produce';
+import { CameraPart, lookForCamera } from './CameraPart';
+import { findPeople, lookAt, makeClips, needsCamera, needsFaces, shortfalls, useProducing } from './produce';
 import { Screen, ScreenBar, toggleScreen } from './Screen';
 import { goTo } from './state';
 import css from './style.module.css';
@@ -25,6 +26,7 @@ const LAYOUTS: { value: ClipRecipe['layout']; label: string; about: string }[] =
   { value: 'follow', label: 'Follow', about: 'Fills the frame and moves with whoever is speaking' },
   { value: 'fill', label: 'Fill', about: 'Fills the frame from the middle of the picture' },
   { value: 'split', label: 'Split', about: 'Two people, one above the other' },
+  { value: 'screen', label: 'Screen', about: 'For streams, tutorials and calls: the small camera picture large, with the screen beside it' },
   { value: 'blur', label: 'Blur', about: 'The whole picture, on a blurred copy of itself' },
   { value: 'letterbox', label: 'Bars', about: 'The whole picture, on black' },
 ];
@@ -54,6 +56,10 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
   const { aspect, layout, captions, captionPreset, headline, removeSilences, silenceSeconds, removeFillers, punchIns, progressBar } = recipe;
   const words = useMemo(() => moment.hookLine.split(/\s+/).filter(Boolean).slice(0, 10), [moment.hookLine]);
   const onlySound = asset.kind === 'audio';
+  const choose = (next: ClipRecipe['layout']) => {
+    set({ layout: next });
+    if (next === 'screen' && moments.some((m) => needsCamera(getProject(), m))) void lookForCamera(moments);
+  };
   return (
     <section className={css.recipe} aria-label="Recipe for every clip">
       <Part title="Shape">
@@ -70,11 +76,11 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
         <Part title="Framing">
           <div className={css.tiles} role="radiogroup" aria-label="Framing">
             {LAYOUTS.map((l) => (
-              <button key={l.value} type="button" role="radio" aria-checked={l.value === layout} title={l.about} onClick={() => set({ layout: l.value })}><Framing layout={l.value} /><b>{l.label}</b></button>
+              <button key={l.value} type="button" role="radio" aria-checked={l.value === layout} title={l.about} onClick={() => choose(l.value)}><Framing layout={l.value} /><b>{l.label}</b></button>
             ))}
           </div>
           <p className={css.note}>{LAYOUTS.find((l) => l.value === layout)!.about}.</p>
-          <People asset={asset} moments={moments} />
+          {layout === 'screen' ? <CameraPart asset={asset} moment={moment} moments={moments} recipe={recipe} /> : <People asset={asset} moments={moments} />}
         </Part>
       )}
       <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
@@ -134,6 +140,7 @@ function Framing({ layout }: { layout: ClipRecipe['layout'] }) {
       {layout === 'fill' && <>{person(2, 21, 5.4)}{person(25, 21, 5.4)}</>}
       {layout === 'split' && <>{person(13.5, 8, 4, true)}{person(13.5, 32, 4)}<path className={css.line} d="M0 24h27" /></>}
       {layout === 'blur' && <><g opacity=".3">{person(-2, 6, 7)}{person(29, 6, 7)}<path className={css.person} d="M0 48V38q13-10 27 0v10z" /></g><rect className={css.sheet} x="0" y="16.4" width="27" height="15.2" />{person(8.5, 22, 1.9)}{person(18.5, 22, 1.9)}</>}
+      {layout === 'screen' && <><circle className={css.speaker} cx="13.5" cy="8" r="4" /><path className={css.speaker} d="M5.5 19.2a8 8.4 0 0 1 16 0z" /><path className={css.line} d="M0 19.2h27" /><path className={css.lines} d="M4 25h13M4 30h19M4 35h9M4 40h16" /></>}
       {layout === 'letterbox' && <><rect className={css.sheet} x="0" y="16.4" width="27" height="15.2" />{person(8.5, 22, 1.9)}{person(18.5, 22, 1.9)}</>}
     </svg>
   );

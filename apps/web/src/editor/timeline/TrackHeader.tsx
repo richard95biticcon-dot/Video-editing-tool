@@ -21,9 +21,11 @@ const ROLES: { value: TrackRole; label: string; kind: Track['kind'] }[] = [
 ];
 
 const receive = (track: Track): void => void run('set_target', { trackId: track.id, on: !track.target });
+/** As a double click on the name does. */
+const rename = (track: Track): void => void document.querySelector(`[data-track-header="${track.id}"] [title]`)?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
 const LOCKED = 'This track is locked.';
 
-export function trackMenu(track: Track, rename: () => void): MenuEntry[] {
+export function trackMenu(track: Track): MenuEntry[] {
   const seq = getSequence();
   const same = seq.tracks.filter((t) => t.kind === track.kind);
   const index = same.indexOf(track);
@@ -31,7 +33,7 @@ export function trackMenu(track: Track, rename: () => void): MenuEntry[] {
   const up = track.kind === 'video' ? 1 : -1;
   const set = (fields: Omit<Parameters<typeof run<'set_track'>>[1], 'trackId'>) => run('set_track', { trackId: track.id, ...fields });
   return [
-    { label: 'Rename', run: rename },
+    { label: 'Rename', run: () => rename(track) },
     { label: 'Used for', items: ROLES.filter((r) => r.kind === track.kind).map((r) => ({ label: r.label, checked: track.role === r.value, run: () => void set({ role: track.role === r.value ? null : r.value }) })) },
     // Captions stand where their words are heard, so nothing else is sent to their track.
     track.role !== 'captions' && { label: 'Receives new clips', checked: Boolean(track.target), run: () => receive(track) },
@@ -91,7 +93,7 @@ export const TrackHeader = memo(function TrackHeader({ track }: { track: Track }
       <IconButton size="sm" label={track.locked ? 'Unlock track' : 'Lock track'} icon={track.locked ? <Lock size={13} /> : <LockOpen size={13} />} on={track.locked} data-quiet={track.locked ? undefined : ''} onClick={() => set({ locked: !track.locked })} />
       {!silent && <IconButton size="sm" label={track.hidden ? 'Show track' : 'Hide track'} icon={track.hidden ? <EyeOff size={13} /> : <Eye size={13} />} on={track.hidden} data-quiet={track.hidden ? undefined : ''} onClick={() => set({ hidden: !track.hidden })} />}
       <IconButton size="sm" label={track.muted ? 'Unmute track' : 'Mute track'} icon={track.muted ? <VolumeX size={13} /> : <Volume2 size={13} />} on={track.muted} data-quiet={track.muted || silent ? undefined : ''} onClick={() => set({ muted: !track.muted })} />
-      <Menu trigger={<button type="button" className={css.more} data-quiet="" aria-label={`Options for ${track.name}`}><MoreHorizontal size={14} /></button>} entries={() => trackMenu(track, () => setRenaming(true))} />
+      <Menu trigger={<button type="button" className={css.more} data-quiet="" aria-label={`Options for ${track.name}`}><MoreHorizontal size={14} /></button>} entries={() => trackMenu(track)} />
       <div className={css.resize} onPointerDown={(e) => resizeTrack(e, track)} />
     </div>
   );

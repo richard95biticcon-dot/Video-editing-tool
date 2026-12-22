@@ -4,10 +4,13 @@ import { EDITABLE_ASSET_FIELDS } from '../api';
 import { CAPTION_PRESETS } from '../captions';
 import { emptyBrand } from '../defaults';
 import { fontsOf, ownFonts } from '../fonts';
+import { markInset } from '../pieces';
 import { removeClip } from '../timeline';
 import type { Asset, Bin, MediaRights } from '../types';
 import { command, CommandError } from './define';
+import { inset } from './pieces';
 import { font, hex } from './schemas';
+import { holdWords } from './seam';
 
 const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference', 'export']);
 
@@ -45,7 +48,8 @@ export const libraryCommands = [
     input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), binId: z.string().nullable().optional(),
       rights: z.object({ source: z.string().max(300), author: z.string().max(300).optional(), url: z.string().max(2000).optional(), license: z.string().max(300).optional(), limits: z.string().max(500).optional(), expires: z.iso.date().optional() }).nullable().optional(),
       syntheticPerson: z.boolean().optional().describe('True when it shows an AI-made person. Ads with one may have to say so.'),
-      filmedFor: z.string().nullable().optional().describe('Id of the hook or beat this is a take of. The person can switch between the takes on its card.') }),
+      filmedFor: z.string().nullable().optional().describe('Id of the hook or beat this is a take of. The person can switch between the takes on its card.'),
+      inset: inset.nullable().optional().describe('For a recording of a screen, a stream or a call with a small camera picture in it: where that picture is, without its border, as fractions of width and height from the top left. camera_and_screen and the clip layout "screen" use it.') }),
     run(ctx, input) {
       if (input.binId && !ctx.project.bins[input.binId]) throw new CommandError(`No bin "${input.binId}".`, `Bins: ${Object.values(ctx.project.bins).map((b) => `${b.id} (${b.name})`).join(', ') || 'none yet; use create_bin'}.`);
       for (const id of input.assetIds) {
@@ -63,6 +67,12 @@ export const libraryCommands = [
         if (input.syntheticPerson !== undefined) asset.syntheticPerson = input.syntheticPerson;
         if (input.filmedFor === null) delete asset.filmedFor;
         else if (input.filmedFor) asset.filmedFor = input.filmedFor;
+        if (input.inset === null) delete asset.inset;
+        else if (input.inset) {
+          const settle = holdWords(ctx.project, ctx.seq);
+          markInset(ctx.seq, ctx.editableTracks(), asset, input.inset);
+          settle();
+        }
       }
       return { changed: input.assetIds };
     },
