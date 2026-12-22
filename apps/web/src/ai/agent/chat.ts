@@ -1,0 +1,451 @@
+/**
+ * The conversation with the copilot: what the person sees, what Claude has seen, and the loop in between, which hands
+ * Claude's calls to the tools until there is nothing left to do. It keeps running when the panel is closed.
+ *
+ * What was sent to Claude is only ever added to. Changing earlier messages would void its thinking and the prompt cache.
+ */
+import type { BetaContentBlockParam, BetaImageBlockParam, BetaMessage, BetaMessageParam, BetaTextBlockParam, BetaToolResultBlockParam, BetaToolUnion, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages';
+import { commandDef } from '@cutroom/core';
+import { create } from 'zustand';
+import { api, ApiFailure } from '../../lib/api';
+import { useApp } from '../../state/app';
+import { getProject, getSequence, runByName, undo, useProjectStore } from '../../state/project';
+import { streamClaude } from '../claude';
+import type { PriceLine } from '../generate';
+import { editorBlock, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
+import { describeFile } from './reading';
+import { short, type Hands } from './tool';
+import { call, titleOf, toolbox } from './toolbox';
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What the person sees
+
+export type Item = { id: number } & (
+  | { type: 'person'; text: string; assetIds: string[]; /** Typed while a reply was being worked on. */ waiting?: boolean }
+  | { type: 'text'; text: string }
+  /** A short word on what is going on, between two steps. */
+  | { type: 'note'; text: string }
+  | { type: 'step'; title: string; state: 'waiting' | 'busy' | 'ok' | 'failed' | 'stopped'; problem?: string; sequenceId?: string; clipIds?: string[]; at?: number; pictures?: string[] }
+  | { type: 'price'; title: string; lines: PriceLine[]; answer: 'open' | 'yes' | 'no' }
+  | { type: 'trouble'; code: string; message: string; hint?: string }
+  /** It has worked for a long time and waits for a go. */
+  | { type: 'pause' }
+  /** What a reply changed, with a way back. */
+  | { type: 'changes'; group: string }
+);
+type Fields<T> = T extends Item ? Omit<T, 'id'> : never;
+
+interface Chat {
+  projectId: string | null;
+  startedAt: number;
+  items: Item[];
+  busy: boolean;
+  doing: string | null;
+  /** What this chat has cost so far, in dollars. */
+  cost: number;
+}
+
+export const useChat = create<Chat>(() => ({ projectId: null, startedAt: 0, items: [], busy: false, doing: null, cost: 0 }));
+const get = useChat.getState;
+const set = useChat.setState;
+
+let nextId = 1;
+function add(item: Fields<Item>): number {
+  const id = nextId++;
+  set((s) => ({ items: [...s.items, { ...item, id } as Item] }));
+  return id;
+}
+const change = (id: number, fields: Partial<Fields<Extract<Item, { type: 'step' }>>> | { text: string } | { waiting: boolean } | { answer: 'yes' | 'no' }): void =>
+  set((s) => ({ items: s.items.map((item) => (item.id === id ? ({ ...item, ...fields } as Item) : item)) }));
+const remove = (ids: Iterable<number>): void => {
+  const gone = new Set(ids);
+  if (gone.size) set((s) => ({ items: s.items.filter((item) => !gone.has(item.id)) }));
+};
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Kept on this computer
+
+const keyOf = (projectId: string) => `cutroom.chat.${projectId}`;
+
+function keep(): void {
+  const { projectId, items, startedAt } = get();
+  if (!projectId) return;
+  const lines = items.slice(-160).map((item) => {
+    if (item.type === 'step') {
+      const { pictures: _, ...rest } = item;
+      return { ...rest, state: item.state === 'busy' || item.state === 'waiting' ? 'stopped' : item.state };
+    }
+    return item.type === 'price' && item.answer === 'open' ? { ...item, answer: 'no' } : item;
+  });
+  try {
+    if (lines.length) localStorage.setItem(keyOf(projectId), JSON.stringify({ startedAt, items: lines }));
+    else localStorage.removeItem(keyOf(projectId));
+  } catch {
+    // Storage is full or switched off. The chat still works, it is only not there next time.
+  }
+}
+
+function load(projectId: string): Pick<Chat, 'items' | 'startedAt'> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(keyOf(projectId)) ?? '') as Pick<Chat, 'items' | 'startedAt'>;
+    nextId = Math.max(nextId, ...saved.items.map((item) => item.id + 1));
+    return saved;
+  } catch {
+    return { items: [], startedAt: Date.now() };
+  }
+}
+
+/** After a reload Claude no longer has the conversation, so it gets what was said, without the details. */
+function earlier(items: Item[]): string {
+  const lines = items.flatMap((item) => {
+    if (item.type === 'person') return [`Person: ${item.text}`];
+    if (item.type === 'text') return [`You: ${item.text}`];
+    return item.type === 'step' && item.state === 'ok' ? [`(You did: ${item.title})`] : [];
+  });
+  const text = lines.join('\n');
+  return text && `<earlier_chat>\nThis conversation was continued after a break. What was said before, for reference:\n${text.length > 7000 ? `…${text.slice(-7000)}` : text}\n</earlier_chat>`;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What Claude has seen
+
+interface Mind {
+  system: string;
+  tools: BetaToolUnion[];
+  messages: BetaMessageParam[];
+  /** The timeline as Claude last saw it. */
+  seen: Seen | null;
+  /** Size of all pictures so far; there is a limit to one request. */
+  bytes: number;
+  stopped: boolean;
+}
+
+let mind: Mind | null = null;
+
+interface Message {
+  text: string;
+  assetIds: string[];
+}
+
+const words = ({ text, assetIds }: Message): string => [text, assetIds.length ? `Files that came with this message:\n${assetIds.map(describeFile).join('\n')}` : ''].filter(Boolean).join('\n\n');
+
+/** Puts what the person wrote in front of Claude, with the state of the editor at that moment. */
+function tell(messages: Message[], before: Item[]): void {
+  const first = !mind;
+  const { kind } = getProject();
+  mind ??= { system: systemPrompt(kind), tools: toolbox(kind), messages: [], seen: null, bytes: 0, stopped: false };
+  const { seen, text: timeline } = timelineNews(mind.seen);
+  const context = editorBlock({ timeline, stopped: mind.stopped });
+  mind.seen = seen;
+  mind.stopped = false;
+  const parts = [context, first ? earlier(before) : '', ...messages.map(words)].filter(Boolean);
+  mind.messages.push({ role: 'user', content: parts.map((text): BetaTextBlockParam => ({ type: 'text', text })) });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Working
+
+/** Requests in a row before asking whether to go on. */
+const MANY = 40;
+/** All pictures of a chat travel with every request, which may be 32 MB in all, and base64 makes them a third bigger. */
+const PICTURE_LIMIT = 17e6;
+
+let stop: AbortController | null = null;
+let queue: (Message & { itemId: number })[] = [];
+const prices = new Map<number, (yes: boolean) => void>();
+
+export const answerPrice = (id: number, yes: boolean): void => prices.get(id)?.(yes);
+
+export function send(text: string, assetIds: string[] = []): void {
+  const message = { text: text.trim(), assetIds };
+  if (!message.text && !assetIds.length) return;
+  if (get().busy) {
+    queue.push({ ...message, itemId: add({ type: 'person', ...message, waiting: true }) });
+    return;
+  }
+  const before = get().items;
+  add({ type: 'person', ...message });
+  keep();
+  void work([message], before);
+}
+
+/** Goes on after a pause, or tries again after a problem. */
+export function resume(): void {
+  if (get().busy) return;
+  const last = get().items.at(-1);
+  if (last?.type === 'pause' || last?.type === 'trouble') remove([last.id]);
+  if (mind?.messages.length) void work([], []);
+  else {
+    // The window was reloaded in between: ask again from what is on screen.
+    const items = get().items;
+    const asked = items.findLastIndex((item) => item.type === 'person');
+    const item = items[asked];
+    if (item?.type === 'person') void work([item], items.slice(0, asked));
+  }
+}
+
+export const stopWork = (): void => stop?.abort(new DOMException('Stopped', 'AbortError'));
+
+/** Lets go of whatever is going on. A reply that is still winding down notices that it is no longer the current one. */
+function letGo(): void {
+  stopWork();
+  stop = null;
+  queue = [];
+  mind = null;
+}
+
+export function newChat(): void {
+  letGo();
+  for (const item of get().items) if (item.type === 'step') item.pictures?.forEach((url) => URL.revokeObjectURL(url));
+  set({ items: [], startedAt: Date.now(), cost: 0, busy: false, doing: null });
+  keep();
+}
+
+async function work(messages: Message[], before: Item[]): Promise<void> {
+  const project = getProject().id;
+  const mine = (stop = new AbortController());
+  const { signal } = mine;
+  const group = `ai${Date.now()}`;
+  const how = { actor: 'ai' as const, group, groupTitle: short(messages[0]?.text ?? 'Copilot', 60), strict: true };
+  set({ busy: true, doing: 'Thinking' });
+  const hands: Hands = {
+    signal, how,
+    edit: (name, input) => runByName(name, input, how),
+    approve: (title, lines) => askInChat(title, lines, signal),
+    startOver() {
+      const newest = () => useProjectStore.getState().history.past.at(-1)?.group === group;
+      if (!newest()) return false;
+      while (newest()) undo();
+      return true;
+    },
+  };
+  try {
+    if (messages.length) tell(messages, before);
+    await converse(hands);
+  } catch (error) {
+    if (stop !== mine) return;
+    if (signal.aborted) mind!.stopped = true;
+    else {
+      const { code = 'unknown', message, hint } = error as Partial<ApiFailure>;
+      add({ type: 'trouble', code, message: message ?? 'Something went wrong.', ...(hint ? { hint } : {}) });
+    }
+  }
+  // The project was closed, or a new chat was begun, while this was still winding down.
+  if (stop !== mine) return;
+  stop = null;
+  set({ busy: false, doing: null });
+  if (get().projectId !== project) return;
+  if (useProjectStore.getState().history.past.some((entry) => entry.group === group)) add({ type: 'changes', group });
+  keep();
+  void countCost();
+  const next = queue;
+  queue = [];
+  if (next.length) {
+    next.forEach(({ itemId }) => change(itemId, { waiting: false }));
+    void work(next, []);
+  }
+}
+
+function askInChat(title: string, lines: PriceLine[], signal: AbortSignal): Promise<boolean> {
+  return new Promise((resolve) => {
+    const { doing } = get();
+    const id = add({ type: 'price', title, lines, answer: 'open' });
+    const no = () => settle(false);
+    const settle = (yes: boolean) => {
+      signal.removeEventListener('abort', no);
+      prices.delete(id);
+      change(id, { answer: yes ? 'yes' : 'no' });
+      set({ doing });
+      resolve(yes);
+    };
+    prices.set(id, settle);
+    signal.addEventListener('abort', no, { once: true });
+    set({ doing: 'Waiting for your answer' });
+  });
+}
+
+/** Asks Claude, does what it calls for, and tells it how that went, until it has nothing more to do. */
+async function converse(hands: Hands): Promise<void> {
+  const failures = new Map<string, number>();
+  for (let round = 0; round < MANY; round++) {
+    const reply = await listen(hands.signal);
+    if (!reply) continue;
+    const { message, steps } = reply;
+    const memory = mind!.messages;
+    memory.push({ role: 'assistant', content: message.content as BetaContentBlockParam[] });
+    const calls = message.content.filter((block) => block.type === 'tool_use');
+    if (!calls.length) {
+      if (message.stop_reason === 'pause_turn') continue;
+      if (message.stop_reason !== 'max_tokens') return;
+      memory.push({ role: 'user', content: 'Your reply was cut off because it was too long. Go on from where it stopped.' });
+      continue;
+    }
+    const cut = message.stop_reason === 'tool_use' ? null : 'Not done: your reply ended before this call was complete. Make it again, in smaller parts if it was long.';
+    const content: BetaContentBlockParam[] = await act(calls, steps, hands, failures, cut);
+    // Only tool results may answer a reply in which Claude also searched for tools.
+    if (!message.content.some((block) => block.type === 'server_tool_use')) {
+      const heard = queue;
+      queue = [];
+      heard.forEach(({ itemId }) => change(itemId, { waiting: false }));
+      content.push(...heard.map((m): BetaTextBlockParam => ({ type: 'text', text: `The person wrote while you were working:\n${words(m)}` })));
+    }
+    memory.push({ role: 'user', content });
+    keep();
+    hands.signal.throwIfAborted();
+  }
+  add({ type: 'pause' });
+}
+
+/** One request, shown while it arrives. Null when it has to be asked again. */
+async function listen(signal: AbortSignal): Promise<{ message: BetaMessage; steps: Map<string, number> } | null> {
+  const { system, tools, messages } = mind!;
+  const { settings } = useApp.getState();
+  const steps = new Map<string, number>();
+  const texts = new Map<number, number>();
+  const shown: number[] = [];
+  const showing = (item: Fields<Item>): number => {
+    const id = add(item);
+    shown.push(id);
+    return id;
+  };
+  set({ doing: 'Thinking' });
+  // Haiku has no notes between its steps to show.
+  const notes = !settings?.claudeModel.includes('haiku');
+  let message: BetaMessage;
+  try {
+    message = await streamClaude({
+      system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral', ttl: '1h' } }],
+      tools, messages,
+      thinking: { type: 'adaptive', ...(notes ? { display: 'updates' as const } : {}) },
+      ...(notes ? { betas: ['thinking-display-updates-2026-08-18'] } : {}),
+      output_config: { effort: settings?.copilotEffort ?? 'medium' },
+      cache_control: { type: 'ephemeral' },
+    }, {
+      purpose: 'copilot', signal,
+      onEvent(event, soFar) {
+        if (event.type === 'content_block_start') {
+          const { content_block: block } = event;
+          if (block.type === 'text') texts.set(event.index, showing({ type: 'text', text: '' }));
+          else if (block.type === 'tool_use') set({ doing: `Preparing: ${(commandDef(block.name)?.title ?? block.name.replaceAll('_', ' ')).toLowerCase()}` });
+          else if (block.type === 'server_tool_use') set({ doing: 'Finding the right tool' });
+        } else if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
+          const block = soFar.content[event.index];
+          if (block?.type === 'text') change(texts.get(event.index)!, { text: block.text });
+        } else if (event.type === 'content_block_stop') {
+          const block = soFar.content[event.index];
+          if (block?.type === 'thinking' && block.thinking.trim()) showing({ type: 'note', text: block.thinking.trim() });
+          if (block?.type === 'tool_use') steps.set(block.id, showing({ type: 'step', title: titleOf(block.name, block.input), state: 'waiting' }));
+          if (block?.type === 'text' && !block.text.trim()) remove([texts.get(event.index)!]);
+          if (block?.type !== 'tool_use') set({ doing: 'Thinking' });
+        }
+      },
+    });
+  } catch (error) {
+    // The words that arrived may stay; the calls were never complete.
+    remove(steps.values());
+    throw error;
+  }
+  if (message.stop_reason === 'schema_enforcement_failed') {
+    remove(shown);
+    return null;
+  }
+  if (message.stop_reason === 'refusal' || message.stop_reason === 'model_context_window_exceeded') {
+    remove(shown);
+    // Asking the same thing again would end the same way, so the request does not stay in the conversation.
+    if (messages.at(-1)?.role === 'user' && !hasResults(messages.at(-1)!)) messages.pop();
+    throw message.stop_reason === 'refusal'
+      ? new ApiFailure('refused', 'Claude declined to help with this.', 'Word it differently, or leave out the part it may be about.', 200)
+      : new ApiFailure('too_long', 'This chat has become too long to go on.', 'Start a new one. Your project stays as it is.', 200);
+  }
+  return { message, steps };
+}
+
+const hasResults = ({ content }: BetaMessageParam): boolean => Array.isArray(content) && content.some((block) => block.type === 'tool_result');
+
+/** Runs the calls in order and collects one answer for each, because Claude must get an answer to every call it made. */
+async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands: Hands, failures: Map<string, number>, cut: string | null): Promise<BetaToolResultBlockParam[]> {
+  const { signal } = hands;
+  const results: BetaToolResultBlockParam[] = [];
+  for (const { id: tool_use_id, name, input } of calls) {
+    const step = steps.get(tool_use_id)!;
+    const failed = (text: string, state: 'failed' | 'stopped' = 'failed') => {
+      change(step, { state, ...(state === 'failed' ? { problem: text } : {}) });
+      results.push({ type: 'tool_result', tool_use_id, is_error: true, content: text });
+    };
+    if (signal.aborted) {
+      failed('Not done: the person pressed Stop.', 'stopped');
+      continue;
+    }
+    if (cut) {
+      failed(cut);
+      continue;
+    }
+    const title = titleOf(name, input);
+    change(step, { state: 'busy' });
+    set({ doing: title });
+    try {
+      const { text, pictures = [], clipIds, at } = await call(name, input, hands);
+      const images = await Promise.all(pictures.map(picture));
+      if (name === 'get_timeline' && !(input as { sequenceId?: string }).sequenceId) mind!.seen = seeNow();
+      results.push({ type: 'tool_result', tool_use_id, content: [{ type: 'text', text }, ...images] });
+      change(step, {
+        state: 'ok', sequenceId: getSequence().id,
+        ...(clipIds?.length ? { clipIds } : {}), ...(at === undefined ? {} : { at }), ...(pictures.length ? { pictures: pictures.map((p) => URL.createObjectURL(p)) } : {}),
+      });
+    } catch (error) {
+      if (signal.aborted) {
+        failed('Not finished: the person pressed Stop.', 'stopped');
+        continue;
+      }
+      const { message = 'It did not work.', hint } = error as Partial<ApiFailure>;
+      const text = [message, hint].filter(Boolean).join(' ');
+      const times = (failures.get(name + message) ?? 0) + 1;
+      failures.set(name + message, times);
+      failed(times < 3 ? text : `${text}\nThis has now failed ${times} times in the same way. Stop trying it. Tell the person what does not work and what could be done instead.`);
+    }
+  }
+  if (signal.aborted) return results;
+  // An edit may have moved other clips, so Claude is told what is different now instead of having to ask.
+  const { seen, text } = timelineNews(mind!.seen);
+  mind!.seen = seen;
+  if (text) {
+    const last = results.at(-1)!;
+    const block: BetaTextBlockParam = { type: 'text', text };
+    last.content = typeof last.content === 'string' ? [{ type: 'text', text: last.content }, block] : [...(last.content ?? []), block];
+  }
+  return results;
+}
+
+async function picture(blob: Blob): Promise<BetaImageBlockParam | BetaTextBlockParam> {
+  if (mind!.bytes + blob.size > PICTURE_LIMIT) return { type: 'text', text: 'This chat already holds as many pictures as fit. Work with what you have seen, or ask the person to start a new chat.' };
+  mind!.bytes += blob.size;
+  const data = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve((reader.result as string).split(',')[1]!);
+    reader.onerror = () => reject(reader.error!);
+    reader.readAsDataURL(blob);
+  });
+  return { type: 'image', source: { type: 'base64', media_type: blob.type as 'image/jpeg', data } };
+}
+
+/** The server keeps the books. */
+async function countCost(): Promise<void> {
+  const { projectId, startedAt } = get();
+  const { entries } = await api.spend().catch(() => ({ entries: [] }));
+  if (get().startedAt !== startedAt) return;
+  set({ cost: entries.filter((e) => e.purpose === 'copilot' && e.projectId === projectId && e.at >= startedAt).reduce((sum, e) => sum + e.usd, 0) });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// One chat per project
+
+function follow(projectId: string | null): void {
+  if (projectId === get().projectId) return;
+  letGo();
+  keep();
+  set({ projectId, busy: false, doing: null, cost: 0, ...(projectId ? load(projectId) : { items: [], startedAt: 0 }) });
+  if (projectId && get().items.length) void countCost();
+}
+
+useProjectStore.subscribe((s) => follow(s.project?.id ?? null));
+follow(useProjectStore.getState().project?.id ?? null);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { describeChanges, describeClip, describeSequence } from '../describe';
 import { evaluateScene, mediaNeeds } from '../evaluate';
 import { emptyHistory, redo, undo } from '../history';
 import { checkSequence, clipEnd, sequenceDuration, sourceSpan, sourceTimeAt } from '../timeline';
@@ -645,5 +646,48 @@ describe('studio housekeeping', () => {
     e.run('set_sequence', { posts: { tiktok: { text: 'one' }, youtube: { title: 'T', text: 'two' } } });
     e.run('set_sequence', { posts: { tiktok: { text: 'three' } } });
     expect(e.seq.posts).toEqual({ tiktok: { title: '', text: 'three' }, youtube: { title: 'T', text: 'two' } });
+  });
+});
+
+describe('describing what changed', () => {
+  it('names only the lines that are different, under their track, and what is gone', () => {
+    const e = new Editor();
+    const ids = [0, 4, 8, 12, 16, 20].map((at) => e.run('add_clip', { assetId: 'ast_wide', from: 0, to: 4, at }).clipId);
+    const { clipId: title } = e.run('add_text', { text: 'Hello', at: 1, duration: 2 });
+    const before = describeSequence(e.project, e.seq);
+    expect(describeChanges(before, before)).toBe('');
+
+    e.run('set_clip', { clipIds: [ids[2]!], scale: 1.5 });
+    e.run('delete_clips', { clipIds: [title] });
+    const changes = describeChanges(before, describeSequence(e.project, e.seq))!;
+    expect(changes).toContain(`${ids[2]} [8-12] video`);
+    expect(changes).toContain('scale 1.5');
+    expect(changes).toContain('"Main"');
+    expect(changes).toContain(`Gone: ${title}`);
+    for (const id of [0, 1, 3, 4, 5]) expect(changes).not.toContain(ids[id]);
+  });
+
+  it('gives up when nearly everything moved, because the whole list is as short', () => {
+    const e = new Editor();
+    for (let at = 0; at < 80; at += 4) e.run('add_clip', { assetId: 'ast_wide', from: 0, to: 4, at });
+    const before = describeSequence(e.project, e.seq);
+    e.run('delete_ranges', { ranges: [{ start: 0, end: 1 }] });
+    expect(describeChanges(before, describeSequence(e.project, e.seq))).toBeNull();
+  });
+});
+
+describe('describing one clip', () => {
+  it('lists only what was changed, in seconds and in the names the commands take', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', from: 2, to: 6, at: 1 });
+    expect(describeClip(e.clip(clipId), 30)).toEqual({ id: clipId, kind: 'video', name: 'wide.mp4', start: 1, end: 5, assetId: 'ast_wide', from: 2, to: 6 });
+    e.run('set_clip', { clipIds: [clipId], x: 0.25, scale: 1.2, crop: { left: 0.1 } });
+    e.run('set_audio', { clipIds: [clipId], volume: -6, fadeIn: 0.5 });
+    e.run('set_motion', { clipIds: [clipId], loop: { id: 'push-in' } });
+    e.run('set_keyframes', { clipId, path: 'opacity', keys: [{ t: 0, v: 0 }, { t: 0.5, v: 1 }] });
+    expect(describeClip(e.clip(clipId), 30)).toMatchObject({
+      x: 0.25, scale: 1.2, crop: { left: 0.1 }, audio: { volume: -6, fadeIn: 0.5 }, loop: { id: 'push-in' },
+      keyframes: { opacity: [{ t: 0, v: 0, ease: 'inOut' }, { t: 0.5, v: 1, ease: 'inOut' }] },
+    });
   });
 });

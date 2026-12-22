@@ -1,5 +1,5 @@
 /** Plain-text views of the project for the AI. Short on purpose: these are sent on most turns, and defaults carry no information. */
-import { neutralGrade, aspectOf } from './defaults';
+import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults';
 import { exactFps } from './time';
 import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import type { Transcripts } from './commands';
@@ -81,6 +81,66 @@ export function describeSequence(project: Project, seq: Sequence, opts: { captio
   }
   if (seq.markers.length) lines.push(`markers: ${seq.markers.map((m) => `${m.id} ${num(m.at / exactFps(seq.fps))}s ${m.kind} ${quote(m.name, 50)}`).join('; ')}`);
   return lines.join('\n');
+}
+
+/**
+ * What is different between two descriptions of one timeline, each line under its track, so that a small edit costs the
+ * AI a few lines to read. Null when reading all of it again would hardly be longer. Empty when nothing is different.
+ */
+export function describeChanges(before: string, after: string): string | null {
+  const known = new Set(before.split('\n'));
+  const out: string[] = [];
+  let track = '';
+  for (const line of after.split('\n')) {
+    const isClip = line.startsWith('  ');
+    if (!isClip) track = known.has(line) ? line : '';
+    if (known.has(line)) continue;
+    if (isClip && track) out.push(track);
+    track = isClip ? '' : track;
+    out.push(line);
+  }
+  const ids = (text: string) => text.match(/\b(?:clp|trk|mrk)_\w+/g) ?? [];
+  const left = new Set(ids(after));
+  const gone = [...new Set(ids(before))].filter((id) => !left.has(id));
+  if (gone.length) out.push(`Gone: ${gone.join(', ')}`);
+  const text = out.join('\n');
+  return text.length > after.length * 0.7 ? null : text;
+}
+
+/** What differs from the starting value, field by field. Undefined when nothing does. */
+function changed(value: unknown, start: unknown): unknown {
+  if (JSON.stringify(value) === JSON.stringify(start)) return undefined;
+  if (typeof value === 'number') return Math.round(value * 1000) / 1000;
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !start || typeof start !== 'object') return value;
+  const entries = Object.entries(value).map(([key, v]) => [key, changed(v, (start as Record<string, unknown>)[key])] as const).filter(([, v]) => v !== undefined);
+  return entries.length ? Object.fromEntries(entries) : undefined;
+}
+
+/**
+ * Every setting of a clip that is not at its starting value, in the names and units the commands take: times in seconds,
+ * position and size beside the other settings.
+ */
+export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
+  const seconds = (frames: number) => Math.round((frames / exactFps(fps)) * 1000) / 1000;
+  const { id, kind, name, start, duration, assetId, sequenceId, sourceIn, transform, audio, text, caption, keyframes, motionIn, motionOut, motionLoop, transitionIn, transitionOut, origin, ...rest } = clip;
+  const fresh = makeClip(kind, { id, start, duration });
+  const motion = (m: Clip['motionIn']) => m && { id: m.id, seconds: seconds(m.duration), ...(m.strength === 1 ? {} : { strength: m.strength }) };
+  const transition = (t: Clip['transitionIn']) => t && { ...t, duration: undefined, seconds: seconds(t.duration) };
+  const usesSource = assetId !== undefined && kind !== 'image';
+  const out: Record<string, unknown> = {
+    id, kind, name, start: seconds(start), end: seconds(start + duration), assetId, sequenceId,
+    ...(usesSource ? { from: Math.round(sourceIn * 1000) / 1000, to: Math.round((sourceIn + sourceSpan(clip, fps)) * 1000) / 1000 } : {}),
+    ...((changed(rest, fresh) ?? {}) as object),
+    ...((changed(transform, fresh.transform) ?? {}) as object),
+    audio: changed({ ...audio, fadeIn: seconds(audio.fadeIn), fadeOut: seconds(audio.fadeOut) }, fresh.audio),
+    text: text && { text: text.text, style: changed(text.style, DEFAULT_TEXT_STYLE) ?? {} },
+    caption: caption && { words: caption.words.map((w, i) => `${i}:${w.text}${w.emphasis ? ' (highlighted)' : ''}`).join(' '), style: Object.keys(caption.style).length ? caption.style : 'as the track' },
+    in: motion(motionIn), out: motion(motionOut), loop: motion(motionLoop),
+    transition: transition(transitionIn), transitionAtEnd: transition(transitionOut),
+    keyframes: Object.keys(keyframes).length ? Object.fromEntries(Object.entries(keyframes).map(([path, keys]) => [path, keys.map((k) => ({ t: seconds(k.t), v: k.v, ease: k.ease }))])) : undefined,
+    madeBy: origin === 'ai' ? 'ai' : undefined,
+  };
+  return JSON.parse(JSON.stringify(out)) as Record<string, unknown>;
 }
 
 export function describeAsset(asset: Asset): string {

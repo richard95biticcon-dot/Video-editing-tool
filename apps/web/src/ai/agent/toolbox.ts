@@ -1,0 +1,92 @@
+/** Everything the copilot can call: the app's own edits, exactly as the buttons run them, and the tools in this folder. */
+import type { BetaToolUnion } from '@anthropic-ai/sdk/resources/beta/messages/messages';
+import { closest, commandDef, commandTools, type CommandGroup, type ProjectKind } from '@cutroom/core';
+import { z } from 'zod';
+import { ApiFailure } from '../../lib/api';
+import { getProject } from '../../state/project';
+import { aroundTools } from './around';
+import { lookingTools } from './looking';
+import { makingTools } from './making';
+import { readingTools } from './reading';
+import { short, type Answer, type CopilotTool, type Hands } from './tool';
+
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...makingTools, ...aroundTools].map((t) => [t.name, t]));
+const EDITS = commandTools();
+
+/**
+ * In front of Claude from the start. The rest is found by searching, which keeps every request small. The set depends only
+ * on the kind of project, so it stays the same for a whole conversation.
+ */
+const ALWAYS = [
+  'get_timeline', 'get_clip', 'get_library', 'get_transcript', 'look', 'get_craft', 'generate', 'wait_for_media', 'get_models', 'transcribe', 'remove_background', 'show',
+  'add_clip', 'trim_clip', 'split_clip', 'move_clips', 'delete_clips', 'delete_ranges', 'cut_words', 'tighten_speech', 'set_clip', 'set_audio', 'add_text', 'set_text', 'add_captions', 'create_sequence', 'duplicate_sequence',
+];
+const STUDIO: Record<ProjectKind, string[]> = {
+  ad: ['get_studio', 'read_web_page', 'set_product', 'add_angles', 'add_hooks', 'add_script', 'edit_beats', 'build_ads'],
+  clip: ['get_studio', 'add_candidates', 'set_clip_settings', 'build_clips', 'auto_reframe', 'punch_ins'],
+  edit: ['set_motion', 'set_color', 'auto_reframe'],
+};
+
+const isAlways = (name: string, kind: ProjectKind): boolean => ALWAYS.includes(name) || STUDIO[kind].includes(name);
+
+const ownDefinition = ({ name, description, input }: CopilotTool) => {
+  const { $schema: _, ...input_schema } = z.toJSONSchema(input, { io: 'input', unrepresentable: 'any' }) as Record<string, unknown>;
+  return { name, description, input_schema };
+};
+
+/** The definitions, always in the same order. */
+export function toolbox(kind: ProjectKind): BetaToolUnion[] {
+  const all = [...[...OWN.values()].map(ownDefinition), ...EDITS];
+  const ready = (always: boolean) => all.filter((t) => isAlways(t.name, kind) === always).map((t) => ({ ...t, eager_input_streaming: true, ...(always ? {} : { defer_loading: true }) }) as BetaToolUnion);
+  return [{ type: 'tool_search_tool_bm25_20251119', name: 'tool_search_tool_bm25' }, ...ready(true), ...ready(false)];
+}
+
+const GROUPS: Record<CommandGroup, string> = {
+  edit: 'Cutting and timing', clip: 'Look and movement of clips', text: 'Titles, shapes and captions', track: 'Tracks', sequence: 'Sequences, markers and settings', library: 'Library and brand', ads: 'Ads studio', clips: 'Clips studio',
+};
+
+/** The tools Claude has to search for, by name, for the prompt. */
+export function searchable(kind: ProjectKind): string {
+  const groups = Object.entries(GROUPS).map(([group, title]) => [title, EDITS.filter((t) => commandDef(t.name)!.group === group).map((t) => t.name)] as const);
+  return [...groups, ['Media, voices, stock, the web, export', [...OWN.keys()]] as const]
+    .map(([title, names]) => [title, names.filter((name) => !isAlways(name, kind))] as const)
+    .filter(([, names]) => names.length)
+    .map(([title, names]) => `- ${title}: ${names.join(', ')}`)
+    .join('\n');
+}
+
+/** What an edit is about, in a few words: the title's text, the file, how many clips. */
+function subject(input: Record<string, unknown>): string {
+  const { text, name, title, assetId, clipIds } = input;
+  const words = [text, name, title].find((v): v is string => typeof v === 'string' && v.trim() !== '') ?? (typeof assetId === 'string' ? getProject().assets[assetId]?.name : undefined);
+  if (words) return ` "${short(words, 36)}"`;
+  return Array.isArray(clipIds) && clipIds.length > 1 ? `, ${clipIds.length} clips` : '';
+}
+
+/** What the chat shows for a call. The input is checked later, so it may still be nonsense. */
+export function titleOf(name: string, input: unknown): string {
+  const def = commandDef(name);
+  const given = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
+  if (def) return `${def.title}${subject(given)}`;
+  const own = OWN.get(name);
+  const checked = own?.input.safeParse(given);
+  return own && checked?.success ? own.title(checked.data) : name.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
+}
+
+const CLIP_ID = /\bclp_[A-Za-z0-9]+/g;
+
+/** Runs a call. Throws with a reason Claude can act on. */
+export async function call(name: string, input: unknown, hands: Hands): Promise<Answer> {
+  const own = OWN.get(name);
+  if (own) {
+    const checked = own.input.safeParse(input ?? {});
+    if (!checked.success) throw new ApiFailure('invalid', checked.error.issues.slice(0, 6).map((i) => `${i.path.join('.') || 'input'}: ${i.message}`).join('; '), 'Fix those fields and call it again.', 422);
+    const answer = await own.run(checked.data, hands);
+    return typeof answer === 'string' ? { text: answer } : answer;
+  }
+  if (!commandDef(name)?.ai) throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for others with tool_search_tool_bm25.`, 404);
+  const { output, notes } = hands.edit(name, input);
+  const result = output === undefined ? 'Done.' : JSON.stringify(output);
+  const touched = [...new Set(`${result} ${JSON.stringify(input)}`.match(CLIP_ID) ?? [])];
+  return { text: [result, ...notes.map((note) => `Note: ${note}`)].join('\n'), clipIds: touched };
+}

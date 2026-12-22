@@ -7,7 +7,7 @@ import { listen, printKeys } from '../lib/shortcuts';
 import { APP_SHORTCUTS } from '../editor/shortcuts';
 import { openSettings, useApp } from '../state/app';
 import { redo, run, undo, undoTo, useProject, useProjectStore, type SaveState } from '../state/project';
-import { setView, useView } from '../state/view';
+import { closeExport, openExport, setView, useExport, useView } from '../state/view';
 import { Button, IconButton, Popover, Segmented, Tip } from '../ui';
 import { JobsButton } from './Jobs';
 import { Logo } from './Logo';
@@ -21,7 +21,7 @@ const MODES = [
 
 export function TopBar({ mode }: { mode: Mode }) {
   const id = useProject((p) => p.id);
-  const [exporting, setExporting] = useState(false);
+  const exporting = useExport();
   useEffect(() => listen(APP_SHORTCUTS), []);
   return (
     <header className={css.bar}>
@@ -40,9 +40,9 @@ export function TopBar({ mode }: { mode: Mode }) {
         <IconButton label="Keyboard shortcuts" shortcut="?" icon={<Keyboard size={16} />} onClick={() => useApp.setState({ shortcutsOpen: true })} />
         <IconButton label="Settings" icon={<Settings size={16} />} onClick={() => openSettings('keys')} />
         <CopilotButton mode={mode} />
-        <Button variant="primary" icon={<Upload size={14} />} onClick={() => setExporting(true)}>Export</Button>
+        <Button variant="primary" icon={<Upload size={14} />} onClick={() => openExport()}>Export</Button>
       </div>
-      <ExportDialog open={exporting} onClose={() => setExporting(false)} />
+      <ExportDialog {...exporting} onClose={closeExport} />
     </header>
   );
 }

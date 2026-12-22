@@ -3,21 +3,27 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { cx } from '../lib/format';
 import css from './kit.module.css';
 
+const cast = ({ shadow }: TextStyle, scale: number): string | null => (shadow.enabled ? `${shadow.x * scale}px ${shadow.y * scale}px ${shadow.blur * scale}px ${shadow.color}` : null);
+
 /** Text styles drawn with CSS, close enough to choose by. The real thing is drawn by the engine. */
 function letters(style: TextStyle, scale: number): CSSProperties {
-  const { stroke, shadow } = style;
+  const { stroke } = style;
+  const shadow = cast(style, scale);
   return {
     fontFamily: `'${style.font}'`, fontWeight: style.weight, fontStyle: style.italic ? 'italic' : 'normal', fontSize: style.size * scale, lineHeight: style.lineHeight,
     letterSpacing: `${style.tracking / 1000}em`, textAlign: style.align, textTransform: style.uppercase ? 'uppercase' : 'none',
     ...(style.fillTo ? { backgroundImage: `linear-gradient(${style.fill}, ${style.fillTo})`, backgroundClip: 'text', color: 'transparent' } : { color: style.fill }),
     ...(stroke.width ? { WebkitTextStroke: `${stroke.width * 2 * scale}px ${stroke.color}`, paintOrder: 'stroke fill' } : {}),
-    ...(shadow.enabled ? { textShadow: `${shadow.x * scale}px ${shadow.y * scale}px ${shadow.blur * scale}px ${shadow.color}` } : {}),
+    // With a box behind the letters, the box is what casts the shadow.
+    ...(shadow && style.box.mode === 'none' ? { textShadow: shadow } : {}),
   };
 }
 
-function boxed({ box }: TextStyle, scale: number): CSSProperties {
+function boxed(style: TextStyle, scale: number): CSSProperties {
+  const { box } = style;
+  const shadow = cast(style, scale);
   if (box.mode === 'none') return {};
-  return { background: box.color, padding: `${box.padY * scale}px ${box.padX * scale}px`, borderRadius: Math.min(999, box.radius * scale) };
+  return { background: box.color, padding: `${box.padY * scale}px ${box.padX * scale}px`, borderRadius: Math.min(999, box.radius * scale), ...(shadow ? { boxShadow: shadow } : {}) };
 }
 
 /** `scale` is screen pixels per style pixel; styles are written for a 1080px wide picture. */

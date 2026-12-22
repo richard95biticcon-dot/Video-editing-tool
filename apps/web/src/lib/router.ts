@@ -25,6 +25,9 @@ export function go(path: string, replace = false): void {
 
 export const projectPath = (id: string, mode: Mode): string => `/p/${id}/${mode}`;
 
+/** Where the person is now, for code outside of components. */
+export const currentRoute = (): Route => current;
+
 export function useRoute(): Route {
   return useSyncExternalStore((listener) => {
     listeners.add(listener);

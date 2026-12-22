@@ -77,6 +77,11 @@ export function openGenerate(draft: MakeDraft): void {
   openLeft('generate');
 }
 
+/** The export window. Without ids it is about the open sequence. */
+export const useExport = create<{ open: boolean; sequenceIds?: string[] }>(() => ({ open: false }));
+export const openExport = (sequenceIds?: string[]): void => useExport.setState({ open: true, ...(sequenceIds?.length ? { sequenceIds } : {}) }, true);
+export const closeExport = (): void => useExport.setState({ open: false }, true);
+
 /** The file the media panel should go to and point out. The panel clears it once it has. */
 export const useReveal = create<{ assetId: string | null }>(() => ({ assetId: null }));
 
