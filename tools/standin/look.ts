@@ -9,6 +9,8 @@
  *
  * A computer without a camera can pretend to have one:
  *   FLAGS="--use-fake-device-for-media-stream --use-fake-ui-for-media-stream" npm run look -- record /p/prj_edit/edit tools/standin/tries/record.mjs
+ *
+ * This Chromium reaches nothing but this computer, so that looking at a page never fetches a model. OUTSIDE=1 lets it out.
  */
 import { execSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -37,6 +39,8 @@ mkdirSync(shots, { recursive: true });
 const browser = await playwright().chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required', ...(process.env.FLAGS ?? '').split(/\s+/).filter(Boolean)] });
 const page = await browser.newPage({ viewport: { width, height } });
 const problems: string[] = [];
+const outside = (url: URL): boolean => /^(https?|wss?):$/.test(url.protocol) && url.hostname !== '127.0.0.1';
+if (!process.env.OUTSIDE) await page.route(outside, (route: { abort(): Promise<void> }) => route.abort());
 page.setDefaultTimeout(4000);
 // The first visit after a start waits for Vite to prepare everything.
 page.setDefaultNavigationTimeout(40000);

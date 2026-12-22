@@ -15,3 +15,4 @@ anything on screen, then the part itself. `docs/STATUS.md` says which parts are 
 | settings-export.md | Settings, export window, check before export |
 | local.md | AI that runs free in the browser |
 | second-round.md | The features after the first build: graphics, recording, saved styles, keys, words, following, ad versions, sound |
+| third-round.md | Layered files and kept products, linked titles and music that fits, notes from clients and comparing, repairing single words and shots |
