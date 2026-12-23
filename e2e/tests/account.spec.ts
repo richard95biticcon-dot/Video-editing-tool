@@ -15,7 +15,7 @@ test('an admin creates a reset link; the member chooses a new password with it a
   await test.step('the sign-in screen says who issues reset links', async () => {
     await visitor.goto('/login');
     await visitor.getByText('Forgot your password?').click();
-    await expect(visitor.getByRole('main')).toContainText(/admin of the community/i);
+    await expect(visitor.getByRole('main')).toContainText(/admin of this community can issue you a one-time reset link/i);
     await expect(visitor.getByRole('main')).toContainText(/does not send email/i);
     await expect(visitor.getByRole('main').getByRole('link', { name: /@/ })).toHaveAttribute('href', /^mailto:/);
     await expectHealthy(visitor, 'sign-in with the help open');
@@ -24,7 +24,7 @@ test('an admin creates a reset link; the member chooses a new password with it a
   const adminPage = await owner.page();
   await test.step('the admin creates the link on the member’s page', async () => {
     await adminPage.goto(`/admin/members/${member.id}`);
-    await expect(adminPage.getByRole('heading', { level: 1 })).toContainText(member.name);
+    await expect(adminPage.getByRole('heading', { name: member.name })).toBeVisible();
     await expect(adminPage.getByRole('heading', { name: 'Sign-in and account' })).toBeVisible();
     await expectHealthy(adminPage, 'admin member page');
     await adminPage.getByRole('button', { name: 'Create password reset link' }).click();
@@ -169,7 +169,8 @@ test('a member closes their account: they are signed out, cannot sign in again, 
   await test.step('the team sees a closed record that nobody can act on', async () => {
     const adminPage = await owner.page();
     await adminPage.goto(`/admin/members/${member.id}`);
-    await expect(adminPage.getByRole('heading', { level: 1 })).toContainText('Deleted member');
+    await expect(adminPage.getByRole('heading', { name: 'Deleted member' })).toBeVisible();
+    await expect(adminPage.getByRole('main')).toContainText('The owner closed this account');
     await expect(adminPage.getByRole('main').getByText('Closed').first()).toBeVisible();
     await expect(adminPage.getByRole('main')).not.toContainText(member.email);
     await expect(adminPage.getByRole('button', { name: 'Create password reset link' })).toHaveCount(0);
@@ -183,14 +184,14 @@ test('the operator publishes the Terms: they appear at /terms and in the sign-up
   const tag = app.tag();
   const page = await owner.page();
   const visitor = await app.visitor();
-  const terms = page.getByRole('heading', { name: 'Terms of Service' }).locator('xpath=ancestor::*[contains(@class, "rounded")][1]');
+  const terms = page.getByRole('heading', { name: 'Terms', exact: true }).locator('xpath=ancestor::*[contains(@class, "rounded")][1]');
 
   try {
     await test.step('the admin writes the Terms and publishes them', async () => {
       await page.goto('/admin/settings');
-      await expect(page.getByRole('heading', { name: 'Terms of Service' })).toBeVisible();
-      await page.getByRole('textbox', { name: 'Terms of Service in Markdown' }).fill(`# Who we are\n\nThe house rules of this community, edition ${tag}.\n\n- Be kind\n- No spam`);
-      await terms.getByRole('button', { name: 'Publish terms of service' }).click();
+      await expect(page.getByRole('heading', { name: 'Terms', exact: true })).toBeVisible();
+      await page.getByRole('textbox', { name: 'Terms in Markdown' }).fill(`# Who we are\n\nThe house rules of this community, edition ${tag}.\n\n- Be kind\n- No spam`);
+      await terms.getByRole('button', { name: 'Publish terms' }).click();
       await expect.poll(async () => (await owner.api.get<{ legal: { terms: boolean } }>('/api/config')).legal.terms).toBe(true);
       await expect(terms).toContainText('Published.');
       await expectHealthy(page, 'admin settings with published Terms');
