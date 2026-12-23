@@ -83,6 +83,11 @@ function learn(request: ExportLeft['request'], settings: ExportSettings, { sizeB
 /** Puts files in the queue. Films are made one after the other, and what takes a moment goes beside them. */
 export function startExports(wishes: Wish[]): void {
   const project = getProject();
+  const { jobs } = useApp.getState();
+  // One that was cancelled is done with once the same is made again.
+  for (const old of useQueue.getState().entries) {
+    if (jobs[old.id]?.status === 'cancelled' && wishes.some((w) => w.sequenceId === old.sequenceId && w.settings.format === old.settings.format)) void forget(old);
+  }
   for (const wish of wishes) {
     const fileName = `${wish.name}.${formatOf(wish.settings.format).ext}`;
     if (byServer({ settings: wish.settings, ...tools() })) leave(begin(wish, fileName, seeThrough), wish, project);
@@ -224,6 +229,14 @@ export async function drop(jobId: string): Promise<void> {
     if ((error as ApiFailure).code === 'offline') return reconnected(new AbortController().signal).then(() => drop(jobId));
   }
   letGo(jobId);
+}
+
+/** Takes those that wait off the list, the last one first, so that none of them begins in between. */
+export function callOffWaiting(entries: readonly Entry[]): void {
+  for (const { id } of entries.toReversed()) {
+    aside.add(id);
+    void cancelJob(id).catch(showError);
+  }
 }
 
 /** Ends what the server has of an entry, if it knows of it. */

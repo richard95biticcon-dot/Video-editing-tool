@@ -16,6 +16,7 @@ import { Desk } from './outside/desk';
 import { callOutside } from './outside/tools';
 import { apiRoutes, fileRoutes } from './routes';
 import { clientRoutes } from './clientRoutes';
+import type { Reveal } from './reveal';
 import { sendFile } from './serve';
 import { createServices, type MediaServices } from './services';
 import { shelfRoutes } from './shelfRoutes';
@@ -39,10 +40,11 @@ const PAGE_TYPES: Record<string, string> = {
 
 export const addressOf = (port: number): string => `http://localhost:${port}`;
 
-/** What tests replace: `fetch` stands for safeFetch, `openBrowser` for the person's browser, `patienceMs` for how long a call from outside is held. */
+/** What tests replace: `fetch` stands for safeFetch, `openBrowser` for the person's browser, `reveal` for their file manager, `patienceMs` for how long a call from outside is held. */
 interface Replaceable {
   fetch?: SafeFetch;
   openBrowser?: typeof openBrowser;
+  reveal?: Reveal;
   patienceMs?: number;
 }
 

@@ -11,7 +11,7 @@ import { ClientPage, StartPage } from './ClientPage';
 import css from './export.module.css';
 import { Files, FolderLine } from './Files';
 import { pickPreset, useForm, type Form } from './form';
-import { NewExport } from './NewExport';
+import { NewExport, ToLookAt } from './NewExport';
 import { PRESETS } from './presets';
 import { startExports, useExportPage, useKept, useQueue } from './queue';
 import { kindOf } from './settings';
@@ -87,7 +87,7 @@ function FilesEntry({ on, onClick }: { on: boolean; onClick: () => void }) {
 }
 
 /** What to expect, and the button that starts it. */
-function Start({ form: { files, impossible, settings } }: { form: Form }) {
+function Start({ form: { files, impossible, settings, format } }: { form: Form }) {
   const known = useKept((s) => !!s.experience[kindOf(settings)]);
   const ready = files.filter((f) => !f.stop);
   const size = ready.reduce((sum, f) => sum + (f.expected?.bytes ?? 0), 0);
@@ -102,6 +102,7 @@ function Start({ form: { files, impossible, settings } }: { form: Form }) {
           </Tip>
         ))}
       </span>
+      {format.part === 'video' && !reason && <ToLookAt files={ready} />}
       {impossible && <Button size="lg" variant="ghost" onClick={() => openSettings('general')}>How to get it</Button>}
       <Button type="submit" form={FORM} variant="primary" size="lg" disabled={!!reason}>{ready.length > 1 ? `Export ${ready.length} files` : 'Export'}</Button>
     </>

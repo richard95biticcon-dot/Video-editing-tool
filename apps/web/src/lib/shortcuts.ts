@@ -1,4 +1,5 @@
 import { actionOf } from '../keys/catalog';
+import { Typing } from '../keys/habits';
 import { keysOf, recording, shownKey } from '../keys/store';
 import { mac } from './platform';
 
@@ -54,13 +55,33 @@ const typing = (target: EventTarget | null): boolean => target instanceof HTMLEl
 /** Menus and dialogs have their own use for arrows, Enter and Escape. */
 export const somethingOpen = (): boolean => document.querySelector('[role="dialog"][data-state="open"], [role="menu"][data-state="open"], [role="listbox"][data-state="open"]') !== null;
 
+export interface Listener {
+  /** A single key was pressed after a pause: from here on it may become a word. */
+  first?(): void;
+  /** Letters came like a word, though no field was open for them. The next ones do nothing until there is a pause. */
+  word?(): void;
+  /** Nothing here listens to this key. */
+  unknown?(combo: string): void;
+}
+
 /** Listens until the returned function is called. */
-export function listen(shortcuts: readonly Shortcut[]): () => void {
+export function listen(shortcuts: readonly Shortcut[], { first, word, unknown }: Listener = {}): () => void {
+  const letters = new Typing();
   const on = (always: boolean) => (event: KeyboardEvent) => {
     if (event.defaultPrevented || event.isComposing || recording.on) return;
     const combo = comboOf(event);
     const shortcut = shortcuts.find((s) => (s.always ?? actionOf(s.id)?.always ?? false) === always && keysOf(s.id).includes(combo) && (s.when?.() ?? true));
-    if (!shortcut || (!always && (typing(event.target) || somethingOpen()))) return;
+    if (!always && (typing(event.target) || somethingOpen())) return;
+    if (!always && word && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const before = letters.noticed;
+      if (letters.add(event.key, event.timeStamp, !!shortcut)) {
+        // A space would press the button that was clicked last.
+        event.preventDefault();
+        return before ? undefined : word();
+      }
+      if (letters.first) first?.();
+    }
+    if (!shortcut) return always ? undefined : unknown?.(combo);
     event.preventDefault();
     shortcut.run();
   };

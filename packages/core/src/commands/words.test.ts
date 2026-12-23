@@ -87,6 +87,12 @@ describe('speakers', () => {
     expect(color('Maya')).toBe(SPEAKER_COLORS[0]);
   });
 
+  it('changes the colour of one voice only, also while nobody has a name', () => {
+    const e = talk();
+    e.run('style_speaker', { speaker: 'Speaker 1', color: '#ffffff' });
+    expect(Object.fromEntries(Object.values(e.project.people!).map((p) => [p.name, p.color]))).toEqual({ 'Speaker 1': '#ffffff', 'Speaker 2': SPEAKER_COLORS[1] });
+  });
+
   it('keeps the names when the recording is transcribed again and the voices are counted the other way round', () => {
     const e = talk();
     e.run('name_speaker', { speaker: 'Speaker 1', name: 'Maya' });

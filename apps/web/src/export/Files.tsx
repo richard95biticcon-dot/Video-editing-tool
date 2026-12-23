@@ -1,15 +1,15 @@
 /** The files of this project: being made, failed, and done. */
 import type { Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
-import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, Trash2, X } from 'lucide-react';
+import { ArrowUpToLine, Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, FolderOpen, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
-import { mac } from '../lib/platform';
+import { mac, SHOW_FILE } from '../lib/platform';
 import { openArrivals } from '../notes/store';
 import { auditRecord } from '../review';
 import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
-import { cancelJob, dismissJob, retryJob } from '../state/tasks';
+import { cancelJob, dismissJob, placeInLine, putNext, retryJob } from '../state/tasks';
 import { Button, Empty, IconButton, Menu, Progress, Spinner, Tip, type MenuEntry } from '../ui';
 import { isActive, othersOf } from './claims';
 import { DeleteFiles, Room } from './DeleteFiles';
@@ -18,7 +18,7 @@ import css from './export.module.css';
 import { exportFolder } from './facts';
 import { endingOf, Look } from './Look';
 import { postsOf, printPosts, type Post } from './posts';
-import { carryOn, drop, forget, startAgain, useKept, useQueue, type Entry, type Facts, type Wish } from './queue';
+import { callOffWaiting, carryOn, drop, forget, startAgain, useKept, useQueue, type Entry, type Facts, type Wish } from './queue';
 import { save } from './run';
 import { openPage } from './showing';
 
@@ -56,7 +56,9 @@ function List({ pages, there, files, error, reload }: { pages: ProjectPages | nu
   const facts = useKept((s) => s.facts);
   const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), project.id);
   const [shown, setShown] = useState(PAGE);
-  const open = entries.filter((e) => jobs[e.id] && !e.made);
+  // In the order in which they will be made.
+  const open = entries.filter((e) => jobs[e.id] && !e.made).sort((a, b) => placeInLine(a.id) - placeInLine(b.id));
+  const waiting = open.filter((e) => jobs[e.id]!.status === 'queued');
   const done = [
     ...entries.flatMap((entry) => (entry.made && !entry.made.jobId ? [fromHere(project, entry)] : [])),
     ...(files ?? []).map((job) => fromServer(project, folder, job, facts[job.id])),
@@ -75,6 +77,12 @@ function List({ pages, there, files, error, reload }: { pages: ProjectPages | nu
   return (
     <div className={css.files}>
       {making.map((job) => <Making key={job.id} name={job.title} job={job} ways={[{ ...(job.status === 'failed' ? TRY_AGAIN : START_AGAIN), run: () => retryJob(job.id) }]} onForget={() => dismissJob(job.id)} />)}
+      {waiting.length > 1 && (
+        <div className={css.together}>
+          <p>{waiting.length} files wait for their turn.</p>
+          <Button size="sm" onClick={() => callOffWaiting(waiting)}>Cancel those that wait</Button>
+        </div>
+      )}
       {open.map((entry) => <Mine key={entry.id} entry={entry} job={jobs[entry.id]!} />)}
       {open.some((e) => e.jobId && isActive(jobs[e.id])) && <p className={css.meanwhile}>{MEANWHILE}</p>}
       {others.map((job) => <Other key={job.id} job={job} facts={facts[job.id]} />)}
@@ -168,7 +176,12 @@ function Making({ name, job, ways, onCancel = () => cancelJob(job.id), onForget 
     <article className={css.making} data-bad={failed || undefined}>
       <div>
         <b title={name}>{name}</b>
-        {busy ? <Button size="sm" variant="ghost" onClick={() => act(onCancel())}>Cancel</Button> : (
+        {busy ? (
+          <>
+            {placeInLine(job.id) > 1 && <Button size="sm" variant="ghost" icon={<ArrowUpToLine size={13} />} onClick={() => putNext(job.id)}>Make this next</Button>}
+            <Button size="sm" variant="ghost" onClick={() => act(onCancel())}>Cancel</Button>
+          </>
+        ) : (
           <>
             {ways.map(({ label, tip, icon, run }) => {
               const button = <Button key={label} size="sm" icon={icon} onClick={() => act(run())}>{label}</Button>;
@@ -233,6 +246,7 @@ function Ready({ file, canShow, there }: { file: Finished; canShow: boolean; the
       </div>
       <a className={css.download} href={url} download={fileName}><Download size={13} />{path ? 'Download' : 'Save again'}</a>
       <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
+        path ? { label: SHOW_FILE, icon: <FolderOpen size={14} />, run: () => showFile(file.key) } : null,
         canShow ? { label: 'Show it to someone', icon: <MessageSquareShare size={14} />, run: () => openPage([file.key]) } : null,
         path ? { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(path, 'The path of the file is copied.') } : null,
         file.subtitles ? { label: 'Save the captions (.srt)', icon: <FileText size={14} />, run: () => fetchAndSave(file.subtitles!, `${stem}.srt`) } : null,
@@ -265,6 +279,7 @@ function ReadyPage({ job, page, folder, there }: { job: Job; page: SharedPage | 
         <a className={css.download} href={job.downloadUrl} download={name}><Download size={13} />Download</a>
       </span>
       <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
+        { label: SHOW_FILE, icon: <FolderOpen size={14} />, run: () => showFile(job.id) },
         { label: 'Add notes that came back', icon: <Inbox size={14} />, run: () => openArrivals() },
         { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(`${folder}${name}`, 'The path of the file is copied.') },
         ...deletions(there, job.id, job.updatedAt),
@@ -272,6 +287,8 @@ function ReadyPage({ job, page, folder, there }: { job: Job; page: SharedPage | 
     </article>
   );
 }
+
+const showFile = (jobId: string): void => void api.showExport(jobId).catch(showError);
 
 const fetchAndSave = (url: string, name: string): void => void fetch(url).then(async (r) => {
   if (!r.ok) throw new Error(`"${name}" is not there any more. Export again to get a new one.`);
@@ -320,11 +337,15 @@ function CopyPost({ post }: { post: Post }) {
 }
 
 export function FolderLine() {
-  const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), useProject((p) => p.id));
+  const projectId = useProject((p) => p.id);
+  const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), projectId);
   return (
-    <span className={css.folder}>
-      <span title={folder}>Kept in {folder}</span>
-      <IconButton size="sm" label="Copy the folder" icon={<Copy size={13} />} onClick={() => void copy(folder, 'The folder is copied.')} />
-    </span>
+    <>
+      <span className={css.folder}>
+        <span title={folder}>Kept in {folder}</span>
+        <IconButton size="sm" label="Copy where the folder is" icon={<Copy size={13} />} onClick={() => void copy(folder, 'The path of the folder is copied.')} />
+      </span>
+      <Button size="lg" icon={<FolderOpen size={15} />} onClick={() => void api.showExports(projectId).catch(showError)}>Open the folder</Button>
+    </>
   );
 }

@@ -161,24 +161,27 @@ function Look({ track }: { track: Track }) {
   const wrong = useMemo(() => badPlace(project, seq, track), [project, seq, track]);
   const boxed = style.animation === 'box';
   return (
-    <PanelBody>
-      <YourCaptions words={words} wears={track.captionStyle} use="Click to use it for all captions." empty="Set captions the way you like them once, save the style here, and every other project has it too." onUse={(item) => void applyCaptionStyle(item)} />
-      <Section title="Ready-made"><PresetGrid value={yours?.some((item) => wearsCaptions(track.captionStyle, item.content!)) ? null : style.preset} onChange={(preset) => run('set_caption_style', { preset })} words={words} /></Section>
-      <Section title="Adjust">
-        <Row label="Words at once">
-          <SliderNumber label="Words at once" min={1} max={12} step={1} digits={0} value={maxWords ?? style.maxWords} onChange={(n) => setMaxWords((wished.current = n))} onDone={() => {
-            if (wished.current !== null && wished.current !== style.maxWords) run('set_caption_style', { style: { maxWords: wished.current } });
-            setMaxWords((wished.current = null));
-          }} />
-        </Row>
-        <Row label="Size"><SliderNumber label="Caption size" min={24} max={180} step={1} digits={0} value={style.size} onChange={(size) => change({ size })} onDone={endLive} /></Row>
-        <Row label="Height" title="Up and down from the middle of the picture"><SliderNumber label="Caption height" {...percent} value={Math.round(style.y * 100)} onChange={(y) => change({ y: y / 100 })} onDone={endLive} /></Row>
-        {wrong && <p className={css.covered}>{wrong} <Button size="sm" onClick={() => run('place_captions', {})}>Put them in the clear</Button></p>}
-        <Row label="Text"><ColorField label="Text colour" value={style.fill} onChange={(fill) => change({ fill })} onDone={endLive} /></Row>
-        {style.animation !== 'none' && <Row label={boxed ? 'Word box' : 'Spoken word'}><ColorField label={boxed ? 'Colour of the box behind the spoken word' : 'Colour of the spoken word'} value={boxed ? style.activeBox : style.activeColor} onChange={(color) => change(boxed ? { activeBox: color } : { activeColor: color })} onDone={endLive} /></Row>}
-        <BySpeaker track={track} />
-        <p className={css.note}>Click a caption for its own words, times and style in the inspector.</p>
-      </Section>
-    </PanelBody>
+    <>
+      <PanelBody>
+        <YourCaptions words={words} wears={track.captionStyle} use="Click to use it for all captions." empty="Set captions the way you like them once, save the style here, and every other project has it too." onUse={(item) => void applyCaptionStyle(item)} />
+        <Section title="Ready-made"><PresetGrid value={yours?.some((item) => wearsCaptions(track.captionStyle, item.content!)) ? null : style.preset} onChange={(preset) => run('set_caption_style', { preset })} words={words} /></Section>
+        <Section title="Adjust">
+          <Row label="Words at once">
+            <SliderNumber label="Words at once" min={1} max={12} step={1} digits={0} value={maxWords ?? style.maxWords} onChange={(n) => setMaxWords((wished.current = n))} onDone={() => {
+              if (wished.current !== null && wished.current !== style.maxWords) run('set_caption_style', { style: { maxWords: wished.current } });
+              setMaxWords((wished.current = null));
+            }} />
+          </Row>
+          <Row label="Size"><SliderNumber label="Caption size" min={24} max={180} step={1} digits={0} value={style.size} onChange={(size) => change({ size })} onDone={endLive} /></Row>
+          <Row label="Height" title="Up and down from the middle of the picture"><SliderNumber label="Caption height" {...percent} value={Math.round(style.y * 100)} onChange={(y) => change({ y: y / 100 })} onDone={endLive} /></Row>
+          <Row label="Text"><ColorField label="Text colour" value={style.fill} onChange={(fill) => change({ fill })} onDone={endLive} /></Row>
+          {style.animation !== 'none' && <Row label={boxed ? 'Word box' : 'Spoken word'}><ColorField label={boxed ? 'Colour of the box behind the spoken word' : 'Colour of the spoken word'} value={boxed ? style.activeBox : style.activeColor} onChange={(color) => change(boxed ? { activeBox: color } : { activeColor: color })} onDone={endLive} /></Row>}
+          <BySpeaker track={track} />
+          <p className={css.note}>Click a caption for its own words, times and style in the inspector.</p>
+        </Section>
+      </PanelBody>
+      {/* At the lower edge, because the fields must not move away under the pointer when it comes. */}
+      {wrong && <p className={css.covered} role="status">{wrong} <Button size="sm" onClick={() => run('place_captions', {})}>Put them in the clear</Button></p>}
+    </>
   );
 }

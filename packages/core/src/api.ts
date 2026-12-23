@@ -770,7 +770,11 @@ export interface ExportAck {
   error?: ApiError;
 }
 
-/** GET /api/projects/:id/exports -> Job[]  (finished exports, newest first)      GET /api/exports/:jobId/{file,subtitles,cover} */
+/**
+ * GET /api/projects/:id/exports -> Job[]  (finished exports, newest first)      GET /api/exports/:jobId/{file,subtitles,cover}
+ * POST /api/exports/:jobId/show        picks out the file of an export or a page in the file manager of this computer
+ * POST /api/projects/:id/exports/show  opens the folder there
+ */
 
 /**
  * POST /api/projects/:id/exports/remove { jobIds } -> RemovedExports       finished exports and pages, with their files. A file that somebody

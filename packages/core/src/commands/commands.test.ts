@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { contrast } from '../contrast';
 import { describeChanges, describeClip, describeSequence } from '../describe';
 import { evaluateScene, mediaNeeds } from '../evaluate';
 import { emptyHistory, redo, undo } from '../history';
@@ -248,6 +249,33 @@ describe('time', () => {
       expect(b / 24).toBeCloseTo(before[i]![1]!, 1);
     });
     expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+});
+
+describe('putting something else in a clip', () => {
+  it('leaves nothing of the scene that was in it, and changes nothing else about the clip', () => {
+    const e = new Editor();
+    const [a, b] = [[0, 4], [10, 13]].map(([from, to]) => e.run('add_clip', { assetId: 'ast_wide', from, to }).clipId);
+    const { clipId } = e.run<{ clipId: string }>('nest_clips', { clipIds: [a, b] });
+    e.run('set_clip', { clipIds: [clipId], opacity: 0.5 });
+    const [start, duration] = [e.clip(clipId).start, e.clip(clipId).duration];
+    e.run('replace_media', { clipIds: [clipId], assetId: 'ast_wide', from: 20 });
+    expect(e.clip(clipId)).toMatchObject({ kind: 'video', assetId: 'ast_wide', sourceIn: 20, start, duration, opacity: 0.5 });
+    expect(e.clip(clipId)).not.toHaveProperty('sequenceId');
+  });
+
+  it('refuses a file that is not there, one whose length nobody knows, and a picture for a sound', () => {
+    const e = new Editor();
+    const [shot, music] = ['ast_wide', 'ast_music'].map((assetId) => e.run('add_clip', { assetId, to: 4 }).clipId) as [string, string];
+    const before = e.project;
+    expect(() => e.run('replace_media', { clipIds: [music], assetId: 'ast_still' })).toThrow('has no sound');
+    expect(() => e.run('replace_media', { clipIds: [shot], assetId: 'ast_voice' })).toThrow('cannot be seen');
+    expect(e.project).toBe(before);
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets.ast_tall!, status: 'offline' } } };
+    expect(() => e.run('replace_media', { clipIds: [shot], assetId: 'ast_tall' })).toThrow('cannot be used');
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets.ast_tall!, status: 'processing', duration: 0 } } };
+    expect(() => e.run('replace_media', { clipIds: [shot], assetId: 'ast_tall' })).toThrow('no known length yet');
+    expect(e.clip(shot).assetId).toBe('ast_wide');
   });
 });
 
@@ -635,6 +663,23 @@ describe('captions by hand', () => {
     expect(e.clip(id).caption!.style).toEqual({ animation: 'highlight', activeColor: style().accent });
     e.run('set_caption_style', { clipIds: [id], style: { size: 80 } });
     expect(Object.keys(e.clip(id).caption!.style).sort()).toEqual(['activeColor', 'animation', 'size']);
+  });
+
+  it('takes the colour of picked-out words along until they have one of their own', () => {
+    const e = session();
+    const colors = () => (({ activeColor, activeBox, accent }) => ({ activeColor, activeBox, accent }))(e.track('captions').captionStyle!);
+    e.run('set_caption_style', { preset: 'punch' });
+    e.run('set_caption_style', { style: { activeColor: '#ff8a3d' } });
+    expect(colors().accent).toBe('#ff8a3d');
+    e.run('set_caption_style', { style: { animation: 'box' } });
+    expect(colors()).toEqual({ activeColor: '#101010', activeBox: '#ff8a3d', accent: '#ff8a3d' });
+    // Dark letters on dark green could not be read, and neither could dark green words in front of a picture.
+    e.run('set_caption_style', { style: { activeBox: '#143226' } });
+    expect(colors().activeColor).toBe('#ffffff');
+    expect(contrast(colors().accent, '#000000')).toBeGreaterThan(3);
+    e.run('set_caption_style', { style: { accent: '#ffffff' } });
+    e.run('set_caption_style', { style: { activeBox: '#ff0000' } });
+    expect(colors().accent).toBe('#ffffff');
   });
 
   it('lets one caption drop its own look, and takes a gradient away again', () => {

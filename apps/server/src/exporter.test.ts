@@ -17,6 +17,8 @@ const [W, H] = [160, 120];
 let server: RunningServer;
 let own: string;
 let project: OpenProject['project'];
+/** What the file manager of this computer was asked for. */
+const revealed: [path: string, folder: boolean][] = [];
 
 interface Refusal {
   status: number;
@@ -101,10 +103,11 @@ const inFolder = (name: string) => (existsSync(folderOf(name)) ? readdirSync(fol
 const encoders = () => execFileSync('ps', ['-eo', 'args']).toString().split('\n').filter((line) => line.startsWith(tools.ffmpeg) && line.includes(folderOf('exporting')));
 
 beforeAll(async () => {
-  server = await startServer(testConfig(join(dir, 'data')));
+  server = await startServer(testConfig(join(dir, 'data')), { reveal: async (path, folder) => void revealed.push([path, folder]) });
   own = `http://localhost:${server.port}`;
 });
 beforeEach(async () => {
+  revealed.length = 0;
   ({ project } = await call<OpenProject>('POST', '/projects', { name: 'Test', kind: 'ad' }));
 });
 afterAll(() => server.close());
@@ -143,6 +146,21 @@ describe('a finished export', () => {
     expect(await (await fetch(`${own}/api/exports/${job.id}/subtitles`)).text()).toContain('Hello');
     expect(inFolder('exports').sort()).toEqual(['Summer- -Sale- 50%-ünï.mp4', 'Summer- -Sale- 50%-ünï.srt']);
     expect(inFolder('exporting')).toEqual([]);
+  });
+
+  it('can be shown where it lies, and so can the folder of all of them, also while it is empty', async () => {
+    await call('POST', `/projects/${project.id}/exports/show`, {});
+    expect(revealed).toEqual([[folderOf('exports'), true]]);
+    expect(inFolder('exports')).toEqual([]);
+    const job = await start({ frames: 2 });
+    await expect(call('POST', `/exports/${job.id}/show`, {})).rejects.toMatchObject({ status: 409 });
+    await stream(job.id, frames('nv12', 2));
+    await finish(job.id);
+    await call('POST', `/exports/${job.id}/show`, {});
+    expect(revealed.slice(1)).toEqual([[join(folderOf('exports'), 'Ad.mp4'), false]]);
+    // Nothing is made or opened for a project that is not there.
+    await expect(call('POST', '/projects/prj_nothere/exports/show', {})).rejects.toMatchObject({ status: 404 });
+    expect(revealed).toHaveLength(2);
   });
 
   it('has its cover beside it, under its own name, and is not finished without one that was promised', async () => {

@@ -213,6 +213,8 @@ export const api = {
   spend: () => call<SpendSummary & { entries: SpendEntry[] }>('GET', '/api/spend'),
 
   exports: (projectId: string) => call<Job[]>('GET', `${p(projectId)}/exports`),
+  showExports: (projectId: string) => call<{ ok: true }>('POST', `${p(projectId)}/exports/show`, {}),
+  showExport: (jobId: string) => call<{ ok: true }>('POST', `/api/exports/${jobId}/show`, {}),
   removeExports: (projectId: string, jobIds: string[]) => call<RemovedExports>('POST', `${p(projectId)}/exports/remove`, { jobIds }),
   startExport: (projectId: string, body: StartExportBody) => call<{ job: Job }>('POST', `${p(projectId)}/exports`, body),
   carryOnExport: (jobId: string, hand: string) => call<ExportLeft>('POST', `/api/exports/${jobId}/carry-on`, { hand }),

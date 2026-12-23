@@ -1,6 +1,6 @@
 import { isMadeByAi, type Job } from '@cutroom/core';
 import { Activity, CircleAlert, Download, RotateCw, X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { othersOf } from '../export/claims';
 import { useQueue } from '../export/queue';
 import { ago, bytes, money } from '../lib/format';
@@ -11,7 +11,7 @@ import { useProject } from '../state/project';
 import { cancelJob, dismissJob, numbered, ownFailures, quietJobs, retryJob } from '../state/tasks';
 import { dismissUpload, useUploads } from '../state/uploads';
 import { openLeft } from '../state/view';
-import { IconButton, Popover, Progress, Tag } from '../ui';
+import { IconButton, Popover, Progress, Segmented, Tag } from '../ui';
 import css from './shell.module.css';
 
 const active = (job: Job): boolean => job.status === 'queued' || job.status === 'running';
@@ -32,6 +32,7 @@ export function JobsButton() {
   // Import steps are only worth a line while they run or when they fail; the media itself shows the result.
   const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'page' || j.kind === 'transcribe' || isMaking(j)).slice(0, 60);
   const running = jobs.filter(active).length + uploads.filter((u) => !u.error).length;
+  const [page, setPage] = useState<'tasks' | 'messages'>('tasks');
   useNews(jobs);
   useSystemNews();
   useAssistantNews();
@@ -39,6 +40,7 @@ export function JobsButton() {
     <Popover
       align="end"
       width={360}
+      onOpenChange={(open) => open && setPage('tasks')}
       trigger={
         <button type="button" className={css.jobsButton} data-busy={running > 0 || undefined} aria-label={running ? `${running} tasks running` : 'Tasks'}>
           <Activity size={15} />
@@ -47,20 +49,23 @@ export function JobsButton() {
       }
     >
       <div className={css.jobs}>
-        <h3>Tasks</h3>
-        {!listed.length && !uploads.length && <p>Uploads, AI generations and exports appear here while they run.</p>}
-        {uploads.map((u) => (
-          <article key={u.id}>
-            <div>
-              <strong title={u.name}>{u.name}</strong>
-              {u.error && u.retry && <IconButton size="sm" label="Try again" icon={<RotateCw size={12} />} onClick={u.retry} />}
-              <IconButton size="sm" label={u.error ? 'Dismiss' : 'Cancel this upload'} icon={<X size={13} />} onClick={() => (u.error ? dismissUpload(u.id) : u.cancel())} />
-            </div>
-            {u.error ? <p data-bad>{u.error}</p> : <Progress value={u.progress} />}
-          </article>
-        ))}
-        {listed.map((job) => <JobLine key={job.id} job={job} />)}
-        <Earlier />
+        <Segmented className={css.pages!} label="What to list" value={page} onChange={setPage} options={[{ value: 'tasks', label: 'Tasks' }, { value: 'messages', label: 'Earlier messages' }]} />
+        {page === 'messages' ? <Earlier /> : (
+          <>
+            {!listed.length && !uploads.length && <p>Uploads, AI generations and exports appear here while they run.</p>}
+            {uploads.map((u) => (
+              <article key={u.id}>
+                <div>
+                  <strong title={u.name}>{u.name}</strong>
+                  {u.error && u.retry && <IconButton size="sm" label="Try again" icon={<RotateCw size={12} />} onClick={u.retry} />}
+                  <IconButton size="sm" label={u.error ? 'Dismiss' : 'Cancel this upload'} icon={<X size={13} />} onClick={() => (u.error ? dismissUpload(u.id) : u.cancel())} />
+                </div>
+                {u.error ? <p data-bad>{u.error}</p> : <Progress value={u.progress} />}
+              </article>
+            ))}
+            {listed.map((job) => <JobLine key={job.id} job={job} />)}
+          </>
+        )}
       </div>
     </Popover>
   );
@@ -69,19 +74,16 @@ export function JobsButton() {
 /** What messages said that are gone by now. */
 function Earlier() {
   const said = useApp((s) => s.said);
-  if (!said.length) return null;
+  if (!said.length) return <p>What the app tells you stays here, so that you can read it again.</p>;
   return (
-    <details className={css.earlier}>
-      <summary>Earlier messages</summary>
-      <ul>
-        {said.map(({ id, tone, title, detail, at }) => (
-          <li key={id} data-tone={tone}>
-            <div><b>{title}</b><small>{ago(at)}</small></div>
-            {detail && <p>{detail}</p>}
-          </li>
-        ))}
-      </ul>
-    </details>
+    <ul className={css.earlier}>
+      {said.map(({ id, tone, title, detail, at }) => (
+        <li key={id} data-tone={tone}>
+          <div><b>{title}</b><small>{ago(at)}</small></div>
+          {detail && <p>{detail}</p>}
+        </li>
+      ))}
+    </ul>
   );
 }
 

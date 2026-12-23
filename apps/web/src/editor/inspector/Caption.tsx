@@ -1,7 +1,7 @@
 /** Captions: the words of one, and the style of one or of all of them. */
-import { CAPTION_ANIMATIONS, CAPTION_PRESETS, brandedCaptions, captionPreset, clipEnd, exactFps, findClip, wordsText, type CaptionStyle, type Clip } from '@cutroom/core';
+import { CAPTION_ANIMATIONS, CAPTION_PRESETS, brandedCaptions, captionPreset, clipEnd, exactFps, findClip, shadeOn, wordsText, type CaptionStyle, type Clip } from '@cutroom/core';
 import { LayoutTemplate, Merge, Scissors } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { CaptionSample } from '../../kit';
 import { SaveThis } from '../../shelf';
 import { endLive, getSequence, liveEdit, run, useProject, useSequence, type Edit } from '../../state/project';
@@ -58,24 +58,34 @@ function Wording({ clip }: { clip: Clip }) {
   );
 }
 
-/** The words with their times. A click picks one out in the accent colour, the time underneath jumps to it. */
+/** What the words of the inspector stand on. Dark accents are shown a little lighter on it. */
+const PANEL = '#16181c';
+
+/** The words with their times. A click picks one out in the colour below them, the time underneath jumps to it. */
 function Spoken({ clip }: { clip: Clip }) {
-  const { words } = clip.caption!;
+  const { words, style } = clip.caption!;
+  const shared = useSequence((seq) => findClip(seq, clip.id)?.track.captionStyle?.accent) ?? captionPreset('punch').accent;
+  const accent = style.accent ?? shared;
+  const paint = (color: string) => liveEdit(`caption accent ${clip.id}`, [{ name: 'set_caption_style', input: { ...(style.accent ? { clipIds: [clip.id] } : {}), style: { accent: color } } }]);
   const fps = useSequence((s) => exactFps(s.fps));
   const now = useTransport((s) => words.findLastIndex((w) => clip.start + w.start * fps <= s.frame + 0.5));
   const flip = (i: number) => run('edit_caption', { clipId: clip.id, emphasize: words.flatMap((w, j) => ((j === i) !== !!w.emphasis ? [j] : [])) });
   return (
-    <Part words="emphasis accent highlight times" className={css.spoken}>
-      {words.map((word, i) => {
-        const at = clip.start / fps + word.start;
-        return (
-          <span key={i} data-now={i === now || undefined}>
-            <button type="button" aria-pressed={!!word.emphasis} data-unsure={word.unsure} title={word.unsure ? 'The transcriber was not sure about this word. Click to pick it out.' : 'Click to pick this word out'} onClick={() => flip(i)}>{word.text}</button>
-            <button type="button" title="Go there" onClick={() => seek(Math.ceil(at * fps))}>{at.toFixed(2)}</button>
-          </span>
-        );
-      })}
-    </Part>
+    <>
+      <Part words="emphasis accent highlight times" className={css.spoken}>
+        {words.map((word, i) => {
+          const at = clip.start / fps + word.start;
+          const what = word.emphasis ? 'Click to give it the colour of the others again' : 'Click to pick this word out in colour';
+          return (
+            <span key={i} data-now={i === now || undefined}>
+              <button type="button" aria-pressed={!!word.emphasis} data-unsure={word.unsure} style={{ '--picked': shadeOn(accent, PANEL) } as CSSProperties} title={word.unsure ? `The transcriber was not sure about this word. ${what}.` : what} onClick={() => flip(i)}>{word.text}</button>
+              <button type="button" title="Go there" onClick={() => seek(Math.ceil(at * fps))}>{at.toFixed(2)}</button>
+            </span>
+          );
+        })}
+      </Part>
+      <ColorRow property={plain(accent, paint)} label="Picked out" words="emphasis accent highlight colour" title={`Click a word above to give it this colour${style.accent ? '' : '. All captions share it'}`} />
+    </>
   );
 }
 

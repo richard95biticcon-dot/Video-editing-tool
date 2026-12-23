@@ -44,41 +44,70 @@ export async function numbered(): Promise<void> {
 
 let nextId = 1;
 
-interface Place {
+interface Asking {
+  id: string;
   title: string;
   /** Hears what is ahead, whenever that changes. */
   behind: (titles: string[]) => void;
 }
 
-/** One after the other: each of these wants the whole graphics card. */
+interface Place extends Asking {
+  start: () => void;
+  /** Resolves when it has had its turn, or has left the line. */
+  gone: Promise<void>;
+}
+
+/** A promise that is kept from outside. */
+function gate(): { opened: Promise<void>; open: () => void } {
+  let open = () => {};
+  const opened = new Promise<void>((resolve) => { open = resolve; });
+  return { opened, open };
+}
+
+/** One after the other: each of these wants the whole graphics card. The first one is at work. */
 class Line {
   private places: Place[] = [];
-  private last: Promise<unknown> = Promise.resolve();
 
   /** What is at work, and when everything that is in the line now has had its turn. */
   get now(): { title: string; done: Promise<unknown> } | null {
     const [first] = this.places;
-    return first ? { title: first.title, done: this.last } : null;
+    return first ? { title: first.title, done: Promise.all(this.places.map((p) => p.gone)) } : null;
   }
 
-  take<T>(place: Place, signal: AbortSignal, work: () => Promise<T>): Promise<T> {
+  take<T>(asking: Asking, signal: AbortSignal, work: () => Promise<T>): Promise<T> {
+    const [turn, gone] = [gate(), gate()];
+    const place: Place = { ...asking, start: turn.open, gone: gone.opened };
     const leave = () => {
+      const first = this.places[0] === place;
       this.places = this.places.filter((p) => p !== place);
+      if (first) this.places[0]?.start();
       this.tell();
+      gone.open();
     };
     this.places.push(place);
+    if (this.places[0] === place) place.start();
     this.tell();
-    const turn = this.last.then(() => {
+    const done = turn.opened.then(() => {
       signal.throwIfAborted();
       return work();
     }).finally(leave);
-    this.last = turn.catch(() => {});
-    return Promise.race([turn, new Promise<never>((_, reject) => signal.addEventListener('abort', () => {
+    return Promise.race([done, new Promise<never>((_, reject) => signal.addEventListener('abort', () => {
       // Cancelling answers at once. What is at work keeps its place until it has wound down.
       if (this.places[0] !== place) leave();
       reject(signal.reason as Error);
     }, { once: true }))]);
   }
+
+  /** Puts one that waits right behind what is at work. */
+  putNext(id: string): void {
+    const [first, ...rest] = this.places;
+    const place = rest.find((p) => p.id === id);
+    if (!place) return;
+    this.places = [first!, place, ...rest.filter((p) => p !== place)];
+    this.tell();
+  }
+
+  placeOf = (id: string): number => this.places.findIndex((p) => p.id === id);
 
   private tell(): void {
     this.places.forEach((p, i) => i && p.behind(this.places.slice(0, i).map(({ title }) => title)));
@@ -91,6 +120,10 @@ const lines = { long: new Line(), short: new Line() };
 export const shortWork = (): Line['now'] => lines.short.now;
 /** Whether so many seconds of film or sound belong into the line for long work. */
 export const isLong = (seconds: number): boolean => seconds > 120;
+
+export const putNext = (id: string): void => Object.values(lines).forEach((line) => line.putNext(id));
+/** Where it stands in its line: 0 is at work, 1 comes next, and -1 is not in line. */
+export const placeInLine = (id: string): number => Math.max(...Object.values(lines).map((line) => line.placeOf(id)));
 
 export const waitsFor = ([next, ...more]: string[]): string => `Waits for: ${next}${more.length ? `, then ${more.length} more` : ''}`;
 
@@ -110,7 +143,7 @@ export function runTask<T>(fields: { title: string; kind: JobKind; assetId?: str
     const change = (next: Partial<Job>) => put((job = { ...job, ...next, updatedAt: Date.now() }));
     put(job);
     try {
-      const result = await lines[long ? 'long' : 'short'].take({ title: job.title, behind: (titles) => change({ message: waitsFor(titles) }) }, stop.signal, () => {
+      const result = await lines[long ? 'long' : 'short'].take({ id: jobId, title: job.title, behind: (titles) => change({ message: waitsFor(titles) }) }, stop.signal, () => {
         change({ status: 'running', message: undefined });
         return work({ signal: stop.signal, progress: (progress, message) => !stop.signal.aborted && change({ progress, ...(message ? { message } : {}) }) });
       });

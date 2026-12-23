@@ -250,6 +250,8 @@ export const wordCommands = [
     description: 'Changes the colour of a speaker in the script and in captions that use speaker colours, or the line under the name on their label, such as "Dermatologist, 14 years".',
     input: z.object({ speaker, color: hex.optional(), about: z.string().trim().max(120).optional().describe('An empty text takes the line away.') }),
     run(ctx, input) {
+      // Voices without a name are shown in the colours that are free, so each keeps its own before one of them is given away.
+      if (input.color) for (const voice of voicesHeard(scriptsOf(ctx))) personOf(ctx, voice);
       const person = personOf(ctx, input.speaker);
       const before = { ...person };
       if (input.color) person.color = input.color;

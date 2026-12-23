@@ -26,6 +26,7 @@ import { Pool } from './pool';
 import { Preparer } from './prepare';
 import { Projects } from './projects';
 import { Remover } from './remover';
+import { reveal, type Reveal } from './reveal';
 import { Shelf } from './shelf';
 
 export interface MediaServices extends Services {
@@ -48,6 +49,7 @@ export interface MediaServices extends Services {
   films: Films;
   pages: Pages;
   remover: Remover;
+  reveal: Reveal;
   convert: Converter;
   pool: Pool;
   /** Starts the queues. Call it once every kind of job has its handler. */
@@ -58,7 +60,7 @@ export interface MediaServices extends Services {
 
 const CLEAN_EVERY_MS = 6 * 3_600_000;
 
-export async function createServices(config: Config, options: { fetch?: SafeFetch } = {}): Promise<MediaServices> {
+export async function createServices(config: Config, options: { fetch?: SafeFetch; reveal?: Reveal } = {}): Promise<MediaServices> {
   const paths = new Paths(config.dataDir);
   const tables = join(config.dataDir, 'cache');
   for (const folder of [paths.projects, tables]) await mkdir(folder, { recursive: true });
@@ -95,7 +97,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   };
   let timer: NodeJS.Timeout | undefined;
   return {
-    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, clients, finder, packer, importer, intake, layers, analyzer, exporter, films, pages, remover, convert, pool,
+    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, clients, finder, packer, importer, intake, layers, analyzer, exporter, films, pages, remover, reveal: options.reveal ?? reveal, convert, pool,
     async open() {
       // Uploads and exports that were cut off when the server stopped.
       await rm(paths.opening, { recursive: true, force: true });

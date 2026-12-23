@@ -7,6 +7,7 @@ import { getProject, run, useProject, useProjectStore, type RunOptions } from '.
 import { factsOf, type Facts } from './craft/facts';
 import type { ProductField } from './craft/fields';
 import { scoreOf, type HookScore, type ScoreContext } from './craft/score';
+import { openTimeline } from '../visit';
 
 export type Step = AdWorkspace['step'];
 export const goTo = (step: Step): void => {
@@ -86,9 +87,7 @@ export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardI
 export const setOpen = useOpen.setState;
 
 /** The ad that is looked at here is the one that the editor opens and that the copilot works on. */
-export function showAd(sequenceId: string): void {
-  if (getProject().activeSequenceId !== sequenceId) run('activate_sequence', { sequenceId });
-}
+export const showAd = openTimeline;
 
 export interface MakerOptions {
   /** The script that is written again. */

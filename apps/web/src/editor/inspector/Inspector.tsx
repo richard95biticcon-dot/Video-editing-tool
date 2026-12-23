@@ -1,6 +1,6 @@
 /** The panel on the right: every setting of what is selected, or of the open sequence when nothing is. */
 import type { Clip } from '@cutroom/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cx } from '../../lib/format';
 import { useProject, useProjectStore } from '../../state/project';
 import { setView } from '../../state/view';
@@ -40,6 +40,7 @@ export function Inspector() {
   useEffect(() => () => void setView({ overlay: 'transform' }), [selected]);
 
   const finding = { query, onQuery: setQuery };
+  const reading = useReading(clips.length ? 'clips' : (focus?.type ?? 'sequence'), selected);
   const [head, body] = clips.length
     ? [<ClipHead clips={clips} {...finding} />, <ClipSections clips={clips} />]
     : focus?.type === 'transition'
@@ -50,12 +51,29 @@ export function Inspector() {
   return (
     <div className={css.inspector}>
       {head}
-      <div className={cx(css.scroll, query?.trim() && css.searching)}>
+      <div className={cx(css.scroll, query?.trim() && css.searching)} {...reading}>
         <Searching query={query ?? ''}>{body}</Searching>
         <p className={css.nothing}>There is no setting called "{query}" here.</p>
       </div>
     </div>
   );
+}
+
+/** The section somebody is at stays where it is when they pick the next clip, whatever stands above it there. */
+function useReading(what: string, selected: string) {
+  const ref = useRef<HTMLDivElement>(null);
+  const places = useRef(new Map<string, { fold: string; top: number }>());
+  const topOf = (element: Element) => element.getBoundingClientRect().top - ref.current!.getBoundingClientRect().top;
+  useLayoutEffect(() => {
+    const place = places.current.get(what);
+    const section = place && ref.current!.querySelector(`[data-fold="${place.fold}"]`);
+    if (section) ref.current!.scrollTop += topOf(section) - place.top;
+  }, [what, selected]);
+  const onScroll = () => {
+    const first = [...ref.current!.querySelectorAll<HTMLElement>('[data-fold]')].find((section) => topOf(section) + section.offsetHeight > 4);
+    if (first) places.current.set(what, { fold: first.dataset.fold!, top: topOf(first) });
+  };
+  return { ref, onScroll };
 }
 
 /** What the selected clips have in common, the settings people reach for first at the top. */
@@ -82,12 +100,11 @@ function ClipSections({ clips }: { clips: Clip[] }) {
       {all('solid') && <CardSection clips={clips} />}
       {all('adjustment') && <ColorSection clips={clips} open />}
       {visible && <FrameSection clips={clips} open={!drawn && !all('adjustment')} />}
-      {loud && !visible && <SoundSection clips={clips} open />}
+      {loud && <SoundSection clips={clips} open={!visible} />}
       {all('video') && <CameraScreenSection key={clips[0]!.assetId} clips={clips} />}
       {clips.every(hasSpeed) && <SpeedSection clips={clips} />}
       {(footage || (visible && !all('adjustment') && clips.some(isGraded))) && <ColorSection clips={clips} />}
       {all('video') && <RepairSection clips={clips} />}
-      {loud && visible && <SoundSection clips={clips} />}
       {visible && <MotionSection clips={clips} />}
       {seen && <SeeingSection clips={clips} />}
       {visible && <EffectsSection clips={clips} />}

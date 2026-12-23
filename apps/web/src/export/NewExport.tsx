@@ -1,7 +1,7 @@
 /** Everything about the next export: which sequences, how, under what name, and what the check says about them. */
 import { aspectOf, exactFps, sequenceDuration, type Project, type Sequence, type TimelineFormat } from '@cutroom/core';
-import { ChevronDown } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { ChevronDown, TriangleAlert } from 'lucide-react';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Thumb } from '../kit';
 import { bytes, clock, plural } from '../lib/format';
 import { go, projectPath } from '../lib/router';
@@ -51,6 +51,12 @@ function Which({ form: { chosen, choose } }: { form: Form }) {
     // Someone may have asked for a nested one by opening it.
     return [...chosen.flatMap((id) => (whole.some((s) => s.id === id) ? [] : (project.sequences[id] ?? []))), ...whole];
   }, [project, chosen]);
+  const list = useRef<HTMLUListElement>(null);
+  // What is ticked when the window opens may be far down.
+  useLayoutEffect(() => {
+    const [ul, first] = [list.current, list.current?.querySelector('input:checked')?.closest('li')];
+    if (ul && first) ul.scrollTop += first.getBoundingClientRect().top - ul.getBoundingClientRect().top - ul.clientHeight / 2 + first.clientHeight / 2;
+  }, []);
   const row = (seq: Sequence, box: ReactNode) => {
     const opening = openingOf(project, seq);
     return (
@@ -71,7 +77,7 @@ function Which({ form: { chosen, choose } }: { form: Form }) {
         <Button size="sm" variant="ghost" disabled={chosen.length === listed.length} onClick={() => choose(listed.map((s) => s.id))}>All</Button>
         <Button size="sm" variant="ghost" disabled={!chosen.length} onClick={() => choose([])}>None</Button>
       </div>
-      <ul className={css.which}>
+      <ul ref={list} className={css.which}>
         {listed.map((seq) => (
           <li key={seq.id}>
             <label>{row(seq, <input type="checkbox" checked={chosen.includes(seq.id)} onChange={() => toggle(seq.id)} />)}</label>
@@ -158,11 +164,21 @@ function Lost({ form: { format, files } }: { form: Form }) {
 
 const Stops = ({ files }: { files: OutFile[] }) => files.filter((f) => f.stop).map((f) => <Notice key={f.seq.id}><b>{f.seq.name}</b> cannot be exported like this. {f.stop}</Notice>);
 
+const CHECK = 'export-check';
+
+/** Beside the button that exports, because the list itself may lie below the edge of the window. */
+export function ToLookAt({ files }: { files: OutFile[] }) {
+  const reviews = useReviews(files.map((f) => f.seq.id));
+  const found = files.flatMap((f) => reviews.get(f.seq.id)?.open ?? []).filter((f) => f.severity !== 'tip').length;
+  if (!found) return null;
+  return <Button variant="ghost" icon={<TriangleAlert size={14} className={css.warn} />} onClick={() => document.getElementById(CHECK)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{plural(found, 'thing')} to look at first</Button>;
+}
+
 function Check({ files, onClose }: { files: OutFile[]; onClose: () => void }) {
   if (!files.length) return null;
   const [only] = files.length === 1 ? files : [];
   return (
-    <section>
+    <section id={CHECK}>
       <div className={css.title}>
         <h4>Before it goes out</h4>
         {only && <ReviewSummary sequenceId={only.seq.id} />}

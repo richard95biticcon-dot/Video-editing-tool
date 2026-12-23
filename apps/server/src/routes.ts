@@ -2,11 +2,13 @@
 import type { AnalysisKind, AssetRole, MediaFile, ProjectPages } from '@cutroom/core';
 import type { HttpBindings } from '@hono/node-server';
 import { Hono, type Context } from 'hono';
+import { mkdir } from 'node:fs/promises';
 import type { Readable } from 'node:stream';
 import { finished } from 'node:stream/promises';
 import { z } from 'zod';
 import { ServerError } from './contracts';
 import { notFound } from './errors';
+import { exists } from './files';
 import { MEDIA_POLICY, SHOWN_POLICY } from './guard';
 import { transcriptShape, type AssetRecord } from './library';
 import { sendFile, sendMade } from './serve';
@@ -53,7 +55,7 @@ async function heard<T>(body: Readable, work: Promise<T>): Promise<T> {
   }
 }
 
-export function apiRoutes({ projects, clients, packer, media, intake, layers, importer, analyzer, exporter, films, pages, remover, jobs, library, config }: MediaServices): Hono<Env> {
+export function apiRoutes({ projects, clients, packer, media, intake, layers, importer, analyzer, exporter, films, pages, remover, reveal, jobs, library, paths, config }: MediaServices): Hono<Env> {
   const app = new Hono<Env>();
   const one = '/projects/:id/assets/:assetId';
   const ids = (c: Context): [projectId: string, assetId: string] => [c.req.param('id')!, c.req.param('assetId')!];
@@ -130,6 +132,19 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
   app.get('/projects/:id/exports', async (c) => c.json(await exporter.list(c.req.param('id'))));
   app.post('/projects/:id/exports', async (c) => c.json({ job: await exporter.start(c.req.param('id'), await read(c, z.unknown())) }));
   app.post('/projects/:id/exports/remove', async (c) => c.json(await remover.remove(c.req.param('id'), (await read(c, z.object({ jobIds: z.array(z.string()).min(1).max(10_000) }))).jobIds)));
+  app.post('/projects/:id/exports/show', async (c) => {
+    const id = c.req.param('id');
+    if (!(await exists(paths.project(id)))) throw notFound('That project');
+    const folder = paths.project(id, 'exports');
+    await mkdir(folder, { recursive: true });
+    await reveal(folder, true);
+    return c.json({ ok: true });
+  });
+  app.post('/exports/:jobId/show', async (c) => {
+    const id = c.req.param('jobId');
+    await reveal((await (jobs.get(id)?.kind === 'page' ? pages : exporter).file(id)).path, false);
+    return c.json({ ok: true });
+  });
   app.put('/exports/:jobId/audio', async (c) => {
     await heard(c.env.incoming, exporter.audio(c.req.param('jobId'), c.env.incoming));
     return c.json({ ok: true });

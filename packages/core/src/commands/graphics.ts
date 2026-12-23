@@ -2,9 +2,10 @@
 import { z } from 'zod';
 import { sizeInRoom } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
-import { brandedCaptions, captionsFor } from '../captionLook';
+import { brandedCaptions, captionsFor, shadeOn } from '../captionLook';
 import { CAPTION_PRESETS, captionFixes, captionPreset, goWithPicture, inkOn, pageWords, retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
+import { contrast } from '../contrast';
 import { makeClip } from '../defaults';
 import { changeMark, DRAWN, drawnMark, SHAPE_NAMES } from '../drawn';
 import { dresser, keepWords } from '../dress';
@@ -27,17 +28,30 @@ import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle } from './schemas';
 
+/** The colour people know their captions by: that of the spoken word, or of the box behind it. */
+const spokenColor = (style: CaptionStyle): string => (style.animation === 'box' ? style.activeBox : style.activeColor);
+/** The same one for letters, as light as it has to be to be read there. */
+const spokenInk = (style: CaptionStyle): string => shadeOn(spokenColor(style), style.box.mode === 'none' ? '#000000' : style.box.color);
+
 /**
- * Picking an animation that colours the spoken word does nothing on a style whose spoken word looks like the rest, so
- * the word gets a colour of its own unless the change names one.
+ * A change of one colour or of the animation takes the others along, as long as they were the same colour before:
+ * - Another animation marks the spoken word in the colour it had, or in the accent when it looked like the rest.
+ * - Letters stay readable on a box that gets another colour.
+ * - Words that are picked out look like the spoken one until they are given a colour of their own.
  */
 function restyleCaptions(base: CaptionStyle, changes: z.output<typeof captionStyle>): CaptionStyle {
   const style = mergeStyle(base, changes);
-  if (!changes.animation || changes.activeColor || style.activeColor !== style.fill) return style;
-  if (style.animation === 'highlight' || style.animation === 'pop') style.activeColor = style.accent;
-  else if (style.animation === 'box') style.activeColor = inkOn(style.activeBox);
+  if (changes.animation && changes.animation !== base.animation) {
+    const known = spokenColor(base) === base.fill ? base.accent : spokenColor(base);
+    if (style.animation === 'box' && !changes.activeBox) style.activeBox = known;
+    else if ((style.animation === 'highlight' || style.animation === 'pop') && !changes.activeColor) style.activeColor = shadeOn(known, style.box.mode === 'none' ? '#000000' : style.box.color);
+  }
+  if (style.animation === 'box' && !changes.activeColor && contrast(style.activeColor, style.activeBox) < 3) style.activeColor = inkOn(style.activeBox);
+  if (!changes.accent && [spokenColor(base), spokenInk(base)].includes(base.accent)) style.accent = spokenInk(style);
   return style;
 }
+/** What such a change may touch without being asked by name. */
+const FOLLOWING = ['activeColor', 'activeBox', 'accent'] as const;
 
 /** Shapes with straight outlines, as opposed to marks that look drawn by hand. */
 const PLAIN = ['rect', 'ellipse', 'triangle', 'line', 'arrow', 'star', 'progress'] as const;
@@ -465,7 +479,7 @@ export const graphicsCommands = [
             const shared = track.captionStyle ?? captionPreset('punch');
             const before = { ...shared, ...clip.caption.style } as CaptionStyle;
             const merged = restyleCaptions(before, input.style);
-            const fields = [...Object.keys(input.style), ...(merged.activeColor === before.activeColor ? [] : ['activeColor'])] as (keyof CaptionStyle)[];
+            const fields = [...Object.keys(input.style), ...FOLLOWING.filter((key) => merged[key] !== before[key])] as (keyof CaptionStyle)[];
             const own: Partial<CaptionStyle> = { ...clip.caption.style, ...Object.fromEntries(fields.map((k) => [k, merged[k]])) };
             if (input.style.fillTo === null) {
               // Leaving the field out would let the gradient of the other captions through again.

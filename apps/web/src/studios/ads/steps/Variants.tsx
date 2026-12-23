@@ -16,6 +16,7 @@ import { ReviewButton, useReviews } from '../../../review';
 import { toast, useApp } from '../../../state/app';
 import { getProject, run, runTogether, undo, useProject } from '../../../state/project';
 import { openExport } from '../../../state/view';
+import { useVisit } from '../../visit';
 import { Button, Dialog, Empty, IconButton, Menu, Segmented, Tag, Tip, type MenuEntry } from '../../../ui';
 import { dueFor } from '../craft/due';
 import { judgePlan, LESSONS, familyName, familyOf, shapesFor } from '../craft/plan';
@@ -45,10 +46,7 @@ export function VariantsStep() {
   const shown = built.find((v) => v.sequenceId === active);
   const open = shown ?? built[0];
   const first = built[0]?.sequenceId;
-  // What is shown here is the open timeline, so the editor and the copilot work on the same one.
-  useEffect(() => {
-    if (!shown && first) showAd(first);
-  }, [shown, first]);
+  useVisit(shown ? undefined : first);
   useEffect(() => (view === 'results' ? undefined : listen([
     { id: 'ads.edit', run: () => edit(getProject().activeSequenceId) },
     { id: 'ads.remove', run: () => {
@@ -232,7 +230,7 @@ function AdCard({ variant, seq, name, open, marked, wrong, onMark, onAgain }: { 
           {changes.length > 0 && <Tag tone="warn" title={`Different since this ad was built: ${inWords(changes)}`}>{CHANGED[changes[0]!]}{changes.length > 1 && `, +${changes.length - 1}`}</Tag>}
           {holdsWork(seq, 'plan') && <Tag title="There is work of your own in it. Building the others leaves it alone.">Edited</Tag>}
           {missing > 0 && <Tag tone="warn" title="The ad says what to film in these places">{plural(missing, 'shot')} missing</Tag>}
-          {wrong > 0 && !missing && <Tag tone="warn" title="Open the ad and look at the check"><TriangleAlert size={10} /> {wrong} to check</Tag>}
+          {wrong > 0 && !missing && <ReviewButton sequenceId={variant.sequenceId} button={<button type="button" onClick={() => showAd(variant.sequenceId)}><Tag tone="warn"><TriangleAlert size={10} /> {wrong} to check</Tag></button>} />}
         </div>
       </div>
       <div className={css.tools}>

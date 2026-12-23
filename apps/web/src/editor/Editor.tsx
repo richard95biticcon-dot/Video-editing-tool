@@ -5,8 +5,9 @@ import { startFilms } from '../films/maker';
 import { listen } from '../lib/shortcuts';
 import { ErrorBoundary } from '../shell/ErrorBoundary';
 import { setView, useView } from '../state/view';
-import { IconButton, Splitter } from '../ui';
+import { IconButton, Splitter, Tip } from '../ui';
 import css from './editor.module.css';
+import { EDITOR_HANDS } from './hands';
 import { Inspector } from './inspector/Inspector';
 import { PANELS } from './panels';
 import { Preview } from './preview/Preview';
@@ -15,6 +16,9 @@ import { ClipList } from './timeline/ClipList';
 import { Timeline } from './timeline/Timeline';
 
 const RAIL = 60;
+/** What one panel needs in it with its name, and the room above and below all of them. */
+const NAMED = 43;
+const ENDS = 14;
 /** What stays of the right panel while it is closed. */
 const STRIP = 44;
 /** The picture never gets narrower or lower than this, whatever the panels want. */
@@ -24,7 +28,7 @@ export function Editor() {
   const root = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 1440, height: 850 });
   const { leftTab, leftOpen, leftWidth, rightTab, rightOpen, rightWidth, timelineHeight, clipList, clipListWidth, notes } = useView();
-  useEffect(() => listen(EDITOR_SHORTCUTS), []);
+  useEffect(() => listen(EDITOR_SHORTCUTS, EDITOR_HANDS), []);
   useEffect(startFilms, []);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
@@ -39,17 +43,22 @@ export function Editor() {
   const timeline = Math.max(140, Math.min(timelineHeight, size.height - PREVIEW.height));
   const list = Math.max(220, Math.min(clipListWidth, size.width / 2));
   const panel = PANELS.find((p) => p.id === leftTab)!;
+  // In a low window the names go, so that every panel can still be seen.
+  const bare = size.height - timeline < PANELS.length * NAMED + ENDS;
 
   return (
     <div className={css.editor} ref={root}>
       <div className={css.top}>
-        <nav className={css.rail} style={{ width: RAIL }} aria-label="Panels">
-          {PANELS.map(({ id, label, icon: Icon, ai }) => (
-            <button key={id} type="button" data-ai={ai} aria-pressed={leftOpen && leftTab === id} onClick={() => setView(leftOpen && leftTab === id ? { leftOpen: false } : { leftTab: id, leftOpen: true })}>
-              <Icon size={18} strokeWidth={1.8} />
-              {label}
-            </button>
-          ))}
+        <nav className={css.rail} style={{ width: RAIL }} data-bare={bare || undefined} aria-label="Panels">
+          {PANELS.map(({ id, label, icon: Icon, ai }) => {
+            const button = (
+              <button key={id} type="button" data-ai={ai} aria-label={label} aria-pressed={leftOpen && leftTab === id} onClick={() => setView(leftOpen && leftTab === id ? { leftOpen: false } : { leftTab: id, leftOpen: true })}>
+                <Icon size={18} strokeWidth={1.8} />
+                {!bare && label}
+              </button>
+            );
+            return bare ? <Tip key={id} label={label} side="right">{button}</Tip> : button;
+          })}
         </nav>
         {leftOpen && (
           <>

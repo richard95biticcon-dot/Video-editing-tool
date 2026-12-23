@@ -1,6 +1,6 @@
 /** What the check found, with a way to the spot and a button that puts it right. */
 import { CircleCheck, Lightbulb, OctagonX, Sparkles, TriangleAlert, Undo2, X } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactElement } from 'react';
 import { clock, plural } from '../lib/format';
 import { showError } from '../state/app';
 import { undo, useProjectStore } from '../state/project';
@@ -127,10 +127,10 @@ export function ReviewSummary({ sequenceId }: { sequenceId: string }) {
   );
 }
 
-/** For cards and toolbars: the summary, which opens the whole list. */
-export function ReviewButton({ sequenceId }: { sequenceId: string }) {
+/** For cards and toolbars: the summary, or the button that is given, which opens the whole list. */
+export function ReviewButton({ sequenceId, button }: { sequenceId: string; button?: ReactElement }) {
   return (
-    <Popover align="end" width={440} trigger={<button type="button" className={css.open} aria-label="What the check found"><ReviewSummary sequenceId={sequenceId} /></button>}>
+    <Popover align="end" width={440} trigger={button ?? <button type="button" className={css.open} aria-label="What the check found"><ReviewSummary sequenceId={sequenceId} /></button>}>
       <div className={css.popover}><ReviewList sequenceId={sequenceId} /></div>
     </Popover>
   );

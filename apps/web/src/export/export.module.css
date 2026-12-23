@@ -278,6 +278,9 @@
   margin-right: auto;
   color: var(--text-2);
 }
+.warn {
+  color: var(--warn);
+}
 
 .waiting {
   height: 100%;
