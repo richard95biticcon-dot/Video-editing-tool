@@ -1,0 +1,46 @@
+import type { LucideIcon } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import { cn } from '@/lib/cn.ts';
+import { CountBadge } from '@/ui';
+
+export interface AdminNavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  /** Highlight only on the exact path (the overview at /admin). */
+  end?: boolean;
+  /** A count shown after the label, e.g. open reports. Hidden at zero. */
+  count?: number;
+  countLabel?: string;
+}
+
+/**
+ * The admin console's own navigation: a row that scrolls sideways on small screens and a pinned column
+ * next to the content on wide ones.
+ */
+export function AdminNav({ items }: { items: ReadonlyArray<AdminNavItem> }) {
+  return (
+    <nav aria-label="Admin sections" className="mb-6 xl:mb-0">
+      <ul className="scrollbar-none -mx-1 flex gap-1 overflow-x-auto border-b border-line px-1 pb-2 xl:sticky xl:top-[calc(var(--shell-topbar-h)+1.5rem)] xl:mx-0 xl:flex-col xl:overflow-visible xl:border-b-0 xl:px-0 xl:pb-0">
+        {items.map((item) => (
+          <li key={item.to} className="shrink-0">
+            <NavLink
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  'flex min-h-11 items-center gap-2.5 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--duration-fast) xl:min-h-10 xl:rounded-lg',
+                  isActive ? 'bg-brand-soft text-brand-text' : 'text-muted hover:bg-fg/7 hover:text-fg',
+                )
+              }
+            >
+              <item.icon className="size-[1.125rem] shrink-0" aria-hidden="true" />
+              <span className="flex-1">{item.label}</span>
+              {item.count ? <CountBadge count={item.count} label={item.countLabel} /> : null}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

@@ -18,7 +18,8 @@ export function RedeemCodeForm() {
 
   const submit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    const value = code.trim();
+    // Codes are stored in upper case; send what the field shows.
+    const value = code.trim().toUpperCase();
     setFormError(null);
     if (value === '') {
       setFieldError('Enter your code');

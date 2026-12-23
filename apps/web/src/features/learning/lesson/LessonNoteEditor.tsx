@@ -80,19 +80,13 @@ export function LessonNoteEditor({ lessonId, note, textareaRef }: LessonNoteEdit
     }
   };
 
-  const status = save.isPending
-    ? 'Saving…'
-    : save.isError && dirty
-      ? null
-      : tooLong
-        ? null
-        : dirty && trimmed !== ''
-          ? 'Unsaved changes'
-          : dirty && trimmed === ''
-            ? 'Empty: the saved note is kept until you delete it'
-            : saved !== '' && savedAt
-              ? 'Saved'
-              : null;
+  // One line of status under the editor. Errors are shown by the field itself, so they are not repeated here.
+  const status = ((): string | null => {
+    if (save.isPending) return 'Saving…';
+    if (tooLong || (save.isError && dirty)) return null;
+    if (dirty) return trimmed === '' ? 'Empty: the saved note is kept until you delete it' : 'Unsaved changes';
+    return saved !== '' && savedAt ? 'Saved' : null;
+  })();
 
   return (
     <div>

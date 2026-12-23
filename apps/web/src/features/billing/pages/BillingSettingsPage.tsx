@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CreditCard, Sparkles } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { BRAND, planFor } from '@guild/shared';
@@ -21,7 +21,7 @@ const STATUS_LABELS: Record<NonNullable<Membership['subscription']>['status'], s
   paused: 'Paused',
 };
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-2.5">
       <dt className="text-sm text-muted">{label}</dt>
@@ -143,7 +143,7 @@ export default function BillingSettingsPage() {
               {data.endsAt ? <Fact label="Ends on">{formatDate(data.endsAt, 'long')}</Fact> : null}
               {data.endsAt && data.tierAfterEnd ? <Fact label="Then you are on">{planName(data.tierAfterEnd)}</Fact> : null}
               <Fact label="AI coach credits">
-                {formatNumber(me.aiCredits)} left · {formatNumber(plan.monthlyAiCredits)} with each new month
+                {formatNumber(me.aiCredits)} left · {plan.name} includes {formatNumber(plan.monthlyAiCredits)} a month
               </Fact>
             </dl>
 

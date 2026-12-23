@@ -83,7 +83,7 @@ export function EventAttendance({ event, className }: { event: CommunityEvent; c
 export function EventCard({ event }: { event: CommunityEvent }) {
   const dimmed = event.status === 'cancelled' || eventTiming(event) === 'past';
   return (
-    <Card as="article" to={`/events/${event.id}`} padding="sm" className="flex h-full gap-4 sm:p-5">
+    <Card to={`/events/${event.id}`} padding="sm" className="flex h-full gap-4 sm:p-5">
       <EventDateTile startsAt={event.startsAt} muted={dimmed} />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div>

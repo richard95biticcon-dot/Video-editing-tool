@@ -25,7 +25,7 @@ function BellIcon({ unread }: { unread: number }) {
   );
 }
 
-function Panel({ id, labelledBy, onClose }: { id: string; labelledBy: string; onClose: () => void }) {
+function Panel({ id, onClose }: { id: string; onClose: () => void }) {
   const toast = useToast();
   const { markRead, markAllRead } = useMarkNotificationsRead();
   const unread = useUnreadCounts().data?.notifications ?? 0;
@@ -43,13 +43,12 @@ function Panel({ id, labelledBy, onClose }: { id: string; labelledBy: string; on
     <div
       id={id}
       role="region"
-      aria-labelledby={labelledBy}
+      // The toast area is already the region called "Notifications".
+      aria-label="Latest notifications"
       className="absolute top-[calc(100%+0.5rem)] right-0 z-40 flex max-h-[min(34rem,calc(100dvh-6rem))] w-96 animate-pop-in flex-col overflow-hidden rounded-xl border border-line bg-raised text-fg shadow-lg"
     >
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line py-2 pr-2 pl-4">
-        <h2 id={labelledBy} className="text-subheading">
-          Notifications
-        </h2>
+        <h2 className="text-subheading">Notifications</h2>
         <Button variant="ghost" size="sm" icon={CheckCheck} onClick={readAll} disabled={unread === 0}>
           Mark all read
         </Button>
@@ -112,7 +111,6 @@ export default function NotificationBell() {
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panelId = useId();
-  const headingId = useId();
   const { pathname } = useLocation();
   const label = unread > 0 ? `Notifications, ${unread} unread` : 'Notifications';
 
@@ -163,7 +161,7 @@ export default function NotificationBell() {
         >
           <BellIcon unread={unread} />
         </button>
-        {open ? <Panel id={panelId} labelledBy={headingId} onClose={() => setOpen(false)} /> : null}
+        {open ? <Panel id={panelId} onClose={() => setOpen(false)} /> : null}
       </div>
     </>
   );

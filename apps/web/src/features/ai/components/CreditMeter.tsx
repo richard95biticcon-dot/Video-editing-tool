@@ -2,8 +2,9 @@ import { CircleAlert, Coins, KeyRound, PlugZap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { AiStatus } from '@guild/shared/ai';
 import { useMe } from '@/lib/auth.tsx';
-import { Skeleton, cn, formatNumber, pluralize } from '@/ui';
+import { Skeleton, cn, formatNumber } from '@/ui';
 import { useAiStatus } from '../api.ts';
+import { unit } from './format.ts';
 
 /** Below this share of the monthly allowance the meter turns to its warning colour. */
 const LOW_SHARE = 0.15;
@@ -56,11 +57,11 @@ export function CreditMeter({ className }: { className?: string }) {
     <Link
       to="/settings/ai"
       className={cn(base, low ? 'border-warning/40 bg-warning-soft text-warning-text' : 'border-line bg-surface text-fg hover:bg-wash', className)}
-      aria-label={`${formatNumber(balance)} AI ${pluralize(balance, 'credit')} left of ${formatNumber(status.credits.monthlyAllowance)} a month. Open AI settings.`}
+      aria-label={`${formatNumber(balance)} AI ${unit(balance, 'credit')} left of ${formatNumber(status.credits.monthlyAllowance)} a month. Open AI settings.`}
     >
       <Coins className={cn('size-4 shrink-0', low ? '' : 'text-gold-text')} aria-hidden="true" />
       <span className="tabular-nums">{formatNumber(balance)}</span>
-      <span className="hidden text-muted sm:inline">{pluralize(balance, 'credit')}</span>
+      <span className="hidden text-muted sm:inline">{unit(balance, 'credit')}</span>
       <span aria-hidden="true" className="ml-0.5 h-1.5 w-10 overflow-hidden rounded-full bg-fg/10">
         <span className={cn('block h-full rounded-full', low ? 'bg-warning' : 'bg-gold')} style={{ width: `${Math.max(share * 100, balance > 0 ? 8 : 0)}%` }} />
       </span>

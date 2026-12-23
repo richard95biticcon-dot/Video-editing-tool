@@ -4,7 +4,7 @@ import { Ban, Ellipsis, MessagesSquare, SquarePen } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { HANDLE_RE } from '@guild/shared';
 import type { MemberSearchResult } from '@guild/shared/messaging';
-import { type ApiError, isApiError } from '@/lib/api.ts';
+import type { ApiError } from '@/lib/api.ts';
 import { Button, DropdownMenu, DropdownMenuItem, EmptyState, IconButton, PageLoader, cn, useToast } from '@/ui';
 import { messagingApi, messagingKeys } from '../data.ts';
 import { BlockedMembersDialog } from './BlockedMembersDialog.tsx';
@@ -60,7 +60,7 @@ export function MessagesLayout({ conversationId }: { conversationId: string | nu
       clear();
       toast.error(
         'We could not open that conversation',
-        failure && !isApiError(failure, 'not_found') ? failure.message : 'That member does not exist or cannot be messaged.',
+        failure && failure.code !== 'not_found' ? failure.message : 'That member does not exist or cannot be messaged.',
       );
     }
   }, [hasToParam, found, failed, failure, navigate, setParams, toast]);

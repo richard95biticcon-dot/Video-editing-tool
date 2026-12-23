@@ -530,6 +530,12 @@ describe('realtime', () => {
     expect((await inbox.next<GoalReachedMessage>('gamification.goal.reached')).data).toEqual({ goal: 2, completed: 2 });
     expect((await inbox.next<XpAwardedMessage>('xp.awarded')).data).toMatchObject({ newXp: 100, newLevel: 2, leveledUp: true });
     expect((await inbox.next<LevelUpMessage>('level.up')).data).toEqual({ level: 2, title: 'Apprentice', xp: 100 });
+
+    // Revisiting a lesson the next day keeps the count at the goal: it is not announced a second time.
+    advanceDays(1);
+    await completeLesson(ada, FIXTURE.lessons[0], false);
+    await completeLesson(ada, FIXTURE.lessons[2]);
+    expect((await inbox.next('gamification.goal.reached').catch(() => null))).toBeNull();
     await inbox.close();
   });
 });

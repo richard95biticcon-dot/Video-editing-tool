@@ -344,6 +344,15 @@ export function createEngine(ctx: Ctx) {
     const at = input.at ?? new Date();
     const day = utcDay(at);
 
+    const weekStart = utcWeekStart(day);
+    const countedThisWeek =
+      db.get<{ n: number }>(
+        'SELECT COUNT(*) AS n FROM gamification_lesson_days WHERE user_id = ? AND lesson_id = ? AND day BETWEEN ? AND ?',
+        user.id,
+        input.lessonId,
+        weekStart,
+        addUtcDays(weekStart, 6),
+      )?.n ?? 0;
     const logged = db.run(
       'INSERT OR IGNORE INTO gamification_lesson_days (user_id, day, lesson_id, created_at) VALUES (?, ?, ?, ?)',
       user.id,
@@ -356,8 +365,9 @@ export function createEngine(ctx: Ctx) {
       if (streak !== null) publishStreak(user.id, streak);
 
       const goal = weeklyGoal(user, day);
-      // Exactly on the lesson that completes the goal, and only for the current week.
-      if (goal.completed === goal.goal && day === utcDay()) {
+      // Exactly on the lesson that completes the goal (a lesson that already counted this week does not
+      // announce it again), and only for the current week.
+      if (countedThisWeek === 0 && goal.completed === goal.goal && day === utcDay()) {
         const message: GoalReachedMessage = { goal: goal.goal, completed: goal.completed };
         realtime.publish(user.id, { type: GAMIFICATION_REALTIME.goalReached, data: message });
       }

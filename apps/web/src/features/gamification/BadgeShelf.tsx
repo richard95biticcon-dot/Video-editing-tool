@@ -53,7 +53,7 @@ export default function BadgeShelf({ userId }: { userId: string }) {
         />
       ) : (
         <>
-          <ul className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))]">
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(3.75rem,1fr))] gap-x-1.5 gap-y-3">
             {shown.map((badge) => (
               <li key={badge.id} className="min-w-0">
                 <button

@@ -7,10 +7,19 @@
   "main": "dist/main.mjs",
   "scripts": {
     "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "dev": "npm --prefix ../.. run build && node build.mjs && electron .",
+    "pack": "npm --prefix ../.. run build && node build.mjs && electron-builder --config electron-builder.config.mjs --dir",
+    "dist": "npm --prefix ../.. run build && node build.mjs && electron-builder --config electron-builder.config.mjs",
+    "dist:mac": "npm run dist -- --mac",
+    "dist:win": "npm run dist -- --win",
+    "dist:linux": "npm run dist -- --linux",
+    "smoke": "node build.mjs && node scripts/smoke.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "devDependencies": {
+    "@guild/shared": "*",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
   }

@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { CircleSlash, Scissors, ShieldAlert, Sparkles } from 'lucide-react';
-import { Avatar, CopyButton, Markdown, Spinner, VisuallyHidden, cn, pluralize } from '@/ui';
+import { Avatar, CopyButton, Markdown, Spinner, VisuallyHidden, cn } from '@/ui';
 import { useMe } from '@/lib/auth.tsx';
 import type { ThreadMessage } from '../coachStore.ts';
+import { unit } from './format.ts';
 
 export interface ChatThreadProps {
   messages: ReadonlyArray<ThreadMessage>;
@@ -35,7 +36,7 @@ function ReplyFooter({ message }: { message: ThreadMessage }) {
       ))}
       {showCost ? (
         <span className="tabular-nums">
-          {message.credits} {pluralize(message.credits, 'credit')}
+          {message.credits} {unit(message.credits, 'credit')}
         </span>
       ) : null}
       {message.content !== '' && message.status !== 'streaming' ? <CopyButton text={message.content} label="Copy reply" /> : null}

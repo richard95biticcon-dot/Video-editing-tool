@@ -1,0 +1,220 @@
+/* The shell's own pages (connection window, "cannot connect" screen). Colours are the web app's design tokens
+   (apps/web/src/styles/tokens.css); the theme follows the operating system. */
+:root {
+  color-scheme: light dark;
+  --canvas: #faf8f4;
+  --surface: #ffffff;
+  --fg: #17152b;
+  --muted: #55526b;
+  --line: #e7e2d8;
+  --line-strong: #cbc5b8;
+  --brand: #4f46e5;
+  --brand-hover: #4338ca;
+  --brand-soft: #ecebfd;
+  --brand-text: #4338ca;
+  --on-brand: #ffffff;
+  --danger-soft: #fde8e8;
+  --danger-text: #a11d2b;
+  --success-text: #0e6245;
+  --ring: #4f46e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #0f0e17;
+    --surface: #1a1929;
+    --fg: #f1eff8;
+    --muted: #aeabc3;
+    --line: #2b2a42;
+    --line-strong: #434162;
+    --brand: #574eec;
+    --brand-hover: #625af0;
+    --brand-soft: #25234d;
+    --brand-text: #b3afff;
+    --danger-soft: #3b1419;
+    --danger-text: #ff9aa5;
+    --success-text: #62d8a8;
+    --ring: #8f89ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+.panel {
+  width: 100%;
+  max-width: 30rem;
+}
+.mark {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+}
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.lead {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand);
+  background: var(--brand-soft);
+}
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.choice input {
+  margin: 3px 0 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+  flex: none;
+}
+.choice-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.choice-title {
+  font-weight: 650;
+}
+.choice-text,
+.choice-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.choice-meta {
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+}
+.field {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.field input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  width: 100%;
+}
+.field input:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.field input[aria-invalid='true'] {
+  border-color: var(--danger-text);
+}
+.status {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.status[data-tone='error'] {
+  color: var(--danger-text);
+}
+.status[data-tone='success'] {
+  color: var(--success-text);
+}
+.detail {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font: 0.8125rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 9rem;
+  overflow: auto;
+}
+.actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.button {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button.primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.button.primary:hover {
+  background: var(--brand-hover);
+}
+.button.secondary {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+[hidden] {
+  display: none !important;
+}
