@@ -156,6 +156,9 @@
   justify-content: flex-end;
   gap: 6px;
 }
+.toFace {
+  margin: 0 auto 0 -6px;
+}
 .same {
   display: flex;
   flex-wrap: wrap;

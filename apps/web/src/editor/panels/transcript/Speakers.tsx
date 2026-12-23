@@ -1,14 +1,16 @@
 import { isNumbered, sameName, SPEAKER_COLORS } from '@cutroom/core';
-import { ChevronDown, Users, X } from 'lucide-react';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ChevronDown, ScanFace, Users, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { clock, cx, plural } from '../../../lib/format';
 import { toast } from '../../../state/app';
 import { run, runTogether, select, undo, useProject, useSequence } from '../../../state/project';
 import { Button, Field, IconButton, Input, Popover, Toggle } from '../../../ui';
+import { openWho } from '../../who/WhoDialog';
 import { captionTrack } from '../captions/lines';
 import css from './script.module.css';
 import type { Span, SpokenWord } from './text';
 import { namelessIn, refsOf, voicesIn, type Voice } from './voices';
+import type { WordsProps } from './Words';
 
 const undoing = { action: { label: 'Undo', run: undo } };
 
@@ -23,12 +25,16 @@ export function Speakers({ words }: { words: SpokenWord[] }) {
   const nameless = open ? namelessIn(words) : [];
   const named = voices.filter((v) => !isNumbered(v.name));
   const flip = (id: string) => setChosen(id === chosen ? null : id);
+  const fold = (away = false) => {
+    setChosen(null);
+    if (away) setOpen(false);
+  };
   const label = () => {
     const done = run('add_name_labels', {});
     if (!done?.output.labels.length) return;
     setOpen(false);
     select(done.output.labels.map((l) => l.clipId));
-    toast(`${plural(done.output.labels.length, 'name label')} added.`, { tone: 'ok', detail: 'They are ordinary titles. Move or change them on the timeline.', ...undoing });
+    toast(`${plural(done.output.labels.length, 'name label')} added.`, { tone: 'ok', detail: done.output.labels.length === 1 ? 'It is an ordinary title. Move or change it on the timeline.' : 'They are ordinary titles. Move or change them on the timeline.', ...undoing });
   };
   return (
     <Popover open={open} onOpenChange={(now) => { setOpen(now); setChosen(null); }} width={290} trigger={<Button size="sm" variant="ghost" icon={<Users size={13} />}>Speakers</Button>}>
@@ -39,7 +45,7 @@ export function Speakers({ words }: { words: SpokenWord[] }) {
               <button type="button" aria-expanded={chosen === voice.name} onClick={() => flip(voice.name)}>
                 <Dot color={voice.color} /><b>{voice.name}</b><small>{clock(voice.seconds)}</small><ChevronDown size={13} />
               </button>
-              {chosen === voice.name && <SpeakerForm voice={voice} others={voices.filter((v) => v !== voice)} onDone={() => setChosen(null)} />}
+              {chosen === voice.name && <SpeakerForm voice={voice} others={voices.filter((v) => v !== voice)} onDone={fold} />}
             </li>
           ))}
           {nameless.map((id) => (
@@ -47,7 +53,7 @@ export function Speakers({ words }: { words: SpokenWord[] }) {
               <button type="button" aria-expanded={chosen === id} onClick={() => flip(id)}>
                 <Dot /><b>Who speaks in "{project.assets[id]?.name}"?</b><ChevronDown size={13} />
               </button>
-              {chosen === id && <SpeakerForm assetId={id} others={voices} onDone={() => setChosen(null)} />}
+              {chosen === id && <SpeakerForm assetId={id} others={voices} onDone={fold} />}
             </li>
           ))}
         </ul>
@@ -61,8 +67,11 @@ export function Speakers({ words }: { words: SpokenWord[] }) {
 
 const Dot = ({ color }: { color?: string }) => <i className={cx(css.dot, !color && css.nobody)} style={color ? { '--c': color } as CSSProperties : undefined} />;
 
-/** Name, line and colour of one person. Without a voice it says who speaks in a whole recording. `assetId` is the recording it was opened from. */
-export function SpeakerForm({ voice, assetId, others, onDone }: { voice?: Voice; assetId?: string; others: Voice[]; onDone: () => void }) {
+/**
+ * Name, line and colour of one person. Without a voice it says who speaks in a whole recording. `assetId` is the recording it was opened from, and `away`
+ * says that a window with their faces opens next.
+ */
+export function SpeakerForm({ voice, assetId, others, onDone }: { voice?: Voice; assetId?: string; others: Voice[]; onDone: (away?: boolean) => void }) {
   const file = useProject((p) => (assetId ? p.assets[assetId]?.name : undefined));
   const [name, setName] = useState(voice && !isNumbered(voice.name) ? voice.name : '');
   const [about, setAbout] = useState(voice?.about ?? '');
@@ -72,8 +81,10 @@ export function SpeakerForm({ voice, assetId, others, onDone }: { voice?: Voice;
   useEffect(() => form.current?.querySelector('input')?.select(), []);
   const typed = name.trim() || voice?.name || '';
   const joins = others.find((v) => sameName(v.name, typed));
-  const save = () => {
-    if (!typed) return;
+  /** The recording in which their face can be shown: the one the form was opened from, before others in which they are heard. */
+  const film = useProject((p) => voice && [assetId, ...voice.files].find((id) => p.assets[id ?? '']?.kind === 'video'));
+  const save = (): boolean => {
+    if (!typed) return false;
     const renamed = typed !== voice?.name;
     const done = runTogether(voice ? `Speaker: ${typed}` : `${typed} speaks`, (o) => {
       if (!voice) run('set_speaker', { words: [{ assetId: assetId! }], name: typed }, o);
@@ -81,9 +92,16 @@ export function SpeakerForm({ voice, assetId, others, onDone }: { voice?: Voice;
       // Somebody who was there before keeps their own colour and line.
       if (!joins) run('style_speaker', { speaker: typed, ...(color ? { color } : {}), about: about.trim() }, o);
     });
-    if (!done) return;
+    if (!done) return false;
     if (voice && joins && !onlyHere) toast(`${voice.name} and ${joins.name} are one person now.`, { tone: 'ok', ...undoing });
     onDone();
+    return true;
+  };
+  const toFace = () => {
+    const changed = typed !== voice!.name || about.trim() !== voice!.about || color !== voice!.color;
+    if (changed && !save()) return;
+    onDone(true);
+    openWho(film!, typed);
   };
   return (
     <form ref={form} className={css.person} aria-label={voice ? `Change ${voice.name}` : 'Say who speaks'} onSubmit={(e) => { e.preventDefault(); save(); }}>
@@ -102,9 +120,38 @@ export function SpeakerForm({ voice, assetId, others, onDone }: { voice?: Voice;
         </>
       )}
       {voice && assetId && voice.files.length > 1 && <Toggle checked={onlyHere} onChange={setOnlyHere} label={`Only in "${file}"`} about="When the same number is somebody else in another recording." />}
-      <footer><Button size="sm" variant="ghost" onClick={onDone}>Cancel</Button><Button size="sm" type="submit" variant="primary" disabled={!typed}>Save</Button></footer>
+      <footer>
+        {film && <Button size="sm" variant="ghost" title="Show their face in the recording, so that the picture can follow them" className={css.toFace} icon={<ScanFace size={13} />} onClick={toFace}>Which face?</Button>}
+        <Button size="sm" variant="ghost" onClick={() => onDone()}>Cancel</Button>
+        <Button size="sm" type="submit" variant="primary" disabled={!typed}>Save</Button>
+      </footer>
     </form>
   );
+}
+
+/** Makes the names in a transcript clickable. `names` belongs to the words, and `form` anywhere on the page: it opens at the name. */
+export function useNames(words: SpokenWord[]): { voices: Voice[]; names: NonNullable<WordsProps['names']>; form: ReactNode } {
+  const people = useProject((p) => p.people);
+  const voices = useMemo(() => voicesIn(people ? { people } : {}, words), [people, words]);
+  /** The one that was clicked: its first word, and where it stands on the page. */
+  const [at, setAt] = useState<{ position: number; left: number; top: number } | null>(null);
+  const names = useMemo(() => ({
+    colors: new Map(voices.map((v) => [v.name, v.color])),
+    onOpen: (position: number, name: HTMLElement) => {
+      const { left, bottom } = name.getBoundingClientRect();
+      setAt({ position, left, top: bottom });
+    },
+  }), [voices]);
+  const word = at && words[at.position];
+  const voice = word && voices.find((v) => v.name === word.speaker);
+  return {
+    voices, names,
+    form: at && voice && (
+      <Popover open width={270} onOpenChange={(open) => !open && setAt(null)} trigger={<span className={css.anchor} style={{ left: at.left, top: at.top }} />}>
+        <SpeakerForm voice={voice} assetId={word.assetId} others={voices.filter((v) => v !== voice)} onDone={() => setAt(null)} />
+      </Popover>
+    ),
+  };
 }
 
 export const saysThis = (words: SpokenWord[], span: Span, name: string): boolean => run('set_speaker', { words: refsOf(words, span), name }) !== null;

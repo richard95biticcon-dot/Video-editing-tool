@@ -76,6 +76,24 @@ describe('who is on screen', () => {
     expect(stretches(talk(20, turns), { both: true, only: 1 })).toEqual(['1 0-20']);
   });
 
+  it('shows two all the time where that is wanted, whoever talks and whatever is written there', () => {
+    const wanted = { both: 'always' } as const;
+    const listens = talk(20, [{ who: 0, from: 0, to: 20 }]);
+    expect(stretches(listens, wanted)).toEqual(['0+1 0-20']);
+    expect(stretches(listens, wanted, (l, i) => ({ ...l, alone: i < 20 }))).toEqual(['0+1 0-20']);
+    // A face that is not found for a few seconds is still there, one that has gone is not. A glimpse of the shot shows both too.
+    const without = (from: number, to: number) => listens.map((boxes, i) => (i * EVERY >= from && i * EVERY < to ? boxes.slice(0, 1) : boxes));
+    expect(stretches(without(8, 13), wanted)).toEqual(['0+1 0-20']);
+    expect(stretches(without(8, 20), wanted)).toEqual(['0+1 0-8', '0 8-20']);
+    expect(stretches(listens.slice(0, 5), wanted)).toEqual(['0+1 0-1']);
+  });
+
+  it('fills the frame with one person in the shots that show nobody else, also when two are wanted all the time', () => {
+    const near = talk(8, [{ who: 0, from: 0, to: 8 }], 1);
+    const shown = stretches([...talk(8, [{ who: 0, from: 0, to: 8 }]), ...near, ...talk(4, [])], { both: 'always' }, (l, i) => ({ ...l, cut: i === 40 || i === 80 }));
+    expect(shown).toEqual(['0+1 0-8', '0 8-16', '0+1 16-20']);
+  });
+
   it('picks the two who talk out of three', () => {
     const turns = [{ who: 0, from: 0, to: 8 }, { who: 1, from: 8, to: 16 }, { who: 2, from: 8, to: 16 }];
     // From left to right.
@@ -98,6 +116,18 @@ describe('who is on screen', () => {
     // Somebody who asks from behind the camera is not in the picture.
     const asked = talk(20, [{ who: 0, from: 0, to: 12 }, { who: 1, from: 12, to: 20 }]);
     expect(stretches(asked, { both: true }, (look, i) => ({ ...look, heard: [i * EVERY < 3 ? 'Off' : i * EVERY < 12 ? 'Ann' : 'Ben'] })).slice(-2)).toEqual([expect.stringMatching(/^0 \d+-12$/), '1 12-20']);
+  });
+
+  it('goes along with the voices alone where it is known whose faces they are', () => {
+    // Filmed from too far away to see a mouth move, and the larger face is not the one that talks first.
+    const samples = talk(20, []).map((boxes) => boxes.map(({ talk: _, ...box }, who) => (who ? box : { ...box, w: box.w * 1.1 })));
+    const known = (names: (string | undefined)[], voices: [until: number, name: string][]) => stretches(samples, { both: true }, (look, i) => ({ ...look, names, heard: [voices.find(([until]) => i * EVERY < until)![1]] }));
+    expect(known(['Ann', 'Ben'], [[8, 'Ben'], [20, 'Ann']])).toEqual(['1 0-8', '0 8-20']);
+    // One of them is enough when only one voice is heard.
+    expect(known([undefined, 'Ben'], [[20, 'Ben']])).toEqual(['1 0-20']);
+    expect(known(['', 'Ben'], [[20, 'Ben']])).toEqual(['1 0-20']);
+    // Somebody else asks a question.
+    expect(known(['Ann', 'Ben'], [[8, 'Ben'], [11, 'Off'], [20, 'Ben']])).toEqual(['1 0-20']);
   });
 
   it('goes on to somebody who is still there when the other one leaves', () => {
@@ -154,5 +184,18 @@ describe('scenes on a timeline', () => {
     const asset = film(samples, { scenes: [5.9] });
     expect(scenesOf([clip(0, 360, 0)], asset, 30, { both: true, calm: () => 0 }).map((s) => s.start)).toEqual([0, 177]);
     expect(scenesOf([clip(60, 200, 4)], asset, 30).map((s) => s.start)).toEqual([60, 117]);
+  });
+
+  it('never take a face from the shot before or after', () => {
+    const [left, right] = [{ x: 0.2, y: 0.4, w: 0.1, h: 0.2 }, { x: 0.8, y: 0.4, w: 0.1, h: 0.2 }];
+    const first = (change: number, sourceIn: number) => {
+      const asset = film(Array.from({ length: 50 }, (_, i) => [i * EVERY < change ? left : right]), { scenes: [change] });
+      const asked: number[] = [];
+      const [scene] = scenesOf([clip(0, 60, sourceIn)], asset, 30, { names: (look) => (asked.push(look), []) });
+      return [scene!.seen[0]!.faces[0]!.x, asked[0]];
+    };
+    // The camera changes right after a look, or right before one that is nearer than the last one of its own shot.
+    expect(first(4.05, 4.06)).toEqual([0.8, 21]);
+    expect(first(3.97, 3.93)).toEqual([0.2, 19]);
   });
 });

@@ -5,7 +5,9 @@ import { refitMark } from '../drawn';
 import { clipSource, facesKnown } from '../faces';
 import { scenesOf, type Scene } from '../floor';
 import { coverOverflow } from '../reframe';
-import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
+import { captionWish, clearHeight, putCaptions, seatCaptions } from '../captionSeat';
+import { areaFor, captionHeight, keepSafe } from '../safe';
+import { captionsOf } from '../seams';
 import type { Asset, Clip, Sequence } from '../types';
 import { sameShape } from '../versions';
 import type { CommandContext } from './define';
@@ -14,6 +16,7 @@ import { textHeight } from './graphics';
 import { refitScene } from './readyScenes';
 import { refitParts } from './seam';
 import { placeSound } from './soundPicture';
+import { holdSeats } from './stage';
 
 type Frame = Pick<Sequence, 'width' | 'height'>;
 
@@ -52,14 +55,18 @@ function recrop(clip: Clip, asset: Asset, seq: Sequence, was: Frame, scenes: Ret
 /** `clips` lie on `seq`, whose frame had the shape `was` when they were arranged. */
 export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[], was: Frame): void {
   if (sameShape(was, seq)) return;
-  const area = safeArea(seq, targetPlatforms(ctx.project));
+  const area = areaFor(ctx.project, seq);
+  const { held, settle: settleSeats } = holdSeats(ctx.project, seq);
   const settle = refitParts(ctx, seq, clips, was);
   const settleFront = holdBehind(ctx.project, seq);
-  const captions = seq.tracks.find((t) => t.captionStyle && t.clips.some((c) => c.caption));
+  const captions = captionsOf(seq);
   const style = captions?.captionStyle;
+  const wish = captions && captionWish(ctx.project, { ...seq, ...was }, captions);
   const scenes = scenesOn(seq);
-  if (style) style.y = Math.round(keepSafe(style.y, captionHeight(style, seq), area) * 1000) / 1000;
+  if (typeof wish === 'number') putCaptions(captions!, wish, clearHeight(ctx.project, seq, style!, wish));
+  else if (style) style.y = clearHeight(ctx.project, seq, style);
   for (const clip of clips) {
+    if (held.has(clip.id)) continue;
     const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
     if (asset && (clip.kind === 'video' || clip.kind === 'image')) recrop(clip, asset, seq, was, scenes);
     if (clip.card) clip.card = refitCard(clip.card, was, seq);
@@ -74,6 +81,8 @@ export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[]
   settle();
   settleFront(ctx);
   for (const clip of clips) refitScene(ctx, seq, clip, was);
+  seatCaptions(ctx.project, seq);
+  settleSeats();
   // A picture shown whole above a sound wave shares the room with it, and that is another room now.
   const wave = clips.find((c) => c.card?.template === 'wave');
   const [back, ...others] = seq.tracks.find((t) => t.role === 'main')?.clips ?? [];

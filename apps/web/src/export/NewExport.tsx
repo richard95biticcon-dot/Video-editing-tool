@@ -5,7 +5,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Thumb } from '../kit';
 import { bytes, clock, plural } from '../lib/format';
 import { go, projectPath } from '../lib/router';
-import { ReviewList, ReviewSummary } from '../review';
+import { ReviewList, ReviewSummary, useReviews } from '../review';
 import { run, useProject } from '../state/project';
 import { Button } from '../ui';
 import css from './export.module.css';
@@ -167,13 +167,24 @@ function Check({ files, onClose }: { files: OutFile[]; onClose: () => void }) {
         <h4>Before it goes out</h4>
         {only && <ReviewSummary sequenceId={only.seq.id} />}
       </div>
-      {only ? <ReviewList sequenceId={only.seq.id} onJump={onClose} /> : files.map((f) => <Checked key={f.seq.id} file={f} onClose={onClose} />)}
+      {only ? <ReviewList sequenceId={only.seq.id} onJump={onClose} /> : <Several files={files} onClose={onClose} />}
     </section>
   );
 }
 
-function Checked({ file: { seq, stop }, onClose }: { file: OutFile; onClose: () => void }) {
-  const [open, setOpen] = useState(!!stop);
+const RANK = ['blocker', 'problem', 'tip'];
+
+/** What needs a look comes first, and the first of it is open. A video keeps the place that it had when it came in, so that nothing jumps while somebody works through the list. */
+function Several({ files, onClose }: { files: OutFile[]; onClose: () => void }) {
+  const reviews = useReviews(files.map((f) => f.seq.id));
+  const [places] = useState(() => new Map<string, number>());
+  for (const { seq, stop } of files) if (!places.has(seq.id)) places.set(seq.id, stop ? 0 : (reviews.get(seq.id)?.open ?? []).reduce((worst, f) => Math.min(worst, RANK.indexOf(f.severity)), RANK.length));
+  const sorted = files.toSorted((a, b) => places.get(a.seq.id)! - places.get(b.seq.id)!);
+  return sorted.map((f, i) => <Checked key={f.seq.id} file={f} first={!i && places.get(f.seq.id)! < 2} onClose={onClose} />);
+}
+
+function Checked({ file: { seq, stop }, first, onClose }: { file: OutFile; first: boolean; onClose: () => void }) {
+  const [open, setOpen] = useState(!!stop || first);
   return (
     <div className={css.checked}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>

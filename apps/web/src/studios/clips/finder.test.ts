@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { findLocally, headlinesFrom, keywords, openingsFrom, usualCount } from './finder';
-import { overlap, type Line } from './moments';
+import { closing, findLocally, headlinesFrom, judge, keywords, openingsFrom, titleFrom, usualCount } from './finder';
+import { lineEnd, overlap, type Line } from './moments';
 
 /** "M: text" lines at two and a half words a second. `[laugh]` marks a loud reaction after the line. */
 function talk(script: string): Line[] {
@@ -10,8 +10,10 @@ function talk(script: string): Line[] {
     const text = rest!.replace(' [laugh]', '');
     const words = text.split(' ').length;
     const start = at + 0.3;
-    at = start + words / 2.5;
-    return { text, start, end: at, speaker, words, gap: 0.3, level: null, reaction: text !== rest };
+    const end = start + words / 2.5;
+    const reaction = text === rest ? null : { start: end + 0.2, end: end + 1.2 };
+    at = reaction ? reaction.end + 0.2 : end;
+    return { text, start, end, speaker, words, gap: 0.3, level: null, reaction };
   });
 }
 
@@ -53,7 +55,7 @@ describe('findLocally', () => {
     for (const f of found) {
       expect(f.end - f.start).toBeGreaterThanOrEqual(limits.minSeconds);
       expect(f.end - f.start).toBeLessThanOrEqual(limits.maxSeconds);
-      expect(SHOW.some((l) => l.start === f.start) && SHOW.some((l) => l.end === f.end)).toBe(true);
+      expect(SHOW.some((l) => l.start === f.start) && SHOW.some((l) => lineEnd(l) === f.end)).toBe(true);
       expect(found.every((g) => g === f || overlap(f, g) < 0.2)).toBe(true);
     }
   });
@@ -67,6 +69,87 @@ describe('findLocally', () => {
     expect(findLocally(SHOW.slice(4, 8), { minSeconds: 60, maxSeconds: 90, count: 3 })).toHaveLength(1);
     expect(findLocally([], { ...limits, count: 3 })).toEqual([]);
   });
+});
+
+describe('where a moment ends', () => {
+  const [scared, bought, reply, open] = [14, 16, 17, 18].map((i) => SHOW[i]!);
+  it('is after the laugh and after the short answer to it', () => {
+    expect(closing(SHOW, 16)).toEqual({ to: 17, end: reply!.end });
+    expect(closing(SHOW, 7)).toEqual({ to: 8, end: SHOW[8]!.end });
+    expect(findLocally(SHOW, { ...limits, count: 5 }).some((f) => f.start <= scared!.start && f.end === reply!.end)).toBe(true);
+  });
+  it('is the line itself where nobody reacts, or where the answer is one that was asked for', () => {
+    expect(closing(SHOW, 18)).toEqual({ to: 18, end: open!.end });
+    expect(closing(talk('M: Did it work?\nT: No.\nT: Never.'), 0).to).toBe(0);
+    expect(closing(talk('T: I nearly gave up.\nM: Hmm.\nT: Every day.'), 0).to).toBe(0);
+  });
+  it('says so, and asks for a laugh that was left out', () => {
+    const times = { start: scared!.start, end: reply!.end };
+    expect(judge(SHOW, times)!.why).toContain('Ends on a laugh or a cheer, and "No way".');
+    expect(judge(SHOW, { ...times, end: bought!.end })!.warnings).toContain('A laugh comes right after its end. Take it in.');
+    expect(judge(SHOW, { ...times, end: bought!.end - 1 })).toMatchObject({ warnings: ['It stops in the middle of a sentence.'], scores: { payoff: 1 } });
+  });
+  it('takes in how the story turned out when that follows at once', () => {
+    const story = talk(`
+      M: Has it ever gone wrong?
+      T: One Saturday I dropped two hundred croissants on the floor in front of a full shop.
+      T: The oven was broken, my brother was ill, and everybody was looking at me.
+      T: I sat down on the floor and I started laughing, and I could not stop.
+      T: A woman in the queue wrote about it the next day.
+      T: That was the best review we ever got.
+      M: Let's talk about flour.
+      T: We buy it from a mill that is about ten miles away from here.
+      T: It comes in sacks and we have to carry them up the stairs ourselves.
+    `);
+    expect(findLocally(story, { minSeconds: 12, maxSeconds: 40, count: 1 })[0]!.end).toBe(story[5]!.end);
+  });
+});
+
+describe('where a moment begins', () => {
+  const LATER = talk(`
+    M: I want to go back to something you said earlier, about the lights and the ovens.
+    M: Do you share everything with the team now, the good weeks and the bad ones too?
+    T: Every Friday I put the numbers on the wall and everybody can see them.
+    T: Our electricity bill dropped by thirty percent in two months because of that.
+    T: The people who pay attention to a number are the ones who change it.
+    M: That's brilliant.
+  `);
+  it('is neither a line that points back nor a long question whose answer stands alone', () => {
+    const [found] = findLocally(LATER, { minSeconds: 10, maxSeconds: 40, count: 1 });
+    expect([LATER[2]!.start, LATER[3]!.start]).toContain(found!.start);
+  });
+  it('may be a short question, or one whose answer needs it', () => {
+    const short = talk('M: Has it ever gone wrong?\nT: Two hundred croissants went over her coat and everybody saw it.');
+    expect(judge(short, { start: 0, end: 99 })!.warnings).toEqual([]);
+    const needed = talk('M: Is it true that you sold everything you had to buy the first oven?\nT: Yes, all of it.');
+    expect(judge(needed, { start: 0, end: 99 })!.warnings).toEqual([]);
+  });
+  it('says what is wrong with an opening, and about the one it has now', () => {
+    const from = (i: number) => judge(LATER, { start: LATER[i]!.start, end: LATER[5]!.end })!;
+    expect(from(0)).toMatchObject({ warnings: ['It opens by pointing back to something said earlier. Start at the line after it.'], scores: { hook: 0, standalone: 2 } });
+    expect(from(1).warnings).toEqual(['It opens on a long question. The answer makes sense without it: "Every Friday I put the numbers on the wall".']);
+    expect(from(3)).toMatchObject({ why: expect.stringMatching(/^Opens on a number\./), warnings: [] });
+    expect(from(3).scores.hook).toBeGreaterThan(from(4).scores.hook!);
+  });
+  it('knows a line that speaks of somebody nobody has met', () => {
+    const judged = (text: string) => judge(talk(`T: ${text}`), { start: 0, end: 99 })!.warnings;
+    expect(judged('I sat all four of them down and told the truth.')).toEqual(['Its first line says "them" before anybody knows who that is.']);
+    for (const clear of ['Nobody thanks you for being cheap, they just expect it.', 'My brother said he would help.', 'When Maya called, she was crying.', 'Banks lie because they can.']) expect(judged(clear)).toEqual([]);
+  });
+  it('reads only what is left of a line that is cut into', () => {
+    const line = LATER[3]!;
+    expect(judge(LATER, { start: line.start + 1, end: LATER[5]!.end }, 'dropped by thirty percent in two months.')!.why).toMatch(/^Opens on a number\./);
+    expect(judge(LATER, { start: 500, end: 600 })).toBeNull();
+  });
+});
+
+describe('titleFrom', () => {
+  it('breaks off where a part of the sentence ends, and shows that it goes on', () => {
+    expect(titleFrom('I would rather sleep three hours a night than charge fifty pence more for a loaf.', 11)).toBe('I would rather sleep three hours a night…');
+    expect(titleFrom('I swear, he bought two loaves and he didn\'t say a word about it.')).toBe('I swear, he bought two loaves…');
+    expect(titleFrom('Our electricity bill dropped by thirty percent in two months.')).toBe('Our electricity bill dropped by thirty percent…');
+  });
+  it('leaves a short line whole', () => expect(titleFrom('um, That\'s how scared I was.')).toBe('That\'s how scared I was'));
 });
 
 describe('headlinesFrom', () => {

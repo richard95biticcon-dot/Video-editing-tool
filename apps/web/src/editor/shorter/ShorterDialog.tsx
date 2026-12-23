@@ -3,6 +3,7 @@ import { KeyRound, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { ensureTranscripts, spokenAssets } from '../../ai/actions';
+import { cleanly } from '../../ai/shots';
 import { clock, cx } from '../../lib/format';
 import { openSettings, showError, toast, useApp } from '../../state/app';
 import { getSequence, run, runTogether, useProject, useProjectStore, useSequence } from '../../state/project';
@@ -68,7 +69,7 @@ function ShorterDialog() {
   const now = lengthOf(left);
   const make = () => {
     let name = '';
-    const ranges = subtractRanges([{ start: 0, end: length }], left).filter((r) => r.end - r.start > 0.01);
+    const ranges = cleanly(subtractRanges([{ start: 0, end: length }], left).filter((r) => r.end - r.start > 0.01));
     const done = runTogether('Shorter version', (how) => {
       ({ name } = run('duplicate_sequence', { name: `${seq.name}, ${Math.round(now)} s` }, how).output);
       if (ranges.length) run('delete_ranges', { ranges }, how);

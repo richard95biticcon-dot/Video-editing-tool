@@ -78,13 +78,16 @@ interface Open {
   structureId: string | null;
   /** What the panel beside a hook shows. */
   tab: 'score' | 'vary' | 'picture' | 'voice';
-  /** Last step: the timeline of the ad beside the list. */
-  adId: string | null;
   /** Last step: what was built, or how it did. */
   view: 'ads' | 'results';
 }
-export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardId: null, angleId: null, field: null, maker: null, structureId: null, tab: 'score', adId: null, view: 'ads' }));
+export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardId: null, angleId: null, field: null, maker: null, structureId: null, tab: 'score', view: 'ads' }));
 export const setOpen = useOpen.setState;
+
+/** The ad that is looked at here is the one that the editor opens and that the copilot works on. */
+export function showAd(sequenceId: string): void {
+  if (getProject().activeSequenceId !== sequenceId) run('activate_sequence', { sequenceId });
+}
 
 export interface MakerOptions {
   /** The script that is written again. */
@@ -108,7 +111,7 @@ export function goToField(field: string): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Work that takes a while. It belongs to the project, not to a screen, so changing steps does not stop it.
 
-export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'structure' | 'script' | 'beat' | 'storyboard' | 'pictures' | 'posts';
+export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'structure' | 'script' | 'beat' | 'storyboard' | 'pictures' | 'posts' | 'build';
 
 export interface Doing {
   label: string;

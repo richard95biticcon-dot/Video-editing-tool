@@ -1,7 +1,10 @@
 /** Finds footage in the library for a beat or a hook, from everything known about a file: its name, tags, description, what was asked of the AI, and what is said in it. */
-import type { Asset, AssetRole, BeatSource, Project, TranscriptWord, Transcripts } from '@cutroom/core';
+import { bringsVoice, type Asset, type AssetRole, type BeatSource, type Product, type Project, type TranscriptWord, type Transcripts } from '@cutroom/core';
 import { getShot, type BeatRole } from '@cutroom/core/marketing';
-import { keywords } from './wording';
+import { keywords, sameLine } from './wording';
+
+/** Where pictures are looked for. Those of the product are the ones on its list: what somebody took off it keeps its role. */
+export type Library = Pick<Project, 'assets'> & { ad: { product: Pick<Product, 'name' | 'imageAssetIds'> } };
 
 /** What a picture has to show. */
 export interface Wanted {
@@ -10,6 +13,8 @@ export interface Wanted {
   vo: string;
   shotId: string | null;
   seconds: number;
+  /** The script has words on a plain card here. Only a picture its description speaks of takes their place. */
+  card?: boolean;
 }
 
 export interface Match {
@@ -17,6 +22,10 @@ export interface Match {
   /** Seconds into the file where to start. */
   sourceIn: number;
   score: number;
+  /** More than its role speaks for it: it looks like this kind of shot, or shows two of the things that are asked for. */
+  strong: boolean;
+  /** The words are said in it. */
+  said: boolean;
   /** Why it was suggested, to show under the picture. */
   reason: string;
 }
@@ -36,8 +45,27 @@ export const SHOT_WORDS: Record<string, string> = {
   'factory-line': 'factory production machine', 'order-packing': 'packing pack orders warehouse shipping', 'place-wide': 'wide establishing outside place',
 };
 
-const text = (asset: Asset): string => [asset.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), ...asset.tags, asset.description, asset.ai?.prompt ?? ''].join(' ');
+/** Words that stand in every description and are seen in no picture. */
+const UNSEEN: ReadonlySet<string> = new Set(['next', 'same', 'real', 'really', 'thing', 'something', 'someone', 'somebody', 'nobody', 'way', 'into', 'because']);
+/** People write "close-up", files are called close_up. */
+const apart = (text: string): string[] => keywords(text.replace(/[_-]+/g, ' ')).filter((word) => !UNSEEN.has(word));
+const read = new WeakMap<Asset, readonly string[]>();
+/** The words that are known about a file, taken apart once for as long as nothing about it changes. */
+function wordsOf(asset: Asset): readonly string[] {
+  // What the AI was asked for begins with what is seen. Light, lens and rules follow, and would make it fit everything.
+  const wish = bringsVoice(asset) ? '' : (asset.ai?.prompt ?? '').split(/[.\n]/)[0];
+  const known = read.get(asset) ?? apart([asset.name.replace(/\.[^.]+$/, ''), ...asset.tags, asset.description, wish].join(' '));
+  read.set(asset, known);
+  return known;
+}
 
+/** Somebody made up says a line in it, and not this one. */
+const saysAnother = (asset: Asset, vo: string, assets: Project['assets']): boolean => bringsVoice(asset) && !asset.ai?.sourceAssetIds?.some((id) => sameLine(assets[id]?.ai?.prompt ?? '') === sameLine(vo));
+
+/** Shots that a plain picture of the product already is. */
+const PACKSHOTS: ReadonlySet<string> = new Set(['product-hero', 'offer-end-card']);
+/** Here the product stands on the brand colour, so a picture without a background goes first. */
+const CLOSING: ReadonlySet<BeatRole> = new Set(['offer', 'cta']);
 /** Where in a recording the words of a beat are said best, as the start of the sentence around it. */
 function heard(words: TranscriptWord[], wanted: string[], seconds: number): { at: number; hits: string[] } | null {
   const targets = new Set(wanted);
@@ -54,25 +82,35 @@ function heard(words: TranscriptWord[], wanted: string[], seconds: number): { at
   return best;
 }
 
-export function matchFootage(wanted: Wanted, project: Pick<Project, 'assets'>, transcripts: Transcripts, avoid: ReadonlySet<string> = new Set()): Match[] {
+export function matchFootage(wanted: Wanted, { assets, ad: { product } }: Library, transcripts: Transcripts): Match[] {
   const shot = getShot(wanted.shotId ?? '');
-  const asked = keywords(`${wanted.visual} ${wanted.vo}`);
-  const shotWords = keywords(`${SHOT_WORDS[wanted.shotId ?? ''] ?? ''} ${shot?.name ?? ''}`);
-  return Object.values(project.assets).flatMap((asset): Match[] => {
-    if ((asset.kind !== 'video' && asset.kind !== 'image') || asset.status === 'error' || asset.role === 'export' || asset.role === 'reference' || asset.role === 'logo') return [];
-    const known = new Set(keywords(text(asset)));
+  const asked = apart(wanted.card ? wanted.visual : `${wanted.visual} ${wanted.vo}`);
+  const shotWords = wanted.shotId === 'text-card' ? [] : apart(`${SHOT_WORDS[wanted.shotId ?? ''] ?? ''} ${shot?.name ?? ''}`);
+  const pictures = product.imageAssetIds.filter((id) => assets[id]);
+  return Object.values(assets).flatMap((asset): Match[] => {
+    if ((asset.kind !== 'video' && asset.kind !== 'image') || asset.status === 'error' || asset.role === 'export' || asset.role === 'reference' || asset.role === 'logo' || saysAnother(asset, wanted.vo, assets)) return [];
+    const listed = pictures.includes(asset.id);
+    const ofProduct = asset.kind === 'image' && (listed || asset.role === 'product' || asset.role === 'cutout');
+    // Somebody took it off the list, or cut it out of something else.
+    const passedOver = ofProduct && !listed && pictures.length > 0;
+    const role = !ofProduct ? asset.role : asset.hasAlpha ? 'cutout' : 'product';
+    // A picture of the product shows it, whatever its file is called.
+    const known = new Set([...wordsOf(asset), ...(wanted.card && ofProduct && !passedOver ? apart(product.name) : [])]);
     const same = asked.filter((k) => known.has(k));
     const kind = shotWords.filter((k) => known.has(k));
     const speech = asset.hasTranscript ? heard(transcripts[asset.id]?.words ?? [], asked, wanted.seconds) : null;
     const said = speech && speech.hits.length >= 2 ? speech : null;
-    const fits = asset.role ? (FITTING[asset.role] ?? []).indexOf(wanted.role) : -1;
+    const place = passedOver || !role ? -1 : (FITTING[role] ?? []).indexOf(wanted.role);
+    const fits = Math.max(place >= 0 ? 12 - place * 2 : 0, ofProduct && !passedOver && PACKSHOTS.has(wanted.shotId ?? '') ? 12 : 0);
+    // After the cut-out comes the main picture.
+    const closing = fits && ofProduct && CLOSING.has(wanted.role) ? (role === 'cutout' ? 4 : 0) + (asset.id === pictures[0] ? 1 : 0) : 0;
     // A still in a video ad is fine for the product, and weak everywhere else.
-    const still = asset.kind === 'image' && asset.role !== 'product' && asset.role !== 'cutout' ? 4 : 0;
+    const still = asset.kind === 'image' && !ofProduct ? 4 : 0;
     const short = asset.kind === 'video' && asset.duration < wanted.seconds * 0.7 ? 6 : 0;
-    const score = same.length * 9 + kind.length * 6 + (said ? said.hits.length * 6 : 0) + (fits >= 0 ? 12 - fits * 2 : 0) + (asset.kind === 'video' ? 3 : 0) - still - short - (avoid.has(asset.id) ? 9 : 0);
+    const score = same.length * 9 + kind.length * 6 + (said ? said.hits.length * 6 : 0) + fits + closing + (asset.kind === 'video' ? 3 : 0) - still - short - (passedOver ? 9 : 0);
     if (score < 10) return [];
-    const reason = same.length ? `Shows: ${same.slice(0, 3).join(', ')}` : said ? `Says: ${said.hits.slice(0, 3).join(', ')}` : kind.length ? `Looks like: ${shot?.name.toLowerCase() ?? kind[0]}` : { product: 'Your product', cutout: 'Your product, cut out', 'talking-head': 'Someone talking to camera', testimonial: 'A customer talking', broll: 'B-roll', 'screen-recording': 'Screen recording' }[asset.role as string] ?? 'From your library';
-    return [{ asset, sourceIn: said ? Math.round(Math.min(said.at, Math.max(0, asset.duration - wanted.seconds)) * 100) / 100 : 0, score, reason }];
+    const reason = same.length ? `Shows: ${same.slice(0, 3).join(', ')}` : said ? `Says: ${said.hits.slice(0, 3).join(', ')}` : kind.length ? `Looks like: ${shot?.name.toLowerCase() ?? kind[0]}` : { product: ofProduct ? 'Your product' : 'Your product, filmed', cutout: 'Your product, cut out', 'talking-head': 'Someone talking to camera', testimonial: 'A customer talking', broll: 'B-roll', 'screen-recording': 'Screen recording' }[role as string] ?? 'From your library';
+    return [{ asset, sourceIn: said ? Math.round(Math.min(said.at, Math.max(0, asset.duration - wanted.seconds)) * 100) / 100 : 0, score, strong: kind.length > 0 || same.length > 1, said: !!said, reason }];
   }).sort((a, b) => b.score - a.score);
 }
 
@@ -84,22 +122,22 @@ export interface Filled {
   source: BeatSource;
 }
 
-/**
- * One picture for each of these, best matches first over all of them together, so the only close-up goes to the beat that
- * needs it most. A video may be used twice at different moments, a still only where it is the product.
- */
 /** What a card says about a picture from the library. */
 export function sourceOf({ ai, kind, rights, role }: Pick<Asset, 'ai' | 'kind' | 'rights' | 'role'>): BeatSource {
-  if (role === 'product' || role === 'cutout') return 'product';
+  if (kind === 'image' && (role === 'product' || role === 'cutout')) return 'product';
   if (ai) return ai.capability === 'avatar' ? 'avatar' : kind === 'image' ? 'ai-image' : 'ai-video';
   return /^(?:pexels|pixabay)\b/i.test(rights?.source ?? '') ? 'stock' : 'footage';
 }
 
-export function fillPictures(wanted: (Wanted & { id: string })[], project: Pick<Project, 'assets'>, transcripts: Transcripts): Filled[] {
+/**
+ * One picture for each of these, best matches first over all of them together, so the only close-up goes to the beat that
+ * needs it most. A video may be used twice at different moments, a still only where it is the product.
+ */
+export function fillPictures(wanted: (Wanted & { id: string })[], project: Library, transcripts: Transcripts): Filled[] {
   const open = new Map(wanted.map((w) => [w.id, w]));
   const used = new Map<string, number>();
   const chosen: Filled[] = [];
-  const all = wanted.flatMap((w) => matchFootage(w, project, transcripts).map((match) => ({ w, match })));
+  const all = wanted.flatMap((w) => matchFootage(w, project, transcripts).filter((match) => !w.card || match.strong).map((match) => ({ w, match })));
   const worth = ({ w, match }: { w: Wanted; match: Match }) => match.score - (used.get(match.asset.id) ?? 0) * (match.asset.kind === 'video' && match.asset.duration > w.seconds * 2 ? 6 : 14);
   while (open.size) {
     const next = all.filter(({ w }) => open.has(w.id)).sort((a, b) => worth(b) - worth(a))[0];

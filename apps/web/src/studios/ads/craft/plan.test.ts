@@ -1,6 +1,6 @@
 import { HOOKS } from '@cutroom/core/marketing';
 import { expect, it } from 'vitest';
-import { judgePlan, LESSONS, shapesFor } from './plan';
+import { angleOfMost, judgePlan, LESSONS, shapesFor } from './plan';
 
 const hooks = (...patterns: (string | null)[]) => patterns.map((patternId, i) => ({ id: `h${i}`, patternId }));
 
@@ -25,4 +25,13 @@ it('puts the vertical master first for the short-video feeds', () => {
   expect(shapes[0]).toMatchObject({ aspect: '9:16', needed: true });
   expect(shapes[0]!.places).toContain('Reels ads');
   expect(shapesFor(['linkedin'])[0]!.places.length).toBeGreaterThan(0);
+});
+
+it('argues what most hooks of a test open, the stronger ones deciding when it is even', () => {
+  const hook = (angleId: string | null, points: number) => ({ angleId, points });
+  const most = (...hooks: ReturnType<typeof hook>[]) => angleOfMost(hooks, (h) => h.points);
+  expect(most(hook('us-vs-them', 95), hook('mechanism', 60), hook('mechanism', 55))).toBe('mechanism');
+  expect(most(hook('us-vs-them', 60), hook('mechanism', 80))).toBe('mechanism');
+  expect(most(hook(null, 95), hook(null, 90), hook('mechanism', 50))).toBe('mechanism');
+  expect(most(hook(null, 95))).toBeNull();
 });

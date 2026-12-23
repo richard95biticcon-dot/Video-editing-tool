@@ -3,6 +3,7 @@ import { facesKnown, momentRanges, runCommand, type ClipCandidate, type CommandO
 import { create } from 'zustand';
 import { ensureFaces, ensureTranscripts } from '../../ai/actions';
 import { findCamera } from '../../ai/inset';
+import { ensureShots } from '../../ai/shots';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { getProject, run, runTogether } from '../../state/project';
@@ -28,7 +29,7 @@ export function needsCamera({ clip, assets }: Pick<Project, 'clip' | 'assets'>, 
 export async function findCameras(moments: ClipCandidate[], signal?: AbortSignal): Promise<boolean> {
   let all = true;
   for (const assetId of new Set(moments.filter((m) => needsCamera(getProject(), m)).map((m) => m.assetId))) {
-    const parts = moments.filter((m) => m.assetId === assetId).flatMap(momentRanges);
+    const parts = moments.filter((m) => m.assetId === assetId).flatMap((m) => momentRanges(m));
     all = (await findCamera(assetId, { parts, ...(signal ? { signal } : {}) })) !== null && all;
   }
   return all;
@@ -40,7 +41,7 @@ export const shortfalls = (notes: string[]): string[] => [...new Set(notes.flatM
 /** Locates people in these moments. False when that did not work, which the task list has announced. */
 export async function findPeople(moments: ClipCandidate[], signal?: AbortSignal): Promise<boolean> {
   try {
-    await ensureFaces(moments.map((m) => m.assetId), signal, (id) => moments.filter((m) => m.assetId === id).flatMap(momentRanges));
+    await ensureFaces(moments.map((m) => m.assetId), signal, (id) => moments.filter((m) => m.assetId === id).flatMap((m) => momentRanges(m)));
     return true;
   } catch (error) {
     if ((error as Error).name === 'AbortError') throw error;
@@ -61,6 +62,10 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
     if (recipe.captions || recipe.removeFillers) {
       say('Listening to the recording');
       if (!(await ensureTranscripts(assetIds, { signal: control.signal }))) return;
+    }
+    if (assetIds.some((id) => getProject().assets[id]?.hasVideo && !getProject().assets[id]!.scenes)) {
+      say('Finding where the camera changes');
+      await ensureShots(assetIds, control.signal);
     }
     const unseen = chosen.filter((moment) => needsFaces(getProject(), moment));
     if (unseen.length) {

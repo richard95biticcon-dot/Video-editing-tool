@@ -1,0 +1,299 @@
+import { describe, expect, it } from 'vitest';
+import { overlap, roughBox, upright } from '../boxes';
+import { contrast } from '../contrast';
+import { makeAsset } from '../defaults';
+import { clipAtFrame } from '../evaluate';
+import { refScale, type Box } from '../layout';
+import { captionHeight } from '../safe';
+import { clearOf } from '../readyScenes';
+import { undo } from '../history';
+import { shotAt } from '../stage';
+import { clipEnd } from '../timeline';
+import { tonesOf } from '../tones';
+import type { Asset, Clip } from '../types';
+import { Editor } from './testing';
+
+const GREEN = '#173d2b';
+const CREAM = '#f3ead9';
+
+/** A drawn picture: a plain ground, or nothing at all, and one thing on it. Fractions from the top left. */
+function picture(name: string, width: number, height: number, ground: string | null, thing: string, { x, y, w, h }: { x: number; y: number; w: number; h: number }, more: Partial<Asset> = {}): Asset {
+  const [cols, rows] = [Math.round((width / Math.max(width, height)) * 96), Math.round((height / Math.max(width, height)) * 96)];
+  const data = new Uint8ClampedArray(cols * rows * 4);
+  const put = (at: number, hex: string) => [1, 3, 5].forEach((i, c) => { data[at + c] = parseInt(hex.slice(i, i + 2), 16); });
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const at = (row * cols + col) * 4;
+      const inside = (col + 0.5) / cols >= x && (col + 0.5) / cols < x + w && (row + 0.5) / rows >= y && (row + 0.5) / rows < y + h;
+      put(at, inside ? thing : (ground ?? '#000000'));
+      data[at + 3] = inside || ground ? 255 : 0;
+    }
+  }
+  return makeAsset({ id: `ast_${name}`, kind: 'image', name, width, height, hasAlpha: !ground, tones: tonesOf({ data, width: cols, height: rows }), ...more });
+}
+
+const BOTTLE = picture('bottle', 1200, 1600, CREAM, '#101010', { x: 0.36, y: 0.12, w: 0.28, h: 0.7 }, { role: 'product' });
+const CUTOUT = picture('cutout', 1200, 1600, null, '#2255aa', { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, { role: 'cutout' });
+const LOGO = picture('logo', 900, 300, null, GREEN, { x: 0.05, y: 0.2, w: 0.9, h: 0.6 }, { role: 'logo' });
+const DESK = picture('desk', 1600, 1000, null, '#777777', { x: 0, y: 0, w: 1, h: 1 }, { hasAlpha: false, tones: { colors: '777777'.repeat(64), busy: '7'.repeat(64) } });
+
+function ad({ product = BOTTLE, aspect = '9:16', overlay = '$34, free returns for 60 days', colors = ['#ffffff', CREAM, GREEN], captions = true, logo = true }: { product?: Asset; aspect?: string; overlay?: string; colors?: string[]; captions?: boolean; logo?: boolean } = {}) {
+  const e = new Editor();
+  e.run('add_assets', { assets: [product, LOGO] });
+  e.run('set_brand', { colors, ...(logo ? { logoAssetId: LOGO.id } : {}) });
+  e.run('set_product', { name: 'Halden bottle', price: '$34', imageAssetIds: [product.id] });
+  const { scriptId } = e.run('add_script', {
+    title: 'Cold', structureId: 'problem-demo-proof-cta',
+    beats: [
+      { role: 'hook', vo: 'Is your water warm by lunch, and are you tired of it?', overlay: '24 hours cold', source: 'product', seconds: 3 },
+      { role: 'cta', vo: 'It is thirty-four dollars, with free returns for sixty days.', overlay, source: 'product', seconds: 4 },
+    ],
+  }) as { scriptId: string };
+  e.run('build_ads', { scriptIds: [scriptId], hookIds: [], aspects: [aspect], captions });
+  return e;
+}
+
+/** What can be seen of a picture: the thing on it, not its empty edges. */
+function seen(e: Editor, clip: Clip): Box {
+  const box = roughBox(e.project, e.seq, clip)!;
+  const asset = clip.assetId ? e.project.assets[clip.assetId] : undefined;
+  const part = asset?.tones?.subject;
+  if (!part || clip.radius) return box;
+  return { ...box, cx: box.cx + (part.x + part.width / 2 - 0.5) * box.width, cy: box.cy + (part.y + part.height / 2 - 0.5) * box.height, width: part.width * box.width, height: part.height * box.height };
+}
+
+const closing = (e: Editor) => shotAt(e.project, e.seq, e.seq.tracks.flatMap((t) => t.clips).reduce((last, c) => Math.max(last, clipEnd(c)), 0) - 20)!;
+
+describe('a closing card', () => {
+  for (const aspect of ['9:16', '4:5', '1:1', '16:9']) {
+    for (const [what, product] of [['a photo on a plain ground', BOTTLE], ['a cut-out', CUTOUT], ['any photo', DESK]] as const) {
+      it(`has nothing on top of anything else: ${what}, ${aspect}`, () => {
+        const e = ad({ aspect, product });
+        const { ground, product: picture, logo, lines, button } = closing(e);
+        // A photo that fills this shape is the ground itself.
+        const parts = [...(picture ? [picture] : []), logo!, ...lines, button!];
+        expect(picture === null).toBe(product === DESK && aspect === '16:9');
+        const boxes = parts.map((c) => seen(e, c));
+        boxes.forEach((one, i) => boxes.slice(i + 1).forEach((other, j) => expect(overlap(one, other), `${parts[i]!.name} and ${parts[i + 1 + j]!.name}`).toBeLessThan(0.02)));
+        // Clear of the edges, of the buttons of the apps and of the captions.
+        const clear = clearOf(e.project, e.seq, ground);
+        const ref = refScale(e.seq);
+        for (const [i, box] of boxes.entries()) {
+          const { cx, cy, width, height } = upright(box);
+          const [left, right, top, bottom] = [(cx - width / 2 - e.seq.width / 2) / ref, (cx + width / 2 - e.seq.width / 2) / ref, (cy - height / 2 - e.seq.height / 2) / ref, (cy + height / 2 - e.seq.height / 2) / ref];
+          expect(left, parts[i]!.name).toBeGreaterThan(clear.left - 3);
+          expect(right, parts[i]!.name).toBeLessThan(clear.right + 3);
+          expect(top, parts[i]!.name).toBeGreaterThan(clear.top - 3);
+          // Captions may cover the lowest quarter of the product, and nothing else.
+          expect(bottom - (parts[i] === picture ? (bottom - top) * 0.27 : 0), parts[i]!.name).toBeLessThan(clear.bottom + 3);
+        }
+        // The product is what it is about.
+        if (picture) expect((boxes[0]!.width * boxes[0]!.height) / (e.seq.width * e.seq.height)).toBeGreaterThan(0.05);
+      });
+    }
+  }
+
+  it('sets a long offer smaller before the product becomes hard to make out', () => {
+    for (const aspect of ['9:16', '4:5', '1:1', '16:9']) {
+      const e = ad({ aspect, overlay: 'Cold for 24 hours. Warm coffee for 12. Free returns for 60 days, no questions asked.' });
+      const { product, lines } = closing(e);
+      const { width, height } = seen(e, product!);
+      expect(Math.max(width / e.seq.width, height / e.seq.height), aspect).toBeGreaterThan(0.2);
+      expect(lines[0]!.text!.style.size, aspect).toBeGreaterThanOrEqual(38);
+    }
+  });
+
+  it('lets a product that somebody made grow or move do so, as large as there is room for in the end', () => {
+    for (const aspect of ['9:16', '4:5', '16:9']) {
+      const e = ad({ aspect, product: CUTOUT });
+      const { product } = closing(e);
+      const { x, y, scale } = product!.transform;
+      e.run('set_keyframes', { clipId: product!.id, path: 'transform.scale', keys: [{ t: 0, v: scale * 0.8 }, { t: 2, v: scale * 1.7 }] });
+      e.run('set_keyframes', { clipId: product!.id, path: 'transform.x', keys: [{ t: 0, v: x - 0.4 }, { t: 1, v: x + 0.02 }] });
+      e.run('arrange_shot', {});
+      const after = closing(e);
+      expect(after.product!.id).toBe(product!.id);
+      const last = clipAtFrame(after.product!, after.product!.duration - 1);
+      expect(last.transform.scale / clipAtFrame(after.product!, 0).transform.scale).toBeCloseTo(1.7 / 0.8, 2);
+      expect([last.transform.x, last.transform.y, last.transform.scale].map((v) => Math.round(v * 1000)), aspect).toEqual([x, y, scale].map((v) => Math.round(v * 1000)));
+      // Asked again, nothing has to change.
+      e.run('arrange_shot', {});
+      expect(e.lastNotes.join()).toContain('in its place already');
+      // It makes room for more words like everything else.
+      e.run('set_text', { clipIds: [after.lines[0]!.id], text: 'Now with free returns for sixty days, no questions asked at all' });
+      const { keyframes, seat } = closing(e).product!;
+      expect(keyframes['transform.x']!.at(-1)!.v).toBeCloseTo(seat!.x, 3);
+      expect(keyframes['transform.scale']!.at(-1)!.v).toBeCloseTo(seat!.scale, 3);
+      expect([seat!.x, seat!.y, seat!.scale]).not.toEqual([x, y, scale]);
+      // One that somebody lets go somewhere else stays as that person made it.
+      e.run('set_keyframes', { clipId: product!.id, path: 'transform.x', keys: [{ t: 0, v: 0 }, { t: 1, v: 0.3 }] });
+      const keys = JSON.stringify(closing(e).product!.keyframes);
+      e.run('set_text', { clipIds: [after.lines[0]!.id], text: 'Now $34' });
+      expect(JSON.stringify(closing(e).product!.keyframes)).toBe(keys);
+    }
+  });
+
+  it('says what to do, in letters that can be read on the brand\'s colours', () => {
+    for (const colors of [['#ffffff', CREAM, GREEN], ['#ffffff', GREEN, CREAM], ['#101010', '#ffffff', '#ffd23f'], ['#ffffff', '#111111', '#d7f64a']]) {
+      const e = ad({ colors });
+      const { ground, lines, button, logo } = closing(e);
+      const style = button!.text!.style;
+      expect(button!.text!.text).toBe('Shop now');
+      expect(contrast(style.fill, style.box.color), colors.join()).toBeGreaterThan(4.5);
+      expect(contrast(style.box.color, ground.fill!), colors.join()).toBeGreaterThan(1.7);
+      expect(contrast(lines[0]!.text!.style.fill, ground.fill!), colors.join()).toBeGreaterThan(3);
+      expect(contrast(GREEN, ground.fill!), 'the logo').toBeGreaterThan(2.5);
+      expect(logo).not.toBeNull();
+    }
+  });
+
+  it('takes on the ground of the photo, so that the product stands on the card', () => {
+    const e = ad();
+    const { ground, product } = closing(e);
+    expect(ground.fill).toBe(CREAM);
+    expect(product!.radius).toBe(0);
+    // A soft edge that ends well before the bottle begins.
+    expect(product!.mask.shape).toBe('rect');
+    expect(product!.mask.width).toBeGreaterThan(0.6);
+  });
+
+  it('makes the product as large as it can without the words', () => {
+    const [with_, without] = [ad(), ad({ overlay: '', logo: false })].map((e) => seen(e, closing(e).product!).height);
+    expect(without!).toBeGreaterThan(with_! * 1.15);
+  });
+});
+
+describe('an arranged card', () => {
+  const apart = (e: Editor) => {
+    const { product, logo, lines, button } = closing(e);
+    const boxes = [product!, logo!, ...lines, button!].map((c) => seen(e, c));
+    boxes.forEach((one, i) => boxes.slice(i + 1).forEach((other) => expect(overlap(one, other)).toBeLessThan(0.02)));
+  };
+  const places = (e: Editor) => { const s = closing(e); return [s.product!, s.logo!, ...s.lines, ...(s.button ? [s.button] : [])].map((c) => [c.transform.x, c.transform.y, c.transform.scale]); };
+
+  it('makes room by itself for other words', () => {
+    const e = ad();
+    const before = places(e);
+    e.run('set_text', { clipIds: [closing(e).lines[0]!.id], text: '$34 today. Free returns for 60 days, and a new lid when yours breaks.' });
+    expect(places(e)).not.toEqual(before);
+    apart(e);
+  });
+
+  it('stays as it is once somebody has moved something', () => {
+    const e = ad();
+    const { logo, lines } = closing(e);
+    e.run('set_clip', { clipIds: [logo!.id], x: 0.1, y: -0.2 });
+    const before = places(e);
+    e.run('set_text', { clipIds: [lines[0]!.id], text: '$34 today. Free returns for 60 days, and a new lid when yours breaks.' });
+    expect(places(e)).toEqual(before);
+    // Until it is asked for.
+    e.run('arrange_shot', { at: closing(e).ground.start / 30 + 1 });
+    apart(e);
+    const arranged = places(e);
+    e.run('set_text', { clipIds: [lines[0]!.id], text: '$34' });
+    expect(places(e)).not.toEqual(arranged);
+  });
+
+  it('leaves the others alone when one of them gets a movement of its own', () => {
+    const e = ad();
+    const { product, lines } = closing(e);
+    e.run('set_keyframes', { clipId: product!.id, path: 'transform.scale', keys: [{ t: 0, v: 0.5 }, { t: 1, v: 0.7 }] });
+    const before = [...lines, closing(e).logo!].map((c) => ({ ...e.clip(c.id).transform }));
+    e.run('set_text', { clipIds: [lines[0]!.id], text: '$34 today. Free returns for 60 days, and a new lid when yours breaks.' });
+    expect([...lines, closing(e).logo!].map((c) => ({ ...e.clip(c.id).transform }))).toEqual(before);
+  });
+
+  it('is arranged anew in another shape', () => {
+    for (const aspect of ['4:5', '1:1', '16:9']) {
+      const [copy, turned] = [ad(), ad()];
+      copy.run('duplicate_sequence', { aspect });
+      turned.run('set_sequence', { aspect });
+      for (const e of [copy, turned]) {
+        apart(e);
+        const { ground, logo } = closing(e);
+        const box = seen(e, logo!);
+        expect((box.cy - box.height / 2 - e.seq.height / 2) / refScale(e.seq), aspect).toBeGreaterThan(clearOf(e.project, e.seq, ground).top - 3);
+      }
+    }
+  });
+
+  it('gets out of the way of captions that move', () => {
+    const e = ad();
+    e.run('set_caption_style', { style: { y: -0.05 } });
+    const { button, ground } = closing(e);
+    const { bottom } = clearOf(e.project, e.seq, ground);
+    const box = seen(e, button!);
+    expect((box.cy + box.height / 2 - e.seq.height / 2) / refScale(e.seq)).toBeLessThan(bottom + 3);
+  });
+
+  it('comes back as it was with one undo', () => {
+    const e = ad();
+    const before = e.project;
+    e.run('set_text', { clipIds: [closing(e).lines[0]!.id], text: 'Only today' });
+    const back = undo(e.project, e.history)!;
+    expect(back.project.sequences).toEqual(before.sequences);
+  });
+});
+
+describe('a closing film', () => {
+  const FILM = makeAsset({ id: 'ast_film', kind: 'video', name: 'film', width: 1080, height: 1920, duration: 2.6, fps: 30 });
+  const filmed = () => {
+    const e = new Editor();
+    e.run('add_assets', { assets: [FILM, LOGO] });
+    e.run('set_brand', { colors: ['#ffffff', CREAM, GREEN], logoAssetId: LOGO.id });
+    const { scriptId } = e.run('add_script', { title: 'Cold', structureId: 'problem-demo-proof-cta', beats: [
+      { role: 'hook', vo: 'Is your water warm by lunch?', overlay: '24 hours cold', source: 'footage', assetId: FILM.id, seconds: 6 },
+      { role: 'cta', vo: '', overlay: '$34, free returns', source: 'footage', assetId: FILM.id, seconds: 4 },
+    ] }) as { scriptId: string };
+    e.run('build_ads', { scriptIds: [scriptId], hookIds: [], aspects: ['9:16'] });
+    return e;
+  };
+
+  it('that is too short is shown again, never for a last few frames', () => {
+    const e = filmed();
+    const shots = e.track('main').clips;
+    expect(shots.map((c) => c.assetId)).toEqual(shots.map(() => FILM.id));
+    shots.slice(1).forEach((c, i) => expect(c.start).toBe(clipEnd(shots[i]!)));
+    expect(clipEnd(shots.at(-1)!)).toBe(300);
+    for (const c of shots) {
+      expect(c.duration).toBeGreaterThan(30);
+      expect(c.speed).toBeGreaterThanOrEqual(0.66);
+      expect(c.sourceIn + (c.duration / 30) * c.speed).toBeLessThanOrEqual(FILM.duration + 0.05);
+    }
+  });
+
+  it('shows a dark logo in light, and a card gives it its own colours back', () => {
+    const e = filmed();
+    const logo = () => e.seq.tracks.flatMap((t) => t.clips).find((c) => c.assetId === LOGO.id)!;
+    expect(logo().effects).toMatchObject([{ type: 'duotone', params: { dark: '#ffffff', light: '#ffffff' } }]);
+    expect(logo().shadow.enabled).toBe(true);
+    e.run('add_solid', { color: CREAM, at: 6, duration: 4, role: 'main', mode: 'overwrite' });
+    e.run('arrange_shot', { at: 8 });
+    expect(logo()).toMatchObject({ effects: [], shadow: { enabled: false } });
+  });
+});
+
+describe('product shots', () => {
+  it('put the words above the product and let captions cover no more than its lower end', () => {
+    const e = ad();
+    const { product, lines } = shotAt(e.project, e.seq, 10)!;
+    const [bottle, words] = [seen(e, product!), roughBox(e.project, e.seq, lines[0]!)!];
+    expect(words.cy + words.height / 2).toBeLessThan(bottle.cy - bottle.height / 2);
+    const { captionStyle } = e.track('captions');
+    const captions = (0.5 + captionStyle!.y - captionHeight(captionStyle!, e.seq) / 2) * e.seq.height;
+    expect(bottle.cy + bottle.height / 2 - captions).toBeLessThan(bottle.height * 0.27);
+  });
+
+  it('show everything on the first frame', () => {
+    const e = ad();
+    const { product, lines } = shotAt(e.project, e.seq, 0)!;
+    expect(lines[0]!.motionIn).toBeUndefined();
+    expect(product!.motionIn).toBeUndefined();
+  });
+
+  it('use two typefaces and no more', () => {
+    const e = ad();
+    const fonts = new Set(e.seq.tracks.flatMap((t) => [...(t.captionStyle && t.clips.length ? [t.captionStyle.font] : []), ...t.clips.flatMap((c) => c.text?.style.font ?? [])]));
+    expect([...fonts].every((f) => ['Montserrat', 'Inter'].includes(f)), [...fonts].join()).toBe(true);
+  });
+});

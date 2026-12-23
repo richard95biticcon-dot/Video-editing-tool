@@ -1,7 +1,7 @@
 /** Claude as the editor who knows the footage: which picture goes with which line. */
 import type { BeatSource, Project, Transcripts } from '@cutroom/core';
 import { z } from 'zod';
-import { ask, material } from '../../../ai/claude';
+import { ask, askCost, material } from '../../../ai/claude';
 import { factSheet, SOURCE_LIST, visualCraft } from './craft';
 
 const SOURCES = Object.keys(SOURCE_LIST) as [BeatSource, ...BeatSource[]];
@@ -57,13 +57,27 @@ export function footageList(project: Pick<Project, 'assets'>, transcripts: Trans
   }).join('\n');
 }
 
-export async function askForShots(project: Project, transcripts: Transcripts, wanted: { id: string; line: string; visual: string; seconds: number }[], { signal, count }: { signal: AbortSignal; count: (n: number) => void }): Promise<ShotChoice[]> {
+export interface WantedShot {
+  id: string;
+  line: string;
+  visual: string;
+  seconds: number;
+}
+
+const promptFor = (project: Project, transcripts: Transcripts, wanted: readonly WantedShot[]): string => [
+  factSheet(project), material('footage', footageList(project, transcripts) || 'There is no footage yet.'),
+  material('lines of the ad', wanted.map((w) => `${w.id} (${w.seconds.toFixed(1)} s)\n  said: ${w.line || 'nothing'}\n  picture: ${w.visual || 'not decided'}`).join('\n')),
+  `Choose a picture for each of the ${wanted.length} lines. Use their ids.`,
+].join('\n\n');
+
+/** Words of recordings that have not been looked at yet are fetched before the question, so they count as well. */
+export function shotsCost(project: Project, transcripts: Transcripts, wanted: readonly WantedShot[]): number {
+  const unread = Object.values(project.assets).filter((a) => a.hasTranscript && !transcripts[a.id]).reduce((n, a) => n + Math.min(360, a.duration * 2.5) * 6, 0);
+  return askCost({ system: SYSTEM, prompts: wanted.length ? [promptFor(project, transcripts, wanted)] : [], more: unread, answer: wanted.length * 380 });
+}
+
+export async function askForShots(project: Project, transcripts: Transcripts, wanted: readonly WantedShot[], { signal, count }: { signal: AbortSignal; count: (n: number) => void }): Promise<ShotChoice[]> {
   const ids = new Set(wanted.map((w) => w.id));
-  const prompt = [
-    factSheet(project), material('footage', footageList(project, transcripts) || 'There is no footage yet.'),
-    material('lines of the ad', wanted.map((w) => `${w.id} (${w.seconds.toFixed(1)} s)\n  said: ${w.line || 'nothing'}\n  picture: ${w.visual || 'not decided'}`).join('\n')),
-    `Choose a picture for each of the ${wanted.length} lines. Use their ids.`,
-  ].join('\n\n');
-  const reply = await ask({ purpose: 'ads-storyboard', system: SYSTEM, prompt, schema, signal, onItems: (items) => count(items.length) });
+  const reply = await ask({ purpose: 'ads-storyboard', system: SYSTEM, prompt: promptFor(project, transcripts, wanted), schema, signal, onItems: (items) => count(items.length) });
   return reply.shots.flatMap((s) => readShot(s, ids, project.assets) ?? []);
 }

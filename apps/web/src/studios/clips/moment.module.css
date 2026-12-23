@@ -127,6 +127,12 @@
   display: flex;
   justify-content: flex-start;
 }
+.end p b {
+  min-width: 0;
+  font-weight: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .end p span {
   color: var(--text-3);
 }

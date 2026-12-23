@@ -42,6 +42,9 @@ export function TextSample({ style, text, scale, className }: { style: TextStyle
 
 const SAMPLE = ['this', 'is', 'how', 'it', 'looks'];
 
+/** How much larger a word gets while it is spoken: as in the film, less when it is long, or it would run into the ones beside it. */
+const popOf = (word: string): number => 1 + Math.min(0.13, Math.max(0.05, 0.24 / (0.6 * Math.max(1, word.length))));
+
 /** A caption style the way it behaves: with `playing`, the spoken word moves along. */
 export function CaptionSample({ style, words = SAMPLE, scale, playing = false, className }: { style: CaptionStyle; words?: string[]; scale: number; playing?: boolean; className?: string | undefined }) {
   const page = words.slice(0, Math.max(1, Math.min(style.maxWords, words.length)));
@@ -59,7 +62,7 @@ export function CaptionSample({ style, words = SAMPLE, scale, playing = false, c
     if (i > active && style.animation === 'reveal') return { opacity: 0 };
     if (i !== active) return {};
     if (style.animation === 'highlight') return { color: style.activeColor };
-    if (style.animation === 'pop') return { color: style.activeColor, transform: 'scale(1.14)' };
+    if (style.animation === 'pop') return { color: style.activeColor, transform: `scale(${popOf(shown[i]!)})` };
     if (style.animation === 'box') return { color: style.activeColor, background: style.activeBox, borderRadius: Math.max(3, style.box.radius * scale), boxShadow: `0 0 0 ${8 * scale}px ${style.activeBox}` };
     return {};
   };

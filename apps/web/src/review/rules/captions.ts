@@ -1,7 +1,9 @@
 /** Captions: there when someone speaks, in step with the voice, and readable. */
-import { captionHeight, captionsCovered, clipEnd, keepSafe, mergeRanges, subtractRanges, type Asset, type CaptionStyle, type Clip } from '@cutroom/core';
-import { contrast, readableOn } from '../../brandkit/colors';
+import {
+  captionHeight, captionPlace, captionsCovered, captionsInTheWay, clipEnd, contrast, keepSafe, mergeRanges, readableOn, subtractRanges, type Asset, type CaptionStyle, type Clip, type Track,
+} from '@cutroom/core';
 import { plural } from '../../lib/format';
+import { atEdge, drawnThere } from '../clear';
 import { captionStyleOf, isSpeech, isVoice, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
 import { lasts, listed, quote } from '../say';
@@ -42,15 +44,33 @@ const covered: Rule = (c) => {
   return tracksOf(bad).map((track): Finding => {
     const clips = bad.filter((p) => p.track === track);
     const style = captionStyleOf(clips[0]!);
-    const y = Math.round(keepSafe(style.y, captionHeight(style, c.seq), c.area) * 1000) / 1000;
-    const all = clips.length === track.clips.length && track.role === 'captions';
+    const low = keepSafe(style.y, captionHeight(style, c.seq), c.area) < style.y;
     return {
-      id: `captions-covered:${track.id}`, severity: 'problem', area: 'text', title: 'Captions sit under the app\'s own buttons', at: c.seconds(clips[0]!.clip.start), clipIds: clips.map(({ clip }) => clip.id),
-      detail: `${listed(c.apps)} ${c.apps.length > 1 ? 'draw' : 'draws'} ${y < style.y ? 'the caption and buttons' : 'a menu'} over them.`,
-      ...c.fix(y < style.y ? 'Move them up' : 'Move them down', [{ name: 'set_caption_style', input: { style: { y }, ...(all ? {} : { clipIds: clips.map(({ clip }) => clip.id) }) } }], [track]),
+      ...atEdge(c), id: `captions-covered:${track.id}`, area: 'text', title: c.apps.length ? 'Captions sit under the app\'s own buttons' : 'Captions are very close to the edge',
+      at: c.seconds(clips[0]!.clip.start), clipIds: clips.map(({ clip }) => clip.id), detail: `They are too ${low ? 'low' : 'high'}. ${drawnThere(c, low)}`, ...putCaptionsRight(c, track),
     };
   });
 };
+
+/** One place for all of them, clear of buttons, faces and other words. */
+const putCaptionsRight = (c: Context, track: Track): Pick<Finding, 'fix'> => c.fix('Put them in the clear', [{ name: 'place_captions', input: {} }], [track]);
+
+/** How much of the time captions may spend on the eyes or the mouth of somebody. */
+const ON_FACES = 0.15;
+
+/** Nobody can see whether somebody means it when words lie on the mouth. */
+const onFaces: Rule = (c) => tracksOf(captions(c)).filter((t) => t.captionStyle).flatMap((track): Finding[] => {
+  const on = (y?: number) => captionsInTheWay(c.project, c.seq, track, y, ['face']);
+  const covers = on();
+  if (covers <= ON_FACES) return [];
+  const best = on(captionPlace(c.project, c.seq, track));
+  const helps = best < covers - 0.08;
+  return [{
+    id: `captions-on-face:${track.id}`, severity: helps ? 'problem' : 'tip', area: 'text', title: 'Captions lie on a face', at: c.seconds(track.clips[0]!.start), clipIds: track.clips.map((clip) => clip.id),
+    detail: `They hide eyes or a mouth ${covers > 0.7 ? 'most of the time' : covers > 0.35 ? 'about half of the time' : 'for a part of the time'}.${helps ? '' : ' No height is free all the time: smaller letters, or a picture that is less close, would help.'}`,
+    ...(helps ? putCaptionsRight(c, track) : {}),
+  }];
+});
 
 /** Seconds a caption may be away from its word before people notice. */
 const LATE = 0.35;
@@ -120,4 +140,4 @@ const contrasts: Rule = (c) => looks(c, (style) => clash(style) !== null, (clips
   };
 });
 
-export const captionRules: Rule[] = [missing, covered, outOfStep, unsure, tooSmall, contrasts];
+export const captionRules: Rule[] = [missing, covered, onFaces, outOfStep, unsure, tooSmall, contrasts];

@@ -11,11 +11,11 @@ import type { IdPrefix } from '../ids';
 import { heardIn } from '../shelf';
 import { clipEnd, framesTo, secondAt, sortTrack, sourceSpan } from '../timeline';
 import { exactFps } from '../time';
-import { audibleClips, timelineWords, type TimelineWord } from '../transcripts';
+import { audibleClips, clipReader, type TimelineWord } from '../transcripts';
 import type { CaptionWord, Clip, Project, Sequence, Track } from '../types';
 import { clone } from '../util';
 import { CommandContext, type Actor, type Transcripts } from './define';
-import { captionWord, layCaptions, type SpokenWord } from './graphics';
+import { captionWord, cutsIn, layCaptions, type SpokenWord } from './graphics';
 
 export interface Keeping {
   actor: Actor;
@@ -236,14 +236,14 @@ class Keeper {
   /** Words that are heard since a clip shows more of its recording, by the track their captions belong on. */
   brought(transcripts: Transcripts): Map<string, TimelineWord[]> {
     const out = new Map<string, TimelineWord[]>();
-    const saidBy = (project: Project, seq: Sequence, { id }: Clip) => timelineWords(project, { ...seq, tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => c.id === id) })) }, transcripts);
+    const [readOld, readNew] = [clipReader(this.before, this.old.fps, transcripts), clipReader(this.after, this.seq.fps, transcripts)];
     for (const { was, now } of this.changed) {
       const heard = transcripts[now.clip.assetId ?? '']?.words;
       const [from, to] = [was, now].map(({ clip, at }) => [clip.sourceIn + at, clip.sourceIn + at + sourceSpan(clip, this.seq.fps)] as const) as [readonly [number, number], readonly [number, number]];
       if (!heard || was.of !== now.of || (to[0] >= from[0] - NEAR && to[1] <= from[1] + NEAR)) continue;
       // One that spoke without captions goes on without them. One in which nobody spoke yet gets them like the rest of its recording.
-      const on = this.shownOn.get(was.clip.id) ?? (saidBy(this.before, this.old, was.clip).length ? undefined : this.shownOn.get(was.of));
-      const words = on ? saidBy(this.after, this.seq, now.clip).filter(({ index }) => !this.says(was, (heard[index]!.start + heard[index]!.end) / 2 + now.at, this.old.fps)) : [];
+      const on = this.shownOn.get(was.clip.id) ?? (was.heard && readOld(was.clip).length ? undefined : this.shownOn.get(was.of));
+      const words = on && now.heard ? readNew(now.clip).filter(({ index }) => !this.says(was, (heard[index]!.start + heard[index]!.end) / 2 + now.at, this.old.fps)) : [];
       if (words.length) out.set(on!, [...(out.get(on!) ?? []), ...words]);
     }
     return out;
@@ -266,7 +266,7 @@ function apart(track: Track): void {
 }
 
 /** Words that are heard again join the caption beside them for as long as that has room, and get captions of their own where it has none. */
-function bringBack(ctx: CommandContext, track: Track, words: readonly TimelineWord[]): void {
+function bringBack(ctx: CommandContext, track: Track, words: readonly TimelineWord[], cuts: readonly number[]): void {
   const { fps } = ctx;
   const { maxWords } = track.captionStyle!;
   const ref = (word: SpokenWord, by = 0) => `${word.assetId}:${word.index! + by}`;
@@ -295,7 +295,7 @@ function bringBack(ctx: CommandContext, track: Track, words: readonly TimelineWo
       next.start = start;
       next.name = wordsText(next.caption!.words);
     }
-    if (run.length) layCaptions(ctx, track, run, maxWords, next?.start);
+    if (run.length) layCaptions(ctx, track, run, maxWords, next?.start, cuts);
   }
 }
 
@@ -375,9 +375,10 @@ export function keepOnWords(before: Project, after: Project, means: Keeping): { 
       }
       if (!brought.size) continue;
       const ctx = new CommandContext(draft as Project, means.actor, means.newId, means.now, means.transcripts);
+      const cuts = cutsIn(ctx);
       for (const [trackId, words] of brought) {
         const track = seq.tracks.find((t) => t.id === trackId) as Track | undefined;
-        if (track?.captionStyle) bringBack(ctx, track, words);
+        if (track?.captionStyle) bringBack(ctx, track, words, cuts);
       }
     }
   });

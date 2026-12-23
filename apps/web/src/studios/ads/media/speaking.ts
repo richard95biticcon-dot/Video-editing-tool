@@ -1,5 +1,5 @@
 /** Lines of an ad that somebody made with AI says on camera: who it is, what to order for it, and in which order. */
-import { bringsVoice, isSpokenInShot, speakingSeconds, voicePart, type Asset, type ModelInfo, type Project } from '@cutroom/core';
+import { bringsVoice, isSpokenInShot, speakingSeconds, voicePart, type Asset, type ModelInfo, type Project, type Voice } from '@cutroom/core';
 import { checkCompliance, type ComplianceFinding } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import { spokenBefore } from '../../../ai/dub';
@@ -10,11 +10,12 @@ import { showError } from '../../../state/app';
 import { perProject } from '../../../state/perProject';
 import { getProject, type RunOptions } from '../../../state/project';
 import { whenUsable } from '../../../state/uploads';
+import { canBelong, soundOf, voiceNear, whoIsIn } from '../craft/voices';
 import { findCard, follow, type Card } from './card';
-import { voiceRequest } from './requests';
+import { voiceIn, voiceRequest } from './requests';
 
-/** Somebody in a picture, or somebody a service has ready. */
-export type Speaker = { kind: 'picture' | 'ready'; id: string };
+/** Somebody in a picture, or somebody a service has ready, with what it says about them. */
+export type Speaker = { kind: 'picture' | 'ready'; id: string; about?: string };
 
 export const filmsPictures = ({ inputs }: Pick<ModelInfo, 'inputs'>): boolean => inputs.required.includes('image');
 export const hasPeople = ({ params }: Pick<ModelInfo, 'params'>): boolean => params.some((p) => p.key === 'avatarId');
@@ -22,8 +23,8 @@ export const hasPeople = ({ params }: Pick<ModelInfo, 'params'>): boolean => par
 /** Without a word about it, many of these films are stiff or gesture all the time. */
 export const ACTING = 'Talks to the camera like to a friend: relaxed, with small natural movements of the head, pauses to breathe, and eyes on the lens. Whatever is in the hands stays there and keeps its shape.';
 
-/** What was chosen for one card counts for the next. */
-export const useSpeaking = create<{ speaker: Speaker | null; modelId: string | null; ownVoice: boolean | null; acting: string }>(() => ({ speaker: null, modelId: null, ownVoice: null, acting: ACTING }));
+/** What was chosen for one card counts for the next. `voices`: by the id of the picture. */
+export const useSpeaking = create<{ speaker: Speaker | null; modelId: string | null; ownVoice: boolean | null; voices: Record<string, string>; acting: string }>(() => ({ speaker: null, modelId: null, ownVoice: null, voices: {}, acting: ACTING }));
 perProject(useSpeaking);
 
 /** The free voice is for hearing a line, not for a film that is paid for. */
@@ -54,11 +55,41 @@ export function lastSpeaker(assets: Project['assets']): Speaker | null {
   return newest ? { kind: 'picture', id: newest.id } : null;
 }
 
+/** The voice in which somebody was heard the last time. */
+function heardFrom(personId: string, provider: string, assets: Project['assets']): string | null {
+  const films = Object.values(assets).filter(({ ai }) => ai?.capability === 'avatar' && ai.sourceAssetIds?.includes(personId)).sort((a, b) => b.createdAt - a.createdAt);
+  const voices = films.flatMap(({ ai }) => ai!.sourceAssetIds!.flatMap((id) => (assets[id]?.ai?.capability === 'voiceover' && assets[id].ai.provider === provider ? [String(assets[id].ai.params?.voiceId ?? '')] : [])));
+  return voices.find(Boolean) ?? null;
+}
+
+export interface TheirVoice {
+  /** Null when the model has only one. */
+  id: string | null;
+  /** "before": they had it the last time. "suits": the one of the ad can hardly belong to them, and this one can. "doubtful": it can hardly, and no other here can. */
+  why: 'before' | 'suits' | 'doubtful' | null;
+}
+
+/** Whose voice somebody in a picture speaks with: the one chosen for them, the one they had before, the one of the ad, or one that can belong to them. */
+export function voiceOf(person: Asset, model: ModelInfo, voices: readonly Voice[], assets: Project['assets'], chosen?: string): TheirVoice {
+  if (chosen) return { id: chosen, why: null };
+  const known = voices.filter((v) => v.provider === model.provider && (!v.labels.model || v.labels.model === model.id));
+  const who = whoIsIn(person, assets);
+  const named = (id: string | null) => known.find((v) => v.id === id);
+  const suits = (id: string | null): boolean => canBelong(who, named(id) ? soundOf(named(id)!) : { gender: null, age: null });
+  const [before, ads] = [heardFrom(person.id, model.provider, assets), voiceIn(model)];
+  if (before && before !== ads && suits(before)) return { id: before, why: 'before' };
+  if (suits(ads)) return { id: ads, why: null };
+  const near = voiceNear(who, known, named(ads));
+  return near ? { id: near.id, why: 'suits' } : { id: ads, why: 'doubtful' };
+}
+
 export interface Saying {
   speaker: Speaker;
   film: ModelInfo;
   /** For lines without a recording. Null when nothing here can speak. */
   voice: ModelInfo | null;
+  /** The voice they speak with. Null when the model has only one. */
+  voiceId: string | null;
   /** Somebody ready-made speaks with the voice that belongs to them. */
   ownVoice: boolean;
   acting: string;
@@ -91,13 +122,18 @@ export function recordingOf(card: Card, assets: Project['assets']): Recording | 
   return { id: asset.id, ...(start > 0 || end < asset.duration ? { part: { from: start, to: end } } : {}) };
 }
 
+/** A line that another voice was made for. What a person has recorded is always theirs to use. */
+const isOthers = (ai: Asset['ai'], voice: ModelInfo, voiceId: string | null): boolean =>
+  ai?.capability === 'voiceover' && (ai.provider !== voice.provider || (voiceId !== null && String(ai.params?.voiceId ?? '') !== voiceId));
+
 /** Null when there are no words, or nothing to say them with. */
-export function orderFor(card: Card, { speaker, film, voice, ownVoice, acting, aspect }: Saying, assets: Project['assets']): Order | null {
+export function orderFor(card: Card, { speaker, film, voice, voiceId, ownVoice, acting, aspect }: Saying, assets: Project['assets']): Order | null {
   const words = card.vo.trim();
   if (!words) return null;
   const own = ownVoice && speaker.kind === 'ready';
-  const had = own ? null : recordingOf(card, assets);
-  const wanted = own || had || !voice ? null : voiceRequest(words, `${card.name}: ${words}`, voice);
+  const there = own ? null : recordingOf(card, assets);
+  const had = there && voice && isOthers(assets[there.id]?.ai, voice, voiceId) ? null : there;
+  const wanted = own || had || !voice ? null : voiceRequest(words, `${card.name}: ${words}`, voice, voiceId);
   const before = wanted && spokenBefore({ assets }, wanted);
   const sound: Recording | null = had ?? (before ? { id: before.id } : null);
   if (!own && !sound && !wanted) return null;

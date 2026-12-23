@@ -5,7 +5,7 @@ import { clock, plural } from '../lib/format';
 import { showError } from '../state/app';
 import { undo, useProjectStore } from '../state/project';
 import { Button, IconButton, Popover, Tip } from '../ui';
-import { alike, applyFix, chooseCover, showFinding, writeCaptions } from './act';
+import { alike, applyFix, applyToOthers, chooseCover, othersWith, showFinding, writeCaptions } from './act';
 import { ruleOf, type Finding, type Severity } from './finding';
 import css from './review.module.css';
 import { NO_CAPTIONS } from './rules/captions';
@@ -36,17 +36,21 @@ const SHOWN = 3;
 /** `onJump` is called when the person goes to a spot on the timeline, so a window around the list can close. */
 export function ReviewList({ sequenceId, onJump }: { sequenceId: string; onJump?: () => void }) {
   const { open, left } = useReview(sequenceId);
-  const [fixed, setFixed] = useState<{ label: string; entry: number | undefined } | null>(null);
+  const [fixed, setFixed] = useState<{ finding: Finding; entry: number | undefined; others: string[] } | null>(null);
   const newest = useProjectStore((s) => s.history.past.at(-1)?.id);
+  const done = (finding: Finding, others: string[]) => setFixed({ finding, others, entry: useProjectStore.getState().history.past.at(-1)?.id });
   const fix = (finding: Finding, everywhere: boolean) => {
-    if (applyFix(sequenceId, finding, everywhere)) setFixed({ label: finding.fix!.label, entry: useProjectStore.getState().history.past.at(-1)?.id });
+    if (applyFix(sequenceId, finding, everywhere)) done(finding, othersWith(sequenceId, finding));
   };
   return (
     <div className={css.list}>
       {fixed && fixed.entry === newest && (
         <div className={css.fixed} role="status">
           <CircleCheck size={14} />
-          <span>Done: {fixed.label}</span>
+          <span>Done: {fixed.finding.fix!.label}</span>
+          {fixed.others.length > 0 && (
+            <Button size="sm" onClick={() => { if (applyToOthers(fixed.others, fixed.finding)) done(fixed.finding, []); }}>Also in {plural(fixed.others.length, 'other version')}</Button>
+          )}
           <Button size="sm" variant="ghost" icon={<Undo2 size={13} />} onClick={undo}>Undo</Button>
         </div>
       )}

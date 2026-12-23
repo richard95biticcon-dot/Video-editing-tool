@@ -4,7 +4,7 @@ import { overlap, roughBox } from '../boxes';
 import { STICKERS, STICKER_MOVES, cardName, cardSize, cardTemplate, cardWidth, changeCard, changeSticker, givenBy, startValues, stickerColors, stickerOf, stickerTemplate, type Sticker, type StickerMove } from '../cards';
 import { makeClip } from '../defaults';
 import type { Size } from '../layout';
-import { keepSafe, safeArea, targetPlatforms, type SafeArea } from '../safe';
+import { areaFor, keepSafe, type SafeArea } from '../safe';
 import { clipEnd } from '../timeline';
 import type { CardContent, Clip } from '../types';
 import { fields, filled, placeFor } from './cards';
@@ -108,7 +108,7 @@ export const stickerCommands = [
       const template = cardTemplate(stickerTemplate(sticker.id))!;
       const { seq } = ctx;
       const given = givenBy(ctx.project);
-      const area = safeArea(seq, targetPlatforms(ctx.project));
+      const area = areaFor(ctx.project, seq);
       const said = { ...(input.words === undefined ? {} : { words: input.words }), ...(input.small === undefined ? {} : { small: input.small }) };
       const card: CardContent = {
         template: template.id, fields: { ...startValues(template.fields, given), ...(input.colors === 'brand' ? stickerColors(sticker, given, 'brand') : {}), ...filled(ctx, template, { ...said, ...input.fields }) },

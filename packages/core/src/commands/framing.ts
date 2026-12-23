@@ -5,13 +5,15 @@ import { clipSource, facesKnown } from '../faces';
 import { scenesOf, type Scene } from '../floor';
 import { bothParts, cameraScreenOf, eachTheirHalf, sideFilled } from '../pieces';
 import { coverOverflow, reframe } from '../reframe';
-import { freeCaptions, seatCaptions } from '../seams';
+import { freeCaptions, seatCaptions } from '../captionSeat';
 import { clipEnd, splitClip, withPartners, type ClipLocation } from '../timeline';
 import { timelineWords, type TimelineWord } from '../transcripts';
 import type { Asset, Clip, Sequence, Track } from '../types';
 import { firstAbove } from '../util';
+import { whoIsIn } from '../who';
 import { command, CommandError, type CommandContext } from './define';
 import { dropOver, inTwoParts } from './pieces';
+import { holdHeadlines } from './seam';
 
 /** Seconds that a change of picture comes early or late, to fall where it is noticed least. */
 const WAIT = 0.5;
@@ -41,9 +43,9 @@ const restsBetween = (ctx: CommandContext, words: readonly TimelineWord[]): numb
   return rest >= REST ? [ctx.frames(start - Math.min(AHEAD, rest / 2))] : [];
 });
 
-/** Whose voices are heard at a frame. Undefined when the words do not tell several people apart. */
+/** Whose voices are heard at a frame. Undefined when the words do not say who speaks. */
 function voicesAt(ctx: CommandContext, words: readonly TimelineWord[]): ((frame: number) => string[]) | undefined {
-  if (new Set(words.flatMap((w) => w.speaker ?? [])).size < 2) return undefined;
+  if (!words.some((w) => w.speaker)) return undefined;
   const starts = words.map((w) => w.start);
   return (frame) => {
     const at = ctx.seconds(frame);
@@ -115,7 +117,7 @@ export const framingCommands = [
       clipIds: z.array(z.string()).optional().describe('Omit for every video clip on the sequence.'),
       subject: z.number().int().min(0).max(5).default(0).describe('0 = whoever speaks, or the most prominent face. 1 = always the next most prominent, and so on.'),
       zoom: z.number().min(1).max(3).default(1),
-      both: z.boolean().optional().describe('For two people in one shot. true: while they talk at once or take quick turns both are shown, one above the other (beside each other in a wide frame), and whoever speaks the rest of the time; clips are cut there. false: never more than one. Omit to leave alone what shows two people now.'),
+      both: z.union([z.boolean(), z.literal('always')]).optional().describe('For two people in one shot. true: while they talk at once or take quick turns both are shown, one above the other (beside each other in a wide frame), and whoever speaks the rest of the time; clips are cut there. "always": both in every shot that shows two, and whoever is filmed alone fills the frame. false: never more than one. Omit to leave alone what shows two people now.'),
     }),
     run(ctx, { clipIds, subject, zoom, both }) {
       const { seq } = ctx;
@@ -149,7 +151,9 @@ export const framingCommands = [
         throw new CommandError(stayed ? 'Every video here shows two pictures at once, which was left as it is.' : 'There are no video clips to reframe.', stayed ? 'Pass clipIds, or both: true or false, to decide it again.' : '');
       }
 
+      const always = both === 'always';
       const again = both !== undefined || apart.length > 0;
+      const headlines = holdHeadlines(ctx.project, seq);
       if (again) freeCaptions(ctx.project, seq);
       for (const { base, over } of apart) inOnePart(ctx, base, over);
       const words = timelineWords(ctx.project, seq, ctx.transcripts);
@@ -159,7 +163,8 @@ export const framingCommands = [
         clips.sort((a, b) => a.start - b.start);
         const [room, plain] = [coverOverflow(asset, seq, zoom), coverOverflow(asset, seq)];
         const loose = room.x > 1.02 || room.y > 1.02;
-        const scenes = scenesOf(clips, asset, ctx.fps, { both: both === true && loose, only: subject, calm: calmly(ctx, clips, rests), alone, ...(heard ? { heard } : {}) });
+        const { names } = whoIsIn(ctx.project, asset.id, ctx.transcripts);
+        const scenes = scenesOf(clips, asset, ctx.fps, { both: always ? both : both === true && loose, only: subject, calm: calmly(ctx, clips, rests), names, ...(always ? {} : { alone }), ...(heard ? { heard } : {}) });
         const twos = scenes.filter((s) => s.people === 2);
         for (const edge of twos.flatMap((s) => [s.start, s.end])) {
           const at = clips.findIndex((c) => edge > c.start && edge < clipEnd(c));
@@ -167,14 +172,15 @@ export const framingCommands = [
         }
         for (const clip of clips) {
           const scene = twos.find((s) => clip.start >= s.start && clip.start < s.end);
-          const halves = scene && !fitTogether(scene, plain) ? eachTheirHalf(scene.seen.map((s) => s.faces), asset, seq) : null;
+          const halves = scene && (always || !fitTogether(scene, plain)) ? eachTheirHalf(scene.seen.map((s) => s.faces), asset, seq) : null;
           if (halves) inTwoParts(ctx, { clip, track }, asset, halves);
           else follow(clip, asset, seq, scenes, scene ? 1 : zoom);
         }
         reframed += clips.length;
         together += twos.length;
       }
-      if (again) seatCaptions(ctx.project, seq);
+      if (again) headlines.settle();
+      seatCaptions(ctx.project, seq);
       if (missing.size) ctx.note(`Skipped media without face data: ${[...missing].join(', ')}.`);
       return { reframed, ...(both ? { together } : {}), ...(stayed ? { leftAsTheyAre: stayed } : {}) };
     },

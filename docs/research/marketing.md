@@ -46,6 +46,18 @@ No published margin exists for 4:5 or 1:1 Feed. The 54 px (5%) buffer in platfor
   - With an anchor and a 4-line caption: 252 top, ~1014 bottom.
   - Reported: https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs , https://adkit.so/tools/safe-zones/tiktok , https://www.socialync.io/tools/safe-zones/tiktok
 
+### Posts that are not ads
+
+**No platform publishes numbers for these.** What follows comes from tools and guides that measure screenshots, read as search excerpts on 23 December 2026: the pages themselves could not be opened from here. They disagree with each other, and the real margin moves with the length of the post's text, the phone and the version of the app. All in pixels at 1080 x 1920.
+
+| Where | Top | Bottom | Right | Reported by |
+| - | - | - | - | - |
+| TikTok | 108 to 240 | 220 to 660 (two checkers say 320 and 480) | 120 to 140 | https://www.socialync.io/tools/safe-zones/tiktok , https://adaptlypost.com/blog/social-media-safe-zones-2027-complete-guide , https://www.poster.ly/tools/tiktok-safe-zone-checker , https://www.revid.ai/tiktok-safe-zone |
+| Instagram Reels | often the ad's 14% (270) | often the ad's 35% (672) | 65 to 120 | https://www.revid.ai/instagram-reels-safe-zone , https://www.hopperhq.com/blog/instagram-reel-size/ , https://zeely.ai/blog/master-instagram-safe-zones/ |
+| YouTube Shorts | 120 to 288 | 300 to 672 (one guide says 450) | 192 | https://www.overseeros.com/blog/youtube-shorts-safe-zone-guide , https://reap.video/blog/short-form-video-safe-zones , https://postplanify.com/tools/youtube-shorts-safe-zone-checker , https://www.revid.ai/youtube-shorts-safe-zone |
+
+What `posts` in `platforms.ts` uses is **ours**, in the middle of these: 220 top, 384 bottom, 120 right (160 on Shorts). It holds for a post with a short text. An ad always gets the larger margins above, because its text and its button take more room. Measure it once on a real phone before a client's channel depends on it.
+
 ### YouTube
 
 - Google publishes a 1080 x 1920 safe-area diagram as an image. No text values. Official page: https://support.google.com/google-ads/answer/13547298

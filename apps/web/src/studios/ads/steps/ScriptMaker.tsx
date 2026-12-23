@@ -1,13 +1,14 @@
 import type { AdScript } from '@cutroom/core';
 import { beatsToTimeline, ROLE_CRAFT, type AdStructure, type BeatRole } from '@cutroom/core/marketing';
-import { Film, FileVideo, Sparkles, Square, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
+import { Film, FileVideo, Square, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { ClaudeButton } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { run, useProject } from '../../../state/project';
 import { Button, Dialog, IconButton, Segmented, Select, Spinner, Tag, Tip } from '../../../ui';
 import { chooseAd, rename, setRole, useDoubts } from '../borrow';
 import { fitStructures, lengthFor, lengthsOf, paceOf, ROLE_NAMES, wordBudget } from '../craft/script';
-import { writeNewScript, type ScriptOrder } from '../flow';
+import { scriptAngle, scriptPrice, writeNewScript, type ScriptOrder } from '../flow';
 import { BeatBar, TONES } from '../parts/BeatBar';
 import { EditText } from '../parts/EditText';
 import { angleOf, contextFor, oneStep, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Doing } from '../state';
@@ -23,7 +24,9 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
   const ad = useAd();
   const claude = useClaude();
   const reading = useDoing((s) => s.structure);
-  const angle = angleOf(ad, replace?.angleId ?? pickedHooks(ad)[0]?.angleId ?? pickedAngles(ad)[0]?.id ?? null);
+  const [argues, setArgues] = useState(replace?.angleId ?? null);
+  const angle = angleOf(ad, argues) ?? scriptAngle(ad);
+  const hooks = pickedHooks(ad);
   const { facts, awareness } = contextFor(ad, angle);
   const fits = useMemo(() => fitStructures(facts, angle, ad.structures), [facts, angle, ad.structures]);
   const openId = useOpen((s) => s.structureId);
@@ -45,7 +48,7 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
   const round = (n: number) => n.toFixed(n % 1 ? 1 : 0);
   const write = (how: Pick<ScriptOrder, 'by' | 'empty'>) => {
     onClose();
-    void writeNewScript({ ...how, structure, seconds, ...(wish.trim() ? { wish } : {}), ...(replace ? { scriptId: replace.id } : {}) });
+    void writeNewScript({ ...how, structure, seconds, ...(angle ? { angleId: angle.id } : {}), ...(wish.trim() ? { wish } : {}), ...(replace ? { scriptId: replace.id } : {}) });
   };
   return (
     <Dialog
@@ -61,12 +64,21 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
           <Tip label="Voice, text and picture stay empty. Each beat says what belongs in it."><Button variant="ghost" onClick={() => write({ empty: true })}>Only the beats</Button></Tip>
           {claude && <input className={css.wish} value={wish} aria-label="What the script should be like" placeholder="Set it on a Sunday morning" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') write({ by: 'claude' }); e.stopPropagation(); }} />}
           <Button variant={claude ? 'secondary' : 'primary'} icon={<Wand2 size={14} />} onClick={() => write({ by: 'library' })}>{claude ? 'From the library' : 'Write it'}</Button>
-          {claude && <Button variant="ai" icon={<Sparkles size={14} />} onClick={() => write({ by: 'claude' })}>Write with Claude</Button>}
+          {claude && <ClaudeButton cost={() => scriptPrice({ structure, seconds, ...(angle ? { angleId: angle.id } : {}) })} onClick={() => write({ by: 'claude' })}>Write with Claude</ClaudeButton>}
         </>
       }
     >
       <div className={css.maker}>
         <div>
+          {angle && ad.angles.length > 1 && (
+            <label className={css.argues}>
+              Argues
+              <Select
+                label="What the script argues" value={angle.id} onChange={setArgues}
+                options={ad.angles.filter((a) => a.picked || a === angle).map((a) => ({ value: a.id, label: a.title, about: inTest(hooks.filter((h) => h.angleId === a.id).length) }))}
+              />
+            </label>
+          )}
           {reading ? <Working of={reading} /> : <Button icon={<FileVideo size={14} />} onClick={() => void chooseAd()}>Built like an ad you have…</Button>}
           <ul role="radiogroup" aria-label="Structure">
             {fits.map((f) => (
@@ -101,6 +113,7 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
   );
 }
 
+const inTest = (hooks: number): string => (hooks ? `${plural(hooks, 'hook')} in the test` : 'No hook in the test');
 const ROLES = Object.entries(ROLE_CRAFT).filter(([role]) => role !== 'hook').map(([value, { name, goal }]) => ({ value, label: name, about: goal }));
 
 /** The name of a structure that was read from an ad. */

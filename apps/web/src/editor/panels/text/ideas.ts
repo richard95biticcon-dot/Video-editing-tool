@@ -1,12 +1,12 @@
 /** Words for titles that are one click away without any AI: from what is said in the video, from the product, and from the marketing library. */
-import { sentences, timelineWords, type ClipCandidate, type Project, type Sequence, type Transcripts } from '@cutroom/core';
+import { sentences, timelineReactions, timelineWords, type ClipCandidate, type Project, type Sequence, type Transcripts } from '@cutroom/core';
 import { CLIP_CTAS, CTAS, checkCompliance, fillSlots, hooksFor } from '@cutroom/core/marketing';
 import { factsOf, type Facts } from '../../../studios/ads/craft/facts';
 import { libraryLines } from '../../../studios/ads/craft/hooks';
 import { endings } from '../../../studios/ads/craft/script';
 import { countWords, sameLine, upper } from '../../../studios/ads/craft/wording';
 import { headlinesFrom } from '../../../studios/clips/finder';
-import type { Line } from '../../../studios/clips/moments';
+import { reactionBetween, type Line } from '../../../studios/clips/moments';
 
 export type Purpose = 'hook' | 'offer' | 'cta';
 
@@ -42,9 +42,13 @@ function distinct(ideas: Idea[], limit: number): Idea[] {
 }
 
 /** Everything said on the timeline, sentence by sentence. */
-export const spokenLines = (project: Project, seq: Sequence, transcripts: Transcripts): Line[] => sentences(timelineWords(project, seq, transcripts)).map((s, i, all) => ({
-  text: s.text, start: s.start, end: s.end, speaker: s.speaker, words: s.words.length, gap: i ? Math.max(0, s.start - all[i - 1]!.end) : s.start, level: null, reaction: false,
-}));
+export function spokenLines(project: Project, seq: Sequence, transcripts: Transcripts): Line[] {
+  const reactions = timelineReactions(project, seq, transcripts);
+  return sentences(timelineWords(project, seq, transcripts)).map((s, i, all) => ({
+    text: s.text, start: s.start, end: s.end, speaker: s.speaker, words: s.words.length, gap: i ? Math.max(0, s.start - all[i - 1]!.end) : s.start, level: null,
+    reaction: reactionBetween(reactions, s, all[i + 1]),
+  }));
+}
 
 /** Headlines of the clip that is open, then of the moments found so far, then lines from the timeline itself. */
 function fromVideo(candidates: ClipCandidate[], sequenceId: string, lines: Line[]): Idea[] {

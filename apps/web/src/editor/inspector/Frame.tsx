@@ -1,5 +1,5 @@
 /** Where a clip sits in the frame, how it is cut and edged, and what is behind it. */
-import { safeArea, targetPlatforms, type Clip } from '@cutroom/core';
+import { areaFor, type Clip } from '@cutroom/core';
 import { CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Crop, Pipette, RotateCw } from 'lucide-react';
 import { getProject, getSequence, runEdits, useSequence, type Edit } from '../../state/project';
 import { pickColor } from '../../state/view';
@@ -35,7 +35,7 @@ const PLACES = [
 function moveTo(clips: Clip[], title: string, column: -1 | 0 | 1, row: -1 | 0 | 1): void {
   const project = getProject();
   const seq = getSequence();
-  const area = safeArea(seq, targetPlatforms(project));
+  const area = areaFor(project, seq);
   runEdits(`Move to the ${title.toLowerCase()}`, clips.flatMap((clip): Edit[] => {
     const box = restingBox(project, seq, clip);
     if (!box) return [];

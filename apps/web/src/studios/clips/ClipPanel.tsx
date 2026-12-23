@@ -1,11 +1,12 @@
 /** Everything about one finished clip that does not need the timeline. */
-import { allClips, ASPECTS, aspectOf, captionPreset, clipSource, exactFps, facesKnown, sequenceDuration, wordsText, type Clip, type Sequence } from '@cutroom/core';
+import { allClips, ASPECTS, aspectOf, captionPreset, clipSource, exactFps, facesKnown, seamAt, seams, sequenceDuration, wordsText, type Clip, type Sequence } from '@cutroom/core';
 import { CLIP_CTAS, getCta } from '@cutroom/core/marketing';
-import { Captions, Copy, MoreHorizontal, RefreshCw, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
+import { Captions, Copy, MoreHorizontal, RefreshCw, ScanFace, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { captionTimeline } from '../../ai/actions';
 import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
 import { placeText } from '../../editor/panels/transcript/text';
+import { openWho } from '../../editor/who/WhoDialog';
 import { CaptionSample } from '../../kit';
 import { go, projectPath } from '../../lib/router';
 import { ReviewList, useReview } from '../../review';
@@ -18,6 +19,7 @@ import { PostTexts } from './PostTexts';
 import { makeAgain } from './produce';
 import css from './review.module.css';
 import { goTo, setClips } from './state';
+import { useMainVoices } from './WhoSpeaks';
 
 export function openInEditor(sequenceId: string): void {
   run('activate_sequence', { sequenceId });
@@ -78,6 +80,14 @@ function entries(seq: Sequence, made: Made): MenuEntry[] {
 /** Text put there by its job: the headline at the start, or what to do at the end. */
 const textFor = (seq: Sequence, beat: 'hook' | 'cta'): Clip | undefined => allClips(seq).find(({ clip }) => clip.kind === 'text' && clip.beat === beat)?.clip;
 
+/** The height of the headline for the words at the end, unless one picture fills the frame there and two at the start, or the other way round. Then they find a place of their own. */
+function likeHeadline(seq: Sequence, headline: Clip | undefined): { y?: number } {
+  const lines = seams(getProject(), seq, seq);
+  const [end, duration] = [sequenceDuration(seq), 2.6 * exactFps(seq.fps)];
+  const same = headline && !headline.keyframes['transform.y'] && seamAt(lines, headline) === seamAt(lines, { start: end - duration, duration });
+  return same ? { y: headline.transform.y } : {};
+}
+
 function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; made: Made }) {
   const [busy, setBusy] = useState(false);
   const headline = textFor(seq, 'hook');
@@ -87,9 +97,10 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
   const words = wordsText(track?.clips.slice(0, 4).flatMap((c) => c.caption?.words ?? []) ?? []).split(' ').slice(0, 10);
   const seconds = sequenceDuration(seq) / exactFps(seq.fps);
   // There is nothing else to look at while a recording that is only sound plays.
-  const onlySound = useProject((p) => p.assets[moment.assetId]?.kind === 'audio');
-  const y = headline ? { y: headline.transform.y } : {};
-  const add = (text: string, beat: 'hook' | 'cta') => run('add_text', { text, beat, preset: 'native', style: { size: beat === 'hook' ? 62 : 54 }, ...y, ...(beat === 'hook' ? { at: 0, duration: onlySound ? seconds : Math.min(4, seconds) } : { at: Math.max(0, seconds - 2.6), duration: Math.min(2.6, seconds) }) });
+  const source = useProject((p) => p.assets[moment.assetId]);
+  const onlySound = source?.kind === 'audio';
+  const several = useMainVoices(source).length > 1 && !onlySound;
+  const add = (text: string, beat: 'hook' | 'cta') => run('add_text', { text, beat, preset: 'native', style: { size: beat === 'hook' ? 62 : 54 }, ...(beat === 'hook' ? { at: 0, duration: onlySound ? seconds : Math.min(4, seconds) } : { at: Math.max(0, seconds - 2.6), duration: Math.min(2.6, seconds), ...likeHeadline(seq, headline) }) });
   const write = () => {
     setBusy(true);
     captionTimeline().catch(showError).finally(() => setBusy(false));
@@ -106,6 +117,12 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
           </Popover>
         ) : <Button size="sm" busy={busy} icon={<Captions size={13} />} onClick={write}>Write captions</Button>}
       </Part>
+      {several && (
+        <Part title="Who is on screen">
+          <p className={css.hint}>Is somebody shown who does not speak? Say once who is who, and every clip of this recording goes by it.</p>
+          <Button size="sm" icon={<ScanFace size={13} />} onClick={() => openWho(moment.assetId)}>Who is who</Button>
+        </Part>
+      )}
       <Part title="Ending" side={ending && <IconButton size="sm" label="Take the ending off" icon={<X size={13} />} onClick={() => run('delete_clips', { clipIds: [ending.id] })} />}>
         {ending ? <Words clip={ending} label="Ending" /> : (
           <ul className={css.endings}>
@@ -133,11 +150,11 @@ function reshape(seq: Sequence, name: string, aspect: '9:16' | '4:5' | '1:1' | '
   const { width, height } = ASPECTS[aspect]!;
   const pairs = seq.tracks.some((t) => t.role === 'broll' && t.clips.some((c) => c.linkId && c.crop.left + c.crop.right > 0));
   // Whoever is speaking sits somewhere else in a frame of another shape, and two people may fit into it side by side.
-  const { assets } = getProject();
+  const { assets, clip: { recipe } } = getProject();
   const people = allClips(seq).some(({ clip, track }) => track.role === 'main' && clip.fit === 'cover' && clip.assetId && facesKnown(assets[clip.assetId]!, [clipSource(clip, seq.fps)]));
   const done = runTogether(`Make a ${aspect} version`, (o) => {
     run('duplicate_sequence', { sequenceId: seq.id, aspect, name: `${name} ${aspect}` }, o);
-    if (people) run('auto_reframe', pairs ? { both: true } : {}, o);
+    if (people) run('auto_reframe', pairs ? { both: recipe.layout === 'split' ? 'always' : true } : {}, o);
   });
   if (done && pairs && !people) toast('The two pictures were cut for the old shape.', { detail: `Check how they sit in ${width} x ${height}, and change their crop in the editor.` });
 }

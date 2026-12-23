@@ -1,7 +1,7 @@
 /** What people look at while they listen: the picture and the sound wave of a clip without footage. */
 import { changeCard } from '../cards';
 import { fitSize, refScale } from '../layout';
-import { captionHeight, safeArea, targetPlatforms } from '../safe';
+import { areaFor, captionHeight } from '../safe';
 import type { CaptionStyle, Clip, Project, Sequence } from '../types';
 import { textHeight } from './graphics';
 
@@ -21,7 +21,7 @@ interface SoundParts {
 
 /** Shares the room that the headline and the captions leave. */
 export function placeSound(project: Project, seq: Sequence, { headline, captions, back, wave }: SoundParts): void {
-  const area = safeArea(seq, targetPlatforms(project));
+  const area = areaFor(project, seq);
   const one = refScale(seq) / seq.height;
   const top = headline ? headline.transform.y + textHeight(headline, seq) / 2 : -0.5 + (area?.top ?? 0.05);
   const bottom = captions ? captions.y - captionHeight(captions, seq) / 2 : 0.5 - (area?.bottom ?? 0.05);

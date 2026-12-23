@@ -113,6 +113,34 @@ export interface Ask<T> {
   onItems?: (items: unknown[]) => void;
 }
 
+/** A token of the newest models is about three letters. */
+const LETTERS_PER_TOKEN = 3.2;
+const TOKENS_PER_PICTURE = 1600;
+/** Tokens of thinking in front of an answer, which are billed like the answer. How many there will be cannot be known beforehand. */
+const THOUGHT = { low: 500, medium: 1800, high: 4000 } as const;
+/** What `system` costs the first time, when it is kept for the next question, compared with other text. */
+const KEPT = 1.25;
+
+export interface Planned extends Pick<Ask<unknown>, 'system' | 'effort'> {
+  /** What is asked, one question each. They share `system`, which is billed in full only once. */
+  prompts: readonly string[];
+  /** Letters that will go along and are not in them yet. */
+  more?: number;
+  /** How long one answer gets, in letters. */
+  answer: number;
+  /** How many pictures go along with all of them. */
+  pictures?: number;
+}
+
+/** What it costs to ask this, roughly, in dollars. Shown with "about", in front of whoever is going to pay for it. */
+export function askCost({ system, prompts, more = 0, answer, pictures = 0, effort = 'medium' }: Planned): number {
+  if (!prompts.length) return 0;
+  const chosen = useApp.getState().settings?.claudeModel;
+  const { input, output } = CLAUDE_MODELS.find((m) => m.id === chosen) ?? CLAUDE_MODELS[0];
+  const letters = (WRITING_RULES.length + system.length) * KEPT + prompts.reduce((n, prompt) => n + prompt.length, more);
+  return ((letters / LETTERS_PER_TOKEN + pictures * TOKENS_PER_PICTURE) * input + prompts.length * (answer / LETTERS_PER_TOKEN + THOUGHT[effort]) * output) / 1e6;
+}
+
 /** One question whose answer is data in the given shape. */
 export async function ask<T>({ purpose, system, prompt, schema, effort = 'medium', signal, onItems }: Ask<T>): Promise<T> {
   const { schema: shape } = betaZodOutputFormat(schema as never);

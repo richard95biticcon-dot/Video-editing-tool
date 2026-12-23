@@ -1,7 +1,6 @@
 /** The looks a title on a cover can have, in one row: the styles of the project first, then the ready-made ones in the brand's colours. */
-import { changedSettings, coverWith, TITLE_PRESETS, titleStyles, type CoverChange, type CoverTitle, type Project, type Sequence } from '@cutroom/core';
+import { brandStyle, changedSettings, coverWith, TITLE_PRESETS, titleStyles, type CoverChange, type CoverTitle, type Project, type Sequence } from '@cutroom/core';
 import { useMemo } from 'react';
-import { brandStyle } from '../../brandkit';
 import { useProject } from '../../state/project';
 import { Card } from '../panels/parts';
 import { StyledTitle, TitlePicture, useFontLoads } from '../panels/text/TitlePicture';

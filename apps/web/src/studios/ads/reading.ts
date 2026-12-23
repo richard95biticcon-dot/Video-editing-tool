@@ -5,12 +5,13 @@ import { api, ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
-import { getProject, importAssets, run, runTogether } from '../../state/project';
+import { getProject, importAssets, run, runTogether, undo } from '../../state/project';
 import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
 import { asLink, readPage } from './craft/page';
+import { sortFiles } from './craft/sort';
 import { sameLine } from './craft/wording';
 import { doing, getAd } from './state';
-import { askForFacts } from './writer/product';
+import { askForFacts, factsCost } from './writer/product';
 
 export interface Picture {
   url: string;
@@ -57,6 +58,12 @@ export function readText(text: string): void {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const { product } = getAd();
   show({ url: product.url, title: product.name || (lines[0] ?? ''), description: lines.find((l) => l.split(' ').length > 8) ?? '', brand: '', price: /[$€£]\s?\d[\d.,]*/.exec(text)?.[0] ?? '', images: [], rating: /\d[.,]\d\s*(?:\/|out of|stars?|★)?.{0,20}?\(?[\d.,]+\s*(?:reviews|ratings)\)?/i.exec(text)?.[0] ?? '', reviews: lines.filter((l) => /^["“]/.test(l)), text: lines.join('\n').slice(0, 20_000) });
+}
+
+/** What that costs, roughly, in dollars. */
+export function factsPrice(): number {
+  const { page } = useReading.getState();
+  return page ? factsCost(page, getAd().product) : 0;
 }
 
 /** Lets Claude go through the same text. Its facts join the list, with the words each was read from. */
@@ -112,6 +119,13 @@ export async function takeFound(answers: Answers): Promise<void> {
     if (missed) toast(`${plural(missed, 'picture')} could not be fetched.`, { detail: reason?.message ?? results.find((r) => r.skipped.length)?.skipped[0]?.reason ?? 'Save them from the page and drop them here instead.' });
     else toast(`${plural(used, 'fact')} and ${plural(assets.length, 'picture')} added.`, { tone: 'ok', detail: 'Read the facts once: an ad can only say what is true.' });
   });
+}
+
+/** Puts files where they belong and says so: pictures to the product, films to the storyboard, a logo into the brand kit, music under the ads. */
+export function sortIn(assetIds: readonly string[]): void {
+  const { edits, said } = sortFiles(getProject(), assetIds);
+  const done = !edits.length || runTogether('Sort the files', (o) => { for (const { name, input } of edits) run(name, input as never, o); });
+  if (done && said.length) toast(assetIds.length === 1 ? 'Added.' : `${plural(assetIds.length, 'file')} added and sorted.`, { tone: 'ok', detail: said.join(' '), life: 9000, ...(edits.length ? { action: { label: 'Undo', run: undo } } : {}) });
 }
 
 /** Adds pictures of the product, `first` for a new main picture. */

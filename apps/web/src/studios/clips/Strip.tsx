@@ -1,11 +1,11 @@
 import type { Asset, ClipCandidate, TranscriptWord } from '@cutroom/core';
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { placeText } from '../../editor/panels/transcript/text';
 import { dragPointer } from '../../lib/pointer';
 import { endLive } from '../../state/project';
 import { setEdge, trim } from './edits';
 import { Film, Needle, useWidth } from './Film';
-import { snapToWord, stepEdge, type Line } from './moments';
+import { placesOf, snapTo, stepEdge, wholeLines, type Line } from './moments';
 import { seekStage } from './playback';
 import css from './strip.module.css';
 
@@ -14,13 +14,14 @@ const windowFor = ({ start, end }: ClipCandidate, duration: number) => {
   return { from: Math.max(0, start - room), to: Math.min(duration, end + room) };
 };
 
-/** The moment on a strip of film and sound, with a bit of what lies around it. Both ends can be dragged; they snap to words. */
+/** The moment on a strip of film and sound, with a bit of what lies around it. Both ends can be dragged; they snap to words and laughs. */
 export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: ClipCandidate; words: TranscriptWord[]; lines: Line[] }) {
   const { id, start, end, opening } = moment;
   const box = useRef<HTMLDivElement>(null);
   const width = useWidth(box);
   const [dragging, setDragging] = useState(false);
   const [view, setView] = useState(() => windowFor(moment, asset.duration));
+  const places = useMemo(() => placesOf(words, lines), [words, lines]);
 
   // The view stands still during a drag, and moves on afterwards when an end has come close to its edge.
   useEffect(() => {
@@ -45,7 +46,7 @@ export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: C
       start: () => setDragging(true),
       move: ({ x: at, event }) => {
         const wanted = Math.min(view.to, Math.max(view.from, timeAt(at) - grab));
-        const seconds = event.altKey ? wanted : snapToWord(words, edge, wanted);
+        const seconds = event.altKey ? wanted : snapTo(places, edge, wanted);
         trim(id, edge, seconds, lines);
         seekStage(edge === 'start' ? seconds : Math.max(0, seconds - 0.05));
       },
@@ -57,7 +58,7 @@ export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: C
     if (!direction) return;
     event.preventDefault();
     event.stopPropagation();
-    setEdge(id, edge, stepEdge(event.shiftKey ? lines : words, edge, moment[edge], direction), lines);
+    setEdge(id, edge, stepEdge(event.shiftKey ? wholeLines(lines) : places, edge, moment[edge], direction), lines);
   };
   const handle = (edge: 'start' | 'end') => (
     <button

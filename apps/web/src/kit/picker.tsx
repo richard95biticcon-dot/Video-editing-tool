@@ -8,6 +8,7 @@ import { pickAndImport, reportImport } from '../state/uploads';
 import { Button, Dialog, Empty, IconButton, Input, Segmented } from '../ui';
 import { useDrop } from './drop';
 import css from './kit.module.css';
+import { PlayAsset } from './PlayAsset';
 import { Thumb } from './Thumb';
 
 const ACCEPT: Partial<Record<AssetKind, string>> = { video: 'video/*,.mkv,.mov,.mxf,.avi,.webm', audio: 'audio/*', image: 'image/*', lut: '.cube', font: '.ttf,.otf,.woff2' };
@@ -19,7 +20,7 @@ export interface PickOptions {
   about?: string;
   kinds: AssetKind[];
   multiple?: boolean;
-  /** Given to files uploaded from here. */
+  /** Given to files uploaded from here. What has it already is offered first. */
   role?: AssetRole;
   /** Leaves out media that cannot work, e.g. videos without sound. */
   fits?: (asset: Asset) => boolean;
@@ -37,6 +38,9 @@ export function pickAssets(options: PickOptions): Promise<string[]> {
 
 export const pickAsset = async (options: Omit<PickOptions, 'multiple'>): Promise<string | null> => (await pickAssets(options))[0] ?? null;
 
+/** What was filed as something else comes last: seven takes of a voice are hardly ever the music somebody looks for. */
+const fitsRole = (asset: Asset, role: AssetRole | undefined): number => (!role || asset.role === role ? 0 : asset.role ? 2 : 1);
+
 export function AssetPicker() {
   const open = usePicker((s) => s.open);
   return open ? <PickerDialog key={open.title} {...open} /> : null;
@@ -47,7 +51,7 @@ function PickerDialog({ title, about, kinds, multiple, role, fits, answer }: Pic
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<AssetKind | 'all'>('all');
   const [chosen, setChosen] = useState<string[]>([]);
-  const all = useMemo(() => Object.values(assets).filter((a) => kinds.includes(a.kind) && (!fits || fits(a))).sort((a, b) => b.createdAt - a.createdAt), [assets, kinds, fits]);
+  const all = useMemo(() => Object.values(assets).filter((a) => kinds.includes(a.kind) && a.status !== 'error' && (!fits || fits(a))).sort((a, b) => fitsRole(a, role) - fitsRole(b, role) || b.createdAt - a.createdAt), [assets, kinds, fits, role]);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = all.filter((a) => (kind === 'all' || a.kind === kind) && words.every((w) => `${a.name} ${a.tags.join(' ')} ${a.description ?? ''} ${a.role ?? ''}`.toLowerCase().includes(w)));
   const take = (ids: string[]) => (multiple ? setChosen((c) => [...c, ...ids.filter((id) => !c.includes(id))]) : ids[0] && answer([ids[0]]));
@@ -79,10 +83,13 @@ function PickerDialog({ title, about, kinds, multiple, role, fits, answer }: Pic
         {shown.map((asset) => {
           const on = chosen.includes(asset.id);
           return (
-            <button key={asset.id} type="button" className={css.card} data-on={on || undefined} disabled={asset.status === 'error' || asset.status === 'offline'} onClick={() => (on ? setChosen(chosen.filter((id) => id !== asset.id)) : take([asset.id]))}>
-              <Thumb asset={asset} className={css.cardThumb}>{on && <i className={css.tick}><Check size={12} strokeWidth={3} /></i>}</Thumb>
-              <span title={asset.name}>{asset.name}</span>
-            </button>
+            <span key={asset.id} className={css.cardBox}>
+              <button type="button" className={css.card} data-on={on || undefined} disabled={asset.status === 'offline'} onClick={() => (on ? setChosen(chosen.filter((id) => id !== asset.id)) : take([asset.id]))}>
+                <Thumb asset={asset} className={css.cardThumb}>{on && <i className={css.tick}><Check size={12} strokeWidth={3} /></i>}</Thumb>
+                <span title={asset.name}>{asset.name}</span>
+              </button>
+              {asset.kind === 'audio' && asset.status === 'ready' && <span className={css.cardPlay}><PlayAsset asset={asset} /></span>}
+            </span>
           );
         })}
         {!shown.length && (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateScene, type Layer } from '../evaluate';
 import { undo } from '../history';
-import { captionHeight, safeArea, targetPlatforms } from '../safe';
+import { areaFor, captionHeight } from '../safe';
 import { checkSequence, clipEnd, sequenceDuration } from '../timeline';
 import type { Clip, Sequence } from '../types';
 import { clone } from '../util';
@@ -327,7 +327,7 @@ describe('copies in another shape', () => {
     const text = copy.tracks.flatMap((t) => t.clips).find((c) => c.text?.text.startsWith('Just'))!;
     const bottom = text.transform.y + textHeight(text, copy) / 2;
     expect(bottom).toBeLessThan(style.y - captionHeight(style, copy) / 2);
-    expect(bottom).toBeLessThan(0.5 - safeArea(copy, targetPlatforms(e.project))!.bottom);
+    expect(bottom).toBeLessThan(0.5 - areaFor(e.project, copy)!.bottom);
     expect(style.y).toBeLessThan(captions.y);
   });
 

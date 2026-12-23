@@ -2,7 +2,7 @@
 import type { AdAngle, Project } from '@cutroom/core';
 import { getAngle, type Awareness } from '@cutroom/core/marketing';
 import { z } from 'zod';
-import { ask } from '../../../ai/claude';
+import { ask, askCost } from '../../../ai/claude';
 import { sameLine } from '../craft/wording';
 import { ANGLE_LIST, angleCraft, awarenessGuide, factSheet, stageText } from './craft';
 
@@ -42,8 +42,26 @@ export function readAngle(item: unknown, audiences: readonly { id: string; name:
   };
 }
 
-export async function askForAngles({ project, stage, count, wish }: { project: Pick<Project, 'ad' | 'brand'>; stage: Awareness; count: number; wish?: string }, { signal, onAngle }: { signal: AbortSignal; onAngle: (angle: AngleDraft) => void }): Promise<number> {
-  const { angles, product } = project.ad;
+export interface AngleWish {
+  project: Pick<Project, 'ad' | 'brand'>;
+  stage: Awareness;
+  count: number;
+  wish?: string;
+}
+
+const promptFor = ({ project, stage, count, wish }: AngleWish): string => {
+  const { angles } = project.ad;
+  return [
+    factSheet(project), stageText(stage),
+    angles.length ? `These are there already. Find others:\n${angles.map((a) => `- ${a.title}: ${a.premise}`).join('\n')}` : '',
+    wish?.trim() ? `The person adds: ${wish.trim()}` : '', `Write ${count} angles.`,
+  ].filter(Boolean).join('\n\n');
+};
+
+export const anglesCost = (wish: AngleWish): number => askCost({ system: SYSTEM, prompts: [promptFor(wish)], answer: wish.count * 480 });
+
+export async function askForAngles(wish: AngleWish, { signal, onAngle }: { signal: AbortSignal; onAngle: (angle: AngleDraft) => void }): Promise<number> {
+  const { angles, product } = wish.project.ad;
   const seen = new Set(angles.map((a) => sameLine(a.title)));
   let done = 0;
   const take = (items: unknown[]) => {
@@ -55,12 +73,7 @@ export async function askForAngles({ project, stage, count, wish }: { project: P
       onAngle(found);
     }
   };
-  const prompt = [
-    factSheet(project), stageText(stage),
-    angles.length ? `These are there already. Find others:\n${angles.map((a) => `- ${a.title}: ${a.premise}`).join('\n')}` : '',
-    wish?.trim() ? `The person adds: ${wish.trim()}` : '', `Write ${count} angles.`,
-  ].filter(Boolean).join('\n\n');
-  const reply = await ask({ purpose: 'ads-angles', system: SYSTEM, prompt, schema, signal, onItems: take });
+  const reply = await ask({ purpose: 'ads-angles', system: SYSTEM, prompt: promptFor(wish), schema, signal, onItems: take });
   take(reply.angles);
   return done;
 }

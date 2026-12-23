@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'vitest';
+import { Editor } from './commands/testing';
+import { contrast } from './contrast';
+import { emptyBrand, makeAsset, makeProject } from './defaults';
+import { behindWords, groundFor, inkFor } from './legible';
+import { DEFAULT_TEXT_STYLE } from './textStyles';
+import { tonesOf } from './tones';
+import type { Asset, TextStyle, Tones } from './types';
+
+type Rgba = [number, number, number, number];
+
+/** A picture painted by a function, for ones small enough to reason about. */
+function paint(size: number, color: (x: number, y: number) => Rgba) {
+  const data = new Uint8ClampedArray(size * size * 4);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) data.set(color(x, y), (y * size + x) * 4);
+  return { data, width: size, height: size };
+}
+const NONE: Rgba = [0, 0, 0, 0];
+const WHITE: Rgba = [255, 255, 255, 255];
+const NAVY: Rgba = [20, 33, 61, 255];
+const RED: Rgba = [217, 72, 15, 255];
+const disc = (x: number, y: number, r: number) => Math.hypot(x - 29.5, y - 29.5) < r;
+
+describe('the colour behind a logo', () => {
+  const project = { ...makeProject('x', 'edit'), brand: { ...emptyBrand(), colors: ['#ffffff', '#14213d', '#fca311'] } };
+  const ground = (picture: ReturnType<typeof paint>, wanted: string) => groundFor(tonesOf(picture), wanted, project);
+
+  it('is the wanted one when the logo shows on it', () => {
+    expect(ground(paint(60, (x, y) => (disc(x, y, 24) ? WHITE : NONE)), '#14213d')).toBe('#14213d');
+  });
+
+  it('is another one of the brand when it does not', () => {
+    // White on orange, and navy on navy.
+    expect(ground(paint(60, (x, y) => (disc(x, y, 24) ? WHITE : NONE)), '#fca311')).toBe('#14213d');
+    expect(ground(paint(60, (x, y) => (disc(x, y, 24) ? NAVY : NONE)), '#14213d')).toBe('#ffffff');
+  });
+
+  it('goes by the outline: what is inside of a logo may have the colour of the ground', () => {
+    expect(ground(paint(60, (x, y) => (disc(x, y, 14) ? WHITE : disc(x, y, 24) ? RED : NONE)), '#ffffff')).toBe('#ffffff');
+  });
+
+  it('is the paper a logo was saved on, or that would stand there as a box', () => {
+    expect(ground(paint(60, (x, y) => (disc(x, y, 24) ? RED : [250, 249, 246, 255])), '#14213d')).toBe('#faf9f6');
+  });
+
+  it('sees the outline of a logo that fills its file to the edge', () => {
+    expect(tonesOf(paint(40, (x, y) => (x + y < 40 ? NAVY : NONE))).rim!.map((r) => r.color)).toEqual(['#14213d']);
+  });
+
+  it('is the best there is for a logo in many colours', () => {
+    const many = paint(60, (x, y) => (!disc(x, y, 24) ? NONE : x < 30 ? WHITE : NAVY));
+    expect(['#fca311', '#14213d', '#ffffff']).toContain(ground(many, '#14213d'));
+  });
+});
+
+const style = (fields: Partial<TextStyle> = {}): TextStyle => ({ ...DEFAULT_TEXT_STYLE, ...fields });
+const brand = { light: '#ffffff', dark: '#1d3b2a' };
+const CREAM = '#f5eede';
+
+describe('letters that can be read', () => {
+  it('leaves words alone that can be read already', () => {
+    expect(inkFor(style(), { colors: ['#101010'], calm: true }, brand)).toBeNull();
+    // They stand on a label of their own, or are held together by an outline.
+    expect(inkFor(style({ box: { mode: 'line', color: '#ffffff', padX: 20, padY: 10, radius: 12 }, fill: '#101010', accent: '#101010' }), { colors: [], calm: false }, brand)).toBeNull();
+    expect(inkFor(style({ stroke: { color: '#000000', width: 10 } }), { colors: [CREAM], calm: true }, brand)).toBeNull();
+  });
+
+  it('writes in the dark colour of the brand on something bright, without a shadow', () => {
+    expect(inkFor(style(), { colors: [CREAM], calm: true }, brand)).toEqual({ fill: '#1d3b2a', accent: '#1d3b2a', shadow: { enabled: false } });
+  });
+
+  it('draws an outline where it is busy, where it moves and where nobody knows', () => {
+    for (const behind of [{ colors: [], calm: false }, { colors: ['#101010', CREAM], calm: true }]) expect(inkFor(style({ size: 90 }), behind, brand)).toMatchObject({ fill: '#ffffff', stroke: { color: '#000000', width: 8 } });
+    // Small print would be eaten by an outline.
+    expect(inkFor(style({ size: 26 }), { colors: [], calm: false }, brand)).toMatchObject({ box: { mode: 'line' } });
+  });
+
+  it('puts letters on a button that can be told from the button', () => {
+    const button = style({ fill: '#101010', accent: '#101010', box: { mode: 'block', color: '#1d3b2a', padX: 70, padY: 30, radius: 999 } });
+    const ink = inkFor(button, { colors: [CREAM], calm: true }, brand)!;
+    expect(contrast(ink.fill!, '#1d3b2a')).toBeGreaterThan(4.5);
+    expect(ink.stroke).toBeUndefined();
+  });
+});
+
+describe('what lies behind words', () => {
+  const dash = (n: number) => '------'.repeat(n);
+  /** Black at the top, cream below. */
+  const cap: Tones = { colors: '101010'.repeat(24) + 'f5eede'.repeat(40), busy: '0'.repeat(64) };
+
+  function lab(tones?: Tones, extra: Partial<Asset> = {}) {
+    const e = new Editor();
+    const shot = makeAsset({ id: 'ast_shot', kind: 'image', name: 'shot.png', width: 1080, height: 1920, ...(tones ? { tones } : {}), ...extra });
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_shot: shot } };
+    const words = (y: number, at = 0) => {
+      const { clipId } = e.run<{ clipId: string }>('add_text', { text: 'Hello you', at, duration: 2, y });
+      const track = e.seq.tracks.find((t) => t.clips.some((c) => c.id === clipId))!;
+      return behindWords(e.project, e.seq, track.clips.find((c) => c.id === clipId)!, track);
+    };
+    return { e, words };
+  }
+
+  it('is the part of the picture they stand on', () => {
+    const { e, words } = lab(cap);
+    e.run('add_clip', { assetId: 'ast_shot', at: 0, duration: 5 });
+    expect(words(-0.35)).toEqual({ colors: ['#101010'], calm: true });
+    expect(words(0.2)).toEqual({ colors: ['#f5eede'], calm: true });
+  });
+
+  it('follows a picture that was moved and made larger', () => {
+    const { e, words } = lab(cap);
+    const { clipId } = e.run<{ clipId: string }>('add_clip', { assetId: 'ast_shot', at: 0, duration: 5 });
+    e.run('set_clip', { clipIds: [clipId], scale: 2, y: 0.4 });
+    expect(words(0).colors).toEqual(['#101010']);
+  });
+
+  it('looks through a cut-out at what is below', () => {
+    const { e, words } = lab({ colors: dash(32) + '101010'.repeat(32), busy: '0'.repeat(64), rim: [] }, { hasAlpha: true });
+    e.run('add_solid', { color: '#f5eede', at: 0, duration: 5, role: 'main' });
+    e.run('add_clip', { assetId: 'ast_shot', at: 0, duration: 5, role: 'broll' });
+    expect(words(-0.25)).toEqual({ colors: ['#f5eede'], calm: true });
+    expect(words(0.25).colors).toEqual(['#101010']);
+  });
+
+  it('is nothing anybody could rely on over a film, or over a picture nobody has looked at', () => {
+    const { e, words } = lab();
+    e.run('add_clip', { assetId: 'ast_tall', at: 0, duration: 3 });
+    e.run('add_clip', { assetId: 'ast_shot', at: 3, duration: 3 });
+    expect(words(0, 0.5).calm).toBe(false);
+    expect(words(0, 3.5).calm).toBe(false);
+  });
+
+  it('counts every shot the words are shown over', () => {
+    const { e, words } = lab(cap);
+    e.run('add_clip', { assetId: 'ast_shot', at: 0, duration: 1 });
+    e.run('add_solid', { color: '#ffffff', at: 1, duration: 3, role: 'main' });
+    expect(words(-0.35).colors).toEqual(['#101010', '#ffffff']);
+  });
+});

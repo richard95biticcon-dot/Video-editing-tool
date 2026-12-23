@@ -48,7 +48,7 @@ const ALWAYS = [
 ];
 const STUDIO: Record<ProjectKind, string[]> = {
   ad: ['get_studio', 'read_web_page', 'set_product', 'add_angles', 'add_hooks', 'add_script', 'edit_beats', 'build_ads'],
-  clip: ['get_studio', 'add_candidates', 'set_clip_settings', 'build_clips', 'auto_reframe', 'punch_ins'],
+  clip: ['get_studio', 'add_candidates', 'set_clip_settings', 'build_clips', 'auto_reframe', 'set_face', 'punch_ins'],
   edit: ['set_motion', 'set_color', 'auto_reframe'],
 };
 

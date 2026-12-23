@@ -87,4 +87,17 @@ describe('the opening', () => {
     expect(film.found('fade-in')).toHaveLength(1);
     expect(film.fix('fade-in')).toEqual([]);
   });
+
+  it('shows the first line from the first frame, which many people see as a still picture', () => {
+    const film = new Film('clip');
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 5 });
+    const { clipId } = film.run('add_text', { text: 'Nothing sticks', at: 0, duration: 3, in: { id: 'fade' } });
+    expect(film.found('fade-in')).toEqual([]);
+    expect(film.found('late-line')).toMatchObject([{ severity: 'tip', clipIds: [clipId], fix: { label: 'Show it from the first frame' } }]);
+    expect(film.fix('late-line')).toEqual([]);
+    // With a cover of its own the feed shows that.
+    film.run('set_motion', { clipIds: [clipId as string], in: { id: 'fade' } });
+    film.run('set_cover', { at: 2 });
+    expect(film.found('late-line')).toEqual([]);
+  });
 });

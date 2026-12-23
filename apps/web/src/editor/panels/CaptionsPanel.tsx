@@ -1,5 +1,5 @@
 import {
-  captionCues, captionHeight, captionPreset, captionsCovered, keepSafe, parseSubtitles, safeArea, targetPlatforms, toSrt, toVtt, wordsText, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
+  areaFor, captionCues, captionPlace, captionPreset, captionsCovered, captionsInTheWay, parseSubtitles, toSrt, toVtt, wordsText, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
 } from '@cutroom/core';
 import { Captions, Ellipsis, FileUp } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
@@ -22,10 +22,11 @@ import { useHeard } from './transcript/heard';
 const SAMPLE = ['Two', 'years', 'ago', 'I', 'nearly', 'closed'];
 const AT_ONCE = 1000;
 
-/** Where captions have to go to be clear of the buttons that the apps draw. Null when they already are. */
-function clearHeight(seq: Sequence, project: Pick<Project, 'kind' | 'ad'>, style: CaptionStyle): number | null {
-  const area = safeArea(seq, targetPlatforms(project));
-  return captionsCovered(style, seq, area) ? Math.round(keepSafe(style.y, captionHeight(style, seq), area) * 1000) / 1000 : null;
+/** What is wrong with the place where captions stand, if anything. */
+function badPlace(project: Project, seq: Sequence, track: Track): string | null {
+  if (captionsCovered(track.captionStyle!, seq, areaFor(project, seq))) return 'The apps draw their buttons there.';
+  const covers = captionsInTheWay(project, seq, track);
+  return covers > 0.15 && captionsInTheWay(project, seq, track, captionPlace(project, seq, track)) < covers - 0.1 ? 'They lie on a face or on other words.' : null;
 }
 
 /** Replaces the captions with those of a subtitle file. The look stays, or is `preset` when there were none, or a saved one. */
@@ -35,11 +36,7 @@ async function importFrom(file: File, preset?: string, own?: ShelfItemOf<'captio
   const write = (o: RunOptions) => {
     for (let i = 0; i < lines.length; i += AT_ONCE) run('write_captions', { lines: lines.slice(i, i + AT_ONCE), replace: i === 0, ...(preset ? { preset } : {}) }, o);
   };
-  const done = own ? await captionsIn(own, 'Import subtitles', write) : runTogether('Import subtitles', (o) => {
-    write(o);
-    const y = preset ? clearHeight(getSequence(), getProject(), captionTrack(getSequence())!.captionStyle!) : null;
-    if (y !== null) run('set_caption_style', { style: { y } }, o);
-  });
+  const done = own ? await captionsIn(own, 'Import subtitles', write) : runTogether('Import subtitles', write);
   if (done) toast(`${plural(lines.length, 'caption')} imported.`, { tone: 'ok' });
 }
 
@@ -150,8 +147,7 @@ const percent = { min: -45, max: 45, step: 1, digits: 0, unit: '%' } as const;
 
 function Look({ track }: { track: Track }) {
   const seq = useSequence((s) => s);
-  const kind = useProject((p) => p.kind);
-  const ad = useProject((p) => p.ad);
+  const project = useProject((p) => p);
   const style = track.captionStyle ?? captionPreset('punch');
   const yours = useShelf('caption');
   /** The number while the slider is held. Laying out hundreds of captions waits until it is let go. */
@@ -162,7 +158,7 @@ function Look({ track }: { track: Track }) {
     return said.length >= 4 ? said.slice(0, 8) : SAMPLE;
   }, [track.clips]);
   const change = (fields: Partial<CaptionStyle>) => liveEdit(`captions ${Object.keys(fields).join()}`, [{ name: 'set_caption_style', input: { style: fields } }]);
-  const clear = clearHeight(seq, { kind, ad }, style);
+  const wrong = useMemo(() => badPlace(project, seq, track), [project, seq, track]);
   const boxed = style.animation === 'box';
   return (
     <PanelBody>
@@ -177,7 +173,7 @@ function Look({ track }: { track: Track }) {
         </Row>
         <Row label="Size"><SliderNumber label="Caption size" min={24} max={180} step={1} digits={0} value={style.size} onChange={(size) => change({ size })} onDone={endLive} /></Row>
         <Row label="Height" title="Up and down from the middle of the picture"><SliderNumber label="Caption height" {...percent} value={Math.round(style.y * 100)} onChange={(y) => change({ y: y / 100 })} onDone={endLive} /></Row>
-        {clear !== null && <p className={css.covered}>The apps draw their buttons there. <Button size="sm" onClick={() => run('set_caption_style', { style: { y: clear } })}>Move clear of them</Button></p>}
+        {wrong && <p className={css.covered}>{wrong} <Button size="sm" onClick={() => run('place_captions', {})}>Put them in the clear</Button></p>}
         <Row label="Text"><ColorField label="Text colour" value={style.fill} onChange={(fill) => change({ fill })} onDone={endLive} /></Row>
         {style.animation !== 'none' && <Row label={boxed ? 'Word box' : 'Spoken word'}><ColorField label={boxed ? 'Colour of the box behind the spoken word' : 'Colour of the spoken word'} value={boxed ? style.activeBox : style.activeColor} onChange={(color) => change(boxed ? { activeBox: color } : { activeColor: color })} onDone={endLive} /></Row>}
         <BySpeaker track={track} />

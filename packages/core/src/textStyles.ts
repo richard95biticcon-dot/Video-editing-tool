@@ -1,4 +1,22 @@
+import type { z } from 'zod';
+import type { textStyle } from './commands/schemas';
+import { nearestWeight } from './fonts';
 import type { TextStyle } from './types';
+
+/** What a change of the look may name. */
+export type StyleChanges = z.output<typeof textStyle>;
+
+/** Merges a partial style, including its nested stroke, shadow and box. */
+export function mergeStyle<T extends TextStyle>(base: T, changes: StyleChanges & Record<string, unknown>): T {
+  const { stroke: s, shadow, box, ...rest } = changes;
+  const out = { ...base, ...Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)) } as T;
+  if (s) out.stroke = { ...base.stroke, ...s };
+  if (shadow) out.shadow = { ...base.shadow, ...shadow };
+  if (box) out.box = { ...base.box, ...box };
+  if (changes.fillTo === null) delete out.fillTo;
+  if (changes.font || changes.weight) out.weight = nearestWeight(out.font, out.weight);
+  return out;
+}
 
 export const DEFAULT_TEXT_STYLE: TextStyle = {
   font: 'Montserrat',

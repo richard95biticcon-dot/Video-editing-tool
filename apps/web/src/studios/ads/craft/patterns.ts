@@ -186,6 +186,8 @@ export function conditionOf(patternId: string | null, line: number, facts: Facts
 /** What to keep in mind with a pattern, whichever line is used. */
 export const ruleOfPattern = (patternId: string): string | null => BEHIND[patternId]?.[1] ?? null;
 
+/** Anybody can say it, over any picture. */
+export const isFreeLine = (patternId: string, line: number, facts: Facts): boolean => letterOf(patternId, line, facts) === 'a';
 export const suggestable = (patternId: string, line: number, facts: Facts): boolean => letterOf(patternId, line, facts) !== 'x';
 
 // ---------------------------------------------------------------------------------------------------------------------

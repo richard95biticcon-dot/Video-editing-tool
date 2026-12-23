@@ -1,5 +1,5 @@
 /** The people heard in a script: what they are called, their colour, and how much they say. */
-import { freeColor, personNamed, type Project } from '@cutroom/core';
+import { freeColor, personNamed, type Project, type Range } from '@cutroom/core';
 import type { Span, SpokenWord } from './text';
 
 export interface Voice {
@@ -29,6 +29,20 @@ export function voicesIn(project: Pick<Project, 'people'>, words: readonly Spoke
     if (!voice.files.includes(assetId)) voice.files.push(assetId);
   }
   return [...out.values()];
+}
+
+/** Seconds that are enough to know a voice by. */
+const SAMPLE = 6;
+
+/** Where somebody is heard for the longest time without a break, in the words of one recording. */
+export function sampleOf(words: readonly SpokenWord[], name: string): Range | null {
+  let best: Range | null = null;
+  let now: Range | null = null;
+  for (const { speaker, start, end } of words) {
+    now = speaker !== name ? null : now && start - now.end < 1 ? { start: now.start, end } : { start, end };
+    if (now && (!best || now.end - now.start > best.end - best.start)) best = now;
+  }
+  return best && { start: best.start, end: Math.min(best.end, best.start + SAMPLE) };
 }
 
 /** Recordings in which nobody has a name or a number, as when a single person talks. */

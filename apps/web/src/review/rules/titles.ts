@@ -1,13 +1,14 @@
 /** Can the text on screen be read, everywhere it will run? */
 import {
-  TITLE_PRESETS, captionHeight, cardFields, cardGround, cardSeconds, cardSize, cardTexts, clipEnd, fieldsInUse, groundUnder, keepSafe, refScale, sourceSpan, standing, type CardField, type Clip, type Sequence, type Track,
+  TITLE_PRESETS, behindWords, captionBand, cardFields, cardGround, cardSeconds, cardTexts, clipEnd, contrast, fieldsInUse, groundUnder, keepSafe, overlap, readableOn, sourceSpan, standing,
+  type Box, type CardField, type Clip, type Track,
 } from '@cutroom/core';
-import { contrast, readableOn } from '../../brandkit/colors';
 import type { Edit } from '../../state/project';
+import { arrangeCard, atEdge, cardOf, drawnThere, hidesFace, putRight } from '../clear';
 import { captionStyleOf, during, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
-import { layersOf, type Layer } from '../layers';
-import { lasts, listed, plain, quote } from '../say';
+import { boxOf, layersOf, type Layer } from '../layers';
+import { lasts, plain, quote } from '../say';
 import { isMissingShot } from './media';
 import { isDrawn, visible } from './picture';
 
@@ -24,6 +25,9 @@ interface Title {
 
 export const needed = (words: number): number => 0.3 + 0.22 * words;
 const comfortable = (words: number): number => Math.round((0.6 + 0.3 * words) * 10) / 10;
+
+/** Of the smaller of two things, this much may lie on the other one before it shows. */
+const TOUCHING = 0.08;
 
 /** The words on most graphics are about this large. */
 const CARD_LETTERS = 44;
@@ -49,78 +53,61 @@ export interface Written extends Title {
 
 export const allWritten = (c: Context, layers = layersOf(c)): Written[] => layers.flatMap((layer) => (isMissingShot(layer) ? [] : titleOf(layer).map((title) => ({ ...title, size: title.size * layer.scale, layer }))));
 
-/** A close enough guess at the size of a title or a graphic, as fractions of the frame. The renderer measures the real thing. */
-export function textBox(clip: Clip, seq: Pick<Sequence, 'width' | 'height'>): { width: number; height: number } {
-  if (clip.card) {
-    const { width, height } = cardSize(clip.card, seq);
-    return { width: (width / seq.width) * clip.transform.scale, height: (height / seq.height) * clip.transform.scale };
-  }
-  const { text, style, width } = clip.text!;
-  const scale = refScale(seq);
-  const letter = style.size * scale * (style.uppercase ? 0.66 : 0.54);
-  const perLine = Math.max(1, Math.floor((width * seq.width) / letter));
-  const lines = text.split('\n').map(plain);
-  const rows = lines.reduce((n, line) => n + Math.max(1, Math.ceil(line.length / perLine)), 0);
-  const longest = Math.max(...lines.map((line) => Math.min(line.length, perLine)));
-  const [padX, padY] = style.box.mode === 'none' ? [0, 0] : [style.box.padX * 2 * scale, style.box.padY * 2 * scale];
-  return { width: ((longest * letter + padX) / seq.width) * clip.transform.scale, height: ((rows * style.size * style.lineHeight * scale + padY) / seq.height) * clip.transform.scale };
-}
-
-/** From the point that a text hangs on to its middle, as fractions of the frame. */
-function fromPin(clip: Clip, seq: Pick<Sequence, 'width' | 'height'>): { x: number; y: number } {
-  const { width, height } = textBox(clip, seq);
-  const [x, y] = clip.text?.pin ?? [0.5, 0.5];
-  return { x: (0.5 - x) * width, y: (0.5 - y) * height };
-}
-const middleOf = (clip: Clip, seq: Pick<Sequence, 'width' | 'height'>): number => clip.transform.y + fromPin(clip, seq).y;
-
-export const move = (clip: Clip, y: number): Edit => ({ name: 'set_clip', input: { clipIds: [clip.id], y: Math.round(y * 1000) / 1000 } });
-export const canMove = (clip: Clip): boolean => !clip.keyframes['transform.y'];
+/** Around its middle, as fractions of the frame. */
+const upDown = (c: Context, { cy, height }: Box): { y: number; height: number } => ({ y: cy / c.seq.height - 0.5, height: height / c.seq.height });
 
 const underButtons: Rule = (c) => {
   if (!c.area || !(c.short || c.seq.placement)) return [];
   return titles(c).flatMap(({ clip, track, text }): Finding[] => {
-    const y = middleOf(clip, c.seq);
-    const safe = keepSafe(y, textBox(clip, c.seq).height, c.area);
+    const box = boxOf(c, clip);
+    if (!box) return [];
+    const { y, height } = upDown(c, box);
+    const safe = keepSafe(y, height, c.area);
     if (Math.abs(safe - y) <= 0.012) return [];
     return [{
-      id: `under-buttons:${clip.id}`, severity: 'problem', area: 'text', title: 'Text sits under the app\'s own buttons', at: c.seconds(clip.start), clipIds: [clip.id],
-      detail: `${quote(text)} is too ${safe < y ? 'low' : 'high'}. ${listed(c.apps)} ${c.apps.length > 1 ? 'draw' : 'draws'} ${safe < y ? 'the caption and buttons' : 'a menu'} there.`,
-      ...(canMove(clip) ? c.fix(safe < y ? 'Move it up' : 'Move it down', [move(clip, clip.transform.y + safe - y)], [track]) : {}),
+      ...atEdge(c), id: `under-buttons:${clip.id}`, area: 'text', at: c.seconds(clip.start), clipIds: [clip.id],
+      detail: `${quote(text)} is too ${safe < y ? 'low' : 'high'}. ${drawnThere(c, safe < y)}`, ...putRight(c, { clip, track }),
     }];
   });
 };
 
-const offFrame: Rule = (c) => titles(c).flatMap(({ clip, text }): Finding[] => {
-  const box = textBox(clip, c.seq);
-  const pin = fromPin(clip, c.seq);
-  const [x, y] = [clip.transform.x + pin.x, clip.transform.y + pin.y];
+const offFrame: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Finding[] => {
+  const box = boxOf(c, clip);
+  if (!box) return [];
+  const [x, y] = [box.cx / c.seq.width - 0.5, box.cy / c.seq.height - 0.5];
+  const [width, height] = [box.width / c.seq.width, box.height / c.seq.height];
   // Widths are a guess, so only what is clearly outside counts. A line that runs across the picture is meant to be longer than it.
-  if ((clip.text?.width ?? 0) > 1 || (Math.abs(x) + box.width / 2 <= 0.56 && Math.abs(y) + box.height / 2 <= 0.52)) return [];
-  return [{ id: `off-frame:${clip.id}`, severity: 'problem', area: 'text', title: 'Text runs off the frame', at: c.seconds(clip.start), clipIds: [clip.id], detail: `Part of ${quote(text)} is outside the picture. Make it smaller, shorten it or move it in.` }];
+  if ((clip.text?.width ?? 0) > 1 || (Math.abs(x) + width / 2 <= 0.56 && Math.abs(y) + height / 2 <= 0.52)) return [];
+  const card = cardOf(c, clip);
+  return [{
+    id: `off-frame:${clip.id}`, severity: 'problem', area: 'text', title: 'Text runs off the frame', at: c.seconds(clip.start), clipIds: [clip.id], detail: `Part of ${quote(text)} is outside the picture. Make it smaller, shorten it or move it in.`,
+    ...(card ? arrangeCard(c, card) : {}),
+  }];
 });
 
 /** Titles that lie on the captions: neither can be read. */
 const onCaptions: Rule = (c) => {
   const captions = c.shown.filter(({ clip }) => clip.caption);
   return titles(c).flatMap(({ clip, track, text }): Finding[] => {
-    const box = textBox(clip, c.seq);
-    const middle = middleOf(clip, c.seq);
-    const hit = during(captions, clip.start, clipEnd(clip)).find((caption) => {
-      const style = captionStyleOf(caption);
-      return Math.abs(style.y - middle) < (captionHeight(style, c.seq) + box.height) / 2 - 0.012;
-    });
+    const box = boxOf(c, clip);
+    const hit = box && during(captions, clip.start, clipEnd(clip)).find((caption) => overlap(box, captionBand(captionStyleOf(caption), c.seq)) > TOUCHING);
     if (!hit) return [];
-    const style = captionStyleOf(hit);
-    const distance = (captionHeight(style, c.seq) + box.height) / 2 + 0.015;
-    const free = [style.y - distance, style.y + distance].find((y) => Math.abs(keepSafe(y, box.height, c.area) - y) < 0.005 && Math.abs(y) + box.height / 2 <= 0.5);
     return [{
       id: `on-captions:${clip.id}`, severity: 'problem', area: 'text', title: 'Text and captions overlap', at: c.seconds(Math.max(clip.start, hit.clip.start)), clipIds: [clip.id],
-      detail: `${quote(text)} is in the same place as the captions, so neither can be read.`,
-      ...(free !== undefined && canMove(clip) ? c.fix(free < style.y ? 'Move it above the captions' : 'Move it below the captions', [move(clip, clip.transform.y + free - middle)], [track]) : {}),
+      detail: `${quote(text)} is in the same place as the captions, so neither can be read.`, ...putRight(c, { clip, track }),
     }];
   });
 };
+
+/** Words, name labels and graphics that hide the eyes or the mouth of somebody. What stands behind a person does not. */
+const onFaces: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Finding[] => {
+  if (clip.behind) return [];
+  const hides = hidesFace(c, clip);
+  return hides ? [{
+    id: `on-face:${clip.id}`, severity: hides === 'much' ? 'problem' : 'tip', area: 'text', title: 'Text lies on a face', at: c.seconds(clip.start), clipIds: [clip.id],
+    detail: `${quote(text)} hides ${hides === 'much' ? 'the eyes or the mouth of somebody' : 'a part of a face'}. People look there first.`, ...putRight(c, { clip, track }),
+  }] : [];
+});
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Time and size
@@ -197,6 +184,8 @@ const tooSmall: Rule = (c) => titles(c).flatMap((title): Finding[] => {
 
 /** Large type needs at least this much contrast by the accessibility guidelines. */
 export const LEGIBLE = 3;
+/** A soft shadow around the letters helps, but does not work wonders. */
+const SHADED = 1.8;
 /** Eight digits carry an alpha channel. A box that is mostly see-through does not count as a background. */
 export const solid = (hex: string): boolean => hex.length < 9 || parseInt(hex.slice(7), 16) >= 150;
 
@@ -223,7 +212,16 @@ const contrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Findin
   const background = boxed ? style.box.color : card;
   const base = { at: c.seconds(clip.start), clipIds: [clip.id] };
   if (!background) {
-    if (under === undefined || style.stroke.width >= 3 || style.box.mode !== 'none' || (style.shadow.enabled && style.shadow.blur >= 6)) return [];
+    const { stroke, shadow, box, fill, fillTo } = style;
+    if (under === undefined || (stroke.width >= 3 && contrast(fill, stroke.color) >= LEGIBLE)) return [];
+    const shaded = shadow.enabled && shadow.blur >= 6;
+    const { colors, calm } = behindWords(c.project, c.seq, clip, track);
+    const lost = colors.filter((color) => contrast(fill, color) < (shaded ? SHADED : LEGIBLE));
+    if (!fillTo && lost.length && lost.length >= colors.length / 4) return [{
+      ...TOO_CLOSE, ...base, id: `contrast:${clip.id}`, detail: `${quote(text)} has nearly the same colour as the picture behind it${lost.length < colors.length ? ' in some places' : ''}.`,
+      ...c.fix('Make it readable', [{ name: 'make_readable', input: { clipIds: [clip.id] } }], [track]),
+    }];
+    if (stroke.width >= 3 || box.mode !== 'none' || shaded || (calm && !lost.length)) return [];
     return [{
       ...base, id: `contrast:${clip.id}`, severity: 'tip', area: 'text', title: 'Text may get lost in the picture', detail: `${quote(text)} has no outline, shadow or box, so it disappears where the picture has the same colour.`,
       ...c.fix('Add a shadow', [{ name: 'set_text', input: { clipIds: [clip.id], style: { shadow: { enabled: true, color: '#00000099', blur: 18, x: 0, y: 6 } } } }], [track]),
@@ -266,20 +264,7 @@ const cameForward: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Find
   return [{ ...base, detail: `What was cut out to stand in front of ${quote(text)} was moved or taken away.`, ...c.fix('Put it back', [{ name: 'set_text_behind', input: { clipId: clip.id } }], [track]) }];
 });
 
-/** Where new text of a certain height fits: clear of the buttons, the captions and the other titles. The first wish that is free wins. */
-export function freeSpot(c: Context, height: number, start: number, end: number, wishes: number[]): number {
-  const taken = [
-    ...during(titles(c), start, end).map(({ clip }) => ({ y: middleOf(clip, c.seq), height: textBox(clip, c.seq).height })),
-    ...allWritten(c).flatMap(({ layer: { scene, box, ...on } }) => (scene && box && on.start < end && on.end > start ? [{ y: box.cy / c.seq.height - 0.5, height: box.height / c.seq.height }] : [])),
-    ...during(c.shown.filter(({ clip }) => clip.caption), start, end).slice(0, 1).map((p) => ({ y: captionStyleOf(p).y, height: captionHeight(captionStyleOf(p), c.seq) })),
-  ];
-  const beside = taken.flatMap((t) => [t.y - (t.height + height) / 2 - 0.02, t.y + (t.height + height) / 2 + 0.02]);
-  const spots = [...wishes, ...beside].map((y) => keepSafe(y, height, c.area));
-  const free = spots.find((y) => taken.every((t) => Math.abs(t.y - y) >= (t.height + height) / 2)) ?? spots[0]!;
-  return Math.round(free * 1000) / 1000;
-}
-
-export const titleRules: Rule[] = [underButtons, offFrame, onCaptions, tooShort, cutOff, tooSmall, cardContrasts, contrasts, unfilled, cameForward];
+export const titleRules: Rule[] = [underButtons, offFrame, onCaptions, onFaces, tooShort, cutOff, tooSmall, cardContrasts, contrasts, unfilled, cameForward];
 
 /** Text that is part of the picture, for the rules that read it, with the clip on the timeline that shows it. */
 export const onScreenText = (c: Context): (Placed & Pick<Title, 'text' | 'words'> & { layer: Layer })[] => allWritten(c).map(({ text, words, layer }) => ({ ...layer.outer, text, words, layer }));

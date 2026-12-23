@@ -12,9 +12,9 @@ const LETTERS: [which: RegExp, width: number][] = [[/[\sijl.,:;'’|!I]/, 0.3], 
 /** About how wide a line of text is. */
 export const lineWidth = (line: string, size: number): number => [...line].reduce((sum, letter) => sum + (LETTERS.find(([which]) => which.test(letter))?.[1] ?? 0.63), 0) * size;
 
-/** How wide the letters of the built-in fonts are compared with those, as measured in a browser. */
+/** How wide the letters of the built-in fonts are compared with those, as measured in a browser in the heavy weights that titles have. */
 const FONTS: Record<string, number> = {
-  Inter: 0.94, Montserrat: 1.01, Poppins: 0.98, Roboto: 0.86, 'Space Grotesk': 0.91, Anton: 0.76, 'Bebas Neue': 0.63, 'Archivo Black': 1.04, Oswald: 0.77, Bangers: 0.68, 'Luckiest Guy': 0.94, 'Permanent Marker': 0.94,
+  Inter: 0.94, Montserrat: 1.03, Poppins: 0.98, Roboto: 0.86, 'Space Grotesk': 0.91, Anton: 0.76, 'Bebas Neue': 0.63, 'Archivo Black': 1.04, Oswald: 0.77, Bangers: 0.68, 'Luckiest Guy': 0.94, 'Permanent Marker': 0.94,
   Caveat: 0.66, 'Playfair Display': 0.88, 'DM Serif Display': 0.84, 'JetBrains Mono': 1.06,
 };
 
@@ -54,6 +54,12 @@ export function titleSize(clip: Pick<Clip, 'text'>, canvas: Size): Size {
   return { width: (Math.max(...lines) / WIDER + padX * 2) * refScale(canvas), height: (lines.length * style.size * style.lineHeight + padY * 2) * refScale(canvas) };
 }
 
+/** Whether every word of a title goes on a line as a whole. */
+export function wordsFit(text: TextContent, canvas: Size): boolean {
+  const { word, wrap } = broken(text, canvas, text.style.size * WIDER);
+  return word <= wrap;
+}
+
 /** How large the letters of a title can be in the room it was given. Its own size when it was given none. */
 export function sizeInRoom(text: TextContent, canvas: Size): number {
   const { room, style } = text;
@@ -81,14 +87,14 @@ const isGround = ({ kind, shape, assetId }: Clip, assets: Project['assets']): bo
   kind === 'solid' || kind === 'video' || kind === 'sequence' || (kind === 'image' && !assets[assetId ?? '']?.hasAlpha) || (!!shape && !drawnMark(shape.shape) && !['line', 'arrow', 'progress'].includes(shape.shape));
 
 /** Eight digits carry how much one sees through a colour. */
-const covers = (color: string): boolean => color.length < 9 || parseInt(color.slice(7), 16) >= 150;
+export const opaque = (color: string): boolean => color.length < 9 || parseInt(color.slice(7), 16) >= 150;
 
 /** Whether nothing that lies below it can be seen where it stands. */
 export function hides(clip: Clip, assets: Project['assets']): boolean {
   if (clip.opacity < 0.9) return false;
-  if (clip.text) return clip.text.style.box.mode !== 'none' && covers(clip.text.style.box.color);
-  if (clip.card) return covers(cardGround(clip.card) || '#00000000');
-  return isGround(clip, assets) && covers(clip.shape?.fill ?? (clip.kind === 'solid' ? clip.fill : undefined) ?? '#000000');
+  if (clip.text) return clip.text.style.box.mode !== 'none' && opaque(clip.text.style.box.color);
+  if (clip.card) return opaque(cardGround(clip.card) || '#00000000');
+  return isGround(clip, assets) && opaque(clip.shape?.fill ?? (clip.kind === 'solid' ? clip.fill : undefined) ?? '#000000');
 }
 
 /** The plain colour that words lie on, when the highest thing below that holds them is a shape or a colour card. */
@@ -103,7 +109,7 @@ export function groundUnder(project: Pick<Project, 'assets' | 'sequences'>, seq:
   const mostly = (c: Clip) => Math.min(clipEnd(c), clipEnd(clip)) - Math.max(c.start, clip.start) >= clip.duration / 2;
   const top = below.flatMap((t) => t.clips).findLast((c) => mostly(c) && isGround(c, project.assets) && holds(c));
   const color = top?.shape?.fill ?? (top?.kind === 'solid' ? top.fill : undefined);
-  return color && covers(color) ? color : undefined;
+  return color && opaque(color) ? color : undefined;
 }
 
 /** The upright rectangle around a turned one. */

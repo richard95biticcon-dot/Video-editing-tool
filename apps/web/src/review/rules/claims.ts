@@ -46,7 +46,7 @@ const matters = (found: ComplianceFinding): boolean => found.category === 'platf
 
 const claims: Rule = (c) => {
   const texts = copy(c);
-  const ad = c.project.kind === 'ad';
+  const ad = c.ad;
   const made = shownPeople(c).length > 0;
   const groups = new Map<string, { found: ComplianceFinding; places: Said[] }>();
   for (const found of checkCompliance(texts.map(({ text }, i) => ({ text, where: String(i) })), c.platforms)) {
@@ -80,7 +80,7 @@ const unsourced: Rule = (c) => c.shown.flatMap(({ clip, track }): Finding[] => {
   if (!said || blankIn(said) || card.text('source')) return [];
   const known = c.project.ad.product.proof.find((p) => p.kind === 'testimonial' && p.source.trim() && plain(p.text) === plain(said))?.source;
   return [{
-    id: `unsourced:${clip.id}`, severity: c.project.kind === 'ad' ? 'problem' : 'tip', area: 'claims', title: `A ${what} without a source`, at: c.seconds(clip.start), clipIds: [clip.id],
+    id: `unsourced:${clip.id}`, severity: c.ad ? 'problem' : 'tip', area: 'claims', title: `A ${what} without a source`, at: c.seconds(clip.start), clipIds: [clip.id],
     detail: `${quote(said)} is shown as something a real person wrote. Note where it is from in the Inspector, for example a link or an order number. If nobody wrote it, take it out: the FTC and the EU ban invented reviews.`,
     ...(known ? c.fix('Fill in the source', [{ name: 'set_card', input: { clipIds: [clip.id], fields: { source: known } } }], [track]) : {}),
   }];

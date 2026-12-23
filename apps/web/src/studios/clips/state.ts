@@ -1,10 +1,9 @@
 /** What this studio shows, and the one search that can be running. None of it belongs to the project. */
-import type { Asset, ClipCandidate, ClipWorkspace, Peaks, Project } from '@cutroom/core';
-import { correctedWords, decodePeaks } from '@cutroom/core';
+import { correctedWords, type Asset, type ClipCandidate, type ClipWorkspace, type Project } from '@cutroom/core';
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import type { SpokenWord } from '../../editor/panels/transcript/text';
-import { usePeaks } from '../../lib/media';
+import { loadPeaks, usePeaks } from '../../lib/media';
 import { getProject, run, useProject, useProjectStore } from '../../state/project';
 import { linesOf, type Line } from './moments';
 
@@ -33,17 +32,12 @@ export function sourceOf({ clip, assets }: Pick<Project, 'clip' | 'assets'>): As
 }
 export const useSource = (): Asset | undefined => useProject(sourceOf);
 
-const peaksOf = async (asset: Asset): Promise<Peaks | null> => {
-  if (!asset.files.peaks) return null;
-  const response = await fetch(asset.files.peaks);
-  return response.ok ? decodePeaks(new Uint8Array(await response.arrayBuffer())) : null;
-};
-
 /** The recording as numbered lines. Loudness is left out when the waveform cannot be read. */
 export async function readLines(assetId: string): Promise<Line[]> {
   const project = getProject();
-  const words = useProjectStore.getState().transcripts[assetId]?.words;
-  return words ? linesOf(project, assetId, words, await peaksOf(project.assets[assetId]!).catch(() => null)) : [];
+  const said = useProjectStore.getState().transcripts[assetId];
+  const waveform = project.assets[assetId]?.files.peaks;
+  return said ? linesOf(project, said, waveform ? await loadPeaks(waveform).catch(() => null) : null) : [];
 }
 
 /** What a project says about its transcripts: corrected words, spellings, and who speaks. */
@@ -56,10 +50,10 @@ function useCorrections(): Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'
 }
 
 export function useLines(asset: Asset | undefined): Line[] | null {
-  const words = useProjectStore((s) => (asset ? s.transcripts[asset.id]?.words : undefined));
+  const said = useProjectStore((s) => (asset ? s.transcripts[asset.id] : undefined));
   const corrections = useCorrections();
   const peaks = usePeaks(asset);
-  return useMemo(() => (asset && words ? linesOf(corrections, asset.id, words, peaks) : null), [asset?.id, words, corrections, peaks]);
+  return useMemo(() => (said ? linesOf(corrections, said, peaks) : null), [said, corrections, peaks]);
 }
 
 /** What is said in the recording, as corrected in this project. Null while it has no transcript. */

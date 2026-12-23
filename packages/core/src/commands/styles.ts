@@ -4,11 +4,12 @@ import { coverClip } from '../covers';
 import { motionPreset } from '../motion';
 import { ownName, titleOf } from '../shelf';
 import { sameName } from '../speakers';
+import { mergeStyle } from '../textStyles';
 import { SLOTS, changedSettings, dressTitle, followersOf, lookOf, titleStyles } from '../titleStyles';
 import type { Clip, CoverTitle, TitleStyle } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
-import { mergeStyle, titleStyle } from './graphics';
+import { titleStyle } from './graphics';
 import { clipIds, motionIn, motionLoop, textStyle } from './schemas';
 
 const styleId = z.string().describe('Id of a title style of this project.');

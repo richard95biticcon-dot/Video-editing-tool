@@ -46,7 +46,7 @@ describe('captions', () => {
   it('lifts them off the app\'s buttons, all of them or only the odd ones', () => {
     const film = Film.finished();
     film.run('set_caption_style', { style: { y: 0.42 } });
-    expect(film.found('captions-covered')).toMatchObject([{ severity: 'problem', fix: { label: 'Move them up' } }]);
+    expect(film.found('captions-covered')).toMatchObject([{ severity: 'problem', fix: { label: 'Put them in the clear' } }]);
     expect(film.fix('captions-covered')).toEqual([]);
     const odd = film.track('captions').clips[2]!.id;
     film.run('set_caption_style', { clipIds: [odd], style: { y: 0.45 } });
@@ -54,6 +54,21 @@ describe('captions', () => {
     const shared = film.track('captions').captionStyle!.y;
     expect(film.fix('captions-covered')).toEqual([]);
     expect(film.track('captions').captionStyle!.y).toBe(shared);
+  });
+
+  it('keeps them off the face of whoever speaks', () => {
+    const face = (y: number, h: number) => ({ interval: 0.5, samples: Array.from({ length: 80 }, () => [{ x: 0.5, y, w: 0.6, h }]) });
+    const film = Film.finished('clip').asset('talk', { faces: face(0.45, 0.4) });
+    film.run('place_captions', {});
+    expect(film.found('captions-on-face')).toEqual([]);
+    film.run('set_caption_style', { style: { y: 0.02 } });
+    expect(film.found('captions-on-face')).toMatchObject([{ severity: 'problem', fix: { label: 'Put them in the clear' } }]);
+    expect(film.fix('captions-on-face')).toEqual([]);
+    expect(film.found('captions-covered')).toEqual([]);
+    // A face that fills the picture leaves no room anywhere, and then a button would promise too much.
+    film.asset('talk', { faces: face(0.5, 0.98) });
+    expect(film.found('captions-on-face')).toMatchObject([{ severity: 'tip' }]);
+    expect(film.found('captions-on-face')[0]!.fix).toBeUndefined();
   });
 
   it('notices that they are beside the words, which a cut does not do to them any more', () => {

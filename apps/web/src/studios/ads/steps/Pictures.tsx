@@ -1,4 +1,4 @@
-import { isMadeByAi, type Asset } from '@cutroom/core';
+import { isMadeByAi, type Asset, type AssetKind } from '@cutroom/core';
 import { Film, FolderOpen, ImagePlus, Images, LibraryBig, Star, Trash2, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { pickAssets, Thumb, useDrop } from '../../../kit';
@@ -6,15 +6,18 @@ import { openCasting } from '../../../casting/open';
 import { cx, plural } from '../../../lib/format';
 import { toast } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
-import { pickAndImport, reportImport } from '../../../state/uploads';
+import { MEDIA_TYPES, pickAndImport, reportImport } from '../../../state/uploads';
 import { showInLibrary } from '../../../state/view';
 import { Button, IconButton, Menu, RightClick, type MenuEntry } from '../../../ui';
 import { productPictures } from '../media/requests';
 import { useSpeaking } from '../media/speaking';
-import { addPictures } from '../reading';
+import { addPictures, sortIn } from '../reading';
 import { getAd, goTo, useAd, useDoing } from '../state';
 import { PictureDialog, type PictureTab } from './PictureDialog';
 import css from './product.module.css';
+
+/** What may be brought to the product. Everything finds its place, see `sortIn`. */
+export const EVERYTHING: AssetKind[] = ['image', 'video', 'audio'];
 
 const remove = (id: string): void => void run('set_product', { imageAssetIds: getAd().product.imageAssetIds.filter((x) => x !== id) });
 export const makeMain = (id: string): void => void run('set_product', { imageAssetIds: [id, ...getAd().product.imageAssetIds.filter((x) => x !== id)] });
@@ -33,10 +36,11 @@ export function Pictures() {
   const assets = useProject((p) => p.assets);
   const fetching = useDoing((s) => s.pictures);
   const [open, setOpen] = useState<{ id: string; tab: PictureTab } | null>(null);
-  const { over, target } = useDrop({ kinds: ['image', 'video'], onAssets: (ids) => addPictures(ids.filter((id) => assets[id]?.kind !== 'video')) });
-  const pictures = product.imageAssetIds.flatMap((id) => assets[id] ?? []);
-  const footage = Object.values(assets).filter((a) => a.kind === 'video' && a.role !== 'export');
-  const upload = (folder: boolean) => void pickAndImport({ folder, multiple: true, accept: 'image/*,video/*' }).then((made) => made.length && addPictures(made.filter((a) => a.kind === 'image').map((a) => a.id)), reportImport);
+  const pictureDrop = useDrop({ kinds: EVERYTHING, onAssets: sortIn });
+  const footageDrop = useDrop({ kinds: EVERYTHING, onAssets: sortIn });
+  const pictures = product.imageAssetIds.flatMap((id) => (assets[id]?.kind === 'image' ? [assets[id]] : []));
+  const footage = Object.values(assets).filter((a) => a.kind === 'video' && a.role !== 'export' && a.status !== 'error');
+  const upload = (folder: boolean) => void pickAndImport({ folder, multiple: true, accept: MEDIA_TYPES }).then((made) => made.length && sortIn(made.map((a) => a.id)), reportImport);
   const choose = () => void pickAssets({ title: 'Pictures of the product', about: 'The first one is used on offer and closing shots.', kinds: ['image'], multiple: true, role: 'product' }).then((ids) => ids.length && addPictures(ids));
   const entries = (asset: Asset, at: number): MenuEntry[] => [
     { label: 'Clear the background', run: () => setOpen({ id: asset.id, tab: 'cut' }) },
@@ -50,7 +54,7 @@ export function Pictures() {
   ];
   return (
     <>
-      <section className={cx(css.box, over && css.over)} {...target}>
+      <section className={cx(css.box, pictureDrop.over && css.over)} {...pictureDrop.target}>
         <header>
           <h3>Pictures of the product</h3>
           <Menu align="end" trigger={<IconButton size="sm" label="Add pictures" icon={<ImagePlus size={14} />} />} entries={[
@@ -88,7 +92,7 @@ export function Pictures() {
           </div>
         )}
       </section>
-      <section className={css.box}>
+      <section className={cx(css.box, footageDrop.over && css.over)} {...footageDrop.target}>
         <header>
           <h3>Footage</h3>
           <Menu align="end" trigger={<IconButton size="sm" label="Add footage" icon={<Film size={14} />} />} entries={[

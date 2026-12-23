@@ -1,4 +1,4 @@
-import type { CaptionAnimation, CaptionChoice, CaptionStyle, CaptionWord, TranscriptWord } from './types';
+import type { CaptionAnimation, CaptionStyle, CaptionWord, TranscriptWord } from './types';
 import { clone } from './util';
 
 const base: CaptionStyle = {
@@ -73,9 +73,6 @@ export function inkOn(color: string): string {
 export function captionPreset(id: string): CaptionStyle {
   return clone((CAPTION_PRESETS.find((p) => p.id === id) ?? CAPTION_PRESETS[0]!).style);
 }
-
-/** What captions that are made now look like. */
-export const captionsFor = ({ captionPreset: id, captionStyle }: CaptionChoice): CaptionStyle => (captionStyle ? clone(captionStyle) : captionPreset(id));
 
 export const CAPTION_ANIMATIONS: { id: CaptionAnimation; name: string }[] = [
   { id: 'none', name: 'Static' },
@@ -176,6 +173,25 @@ export function pageWords(words: TranscriptWord[], opts: { maxWords: number; max
     if (next && next.start - page.end < 0.12) page.end = next.start;
   });
   return shown;
+}
+
+/** Seconds. How far from a cut a caption still comes with the new picture, how exact the end of a word is, and how long it takes to read one. */
+const [NEAR_CUT, INEXACT, READ] = [0.12, 0.04, 0.3];
+
+/** A caption whose words are over goes with its picture instead of hanging over the next one, and one whose words come right after a cut comes with the cut. Seconds, both in order. */
+export function goWithPicture(pages: CaptionPage[], cuts: readonly number[]): void {
+  let from = 0;
+  pages.forEach((page, i) => {
+    const before = pages[i - 1]?.end ?? 0;
+    while (from < cuts.length && cuts[from]! < page.start - NEAR_CUT) from++;
+    const first = cuts[from];
+    if (first !== undefined && first < page.start && first >= before) page.start = first;
+    const said = page.words.at(-1)!.end - INEXACT;
+    let next = from;
+    while (next < cuts.length && cuts[next]! < Math.max(said, page.start + READ)) next++;
+    const cut = cuts[next];
+    if (cut !== undefined && cut < page.end) page.end = cut;
+  });
 }
 
 /** Text for a word as displayed: captions with sentence punctuation look cluttered, but ? and ! carry meaning. */

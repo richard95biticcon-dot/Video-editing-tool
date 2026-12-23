@@ -11,7 +11,7 @@ import { findMoments, searchCost, useSearch, type Finder } from './find';
 import { usualCount } from './finder';
 import { MomentList, useClaude } from './MomentList';
 import { MomentPanel } from './MomentPanel';
-import { rangesOf, snapToWord, type Line } from './moments';
+import { placesOf, rangesOf, snapTo, type Line } from './moments';
 import { MomentWords } from './MomentWords';
 import { playStage, seekStage, toggleStage, useStage } from './playback';
 import { GetWords } from './SourceWords';
@@ -56,7 +56,7 @@ function Moments({ asset, words, lines }: { asset: Asset; words: NonNullable<Ret
       const next = shown[Math.max(0, Math.min(shown.length - 1, at + by))];
       if (next) setClips({ chosen: next.id });
     };
-    const edge = (side: 'start' | 'end') => moment && setEdge(moment.id, side, snapToWord(words, side, useStage.getState().time), lines);
+    const edge = (side: 'start' | 'end') => moment && setEdge(moment.id, side, snapTo(placesOf(words, lines), side, useStage.getState().time), lines);
     const open = (work: (id: string) => void) => () => moment && work(moment.id);
     const table: Shortcut[] = [
       { id: 'edit.play', run: () => toggleStage(moment ? rangesOf(moment) : null) },

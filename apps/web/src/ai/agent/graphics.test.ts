@@ -43,7 +43,7 @@ describe('make_scene', () => {
     expect(clip).toMatchObject({ start: 30, duration: 150, name: 'Two steps', origin: 'ai' });
     expect(answer.text).toContain(`It is clip ${clip.id}, from 1.00 s to 6.00 s.`);
     expect(answer.text).toContain('"Heat it up" and "Wipe it clean" on "Two steps" are in the same place at the same time.');
-    expect(answer.text).toMatch(/clear of captions and buttons between x -0\.\d\d to 0\.\d\d and y -0\.3\d to 0\.15\./);
+    expect(answer.text).toMatch(/clear of captions and buttons between x -0\.\d\d to 0\.\d\d and y -0\.3\d to 0\.30\./);
     // At the beginning, before the second line comes, and at the end.
     expect(contactSheet.mock.calls[0]![0].frames).toEqual([39, 74, 171]);
   });

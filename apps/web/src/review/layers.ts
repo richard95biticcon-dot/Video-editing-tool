@@ -1,5 +1,5 @@
 /** Everything on screen in its order, with scenes taken apart: each of those is a timeline of its own that lies on the film as one clip. */
-import { STILL, clipEnd, clipSize, exactFps, layerBox, positionOfSourceTime, refScale, roughBox, sequenceDuration, upright, visibleTracks, type Box, type Clip, type Sequence } from '@cutroom/core';
+import { STILL, clipAtFrame, clipEnd, clipSize, exactFps, halfway, layerBox, positionOfSourceTime, refScale, roughBox, sequenceDuration, shownPart, upright, visibleTracks, type Box, type Clip, type Sequence } from '@cutroom/core';
 import type { Context, Placed } from './context';
 
 /** Something on screen, and where it comes out in the film. */
@@ -20,6 +20,13 @@ export interface Layer extends Placed {
 /** Sizes are a guess. With letters a little smaller than they are, only what is clearly wrong is found. */
 const LEAN = 0.93;
 const lean = (clip: Clip): Clip => (clip.text ? { ...clip, text: { ...clip.text, style: { ...clip.text.style, size: clip.text.style.size * LEAN } } } : clip);
+
+/** About where something rests, upright, in pixels of the frame. What moves is somewhere else at another frame of the timeline. */
+export function boxOf({ project, seq }: Pick<Context, 'project' | 'seq'>, clip: Clip, frame?: number): Box | null {
+  const then = frame === undefined ? halfway(clip) : clipAtFrame(clip, frame - clip.start);
+  const box = clip.kind === 'image' ? shownPart(project, seq, then) : roughBox(project, seq, lean(then));
+  return box && upright(box);
+}
 
 /** From the frame of a scene to the frame of the film. */
 function through(out: Box, scene: Sequence, box: Box): Box {
@@ -49,6 +56,5 @@ export const layersOf = (c: Context): Layer[] => c.shown.filter(({ clip }) => !c
   const { clip } = outer;
   const nested = c.project.sequences[clip.sequenceId ?? ''];
   if (nested?.scene) return piecesOn(c, outer, nested);
-  const box = roughBox(c.project, c.seq, lean(clip));
-  return [{ ...outer, outer, scene: null, start: clip.start, end: clipEnd(clip), box: box && upright(box), scale: 1 }];
+  return [{ ...outer, outer, scene: null, start: clip.start, end: clipEnd(clip), box: boxOf(c, clip), scale: 1 }];
 });

@@ -1,13 +1,13 @@
 /** The cover of a video: the moment it shows, and words that stand on nothing but the cover. */
 import { z } from 'zod';
 import { coverClip, gridCrop, hasFootage } from '../covers';
-import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
+import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, mergeStyle, titlePreset } from '../textStyles';
 import { framesToSeconds, secondsToFrames } from '../time';
 import { sequenceDuration } from '../timeline';
 import type { Cover, CoverTitle, Project, Sequence, TextContent, TextStyle } from '../types';
 import { clone } from '../util';
 import { command, CommandError } from './define';
-import { mergeStyle, textHeight, titleStyle } from './graphics';
+import { textHeight, titleStyle } from './graphics';
 import { at, textStyle } from './schemas';
 
 const input = z.object({

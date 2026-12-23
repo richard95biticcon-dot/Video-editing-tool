@@ -1,19 +1,21 @@
 /** Who says it, what nobody should hear, and emoji for captions. */
 import { z } from 'zod';
 import { bleepSpan, findBleeps, isBleeped, NO_BLEEP } from '../bleep';
-import { captionsFor, inkOn } from '../captions';
+import { captionsFor } from '../captionLook';
+import { inkOn } from '../captions';
 import { dresser } from '../dress';
 import { chooseEmoji, emojiIdeas, inColor, isEmoji } from '../emoji';
-import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
+import { clearPlace, takenBy } from '../clearPlace';
 import { freeColor, giveTurn, isNumbered, personNamed, sameName, stretchesOf } from '../speakers';
 import { exactFps } from '../time';
 import { chooseStrong } from '../strong';
-import { clipEnd, findClip } from '../timeline';
+import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { correctedWords, timelineWords } from '../transcripts';
 import type { Clip, Person, Project, TranscriptWord } from '../types';
 import { clone } from '../util';
+import { shownAt } from '../who';
 import { command, CommandError, invoke, type CommandContext } from './define';
-import { graphicsCommands, reword, textHeight } from './graphics';
+import { graphicsCommands, reword } from './graphics';
 import { hex } from './schemas';
 
 interface Script {
@@ -46,12 +48,13 @@ function dressAll(ctx: CommandContext): void {
   for (const { caption } of captionsOf(ctx)) dress(caption!);
 }
 
-/** After any change of who speaks: people who say nothing any more are forgotten, and captions learn whose they are. */
-function settle(ctx: CommandContext): void {
-  const { people = {}, voices = {} } = ctx.project;
+/** After any change of who speaks: people who say nothing any more are forgotten, together with their faces, and captions learn whose they are. */
+export function settle(ctx: CommandContext): void {
+  const { people = {}, voices = {}, knownFaces = {} } = ctx.project;
   for (const [assetId, turns] of Object.entries(voices)) if (!turns.length) delete voices[assetId];
   const speaking = new Set(Object.values(voices).flatMap((turns) => turns.map((t) => t.person)));
   for (const id of Object.keys(people)) if (!speaking.has(id)) delete people[id];
+  for (const [assetId, faces] of Object.entries(knownFaces)) if (faces.some((f) => f.person && !people[f.person])) knownFaces[assetId] = faces.filter((f) => !f.person || people[f.person]);
   dressAll(ctx);
 }
 
@@ -91,7 +94,7 @@ function unknownVoice(ctx: CommandContext, name: string): CommandError {
 }
 
 /** The person behind a name. A voice that only has a number so far becomes a person under that number. */
-function personOf(ctx: CommandContext, name: string): Person {
+export function personOf(ctx: CommandContext, name: string): Person {
   const known = personNamed(ctx.project, name);
   if (known) return known;
   const scripts = scriptsOf(ctx);
@@ -119,15 +122,43 @@ function relabel(ctx: CommandContext, before: Person, after: Person): void {
   }
 }
 
-/** Where the label of a person goes: the first time they speak for long enough to read it. */
-function firstTurn(words: { speaker?: string; start: number; end: number }[], name: string): { start: number; end: number } | null {
+/** Seconds after the first word at which a label comes, how long it takes to read, and the steps in which a place for it is looked for. */
+const [AFTER, READ, STEP] = [0.4, 1.5, 0.25];
+
+/** Whether one of the faces in the picture is theirs. Null when nobody can tell: there is none, or one that nobody knows. */
+const isSeen = (faces: readonly (string | undefined)[], name: string): boolean | null => faces.includes(name) || (faces.length && !faces.includes(undefined) ? false : null);
+
+/**
+ * When the label of a person stands there: the first time they speak for long enough to read it while they are in the picture, and no longer than they
+ * are. Where nobody knows who is in the picture, the first time they speak for long enough. Never on the picture of somebody else. Seconds.
+ */
+function labelTime(words: readonly { speaker?: string; start: number; end: number }[], name: string, length: number, total: number, isThere: (second: number) => boolean | null): { start: number; end: number } | null {
   const turns: { start: number; end: number }[] = [];
   words.forEach((word, i) => {
     if (word.speaker !== name) return;
     if (words[i - 1]?.speaker === name) turns.at(-1)!.end = word.end;
     else turns.push({ start: word.start, end: word.end });
   });
-  return turns.find((t) => t.end - t.start >= 2.5) ?? [...turns].sort((a, b) => b.end - b.start - (a.end - a.start))[0] ?? null;
+  const long = turns.filter((t) => t.end - t.start >= 2.5);
+  // A label on a shorter remark, of which the longest is the best, stays for as long as it takes to read it.
+  const places = [...long, ...turns.filter((t) => !long.includes(t)).sort((a, b) => b.end - b.start - (a.end - a.start))].map(({ start, end }) => {
+    const from = start + Math.min(AFTER, Math.max(0, end - start - READ));
+    return { from, end: Math.min(total, Math.max(end, from + READ)) };
+  });
+  const least = Math.min(READ, length) - 1e-6;
+  const firstWhere = (fits: (second: number) => boolean) => {
+    for (const place of places) {
+      for (let { from } = place; from + least <= place.end;) {
+        const last = Math.min(place.end, from + length);
+        let to = from;
+        if (fits(from)) while (to < last && fits(Math.min(last, to + STEP))) to = Math.min(last, to + STEP);
+        if (to - from >= least) return { start: from, end: to };
+        from = to + STEP;
+      }
+    }
+    return null;
+  };
+  return firstWhere((second) => isThere(second) === true) ?? firstWhere((second) => isThere(second) !== false);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -182,6 +213,9 @@ export const wordCommands = [
         // Also where no transcript is loaded, or part of what they say would be left without a person.
         for (const turns of Object.values(project.voices ?? {})) for (const turn of turns) if (turn.person === person.id) turn.person = target.id;
         if (person.about && !target.about) target.about = person.about;
+      }
+      for (const [id, faces] of Object.entries(project.knownFaces ?? {})) {
+        if (everywhere || id === input.assetId) for (const face of faces) if (person && face.person === person.id) face.person = target.id;
       }
       if (!joins) target.name = input.name;
       if (before && everywhere) relabel(ctx, before, target);
@@ -242,7 +276,7 @@ export const wordCommands = [
         settle(ctx);
       }
       for (const track of tracks) {
-        const style = (track.captionStyle ??= captionsFor(ctx.project.brand));
+        const style = (track.captionStyle ??= captionsFor(ctx.project.brand, ctx.project.brand));
         if (input.on) style.speakerColors = true;
         else delete style.speakerColors;
         // A caption with a look of its own should follow as well.
@@ -254,7 +288,7 @@ export const wordCommands = [
 
   command({
     name: 'add_name_labels', title: 'Add name labels', group: 'text',
-    description: 'Puts a name label (lower third) on the timeline for each speaker, the first time they speak for long enough to read it, clear of the captions and of the app\'s buttons. The labels are ordinary titles. Speakers need names first (name_speaker); the line under the name comes from style_speaker.',
+    description: 'Puts a name label (lower third) on the timeline for each speaker, the first time they speak for long enough to read it and are the one in the picture, clear of the captions and of the app\'s buttons. The labels are ordinary titles. Speakers need names first (name_speaker); the line under the name comes from style_speaker.',
     input: z.object({ speakers: z.array(speaker).max(20).optional().describe('Omit for everybody who has a name and no label yet.'), seconds: z.number().min(1).max(15).default(4) }),
     run(ctx, input) {
       const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
@@ -266,31 +300,30 @@ export const wordCommands = [
       if (nameless.length) ctx.note(`${nameless.join(' and ')} got no label, because ${nameless.length > 1 ? 'they have no names' : 'there is no name'} yet.`);
       const titles = ctx.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text));
       const addText = graphicsCommands.find((c) => c.name === 'add_text')!;
-      const captions = ctx.seq.tracks.find((t) => t.role === 'captions' && t.clips.length && !t.hidden);
       const made: { clipId: string; speaker: string; start: number }[] = [];
+      const shown = shownAt(ctx.project, ctx.seq, ctx.transcripts);
       for (const name of wanted.filter((n) => !isNumbered(n))) {
         if (titles.some((c) => sameName(firstLine(c.text!.text), name))) {
           ctx.note(`${name} has a label already.`);
           continue;
         }
-        const turn = firstTurn(words, name);
-        if (!turn) continue;
+        const isThere = (second: number) => isSeen(shown(ctx.frames(second)), name);
+        const time = labelTime(words, name, input.seconds, ctx.seconds(sequenceDuration(ctx.seq)), isThere);
+        if (!time) {
+          const others = words.some((w) => w.speaker === name && isThere((w.start + w.end) / 2) === false);
+          ctx.note(`${name} got no label: they are never in the picture for long enough while they speak.${others ? ` If that is wrong, say whose face is whose ${ctx.actor === 'ai' ? 'with set_face' : 'in "Who is who"'}.` : ''}`);
+          continue;
+        }
         const person = personOf(ctx, name);
-        const at = Math.max(0, turn.start + Math.min(0.4, Math.max(0, turn.end - turn.start - 1.5)));
         const { clipId } = invoke(ctx, addText as never, {
-          text: labelText(person), at, duration: Math.min(input.seconds, Math.max(1.5, turn.end - at)), preset: 'lower-third', out: { id: 'fade' },
-          ...(readsOnLabel(person.color) ? { style: { accent: person.color } } : {}),
+          text: labelText(person), at: time.start, duration: time.end - time.start, preset: 'lower-third', out: { id: 'fade' },
+          // Upright video is watched on a phone.
+          style: { ...(ctx.seq.height > ctx.seq.width ? { size: 52 } : {}), ...(readsOnLabel(person.color) ? { accent: person.color } : {}) },
         } as never) as { clipId: string };
         const { clip } = findClip(ctx.seq, clipId)!;
-        const style = captions?.captionStyle;
-        if (style) {
-          const height = textHeight(clip, ctx.seq);
-          const area = safeArea(ctx.seq, targetPlatforms(ctx.project));
-          const half = (captionHeight(style, ctx.seq) + height) / 2 + 0.02;
-          const [above, below] = [style.y - half, style.y + half];
-          // A label belongs at the bottom. On vertical video the apps have their buttons there, so it goes above the captions.
-          if (Math.abs(clip.transform.y - style.y) < half) clip.transform.y = keepSafe(below, height, area) === below && below + height / 2 < 0.46 ? below : keepSafe(above, height, area);
-        }
+        // A label belongs at the bottom, but not on the captions, on a face or under the buttons of the apps.
+        const taken = takenBy(ctx.project, ctx.seq, clip)!;
+        clip.transform.y += clearPlace(ctx.project, ctx.seq, taken, taken.y, new Set([clip.id])) - taken.y;
         made.push({ clipId, speaker: name, start: ctx.seconds(clip.start) });
       }
       return { labels: made };

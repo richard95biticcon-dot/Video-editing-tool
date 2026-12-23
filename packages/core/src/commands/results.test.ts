@@ -55,6 +55,17 @@ describe('names in an ad account', () => {
 });
 
 describe('names of ads', () => {
+  it('count upwards, so that a higher number is the newer ad even after the first one was deleted', () => {
+    const { e, build, script } = ads();
+    const scriptId = script('PAS');
+    const [first] = build(scriptId);
+    build(scriptId);
+    e.run('delete_sequence', { sequenceId: first!.sequenceId });
+    const [third] = build(scriptId);
+    expect(third!.name).toBe('Halden pan · PAS · H1 · 9:16 v3');
+    expect(e.project.sequences[third!.sequenceId]!.variant!.version).toBe(3);
+  });
+
   it('differ, even when two scripts make the same argument', () => {
     const { e, build, script } = ads();
     build(script('PAS'));

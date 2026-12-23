@@ -1,6 +1,6 @@
-import { boxContains, croppedBox, findClip, insideQuad, quadOf, type Box, type Clip } from '@cutroom/core';
+import { boxContains, croppedBox, findClip, insideQuad, quadOf, refScale, type Box, type Clip } from '@cutroom/core';
 import type { DrawnLayer } from '@cutroom/engine';
-import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { cornersAt } from '../../ai/surfaces';
 import { dragPointer } from '../../lib/pointer';
 import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, select, updateGestureMany, useProjectStore } from '../../state/project';
@@ -9,14 +9,23 @@ import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
 import { maskNow } from './drawing';
+import { edgeOf, roomAround, showsAt } from './grip';
 import { OutlinePoints } from './Outline';
 import { onPiece, sceneIn } from './pieces';
 import { PlaceBox } from './PlaceBox';
 import css from './preview.module.css';
+import { SafeZones } from './SafeZones';
 import { SurfaceCorners, dragCorners } from './Surface';
 import { into, scaled, turn, type Place } from './trace';
 
 type Down = ReactPointerEvent<HTMLElement>;
+
+const CORNERS = { nw: [-1, -1], ne: [1, -1], sw: [-1, 1], se: [1, 1] } as const;
+const SIDES = { w: [-1, 0], e: [1, 0], n: [0, -1], s: [0, 1] } as const;
+/** Milliseconds in which a second click can still follow, which opens words for typing. */
+const TWICE = 280;
+/** A picture that fills more of the frame than this is the shot itself, and what the apps cover of it does not matter. */
+const SHOT = 0.6;
 
 /** The box before cropping, worked back from what was drawn. */
 function uncropped(box: Box, crop: Clip['crop']): Box {
@@ -48,6 +57,10 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
   const root = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [lines, setLines] = useState<{ x: number | null; y: number | null }>({ x: null, y: null });
+  /** While something goes to another place, what the apps cover can be seen. */
+  const [moving, setMoving] = useState(false);
+  const beneath = useRef(0);
+  useEffect(() => () => clearTimeout(beneath.current), []);
 
   const at = (e: { clientX: number; clientY: number }): Place => {
     const box = root.current!.getBoundingClientRect();
@@ -65,22 +78,42 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     const scene = sceneIn(getProject(), getSequence(), clipId);
     return boxContains(scaled(box, k), p.x, p.y) && (!scene || onPiece(getProject(), getSequence(), clipId, scene, currentFrame(), into(scaled(box, k), p)));
   };
-  const under = (p: Place): DrawnLayer[] => [...(getPlayer()?.onScreen() ?? layers)].reverse().filter((l) => means(l) && covers(l, p));
+  /** Whether something is seen here of a cut-out, or only its empty edge is here. */
+  const isSeen = ({ clipId, box }: DrawnLayer, p: Place): boolean => {
+    const clip = findClip(getSequence(), clipId)?.clip;
+    const asset = getProject().assets[clip?.assetId ?? ''];
+    const part = asset?.hasAlpha && asset.tones?.subject;
+    return !clip || !part || showsAt(uncropped(scaled(box, k), clip.crop), part, clip.transform, p);
+  };
+  /** From the top, and what can be seen here before what only has its frame here. */
+  const under = (p: Place): DrawnLayer[] => {
+    const hits = [...(getPlayer()?.onScreen() ?? layers)].reverse().filter((l) => means(l) && covers(l, p));
+    return [...hits.filter((l) => isSeen(l, p)), ...hits.filter((l) => !isSeen(l, p))];
+  };
+  const fills = ({ box }: DrawnLayer): number => Math.abs(box.width * box.height * k * k) / (width * height);
 
-  const live = (e: Down, move: (p: Place, event: PointerEvent) => void, click?: () => void) =>
+  const live = (e: Down, move: (p: Place, event: PointerEvent) => void, click?: () => void) => {
+    const settle = () => {
+      setLines({ x: null, y: null });
+      setMoving(false);
+    };
     dragPointer(e, {
-      start: beginGesture,
+      start: () => {
+        setMoving(true);
+        beginGesture();
+      },
       move: ({ event }) => move(at(event), event),
       end: () => {
-        setLines({ x: null, y: null });
+        settle();
         finishGesture();
       },
       cancel: () => {
-        setLines({ x: null, y: null });
+        settle();
         cancelGesture();
       },
       ...(click ? { click } : {}),
     });
+  };
 
   /** Sticks the middle or an edge of a box to the middle or an edge of the frame. */
   const stick = (centre: number, half: number, size: number, off: boolean): { shift: number; line: number | null } => {
@@ -126,32 +159,51 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     return { x: full.cx + d.x, y: full.cy + d.y };
   };
 
-  const scale = (e: Down, clip: Clip, box: Box) => {
+  /** A handle stands beside the edge it moves, and the edge keeps that distance from the pointer. */
+  const holding = (e: Down, edge: Place): ((p: Place) => Place) => {
+    const start = at(e);
+    return (p) => ({ x: p.x - start.x + edge.x, y: p.y - start.y + edge.y });
+  };
+
+  const scale = (e: Down, clip: Clip, box: Box, corner: keyof typeof CORNERS) => {
     e.stopPropagation();
     const pivot = pivotOf(clip, box);
-    const start = at(e);
-    const from = Math.max(4, Math.hypot(start.x - pivot.x, start.y - pivot.y));
+    const edge = edgeOf(box, CORNERS[corner]);
+    const held = holding(e, edge);
+    const away = (p: Place) => Math.hypot(p.x - pivot.x, p.y - pivot.y);
+    const from = Math.max(4, away(edge));
     const s0 = Number(valueNow(clip, 'transform.scale'));
-    live(e, (p) => updateGestureMany(propertyEdits([clip.id], 'transform.scale', Math.min(20, Math.max(0.01, (s0 * Math.hypot(p.x - pivot.x, p.y - pivot.y)) / from)))));
+    live(e, (p) => updateGestureMany(propertyEdits([clip.id], 'transform.scale', Math.min(20, Math.max(0.01, (s0 * away(held(p))) / from)))));
+  };
+
+  /** How wide the lines of a text are, as a fraction of the frame. Mostly narrower than they may get, and the edges of a label are not part of them. */
+  const linesOf = (clip: Clip, box: Box): number => {
+    const seq = getSequence();
+    const pad = clip.text!.style.box.mode === 'none' ? 0 : (2 * clip.text!.style.box.padX * refScale(seq)) / seq.width;
+    // A hair more, so that no word jumps to the next line while nothing has moved yet.
+    return Math.max(0.05, Math.abs(box.width) / width / (Number(valueNow(clip, 'transform.scale')) * Number(valueNow(clip, 'transform.scaleX'))) - pad + 0.004);
   };
 
   /** Side handles stretch one way; on titles and graphics they set where lines wrap instead. */
-  const side = (e: Down, clip: Clip, box: Box, axis: 'x' | 'y') => {
+  const side = (e: Down, clip: Clip, box: Box, which: keyof typeof SIDES) => {
     e.stopPropagation();
+    const axis = which === 'w' || which === 'e' ? 'x' : 'y';
     // Words that hang on a point of theirs get wider away from it.
     const pivot = pivotOf(clip, box, clip.text?.pin);
-    const start = at(e);
-    const along = (p: Place) => turn(p.x - pivot.x, p.y - pivot.y, -box.rotation)[axis];
-    const from = Math.max(4, Math.abs(along(start)));
-    const wrap = clip.text?.width ?? clip.card?.width;
+    const edge = edgeOf(box, SIDES[which]);
+    const held = holding(e, edge);
+    const away = (p: Place) => Math.abs(turn(p.x - pivot.x, p.y - pivot.y, -box.rotation)[axis]);
+    const from = Math.max(4, away(edge));
+    const along = (p: Place) => away(held(p));
+    const wrap = clip.text ? linesOf(clip, box) : clip.card?.width;
     if (wrap !== undefined) {
-      live(e, (p) => updateGestureMany([setProperty([clip.id], `${clip.kind}.width`, Math.min(1, Math.max(0.05, (wrap * Math.abs(along(p))) / from)))]));
+      live(e, (p) => updateGestureMany([setProperty([clip.id], `${clip.kind}.width`, Math.min(1, Math.max(0.05, (wrap * along(p)) / from)))]));
       return;
     }
     const shape = clip.kind === 'shape';
     const path = shape ? (axis === 'x' ? 'shape.width' : 'shape.height') : axis === 'x' ? 'transform.scaleX' : 'transform.scaleY';
     const s0 = Number(valueNow(clip, path));
-    live(e, (p) => updateGestureMany(propertyEdits([clip.id], path, Math.min(shape ? 3 : 10, Math.max(shape ? 0.002 : 0.02, (s0 * Math.abs(along(p))) / from)))));
+    live(e, (p) => updateGestureMany(propertyEdits([clip.id], path, Math.min(shape ? 3 : 10, Math.max(shape ? 0.002 : 0.02, (s0 * along(p)) / from)))));
   };
 
   const rotate = (e: Down, clip: Clip, box: Box) => {
@@ -200,10 +252,12 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
 
   const press = (e: Down) => {
     if (e.button !== 0) return;
+    clearTimeout(beneath.current);
     const p = at(e);
     const hits = under(p);
-    // What is already selected keeps the drag, so a clip can be moved while something sits on top of it.
-    const current = hits.find((l) => selection.includes(l.clipId));
+    // What is already selected keeps the drag, so a clip can be moved while something sits on top of it. Its empty edge gives way to what is seen there.
+    const chosen = hits.find((l) => selection.includes(l.clipId));
+    const current = chosen && (isSeen(chosen, p) || fills(hits[0]!) > SHOT) ? chosen : undefined;
     const target = current ?? hits[0];
     if (!target) {
       select([]);
@@ -212,9 +266,11 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     if (!current) select([target.clipId], e.shiftKey ? 'add' : 'replace');
     const found = findClip(getSequence(), target.clipId);
     if (!found || found.track.locked) return;
-    // A second click reaches the layer underneath.
+    // Another click reaches the layer underneath, unless it is the first half of a double-click.
     const click = () => {
-      if (current && hits.length > 1) select([hits[(hits.indexOf(current) + 1) % hits.length]!.clipId]);
+      if (!current || hits.length < 2) return;
+      const next = hits[(hits.indexOf(current) + 1) % hits.length]!.clipId;
+      beneath.current = window.setTimeout(() => select([next]), TWICE);
     };
     const corners = cornersOf(found.clip.id);
     // Choosing it must not already push it off what it lies on.
@@ -237,14 +293,15 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
       }}
       onPointerLeave={() => setHover(null)}
       onDoubleClick={(e) => {
-        const words = under(at(e)).find((l) => l.kind === 'text' || l.kind === 'card' || sceneIn(getProject(), getSequence(), l.clipId));
-        if (words?.kind === 'text') onEditText(words.clipId);
-        else if (words) {
-          select([words.clipId]);
-          writeOnGraphic();
-        }
+        clearTimeout(beneath.current);
+        const words = under(at(e)).find((l) => l.kind === 'text' || l.kind === 'caption' || l.kind === 'card' || sceneIn(getProject(), getSequence(), l.clipId));
+        if (!words) return;
+        select([words.clipId]);
+        if (words.kind === 'text' || words.kind === 'caption') onEditText(words.clipId);
+        else writeOnGraphic();
       }}
     >
+      {moving && chosen.every((l) => fills(l) < SHOT) && <SafeZones />}
       {hovered && <div className={css.outline} data-hover style={placed(scaled(hovered.box, k))} />}
       {chosen.map((layer) => {
         const found = findClip(seq, layer.clipId);
@@ -282,11 +339,11 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
         const wraps = clip.kind === 'text' || clip.kind === 'card';
         const hangs = clip.text?.pin?.[0] ?? 0.5;
         return (
-          <div key={clip.id} className={css.outline} style={placed(box)}>
+          <div key={clip.id} className={css.outline} style={placed(fixed ? box : roomAround(box, !!clip.text))}>
             {!fixed && (
               <>
-                {(['nw', 'ne', 'sw', 'se'] as const).map((corner) => <i key={corner} className={css.corner} data-corner={corner} onPointerDown={(e) => scale(e, clip, box)} />)}
-                {(['w', 'e', 'n', 's'] as const).filter((c) => !wraps || (c === 'w' && hangs > 0) || (c === 'e' && hangs < 1)).map((c) => <i key={c} className={css.side} data-side={c} onPointerDown={(e) => side(e, clip, box, c === 'w' || c === 'e' ? 'x' : 'y')} />)}
+                {(['nw', 'ne', 'sw', 'se'] as const).map((corner) => <i key={corner} className={css.corner} data-corner={corner} onPointerDown={(e) => scale(e, clip, box, corner)} />)}
+                {(['w', 'e', 'n', 's'] as const).filter((c) => !wraps || (c === 'w' && hangs > 0) || (c === 'e' && hangs < 1)).map((c) => <i key={c} className={css.side} data-side={c} onPointerDown={(e) => side(e, clip, box, c)} />)}
                 <i className={css.spin} onPointerDown={(e) => rotate(e, clip, box)} title="Turn. Hold Shift for steps of 15°" />
               </>
             )}

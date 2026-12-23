@@ -1,4 +1,4 @@
-import type { Asset, ModelInfo } from '@cutroom/core';
+import type { Asset, ModelInfo, Voice } from '@cutroom/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MakeRequest } from '../../../ai/generate';
 
@@ -22,7 +22,7 @@ vi.mock('../../../ai/generate', async (original) => ({
 const { emptyHistory, makeAsset, makeProject } = await import('@cutroom/core');
 const { getProject, importAssets, mergeAsset, run, useProjectStore } = await import('../../../state/project');
 const { findCard } = await import('./card');
-const { haveThemSay, lastSpeaker, orderFor, speakersIn, untrueIn } = await import('./speaking');
+const { haveThemSay, lastSpeaker, orderFor, speakersIn, untrueIn, voiceOf } = await import('./speaking');
 
 const model = (id: string, capability: string, inputs: string[], params: string[] = []) => ({ id, capability, inputs: { required: inputs, optional: [] }, params: params.map((key) => ({ key })), free: false }) as unknown as ModelInfo;
 const film = model('fal/avatar', 'avatar', ['image', 'audio']);
@@ -30,7 +30,7 @@ const service = model('heygen/presenter', 'avatar', [], ['avatarId', 'aspect']);
 const voice = model('elevenlabs/voice', 'voiceover', []);
 const anna = makeAsset({ id: 'anna', kind: 'image', name: 'Anna', role: 'talking-head', status: 'ready' });
 const spoken = (id: string, more: Partial<Asset> = {}) => makeAsset({ id, kind: 'audio', name: id, duration: 4, hasAudio: true, status: 'ready', ...more });
-const saying = { speaker: { kind: 'picture' as const, id: 'anna' }, film, voice, ownVoice: false, acting: 'Calm.', aspect: '9:16' };
+const saying = { speaker: { kind: 'picture' as const, id: 'anna' }, film, voice, voiceId: null, ownVoice: false, acting: 'Calm.', aspect: '9:16' };
 
 let hookId: string;
 beforeEach(() => {
@@ -57,6 +57,19 @@ describe('a line that is said on camera', () => {
     run('set_hook', { hookId, voAssetId: 'take' });
     expect(order()).toMatchObject({ voice: null, film: { inputs: { image: 'anna', audio: 'take' } } });
     expect(order().film).not.toHaveProperty('later');
+  });
+
+  it('is spoken anew for somebody whose voice another one is, and never over what a person has recorded', () => {
+    const george = { provider: 'elevenlabs' as const, model: 'elevenlabs/voice', capability: 'voiceover' as const, prompt: 'Stop scrubbing pans.', params: { voiceId: 'george' } };
+    importAssets([spoken('made', { ai: george }), spoken('mine')], []);
+    const speaker = { ...voice, provider: 'elevenlabs' } as ModelInfo;
+    run('set_hook', { hookId, voAssetId: 'made' });
+    expect(order({ voice: speaker, voiceId: 'george' })).toMatchObject({ voice: null, film: { inputs: { audio: 'made' } } });
+    expect(order({ voice: speaker, voiceId: 'sarah' }).voice).toMatchObject({ params: { voiceId: 'sarah' } });
+    // Nothing else can speak here, so what there is has to do.
+    expect(order({ voice: null, voiceId: 'sarah' }).film).toMatchObject({ inputs: { audio: 'made' } });
+    run('set_hook', { hookId, voAssetId: 'mine' });
+    expect(order({ voice: speaker, voiceId: 'sarah' })).toMatchObject({ voice: null, film: { inputs: { audio: 'mine' } } });
   });
 
   it('is said by a ready-made presenter with their own voice, without a recording', () => {
@@ -134,6 +147,21 @@ it('one ad has one face: whoever spoke last, and before that the newest person',
   expect(lastSpeaker(assets)).toEqual({ kind: 'picture', id: 'cup' });
   expect(speakersIn(assets).map((a) => a.id)).toEqual(['anna', 'cup']);
   expect(lastSpeaker({ ...assets, second: film('second', 9, { params: { avatarId: 'tom' } }) })).toEqual({ kind: 'ready', id: 'tom' });
+});
+
+it('gives a made-up woman a voice that can belong to her, and keeps it', () => {
+  const says = (id: string, gender: string, age: string): Voice => ({ id, provider: 'elevenlabs', name: id, about: `${age} ${gender}`, labels: { gender, age } });
+  const [george, sarah] = [says('george', 'male', 'middle_aged'), says('sarah', 'female', 'young')];
+  const speaks = { ...voice, provider: 'elevenlabs', params: [{ key: 'voiceId', default: 'george' }] } as unknown as ModelInfo;
+  const woman = makeAsset({ id: 'w', kind: 'image', name: 'Woman of 28', role: 'talking-head', status: 'ready' });
+  expect(voiceOf(woman, speaks, [george, sarah], {})).toEqual({ id: 'sarah', why: 'suits' });
+  expect(voiceOf(anna, speaks, [george, sarah], {})).toEqual({ id: 'george', why: null });
+  expect(voiceOf(woman, speaks, [george], {})).toEqual({ id: 'george', why: 'doubtful' });
+  expect(voiceOf(woman, speaks, [george, sarah], {}, 'george')).toEqual({ id: 'george', why: null });
+  // Somebody nobody knows anything about keeps the voice they had.
+  const film = makeAsset({ id: 'f', kind: 'video', name: 'f', status: 'ready', ai: { provider: 'fal', model: 'm', capability: 'avatar', sourceAssetIds: ['anna', 'line'] } });
+  const line = spoken('line', { ai: { provider: 'elevenlabs', model: 'elevenlabs/voice', capability: 'voiceover', params: { voiceId: 'sarah' } } });
+  expect(voiceOf(anna, speaks, [george, sarah], { film, line })).toEqual({ id: 'sarah', why: 'before' });
 });
 
 it('knows what nobody may say who does not exist', () => {

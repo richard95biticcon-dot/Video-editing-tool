@@ -1,5 +1,6 @@
+import { contrast, readableOn } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { brandPalette, contrast, mainColors, readableOn } from './colors';
+import { brandPalette, mainColors } from './colors';
 
 type Rgba = [number, number, number, number];
 
@@ -49,6 +50,11 @@ describe('brandPalette', () => {
 
   it('makes the most colourful one the accent and the darkest one the background', () => {
     expect(brandPalette(['#0f173c', '#dc2626'], current)).toEqual(['#ffffff', '#0f173c', '#dc2626']);
+  });
+
+  it('puts a brand of one dark colour on light ground', () => {
+    expect(brandPalette(['#173d2b'], current)).toEqual(['#173d2b', '#ffffff', '#173d2b']);
+    expect(brandPalette(['#173d2b', '#f7f4ec'], current)).toEqual(['#173d2b', '#f7f4ec', '#173d2b']);
   });
 
   it('fills in readable text and background when the logo has one colour', () => {

@@ -1,6 +1,7 @@
 /** Edits that would take a person many small steps. They are still plain edits: visible, undoable and adjustable afterwards. */
 import { z } from 'zod';
 import { beatFrames } from '../beats';
+import { GLIMPSE, shotStarts, withoutGlimpses } from '../glimpses';
 import { jumpsOn, NEAR, smoothable } from '../jumps';
 import { bothParts } from '../pieces';
 import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
@@ -13,11 +14,12 @@ import { cutTime } from './edit';
 export const smartCommands = [
   command({
     name: 'tighten_speech', title: 'Tighten speech', group: 'edit',
-    description: 'Removes dead air and filler sounds (um, uh) from everything spoken on the timeline and closes the gaps on all tracks except music. Pauses come from the transcript, or from measured silence when there is none; filler removal needs a transcript.',
+    description: 'Removes dead air and filler sounds (um, uh) from everything spoken on the timeline and closes the gaps on all tracks except music. Pauses come from the transcript, or from measured silence when there is none; filler removal needs a transcript. A laugh, a cheer or a clap between the words is no pause and stays, with a breath around it. A cut a few frames beside a change of camera moves onto it, once analyze_media found where the camera changes ("scenes").',
     input: z.object({
       maxPause: z.number().min(0.1).max(5).nullable().default(0.5).describe('Pauses longer than this are shortened. null leaves pauses alone.'),
       keep: z.number().min(0).max(1).default(0.1).describe('Seconds of breath left on each side of a cut.'),
       fillers: z.boolean().default(true),
+      reactions: z.boolean().default(false).describe('Cuts laughs, cheers and claps between the words as well, as if they were pauses.'),
       clipIds: z.array(z.string()).optional(),
     }),
     run(ctx, input) {
@@ -26,9 +28,11 @@ export const smartCommands = [
       const known = speaking.filter(({ asset }) => ctx.transcripts[asset.id] || asset.silences);
       if (!known.length) throw new CommandError('The speech has not been analysed yet.', 'Transcribe it first.');
       const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => !input.clipIds || input.clipIds.includes(w.clipId));
-      const pauses = input.maxPause === null ? [] : pauseRanges(ctx.project, ctx.seq, ctx.transcripts, { minSeconds: input.maxPause, padding: Math.min(input.keep, input.maxPause / 2), ...(input.clipIds ? { clipIds: input.clipIds } : {}) });
+      const pauses = input.maxPause === null ? [] : pauseRanges(ctx.project, ctx.seq, ctx.transcripts, {
+        minSeconds: input.maxPause, padding: Math.min(input.keep, input.maxPause / 2), reactions: input.reactions, ...(input.clipIds ? { clipIds: input.clipIds } : {}),
+      });
       const fillers = input.fillers ? fillerRanges(words) : [];
-      const ranges = mergeRanges([...pauses, ...fillers]);
+      const ranges = withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, mergeRanges([...pauses, ...fillers]), input.reactions);
       if (!ranges.length) {
         ctx.note('Nothing to remove; the speech is already tight.');
         return { cuts: 0, pauses: 0, fillers: 0, removedSeconds: 0 };
@@ -54,7 +58,7 @@ export const smartCommands = [
         return [{ start, end }];
       });
       if (!ranges.length) throw new CommandError('Those words are not on the timeline.', 'Call get_transcript for the words that are currently in the edit.');
-      return { words: ranges.length, ...cutTime(ctx, mergeRanges(ranges)) };
+      return { words: ranges.length, ...cutTime(ctx, withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, mergeRanges(ranges))) };
     },
   }),
 
@@ -71,10 +75,13 @@ export const smartCommands = [
         const wanted = new Set(targets.map((t) => t.clip.id));
         const starts = sentences(timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => wanted.has(w.clipId))).map((s) => s.start);
         const gap = ctx.frames(input.minSeconds);
+        const shots = shotStarts(ctx.project, ctx.seq);
         for (const track of new Set(targets.map((t) => t.track))) {
           let last = -Infinity;
           for (const start of starts) {
-            const frame = Math.max(0, ctx.frames(start) - 1);
+            const said = Math.max(0, ctx.frames(start) - 1);
+            // Beside a change of camera, a change of size a few frames earlier or later would only flicker.
+            const frame = shots.find((at) => Math.abs(at - said) < ctx.frames(GLIMPSE)) ?? said;
             const clip = track.clips.find((c) => frame > c.start && frame < clipEnd(c));
             if (!clip || !(wanted.has(clip.id)) || frame - Math.max(last, clip.start) < gap || clipEnd(clip) - frame < gap / 2) continue;
             const right = splitClip(track, clip, frame, ctx.fps, ctx.clipId)!;

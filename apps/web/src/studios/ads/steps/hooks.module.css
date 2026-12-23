@@ -94,6 +94,7 @@
 .toolbar {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
@@ -107,6 +108,7 @@
   flex: 1;
 }
 .write {
+  flex: 1 1 100%;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -167,6 +169,34 @@
 }
 .list:focus {
   outline: none;
+}
+/* What was just written stands in front, whatever the filter says. */
+.fresh,
+.files {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+.files {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.fresh b,
+.files b {
+  font-weight: 600;
+  color: var(--text);
+}
+.fresh button {
+  margin-left: auto;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .none {
   padding: 60px 20px;
@@ -990,9 +1020,6 @@
   }
   .meta b {
     font-size: 11px;
-  }
-  .toolbar {
-    flex-wrap: wrap;
   }
   .test span {
     display: none;

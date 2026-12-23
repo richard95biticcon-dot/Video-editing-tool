@@ -9,6 +9,7 @@ import { findFaces } from '../local';
 import { jobDone, setJobs, toast, useApp } from '../state/app';
 import { fetchTranscript, getProject, getSequence, mergeAsset, run, useProjectStore, type RunOptions } from '../state/project';
 import { runTask } from '../state/tasks';
+import { cutoutName } from '../state/uploads';
 import { giveVersion } from '../takes/clip';
 import { CAPABILITY_NAMES, make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
 import { clipsHeardWith, clipsOf, giveParts, giveSound, stretchOf, voiceClip, type For } from './newSound';
@@ -27,13 +28,13 @@ export interface TranscribeOptions extends MakeOptions {
 }
 
 /** Waits for the transcripts that are being made at the moment. Starts none, and does not mind when one fails. */
-export async function awaitTranscripts(assetIds: string[]): Promise<void> {
+export async function awaitTranscripts(assetIds: string[], signal?: AbortSignal): Promise<void> {
   const { transcripts } = useProjectStore.getState();
   const jobs = Object.values(useApp.getState().jobs).filter((j) => j.kind === 'transcribe' && (j.status === 'queued' || j.status === 'running'));
   await Promise.allSettled([...new Set(assetIds)].map(async (id) => {
     const job = !transcripts[id] && jobs.find((j) => j.assetId === id || j.request?.inputs?.audio === id || j.title === `Transcript of ${assetOf(id).name}`);
     if (!job) return;
-    await jobDone(job.id);
+    await jobDone(job.id, signal);
     await fetchTranscript(id);
   }));
 }
@@ -61,9 +62,10 @@ const SHORT = 60;
 
 /**
  * Finds out where faces are, so that the frame can follow them. Free: it runs in this browser. `needed` says which parts of
- * a long recording matter. Without it: those that are used in clips, or chosen for them.
+ * a long recording matter. Without it: those that are used in clips, or chosen for them. `around` seconds more are looked at on
+ * both sides, so that moving an edge does not start another search.
  */
-export async function ensureFaces(assetIds: string[], signal?: AbortSignal, needed: (assetId: string) => Range[] = inUse): Promise<void> {
+export async function ensureFaces(assetIds: string[], signal?: AbortSignal, needed: (assetId: string) => Range[] = inUse, around = 1): Promise<void> {
   await Promise.all([...new Set(assetIds)].map(async (id) => {
     const asset = assetOf(id);
     if (asset.kind !== 'video' && asset.kind !== 'image') return;
@@ -71,8 +73,7 @@ export async function ensureFaces(assetIds: string[], signal?: AbortSignal, need
     const wanted = needed(id);
     const missing = unseen(asset, asset.duration < SHORT || !wanted.length ? all : wanted);
     if (asset.faces && !missing.length) return;
-    // A little more than needed, so that moving an edge does not start another search.
-    const parts = unseen(asset, missing.map(({ start, end }) => ({ start: start - 1, end: end + 1 })));
+    const parts = unseen(asset, missing.map(({ start, end }) => ({ start: start - around, end: end + around })));
     await runTask({ title: `Finding people in ${asset.name}`, kind: 'analyze', assetId: id, ...(signal ? { signal } : {}) }, async (work) => {
       const found = await findFaces(asset, work, parts);
       mergeAsset((await api.saveFaces(getProject().id, id, addFaces(assetOf(id).faces, found, asset.duration))).asset);
@@ -86,7 +87,7 @@ function inUse(assetId: string): Range[] {
   const seq = getSequence();
   return [
     ...allClips(seq).filter((c) => c.clip.assetId === assetId && c.clip.kind === 'video').map((c) => clipSource(c.clip, seq.fps)),
-    ...clip.candidates.filter((c) => c.assetId === assetId && c.status !== 'rejected').flatMap(momentRanges),
+    ...clip.candidates.filter((c) => c.assetId === assetId && c.status !== 'rejected').flatMap((c) => momentRanges(c)),
   ];
 }
 
@@ -133,7 +134,7 @@ export async function followPeople(input: CommandInput<'auto_reframe'> = {}, { r
 export function removeBackground(assetId: string, request: Partial<MakeRequest> = {}, options: MakeOptions = {}): Promise<Asset | null> {
   const asset = assetOf(assetId);
   const isImage = asset.kind === 'image';
-  return makeAndWait({ capability: isImage ? 'remove-background' : 'remove-video-background', name: `${asset.name.replace(/\.[^.]+$/, '')} cutout`, role: 'cutout', binId: asset.binId, ...request, inputs: isImage ? { image: assetId } : { video: assetId } }, options);
+  return makeAndWait({ capability: isImage ? 'remove-background' : 'remove-video-background', name: cutoutName(asset), role: 'cutout', binId: asset.binId, ...request, inputs: isImage ? { image: assetId } : { video: assetId } }, options);
 }
 
 /**

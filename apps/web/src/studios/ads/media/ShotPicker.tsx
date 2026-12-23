@@ -3,7 +3,7 @@ import { SHOTS } from '@cutroom/core/marketing';
 import { Clapperboard, Columns2, ImagePlus, LibraryBig, RotateCcw, Search, Type, Video, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { make, useModels, type MakeRequest } from '../../../ai/generate';
-import { MakeButton, ModelSelect, NeedsKey, pickAsset, Thumb, useDrop, useModel, type Settings } from '../../../kit';
+import { MakeButton, ModelSelect, NeedsKey, pickAsset, Thumb, useDrop, type Settings } from '../../../kit';
 import { api, type ApiFailure } from '../../../lib/api';
 import { clock, cx } from '../../../lib/format';
 import { showError } from '../../../state/app';
@@ -20,6 +20,7 @@ import { chooseTake, filmCards, isFilmed, setSpoken } from './film';
 import { PresenterShot } from './PresenterShot';
 import { useRecorded } from './recorded';
 import { pictureRequest, videoRequest, type Wish } from './requests';
+import { chooseModel, useShotModel } from './shotModels';
 import { TakeList } from './TakeList';
 import css from './media.module.css';
 
@@ -88,7 +89,7 @@ export function Trouble({ card, small }: { card: Card; small?: boolean }) {
   const [busy, setBusy] = useState(false);
   if (!waiting) return null;
   const { job, failed } = waiting;
-  if (!failed) return <p className={css.making}><Spinner size={12} /><span>{small ? 'Making it' : `Making "${job.title}"`}</span>{job.progress !== null && job.progress > 0 && <em>{Math.round(job.progress * 100)}%</em>}</p>;
+  if (!failed) return <p className={css.making}><Spinner size={12} /><span>{small ? 'Making it' : job.title}</span>{job.progress !== null && job.progress > 0 && <em>{Math.round(job.progress * 100)}%</em>}</p>;
   const { modelId, capability, prompt, inputs, params, name, role, tags } = job.request as Partial<MakeRequest>;
   const again = () => {
     if (!capability) return;
@@ -111,10 +112,11 @@ export function Trouble({ card, small }: { card: Card; small?: boolean }) {
 
 function Own({ card }: { card: Card }) {
   const assets = useProject((p) => p.assets);
+  const product = useProject((p) => p.ad.product);
   const transcripts = useProjectStore((s) => s.transcripts);
   // A recording of the line itself is on the list of takes, where it brings its sound.
   const takes = useRecorded(card).get(card.id);
-  const matches = useMemo(() => matchFootage({ role: card.role, visual: card.visual, vo: card.vo, shotId: card.shotId, seconds: card.seconds }, { assets }, transcripts).filter((m) => !takes?.some((t) => t.assetId === m.asset.id) && (m.asset.id !== card.assetId || Math.abs(m.sourceIn - card.sourceIn) > 0.5)).slice(0, 6), [assets, transcripts, takes, card.visual, card.vo, card.shotId, card.assetId, card.sourceIn]);
+  const matches = useMemo(() => matchFootage({ role: card.role, visual: card.visual, vo: card.vo, shotId: card.shotId, seconds: card.seconds }, { assets, ad: { product } }, transcripts).filter((m) => !takes?.some((t) => t.assetId === m.asset.id) && (m.asset.id !== card.assetId || Math.abs(m.sourceIn - card.sourceIn) > 0.5)).slice(0, 6), [assets, product, transcripts, takes, card.visual, card.vo, card.shotId, card.assetId, card.sourceIn]);
   const choose = () => void pickAsset({ title: `Picture for "${card.name}"`, about: card.visual, kinds: ['video', 'image'] }).then((id) => id && givePicture(card, id, 0, sourceOf(getProject().assets[id]!)));
   return (
     <>
@@ -203,13 +205,12 @@ function Stock({ card, aspect }: { card: Card; aspect: string }) {
 function Generate({ card, aspect, kind }: { card: Card; aspect: string; kind: 'image' | 'video' }) {
   const ad = useAd();
   const assets = useProject((p) => p.assets);
-  const [modelId, setModel] = useState<string | null>(null);
   const [seconds, setSeconds] = useState<number | null>(null);
   const facts = factsFor(ad);
   const wish: Wish = { name: `${card.name}: ${card.visual}`, visual: card.visual, shotId: card.shotId, aspect, seconds: seconds ?? card.seconds };
   const plain = card.visual.trim() ? (kind === 'image' ? pictureRequest(wish, ad, facts, assets) : videoRequest(wish, ad, facts, assets, card.assetId)) : null;
   const capability = plain?.capability ?? (kind === 'image' ? 'text-to-image' : 'text-to-video');
-  const model = useModel(capability, modelId);
+  const model = useShotModel(capability);
   const length = model?.params.find((p) => p.key === 'seconds');
   const others = useModels(capability);
   if (!model) return <NeedsKey capability={capability}>{kind === 'image' ? 'AI pictures need a key.' : 'AI video needs a key.'}</NeedsKey>;
@@ -219,7 +220,7 @@ function Generate({ card, aspect, kind }: { card: Card; aspect: string; kind: 'i
   return (
     <>
       <p className={css.quiet}>{from}</p>
-      {others.length > 1 && <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={setModel} /></Row>}
+      {others.length > 1 && <Row label="Model"><ModelSelect capability={capability} value={model.id} onChange={(id) => chooseModel(capability, id)} /></Row>}
       {kind === 'video' && length && <Row label="Length"><SliderNumber label="Length" min={length.min ?? 3} max={length.max ?? 10} step={1} unit="s" value={fits(seconds ?? card.seconds)} onChange={setSeconds} /></Row>}
       <div className={css.actions}>
         <MakeButton request={request} why={plain ? undefined : 'Describe what we see first'} onMade={(made) => follow(card, made, kind === 'image' ? 'ai-image' : 'ai-video')}>{kind === 'image' ? 'Make the picture' : card.assetId && capability === 'image-to-video' ? 'Make it move' : 'Make the video'}</MakeButton>

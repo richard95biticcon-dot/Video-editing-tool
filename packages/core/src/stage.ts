@@ -1,0 +1,293 @@
+/**
+ * Where a product, a logo and the words stand on a plain ground, so that each can be seen: nothing lies on anything else, nothing is under the
+ * buttons of the apps or on the captions, and the product is as large as that allows. Works in every shape of frame.
+ */
+import { opaque, titleSize, wordsFit } from './boxes';
+import { fitSize, refScale, type Size } from './layout';
+import { clearOf } from './readyScenes';
+import { isLogo } from './standing';
+import { clipEnd } from './timeline';
+import type { Area, Asset, Clip, Project, Sequence } from './types';
+
+type Media = Pick<Project, 'assets' | 'brand' | 'kind' | 'ad' | 'clip'>;
+
+/** What there is to place while one thing is shown at the bottom. */
+export interface Shot {
+  /** What everything stands on: a colour card, a photo or a film. */
+  ground: Clip;
+  product: Clip | null;
+  logo: Clip | null;
+  /** From the top. */
+  lines: Clip[];
+  button: Clip | null;
+}
+
+/** Where something goes: x and y as fractions of the frame from its centre, and the size it needs there. */
+export interface Seat {
+  clipId: string;
+  x: number;
+  y: number;
+  scale?: number;
+  /** Of a text. */
+  width?: number;
+  size?: number;
+}
+
+/** Between two things that stand above or beside each other. In reference pixels, as everything here. */
+const GAP = 40;
+/** A product needs more above it: it moves a little, and its shadow is soft. */
+const AIR = 66;
+/** Captions, and what the apps draw at the bottom, may lie on this much of the product, from below. Its name is mostly in the middle. */
+const COVERED = 0.25;
+/** The largest a logo gets above everything else: the side of a square of its area, and fractions of the frame. */
+const LOGO = { side: 290, width: 0.46, height: 0.085 };
+/** Another order is only taken when it makes the product this much larger. */
+const CLEARLY = 1.25;
+/** Letters never get smaller than this to go beside a product. */
+const SMALLEST = 38;
+/** The words may get this much smaller when the product would come out smaller than `LEAST`, a fraction of the frame. */
+const SMALLER = [1, 0.86, 0.74, 0.62];
+const LEAST = 0.05;
+/** More lines than this beside a product are a column of text and no offer. */
+const MOST_BESIDE = 3;
+
+/** A label with round ends and large letters. */
+export const isButton = ({ text }: Clip): boolean => !!text && text.style.box.mode === 'block' && text.style.box.radius >= 100 && text.style.size >= SMALLEST;
+const canMove = ({ text }: Clip): boolean => !text?.pin;
+/** Where something comes to rest and the largest it gets, when somebody lets it move or grow. */
+function restOf({ keyframes, transform }: Clip): Pick<Clip['transform'], 'x' | 'y' | 'scale'> {
+  const [x, y, scale] = [keyframes['transform.x'], keyframes['transform.y'], keyframes['transform.scale']];
+  return { x: x?.at(-1)?.v ?? transform.x, y: y?.at(-1)?.v ?? transform.y, scale: scale?.length ? Math.max(...scale.map((k) => k.v)) : transform.scale };
+}
+
+/** Two names for what everybody would call the same colour. */
+export const sameTone = (a: string | undefined, b: string | undefined): boolean =>
+  !!a && !!b && [1, 3, 5].reduce((sum, i) => sum + Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)), 0) <= 12;
+
+/** From where to where the same thing is shown without a gap. */
+function stretch(clips: readonly Clip[], clip: Clip): [from: number, to: number] {
+  const same = clips.filter((c) => c.enabled && c.kind === clip.kind && c.assetId === clip.assetId && c.sequenceId === clip.sequenceId && c.fill === clip.fill);
+  let [from, to] = [clip.start, clipEnd(clip)];
+  for (let more = true; more; ) {
+    const [before, after] = [same.find((c) => clipEnd(c) === from), same.find((c) => c.start === to)];
+    [from, to, more] = [before?.start ?? from, after ? clipEnd(after) : to, !!(before ?? after)];
+  }
+  return [from, to];
+}
+
+/** What can be arranged at a frame. Null when there is nothing at the bottom, or a note about a shot that is still to be filmed. */
+export function shotAt(project: Media, seq: Sequence, frame: number): Shot | null {
+  const visible = seq.tracks.filter((t) => t.kind === 'video' && !t.hidden);
+  const here = (c: Clip) => c.enabled && c.start <= frame && clipEnd(c) > frame && c.kind !== 'adjustment';
+  const at = visible.findIndex((t) => t.clips.some(here));
+  const ground = visible[at]?.clips.find(here);
+  if (!ground || ground.text || ground.card || ground.caption || !opaque(ground.fill ?? '#000000')) return null;
+  // A film that is too short is there several times in a row, and what lies on it goes across the cuts.
+  const [from, to] = stretch(visible[at]!.clips, ground);
+  const shared = (c: Clip, start: number, end: number) => Math.min(clipEnd(c), end) - Math.max(c.start, start);
+  const mostly = (c: Clip) => shared(c, from, to) >= c.duration * 0.6 && shared(c, ground.start, clipEnd(ground)) >= Math.min(c.duration, ground.duration) * 0.3;
+  const above = visible.slice(at + 1).flatMap((t) => t.clips.filter((c) => c.enabled && mostly(c)));
+  if (above.some((c) => c.note === 'shot-needed')) return null;
+  const pictures = above.filter((c) => c.kind === 'image' && project.assets[c.assetId ?? ''] && canMove(c));
+  const texts = above.filter((c) => c.text && canMove(c)).sort((a, b) => a.transform.y - b.transform.y);
+  const button = texts.findLast(isButton) ?? null;
+  // Over a film or a photo, other pictures are there for a reason of their own.
+  return { ground, product: (ground.kind === 'solid' && pictures.find((c) => !isLogo(c, project))) || null, logo: pictures.find((c) => isLogo(c, project)) ?? null, lines: texts.filter((c) => c !== button), button };
+}
+
+const WHOLE: Area = { x: 0, y: 0, width: 1, height: 1 };
+/** The part of a picture that counts: what can be seen of a cut-out, or what stands on the plain ground of a photo when that goes over into the card. */
+const partOf = ({ tones, hasAlpha }: Asset, ground: Clip): Area => ((hasAlpha || (ground.kind === 'solid' && sameTone(tones?.ground, ground.fill))) && tones?.subject) || WHOLE;
+
+interface Picture {
+  clip: Clip;
+  /** The whole picture at its normal size. */
+  whole: Size;
+  part: Area;
+  /** Width by height of the part that counts. */
+  shape: number;
+}
+
+function pictureOf(clip: Clip, asset: Asset, frame: Size, ground: Clip): Picture {
+  const [whole, part] = [fitSize('contain', asset, frame), partOf(asset, ground)];
+  return { clip, whole, part, shape: (part.width * whole.width) / (part.height * whole.height) };
+}
+
+interface Room {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+interface Placed {
+  seats: Seat[];
+  /** How large the product comes out. */
+  area: number;
+}
+
+export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
+  const ref = refScale(seq);
+  const frame = { width: seq.width / ref, height: seq.height / ref };
+  const flat = frame.width > frame.height * 1.2;
+  const clear = clearOf(project, seq, shot.ground);
+  const picture = (clip: Clip | null) => (clip ? pictureOf(clip, project.assets[clip.assetId!]!, frame, shot.ground) : null);
+  const [product, logo] = [picture(shot.product), picture(shot.logo)];
+  const seat = (clip: Clip, x: number, y: number, more: Partial<Seat> = {}): Seat => ({ clipId: clip.id, x: round(x / frame.width), y: round(y / frame.height), ...more });
+
+  /** Puts the part of a picture that counts into the middle of a place, this tall. */
+  const show = ({ clip, whole, part }: Picture, x: number, y: number, height: number): Seat => {
+    const scale = height / (part.height * whole.height);
+    return seat(clip, x - (part.x + part.width / 2 - 0.5) * whole.width * scale, y - (part.y + part.height / 2 - 0.5) * whole.height * scale, { scale: round(scale) });
+  };
+  const logoHeight = logo ? Math.min(LOGO.height * frame.height, (LOGO.width * frame.width) / logo.shape, LOGO.side / Math.sqrt(logo.shape)) : 0;
+
+  /** Words below each other in a column of this width: what they need, and where they stand once the column has its place. */
+  const column = (width: number, clips: Clip[], smaller: number, most = Infinity) => {
+    const set = clips.map((clip) => {
+      const { text } = clip;
+      const { style } = text!;
+      const { scale } = restOf(clip);
+      const [padX, padY] = style.box.mode === 'none' ? [0, 0] : [style.box.padX, style.box.padY];
+      // The width of a text is that of its lines, and the edges of a label come on top.
+      const share = round(Math.min(clip === shot.button ? 1 : 0.86, Math.max(0.05, (width / scale - padX * 2) / frame.width)));
+      const at = (size: number) => ({ ...text!, width: share, style: { ...style, size } });
+      // A button on two lines does not look like one, and no word is cut in two.
+      const lines = clip === shot.button ? 1 : most;
+      const holds = (size: number) => wordsFit(at(size), seq) && titleSize({ text: at(size) }, seq).height / ref < size * style.lineHeight * (lines + 0.5) + padY * 2;
+      let size = clip === shot.button ? style.size : Math.max(Math.min(SMALLEST, style.size), Math.round(style.size * smaller));
+      while (size > SMALLEST && !holds(size)) size -= 2;
+      const whole = titleSize({ text: at(size) }, seq);
+      return { clip, width: (whole.width / ref) * scale, height: (whole.height / ref) * scale, fits: holds(size), more: { width: share, ...(size === style.size ? {} : { size }) } };
+    });
+    const height = set.reduce((sum, s, i) => sum + s.height + (i ? GAP : 0), 0);
+    const fits = set.every((s) => s.fits);
+    const at = (x: number, top: number): Seat[] => {
+      let y = top;
+      return set.map(({ clip, height: tall, more }) => {
+        y += tall + GAP;
+        return seat(clip, x, y - GAP - tall / 2, more);
+      });
+    };
+    return { width: Math.max(0, ...set.map((s) => s.width)), height, fits, at };
+  };
+
+  /** How tall the product can be from `top` on when it is the last thing. */
+  const reach = (top: number): number => Math.min((clear.bottom - top) / (1 - COVERED), frame.height / 2 - 30 - top);
+
+  /** One below the other: logo, words, product, button. Or with the product at the end, where it can be larger. */
+  const stacked = (room: Room, smaller: number, productLast = false): Placed => {
+    const middle = (room.left + room.right) / 2;
+    const wide = room.right - room.left;
+    const seats: Seat[] = [];
+    let top = room.top;
+    if (logo) {
+      seats.push(show(logo, middle, top + logoHeight / 2, logoHeight));
+      top += logoHeight + GAP;
+    }
+    const words = column(wide, shot.lines, smaller);
+    const ask = column(wide, shot.button ? [shot.button] : [], smaller);
+    if (shot.ground.kind !== 'solid') {
+      // The film shows something in the middle, so the words keep to its ends.
+      return { seats: [...seats, ...words.at(middle, top), ...ask.at(middle, room.bottom - ask.height)], area: 0 };
+    }
+    if (!product) {
+      // Without a picture the words are the picture, so they stand in the middle of what is left.
+      const all = column(wide, [...shot.lines, ...(shot.button ? [shot.button] : [])], smaller);
+      return { seats: [...seats, ...all.at(middle, Math.max(top, (top + room.bottom - all.height) / 2))], area: 0 };
+    }
+    seats.push(...words.at(middle, top));
+    if (shot.lines.length) top += words.height + GAP;
+    if (shot.button && productLast) {
+      seats.push(...ask.at(middle, top));
+      top += ask.height + GAP;
+    }
+    if (seats.length) top += AIR - GAP;
+    const last = productLast || !shot.button;
+    const height = Math.max(0, last ? reach(top) : room.bottom - ask.height - GAP - top);
+    const tall = Math.min(height, (wide * 0.94) / product.shape);
+    // What a flat product leaves over goes around it in equal parts.
+    const y = top + (last ? Math.max(tall / 2, Math.min(height, room.bottom - top) / 2) : height / 2);
+    seats.push(show(product, middle, y, tall));
+    if (!last) seats.push(...ask.at(middle, room.bottom - ask.height));
+    return { seats, area: tall * tall * product.shape };
+  };
+
+  /** The product on the left, the words beside it, and both together in the middle. */
+  const beside = (room: Room, smaller: number): Placed | null => {
+    const texts = [...shot.lines, ...(shot.button ? [shot.button] : [])];
+    if (!product || !texts.length) return null;
+    const [wide, between] = [room.right - room.left, GAP * 2];
+    // In a wide frame the logo goes with the words, in a tall one it stands above both.
+    const inside = logo && flat;
+    const top = room.top + (logo && !flat ? logoHeight + AIR : 0);
+    const tall = Math.min(reach(top), (wide * 0.5) / product.shape);
+    const across = tall * product.shape;
+    const words = column(wide - across - between, texts, smaller, MOST_BESIDE);
+    const all = words.height + (inside ? logoHeight + GAP : 0);
+    if (!words.fits || all > room.bottom - top) return null;
+    const beside = Math.max(words.width, inside ? logoHeight * logo.shape : 0);
+    const left = (room.left + room.right - across - between - beside) / 2;
+    const x = left + across + between + beside / 2;
+    const start = (top + room.bottom - all) / 2;
+    return {
+      seats: [
+        ...(logo ? [show(logo, inside ? x : (room.left + room.right) / 2, (inside ? start : room.top) + logoHeight / 2, logoHeight)] : []),
+        show(product, left + across / 2, top + tall / 2, tall),
+        ...words.at(x, inside ? start + logoHeight + GAP : start),
+      ],
+      area: tall * across,
+    };
+  };
+
+  // The button belongs at the end, but not at the price of a product that is hard to make out. A frame that is wide has its room at the sides.
+  const best = (smaller: number): Placed => {
+    const others = [...(shot.button ? [stacked(clear, smaller, true)] : []), ...(shot.button || flat ? [beside(clear, smaller)] : [])];
+    return others.reduce<Placed>((so, other) => (other && other.area > so.area * CLEARLY ? other : so), stacked(clear, smaller));
+  };
+  let found = best(1);
+  if (!product || !shot.lines.length) return found.seats;
+  for (const smaller of SMALLER.slice(1)) {
+    if (found.area >= LEAST * frame.width * frame.height) break;
+    const other = best(smaller);
+    if (other.area > found.area) found = other;
+  }
+  return found.seats;
+}
+
+const round = (v: number): number => Math.round(v * 10000) / 10000;
+
+const close = (a: number, b: number): boolean => Math.abs(a - b) < 0.0005;
+
+/** Whether something still stands where it was put when its shot was arranged, or comes to rest there. */
+function isSeated(clip: Clip): boolean {
+  const { seat, text } = clip;
+  const { x, y, scale } = restOf(clip);
+  return !!seat && close(seat.x, x) && close(seat.y, y) && close(seat.scale, scale) && (!text || (close(seat.width ?? text.width, text.width) && (seat.size ?? text.style.size) === text.style.size));
+}
+
+export const shotParts = ({ product, logo, lines, button }: Shot): Clip[] => [product, logo, ...lines, button].filter((c) => c !== null);
+
+/** The shots that were arranged and that nobody has changed by hand since. */
+export function seatedShots(project: Media, seq: Sequence): Shot[] {
+  const seated = seq.tracks.flatMap((t) => (t.kind === 'video' && !t.hidden ? t.clips.filter((c) => c.seat && c.enabled) : []));
+  const shots = new Map<string, Shot>();
+  for (const clip of seated) {
+    const shot = shotAt(project, seq, clip.start + Math.floor(clip.duration / 2));
+    if (shot) shots.set(shotParts(shot).map((c) => c.id).join(), shot);
+  }
+  const all = [...shots.values()];
+  const placed = new Set(all.flatMap(shotParts));
+  // What was pinned to a side since is no part of a shot any more, but it still stands in it.
+  const strays = seated.filter((c) => !placed.has(c));
+  return all.filter((shot) => shotParts(shot).every(isSeated) && !strays.some((c) => c.start < clipEnd(shot.ground) && clipEnd(c) > shot.ground.start));
+}
+
+/** Everything the places in a shot depend on, except for colours. */
+export function needs(project: Media, seq: Sequence, shot: Shot): string {
+  const { left, right, top, bottom } = clearOf(project, seq, shot.ground);
+  const sizes = shotParts(shot).map((c) => {
+    const { width, height } = c.text ? titleSize(c, seq) : project.assets[c.assetId ?? '']!;
+    return `${c.text?.text ?? c.assetId} ${Math.round(width)}x${Math.round(height)}`;
+  });
+  return [left, right, top, bottom, seq.width, seq.height, ...sizes].join('|');
+}

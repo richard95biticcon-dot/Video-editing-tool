@@ -25,6 +25,12 @@ export function freeName({ sequences }: Timelines, name: string, sign = ' '): st
   return free;
 }
 
+/** The number of the next ad with this name: "Pan", then "Pan v2". One above the highest there is, so that a higher number is always the newer ad. */
+export function nextVersion({ sequences }: Timelines, name: string): number {
+  const numbers = Object.values(sequences).map((s) => (s.name.toLowerCase().startsWith(name.toLowerCase()) ? /^(?: v(\d+))?$/.exec(s.name.slice(name.length)) : null));
+  return Math.max(0, ...numbers.map((found) => (found ? Number(found[1] ?? 1) : 0))) + 1;
+}
+
 /** "Pan 9:16" is "Pan 4:5" in that shape. A name that does not say its shape stays as it is. */
 export function inShape(name: string, from: string, to: string): string {
   const [across, down] = from.split(':');

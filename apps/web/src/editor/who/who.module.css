@@ -1,0 +1,149 @@
+.note {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-2);
+}
+.asked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 26px;
+  margin-bottom: 14px;
+  color: var(--text-2);
+}
+.asked b {
+  color: var(--text);
+}
+.asked > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.asked button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  height: 26px;
+  padding: 0 11px 0 9px;
+  border-radius: 20px;
+  background: var(--bg-3);
+  color: var(--text-2);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.asked button:hover {
+  color: var(--text);
+}
+.asked [aria-pressed='true'] {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.asked i,
+.face i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* A single angle is shown large, several side by side. */
+.angles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 18px 14px;
+}
+.angles[data-tall] {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.angles figure {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+.angles figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding-top: 7px;
+  color: var(--text-2);
+}
+.angles small {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.picture {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+}
+.picture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.picture > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
+}
+.face {
+  position: absolute;
+  min-width: 30px;
+  min-height: 34px;
+  translate: -50% -50%;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+.face[data-how='guess'],
+.face[data-how='none'] {
+  border-style: dashed;
+}
+.face:is(:hover, :focus-visible, [data-state='open']) {
+  border-color: var(--accent);
+  z-index: 1;
+}
+.face > span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 170px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 0.78);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.face[data-low] > span {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.face svg {
+  flex: none;
+  color: var(--c, currentColor);
+}
+.waiting {
+  display: grid;
+  gap: 10px;
+  max-width: 460px;
+  margin: 40px auto 56px;
+}
+.waiting small {
+  color: var(--text-3);
+}

@@ -6,6 +6,7 @@ import { claimRules } from './rules/claims';
 import { hookRules } from './rules/hook';
 import { mediaRules } from './rules/media';
 import { pictureRules } from './rules/picture';
+import { placeRules } from './rules/place';
 import { platformRules } from './rules/platform';
 import { rightsRules } from './rules/rights';
 import { insideRules, sceneRules } from './rules/scenes';
@@ -13,7 +14,7 @@ import { soundRules } from './rules/sound';
 import { titleRules } from './rules/titles';
 import { wordingRules } from './rules/wording';
 
-const RULES: Rule[] = [...mediaRules, ...pictureRules, ...titleRules, ...sceneRules, ...captionRules, ...wordingRules, ...soundRules, ...hookRules, ...platformRules, ...claimRules, ...rightsRules];
+const RULES: Rule[] = [...mediaRules, ...pictureRules, ...placeRules, ...titleRules, ...sceneRules, ...captionRules, ...wordingRules, ...soundRules, ...hookRules, ...platformRules, ...claimRules, ...rightsRules];
 
 /**
  * What a careful editor would point out before a video goes out, worst first. Reads only the document, so it is quick,

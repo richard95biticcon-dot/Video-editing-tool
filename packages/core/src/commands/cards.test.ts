@@ -54,6 +54,7 @@ describe('add_card', () => {
     e.run('set_sequence', { width: 1080, height: 1920 });
     e.run('add_clip', { assetId: 'ast_wide', at: 0, to: 20 });
     e.run('add_captions', { preset: 'punch' });
+    e.run('set_caption_style', { style: { y: 0.08 } });
     const captions = e.track('captions').captionStyle!;
     const [during, after] = [0, 8].map((at) => e.clip(e.run('add_card', { template: 'review', at }).clipId));
     expect(during!.transform.y + cardSize(during!.card!, e.seq).height / e.seq.height / 2).toBeLessThan(captions.y - captionHeight(captions, e.seq) / 2);

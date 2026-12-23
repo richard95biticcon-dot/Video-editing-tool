@@ -61,6 +61,29 @@
 .sound small {
   color: var(--text-3);
 }
+.sound small button {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.old {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px;
+  color: var(--text-2);
+  background: var(--warn-soft);
+  border-bottom: 1px solid var(--line);
+}
+.old p {
+  margin: 0;
+  flex: 1;
+}
+.old b {
+  font-weight: 600;
+  color: var(--text);
+}
 .voice {
   width: 170px;
 }

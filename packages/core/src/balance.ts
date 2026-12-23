@@ -47,6 +47,15 @@ export interface Balance {
   faint: Clip[];
 }
 
+/** Decibels for music that starts out beside these voices: as far below them as after balancing. The lower one while somebody speaks is up to its track. */
+export function musicBeside(music: Pick<Asset, 'loudness'>, voices: readonly Pick<Asset, 'loudness'>[]): number {
+  if (!voices.length) return 0;
+  const known = voices.flatMap((v) => v.loudness ?? []);
+  if (music.loudness === undefined || !known.length) return -MUSIC_ALONE - 2;
+  const voice = 10 * Math.log10(known.reduce((sum, l) => sum + 10 ** (l / 10), 0) / known.length);
+  return Math.round(Math.min(MOST, Math.max(-30, voice - MUSIC_ALONE - music.loudness)) * 10) / 10;
+}
+
 const yields = ({ duck }: Track): boolean => duck.enabled && duck.amount >= MUSIC_ALONE;
 /** Decibels that music goes down by while somebody speaks, once it has been told to. */
 export const duckBy = (track: Track): number => (yields(track) ? track.duck.amount : Math.max(track.duck.amount, MUSIC_UNDER - MUSIC_ALONE + 2));

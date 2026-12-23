@@ -88,6 +88,9 @@ export function castingPrompt(casting: Casting): string {
   ].filter(Boolean).join(' ');
 }
 
+/** What somebody who is made up looks like, read back from what their picture was asked for with. */
+export const looksIn = (prompt: string): string | null => /The person: ([^]*?)\. An adult nobody knows/.exec(prompt)?.[1] ?? null;
+
 /** The person first, because models that put a product into a hand expect them there. */
 const picturesOf = ({ photo, products }: Pick<Casting, 'photo' | 'products'>): string[] => [...(photo ? [photo] : []), ...products];
 

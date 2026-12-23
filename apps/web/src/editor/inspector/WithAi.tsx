@@ -19,7 +19,7 @@ import { BackgroundSound } from './Background';
 import { BadSeconds } from './BadSeconds';
 import { KIND_NAMES, assetOf, isMedia } from './clips';
 import { CutOut } from './CutOut';
-import { ChoiceRow, SliderRow, ToggleRow, plain } from './fields';
+import { ChoiceRow, SliderRow, plain } from './fields';
 import { MakeForm, Making, type Words } from './MakeForm';
 import css from './making.module.css';
 import { NextShot } from './NextShot';
@@ -269,21 +269,28 @@ function TaskGroup({ task, capability, clip, asset }: TaskProps) {
 
 const PEOPLE = [{ value: '0', label: 'Main', title: 'Whoever talks, or is closest to the camera' }, { value: '1', label: '2nd' }, { value: '2', label: '3rd' }, { value: '3', label: '4th' }];
 
+const BOTH = {
+  never: { label: 'Never', title: 'One person at a time', both: false, about: '' },
+  talking: { label: 'Talking', title: 'While two people talk at once or take quick turns, each of them gets half of the frame', both: true, about: ', and two who talk to each other share it' },
+  always: { label: 'Always', title: 'Two people share the frame in every shot that shows both. Whoever is filmed alone fills it', both: 'always', about: ', and two who are in one shot share it all the time' },
+} as const;
+const BOTH_OPTIONS = (Object.keys(BOTH) as (keyof typeof BOTH)[]).map((value) => ({ value, label: BOTH[value].label, title: BOTH[value].title }));
+
 /** Without clips: every video on the sequence. */
 export function Follow({ clips, why }: { clips?: Clip[]; why?: string | undefined }) {
   const [zoom, setZoom] = useState(1);
   const [person, setPerson] = useState('0');
-  const [both, setBoth] = useState(true);
+  const [both, setBoth] = useState<keyof typeof BOTH>('talking');
   const talk = person === '0';
   return (
     <QuickJob
       id={clips ? 'ai.follow' : 'jobs.follow'} title="Follow people" words="auto reframe track face pan crop speaker split" summary="Free" why={why} action="Follow people"
-      about={`Pans with whoever is in the picture, so that they stay in the frame. The one who is talking comes first${talk && both ? ', and two who talk to each other share it' : ''}.`}
-      work={() => followPeople({ zoom, subject: Number(person), both: talk && both, ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
+      about={`Pans with whoever is in the picture, so that they stay in the frame. The one who is talking comes first${talk ? BOTH[both].about : ''}.`}
+      work={() => followPeople({ zoom, subject: Number(person), both: talk && BOTH[both].both, ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
     >
       <SliderRow label="Closer" words="zoom" min={1} max={2.5} limits={[1, 3]} scale={100} unit="%" neutral={1} property={plain<number>(zoom, setZoom, () => {})} />
       <ChoiceRow label="Person" words="subject face" options={PEOPLE} property={plain<string>(person, setPerson, () => {})} />
-      {talk && <ToggleRow label="Show both" words="both split stack conversation" title="While two people talk at once or take quick turns, each of them gets half of the frame" property={plain<boolean>(both, setBoth, () => {})} />}
+      {talk && <ChoiceRow label="Show both" words="both split stack conversation" options={BOTH_OPTIONS} property={plain<keyof typeof BOTH>(both, setBoth, () => {})} />}
     </QuickJob>
   );
 }

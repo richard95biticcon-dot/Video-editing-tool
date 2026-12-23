@@ -15,8 +15,9 @@ import { findPeople, lookAt, makeClips, needsCamera, needsFaces, shortfalls, use
 import { Screen, ScreenBar, toggleScreen } from './Screen';
 import { goTo } from './state';
 import css from './style.module.css';
+import { WhoRow } from './WhoSpeaks';
 
-const set = (recipe: Partial<ClipRecipe>): void => void run('set_clip_settings', { recipe });
+const set =(recipe: Partial<ClipRecipe>): void => void run('set_clip_settings', { recipe });
 
 const SHAPES: { value: ClipRecipe['aspect']; label: string; about: string }[] = [
   { value: '9:16', label: 'Vertical', about: 'TikTok, Reels, Shorts' }, { value: '4:5', label: 'Portrait', about: 'Facebook, LinkedIn' },
@@ -25,7 +26,7 @@ const SHAPES: { value: ClipRecipe['aspect']; label: string; about: string }[] = 
 const LAYOUTS: { value: ClipRecipe['layout']; label: string; about: string }[] = [
   { value: 'follow', label: 'Follow', about: 'Fills the frame and moves with whoever is speaking' },
   { value: 'fill', label: 'Fill', about: 'Fills the frame from the middle of the picture' },
-  { value: 'split', label: 'Split', about: 'Two people, one above the other' },
+  { value: 'split', label: 'Split', about: 'Two people, one above the other. Whoever the camera shows alone fills the frame' },
   { value: 'screen', label: 'Screen', about: 'For streams, tutorials and calls: the small camera picture large, with the screen beside it' },
   { value: 'blur', label: 'Blur', about: 'The whole picture, on a blurred copy of itself' },
   { value: 'letterbox', label: 'Bars', about: 'The whole picture, on black' },
@@ -86,13 +87,14 @@ function Recipe({ asset, moment, moments }: { asset: Asset; moment: ClipCandidat
             </label>
           )}
           {layout === 'screen' ? <CameraPart asset={asset} moment={moment} moments={moments} recipe={recipe} /> : <People asset={asset} moments={moments} />}
+          {(layout === 'follow' || layout === 'split') && <WhoRow asset={asset} />}
         </Part>
       )}
       <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
         {captions && <UsualCaptions where="clips" choice={recipe} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']} />}
       </Part>
       <Part title="Headline" on={headline} onToggle={(value) => set({ headline: value })} about={`On screen ${onlySound ? 'all the time' : 'for the first four seconds'}. Each moment has its own.`} />
-      <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })}>
+      <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })} about="Laughs and cheers stay.">
         {removeSilences && (
           <div className={css.slider}>
             <span>Longer than</span>

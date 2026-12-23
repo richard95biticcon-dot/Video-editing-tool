@@ -19,6 +19,7 @@ import { RunningWords, SourcePlayer, StageTime } from './SourcePlayer';
 import { AboutCard, WordsCard } from './SourceWords';
 import css from './source.module.css';
 import { canClip, setClips, useLines, useSource, useSpoken } from './state';
+import { SpeakersCard } from './WhoSpeaks';
 
 /** Seconds. */
 const LONG = 60;
@@ -154,6 +155,7 @@ function Recording({ asset }: { asset: Asset }) {
       </section>
       <aside className={css.side}>
         <WordsCard asset={asset} words={words} />
+        {words && words.length > 0 && <SpeakersCard asset={asset} words={words} />}
         <AboutCard />
       </aside>
     </>

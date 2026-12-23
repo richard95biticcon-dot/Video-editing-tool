@@ -19,7 +19,7 @@ export async function transcribeHere(asset: Asset, { language, size = 'base' }: 
 
 /**
  * Cuts a product out of a plain backdrop. PNG with transparency, same size as the picture. `tolerance` goes from 1 to 100;
- * 0 or none finds the one that fits the picture.
+ * less or none finds the one that fits the picture.
  */
 export async function cutOutFlat(asset: Asset, { tolerance }: { tolerance?: number }, work: Work): Promise<Blob> {
   const url = stillOf(asset);
@@ -30,7 +30,7 @@ export async function cutOutFlat(asset: Asset, { tolerance }: { tolerance?: numb
     const { problem } = await call('study', []);
     if (problem) throw new ApiFailure('not_plain', problem.message, problem.hint, 0);
     work.progress(0.6, 'Cutting out');
-    return call('save', [{ by: 'flat', options: tolerance ? { tolerance } : {} }, []]);
+    return call('save', [{ by: 'flat', options: tolerance && tolerance >= 1 ? { tolerance } : {} }, []]);
   });
 }
 

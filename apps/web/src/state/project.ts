@@ -5,6 +5,7 @@ import {
   emptyHistory,
   findClip,
   logOf,
+  reactionsIn,
   readLog,
   record,
   redo as redoHistory,
@@ -33,6 +34,7 @@ import {
 import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
 import { onServerEvent } from '../lib/events';
+import { loadPeaks } from '../lib/media';
 import { setJobs, showError, toast, useApp } from './app';
 
 export type SaveState = 'saved' | 'dirty' | 'saving' | 'retrying' | 'conflict';
@@ -498,6 +500,8 @@ export function mergeAsset(asset: Asset, bins: Bin[] = []): void {
   const news: Record<string, unknown> = { ...Object.fromEntries(Object.keys(current).map((key) => [key, undefined])), ...asset };
   const fields = Object.fromEntries(Object.entries(news).filter(([key, value]) => !MINE.has(key) && (current as unknown as Record<string, unknown>)[key] !== value));
   if (Object.keys(fields).length) system('patch_asset', { assetId: asset.id, fields });
+  // Words from a file can be there before the waveform is.
+  if (asset.files.peaks !== current.files.peaks && get().transcripts[asset.id]) void fetchTranscript(asset.id).catch(() => {});
 }
 
 /** Puts the result of a finished generation into the clips that were waiting for it. */
@@ -514,8 +518,16 @@ export function settleJob(job: Job): void {
   if (assetId === null) for (const other of Object.values(useApp.getState().jobs)) if (other.id !== job.id) settleJob(other);
 }
 
+/** The transcript with what is heard between its words. Without a waveform a laugh cannot be told from a pause. */
+async function listened(transcript: Transcript, waveform: string | undefined): Promise<Transcript> {
+  const peaks = waveform ? await loadPeaks(waveform).catch(() => null) : null;
+  return peaks ? { ...transcript, reactions: reactionsIn(transcript.words, peaks) } : transcript;
+}
+
 export async function fetchTranscript(assetId: string): Promise<Transcript> {
-  const transcript = await api.transcript(getProject().id, assetId);
+  const { id } = getProject();
+  const transcript = await listened(await api.transcript(id, assetId), get().project?.assets[assetId]?.files.peaks);
+  if (get().project?.id !== id) return transcript;
   set((s) => ({ transcripts: { ...s.transcripts, [assetId]: transcript } }));
   if (!get().project?.assets[assetId]?.hasTranscript) system('patch_asset', { assetId, fields: { hasTranscript: true } });
   return transcript;

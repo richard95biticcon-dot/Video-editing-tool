@@ -5,7 +5,7 @@ import { getShot, ROLE_CRAFT, type Beat } from '@cutroom/core/marketing';
 import { assetSheet } from '@cutroom/engine';
 import { z } from 'zod';
 import { grid } from '../../../ai/agent/looking';
-import { ask, material } from '../../../ai/claude';
+import { ask, askCost, material } from '../../../ai/claude';
 import { mediaUrl } from '../../../lib/api';
 import { toBase64 } from '../../../lib/base64';
 import { SHOT_LIST } from './craft';
@@ -74,6 +74,9 @@ export function momentsOf({ seconds, cuts }: Pick<Film, 'seconds' | 'cuts'>): nu
   const shots = edges.slice(1).map((end, i) => (edges[i]! + end) / 2);
   return shots.length <= LOOKS ? shots : Array.from({ length: LOOKS }, (_, i) => (seconds * (i + 0.5)) / LOOKS);
 }
+
+/** For an ad of the usual length, because it is asked before one is chosen. */
+export const structureCost = (): number => askCost({ system: SYSTEM, prompts: [''], more: 1500, pictures: LOOKS / ON_ONE, answer: 3500 });
 
 export async function askForStructure(asset: Asset, film: Film, { signal, count }: { signal?: AbortSignal | undefined; count?: (n: number) => void }): Promise<ReadStructure> {
   const times = momentsOf(film);

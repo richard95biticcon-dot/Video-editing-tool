@@ -1,6 +1,6 @@
 /** Tools that look things up: the timeline, single clips, the library, what was said, the studios and the marketing library. */
 import {
-  LABEL_COLORS, correctedWords, describeAsset, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip, quote, timelineWords,
+  LABEL_COLORS, changesIn, correctedWords, describeAsset, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip, holdsWork, quote, timelineWords,
   type ClipCandidate, type Project,
 } from '@cutroom/core';
 import {
@@ -10,6 +10,9 @@ import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { clock } from '../../lib/format';
 import { getProject, getSequence, useProjectStore } from '../../state/project';
+import type { Need } from '../../studios/ads/craft/makeable';
+import { needsNow, speakerNow, voiceOrders } from '../../studios/ads/flow';
+import { openScript } from '../../studios/ads/state';
 import { material } from '../claude';
 import { id, short, tool } from './tool';
 
@@ -34,6 +37,27 @@ function describePosts({ sequences }: Project): string[] {
   return [...groups].map(([texts, ids]) => `Post texts of ${ids.join(', ')}:\n${texts}`);
 }
 
+/** What was changed in the studio since an ad was built, and whether building it again would cost somebody their work. */
+function builtState(project: Project, sequenceId: string): string {
+  const seq = project.sequences[sequenceId];
+  const changed = seq ? changesIn(project, seq) : [];
+  return `${changed.length ? ` OUT OF DATE, different by now: ${changed.join(', ')}` : ''}${seq && holdsWork(seq, 'plan') ? ' WORKED ON since it was built' : ''}`;
+}
+
+const NEEDS: Record<Need, string> = {
+  nothing: 'can be made from the files there are', frame: 'anybody can say it, only its first frame is not among the files (give it one of them with set_hook: assetId, sourceIn, visual)',
+  filming: 'has to be filmed for real', somebody: 'needs somebody who has lived it, or has to be true of the business',
+};
+
+/** What each hook would take to make, so that a test can be put together from what somebody has. */
+function describeNeeds(project: Project): string[] {
+  const needs = [...needsNow(project)];
+  return needs.length ? [`What the hooks need:\n${(Object.keys(NEEDS) as Need[]).flatMap((need) => {
+    const ids = needs.filter(([, n]) => n === need).map(([id]) => id);
+    return ids.length ? [`- ${NEEDS[need]}: ${ids.join(', ')}`] : [];
+  }).join('\n')}`] : [];
+}
+
 export function describeStudio(project: Project): string {
   const { ad, clip } = project;
   if (project.kind === 'clip') {
@@ -44,13 +68,17 @@ export function describeStudio(project: Project): string {
       ...describePosts(project),
     ].join('\n');
   }
-  const variants = ad.variants.map((v) => `${v.id} "${project.sequences[v.sequenceId]?.name ?? v.name}" ${v.aspect} ${v.sequenceId} (script ${v.scriptId}, hook ${v.hookId ?? "the script's own"})`);
+  const speaker = speakerNow();
+  const earlier = speaker ? voiceOrders(ad, openScript(ad, null), speaker, project.assets).old.map(({ card }) => `${card.name} (${card.id})`) : [];
+  const variants = ad.variants.map((v) => `${v.id} "${project.sequences[v.sequenceId]?.name ?? v.name}" ${v.aspect} ${v.sequenceId} (script ${v.scriptId}, hook ${v.hookId ?? "the script's own"})${builtState(project, v.sequenceId)}`);
   return [
-    `Step: ${ad.step}. Runs on: ${ad.platforms.join(', ') || 'not chosen'}. Voice: ${ad.voice.voiceId ? `${ad.voice.provider} ${ad.voice.voiceId}, speed ${ad.voice.speed}` : 'not chosen'}. Music: ${ad.musicAssetId ?? 'none'}. Caption style: ${ad.captionStyle ? `a look of its own, which began as ${ad.captionPreset}` : ad.captionPreset}.`,
+    `Step: ${ad.step}. Runs on: ${ad.platforms.join(', ') || 'not chosen'}.${ad.aspects?.length ? ` Shapes: ${ad.aspects.join(', ')}.` : ''} Voice: ${ad.voice.voiceId ? `${ad.voice.provider} ${ad.voice.voiceId}, speed ${ad.voice.speed}` : 'not chosen'}. Music: ${ad.musicAssetId ?? 'none'}. Caption style: ${ad.captionStyle ? `a look of its own, which began as ${ad.captionPreset}` : ad.captionPreset}.`,
     describeProduct(project),
+    ...describeNeeds(project),
     ...(ad.structures ?? []).map((s) => `Structure ${s.id} "${s.name}", built like an ad of ${s.from?.seconds} s: ${s.beats.map((b) => b.role).join(', ')}. Its directions: get_craft structures.`),
     variants.length ? `Ads built:\n${variants.join('\n')}` : 'No ads built yet.',
     ...(ad.results ? [`Results are in for ${new Set(ad.results.rows.map((row) => row.sequenceId).filter(Boolean)).size} of them: read_ad_results.`] : []),
+    ...(earlier.length ? [`Recorded with another voice than the one that is chosen now: ${earlier.join(', ')}. Say so, and offer to generate their voiceover again.`] : []),
     ...describePosts(project),
   ].join('\n');
 }
@@ -172,7 +200,7 @@ export const readingTools = [
         const asset = project.assets[assetId] ?? nothing(`There is no media "${assetId}".`);
         const transcript = transcripts[assetId] ?? nothing(`"${asset.name}" has no transcript yet.`, 'Make one with transcribe first.');
         const words = correctedWords(project, assetId, transcript.words).filter(inside);
-        return material(`transcript of ${asset.name}`, words.length ? describeTranscript(words, { wordNumbers }) : 'Nothing is said there.');
+        return material(`transcript of ${asset.name}`, words.length ? describeTranscript(words, { wordNumbers, reactions: (transcript.reactions ?? []).filter(inside) }) : 'Nothing is said there.');
       }
       const seq = getSequence();
       if (from > 0 || to < Infinity) {

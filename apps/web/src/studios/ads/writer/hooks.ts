@@ -2,7 +2,7 @@
 import type { AdAngle, AdHook, Project } from '@cutroom/core';
 import { getShot, type Awareness } from '@cutroom/core/marketing';
 import { z } from 'zod';
-import { ask, material } from '../../../ai/claude';
+import { ask, askCost, material } from '../../../ai/claude';
 import type { Direction, HookDraft } from '../craft/hooks';
 import { patternOf } from '../craft/patterns';
 import { packNote, PARTS } from '../craft/score';
@@ -95,15 +95,29 @@ export interface HookWish {
   existing: readonly string[];
   /** What the person typed, if anything. */
   wish?: string;
+  /** The files there are, when nothing new can be filmed. */
+  files?: string;
 }
 
-export function askForHooks({ project, angle, awareness, count, existing, wish }: HookWish, asking: Asking): Promise<number> {
-  const prompt = [
-    factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), taken(existing),
-    wish?.trim() ? `The person adds: ${wish.trim()}` : '', `Write ${count} hooks for this ad.`,
-  ].filter(Boolean).join('\n\n');
-  return stream('ads-hooks', prompt, existing, asking, count);
-}
+/** Letters of one hook in an answer. */
+const HOOK = 370;
+
+const onlyFiles = (files: string): string => `${material('files', files || 'There are no files yet.')}
+
+Nothing new can be filmed for these hooks. A computer's voice speaks over one of the files above.
+- Every line is one that any voice can say: no "I bought it", no "watch this".
+- first_frame names the file in quotes and says what is seen of it. Spread the hooks over the files.
+- Leave out patterns that need a test on camera or somebody who has lived it.`;
+
+const hooksPrompt = ({ project, angle, awareness, count, existing, wish, files }: HookWish): string => [
+  factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), taken(existing), files === undefined ? '' : onlyFiles(files),
+  wish?.trim() ? `The person adds: ${wish.trim()}` : '', `Write ${count} hooks for this ad.`,
+].filter(Boolean).join('\n\n');
+
+/** For one or more angles at the same time. */
+export const hooksCost = (wishes: readonly HookWish[]): number => askCost({ system: SYSTEM, prompts: wishes.map(hooksPrompt), answer: (wishes[0]?.count ?? 0) * HOOK });
+
+export const askForHooks = (wish: HookWish, asking: Asking): Promise<number> => stream('ads-hooks', hooksPrompt(wish), wish.existing, asking, wish.count);
 
 export const DIRECTIONS: Record<Direction, { name: string; about: string; ask: string }> = {
   like: { name: 'More like this', about: 'Same pattern, other details', ask: 'Write more that work the same way: the same mechanism and the same tension, with other details, moments and words.' },
@@ -113,15 +127,18 @@ export const DIRECTIONS: Record<Direction, { name: string; about: string; ask: s
   shorter: { name: 'Shorter', about: 'Out in one breath', ask: 'Write versions of eight words or fewer. Keep the part that makes people stop and drop everything else.' },
 };
 
-export function askForVariations({ project, angle, awareness, count, existing, wish }: HookWish, hook: HookDraft, direction: Direction | null, asking: Asking): Promise<number> {
-  const prompt = [
-    factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), taken(existing),
-    `Take this hook further:\n${quoted(hook)}`,
-    direction ? DIRECTIONS[direction].ask : `The person wants: ${wish?.trim()}`,
-    `Write ${count}. Here they may share a pattern, but each has to differ from the others in more than a word or two. Change the text on screen and the first frame with the line.`,
-  ].filter(Boolean).join('\n\n');
-  return stream('ads-vary', prompt, [...existing, hook.verbal], asking, count);
-}
+const variationsPrompt = ({ project, angle, awareness, count, existing, wish }: HookWish, hook: HookDraft, direction: Direction | null): string => [
+  factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), taken(existing),
+  `Take this hook further:\n${quoted(hook)}`,
+  direction ? DIRECTIONS[direction].ask : `The person wants: ${wish?.trim()}`,
+  `Write ${count}. Here they may share a pattern, but each has to differ from the others in more than a word or two. Change the text on screen and the first frame with the line.`,
+].filter(Boolean).join('\n\n');
+
+/** The same in every direction. */
+export const variationsCost = (wish: HookWish, hook: HookDraft): number => askCost({ system: SYSTEM, prompts: [variationsPrompt(wish, hook, 'like')], answer: wish.count * HOOK });
+
+export const askForVariations = (wish: HookWish, hook: HookDraft, direction: Direction | null, asking: Asking): Promise<number> =>
+  stream('ads-vary', variationsPrompt(wish, hook, direction), [...wish.existing, hook.verbal], asking, wish.count);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Judging
@@ -163,7 +180,20 @@ export function readVerdict(item: unknown, hooks: readonly Pick<AdHook, 'id'>[])
   return { hookId: hook.id, score: points.reduce((a, b) => a + b, 0), note: packNote(data.reason.trim().slice(0, 400), points) };
 }
 
-export async function askForVerdicts({ project, angle, awareness }: Pick<HookWish, 'project' | 'angle' | 'awareness'>, hooks: readonly AdHook[], { signal, onVerdict }: { signal: AbortSignal; onVerdict: (verdict: Verdict) => void }): Promise<void> {
+type About = Pick<HookWish, 'project' | 'angle' | 'awareness'>;
+
+const verdictsPrompt = ({ project, angle, awareness }: About, hooks: readonly AdHook[]): string => {
+  const list = hooks.map((h, i) => `${i + 1}. ${quoted({ ...h })}`).join('\n\n');
+  return [factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), material('hooks', list), `Judge all ${hooks.length}, in their order.`].join('\n\n');
+};
+
+/** For groups of so many hooks. They need not be there yet: new ones are judged as soon as they are written. */
+export function verdictsCost(groups: readonly (About & { count: number })[]): number {
+  const hooks = groups.reduce((n, g) => n + g.count, 0);
+  return askCost({ system: JUDGE, prompts: groups.map((g) => verdictsPrompt(g, [])), more: hooks * 250, effort: 'low', answer: (hooks * 230) / Math.max(1, groups.length) });
+}
+
+export async function askForVerdicts(about: About, hooks: readonly AdHook[], { signal, onVerdict }: { signal: AbortSignal; onVerdict: (verdict: Verdict) => void }): Promise<void> {
   const seen = new Set<string>();
   const take = (items: unknown[]) => {
     for (const item of items) {
@@ -173,8 +203,6 @@ export async function askForVerdicts({ project, angle, awareness }: Pick<HookWis
       onVerdict(found);
     }
   };
-  const list = hooks.map((h, i) => `${i + 1}. ${quoted({ ...h })}`).join('\n\n');
-  const prompt = [factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), material('hooks', list), `Judge all ${hooks.length}, in their order.`].join('\n\n');
-  const reply = await ask({ purpose: 'ads-judge', system: JUDGE, prompt, schema: verdicts, signal, effort: 'low', onItems: take });
+  const reply = await ask({ purpose: 'ads-judge', system: JUDGE, prompt: verdictsPrompt(about, hooks), schema: verdicts, signal, effort: 'low', onItems: take });
   take(reply.verdicts);
 }

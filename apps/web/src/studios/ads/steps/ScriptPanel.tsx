@@ -1,14 +1,15 @@
 import type { AdHook, AdScript, ScriptBeat } from '@cutroom/core';
-import { Check, Frame, OctagonAlert, Sparkles, TriangleAlert } from 'lucide-react';
+import { Check, Frame, OctagonAlert, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
+import { ClaudeButton, useClaudePrice } from '../../../kit';
 import { openSettings } from '../../../state/app';
 import { useProject, useProjectStore } from '../../../state/project';
 import { Button, IconButton, Segmented, Select, Spinner, Tag } from '../../../ui';
 import { nameOf, type Concern } from '../craft/check';
 import { endings, paceOf, secondsFor } from '../craft/script';
 import { totalSeconds, type BeatTime } from '../craft/timing';
-import { rewriteBeat, takeVersion, useVersions } from '../flow';
+import { rewriteBeat, takeVersion, useVersions, versionsPrice } from '../flow';
 import { adDraft } from '../media/draft';
 import { speak } from '../media/speech';
 import { Screen } from '../parts/Screen';
@@ -95,6 +96,7 @@ function BeatHelp({ script, beat }: { script: AdScript; beat: ScriptBeat }) {
   const working = useDoing((s) => s.beat);
   const found = useVersions((s) => s[beat.id]);
   const [wish, setWish] = useState('');
+  const price = useClaudePrice(() => versionsPrice(script, beat));
   const { facts, awareness } = contextFor(ad, angleOf(ad, script.angleId));
   const pace = paceOf(ad.voice.speed);
   const wanted = useDirection(script, beat);
@@ -111,10 +113,11 @@ function BeatHelp({ script, beat }: { script: AdScript; beat: ScriptBeat }) {
           ? CHANGES.map((c) => <Button key={c.name} size="sm" variant="aiSoft" disabled={!!working} onClick={() => rewrite(c.name, c.wish)}>{c.name}</Button>)
           : <Button size="sm" onClick={() => rewrite('From the library', '')}>Other versions from the library</Button>}
       </div>
+      {claude && <p className={css.quiet}>Claude writes four each time, for {price}.</p>}
       {claude ? (
         <form className={css.ask} onSubmit={(e) => { e.preventDefault(); if (wish.trim()) rewrite(wish.trim(), `The person asks: ${wish.trim()}`); }}>
           <input value={wish} aria-label="How this beat should change" placeholder="Mention the weight" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
-          <Button type="submit" variant="ai" icon={<Sparkles size={14} />} disabled={!wish.trim() || !!working}>Ask</Button>
+          <ClaudeButton type="submit" cost={() => versionsPrice(script, beat)} disabled={!wish.trim() || !!working}>Ask</ClaudeButton>
         </form>
       ) : <p className={css.quiet}>With a Claude key you can also ask for changes in your own words. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></p>}
       {working?.about === beat.id && <p className={css.working}><Spinner size={12} /><span>{working.label}</span><button type="button" onClick={working.stop}>Stop</button></p>}

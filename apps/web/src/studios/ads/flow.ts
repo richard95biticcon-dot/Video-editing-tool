@@ -1,25 +1,33 @@
 /** What the main button of each step does, with the library of this app or with Claude. */
-import { ASPECTS, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type ModelInfo, type Range, type ScriptBeat } from '@cutroom/core';
+import { ASPECTS, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type Asset, type BeatSource, type ModelInfo, type Project, type Range, type ScriptBeat } from '@cutroom/core';
 import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import { awaitTranscripts, ensureFaces } from '../../ai/actions';
-import { makeMany, type MakeRequest } from '../../ai/generate';
+import { spokenBefore } from '../../ai/dub';
+import { makeMany, modelsFor, type MakeOptions, type MakeRequest } from '../../ai/generate';
 import { plural } from '../../lib/format';
+import { currentRoute } from '../../lib/router';
 import { showError, toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
-import { fetchTranscript, getProject, run, useProjectStore, type RunOptions } from '../../state/project';
+import { fetchTranscript, getProject, run, runTogether, useProjectStore, type RunOptions } from '../../state/project';
 import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
+import type { Combination } from './craft/due';
+import type { Facts } from './craft/facts';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
+import { EFFORT, framesFrom, needOf, type Frame, type Need } from './craft/makeable';
 import { fillPictures } from './craft/match';
-import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
+import { angleOfMost } from './craft/plan';
+import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, timeBeats, writeScript } from './craft/script';
 import { beatTimes } from './craft/timing';
-import { cardOfBeat, cardOfHook, follow, isMaking, type Card as StoryCard } from './media/card';
-import { pictureRequest, voiceRequest } from './media/requests';
+import { isEarlierVoice } from './craft/voices';
+import { cardOfBeat, cardOfHook, follow, isBeingSpoken, isMaking, setCard, type Card as StoryCard } from './media/card';
+import { pictureRequest, voiceNow, voiceRequest } from './media/requests';
+import { asChosen } from './media/shotModels';
 import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By } from './state';
-import { askForAngles } from './writer/angles';
-import { askForHooks, askForVariations, askForVerdicts, DIRECTIONS } from './writer/hooks';
-import { askForScript, askForVersions, type Version } from './writer/script';
-import { askForShots } from './writer/storyboard';
+import { anglesCost, askForAngles, type AngleWish } from './writer/angles';
+import { askForHooks, askForVariations, askForVerdicts, DIRECTIONS, hooksCost, variationsCost, verdictsCost, type HookWish } from './writer/hooks';
+import { askForScript, askForVersions, scriptCost, versionsCost, type ScriptWish, type Version, type VersionWish } from './writer/script';
+import { askForShots, footageList, shotsCost, type WantedShot } from './writer/storyboard';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Angles
@@ -49,11 +57,17 @@ function settleAngles(options: RunOptions): AdAngle[] {
   return pickedAngles(getAd());
 }
 
+const angleWish = (wish: string): AngleWish => {
+  const project = getProject();
+  return { project, stage: factsFor(project.ad).awareness, count: 5, ...(wish ? { wish } : {}) };
+};
+/** Prices in this file are what Claude costs for the job of the same name, roughly, in dollars. They stand on the button that starts it. */
+export const anglesPrice = (): number => anglesCost(angleWish(''));
+
 export const thinkOfAngles = (wish = ''): Promise<boolean> => doing('angles', 'Claude is looking for angles', async ({ signal, count }) => {
   const step = oneStep('Think of angles', 'claude');
   let n = 0;
-  const project = getProject();
-  await askForAngles({ project, stage: factsFor(project.ad).awareness, count: 5, ...(wish ? { wish } : {}) }, {
+  await askForAngles(angleWish(wish), {
     signal,
     onAngle: (angle) => {
       run('add_angles', { angles: [angle] }, step);
@@ -73,12 +87,30 @@ export function addHooks(drafts: HookDraft[], angleId: string | null, options?: 
   return drafts.length ? (run('add_hooks', { hooks: drafts.map((d) => asInput(d, angleId)) }, options)?.output.hooks.map((h) => h.id) ?? []) : [];
 }
 
-/** Marks a first test when nobody has chosen one: the strongest, each from a different family. */
+/** What each hook still needs before it can be made, going by the files there are. */
+export function needsNow({ ad, assets }: Pick<Project, 'ad' | 'assets'> = getProject(), transcripts = useProjectStore.getState().transcripts): Map<string, Need> {
+  return new Map(ad.hooks.map((h) => [h.id, needOf(h, factsFor(ad, angleOf(ad, h.angleId)), { ad, assets }, transcripts)]));
+}
+
+/** Marks a first test when nobody has chosen one: the strongest, each from a different family, and those without a film crew before the others. */
 export function suggestHooks(options: RunOptions, again = false): void {
   const ad = getAd();
   if (!ad.hooks.length || (pickedHooks(ad).length && !again)) return;
-  const chosen = new Set(suggestTest(ad.hooks, (h) => scoreIn(ad, h).total));
+  const needs = needsNow();
+  const chosen = new Set(suggestTest(ad.hooks, (h) => scoreIn(ad, h).total, (h) => EFFORT[needs.get(h.id)!]));
   for (const hook of ad.hooks) if (hook.picked !== chosen.has(hook.id)) run('set_hook', { hookId: hook.id, picked: chosen.has(hook.id) }, options);
+}
+
+/** First frames out of the files, for hooks whose line anybody can say, over any picture. Without ids: for all of them. */
+export function framesNow(hookIds?: readonly string[]): Frame[] {
+  const { ad, assets } = getProject();
+  const needs = needsNow();
+  return framesFrom(ad.hooks.filter((h) => (!hookIds || hookIds.includes(h.id)) && needs.get(h.id) === 'frame'), ad.hooks, { ad, assets }, useProjectStore.getState().transcripts);
+}
+
+/** Puts them where a first frame would have to be filmed. */
+export function openWithFiles(hookIds?: readonly string[], options: RunOptions = oneStep('Open hooks with your files')): void {
+  for (const { hookId, ...frame } of framesNow(hookIds)) run('set_hook', { hookId, ...frame, jobId: null }, options);
 }
 
 export interface HookOrder {
@@ -88,20 +120,42 @@ export interface HookOrder {
   /** Only for this one. Left out: for every picked angle. */
   angleId?: string | null;
   wish?: string;
+  /** Only what can be made from the files there are. */
+  fromFiles?: boolean;
 }
 
 const marks = (): string => pickedHooks(getAd()).map((h) => h.id).join();
 
-export async function writeMoreHooks({ by = bestWriter(), count = 8, angleId, wish }: HookOrder = {}): Promise<void> {
+const FOR_EACH = 8;
+function anglesFor(angleId: string | null | undefined): (AdAngle | null)[] {
+  const ad = getAd();
+  const chosen = angleId === undefined ? pickedAngles(ad) : ad.angles.filter((a) => a.id === angleId);
+  return chosen.length ? chosen : [null];
+}
+function hookWish(angle: AdAngle | null, count: number, { wish, fromFiles }: Pick<HookOrder, 'wish' | 'fromFiles'> = {}): HookWish {
+  const project = getProject();
+  return {
+    project, angle, awareness: contextFor(project.ad, angle).awareness, count, existing: project.ad.hooks.map((h) => h.verbal), ...(wish ? { wish } : {}),
+    ...(fromFiles ? { files: footageList(project, useProjectStore.getState().transcripts) } : {}),
+  };
+}
+
+/** With the judging, which follows by itself. */
+export function hooksPrice({ count = FOR_EACH, angleId, fromFiles = false }: HookOrder = {}): number {
+  const wishes = anglesFor(angleId).map((angle) => hookWish(angle, count, { fromFiles }));
+  return hooksCost(wishes) + verdictsCost(wishes);
+}
+
+export async function writeMoreHooks({ by = bestWriter(), count = FOR_EACH, angleId, wish = '', fromFiles = false }: HookOrder = {}): Promise<void> {
   const step = oneStep('Write hooks', by);
-  const picked = settleAngles(step);
-  const chosen = angleId === undefined ? picked : getAd().angles.filter((a) => a.id === angleId);
-  const angles: (AdAngle | null)[] = chosen.length ? chosen : [null];
+  settleAngles(step);
+  const angles = anglesFor(angleId);
   if (by === 'library') {
     const added = angles.flatMap((angle) => {
       const ad = getAd();
-      return addHooks(writeHooks(contextFor(ad, angle), angle, { count, families: familiesOf(angle), existing: ad.hooks.map((h) => h.verbal) }), angle?.id ?? null, step);
+      return addHooks(writeHooks(contextFor(ad, angle), angle, { count, families: familiesOf(angle), existing: ad.hooks.map((h) => h.verbal), free: fromFiles }), angle?.id ?? null, step);
     });
+    if (fromFiles) openWithFiles(added, step);
     suggestHooks(step);
     if (!added.length) toast('The library has no more hooks for this.', { detail: 'Add facts to the product, pick another angle, or let Claude write new ones.' });
     return;
@@ -111,23 +165,22 @@ export async function writeMoreHooks({ by = bestWriter(), count = 8, angleId, wi
   const wrote = await doing('hooks', 'Claude is writing hooks', async ({ signal, count: tell }) => {
     let warm = () => {};
     const started = new Promise<void>((resolve) => { warm = resolve; });
-    const write = (angle: AdAngle | null) => {
-      const project = getProject();
-      return askForHooks({ project, angle, awareness: contextFor(project.ad, angle).awareness, count, existing: project.ad.hooks.map((h) => h.verbal), ...(wish ? { wish } : {}) }, {
-        signal,
-        onHook: (hook) => {
-          warm();
-          fresh.push(...addHooks([hook], angle?.id ?? null, step));
-          tell(fresh.length);
-        },
-      });
-    };
+    const write = (angle: AdAngle | null) => askForHooks(hookWish(angle, count, { wish, fromFiles }), {
+      signal,
+      onHook: (hook) => {
+        warm();
+        fresh.push(...addHooks([hook], angle?.id ?? null, step));
+        tell(fresh.length);
+      },
+    });
     // The craft in front of every request is billed at a tenth of the price once the first reply has begun.
     const first = write(angles[0]!);
     await Promise.race([started, first]);
     await Promise.all([first, ...angles.slice(1).map(write)]);
   });
+  if (fromFiles) openWithFiles(fresh, step);
   suggestHooks(step);
+  if (wrote && !fresh.length) toast('Claude only wrote hooks that are there already.', { detail: 'Say in a few words what the new ones should be about, or pick another angle.' });
   if (!wrote || !fresh.length) return;
   const suggested = marks();
   await judgeHooks(fresh, step);
@@ -135,17 +188,22 @@ export async function writeMoreHooks({ by = bestWriter(), count = 8, angleId, wi
   if (untouched && marks() === suggested) suggestHooks(step, true);
 }
 
-/** Lets Claude score hooks, one angle at a time so that they are compared with their own kind. */
+/** Hooks by angle, because they are compared with their own kind. */
+function groupsOf(hookIds: readonly string[]): { angle: AdAngle | null; hooks: AdHook[] }[] {
+  const ad = getAd();
+  const hooks = ad.hooks.filter((h) => hookIds.includes(h.id) && h.verbal.trim());
+  return [...new Set(hooks.map((h) => h.angleId))].map((angleId) => ({ angle: angleOf(ad, angleId), hooks: hooks.filter((h) => h.angleId === angleId) }));
+}
+
+export const judgePrice = (hookIds: readonly string[]): number => verdictsCost(groupsOf(hookIds).map(({ angle, hooks }) => hookWish(angle, hooks.length)));
+
+/** Lets Claude score hooks. */
 export async function judgeHooks(hookIds: readonly string[], options?: RunOptions): Promise<void> {
   const step = options ?? oneStep('Judge hooks', 'claude');
   await doing('judge', 'Claude is judging the hooks', async ({ signal, count }) => {
-    const { ad } = getProject();
-    const hooks = ad.hooks.filter((h) => hookIds.includes(h.id) && h.verbal.trim());
     let n = 0;
-    for (const angleId of new Set(hooks.map((h) => h.angleId))) {
-      const angle = ad.angles.find((a) => a.id === angleId) ?? null;
-      const group = hooks.filter((h) => h.angleId === angleId);
-      await askForVerdicts({ project: getProject(), angle, awareness: contextFor(ad, angle).awareness }, group, {
+    for (const { angle, hooks } of groupsOf(hookIds)) {
+      await askForVerdicts(hookWish(angle, hooks.length), hooks, {
         signal,
         onVerdict: ({ hookId, score, note }) => {
           const now = getAd().hooks.find((h) => h.id === hookId);
@@ -169,6 +227,9 @@ export const useProposals = create<Record<string, Proposals>>(() => ({}));
 perProject(useProposals);
 const propose = (hookId: string, change: (now: Proposals) => Proposals) => useProposals.setState((s) => ({ [hookId]: change(s[hookId] ?? { title: '', drafts: [] }) }));
 
+const VARIATIONS = 5;
+export const varyPrice = (hook: AdHook): number => variationsCost(hookWish(angleOf(getAd(), hook.angleId), VARIATIONS), hook);
+
 /** Takes one hook further, in one of five directions or the way the person asks. */
 export async function varyHook(hook: AdHook, direction: Direction | null, wish = '', by: By = bestWriter()): Promise<void> {
   const ad = getAd();
@@ -184,7 +245,7 @@ export async function varyHook(hook: AdHook, direction: Direction | null, wish =
   propose(hook.id, () => ({ title, drafts: [] }));
   await doing('vary', 'Claude is writing variations', ({ signal, count }) => {
     let n = 0;
-    return askForVariations({ project: getProject(), angle, awareness: context.awareness, count: 5, existing, wish }, hook, direction, {
+    return askForVariations(hookWish(angle, VARIATIONS, { wish }), hook, direction, {
       signal,
       onHook: (draft) => {
         propose(hook.id, (p) => ({ ...p, drafts: [...p.drafts, draft] }));
@@ -218,6 +279,8 @@ export interface ScriptOrder {
   structure?: AdStructure;
   seconds?: number;
   wish?: string;
+  /** What it argues. Without one: what the script argued before, or else what most hooks of the test do. */
+  angleId?: string;
   /** Replace the beats of this script instead of adding one. */
   scriptId?: string;
   /** Only the beats: the person writes the words. */
@@ -226,30 +289,45 @@ export interface ScriptOrder {
 
 const letter = (n: number): string => String.fromCharCode(65 + (n % 26));
 
-export async function writeNewScript({ empty = false, by = empty ? 'library' : bestWriter(), structure, seconds, wish, scriptId }: ScriptOrder = {}): Promise<void> {
+/** What the next script argues: the same as most hooks of the test, because it has to work behind all of them. */
+export const scriptAngle = (ad: AdWorkspace): AdAngle | null => angleOf(ad, angleOfMost(pickedHooks(ad), (h) => scoreIn(ad, h).total) ?? pickedAngles(ad)[0]?.id ?? null);
+
+/** What a script is written from, the way things are now. */
+function scriptWish({ structure, seconds, wish, angleId, scriptId }: ScriptOrder): ScriptWish & { angle: AdAngle | null; facts: Facts; hooks: AdHook[] } {
+  const project = getProject();
+  const { ad } = project;
+  const hooks = pickedHooks(ad);
+  const angle = angleOf(ad, angleId ?? ad.scripts.find((s) => s.id === scriptId)?.angleId ?? null) ?? scriptAngle(ad);
+  const { facts, awareness } = contextFor(ad, angle);
+  const shape = structure ?? fitStructures(facts, angle, ad.structures)[0]!.structure;
+  return {
+    project, angle, facts, awareness, structure: shape, seconds: seconds ?? lengthFor(shape, awareness), pace: paceOf(ad.voice.speed),
+    // The first one is what the script itself opens with.
+    hooks: hooks.sort((a, b) => Number(b.angleId === angle?.id) - Number(a.angleId === angle?.id) || scoreIn(ad, b).total - scoreIn(ad, a).total), ...(wish ? { wish } : {}),
+  };
+}
+
+export const scriptPrice = (order: ScriptOrder = {}): number => scriptCost(scriptWish(order));
+
+export async function writeNewScript({ empty = false, by = empty ? 'library' : bestWriter(), ...order }: ScriptOrder = {}): Promise<void> {
+  const { scriptId } = order;
   const step = oneStep(scriptId ? 'Write the script again' : 'Write a script', by);
   if (!getAd().hooks.length) settleAngles(step);
   suggestHooks(step);
-  const ad = getAd();
-  const hooks = pickedHooks(ad);
-  const angle = ad.angles.find((a) => a.id === (hooks[0]?.angleId ?? pickedAngles(ad)[0]?.id)) ?? null;
-  const context = contextFor(ad, angle);
-  const shape = structure ?? fitStructures(context.facts, angle, ad.structures)[0]!.structure;
-  const length = seconds ?? lengthFor(shape, context.awareness);
-  const pace = paceOf(ad.voice.speed);
-  const strongest = [...hooks].sort((a, b) => scoreIn(ad, b).total - scoreIn(ad, a).total);
+  const wish = scriptWish(order);
+  const { angle, facts, awareness, structure: shape, seconds, pace, hooks, project: { ad } } = wish;
   const keep = (title: string, beats: Parameters<typeof run<'add_script'>>[1]['beats']) => {
     if (scriptId) run('set_script', { scriptId, title, structureId: shape.id, angleId: angle?.id ?? null, beats }, step);
     else setOpen({ scriptId: run('add_script', { title, structureId: shape.id, angleId: angle?.id ?? null, beats }, step)?.output.scriptId ?? null });
   };
   const naming = (name: string) => (ad.scripts.length && !scriptId ? `${name} ${letter(ad.scripts.length)}` : name);
   if (by === 'library') {
-    const options = { awareness: context.awareness, seconds: length, pace, hook: strongest[0] ?? null, ending: ad.scripts.length };
-    keep(naming(shape.name), empty ? emptyScript(shape, options) : writeScript(shape, context.facts, options));
+    const options = { awareness, seconds, pace, hook: hooks[0] ?? null, ending: ad.scripts.length };
+    keep(naming(shape.name), empty ? emptyScript(shape, options) : writeScript(shape, facts, options));
     return;
   }
   await doing('script', 'Claude is writing the script', async ({ signal, count }) => {
-    const { title, beats } = await askForScript({ project: getProject(), angle, awareness: context.awareness, structure: shape, seconds: length, pace, hooks: strongest, ...(wish ? { wish } : {}) }, { signal, count });
+    const { title, beats } = await askForScript(wish, { signal, count });
     if (beats.length) keep(title, beats);
   });
 }
@@ -262,16 +340,24 @@ export interface Versions {
 export const useVersions = create<Record<string, Versions>>(() => ({}));
 perProject(useVersions);
 
+function versionWish(script: AdScript, at: ScriptBeat, wish: string): VersionWish {
+  const project = getProject();
+  const angle = angleOf(project.ad, script.angleId);
+  return { project, script, at, wish, angle, awareness: contextFor(project.ad, angle).awareness, pace: paceOf(project.ad.voice.speed) };
+}
+
+export const versionsPrice = (script: AdScript, beat: ScriptBeat): number => versionsCost(versionWish(script, beat, ''));
+
 export async function rewriteBeat(script: AdScript, beat: ScriptBeat, title: string, wish: string, by: By = bestWriter()): Promise<void> {
-  const ad = getAd();
-  const angle = angleOf(ad, script.angleId);
-  const { facts, awareness } = contextFor(ad, angle);
   const add = (list: Version[]) => useVersions.setState((s) => ({ [beat.id]: { title, list: [...(s[beat.id]?.list ?? []), ...list] } }));
   useVersions.setState({ [beat.id]: { title, list: [] } });
-  if (by === 'library') return add(otherLines(beat, script.beats.indexOf(beat), script.structureId, facts).slice(0, 6).map((line) => ({ ...line, visual: '', shotId: null })));
+  if (by === 'library') {
+    const { facts } = contextFor(getAd(), angleOf(getAd(), script.angleId));
+    return add(otherLines(beat, script.beats.indexOf(beat), script.structureId, facts).slice(0, 6).map((line) => ({ ...line, visual: '', shotId: null })));
+  }
   await doing('beat', 'Claude is writing other versions', ({ signal, count }) => {
     let n = 0;
-    return askForVersions({ project: getProject(), script, at: beat, awareness, angle, wish, pace: paceOf(ad.voice.speed) }, {
+    return askForVersions(versionWish(script, beat, wish), {
       signal,
       onVersion: (version) => {
         add([version]);
@@ -298,10 +384,13 @@ export function fitTimes(script: AdScript, total: number): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Pictures
 
-/** The cards that have no picture yet: the hooks of the test and the beats of a script. */
-export function openCards(ad: AdWorkspace, script: AdScript | null): StoryCard[] {
+/** A script asks for words on a plain card by the shot it names. Where somebody chose the card, the shot is still the one from before. */
+const isScriptCard = ({ source, shotId }: Pick<StoryCard, 'source' | 'shotId'>): boolean => source === 'text' && sourceForShot(shotId) === 'text';
+
+/** The cards that have no picture yet: the hooks of the test and the beats of a script. `withWords`: also where the script has words on a plain card. */
+export function openCards(ad: AdWorkspace, script: AdScript | null, withWords = false): StoryCard[] {
   const hooks = pickedHooks(ad);
-  const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0).filter((b) => b.source !== 'text');
+  const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0).filter((b) => b.source !== 'text' || (withWords && isScriptCard(b)));
   return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => !c.assetId && !isMaking(c));
 }
 
@@ -312,18 +401,24 @@ async function loadWords(): Promise<void> {
   await Promise.allSettled(missing.map((a) => fetchTranscript(a.id)));
 }
 
+const shotFor = ({ id, vo, visual, seconds }: StoryCard): WantedShot => ({ id, line: vo, visual, seconds });
+export function shotsPrice(): number {
+  const project = getProject();
+  return shotsCost(project, useProjectStore.getState().transcripts, openCards(project.ad, openScript(project.ad, useOpen.getState().scriptId), true).map(shotFor));
+}
+
 /** Gives every open card the footage or product picture that suits it. Returns how many found one. */
 export async function findPictures({ by = 'library' }: { by?: By } = {}): Promise<number> {
   await loadWords();
   const ad = getAd();
   const script = openScript(ad, useOpen.getState().scriptId);
-  const cards = openCards(ad, script);
+  const cards = openCards(ad, script, true);
   if (!cards.length) return 0;
   const step = oneStep('Choose pictures', by);
   const isHook = (id: string) => ad.hooks.some((h) => h.id === id);
   let n = 0;
   if (by === 'library') {
-    for (const { id, match, source } of fillPictures(cards, getProject(), useProjectStore.getState().transcripts)) {
+    for (const { id, match, source } of fillPictures(cards.map((c) => ({ ...c, card: isScriptCard(c) })), getProject(), useProjectStore.getState().transcripts)) {
       if (isHook(id)) run('set_hook', { hookId: id, assetId: match.asset.id, sourceIn: match.sourceIn }, step);
       else if (script) run('set_beat', { scriptId: script.id, beatId: id, assetId: match.asset.id, sourceIn: match.sourceIn, source }, step);
       n++;
@@ -331,8 +426,10 @@ export async function findPictures({ by = 'library' }: { by?: By } = {}): Promis
     return n;
   }
   await doing('storyboard', 'Claude is going through your footage', async ({ signal, count }) => {
-    const shots = await askForShots(getProject(), useProjectStore.getState().transcripts, cards.map((c) => ({ id: c.id, line: c.vo, visual: c.visual, seconds: c.seconds })), { signal, count });
+    const shots = await askForShots(getProject(), useProjectStore.getState().transcripts, cards.map(shotFor), { signal, count });
     for (const { id, assetId, start, source, visual } of shots) {
+      // Words on a card are something to show already. Only a picture takes their place.
+      if (!assetId && isScriptCard(cards.find((c) => c.id === id)!)) continue;
       if (isHook(id)) run('set_hook', { hookId: id, ...(assetId ? { assetId, sourceIn: start } : {}), ...(visual ? { visual } : {}) }, step);
       else if (script) run('set_beat', { scriptId: script.id, beatId: id, source, ...(assetId ? { assetId, sourceIn: start } : {}), ...(visual ? { visual } : {}) }, step);
       if (assetId) n++;
@@ -344,100 +441,139 @@ export async function findPictures({ by = 'library' }: { by?: By } = {}): Promis
 // ---------------------------------------------------------------------------------------------------------------------
 // Voices and generated pictures, many at once
 
-/** Every line that is spoken in the test and has no recording yet: the hooks, then the body once. */
-export function silentCards(ad: AdWorkspace, script: AdScript | null): StoryCard[] {
+/** Every line that is spoken in the test: the hooks, then the body once. */
+function spokenCards(ad: AdWorkspace, script: AdScript | null): StoryCard[] {
   const hooks = pickedHooks(ad);
   const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0);
-  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => c.vo.trim() && !c.voAssetId && !isMaking(c));
+  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => c.vo.trim());
+}
+
+/** What is made for one card, and what it is there. */
+export interface CardOrder {
+  card: StoryCard;
+  request: MakeRequest;
+  as: BeatSource | 'voice';
 }
 
 /** One price for all of them. A card that fails says so itself, and can be tried again on its own. */
-async function makeForCards(title: string, cards: StoryCard[], request: (card: StoryCard) => MakeRequest, as: (card: StoryCard) => BeatSource | 'voice'): Promise<void> {
-  if (!cards.length) return;
-  try {
-    const made = await makeMany(title, cards.map(request), { quiet: true });
-    made?.forEach((result, i) => {
-      if (result.status === 'fulfilled') follow(cards[i]!, result.value, as(cards[i]!));
-    });
-    const failed = made?.find((r) => r.status === 'rejected');
-    if (failed) showError(failed.reason);
-  } catch (error) {
-    showError(error);
-  }
+export async function makeForCards(title: string, orders: readonly CardOrder[], options: MakeOptions = {}): Promise<void> {
+  if (!orders.length) return;
+  const made = await makeMany(title, orders.map((o) => o.request), { ...options, quiet: true });
+  made?.forEach((result, i) => {
+    if (result.status === 'fulfilled') follow(orders[i]!.card, result.value, orders[i]!.as);
+  });
+  const failed = made?.find((r) => r.status === 'rejected');
+  if (failed) showError(failed.reason);
 }
 
-export function makeVoices(model: ModelInfo): Promise<void> {
-  const ad = getAd();
-  return makeForCards('Voices', silentCards(ad, openScript(ad, useOpen.getState().scriptId)), (c) => voiceRequest(c.vo, `${c.name}: ${c.vo}`, model), () => 'voice');
+/** What speaks the lines of the ads that are made now. Null when nothing can. */
+export function speakerNow(): ModelInfo | null {
+  const able = modelsFor('voiceover').filter((m) => m.available);
+  return able.find((m) => m.id === getAd().voice.model) ?? able[0] ?? null;
+}
+
+/** `had`: the chosen voice has said the line before, and that recording is still in the library. */
+export type Revoice = CardOrder & { had: Asset | undefined };
+
+/** The lines without a voice, those that still have another one than the voice that is chosen now, and how many are being spoken. */
+export function voiceOrders(ad: AdWorkspace, script: AdScript | null, model: ModelInfo, assets: Project['assets']): { missing: CardOrder[]; old: Revoice[]; coming: number } {
+  const now = voiceNow(model);
+  const order = (card: StoryCard): CardOrder => ({ card, request: voiceRequest(card.vo, `${card.name}: ${card.vo}`, model), as: 'voice' });
+  const all = spokenCards(ad, script);
+  const cards = all.filter((c) => !isMaking(c));
+  return {
+    coming: all.filter(isBeingSpoken).length,
+    missing: cards.filter((c) => !c.voAssetId).map(order),
+    // The free voice is only for trying out. It never takes the place of a real one.
+    old: model.free ? [] : cards.filter((c) => isEarlierVoice(assets[c.voAssetId ?? ''] ?? {}, now)).map(order).map((o) => ({ ...o, had: spokenBefore({ assets }, o.request) })),
+  };
+}
+
+/** Gives the lines the chosen voice. Only what it has not said yet is made. */
+export async function speakAgain(lines: readonly Revoice[], options: MakeOptions = {}): Promise<void> {
+  const step = oneStep('Take the chosen voice');
+  for (const { card, had } of lines) if (had) setCard(card, { voAssetId: had.id }, step);
+  await makeForCards('Voices', lines.filter((l) => !l.had), options);
 }
 
 /** AI pictures for whatever is still without one and says what should be seen. */
-export function makePictures(): Promise<void> {
-  const { ad, assets } = getProject();
-  const cards = openCards(ad, openScript(ad, useOpen.getState().scriptId)).filter((c) => c.visual.trim());
-  return makeForCards('Pictures', cards, (c) => pictureRequest({ name: `${c.name}: ${c.visual}`, visual: c.visual, shotId: c.shotId, aspect: '9:16' }, ad, factsFor(ad), assets), () => 'ai-image');
-}
+export const pictureOrders = (ad: AdWorkspace, script: AdScript | null, assets: Project['assets']): CardOrder[] =>
+  openCards(ad, script).filter((c) => c.visual.trim())
+    .map((card) => ({ card, request: asChosen(pictureRequest({ name: `${card.name}: ${card.visual}`, visual: card.visual, shotId: card.shotId, aspect: '9:16' }, ad, factsFor(ad), assets)), as: 'ai-image' }));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Ads
 
-export interface Plan {
-  scriptIds: string[];
-  hookIds: string[];
-  aspects: string[];
-}
-
 /** Footage of another shape gets cropped, so it has to be known where people are in the parts that are used. The ads are built without it when that fails. */
-async function locatePeople({ scriptIds, hookIds, aspects }: Plan): Promise<void> {
+async function locatePeople(wanted: readonly Combination[], signal: AbortSignal): Promise<void> {
   const { ad, assets } = getProject();
-  const used = new Map<string, Range[]>();
-  const use = (assetId: string | null, start: number, seconds: number) => {
-    const asset = assets[assetId ?? ''];
-    const cropped = asset && aspects.some((a) => Math.abs(Math.log((asset.width / asset.height) / (ASPECTS[a]!.width / ASPECTS[a]!.height))) > 0.05);
-    if (cropped && asset.kind === 'video' && asset.status === 'ready') used.set(asset.id, [...(used.get(asset.id) ?? []), { start, end: start + seconds }]);
-  };
-  const hooks = ad.hooks.filter((h) => hookIds.includes(h.id));
-  for (const script of ad.scripts.filter((s) => scriptIds.includes(s.id))) {
-    for (const hook of hooks.length ? hooks : [null]) {
-      const times = beatTimes(ad, assets, script, hook);
-      script.beats.forEach((beat, i) => {
-        const { assetId, sourceIn } = i === 0 && hook?.assetId ? hook : beat;
-        use(assetId, sourceIn, times[i]!.seconds);
-      });
-    }
+  const used = new Map<string, Map<string, Range>>();
+  for (const { scriptId, hookId, aspect } of wanted) {
+    const script = ad.scripts.find((s) => s.id === scriptId);
+    const hook = ad.hooks.find((h) => h.id === hookId) ?? null;
+    const frame = ASPECTS[aspect]!;
+    const times = script ? beatTimes(ad, assets, script, hook) : [];
+    times.forEach(({ seconds }, i) => {
+      const { assetId, sourceIn } = i === 0 && hook?.assetId ? hook : script!.beats[i]!;
+      const asset = assets[assetId ?? ''];
+      if (asset?.kind !== 'video' || asset.status !== 'ready' || Math.abs(Math.log((asset.width / asset.height) / (frame.width / frame.height))) <= 0.05) return;
+      used.set(asset.id, (used.get(asset.id) ?? new Map<string, Range>()).set(`${sourceIn} ${seconds}`, { start: sourceIn, end: sourceIn + seconds }));
+    });
   }
-  await ensureFaces([...used.keys()], undefined, (id) => used.get(id)!).catch(() => {});
+  await ensureFaces([...used.keys()], signal, (id) => [...used.get(id)!.values()]).catch(() => {});
 }
 
 /** Captions come from the words in the recordings. Those that are just being written down are worth the wait. */
-function awaitWords({ scriptIds, hookIds }: Plan): Promise<void> {
+function awaitWords(wanted: readonly Combination[], signal: AbortSignal): Promise<void> {
   const { ad } = getProject();
-  const lines = [...ad.hooks.filter((h) => hookIds.includes(h.id)), ...ad.scripts.filter((s) => scriptIds.includes(s.id)).flatMap((s) => s.beats)];
-  return awaitTranscripts(lines.flatMap((l) => l.voAssetId ?? []));
+  const ids = new Set(wanted.flatMap((w) => [w.scriptId, w.hookId]));
+  const lines = [...ad.hooks.filter((h) => ids.has(h.id)), ...ad.scripts.filter((s) => ids.has(s.id)).flatMap((s) => s.beats)];
+  return awaitTranscripts(lines.flatMap((l) => l.voAssetId ?? []), signal);
 }
 
-/** Builds one ad for every combination, in place of `replaced` when that is given. A sequence that was being worked on stays open. */
-export async function buildAds(plan: Plan, replaced?: string): Promise<string[]> {
-  const { id, activeSequenceId } = getProject();
-  await Promise.all([locatePeople(plan), awaitWords(plan)]);
-  if (getProject().id !== id) return [];
-  const step = oneStep('Build ads');
-  const made = run('build_ads', plan, step);
-  if (!made) return [];
-  const { sequences, ad } = getProject();
-  const old = replaced ? sequences[replaced] : undefined;
-  if (old) {
-    const { sequenceId, name } = made.output.sequences[0]!;
-    const plain = (text: string) => text.replace(/ v\d+$/, '');
-    // It only became the next version because the old one was still there. Once that has results, the two are different films.
-    const same = plain(name) === plain(old.name) && !ad.results?.rows.some((row) => row.sequenceId === old.id);
-    run('delete_sequence', { sequenceId: old.id }, step);
-    run('set_sequence', { sequenceId, ...(same ? { name: old.name } : {}), ...(old.posts ? { posts: old.posts } : {}) }, step);
-  }
-  // Whoever goes to the editor next should see an ad, not the empty sequence every project starts with.
-  const inUse = getProject().sequences[activeSequenceId]?.tracks.some((t) => t.clips.length);
-  run('activate_sequence', { sequenceId: inUse ? activeSequenceId : made.output.sequences[0]!.sequenceId }, step);
-  const missing = made.output.sequences.reduce((n, s) => n + s.shotsNeeded, 0);
-  toast(`${plural(made.output.sequences.length, 'ad')} built.`, { tone: 'ok', detail: missing ? 'Some shots are still missing. Those places say what to film.' : 'Look at each one before it goes out.' });
-  return made.output.sequences.map((s) => s.sequenceId);
+export interface Work {
+  /** New ads, beside whatever is there. */
+  make?: readonly Combination[];
+  /** Ads that are built again, each in its place. */
+  renew?: readonly string[];
+  /** The person knows that somebody has worked on them. */
+  anyway?: boolean;
+}
+
+/** Builds ads from the plan as it is now, as one undo step. Gives back the new ones first, then those that were brought up to date. */
+export async function buildAds({ make = [], renew = [], anyway = false }: Work): Promise<string[]> {
+  let done: string[] = [];
+  await doing('build', 'Finding people in your footage', async ({ signal }) => {
+    const { ad, activeSequenceId } = getProject();
+    const wanted = [...make, ...ad.variants.filter((v) => renew.includes(v.sequenceId))];
+    await Promise.all([locatePeople(wanted, signal), awaitWords(wanted, signal)]);
+    if (signal.aborted) return;
+    const [made, notes]: [{ sequenceId: string; shotsNeeded: number }[], string[]] = [[], []];
+    let left: { reason: string }[] = [];
+    const built = runTogether(make.length ? 'Build ads' : 'Build ads again', (o) => {
+      for (const { scriptId, hookId, aspect } of make) {
+        const { output, notes: said } = run('build_ads', { scriptIds: [scriptId], hookIds: hookId ? [hookId] : [], aspects: [aspect] }, o);
+        made.push(...output.sequences);
+        notes.push(...said);
+      }
+      const again = renew.length ? run('renew_ads', { sequenceIds: [...renew], anyway }, o) : null;
+      made.push(...(again?.output.renewed ?? []));
+      notes.push(...(again?.notes ?? []));
+      left = again?.output.left ?? [];
+      const first = made[0]?.sequenceId;
+      // Whoever went to the editor meanwhile goes on with what is open there. Everybody else is shown the first new ad, not the empty timeline of a new project.
+      const route = currentRoute();
+      const away = route.page !== 'project' || route.mode !== 'ads';
+      const inUse = getProject().sequences[activeSequenceId]?.tracks.some((t) => t.clips.length);
+      if (first) run('activate_sequence', { sequenceId: inUse && (away || !make.length) ? activeSequenceId : first }, o);
+    });
+    if (!built) return;
+    done = made.map((s) => s.sequenceId);
+    const renewed = made.length - make.length;
+    toast(!made.length ? 'Nothing was built.' : `${[make.length && `${plural(make.length, 'ad')} built`, renewed && `${make.length ? renewed : plural(renewed, 'ad')} brought up to date`].filter(Boolean).join(', ')}.`, {
+      tone: made.length ? 'ok' : 'error',
+      detail: left.length ? `${plural(left.length, 'ad')} stayed as before. ${left[0]!.reason}` : made.some((s) => s.shotsNeeded) ? 'Some shots are still missing. Those places say what to film.' : notes[0] ?? 'Look at each one before it goes out.',
+    });
+  });
+  return done;
 }

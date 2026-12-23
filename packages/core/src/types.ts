@@ -152,6 +152,22 @@ export interface Asset {
   layer?: LayerPlace;
   /** Kept to compare shots with, see stills.ts. */
   still?: Still;
+  /** What a picture looks like, so that words and other things can be placed on it. Left out for films, and until somebody has looked. */
+  tones?: Tones;
+}
+
+/** What a picture looks like, see tones.ts. */
+export interface Tones {
+  /** The average colours of 8 by 8 equal parts, row by row, six digits each. Dashes where there is nothing to see. */
+  colors: string;
+  /** How much light and dark there is in each of them, one digit each: 0 is one plain tone. */
+  busy: string;
+  /** The one colour that is all around the edge. */
+  ground?: string;
+  /** What stands on that ground, or what there is to see in a see-through picture. */
+  subject?: Area;
+  /** The colours in which a see-through picture ends, most used first, and which share of its outline each has. */
+  rim?: { color: string; share: number }[];
 }
 
 /** A rectangle as fractions of what it lies in, from the top left. */
@@ -347,6 +363,8 @@ export interface Transcript {
   language: string;
   provider: string;
   words: TranscriptWord[];
+  /** What is heard between the words, such as a laugh, see reactions.ts. Measured whenever a project is opened and not stored. Missing until then. */
+  reactions?: { start: number; end: number }[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -861,6 +879,12 @@ export interface Clip {
   caption?: CaptionContent;
   card?: CardContent;
 
+  /**
+   * Where a product, a logo, a button or a line was put when its shot was arranged. While all of them still stand there the shot is arranged again by
+   * itself, when its words, its frame or the captions change. See commands/stage.ts.
+   */
+  seat?: { x: number; y: number; scale: number; width?: number; size?: number };
+
   /** Clips sharing a linkId move, trim and split together (picture and its detached sound). */
   linkId?: string;
   groupId?: string;
@@ -942,6 +966,8 @@ export interface Track {
   /** The sound group it plays into, when somebody chose one. Left out, that is the one for what lies on it. */
   bus?: string;
   captionStyle?: CaptionStyle;
+  /** Where the look of the captions has them, and where they were put instead to be clear of faces. While they still stand there, nobody has chosen another place. */
+  captionSeat?: { wish: number; y: number };
 }
 
 /**
@@ -1009,6 +1035,26 @@ export interface VariantTag {
   parentId?: string;
 }
 
+/** Short signs of what went into one part of an ad. The same sign, the same thing. */
+export type BuiltPart = Record<'words' | 'voices' | 'pictures' | 'brand', string>;
+
+/** What an ad was made from. Music and captions are null when it was made without them. */
+export interface BuiltFrom {
+  opening: BuiltPart;
+  body: BuiltPart;
+  music: string | null;
+  captions: string | null;
+}
+
+/** On a timeline that the app put together by itself, see built.ts. */
+export interface Built {
+  /** Where somebody has changed it since. */
+  worked?: { opening?: true; body?: true };
+  /** It holds work that was done in another timeline. Taking that over again loses nothing, making it from the plan does. */
+  handed?: true;
+  from?: BuiltFrom;
+}
+
 export interface PostText {
   title: string;
   text: string;
@@ -1048,10 +1094,14 @@ export interface Sequence {
   variant?: VariantTag;
   /** Placement id (platforms.ts) whose safe zone is shown and checked. */
   placement?: string;
+  /** Set when somebody said so. Left out, it goes by what the project is for: see runsAsAd in safe.ts. */
+  runsAs?: 'ad' | 'post';
   /** What to write beside the video when it is posted, by platform: "tiktok", "instagram", "youtube"… */
   posts?: Record<string, PostText>;
   /** The sequence this one was copied from. */
   madeFrom?: string;
+  /** Left out when somebody made it by hand, and on what was built before this was noted. */
+  built?: Built;
   /** The kind of file it was opened from, when it was made in another program. */
   cameFrom?: TimelineFormat;
   /** Only on a small moving graphic. Its last picture stays while its clip goes on. */
@@ -1255,6 +1305,8 @@ export interface ScriptBeat {
   name: string;
   vo: string;
   overlay: string;
+  /** On the last beat: the words on the button. Left out, they are chosen when the ad is built, see ask.ts. Empty for no button. */
+  button?: string;
   /** What we see, written so it can be filmed or generated. */
   visual: string;
   shotId: string | null;
@@ -1304,6 +1356,8 @@ export interface AdWorkspace extends CaptionChoice {
   variants: AdVariant[];
   /** Platform ids the ads will run on. */
   platforms: string[];
+  /** The shapes they are built in, such as "9:16". Left out until somebody has chosen. */
+  aspects?: string[];
   voice: { provider: string; voiceId: string; model: string; speed: number };
   musicAssetId: string | null;
   /** How other ads are built, to write scripts on the same frame. The newest is first. */
@@ -1428,6 +1482,16 @@ export interface Turn {
   end: number;
 }
 
+/** A face in a recording that somebody pointed at to say whose it is. */
+export interface KnownFace {
+  /** Person id. Null: somebody whose voice is never heard. */
+  person: string | null;
+  /** Second of the file, and where the face is then, as fractions of the picture. */
+  t: number;
+  x: number;
+  y: number;
+}
+
 /** Recordings of the same event, such as several cameras and a separate microphone. */
 export interface Together {
   id: string;
@@ -1496,6 +1560,8 @@ export interface Project {
   people?: Record<string, Person>;
   /** Who speaks when, by asset id: sorted, never overlapping. Goes before what the transcriber said, and outlives a new transcript. */
   voices?: Record<string, Turn[]>;
+  /** Whose face is whose, by asset id. One face is enough for everything that was filmed the same way: see who.ts. */
+  knownFaces?: Record<string, KnownFace[]>;
   /** Which recordings were made side by side, found out by their sound. */
   together?: Together[];
   bleep?: Bleep;

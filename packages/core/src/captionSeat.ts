@@ -1,0 +1,107 @@
+/** Where the captions of a video stand: one place for all of them, clear of the apps' buttons and of the faces, or on the line where two pictures meet. */
+import { titleSize } from './boxes';
+import { captionPreset } from './captions';
+import { areaFor, captionHeight, keepSafe } from './safe';
+import { captionsOf, endWithPicture, lineAt, near, seams, under } from './seams';
+import { AIR, covering, freeHeight, thingsAt, type Kind, type Moment } from './standing';
+import type { CaptionStyle, Project, Sequence, Track } from './types';
+
+type Where = Pick<Project, 'assets' | 'sequences' | 'brand' | 'kind' | 'ad' | 'clip'>;
+
+/** At most this many captions are looked at to find a place for all of them. */
+const LOOKS = 300;
+
+const tidy = (y: number): number => Math.round(y * 1000) / 1000;
+const same = (a: number, b: number): boolean => Math.abs(a - b) < 0.002;
+
+/** This height, moved out from under the buttons of the apps. */
+export const clearHeight = (project: Where, seq: Sequence, style: CaptionStyle, y = style.y): number => tidy(keepSafe(y, captionHeight(style, seq), areaFor(project, seq)));
+
+/** Where captions would stand if nothing were in the way. Null when somebody has put them where they are. */
+export function captionWish(project: Where, seq: Sequence, { captionStyle: style, captionSeat }: Track): number | null {
+  if (!style) return null;
+  if (captionSeat && same(style.y, captionSeat.y)) return captionSeat.wish;
+  const usual = captionPreset(style.preset).y;
+  return same(style.y, usual) || same(style.y, clearHeight(project, seq, style, usual)) ? usual : null;
+}
+
+/** Puts all captions there. They go on making way for faces, as nobody has chosen this place. */
+export function putCaptions(track: Track, wish: number, y: number): void {
+  track.captionStyle!.y = tidy(y);
+  track.captionSeat = { wish, y: tidy(y) };
+}
+
+/** Clips that make way for the captions themselves. Arranged cards always do. */
+type Yielding = ReadonlySet<string>;
+
+/** What there is to keep clear of while captions are shown, and how large each of them is. */
+function momentsOf(project: Where, seq: Sequence, { clips, captionStyle }: Track, yielding: Yielding = new Set(), kinds: readonly Kind[] = ['face', 'words', 'captions', 'logo']): Moment[] {
+  const lines = seams(project, seq, seq);
+  const shown = clips.filter((c) => c.caption?.words.length && c.enabled && lineAt(lines, c) === undefined);
+  const except = new Set([...yielding, ...clips.map((c) => c.id), ...seq.tracks.flatMap((t) => t.clips.flatMap((c) => (c.seat ? c.id : [])))]);
+  const every = Math.ceil(shown.length / LOOKS);
+  return shown.filter((_, i) => i % every === 0).map((clip) => {
+    const { words, style } = clip.caption!;
+    const own = { ...captionStyle!, ...style };
+    const { width, height } = titleSize({ text: { text: words.map((w) => w.text).join(' '), style: own, width: own.width } }, seq);
+    return {
+      things: thingsAt(project, seq, Math.floor(clip.start + clip.duration / 2), { kinds, except }),
+      size: { width, height: height + 2 * AIR * seq.height },
+      weight: clip.duration,
+    };
+  });
+}
+
+const middle = (seq: Sequence, y: number): number => (0.5 + y) * seq.height;
+
+/** Of the time in which captions are shown, how much of it they spend on faces, other words and logos, or only on some of those, 0 to 1. */
+export const captionsInTheWay = (project: Where, seq: Sequence, track: Track, y = track.captionStyle!.y, kinds?: readonly Kind[]): number =>
+  covering(momentsOf(project, seq, track, undefined, kinds), seq.width / 2, middle(seq, y));
+
+/** The one height for all captions of a track at which they cover faces and other words the least. The nearest to `wish` when there are several. */
+export function captionPlace(project: Where, seq: Sequence, track: Track, wish = captionWish(project, seq, track) ?? track.captionStyle!.y, yielding?: Yielding): number {
+  const style = track.captionStyle!;
+  const [area, half] = [areaFor(project, seq), captionHeight(style, seq) / 2];
+  const usual = clearHeight(project, seq, style, wish);
+  const [from, to] = [(area?.top ?? 0) + half, 1 - (area?.bottom ?? 0) - half];
+  if (from >= to) return usual;
+  return tidy(freeHeight(momentsOf(project, seq, track, yielding), { wish: middle(seq, usual), from: from * seq.height, to: to * seq.height, cx: seq.width / 2 }, seq) / seq.height - 0.5);
+}
+
+/**
+ * Gives captions their place. While two pictures are shown they stand on the line between them: anywhere else they would cover a face. Where all
+ * of them do, the place they share is moved. Captions that somebody has put somewhere stay there.
+ */
+export function seatCaptions(project: Where, seq: Sequence, yielding?: Yielding): void {
+  const track = captionsOf(seq);
+  if (!track) return;
+  const [shared, wish, lines] = [track.captionStyle!, captionWish(project, seq, track), seams(project, seq, seq)];
+  const spots = track.clips.flatMap((clip) => (clip.caption ? [{ style: clip.caption.style, line: lineAt(lines, clip) }] : []));
+  if (lines.length) endWithPicture(track, lines, seq.fps);
+  const first = spots[0]!.line;
+  if (first !== undefined && spots.every(({ line }) => line !== undefined && near(line, first))) {
+    if (wish === null) return;
+    putCaptions(track, wish, under(first, shared, seq));
+    for (const { style } of spots) delete style.y;
+    return;
+  }
+  for (const { style, line } of spots) if (line !== undefined) style.y = under(line, { ...shared, ...style }, seq);
+  if (wish !== null) putCaptions(track, wish, captionPlace(project, seq, track, wish, yielding));
+}
+
+/** Takes captions off the lines they were put on, back to where the others are. */
+export function freeCaptions(project: Where, seq: Sequence): void {
+  const track = captionsOf(seq);
+  const lines = seams(project, seq, seq);
+  if (!track || !lines.length) return;
+  const shared = track.captionStyle!;
+  const seated = (style: CaptionStyle, line: number | undefined) => line !== undefined && near(style.y, under(line, style, seq));
+  for (const clip of track.clips) if (clip.caption?.style.y !== undefined && seated({ ...shared, ...clip.caption.style }, lineAt(lines, clip))) delete clip.caption.style.y;
+  if (seated(shared, lines[0]!.line)) backToUsual(project, seq, track);
+}
+
+/** For captions that stood on a line which is not there any more. */
+export function backToUsual(project: Where, seq: Sequence, track: Track): void {
+  const wish = track.captionSeat?.wish ?? captionPreset(track.captionStyle!.preset).y;
+  putCaptions(track, wish, captionPlace(project, seq, track, wish));
+}

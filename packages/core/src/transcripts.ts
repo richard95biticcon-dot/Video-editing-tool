@@ -4,7 +4,7 @@ import type { Transcripts } from './commands/define';
 import { whoSpeaks } from './speakers';
 import { exactFps } from './time';
 import { clipEnd, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
-import type { Asset, Clip, Project, Sequence, Spelling, Track, TranscriptWord } from './types';
+import type { Asset, Clip, Project, Sequence, Spelling, Track, Transcript, TranscriptWord } from './types';
 
 export interface TimelineWord extends TranscriptWord {
   /** `start` and `end` are timeline seconds here. */
@@ -49,10 +49,14 @@ export function respell<W extends TranscriptWord>(words: W[], spellings: Spellin
   return out;
 }
 
-/** An asset's transcript with this project's corrections and the names of its speakers. `index` stays the position in the original. */
-export function correctedWords(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, assetId: string, words: TranscriptWord[]): (TranscriptWord & { index: number })[] {
+/**
+ * An asset's transcript with this project's corrections and the names of its speakers. `index` stays the position in the original. For a part of a
+ * transcript, `first` is the position of its first word.
+ */
+export function correctedWords(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, assetId: string, words: TranscriptWord[], first = 0): (TranscriptWord & { index: number })[] {
   const out: (TranscriptWord & { index: number })[] = [];
-  words.forEach((word, index) => {
+  words.forEach((word, i) => {
+    const index = first + i;
     const fix = project.fixes[`${assetId}:${index}`];
     const previous = out[out.length - 1];
     if (fix === '' && previous) { out[out.length - 1] = { ...previous, end: Math.max(previous.end, word.end) }; return; }
@@ -65,16 +69,35 @@ export function correctedWords(project: Pick<Project, 'fixes' | 'brand' | 'peopl
   return respell(who ? out.map((word) => ({ ...word, speaker: who(word)?.name ?? word.speaker })) : out, project.brand.spellings);
 }
 
-/** Moves a rough start and end to where sentences begin and finish, so nothing opens or stops in the middle of a thought. */
-export function snapToSentences(words: TranscriptWord[], start: number, end: number, maxShift = 4): Range {
+/** A laugh that comes this soon after a line belongs to it, in seconds, and this much of a long one does. */
+const [SOON, MUCH] = [1.5, 3];
+
+/** Where a stretch that ends on a line really ends: after the laugh that line gets. */
+export function withReaction(end: number, reactions: readonly Range[] = []): number {
+  const laugh = reactions.find((r) => r.end > end && r.start < end + SOON);
+  return laugh ? Math.min(laugh.end, Math.max(laugh.start, end) + MUCH) : end;
+}
+
+/** Further than this from the edge of a sentence, in seconds, a time is meant as it is. */
+const SHIFT = 4;
+
+/** Moves a rough start and end to where sentences begin and finish, with the laugh after the last one, so nothing opens or stops in the middle of a thought. */
+export function snapToSentences(words: TranscriptWord[], start: number, end: number, reactions: readonly Range[] = []): Range {
   const all = sentences(words);
   const near = (value: number, edges: number[]): number => {
     const best = edges.reduce((a, b) => (Math.abs(b - value) < Math.abs(a - value) ? b : a), Infinity);
-    return Math.abs(best - value) <= maxShift ? best : value;
+    return Math.abs(best - value) <= SHIFT ? best : value;
   };
   const from = near(start, all.map((s) => s.start));
-  const to = near(end, all.map((s) => s.end).filter((e) => e > from + 0.5));
+  const to = near(end, all.map((s) => withReaction(s.end, reactions)).filter((e) => e > from + 0.5));
   return to > from ? { start: from, end: to } : { start, end };
+}
+
+/** What is said from a place in a recording on to the end of that sentence, as corrected in the project. */
+export function lineFrom(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, { assetId, words }: Pick<Transcript, 'assetId' | 'words'>, at: number): string {
+  const first = words.findIndex((w) => (w.start + w.end) / 2 >= at);
+  // No sentence is longer than this, and a drag asks many times a second.
+  return first < 0 ? '' : sentences(correctedWords(project, assetId, words.slice(first, first + 60), first))[0]?.text ?? '';
 }
 
 const MUSICAL: ReadonlySet<string> = new Set(['music', 'sfx']);
@@ -111,25 +134,28 @@ export function wordFinder<W extends TranscriptWord>(words: readonly W[]): (stre
   };
 }
 
+/** Reads what one clip after the other says, in timeline seconds. A transcript is prepared once, however many clips show parts of it. */
+export function clipReader(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, fps: Sequence['fps'], transcripts: Transcripts): (clip: Clip) => TimelineWord[] {
+  const rate = exactFps(fps);
+  const finders = new Map<string, (stretch: Range) => (TranscriptWord & { index: number })[]>();
+  return (clip) => {
+    const { assetId } = clip;
+    const heard = assetId ? transcripts[assetId]?.words : undefined;
+    if (!assetId || !heard) return [];
+    let find = finders.get(assetId);
+    if (!find) finders.set(assetId, (find = wordFinder(correctedWords(project, assetId, heard))));
+    return find({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, fps) }).map((word) => ({
+      ...word, clipId: clip.id, assetId,
+      start: positionOfSourceTime(clip, word.start, fps) / rate,
+      end: positionOfSourceTime(clip, word.end, fps) / rate,
+    }));
+  };
+}
+
 /** Every spoken word on the sequence in timeline seconds, in the order it is heard. */
 export function timelineWords(project: Pick<Project, 'assets' | 'fixes' | 'brand' | 'people' | 'voices'>, seq: Sequence, transcripts: Transcripts, trackIds?: string[]): TimelineWord[] {
-  const rate = exactFps(seq.fps);
-  const out: TimelineWord[] = [];
-  const finders = new Map<string, (stretch: Range) => (TranscriptWord & { index: number })[]>();
-  for (const { clip, asset } of audibleClips(project, seq, trackIds)) {
-    const heard = transcripts[asset.id]?.words;
-    if (!heard) continue;
-    let find = finders.get(asset.id);
-    if (!find) finders.set(asset.id, (find = wordFinder(correctedWords(project, asset.id, heard))));
-    for (const word of find({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, seq.fps) })) {
-      out.push({
-        ...word, clipId: clip.id, assetId: asset.id,
-        start: positionOfSourceTime(clip, word.start, seq.fps) / rate,
-        end: positionOfSourceTime(clip, word.end, seq.fps) / rate,
-      });
-    }
-  }
-  return out.sort((a, b) => a.start - b.start);
+  const read = clipReader(project, seq.fps, transcripts);
+  return audibleClips(project, seq, trackIds).flatMap(({ clip }) => read(clip)).sort((a, b) => a.start - b.start);
 }
 
 export function mergeRanges(ranges: Range[], gap = 0): Range[] {
@@ -158,28 +184,53 @@ function speechInSource(asset: Asset, transcripts: Transcripts): Range[] | null 
   return null;
 }
 
-/**
- * Pauses on the timeline longer than `minSeconds`, leaving `padding` of breath on both sides of the speech.
- * Clips in which nobody speaks are not pauses: they are b-roll or a deliberate beat.
- */
-export function pauseRanges(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts, opts: { minSeconds: number; padding?: number; clipIds?: string[] }): Range[] {
-  const { minSeconds, padding = 0.08, clipIds } = opts;
-  const rate = exactFps(seq.fps);
-  const speech: Range[] = [];
-  const covered: Range[] = [];
+/** The parts of these stretches of a file that a clip plays, in timeline seconds. */
+function onTimeline(clip: Clip, stretches: readonly Range[], fps: number): Range[] {
+  const [from, to, rate] = [clip.sourceIn, clip.sourceIn + sourceSpan(clip, fps), exactFps(fps)];
+  return stretches.filter((s) => s.end > from && s.start < to).map((s) => ({ start: positionOfSourceTime(clip, s.start, fps) / rate, end: positionOfSourceTime(clip, s.end, fps) / rate }));
+}
+
+/** What is heard of every clip in which somebody speaks, in timeline seconds: the speech, and what is loud besides it, such as a laugh. */
+export function clipsHeard(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts): { clip: Clip; speech: Range[]; loud: Range[] }[] {
   const speeches = new Map<string, Range[] | null>();
-  for (const { clip, asset } of audibleClips(project, seq)) {
+  return audibleClips(project, seq).flatMap(({ clip, asset }) => {
     if (!speeches.has(asset.id)) speeches.set(asset.id, speechInSource(asset, transcripts));
-    const spoken = speeches.get(asset.id);
-    if (!spoken) continue;
-    const from = clip.sourceIn;
-    const to = from + sourceSpan(clip, seq.fps);
-    const heard = spoken.filter((s) => s.end > from && s.start < to).map((s) => ({ start: positionOfSourceTime(clip, s.start, seq.fps) / rate, end: positionOfSourceTime(clip, s.end, seq.fps) / rate }));
-    if (!heard.length) continue;
-    speech.push(...heard);
-    if (!clipIds || clipIds.includes(clip.id)) covered.push({ start: clip.start / rate, end: clipEnd(clip) / rate });
-  }
-  return subtractRanges(covered, mergeRanges(speech))
+    const speech = onTimeline(clip, speeches.get(asset.id) ?? [], seq.fps);
+    return speech.length ? [{ clip, speech, loud: onTimeline(clip, transcripts[asset.id]?.reactions ?? [], seq.fps) }] : [];
+  });
+}
+
+/** Less than this of a laugh is only the rest of one that was cut. */
+const REST = 0.2;
+
+/** What is heard on the timeline besides the words, such as a laugh, in its seconds. */
+export function timelineReactions(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts, clipIds?: readonly string[]): (Range & { assetId: string })[] {
+  return audibleClips(project, seq).filter(({ clip }) => !clipIds || clipIds.includes(clip.id))
+    .flatMap(({ clip, asset }) => onTimeline(clip, transcripts[asset.id]?.reactions ?? [], seq.fps).filter((r) => r.end - r.start > REST).map((r) => ({ ...r, assetId: asset.id })))
+    .sort((a, b) => a.start - b.start);
+}
+
+/** Seconds that stay before and after a laugh, which needs a moment to come and to go. */
+const BREATH = 0.5;
+
+export interface PauseOptions {
+  minSeconds: number;
+  padding?: number;
+  clipIds?: string[];
+  /** A laugh and the like count as a pause too. */
+  reactions?: boolean;
+}
+
+/**
+ * Pauses on the timeline longer than `minSeconds`, leaving `padding` of breath on both sides of the speech. A gap in which a laugh or the like is
+ * heard is none, except for what is left of it beyond a breath. Clips in which nobody speaks are not pauses: they are b-roll or a deliberate beat.
+ */
+export function pauseRanges(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts, { minSeconds, padding = 0.08, clipIds, reactions = false }: PauseOptions): Range[] {
+  const rate = exactFps(seq.fps);
+  const heard = clipsHeard(project, seq, transcripts);
+  const kept = heard.flatMap(({ speech, loud }) => [...speech, ...(reactions ? [] : loud).map((r) => ({ start: r.start - BREATH, end: r.end + BREATH }))]);
+  const covered = heard.flatMap(({ clip }) => (!clipIds || clipIds.includes(clip.id) ? [{ start: clip.start / rate, end: clipEnd(clip) / rate }] : []));
+  return subtractRanges(covered, mergeRanges(kept))
     .filter((r) => r.end - r.start >= minSeconds)
     .map((r) => {
       // No breath is needed before the very first word or after the very last one on a cut edge at the sequence ends.

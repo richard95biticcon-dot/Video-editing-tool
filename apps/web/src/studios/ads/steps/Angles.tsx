@@ -1,15 +1,16 @@
 import type { AdAngle } from '@cutroom/core';
 import { getAngle, type Angle, type Awareness } from '@cutroom/core/marketing';
-import { ArrowRight, Check, CircleDashed, Clapperboard, Info, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowRight, Check, CircleDashed, Clapperboard, Info, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
+import { ClaudeButton } from '../../../kit';
 import { cx, plural } from '../../../lib/format';
 import { openSettings } from '../../../state/app';
 import { run } from '../../../state/project';
-import { Button, IconButton, Popover, Select, Tag, Tip } from '../../../ui';
+import { Button, IconButton, Popover, Select, Spinner, Tag, Tip } from '../../../ui';
 import { fitAngle, fitAngles, premiseFor, STAGES, type AngleFit, type CheckedNeed } from '../craft/angles';
 import { FAMILY_NAMES } from '../craft/patterns';
 import { upper } from '../craft/wording';
-import { pickFit, thinkOfAngles, writeMoreHooks } from '../flow';
+import { anglesPrice, hooksPrice, pickFit, thinkOfAngles, writeMoreHooks } from '../flow';
 import { EditText, typing } from '../parts/EditText';
 import { StageDots, StageScale } from '../parts/Stage';
 import { factsFor, goTo, goToField, oneStep, setOpen, useAd, useClaude, useDoing } from '../state';
@@ -96,7 +97,7 @@ function Audience() {
         {claude ? (
           <form onSubmit={(e) => { e.preventDefault(); think(); }}>
             <input value={wish} placeholder="Something about the weight" aria-label="What you are looking for" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
-            {thinking ? <Button variant="aiSoft" busy onClick={thinking.stop}>Stop</Button> : <Button type="submit" variant="ai" icon={<Sparkles size={14} />}>Think of more</Button>}
+            {thinking ? <Button icon={<Spinner size={12} />} onClick={thinking.stop}>Stop</Button> : <ClaudeButton type="submit" cost={anglesPrice}>Think of more</ClaudeButton>}
           </form>
         ) : <p>Claude can find arguments that are not on this list, from your reviews and facts. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></p>}
       </div>
@@ -109,11 +110,13 @@ function Audience() {
 
 function OwnCard({ angle, full = false }: { angle: AdAngle; full?: boolean }) {
   const ad = useAd();
+  const claude = useClaude();
   const pattern = getAngle(angle.patternId);
   const facts = factsFor(ad, angle);
   const fit = useMemo(() => pattern && fitAngle(pattern, facts, ad.product, angle.awareness), [pattern, facts, ad.product, angle.awareness]);
   const hooks = ad.hooks.filter((h) => h.angleId === angle.id).length;
   const busy = useDoing((s) => !!s.hooks);
+  const write = { size: 'sm', disabled: busy, onClick: () => { setOpen({ angleId: angle.id }); goTo('hooks'); void writeMoreHooks({ angleId: angle.id }); } } as const;
   const edit = (field: 'title' | 'premise') => typing(`${field} ${angle.id}`, (value) => [{ name: 'set_angle', input: { angleId: angle.id, [field]: value } }]);
   return (
     <article className={css.card} data-picked={angle.picked || undefined}>
@@ -132,7 +135,7 @@ function OwnCard({ angle, full = false }: { angle: AdAngle; full?: boolean }) {
         {pattern && <About pattern={pattern} />}
         {angle.picked && (hooks
           ? <Button size="sm" variant="ghost" onClick={() => { setOpen({ angleId: angle.id }); goTo('hooks'); }}>{plural(hooks, 'hook')}<ArrowRight size={13} /></Button>
-          : <Button size="sm" disabled={busy} onClick={() => { setOpen({ angleId: angle.id }); goTo('hooks'); void writeMoreHooks({ angleId: angle.id }); }}>Write hooks</Button>)}
+          : claude ? <ClaudeButton variant="aiSoft" cost={() => hooksPrice({ angleId: angle.id })} {...write}>Write hooks</ClaudeButton> : <Button {...write}>Write hooks</Button>)}
       </footer>
     </article>
   );

@@ -1,6 +1,7 @@
 import type { AdScript, AdWorkspace } from '@cutroom/core';
 import { Clock, Copy, MoreHorizontal, Plus, RefreshCw, Sparkles, Trash2, Wand2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ClaudeButton, useClaudePrice } from '../../../kit';
 import { openSettings } from '../../../state/app';
 import { run, useProject } from '../../../state/project';
 import { Button, IconButton, Menu, Tip } from '../../../ui';
@@ -8,10 +9,10 @@ import { concernsIn } from '../craft/check';
 import { fitStructures, lengthsOf, paceOf, structureOf, wordBudget } from '../craft/script';
 import { beatTimes, totalSeconds } from '../craft/timing';
 import { countWords } from '../craft/wording';
-import { fitTimes, writeNewScript } from '../flow';
+import { fitTimes, scriptAngle, scriptPrice, versionsPrice, writeNewScript } from '../flow';
 import { BeatBar } from '../parts/BeatBar';
 import { EditText, typing } from '../parts/EditText';
-import { angleOf, contextFor, goTo, oneStep, openMaker, openScript, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
+import { contextFor, goTo, oneStep, openMaker, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { BeatRow } from './BeatRow';
 import { ScriptMaker, Working } from './ScriptMaker';
 import { frontHook, ScriptPanel, useFront } from './ScriptPanel';
@@ -38,7 +39,7 @@ export function ScriptStep() {
 function NoScript() {
   const ad = useAd();
   const claude = useClaude();
-  const angle = angleOf(ad, pickedHooks(ad)[0]?.angleId ?? pickedAngles(ad)[0]?.id ?? null);
+  const angle = scriptAngle(ad);
   const { facts } = contextFor(ad, angle);
   const best = useMemo(() => fitStructures(facts, angle, ad.structures).slice(0, 3), [facts, angle, ad.structures]);
   return (
@@ -52,7 +53,9 @@ function NoScript() {
               <h2>{structure.name}</h2>
               <BeatBar beats={structure.beats.map((b, n) => ({ id: String(n), role: b.role, name: b.name, seconds: b.share }))} />
               <p>{reason}{real && ` ${real}`}</p>
-              <Button variant={i ? 'secondary' : claude ? 'ai' : 'primary'} icon={claude ? <Sparkles size={14} /> : <Wand2 size={14} />} onClick={() => void writeNewScript({ structure })}>Write this one</Button>
+              {claude
+                ? <ClaudeButton variant={i ? 'aiSoft' : 'ai'} cost={() => scriptPrice({ structure })} onClick={() => void writeNewScript({ structure })}>Write this one</ClaudeButton>
+                : <Button variant={i ? 'secondary' : 'primary'} icon={<Wand2 size={14} />} onClick={() => void writeNewScript({ structure })}>Write this one</Button>}
             </article>
           ))}
         </div>
@@ -80,6 +83,7 @@ function Editor({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const writing = useDoing((s) => s.script);
   const claude = useClaude();
   const beat = script.beats.find((b) => b.id === cardId) ?? script.beats[0]!;
+  const price = useClaudePrice(() => (claude ? versionsPrice(script, beat) : 0));
   const pace = paceOf(ad.voice.speed);
   const hooks = pickedHooks(ad).length;
   const concerns = useMemo(() => concernsIn(script, ad.product, ad.platforms, pace), [script, ad.product, ad.platforms, pace]);
@@ -116,7 +120,7 @@ function Editor({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
         </div>
         <div className={css.columns} aria-hidden><span>Beat</span><span>Voice</span><span>Text on screen</span><span>What we see</span></div>
         <ol className={css.beats}>
-          {script.beats.map((b, i) => <BeatRow key={b.id} script={script} beat={b} index={i} pace={pace} open={b === beat} playing={playing === b.id} hooks={i === 0 ? hooks : 0} concerns={concerns.filter((c) => c.beatId === b.id)} />)}
+          {script.beats.map((b, i) => <BeatRow key={b.id} script={script} beat={b} index={i} pace={pace} open={b === beat} playing={playing === b.id} hooks={i === 0 ? hooks : 0} concerns={concerns.filter((c) => c.beatId === b.id)} price={price} />)}
         </ol>
       </section>
       <ScriptPanel script={script} beat={beat} concerns={concerns} times={times} onTime={onTime} />

@@ -1,4 +1,4 @@
-import { captionsFor, type BrandKit, type Spelling } from '@cutroom/core';
+import { brandedTitle, captionsFor, contrast, groundFor, readableOn, type BrandKit, type Spelling } from '@cutroom/core';
 import { ArrowRight, Pipette, Plus, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { UsualCaptions } from '../editor/panels/captions/UsualCaptions';
@@ -10,9 +10,8 @@ import { endLive, getProject, liveEdit, run, useProject } from '../state/project
 import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, TextArea } from '../ui';
 import { useBrandKit } from './BrandButton';
 import css from './brandkit.module.css';
-import { brandPalette, contrast, readLogoColors, readableOn } from './colors';
+import { brandPalette, readLogoColors } from './colors';
 import { Learned } from './Learned';
-import { brandedTitle } from './titles';
 
 const COLOUR_NAMES = ['Text', 'Background', 'Accent'];
 const TONES = ['Plain and friendly, like a text from someone you know.', 'Calm and expert. Short sentences, no hype.', 'Playful and a little cheeky.', 'Bold and direct. Says the uncomfortable part out loud.'];
@@ -129,7 +128,13 @@ function Colours({ brand }: { brand: BrandKit }) {
       setReading(false);
     }
   };
-  const warning = contrast(text, background) < 4.5 ? 'Text is hard to read on the background. Pick a lighter or darker one.' : contrast(accent, background) < 3 ? 'The accent is hard to see on the background. Pick a brighter one, or a darker background.' : null;
+  const darkAccent = contrast(accent, '#ffffff') > contrast(accent, '#000000');
+  const warning =
+    contrast(text, background) < 4.5
+      ? 'Text is hard to read on the background. Pick a lighter or darker one.'
+      : contrast(accent, background) < 3
+        ? `The accent is hard to see on the background. Pick a ${darkAccent ? 'lighter' : 'darker'} background, or a ${darkAccent ? 'brighter' : 'stronger'} accent.`
+        : null;
   return (
     <Part
       title="Colours"
@@ -194,21 +199,27 @@ function Spellings({ value }: { value: Spelling[] }) {
 /** Everything together, the way an end card would use it. */
 function Preview({ brand }: { brand: BrandKit }) {
   const logo = useProject((p) => (brand.logoAssetId ? p.assets[brand.logoAssetId] : undefined));
-  const caption = useMemo(() => captionsFor(brand), [brand]);
+  const caption = useMemo(() => captionsFor(brand, brand), [brand]);
   const [text = '#ffffff', background = '#111111', accent = '#d7f64a'] = brand.colors;
   const headline = brandedTitle('headline', brand);
   const button = brandedTitle('button', brand);
   const scale = 224 / 1080;
   const picture = logo?.files.original ?? logo?.files.poster;
+  // As in a video: a card with the logo on it gets a colour on which the logo can be seen.
+  const products = useProject((p) => p.ad);
+  const ground = logo?.tones ? groundFor(logo.tones, background, { brand, ad: products }).slice(0, 7) : background;
+  const letters = contrast(text, ground) >= 4.5 ? text : readableOn(ground);
+  const marked = contrast(accent, ground) >= 2.5 ? accent : letters;
   return (
     <aside className={css.preview} aria-label="Preview">
-      <div className={css.card} style={{ background, color: text }}>
+      <div className={css.card} style={{ background: ground, color: letters }}>
         <span className={css.logo}>{picture ? <img src={picture} alt="" /> : <b style={{ fontFamily: `'${brand.headingFont}'` }}>{brand.name || 'Your logo'}</b>}</span>
-        <TextSample style={{ ...headline, fill: text, accent, shadow: { ...headline.shadow, enabled: false } }} text={'Say it in\n*your colours*'} scale={scale} />
+        <TextSample style={{ ...headline, fill: letters, accent: marked, shadow: { ...headline.shadow, enabled: false } }} text={'Say it in\n*your colours*'} scale={scale} />
         <p style={{ fontFamily: `'${brand.bodyFont}'` }}>Smaller text looks like this, in the font you picked for everything else.</p>
         <TextSample style={{ ...button, size: 52, fill: readableOn(button.box.color), shadow: { ...button.shadow, enabled: false } }} text="Shop now" scale={scale} />
         {brand.website && <small style={{ fontFamily: `'${brand.bodyFont}'` }}>{brand.website.replace(/^https?:\/\//, '')}</small>}
       </div>
+      {ground !== background && <p className={css.aside}>Your logo is hard to see on your background, so cards with it use another colour.</p>}
       <div className={cx(css.card, css.footage)}><CaptionSample style={caption} scale={scale} playing words={['captions', 'start', 'out', 'like', 'this']} /></div>
     </aside>
   );

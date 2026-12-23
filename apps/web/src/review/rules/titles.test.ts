@@ -112,7 +112,53 @@ describe('titles', () => {
     const card = new Film();
     card.run('add_solid', { color: '#ffffff', at: 0, duration: 4, role: 'main' });
     card.run('add_text', { text: 'White on *white*', at: 0, duration: 4 });
+    // New words are readable from the start, unless somebody wants it otherwise.
+    expect(card.found('contrast')).toEqual([]);
+    card.run('set_text', { clipIds: card.track('overlay').clips.map((c) => c.id), style: { fill: '#ffffff' } });
     expect(card.fix('contrast')).toEqual([]);
+  });
+
+  it('compares text with the photo behind it', () => {
+    // Cream all over, with a black band in the middle.
+    const cream = 'f1ece0'.repeat(24) + '151515'.repeat(16) + 'f1ece0'.repeat(24);
+    const f = new Film().asset('still', { width: 1080, height: 1920, tones: { colors: cream, busy: '0'.repeat(64) } });
+    f.run('add_clip', { assetId: 'still', at: 0, duration: 6, fit: 'cover' });
+    const { clipId } = f.run('add_text', { text: '24 hours cold', at: 0, duration: 4, y: -0.3, style: { fill: '#ffffff' } });
+    expect(f.found('contrast')).toMatchObject([{ severity: 'problem', fix: { label: 'Make it readable' } }]);
+    expect(f.fix('contrast')).toEqual([]);
+    f.run('set_text', { clipIds: [clipId as string], preset: 'headline', style: { fill: '#ffffff' } });
+    f.run('set_clip', { clipIds: [clipId as string], y: 0 });
+    expect(f.found('contrast')).toEqual([]);
+  });
+
+  it('keeps words off faces', () => {
+    const { f, id } = film();
+    f.run('delete_clips', { clipIds: f.track('overlay').clips.filter((c) => c.start === 0).map((c) => c.id) });
+    f.asset('talk', { faces: { interval: 0.5, samples: Array.from({ length: 80 }, () => [{ x: 0.5, y: 0.35, w: 0.5, h: 0.3 }]) } });
+    f.run('set_clip', { clipIds: [id], y: -0.15 });
+    expect(f.found('on-face')).toMatchObject([{ clipIds: [id], fix: {} }]);
+    expect(f.fix('on-face')).toEqual([]);
+    for (const rule of ['on-captions', 'under-buttons', 'on-words']) expect(f.found(rule), rule).toEqual([]);
+  });
+
+  it('never repairs one thing by covering another', () => {
+    // Under the buttons, with captions above it and the headline above those.
+    const { f, id } = film();
+    f.run('set_clip', { clipIds: [id], y: 0.4 });
+    f.run('add_text', { text: 'Nothing sticks to it any more', at: 5, duration: 3, y: 0 });
+    expect(f.fix('under-buttons')).toEqual([]);
+    for (const rule of ['on-captions', 'on-words', 'on-face', 'off-frame']) expect(f.found(rule), rule).toEqual([]);
+  });
+
+  it('lets a name stand in the lower third of a normal wide video', () => {
+    const f = new Film('clip');
+    f.run('set_sequence', { aspect: '16:9' });
+    f.run('add_clip', { assetId: 'broll', at: 0, duration: 6 });
+    const { clipId } = f.run('add_text', { text: 'Maya Chen', at: 0, duration: 4, preset: 'lower-third', y: 0.36 });
+    expect(f.found('under-buttons')).toEqual([]);
+    f.run('set_clip', { clipIds: [clipId as string], y: 0.47 });
+    expect(f.found('under-buttons')).toMatchObject([{ severity: 'tip', title: 'Text is very close to the edge' }]);
+    expect(f.fix('under-buttons')).toEqual([]);
   });
 
   it('warns about bare text over footage', () => {

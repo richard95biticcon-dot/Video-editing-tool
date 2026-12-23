@@ -1,6 +1,6 @@
 /** Which part of the frame stays visible once a platform draws its buttons and captions over it. */
 import { aspectOf } from './defaults';
-import { refScale } from './layout';
+import { refScale, type Box } from './layout';
 import { PLATFORMS } from './marketing/platforms';
 import type { Placement } from './marketing/types';
 import type { CaptionStyle, Project, Sequence } from './types';
@@ -11,9 +11,12 @@ export interface SafeArea {
   bottom: number;
   left: number;
   right: number;
-  /** Placements the margins come from. */
+  /** Placements the margins come from. None where no app lies over the picture. */
   placements: Placement[];
 }
+
+/** What stays free where nothing covers a post: the outer edge, which some screens cut off. */
+const EDGE = 0.05;
 
 type Shape = Pick<Sequence, 'width' | 'height' | 'placement'>;
 
@@ -24,22 +27,36 @@ export function placementsFor(seq: Shape, platforms: readonly string[] = []): Pl
   return [...all.filter((x) => x.wanted), ...all.filter((x) => !x.wanted)].map((x) => x.placement);
 }
 
-/** Where the project's videos are headed. Clips go to all three short-video feeds. */
-export const targetPlatforms = (project: Pick<Project, 'kind' | 'ad'>): string[] => (project.kind === 'ad' ? project.ad.platforms : ['instagram', 'tiktok', 'youtube']);
+/** Where normal posts go: to all three short-video feeds. */
+const FEEDS = ['instagram', 'tiktok', 'youtube'];
+
+/** Where the project's videos are headed. */
+export const targetPlatforms = (project: Pick<Project, 'kind' | 'ad'>): string[] => (project.kind === 'ad' ? project.ad.platforms : FEEDS);
+
+/** Whether a video runs as an ad. Unless somebody said so, that is what an ads project holds, but for the clips that were cut from a recording there. */
+export const runsAsAd = ({ kind, clip }: Pick<Project, 'kind' | 'clip'>, { id, runsAs, madeFrom, variant }: Pick<Sequence, 'id' | 'runsAs' | 'madeFrom' | 'variant'>): boolean =>
+  runsAs ? runsAs === 'ad' : !!variant || (kind === 'ad' && !clip.candidates.some(({ sequenceId }) => sequenceId && (sequenceId === id || sequenceId === madeFrom)));
+
+/** Where this one video is headed. */
+export const platformsFor = (project: Pick<Project, 'kind' | 'ad' | 'clip'>, seq: Sequence): string[] => (runsAsAd(project, seq) ? targetPlatforms(project) : FEEDS);
 
 /**
  * The chosen placement's margins, or, when none is chosen, the strictest margins among the platforms the video is for:
  * one file usually runs in several places. Null when no platform uses this shape.
  */
-export function safeArea(seq: Shape, platforms: readonly string[] = []): SafeArea | null {
+export function safeArea(seq: Shape, platforms: readonly string[] = [], posts = false): SafeArea | null {
   const matching = placementsFor(seq, platforms);
   const chosen = seq.placement ? matching.filter((p) => p.id === seq.placement) : [];
   const wanted = matching.filter((p) => PLATFORMS.some((x) => platforms.includes(x.id) && x.placements.includes(p)));
-  const placements = chosen.length ? chosen : wanted.length ? wanted : matching.slice(0, 1);
-  if (!placements.length) return null;
-  const most = (side: 'top' | 'bottom' | 'left' | 'right') => Math.max(...placements.map((p) => p.safe[side] / (side === 'top' || side === 'bottom' ? p.height : p.width)));
+  const placements = chosen.length ? chosen : posts ? wanted.filter((p) => p.posts) : wanted.length ? wanted : matching.slice(0, 1);
+  if (!placements.length) return posts && matching.length ? { top: EDGE, bottom: EDGE, left: EDGE, right: EDGE, placements } : null;
+  const most = (side: 'top' | 'bottom' | 'left' | 'right') =>
+    Math.max(...placements.map((p) => ((posts && p.posts) || p.safe)[side] / (side === 'top' || side === 'bottom' ? p.height : p.width)));
   return { top: most('top'), bottom: most('bottom'), left: most('left'), right: most('right'), placements };
 }
+
+/** What the apps leave visible of a video, where it is headed. */
+export const areaFor = (project: Pick<Project, 'kind' | 'ad' | 'clip'>, seq: Sequence): SafeArea | null => safeArea(seq, platformsFor(project, seq), !runsAsAd(project, seq));
 
 /** Moves something that is `height` tall (a fraction of the frame) just far enough to be clear of the margins. */
 export function keepSafe(y: number, height: number, area: SafeArea | null): number {
@@ -54,6 +71,10 @@ export function captionHeight(style: CaptionStyle, seq: Pick<Sequence, 'width' |
   const padding = style.box.mode === 'none' ? 0 : style.box.padY * 2;
   return ((style.size * style.lineHeight * style.maxLines + padding) * refScale(seq)) / seq.height;
 }
+
+/** The strip that captions of this style change in, in pixels of the frame. Lines are seldom as wide as they may be. */
+export const captionBand = (style: CaptionStyle, seq: Pick<Sequence, 'width' | 'height'>): Box =>
+  ({ cx: seq.width / 2, cy: (0.5 + style.y) * seq.height, width: style.width * 0.8 * seq.width, height: captionHeight(style, seq) * seq.height, rotation: 0 });
 
 /** Whether the captions would sit under the app's own buttons. */
 export function captionsCovered(style: CaptionStyle, seq: Shape, area: SafeArea | null): boolean {

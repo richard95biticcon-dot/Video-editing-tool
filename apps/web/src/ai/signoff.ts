@@ -1,7 +1,6 @@
 /** What a sign-off needs before it can be built: a colour that the logo can be read on, and its sound. */
-import { SIGN_OFFS, signOffGround, type CommandInput, type SignOff } from '@cutroom/core';
+import { groundFor, SIGN_OFFS, signOffGround, tonesOf, type CommandInput, type SignOff } from '@cutroom/core';
 import { logoPixels } from '../brandkit/colors';
-import { groundFor, lookOf } from '../brandkit/ground';
 import { getProject } from '../state/project';
 import { builtInSound, loudestIn } from './sound';
 
@@ -12,7 +11,7 @@ async function ground(way: SignOff['id']): Promise<Pick<SignOffParts, 'ground'>>
   const logo = project.assets[project.brand.logoAssetId ?? ''];
   if (!logo) return {};
   try {
-    return { ground: groundFor(lookOf(await logoPixels(logo)), signOffGround(way, project), project) };
+    return { ground: groundFor(logo.tones ?? tonesOf(await logoPixels(logo)), signOffGround(way, project), project) };
   } catch {
     // A logo that this browser cannot look into goes on the usual colour. Whoever sees it can change that.
     return {};

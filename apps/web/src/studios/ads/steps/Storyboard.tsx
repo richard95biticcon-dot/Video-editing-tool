@@ -1,23 +1,23 @@
-import type { AdScript, AdWorkspace } from '@cutroom/core';
+import type { AdScript, AdWorkspace, ModelInfo } from '@cutroom/core';
 import { Clapperboard, Film, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, Video, X } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
-import { make } from '../../../ai/generate';
+import { make, type MakeOptions } from '../../../ai/generate';
 import { UsualCaptionsSelect } from '../../../editor/panels/captions/UsualCaptions';
-import { pickAsset, Thumb, useModel } from '../../../kit';
+import { ClaudeButton, pickAsset, PlayAsset, PricedButton, Thumb, useModel } from '../../../kit';
 import { plural } from '../../../lib/format';
-import { showError, toast, useApp } from '../../../state/app';
+import { openSettings, showError, toast, useApp } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
 import { Button, Empty, IconButton, Popover, Segmented, Spinner, Tip } from '../../../ui';
 import { SOURCE_NAMES } from '../craft/script';
 import { beatTimes, totalSeconds } from '../craft/timing';
-import { findPictures, makePictures, makeVoices, openCards, silentCards, writeNewScript } from '../flow';
+import { findPictures, makeForCards, openCards, pictureOrders, shotsPrice, speakAgain, voiceOrders, writeNewScript, type Revoice } from '../flow';
 import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
 import { filmCards } from '../media/film';
 import { useRecorded } from '../media/recorded';
 import { MOODS, musicRequest, type Mood } from '../media/requests';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
 import { FindTakes } from '../media/TakeList';
-import { AdVoice, PlayAsset, VoiceTake } from '../media/VoiceTake';
+import { AdVoice, useVoiceName, VoiceTake } from '../media/VoiceTake';
 import { TONES } from '../parts/BeatBar';
 import { goTo, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { ScriptTabs } from './Script';
@@ -60,6 +60,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const missing = openCards(ad, script).length;
   const takes = useRecorded();
   const painter = useModel('text-to-image', null);
+  const toPaint = painter ? pictureOrders(ad, script, assets) : [];
   const show = (c: Card) => {
     setOpen({ cardId: c.id });
     if (!c.scriptId) useFront.setState({ hookId: c.id });
@@ -74,8 +75,8 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
           <Tip label="Shows you the lines one by one and records you, or your screen. Every take you keep goes onto its card"><Button size="sm" disabled={!toFilm.length} icon={<Video size={13} />} onClick={() => void filmCards(toFilm)}>Film the script</Button></Tip>
           <FindTakes />
           <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture, or one is on its way'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>From my footage</Button></Tip>
-          {claude && <Tip label="Claude reads the names, tags and words of your footage and chooses"><Button size="sm" variant="aiSoft" disabled={!missing || !!finding} icon={<Sparkles size={13} />} onClick={() => look('claude')}>Let Claude choose</Button></Tip>}
-          {painter && <Tip label="One picture for every open card, for one price"><Button size="sm" variant="aiSoft" disabled={!missing} icon={<ImagePlus size={13} />} onClick={() => void makePictures()}>{missing ? `Make ${plural(missing, 'picture')}` : 'Make pictures'}</Button></Tip>}
+          {claude && <Tip label="Claude reads the names, tags and words of your footage and chooses"><ClaudeButton size="sm" variant="aiSoft" title={undefined} cost={shotsPrice} disabled={!missing || !!finding} onClick={() => look('claude')}>Let Claude choose</ClaudeButton></Tip>}
+          {painter && <PricedButton size="sm" variant="aiSoft" requests={toPaint.length ? toPaint.map((o) => o.request) : null} why={toPaint.length ? undefined : missing ? 'Say on the open cards what should be seen first' : 'Every card has a picture, or one is on its way'} start={(agreed) => makeForCards('Pictures', toPaint, agreed)}>{toPaint.length ? `Make ${plural(toPaint.length, 'picture')}` : 'Make pictures'}</PricedButton>}
         </header>
         <Sound ad={ad} script={script} seconds={totalSeconds(times)} />
         <div className={css.board}>
@@ -134,27 +135,39 @@ function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; sec
   const speaker = useModel('voiceover', ad.voice.model || null);
   // Jobs decide which lines still wait for a voice.
   useApp((s) => s.jobs);
-  const silent = silentCards(ad, script).length;
-  const [busy, setBusy] = useState(false);
-  const speak = () => {
-    if (!speaker) return;
-    setBusy(true);
-    void makeVoices(speaker).finally(() => setBusy(false));
-  };
+  const assets = useProject((p) => p.assets);
+  const { missing, old, coming } = speaker ? voiceOrders(ad, script, speaker, assets) : { missing: [], old: [], coming: 0 };
   return (
-    <div className={css.sound}>
-      <div>
-        <span>Voice</span>
-        {speaker
-          ? <><div className={css.voice}><AdVoice model={speaker} /></div>
-            <Tip label={silent ? 'One price for all of them. The pictures then follow the length of each line.' : 'Every line has a voice, or one is on its way'}><Button size="sm" variant="ai" busy={busy} disabled={!silent} icon={<Sparkles size={13} />} onClick={speak}>{silent ? `Make ${plural(silent, 'voice')}` : 'Voices made'}</Button></Tip></>
-          : <small>Record or upload each line, or add a key for ElevenLabs or OpenAI.</small>}
+    <>
+      <div className={css.sound}>
+        <div>
+          <span>Voice</span>
+          {speaker
+            ? <><div className={css.voice}><AdVoice model={speaker} /></div>
+              {missing.length > 0 ? <PricedButton size="sm" requests={missing.map((o) => o.request)} start={(agreed) => makeForCards('Voices', missing, agreed)}>{`Make ${plural(missing.length, 'voice')}`}</PricedButton> : (coming > 0 || !old.length) && <small>{coming > 0 ? `${plural(coming, 'voice')} on the way.` : 'Every line has a voice.'}</small>}</>
+            : <small>Record or upload each line, or <button type="button" onClick={() => openSettings('keys')}>add a key</button> for a service that speaks.</small>}
+        </div>
+        <MusicChoice ad={ad} seconds={seconds} />
+        <div>
+          <span>Captions</span>
+          <UsualCaptionsSelect className={css.captions!} where="ads" choice={ad} />
+        </div>
       </div>
-      <MusicChoice ad={ad} seconds={seconds} />
-      <div>
-        <span>Captions</span>
-        <UsualCaptionsSelect className={css.captions!} where="ads" choice={ad} />
-      </div>
+      {speaker && old.length > 0 && <OldVoices lines={old} speaker={speaker} />}
+    </>
+  );
+}
+
+/** Choosing a voice changes nothing about the lines that are spoken already, so it has to be said and offered. */
+function OldVoices({ lines, speaker }: { lines: Revoice[]; speaker: ModelInfo }) {
+  const name = useVoiceName(speaker);
+  const free = useProject((p) => lines.every(({ card }) => p.assets[card.voAssetId!]?.ai?.provider === 'local'));
+  const [one, left] = [lines.length === 1, lines.filter((l) => !l.had)];
+  const Name = `${name[0]!.toUpperCase()}${name.slice(1)}`;
+  return (
+    <div className={css.old}>
+      <p><b>{one ? '1 line still has' : `${lines.length} lines still have`} {free ? 'the voice of this computer' : 'an earlier voice'}.</b> {!left.length ? `${Name} has said ${one ? 'it' : 'them'} before, so it costs nothing.` : free ? 'It is only for trying out.' : `${Name} only speaks what is made from now on.`}</p>
+      <PricedButton size="sm" requests={left.map((l) => l.request)} start={(agreed) => speakAgain(lines, agreed)}>{`Say ${one ? 'it' : `all ${lines.length}`} again with ${name}`}</PricedButton>
     </div>
   );
 }
@@ -169,11 +182,11 @@ function MusicChoice({ ad, seconds }: { ad: AdWorkspace; seconds: number }) {
     run('set_ad_settings', { musicAssetId });
     setOpen(false);
   };
-  const compose = async (mood: Mood, modelId: string) => {
+  const compose = async (mood: Mood, modelId: string, agreed: Pick<MakeOptions, 'approvedUsd'> = {}) => {
     setBusy(`${mood} ${modelId}`);
     try {
       const { id } = getProject();
-      const made = await make(musicRequest(mood, seconds + 1, modelId), { quiet: true });
+      const made = await make(musicRequest(mood, seconds + 1, modelId), { ...agreed, quiet: true });
       if (!made) return;
       const track = await made.done;
       if (getProject().id === id) set(track.id);
@@ -187,7 +200,7 @@ function MusicChoice({ ad, seconds }: { ad: AdWorkspace; seconds: number }) {
     <li key={mood.id}>
       <div><b>{mood.name}</b><small>{mood.about}</small></div>
       {free && <Button size="sm" busy={busy === `${mood.id} ${free.id}`} disabled={!!busy} onClick={() => void compose(mood.id, free.id)}>Built in</Button>}
-      {composer && composer.id !== free?.id && <Button size="sm" variant="aiSoft" busy={busy === `${mood.id} ${composer.id}`} disabled={!!busy} onClick={() => void compose(mood.id, composer.id)}>Compose</Button>}
+      {composer && composer.id !== free?.id && <PricedButton size="sm" variant="aiSoft" requests={[musicRequest(mood.id, seconds + 1, composer.id)]} disabled={!!busy} start={(agreed) => compose(mood.id, composer.id, agreed)}>Compose</PricedButton>}
     </li>
   );
   return (

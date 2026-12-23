@@ -1,0 +1,55 @@
+/**
+ * What is heard between the words: a laugh, a cheer, a clap. A gap in the words is only a pause where nothing is heard in it. How loud is loud
+ * is read from the recording itself, beside the voices in it.
+ */
+import type { Peaks } from './peaks';
+import { mergeRanges, type Range } from './transcripts';
+import type { TranscriptWord } from './types';
+
+/** Shorter than this, in seconds, it is a cough, a click, or the rest of a word that ended later than the transcript says. */
+const LEAST = 0.4;
+/** A laugh is a row of short sounds. With no more than this between them they are heard as one. */
+const HOLDS = 0.3;
+/** Loudness is taken together over this many seconds on both sides, so that a single high sample does not count. */
+const AROUND = 0.05;
+/** Words end a little later and begin a little earlier than a transcript says. */
+const [AFTER, BEFORE] = [0.1, 0.05];
+/** How far it has to come up from the quiet of the recording to its voices. */
+const LOUD = 0.5;
+
+const round = (seconds: number): number => Math.round(seconds * 1000) / 1000;
+
+/** The level that this share of the recording stays below. */
+function quietest(data: Uint8Array, share: number): number {
+  const counts = new Uint32Array(256);
+  for (const level of data) counts[level]!++;
+  let left = data.length * share;
+  return Math.max(0, counts.findIndex((count) => (left -= count) < 0));
+}
+
+/** The stretches between the words, before the first and after the last in which something is about as loud as the voices. Seconds of the file. */
+export function reactionsIn(words: readonly TranscriptWord[], { sampleRate, bucket, data }: Peaks): Range[] {
+  const spoken = mergeRanges(words.map(({ start, end }) => ({ start, end })));
+  if (!spoken.length || !data.length) return [];
+  const rate = sampleRate / bucket;
+  const at = (seconds: number) => Math.min(data.length, Math.max(0, Math.round(seconds * rate)));
+  const sums = new Float64Array(data.length + 1);
+  data.forEach((level, i) => (sums[i + 1] = sums[i]! + level));
+  const level = (from: number, to: number) => (to > from ? (sums[to]! - sums[from]!) / (to - from) : 0);
+
+  const levels = spoken.map(({ start, end }) => level(at(start), at(end))).sort((a, b) => a - b);
+  const usual = levels[levels.length >> 1]!;
+  const quiet = quietest(data, 0.1);
+  // Music or noise that is nearly as loud as the voices: what comes between the words cannot be told from it.
+  if (usual < quiet * 1.3 || !usual) return [];
+  const line = quiet + (usual - quiet) * LOUD;
+
+  const reach = Math.max(1, Math.round(AROUND * rate));
+  const gaps = [{ from: 0, to: at(spoken[0]!.start - BEFORE) }, ...spoken.map(({ end }, i) => ({ from: at(end + AFTER), to: i + 1 < spoken.length ? at(spoken[i + 1]!.start - BEFORE) : data.length }))];
+  return gaps.flatMap(({ from, to }) => {
+    if (to - from < LEAST * rate) return [];
+    const loud: Range[] = [];
+    for (let i = from; i < to; i++) if (level(Math.max(from, i - reach), Math.min(to, i + reach + 1)) >= line) loud.push({ start: i, end: i + 1 });
+    return mergeRanges(loud, HOLDS * rate).flatMap(({ start, end }) => (end - start >= LEAST * rate && level(start, end) >= line ? [{ start: round(start / rate), end: round(end / rate) }] : []));
+  });
+}

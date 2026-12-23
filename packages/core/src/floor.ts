@@ -13,13 +13,15 @@ export interface Look {
   jump?: boolean;
   /** Not the time for showing two. */
   alone?: boolean;
-  /** Whose voices are heard, where the transcript tells several apart. */
+  /** Whose voices are heard, where the transcript says it. */
   heard?: readonly string[];
+  /** Whose faces these are, in the order of the boxes. Empty for somebody whose voice is never heard, left out where nobody knows. */
+  names?: readonly (string | undefined)[];
 }
 
 export interface Choice {
-  /** Two people are shown while they talk to each other. */
-  both?: boolean;
+  /** Two people are shown while they talk to each other, or in every shot in which two are there. */
+  both?: boolean | 'always';
   /** Not whoever talks, but this one: 1 is the second most prominent person, and so on. */
   only?: number;
 }
@@ -30,6 +32,8 @@ export const APART = 0.15;
 /** What a second costs in which somebody talks who is not on screen, and one in which two are shown, each of them small, though only one talks. */
 const UNSEEN = 1.6;
 const SMALL = 0.4;
+/** What a second costs in which only one is shown although two are wanted all the time. Less than one with an empty half, so that nobody has it for long. */
+const LONELY = 0.5;
 /** What it costs to show somebody else. Against a second unseen, it says how long a remark has to be before the picture goes along. */
 const CHANGE = 1.1;
 const AT_A_JUMP = 0.8;
@@ -61,7 +65,7 @@ interface Seat {
 }
 
 /** Tells the people of one shot apart by where they are. `at` holds the seat of every face at every look. */
-function seated(looks: readonly Look[], every: number): { seats: Seat[]; at: number[][] } {
+export function seated(looks: readonly Pick<Look, 'boxes'>[], every: number): { seats: Seat[]; at: number[][] } {
   const seats: Seat[] = [];
   const at = looks.map(({ boxes }, i) => {
     const places: number[] = boxes.map(() => -1);
@@ -92,17 +96,18 @@ const OWN = 0.02;
 /** What a moving mouth counts for while the voice that belongs to it is not heard. */
 const SILENT = 0.15;
 
-/** Which seat each voice comes from: the one whose mouth moves more with it than with the others. */
+/** Which seat each voice comes from: the one that is known to be theirs, or the one whose mouth moves more with it than with the others. */
 function seatsOfVoices(looks: readonly Look[], at: readonly number[][], people: readonly number[]): Map<number, string> {
   const voices = [...new Set(looks.flatMap((l) => l.heard ?? []))];
   const out = new Map<number, string>();
+  looks.forEach(({ names }, i) => names?.forEach((name, b) => name !== undefined && out.set(at[i]![b]!, name)));
   if (voices.length < 2) return out;
   const moves = (seat: number, voice: string, own: boolean) => {
     const seen = looks.flatMap(({ boxes, heard }, i) => (heard?.length && heard.includes(voice) === own ? boxes.flatMap((box, b) => (at[i]![b] === seat ? (box.talk ?? 0) : [])) : []));
     return seen.length ? seen.reduce((sum, v) => sum + v, 0) / seen.length : 0;
   };
   const pairs = voices.flatMap((voice) => people.map((seat) => ({ voice, seat, more: moves(seat, voice, true) - moves(seat, voice, false) })));
-  const taken = new Set<string>();
+  const taken = new Set<string>(out.values());
   for (const { voice, seat, more } of pairs.sort((a, b) => b.more - a.more)) {
     if (more < OWN || taken.has(voice) || out.has(seat)) continue;
     out.set(seat, voice);
@@ -120,8 +125,11 @@ function throughShot(looks: readonly Look[], every: number, { both, only }: Choi
     const xs = looks.flatMap(({ boxes }, i) => boxes.flatMap((box, b) => (at[i]![b] === seat ? box.x : [])));
     return xs.reduce((sum, x) => sum + x, 0) / xs.length;
   };
-  const steady = both ? people.filter((p) => seats[p]!.seen * every >= STAYS).map((seat) => ({ seat, x: middle(seat) })).sort((a, b) => a.x - b.x) : [];
+  // A shot that is on the timeline for a moment only shows two as well when nothing else is wanted.
+  const stay = both === 'always' ? Math.min(STAYS, (looks.length * every) / 2) : STAYS;
+  const steady = both ? people.filter((p) => seats[p]!.seen * every >= stay - 1e-6).map((seat) => ({ seat, x: middle(seat) })).sort((a, b) => a.x - b.x) : [];
   const pairs = steady.flatMap((a, i) => steady.slice(i + 1).flatMap((b) => (b.x - a.x >= APART ? [[a.seat, b.seat]] : [])));
+  const always = both === 'always' && pairs.length > 0;
   const choices = only ? [[people[Math.min(only, people.length - 1)]!]] : [...people.map((p) => [p]), ...pairs];
 
   const voices = seatsOfVoices(looks, at, people);
@@ -138,8 +146,8 @@ function throughShot(looks: readonly Look[], every: number, { both, only }: Choi
     costs = choices.map((who, c) => {
       const unseen = people.reduce((sum, p) => (who.includes(p) ? sum : sum + (sure.get(p) ?? 0)), 0);
       const gone = who.filter((p) => !sure.has(p)).length / who.length;
-      const small = who.length < 2 ? 0 : alone ? NEVER : 1 - Math.min(...who.map((p) => sure.get(p) ?? 0));
-      return costs[before[c]!]! + (before[c] === c ? 0 : change) + every * (UNSEEN * (unseen + gone) + SMALL * small);
+      const size = always ? (who.length < 2 ? LONELY : 0) : who.length < 2 ? 0 : SMALL * (alone ? NEVER : 1 - Math.min(...who.map((p) => sure.get(p) ?? 0)));
+      return costs[before[c]!]! + (before[c] === c ? 0 : change) + every * (UNSEEN * (unseen + gone) + size);
     });
     return before;
   });
@@ -193,12 +201,21 @@ export interface Scene {
   seen: { frame: number; faces: FaceBox[] }[];
 }
 
-/** `begins` is the frame with which another shot begins, which lies a little before the first look at it. */
-type TimedLook = Look & { frame: number; begins: number };
+/** `begins` is the frame with which another shot begins, which lies a little before the first look at it. `look` is its number in the recording. */
+type TimedLook = Look & { frame: number; begins: number; look: number };
+
+/** The number of the look at a recording that is nearest to a second of it, within the same shot: one from before or after it shows somebody else. */
+export function lookNear({ faces, scenes = [] }: Pick<Asset, 'faces' | 'scenes'>, time: number): number {
+  const { interval, samples } = faces!;
+  const next = firstAbove(scenes, time);
+  const nearest = Math.min(Math.round(time / interval), Math.ceil((scenes[next] ?? Infinity) / interval) - 1);
+  return Math.min(samples.length - 1, Math.max(nearest, Math.ceil((scenes[next - 1] ?? 0) / interval)));
+}
 
 /** Looks at clips of one recording, in the order in which they are seen, as often as its faces were looked for. */
-function looksAt(row: readonly Clip[], { faces, scenes = [] }: Asset, fps: number): { step: number; looks: TimedLook[] } {
-  const { interval, samples } = faces!;
+function looksAt(row: readonly Clip[], asset: Asset, fps: number): { step: number; looks: TimedLook[] } {
+  const { scenes = [] } = asset;
+  const { interval, samples } = asset.faces!;
   const step = Math.max(1, Math.round(interval * exactFps(fps)));
   const looks = row.flatMap((clip, i) => {
     const before = row[i - 1];
@@ -209,10 +226,11 @@ function looksAt(row: readonly Clip[], { faces, scenes = [] }: Asset, fps: numbe
       const time = sourceTimeAt(clip, k * step, fps);
       const shot = scenes[firstAbove(scenes, Math.min(last, time))] ?? Infinity;
       const cut = shot <= Math.max(last, time);
+      const look = lookNear(asset, time);
       last = time;
       return {
-        frame, begins: cut ? Math.min(frame, Math.ceil(positionOfSourceTime(clip, shot, fps) - 0.5)) : frame,
-        boxes: samples[Math.min(samples.length - 1, Math.round(time / interval))] ?? [], cut: cut || (!k && !joined),
+        frame, look, begins: cut ? Math.min(frame, Math.ceil(positionOfSourceTime(clip, shot, fps) - 0.5)) : frame,
+        boxes: samples[look] ?? [], cut: cut || (!k && !joined),
         jump: !k && !!joined && Math.abs(clip.sourceIn - before.sourceIn - sourceSpan(before, fps)) * fps > 1.5,
       };
     });
@@ -228,6 +246,8 @@ export interface Around {
   alone?: (frame: number) => boolean;
   /** Whose voices are heard. */
   heard?: (frame: number) => string[];
+  /** Whose faces were found at a look at the recording, by its number: see who.ts. */
+  names?: (look: number) => readonly (string | undefined)[];
 }
 
 /** What clips of one recording show from one moment to the next. */
@@ -237,6 +257,7 @@ export function scenesOf(row: readonly Clip[], asset: Asset, fps: number, choice
   for (const look of looks) {
     if (choice.alone) look.alone = choice.alone(look.frame);
     if (choice.heard) look.heard = choice.heard(look.frame);
+    if (choice.names) look.names = choice.names(look.look);
   }
   const shown = whoIsShown(looks, step / exactFps(fps), choice);
   const starts = shown.flatMap(({ key }, i) => (key === shown[i - 1]?.key ? [] : [i]));

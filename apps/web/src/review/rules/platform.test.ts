@@ -28,6 +28,18 @@ describe('length', () => {
   });
 });
 
+describe('posts', () => {
+  it('are not judged like ads', () => {
+    const film = plain(69);
+    film.run('set_sequence', { aspect: '16:9' });
+    for (const rule of ['length', 'too-long', 'no-cta', 'music-rights']) expect(film.found(rule), rule).toEqual([]);
+    // The same video as an ad is.
+    film.run('set_sequence', { runsAs: 'ad' });
+    expect(film.found('no-cta')).toHaveLength(1);
+    expect(film.found('length')).toHaveLength(1);
+  });
+});
+
 describe('shape', () => {
   it('makes a version for a platform that does not take this one', () => {
     const film = plain(20, 'ad');

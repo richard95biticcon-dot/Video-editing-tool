@@ -3,9 +3,10 @@ import { adNamed, aspectOf, type CommandInput } from '@cutroom/core';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, run, runTogether } from '../../state/project';
+import { combinationsOf } from './craft/due';
 import { readReport, readResults, testedBy, waysToCompare, type NextTest } from './craft/results';
 import { buildAds } from './flow';
-import { getAd, goTo, setOpen } from './state';
+import { getAd, goTo, setOpen, showAd } from './state';
 
 /** Accounts export everything that ever ran. Beyond this many rows, only the ones about ads of this project are kept. */
 const MANY = 100;
@@ -34,7 +35,9 @@ export function takeReport(text: string, source: string): boolean {
     return false;
   }
   if (!run('set_ad_results', { source, rows })) return false;
-  setOpen({ view: 'results', adId: bestAd() });
+  setOpen({ view: 'results' });
+  const best = bestAd();
+  if (best) showAd(best);
   toast(about, { tone: found ? 'ok' : 'error', ...(rows.some((row) => !row.sequenceId) ? { detail: 'Say at the end of the page which row is which ad.' } : {}) });
   return true;
 }
@@ -62,8 +65,8 @@ export async function startTest({ does, ids }: NextTest): Promise<void> {
   else if (does === 'ending') setOpen({ scriptId: id, cardId: getAd().scripts.find((s) => s.id === id)?.beats.at(-1)?.id ?? null });
   else if (does === 'drop') runTogether('Leave hooks out of the test', (how) => ids.forEach((hookId) => run('set_hook', { hookId, picked: false }, how)));
   else if (does === 'scripts') {
-    const [made] = await buildAds({ scriptIds: rest, hookIds: [id!], aspects: shapesTested(id!) });
-    if (made) setOpen({ view: 'ads', adId: made });
+    const [made] = await buildAds({ make: combinationsOf({ scriptIds: rest, hookIds: [id!], aspects: shapesTested(id!) }) });
+    if (made) setOpen({ view: 'ads' });
   }
   if (does === 'vary' || does === 'picture' || does === 'hooks') goTo('hooks');
   if (does === 'ending') goTo('script');

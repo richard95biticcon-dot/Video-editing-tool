@@ -64,7 +64,8 @@ export function JobsButton() {
 
 function JobLine({ job }: { job: Job }) {
   const bad = job.status === 'failed' || job.status === 'unknown';
-  const cost = job.costUsd ?? job.estimateUsd;
+  // What came to nothing did not cost what was estimated.
+  const cost = job.costUsd ?? (active(job) || job.status === 'done' ? job.estimateUsd : undefined);
   const byAi = isMaking(job) && isMadeByAi({ ai: job.request });
   return (
     <article>

@@ -1,5 +1,7 @@
 import { Check, ChevronRight } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
+import { useShots } from '../../ai/shots';
+import { usePeopleKnown } from '../../ai/who';
 import { clock } from '../../lib/format';
 import { getProject, useProject } from '../../state/project';
 import { openExport } from '../../state/view';
@@ -10,12 +12,15 @@ import { madeClips } from './made';
 import { MomentsStep } from './MomentsStep';
 import { ReviewStep } from './ReviewStep';
 import { SourceStep } from './SourceStep';
-import { goTo, useSource, type Step } from './state';
+import { goTo, useSource, useSpoken, type Step } from './state';
 import { MakeClips, StyleStep } from './StyleStep';
 import css from './studio.module.css';
 
 export function ClipsStudio() {
   const step = useProject((p) => p.clip.step);
+  const source = useSource();
+  useShots(source?.hasTranscript ? [source.id] : []);
+  usePeopleKnown(source, useSpoken(source));
   return (
     <div className={css.studio}>
       <Path step={step} />

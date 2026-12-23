@@ -2,7 +2,7 @@
 import type { AdAngle, AdHook, AdScript, BeatSource, Project, ScriptBeat } from '@cutroom/core';
 import { getShot, type AdStructure, type Awareness, type BeatRole } from '@cutroom/core/marketing';
 import { z } from 'zod';
-import { ask, material } from '../../../ai/claude';
+import { ask, askCost, material } from '../../../ai/claude';
 import { sourceForShot, wordBudget, type BeatDraft } from '../craft/script';
 import { angleText, bodyCraft, ctaCraft, factSheet, RULE_LIST, scriptCraft, SHOT_LIST, SOURCE_LIST, stageText, structureText, visualCraft } from './craft';
 
@@ -63,18 +63,24 @@ export interface ScriptWish {
   wish?: string;
 }
 
-export async function askForScript({ project, angle, awareness, structure, seconds, pace, hooks, wish }: ScriptWish, { signal, count }: { signal: AbortSignal; count: (n: number) => void }): Promise<{ title: string; beats: BeatDraft[] }> {
-  const [first, ...others] = hooks;
-  const prompt = [
-    factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle),
-    `Structure: ${structure.name}. ${structure.summary}\n${structureText(structure)}`,
-    first ? `The ad opens with this hook. Make it the first beat, word for word:\nspoken: "${first.verbal}"\non screen: "${first.onScreen}"\npicture: ${first.visual}` : 'Write the hook yourself, as the first beat.',
-    others.length ? `The same body will also run after these hooks. So the second beat must follow on naturally from every one of them, without repeating any:\n${others.map((h) => `- ${h.verbal}`).join('\n')}` : '',
-    structure.beats.some((b) => b.counted?.words === 0) ? 'Where the ad that the structure was read from has no spoken words, leave voice empty here too. The picture and the text on it carry that beat.' : '',
-    wish?.trim() ? `The person adds: ${wish.trim()}` : '',
-    `Length: ${seconds} seconds, at most ${wordBudget(seconds, pace)} spoken words in total. Write one entry for each of the ${structure.beats.length} beats, in this order.`,
-  ].filter(Boolean).join('\n\n');
-  const reply = await ask({ purpose: 'ads-script', system: SYSTEM, prompt, schema, signal, onItems: (items) => count(items.length) });
+const scriptPrompt = ({ project, angle, awareness, structure, seconds, pace, hooks: [first, ...others], wish }: ScriptWish): string => [
+  factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle),
+  `Structure: ${structure.name}. ${structure.summary}\n${structureText(structure)}`,
+  first ? `The ad opens with this hook. Make it the first beat, word for word:\nspoken: "${first.verbal}"\non screen: "${first.onScreen}"\npicture: ${first.visual}` : 'Write the hook yourself, as the first beat.',
+  others.length ? `The same body will also run after these hooks. So the second beat must follow on naturally from every one of them, without repeating any:\n${others.map((h) => `- ${h.verbal}`).join('\n')}` : '',
+  structure.beats.some((b) => b.counted?.words === 0) ? 'Where the ad that the structure was read from has no spoken words, leave voice empty here too. The picture and the text on it carry that beat.' : '',
+  wish?.trim() ? `The person adds: ${wish.trim()}` : '',
+  `Length: ${seconds} seconds, at most ${wordBudget(seconds, pace)} spoken words in total. Write one entry for each of the ${structure.beats.length} beats, in this order.`,
+].filter(Boolean).join('\n\n');
+
+/** Letters of one beat in an answer. */
+const BEAT = 420;
+
+export const scriptCost = (wish: ScriptWish): number => askCost({ system: SYSTEM, prompts: [scriptPrompt(wish)], answer: wish.structure.beats.length * BEAT });
+
+export async function askForScript(wish: ScriptWish, { signal, count }: { signal: AbortSignal; count: (n: number) => void }): Promise<{ title: string; beats: BeatDraft[] }> {
+  const { structure, seconds, hooks: [first] } = wish;
+  const reply = await ask({ purpose: 'ads-script', system: SYSTEM, prompt: scriptPrompt(wish), schema, signal, onItems: (items) => count(items.length) });
   const beats = reply.beats.flatMap((b, i) => readBeat(b, (structure.beats[i]?.share ?? 1 / reply.beats.length) * seconds) ?? []);
   // The hook is the person's choice, so it stays exactly as it was picked.
   if (first && beats[0]) Object.assign(beats[0], { role: 'hook', vo: first.verbal, overlay: first.onScreen, ...(first.visual ? { visual: first.visual } : {}) });
@@ -96,8 +102,26 @@ export function readVersion(item: unknown): Version | null {
   return { vo: data.voice.trim().slice(0, 2000), overlay: data.on_screen.trim().replace(/\.$/, '').slice(0, 300), visual: data.picture.trim().slice(0, 1500), shotId: getShot(data.shot_id.trim())?.id ?? null };
 }
 
+export interface VersionWish extends Pick<ScriptWish, 'project' | 'awareness' | 'angle' | 'pace'> {
+  script: AdScript;
+  at: ScriptBeat;
+  wish: string;
+}
+
+const versionsPrompt = ({ project, script, at, awareness, angle, wish, pace }: VersionWish): string => {
+  const text = script.beats.map((b, i) => `${i + 1}. ${b.role} "${b.name}"\nvoice: ${b.vo}\non screen: ${b.overlay}\npicture: ${b.visual}`).join('\n\n');
+  const number = script.beats.indexOf(at) + 1;
+  return [
+    factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), material('script', text),
+    `Write four other versions of beat ${number} (${at.role}). ${wish}`,
+    `Each fits between the beats around it without repeating them, and holds at most ${Math.max(4, wordBudget(at.seconds, pace))} spoken words. The four should differ in idea, not only in wording.`,
+  ].join('\n\n');
+};
+
+export const versionsCost = (wish: VersionWish): number => askCost({ system: SYSTEM, prompts: [versionsPrompt(wish)], answer: 4 * BEAT });
+
 /** Other versions of one beat, in the context of the whole script. */
-export async function askForVersions({ project, script, at, awareness, angle, wish, pace }: { project: Pick<Project, 'ad' | 'brand'>; script: AdScript; at: ScriptBeat; awareness: Awareness; angle: ScriptWish['angle']; wish: string; pace: number }, { signal, onVersion }: { signal: AbortSignal; onVersion: (version: Version) => void }): Promise<void> {
+export async function askForVersions(wish: VersionWish, { signal, onVersion }: { signal: AbortSignal; onVersion: (version: Version) => void }): Promise<void> {
   let done = 0;
   const take = (items: unknown[]) => {
     for (const item of items.slice(done)) {
@@ -106,13 +130,6 @@ export async function askForVersions({ project, script, at, awareness, angle, wi
       if (found) onVersion(found);
     }
   };
-  const text = script.beats.map((b, i) => `${i + 1}. ${b.role} "${b.name}"\nvoice: ${b.vo}\non screen: ${b.overlay}\npicture: ${b.visual}`).join('\n\n');
-  const number = script.beats.indexOf(at) + 1;
-  const prompt = [
-    factSheet(project, angle?.audienceId), stageText(awareness), angleText(angle), material('script', text),
-    `Write four other versions of beat ${number} (${at.role}). ${wish}`,
-    `Each fits between the beats around it without repeating them, and holds at most ${Math.max(4, wordBudget(at.seconds, pace))} spoken words. The four should differ in idea, not only in wording.`,
-  ].join('\n\n');
-  const reply = await ask({ purpose: 'ads-beat', system: SYSTEM, prompt, schema: versions, signal, onItems: take });
+  const reply = await ask({ purpose: 'ads-beat', system: SYSTEM, prompt: versionsPrompt(wish), schema: versions, signal, onItems: take });
   take(reply.versions);
 }

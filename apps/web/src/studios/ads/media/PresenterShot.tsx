@@ -4,14 +4,16 @@ import { isSomebody, mayPerform } from '../../../casting/consent';
 import { asPerson } from '../../../casting/mark';
 import { openCasting } from '../../../casting/open';
 import { Agreement, Faces } from '../../../casting/People';
-import { ModelSelect, NeedsKey, pickAsset, PresenterPicker, PricedButton, useModel } from '../../../kit';
+import { ModelSelect, NeedsKey, pickAsset, PresenterPicker, PricedButton, useModel, useVoices, VoicePicker } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { useProject } from '../../../state/project';
 import { Button, Row, Segmented, TextArea, Tip } from '../../../ui';
+import { canBelong, soundOf, whoIn } from '../craft/voices';
 import { openCards } from '../flow';
 import { openScript, useAd, useOpen } from '../state';
 import type { Card } from './card';
-import { ACTING, filmsPictures, hasPeople, haveThemSay, lastSpeaker, orderFor, pricesOf, recordingOf, soundsReal, speakersIn, untrueIn, useSpeaking, type Order, type Saying, type Speaker } from './speaking';
+import { voiceIn } from './requests';
+import { ACTING, filmsPictures, hasPeople, haveThemSay, lastSpeaker, orderFor, pricesOf, recordingOf, soundsReal, speakersIn, untrueIn, useSpeaking, voiceOf, type Order, type Saying, type Speaker } from './speaking';
 import css from './media.module.css';
 
 const speakAs = (speaker: Speaker): void => useSpeaking.setState({ speaker });
@@ -26,9 +28,10 @@ export function PresenterShot({ card, aspect }: { card: Card; aspect: string }) 
   const ad = useAd();
   const assets = useProject((p) => p.assets);
   const scriptId = useOpen((s) => s.scriptId);
-  const { speaker: chosen, modelId, ownVoice, acting } = useSpeaking();
+  const { speaker: chosen, modelId, ownVoice, voices: given, acting } = useSpeaking();
   const films = { picture: useModel('avatar', modelId, filmsPictures), ready: useModel('avatar', modelId, hasPeople) };
   const voice = useModel('voiceover', ad.voice.model || null, soundsReal);
+  const voices = useVoices(voice?.provider) ?? [];
   const wanted = chosen ?? lastSpeaker(assets);
   const kind: Speaker['kind'] = wanted && films[wanted.kind] ? wanted.kind : films.picture ? 'picture' : 'ready';
   const film = films[kind];
@@ -37,10 +40,14 @@ export function PresenterShot({ card, aspect }: { card: Card; aspect: string }) 
   const speaker = wanted?.kind === kind && wanted.id ? wanted : null;
   const person = kind === 'picture' && speaker ? assets[speaker.id] : undefined;
   const canSay = kind === 'ready' ? !!speaker : person?.status === 'ready' && mayPerform(person, assets);
+  const ads = voices.find((v) => voice && v.id === voiceIn(voice));
   // Without a recording and a service for voices, somebody ready-made can only speak with their own.
   const spoken = recordingOf(card, assets);
-  const theirOwn = kind === 'ready' && (voice || spoken ? (ownVoice ?? !(spoken || ad.voice.voiceId)) : true);
-  const saying: Saying | null = canSay ? { speaker: speaker!, film, voice, ownVoice: theirOwn, acting, aspect } : null;
+  const strange = !!speaker?.about && !!ads && !canBelong(whoIn(speaker.about), soundOf(ads));
+  const theirOwn = kind === 'ready' && (voice || spoken ? (ownVoice ?? (strange || !(spoken || ad.voice.voiceId))) : true);
+  const theirs = person && voice ? voiceOf(person, voice, voices, assets, given[person.id]) : null;
+  const saying: Saying | null = canSay ? { speaker: speaker!, film, voice, voiceId: theirs?.id ?? (voice && voiceIn(voice)), ownVoice: theirOwn, acting, aspect } : null;
+  const named = voices.find((v) => v.id === saying?.voiceId)?.name ?? 'the voice of the ad';
   const orders = (cards: readonly Card[]): Order[] => (saying ? cards.flatMap((c) => orderFor(c, saying, assets) ?? []) : []);
   const mine = orders([card]);
   const all = orders(openCards(ad, openScript(ad, scriptId)));
@@ -66,10 +73,13 @@ export function PresenterShot({ card, aspect }: { card: Card; aspect: string }) 
             <Tip label="A photo or picture that shows one person"><button type="button" data-new onClick={choose}><ImagePlus size={15} />Photo</button></Tip>
           </Faces>
           {person && <Agreement asset={person} />}
+          {person && voice && theirs?.id && <Row label="Voice"><VoicePicker provider={voice.provider} modelId={voice.id} value={theirs.id} onChange={(v) => useSpeaking.setState({ voices: { ...given, [person.id]: v.id } })} /></Row>}
+          {theirs?.why === 'suits' && <p className={css.quiet}>{ads?.name ?? 'This'}, the voice of the ad, can hardly belong to them, so {named} speaks what they say.</p>}
+          {theirs?.why === 'doubtful' && <p className={css.warn}><TriangleAlert size={13} /><span>This voice can hardly belong to them. Choose another one, or record the line yourself.</span></p>}
         </>
       ) : (
         <>
-          <Row label="Presenter"><PresenterPicker value={speaker?.id ?? ''} onChange={(p) => speakAs({ kind: 'ready', id: p.id })} /></Row>
+          <Row label="Presenter"><PresenterPicker value={speaker?.id ?? ''} onChange={(p) => speakAs({ kind: 'ready', id: p.id, about: p.about })} /></Row>
           {(voice || spoken) && <Row label="Voice"><Segmented label="Voice" value={theirOwn ? 'own' : 'ad'} onChange={(v) => useSpeaking.setState({ ownVoice: v === 'own' })} options={[{ value: 'ad', label: 'The ad\'s' }, { value: 'own', label: 'Their own' }]} /></Row>}
         </>
       )}
@@ -85,7 +95,7 @@ export function PresenterShot({ card, aspect }: { card: Card; aspect: string }) 
         <PricedButton requests={mine.length ? pricesOf(mine) : null} why={why} start={(agreed) => haveThemSay(mine, agreed)}>{assets[card.voAssetId ?? '']?.ai?.capability === 'avatar' ? 'Say it again' : 'Let them say it'}</PricedButton>
         {all.length > 1 && <PricedButton size="sm" variant="aiSoft" requests={pricesOf(all)} start={(agreed) => haveThemSay(all, agreed)}>{`Say all ${plural(all.length, 'open line')}`}</PricedButton>}
       </div>
-      {saying && mine[0]?.voice && <p className={css.quiet}>The line is spoken by the voice of the ad first. Both are in the price.</p>}
+      {mine[0]?.voice && <p className={css.quiet}>The line is spoken by {named} first. Both are in the price.</p>}
       <p className={css.quiet}>{person && isSomebody(person, assets) ? '' : 'They can explain, but never say that they bought or used it, because nobody did. '}The ad has to be marked as made with AI.</p>
       {!speaker && kind === 'picture' && !speakersIn(assets).length && <Button size="sm" variant="aiSoft" icon={<Sparkles size={13} />} onClick={cast}>Make up somebody who holds your product</Button>}
     </>

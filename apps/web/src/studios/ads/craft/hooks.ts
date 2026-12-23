@@ -108,13 +108,15 @@ export interface WriteOptions {
   families?: readonly HookFamily[];
   /** Lines that exist already. */
   existing?: readonly string[];
+  /** Only lines that anybody can say over any picture. */
+  free?: boolean;
 }
 
 /** The best lines for an angle, spread over as many families as possible: a test teaches more when the openings work in different ways. */
-export function writeHooks(context: ScoreContext, angle: AngleLike | null, { count, families = [], existing = [] }: WriteOptions): LibraryLine[] {
+export function writeHooks(context: ScoreContext, angle: AngleLike | null, { count, families = [], existing = [], free = false }: WriteOptions): LibraryLine[] {
   const taken = new Set(existing.map(sameLine));
   const fits = (l: LibraryLine) => Number(!angle || l.pattern.awareness.includes(angle.awareness));
-  const all = libraryLines(context).filter((l) => !taken.has(sameLine(l.verbal))).map((line) => ({ line, worth: relevance(line, angle, families) })).sort((a, b) => b.worth - a.worth);
+  const all = libraryLines(context).filter((l) => !taken.has(sameLine(l.verbal)) && !(free && l.condition)).map((line) => ({ line, worth: relevance(line, angle, families) })).sort((a, b) => b.worth - a.worth);
   // Lines for people at another stage only fill up what is left over.
   const suited = all.filter(({ line }) => fits(line));
   const ranked = suited.length >= count ? suited : all.sort((a, b) => fits(b.line) - fits(a.line));
@@ -146,9 +148,10 @@ export interface Pickable {
 /** Below this a hook costs a place in the test and teaches nothing. */
 const WORTH_TESTING = 50;
 
-/** Which hooks to test first: the strongest from different families. Own lines without a pattern each count as their own kind. */
-export function suggestTest<T extends Pickable>(hooks: readonly T[], score: (hook: T) => number, size = 5): string[] {
-  const all = [...hooks].filter((h) => h.verbal.trim()).sort((a, b) => score(b) - score(a));
+/** Which hooks to test first: the strongest from different families. `effort` is what is taken off for the trouble of making one. Own lines without a pattern each count as their own kind. */
+export function suggestTest<T extends Pickable>(hooks: readonly T[], score: (hook: T) => number, effort: (hook: T) => number = () => 0, size = 5): string[] {
+  const worth = new Map(hooks.map((h) => [h, score(h) - effort(h)]));
+  const all = [...hooks].filter((h) => h.verbal.trim()).sort((a, b) => worth.get(b)! - worth.get(a)!);
   const good = all.filter((h) => score(h) >= WORTH_TESTING);
   const ranked = good.length ? good : all;
   const families = new Set<string>();

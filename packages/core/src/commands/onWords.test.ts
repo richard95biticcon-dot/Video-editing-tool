@@ -113,7 +113,7 @@ describe('captions', () => {
     e.run('trim_clip', { clipId: shots[0], endBy: -1, ripple: 'track' });
     expect(pages(e)).toEqual(before);
     e.run('move_clips', { clipIds: [voice], by: 1 });
-    expect(pages(e)).toEqual(['v0 v1 v2 30-75', 'v3 v4 v5 75-120', 'v6 v7 v8 120-165', 'v9 v10 v11 165-218']);
+    expect(pages(e)).toEqual(['v0 v1 v2 30-75', 'v3 v4 v5 75-120', 'v6 v7 v8 120-165', 'v9 v10 v11 165-210']);
     e.run('set_speed', { clipId: voice, speed: 1.25 });
     expect(wrong(e)).toEqual([]);
   });

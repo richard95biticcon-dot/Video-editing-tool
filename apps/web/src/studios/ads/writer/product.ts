@@ -1,7 +1,7 @@
 /** Facts about a product read by Claude from a page, reviews or notes. */
 import type { Product, ProductPage } from '@cutroom/core';
 import { z } from 'zod';
-import { ask, material } from '../../../ai/claude';
+import { ask, askCost, material } from '../../../ai/claude';
 import { isIn, type FactField, type FoundFact, type FoundPeople } from '../craft/found';
 import { sameLine } from '../craft/wording';
 import { awarenessGuide } from './craft';
@@ -57,6 +57,19 @@ export function readFact(item: unknown, text: string): FoundFact | null {
   };
 }
 
+const promptFor = (page: ProductPage, product: Product): string => [
+  material(page.url || 'text the person pasted', [`Title: ${page.title}`, `Description: ${page.description}`, `Brand: ${page.brand}`, `Price: ${page.price}`, `Rating: ${page.rating}`, page.text].join('\n')),
+  page.reviews.length ? material('reviews', page.reviews.map((r) => `- ${r}`).join('\n')) : '',
+  product.name && sameLine(product.name) !== sameLine(page.title) ? `The product is "${product.name}".` : '',
+  'Collect the facts.',
+].filter(Boolean).join('\n\n');
+
+/** The more there is to read, the more is found, up to a point. */
+export function factsCost(page: ProductPage, product: Product): number {
+  const prompt = promptFor(page, product);
+  return askCost({ system: SYSTEM, prompts: [prompt], answer: Math.min(9000, 1500 + prompt.length) });
+}
+
 export async function askForFacts(page: ProductPage, product: Product, { signal, onFact }: { signal: AbortSignal; onFact: (fact: FoundFact) => void }): Promise<FoundPeople[]> {
   const text = [page.title, page.description, page.price, page.rating, ...page.reviews, page.text].filter(Boolean).join('\n');
   const seen = new Set<string>();
@@ -68,13 +81,7 @@ export async function askForFacts(page: ProductPage, product: Product, { signal,
       onFact(found);
     }
   };
-  const prompt = [
-    material(page.url || 'text the person pasted', [`Title: ${page.title}`, `Description: ${page.description}`, `Brand: ${page.brand}`, `Price: ${page.price}`, `Rating: ${page.rating}`, page.text].join('\n')),
-    page.reviews.length ? material('reviews', page.reviews.map((r) => `- ${r}`).join('\n')) : '',
-    product.name && sameLine(product.name) !== sameLine(page.title) ? `The product is "${product.name}".` : '',
-    'Collect the facts.',
-  ].filter(Boolean).join('\n\n');
-  const reply = await ask({ purpose: 'ads-product', system: SYSTEM, prompt, schema, signal, onItems: take });
+  const reply = await ask({ purpose: 'ads-product', system: SYSTEM, prompt: promptFor(page, product), schema, signal, onItems: take });
   take(reply.facts);
   return reply.people.filter((p) => p.name.trim()).slice(0, 3).map((p) => ({ ...p, name: p.name.trim().slice(0, 200), on: true }));
 }

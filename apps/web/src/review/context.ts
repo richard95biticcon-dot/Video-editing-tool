@@ -1,6 +1,7 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, gainOf, heardTracks, positionOfSourceTime, safeArea, sequenceDuration, targetPlatforms, timelineWords, visibleTracks,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, gainOf, heardTracks, platformsFor, positionOfSourceTime, runsAsAd, sequenceDuration, timelineWords,
+  visibleTracks,
   type Asset, type CaptionStyle, type Clip, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
 import { PLATFORMS, type Platform } from '@cutroom/core/marketing';
@@ -43,6 +44,8 @@ export interface Context {
   heard: (Placed & { asset: Asset; gain: number })[];
   /** Everything that is said, where the words are known. */
   words: TimelineWord[];
+  /** Somebody pays for showing it. Everything else is a normal post. */
+  ad: boolean;
   /** Platform ids this video is for. */
   platforms: string[];
   /** Where the apps draw their own buttons, and the names of those apps. */
@@ -88,10 +91,10 @@ export function readContext(project: Project, seq: Sequence, transcripts: Transc
   const rate = exactFps(seq.fps);
   const uses = usesOf(project, seq);
   const own = uses.filter((use) => use.outer === use.clip && use.assetId === use.clip.assetId);
-  const platforms = targetPlatforms(project);
-  const area = safeArea(seq, platforms);
+  const [platforms, area] = [platformsFor(project, seq), areaFor(project, seq)];
   return {
     project, seq, transcripts, now, rate, uses, platforms,
+    ad: runsAsAd(project, seq),
     end: sequenceDuration(seq),
     shown: own.filter((use) => use.seen),
     heard: own.filter((use): use is Use & { asset: Asset } => use.heard && !!use.asset),

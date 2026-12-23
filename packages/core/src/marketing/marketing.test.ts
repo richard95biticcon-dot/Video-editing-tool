@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ANGLES, BENCHMARKS, CLIP_CRITERIA, CLIP_CTAS, CLIP_EDITING_RULES, COMPLIANCE, CTAS, HOOKS, PLATFORMS, PLAYBOOK, SHOTS, SLOTS, STRUCTURES,
   anglesFor, beatsToTimeline, checkCompliance, fillSlots, getAngle, getCta, getHook, getPlacement, getPlatform, getShot, getStructure, hooksFor,
-  variantName,
+  totalScore, variantName,
 } from './index';
 import type { Awareness, HookFamily } from './types';
 
@@ -176,6 +176,12 @@ describe('clips and playbook', () => {
   it('weighs clip criteria to 1', () => {
     expect(sum(CLIP_CRITERIA.map((c) => c.weight))).toBeCloseTo(1, 6);
     expect(CLIP_CRITERIA.every((c) => c.weight > 0)).toBe(true);
+  });
+
+  it('scores a moment by the marks that were given', () => {
+    expect(totalScore(Object.fromEntries(CLIP_CRITERIA.map((c) => [c.id, 10])))).toBe(100);
+    expect(totalScore({ hook: 6, payoff: 6 })).toBe(60);
+    expect(totalScore({})).toBe(0);
   });
 
   it('keeps each piece of guidance short enough to combine in one prompt', () => {

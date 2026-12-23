@@ -195,6 +195,7 @@ export function templateOf(project: Project, keeps: (asset: Asset) => boolean): 
   }
   copy.fixes = Object.fromEntries(Object.entries(copy.fixes).filter(([ref]) => has(heardIn(ref))));
   if (copy.voices) copy.voices = Object.fromEntries(Object.entries(copy.voices).filter(([id]) => has(id)));
+  if (copy.knownFaces) copy.knownFaces = Object.fromEntries(Object.entries(copy.knownFaces).filter(([id]) => has(id)));
   if (copy.bleep) copy.bleep.words = copy.bleep.words.filter((word) => has(word.assetId));
   if (copy.paper) copy.paper = copy.paper.filter((line) => has(line.assetId)).map(({ over, ...line }) => ({ ...line, ...(has(over) ? { over: over! } : {}) }));
   ad.musicAssetId = kept(ad.musicAssetId);

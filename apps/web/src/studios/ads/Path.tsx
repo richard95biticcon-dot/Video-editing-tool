@@ -1,11 +1,12 @@
 import type { AdWorkspace } from '@cutroom/core';
 import { Check, ChevronRight } from 'lucide-react';
 import { useMemo } from 'react';
+import { ClaudeButton } from '../../kit';
 import { plural } from '../../lib/format';
 import { Button, Segmented, Tip } from '../../ui';
 import { fitAngles } from './craft/angles';
-import { findPictures, writeMoreHooks, writeNewScript } from './flow';
-import { factsFor, goTo, pickedAngles, pickedHooks, setOpen, useAd, useDoing, useOpen, type Step } from './state';
+import { findPictures, hooksPrice, scriptPrice, writeMoreHooks, writeNewScript } from './flow';
+import { factsFor, goTo, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Step } from './state';
 import css from './studio.module.css';
 
 /** The six steps with where each stands. All of them can be opened at any time. */
@@ -52,7 +53,12 @@ function Next({ ad }: { ad: AdWorkspace }) {
   const facts = factsFor(ad);
   const best = useMemo(() => fitAngles(facts, ad.product)[0], [facts, ad.product]);
   const view = useOpen((s) => s.view);
-  const next = (label: string, press: () => void, tip: string, disabled = false) => <Tip label={tip}><span><Button variant="primary" busy={working} disabled={disabled} onClick={press}>{label}</Button></span></Tip>;
+  const claude = useClaude();
+  /** `cost`: what Claude writes when it is pressed has to be paid. */
+  const next = (label: string, press: () => void, tip: string, { disabled = false, cost }: { disabled?: boolean; cost?: () => number } = {}) => {
+    const button = { variant: 'primary', busy: working, disabled, onClick: press } as const;
+    return <Tip label={tip}><span>{cost && claude ? <ClaudeButton {...button} title={undefined} cost={cost}>{label}</ClaudeButton> : <Button {...button}>{label}</Button>}</span></Tip>;
+  };
   switch (ad.step) {
     case 'product':
       return next('Choose angles', () => goTo('angles'), ad.product.name ? 'What the ads could argue, sorted by the proof you have' : 'Works without a product too, only less precisely');
@@ -60,20 +66,20 @@ function Next({ ad }: { ad: AdWorkspace }) {
       return next(ad.hooks.length ? 'On to the hooks' : 'Write hooks', () => {
         goTo('hooks');
         if (!ad.hooks.length) void writeMoreHooks();
-      }, !pickedAngles(ad).length && best?.ready ? `Starts with "${best.pattern.name}", because none is picked` : ad.hooks.length ? 'To the hooks' : 'Eight for every picked angle');
+      }, !pickedAngles(ad).length && best?.ready ? `Starts with "${best.pattern.name}", because none is picked` : ad.hooks.length ? 'To the hooks' : 'Eight for every picked angle', ad.hooks.length ? {} : { cost: hooksPrice });
     case 'hooks':
       return next(ad.scripts.length ? 'On to the script' : 'Write the script', () => {
         goTo('script');
         if (!ad.scripts.length) void writeNewScript();
-      }, ad.scripts.length ? 'To the script' : 'One script that works behind every hook of the test', !ad.hooks.length);
+      }, ad.scripts.length ? 'To the script' : 'One script that works behind every hook of the test', { disabled: !ad.hooks.length, ...(ad.scripts.length ? {} : { cost: scriptPrice }) });
     case 'script':
       return next(ad.scripts.length ? 'On to the storyboard' : 'Write the script', () => {
         if (!ad.scripts.length) return void writeNewScript();
         goTo('storyboard');
         void findPictures();
-      }, ad.scripts.length ? 'Finds a picture for every beat in what you have' : 'With the structure that suits your angle best');
+      }, ad.scripts.length ? 'Finds a picture for every beat in what you have' : 'With the structure that suits your angle best', ad.scripts.length ? {} : { cost: scriptPrice });
     case 'storyboard':
-      return next('Plan the ads', () => goTo('variants'), 'Choose which hooks and shapes to build', !ad.scripts.length);
+      return next('Plan the ads', () => goTo('variants'), 'Choose which hooks and shapes to build', { disabled: !ad.scripts.length });
     case 'variants':
       return ad.variants.length > 0 && <Segmented label="Show" value={view} onChange={(v) => setOpen({ view: v })} options={[{ value: 'ads', label: 'Ads' }, { value: 'results', label: 'Results' }]} />;
   }

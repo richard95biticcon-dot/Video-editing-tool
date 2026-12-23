@@ -1,6 +1,10 @@
-import { emptyBrand, findClip, makeProject, runCommand, TITLE_PRESETS, type BrandKit } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { brandedTitle, brandStyle } from './titles';
+import { emptyBrand, makeProject } from '../defaults';
+import { TITLE_PRESETS } from '../textStyles';
+import { findClip } from '../timeline';
+import type { BrandKit } from '../types';
+import { brandedTitle, brandStyle } from './brandStyle';
+import { runCommand } from './index';
 
 const brand = (fields: Partial<BrandKit>): BrandKit => ({ ...emptyBrand(), ...fields });
 
@@ -25,6 +29,14 @@ describe('title presets in the brand kit', () => {
   it('does not put an accent on a card where nobody could read it', () => {
     expect(brandStyle('quote', brand({ colors: ['#ffffff', '#111111', '#fff3a0'] }))).toEqual({});
     expect(brandStyle('quote', brand({ colors: ['#ffffff', '#111111', '#b3123a'] }))).toEqual({ accent: '#b3123a' });
+  });
+
+  it('shows one hand in all of them when that is wanted', () => {
+    expect(['headline', 'price', 'stat', 'step'].map((id) => brandStyle(id, emptyBrand(), true).font)).toEqual(Array(4).fill(emptyBrand().headingFont));
+    expect(['native', 'button', 'quote'].map((id) => brandStyle(id, emptyBrand(), true).font)).toEqual(Array(3).fill(emptyBrand().bodyFont));
+    expect(brandStyle('handwritten', emptyBrand(), true)).toEqual({});
+    // The heavy font of the price has one weight, which would be thin in another.
+    expect(brandStyle('price', emptyBrand(), true).weight).toBe(900);
   });
 
   it('keeps handwriting handwritten', () => {

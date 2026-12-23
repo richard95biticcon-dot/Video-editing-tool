@@ -113,7 +113,7 @@ const standstill: Rule = (c) => {
       const { clip, track } = film;
       const talks = c.words.some((w) => w.clipId === clip.id);
       const known = talks || !!c.project.assets[clip.assetId ?? '']?.scenes;
-      if (!known || length <= (c.project.kind === 'ad' ? SHOT.ad : SHOT.other)) return [];
+      if (!known || length <= (c.ad ? SHOT.ad : SHOT.other)) return [];
       return [{
         ...base, id: `static:${clip.id}:${start}`, severity: 'tip', title: 'One shot runs for a long time', clipIds: [clip.id],
         detail: `Nothing changes for ${lasts(length)}. Cut to other footage, or change the size of the shot between sentences.`,

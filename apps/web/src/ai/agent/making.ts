@@ -1,5 +1,5 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { describeAsset, findClip, STUDIO_PARTS, studioFindings, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
+import { castOf, describeAsset, findClip, STUDIO_PARTS, studioFindings, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { list, plural } from '../../lib/format';
@@ -14,6 +14,7 @@ import { expectedSeconds, fittingSettings } from '../fitting';
 import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent, type MakeRequest } from '../generate';
 import { clipsHeardWith, voiceClip } from '../newSound';
 import { resultKind, ROLES } from '../outcome';
+import { lookForPeople, severalSpeak, whoNow } from '../who';
 import { ledTo, mustBeKnown } from './addresses';
 import { episodeList } from './podcast';
 import { id, short, tool, type Hands } from './tool';
@@ -345,12 +346,15 @@ export const makingTools = [
 
   tool({
     name: 'analyze_media',
-    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), loudness, beats (musical beats and tempo), repeats (places in music that sound alike, needed for fit_music), voice (noise, hum, rumble, echo, S sounds and evenness of a recording in which somebody speaks, needed for studio_voice), people (where faces are, needed for auto_reframe; in a long recording only the parts used on the open sequence or in clip candidates, so choose those first).',
+    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), loudness, beats (musical beats and tempo), repeats (places in music that sound alike, needed for fit_music), voice (noise, hum, rumble, echo, S sounds and evenness of a recording in which somebody speaks, needed for studio_voice), people (where faces are, needed for auto_reframe; in a long recording only the parts used on the open sequence or in clip candidates, so choose those first. With several speakers in the transcript also which face is whose, for each way in which the recording is filmed).',
     input: z.object({ assetId: id, what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'repeats', 'voice', 'people'])).min(1) }),
     title: ({ assetId, what }) => `Measuring ${what.join(', ')} in "${short(getProject().assets[assetId]?.name ?? 'a file', 28)}"`,
     async run({ assetId, what }, { signal }) {
       if (!getProject().assets[assetId]) throw new ApiFailure('not_found', `There is no media "${assetId}".`, undefined, 404);
-      if (what.includes('people')) await ensureFaces([assetId], signal);
+      if (what.includes('people')) {
+        await ensureFaces([assetId], signal);
+        if (severalSpeak(assetId)) await lookForPeople(assetId, signal);
+      }
       const measured = what.filter((w) => w !== 'people');
       const asset = measured.length ? await measure(assetId, measured, signal) : getProject().assets[assetId]!;
       const out: string[] = [];
@@ -365,8 +369,10 @@ export const makingTools = [
         const { samples = [], ranges, interval = 1 } = asset.faces ?? {};
         const seen = samples.filter((s) => s.length);
         const looked = ranges ? ranges.reduce((sum, r) => sum + r.end - r.start, 0) / interval : samples.length;
-        const where = ranges ? `the parts looked at (${ranges.map((r) => `${r.start.toFixed(0)}-${r.end.toFixed(0)} s`).join(', ')})` : 'the file';
+        const where = ranges ? `the parts looked at (${ranges.length > 12 ? `${ranges.length} of them, ${Math.round(looked * interval)} s in all` : ranges.map((r) => `${r.start.toFixed(0)}-${r.end.toFixed(0)} s`).join(', ')})` : 'the file';
         out.push(seen.length ? `Faces in ${Math.min(100, Math.round((seen.length / looked) * 100))}% of ${where}, at most ${Math.max(...seen.map((s) => s.length))} at once. auto_reframe can follow whoever speaks, and with both: true it shows two of them while they talk to each other.` : `No faces found in ${where}.`);
+        const cast = severalSpeak(assetId) ? castOf(whoNow(assetId)) : [];
+        if (cast.length) out.push(`Who is who, one line for each way in which it is filmed, faces from left to right. "told" was said by somebody, "heard" comes from the voices, "guess" is only likely. set_face puts a wrong or missing name right for all clips.\n${cast.map(({ at, shots, faces }) => `${plural(shots, 'shot')}, seen at ${at} s: ${faces.map((f) => `${f.name}${f.by ? ` (${f.by})` : ''} at x ${f.x}, y ${f.y}`).join('; ')}`).join('\n')}`);
       }
       return out.join('\n');
     },

@@ -1,9 +1,12 @@
 /** Tracks, markers and sequences. */
 import { z } from 'zod';
+import { handedOn } from '../built';
+import { seatCaptions } from '../captionSeat';
 import { openedBy } from '../closed';
 import { ASPECTS, aspectOf, makeSequence } from '../defaults';
 import { forgetRemarks, remarksOf } from '../notes';
-import { placementsFor } from '../safe';
+import { areaFor, captionsCovered, placementsFor } from '../safe';
+import { captionsOf } from '../seams';
 import { exactFps } from '../time';
 import { allClips, clipEnd, holdsSequence, openGap, sequenceDuration } from '../timeline';
 import type { Sequence } from '../types';
@@ -12,11 +15,9 @@ import { freeName, inShape, sameShape } from '../versions';
 import { playInto } from './buses';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
-import { clearCaptions } from './graphics';
-import { bringScenes, refitScene } from './readyScenes';
+import { bringScenes } from './readyScenes';
 import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
-import { refitParts } from './seam';
 
 const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
 const frameSize = z.number().int().min(16).max(8192);
@@ -90,7 +91,7 @@ export function conformFps(seq: Sequence, next: number): void {
 export function addCopy(ctx: CommandContext, source: Sequence, copy: Sequence): void {
   const { sequences, ad } = ctx.project;
   const shape = aspectOf(copy.width, copy.height);
-  copy.madeFrom = source.id;
+  Object.assign(copy, { madeFrom: source.id, built: handedOn(source) });
   if (copy.variant) Object.assign(copy.variant, { parentId: source.id, aspect: shape });
   sequences[copy.id] = copy;
   const listed = ad.variants.find((v) => v.sequenceId === source.id);
@@ -274,6 +275,7 @@ export const structureCommands = [
       loudness: z.number().min(-30).max(-6).optional().describe('LUFS; -14 suits social platforms.'),
       masterVolume: z.number().min(-60).max(12).optional(),
       placement: z.string().nullable().optional().describe('Placement id, e.g. from the platform list.'),
+      runsAs: z.enum(['ad', 'post']).nullable().optional().describe('Whether it runs as an ad or as a normal post. The apps cover more of an ad: a longer text and a button. null goes by the project.'),
       posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook (for Meta ads too: title is the headline, text the primary text), snapchat (title is the brand, text the headline), pinterest. Platforms you leave out keep theirs. Give all ads of one script the same texts.'),
     }),
     run(ctx, input) {
@@ -284,9 +286,7 @@ export const structureCommands = [
       if (input.aspect) Object.assign(seq, { width: ASPECTS[input.aspect]!.width, height: ASPECTS[input.aspect]!.height });
       if (input.width) seq.width = input.width;
       if (input.height) seq.height = input.height;
-      // What fills a part of the frame, such as one half of a split screen, fills the same part of the new one.
-      if (!sameShape(was, seq)) refitParts(ctx, seq, seq.tracks.flatMap((t) => t.clips), was)();
-      for (const { clip } of allClips(seq)) refitScene(ctx, seq, clip, was);
+      refit(ctx, seq, seq.tracks.flatMap((t) => t.clips), was);
       if (input.fps) conformFps(seq, input.fps);
       if (input.background) seq.background = input.background;
       if (input.loudness !== undefined) seq.loudness = input.loudness;
@@ -295,8 +295,13 @@ export const structureCommands = [
       else if (input.placement) {
         if (!placementsFor(seq).some((p) => p.id === input.placement)) throw new CommandError(`"${input.placement}" does not take ${aspectOf(seq.width, seq.height)} video.`, `Placements for this shape: ${placementsFor(seq).map((p) => `${p.id} (${p.name})`).join(', ') || 'none'}.`);
         seq.placement = input.placement;
-        const open = seq.id === ctx.seq.id ? seq.tracks.find((t) => t.role === 'captions' && t.captionStyle && ctx.canEdit(t)) : undefined;
-        if (open && clearCaptions(ctx, open)) ctx.note('The captions moved up so this placement does not cover them.');
+      }
+      if (input.runsAs === null) delete seq.runsAs;
+      else if (input.runsAs) seq.runsAs = input.runsAs;
+      if (input.runsAs !== undefined) seatCaptions(ctx.project, seq);
+      const captions = input.placement || input.runsAs ? captionsOf(seq) : undefined;
+      if (captions && captionsCovered(captions.captionStyle!, seq, areaFor(ctx.project, seq))) {
+        ctx.note(`The app would cover the captions there. ${ctx.actor === 'ai' ? 'place_captions moves them' : '"Put them in the clear" in the Captions panel, under Style, moves them'}.`);
       }
       const shape = aspectOf(seq.width, seq.height);
       const named = inShape(seq.name, before, shape);

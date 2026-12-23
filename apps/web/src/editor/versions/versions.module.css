@@ -1,3 +1,54 @@
+.window {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.from {
+  position: sticky;
+  top: 0;
+  margin: 0;
+}
+.from figcaption {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.from b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* As large as fits into its place, whatever the shape. */
+.picture {
+  height: 52px;
+  display: grid;
+  place-items: center;
+}
+.from .picture {
+  height: 236px;
+  place-items: start;
+}
+.picture > span {
+  height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--bg-3);
+}
+.picture > span[data-wide] {
+  width: 100%;
+  height: auto;
+}
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .notice {
   display: flex;
   gap: 14px;
@@ -48,7 +99,11 @@
 .group header p {
   width: 100%;
   margin: 0;
+  line-height: 1.45;
   color: var(--text-3);
+}
+.group header .left {
+  color: var(--text-2);
 }
 .group ul,
 .rest ul {
@@ -57,22 +112,21 @@
   list-style: none;
 }
 
-.row > button {
+.row > [role='checkbox'] {
   width: 100%;
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) 150px 148px;
-  gap: 10px;
+  grid-template-columns: 16px 52px minmax(0, 1fr) auto 176px;
+  gap: 12px;
   align-items: center;
-  min-height: 32px;
-  padding: 4px 8px;
+  padding: 5px 8px;
   border-radius: var(--radius);
   text-align: left;
   color: var(--text-3);
 }
-.row > button:hover:not(:disabled) {
+.row > [role='checkbox']:hover:not(:disabled) {
   background: var(--bg-2);
 }
-.row > button[aria-checked='true'] {
+.row > [aria-checked='true'] {
   color: var(--text);
 }
 .row i {
@@ -84,30 +138,39 @@
   border-radius: 4px;
   color: var(--accent-ink);
 }
-.row > button[aria-checked='true'] i {
+.row > [aria-checked='true'] i {
   background: var(--accent);
   border-color: var(--accent);
 }
-.row > button:disabled i {
+.row > [role='checkbox']:disabled i {
   border-style: dashed;
 }
-.row span {
-  min-width: 0;
+.name {
+  display: grid;
+  gap: 3px;
+}
+.name > * {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.row span b {
+.name b {
   font-weight: 600;
 }
-.row span small {
-  margin-left: 8px;
+.name small,
+.outcome small {
+  font-size: inherit;
   color: var(--text-3);
 }
-.row > button > small {
-  text-align: right;
+.outcome {
+  grid-column: 5;
+  display: grid;
+  gap: 7px;
   font-variant-numeric: tabular-nums;
-  color: var(--text-3);
+}
+.swap {
+  margin: 0 8px 8px 100px;
+  color: var(--accent);
 }
 
 /* The ad as it will be: what stays is grey, what is new is coloured. */
@@ -122,7 +185,7 @@
   border-radius: 2px;
   background: var(--line-strong);
 }
-.row > button[aria-checked='true'] em::after {
+.row > [aria-checked='true'] em::after {
   background: var(--accent);
 }
 .row u {
@@ -132,7 +195,7 @@
 .row p {
   display: flex;
   gap: 7px;
-  margin: 0 8px 6px 34px;
+  margin: 0 8px 8px 100px;
   line-height: 1.45;
   color: var(--text-2);
 }

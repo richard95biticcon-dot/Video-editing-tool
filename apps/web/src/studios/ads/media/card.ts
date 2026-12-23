@@ -64,8 +64,10 @@ export const givePicture = (card: Card, assetId: string, sourceIn: number, sourc
 const useMaking = create<Record<string, string | null>>(() => ({}));
 
 const runs = (job: Job | undefined): boolean => job?.status === 'queued' || job?.status === 'running';
+const jobFor = ({ id, jobId }: Pick<Card, 'id' | 'jobId'>): Job | undefined => useApp.getState().jobs[useMaking.getState()[id] ?? jobId ?? ''];
 /** Whether something is being made for it right now. */
-export const isMaking = ({ id, jobId }: Pick<Card, 'id' | 'jobId'>): boolean => runs(useApp.getState().jobs[useMaking.getState()[id] ?? jobId ?? '']);
+export const isMaking = (card: Pick<Card, 'id' | 'jobId'>): boolean => runs(jobFor(card));
+export const isBeingSpoken = (card: Pick<Card, 'id' | 'jobId'>): boolean => isMaking(card) && jobFor(card)?.request?.capability === 'voiceover';
 
 /**
  * Puts what is being made on the card once it is there. An empty card remembers the job in the project, so it is served even after a restart. A card

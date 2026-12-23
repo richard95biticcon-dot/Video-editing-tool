@@ -1,5 +1,5 @@
-/** Colour sums for the brand kit: reading a logo's colours on this computer, and keeping type readable on them. */
-import { labOf, type Asset, type Lab } from '@cutroom/core';
+/** Colour sums for the brand kit: reading a logo's colours on this computer. */
+import { contrast, labOf, type Asset, type Lab } from '@cutroom/core';
 import { mediaUrl } from '../lib/api';
 
 export interface Pixels {
@@ -10,7 +10,6 @@ export interface Pixels {
 
 const channels = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 const toHex = (rgb: number[]): string => `#${rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('')}`;
-const linear = (v: number): number => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
 
 /** Of channels from 0 to 255. */
 const lab = (rgb: [number, number, number]): Lab => labOf(rgb.map((v) => v / 255) as [number, number, number]);
@@ -20,18 +19,6 @@ const chroma = (hex: string): number => {
   return Math.hypot(a, b);
 };
 const lightness = (hex: string): number => lab(channels(hex))[0];
-
-/** Contrast as the accessibility guidelines measure it: 1 (none) to 21 (black on white). */
-export function contrast(one: string, other: string): number {
-  const [a, b] = [one, other].map((hex) => {
-    const [r, g, blue] = channels(hex).map(linear) as [number, number, number];
-    return 0.2126 * r + 0.7152 * g + 0.0722 * blue;
-  }) as [number, number];
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}
-
-/** Black or white, whichever reads better on this colour. */
-export const readableOn = (background: string): string => (contrast('#101010', background) >= contrast('#ffffff', background) ? '#101010' : '#ffffff');
 
 /** Closer than this and two colours are the same one, give or take compression and shading. */
 const SAME = 0.09;
@@ -90,8 +77,11 @@ export function brandPalette(found: string[], current: string[]): string[] {
   if (!found.length) return current;
   const colourful = [...found].sort((a, b) => chroma(b) - chroma(a))[0]!;
   const accent = chroma(colourful) > 0.045 ? colourful : (current[2] ?? found[0]!);
-  const text = found.find((hex) => hex !== accent && lightness(hex) > 0.93) ?? '#ffffff';
-  const background = [...found].filter((hex) => hex !== accent && lightness(hex) < 0.36).sort((a, b) => lightness(a) - lightness(b))[0] ?? '#111111';
+  const light = found.find((hex) => hex !== accent && lightness(hex) > 0.93) ?? '#ffffff';
+  const dark = [...found].filter((hex) => hex !== accent && lightness(hex) < 0.36).sort((a, b) => lightness(a) - lightness(b))[0] ?? '#111111';
+  // A brand of one dark colour lives on light ground: on a dark one neither its logo nor its buttons would be seen.
+  const onLight = contrast(accent, dark) < 3 && contrast(accent, light) > contrast(accent, dark);
+  const [text, background] = onLight ? [contrast(accent, light) >= 7 ? accent : dark, light] : [light, dark];
   const rest = found.filter((hex) => hex !== accent && hex !== text && hex !== background);
   return [text, background, accent, ...rest].slice(0, 8);
 }

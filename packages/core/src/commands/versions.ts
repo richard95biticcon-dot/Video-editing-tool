@@ -1,5 +1,6 @@
 /** Keeps ads together: the body of one goes into others that open differently, and another shape is made again from its original. */
 import { z } from 'zod';
+import { handedOn, holdsWork } from '../built';
 import { takeBuses } from '../buses';
 import { numbered } from '../defaults';
 import { exactFps } from '../time';
@@ -230,7 +231,7 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   target.markers = [...target.markers.filter((m) => m.at < cut || m.feedback), ...part.markers].sort((a, b) => a.at - b.at);
   if (target.inPoint !== null && target.inPoint >= end) target.inPoint = null;
   if (target.outPoint !== null && target.outPoint > end) target.outPoint = null;
-  Object.assign(target, { background: source.background, loudness: source.loudness, masterVolume: source.masterVolume });
+  Object.assign(target, { background: source.background, loudness: source.loudness, masterVolume: source.masterVolume, built: handedOn(source, target) });
   takeBuses(target, source);
   refit(ctx, target, [...fresh], source);
   const script = source.variant?.scriptId;
@@ -242,14 +243,14 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
 }
 
 /** Makes `target` again from `source`. Its name, its shape, its tag and its texts for the post stay. */
-function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): { opening: number; replaced: number } {
+export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): { opening: number; replaced: number } {
   assertOpen(ctx, target, 0);
   if (holds(ctx.project, source.tracks.flatMap((t) => t.clips), target.id)) throw new CommandError(`"${target.name}" is used inside "${source.name}", so it cannot be made from it.`, 'Leave it out.');
   const replaced = sequenceDuration(target) / exactFps(target.fps);
   const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts, cover } = clone(target);
   const { madeFrom: _made, variant: _tag, placement: _place, posts: _posts, row: _row, ...copy } = copySequence(source, ctx.newId, ctx.now);
   const next: Sequence = {
-    ...copy, id, name, width, height, createdAt, inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
+    ...copy, id, name, width, height, createdAt, built: handedOn(source), inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
     ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}), ...(cover ? { cover } : {}),
   };
   ctx.project.sequences[id] = next;
@@ -267,11 +268,12 @@ function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): { o
 export const versionCommands = [
   command({
     name: 'update_versions', title: 'Update versions', group: 'sequence',
-    description: 'Brings what was changed in one ad into the others made from it, instead of repeating every edit there. "body": everything after the opening of `from` replaces everything after the opening of each ad in `to`, and each keeps its own opening, so a test of hooks stays a test of hooks. The opening is what clips with the beat "hook" cover on the main track from the start. "all": versions in another shape, and copies filled from a table, are made again from `from`; they keep their name, their shape, their row and the texts for the post, and lose what was changed only there.',
+    description: 'Brings what was changed in one ad into the others made from it, instead of repeating every edit there. "body": everything after the opening of `from` replaces everything after the opening of each ad in `to`, and each keeps its own opening, so a test of hooks stays a test of hooks. The opening is what clips with the beat "hook" cover on the main track from the start. "all": versions in another shape, and copies filled from a table, are made again from `from`; they keep their name, their shape, their row and the texts for the post, and lose what was changed only there. A timeline in which somebody has worked on what would be replaced is only touched with "anyway".',
     input: z.object({
       from: z.string().optional().describe('The one that is right. Left out: the open sequence.'),
       to: z.array(z.string()).min(1).max(200).describe('Sequences to bring up to date.'),
       part: z.enum(['body', 'all']),
+      anyway: z.boolean().default(false).describe('Also those that somebody has worked on. What was done there is lost, so ask the person first.'),
     }),
     run(ctx, input) {
       const from = ctx.sequence(input.from);
@@ -280,6 +282,8 @@ export const versionCommands = [
         if (target.id === from.id) throw new CommandError(`"${from.name}" is the one the others are updated from.`, 'Leave it out of `to`.');
         const why = input.part === 'body' ? whyNoBody(from, target) : whyNotAgain(ctx.project, from, target);
         if (why) throw new CommandError(why, input.part === 'body' ? HOW_TO_MARK : openingEnd(target) ? 'Take over only the body, so that it keeps its own opening.' : 'Leave it out.');
+        // The person sees in the window which ones these are.
+        if (ctx.actor === 'ai' && !input.anyway && holdsWork(target, input.part) !== false) throw new CommandError(target.built ? `Somebody has worked on "${target.name}" itself, and an update would replace that.` : `Nobody knows whether somebody has worked on "${target.name}" itself, and an update would replace that.`, 'Leave it out of `to`, or ask the person, and call this again with anyway.');
         const nested = allClips(target).map(({ clip }) => clip.sequenceId);
         const { opening, replaced } = input.part === 'body' ? giveBody(ctx, from, target) : makeAgain(ctx, from, target);
         dropScenes(ctx, nested);

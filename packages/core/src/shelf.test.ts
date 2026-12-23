@@ -222,6 +222,7 @@ describe('templates', () => {
     Object.assign(e.project, {
       people: { per_ana: { id: 'per_ana', name: 'Ana', color: '#ff8800' } },
       voices: { ast_wide: [{ person: 'per_ana', start: 0, end: 2 }], ast_voice: [{ person: 'per_ana', start: 0, end: 1 }] },
+      knownFaces: { ast_wide: [{ person: 'per_ana', t: 1, x: 0.4, y: 0.4 }] },
       bleep: { on: true, sound: 'tone', mask: 'stars', words: [{ assetId: 'ast_wide', start: 0, end: 1, text: 'damn' }] },
       paper: [line('one', 'ast_wide'), line('two', 'ast_voice', 'ast_still')],
     });
@@ -230,7 +231,7 @@ describe('templates', () => {
     const clips = Object.fromEntries(allClips(bare.sequences[bare.activeSequenceId]!).map(({ clip }) => [clip.id, clip]));
     expect(clips[shot]).not.toHaveProperty('steady');
     expect(clips[comment]!.card!.fields).toMatchObject({ text: 'Does it scratch?', picture: null });
-    expect(bare).toMatchObject({ people: { per_ana: { name: 'Ana' } }, voices: {}, bleep: { on: true, mask: 'stars', words: [] }, paper: [] });
+    expect(bare).toMatchObject({ people: { per_ana: { name: 'Ana' } }, voices: {}, knownFaces: {}, bleep: { on: true, mask: 'stars', words: [] }, paper: [] });
     // The picture behind the clips of a podcast is part of how they are made, like the logo.
     expect(Object.keys(bare.assets)).toEqual(['ast_tall']);
     const some = templateOf(e.project, (asset) => asset.id === 'ast_voice');

@@ -41,9 +41,11 @@ interface HookRowProps {
   /** Words a second. */
   pace: number;
   open: boolean;
+  /** What five more cost, in words. Empty when they come from the library. */
+  price: string;
 }
 
-export const HookRow = memo(function HookRow({ hook, number, score, facts, angle, pace, open }: HookRowProps) {
+export const HookRow = memo(function HookRow({ hook, number, score, facts, angle, pace, open, price }: HookRowProps) {
   const pattern = patternOf(hook.patternId);
   const words = countWords(hook.verbal);
   const seconds = secondsToSay(hook.verbal, pace);
@@ -74,9 +76,9 @@ export const HookRow = memo(function HookRow({ hook, number, score, facts, angle
         <span>{angle && <em title={angle}>{angle}</em>}<Tip label={`${words} words. Over about 14, most people are gone before it ends.`}><i data-long={words > 14 || undefined}>{seconds.toFixed(1)} s</i></Tip></span>
       </div>
       <div className={css.tools}>
-        <Tip label="Five more like this"><button type="button" aria-label={`Five more like ${number}`} className={css.more} onClick={() => vary('like')}><Sparkles size={13} /></button></Tip>
+        <Tip label={['Five more like this', price].filter(Boolean).join(', ')}><button type="button" aria-label={`Five more like ${number}`} className={css.more} onClick={() => vary('like')}><Sparkles size={13} /></button></Tip>
         <Menu align="end" trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} entries={[
-          { heading: 'Take it further' },
+          { heading: price ? `Take it further, ${price} each` : 'Take it further' },
           ...(Object.keys(DIRECTIONS) as Direction[]).map((d) => ({ label: DIRECTIONS[d].name, run: () => vary(d) })),
           'line',
           { label: 'Copy', icon: <Copy size={14} />, run: () => addHooks([hook], hook.angleId, oneStep('Copy a hook')) },

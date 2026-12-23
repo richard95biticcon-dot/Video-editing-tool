@@ -175,6 +175,11 @@
   font-size: 15px;
   overflow-wrap: anywhere;
 }
+.aside {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
 .footage {
   min-height: 84px;
   padding: 12px;

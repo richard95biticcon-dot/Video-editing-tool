@@ -1,5 +1,5 @@
 /** The first two seconds decide whether anybody sees the rest. Only for videos that are swiped past. */
-import { clipEnd, motionState, type Clip } from '@cutroom/core';
+import { clipEnd, isLogo, motionState } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import type { Edit } from '../../state/project';
 import { appName, isVoice, speaks, type Context, type Placed, type Rule } from '../context';
@@ -12,7 +12,6 @@ import { onScreenText } from './titles';
 const BREATH = 0.08;
 
 const firstWord = (c: Context): number => c.words[0]?.start ?? Infinity;
-const isLogo = (c: Context, clip: Clip): boolean => !!clip.assetId && (clip.assetId === c.project.brand.logoAssetId || c.project.assets[clip.assetId]?.role === 'logo');
 
 /** Cuts the opening down to the first word, when nothing else happens before it. */
 const startAtWord = (c: Context): Pick<Finding, 'fix'> => {
@@ -73,7 +72,7 @@ const stillStart: Rule = (c) => {
 };
 
 const logoIntro: Rule = (c) => {
-  const first = c.shown.find(({ clip }) => clip.start < c.rate / 2 && isLogo(c, clip));
+  const first = c.shown.find(({ clip }) => clip.start < c.rate / 2 && isLogo(clip, c.project));
   if (!first) return [];
   const until = clipEnd(first.clip);
   const others = visible(c, first.clip.start, Math.min(until, first.clip.start + Math.round(c.rate))).filter((p) => p !== first && (p.clip.kind === 'video' || p.clip.kind === 'image' || p.clip.kind === 'sequence'));
@@ -98,5 +97,18 @@ const fadeIn: Rule = (c) => {
   return [{ id: 'fade-in', severity: 'tip', area: 'hook', title: 'The first frame is empty', at: 0, clipIds: first.map(({ clip }) => clip.id), detail: 'The picture fades in, so the very first frame shows nothing. Feeds use it as the cover.', ...c.fix('Start with the picture', edits, first.map(({ track }) => track)) }];
 };
 
-const all: Rule[] = [opening, quietStart, stillStart, logoIntro, fadeIn];
+/** The line at the start is meant for people who have not decided yet, and many of them see the first frame as a still picture. */
+const lateLine: Rule = (c) => {
+  if (c.seq.cover) return [];
+  const late = onScreenText(c).filter(({ clip }) => clip.start === 0 && motionState(clip, 0).opacity < 0.2);
+  // An empty first frame is reported as that.
+  if (!late.length || !c.shown.some(({ clip }) => clip.start === 0 && clip.kind !== 'caption' && clip.kind !== 'adjustment' && !clip.transitionIn && motionState(clip, 0).opacity >= 0.2)) return [];
+  return [{
+    id: 'late-line', severity: 'tip', area: 'hook', title: 'The first frame has no words yet', at: 0, clipIds: late.map(({ clip }) => clip.id),
+    detail: `${quote(late[0]!.text)} comes in after the first frame, and that frame is the picture that stands for the video in many feeds.`,
+    ...c.fix('Show it from the first frame', [{ name: 'set_motion', input: { clipIds: late.map(({ clip }) => clip.id), in: null } }], late.map(({ track }) => track)),
+  }];
+};
+
+const all: Rule[] = [opening, quietStart, stillStart, logoIntro, fadeIn, lateLine];
 export const hookRules: Rule[] = all.map((rule) => (c) => (c.short ? rule(c) : []));

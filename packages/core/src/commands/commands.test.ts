@@ -472,9 +472,9 @@ describe('speech', () => {
     e.run('add_captions', { preset: 'clean', emphasize: ['really'] });
     const captions = e.track('captions').clips;
     expect(captions.map((c) => c.name)).toEqual(['So this works.', 'Really well.']);
-    // The word "Really" is spoken at 4.5 s in the source; the caption must appear on the frame where that is heard.
+    // The word "Really" is spoken at 4.5 s in the source; it must light up on the frame where that is heard.
     const really = captions[1]!;
-    const heard = mediaNeeds(e.project, e.seq, really.start)[0]!.time;
+    const heard = mediaNeeds(e.project, e.seq, really.start + Math.round(really.caption!.words[0]!.start * 30))[0]!.time;
     expect(heard).toBeCloseTo(4.5, 1);
     expect(really.caption!.words[0]!.emphasis).toBe(true);
     expect(sequenceDuration(e.seq) / 30).toBeLessThan(3.2);

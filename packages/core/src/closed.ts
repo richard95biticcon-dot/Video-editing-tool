@@ -85,7 +85,7 @@ const isStill = (clip: Clip): boolean => (clip.kind !== 'video' && clip.kind !==
 const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-3;
 
 /** Where the picture that was at `frame` is after the edit. Null when it is no longer there. */
-function whereNow(before: Clip, frame: number, main: readonly Clip[], known: ReadonlySet<string>, fps: number): number | null {
+export function whereNow(before: Clip, frame: number, main: readonly Clip[], known: ReadonlySet<string>, fps: number): number | null {
   const own = main.find((c) => c.id === before.id);
   if (own && own.start === before.start && own.duration === before.duration) return frame;
   if (own && (isStill(before) || isStill(own) || before.assetId !== own.assetId)) {
@@ -118,7 +118,7 @@ export const footageOf = (before: Sequence, now: readonly Clip[], gaps: boolean)
 };
 
 /** Over a gap it stays as far from the clip before it as it was. When that one is gone, the next one knows how far everything moved. */
-function overGap(clip: Clip, { was, now }: Footage): number {
+export function overGap(clip: Clip, { was, now }: Footage): number {
   const find = (id: string | undefined) => now.find((c) => c.id === id);
   const before = was.findLast((c) => clipEnd(c) <= clip.start);
   const left = find(before?.id);
@@ -196,7 +196,7 @@ function settle(track: Track, wanted: ReadonlyMap<Clip, number | 'cut' | 'gone'>
   return left;
 }
 
-const sameTiming = (a: readonly Clip[], b: readonly Clip[]): boolean => a.length === b.length && a.every((c, i) => c.id === b[i]!.id && c.start === b[i]!.start && c.duration === b[i]!.duration);
+export const sameTiming = (a: readonly Clip[], b: readonly Clip[]): boolean => a.length === b.length && a.every((c, i) => c.id === b[i]!.id && c.start === b[i]!.start && c.duration === b[i]!.duration);
 
 /** Closes the main track of a draft. `before` is the sequence as it was before the edit that is being finished. Returns what went, see goAlong. */
 export function closeUp(seq: Sequence, before: Sequence | undefined, canEdit: (track: Track) => boolean, places?: ReadonlyMap<string, number>): Clip[] {
@@ -215,10 +215,10 @@ export interface Along {
   captions?: boolean;
 }
 
-const sameClip = (a: Clip, b: Clip): boolean => a.start === b.start && a.duration === b.duration && a.sourceIn === b.sourceIn;
+export const sameClip = (a: Clip, b: Clip): boolean => a.start === b.start && a.duration === b.duration && a.sourceIn === b.sourceIn;
 
 /** How far the clip on the main track moved that this one is linked to, when it did nothing but move. */
-function withPartner(clip: Clip, { was, now }: Footage): number | undefined {
+export function withPartner(clip: Clip, { was, now }: Footage): number | undefined {
   const before = clip.linkId === undefined ? undefined : was.find((c) => c.linkId === clip.linkId);
   const after = before && now.find((c) => c.id === before.id);
   return after && sameClip({ ...after, start: before.start }, before) ? after.start - before.start : undefined;

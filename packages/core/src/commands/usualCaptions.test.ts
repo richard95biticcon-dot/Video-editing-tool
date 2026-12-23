@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { captionPreset, captionsFor } from '../captions';
+import { captionsFor } from '../captionLook';
+import { captionPreset } from '../captions';
 import { beginFor } from '../clients';
 import { emptyBrand } from '../defaults';
-import { captionHeight, safeArea, targetPlatforms } from '../safe';
+import { areaFor, captionHeight } from '../safe';
 import { Editor } from './testing';
 
 const words = Array.from({ length: 60 }, (_, i) => ({ text: i % 10 === 9 ? 'end.' : `w${i}`, start: 10 + i * 0.4, end: 10.35 + i * 0.4 }));
@@ -24,7 +25,7 @@ describe('the look of new captions', () => {
     const { captionStyle, clips } = moment(e);
     expect(captionStyle).toMatchObject({ preset: 'clean', ...OWN });
     expect(clips.every((c) => c.caption!.words.length <= 2)).toBe(true);
-    expect(captionStyle!.y + captionHeight(captionStyle!, e.seq) / 2).toBeLessThanOrEqual(safeArea(e.seq, targetPlatforms(e.project))!.bottom + 0.001);
+    expect(captionStyle!.y + captionHeight(captionStyle!, e.seq) / 2).toBeLessThanOrEqual(0.5 - areaFor(e.project, e.seq)!.bottom + 0.001);
     // The recipe stays as it was set.
     expect(e.project.clip.recipe.captionStyle!.y).toBe(0.45);
   });
@@ -48,7 +49,7 @@ describe('the look of new captions', () => {
     e.run('set_caption_style', { style: { fill: '#ff0000' } });
     e.run('set_usual_captions', { where: ['brand', 'clips', 'ads'], fromTimeline: true });
     const { brand, ad, clip } = e.project;
-    for (const choice of [brand, ad, clip.recipe]) expect(captionsFor(choice)).toMatchObject({ preset: 'clean', fill: '#ff0000' });
+    for (const choice of [brand, ad, clip.recipe]) expect(captionsFor(choice, brand)).toMatchObject({ preset: 'clean', fill: '#ff0000' });
     // Written once more it keeps what it has, whatever the brand says by now.
     e.run('set_usual_captions', { where: ['brand'], preset: 'punch' });
     expect(e.project.brand.captionStyle).toBeUndefined();
@@ -61,13 +62,13 @@ describe('the look of new captions', () => {
     e.run('set_usual_captions', { where: ['clips', 'ads', 'brand'], style: OWN });
     const { brand } = e.project;
     const fresh = beginFor({ kind: 'clip', clientId: null, brand, product: null });
-    expect([fresh.ad, fresh.clip.recipe].map((choice) => captionsFor(choice).font)).toEqual(['Anton', 'Anton']);
-    expect(captionsFor(beginFor({ kind: 'clip', clientId: null, brand: emptyBrand(), product: null }).ad)).toEqual(captionPreset('punch'));
+    expect([fresh.ad, fresh.clip.recipe].map((choice) => captionsFor(choice, emptyBrand()).font)).toEqual(['Anton', 'Anton']);
+    expect(captionsFor(beginFor({ kind: 'clip', clientId: null, brand: emptyBrand(), product: null }).ad, emptyBrand())).toEqual(captionPreset('punch'));
     e.run('set_clip_settings', { recipe: { captionPreset: 'clean' } });
     e.run('set_ad_settings', { captionPreset: 'clean' });
     e.run('set_brand', { captionPreset: 'clean' });
     const { ad, clip, brand: now } = e.project;
-    for (const choice of [ad, clip.recipe, now]) expect(captionsFor(choice)).toEqual(captionPreset('clean'));
+    for (const choice of [ad, clip.recipe, now]) expect(captionsFor(choice, now)).toEqual(captionPreset('clean'));
   });
 
   it('is no look of its own when nothing about it differs from the ready-made one', () => {

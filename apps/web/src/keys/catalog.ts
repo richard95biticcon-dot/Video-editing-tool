@@ -3,7 +3,7 @@
  * page and the search all read this table. Combinations are written "mod+shift+z"; `mod` is Command on a Mac and Control
  * elsewhere. Ids are stored in people's own key sets, so an id never changes its meaning.
  */
-export type Place = 'app' | 'timeline' | 'trim' | 'viewer' | 'library' | 'transcript' | 'copilot' | 'moments' | 'review' | 'style' | 'hooks';
+export type Place = 'app' | 'timeline' | 'trim' | 'viewer' | 'library' | 'transcript' | 'copilot' | 'moments' | 'review' | 'style' | 'hooks' | 'ads';
 
 export interface KeyAction {
   id: string;
@@ -201,6 +201,10 @@ export const ACTIONS: readonly KeyAction[] = [
     ['next', 'down', 'Next hook', ''],
     ['pick', 't', 'Put it in the test, or take it out', 'choose pick tick'],
     ['remove', 'del', 'Delete the hook', 'remove'],
+  ]),
+  ...table('ads', 'Ads studio: ads', ['ads'], [
+    ['edit', 'e', 'Open the ad in the editor', 'timeline'],
+    ['remove', 'del', 'Remove the marked ads', 'delete'],
   ]),
   ...table('app', 'App', ['app'], [
     ['search', 'mod+k', 'Find anything the app can do', 'command palette search menu', { always: true }],

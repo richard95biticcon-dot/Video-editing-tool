@@ -132,6 +132,19 @@
 .pickerGrid > div {
   grid-column: 1 / -1;
 }
+.cardBox {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+/* Listening does not choose. */
+.cardPlay {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  border-radius: var(--radius);
+  background: var(--bg-1);
+}
 .card {
   display: grid;
   gap: 5px;
@@ -425,6 +438,17 @@
   padding: 8px;
   color: var(--text-3);
   text-wrap: pretty;
+}
+.quiet button {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.freeVoice {
+  display: grid;
+  gap: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
 }
 .price {
   margin-left: 2px;

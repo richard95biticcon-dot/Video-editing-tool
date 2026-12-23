@@ -109,7 +109,10 @@ export async function capitalOf({ font, weight, italic }: Pick<CaptionStyle, 'fo
 
 const ownNow = (): Own => ownManner(getProject(), getSequence());
 /** How captions look here, or would look. */
-export const captionLetters = ({ captions }: Own): CaptionStyle => captions ?? captionsFor(getProject().brand);
+export function captionLetters({ captions }: Own): CaptionStyle {
+  const { brand } = getProject();
+  return captions ?? captionsFor(brand, brand);
+}
 
 /** A film beside the open timeline as it is now. */
 export async function beside(film: Manner): Promise<Compared[]> {

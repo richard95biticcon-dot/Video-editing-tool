@@ -10,6 +10,7 @@ import { motionPreset } from './motion';
 import { exactFps } from './time';
 import { clipEnd, heardTracks, sourceTimeAt, transitionWindows, type TransitionWindow } from './timeline';
 import type { Asset, Clip, Keyframe, Project, Sequence, Track } from './types';
+import { digest, once } from './util';
 
 export interface Section {
   /** Frames of the timeline, the end exclusive. */
@@ -26,34 +27,6 @@ const LONGEST = 2;
 const SHORTEST = 0.5;
 /** Seconds before and after, of which a sound wave shows something as well. */
 const HEARD_AROUND = 10;
-
-/** 128 bits of a text: enough to tell all sections apart that a person will ever make. */
-function digest(text: string): string {
-  let [a, b, c, d] = [0xdeadbeef, 0x41c6ce57, 0x9e3779b9, 0x85ebca6b];
-  for (let i = 0; i < text.length; i++) {
-    const char = text.charCodeAt(i);
-    a = Math.imul(a ^ char, 2654435761);
-    b = Math.imul(b ^ char, 1597334677);
-    c = Math.imul(c ^ char, 2246822519);
-    d = Math.imul(d ^ char, 3266489917);
-  }
-  // Every bit of one part has to matter for the others.
-  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
-  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(c ^ (c >>> 13), 3266489909);
-  c = Math.imul(c ^ (c >>> 16), 2246822507) ^ Math.imul(d ^ (d >>> 13), 3266489909);
-  d = Math.imul(d ^ (d >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
-  return [a, b, c, d].map((part) => (part >>> 0).toString(36).padStart(7, '0')).join('');
-}
-
-/** Everything that changes gets a new identity, so what is known about one object is worked out once. */
-function once<K extends object, V>(work: (of: K) => V): (of: K) => V {
-  const known = new WeakMap<K, V>();
-  return (of) => {
-    let found = known.get(of);
-    if (found === undefined) known.set(of, (found = work(of)));
-    return found;
-  };
-}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // What is seen of a clip

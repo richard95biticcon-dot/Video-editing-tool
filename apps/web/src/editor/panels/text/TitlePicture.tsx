@@ -1,6 +1,5 @@
-import { STILL, motionPreset, type BrandKit, type TextStyle, type TitlePreset } from '@cutroom/core';
+import { brandedTitle, STILL, motionPreset, type BrandKit, type TextStyle, type TitlePreset } from '@cutroom/core';
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { brandedTitle } from '../../../brandkit';
 import { TextSample } from '../../../kit';
 import { motionStyle, movesAt, useFrames, type Moves } from '../motion';
 import { useSize } from '../parts';

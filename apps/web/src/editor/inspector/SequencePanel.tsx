@@ -1,5 +1,5 @@
 /** The open sequence, for when nothing is selected: its frame and sound, its markers and versions, and jobs for all of it. */
-import { ASPECTS, clipEnd, exactFps, placementsFor, sequenceDuration, targetPlatforms, tempoOf, versionsOf, type CommandInput, type Marker, type Project, type Sequence } from '@cutroom/core';
+import { ASPECTS, clipEnd, exactFps, placementsFor, platformsFor, runsAsAd, sequenceDuration, tempoOf, versionsOf, type CommandInput, type Marker, type Sequence } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
@@ -78,6 +78,8 @@ const RATE_USE: Partial<Record<number, string>> = { 24: 'Film look', 25: 'Europe
 const SHAPE_USE: Record<string, string> = { '9:16': 'Upright, for reels, shorts and stories', '4:5': 'Tall, for feeds', '1:1': 'Square', '16:9': 'Wide, for YouTube and websites', '2:3': 'Tall, for Pinterest' };
 const SHAPES = Object.keys(ASPECTS).map((value) => ({ value, label: value, ...(SHAPE_USE[value] ? { title: `${value}. ${SHAPE_USE[value]}` } : {}) }));
 
+const USES = [{ value: 'post', label: 'A post' }, { value: 'ad', label: 'An ad' }];
+
 const shapeOf = ({ width, height }: Pick<Sequence, 'width' | 'height'>): string | null => Object.entries(ASPECTS).find(([, a]) => a.width * height === a.height * width)?.[0] ?? null;
 
 function reshape(aspect: string): void {
@@ -88,12 +90,12 @@ function reshape(aspect: string): void {
 
 function FrameSection({ seq }: { seq: Sequence }) {
   const safeZones = useView((s) => s.safeZones);
-  const kind = useProject((p) => p.kind);
-  const wanted = useProject((p) => p.ad.platforms);
+  const ad = useProject((p) => runsAsAd(p, seq));
+  const wanted = useProject((p) => platformsFor(p, seq).join());
   const places = useMemo(() => {
-    const fitting = placementsFor(seq, targetPlatforms({ kind, ad: { platforms: wanted } } as Project));
+    const fitting = placementsFor(seq, wanted.split(','));
     return fitting.map((p) => ({ value: p.id, label: `${PLATFORMS.find((x) => x.placements.includes(p))!.name}, ${p.name}`, about: p.maxSeconds ? `Up to ${clock(p.maxSeconds)}` : undefined }));
-  }, [seq.width, seq.height, kind, wanted]);
+  }, [seq.width, seq.height, wanted]);
   const range = { min: 16, max: 8192, step: 2, unit: 'px' };
   return (
     <Section id="seq.frame" title="Frame" words="sequence settings" open>
@@ -113,6 +115,7 @@ function FrameSection({ seq }: { seq: Sequence }) {
       >
         <IconButton size="sm" label={safeZones ? 'Hide the safe zone in the picture' : 'Show the safe zone in the picture'} icon={<Grid2x2Check size={14} />} on={safeZones} onClick={() => setView({ safeZones: !safeZones })} />
       </SelectRow>
+      <ChoiceRow label="Runs as" words="ad post organic boosted safe zone" title="Apps cover more of an ad: a longer text and a button" options={USES} property={plain<string>(ad ? 'ad' : 'post', (use) => run('set_sequence', { runsAs: use as 'ad' | 'post' }), settled)} />
       <Part words="shape size"><p className={css.note}>Everything keeps its place in the frame when the shape changes. Footage that fills the frame is cropped again.</p></Part>
     </Section>
   );

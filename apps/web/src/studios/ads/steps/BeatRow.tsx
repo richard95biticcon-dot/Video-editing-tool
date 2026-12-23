@@ -46,9 +46,11 @@ interface BeatRowProps {
   playing: boolean;
   /** How many hooks of the test take this beat's place. */
   hooks: number;
+  /** What other versions cost, in words. Empty when they come from the library. */
+  price: string;
 }
 
-export const BeatRow = memo(function BeatRow({ script, beat, index, concerns, pace, open, playing, hooks }: BeatRowProps) {
+export const BeatRow = memo(function BeatRow({ script, beat, index, concerns, pace, open, playing, hooks, price }: BeatRowProps) {
   const words = countWords(beat.vo);
   const needs = secondsFor(beat.vo, pace);
   const over = !beat.voAssetId && needs > beat.seconds + 0.3;
@@ -95,7 +97,7 @@ export const BeatRow = memo(function BeatRow({ script, beat, index, concerns, pa
         <Select className={css.shot!} label="Kind of shot" value={beat.shotId} placeholder="Kind of shot" options={SHOTS.map((s) => ({ value: s.id, label: s.name, about: s.description }))} onChange={(shotId) => run('set_beat', { scriptId: script.id, beatId: beat.id, shotId })} />
       </div>
       <div className={css.tools}>
-        <Tip label="Other versions of this beat"><button type="button" aria-label={`Rewrite ${nameOf(beat)}`} onClick={() => { setOpen({ cardId: beat.id }); void rewriteBeat(script, beat, 'Other versions', ''); }}><Sparkles size={13} /></button></Tip>
+        <Tip label={['Other versions of this beat', price].filter(Boolean).join(', ')}><button type="button" aria-label={`Rewrite ${nameOf(beat)}`} onClick={() => { setOpen({ cardId: beat.id }); void rewriteBeat(script, beat, 'Other versions', ''); }}><Sparkles size={13} /></button></Tip>
         <Menu align="end" trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} entries={entries} />
       </div>
     </li>

@@ -548,6 +548,15 @@
   flex-direction: column;
   gap: 10px;
 }
+.argues {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+}
+.argues > button {
+  flex: 1;
+}
 .maker .working {
   padding: 6px 10px;
   border-radius: var(--radius);

@@ -1,17 +1,18 @@
 import { voicePart, type Asset, type ModelInfo } from '@cutroom/core';
-import { Mic, Pause, Play, Square, Upload, Volume2, X } from 'lucide-react';
+import { Mic, Square, Upload, Volume2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
-import { MakeButton, NeedsKey, useModel, VoicePicker } from '../../../kit';
+import { FreeVoice, MakeButton, NeedsKey, PlayAsset, useModel, useVoices, VoicePicker } from '../../../kit';
 import { clock } from '../../../lib/format';
 import { showError } from '../../../state/app';
 import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../state/uploads';
-import { Button, IconButton, Row, SliderNumber, Spinner, Tip } from '../../../ui';
+import { Button, IconButton, Row, SliderNumber, Tip } from '../../../ui';
+import { isEarlierVoice } from '../craft/voices';
 import { useAd } from '../state';
 import { follow, setCard, type Card } from './card';
 import { isFilmed, setSpoken } from './film';
-import { voiceIn, voiceRequest } from './requests';
+import { voiceIn, voiceNow, voiceRequest } from './requests';
 import { canSpeak, speak } from './speech';
 import { HearPart, TakeList } from './TakeList';
 import css from './media.module.css';
@@ -23,6 +24,9 @@ export function VoiceTake({ card }: { card: Card }) {
   const model = useModel('voiceover', ad.voice.model || null);
   const words = card.vo.trim();
   const request = words && model ? voiceRequest(words, `${card.name}: ${words}`, model) : null;
+  const free = asset?.ai?.provider === 'local';
+  const earlier = asset && model && !model.free && isEarlierVoice(asset, voiceNow(model));
+  const name = useVoiceName(model);
   // Out of a longer recording, only what is used of it is played and counted.
   const part = asset && asset.duration > 0 ? (isFilmed(card) ? { start: card.sourceIn, end: card.sourceOut ?? asset.duration } : voicePart(card, asset)) : null;
   const take = (asset: Asset) => {
@@ -35,14 +39,14 @@ export function VoiceTake({ card }: { card: Card }) {
       {asset ? (
         <div className={css.take}>
           {asset.status === 'ready' && part ? <HearPart part={{ id: `voice ${card.id}`, asset, ...part }} /> : <PlayAsset asset={asset} />}
-          <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : part ? `${(part.end - part.start).toFixed(1)} s${part.start > 0 ? ` from ${clock(part.start)}` : ''}` : 'Still being prepared'}</small></span>
+          <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : part ? [`${(part.end - part.start).toFixed(1)} s${part.start > 0 ? ` from ${clock(part.start)}` : ''}`, free ? 'this computer\'s voice, only for trying out' : earlier ? 'an earlier voice' : ''].filter(Boolean).join(', ') : 'Still being prepared'}</small></span>
           <IconButton size="sm" label={isFilmed(card) ? 'Use only the picture of the shot' : 'Take the voice off'} icon={<X size={13} />} onClick={() => (isFilmed(card) ? setSpoken(card, asset, false) : setCard(card, { voAssetId: null }))} />
         </div>
       ) : <p className={css.quiet}>{words ? 'No voice yet. With one, the picture and the captions follow its timing.' : 'Write the spoken line first.'}</p>}
       <TakeList card={card} as="voice" />
       {!model ? <NeedsKey capability="voiceover">A made voice needs a key.</NeedsKey> : (
         <div className={css.actions}>
-          <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card, made, 'voice')}>{isFilmed(card) ? 'Lay a made voice over it' : asset ? 'Another take' : 'Make the voice'}</MakeButton>
+          <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card, made, 'voice')}>{isFilmed(card) ? 'Lay a made voice over it' : earlier ? `Again with ${name}` : asset ? 'Another take' : 'Make the voice'}</MakeButton>
         </div>
       )}
       <div className={css.actions}>
@@ -54,9 +58,18 @@ export function VoiceTake({ card }: { card: Card }) {
   );
 }
 
+/** What the voice is called that speaks from now on. */
+export function useVoiceName(model: ModelInfo | null): string {
+  useAd();
+  const voices = useVoices(model?.provider);
+  const id = model && voiceIn(model);
+  return voices?.find((v) => v.id === id && (!v.labels.model || v.labels.model === model?.id))?.name ?? 'the chosen voice';
+}
+
 /** Who speaks in the ads. Shows the voice a line would really get, also before one is chosen. */
 export function AdVoice({ model }: { model: ModelInfo }) {
   useAd();
+  if (model.free) return <FreeVoice />;
   return <VoicePicker provider={model.provider} modelId={model.id} value={voiceIn(model)} onChange={(v) => run('set_ad_settings', { voice: { provider: v.provider, voiceId: v.id } })} />;
 }
 
@@ -72,27 +85,6 @@ export function VoiceChoice() {
       {speed && <Row label="Speed" changed={voice.speed !== 1} onReset={() => run('set_ad_settings', { voice: { speed: 1 } })}><SliderNumber label="Speed" min={speed.min ?? 0.7} max={speed.max ?? 1.2} step={0.05} digits={2} unit="×" value={voice.speed} onChange={(value) => liveEdit('voice speed', [{ name: 'set_ad_settings', input: { voice: { speed: value } } }])} onDone={endLive} /></Row>}
     </div>
   );
-}
-
-let sound: HTMLAudioElement | null = null;
-
-export function PlayAsset({ asset, size = 14 }: { asset: Asset; size?: number }) {
-  const [playing, setPlaying] = useState(false);
-  const url = asset.files.audio ?? asset.files.original;
-  const stop = () => {
-    sound?.pause();
-    setPlaying(false);
-  };
-  useEffect(() => () => sound?.pause(), []);
-  if (asset.status === 'processing' || asset.status === 'uploading') return <Spinner size={size} />;
-  const press = () => {
-    if (playing) return stop();
-    sound?.pause();
-    sound = new Audio(url);
-    sound.onended = sound.onpause = () => setPlaying(false);
-    sound.play().then(() => setPlaying(true), () => setPlaying(false));
-  };
-  return <IconButton size="sm" label={playing ? 'Stop' : 'Listen'} disabled={!url} icon={playing ? <Pause size={size} fill="currentColor" /> : <Play size={size} fill="currentColor" />} onClick={press} />;
 }
 
 /** Records the microphone. The browser asks for permission the first time. */

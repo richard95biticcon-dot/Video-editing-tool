@@ -1,9 +1,9 @@
 import type { AdHook } from '@cutroom/core';
 import { getAngle } from '@cutroom/core/marketing';
-import { Eye, Frame, Lightbulb, OctagonAlert, Plus, Replace, Sparkles, TriangleAlert, Video, Volume2, VolumeX, X } from 'lucide-react';
+import { Eye, Frame, Lightbulb, OctagonAlert, Plus, Replace, TriangleAlert, Video, Volume2, VolumeX, X } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
-import { Thumb } from '../../../kit';
+import { ClaudeButton, Thumb, useClaudePrice } from '../../../kit';
 import { openSettings } from '../../../state/app';
 import { run, useProject, useProjectStore } from '../../../state/project';
 import { Button, IconButton, Segmented, Spinner, Switch, Tip } from '../../../ui';
@@ -14,7 +14,7 @@ import { familyName } from '../craft/plan';
 import { hookCondition, PARTS, scoreHook, type HookScore } from '../craft/score';
 import { paceOf } from '../craft/script';
 import { countWords, lower, secondsToSay } from '../craft/wording';
-import { addProposals, dropProposal, takeProposal, useProposals, varyHook } from '../flow';
+import { addProposals, dropProposal, takeProposal, useProposals, varyHook, varyPrice } from '../flow';
 import { cardOfHook, givePicture, usableAsset } from '../media/card';
 import { hookDraft } from '../media/draft';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
@@ -62,7 +62,7 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
   const card = cardOfHook(ad, hook);
   const angle = angleOf(ad, hook.angleId);
   const picture = usableAsset(assets, hook.assetId);
-  const stand = useMemo(() => (picture ? null : (matchFootage({ role: 'hook', visual: hook.visual, vo: hook.verbal, shotId: hook.shotId, seconds: 3 }, { assets }, transcripts)[0] ?? null)), [picture, assets, transcripts, hook.visual, hook.verbal, hook.shotId]);
+  const stand = useMemo(() => (picture ? null : (matchFootage({ role: 'hook', visual: hook.visual, vo: hook.verbal, shotId: hook.shotId, seconds: 3 }, { assets, ad: { product: ad.product } }, transcripts)[0] ?? null)), [picture, assets, ad.product, transcripts, hook.visual, hook.verbal, hook.shotId]);
   const shown = useDeferredValue(hook);
   const draft = useMemo(() => hookDraft(project, transcripts, shown, stand && { assetId: stand.asset.id, sourceIn: stand.sourceIn }), [shown, stand, assets, brand, ad.voice, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
   const pace = paceOf(ad.voice.speed);
@@ -117,6 +117,8 @@ function ScoreTab({ hook, score }: { hook: AdHook; score: HookScore }) {
   const angle = angleOf(ad, hook.angleId);
   const pattern = patternOf(hook.patternId);
   const condition = hookCondition(hook, contextFor(ad, angle).facts);
+  const claude = useClaude();
+  const price = useClaudePrice(() => varyPrice(hook));
   const long = score.fix?.part === 'spoken';
   return (
     <div className={css.why}>
@@ -134,7 +136,7 @@ function ScoreTab({ hook, score }: { hook: AdHook; score: HookScore }) {
           );
         })}
       </ul>
-      {score.fix && <p className={css.fix}><Lightbulb size={14} /><span><b>Would help most: </b>{score.fix.text} <button type="button" onClick={() => { setOpen({ tab: 'vary' }); void varyHook(hook, long ? 'shorter' : 'sharper'); }}>Show {long ? 'shorter' : 'sharper'} ones</button></span></p>}
+      {score.fix && <p className={css.fix}><Lightbulb size={14} /><span><b>Would help most: </b>{score.fix.text} <button type="button" onClick={() => { setOpen({ tab: 'vary' }); void varyHook(hook, long ? 'shorter' : 'sharper'); }}>Show {long ? 'shorter' : 'sharper'} ones</button>{claude && ` (${price})`}</span></p>}
       {score.issues.map((issue) => (
         <div key={`${issue.where} ${issue.index} ${issue.ruleId}`} className={css.problem} data-block={issue.severity === 'block' || undefined}>
           {issue.severity === 'block' ? <OctagonAlert size={14} /> : <TriangleAlert size={14} />}
@@ -163,6 +165,7 @@ function VaryTab({ hook }: { hook: AdHook }) {
   const working = useDoing((s) => s.vary);
   const found = useProposals((s) => s[hook.id]);
   const [wish, setWish] = useState('');
+  const price = useClaudePrice(() => varyPrice(hook));
   const context = contextFor(ad, angleOf(ad, hook.angleId));
   const scored = useMemo(() => (found?.drafts ?? []).map((draft) => ({ draft, score: scoreHook(draft, context) })), [found, context]);
   return (
@@ -170,10 +173,11 @@ function VaryTab({ hook }: { hook: AdHook }) {
       <div className={css.directions}>
         {(Object.keys(DIRECTIONS) as Direction[]).map((d) => <button key={d} type="button" disabled={!!working} onClick={() => void varyHook(hook, d)}><b>{DIRECTIONS[d].name}</b><small>{DIRECTIONS[d].about}</small></button>)}
       </div>
+      {claude && <p className={css.quiet}>Claude writes five each time, for {price}.</p>}
       {claude ? (
         <form className={css.wish} onSubmit={(e) => { e.preventDefault(); if (wish.trim()) void varyHook(hook, null, wish); }}>
           <input value={wish} aria-label="How it should change" placeholder="Make it about Sunday mornings" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
-          <Button type="submit" variant="ai" busy={!!working} disabled={!wish.trim()} icon={<Sparkles size={14} />}>Ask</Button>
+          <ClaudeButton type="submit" cost={() => varyPrice(hook)} busy={!!working} disabled={!wish.trim()}>Ask</ClaudeButton>
         </form>
       ) : <p className={css.quiet}>These come from the library. Claude also takes wishes such as "make it about Sunday mornings". <button type="button" onClick={() => openSettings('keys')}>Add a key</button></p>}
       {working?.about === hook.id && <p className={css.working}><Spinner size={12} /><span>{working.label}</span><button type="button" onClick={working.stop}>Stop</button></p>}

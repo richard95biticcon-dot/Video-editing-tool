@@ -20,6 +20,7 @@ import { measure, probe } from './probe';
 import type { MediaCare } from './projects';
 import { sniff } from './sniff';
 import { measureSound } from './sound';
+import { readTones } from './tones';
 import { needsFrames, withFrames } from './webp';
 
 /** Share of the progress bar, and what the person reads when a part did not work. */
@@ -182,6 +183,7 @@ export class Importer implements MediaCare {
         else await this.library.change(projectId, asset.id, (r) => fail(r, 'Cutroom was closed before this file was complete. Import it again.'));
       }
     }
+    void this.lookAgain(projectId, records).catch((error) => console.error('Looking at the pictures failed:', error));
   }
 
   /** Finds out what a file from another computer is, and makes what did not come with it. */
@@ -366,7 +368,22 @@ export class Importer implements MediaCare {
   private async poster(run: Run, source: Source, clear: boolean): Promise<(r: AssetRecord) => void> {
     const name = clear ? 'poster.png' : 'poster.jpg';
     await this.make(run, 'poster', name, 0, (out, options) => this.convert.poster(source, clear, out, options));
-    return (r) => void (r.files.poster = name);
+    const path = join(this.library.folder(run.projectId, run.assetId), name);
+    const seen = source.facts.kind === 'image' ? await readTones(this.convert.ffmpeg, path, source.facts.video!, { signal: run.signal }).catch(() => null) : null;
+    return (r) => {
+      r.files.poster = name;
+      if (seen) r.asset.tones = seen;
+    };
+  }
+
+  /** Pictures that came here before anybody looked at them, one after the other and with everything else going first. */
+  private async lookAgain(projectId: string, records: AssetRecord[]): Promise<void> {
+    for (const { asset, facts, files } of records) {
+      if (asset.kind !== 'image' || asset.tones || !facts?.video || !files.poster || this.liveJob(projectId, asset.id)) continue;
+      const path = join(this.library.folder(projectId, asset.id), files.poster);
+      const seen = await this.pool.run(() => readTones(this.convert.ffmpeg, path, facts.video!), { priority: PRIORITY.analysis }).catch(() => null);
+      if (seen) await this.library.change(projectId, asset.id, (r) => void (r.asset.tones = seen));
+    }
   }
 
   private async cover(run: Run, source: Source): Promise<(r: AssetRecord) => void> {
@@ -479,5 +496,5 @@ function startOver(record: AssetRecord): void {
   record.edition++;
   delete record.problems;
   delete record.clear;
-  for (const field of ['thumbs', 'silences', 'loudness', 'scenes', 'beats', 'bpm', 'repeats', 'voice', 'faces', 'error'] as const) delete record.asset[field];
+  for (const field of ['thumbs', 'silences', 'loudness', 'scenes', 'beats', 'bpm', 'repeats', 'voice', 'faces', 'tones', 'error'] as const) delete record.asset[field];
 }

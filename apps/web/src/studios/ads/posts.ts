@@ -6,7 +6,7 @@ import { getProject, run, runTogether, useProjectStore } from '../../state/proje
 import type { Facts } from './craft/facts';
 import { batchesOf, draftsFor, factsForTable, filledIn, keepOpen, nextDraft, placesFor, sharedWith, type Batch, type Post } from './craft/post';
 import { angleOf, bestWriter, doing, factsFor, goTo, oneStep, type By } from './state';
-import { askForPosts } from './writer/post';
+import { askForPosts, postsCost, type PostWish } from './writer/post';
 
 const knownFor = ({ scriptId }: Batch): Facts => {
   const { ad } = getProject();
@@ -31,13 +31,20 @@ function saidIn({ scriptId, ads }: Batch): string {
   return sentences(timelineWords(project, ads[0]!, useProjectStore.getState().transcripts)).map((s) => s.text).join(' ');
 }
 
-async function byClaude(batch: Batch, signal: AbortSignal): Promise<Record<string, Post>> {
+function wishFor(batch: Batch): PostWish {
   const project = getProject();
   const row = readRow(batch.ads.find((s) => s.row)?.row ?? {});
-  const posts = await askForPosts({
+  return {
     project, places: placesFor(project.ad.platforms), hooks: batch.hooks, said: saidIn(batch), before: batch.ads[0]!.posts ?? {},
     fields: batch.columns.map((name) => ({ name, value: row.get(fieldKey(name)) || 'not known yet' })),
-  }, signal);
+  };
+}
+
+/** What Claude costs for the texts of these ads, roughly, in dollars. */
+export const postsPrice = (sequenceIds: readonly string[]): number => postsCost(batchesOf(getProject(), sequenceIds).map(wishFor));
+
+async function byClaude(batch: Batch, signal: AbortSignal): Promise<Record<string, Post>> {
+  const posts = await askForPosts(wishFor(batch), signal);
   return Object.fromEntries(Object.entries(posts).map(([place, post]) => [place, keepOpen(post, knownFor(batch), batch.columns)]));
 }
 

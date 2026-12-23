@@ -9,8 +9,8 @@ import { api, ApiFailure, mediaUrl } from '../../lib/api';
 import { getProject } from '../../state/project';
 import { openCards } from '../../studios/ads/flow';
 import { findCard, type Card } from '../../studios/ads/media/card';
-import { productPictures } from '../../studios/ads/media/requests';
-import { ACTING, filmsPictures, hasPeople, haveThemSay, lastSpeaker, orderFor, soundsReal, untrueIn, type Saying, type Speaker } from '../../studios/ads/media/speaking';
+import { productPictures, voiceIn } from '../../studios/ads/media/requests';
+import { ACTING, filmsPictures, hasPeople, haveThemSay, lastSpeaker, orderFor, soundsReal, untrueIn, voiceOf, type Saying, type Speaker } from '../../studios/ads/media/speaking';
 import { openScript } from '../../studios/ads/state';
 import { make, modelsFor, pickModel } from '../generate';
 import { REFUSED } from './making';
@@ -99,19 +99,20 @@ export const castingTools = [
     name: 'say_on_camera',
     changes: true,
     description:
-      'In an ad: lets one person say the lines of hooks and beats on camera, and puts each film on its card, where it is picture and voice in one. The person is somebody from a picture (make_person, or a photo of somebody who agreed) or a ready-made presenter. Lines without a recording are spoken by the voice of the ad first; everything is in one price. ' +
+      'In an ad: lets one person say the lines of hooks and beats on camera, and puts each film on its card, where it is picture and voice in one. The person is somebody from a picture (make_person, or a photo of somebody who agreed) or a ready-made presenter. Lines without a recording are spoken first, by the voice of the ad, or by one that can belong to the person when that one cannot; everything is in one price. ' +
       'Use the same person for the whole ad. Somebody who does not exist must never claim to have bought, used or loved the product: let them explain, show and ask instead. On a timeline outside of an ad, use generate with avatar.',
     input: z.object({
       cardIds: z.array(id).min(1).max(40).optional().describe('Hooks and beats. Left out: all picked hooks and beats that have no picture yet.'),
       personId: id.optional().describe('The picture of the person. Left out, with no presenterId: whoever spoke last, or the newest person in the library.'),
       presenterId: z.string().max(200).optional().describe('Instead: somebody from get_presenters.'),
       ownVoice: z.boolean().default(false).describe('Only with presenterId: they speak with the voice that belongs to them, and not with the one of the ad.'),
+      voiceId: z.string().max(200).optional().describe('Only with personId: the voice they speak with, from get_voices. Left out: the one they had before, or one that can belong to them.'),
       acting: z.string().max(1000).optional().describe('Only for a picture: how they talk and move.'),
       aspect: z.enum(SHAPES).default('9:16'),
       modelId: z.string().optional(),
     }),
     title: ({ cardIds }) => (cardIds?.length === 1 ? 'Having a line said on camera' : 'Having the lines said on camera'),
-    async run({ cardIds, personId, presenterId, ownVoice, acting = ACTING, aspect, modelId }, { signal, approve, how }) {
+    async run({ cardIds, personId, presenterId, ownVoice, voiceId, acting = ACTING, aspect, modelId }, { signal, approve, how }) {
       const { ad, assets } = getProject();
       const speaker: Speaker | null = presenterId ? { kind: 'ready', id: presenterId } : personId ? { kind: 'picture', id: personId } : lastSpeaker(assets);
       if (!speaker) throw new ApiFailure('not_found', 'There is nobody yet who could say it.', 'Call make_person first, or choose somebody with get_presenters.', 404);
@@ -119,8 +120,11 @@ export const castingTools = [
       const cards = cardsFor(cardIds);
       if (!cards.length) return 'Every hook and beat has a picture already. Name those that should be said on camera in cardIds.';
       const film = modelThat('avatar', speaker.kind === 'picture' ? filmsPictures : hasPeople, modelId);
-      const voices = modelsFor('voiceover').filter((m) => m.available && soundsReal(m));
-      const saying: Saying = { speaker, film, voice: voices.find((m) => m.id === ad.voice.model) ?? voices[0] ?? null, ownVoice, acting, aspect };
+      const able = modelsFor('voiceover').filter((m) => m.available && soundsReal(m));
+      const voice = able.find((m) => m.id === ad.voice.model) ?? able[0] ?? null;
+      const known = voice ? await api.voices(voice.provider, getProject().id).catch(() => []) : [];
+      const theirs = voice && (speaker.kind === 'picture' ? voiceOf(assets[speaker.id]!, voice, known, assets, voiceId) : { id: voiceIn(voice), why: null });
+      const saying: Saying = { speaker, film, voice, voiceId: theirs?.id ?? null, ownVoice, acting, aspect };
       const orders = cards.flatMap((card) => orderFor(card, saying, assets) ?? []);
       if (!orders.length) throw new ApiFailure('invalid', 'There is nothing to say on these cards, or nothing to say it with.', 'They need words, and a recording or a service that makes voices.', 422);
       const untrue = untrueIn(orders.map((o) => o.card), ad.platforms);
@@ -133,6 +137,7 @@ export const castingTools = [
       return [
         ...films.map(({ card, made }) => `${card.name} (${card.id}): being filmed, job ${made.jobId}. It goes on its card when it is ready.`),
         ...left.map((card) => `${card.name} (${card.id}): ${card.vo.trim() ? 'did not start' : 'has no words'}.`),
+        ...(theirs?.why === 'suits' ? [`The voice of the ad can hardly belong to them, so ${known.find((v) => v.id === theirs.id)?.name ?? theirs.id} speaks. Say so. Another one: voiceId.`] : []),
         'A film takes a few minutes. Use wait_for_media when you need it to go on.',
       ].join('\n');
     },

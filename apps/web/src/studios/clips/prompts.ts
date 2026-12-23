@@ -22,6 +22,8 @@ You get the transcript as numbered lines: [number] time, speaker, words. Notes i
 How to point at a moment
 - "from" and "to" are the numbers of its first and last line, both included. The video is cut exactly there, so choose them as carefully as an editor would.
 - Use only line numbers that are in the transcript. The clip plays everything in between: you cannot leave lines out or change their order.
+- Do not begin on a line that points back, such as "I want to go back to something you said earlier", nor on a long question when the answer makes sense without it: begin with the answer.
+- A loud reaction right after the last line stays in by itself, so end on the line that earns it. When somebody answers that line in a few words ("No way."), end on the answer instead. When the story turns out a few lines later, take that in as well, as far as the length allows.
 - "open_on" is the number of a line inside the moment that is stronger than its first line. It is played first as a teaser, then the moment runs from its beginning. Give it only when the moment starts slowly and the line makes people want to know how it got there. Otherwise null.
 
 What makes a moment worth posting, and how much it counts

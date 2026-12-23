@@ -17,6 +17,7 @@ import { GoOverHost } from './editor/panels/captions/GoOver';
 import { ShorterHost } from './editor/shorter/ShorterDialog';
 import { TableHost } from './editor/table/TableDialog';
 import { VersionsHost } from './editor/versions/VersionsDialog';
+import { WhoHost } from './editor/who/WhoDialog';
 import { ForeignHost } from './foreign/OpenTimeline';
 import { AssetPicker } from './kit';
 import { MacroWindows } from './macros';
@@ -108,6 +109,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <DubHost />
       <PaperHost />
       <CamerasHost />
+      <WhoHost />
       <CoverHost />
       <VersionsHost />
       <TableHost />

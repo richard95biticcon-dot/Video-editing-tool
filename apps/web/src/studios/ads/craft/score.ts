@@ -4,7 +4,7 @@
  */
 import { checkCompliance, type Awareness, type ComplianceFinding } from '@cutroom/core/marketing';
 import type { Facts } from './facts';
-import { conditionOf, patternOf, type Condition } from './patterns';
+import { conditionOf, isFreeLine, patternOf, type Condition } from './patterns';
 import { countWords, keywords, overlap, sameLine, secondsToSay, upper } from './wording';
 
 export interface HookText {
@@ -96,12 +96,15 @@ export function hookIssues(hook: HookText, platforms: readonly string[]): Compli
   return checkCompliance([{ text: hook.verbal, where: 'Voice' }, { text: hook.onScreen, where: 'Text on screen' }], platforms);
 }
 
+/** The line of its pattern that it is, or all of them once the words have been rewritten. */
+const linesOf = (hook: HookText): number[] => (lineOf(hook) >= 0 ? [lineOf(hook)] : (patternOf(hook.patternId)?.verbal ?? []).map((_, i) => i));
+
+/** Whether its words need nobody in particular and no proof in the picture. Rewritten ones get the benefit of the doubt when the pattern has such a line. */
+export const isFree = (hook: HookText, facts: Facts): boolean => !patternOf(hook.patternId) || linesOf(hook).some((line) => isFreeLine(hook.patternId!, line, facts));
+
 export function hookCondition(hook: HookText, facts: Facts): Condition | null {
-  const lines = patternOf(hook.patternId)?.verbal.length ?? 0;
-  const line = lineOf(hook);
-  if (line >= 0) return conditionOf(hook.patternId, line, facts);
   // Rewritten words may say anything, so the strictest condition of the pattern stands.
-  const all = Array.from({ length: lines }, (_, i) => conditionOf(hook.patternId, i, facts)).filter((c) => c !== null);
+  const all = linesOf(hook).map((line) => conditionOf(hook.patternId, line, facts)).filter((c) => c !== null);
   return all.find((c) => c.by === 'business') ?? all.find((c) => c.by === 'person') ?? all[0] ?? null;
 }
 

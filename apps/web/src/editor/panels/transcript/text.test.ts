@@ -49,6 +49,15 @@ describe('layOut', () => {
     expect(after.slice(1).map((p) => p.parts.map((x) => (isRun(x) ? x.text : '')))).toEqual(before.slice(1).map((p) => p.parts.map((x) => (isRun(x) ? x.text : ''))));
   });
 
+  it('tells a laugh from a pause, for as long as it is in the edit', () => {
+    const words = say('He bought two. | | No way. | Really.');
+    const gapsOf = (list: SpokenWord[]) => layOut(list, { a: { words, reactions: [{ start: 1.5, end: 2.4 }] } }, 0.7).flatMap((p) => p.parts.filter((x) => !isRun(x)));
+    expect(gapsOf(words)).toEqual([{ after: 2, seconds: expect.closeTo(0.9) as number, reaction: true }, { after: 4, seconds: expect.closeTo(1.1) as number }]);
+    // Its words are still far apart in the recording, but no longer in the edit.
+    const tight = words.map((w, i) => ({ ...w, start: w.start - (i > 2 ? 1.3 : 0), end: w.end - (i > 2 ? 1.3 : 0) }));
+    expect(gapsOf(tight)[0]).toEqual({ after: 2, seconds: expect.closeTo(0.8) as number });
+  });
+
   it('gives a line that is heard twice two paragraphs with their own keys', () => {
     const words = say('We nearly lost it.');
     const twice = [...words, ...words.map((w) => ({ ...w, start: w.start + 5, end: w.end + 5 }))];

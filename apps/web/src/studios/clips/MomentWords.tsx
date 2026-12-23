@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { saveFix } from '../../editor/panels/transcript/fixes';
 import { FindBar, useFind } from '../../editor/panels/transcript/Find';
+import { useNames } from '../../editor/panels/transcript/Speakers';
 import { doubtsIn, sameElsewhere, spanOf, textOf, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
 import { Words, type WordsHandle } from '../../editor/panels/transcript/Words';
 import wordsCss from '../../editor/panels/transcript/words.module.css';
@@ -11,7 +12,7 @@ import { endLive, run, useProject } from '../../state/project';
 import { Button, IconButton, Tip } from '../../ui';
 import { mark, openOn, setEdge, trim } from './edits';
 import { plain } from './finder';
-import type { Line } from './moments';
+import { endAt, type Line } from './moments';
 import { seekStage, stageClock } from './playback';
 import css from './studio.module.css';
 
@@ -21,6 +22,7 @@ export function MomentWords({ asset, moment, words, lines, className }: { asset:
   const [selection, setSelection] = useState<Span | null>(null);
   const view = useRef<WordsHandle>(null);
   const find = useFind(words, (span) => view.current?.reveal(span.from));
+  const { names, form } = useNames(words);
 
   const chosen = moment && spanOf(words, moment.start, moment.end);
   const opening = moment?.opening && spanOf(words, moment.opening.start, moment.opening.end);
@@ -50,13 +52,15 @@ export function MomentWords({ asset, moment, words, lines, className }: { asset:
         onSelect={setSelection}
         onWord={(at) => words[at] && seekStage(words[at].start)}
         marks={marks}
+        names={names}
         fix={{ others: (span) => sameElsewhere(words, span).length, save: (span, text, everywhere) => saveFix(words, span, text, everywhere) }}
         grips={moment && chosen ? {
           span: chosen, onDone: endLive,
-          onMove: (edge, at) => words[at] && trim(moment.id, edge, words[at][edge], lines),
+          onMove: (edge, at) => words[at] && trim(moment.id, edge, edge === 'end' ? endAt(lines, words[at].end) : words[at].start, lines),
         } : undefined}
       />
-      {selection ? <Selected {...{ asset, moment, words, lines, selection }} onDone={() => setSelection(null)} /> : <p className={css.tip}>Drag over words to mark a moment. Double-click a word to correct it.</p>}
+      {selection ? <Selected {...{ asset, moment, words, lines, selection }} onDone={() => setSelection(null)} /> : <p className={css.tip}>Drag over words to mark a moment. Double-click a word to correct it, click a name to change it.</p>}
+      {form}
     </section>
   );
 }
@@ -81,7 +85,7 @@ function Selected({ asset, moment, words, lines, selection, onDone }: { asset: A
       {moment && (
         <>
           <Button size="sm" disabled={start >= moment.end - 1} onClick={act(() => setEdge(moment.id, 'start', start, lines))}>Start here</Button>
-          <Button size="sm" disabled={end <= moment.start + 1} onClick={act(() => setEdge(moment.id, 'end', end, lines))}>End here</Button>
+          <Button size="sm" disabled={end <= moment.start + 1} onClick={act(() => setEdge(moment.id, 'end', endAt(lines, end), lines))}>End here</Button>
           {inside && <Tip label="Plays these words first, as a teaser"><Button size="sm" onClick={act(() => openOn(moment.id, { start, end }))}>Open on this</Button></Tip>}
           <Tip label="Shows these words on screen at the start"><Button size="sm" onClick={act(() => void run('set_candidate', { candidateId: moment.id, headline: plain(text).slice(0, 120) }))}>As headline</Button></Tip>
         </>

@@ -14,7 +14,7 @@ import { exactFps } from './time';
 import { allClips, clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import { differsIn, followedBy, followersOf, settingNames, titleStyles } from './titleStyles';
 import type { Transcripts } from './commands';
-import { sentences, timelineWords } from './transcripts';
+import { sentences, timelineReactions, timelineWords, type Range } from './transcripts';
 import type { Asset, Clip, Feedback, Project, Sequence, TranscriptWord } from './types';
 
 const num = (n: number, digits = 2) => String(Math.round(n * 10 ** digits) / 10 ** digits);
@@ -315,30 +315,36 @@ export function describeProduct(project: Project): string {
   return lines.length ? lines.join('\n') : 'No product details yet.';
 }
 
-/** A transcript in numbered sentences. Word numbers are what cut_words takes. */
-export function describeTranscript(words: (TranscriptWord & { index?: number })[], opts: { wordNumbers?: boolean } = {}): string {
+/** A transcript in numbered sentences, and what is heard between them. Word numbers are what cut_words takes. */
+export function describeTranscript(words: (TranscriptWord & { index?: number })[], { wordNumbers, reactions = [] }: { wordNumbers?: boolean; reactions?: readonly Range[] } = {}): string {
   let offset = 0;
-  return sentences<TranscriptWord & { index?: number }>(words)
-    .map((s) => {
-      const first = s.words[0]!.index ?? offset;
-      const last = s.words[s.words.length - 1]!.index ?? offset + s.words.length - 1;
-      const text = opts.wordNumbers ? s.words.map((w, i) => `${w.index ?? offset + i}:${w.text.trim()}`).join(' ') : s.text;
-      offset += s.words.length;
-      return `[${num(s.start)}-${num(s.end)}] w${first}-${last}${s.speaker ? ` ${s.speaker}` : ''}: ${text}`;
-    })
-    .join('\n');
+  const said = sentences<TranscriptWord & { index?: number }>(words).map((s) => {
+    const first = s.words[0]!.index ?? offset;
+    const last = s.words[s.words.length - 1]!.index ?? offset + s.words.length - 1;
+    const text = wordNumbers ? s.words.map((w, i) => `${w.index ?? offset + i}:${w.text.trim()}`).join(' ') : s.text;
+    offset += s.words.length;
+    return { at: s.start, line: `[${num(s.start)}-${num(s.end)}] w${first}-${last}${s.speaker ? ` ${s.speaker}` : ''}: ${text}` };
+  });
+  const heard = reactions.map(({ start, end }) => ({ at: start, line: `[${num(start)}-${num(end)}] no words: a laugh, a cheer or a clap` }));
+  return [...said, ...heard].sort((a, b) => a.at - b.at).map(({ line }) => line).join('\n');
 }
 
 export function describeSpoken(project: Project, seq: Sequence, transcripts: Transcripts, opts: { wordNumbers?: boolean } = {}): string {
   const words = timelineWords(project, seq, transcripts);
   if (!words.length) return 'Nothing spoken on this sequence has a transcript yet.';
+  const heard = timelineReactions(project, seq, transcripts);
   // Numbers are per media file, so say which file each run of words comes from.
   const out: string[] = [];
   let run: typeof words = [];
-  const flush = () => { if (run.length) out.push(`media ${run[0]!.assetId}:`, describeTranscript(run, opts)); run = []; };
+  let from = 0;
+  const flush = (to = Infinity) => {
+    if (run.length) out.push(`media ${run[0]!.assetId}:`, describeTranscript(run, { ...opts, reactions: heard.filter((r) => r.assetId === run[0]!.assetId && r.start >= from && r.start < to) }));
+    run = [];
+    from = to;
+  };
   for (const w of words) {
     const previous = run[run.length - 1];
-    if (previous && previous.assetId !== w.assetId) flush();
+    if (previous && previous.assetId !== w.assetId) flush(w.start);
     run.push(w);
   }
   flush();

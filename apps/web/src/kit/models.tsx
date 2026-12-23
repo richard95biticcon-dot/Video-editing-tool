@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from
 import { create } from 'zustand';
 import { estimate, make, modelsFor, useModels, type Made, type MakeOptions, type MakeRequest } from '../ai/generate';
 import { api, type ApiFailure } from '../lib/api';
-import { cx, money } from '../lib/format';
+import { cx, list, money } from '../lib/format';
 import { openSettings, showError, useApp } from '../state/app';
 import { perProject, placeNow } from '../state/perProject';
 import { useProjectStore } from '../state/project';
@@ -27,11 +27,11 @@ const wholePrice = (model: ModelInfo): string => [priceTag(model), !model.free &
 /** Offers the way to a key when nothing for this job has one. */
 export function NeedsKey({ capability, children }: { capability: Capability; children?: ReactNode }) {
   const models = useModels(capability);
-  const names = [...new Set(models.map((m) => providerName(m.provider)))];
+  const names = [...new Set(models.filter((m) => !m.free).map((m) => providerName(m.provider)))];
   return (
     <div className={css.needsKey}>
       <KeyRound size={14} />
-      <p>{children ?? 'This needs a key.'} {names.length > 0 && `Works with ${names.join(' or ')}.`}</p>
+      <p>{children ?? 'This needs a key.'} {names.length > 0 && `Works with ${list(names, 'or')}.`}</p>
       <Button size="sm" variant="ai" onClick={() => openSettings('keys')}>Add a key</Button>
     </div>
   );
@@ -81,7 +81,7 @@ function Setting({ param: p, model, value, onChange }: { param: ModelParam; mode
 /** The model that will run for this choice, or null when none can. */
 export function useModel(capability: Capability, modelId: string | null, fits: (model: ModelInfo) => boolean = () => true): ModelInfo | null {
   const models = useModels(capability).filter(fits);
-  return models.find((m) => m.id === modelId) ?? models.find((m) => m.available) ?? null;
+  return models.find((m) => m.id === modelId && m.available) ?? models.find((m) => m.available) ?? null;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -151,7 +151,7 @@ export function VoicePicker({ provider, modelId, value, onChange }: { provider?:
       <div className={css.voices}>
         {!voices && !error && <Spinner />}
         {!voices && error && <p className={css.quiet}>{error}</p>}
-        {voices && !shown.length && <p className={css.quiet}>{voices.length ? 'No voice sounds like that.' : 'No voices yet. Add a key for ElevenLabs or OpenAI in settings.'}</p>}
+        {voices && !shown.length && <p className={css.quiet}>{voices.length ? 'No voice sounds like that.' : <>No voices yet. They need a key, for example of ElevenLabs or OpenAI. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></>}</p>}
         {shown.slice(0, 80).map((v) => (
           <div key={`${v.provider}/${v.id}`} className={css.voice} data-on={v.id === value || undefined}>
             <Tip label={v.previewUrl ? (playing === v.id ? 'Stop' : 'Listen') : 'This voice has no preview'}>
@@ -163,6 +163,18 @@ export function VoicePicker({ provider, modelId, value, onChange }: { provider?:
             </button>
           </div>
         ))}
+      </div>
+    </Popover>
+  );
+}
+
+/** Stands where a voice is chosen as long as there is only the free one. */
+export function FreeVoice() {
+  return (
+    <Popover width={300} trigger={<button type="button" className={css.voiceButton}><span>This computer's voice</span><small>Free, for trying out</small></button>}>
+      <div className={css.freeVoice}>
+        <p>It says every line for free, so the timing is right from the start. It sounds like a machine: replace it before you publish.</p>
+        <NeedsKey capability="voiceover">Real voices need a key.</NeedsKey>
       </div>
     </Popover>
   );
@@ -256,6 +268,19 @@ export function PricedButton({ requests, start, children, disabled, why, ...rest
   );
   const tip = reason ?? quote.explain;
   return tip ? <Tip label={tip}><span className={cx(css.tipWrap, rest.block && css.wide)}>{button}</span></Tip> : button;
+}
+
+/** "about 3¢": what Claude costs for something, worked out again when another model is chosen. The exact sum is known afterwards. Empty when there is nothing to do. */
+export function useClaudePrice(cost: () => number): string {
+  useApp((s) => s.settings?.claudeModel);
+  const usd = cost();
+  return !usd ? '' : usd < 0.01 ? money(usd) : `about ${money(usd)}`;
+}
+
+/** Lets Claude do something. Pressing it is the go-ahead for the price on it. */
+export function ClaudeButton({ cost, children, ...rest }: ButtonProps & { cost: () => number }) {
+  const price = useClaudePrice(cost);
+  return <Button variant="ai" icon={<Sparkles size={rest.size === 'sm' ? 13 : 14} />} title={price ? `Costs ${price} with your Claude key` : undefined} {...rest}>{children}{price && <span className={css.price}>{price}</span>}</Button>;
 }
 
 /** Starts a generation. Shows what it will cost, and pressing it is the go-ahead for that price. */

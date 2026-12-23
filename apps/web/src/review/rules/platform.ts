@@ -1,11 +1,12 @@
 /** Does the file suit the places it is meant for? */
-import { ASPECTS, aspectOf, placementsFor, timelinesOf } from '@cutroom/core';
+import { ASPECTS, aspectOf, clipEnd, placementsFor, timelinesOf } from '@cutroom/core';
 import { PLATFORMS, type Placement, type Platform } from '@cutroom/core/marketing';
 import { clock } from '../../lib/format';
+import type { Edit } from '../../state/project';
 import { appName, type Context, type Rule } from '../context';
 import type { Finding } from '../finding';
 import { lasts, listed, quote } from '../say';
-import { freeSpot, onScreenText } from './titles';
+import { onScreenText } from './titles';
 
 /** Instagram takes longer Reels, but does not show them to people who do not follow the account yet. */
 const REEL_SECONDS = 180;
@@ -16,9 +17,9 @@ interface Destination {
   slots: Placement[];
 }
 
-/** The platforms this video is for, with the slots that take its shape. */
+/** The platforms this video is for, with the slots that take its shape. A normal post only goes where such posts are shown. */
 function destinations(c: Context): Destination[] {
-  const fitting = placementsFor(c.seq, c.platforms);
+  const fitting = placementsFor(c.seq, c.platforms).filter((p) => c.ad || p.posts || p.id === c.seq.placement);
   const chosen = fitting.find((p) => p.id === c.seq.placement);
   return PLATFORMS.filter((p) => (chosen ? p.placements.includes(chosen) : c.platforms.includes(p.id))).map((platform) => ({ platform, slots: chosen ? [chosen] : platform.placements.filter((p) => fitting.includes(p)) }));
 }
@@ -72,7 +73,7 @@ const ASKS = /\b(?:shop|buy|order|get (?:yours|it|one|started|my|the)|grab|try (
 const CLOSING = 6;
 
 const callToAction: Rule = (c) => {
-  if (c.project.kind !== 'ad') return [];
+  if (!c.ad) return [];
   const from = c.seconds(c.end) - CLOSING;
   const said = c.words.filter((w) => w.end > from).map((w) => w.text).join(' ');
   const asks = c.shown.some(({ clip }) => clip.beat === 'cta') || c.words.some((w) => c.seq.tracks.some((t) => t.clips.some((clip) => clip.id === w.clipId && clip.beat === 'cta')));
@@ -81,10 +82,14 @@ const callToAction: Rule = (c) => {
   const planned = script?.beats.find((b) => b.role === 'cta')?.overlay.trim();
   const text = planned || 'Shop now';
   const duration = Math.min(3, c.seconds(c.end));
-  const y = freeSpot(c, 0.08, c.end - Math.round(duration * c.rate), c.end, [0.24, 0]);
+  const at = Math.max(0, c.seconds(c.end) - duration);
+  // On a closing card the button gets its place among the other things there.
+  const card = c.shown.findLast(({ clip }) => clip.kind === 'solid' && clipEnd(clip) === c.end && c.seconds(clip.duration) >= duration);
   return [{
     id: 'no-cta', severity: 'problem', area: 'platform', title: 'The ad does not ask for anything', at: Math.max(0, from), detail: 'Nobody is told what to do next, neither in words nor on screen. End on one clear step.',
-    ...c.fix(`Add ${quote(text, 28)}`, [{ name: 'add_text', input: { text, at: Math.max(0, c.seconds(c.end) - duration), duration, y, preset: 'button', beat: 'cta' } }]),
+    ...c.fix(`Add ${quote(text, 28)}`, [
+      { name: 'add_text', input: { text, at, duration, preset: 'button', beat: 'cta' } }, ...(card ? [{ name: 'arrange_shot', input: { at: c.seconds(card.clip.start) } } satisfies Edit] : []),
+    ], card ? [card.track] : []),
   }];
 };
 
@@ -93,7 +98,7 @@ const amount = (price: string): number => Number(price.replace(/[^\d.,]/g, '').r
 
 const prices: Rule = (c) => {
   const { product } = c.project.ad;
-  if (c.project.kind !== 'ad' || !product.price.match(PRICE)) return [];
+  if (!c.ad || !product.price.match(PRICE)) return [];
   const known = [product.price, product.offer, product.description, ...product.proof.map((p) => p.text)].flatMap((text) => text.match(PRICE) ?? []).map(amount);
   return onScreenText(c).flatMap(({ clip, text }): Finding[] => {
     const wrong = (text.match(PRICE) ?? []).find((price) => !known.includes(amount(price)));

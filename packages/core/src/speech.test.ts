@@ -4,10 +4,10 @@ import { makeAsset, makeClip, makeProject, makeSequence } from './defaults';
 import { Editor } from './commands/testing';
 import { scenesOf, speakers } from './floor';
 import { reframe } from './reframe';
-import { captionHeight, keepSafe, safeArea } from './safe';
+import { areaFor, captionHeight, keepSafe, runsAsAd, safeArea, type SafeArea } from './safe';
 import { clipEnd } from './timeline';
-import { audibleClips, correctedWords, respell, snapToSentences, wordFinder } from './transcripts';
-import type { FaceBox, TranscriptWord } from './types';
+import { audibleClips, correctedWords, lineFrom, respell, snapToSentences, withReaction, wordFinder } from './transcripts';
+import type { ClipCandidate, FaceBox, TranscriptWord } from './types';
 
 const words = (text: string, step = 0.4): TranscriptWord[] => text.split(' ').map((t, i) => ({ text: t, start: i * step, end: i * step + step * 0.8 }));
 const said = (list: { text: string }[]) => list.map((w) => w.text).join(' ');
@@ -77,6 +77,20 @@ describe('clip edges', () => {
   it('leaves times alone when no sentence edge is near', () => {
     expect(snapToSentences(words('one two three.'), 40, 50)).toEqual({ start: 40, end: 50 });
   });
+  it('ends after the laugh a sentence gets, and not after one that comes later', () => {
+    const spoken = words('And he came back. No way.').map((w, i) => (i > 3 ? { ...w, start: w.start + 3, end: w.end + 3 } : w));
+    const laugh = { start: 1.8, end: 2.8 };
+    expect(snapToSentences(spoken, 0.1, 1.4, [laugh])).toEqual({ start: 0, end: 2.8 });
+    expect(snapToSentences(spoken, 0.1, 1.4, [{ start: 3.4, end: 4 }]).end).toBeCloseTo(1.52);
+    expect(withReaction(1.5, [{ start: 1.8, end: 9 }])).toBeCloseTo(4.8);
+  });
+  it('knows the line that is said from a place on, as it was corrected', () => {
+    const spoken = { assetId: 'a', words: words('First thought here. The best part starts now.', 0.5) };
+    const project = { ...makeProject('Test', 'edit'), fixes: { 'a:5': 'thing' } };
+    expect(lineFrom(project, spoken, 1.5)).toBe('The best thing starts now.');
+    expect(lineFrom(project, spoken, 2.1)).toBe('best thing starts now.');
+    expect(lineFrom(project, spoken, 99)).toBe('');
+  });
 });
 
 describe('safe areas', () => {
@@ -88,6 +102,22 @@ describe('safe areas', () => {
   });
   it('uses the chosen placement alone', () => {
     expect(safeArea({ ...seq, placement: 'meta-stories' }, ['meta'])!.bottom).toBeCloseTo(384 / 1920);
+  });
+  it('leaves more of a normal post visible than of an ad', () => {
+    const [ad, post] = [false, true].map((posts) => safeArea(seq, ['instagram', 'tiktok', 'youtube'], posts)!) as [SafeArea, SafeArea];
+    expect(post.bottom).toBeLessThan(ad.bottom - 0.1);
+    expect(post.placements.map((p) => p.id)).toEqual(['ig-reels', 'tiktok-spark', 'yt-shorts']);
+    // Nothing lies over a wide video while it plays.
+    expect(safeArea({ ...seq, width: 1920, height: 1080 }, ['youtube'], true)).toEqual({ top: 0.05, bottom: 0.05, left: 0.05, right: 0.05, placements: [] });
+  });
+  it('knows an ad from a post', () => {
+    const [ads, clips] = [makeProject('Ads', 'ad'), makeProject('Clips', 'clip')];
+    expect([runsAsAd(ads, seq), runsAsAd(clips, seq)]).toEqual([true, false]);
+    // What somebody says counts, then what it was made from.
+    expect([runsAsAd(ads, { ...seq, runsAs: 'post' }), runsAsAd(clips, { ...seq, runsAs: 'ad' })]).toEqual([false, true]);
+    expect(runsAsAd(clips, { ...seq, variant: { scriptId: 's', aspect: '9:16', version: 1 } })).toBe(true);
+    const cut = { ...ads, clip: { ...ads.clip, candidates: [{ sequenceId: seq.id } as ClipCandidate] } };
+    expect([runsAsAd(cut, seq), runsAsAd(cut, { ...seq, id: 'seq_copy', madeFrom: seq.id }), runsAsAd(cut, { ...seq, id: 'seq_other' })]).toEqual([false, false, true]);
   });
   it('moves things only as far as needed', () => {
     const area = safeArea(seq, ['meta'])!;
@@ -135,7 +165,7 @@ describe('captions', () => {
     e.run('add_clip', { assetId: 'ast_voice', at: 0 });
     e.run('add_captions', { preset: 'punch' });
     const track = () => e.seq.tracks.find((t) => t.role === 'captions')!;
-    const area = safeArea(e.seq, ['instagram', 'tiktok', 'youtube']);
+    const area = areaFor(e.project, e.seq);
     expect(track().captionStyle!.y).toBeLessThanOrEqual(0.5 - area!.bottom - captionHeight(track().captionStyle!, e.seq) / 2 + 0.001);
     const [first] = track().clips;
     const before = first!.caption!.words.map((w) => w.text);

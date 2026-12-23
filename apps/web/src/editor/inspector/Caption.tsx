@@ -1,10 +1,10 @@
 /** Captions: the words of one, and the style of one or of all of them. */
-import { CAPTION_ANIMATIONS, CAPTION_PRESETS, captionPreset, clipEnd, exactFps, findClip, wordsText, type CaptionStyle, type Clip } from '@cutroom/core';
+import { CAPTION_ANIMATIONS, CAPTION_PRESETS, brandedCaptions, captionPreset, clipEnd, exactFps, findClip, wordsText, type CaptionStyle, type Clip } from '@cutroom/core';
 import { LayoutTemplate, Merge, Scissors } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CaptionSample } from '../../kit';
 import { SaveThis } from '../../shelf';
-import { endLive, getSequence, liveEdit, run, useSequence, type Edit } from '../../state/project';
+import { endLive, getSequence, liveEdit, run, useProject, useSequence, type Edit } from '../../state/project';
 import { seek, useTransport } from '../../state/transport';
 import { Button, NumberField, Popover, Segmented, TextArea } from '../../ui';
 import { Actions, ColorRow, Line, SelectRow, SliderRow, plain, useSource, type Bind, type Value } from './fields';
@@ -153,10 +153,11 @@ function WordsAtOnce({ style }: { style: CaptionStyle }) {
 function Presets({ onPick }: { onPick: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [over, setOver] = useState('');
+  const brand = useProject((p) => p.brand);
   return (
     <Popover open={open} onOpenChange={setOpen} side="left" width={348} trigger={<Button size="sm" icon={<LayoutTemplate size={13} />}>Styles</Button>}>
       <div className={css.presets}>
-        {CAPTION_PRESETS.map(({ id, name, use, style }) => (
+        {CAPTION_PRESETS.map(({ id, name, use }) => ({ id, name, use, style: brandedCaptions(id, brand) })).map(({ id, name, use, style }) => (
           <button
             key={id}
             type="button"

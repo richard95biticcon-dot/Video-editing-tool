@@ -1,13 +1,13 @@
 import type { Audience, Product, ProofPoint } from '@cutroom/core';
 import type { Awareness } from '@cutroom/core/marketing';
-import { ClipboardPaste, ExternalLink, Link2, PenLine, Plus, Trash2, Upload, UserPlus } from 'lucide-react';
+import { ClipboardPaste, ExternalLink, FolderOpen, Link2, PenLine, Plus, Trash2, Upload, UserPlus } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { BrandButton } from '../../../brandkit';
 import { useDrop } from '../../../kit';
 import { cx } from '../../../lib/format';
 import { YourProducts } from '../../../shelf';
 import { endLive, liveEdit, run } from '../../../state/project';
-import { pickAndImport, reportImport } from '../../../state/uploads';
+import { MEDIA_TYPES, pickAndImport, reportImport } from '../../../state/uploads';
 import { Button, Dialog, IconButton, Menu, Select, TextArea, Tip } from '../../../ui';
 import type { ProductField } from '../craft/angles';
 import { unlocks } from '../craft/hooks';
@@ -15,9 +15,9 @@ import { spokenName } from '../craft/wording';
 import { EditText, useCursor } from '../parts/EditText';
 import { Lines } from '../parts/Lines';
 import { StageScale } from '../parts/Stage';
-import { addPictures, readLink, readText } from '../reading';
+import { readLink, readText, sortIn } from '../reading';
 import { factsFor, setOpen, useAd, useDoing, useOpen } from '../state';
-import { Pictures } from './Pictures';
+import { EVERYTHING, Pictures } from './Pictures';
 import css from './product.module.css';
 
 type TextField = 'name' | 'callIt' | 'url' | 'category' | 'description' | 'price' | 'offer';
@@ -56,7 +56,13 @@ export function ProductStep() {
 // The first minute
 
 function Start({ onType }: { onType: () => void }) {
-  const { over, target } = useDrop({ kinds: ['image', 'video'], onAssets: (ids) => addPictures(ids) });
+  const begin = (ids: string[]) => {
+    if (!ids.length) return;
+    sortIn(ids);
+    onType();
+  };
+  const { over, target } = useDrop({ kinds: EVERYTHING, onAssets: begin });
+  const choose = (folder: boolean) => void pickAndImport({ folder, multiple: true, accept: MEDIA_TYPES }).then((files) => begin(files.map((a) => a.id)), reportImport);
   return (
     <div className={cx(css.start, over && css.over)} {...target}>
       <div>
@@ -70,11 +76,16 @@ function Start({ onType }: { onType: () => void }) {
             <strong>Type it in</strong>
             <span>No page yet? A name and what it does are enough to begin.</span>
           </button>
-          <button type="button" onClick={() => void pickAndImport({ multiple: true, accept: 'image/*,video/*' }).then((a) => a.length && addPictures(a.filter((x) => x.kind === 'image').map((x) => x.id))).then(onType, reportImport)}>
-            <Upload size={16} />
-            <strong>Start with pictures or footage</strong>
-            <span>Drop them anywhere here, whole folders too.</span>
-          </button>
+          <Menu trigger={(
+            <button type="button">
+              <Upload size={16} />
+              <strong>Start with what you have</strong>
+              <span>Photos, films, your logo, music. Drop them anywhere here, a whole folder too, and they are sorted.</span>
+            </button>
+          )} entries={[
+            { label: 'Choose files', icon: <Upload size={14} />, run: () => choose(false) },
+            { label: 'Choose a folder', icon: <FolderOpen size={14} />, run: () => choose(true) },
+          ]} />
         </div>
         <small>None of this needs a key. The page is read by this computer.</small>
       </div>

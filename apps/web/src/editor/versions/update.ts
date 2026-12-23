@@ -1,5 +1,5 @@
 /** Brings what was changed in one timeline into the others that belong to it. The work itself is the edit `update_versions`. */
-import { allClips, clipSource, CommandError, exactFps, openingEnd, runCommand, sameShape, sequenceDuration, versionsOf, type Project, type Sequence, type Version } from '@cutroom/core';
+import { allClips, clipSource, CommandError, exactFps, holdsWork, openingEnd, runCommand, sameShape, sequenceDuration, versionsOf, type Project, type Sequence, type Version } from '@cutroom/core';
 import { ensureFaces } from '../../ai/actions';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
@@ -13,6 +13,11 @@ const kindOf = (seqs: readonly Sequence[]): string => (seqs.every((s) => s.varia
 export const countOf = (seqs: readonly Sequence[]): string => plural(seqs.length, kindOf(seqs));
 /** What the buttons say that open the dialog: "Update the other 5 ads". */
 export const updateLabel = (seqs: readonly Sequence[]): string => (seqs.length > 1 ? `Update the other ${countOf(seqs)}` : seqs.length ? `Update the other ${kindOf(seqs)}` : 'Update the others');
+
+/** Whether an update would replace somebody's work. Null when nobody knows. */
+export const holds = ({ seq, part }: Version): boolean | null => holdsWork(seq, part ?? 'body');
+/** Those that are marked before anybody has said anything. Work by hand is only ever replaced by somebody who marks it. */
+export const takenAnyway = (v: Version): boolean => v.expected && holds(v) === false;
 
 export interface Outcome {
   /** Seconds of its own opening that stay. */

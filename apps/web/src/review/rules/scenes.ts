@@ -1,12 +1,12 @@
 /** What is written on a scene is judged like a title, by where it comes out in the film. And wherever words stand, no two of them may lie on each other. */
-import { captionHeight, cardFields, cardGround, clearOf, clipEnd, groundUnder, hides, keepSafe, overlap, readyScene, sceneSeconds, sourceSpan, stickerOf, type Box, type Clip, type Sequence } from '@cutroom/core';
-import { contrast, readableOn } from '../../brandkit/colors';
+import { captionHeight, cardFields, cardGround, clearOf, clipEnd, contrast, groundUnder, hides, keepSafe, overlap, readableOn, readyScene, sceneSeconds, sourceSpan, stickerOf, type Box, type Clip, type Sequence } from '@cutroom/core';
 import type { Edit } from '../../state/project';
+import { atEdge, drawnThere, putRight } from '../clear';
 import { captionStyleOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
 import { layersOf } from '../layers';
 import { lasts, listed, quote } from '../say';
-import { LEGIBLE, SMALL, TOO_CLOSE, allWritten, blankIn, canMove, isSmall, makeIt, move, needed, solid, type Written } from './titles';
+import { LEGIBLE, SMALL, TOO_CLOSE, allWritten, blankIn, isSmall, makeIt, needed, solid, type Written } from './titles';
 
 interface Shown extends Placed {
   scene: Sequence;
@@ -54,20 +54,22 @@ const resting = ({ clip, written }: Shown): Spot[] => written.flatMap((w) => (w.
 const upDown = (c: Context, { cy, height }: Pick<Box, 'cy' | 'height'>): { y: number; height: number } => ({ y: cy / c.seq.height - 0.5, height: height / c.seq.height });
 
 /** Around all of them. */
-function around(spots: Spot[]): Pick<Box, 'cy' | 'height'> {
-  const top = Math.min(...spots.map(({ box }) => box.cy - box.height / 2));
-  const bottom = Math.max(...spots.map(({ box }) => box.cy + box.height / 2));
-  return { cy: (top + bottom) / 2, height: bottom - top };
+function around(spots: Spot[]): Pick<Box, 'cx' | 'cy' | 'width' | 'height'> {
+  const from = (at: 'cx' | 'cy', of: 'width' | 'height') => Math.min(...spots.map(({ box }) => box[at] - box[of] / 2));
+  const to = (at: 'cx' | 'cy', of: 'width' | 'height') => Math.max(...spots.map(({ box }) => box[at] + box[of] / 2));
+  const [left, right, top, bottom] = [from('cx', 'width'), to('cx', 'width'), from('cy', 'height'), to('cy', 'height')];
+  return { cx: (left + right) / 2, cy: (top + bottom) / 2, width: right - left, height: bottom - top };
 }
 
 const SIDES = ['left', 'right', 'top', 'bottom'] as const;
 
-/** A ready one is laid out again when the captions or the buttons are somewhere else by now. All others are moved as a whole, if they fit anywhere. */
-function mend(c: Context, { clip, track, scene }: Shown, by: number | undefined): Pick<Finding, 'fix'> {
+/** A ready one is laid out again when the captions or the buttons are somewhere else by now. All others are moved as a whole, if there is room for them anywhere. */
+function mend(c: Context, { clip, track, scene }: Shown, spots: Spot[]): Pick<Finding, 'fix'> {
   const { id, clear } = scene.scene!;
   const now = clearOf(c.project, c.seq, clip, scene);
   if (readyScene(id) && clear && SIDES.some((side) => clear[side] !== now[side])) return c.fix('Lay it out again', [{ name: 'fill_scene', input: { clipId: clip.id } }], [track]);
-  return by === undefined || !canMove(clip) ? {} : c.fix(by < 0 ? 'Move it up' : 'Move it down', [move(clip, clip.transform.y + by)], [track]);
+  const { cx, cy, width, height } = around(spots);
+  return putRight(c, { clip, track }, { start: clip.start, duration: clip.duration, cx, width, height, y: cy / c.seq.height - 0.5 });
 }
 
 const underButtons = each((c, shown) => {
@@ -80,13 +82,11 @@ const underButtons = each((c, shown) => {
   const off = spots.map((spot) => ({ ...spot, by: away(spot.box) })).filter(({ by }) => Math.abs(by) > 0.012).sort((a, b) => Math.abs(b.by) - Math.abs(a.by));
   const [worst, ...others] = off;
   if (!worst) return null;
-  const all = around(spots);
-  const fits = all.height / c.seq.height <= 1 - c.area.top - c.area.bottom;
   const up = worst.by < 0;
   return {
-    id: `under-buttons:${shown.clip.id}`, severity: 'problem', area: 'text', title: 'Text sits under the app\'s own buttons', ...where(c, shown, worst.w),
-    detail: `${quote(worst.w.text)} on ${quote(shown.scene.name)} is too ${up ? 'low' : 'high'}. ${listed(c.apps)} ${c.apps.length > 1 ? 'draw' : 'draws'} ${up ? 'the caption and buttons' : 'a menu'} there.${also(others.filter(({ by }) => by < 0 === up).map(({ w }) => w))}`,
-    ...mend(c, shown, fits ? away(all) : undefined),
+    ...atEdge(c), id: `under-buttons:${shown.clip.id}`, area: 'text', ...where(c, shown, worst.w),
+    detail: `${quote(worst.w.text)} on ${quote(shown.scene.name)} is too ${up ? 'low' : 'high'}. ${drawnThere(c, up)}${also(others.filter(({ by }) => by < 0 === up).map(({ w }) => w))}`,
+    ...mend(c, shown, spots),
   };
 });
 
@@ -115,14 +115,10 @@ const onCaptions = each((c, shown) => {
   const [first, ...others] = hits;
   if (!first) return null;
   const { w, caption } = first;
-  const style = captionStyleOf(caption);
-  const { y, height } = upDown(c, around(spots));
-  const distance = (captionHeight(style, c.seq) + height) / 2 + 0.015;
-  const free = [style.y - distance, style.y + distance].find((to) => Math.abs(keepSafe(to, height, c.area) - to) < 0.005 && Math.abs(to) + height / 2 <= 0.5);
   return {
     id: `on-captions:${shown.clip.id}`, severity: 'problem', area: 'text', title: 'Text and captions overlap', at: c.seconds(Math.max(w.layer.start, caption.clip.start)), clipIds: [shown.clip.id],
     detail: `${quote(w.text)} on ${quote(shown.scene.name)} is in the same place as the captions, so neither can be read.${also(others.map((hit) => hit.w))}`,
-    ...mend(c, shown, free === undefined ? undefined : free - y),
+    ...mend(c, shown, spots),
   };
 });
 
@@ -211,6 +207,7 @@ const onEachOther: Rule = (c) => {
     return {
       id: `on-words:${id}`, severity: 'problem', area: 'text', title: 'Two texts lie on each other', at: c.seconds(Math.max(lower.layer.start, upper.layer.start)), clipIds: [...new Set([id, ...[first!, ...others].map((pair) => pair.lower.layer.outer.clip.id)])],
       detail: `${quote(lower.text)} and ${quote(upper.text)}${scene && scene === lower.layer.scene ? ` on ${quote(scene.name)}` : ''} are in the same place at the same time. Move one of them, or let one go before the other comes.${more}`,
+      ...(scene ? {} : putRight(c, upper.layer.outer)),
     };
   });
 };

@@ -2,8 +2,8 @@
  * The transcript as numbered lines, and moments as line numbers. Whoever looks for clips, Claude or the finder on this
  * computer, points at lines and never at times, so no clip can start or end anywhere but at a sentence that was spoken.
  */
-import { correctedWords, sentences, type ClipCandidate, type Peaks, type Project, type TranscriptWord } from '@cutroom/core';
-import { CLIP_CRITERIA } from '@cutroom/core/marketing';
+import { correctedWords, sentences, withReaction, type ClipCandidate, type Peaks, type Project, type Range, type Transcript } from '@cutroom/core';
+import { CLIP_CRITERIA, totalScore } from '@cutroom/core/marketing';
 
 export interface Line {
   text: string;
@@ -15,8 +15,8 @@ export interface Line {
   gap: number;
   /** Loudness against the usual line of this recording: 1 is average. Null without a waveform. */
   level: number | null;
-  /** Something loud that is not speech follows: laughter, applause, a cheer. */
-  reaction: boolean;
+  /** Something loud that is not speech, heard before the next line: laughter, applause, a cheer. */
+  reaction: Range | null;
 }
 
 const mean = (data: Uint8Array, from: number, to: number): number => {
@@ -26,22 +26,40 @@ const mean = (data: Uint8Array, from: number, to: number): number => {
 };
 const median = (values: number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
 
-export function linesOf(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, assetId: string, words: TranscriptWord[], peaks: Peaks | null = null): Line[] {
+/** What is heard after a line and before the next one. */
+export const reactionBetween = (reactions: readonly Range[], { end }: Pick<Range, 'end'>, next: Pick<Range, 'start'> | undefined): Range | null =>
+  reactions.find((r) => r.start >= end && r.start < (next?.start ?? Infinity)) ?? null;
+
+export function linesOf(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, { assetId, words, reactions = [] }: Pick<Transcript, 'assetId' | 'words' | 'reactions'>, peaks: Peaks | null = null): Line[] {
   const spoken = sentences(correctedWords(project, assetId, words));
   const at = (seconds: number) => Math.min(peaks!.data.length, Math.round((seconds * peaks!.sampleRate) / peaks!.bucket));
   const levels = peaks && spoken.map((s) => mean(peaks.data, at(s.start), at(s.end)));
   const usual = levels ? median(levels) : 0;
   return spoken.map((s, i) => {
-    const next = spoken[i + 1];
-    const quiet = next ? next.start - s.end : 0;
     return {
       text: s.text, start: s.start, end: s.end, speaker: s.speaker, words: s.words.length,
       gap: i ? Math.max(0, s.start - spoken[i - 1]!.end) : s.start,
       level: levels && usual ? levels[i]! / usual : null,
-      reaction: !!peaks && usual > 0 && quiet > 0.5 && mean(peaks.data, at(s.end + 0.15), at(next!.start - 0.1)) > usual * 0.7,
+      reaction: reactionBetween(reactions, s, spoken[i + 1]),
     };
   });
 }
+
+/** Where a moment ends whose last line this is: after the laugh the line gets. */
+export const lineEnd = ({ end, reaction }: Pick<Line, 'end' | 'reaction'>): number => withReaction(end, reaction ? [reaction] : []);
+
+/** The same for an end that was chosen by a word. In the middle of a line it stays where it is. */
+export const endAt = (lines: readonly Line[], seconds: number): number => {
+  const line = lines.find((l) => Math.abs(l.end - seconds) < 0.05);
+  return line ? lineEnd(line) : seconds;
+};
+
+/** Where an end of a moment can be put on the strip: at every word, and at a laugh. */
+export const placesOf = (words: readonly Range[], lines: readonly Line[]): Range[] =>
+  [...words, ...lines.flatMap(({ reaction }) => reaction ?? [])].sort((a, b) => a.start - b.start);
+
+/** The same for steps by whole lines, each with the laugh it gets. */
+export const wholeLines = (lines: readonly Line[]): Range[] => lines.map((l) => ({ start: l.start, end: lineEnd(l) }));
 
 /** First and last line, both included, counted from 0. */
 export interface Stretch {
@@ -78,19 +96,6 @@ export function partsOf(lines: Line[], { seconds = 45 * 60, words = 9000, overla
 
 /** What `add_candidates` takes. */
 export type Found = Pick<ClipCandidate, 'start' | 'end' | 'title' | 'headline' | 'hookLine' | 'why' | 'score' | 'scores' | 'warnings' | 'opening'>;
-
-/** 0..100 from the marks given, each 0..10, counting only criteria that were judged. */
-export function totalScore(scores: Record<string, number>): number {
-  let sum = 0;
-  let weight = 0;
-  for (const c of CLIP_CRITERIA) {
-    const mark = scores[c.id];
-    if (mark === undefined) continue;
-    sum += mark * c.weight;
-    weight += c.weight;
-  }
-  return weight ? Math.round((sum / weight) * 10) : 0;
-}
 
 /** One answer from Claude. Its line numbers start at 1. */
 export interface Picked {
@@ -130,7 +135,7 @@ export function fromPicked(picked: Picked, lines: Line[], { minSeconds, maxSecon
     return typeof mark === 'number' && Number.isFinite(mark) ? [[id, Math.min(10, Math.max(0, mark))]] : [];
   }));
   return {
-    start: first.start, end: last.end,
+    start: first.start, end: lineEnd(last),
     title: tidy(picked.title, 200) || tidy(first.text, 80), headline: tidy(picked.headline, 120), hookLine: first.text.slice(0, 500), why: tidy(picked.why, 1000),
     score: totalScore(scores), scores,
     warnings: picked.warnings.map((w) => tidy(w, 200)).filter(Boolean).slice(0, 8),
@@ -156,30 +161,37 @@ export function replaces(found: Found, there: ClipCandidate[]): string[] | null 
 }
 
 /** Lines that lie inside a stretch of time, or null when nothing is said there. */
-export function stretchOf(lines: Line[], { start, end }: Times): Stretch | null {
+export function stretchOf(lines: readonly Line[], { start, end }: Times): Stretch | null {
   const from = lines.findIndex((l) => (l.start + l.end) / 2 >= start);
   const to = lines.findLastIndex((l) => (l.start + l.end) / 2 <= end);
   return from >= 0 && to >= from ? { from, to } : null;
 }
 
+/** The lines a stretch of time touches: also a first and a last one of which only a part is in it. */
+export function linesIn(lines: readonly Line[], { start, end }: Times): Stretch | null {
+  const from = lines.findIndex((l) => l.end > start + 0.05);
+  const to = lines.findLastIndex((l) => l.start < end - 0.05);
+  return from >= 0 && to >= from ? { from, to } : null;
+}
+
 type Edge = 'start' | 'end';
 
-/** The place nearest to `seconds` where a clip can begin or end without cutting into a word. */
-export function snapToWord(words: readonly TranscriptWord[], edge: Edge, seconds: number): number {
+/** The place nearest to `seconds` where a clip can begin or end without cutting into a word or a laugh. */
+export function snapTo(places: readonly Range[], edge: Edge, seconds: number): number {
   let best = seconds;
   let distance = Infinity;
-  for (const word of words) {
-    const away = Math.abs(word[edge] - seconds);
+  for (const place of places) {
+    const away = Math.abs(place[edge] - seconds);
     if (away < distance) {
       distance = away;
-      best = word[edge];
+      best = place[edge];
     }
   }
   return best;
 }
 
 /** The next possible place in a direction, by word or by whole line. Stays where it is at the end of the recording. */
-export function stepEdge(places: readonly Pick<TranscriptWord, Edge>[], edge: Edge, seconds: number, direction: 1 | -1): number {
+export function stepEdge(places: readonly Range[], edge: Edge, seconds: number, direction: 1 | -1): number {
   const at = places.map((p) => p[edge]);
   return (direction > 0 ? at.find((t) => t > seconds + 0.01) : at.findLast((t) => t < seconds - 0.01)) ?? seconds;
 }

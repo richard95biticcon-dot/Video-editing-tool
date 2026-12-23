@@ -1,7 +1,8 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
 import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, ChartColumn, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
+import { severalSpeak } from '../ai/who';
 import { openBrandKit } from '../brandkit';
 import { openCasting } from '../casting/open';
 import { belongsEntry, openClientWindow } from '../clients';
@@ -23,9 +24,11 @@ import { openPaper } from '../editor/paper/PaperDialog';
 import { EDITOR_SHORTCUTS, APP_SHORTCUTS } from '../editor/shortcuts';
 import { openShorter } from '../editor/shorter/ShorterDialog';
 import { useStills } from '../editor/stills/store';
+import { arrangeCards, captionsHere, cardsHere, clearCaptions, makeReadable, wordsHere } from '../editor/tidy';
 import { clipEntries } from '../editor/timeline/menus';
 import { sequenceEntries } from '../editor/timeline/Toolbar';
 import { trackMenu } from '../editor/timeline/TrackHeader';
+import { openWho } from '../editor/who/WhoDialog';
 import { pickPreset } from '../export/form';
 import { openPage } from '../export/showing';
 import { findMissing, missingFiles } from '../foreign/store';
@@ -44,6 +47,8 @@ import { getProject, getSequence, run, select, useProjectStore } from '../state/
 import { useTransport } from '../state/transport';
 import { pickAndImport, reportImport, TIMELINE_TYPES } from '../state/uploads';
 import { askCopilot, openExport, openGenerate, openLeft, setView, useView } from '../state/view';
+import { outOfDate } from '../studios/ads/craft/due';
+import { buildAds, framesNow, openWithFiles } from '../studios/ads/flow';
 import { lacksTakes, putTakes } from '../studios/ads/media/recorded';
 import { goTo, useOpen, writeLike } from '../studios/ads/state';
 import { openTakesOfSelection } from '../takes/store';
@@ -157,6 +162,9 @@ function timelineMenu(): Entry[] {
     { id: 'track.gaps', label: 'Close every gap on the main track', words: 'remove spaces black holes ripple', blocked: !gaps && 'The main track has no gaps.', run: () => void run('close_gaps', { trackId: main!.id }) },
     { id: 'track.video', label: 'Add a video track', words: 'layer new', icon: Layers, run: () => void run('add_track', { kind: 'video' }) },
     { id: 'track.audio', label: 'Add an audio track', words: 'layer new sound', icon: Layers, run: () => void run('add_track', { kind: 'audio' }) },
+    { id: 'timeline.cards', label: 'Arrange every card', detail: 'Product, logo, words and button on the colour cards of this timeline, nothing on top of anything else.', words: 'closing end card product shot layout align tidy overlap clean up order', icon: LayoutTemplate, blocked: !cardsHere() && 'There is no colour card with something on it.', run: arrangeCards },
+    { id: 'timeline.readable', label: 'Make all words readable', detail: 'Titles and captions get another colour, an outline or a label where nobody could read them.', words: 'contrast legible text titles captions colour color hard to read white on white', icon: Type, blocked: !wordsHere() && 'There are no titles or captions on this timeline.', run: () => makeReadable() },
+    { id: 'timeline.captions', label: 'Put all captions in the clear', detail: 'Off faces and the product, and clear of what the apps draw over a video.', words: 'subtitles position place height lower higher cover covered hide hidden mouth safe zone margin', icon: Captions, blocked: !captionsHere() && 'There are no captions on this timeline.', run: clearCaptions },
     { id: 'timeline.balance', label: 'Balance everything', detail: 'Voices equally loud, music under speech, effects below the voice.', words: 'sound audio mix mixer loudness volume levels normalise normalize lufs ducking', icon: Gauge, run: balanceNow },
     { id: 'timeline.pace', label: 'Pace of the whole video', detail: 'Everything a little faster or slower: shots, voices, titles, captions and cuts.', words: 'speed up slow down faster slower tempo 1.1x 1.2x all clips playback rate', icon: Gauge, blocked: tempoOf(getSequence()) === null && 'Put footage or a voice on the timeline first.', run: () => {
       select([]);
@@ -172,7 +180,7 @@ function timelineMenu(): Entry[] {
 // The AI
 
 const JOBS: [id: string, label: string, words: string][] = [
-  ['jobs.pauses', 'Cut out the pauses', 'silence remove delete filler words um uh tighten jump cut'], ['jobs.captions', 'Add captions, or write them again', 'subtitles transcribe automatic'], ['jobs.follow', 'Follow people', 'auto reframe track face crop pan'],
+  ['jobs.pauses', 'Cut out the pauses', 'silence remove delete filler words um uh tighten jump cut laughs laughter'], ['jobs.captions', 'Add captions, or write them again', 'subtitles transcribe automatic'], ['jobs.follow', 'Follow people', 'auto reframe track face crop pan'],
   ['jobs.punch', 'Punch in', 'zoom jump cuts talking head'], ['jobs.smooth', 'Smooth the jumps', 'morph cut smooth cut hide jump cuts talking head flow'], ['jobs.beat', 'Cut on the beat', 'music rhythm sync snap'],
 ];
 
@@ -182,6 +190,15 @@ const MADE: Partial<Record<string, string>> = {
   presenter: 'avatar talking head person spokesperson ugc creator', 'image-words': 'picture photo thumbnail', 'image-picture': 'picture product photo change', voiceover: 'text to speech tts narration speaker', 'copy-voice': 'clone', 'other-voice': 'another voice changer speech to speech convert swap speaker disguise anonymous', split: 'separate stems take apart unmix isolate voice music effects vocals instrumental karaoke speakers', music: 'song track',
   'cut-out': 'background removal remove transparent', sharpen: 'upscale enhance resolution 4k', change: 'restyle replace background', erase: 'remove object inpaint person logo clean plate', wider: 'outpaint extend expand uncrop reframe fill frame black bars', lips: 'lip sync lipsync dub translate', clean: 'noise reduction denoise',
 };
+
+/** The video with several people that is being worked on: the source in the Clips studio, else what is on the timeline. */
+function talkOf(mode: Mode): string | undefined {
+  const { assets, clip: { sourceAssetId } } = getProject();
+  const seq = getSequence();
+  const used = [...targets().map((id) => findClip(seq, id)?.clip.assetId), ...seq.tracks.flatMap((t) => t.clips.map((c) => c.assetId))];
+  const order = mode === 'clips' ? [sourceAssetId, ...used] : [...used, sourceAssetId];
+  return [...new Set([...order, ...Object.keys(assets)])].find((id): id is string => !!id && assets[id]?.kind === 'video' && !!assets[id].hasTranscript && severalSpeak(id));
+}
 
 const ai = (mode: Mode): Entry[] => [
   ...inEditor(mode, under('With AI', Sparkles, JOBS.map(([id, label, words]) => ({ id, label, words: `automatic ${words}`, ai: true, run: () => {
@@ -196,6 +213,7 @@ const ai = (mode: Mode): Entry[] => [
   ...under('Cut', Scissors, [
     { id: 'cut.paper', label: 'Cut on paper', detail: 'Choose what was said, line by line, and get a timeline from it.', words: 'edit first rough cut transcript interview takes assembly order', run: () => on('edit', () => openPaper()) },
     { id: 'cut.cameras', label: 'One cut from several cameras', detail: 'Lined up by their sound. The picture goes to whoever speaks.', words: 'multicam multi camera sync angle switch podcast', run: () => on('edit', () => openCameras()) },
+    { id: 'cut.who', label: 'Who is who', detail: 'Which face goes with which voice. Following, showing both people and name labels go by it.', words: 'faces people speakers names identify recognise recognize wrong person shown follow both podcast interview guest host', icon: Users, blocked: !talkOf(mode) && 'No video here has words that tell several voices apart.', run: () => openWho(talkOf(mode)!) },
     { id: 'cut.takes', label: 'Find the takes of a script', detail: 'Every line of the ad gets the recording in which it is said best.', words: 'match lines recordings footage filmed best take select selects voice storyboard', icon: ListChecks, blocked: lacksTakes(getProject(), useProjectStore.getState().transcripts, useOpen.getState().scriptId) ?? false, run: () => on('ads', () => { goTo('storyboard'); putTakes(); }) },
     { id: 'cut.like', label: 'Write a script built like another ad', detail: 'Its beats, by its shots and words, to fill in. Nothing that it says or shows.', words: 'structure borrow reference example competitor inspiration swipe file template breakdown teardown analyse analyze copy beats advert', icon: Megaphone, run: () => writeLike() },
   ]),
@@ -261,6 +279,8 @@ function places(mode: Mode): Entry[] {
       { id: 'project.brand', label: 'Brand kit', detail: 'Logo, colours, fonts and voice, used by titles, captions and the AI.', words: 'branding colors tone spelling words style guide', icon: Palette, run: () => openBrandKit() },
       { id: 'project.learned', label: 'What the brand has learned', detail: 'Rules from what you corrected, which the AI keeps to.', words: 'memory remember rules house style guide never always preferences teach learn corrections brand kit', icon: GraduationCap, run: () => openBrandKit('learned') },
       { id: 'project.product', label: 'Keep this product for the next project', detail: 'Its facts, offer, proof, people and pictures.', words: 'save product library catalogue catalog reuse again other projects ads shelf yours brief', icon: BookmarkPlus, blocked: lacks('product', getProject(), getSequence(), []) ?? false, run: () => saveThis('product') },
+      { id: 'ads.renew', label: 'Build ads again that are out of date', detail: 'With the hooks, lines, voices and pictures as they are now. Those with work of your own stay as they are.', words: 'renew refresh rebuild update outdated old ads new voice versions', icon: RefreshCw, blocked: !outOfDate(getProject()).length && 'Every ad is up to date, or holds work of your own.', run: () => on('ads', () => { goTo('variants'); void buildAds({ renew: outOfDate(getProject()) }); }) },
+      { id: 'ads.files', label: 'Open hooks with my films and pictures', detail: 'Those that anybody can say get their first frame from your files.', words: 'first frame opening shot b-roll footage without filming camera', icon: Clapperboard, blocked: !framesNow().length && 'No hook is waiting for a first frame, or there is no film and no picture of the product yet.', run: () => on('ads', () => { goTo('hooks'); openWithFiles(); }) },
       { id: 'project.check', label: 'Check for problems before it goes out', detail: 'The export window lists them.', words: 'review platform rules policy compliance safe zones claims loudness mistakes warnings', icon: ListChecks, run: () => openExport() },
       { id: 'project.onward', label: 'Go on in another editing program', detail: 'The timeline as a file for Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'export avid fcp otio sequence interchange exchange hand over handoff round trip conform finish', icon: FileOutput, run: () => { pickPreset('edit'); openExport(); } },
       ...exportRows(),

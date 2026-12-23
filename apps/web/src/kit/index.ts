@@ -3,6 +3,7 @@ export * from './drop';
 export * from './FontSelect';
 export * from './models';
 export * from './picker';
+export * from './PlayAsset';
 export * from './PostCard';
 export * from './Still';
 export * from './TakeTable';

@@ -1,4 +1,4 @@
-import { LocateFixed } from 'lucide-react';
+import { Laugh, LocateFixed } from 'lucide-react';
 import {
   Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref,
 } from 'react';
@@ -37,7 +37,7 @@ export interface WordsProps {
   /** Pauses at least this long are shown, in seconds. */
   minPause?: number;
   /** Makes pauses clickable. */
-  onPause?: (after: number) => void;
+  onPause?: (pause: Pause) => void;
   /** Makes words correctable with a double click. `everywhere` counts the other places where the same was heard. */
   fix?: { others: (span: Span) => number; save: (span: Span, text: string, everywhere: boolean) => void };
   /** Colours for the names of speakers, and what a click on a name does. `position` is the first word of the paragraph. */
@@ -162,10 +162,9 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
     onWord(position);
   };
   const paragraphAround = (element: Element): Paragraph => paragraphs[[...sheet.current!.children].indexOf(element.closest('[data-paragraph]')!)]!;
-  /** The word a pause comes after. */
-  const pauseAt = (chip: Element): number => {
+  const pauseAt = (chip: Element): Pause => {
     const pauses = paragraphAround(chip).parts.filter((p): p is Pause => !isRun(p));
-    return pauses[[...chip.closest('[data-paragraph]')!.querySelectorAll('[data-pause]')].indexOf(chip)]!.after;
+    return pauses[[...chip.closest('[data-paragraph]')!.querySelectorAll('[data-pause]')].indexOf(chip)]!;
   };
   const press = (down: PointerEvent<HTMLDivElement>) => {
     if (down.button !== 0 || (down.target as Element).closest('button, input, [data-over]')) return;
@@ -316,7 +315,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
 
 const sameText = (a: (Run | Pause)[], b: (Run | Pause)[]): boolean => a.length === b.length && a.every((part, i) => {
   const other = b[i]!;
-  return isRun(part) ? isRun(other) && part.text === other.text : !isRun(other) && part.seconds.toFixed(1) === other.seconds.toFixed(1);
+  return isRun(part) ? isRun(other) && part.text === other.text : !isRun(other) && part.reaction === other.reaction && part.seconds.toFixed(1) === other.seconds.toFixed(1);
 });
 
 /** With a colour the name is a button. The keyboard gets to the same place through the list of speakers. */
@@ -334,8 +333,12 @@ const Block = memo(function Block({ speaker, color, time, parts }: { speaker: st
 
 /** The word joiner keeps a pause on the line of the word before it. */
 const Lines = memo(function Lines({ parts }: { parts: (Run | Pause)[] }) {
-  return <p>{parts.map((part, i) => (isRun(part) ? part.text : <Fragment key={i}><i data-pause title={`A pause of ${part.seconds.toFixed(1)} seconds`}>{`\u2060${part.seconds.toFixed(1)}`}</i><wbr /></Fragment>))}</p>;
+  return <p>{parts.map((part, i) => (isRun(part) ? part.text : <Fragment key={i}><Gap {...part} /><wbr /></Fragment>))}</p>;
 }, (a, b) => sameText(a.parts, b.parts));
+
+const Gap = ({ seconds, reaction }: Pause) => (reaction
+  ? <i data-pause="reaction" title={`A laugh, a cheer or a clap, ${seconds.toFixed(1)} seconds long`}>{'\u2060'}<Laugh size={11} />{seconds.toFixed(1)}</i>
+  : <i data-pause title={`A pause of ${seconds.toFixed(1)} seconds`}>{`\u2060${seconds.toFixed(1)}`}</i>);
 
 function FixBox({ heard, others, style, onSave, onClose }: { heard: string; others: number; style: CSSProperties; onSave: (text: string, everywhere: boolean) => void; onClose: () => void }) {
   const [text, setText] = useState(heard);

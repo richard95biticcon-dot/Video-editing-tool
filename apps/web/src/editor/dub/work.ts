@@ -11,7 +11,6 @@ import { money, plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { onOtherPlace, perProject } from '../../state/perProject';
 import { getProject, getSequence, undo, useProjectStore } from '../../state/project';
-import { setOpen } from '../../studios/ads/state';
 import { keepDrafts } from './keep';
 import { byId, byKey, type LineRow } from './rows';
 
@@ -141,10 +140,8 @@ export const shortenRows = (rows: readonly LineRow[], now: (row: LineRow) => str
 const undoing = { label: 'Undo', run: undo };
 
 async function lay(dub: Dub, agreed: number | undefined): Promise<void> {
-  const { sequenceId, name, lines, notes } = await layDub(dub);
+  const { name, lines, notes } = await layDub(dub);
   closeDub();
-  // The ads studio shows the ad that was chosen there, which need not be the open timeline.
-  if (getProject().ad.variants.some((v) => v.sequenceId === sequenceId)) setOpen({ adId: sequenceId });
   toast(`"${name}" is open.`, { tone: 'ai', life: 9000, detail: [howTheyFit(lines), ...notes].filter(Boolean).join(' '), action: lines.some(isHurried) ? { label: 'Show the lines', run: () => openDub() } : undoing });
   if (dub.mouths) await match(lines, dub.mouths, agreed);
 }

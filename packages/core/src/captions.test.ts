@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageWords, type CaptionPage } from './captions';
+import { goWithPicture, pageWords, type CaptionPage } from './captions';
 import type { TranscriptWord } from './types';
 
 /** Words that follow each other without a pause, a third of a second each. */
@@ -45,5 +45,37 @@ describe('captions of people who talk at once', () => {
     expect(pageWords(quick, { maxWords: 4 }).map((p) => p.start)).toEqual([0, 0.35, 0.7]);
     const alone = says('Ann', 0, 'only one person speaks here');
     expect(pageWords(alone, { maxWords: 1 }).map((p) => p.start)).toEqual(alone.map((w) => w.start));
+  });
+});
+
+describe('captions beside a cut', () => {
+  const times = (words: TranscriptWord[], cuts: number[]) => {
+    const pages = pageWords(words, { maxWords: 3 });
+    goWithPicture(pages, cuts);
+    return pages.map((p) => [p.start, p.end].map((t) => Math.round(t * 100) / 100));
+  };
+
+  it('end with the picture instead of hanging over the next one, and come with the new one', () => {
+    // Tom ends at 0.95, the camera shows Maya from 1.0, and she begins at 1.1.
+    const talk = [...says('Tom', 0, 'eighteen hour weeks'), ...says('Maya', 1.1, 'were you tired?')];
+    expect(times(talk, [])).toEqual([[0, 1.1], [1.1, 2.42]]);
+    expect(times(talk, [1])).toEqual([[0, 1], [1, 2.42]]);
+  });
+
+  it('go on when the words do, and stay long enough to be read', () => {
+    const talk = says('Tom', 0, 'eighteen hour weeks');
+    expect(times(talk, [0.7])).toEqual([[0, 1.32]]);
+    // The end of a word is never exact.
+    expect(times(talk, [0.95])).toEqual([[0, 0.95]]);
+    // "No." is said in a moment.
+    expect(times([{ text: 'No.', start: 4, end: 4.1, speaker: 'Tom' }], [4.12])).toEqual([[4, 4.45]]);
+    expect(times([{ text: 'No.', start: 4, end: 4.1, speaker: 'Tom' }], [4.12, 4.35])).toEqual([[4, 4.35]]);
+  });
+
+  it('never begin before the one before has ended', () => {
+    const talk = [...says('Tom', 0, 'eighteen hour weeks'), ...says('Tom', 1.05, 'on my feet')];
+    const [first, second] = times(talk, [0.9]);
+    expect(first![1]).toBeLessThanOrEqual(second![0]!);
+    expect(second![0]).toBeCloseTo(1.05);
   });
 });

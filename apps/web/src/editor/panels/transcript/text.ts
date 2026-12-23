@@ -1,5 +1,5 @@
 /** Lays spoken words out as readable paragraphs, and answers questions about them by position. */
-import { isFiller, sentences, type TranscriptWord } from '@cutroom/core';
+import { isFiller, sentences, type Range, type Transcript, type TranscriptWord } from '@cutroom/core';
 import { clock } from '../../../lib/format';
 
 /** A place in a recording the way players show it: the second that is running, not the nearest one. */
@@ -26,10 +26,12 @@ export interface Run {
   at: number[];
 }
 
+/** No words. With a laugh or the like in it, it is a reaction and `seconds` is how long that lasts. */
 export interface Pause {
   /** Position of the word before it. */
   after: number;
   seconds: number;
+  reaction?: true;
 }
 
 export interface Paragraph {
@@ -71,8 +73,17 @@ export function paragraphsOf(words: TranscriptWord[]): Uint32Array {
   return out;
 }
 
+type Heard = Pick<Transcript, 'words' | 'reactions'>;
+
+/** What is heard in a gap of so many seconds between two words, besides them. Words that were cut out in between took theirs along. */
+function reactionBetween(a: SpokenWord, b: SpokenWord, gap: number, heard: Heard | undefined): Range | undefined {
+  const [from, to] = [heard?.words[a.index]?.end, heard?.words[b.index]?.start];
+  if (a.assetId !== b.assetId || from === undefined || to === undefined) return undefined;
+  return heard?.reactions?.find((r) => r.start >= from && r.end <= to + 0.05 && r.end - r.start <= gap);
+}
+
 /** `heard` holds the full transcripts the words come from. Pauses shorter than `minPause` are not shown. */
-export function layOut(words: SpokenWord[], heard: Record<string, { words: TranscriptWord[] } | undefined>, minPause: number): Paragraph[] {
+export function layOut(words: SpokenWord[], heard: Record<string, Heard | undefined>, minPause: number): Paragraph[] {
   const out: Paragraph[] = [];
   const seen = new Map<string, number>();
   let current: Paragraph | null = null;
@@ -84,7 +95,8 @@ export function layOut(words: SpokenWord[], heard: Record<string, { words: Trans
     const next = `${word.assetId}:${source ? paragraphsOf(source.words)[word.index] : 0}`;
     const gap = previous ? word.start - previous.end : 0;
     if (current && gap >= minPause) {
-      current.parts.push({ after: i - 1, seconds: gap });
+      const loud = reactionBetween(previous!, word, gap, source);
+      current.parts.push(loud ? { after: i - 1, seconds: loud.end - loud.start, reaction: true } : { after: i - 1, seconds: gap });
       run = null;
     }
     if (!current || next !== place || word.index <= previous!.index || word.speaker !== previous!.speaker) {

@@ -45,7 +45,13 @@ describe('facesIn', () => {
   });
 });
 
-it('gives a moment and its teaser a little room', () => {
-  const [teaser, moment] = momentRanges({ start: 10, end: 20, opening: { start: 15, end: 17 } });
-  expect([teaser!.start, teaser!.end, moment!.start, moment!.end].map((v) => Math.round(v * 100) / 100)).toEqual([14.96, 17.1, 9.94, 20.18]);
+describe('momentRanges', () => {
+  const rounded = (...args: Parameters<typeof momentRanges>) => momentRanges(...args).map(({ start, end }) => [start, end].map((v) => Math.round(v * 100) / 100));
+  it('gives a moment and its teaser a little room', () => {
+    expect(rounded({ start: 10, end: 20, opening: { start: 15, end: 17 } })).toEqual([[14.96, 17.1], [9.94, 20.18]]);
+  });
+  it('shows nothing of another shot in that room', () => {
+    expect(rounded({ start: 10, end: 20, opening: null }, [9.97, 20.1])).toEqual([[9.97, 20.1]]);
+    expect(rounded({ start: 10, end: 20, opening: null }, [9.5, 10.2, 19.5, 20.5])).toEqual([[9.94, 20.18]]);
+  });
 });

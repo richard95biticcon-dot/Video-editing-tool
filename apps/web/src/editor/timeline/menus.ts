@@ -28,6 +28,7 @@ import { musicEntries } from '../musicFit';
 import { studioEntries } from '../studioVoice';
 import { addMarker, canPaste, copiedClips, copy, cut, duplicate, extendToPlayhead, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
+import { tidyEntries } from '../tidy';
 import { titleEntry } from '../titleStyles';
 import { openNearest } from '../trim/store';
 import { gapAt } from '../where';
@@ -101,6 +102,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     titleEntry(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     ...behindEntries(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     ...insideEntries(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
+    ...tidyEntries(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     clip.kind !== 'audio' && { label: joined ? 'Transition from previous clip' : 'Fade or wipe in', items: transitionEntries((type) => void run('set_transition', { clipIds: ids, type }), clip.transitionIn?.type) },
     clip.kind === 'audio' && joined && !many && { label: 'Blend with the clip before', checked: !!clip.transitionIn, run: () => void run('set_transition', { clipIds: ids, type: clip.transitionIn ? null : 'dissolve' }) },
     clip.kind === 'audio' && { label: 'Loop', checked: clip.loop !== undefined, run: () => void run('loop_sound', { clipIds: ids.filter((id) => findClip(getSequence(), id)?.clip.kind === 'audio'), on: clip.loop === undefined }) },

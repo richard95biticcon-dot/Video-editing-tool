@@ -3,18 +3,18 @@ import { beatsOf, readBeats, type Asset, type CommandInput, type Film } from '@c
 import { ROLE_CRAFT, type AdStructure, type BeatRole } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import { ensureTranscripts, measure } from '../../ai/actions';
-import type { MakeOptions } from '../../ai/generate';
+import { mayCost, type MakeOptions } from '../../ai/generate';
 import { asReference, exampleOf } from '../../ai/like';
 import { heardAndCut } from '../../ai/manner';
 import { pickAsset } from '../../kit';
 import { ApiFailure } from '../../lib/api';
-import { clock } from '../../lib/format';
+import { clock, money } from '../../lib/format';
 import { go, projectPath } from '../../lib/router';
 import { toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
 import { getProject, run, useProjectStore, type RunOptions } from '../../state/project';
 import { bestWriter, doing, getAd, goTo, oneStep, openMaker, setOpen, useOpen, type By, type MakerOptions } from './state';
-import { askForStructure, type ReadStructure } from './writer/structure';
+import { askForStructure, structureCost, type ReadStructure } from './writer/structure';
 
 /** Seconds. What is longer is a recording and no ad. */
 const LONGEST = 300;
@@ -37,7 +37,7 @@ export interface Borrowed {
 type BorrowOptions = MakeOptions & { by?: By; run?: RunOptions; count?: (n: number) => void };
 
 /** Null when somebody said no to the price of a transcript, or has opened another project meanwhile. */
-export async function borrowStructure(assetId: string, { by = bestWriter(), run: how = oneStep('Read how an ad is built', by), count, ...options }: BorrowOptions = {}): Promise<Borrowed | null> {
+export async function borrowStructure(assetId: string, { by = bestWriter(), run: how = oneStep(READING, by), count, ...options }: BorrowOptions = {}): Promise<Borrowed | null> {
   const { id } = getProject();
   const { signal } = options;
   const asset = await exampleOf(assetId, signal);
@@ -62,9 +62,12 @@ export async function borrowStructure(assetId: string, { by = bestWriter(), run:
   return { structureId, doubt };
 }
 
-/** Reads one and opens what was found in the window with the structures. */
-async function readAd(assetId: string): Promise<void> {
+const READING = 'Read how an ad is built';
+
+/** Reads one and opens what was found in the window with the structures. `agreed`: whoever chose the ad has seen the price. */
+async function readAd(assetId: string, agreed = false): Promise<void> {
   const by = bestWriter();
+  if (by === 'claude' && !agreed && !(await mayCost(READING, [{ name: 'Claude looks at its pictures and at what is said', usd: structureCost(), explain: 'About. What it comes to is known afterwards.' }]))) return;
   await doing('structure', by === 'claude' ? 'Claude is reading how it is built' : 'Reading how it is built', async ({ signal, count }) => {
     const found = await borrowStructure(assetId, { by, signal, count });
     if (!found) return;
@@ -77,8 +80,9 @@ async function readAd(assetId: string): Promise<void> {
 
 /** Lets somebody choose the ad first. */
 export async function chooseAd(): Promise<void> {
-  const assetId = await pickAsset({ title: 'Which ad is built the way you like?', about: 'Only its structure is read: what each part does, how long it takes, and how many shots and words it has. Its pictures, words and music stay out of your ad.', kinds: ['video'], role: 'reference', fits: mayBeAd });
-  if (assetId) await readAd(assetId);
+  const price = bestWriter() === 'claude' ? ` Claude reads it for about ${money(structureCost())}.` : '';
+  const assetId = await pickAsset({ title: 'Which ad is built the way you like?', about: `Only its structure is read: what each part does, how long it takes, and how many shots and words it has. Its pictures, words and music stay out of your ad.${price}`, kinds: ['video'], role: 'reference', fits: mayBeAd });
+  if (assetId) await readAd(assetId, true);
 }
 
 /** To the window with the structures, from anywhere in the app. */

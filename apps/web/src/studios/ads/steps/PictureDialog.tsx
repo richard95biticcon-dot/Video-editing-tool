@@ -6,6 +6,7 @@ import { MakeButton, ModelSelect, NeedsKey, Thumb, useModel } from '../../../kit
 import { cx } from '../../../lib/format';
 import { showError } from '../../../state/app';
 import { run, useProject } from '../../../state/project';
+import { cutoutName } from '../../../state/uploads';
 import { Button, Dialog, Row, Segmented, SliderNumber, TextArea } from '../../../ui';
 import { ANGLES_OF_VIEW, sceneIdeas, sceneRequest, type SceneIdea } from '../media/requests';
 import { addPictures } from '../reading';
@@ -84,8 +85,6 @@ export function PictureDialog({ assetId, tab: first, onChange, onClose }: { asse
   );
 }
 
-const nameOf = (asset: Asset): string => asset.name.replace(/\.[^.]+$/, '');
-
 type Way = 'plain' | 'click' | 'ai';
 
 function CutOut({ asset, points, onPoints, onClicking, onMade }: { asset: Asset; points: string; onPoints: (points: string) => void; onClicking: (on: boolean) => void; onMade: (made: Made) => void }) {
@@ -101,7 +100,7 @@ function CutOut({ asset, points, onPoints, onClicking, onMade }: { asset: Asset;
     setWay(next);
     onClicking(next === 'click');
   };
-  const base = { capability: 'remove-background' as const, name: `${nameOf(asset)} cutout`, role: 'cutout' as const, inputs: { image: asset.id } };
+  const base = { capability: 'remove-background' as const, name: cutoutName(asset), role: 'cutout' as const, inputs: { image: asset.id } };
   const request: MakeRequest | null = way === 'plain' ? { ...base, modelId: 'local/flat-background', params: { tolerance } } : way === 'click' ? (points ? { ...base, modelId: 'local/magic-cut', params: { points } } : null) : model ? { ...base, modelId: model.id } : null;
   if (asset.hasAlpha) return <p className={css.note}>The background is already gone. This version is used on offer and closing shots, on your brand colour.</p>;
   const ways: { id: Way; name: string; about: string }[] = [

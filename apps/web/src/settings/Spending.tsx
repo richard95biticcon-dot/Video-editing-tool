@@ -96,7 +96,7 @@ function Limits({ budget, askAbove }: { budget: number | null; askAbove: number 
         {budget !== null && <Dollars label="Limit per month" value={budget} step={1} onSave={(monthlyBudget) => void change({ monthlyBudget })} />}
       </div>
       <div>
-        <p>Ask me before anything that costs more than this<small>{askAbove ? 'Cheaper things start at once. What Claude makes in one reply counts together.' : 'At $0 you are asked every time.'}</small></p>
+        <p>Ask me before anything that costs more than this<small>{askAbove ? 'Except' : 'At $0 every time, except'} where the price stands on the button: pressing that is your yes. What the copilot makes in one reply counts together. Texts by Claude start without a question, because their exact price is only known afterwards.</small></p>
         <Dollars label="Ask me above" value={askAbove} step={0.05} onSave={(amount) => void change({ askAbove: amount })} />
       </div>
     </section>
@@ -148,7 +148,7 @@ function Latest({ entries, projectName }: { entries: SpendEntry[]; projectName: 
               <td>{purposeName(line.purpose, CAPABILITY_NAMES)}{line.count > 1 && <small> {plural(line.count, 'answer')}</small>}</td>
               <td title={modelName(line.modelId)}>{companyName(line.provider, providers)}, {modelName(line.modelId)}</td>
               <td title={projectName(line.projectId)}>{projectName(line.projectId)}</td>
-              <td>{!line.exact && 'about '}{money(line.usd)}</td>
+              <td>{!line.exact && line.usd >= 0.01 && 'about '}{money(line.usd)}</td>
             </tr>
           ))}
         </tbody>

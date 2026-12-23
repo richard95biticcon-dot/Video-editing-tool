@@ -82,15 +82,16 @@ export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime
   useEffect(() => {
     if (!player || !draft || !seq) return;
     player.load(draft.project, draft.sequenceId);
-    const place = `${subject} ${from}`;
-    if (shownPlace.current !== place) {
+    const wanted = `${subject} ${from}`;
+    if (shownPlace.current !== wanted) {
       // Going to another beat while it plays goes on playing there.
       if (player.state.playing && shownPlace.current.startsWith(`${subject} `)) player.play({ from: start });
       else {
         player.pause();
         resting.current = true;
+        setFrame(start);
       }
-      shownPlace.current = place;
+      shownPlace.current = wanted;
     }
     if (resting.current) player.seek(Math.min(start + Math.round(REST * fps), Math.max(0, length - 1)));
   }, [player, draft, subject, from]);
@@ -108,9 +109,14 @@ export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime
     player.play({ from: resting.current ? start : frame >= length - 2 ? 0 : frame });
     resting.current = false;
   };
+  const place = resting.current ? start : frame;
   const go = (to: number) => {
+    const at = Math.min(length - 1, Math.max(0, Math.round(to)));
     resting.current = false;
-    player?.seek(Math.min(length - 1, Math.max(0, Math.round(to))));
+    player?.seek(at);
+    // The player only reports the frames it plays, and most people click here while it stands still.
+    setFrame(at);
+    onTime?.(at / fps);
   };
   const drag = (element: HTMLElement) => (clientX: number) => {
     const { left, width } = element.getBoundingClientRect();
@@ -132,28 +138,29 @@ export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime
       </div>
       {bar && (
         <div className={css.bar}>
-          <span>{clock(Math.floor((resting.current ? start : frame) / fps))}</span>
+          <span>{clock(Math.floor(place / fps))}</span>
           <div
             role="slider"
             tabIndex={0}
             aria-label="Place in the ad"
             aria-valuemin={0}
             aria-valuemax={Math.round(length / fps)}
-            aria-valuenow={Math.round(frame / fps)}
+            aria-valuenow={Math.round(place / fps)}
+            aria-valuetext={`${clock(Math.floor(place / fps))} of ${clock(length / fps)}`}
             onPointerDown={(e) => {
               const move = drag(e.currentTarget);
               move(e.clientX);
               dragPointer(e, { move: ({ x }) => move(x), threshold: 0 });
             }}
             onKeyDown={(e) => {
-              const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-              if (!by) return;
+              const to = { ArrowLeft: place - fps, ArrowRight: place + fps, Home: 0, End: length }[e.key];
+              if (to === undefined) return;
               e.preventDefault();
               e.stopPropagation();
-              go(frame + by * fps);
+              go(to);
             }}
           >
-            <i style={{ width: `${Math.min(1, (resting.current ? start : frame) / Math.max(1, length - 1)) * 100}%` }} />
+            <i style={{ width: `${Math.min(1, place / Math.max(1, length - 1)) * 100}%` }} />
           </div>
           <span>{clock(length / fps)}</span>
         </div>

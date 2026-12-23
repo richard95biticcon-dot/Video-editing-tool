@@ -147,16 +147,42 @@
   color: var(--text);
   font-weight: 600;
 }
+.advice small {
+  display: block;
+  font-size: inherit;
+  color: var(--text-3);
+}
+.working {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+.working button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-3);
+}
+.working button:hover {
+  color: var(--text);
+}
 
 /* The ads */
 .built {
-  padding: 14px 16px 24px;
+  padding: 4px 16px 24px;
 }
+/* What to do with marked ads stays at hand further down. */
 .built header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
+  margin: 0 -16px;
+  padding: 10px 16px;
+  background: var(--bg-0);
 }
 .built h2 {
   margin: 0;
@@ -252,6 +278,15 @@
   line-height: 1.4;
   color: var(--text-2);
 }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.tags:empty {
+  display: none;
+}
 .tools {
   display: flex;
   align-items: center;
@@ -280,6 +315,15 @@
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
+}
+.state,
+.ask {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.state[data-old] {
+  color: var(--warn);
 }
 .actions {
   display: flex;

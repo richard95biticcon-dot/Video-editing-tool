@@ -1,7 +1,7 @@
 /** The text beside an ad, written by Claude. */
 import type { Project } from '@cutroom/core';
 import { z } from 'zod';
-import { ask, material } from '../../../ai/claude';
+import { ask, askCost, material } from '../../../ai/claude';
 import type { PostPlace } from '../../../kit';
 import type { Post } from '../craft/post';
 import { factSheet, RULE_LIST } from './craft';
@@ -47,13 +47,19 @@ export interface PostWish {
   before: Record<string, Post>;
 }
 
-export async function askForPosts({ project, places, hooks, said, fields, before }: PostWish, signal: AbortSignal): Promise<Record<string, Post>> {
+function promptFor({ project, places, hooks, said, fields, before }: PostWish): string {
   const old = places.flatMap((p) => (before[p.id]?.text.trim() ? [`${p.id}: ${[before[p.id]!.title, before[p.id]!.text].filter(Boolean).join(' / ')}`] : []));
-  const prompt = [
+  return [
     factSheet(project), material('what is said in the video', [hooks.length > 1 ? `It opens with one of these lines:\n${hooks.map((h) => `- ${h}`).join('\n')}` : hooks[0] ?? '', said].filter(Boolean).join('\n\n')),
     fields.length ? `There is one ad for every row of a table, and all of them get this text. Where the name, the price or another value of the row belongs, write its field in curly brackets, exactly as it is here, and nothing that is true for one of the rows only:\n${material('the fields, with the values of one row', fields.map((f) => `{${f.name}}: ${f.value}`).join('\n'))}` : '',
     old.length ? `Written before, so make a different point:\n${material('texts from before', old.join('\n\n'))}` : '',
     `Write the text for these places:\n${places.map(placeText).join('\n')}`,
   ].filter(Boolean).join('\n\n');
-  return readPosts((await ask({ purpose: 'ads-post', system: SYSTEM, prompt, schema, signal, effort: 'low' })).posts, places);
+}
+
+/** For the ads of one or more scripts, which get their own text each. */
+export const postsCost = (wishes: readonly PostWish[]): number => askCost({ system: SYSTEM, prompts: wishes.map(promptFor), effort: 'low', answer: (wishes[0]?.places.length ?? 0) * 500 });
+
+export async function askForPosts(wish: PostWish, signal: AbortSignal): Promise<Record<string, Post>> {
+  return readPosts((await ask({ purpose: 'ads-post', system: SYSTEM, prompt: promptFor(wish), schema, signal, effort: 'low' })).posts, wish.places);
 }

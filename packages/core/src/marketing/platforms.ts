@@ -6,6 +6,9 @@ import type { Platform } from './types';
  * we added an edge. Anything in a 'verified' entry that is not the platform's own figure is called out in its notes.
  *
  * `safe` is a rectangle, so button columns that only cover part of an edge are described in the notes.
+ *
+ * `posts` is for posts that are no ads. No platform publishes numbers for those, and the tools that measure them disagree: 300 to 480 px at
+ * the bottom, 110 to 290 at the top, 120 to 190 at the right (docs/research/marketing.md). These are in the middle, and hold for a short text.
  */
 export const PLATFORMS: Platform[] = [
   {
@@ -101,13 +104,14 @@ export const PLATFORMS: Platform[] = [
         width: 1080,
         height: 1920,
         safe: { top: 270, bottom: 672, left: 65, right: 120 },
+        posts: { top: 220, bottom: 384, left: 65, right: 120 },
         maxSeconds: 1200,
         sweetSpot: [20, 90],
         maxFileMB: null,
         confidence: 'reported',
         source: 'https://help.instagram.com/225190788256708',
         notes:
-          'Up to 20 minutes, but Instagram says Reels over 3 minutes are not recommended to new audiences, so treat 180 seconds as the real limit. No margin is published for organic posts; this is the ad margin with a wider right side for the buttons. Reels with a visible watermark, border or logo are shown less.',
+          'Up to 20 minutes, but Instagram says Reels over 3 minutes are not recommended to new audiences, so treat 180 seconds as the real limit. No margin is published for organic posts. `safe` is the ad margin with a wider right side for the buttons, `posts` what tools report for a post with one or two lines of text. Reels with a visible watermark, border or logo are shown less.',
       },
     ],
   },
@@ -138,6 +142,7 @@ export const PLATFORMS: Platform[] = [
         width: 1080,
         height: 1920,
         safe: { top: 240, bottom: 660, left: 120, right: 120 },
+        posts: { top: 220, bottom: 384, left: 60, right: 120 },
         maxSeconds: null,
         sweetSpot: [20, 45],
         maxFileMB: null,
@@ -160,6 +165,7 @@ export const PLATFORMS: Platform[] = [
         width: 1080,
         height: 1920,
         safe: { top: 288, bottom: 672, left: 48, right: 192 },
+        posts: { top: 220, bottom: 384, left: 48, right: 160 },
         maxSeconds: 180,
         sweetSpot: [20, 45],
         maxFileMB: 262144,

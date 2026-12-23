@@ -1,4 +1,5 @@
 /** Which parts of a video were searched for faces. Long recordings are only searched where somebody needs it. All times are seconds of the file. */
+import { SLIP } from './glimpses';
 import { sourceSpan } from './timeline';
 import { mergeRanges, subtractRanges, type Range } from './transcripts';
 import type { Asset, Clip, ClipCandidate, FaceTrack } from './types';
@@ -6,9 +7,18 @@ import type { Asset, Clip, ClipCandidate, FaceTrack } from './types';
 /** What a clip shows of its file. */
 export const clipSource = (clip: Clip, fps: number): Range => ({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, fps) });
 
-/** What a clip made from this moment shows of the recording: the teaser first, then the moment, each with a little room around the words. */
-export const momentRanges = ({ start, end, opening }: Pick<ClipCandidate, 'start' | 'end' | 'opening'>): Range[] =>
-  [...(opening ? [{ start: opening.start - 0.04, end: opening.end + 0.1 }] : []), { start: start - 0.06, end: end + 0.18 }];
+/** A stretch with some seconds before and after it, but nothing of another shot that would only flash up there. */
+const withRoom = ({ start, end }: Range, before: number, after: number, scenes: readonly number[]): Range => ({
+  start: scenes.findLast((at) => at > start - before && at <= start + SLIP) ?? start - before,
+  end: scenes.find((at) => at >= end - SLIP && at < end + after) ?? end + after,
+});
+
+/**
+ * What a clip made from this moment shows of the recording: the teaser first, then the moment, each with a little room around the words. `scenes`
+ * are the seconds at which the camera changes.
+ */
+export const momentRanges = ({ start, end, opening }: Pick<ClipCandidate, 'start' | 'end' | 'opening'>, scenes: readonly number[] = []): Range[] =>
+  [...(opening ? [withRoom(opening, 0.04, 0.1, scenes)] : []), withRoom({ start, end }, 0.06, 0.18, scenes)];
 
 /** The parts of these ranges nobody has looked at yet. */
 export function unseen({ kind, duration, faces }: Pick<Asset, 'kind' | 'duration' | 'faces'>, needed: readonly Range[]): Range[] {

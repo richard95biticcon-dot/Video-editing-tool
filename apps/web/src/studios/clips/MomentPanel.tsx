@@ -12,7 +12,7 @@ import { openingsFrom } from './finder';
 import { otherHeadlines, otherOpenings, useIdeas } from './ideas';
 import css from './moment.module.css';
 import { useClaude } from './MomentList';
-import { lengthOf, rangesOf, stepEdge, stretchOf, type Line } from './moments';
+import { lengthOf, linesIn, rangesOf, stepEdge, stretchOf, wholeLines, type Line } from './moments';
 import { playStage, seekStage, toggleStage, useStage } from './playback';
 import { makeAgain } from './produce';
 import { RunningWords, SourcePlayer } from './SourcePlayer';
@@ -37,7 +37,7 @@ export function MomentPanel({ asset, moment, words, lines }: Props) {
       <RunningWords lines={lines} words={words} />
       <Strip key={`strip ${moment.id}`} asset={asset} moment={moment} words={words} lines={lines} />
       <Transport moment={moment} />
-      <Ends moment={moment} lines={lines} />
+      <Ends moment={moment} words={words} lines={lines} />
       <div className={css.details}>
         <div>
           <HeadlineEditor moment={moment} lines={lines} />
@@ -78,7 +78,7 @@ function Head({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
         trigger={<IconButton label="More" icon={<Ellipsis size={16} />} />}
         entries={() => [
           { label: 'Split at the voice', icon: <Scissors size={14} />, disabled: made, run: () => split(id, useStage.getState().time, lines) },
-          { label: next ? `Join with "${next.title.slice(0, 40)}"` : 'Join with the next moment', icon: <Merge size={14} />, disabled: made || !next, run: () => join(id) },
+          { label: next ? `Join with "${next.title.slice(0, 40)}"` : 'Join with the next moment', icon: <Merge size={14} />, disabled: made || !next, run: () => join(id, lines) },
           { label: 'Copy, to try another opening', icon: <CopyPlus size={14} />, run: () => duplicate(id) },
           'line',
           { label: 'Remove from the list', icon: <Trash2 size={14} />, tone: 'danger', disabled: made, run: () => remove(id) },
@@ -122,21 +122,24 @@ function Transport({ moment }: { moment: ClipCandidate }) {
   );
 }
 
-/** The first and last line, and buttons to take in or give up one more. */
-function Ends({ moment, lines }: { moment: ClipCandidate; lines: Line[] }) {
-  const inside = stretchOf(lines, moment);
+/** The first and last line, as far as they are in the clip, and buttons to take in or give up one more. */
+function Ends({ moment, words, lines }: { moment: ClipCandidate; words: TranscriptWord[]; lines: Line[] }) {
+  const inside = linesIn(lines, moment);
   if (!inside) return null;
   const row = (edge: 'start' | 'end') => {
     const at = edge === 'start' ? inside.from : inside.to;
-    const outer = lines[edge === 'start' ? at - 1 : at + 1];
-    const move = (direction: 1 | -1) => setEdge(moment.id, edge, stepEdge(lines, edge, moment[edge], direction), lines);
+    const line = lines[at]!;
+    const [heard, cut] = [true, false].map((wanted) => words
+      .filter((w) => w.start > line.start - 0.01 && w.end < line.end + 0.01 && ((w.start + w.end) / 2 >= moment.start && (w.start + w.end) / 2 <= moment.end) === wanted).map((w) => w.text.trim()).join(' '));
+    const outer = cut || lines[edge === 'start' ? at - 1 : at + 1]?.text;
+    const move = (direction: 1 | -1) => setEdge(moment.id, edge, stepEdge(wholeLines(lines), edge, moment[edge], direction), lines);
     return (
       <div className={css.end} data-edge={edge}>
         <small>{edge === 'start' ? 'Starts with' : 'Ends with'}</small>
         <p>
-          {edge === 'start' && outer && <span title="Said just before. Not in the clip.">{outer.text} </span>}
-          {lines[at]!.text}
-          {edge === 'end' && outer && <span title="Said just after. Not in the clip."> {outer.text}</span>}
+          {edge === 'start' && outer && <span title="Said just before. Not in the clip.">{outer} </span>}
+          <b>{heard}</b>
+          {edge === 'end' && outer && <span title="Said just after. Not in the clip."> {outer}</span>}
         </p>
         <span>
           <IconButton size="sm" label={edge === 'start' ? 'Start one sentence earlier' : 'End one sentence earlier'} icon={<ChevronLeft size={14} />} onClick={() => move(-1)} />

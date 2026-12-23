@@ -1,6 +1,7 @@
-import { CAPTION_PRESETS, displayWord, type CaptionStyle } from '@cutroom/core';
+import { CAPTION_PRESETS, brandedCaptions, displayWord, type CaptionStyle } from '@cutroom/core';
 import { useMemo, useState } from 'react';
 import { CaptionSample } from '../../../kit';
+import { useProject } from '../../../state/project';
 import css from './captions.module.css';
 
 const ROOM = { width: 112, height: 50 };
@@ -26,13 +27,15 @@ interface PresetGridProps {
   own?: { style: CaptionStyle; on: boolean; onPick?: () => void };
 }
 
-/** All caption styles in their real look. The one under the pointer plays. */
+/** All caption styles the way they come out, in the colour and type of the brand. The one under the pointer plays. */
 export function PresetGrid({ value, onChange, words, own }: PresetGridProps) {
+  const brand = useProject((p) => p.brand);
   const [over, setOver] = useState<string | null>(null);
   const tiles = useMemo(() => {
-    const all = [...(own ? [{ id: OWN, name: 'Own look', use: 'Set on a timeline or by the copilot', style: own.style }] : []), ...CAPTION_PRESETS];
+    const ready = CAPTION_PRESETS.map((p) => ({ ...p, style: brandedCaptions(p.id, brand) }));
+    const all = [...(own ? [{ id: OWN, name: 'Own look', use: 'Set on a timeline or by the copilot', style: own.style }] : []), ...ready];
     return all.map((p) => ({ ...p, scale: fitCaption(p.style, words) }));
-  }, [words, own?.style]);
+  }, [words, own?.style, brand]);
   return (
     <div className={css.presets} role="radiogroup" aria-label="Caption style">
       {tiles.map((p) => (

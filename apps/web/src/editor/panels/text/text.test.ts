@@ -13,7 +13,7 @@ function withProduct(kind: Project['kind'] = 'ad'): Project {
   return project;
 }
 
-const line = (text: string, start: number) => ({ text, start, end: start + 2, speaker: undefined, words: countWords(text), gap: 0.2, level: null, reaction: false });
+const line = (text: string, start: number) => ({ text, start, end: start + 2, speaker: undefined, words: countWords(text), gap: 0.2, level: null, reaction: null });
 
 describe('localIdeas', () => {
   it('always has something to offer, even for an empty project', () => {

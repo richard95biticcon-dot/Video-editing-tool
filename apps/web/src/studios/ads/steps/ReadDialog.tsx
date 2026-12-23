@@ -1,12 +1,13 @@
 import type { Awareness } from '@cutroom/core/marketing';
 import { Check, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { ClaudeButton } from '../../../kit';
 import { cx, plural } from '../../../lib/format';
 import { Button, Dialog, Spinner, Tag, TextArea } from '../../../ui';
 import { alreadyThere, type FactField, type FoundFact } from '../craft/found';
 import { hostOf } from '../craft/page';
 import { StageScale } from '../parts/Stage';
-import { closeReading, readWithClaude, setFact, setPeople, takeFound, togglePicture, useReading } from '../reading';
+import { closeReading, factsPrice, readWithClaude, setFact, setPeople, takeFound, togglePicture, useReading } from '../reading';
 import { useAd, useClaude, useDoing } from '../state';
 import css from './product.module.css';
 
@@ -55,7 +56,7 @@ export function ReadDialog() {
     >
       <div className={css.found}>
         <div className={css.facts}>
-          {claude ? <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p> : hasClaude && !people.length && !facts.some((f) => f.by === 'claude') && <p className={css.reading}><Button size="sm" variant="ai" icon={<Sparkles size={13} />} onClick={() => void readWithClaude()}>Read it for me</Button>Claude also finds doubts, what people use instead and their own words.</p>}
+          {claude ? <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p> : hasClaude && !people.length && !facts.some((f) => f.by === 'claude') && <p className={css.reading}><ClaudeButton size="sm" cost={factsPrice} onClick={() => void readWithClaude()}>Read it for me</ClaudeButton>Claude also finds doubts, what people use instead and their own words.</p>}
           {groups.map((group) => (
             <section key={group.title}>
               <h3>{group.title}</h3>

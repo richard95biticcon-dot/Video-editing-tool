@@ -81,6 +81,9 @@ export function clipAtFrame(clip: Clip, frame: number): Clip {
   return out;
 }
 
+/** A clip as it is in the middle of its time. */
+export const halfway = (clip: Clip): Clip => clipAtFrame(clip, Math.floor(clip.duration / 2));
+
 export function makeLayer(clip: Clip, track: Track, timelineFrame: number, fps: number): Layer {
   const frame = timelineFrame - clip.start;
   const inside = Math.min(clip.duration - 1, Math.max(0, frame));

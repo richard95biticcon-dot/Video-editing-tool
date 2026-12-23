@@ -1,4 +1,4 @@
-import { aspectOf, neutralGrade, parseTimecode, placementsFor, safeArea, sequenceDuration, targetPlatforms, timecode, type Project } from '@cutroom/core';
+import { aspectOf, findClip, neutralGrade, parseTimecode, placementsFor, platformsFor, runsAsAd, sequenceDuration, timecode, wordsText, type Project } from '@cutroom/core';
 import { renderPixels, type Player } from '@cutroom/engine';
 import {
   Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, SquareSplitHorizontal, StepBack, StepForward, Volume2, VolumeX,
@@ -13,7 +13,7 @@ import { NotesButton } from '../../notes/NotesButton';
 import { Pins } from '../../notes/Pins';
 import { Button, IconButton, Menu, Slider, Spinner } from '../../ui';
 import { showError, toast } from '../../state/app';
-import { getProject, getSequence, run, useProject, useProjectStore, useSelectedClip, useSequence } from '../../state/project';
+import { endLive, getProject, getSequence, liveEdit, run, useProjectStore, useSequence } from '../../state/project';
 import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { finishPick, pickedAsFilmed, setView, useView } from '../../state/view';
@@ -30,6 +30,7 @@ import { OutlinePen } from './Outline';
 import { makePlayer } from './player';
 import { SCOPES, SCOPE_KINDS } from './plots';
 import css from './preview.module.css';
+import { SafeZones } from './SafeZones';
 import { Scopes, toggleScope } from './Scopes';
 import { saveStill } from './still';
 
@@ -128,23 +129,6 @@ export function Preview() {
   );
 }
 
-function SafeZones() {
-  const seq = useSequence((s) => s);
-  const platforms = useProject((p) => targetPlatforms(p).join());
-  const area = safeArea(seq, platforms.split(','));
-  if (!area) return null;
-  const [top, bottom, left, right] = [area.top, area.bottom, area.left, area.right].map((n) => `${n * 100}%`);
-  return (
-    <div className={css.zones}>
-      <i style={{ top: 0, left: 0, right: 0, height: top }} />
-      <i style={{ bottom: 0, left: 0, right: 0, height: bottom }} />
-      <i style={{ top, bottom, left: 0, width: left }} />
-      <i style={{ top, bottom, right: 0, width: right }} />
-      <span>Covered by the app: {area.placements.length === 1 ? area.placements[0]!.name : 'all your placements together'}</span>
-    </div>
-  );
-}
-
 /** The project with these clips of the open sequence as their files have them. */
 function asFilmed(project: Project, clipIds: readonly string[]): Project {
   const seq = project.sequences[project.activeSequenceId]!;
@@ -204,12 +188,22 @@ function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> 
   );
 }
 
+/** The words that were double-clicked, below the place where they stand in the picture. */
 function TextEditor({ clipId, onClose }: { clipId: string; onClose: () => void }) {
-  const clip = useSelectedClip();
+  const clip = useSequence((s) => findClip(s, clipId)?.clip);
   const layer = useTransport((s) => s.layers.find((l) => l.clipId === clipId));
   const field = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => field.current?.select(), []);
-  if (!clip?.text || clip.id !== clipId) return null;
+  useEffect(() => {
+    field.current?.focus();
+    field.current?.select();
+  }, [clipId]);
+  if (!clip?.text && !clip?.caption) return null;
+  const write = (text: string) => {
+    if (!text.trim()) return;
+    // From the words as they were, so that those which stay keep the moment they are said.
+    if (clip.caption) liveEdit(`caption words ${clipId}`, [{ name: 'edit_caption', input: { clipId, text: text.replace(/\s+/g, ' ').trim() } }]);
+    else run('set_text', { clipIds: [clipId], text }, { coalesce: `text ${clipId}` });
+  };
   const stage = field.current?.closest('[data-stage]')?.getBoundingClientRect();
   const canvas = document.querySelector<HTMLCanvasElement>('[data-stage] canvas')!;
   const k = canvas.clientWidth / canvas.width;
@@ -219,15 +213,20 @@ function TextEditor({ clipId, onClose }: { clipId: string; onClose: () => void }
       <textarea
         ref={field}
         aria-label="Text on screen"
-        defaultValue={clip.text.text}
-        onChange={(e) => e.target.value.trim() && run('set_text', { clipIds: [clipId], text: e.target.value }, { coalesce: `text ${clipId}` })}
-        onBlur={onClose}
+        key={clipId}
+        defaultValue={clip.text?.text ?? wordsText(clip.caption!.words)}
+        onChange={(e) => write(e.target.value)}
+        onBlur={() => {
+          endLive();
+          onClose();
+        }}
         onKeyDown={(e) => {
-          if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey))) e.currentTarget.blur();
+          // A caption breaks its lines by itself.
+          if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey || clip.caption))) e.currentTarget.blur();
           e.stopPropagation();
         }}
       />
-      <small>Put *stars* around words to give them the accent colour.</small>
+      <small>{clip.caption ? 'Press Enter when it is right. New captions keep the correction.' : 'Put *stars* around words to give them the accent colour.'}</small>
     </div>
   );
 }
@@ -248,7 +247,7 @@ function TransportBar({ player }: { player: Player | null }) {
   const drawAhead = useView((s) => s.drawAhead);
   const stills = useStills((s) => s.open);
   const length = sequenceDuration(seq);
-  const placements = () => placementsFor(getSequence(), targetPlatforms(getProject()));
+  const placements = () => placementsFor(getSequence(), platformsFor(getProject(), getSequence()));
   const placement = seq.placement ? placements().find((p) => p.id === seq.placement) : undefined;
 
   useEffect(() => {
@@ -300,6 +299,11 @@ function TransportBar({ player }: { player: Player | null }) {
               } },
               ...placements().map((p) => ({ label: p.name, checked: seq.placement === p.id, run: () => {
                 run('set_sequence', { placement: p.id });
+                setView({ safeZones: true });
+              } })),
+              { heading: 'It runs as' },
+              ...(['post', 'ad'] as const).map((runsAs) => ({ label: { post: 'A normal post', ad: 'An ad' }[runsAs], checked: runsAsAd(getProject(), seq) === (runsAs === 'ad'), run: () => {
+                run('set_sequence', { runsAs });
                 setView({ safeZones: true });
               } })),
             ] },

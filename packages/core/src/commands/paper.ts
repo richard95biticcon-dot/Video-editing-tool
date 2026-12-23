@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { heardOnce } from '../alternates';
 import { makeSequence, numbered } from '../defaults';
+import { withoutGlimpses } from '../glimpses';
 import { cutaways, cutOf, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
 import { inOrder, judgeTakes } from '../takes';
 import { exactFps } from '../time';
@@ -196,7 +197,7 @@ export const paperCommands = [
         if (last && from === last.to + 1 && spoken[from]!.clipId === spoken[last.to]!.clipId) last.to = to;
         else pieces.push({ from, to });
       }
-      const { removedSeconds } = cutTime(ctx, pieces.map((piece) => cutOf(spoken, piece, clips)));
+      const { removedSeconds } = cutTime(ctx, withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, pieces.map((piece) => cutOf(spoken, piece, clips))));
       return { cut: found.map((r) => ({ text: spoken.slice(r.from, r.to + 1).map((w) => w.text.trim()).join(' ').slice(0, 160), why: r.why })), removedSeconds };
     },
   }),

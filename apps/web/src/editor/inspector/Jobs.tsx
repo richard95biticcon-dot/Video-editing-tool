@@ -1,5 +1,5 @@
 /** What the AI can do with the whole sequence in one go. */
-import { CAPTION_PRESETS, captionPreset, captionsFor, jumpsOn, sequenceDuration, smoothable, type CommandInput, type Sequence } from '@cutroom/core';
+import { CAPTION_PRESETS, brandedCaptions, captionsFor, jumpsOn, sequenceDuration, smoothable, type CommandInput, type Sequence } from '@cutroom/core';
 import { useMemo, useState } from 'react';
 import { ensureBeats, ensureTranscripts, followPeople, spokenAssets } from '../../ai/actions';
 import { plural } from '../../lib/format';
@@ -55,11 +55,12 @@ const listen = (): Promise<boolean> => ensureTranscripts(spokenAssets());
 function Pauses({ why }: { why: string | undefined }) {
   const [maxPause, longer] = useSetting<number>(0.5);
   const [fillers, words] = useSetting<boolean>(true);
+  const [reactions, laughs] = useSetting<boolean>(false);
   const [smooth, glide] = useSetting<boolean>(false);
   const work = async () => {
     if (!(await listen())) return;
     const group = { group: `pauses ${Date.now()}`, groupTitle: 'Cut out the pauses' };
-    const done = run('tighten_speech', { maxPause, fillers }, group);
+    const done = run('tighten_speech', { maxPause, fillers, reactions }, group);
     if (!done?.output.removedSeconds) return;
     if (smooth && jumpsNow().length) run('smooth_jumps', {}, group);
     toast(`${done.output.removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `${plural(done.output.pauses, 'pause')} and ${plural(done.output.fillers, 'filler word')} are gone.`, action: { label: 'Undo', run: undo } });
@@ -68,6 +69,7 @@ function Pauses({ why }: { why: string | undefined }) {
     <QuickJob id="jobs.pauses" title="Cut out the pauses" words="silence filler um uh tighten speech jump cut" why={why} action="Cut them out" work={work} about={`Takes out dead air and filler words and closes the gaps. Music stays whole.${useUnheard()}`}>
       <SliderRow label="Longer than" words="pause length" min={0.2} max={2} limits={[0.1, 5]} step={0.05} digits={2} unit="s" neutral={0.5} property={longer} />
       <ToggleRow label="Filler words" words="um uh" title="Um, uh and the like" property={words} />
+      <ToggleRow label="Laughs too" words="laughter applause cheer reaction" title="Laughs, cheers and claps between the words stay unless this is on" property={laughs} />
       <ToggleRow label="Smooth jumps" words="morph cut hide" title="Whoever talks glides across each cut" property={glide} />
     </QuickJob>
   );
@@ -81,7 +83,7 @@ function Captions({ why }: { why: string | undefined }) {
   const written = useSequence((s) => s.tracks.some((t) => t.clips.some((c) => c.kind === 'caption')));
   const [style, setStyle] = useState<string | null>(null);
   const [most, setMost] = useState<number | null>(null);
-  const look = useMemo(() => (style ? captionPreset(style) : (current ?? captionsFor(brand))), [style, current, brand]);
+  const look = useMemo(() => (style ? brandedCaptions(style, brand) : (current ?? captionsFor(brand, brand))), [style, current, brand]);
   const work = async () => {
     if (await listen()) run('add_captions', { ...(style ? { preset: style } : {}), ...(most ? { maxWords: most } : {}) } as CommandInput<'add_captions'>);
   };

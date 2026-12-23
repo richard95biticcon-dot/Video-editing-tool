@@ -2,9 +2,7 @@
  * Shapes, and ready combinations of several clips. Each one is a function that only uses commands, so the same function
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
-import { emptyBrand, safeArea, targetPlatforms, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
-import { readableOn } from '../../../brandkit/colors';
-import { brandStyle, type StyleChanges } from '../../../brandkit/titles';
+import { areaFor, brandStyle, emptyBrand, readableOn, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type StyleChanges } from '@cutroom/core';
 
 export type Act = <N extends CommandName>(name: N, input: CommandInput<N>) => CommandOutput<N>;
 
@@ -63,7 +61,7 @@ function given(project: Project) {
   const [light = plain[0]!, dark = plain[1]!, accent = plain[2]!] = brand.colors;
   const seq = sequences[activeSequenceId]!;
   const { width, height } = seq;
-  const covered = safeArea(seq, targetPlatforms(project));
+  const covered = areaFor(project, seq);
   return { brand, product: ad.product, light, dark, accent, width, height, tall: height >= width, top: (covered?.top ?? 0) - 0.5, bottom: 0.5 - (covered?.bottom ?? 0) };
 }
 

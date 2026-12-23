@@ -3,7 +3,7 @@ import { overlap, roughBox, upright } from '../boxes';
 import { apart } from '../cards';
 import { makeAsset } from '../defaults';
 import { undo } from '../history';
-import { captionHeight, safeArea, targetPlatforms } from '../safe';
+import { areaFor, captionHeight } from '../safe';
 import { clipEnd } from '../timeline';
 import type { Clip } from '../types';
 import { SIGN_OFFS } from './signoffs';
@@ -142,7 +142,7 @@ describe('what is on it', () => {
         const e = film([...size]);
         const made = e.run<Made>('add_sign_off', { way: id, line: 'Made to last' });
         const lowest = Math.max(...made.clipIds.map((clipId) => e.clip(clipId)).filter((c) => c.text || c.name === 'Card').map((c) => box(e, c)).map((b) => b.cy + b.height / 2));
-        expect(lowest / size[1], `${id} ${size.join('x')}`).toBeLessThanOrEqual(1 - safeArea(e.seq, targetPlatforms(e.project))!.bottom + 0.006);
+        expect(lowest / size[1], `${id} ${size.join('x')}`).toBeLessThanOrEqual(1 - areaFor(e.project, e.seq)!.bottom + 0.006);
       }
     }
     const e = film([1920, 1080]);

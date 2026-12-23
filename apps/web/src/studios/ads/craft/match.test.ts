@@ -1,10 +1,18 @@
-import type { Asset, Project, Transcripts } from '@cutroom/core';
+import type { Asset, Transcripts } from '@cutroom/core';
 import { SHOTS } from '@cutroom/core/marketing';
 import { expect, it } from 'vitest';
-import { fillPictures, matchFootage, type Wanted } from './match';
+import { fillPictures, matchFootage, sourceOf, type Library, type Wanted } from './match';
 
 const asset = (id: string, over: Partial<Asset>): Asset => ({ id, kind: 'video', name: id, status: 'ready', duration: 20, tags: [], description: '', role: null, hasTranscript: false, ...over }) as Asset;
-const library = (...assets: Asset[]): Pick<Project, 'assets'> => ({ assets: Object.fromEntries(assets.map((a) => [a.id, a])) });
+const library = (...assets: Asset[]): Library => ({ assets: Object.fromEntries(assets.map((a) => [a.id, a])), ad: { product: { name: 'Halden bottle', imageAssetIds: [] } } });
+/** Two photos and two cut-outs, one of which was thrown out. */
+const bottle = (): Library => ({
+  ...library(
+    asset('tilted', { name: 'bottle tilted.jpg', kind: 'image', role: 'product', duration: 0 }), asset('front', { name: 'bottle front.jpg', kind: 'image', role: 'product', duration: 0 }),
+    asset('bad', { name: 'bottle front cutout.png', kind: 'image', role: 'cutout', hasAlpha: true, duration: 0 }), asset('good', { name: 'bottle front cutout 2.png', kind: 'image', role: 'cutout', hasAlpha: true, duration: 0 }),
+  ),
+  ad: { product: { name: 'Halden bottle', imageAssetIds: ['front', 'tilted', 'good'] } },
+});
 const wanted = (over: Partial<Wanted>): Wanted => ({ role: 'demo', visual: '', vo: '', shotId: null, seconds: 4, ...over });
 const said = (text: string): Transcripts[string] => ({ words: text.split(' ').map((word, i) => ({ text: word, start: i * 0.5, end: i * 0.5 + 0.4 })) }) as Transcripts[string];
 
@@ -42,6 +50,44 @@ it('starts somewhere else when the same recording is used again', () => {
 
 it('leaves a beat empty rather than guessing', () => {
   expect(fillPictures([{ id: 'x', ...wanted({ visual: 'a crowded street at night' }) }], library(asset('IMG_1', {})), {})).toEqual([]);
+});
+
+it('closes on the cut-out, then on the main picture, and never offers what was thrown out', () => {
+  const closing = wanted({ role: 'cta', visual: 'The Halden bottle in the middle with clean space above it for the price and the ask.', shotId: 'offer-end-card' });
+  expect(matchFootage(closing, bottle(), {}).map((m) => m.asset.id)).toEqual(['good', 'front', 'tilted']);
+  expect(fillPictures([{ id: 'offer', ...closing, role: 'offer' }, { id: 'ask', ...closing }], bottle(), {}).map((f) => f.match.asset.id)).not.toContain('bad');
+  // What somebody asks for by name comes before it.
+  expect(matchFootage({ ...closing, visual: 'The Halden bottle, tilted' }, bottle(), {})[0]!.asset.id).toBe('tilted');
+});
+
+it('opens on a picture of the product only where one is asked for', () => {
+  expect(matchFootage(wanted({ role: 'hook', shotId: 'product-hero' }), bottle(), {}).map((m) => m.asset.id)).toEqual(['tilted', 'front', 'good']);
+  expect(matchFootage(wanted({ role: 'hook', shotId: 'object-drop', visual: 'The Halden bottle in a fish tank' }), bottle(), {})).toEqual([]);
+});
+
+it('takes a picture instead of a card with words when the card asks for one', () => {
+  const card = (visual: string) => ({ id: 'score', ...wanted({ role: 'comparison', visual, vo: 'The Halden bottle holds 750 millilitres.', shotId: 'results-graph', card: true }) });
+  expect(fillPictures([card('The Halden bottle, tilted')], bottle(), {}).map((f) => [f.match.asset.id, f.source])).toEqual([['tilted', 'product']]);
+  expect(fillPictures([card('One line or two bars showing one real figure, drawn by hand.')], bottle(), {})).toEqual([]);
+});
+
+it('goes by what the AI was asked to show, not by the light and the lens', () => {
+  const ai = { provider: 'google', model: 'm', capability: 'text-to-image' as const, prompt: 'A cup on a sunny desk. One frame filmed on a phone in a real kitchen, natural light.', params: {}, costUsd: 0 };
+  const project = library(asset('made', { name: 'The usual way', kind: 'image', role: 'broll', ai } as Partial<Asset>));
+  expect(matchFootage(wanted({ visual: 'A phone in a kitchen, natural light' }), project, {})).toEqual([]);
+  expect(matchFootage(wanted({ visual: 'A cup on a desk' }), project, {})[0]!.reason).toBe('Shows: cup, desk');
+});
+
+it('offers somebody who speaks to the camera only for the line that is spoken', () => {
+  const voice = asset('voice', { kind: 'audio', ai: { capability: 'voiceover', prompt: 'Is your water warm by lunch?' } } as Partial<Asset>);
+  const film = asset('H1, said on camera', { role: 'talking-head', hasAudio: true, ai: { capability: 'avatar', sourceAssetIds: ['voice'] } } as Partial<Asset>);
+  const hook = (vo: string) => matchFootage(wanted({ role: 'hook', vo }), library(voice, film), {}).length;
+  expect([hook('Is your water warm by lunch?'), hook('Ice at 8 am. Still ice at 8 pm.')]).toEqual([1, 0]);
+});
+
+it('calls a film a film, also one of the product', () => {
+  expect(sourceOf(asset('film', { role: 'product' }))).toBe('footage');
+  expect(sourceOf(asset('photo', { role: 'product', kind: 'image' }))).toBe('product');
 });
 
 it('knows the shots it names', async () => {

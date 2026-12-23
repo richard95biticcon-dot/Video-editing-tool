@@ -1,9 +1,11 @@
 /** The two studios' working documents: what is being sold, the angles, hooks and scripts, and the clip candidates. */
 import { z } from 'zod';
 import { CAPTION_PRESETS } from '../captions';
+import { ASPECTS } from '../defaults';
 import { isSpokenInShot } from '../filmed';
-import { snapToSentences } from '../transcripts';
-import type { AdHook, AdScript, ScriptBeat } from '../types';
+import { totalScore } from '../marketing/clips';
+import { lineFrom, snapToSentences } from '../transcripts';
+import type { AdHook, AdScript, ClipCandidate, Project, ScriptBeat, Transcript } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { cameraLook } from './pieces';
 import { beat as beatRole, hex } from './schemas';
@@ -22,6 +24,7 @@ const beatFields = {
   name: text(120),
   vo: text(2000).describe('What the voice says, word for word.'),
   overlay: text(300).describe('On-screen text, 9 words or fewer. Empty for none.'),
+  button: text(40).optional().describe('Only for the last beat: the words on its button, such as "Shop now". Left out, they are chosen from the offer and the language. Empty for no button.'),
   visual: text(1500).describe('What we see, concrete enough to film or generate.'),
   shotId: z.string().nullable(),
   seconds: z.number().min(0.3).max(120),
@@ -102,6 +105,26 @@ const merge = (target: object, fields: Record<string, unknown>) => {
   for (const [key, value] of Object.entries(fields)) if (value !== undefined) (target as Record<string, unknown>)[key] = value;
 };
 
+/** The marks that are about one end of a moment. */
+const ABOUT = { start: ['hook', 'standalone'], end: ['payoff'] };
+
+/** Before the ends of a moment move: what is said about it is about the words it began and ended with, so where others take their place that goes. */
+function follow(project: Project, c: ClipCandidate, to: Partial<Pick<ClipCandidate, 'start' | 'end'>>, said: Transcript): void {
+  const moved = (['start', 'end'] as const).filter((edge) => {
+    const [from, until] = [Math.min(c[edge], to[edge] ?? c[edge]), Math.max(c[edge], to[edge] ?? c[edge])];
+    return said.words.some((w) => (w.start + w.end) / 2 > from && (w.start + w.end) / 2 < until);
+  });
+  if (to.start !== undefined && to.start !== c.start) {
+    c.hookLine = lineFrom(project, said, to.start).slice(0, 500) || c.hookLine;
+    // It would be heard twice in a row.
+    if (c.opening && Math.abs(c.opening.start - to.start) < 0.05) c.opening = null;
+  }
+  if (!moved.length || !Object.keys(c.scores).length) return;
+  for (const edge of moved) for (const id of ABOUT[edge]) delete c.scores[id];
+  c.score = totalScore(c.scores);
+  c.warnings = [...new Set([...moved.map((edge) => `Its ${edge} was moved after this was written.`), ...c.warnings])].slice(0, 8);
+}
+
 export const studioCommands = [
   command({
     name: 'set_product', title: 'Product details', group: 'ads',
@@ -119,8 +142,9 @@ export const studioCommands = [
       if (proof) product.proof = proof.map((p) => ({ ...p, id: ctx.newId('prf') }));
       if (audiences) product.audiences = audiences.map((a) => ({ ...a, id: product.audiences.find((old) => old.name === a.name)?.id ?? ctx.newId('aud') }));
       if (imageAssetIds) {
-        for (const id of imageAssetIds) ctx.asset(id);
-        product.imageAssetIds = [...new Set(imageAssetIds)];
+        const film = imageAssetIds.map((id) => ctx.asset(id)).find((a) => a.kind !== 'image' && !product.imageAssetIds.includes(a.id));
+        if (film) throw new CommandError(`"${film.name}" is not a picture.`, 'The storyboard finds films and sounds in the library by themselves.');
+        product.imageAssetIds = [...new Set(imageAssetIds)].filter((id) => ctx.asset(id).kind === 'image');
       }
       return { audiences: product.audiences.map((a) => ({ id: a.id, name: a.name })) };
     },
@@ -261,9 +285,9 @@ export const studioCommands = [
 
   command({
     name: 'set_ad_settings', title: 'Ad settings', group: 'ads',
-    description: 'Sets the platforms the ads run on, the voice, the music and the caption style used when ads are built.',
+    description: 'Sets the platforms the ads run on, the shapes, the voice, the music and the caption style used when ads are built.',
     input: z.object({
-      step: z.enum(['product', 'angles', 'hooks', 'script', 'storyboard', 'variants']), platforms: z.array(z.string()).max(12),
+      step: z.enum(['product', 'angles', 'hooks', 'script', 'storyboard', 'variants']), platforms: z.array(z.string()).max(12), aspects: z.array(z.enum(Object.keys(ASPECTS) as [string, ...string[]])).max(5),
       voice: z.object({ provider: z.string(), voiceId: z.string(), model: z.string(), speed: z.number().min(0.5).max(2) }).partial(),
       musicAssetId: z.string().nullable(), captionPreset: captionPresetId,
     }).partial(),
@@ -282,7 +306,7 @@ export const studioCommands = [
     input: z.object({
       step: z.enum(['source', 'moments', 'style', 'review']), sourceAssetId: z.string().nullable(), topic: text(1000),
       recipe: z.object({
-        aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('follow: whoever speaks fills the frame. split: two people of a wide shot above each other all the time. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
+        aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('follow: whoever speaks fills the frame. split: two people above each other in every shot that shows both, and whoever is filmed alone fills the frame. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
         both: z.boolean().describe('For the layout "follow": while two people talk at once or take quick turns, both are shown, one above the other. On unless it is false.'),
         camera: z.object(cameraLook).partial().describe('For the layout "screen".'), captionPreset: captionPresetId,
         captions: z.boolean(), headline: z.boolean(), removeSilences: z.boolean(), silenceSeconds: z.number().min(0.2).max(3), removeFillers: z.boolean(), punchIns: z.boolean(),
@@ -307,7 +331,7 @@ export const studioCommands = [
 
   command({
     name: 'add_candidates', title: 'Suggest clips', group: 'clips',
-    description: 'Adds moments of a long video worth cutting out as clips. start and end are seconds in the source file, and are moved to the nearest sentence edges. A good clip opens on its strongest line, makes sense with no context, and ends on a payoff.',
+    description: 'Adds moments of a long video worth cutting out as clips. start and end are seconds in the source file, and are moved to the nearest sentence edges; a laugh right after the last sentence is taken in. A good clip opens on its strongest line, makes sense with no context, and ends on a payoff or on the laugh and the short answer it gets. It does not open on a line that points back to something said earlier, nor on a long question when the answer makes sense without it.',
     input: z.object({
       assetId: z.string(),
       candidates: z.array(z.object({
@@ -325,11 +349,13 @@ export const studioCommands = [
       if (input.replace) clip.candidates = clip.candidates.filter((c) => c.status === 'kept' || c.status === 'made');
       const added = input.candidates.flatMap((c) => {
         // Whoever suggested the times read them off a transcript, and rarely to the tenth of a second.
-        const rough = ctx.transcripts[asset.id] ? snapToSentences(ctx.transcripts[asset.id]!.words, c.start, c.end) : c;
+        const said = ctx.transcripts[asset.id];
+        const rough = said ? snapToSentences(said.words, c.start, c.end, said.reactions) : c;
         const start = Math.max(0, rough.start);
         const end = Math.min(asset.duration || rough.end, rough.end);
         if (end - start < 1) { ctx.note(`Skipped "${c.title}": shorter than a second.`); return []; }
-        return [{ ...c, start, end, id: ctx.newId('cnd'), assetId: asset.id, status: 'suggested' as const, sequenceId: null, origin: ctx.actor }];
+        const hookLine = c.hookLine || (said ? lineFrom(ctx.project, said, start).slice(0, 500) : '');
+        return [{ ...c, start, end, hookLine, id: ctx.newId('cnd'), assetId: asset.id, status: 'suggested' as const, sequenceId: null, origin: ctx.actor }];
       });
       clip.candidates.push(...added);
       clip.candidates.sort((a, b) => b.score - a.score);
@@ -339,7 +365,7 @@ export const studioCommands = [
 
   command({
     name: 'set_candidate', title: 'Edit clip suggestion', group: 'clips',
-    description: 'Adjusts a suggested moment, or keeps or rejects it.',
+    description: 'Adjusts a suggested moment, or keeps or rejects it. When you move its start or end, give why, warnings and scores again: marks about the old one are dropped. hookLine follows the start by itself.',
     input: z.object({
       candidateId: z.string(), start: z.number().min(0).optional(), end: z.number().min(0).optional(), title: text(200).optional(), headline: text(120).optional(),
       hookLine: text(500).optional(), why: text(1000).optional(), score: z.number().min(0).max(100).optional(), scores: z.record(z.string(), z.number()).optional(),
@@ -349,6 +375,8 @@ export const studioCommands = [
       const c = ctx.project.clip.candidates.find((x) => x.id === candidateId);
       if (!c) throw new CommandError(`No clip suggestion "${candidateId}".`);
       if ((v.end ?? c.end) <= (v.start ?? c.start)) throw new CommandError('The end must be after the start.');
+      const said = ctx.transcripts[c.assetId];
+      if (said) follow(ctx.project, c, v, said);
       merge(c, v);
       return { candidateId };
     },

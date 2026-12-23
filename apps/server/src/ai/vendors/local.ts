@@ -109,7 +109,7 @@ export const local: Vendor = {
       line('points', 'Points', '0.5,0.5', 'Where to click, as x,y from 0 to 1, separated by semicolons. A minus in front marks something to leave out.'),
     ]),
     inBrowser('local/flat-background', 'remove-background', 'Plain backdrop remover', 'Free and exact for product photos on white or another plain colour. Not for busy backgrounds.', 'image', [
-      amount('tolerance', 'Tolerance', 0.12, 0, 1, 0.01, 'Higher also removes shadows and uneven light, and may eat into the product.'),
+      amount('tolerance', 'Tolerance', 0, 0, 100, 1, '0 finds the one that fits the picture. Higher also removes shadows and uneven light, and may eat into the product.'),
     ], true),
   ],
 };

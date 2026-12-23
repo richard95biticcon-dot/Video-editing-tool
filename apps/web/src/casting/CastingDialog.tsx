@@ -2,14 +2,14 @@
 import type { Asset, ModelInfo } from '@cutroom/core';
 import { Check, ScanSearch, UserRound } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { AssetRow, AssetSlot, MakeButton, ModelSelect, NeedsKey, Thumb, useModel } from '../kit';
+import { AssetRow, AssetSlot, ClaudeButton, MakeButton, ModelSelect, NeedsKey, Thumb, useModel } from '../kit';
 import { showError } from '../state/app';
 import { getProject, useProject } from '../state/project';
 import { productPictures } from '../studios/ads/media/requests';
 import { useAd, useClaude } from '../studios/ads/state';
 import { Button, Dialog, Input, Row, Segmented, TextArea } from '../ui';
 import css from './casting.module.css';
-import { compareProduct, correctionRequest, type Compared } from './compare';
+import { compareCost, compareProduct, correctionRequest, type Compared } from './compare';
 import { mayPerform } from './consent';
 import { asPerson } from './mark';
 import type { Start } from './open';
@@ -138,7 +138,7 @@ function RealProduct({ made, products, onMade }: { made: Asset; products: string
         {!!wrong?.length && <ul>{wrong.map((w) => <li key={w.text} data-serious={w.serious || undefined}>{w.text}</li>)}</ul>}
         <div className={css.actions}>
           {found && !!wrong?.length && model && <MakeButton size="sm" quiet request={correctionRequest(made, products, found, model)} onMade={(next) => next.asset && onMade(next.asset.id)}>Put that right</MakeButton>}
-          {claude && <Button size="sm" variant="aiSoft" busy={busy} icon={<ScanSearch size={13} />} onClick={compare}>{busy ? 'Claude is comparing' : found ? 'Compare again' : 'Let Claude compare'}</Button>}
+          {claude && <ClaudeButton size="sm" variant="aiSoft" cost={() => compareCost(photos.length)} busy={busy} icon={<ScanSearch size={13} />} onClick={compare}>{busy ? 'Claude is comparing' : found ? 'Compare again' : 'Let Claude compare'}</ClaudeButton>}
         </div>
       </div>
     </section>

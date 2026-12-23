@@ -11,7 +11,7 @@ import { cutOutFlat, cutOutObject, mattePerson, matteThing, transcribeHere, type
 import { jobDone, setJobs, useApp } from '../state/app';
 import { fetchTranscript, getProject, importAssets, run } from '../state/project';
 import { expectNumber, ownFailures, quietJobs, runTask, type Work } from '../state/tasks';
-import { importFiles, whenUsable } from '../state/uploads';
+import { cutoutName, importFiles, whenUsable } from '../state/uploads';
 
 export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
 
@@ -255,7 +255,7 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
   const asset = source(request);
   const { params = {} } = request;
   const keepPicture = async (blob: Blob): Promise<Asset> => {
-    const name = request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`;
+    const name = request.name ?? cutoutName(asset);
     const [made] = await importFiles([{ file: new File([blob], `${name}.png`, { type: 'image/png' }) }], { role: request.role ?? 'cutout', binId: request.binId ?? asset.binId });
     if (!made) throw new ApiFailure('browser', 'The cutout could not be saved.', undefined, 0);
     return made;
@@ -280,7 +280,7 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
         const pictures = picturesClicked(String(params.points ?? '')).map((p) => ({ ...p, at: p.at ?? part?.from ?? 0 }));
         const matte = modelId === 'local/person-matte' ? await mattePerson(asset, tools, range) : await matteThing(asset, pictures.map(({ at, clicks }) => ({ at, points: clicks.map(asPoint) })), tools, range);
         const made = { model: modelId, ...part, ...(pictures.length ? { points: clicksText(pictures) } : {}) };
-        const result = await api.cutout(getProject().id, asset.id, matte, request.name ?? `${asset.name.replace(/\.[^.]+$/, '')} cutout`, made, { signal: tools.signal });
+        const result = await api.cutout(getProject().id, asset.id, matte, request.name ?? cutoutName(asset), made, { signal: tools.signal });
         importAssets(result.assets, result.bins);
         return whenUsable(result.assets[0]!.id, tools.signal);
       }

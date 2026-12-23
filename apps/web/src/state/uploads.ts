@@ -1,5 +1,5 @@
 /** Getting files and whole folders into the project. */
-import type { Asset, AssetRole, Feed } from '@cutroom/core';
+import { numbered, type Asset, type AssetRole, type Feed } from '@cutroom/core';
 import { create } from 'zustand';
 import { openTimelines, timelineIn } from '../foreign/store';
 import { api, ApiFailure } from '../lib/api';
@@ -60,6 +60,10 @@ function pump(): void {
     });
   }
 }
+
+const bare = (name: string): string => name.replace(/\.[^.]+$/, '');
+/** "bottle cutout" for the first try, "bottle cutout 2" for the next: side by side, files of one name cannot be told apart. */
+export const cutoutName = ({ name }: Pick<Asset, 'name'>): string => numbered(`${bare(name)} cutout`, Object.values(getProject().assets).map((a) => ({ name: bare(a.name) })));
 
 /** Uploads files and resolves with the new media, in the order given. Files that could not be read are reported, not thrown. */
 export async function importFiles(files: PickedFile[], options: ImportOptions = {}): Promise<Asset[]> {

@@ -76,7 +76,7 @@ export type SceneInput = z.input<typeof sceneElement>;
 type Frame = Pick<Sequence, 'width' | 'height' | 'fps'>;
 
 /** Runs edits on another timeline than the open one. */
-function within<T>({ project }: CommandContext, sequenceId: string, edits: () => T): T {
+export function within<T>({ project }: CommandContext, sequenceId: string, edits: () => T): T {
   const open = project.activeSequenceId;
   project.activeSequenceId = sequenceId;
   try {

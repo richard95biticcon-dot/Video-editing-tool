@@ -3,7 +3,7 @@ import { aspectOf, type Asset, type ModelInfo } from '@cutroom/core';
 import type { BetaContentBlockParam } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import { assetSheet } from '@cutroom/engine';
 import { z } from 'zod';
-import { ask } from '../ai/claude';
+import { ask, askCost } from '../ai/claude';
 import type { MakeRequest } from '../ai/generate';
 import { nameAfter } from '../editor/inspector/requests';
 import { mediaUrl } from '../lib/api';
@@ -35,6 +35,9 @@ const look = async (asset: Asset, cellWidth: number, signal: AbortSignal | undef
   const sheet = await assetSheet({ asset, mediaUrl, times: [0], columns: 1, cellWidth, ...(signal ? { signal } : {}) });
   return { type: 'image', source: { type: 'base64', media_type: sheet.type as 'image/jpeg', data: await toBase64(sheet) } };
 };
+
+/** With so many photos of the product. */
+export const compareCost = (photos: number): number => askCost({ system: SYSTEM, prompts: [''], pictures: photos + 1, answer: 600 });
 
 export async function compareProduct(made: Asset, photos: readonly Asset[], signal?: AbortSignal): Promise<Compared> {
   const prompt: BetaContentBlockParam[] = [{ type: 'text', text: photos.length > 1 ? 'Photos of the real product:' : 'A photo of the real product:' }];

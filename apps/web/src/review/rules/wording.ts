@@ -92,7 +92,7 @@ const avoided: Rule = (c) => {
 const swearing: Rule = (c) => {
   const heard = swearingHeard(c.words, c.transcripts, c.project.bleep).map((i) => c.words[i]!);
   if (!heard.length) return [];
-  const ad = c.project.kind === 'ad';
+  const ad = c.ad;
   const some = heard.length > 1;
   const masked = (text: string) => maskWord(text, 'letters').replace(/[.,!?;:…]+$/, '');
   return [{

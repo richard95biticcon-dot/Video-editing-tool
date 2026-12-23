@@ -1,5 +1,5 @@
 /** What the buttons beside a finding do. */
-import { audibleClips } from '@cutroom/core';
+import { audibleClips, versionsOf } from '@cutroom/core';
 import { ensureTranscripts } from '../ai/actions';
 import { openCover } from '../editor/cover/CoverDialog';
 import { go, projectPath } from '../lib/router';
@@ -13,24 +13,36 @@ const findings = (sequenceId: string): Finding[] => review(getProject(), sequenc
 
 export const alike = (a: Finding, b: Finding): boolean => ruleOf(a) === ruleOf(b) && a.title === b.title && a.severity === b.severity;
 
-/**
- * Runs the fix of a finding, or of everything like it, as one undo step. Every finding is looked up again first: after
- * a second press, or a fix that cured two at once, the edits that were worked out before would hit something else.
- * The sequence that was open stays open.
- */
-export function applyFix(sequenceId: string, finding: Finding, everywhere = false): boolean {
+const canFix = (sequenceId: string, finding: Finding): boolean => findings(sequenceId).some((f) => f.fix && alike(f, finding));
+
+/** Runs the fixes that are wanted on each of these sequences as one undo step. The sequence that was open stays open. */
+function fixOn(sequenceIds: readonly string[], finding: Finding, wanted: (found: Finding) => boolean): boolean {
   const open = getProject().activeSequenceId;
   const done = new Set<string>();
-  const next = () => findings(sequenceId).find((f) => f.fix && !done.has(f.id) && (f.id === finding.id || (everywhere && alike(f, finding))));
-  if (!next()) return false;
+  // Looked up again each time: after a fix that cured two at once, the edits that were worked out before would hit something else.
+  const next = (id: string) => findings(id).find((f) => f.fix && !done.has(`${id}/${f.id}`) && wanted(f));
+  if (!sequenceIds.some(next)) return false;
   return runTogether(finding.fix?.label ?? finding.title, (options) => {
-    for (let found = next(); found; found = next()) {
-      done.add(found.id);
+    for (const id of sequenceIds) for (let found = next(id); found; found = next(id)) {
+      done.add(`${id}/${found.id}`);
       for (const { name, input } of found.fix!.edits) run(name, input as never, options);
     }
     if (getProject().activeSequenceId !== open) run('activate_sequence', { sequenceId: open }, options);
   });
 }
+
+/** Runs the fix of a finding, or of everything like it on this sequence. */
+export const applyFix = (sequenceId: string, finding: Finding, everywhere = false): boolean =>
+  fixOn([sequenceId], finding, (f) => f.id === finding.id || (everywhere && alike(f, finding)));
+
+/** The other versions of a video that have the same fault, with a way to fix it. */
+export function othersWith(sequenceId: string, finding: Finding): string[] {
+  const project = getProject();
+  const seq = project.sequences[sequenceId];
+  return seq ? versionsOf(project, seq).filter(({ related, seq: { id } }) => related && canFix(id, finding)).map((v) => v.seq.id) : [];
+}
+
+export const applyToOthers = (sequenceIds: readonly string[], finding: Finding): boolean => fixOn(sequenceIds, finding, (f) => alike(f, finding));
 
 /** Captions can only be written once the words are known. False when the person did not want to pay for that. */
 export async function writeCaptions(sequenceId: string): Promise<boolean> {

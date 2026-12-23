@@ -79,6 +79,19 @@ export const CLIP_CRITERIA: ClipCriterion[] = [
   },
 ];
 
+/** 0..100 from the marks given, each 0..10, counting only criteria that were judged. */
+export function totalScore(scores: Record<string, number>): number {
+  let sum = 0;
+  let weight = 0;
+  for (const c of CLIP_CRITERIA) {
+    const mark = scores[c.id];
+    if (mark === undefined) continue;
+    sum += mark * c.weight;
+    weight += c.weight;
+  }
+  return weight ? Math.round((sum / weight) * 10) : 0;
+}
+
 /** What an editor does to turn a podcast, webinar or interview moment into a short. In working order. */
 export const CLIP_EDITING_RULES: string[] = [
   // Choosing in and out

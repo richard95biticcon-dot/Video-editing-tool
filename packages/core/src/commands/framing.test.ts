@@ -105,6 +105,41 @@ describe('whoever speaks', () => {
   });
 });
 
+/** Cut between two cameras: both of them until 8, the one on the left alone, and both again from 14 on. Only that one talks. */
+function cutTalk(from = 8, to = 14, people = 2): Editor {
+  const both = faces(20, [[0, 0, 20]], [0.25, 0.75]);
+  const near: FaceBox = { ...box(0.45, 0.5), w: 0.2, h: 0.35 };
+  return session([], undefined, { scenes: [from, to], faces: { ...both, samples: both.samples.map((boxes, i) => (i * EVERY >= from && i * EVERY < to ? [near] : boxes.slice(0, people))) } });
+}
+
+describe('both all the time', () => {
+  it('shows them in every shot in which they are, and whoever is alone fills the frame', () => {
+    const e = cutTalk();
+    add(e);
+    expect(e.run('auto_reframe', { both: 'always' })).toMatchObject({ together: 2 });
+    expect(base(e).map((c) => [c.start, clipEnd(c), c.fit])).toEqual([[0, 240, 'contain'], [240, 420, 'cover'], [420, 600, 'contain']]);
+    const [one, near, two] = base(e);
+    for (const half of [one!, two!]) expect([part(e, half), middle(half)]).toEqual([[0, 0, 1080, 960], expect.closeTo(0.25, 1)]);
+    expect(near!.transform.x).toBeGreaterThan(0.05);
+    // Talking to each other is no condition for it, as it is otherwise.
+    e.run('auto_reframe', { both: true });
+    expect(base(e).every((c) => c.fit === 'cover')).toBe(true);
+  });
+
+  it('is no matter of room: words and a wide frame change nothing', () => {
+    const e = cutTalk();
+    add(e);
+    e.run('add_text', { text: 'The headline', at: 0, duration: 4 });
+    e.run('auto_reframe', { both: 'always' });
+    expect(base(e)[0]!.fit).toBe('contain');
+    const wide = cutTalk();
+    wide.run('set_sequence', { aspect: '16:9' });
+    add(wide);
+    wide.run('auto_reframe', { both: 'always' });
+    expect(base(wide).map((c) => part(wide, c))).toEqual([[0, 0, 960, 1080], [0, 0, 1920, 1080], [0, 0, 960, 1080]]);
+  });
+});
+
 describe('deciding it again', () => {
   it('gives the same result a second time, and one person when that is wanted', () => {
     const e = session();
@@ -258,5 +293,74 @@ describe('clips from a talk between two people', () => {
 
   it('follow one at a time when that was chosen', () => {
     expect(videos(build(TALK, { both: false, punchIns: false })).map((c) => c.fit)).toEqual(['cover']);
+  });
+});
+
+describe('clips with two people above each other', () => {
+  const build = (e: Editor, start: number, recipe: object = {}): { headline: Clip; line: number } => {
+    e.run('set_clip_settings', { recipe: { layout: 'split', removeSilences: false, removeFillers: false, punchIns: false, ...recipe } });
+    e.run('add_candidates', { assetId: 'ast_talk', candidates: [{ start, end: 19, title: 'Two of them', headline: 'They disagree' }] });
+    e.run('build_clips', { candidateIds: e.project.clip.candidates.map((c) => c.id) });
+    return stands(e);
+  };
+  const stands = (e: Editor) => {
+    const headline = e.seq.tracks.flatMap((t) => t.clips).find((c) => c.text)!;
+    return { headline, line: -textHeight(headline, e.seq) / 2 };
+  };
+  const heights = ({ keyframes, transform }: Clip) => (keyframes['transform.y'] ?? [{ t: 0, v: transform.y }]).map(({ t, v }) => [t, v]);
+  const about = (n: number) => expect.closeTo(n, 2);
+
+  it('fill the frame with one of them where the camera shows nobody else, and zoom in on that one only', () => {
+    const e = cutTalk();
+    build(e, 0.5, { punchIns: true });
+    const shot = (from: number, to: number) => base(e).filter((c) => c.sourceIn >= from - 0.1 && c.sourceIn < to - 0.1);
+    expect([shot(0, 8), shot(8, 14), shot(14, 20)].map((clips) => [...new Set(clips.map((c) => c.fit))])).toEqual([['contain'], ['cover'], ['contain']]);
+    expect(shot(8, 14).some((c) => c.motionLoop)).toBe(true);
+    expect(videos(e).some((c) => c.fit === 'contain' && c.motionLoop)).toBe(false);
+    expect(e.lastNotes).toEqual([]);
+  });
+
+  it('have the headline on the line between the two, and at its usual place while one of them fills the frame', () => {
+    const both = build(cutTalk(), 0.5);
+    expect(heights(both.headline)).toEqual([[0, about(both.line)]]);
+    // The moment begins two seconds before the camera changes.
+    const e = cutTalk();
+    const first = build(e, 6.2);
+    const change = base(e)[1]!.start;
+    expect(heights(first.headline)).toEqual([[0, about(first.line)], [change, about(-0.29)]]);
+    expect(first.headline.keyframes['transform.y']!.every((k) => k.ease === 'hold')).toBe(true);
+    // Nothing hops for a few frames only: it goes with the picture instead.
+    const late = cutTalk(9.6);
+    const { headline, line } = build(late, 6.2);
+    expect([heights(headline), clipEnd(headline)]).toEqual([[[0, about(line)]], base(late)[1]!.start]);
+  });
+
+  it('keep the headline there in a frame of another shape, and when it is decided again who is shown', () => {
+    const e = cutTalk();
+    build(e, 6.2);
+    const change = base(e)[1]!.start;
+    const first = e.seq.id;
+    e.run('duplicate_sequence', { aspect: '1:1' });
+    expect(heights(stands(e).headline)).toEqual([[0, about(stands(e).line)], [change, about(-0.29)]]);
+    // Beside each other there is no line, so nothing stands in the middle of the picture.
+    e.run('duplicate_sequence', { aspect: '16:9' });
+    expect(heights(stands(e).headline)).toEqual([[0, about(-0.29)]]);
+    e.run('activate_sequence', { sequenceId: first });
+    e.run('auto_reframe', { both: false });
+    expect(heights(stands(e).headline)).toEqual([[0, about(-0.29)]]);
+    e.run('auto_reframe', { both: 'always' });
+    expect(heights(stands(e).headline)).toEqual([[0, about(stands(e).line)], [change, about(-0.29)]]);
+    // Somebody who moved it has decided where it belongs.
+    e.run('remove_keyframes', { clipId: stands(e).headline.id, path: 'transform.y' });
+    e.run('set_clip', { clipIds: [stands(e).headline.id], y: 0.1 });
+    e.run('auto_reframe', { both: false });
+    expect(heights(stands(e).headline)).toEqual([[0, 0.1]]);
+  });
+
+  it('say so when they are never seen together', () => {
+    const e = cutTalk(8, 14, 1);
+    build(e, 0.5);
+    expect(videos(e).every((c) => c.fit === 'cover')).toBe(true);
+    expect(e.lastNotes.join()).toContain('"Two of them": two people are never in the picture together');
   });
 });

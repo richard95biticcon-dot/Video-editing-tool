@@ -1,8 +1,7 @@
-import { emptyBrand } from '@cutroom/core';
+import { emptyBrand, tonesOf } from '@cutroom/core';
 import { Film, Layers, Plus, Stamp } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { BrandButton } from '../../brandkit';
-import { lookOf } from '../../brandkit/ground';
 import { endDrag, startDrag } from '../../lib/drag';
 import { clock } from '../../lib/format';
 import { useFindsYours, YourPieces } from '../../shelf';
@@ -111,7 +110,7 @@ function Closings({ look, query }: Pick<ShownProps, 'look' | 'query'>) {
   const shown = useDeferredValue(line);
   const logo = useMemo(() => {
     const { width = 0, height = 0 } = look.logo ?? {};
-    return look.logo && lookOf({ data: look.logo.getContext('2d')!.getImageData(0, 0, width, height).data, width, height });
+    return look.logo && tonesOf({ data: look.logo.getContext('2d')!.getImageData(0, 0, width, height).data, width, height });
   }, [look.logo]);
   const all = useMemo(() => find(query, signOffs({ line: shown, sound }, logo)), [query, shown, sound, logo]);
   return all.length > 0 && (

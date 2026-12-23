@@ -32,6 +32,17 @@ export const familyName = (hook: Pick<HookIdea, 'patternId'>): string => {
   return family ? FAMILY_NAMES[family] : 'Your own';
 };
 
+/** The angle that most of these hooks open, the stronger ones deciding when it is even. Null when none of them has one. */
+export function angleOfMost<T extends { angleId: string | null }>(hooks: readonly T[], strength: (hook: T) => number): string | null {
+  const angles = new Map<string, { hooks: number; strength: number }>();
+  for (const hook of hooks) {
+    if (!hook.angleId) continue;
+    const so = angles.get(hook.angleId) ?? { hooks: 0, strength: 0 };
+    angles.set(hook.angleId, { hooks: so.hooks + 1, strength: so.strength + strength(hook) });
+  }
+  return [...angles].sort(([, a], [, b]) => b.hooks - a.hooks || b.strength - a.strength)[0]?.[0] ?? null;
+}
+
 /** More than this at once, and none of them gets enough views to say anything. */
 export const MOST_AT_ONCE = 6;
 

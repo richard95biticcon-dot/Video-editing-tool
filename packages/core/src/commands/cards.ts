@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { CARDS, cardFields, cardName, cardSeconds, cardSize, cardTemplate, cardTroubles, cardWidth, cardY, changeCard, givenBy, startValues, type CardField, type CardTemplate } from '../cards';
 import { makeClip } from '../defaults';
 import { fitSize, refScale } from '../layout';
-import { captionHeight, keepSafe, safeArea, targetPlatforms, type SafeArea } from '../safe';
+import { areaFor, captionHeight, keepSafe, type SafeArea } from '../safe';
 import { clipEnd, sequenceDuration } from '../timeline';
 import type { Asset, CaptionStyle, CardContent, CardValue, Clip, Sequence } from '../types';
 import { command, CommandError, invoke, type CommandContext } from './define';
@@ -124,7 +124,7 @@ export const cardCommands = [
     run(ctx, input) {
       const template = cardTemplate(input.template)!;
       const { seq } = ctx;
-      const area = safeArea(seq, targetPlatforms(ctx.project));
+      const area = areaFor(ctx.project, seq);
       const card: CardContent = {
         template: template.id, fields: { ...startValues(template.fields, givenBy(ctx.project)), ...filled(ctx, template, input.fields) },
         width: input.width ?? Math.round(Math.min(cardWidth(template, seq), area ? 1 - 2 * Math.max(area.left, area.right) : 1) * 1000) / 1000,
@@ -203,7 +203,7 @@ export const cardCommands = [
       const divider = ctx.clip(line).clip;
       divider.name = 'Line';
 
-      const level = keepSafe(captionsWith(seq, divider) ? -0.3 : 0.3, 0.06, safeArea(seq, targetPlatforms(ctx.project)));
+      const level = keepSafe(captionsWith(seq, divider) ? -0.3 : 0.3, 0.06, areaFor(ctx.project, seq));
       const label = (text: string, ahead: boolean, from: number, to: number): string[] => {
         const half = ahead === forwards ? 0.25 : -0.25;
         return text.trim() ? [invoke(ctx, addText, { text, at: input.at + from * duration, duration: (to - from) * duration, preset: 'badge', style: { size: 46 }, ...(sideways ? { x: half, y: level } : { x: 0, y: half }), in: { id: 'fade', seconds: 0.2 }, out: { id: 'fade', seconds: 0.2 }, loop: null }).clipId] : [];

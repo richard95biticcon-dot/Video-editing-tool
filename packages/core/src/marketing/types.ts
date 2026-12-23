@@ -137,6 +137,8 @@ export interface Placement {
   height: number;
   /** Pixels at the given width/height that platform UI covers. Keep text, faces and logos out. */
   safe: { top: number; bottom: number; left: number; right: number };
+  /** The same for a normal post, which has less text below it and no button. Left out where only ads run. */
+  posts?: Placement['safe'];
   maxSeconds: number | null;
   /** Range that tends to perform, in seconds. */
   sweetSpot: [min: number, max: number];

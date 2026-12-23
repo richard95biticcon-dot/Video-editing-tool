@@ -4,7 +4,7 @@ import { apart, cardTemplate, givenBy, readable, type Given } from './cards';
 import type { SceneInput } from './commands/scenes';
 import { makeProject } from './defaults';
 import { refScale, type Size } from './layout';
-import { captionHeight, safeArea, targetPlatforms } from './safe';
+import { areaFor, captionHeight } from './safe';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 import { exactFps } from './time';
 import { allClips, clipEnd, sequenceDuration } from './timeline';
@@ -532,9 +532,9 @@ export function usualSeconds(ready: ReadyScene): number {
 }
 
 /** What is free for words on a clip: not under the buttons of the apps, and not on the captions. */
-export function clearOf(project: Pick<Project, 'kind' | 'ad'>, seq: Sequence, { start, duration }: Pick<Clip, 'start' | 'duration'>, shape: Size = seq): Edges {
+export function clearOf(project: Pick<Project, 'kind' | 'ad' | 'clip'>, seq: Sequence, { start, duration }: Pick<Clip, 'start' | 'duration'>, shape: Size = seq): Edges {
   const frame = inPixels(shape);
-  const area = safeArea({ ...seq, width: shape.width, height: shape.height }, targetPlatforms(project));
+  const area = areaFor(project, { ...seq, width: shape.width, height: shape.height });
   const edge = (side: 'left' | 'right' | 'top' | 'bottom', length: number) => Math.round(length / 2 - Math.max(MARGIN, (area?.[side] ?? 0) * length));
   const out = { left: -edge('left', frame.width), right: edge('right', frame.width), top: -edge('top', frame.height), bottom: edge('bottom', frame.height) };
   const style = seq.tracks.find((t) => !t.hidden && t.clips.some((c) => c.caption && c.start < start + duration && clipEnd(c) > start))?.captionStyle;
