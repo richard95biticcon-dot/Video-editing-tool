@@ -24,7 +24,7 @@ A text message lands on the most personal screen a person owns, usually with a s
 
 In *Permission Marketing*, Seth Godin contrasts two ways of getting attention. Interruption marketing takes attention the person never offered. Permission marketing earns the privilege of delivering messages that are **anticipated** (the person expects them), **personal** (they relate to that individual) and **relevant** (they are about something the person cares about). Godin treats permission as something granted gradually that the person can withdraw at any moment, not a box ticked once.
 
-He wrote with email mostly in mind, where an unwanted message costs the reader a second and a delete.
+He wrote in 1999, before text-message marketing was common. His online examples centre on email, where an unwanted message costs the reader a second and a delete.
 
 ## The Upgrade
 

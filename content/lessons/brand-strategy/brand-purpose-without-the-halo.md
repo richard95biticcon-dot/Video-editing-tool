@@ -35,7 +35,7 @@ The trouble starts when the Golden Circle is treated as a growth strategy. Two b
 
 **A purpose costs nothing to write.** Anyone can produce a moving sentence in a minute, and an AI tool can produce fifty. Buyers have read hundreds and discount them.
 
-**The growth evidence is disputed.** The best-known case for purpose as a profit driver is the study in Jim Stengel's book *Grow*, which linked brands built around an ideal to stronger growth. Critics including Byron Sharp and Richard Shotton have challenged it. One central objection is about method: if you start from companies that have already done well and then look for what they share, you cannot tell cause from hindsight. Admiration for a winner colors how we describe everything about it, a bias known as the halo effect. This does not prove purpose is useless. It means you should not expect a purpose statement to grow sales by itself.
+**The growth evidence is disputed.** One of the best-known cases for purpose as a profit driver is the study in Jim Stengel's book *Grow*, which linked brands built around an ideal to stronger growth. Critics including Byron Sharp and Richard Shotton have challenged it. One central objection is about method: if you start from companies that have already done well and then look for what they share, you cannot tell cause from hindsight. Admiration for a winner colors how we describe everything about it, a bias known as the halo effect. This does not prove purpose is useless. It means you should not expect a purpose statement to grow sales by itself.
 
 So judge yours on what it does. Use this three-part test.
 

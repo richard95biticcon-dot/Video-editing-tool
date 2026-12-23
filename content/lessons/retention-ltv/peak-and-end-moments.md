@@ -36,7 +36,7 @@ They describe experiences as having peaks, pits and transitions, and they argue 
 
 ## The Upgrade
 
-The Heaths give you the ingredients. What is missing for a small business is a way to see where the moments in its own customer year sit, a rule for what to work on first, and attention to the ending most businesses never design: the renewal or final invoice.
+The Heaths give you the ingredients. What a small business still needs is a way to see where the moments in its own customer year sit, a rule for what to work on first, and a plan for the ending most businesses never design: the renewal or final invoice.
 
 ### 1. The moment map
 

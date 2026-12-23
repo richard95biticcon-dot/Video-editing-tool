@@ -36,9 +36,9 @@ The strength of the canvas is completeness and brevity. It forces a small busine
 
 Used as printed, the canvas has two gaps.
 
-**It starts at the target market, with no place for why.** There is nowhere to write what problem the plan exists to solve, what result would count as success, or what resources it may spend. Nine squares filled in without those can be tidy and aimless.
+**It starts at the target market, with no place for why.** There is nowhere on the canvas to write what problem the plan exists to solve, what result would count as success, or what resources it may spend. Nine squares filled in without those can be tidy and aimless.
 
-**It treats nine squares as equally urgent.** A completed canvas reads like nine projects. A small team that starts all nine finishes none.
+**It does not say which square to work on first.** A completed canvas reads like nine projects. A small team that starts all nine finishes none.
 
 ### Fix one: a three-box header
 

@@ -12,7 +12,7 @@ objectives:
   - "Run a nudge test that shows whether the activation point causes retention or only travels with it"
 builds_on:
   - "Established growth practice: the early usage milestone that separates customers who stay from customers who leave"
-  - "Alex Hormozi — retention teaching: find the activation point retained customers reach and get every new customer to it"
+  - "Alex Hormozi — retention teaching: find the activation point after which customers tend to stay and get every new customer to it"
 tags: ["activation", "retention", "onboarding", "churn", "customer-research"]
 updated: "2026-12"
 ---
@@ -23,7 +23,7 @@ Somewhere in a customer's first weeks there is a behavior that most of your long
 
 ## The Baseline
 
-Growth teams have long looked for an early milestone that predicts retention: a certain number of uses, a key feature set up, a first result reached. Alex Hormozi teaches the same idea in his retention material for small businesses: work out what your retained customers did early, then organize the first weeks so every new customer does it too.
+Growth teams have long looked for an early milestone that predicts retention: a certain number of uses, a key feature set up, a first result reached. Alex Hormozi teaches the same idea in his retention material for small businesses: find the activation point, the early action after which customers tend to stay, then organize the first weeks so every new customer reaches it.
 
 The logic is sound. Customers who have felt the value have a reason to stay; customers who paid and never got going are waiting for a reason to cancel. One clear target also beats ten vague onboarding goals.
 

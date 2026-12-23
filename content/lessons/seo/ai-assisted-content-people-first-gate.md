@@ -29,15 +29,15 @@ Google's guidance on helpful, reliable, people-first content suggests judging co
 - **How** was it created? Where automation or AI played a substantial part, would readers reasonably expect to be told, and are they?
 - **Why** was it created? Google treats this as the most important of the three. Content made mainly to help people is what its systems aim to reward; content made mainly to attract search visits is not.
 
-Separately, Google's spam policies define **scaled content abuse**: generating many pages for the primary purpose of manipulating rankings and not helping users. The policy applies however the pages are produced, whether by AI, by people, or by both. The method is not the offence. Volume without value is.
+Separately, Google's spam policies define **scaled content abuse**: generating many pages for the primary purpose of manipulating rankings and not helping users. The policy applies however the pages are produced: by AI, by people, or both. The method is not the offence. Volume without value is.
 
-Two things follow. Using AI to help write is not, by that guidance, a violation. And having a human "touch" each page is not a defence if the pages still exist only to rank.
+So using AI to help write is not, by that guidance, a violation, and a human "touch" on each page is no defence if the pages exist only to rank.
 
-This lesson covers the search-policy angle only; it is an explanation of published guidance, not a guarantee of how any site will be treated, and the guidance changes over time. Designing AI writing workflows belongs to the AI for Marketers track.
+This lesson explains published guidance, which changes over time; it is not a guarantee of how any site will be treated. It covers the search-policy angle only, not AI workflow design.
 
 ## The Upgrade
 
-The guidance is a set of questions for reflection. A team under deadline needs a decision. The gate below is my conversion of the guidance into five pass-or-fail checks, plus a pace rule. It is an editorial tool, not an official Google test.
+The guidance is a set of questions for reflection. A team under deadline needs a decision. The gate below is my conversion of it into five pass-or-fail checks, plus a pace rule. It is an editorial tool, not an official Google test.
 
 ### The people-first gate
 
@@ -62,21 +62,21 @@ Weekly publishing limit = reviewer hours available per week
                           / review hours needed per page
 ```
 
-A review means the reviewer reads the whole draft, checks the facts in check 3 and adds or confirms the first-hand element. If that takes 45 minutes and your reviewer has three hours a week, the limit is four pages. When the business wants more pages, the honest levers are more reviewer time or fewer, better pages. Shortening the review until it is a skim is how a content programme becomes a scaled one.
+A review means the reviewer reads the whole draft, checks the facts in check 3 and adds or confirms the first-hand element. If that takes 45 minutes and your reviewer has three hours a week, the limit is four pages. To publish more, add reviewer time. Shortening the review to a skim is how a content programme becomes a scaled one.
 
 ### On disclosure
 
-The "How" question does not demand a label on everything. A workable line: if a reader would reasonably wonder how the page was produced, or would feel misled to learn it later, tell them briefly. Always show who is accountable.
+A workable line for the "How" question: if a reader would reasonably wonder how the page was produced, or would feel misled to learn it later, tell them briefly. Always show who is accountable.
 
 ## How to Apply It
 
-1. **List the AI-assisted pages** you plan to publish this month, with the reason for each.
-2. **Run check 4 and check 5 first**, on the plan, before anything is drafted. They are the cheapest to fail early.
+1. **List the AI-assisted pages** you plan to publish this month.
+2. **Run checks 4 and 5 on the plan** before anything is drafted.
 3. **Assign a named reviewer** with real knowledge of the subject to each surviving page.
 4. **Calculate the weekly limit** with the pace formula and cut the schedule to fit.
 5. **Draft**, then have the reviewer run checks 1 to 3 and record the result.
-6. **Publish only five-pass pages**, and keep the gate record in your content log.
-7. **Review monthly.** If pages that passed attract no impressions or engagement after a few months, tighten checks 2 and 5.
+6. **Publish only five-pass pages** and keep the gate record.
+7. **Review monthly.** If passed pages earn no impressions or engagement after a few months, tighten checks 2 and 5.
 
 ## Worked Example
 
@@ -90,15 +90,14 @@ The "How" question does not demand a label on everything. A workable line: if a 
 
 **Checks 1 to 3 on a draft.** The AI draft for the coastal route says a ferry runs daily all year. The head guide knows it stops in winter and corrects it (check 3). She adds trail-condition notes from last season's trip logs and four of her own photos (check 2), and is shown as the reviewer with her guiding background (check 1).
 
-Larkspur publishes 12 pages instead of 300. The outcome in search is not guaranteed, but every page is one the company would stand behind and already uses.
+Larkspur publishes 12 pages instead of 300. Search results are not guaranteed, but every page is one the company stands behind and already uses.
 
 ## Common Mistakes
 
 - **Treating a light edit as review.** Fixing commas is not checking facts. Define review as the three checks and time it honestly.
 - **Asking only whether AI was used.** The policy question is purpose and value. Run the gate on human-written batches too.
 - **Swapping a variable and calling it a new page.** If the substance is the same, make one page with a table.
-- **Passing check 2 with a generic quote.** The first-hand element has to be yours and specific.
-- **Judging the plan after the pages are live.** Run checks 4 and 5 before drafting.
+- **Passing check 2 with a generic quote.** The first-hand element must be yours and specific.
 
 ## Action Step
 

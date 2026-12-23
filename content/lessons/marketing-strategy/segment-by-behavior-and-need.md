@@ -23,7 +23,7 @@ A segment is only worth having if the people in it buy differently from the peop
 
 ## The Baseline
 
-In a 1964 *Harvard Business Review* article, Daniel Yankelovich argued that marketers leaned on demographics because the data was easy to get, not because it explained purchases. He proposed looking instead at the things closer to the buying decision: what people value in the product, how they use it, how sensitive they are to price, what they are worried about. Those differences, he argued, are what separate one group of buyers from another in a way a marketer can use.
+In a 1964 *Harvard Business Review* article, Daniel Yankelovich argued that demographics, the customary basis for segmenting, are not the only or the best guide to what people buy. He proposed looking instead at things closer to the buying decision: what people value in the product, the purpose they buy it for, their attitudes toward it, and how open they are to changing their minds. Those differences, he argued, are what separate one group of buyers from another in a way a marketer can use.
 
 Clayton Christensen's jobs-to-be-done view arrives at a similar place from another direction. People do not buy a product because of who they are. They "hire" it to make progress in a specific situation. The situation, not the person, is the unit to study, and the same person can be in different situations on different days.
 

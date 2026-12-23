@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-PR fails in small businesses less from bad pitches than from irregular ones: a burst around a launch, then four silent months. A fixed quarterly shape with a hard limit on what goes into it produces more coverage than ambition does, because it is the consistency that reporters and buyers notice.
+PR fails in small businesses less from bad pitches than from irregular ones: a burst around a launch, then four silent months. A fixed quarterly shape with a hard limit on what goes into it tends to serve a small team better than ambition does, because consistency is what reporters and buyers get the chance to notice.
 
 ## The Baseline
 

@@ -49,7 +49,7 @@ A friend's recommendation, a podcast, a screenshot in a group chat, a link opene
 How did you hear about us?
 ```
 
-Use free text, not a dropdown. Dropdowns get the first option picked and hide answers you did not think of. Store the raw answer in a **Self-reported source** field, and once a month sort the answers into a small picklist field (for example: referral, podcast, search, social, event, other).
+Use free text, not a dropdown. Dropdowns invite people to pick whatever is listed first, and they hide answers you did not think of. Store the raw answer in a **Self-reported source** field, and once a month sort the answers into a small picklist field (for example: referral, podcast, search, social, event, other).
 
 Self-reported answers and tracked sources will often disagree. Keep both.
 

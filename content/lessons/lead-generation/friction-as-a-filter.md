@@ -23,9 +23,9 @@ A form is a valve, and the right setting depends on what sits behind it. If you 
 
 ## The Baseline
 
-Conversion optimization has a well-established rule: each additional field, click or decision makes a form harder to finish, so fewer people finish it. The standard advice follows. Ask only for what you need, cut optional fields, shorten the path from interest to submission.
+Conversion optimization has a long-standing rule of thumb: each additional field, click or decision makes a form harder to finish, so fewer people tend to finish it. The standard advice follows. Ask only for what you need, cut optional fields, shorten the path from interest to submission.
 
-The rule is sound and is usually the right first move. When a business has few leads, every unnecessary field costs it conversations it could have had.
+The rule is sound as a default and is usually the right first move. When a business has few leads, every unnecessary field costs it conversations it could have had.
 
 ## The Upgrade
 

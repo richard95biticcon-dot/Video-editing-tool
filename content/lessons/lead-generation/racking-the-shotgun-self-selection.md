@@ -23,13 +23,13 @@ You cannot tell which of 200 new subscribers is worth a phone call by looking at
 
 ## The Baseline
 
-In *80/20 Sales and Marketing*, Perry Marshall opens with a story about a gambler who learns to find the right table. The teacher walks into a room and racks a shotgun. Most people carry on. A few heads turn at once, because those people know what the sound means. The lesson of the story: do not try to work the whole room. Send a signal and deal only with whoever reacts.
+In *80/20 Sales and Marketing*, Perry Marshall tells a story about a young gambler learning the trade from a veteran. In a crowded room the teacher racks a shotgun. Most people carry on. A few heads turn at once, because those people know what the sound means. One cheap signal has sorted the room in a second: the gambler now knows who is alert and who is not. Marshall carries that sorting into marketing: do not try to work the whole room. Send a signal and deal only with whoever reacts.
 
 Marshall ties this to the 80/20 principle. A small share of any list produces most of the results, and the same imbalance repeats inside that small share. So the skill is not persuading the uninterested majority. It is identifying the responsive minority quickly and cheaply, then spending your effort there.
 
 ## The Upgrade
 
-The metaphor describes one signal and one reaction. In practice most businesses rack once, at the opt-in, and then treat everyone who responded the same way: same emails, same pace, same eventual pitch. That wastes the insight. If 80/20 repeats inside the responders, you should rack again.
+The metaphor describes one signal and one reaction. In practice most businesses rack once, at the opt-in, and then treat everyone who responded the same way: same emails, same pace, same eventual pitch. That wastes the insight. Marshall's own logic says so: if 80/20 repeats inside the responders, you should rack again. The ladder below is this lesson's way of building that.
 
 ### The signal ladder
 

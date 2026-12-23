@@ -22,9 +22,9 @@ Most front desks answer questions. Very few offer an appointment. The caller ask
 
 ## The Baseline
 
-In *The Ultimate Sales Machine*, Chet Holmes argues that a business improves through relentless repetition of a few skills, not a one-off training day. He recommends regular, short training sessions on the same core topics, and he wants best practice written down: work out how your strongest person handles a situation, capture it as a script or procedure, and drill it until everyone performs at that level.
+In *The Ultimate Sales Machine*, Chet Holmes argues that a business improves through relentless repetition of a few skills, not a one-off training day. He recommends regular, scheduled training sessions on the same core topics, and he wants best practice written down: work out the best way to handle a situation, capture it as a script or procedure, and drill it with role-play until everyone performs at that level.
 
-The principle is right, and it is where most owners stall. Holmes tells you to write the script. He does not hand you one for the call a local business gets forty times a week, and he does not tell you how to know whether the script is being used.
+The principle is right, and it is where most owners stall. Holmes tells you to write the script and drill it. His examples lean toward sales teams, so a local front desk still has to build its own for the call it gets forty times a week, and it needs a simple way to know whether the script is being used.
 
 ## The Upgrade
 

@@ -13,7 +13,7 @@ objectives:
 builds_on:
   - "Marty Neumeier — The Brand Gap: a brand is a person's gut feeling about a product, service or company"
   - "Byron Sharp — How Brands Grow: brands compete through the memory structures buyers hold"
-  - "Jenni Romaniuk — Building Distinctive Brand Assets: the brand as a network of memory links"
+  - "Jenni Romaniuk and Byron Sharp — How Brands Grow Part 2: mental availability as the network of memory links attached to a brand"
 tags: ["brand-memory", "brand-audit", "mental-availability", "buyer-interviews"]
 updated: "2026-12"
 ---

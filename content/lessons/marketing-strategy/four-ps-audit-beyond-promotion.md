@@ -24,7 +24,7 @@ Promotion can only tell people about the thing you sell; it cannot repair it. If
 
 ## The Baseline
 
-E. Jerome McCarthy set out the 4Ps in *Basic Marketing* in 1960 as the set of decisions a company controls when it goes to market:
+E. Jerome McCarthy set out the 4Ps in *Basic Marketing* in 1960 as the set of decisions a company controls when it goes to market. As they are usually taught today:
 
 - **Product:** what is offered, including features, quality, packaging, service and warranty.
 - **Price:** the list price, discounts, payment terms and financing.
@@ -37,7 +37,7 @@ Mark Ritson has argued for years that many marketers now work on only one of the
 
 ## The Upgrade
 
-Ritson's criticism is fair, but "go and own all four Ps" is not available to most members. In a small company the founder sets the price. In a larger one, product belongs to a product team and place belongs to sales or operations. What you can realistically do is **influence** the Ps you do not own, and influence runs on evidence. So the audit records two things per P: how well it removes the barrier, and how you would get it changed.
+Ritson's criticism is fair, but simply taking charge of all four Ps is not an option for most members. In a small company the founder sets the price. In a larger one, product belongs to a product team and place belongs to sales or operations. What you can realistically do is **influence** the Ps you do not own, and influence runs on evidence. So the audit records two things per P: how well it removes the barrier, and how you would get it changed.
 
 ### The influence map
 

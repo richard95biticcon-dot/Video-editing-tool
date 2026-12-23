@@ -26,7 +26,7 @@ Dan Kennedy taught direct-response marketers to stop relying on a single mailing
 
 ## The Upgrade
 
-Kennedy's sequence was built for one channel with slow, one-way delivery. An inbound inquiry today can be answered by email, text, phone, voicemail or a task for a person, and the lead can reply on any of them within seconds. That changes three things.
+Kennedy's classic sequence was built around mailed letters, with slow, one-way delivery. An inbound inquiry today can be answered by email, text, phone, voicemail or a task for a person, and the lead can reply on any of them within seconds. That changes three things.
 
 ### 1. Choose the channel per step with a rule
 

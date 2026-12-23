@@ -22,9 +22,9 @@ A calendar-based welcome series talks to an imaginary customer who moves at the 
 
 ## The Baseline
 
-Samuel Hulick, in *The Elements of User Onboarding*, makes a point that reshaped how product teams think about the first-use experience. People do not sign up because they want your features. They sign up because they want to become more capable at something, and the product is the means. Onboarding, in his view, is the work of getting them to that improved state, so a tour that points at buttons and menus misses the job.
+Samuel Hulick, in *The Elements of User Onboarding*, makes a point that product teams have widely taken up. People do not sign up because they want your features. They sign up because they want to become more capable at something, and the product is the means. Onboarding, in his view, is the work of getting them to that improved state, so a tour that points at buttons and menus misses the job.
 
-The principle is sound and widely accepted. It was written with software interfaces in mind, though, and it leaves the practical questions of a message sequence unanswered: how many requests per message, when the next one should go, what to do with someone who stops, and how a business with no app can know what a customer has done.
+The principle is sound and widely accepted. It was written with software interfaces in mind, though, and a business building a message sequence still has practical questions to settle: how many requests per message, when the next one should go, what to do with someone who stops, and how a business with no app can know what a customer has done.
 
 ## The Upgrade
 

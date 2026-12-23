@@ -34,7 +34,7 @@ In *Breakthrough Advertising*, Eugene Schwartz argues that a headline must meet 
 
 His principle: the more a prospect knows, the more direct you can be. The less they know, the further back you have to start, with the problem, or with something they already care about.
 
-Schwartz wrote mainly about headlines and the opening of an ad.
+Schwartz applies the stages mainly to the headline and the opening of an ad.
 
 ## The Upgrade
 

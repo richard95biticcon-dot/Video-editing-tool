@@ -22,9 +22,9 @@ Effort is a signal. When every company can send fluent, personalized-looking ema
 
 ## The Baseline
 
-In *Never Lose a Customer Again*, Joey Coleman lists six tools a business can use to communicate with customers: **in-person** contact, **email**, physical **mail**, **phone**, **video** and **presents**. His argument is that most companies lean almost entirely on email because it is cheap and easy, and that customers notice when a business uses the others.
+In *Never Lose a Customer Again*, Joey Coleman lists six tools a business can use to communicate with customers: **in-person** contact, **email**, physical **mail**, **phone**, **video** and **presents**. He encourages businesses to draw on the whole set across the customer journey instead of relying on one or two. In practice most companies lean almost entirely on email because it is cheap and easy, and customers notice when a business uses the others.
 
-The list is accurate and the advice holds. Two things are missing for a small business putting it to work. There is no rule for *where* the costly tools should go, which tempts people to sprinkle them everywhere or default to a welcome gift. And there is no spending limit, so the plan either never starts or grows until someone cancels it.
+The list is sound and the advice holds. A small business putting it to work needs two more things. One is a rule for *where* the costly tools should go when it cannot afford them in every phase; without one, people sprinkle them everywhere or default to a welcome gift. The other is a spending limit; without one, the plan either never starts or grows until someone cancels it.
 
 ## The Upgrade
 

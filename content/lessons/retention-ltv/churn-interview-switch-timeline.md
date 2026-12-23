@@ -11,7 +11,7 @@ objectives:
   - "Map what pushed them out, what pulled them elsewhere and what nearly kept them"
   - "Convert first-thought events into early-warning signals you can watch for in current customers"
 builds_on:
-  - "Bob Moesta — Demand-Side Sales 101: the switch interview and the four forces of progress"
+  - "Bob Moesta — Demand-Side Sales 101: interviewing recent buyers about their timeline, and the four forces of progress"
   - "Clayton Christensen — Competing Against Luck: customers hire and fire products to make progress"
 tags: ["churn-interviews", "switch-interview", "four-forces", "churn-diagnosis", "customer-research"]
 updated: "2026-12"
@@ -25,8 +25,9 @@ relationship first cracked, and that moment is the one you can still act on with
 
 ## The Baseline
 
-Bob Moesta, who worked with Clayton Christensen on the jobs-to-be-done approach, teaches the **switch interview**
-in *Demand-Side Sales 101*. You talk to someone who recently bought and reconstruct, like a documentary maker,
+Bob Moesta, who worked with Clayton Christensen on the jobs-to-be-done approach, teaches a style of customer
+interview that is widely known as the **switch interview**, and he sets out the method in *Demand-Side Sales 101*.
+You talk to someone who recently bought and reconstruct, like a documentary maker,
 what happened between their first thought that things could be better and the day they paid. You ask for events,
 dates and scenes, not opinions.
 

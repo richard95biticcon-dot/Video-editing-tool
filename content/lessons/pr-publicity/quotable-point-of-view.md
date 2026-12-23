@@ -22,7 +22,7 @@ Reporters quote people who say something the other sources did not. A founder wh
 
 ## The Baseline
 
-In *Zero to One*, Peter Thiel describes a question he likes to ask: what important truth do very few people agree with you on? He points out that a good answer usually has a recognisable shape. Most people believe one thing, and the truth is something different. He uses the question to find business opportunities, on the reasoning that a company built on what everyone already believes has no edge.
+In *Zero to One*, Peter Thiel describes a question he likes to ask in job interviews: what important truth do very few people agree with you on? He points out that a good answer usually has a recognisable shape. Most people believe one thing, and the truth is the opposite. He carries the same question over to business, on the reasoning that a company built on what everyone already believes has no edge.
 
 The question is hard for two reasons Thiel names himself. It is intellectually difficult, because most of what we know is what everyone was taught. And it takes nerve, because the answer is unpopular by definition.
 

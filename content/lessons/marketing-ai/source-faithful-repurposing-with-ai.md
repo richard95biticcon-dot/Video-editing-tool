@@ -22,9 +22,9 @@ Repurposing multiplies whatever is in the original, including its mistakes and a
 
 ## The Baseline
 
-Gary Vaynerchuk and his team published their content model as a simple pyramid. At the top is **pillar content**: one long recording such as a keynote, a podcast episode or a video interview. That pillar is cut into **micro-content**: short clips, quotes, images and text posts, each shaped for the platform where it will run. The pieces are distributed, the audience's reactions show which moments resonate, and those signals guide the next round of cuts and the next pillar.
+Gary Vaynerchuk and his team published their content model as a reverse pyramid. At the top is **pillar content**: one long piece such as a keynote, a podcast episode, a daily vlog or a question-and-answer show. That pillar is cut into **micro-content**: short clips, quotes, images and text posts, each shaped for the platform where it will run. The pieces are distributed, the audience's reactions show which moments resonate, and those signals guide a further round of cuts.
 
-The insight is about economics. Making something worth watching is expensive, and most of the audience will never see the full version. Cutting one strong original into many pieces puts the same thinking in front of people where they already are, in the form each platform rewards, for far less effort than creating each post from scratch.
+The insight, as this lesson reads it, is about economics. Making something worth watching is expensive, and most of the audience will never see the full version. Cutting one strong original into many pieces puts the same thinking in front of people where they already are, in the form each platform rewards, for far less effort than creating each post from scratch.
 
 ## The Upgrade
 

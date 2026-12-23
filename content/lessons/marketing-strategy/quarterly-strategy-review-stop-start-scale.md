@@ -22,7 +22,7 @@ A disappointing result has three possible causes: the idea was wrong, the idea w
 
 ## The Baseline
 
-The after-action review was developed by the US Army as a structured discussion held after a training exercise or operation. It is built on four questions:
+The after-action review was developed by the US Army as a structured discussion held after a training exercise or operation. It is usually summarised as four questions:
 
 1. What was supposed to happen?
 2. What actually happened?

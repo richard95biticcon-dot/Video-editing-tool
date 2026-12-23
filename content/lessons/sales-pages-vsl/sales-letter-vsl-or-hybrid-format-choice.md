@@ -24,7 +24,7 @@ Text and video carry the same argument at different costs. Video sets the pace a
 
 A video sales letter, or VSL, is a sales letter delivered as a video. Jon Benson is widely credited with pioneering the plain version: the words of the letter appear on simple slides while a voice reads them aloud. No studio, no presenter on camera.
 
-The logic is about control. A reader of a long letter decides what to skip, and most skip a lot, often jumping to the price before the case for it has been made. A video plays in the order the writer chose, at the speed the writer chose, with voice and text reinforcing each other. An argument that depends on its sequence gets heard in sequence.
+The logic is about control. A reader of a long letter decides what to skip, and many skip a lot, often jumping to the price before the case for it has been made. A video plays in the order the writer chose, at the speed the writer chose, with voice and text reinforcing each other. An argument that depends on its sequence gets heard in sequence.
 
 ## The Upgrade
 

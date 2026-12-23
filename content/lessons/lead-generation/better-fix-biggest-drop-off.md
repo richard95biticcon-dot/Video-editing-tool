@@ -11,7 +11,7 @@ objectives:
   - "Choose the step to work on by the qualified leads a fix would recover, not by the lowest percentage"
   - "Run single-variable tests on a weekly rhythm and call them only after a minimum sample"
 builds_on:
-  - "Alex Hormozi — $100M Leads: better, improving the step where the most people drop off"
+  - "Alex Hormozi — $100M Leads: better, improving the step where the most people drop off, one test a week"
   - "Eliyahu Goldratt — The Goal: the theory of constraints"
 tags: ["conversion-rate", "testing", "theory-of-constraints", "lead-flow", "more-better-new"]
 updated: "2026-12"
@@ -23,9 +23,9 @@ A lead flow is a chain of steps, and its output is limited by one of them at a t
 
 ## The Baseline
 
-Alex Hormozi's second scaling move in *$100M Leads* is "better": once you have pushed volume, look along the process for the point where the largest share of people fall out, and test improvements there. The thinking mirrors Eliyahu Goldratt's theory of constraints from *The Goal*, written about factories: a system's throughput is set by its tightest bottleneck, so an hour spent improving a non-bottleneck is an hour that changes nothing at the output.
+Alex Hormozi's second scaling move in *$100M Leads* is "better": once you have pushed volume, look along the process for the point where the largest share of people fall out, and test improvements there. He sets the rhythm too: one test a week on each platform, so you can tell which change caused a result. The thinking mirrors Eliyahu Goldratt's theory of constraints from *The Goal*, written about factories: a system's throughput is set by its tightest bottleneck, so an hour spent improving a non-bottleneck is an hour that changes nothing at the output.
 
-Both give you the principle. Neither gives you a way to tell which step is the bottleneck in a lead flow, where every step has a different natural conversion rate.
+Both give you the principle. The hard part in a lead flow is telling which step is the bottleneck, because every step has a different natural conversion rate and the largest percentage drop is not always the step that is underperforming.
 
 ## The Upgrade
 
@@ -49,6 +49,8 @@ Recoverable qualified leads =
 It answers one question: if this step returned to its normal level and nothing else changed, how many more qualified leads would come out the end? Work on the row with the largest number. When every step is at or near its median, use "own best" in place of the median to find where the most room is.
 
 ### One change a week, with a minimum sample
+
+The one-variable, once-a-week rhythm is Hormozi's. The minimum-sample and low-volume rules are this lesson's additions.
 
 - **One variable.** Change the headline or the form or the follow-up timing. If two things change, you learn nothing about either.
 - **Weekly rhythm.** Launch at most one test each week, on the same day, so tests cover full weeks and weekday patterns cancel out.

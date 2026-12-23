@@ -22,13 +22,13 @@ Your customers have already written your best copy; it is scattered across revie
 
 ## The Baseline
 
-Joanna Wiebe of Copyhackers popularized **review mining**: instead of inventing messaging, you collect what customers and prospects say in reviews, surveys and interviews, then lift their language into your copy. You look for the problems they describe, the outcomes they wanted, the objections they had, and any memorable phrasing, and you paste the strongest lines into a document sorted by type.
+Joanna Wiebe of Copyhackers popularized **review mining**: instead of inventing messaging, you collect what customers and prospects say in reviews, surveys and interviews, then lift their language into your copy. As the method is commonly practised, you look for the problems they describe, the outcomes they wanted, the objections they had, and any memorable phrasing, and you paste the strongest lines into a document sorted by type.
 
 The method works because customers describe the product the way the next buyer thinks about it, which is rarely the way the company does. Its limit is labour. Done by hand, most people read a few dozen comments, grab the vivid ones and stop, so the loudest quote wins whether or not it is typical.
 
 ## The Upgrade
 
-AI removes the labour limit and introduces three new failures. Paste 2,000 reviews into a chat and ask for the main themes, and the model will skim rather than read each one, state percentages it never calculated, and smooth quotes into cleaner sentences that no customer wrote. A cleaned-up quote has lost exactly the roughness that made it worth mining.
+AI removes the labour limit and introduces three new failures. Paste 2,000 reviews into a chat and ask for the main themes, and the model may skim rather than read each one, state percentages it never calculated, and smooth quotes into cleaner sentences that no customer wrote. A cleaned-up quote has lost exactly the roughness that made it worth mining.
 
 Borrow the fix from qualitative research, where coding means assigning each comment to a defined category.
 
@@ -42,7 +42,7 @@ The model returns a table, not a summary: comment ID, primary code, optional sec
 
 ### Counts from the spreadsheet
 
-Never ask the model how many comments fell under a code. Language models are unreliable at tallying long lists. Count the rows with a pivot table or a count formula.
+Never ask the model how many comments fell under a code. Language models can be unreliable at tallying long lists. Count the rows with a pivot table or a count formula.
 
 ### Control 1: the quote check
 
@@ -103,7 +103,7 @@ Export 100 recent comments from one source. Read 20, write five codes with one-s
 - [ ] Ask the model to double-check its arithmetic
 - [ ] Round it down to be safe
 
-**Why:** Models are unreliable at tallying long lists and often state proportions they did not compute. A count from the coded rows is the only figure you can defend.
+**Why:** Models can be unreliable at tallying long lists and often state proportions they did not compute. A count from the coded rows is the only figure you can defend.
 
 ### Q2. You set a threshold of 27 of 30 and the audit shows 24 matches, with most disagreements between two similar codes. What is the right response?
 - [ ] Accept it, because 80 percent is still a strong result

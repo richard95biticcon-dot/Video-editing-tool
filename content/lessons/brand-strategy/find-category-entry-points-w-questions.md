@@ -11,7 +11,7 @@ objectives:
   - "Mine search queries, reviews, sales notes and community threads for entry points without a commissioned survey"
   - "Rewrite product benefits as buyer moments and record them in a reusable long-list template"
 builds_on:
-  - "Jenni Romaniuk — How Brands Grow Part 2 and Better Brand Health: category entry points and the W questions used to uncover them"
+  - "Jenni Romaniuk — How Brands Grow Part 2 (with Byron Sharp) and Better Brand Health: category entry points and the W questions used to uncover them"
 tags: ["category-entry-points", "customer-research", "mental-availability", "voice-of-customer", "research-template"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ A category entry point is a thought a buyer has just before they think of brands
 
 ## The Baseline
 
-Jenni Romaniuk of the Ehrenberg-Bass Institute introduced category entry points in *How Brands Grow Part 2* and developed them further in *Better Brand Health*. Her explanation rests on how memory works: a buyer does not search their whole mind for brands. Something in the moment acts as a retrieval cue, and only brands linked to that cue surface.
+Jenni Romaniuk of the Ehrenberg-Bass Institute set out category entry points for a wide audience in *How Brands Grow Part 2*, written with Byron Sharp, and developed them further in *Better Brand Health*. Her explanation rests on how memory works: a buyer does not search their whole mind for brands. Something in the moment acts as a retrieval cue, and only brands linked to that cue surface.
 
-To uncover these cues she proposes a set of W questions asked about the category:
+To uncover these cues she proposes a set of W questions asked about the category. The list has grown across her publications; these five are the core:
 
 | Question | What it uncovers |
 | --- | --- |
@@ -34,7 +34,7 @@ To uncover these cues she proposes a set of W questions asked about the category
 | With whom? | Who else is present or being bought for |
 | With what? | Other products or activities that go alongside |
 
-A how-feeling question, covering the mood the buyer is in, is commonly added. Two principles matter as much as the questions. Entry points belong to the category, so they are the same list for you and every competitor. And they come from buyers, usually through qualitative work followed by a survey of category buyers.
+Her fuller versions add further prompts, including one on how the buyer is feeling, which this lesson uses as a sixth tag. The right-hand glosses are this lesson's wording. Two principles matter as much as the questions. Entry points belong to the category, so they are the same list for you and every competitor. And they come from buyers, usually through qualitative work followed by a survey of category buyers.
 
 ## The Upgrade
 

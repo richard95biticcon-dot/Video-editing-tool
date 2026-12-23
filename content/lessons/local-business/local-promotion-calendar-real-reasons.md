@@ -11,7 +11,8 @@ objectives:
   - "Test every promotion deadline for honesty before it is published"
   - "Cap the number and type of promotions so customers are not trained to wait for the next one"
 builds_on:
-  - "Bill Glazer — Outrageous Advertising That's Outrageously Successful: themed, attention-getting promotions that always state a reason"
+  - "Bill Glazer — Outrageous Advertising That's Outrageously Successful: themed, attention-getting promotions built around a story"
+  - "Common direct-response practice: the reason-why promotion, which states why the offer exists and why now"
 tags: ["local-offers", "promotion-calendar", "urgency", "seasonality", "ethics"]
 updated: "2026-12"
 ---
@@ -22,7 +23,7 @@ The strongest reason to act now is one the customer can already see out of their
 
 ## The Baseline
 
-Bill Glazer built his approach to promotion in his own menswear stores and set it out in *Outrageous Advertising That's Outrageously Successful*. Two ideas carry most of the weight. First, an ad that looks like every other ad is ignored, so a promotion should have a theme and a look that makes people stop. Second, every promotion states a reason: why this offer, why now. A sale with a stated cause is more believable than a sale that simply appears, and a theme gives a small business something new to say many times a year.
+Bill Glazer built his approach to promotion in his own menswear stores and set it out in *Outrageous Advertising That's Outrageously Successful*. His central idea is that an ad that looks like every other ad is ignored, so a promotion should have a theme, a story and a look that makes people stop. Pair that with a long-standing direct-response habit: a promotion states a reason, why this offer and why now. A sale with a stated cause is more believable than a sale that simply appears, and a theme gives a small business something new to say many times a year.
 
 That gives a local owner a workable rhythm: a run of distinct promotions, each with its own story.
 

@@ -12,7 +12,7 @@ objectives:
   - "Run a 90-day re-verification so the list stays accurate as writers move"
 builds_on:
   - "Established practice in media relations: the targeted media list built around what each reporter covers"
-  - "Muck Rack — State of Journalism surveys: journalists repeatedly report irrelevance to their beat as a leading reason they ignore pitches"
+  - "Muck Rack — State of Journalism surveys: recent editions report irrelevance to the journalist's coverage as a leading reason pitches are rejected"
 tags: ["media-list", "media-relations", "beats", "pitching", "pr-operations"]
 updated: "2026-12"
 ---
@@ -25,9 +25,9 @@ You do not pitch publications. You pitch one person who covers one subject for o
 
 A **beat** is the territory a reporter is responsible for: a sector, a region, a type of story. Media relations practitioners have always been taught to build their lists around beats rather than outlet names, because a pitch about restaurant openings is useless to the same paper's courts reporter.
 
-Journalists keep confirming why. In Muck Rack's recurring State of Journalism surveys, a pitch being irrelevant to what the journalist covers consistently appears among the leading reasons they give for ignoring or rejecting it. The complaint has not changed in years, which tells you how many senders still skip the reading.
+Journalists keep confirming why. In recent editions of Muck Rack's recurring State of Journalism survey, a pitch being irrelevant to what the journalist covers has appeared as a leading reason for rejecting it, and earlier editions recorded the neighboring complaint that pitches were not personalized. The complaint keeps coming back, which tells you how many senders still skip the reading.
 
-The practice is sound. What it lacks is a working format and any discipline about upkeep. Lists start targeted, then swell with names copied from databases, and within a year a good share of the entries point at people who have changed jobs.
+The practice is sound. What it lacks is a working format and any discipline about upkeep. Lists start targeted, then swell with names copied from databases, and before long a good share of the entries point at people who have changed jobs.
 
 ## The Upgrade
 

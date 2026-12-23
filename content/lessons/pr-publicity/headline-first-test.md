@@ -24,7 +24,7 @@ An announcement is what happened inside your company. A story is what changes fo
 
 In *Working Backwards*, former Amazon executives Colin Bryar and Bill Carr describe a planning habit the company adopted: before a team builds a product, it writes the press release that would announce it, together with a list of frequently asked questions. The document is short, written in plain language for the customer, and reviewed and rewritten many times.
 
-Its purpose is internal. A press release has to say who the customer is, what problem they have, and why this solves it better than what exists. Writing that first exposes weak ideas cheaply. If the release is dull or vague, the product probably is too, and the team finds out before spending months on it. Most of these documents never become public; they are a thinking tool.
+Its purpose is internal. A press release has to say who the customer is, what problem they have, and why this solves it better than what exists. Writing that first exposes weak ideas cheaply. If the release is dull or vague, the product probably is too, and the team finds out before spending months on it. The release is an internal document, and the authors note that most of the ideas written up this way never reach launch; it is a thinking tool.
 
 ## The Upgrade
 

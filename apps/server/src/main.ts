@@ -117,6 +117,12 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  // A stray rejection in one feature (a fire-and-forget task that failed) must not take the server down for
+  // every member: record it and keep serving. Genuine crashes (uncaught exceptions) still end the process.
+  process.on('unhandledRejection', (reason) => {
+    running.ctx.log.error('Unhandled promise rejection', { error: reason instanceof Error ? reason : new Error(String(reason)) });
+  });
+
   let signals = 0;
   const shutdown = (signal: string): void => {
     signals += 1;

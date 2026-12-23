@@ -22,9 +22,9 @@ Until a customer has received something of value, all they have from you is a co
 
 ## The Baseline
 
-In *Customer Success*, Nick Mehta, Dan Steinman and Lincoln Murphy set out ten laws for companies that depend on customers renewing. One of them is to **obsessively improve time-to-value**: the time between the customer paying and the customer getting a benefit they recognize. Their reasoning is that a subscription customer is continually re-deciding whether to stay, and they cannot decide in your favor before they have seen any return.
+In *Customer Success*, Nick Mehta, Dan Steinman and Lincoln Murphy set out ten laws for companies that depend on customers renewing. One of them is to **obsessively improve time-to-value**: the time between the customer paying and the customer getting a benefit they recognize. The reasoning is that a subscription customer is continually re-deciding whether to stay, and they cannot decide in your favor before they have seen any return.
 
-The book is written for subscription software with customer success teams. The principle travels to any business, but the book does not hand a small operator a definition of what counts as "value" on day one, or a method for deciding which onboarding tasks to drop.
+The book is written mainly for subscription businesses with customer success teams. The principle travels to any business, but a small operator still needs two things to act on it: a working definition of what counts as "value" on day one, and a method for deciding which onboarding tasks to drop.
 
 ## The Upgrade
 

@@ -24,7 +24,7 @@ A claim is not believable or unbelievable in isolation. It is believable given w
 
 Eugene Schwartz describes a technique in *Breakthrough Advertising* that he calls gradualization. The copywriter starts with statements the reader accepts at once, because they match what the reader already knows or has experienced. Each later statement leans on the ones before it. By the time the main claim arrives, it reads as the natural next step in a line of thought the reader has been agreeing with all along.
 
-You do not need a smaller claim. You need a better staircase up to it. What he leaves to the writer's skill is the method: how to find the steps, how to know one is missing, and how to check the finished piece.
+You do not need a smaller claim. You need a better staircase up to it. Schwartz shows several ways of building that staircase inside the copy. What he does not supply is a worksheet: a way to list the steps before you write, to know one is missing, and to check the finished piece against reader data.
 
 ## The Upgrade
 
@@ -32,7 +32,7 @@ The belief chain makes gradualization a worksheet with a test attached.
 
 ### The worksheet
 
-Write the purchase decision at the bottom of a page: "I should buy this now, at this price." Then ask, **what would someone have to believe for that to be reasonable?** Most offers need five to seven beliefs. They usually fall into these types:
+Write the purchase decision at the bottom of a page: "I should buy this now, at this price." Then ask, **what would someone have to believe for that to be reasonable?** As a working rule, expect five to seven beliefs. They usually fall into these types:
 
 | Type | The belief |
 | --- | --- |

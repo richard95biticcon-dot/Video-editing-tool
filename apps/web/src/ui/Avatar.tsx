@@ -13,13 +13,29 @@ const SIZES: Record<AvatarSize, string> = {
   '2xl': 'size-28 text-4xl',
 };
 
-/** Twelve hues spread around the wheel; saturation and lightness are fixed so white initials always pass contrast. */
-const HUES = [248, 14, 158, 32, 322, 192, 268, 4, 138, 212, 292, 48] as const;
+/**
+ * Twelve hues spread around the wheel, each with a lightness at which white initials keep a contrast
+ * ratio of at least 4.5:1 (greens, teals and yellows need to be darker than blues and reds).
+ */
+const PALETTE: ReadonlyArray<readonly [hue: number, lightness: number]> = [
+  [248, 40],
+  [14, 40],
+  [158, 33],
+  [32, 38],
+  [322, 40],
+  [192, 34],
+  [268, 40],
+  [4, 40],
+  [138, 33],
+  [212, 40],
+  [292, 40],
+  [48, 33],
+];
 
 /** The same seed always gets the same colour, on every device. */
 export function avatarColor(seed: string): string {
-  const hue = HUES[hashString(seed) % HUES.length] ?? HUES[0];
-  return `hsl(${hue} 52% 40%)`;
+  const [hue, lightness] = PALETTE[hashString(seed) % PALETTE.length] ?? [248, 40];
+  return `hsl(${hue} 52% ${lightness}%)`;
 }
 
 export interface AvatarProps {

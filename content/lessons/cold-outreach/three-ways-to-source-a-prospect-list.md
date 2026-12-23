@@ -28,11 +28,11 @@ In *$100M Leads*, Alex Hormozi describes three ways to build a list for cold out
 - **Brokers.** Pay a person or company to supply a list to your specification. You spend money to save your own time.
 - **Manual.** Find the contacts yourself, one at a time, from directories, groups, social platforms and company sites. Free in cash and expensive in hours.
 
-The practical upshot is to start with whatever you can afford: a beginner with no budget gathers names by hand, and a business with cash buys speed.
+He presents them in that order, from the least of your own labour to the most. The trade-off is plain: software and brokers cost money and save hours, while manual research costs hours and saves money.
 
 ## The Upgrade
 
-That gets you started, but it leaves three gaps: which method suits which business, whether the list is usable when it arrives, and where the data came from, which now matters for inbox placement and for the law.
+That gets you started. Three things are left for you to work out: which method suits your business, how to prove a list is usable before you rely on it, and where the data came from, which now matters for inbox placement and for the law.
 
 ### 1. Choose by deal size and volume
 

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A growing share of local buyers type a full question into an AI assistant and receive two or three named businesses with a sentence about each. The assistant can only repeat what it can find, and it leans toward statements that are specific and that agree across sources. Vague or contradictory facts get you left out, or described wrongly. Your task is to make the true description of your business the easiest one to assemble.
+Some local buyers now type a full question into an AI assistant and receive a few named businesses with a sentence about each. The assistant can only repeat what it can find, and statements that are specific and that agree across sources are the easiest for it to repeat. Vague or contradictory facts make it more likely you are left out, or described wrongly. Your task is to make the true description of your business the easiest one to assemble.
 
 ## The Baseline
 
@@ -45,7 +45,7 @@ Every line must be true today. A fact sheet is not a place for "leading" or "bes
 
 **2. Repeat it, do not rephrase it.** Put the same facts in the same words on your website (a plain-text page, not text inside an image), your business profile description and services, and each directory or social profile. A price range that says one thing on the site and another on a listing gives the assistant a reason to hedge or guess.
 
-**3. Invite specifics in reviews.** Reviews are a major source of the detail assistants quote. Keep asking every customer, never script or reward what they write, and add a prompt for substance: "If you are willing, mention what you came in for and how it went." A review that names the service and the situation is far more useful than five stars and "great!".
+**3. Invite specifics in reviews.** Reviews are one of the places an assistant can draw detail from. Keep asking every customer, never script or reward what they write, and add a prompt for substance: "If you are willing, mention what you came in for and how it went." A review that names the service and the situation is far more useful than five stars and "great!".
 
 **4. A monthly prompt test.** Ask fixed questions and log the answers.
 

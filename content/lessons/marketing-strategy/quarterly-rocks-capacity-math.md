@@ -58,7 +58,7 @@ To find the routine figure, have each person list recurring tasks with weekly ho
 
 Then estimate each candidate Rock in person-weeks, rank them, and draw a line where the capacity runs out. Everything below the line is written down as **not this quarter**.
 
-**Scoring.** At quarter end each Rock is marked done or not done against its definition. No percentages. Your completion rate is Rocks done divided by Rocks set. Below about 80 percent for two quarters running means your estimates are optimistic: multiply next quarter's estimates by the ratio of actual to estimated time, or commit to fewer Rocks.
+**Scoring.** Keep Wickman's own scoring: at quarter end each Rock is marked done or not done, with no percentages, and about 80 percent completion is the mark to aim for. Judge each Rock against its written definition. Your completion rate is Rocks done divided by Rocks set. Below about 80 percent for two quarters running means your estimates are optimistic: multiply next quarter's estimates by the ratio of actual to estimated time, or commit to fewer Rocks.
 
 ## How to Apply It
 

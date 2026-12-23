@@ -24,7 +24,7 @@ When the button says "Apply" instead of "Buy," the product on the page has chang
 
 In *DotCom Secrets*, Russell Brunson describes a funnel for expensive offers that works differently from a direct sale. Instead of an order form, the page (often with a video or case study) leads to an application. The prospect answers questions about their situation, the seller reviews the answers, and qualified applicants are invited to a sales call, where the sale is made.
 
-The structure is sound. What it leaves to the writer is how the page itself must change: what the offer section offers, how hard the form should screen, and which number tells you the page is working.
+The structure is sound. This lesson works out three details for the person writing the page: what the offer section offers, how hard the form should screen, and which number tells you the page is working.
 
 ## The Upgrade
 

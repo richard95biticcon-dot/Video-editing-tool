@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-When a reporter has two hours to find an expert, they do not search; they open their contacts and call someone who has been reliable before. Getting onto that short list is not a pitching problem. It is the result of being useful, repeatedly, during the months when you had nothing to promote.
+When a reporter has two hours to find an expert, they rarely start with a search; they tend to open their contacts and call someone who has been reliable before. Getting onto that short list is not a pitching problem. It is the result of being useful, repeatedly, during the months when you had nothing to promote.
 
 ## The Baseline
 

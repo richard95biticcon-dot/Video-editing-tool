@@ -20,7 +20,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Ask a model for 50 campaign ideas and you usually get about six ideas, each written eight ways. Quantity used to be the hard part of ideation; now it costs nothing, and the scarce thing is difference. Run the session so that difference is forced in at the start and counted at the end.
+Ask a model for 50 campaign ideas and you often get something like six ideas, each written eight ways. Quantity used to be the hard part of ideation; now it costs nothing, and the scarce thing is difference. Run the session so that difference is forced in at the start and counted at the end.
 
 ## The Baseline
 
@@ -30,7 +30,7 @@ The logic is sound. A good idea is a rare draw, so you take more draws. With a h
 
 ## The Upgrade
 
-A language model breaks the link between quantity and range. It can produce 200 ideas in a minute, but it produces the likely ones, and likely ideas sit close together. Lennart Meincke, Ethan Mollick and Christian Terwiesch studied this directly: pools of AI-generated ideas tend to be more similar to each other than pools from groups of people, and how you prompt changes how wide the pool is. More draws from the same narrow spot does not raise your odds much.
+A language model breaks the link between quantity and range. It can produce 200 ideas in a minute, but it produces the likely ones, and likely ideas sit close together. Lennart Meincke, Ethan Mollick and Christian Terwiesch studied this directly: in their experiments, pools of AI-generated ideas were more similar to each other than pools from groups of people, and how the model was prompted changed how wide the pool was. More draws from the same narrow spot does not raise your odds much.
 
 So the session changes in three ways.
 

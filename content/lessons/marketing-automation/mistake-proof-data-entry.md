@@ -24,7 +24,7 @@ Bad data is rarely a people problem. It is a design problem: the form or field a
 
 Shigeo Shingo, an industrial engineer closely associated with the Toyota Production System, developed the practice known as **poka-yoke**, usually translated as mistake-proofing. His starting assumption was that people will always make occasional slips, however careful or well trained they are. Telling workers to pay more attention does not remove errors. Redesigning the work does.
 
-A mistake-proofing device works in one of two ways. It either makes the error physically impossible, like a part shaped so it only fits one way round, or it detects the error immediately and stops the process before the defect moves downstream. Either way, inspection happens at the source, where fixing costs almost nothing, instead of at the end of the line.
+Mistake-proofing devices are commonly described as working in one of two ways. A prevention device makes the error physically impossible, like a part shaped so it only fits one way round. A detection device catches the error immediately, then stops the process or warns the worker before the defect moves downstream. (Shingo's own classification separated devices that halt the process from devices that only warn.) Either way, inspection happens at the source, where fixing costs almost nothing, instead of at the end of the line.
 
 ## The Upgrade
 
@@ -40,7 +40,7 @@ Shingo was working with parts and assembly lines. A CRM record is also something
 | **Auto-format on save** | Mixed capitalization, stray spaces, inconsistent phone formats | Lowercase and trim emails, standardize phone format, apply title case to names where safe. |
 | **Duplicate check on create** | The same person entered twice | Search on normalized email and phone before a new record is saved; offer the existing record instead. |
 
-The first two are *prevention* devices and the last is a *detection* device, in Shingo's terms. The third deserves attention because it reverses a common instinct. Making everything mandatory up front does not produce complete data. It produces "n/a," "test" and 000-000-0000, which are worse than blanks because they look like data.
+The first two are *prevention* devices and the last is a *detection* device, in that vocabulary. The third deserves attention because it reverses a common instinct. Making everything mandatory up front does not produce complete data. It produces "n/a," "test" and 000-000-0000, which are worse than blanks because they look like data.
 
 ### One rule for picklists
 

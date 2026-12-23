@@ -28,7 +28,7 @@ Levitt's instruction is to start from the customer. Ask what need the buyer is t
 
 ## The Upgrade
 
-Levitt's fix has a known failure: it overshoots. Encouraged to think bigger, a local gym decides it is in the "wellbeing" business and a newsletter decides it is in "human potential". Those definitions name no buyer and no rival, and no budget could cover them. Avoiding myopia does not mean going as wide as possible. It means choosing the right width on purpose.
+Applied carelessly, Levitt's fix overshoots. Encouraged to think bigger, a local gym decides it is in the "wellbeing" business and a newsletter decides it is in "human potential". Those definitions name no buyer and no rival, and no budget could cover them. Avoiding myopia does not mean going as wide as possible. It means choosing the right width on purpose.
 
 ### The three-width test
 

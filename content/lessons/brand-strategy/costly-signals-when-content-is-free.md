@@ -23,7 +23,7 @@ Buyers have always read the effort behind a message as evidence about the sender
 
 ## The Baseline
 
-In their 2004 paper *The Waste in Advertising Is the Part That Works*, Tim Ambler and E. Ann Hollier argue that advertising persuades partly through what it visibly costs. Expense beyond what is needed to deliver the information tells the audience that the advertiser is confident in the product and expects to be around long enough to earn the money back. The apparent extravagance is doing a job.
+In their 2004 paper *The Waste in Advertising Is the Part That Works*, Tim Ambler and E. Ann Hollier argue that advertising persuades partly through what it visibly costs. Drawing on the handicap principle from biology, where wasteful displays signal an animal's fitness, they propose that expense beyond what is needed to deliver the information signals the strength of the brand: only an advertiser confident in its product would spend that way. The apparent extravagance is doing a job.
 
 Rory Sutherland brought the idea to a wide audience in *Alchemy*, using the logic of costly signaling from biology and economics: a signal is believable to the degree that it would be hard to send if it were not true. A handwritten invitation means more than a mass email carrying the same words because of what it took to make.
 

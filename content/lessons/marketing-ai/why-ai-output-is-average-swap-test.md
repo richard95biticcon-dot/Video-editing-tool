@@ -35,7 +35,7 @@ Godin tells you average is invisible. What he could not have described is a tool
 
 A language model writes by predicting which words are likely to come next, based on patterns in an enormous amount of existing text. When you ask for "a homepage headline for a project management app", the likeliest words are the ones that have appeared most often in that situation. In effect you receive the centre of everything already written in your category. Fluent, correct in tone, and shared with every competitor who typed a similar request.
 
-Research points the same way. Anil Doshi and Oliver Hauser studied people writing short stories with and without AI-generated ideas. The stories written with AI help were judged better one by one, yet as a group they were more similar to each other. Each writer gained; the set lost variety. For a marketer that is the whole trap: your draft improves and your category converges.
+Research points the same way. Anil Doshi and Oliver Hauser studied people writing short stories with and without AI-generated ideas. The stories written with AI help were rated more highly one by one, with the largest gains among writers who were less creative to begin with, yet as a group they were more similar to each other. Individual stories gained; the set lost variety. For a marketer that is the whole trap: your draft improves and your category converges.
 
 ### The decision rule: the swap test
 

@@ -351,40 +351,39 @@ function FormDemo() {
           { value: 'advanced', label: 'Advanced', description: 'You do this for a living.' },
         ]}
       />
-      <div className={STACK}>
-        <RadioGroup
+      <div className={cn(ROW, 'content-start')}>
+        <SegmentedControl
+          label="Layout"
+          value={layout}
+          onValueChange={setLayout}
+          options={[
+            { value: 'grid', label: 'Grid', icon: LayoutGrid },
+            { value: 'list', label: 'List', icon: List },
+          ]}
+        />
+        <SegmentedControl
           label="Billing period"
-          variant="cards"
-          columns={2}
+          size="sm"
           value={plan}
           onValueChange={setPlan}
           options={[
-            { value: 'monthly', label: 'Monthly', description: 'Pay as you go.' },
-            { value: 'yearly', label: 'Yearly', description: 'Two months free.' },
+            { value: 'monthly', label: 'Monthly' },
+            { value: 'yearly', label: 'Yearly' },
           ]}
         />
-        <div className={ROW}>
-          <SegmentedControl
-            label="Layout"
-            value={layout}
-            onValueChange={setLayout}
-            options={[
-              { value: 'grid', label: 'Grid', icon: LayoutGrid },
-              { value: 'list', label: 'List', icon: List },
-            ]}
-          />
-          <SegmentedControl
-            label="Billing period"
-            size="sm"
-            value={plan}
-            onValueChange={setPlan}
-            options={[
-              { value: 'monthly', label: 'Monthly' },
-              { value: 'yearly', label: 'Yearly' },
-            ]}
-          />
-        </div>
       </div>
+      <RadioGroup
+        label="Billing period"
+        variant="cards"
+        columns={2}
+        className="sm:col-span-2"
+        value={plan}
+        onValueChange={setPlan}
+        options={[
+          { value: 'monthly', label: 'Monthly', description: 'Pay as you go, cancel any time.' },
+          { value: 'yearly', label: 'Yearly', description: 'Two months free.' },
+        ]}
+      />
     </div>
   );
 }

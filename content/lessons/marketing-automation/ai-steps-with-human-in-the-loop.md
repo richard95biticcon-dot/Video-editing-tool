@@ -22,7 +22,7 @@ Every other step in your automation does the same thing every time. An AI step d
 
 ## The Baseline
 
-In *Co-Intelligence*, Ethan Mollick offers a few working principles for using AI. One is to be the human in the loop. Current models can state false things convincingly and have no stake in the outcome, so a person should stay involved: directing the work, checking what comes back, and remaining accountable for it. He presents this as a way to get more from the tools, not as a reason to avoid them, and expects the right form of involvement to shift as models improve.
+In *Co-Intelligence*, Ethan Mollick offers a few working principles for using AI. One is to be the human in the loop. Current models can state false things convincingly, so a person should stay involved: directing the work, checking what comes back, and remaining accountable for it. He presents this as a way to get more from the tools, not as a reason to avoid them, and expects the right form of involvement to shift as models improve.
 
 The advice fits someone working with an assistant in a chat window, where the person reads every answer as it arrives.
 

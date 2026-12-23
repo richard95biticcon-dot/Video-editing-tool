@@ -73,20 +73,20 @@ The thresholds are a working rule of thumb, not a law. The zero case is the firm
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Copperkettle Roasters sells freshly roasted coffee online only, with no café. The founder has four keywords in mind and a plan to write a blog post for each. She reads the results pages first.
+*Hypothetical business; numbers are illustrative.* Inkwell & Nib sells fountain pens and bottled ink online only, with no physical shop. The founder has four keywords in mind and a plan to write a blog post for each. She reads the results pages first.
 
 | Query | What the page shows | Verdict |
 | --- | --- | --- |
-| coffee roasters near me | A map of local cafés, then local business pages. No online-only store. | 0 slots. Skip. |
-| best coffee beans for espresso | Seven lists from publishers, two forum threads, one retailer category page. No single-product pages. | Commercial investigation. Her product page has 0 slots; a category page has 1. Side door. |
-| cold brew ratio | A direct answer on top, then six guides, two calculator tools and two videos. | Informational. Guides hold 6 slots. Go, but the answer box will absorb some clicks. |
-| coffee subscription | A shopping grid, six brand subscription pages, four comparison lists. | Mixed transactional and commercial. Brand pages hold 6 slots. Go, with a subscription landing page, not a blog post. |
+| pen shop near me | A map of local stationers, then local business pages. No online-only store. | 0 slots. Skip. |
+| best fountain pen for beginners | Seven lists from publishers, two forum threads, one retailer category page. No single-product pages. | Commercial investigation. Her product page has 0 slots; a category page has 1. Side door. |
+| how to clean a fountain pen | A direct answer on top, then six guides and four videos. | Informational. Guides hold 6 slots. Go, but the answer box will absorb some clicks. |
+| ink subscription box | A shopping grid, six brand subscription pages, four comparison lists. | Mixed transactional and commercial. Brand pages hold 6 slots. Go, with a subscription landing page, not a blog post. |
 
-Her plan changes in three ways. The "near me" post is dropped. The subscription keyword gets a landing page with plans, prices and delivery terms instead of an article. For the espresso query she organises a category page of espresso-suited beans with roast dates and tasting notes, and treats it as a side door with modest expectations. Only the cold brew topic stays a blog post, and she adds a ratio table because calculators and tables are what the page rewards.
+Her plan changes in three ways. The "near me" post is dropped. The subscription keyword gets a landing page with plans, prices and delivery terms instead of an article. For the beginner query she organises a category page of starter pens with nib sizes, filling systems and prices, and treats it as a side door with modest expectations. Only the cleaning topic stays a blog post, and she adds step-by-step photos and a short clip because videos hold four of the ten slots.
 
 ## Common Mistakes
 
-- **Classifying from the wording.** "Espresso machine" sounds informational to some and transactional to others. Look at the page instead of debating.
+- **Classifying from the wording.** "Fountain pen ink" sounds informational to some and transactional to others. Look at the page instead of debating.
 - **Matching the topic but not the format.** Writing an essay where every result is a list or a tool. Match the dominant type, then add something the others lack.
 - **Believing quality overrides intent.** A superb product page still will not rank where searchers want comparisons.
 - **Checking once, in one place.** Results vary by location and device and shift over time. Re-check before writing and when a page's traffic changes.

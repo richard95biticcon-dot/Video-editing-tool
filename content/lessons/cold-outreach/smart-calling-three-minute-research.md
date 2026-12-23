@@ -28,7 +28,7 @@ Sobczak's sources are ordinary ones: the company's website and news, the prospec
 
 ## The Upgrade
 
-Sobczak tells you to do the research. He leaves it to you to decide how much, and for whom. Left open, those two questions cause two opposite failures: an hour of reading per prospect and six calls a day, or no reading at all because it "takes too long". A card, a clock and a sorting rule close both.
+Sobczak makes the case for doing the research. In practice the hard part is deciding how much, and for whom. Left open, those two questions cause two opposite failures: an hour of reading per prospect and six calls a day, or no reading at all because it "takes too long". A card, a clock and a sorting rule close both.
 
 ### The three-field call card
 

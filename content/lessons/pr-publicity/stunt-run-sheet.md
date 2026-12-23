@@ -22,7 +22,7 @@ Small publicity events rarely fail on the idea. They fail on production: nobody 
 
 ## The Baseline
 
-Jay Conrad Levinson's *Guerrilla Marketing* made the case that a small business does not need a large budget to compete. Its advantage is the willingness to invest time, energy and imagination where bigger firms spend money, and to use unconventional, close-to-the-customer tactics a corporation would never approve.
+Jay Conrad Levinson's *Guerrilla Marketing* made the case that a small business does not need a large budget to compete. Its advantage is the willingness to invest time, energy and imagination where bigger firms spend money, and to use unconventional, close-to-the-customer tactics that larger companies tend to pass over.
 
 That is the right spirit for a low-budget event. But imagination is the easy half. Levinson's approach assumes you will also do the patient, unglamorous follow-through, and for an event in public that follow-through has specific parts that inexperienced teams do not know to plan.
 

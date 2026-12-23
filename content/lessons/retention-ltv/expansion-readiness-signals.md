@@ -26,7 +26,7 @@ Lincoln Murphy, whose writing shaped much of modern customer success practice, f
 
 The corollary is that expansion is not a calendar event. Offers tied to a renewal date, a quarter-end target or a sales rep's quota arrive when the vendor needs them, not when the customer is ready.
 
-This is right, and hard to run. "After a milestone" leaves three questions open: how do you know the outcome really landed, is there a real reason to buy more, and is anyone with authority paying attention?
+This is right, and hard to run. Murphy himself notes that not every milestone is a moment to sell more, and telling them apart leaves three questions open: how do you know the outcome really landed, is there a real reason to buy more, and is anyone with authority paying attention?
 
 ## The Upgrade
 

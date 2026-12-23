@@ -65,24 +65,24 @@ Keyword | Volume | BP (0-3) | Win (1-3) | Click (1-3) | Priority | Sessions | Co
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Rotaleaf sells shift-scheduling software to independent restaurants. "ShiftGrid" is an invented larger competitor. The marketer scores five keywords:
+*Hypothetical business; all numbers are illustrative.* Kennelbook sells appointment-booking software to dog grooming salons. "GroomGrid" is an invented larger competitor. The marketer scores five keywords:
 
 | Keyword | Volume | BP | Win | Click | Priority |
 | --- | --- | --- | --- | --- | --- |
-| ShiftGrid alternatives for restaurants | 90 | 3 | 3 | 3 | 27 |
-| how to schedule restaurant staff fairly | 250 | 2 | 3 | 2 | 12 |
-| restaurant employee schedule template | 1,300 | 2 | 2 | 2 | 8 |
-| restaurant scheduling software | 900 | 3 | 1 | 2 | 6 |
-| what is a split shift | 4,400 | 1 | 2 | 1 | 2 |
+| GroomGrid alternatives for mobile groomers | 90 | 3 | 3 | 3 | 27 |
+| how to reduce no-shows at a grooming salon | 250 | 2 | 3 | 2 | 12 |
+| dog grooming price list template | 1,300 | 2 | 2 | 2 | 8 |
+| dog grooming software | 900 | 3 | 1 | 2 | 6 |
+| what is hand stripping a dog | 4,400 | 1 | 2 | 1 | 2 |
 
-Sorted by volume, the list would run almost exactly in reverse, with the definition post first. The formula puts the 90-search alternatives page on top: every searcher is choosing a scheduling tool, the results are a forum thread and two thin listicles, and nothing answers the query on the results page itself. "Restaurant scheduling software" has perfect fit but scores 6 because review sites and incumbents hold the page; it goes on the list to re-test later.
+Sorted by volume, the list would run almost exactly in reverse, with the definition post first. The formula puts the 90-search alternatives page on top: every searcher is choosing a booking tool, the results are a forum thread and two thin listicles, and nothing answers the query on the results page itself. "Dog grooming software" has perfect fit but scores 6 because review sites and incumbents hold the page; it goes on the list to re-test later.
 
-Rotaleaf already had the split-shift post live, so the proof sheet can compare. After 90 days:
+Kennelbook already had the hand-stripping post live, so the proof sheet can compare. After 90 days:
 
 | Article | Sessions | Trial sign-ups | Conversion rate |
 | --- | --- | --- | --- |
-| What is a split shift | 2,400 | 3 | 0.125% |
-| ShiftGrid alternatives for restaurants | 180 | 9 | 5% |
+| What is hand stripping a dog | 2,400 | 3 | 0.125% |
+| GroomGrid alternatives for mobile groomers | 180 | 9 | 5% |
 
 The alternatives page drew less than a tenth of the traffic and produced three times the trials. That table, not a traffic chart, is what the marketer shows the founder.
 

@@ -11,24 +11,24 @@ objectives:
   - "Score candidate AI workflows on frequency, minutes saved, ease of verification and added review load"
   - "Track cycle time and review queue size to confirm a workflow improved throughput"
 builds_on:
-  - "Eliyahu Goldratt — The Goal: the theory of constraints, in which a system's output is limited by its slowest step"
+  - "Eliyahu Goldratt — The Goal (written with Jeff Cox): the theory of constraints, in which a system's output is limited by its slowest step"
 tags: ["ai-workflows", "theory-of-constraints", "prioritization", "review-queue", "cycle-time"]
 updated: "2026-12"
 ---
 
 ## The Core Idea
 
-Your team ships only as fast as its slowest step. AI makes drafting faster, and drafting is rarely the slowest step, so the usual first AI project produces more unfinished work and no more finished work. Choose the first workflow by what it does to the slowest step.
+Your team ships only as fast as its slowest step. AI makes drafting faster, and drafting is often not the slowest step, so the usual first AI project can produce more unfinished work and no more finished work. Choose the first workflow by what it does to the slowest step.
 
 ## The Baseline
 
-Eliyahu Goldratt's novel *The Goal* follows a plant manager who learns that a factory is a chain of dependent steps and that one of them, the constraint or bottleneck, sets the output of the whole plant. An hour lost at the constraint is an hour lost for the entire system. An hour saved anywhere else changes nothing except the size of the pile waiting in front of the constraint.
+Eliyahu Goldratt's novel *The Goal*, written with Jeff Cox, follows a plant manager who learns that a factory is a chain of dependent steps and that one of them, the constraint or bottleneck, sets the output of the whole plant. An hour lost at the constraint is an hour lost for the entire system. An hour saved anywhere else changes nothing except the size of the pile waiting in front of the constraint.
 
-From this Goldratt draws a sequence: identify the constraint, get everything you can out of it as it stands, make every other step serve its pace, add capacity to it only after that, and then look again, because the constraint will have moved. He also warns against local efficiency. A machine running flat out looks productive, but if what it makes cannot get through the bottleneck, it is producing inventory, not output.
+Goldratt's method, known as the five focusing steps, is a sequence: identify the constraint, get everything you can out of it as it stands, make every other step serve its pace, add capacity to it only after that, and then look again, because the constraint will have moved. He also warns against local efficiency. A machine running flat out looks productive, but if what it makes cannot get through the bottleneck, it is producing inventory, not output.
 
 ## The Upgrade
 
-A marketing team is the same kind of chain: brief, research, draft, review, approval, production, publish. In most teams the constraint is not writing. It is the person whose judgment the work needs before it can go out, such as a subject expert, a legal reviewer or a founder. Faster drafting sends that person more to read. The visible sign is a growing folder of finished drafts nobody has approved.
+A marketing team is the same kind of chain: brief, research, draft, review, approval, production, publish. In many teams the constraint is not writing. It is the person whose judgment the work needs before it can go out, such as a subject expert, a legal reviewer or a founder. Faster drafting sends that person more to read. The visible sign is a growing folder of finished drafts nobody has approved.
 
 So the question for a candidate workflow is not how much time it saves the person running it. It is what happens to the constraint. Use two steps.
 

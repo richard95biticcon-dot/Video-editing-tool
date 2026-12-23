@@ -23,7 +23,7 @@ Most weak sales pages were weak before the first sentence was typed: the writer 
 
 ## The Baseline
 
-Dan Kennedy's system in *The Ultimate Sales Letter* does not begin with a headline. Its first steps are to get inside the customer's mind, meaning their worries, wants and daily situation, and then to get inside the offer: every feature, benefit, fact and weakness. Writing comes later.
+Dan Kennedy's system in *The Ultimate Sales Letter* does not begin with a headline. Its first steps are to get inside the customer's mind, meaning their worries, wants and daily situation, and then to get inside the offer: its features, benefits and facts. Facing the offer's flaws openly comes next. Writing comes later.
 
 Stefan Georgi's RMBC method puts the work in a similar order: Research, Mechanism, Brief, Copy. Copy is the last of four letters. By the time you draft, you should be assembling material you already hold.
 

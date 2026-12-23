@@ -28,7 +28,7 @@ Two details matter most. The maturity belongs to the task, not the person: a str
 
 ## The Upgrade
 
-Marketers usually set an agent's autonomy by how impressive it seemed in a trial, then leave it there. Grove's principle becomes usable when each level is defined, movement between levels follows a rule, and some actions are excluded altogether.
+It is tempting to set an agent's autonomy by how impressive it seemed in a trial, then leave it there. Grove's principle becomes usable when each level is defined, movement between levels follows a rule, and some actions are excluded altogether.
 
 ### The four rungs
 

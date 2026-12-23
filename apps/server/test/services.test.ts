@@ -217,6 +217,15 @@ describe('settings, secrets, stats and ids', () => {
     expect(earlier < later).toBe(true);
     expect(new Set(Array.from({ length: 1000 }, () => newId())).size).toBe(1000);
   });
+
+  it('generates strictly increasing ids, even within one millisecond', () => {
+    const ids = Array.from({ length: 5000 }, () => newId());
+    expect(ids.every((id) => /^[0-9a-hjkmnp-tv-z]{26}$/.test(id))).toBe(true);
+    expect([...ids].sort()).toEqual(ids);
+    expect(new Set(ids).size).toBe(ids.length);
+    // A backdated id sorts by its own time, not after the ids made "now".
+    expect(newId(Date.parse('2020-01-01T00:00:00Z')) < (ids[0] ?? '')).toBe(true);
+  });
 });
 
 /** Reads server-sent events from a streaming response until `count` messages arrived. */

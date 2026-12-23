@@ -30,11 +30,11 @@ Jon Benson, widely credited with pioneering the text-on-screen VSL, teaches a fi
 4. **Big solution** — the answer and the reasoning behind it, with proof.
 5. **Grand offer** — what the viewer gets, what it costs, and how to act.
 
-The order is sound. It moves from attention to trust to need to answer to purchase, which is how a good sales conversation runs.
+The step names are his; the one-line descriptions are this lesson's summary. The order is sound. It moves from attention to trust to need to answer to purchase, which is how a good sales conversation runs.
 
 ## The Upgrade
 
-The formula names the parts but leaves their size open, and size is where most first VSLs go wrong. The connection section swells into a life story, the problem runs for half the video, and the offer arrives at minute nineteen to an empty room. Three planning tools fix that.
+Summarised this way, the formula names the parts but not their size, and size is where most first VSLs go wrong. The connection section swells into a life story, the problem runs for half the video, and the offer arrives at minute nineteen to an empty room. Three planning tools fix that.
 
 ### 1. A runtime share for every part
 

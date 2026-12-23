@@ -23,7 +23,7 @@ In many niches, the writer your buyers trust most is one person with a weekly em
 
 ## The Baseline
 
-In *Personal Influence*, Elihu Katz and Paul Lazarsfeld argued that media messages often do not reach people directly. They travel in two steps: first to **opinion leaders**, people who pay closer attention to a subject, and then from those leaders to the people around them. Their opinion leaders were not celebrities. They were ordinary, trusted people within a group, and their influence was specific to a topic.
+In *Personal Influence*, Elihu Katz and Paul Lazarsfeld developed an idea first proposed in Lazarsfeld's earlier election research with Bernard Berelson and Hazel Gaudet, *The People's Choice*: media messages often do not reach people directly. They travel in two steps: first to **opinion leaders**, people who pay closer attention to a subject, and then from those leaders to the people around them. Their opinion leaders were not celebrities. They were ordinary, trusted people within a group, and their influence was specific to a topic.
 
 David Meerman Scott, in *The New Rules of Marketing and PR*, made a related argument for the web: bloggers and other independent online publishers reach the audiences you care about and should be treated with the same seriousness as mainstream journalists.
 

@@ -28,7 +28,7 @@ Two further points matter. First, he treats being safe as the risky choice, beca
 
 ## The Upgrade
 
-Godin tells you to go to the edge but not which edge, and he leaves a trap open: **remarkable is not the same as valuable**. A shop that only opens at midnight is remarkable. It is also empty. Three tools close the gap.
+Godin tells you to explore the edges and test which one pays off, but the book gives no step-by-step way to choose, and that leaves room for a trap he did not intend: **remarkable is not the same as valuable**. A shop that only opens at midnight is remarkable. It is also empty. Three tools close the gap.
 
 ### 1. The edge-finder
 

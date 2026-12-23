@@ -29,7 +29,9 @@ Sharp's conclusion is that loyalty is mostly a consequence of market share, not 
 
 ## The Upgrade
 
-Sharp appears to contradict Fred Reichheld, whose work in *The Loyalty Effect* argues that small improvements in retention produce large gains in profit. Members often pick a side. A better move is to notice that each is describing a different situation, and to work out which one is yours.
+Sharp's view runs against that of Fred Reichheld, whose work in *The Loyalty Effect* argues that small improvements in retention produce large gains in profit, and Sharp says so directly. Members often pick a side. A more useful move is to ask where each argument has the most force, and to work out which situation is yours.
+
+The table below is this lesson's working judgment, not a position either author holds. Sharp reports the double jeopardy pattern in service categories such as banking and insurance as well as in packaged goods, so treat the rows as a starting assumption to test with your own numbers.
 
 **Where each view fits best.**
 

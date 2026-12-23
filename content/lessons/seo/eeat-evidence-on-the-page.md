@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-E-E-A-T is a description of what a trustworthy page looks like to a careful human reviewer, not a setting inside a ranking system. You cannot switch it on with a widget. What you can do is make sure that the real experience, knowledge and accountability behind a page are visible on it, where a reader can check them.
+E-E-A-T is a description of what a trustworthy page looks like to a careful human reviewer, not a setting inside a ranking system. You cannot switch it on with a widget. What you can do is make the real experience, knowledge and accountability behind a page visible on it, where a reader can check them.
 
 ## The Baseline
 
@@ -31,11 +31,11 @@ The guidelines ask raters to consider four things:
 - **Authoritativeness:** is the creator or site recognised as a go-to source for this subject?
 - **Trust:** is the page accurate, honest, safe and reliable?
 
-Experience was added to an older three-part version. The guidelines place trust at the centre: the other three matter because they support it, and a page that is untrustworthy is rated poorly however expert it appears. The bar rises for what the guidelines call **Your Money or Your Life** (YMYL) topics, where poor information could damage someone's health, finances or safety.
+Experience was added to an older three-part version. The guidelines place trust at the centre: the other three support it, and an untrustworthy page is rated poorly however expert it appears. The bar rises for what the guidelines call **Your Money or Your Life** (YMYL) topics, where poor information could damage someone's health, finances or safety.
 
 ## The Upgrade
 
-The common misreading goes like this: E-E-A-T is a ranking score, so add an author box and a line of credentials and the score goes up. Google has said there is no single E-E-A-T score or ranking factor. Its systems use many signals to try to identify the kind of content raters would judge as reliable. An author box on a page with nothing first-hand in it adds a label and no proof.
+The common misreading goes like this: E-E-A-T is a ranking score, so add an author box and a line of credentials and the score goes up. Google has said there is no single E-E-A-T score or ranking factor. Its systems use many signals to try to identify content that raters would judge reliable. An author box on a page with nothing first-hand in it adds a label and no proof.
 
 A more useful question is what a sceptical stranger could verify from the page in two minutes. The checklist below is my own conversion of the four qualities into things you can see on a page. It is not Google's list, and passing it guarantees nothing. It makes sure the evidence you have is not hidden.
 
@@ -69,8 +69,8 @@ A more useful question is what a sceptical stranger could verify from the page i
 2. **Decide the tier.** Ask whether a reader who acted on a mistake could be hurt physically or financially. If yes, use the strict tier.
 3. **Read the page as a stranger** and mark each item yes or no. Count only what is visible on the page or one click away, including site-wide items such as the about page.
 4. **Separate hidden evidence from missing evidence.** Hidden means you have it but have not shown it. Missing means it does not exist yet.
-5. **Add the hidden evidence today.** Byline, qualifying line, your own photos, source names, review date.
-6. **Plan the missing evidence.** Book the expert review, run the test, take the photographs.
+5. **Add the hidden evidence today:** byline, qualifying line, your own photos, source names, review date.
+6. **Schedule the missing evidence:** the expert review, the test, the photographs.
 
 ## Worked Example
 
@@ -93,12 +93,12 @@ The page now shows 12 of 12, and one false claim is gone.
 
 - **Treating the author box as the fix.** A byline is one item of eight. Add the first-hand material the byline is supposed to stand for.
 - **Borrowing or inventing credentials.** A fake expert is deception and destroys the trust you are trying to show. Get a real review or leave the claim out.
-- **Changing the date without changing the page.** A new date on old content misleads readers. Update the date only after a real review.
-- **Applying the strict tier nowhere, or everywhere.** A cake recipe does not need a regulator's guideline. A page on medication doses does. Decide by the harm a mistake could cause.
+- **Changing the date without changing the page.** Update the date only after a real review.
+- **Applying the strict tier nowhere, or everywhere.** A cake recipe needs no regulator's guideline. A page on medication doses does. Decide by the harm a mistake could cause.
 
 ## Action Step
 
-Open your most important page and run the standard tier as a stranger would. Write the score out of eight, mark each gap "hidden" or "missing", and add at least two hidden items before you close the editor. Put one missing item on next week's task list with a name beside it.
+Open your most important page and run the standard tier as a stranger would. Write the score out of eight, mark each gap "hidden" or "missing", and add at least two hidden items before you close the editor. Put one missing item on next week's task list.
 
 ## Quiz
 

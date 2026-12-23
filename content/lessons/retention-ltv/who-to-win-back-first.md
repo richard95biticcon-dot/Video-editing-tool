@@ -22,11 +22,11 @@ Your list of former customers is not one audience. It contains people who liked 
 
 ## The Baseline
 
-V. Kumar, Yashoda Bhagwat and Xi Zhang studied what predicts whether a lost customer comes back, in research published in the *Journal of Marketing*. Working with the records of a subscription service provider, they looked at three questions: who accepts a win-back offer, how long they stay the second time, and how profitable that second relationship is.
+V. Kumar, Yashoda Bhagwat and Xi Zhang studied what predicts whether a lost customer comes back, in research published in the *Journal of Marketing*. Working with the records of a telecommunications provider, they looked at three questions: who accepts a win-back offer, how long they stay the second time, and how profitable that second relationship is.
 
 Two groups of predictors stood out.
 
-**How the customer behaved before leaving.** Customers who had referred others were more likely to return. So were customers who had complained, especially when the complaint had been handled well. A complaint signals someone invested enough to speak up, not someone who had already stopped caring.
+**How the customer behaved before leaving.** Customers who had referred others were more likely to return. Complaints pointed the other way: customers who had complained a lot were less likely to come back. What offset that was recovery. Customers who had experienced a problem being put right were more likely to return.
 
 **Why they left.** Customers who left over price were more likely to come back than those who left over service quality, and customers who cited both were the hardest to regain.
 
@@ -49,8 +49,7 @@ The research used statistical models on a large customer base. A small business 
 | **Past value** | Top third of former customers by total margin or revenue | 3 |
 | | Middle third | 2 |
 | | Bottom third | 1 |
-| **Complaints** | Complained, and it was resolved | 2 |
-| | Never complained | 1 |
+| **Complaints** | Never complained, or complained and it was resolved | 2 |
 | | Complained, never resolved | 0 |
 | **Referrals** | Referred at least one customer | 2 |
 | | None | 0 |
@@ -107,15 +106,15 @@ This time the manager builds the sheet. The do-not-pursue tab takes 74 names:
 
 The remaining 236 are scored: 41 land at 8 or above, 118 between 5 and 7, and 77 under 5.
 
-Two rows show how the sheet thinks. One former member held a membership for three years (top third, 3), left when prices rose (price only, 3), once complained about broken lockers that were then replaced (2) and brought in two friends (2): a score of 10. Another joined on a trial deal for two months (1), gave "too expensive and the staff were unhelpful" as the reason (0), never complained formally (1) and referred nobody (0): a score of 2.
+Two rows show how the sheet thinks. One former member held a membership for three years (top third, 3), left when prices rose (price only, 3), once complained about broken lockers that were then replaced (2) and brought in two friends (2): a score of 10. Another joined on a trial deal for two months (1), gave "too expensive and the staff were unhelpful" as the reason (0), never complained formally (2) and referred nobody (0): a score of 3.
 
 The 41 top scorers get a personal message from the manager. The 118 go into an automated sequence. The 77 receive nothing beyond the regular newsletter they opted into. The 52 held members will hear from the gym the week the new wall opens. In six months, the manager will compare margin per person pursued across the bands, not the number of rejoins.
 
 ## Common Mistakes
 
 - **Blasting the whole list.** It hides who responds and why. Score and send by band.
-- **Chasing the most recent leavers first.** Recency is convenient, not predictive. Follow the score.
-- **Reading a complaint as hostility.** A resolved complaint often marks an invested customer. Score it up, not down.
+- **Ranking by recency alone.** How recently someone left says nothing about why they left or what they were worth. Follow the score, and use recency only to order people within a band.
+- **Reading every complaint as hostility.** A complaint you resolved well is not a mark against the customer; score it the same as no complaint. The unresolved ones are the warning.
 - **Re-selling an unfixed problem.** Hold those customers until you can truthfully say what changed.
 - **Celebrating rejoins.** A returner who leaves after the free month cost you money. Measure the six months that follow.
 

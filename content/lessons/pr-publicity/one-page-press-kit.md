@@ -24,7 +24,7 @@ A reporter writing about you at nine in the evening will use whatever facts they
 
 In *The New Rules of Marketing and PR*, David Meerman Scott argues that the press section of a company website should stop being a dusty archive of old releases. He treats the online media room as content in its own right: material that helps journalists do their job, organized so it can be found through search, and open to everyone. His point is that the people who read it are not only reporters. Buyers, partners and job candidates land there too, so it should be written for humans and kept current.
 
-That advice was aimed largely at organizations with communications staff. A five-person business reads it, pictures a full newsroom with video libraries and executive headshots in four crops, and builds nothing.
+The phrase "media room" suggests an organization with communications staff. A five-person business hears it, pictures a full newsroom with video libraries and executive headshots in four crops, and builds nothing.
 
 ## The Upgrade
 

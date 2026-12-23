@@ -26,7 +26,7 @@ Google's Site Reliability Engineering practice, described in the book of the sam
 
 One is monitoring: watch a small number of signals that reflect what users experience, and alert a human only when action is needed, because alerts that cry wolf get ignored.
 
-The other is the **blameless postmortem**. After an incident, the team writes down what happened, the impact, the causes and the follow-up actions. The working assumption is that people acted reasonably with the information they had, so the question is never who made the mistake. It is what about the system allowed the mistake to cause harm. The reasoning is practical: if people are punished for incidents, they stop reporting them, and the organization loses the information it needs.
+The other is the **blameless postmortem**, an approach the book itself traces to healthcare and aviation. After an incident, the team writes down what happened, the impact, the causes and the follow-up actions. The working assumption is that people acted reasonably with the information they had, so the question is never who made the mistake. It is what about the system allowed the mistake to cause harm. The reasoning is practical: if people are punished for incidents, they stop reporting them, and the organization loses the information it needs.
 
 ## The Upgrade
 

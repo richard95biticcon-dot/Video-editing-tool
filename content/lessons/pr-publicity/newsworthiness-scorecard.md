@@ -29,7 +29,7 @@ Their list described foreign reporting in a particular era. The British journali
 
 ## The Upgrade
 
-Those studies explain coverage after the fact, in academic language, for all news. You need the opposite: a quick forecast for one idea and one outlet. The scorecard below compresses the research into seven factors a non-journalist can judge, and adds two rules that tell you what to do with the number.
+Those studies explain coverage after the fact, in academic language, for all news. You need the opposite: a quick forecast for one idea and one outlet. The scorecard below combines that research with the news values long taught in journalism training, compressed into seven factors a non-journalist can judge, and adds two rules that tell you what to do with the number.
 
 ### The scorecard
 

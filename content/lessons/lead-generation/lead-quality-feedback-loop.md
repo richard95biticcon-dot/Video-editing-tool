@@ -12,7 +12,7 @@ objectives:
   - "Apply the recurrence rule to turn a repeated rejection reason into one change to the magnet, targeting or form"
 builds_on:
   - "Established practice: the marketing-to-sales handoff, in which sales accepts or rejects leads against an agreed standard"
-  - "W. Edwards Deming — the plan-do-study-act cycle for continuous improvement"
+  - "W. Edwards Deming — the plan-do-study-act cycle for continuous improvement, which he built on Walter Shewhart's work"
 tags: ["lead-qualification", "lead-quality", "feedback-loop", "sales-handoff", "acceptance-rate"]
 updated: "2026-12"
 ---
@@ -29,7 +29,7 @@ That is where most handoffs stop. The rejection happens, sometimes with a commen
 
 ## The Upgrade
 
-The handoff is a one-way gate. Turn it into a loop by borrowing W. Edwards Deming's plan-do-study-act cycle: the "study" step is what is missing. Three components supply it.
+The handoff is a one-way gate. Turn it into a loop by borrowing the plan-do-study-act cycle that W. Edwards Deming taught, building on Walter Shewhart's work: the "study" step is what is missing. Three components supply it.
 
 ### 1. Reason codes
 

@@ -23,7 +23,7 @@ A growth target is a claim that buyers will hear from you more than your size al
 
 ## The Baseline
 
-**Share of voice (SOV)** is your portion of all the advertising presence in a category. **Share of market (SOM)** is your portion of its sales. The advertising researcher John Philip Jones studied how the two relate and observed that brands tend to sit near a balance point where voice roughly matches market share.
+**Share of voice (SOV)** is your portion of all the advertising presence in a category. **Share of market (SOM)** is your portion of its sales. The advertising researcher John Philip Jones studied how the two relate. He observed that they move together but not one for one: smaller brands typically carry a share of voice above their market share, while the largest brands often hold their position with a share of voice below it.
 
 Les Binet and Peter Field developed this in *Marketing in the Era of Accountability* and *The Long and the Short of It*. They called the gap **excess share of voice (ESOV)**:
 
@@ -31,7 +31,7 @@ Les Binet and Peter Field developed this in *Marketing in the Era of Accountabil
 ESOV = share of voice - share of market
 ```
 
-In their analysis, brands with positive ESOV tended to gain share and brands with negative ESOV tended to lose it, with the rate of change related to the size of the gap. A widely quoted average from this work is about half a point of market share per year for every ten points of ESOV. Treat that as an order of magnitude; the authors themselves showed it varies by brand and category.
+In their analysis, brands with positive ESOV tended to gain share and brands with negative ESOV tended to lose it, with the rate of change related to the size of the gap. A widely quoted average, from Peter Field's related analysis of Nielsen data for the IPA, is about half a point of market share growth per year for every ten points of ESOV. Treat that as an order of magnitude; the same work shows it varies with brand size, category and the quality of the creative.
 
 ## The Upgrade
 

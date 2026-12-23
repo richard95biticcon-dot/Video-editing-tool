@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { BookOpenText, MessagesSquare, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BRAND } from '@guild/shared';
+import { cn } from '@/lib/cn.ts';
 import { useConfig } from '@/lib/config.ts';
-import { Logo, LogoMark, formatNumber } from '@/ui';
+import { LogoMark, formatNumber } from '@/ui';
 
 export interface AuthLayoutProps {
   eyebrow: string;
@@ -51,19 +52,35 @@ function LibraryFacts() {
   );
 }
 
+/** The dark brand backdrop shared by the desktop panel and the phone masthead: indigo and ember glows over a faint grid. */
+function BrandBackdrop({ compact = false }: { compact?: boolean }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div className={cn('absolute rounded-full bg-[#4f46e5]', compact ? '-top-28 -right-20 size-72 opacity-60 blur-[70px]' : '-top-40 -right-40 size-[34rem] opacity-55 blur-[110px]')} />
+      <div className={cn('absolute rounded-full bg-[#ff6a3d]', compact ? '-bottom-32 -left-20 size-56 opacity-30 blur-[70px]' : '-bottom-48 -left-32 size-[28rem] opacity-25 blur-[120px]')} />
+      <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.045)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.045)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_72%)]" />
+    </div>
+  );
+}
+
+/** The one-line statement of what this place is about. */
+function BrandLine() {
+  return (
+    <>
+      Marketing is a <span className="mark-ember italic">craft</span>.
+    </>
+  );
+}
+
 /**
  * The frame of /login and /register: an editorial brand panel beside the form on large screens,
- * a compact masthead above it on phones.
+ * a compact masthead in the same colours above it on phones. The panel is always dark, whatever the theme.
  */
 export function AuthLayout({ eyebrow, title, description, children, footer }: AuthLayoutProps) {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
-      <aside className="relative hidden overflow-hidden bg-[#141236] text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 -right-40 size-[34rem] rounded-full bg-[#4f46e5] opacity-55 blur-[110px]" />
-          <div className="absolute -bottom-48 -left-32 size-[28rem] rounded-full bg-[#ff6a3d] opacity-25 blur-[120px]" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.045)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.045)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_72%)]" />
-        </div>
+      <aside className="relative hidden overflow-hidden bg-[#141236] text-white [--mark-color:rgb(255_106_61/0.78)] lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+        <BrandBackdrop />
 
         <Link to="/" className="relative inline-flex items-center gap-2.5 self-start rounded-lg" aria-label={`${BRAND.name} home`}>
           <LogoMark size={36} />
@@ -73,7 +90,7 @@ export function AuthLayout({ eyebrow, title, description, children, footer }: Au
         <div className="relative my-12 max-w-xl">
           <p className="text-eyebrow text-[#ffb59d]">The members' library</p>
           <p className="mt-5 text-display text-white">
-            Marketing is a <span className="mark-ember italic">craft</span>. Practise it with people who care.
+            <BrandLine /> Practise it with people who care.
           </p>
           <div className="mt-10 border-t border-white/15 pt-8">
             <LibraryFacts />
@@ -83,15 +100,19 @@ export function AuthLayout({ eyebrow, title, description, children, footer }: Au
         <p className="relative max-w-xl text-xs leading-relaxed text-white/55">{BRAND.independenceNotice}</p>
       </aside>
 
-      <div className="flex min-h-dvh flex-col pt-(--safe-top) pb-(--safe-bottom)">
-        <header className="flex items-center justify-between px-5 py-4 sm:px-8 lg:hidden">
-          <Link to="/" className="rounded-lg" aria-label={`${BRAND.name} home`}>
-            <Logo />
+      <div className="flex min-h-dvh flex-col pb-(--safe-bottom) lg:pt-(--safe-top)">
+        <header className="relative overflow-hidden bg-[#141236] px-5 pt-[calc(var(--safe-top)+1.125rem)] pb-6 text-white [--mark-color:rgb(255_106_61/0.78)] sm:px-8 lg:hidden">
+          <BrandBackdrop compact />
+          <Link to="/" className="relative inline-flex items-center gap-2.5 rounded-lg" aria-label={`${BRAND.name} home`}>
+            <LogoMark size={30} />
+            <span className="font-display text-[1.0625rem] font-semibold tracking-tight">{BRAND.name}</span>
           </Link>
+          <p className="relative mt-5 font-display text-[1.875rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-4xl" aria-hidden="true">
+            <BrandLine />
+          </p>
         </header>
-        <div aria-hidden="true" className="h-1 bg-[linear-gradient(90deg,var(--brand),var(--accent))] lg:hidden" />
 
-        <main id="main" className="flex flex-1 items-center justify-center px-5 py-10 sm:px-8">
+        <main id="main" className="flex flex-1 justify-center px-5 py-9 sm:px-8 sm:py-12 lg:items-center">
           <div className="w-full max-w-[26rem]">
             <p className="text-eyebrow text-accent-text">{eyebrow}</p>
             <h1 className="mt-3 text-title">{title}</h1>

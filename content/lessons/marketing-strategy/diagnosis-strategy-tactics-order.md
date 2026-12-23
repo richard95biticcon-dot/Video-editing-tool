@@ -24,7 +24,7 @@ Marketing work comes in three kinds, and they only make sense in one order: find
 
 Mark Ritson, the marketing professor and columnist, teaches marketing as a three-stage process and is blunt about the sequence.
 
-- **Diagnosis** is understanding the market before you form an opinion: research with real buyers, a map of the segments in the market, and a picture of where you stand against competitors.
+- **Diagnosis** is understanding the market before you form an opinion: accepting that you are not the customer, doing research with real buyers, and mapping the segments in the market.
 - **Strategy** is a short set of choices built on that understanding: which segments you will target, the position you want to hold with them, and the objectives you will be judged on.
 - **Tactics** are everything you then execute: the product, the price, the distribution and the communications, including every channel and campaign.
 

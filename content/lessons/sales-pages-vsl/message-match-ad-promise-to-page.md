@@ -66,7 +66,7 @@ A separate opening is a copy of the page with a different top, not a new page fr
 
 Tag every link with a source label (UTM parameters work in most analytics tools) and read two first-party numbers for each source:
 
-- **Bounce rate:** the share of visits that leave without interacting.
+- **Bounce rate:** the share of visits that leave without interacting. Analytics tools define it slightly differently, so read it from one tool throughout.
 - **First-scroll rate:** the share of visits that scroll past the first screen. Set a scroll event at roughly one screen of depth.
 
 Both are recorded on your own page, so they hold up when the ad platform cannot see what happened after the click. Compare sources with each other, not with an outside benchmark. A source whose first-scroll rate sits far below your best source has a match problem or an audience problem, and the table tells you which.

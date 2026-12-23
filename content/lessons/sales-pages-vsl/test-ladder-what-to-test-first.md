@@ -12,7 +12,7 @@ objectives:
   - "Write a test hypothesis that names the leak, the change, the expected movement and the stop date"
 builds_on:
   - "Ed Mayer — the 40/40/20 rule of direct marketing: list, offer, creative"
-  - "John Caples — Tested Advertising Methods: test large differences and let results overrule opinion"
+  - "John Caples — Tested Advertising Methods: test the appeal and the headline first, and let results overrule opinion"
 tags: ["split-testing", "test-prioritization", "sample-size", "sales-page-optimization"]
 updated: "2026-12"
 ---
@@ -25,11 +25,11 @@ Most small businesses cannot test button colors. They do not have the orders. Wh
 
 Ed Mayer's 40/40/20 rule is a rule of thumb from direct mail: roughly forty percent of a campaign's success comes from the list (who receives it), forty from the offer, and twenty from the creative, meaning copy and design. The figures are a heuristic rather than a measurement, but the ordering has held up: who and what outweigh how it is worded.
 
-John Caples, in *Tested Advertising Methods*, added the discipline. He spent a career running split tests on advertisements and drew two lessons: test things that are substantially different, such as the appeal or the headline, and accept the result even when it contradicts your own preference.
+John Caples, in *Tested Advertising Methods*, added the discipline. He spent a career running split tests on advertisements and drew two lessons that matter here: the appeal and the headline are where the largest differences in response are found, and the result stands even when it contradicts your own preference.
 
 ## The Upgrade
 
-Mayer gives three broad categories. Caples says to test big things. A page owner needs a finer ranking and, above all, a way to know which rungs are within reach.
+Mayer gives three broad categories. Caples points you to the appeal and the headline. A page owner needs a finer ranking and, above all, a way to know which rungs are within reach.
 
 ### The ladder
 

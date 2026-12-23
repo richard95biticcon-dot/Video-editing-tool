@@ -29,7 +29,7 @@ Share of search is the work of Les Binet and, separately, James Hankins. The mea
 Share of search = searches for your brand / searches for all brands in the set
 ```
 
-In the categories Binet analyzed, this share tracked market share reasonably closely, and changes in it tended to show up before changes in market share. That makes it a leading indicator: a number that moves early enough to act on. He also stressed that it is share that matters, not raw volume, because total search interest rises and falls with the season and the economy for every brand at once.
+In the categories Binet analyzed, this share tracked market share reasonably closely, and changes in it tended to show up before changes in market share. That makes it a leading indicator: a number that moves early enough to act on. The measure is deliberately a share, not a raw volume, because total search interest rises and falls with the season and the economy for every brand at once. Binet was also clear that it is an imperfect predictor.
 
 The data is available from free trend tools offered by search engines and from keyword tools that estimate monthly volumes.
 
@@ -60,7 +60,7 @@ The AI check is a spot check, not a share. Answers vary between runs, so log it 
 
 ### Blind spot 3: the spike is bad news
 
-A recall, an outage or a complaint that spreads will lift searches. Before reporting any jump, read the related queries. If they include words such as "scam", "down", "cancel" or "refund", annotate the month and exclude it from the trend.
+A recall, an outage or a complaint that spreads will lift searches; Binet himself notes that not all search interest is positive. Before reporting any jump, read the related queries. If they include words such as "scam", "down", "cancel" or "refund", annotate the month and exclude it from the trend.
 
 ### The trust rule
 

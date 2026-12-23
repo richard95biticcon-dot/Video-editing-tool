@@ -59,25 +59,25 @@ Every word must be true of the page. A title that promises what the page does no
 
 ### 3. Lower the chance of a rewrite
 
-Keep the title element and the page's main heading consistent: the same subject and the same promise, in close wording. Avoid boilerplate repeated across many pages, keyword stuffing, and titles that no longer describe the content. Write the meta description as a two-sentence pitch that finishes the title's thought: who the page is for, what is on it, and one concrete detail.
+Keep the title element and the page's main heading consistent: the same subject and the same promise, in close wording. Avoid boilerplate repeated across many pages, keyword stuffing, and titles that no longer describe the content. Write the meta description as a two-sentence pitch: who the page is for, what is on it, and one concrete detail.
 
 ### 4. The test loop
 
-Change one page at a time and record the date. Compare CTR for matching periods (same length, same days of the week) **only if average position is roughly unchanged**. If position moved by more than about one place, the CTR change is mostly a ranking change and the test is inconclusive. Also confirm on the live results page that Google is showing your new title.
+Change one page at a time and record the date. Compare CTR for matching periods (same length, same days of the week) **only if average position is roughly unchanged**. If position moved by more than about one place, the test is inconclusive. Also confirm on the live results page that Google is showing your new title.
 
 ## How to Apply It
 
 1. **Export** the last three months of page data from Search Console.
 2. **Band the pages** by average position and calculate the median CTR per band.
 3. **Flag pages** under half the band median, with enough impressions to matter. Start with the three largest.
-4. **Search the main query** for each and read the competing titles. Note what none of them says.
+4. **Search the main query** for each and note what no competing title says.
 5. **Rewrite the title** with the formula, align the main heading, and write a new description.
 6. **Log** the old title, new title, date, CTR and position.
 7. **After four weeks**, compare matching periods and keep, revise or revert.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Roasters sells coffee by subscription. Its pages in positions 4-6 have a median CTR of 5.4 percent. One guide stands out: over 28 days it earned 9,000 impressions and 180 clicks at an average position of 4.2. That is 180 divided by 9,000, a CTR of 2.0 percent, well under half the band median of 2.7 percent.
+*Hypothetical business; numbers are illustrative.* Saltmarsh Roasters sells coffee by subscription. Its pages in positions 4-6 have a median CTR of 5.4 percent. One guide stands out: over 28 days it earned 9,000 impressions and 180 clicks at an average position of 4.2. That is 180 divided by 9,000, a CTR of 2.0 percent, below the flag line of 2.7 percent (half the band median).
 
 The results page for "french press grind size" has no ads and no map, so layout is not the cause. The current title is "Grinding Guide - Saltmarsh Roasters Blog". Competing titles all promise a "complete guide"; none mentions a visual reference.
 
@@ -100,7 +100,6 @@ Four weeks later the matching 28-day period shows 9,400 impressions and 451 clic
 - **Rewriting titles on pages that already perform.** Changing a title that works risks losing clicks. Work only from the flagged list.
 - **Comparing against an industry CTR chart.** Your queries and results pages differ. Use your own band medians.
 - **Reading a ranking gain as a title win.** If position improved, CTR would have risen anyway. Call the test inconclusive.
-- **Promising more than the page holds.** Fix the page first, then the title.
 
 ## Action Step
 

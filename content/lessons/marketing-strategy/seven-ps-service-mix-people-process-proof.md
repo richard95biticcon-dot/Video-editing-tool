@@ -99,7 +99,7 @@ Two things come out of the exercise. The drafting stage had no proof point at al
 - **Standards that live in an internal document.** Apply the visibility rule: what does the buyer see that proves it?
 - **Publishing a standard you hope to meet.** Measure the hit rate first, then promise what you already deliver.
 - **Polishing the sales stage and neglecting the middle.** The quiet period during delivery is where doubt, refund requests and poor reviews start.
-- **Collecting only private testimonials.** Buyers weigh reviews on platforms you do not control more heavily. Ask every client, not just the delighted ones.
+- **Collecting only private testimonials.** Buyers have more reason to trust reviews on platforms you do not control. Ask every client, not just the delighted ones.
 
 ## Action Step
 

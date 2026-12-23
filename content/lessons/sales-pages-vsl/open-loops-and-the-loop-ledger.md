@@ -28,7 +28,7 @@ The principle transfers directly to video. Each stretch of a VSL (video sales le
 
 ## The Upgrade
 
-Sugarman wrote for print, where a reader who loses the thread can glance back and a writer can see the whole letter on one sheet. Video removes both. Loops opened ten minutes ago are forgotten by viewer and scriptwriter alike, and a script can easily promise five things and deliver three. Worse, the technique has been abused: teases that never pay off are a familiar reason viewers distrust sales videos.
+Sugarman describes the slide for print ads, where a reader who loses the thread can glance back and a writer can see the whole piece at once. Video removes both. Loops opened ten minutes ago are forgotten by viewer and scriptwriter alike, and a script can easily promise five things and deliver three. Worse, the technique has been abused: teases that never pay off are a familiar reason viewers distrust sales videos.
 
 The loop ledger makes the structure visible and enforceable.
 

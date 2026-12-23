@@ -22,13 +22,13 @@ When two reviewers read the same AI draft and one approves it while the other se
 
 ## The Baseline
 
-In *Noise*, Daniel Kahneman, Olivier Sibony and Cass Sunstein separate two kinds of error in judgment. Bias is error in a consistent direction. Noise is scatter: different people reaching different verdicts on the same case, and the same person reaching different verdicts on different occasions depending on mood, order and fatigue. Their argument is that organizations badly underestimate noise because each judge only ever sees their own verdict.
+In *Noise*, Daniel Kahneman, Olivier Sibony and Cass Sunstein separate two kinds of error in judgment. Bias is error in a consistent direction. Noise is scatter: different people reaching different verdicts on the same case, and the same person reaching different verdicts on different occasions depending on mood, order and fatigue. Their argument is that organizations badly underestimate noise, in part because judges rarely see how a colleague would have ruled on the same case.
 
 The remedy they propose is decision hygiene. Break a judgment into defined dimensions, assess each dimension separately and on evidence, have judges score independently before they discuss, and hold back the overall impression until the parts are scored.
 
 ## The Upgrade
 
-Content review is a noisy judgment that nobody treats as one. "Looks good to me" is a single holistic impression, usually formed in the first two sentences. Decision hygiene translates into three tools.
+Content review is a noisy judgment that nobody treats as one. "Looks good to me" is a single holistic impression, often formed early in the read. Decision hygiene translates into three tools.
 
 ### Tool 1: a five-criterion rubric
 

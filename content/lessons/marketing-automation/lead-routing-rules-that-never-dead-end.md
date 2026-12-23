@@ -11,7 +11,7 @@ objectives:
   - "Add a catch-all owner and a reassignment timer so no lead sits unassigned or untouched"
   - "Test a routing tree with sample leads and run a weekly zero-unassigned check"
 builds_on:
-  - "Aaron Ross — Predictable Revenue: specialize sales roles so inbound leads are qualified by a dedicated responder"
+  - "Aaron Ross and Marylou Tyler — Predictable Revenue: specialize sales roles so inbound leads are qualified by a dedicated responder"
 tags: ["lead-routing", "crm", "round-robin", "sales-ops", "lead-assignment"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Routing is the decision about who owns a lead, made in the second it arrives. If
 
 ## The Baseline
 
-In *Predictable Revenue*, Aaron Ross argues that sales teams stall when one person does everything. His fix is specialization: separate the people who respond to and qualify inbound leads from those who prospect outbound, those who close deals and those who look after existing customers. An inbound inquiry then reaches someone whose whole job is responding, rather than a closer who is in the middle of a negotiation.
+In *Predictable Revenue*, Aaron Ross and Marylou Tyler argue that sales teams stall when one person does everything. Their fix is specialization: separate the people who respond to and qualify inbound leads from those who prospect outbound, those who close deals and those who look after existing customers. An inbound inquiry then reaches someone whose whole job is responding, rather than a closer who is in the middle of a negotiation.
 
 The logic holds at any size. Even in a team of three, deciding in advance who handles new inquiries beats the shared inbox where everyone assumes someone else has it.
 

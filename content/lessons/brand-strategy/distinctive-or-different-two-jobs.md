@@ -55,7 +55,7 @@ An element can earn both marks, one, or neither. Neither gets an **N**: it is fi
 
 - **Many A, few I:** you are persuasive to the people who already found you and invisible to everyone else. Asset problem.
 - **Many I, few A:** you are recognized and then compared on price. Positioning problem.
-- **Mostly N:** common now that templates and AI drafting tools produce the same page for every company in a category. Fix identification first, because an argument nobody attributes to you benefits whoever is best known.
+- **Mostly N:** common now that templates and AI drafting tools tend to produce much the same page for every company in a category. Fix identification first, because an argument nobody attributes to you benefits whoever is best known.
 
 One rule keeps the jobs from sabotaging each other: **do not demand that an identifier carry meaning, and do not demand that an argument be recognizable.** A teal stripe does not have to "stand for trust." A proof point does not have to be clever.
 

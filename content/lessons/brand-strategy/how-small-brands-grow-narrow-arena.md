@@ -12,7 +12,7 @@ objectives:
   - "Set a penetration target and an expansion trigger for a challenger brand"
 builds_on:
   - "Adam Morgan — Eating the Big Fish: challenger brands, sacrifice and overcommitment"
-  - "Byron Sharp — How Brands Grow: double jeopardy and growth through penetration"
+  - "Byron Sharp — How Brands Grow: growth through penetration, and the double jeopardy pattern documented earlier by William McPhee and Andrew Ehrenberg"
 tags: ["challenger-brands", "penetration", "double-jeopardy", "focus", "small-budgets"]
 updated: "2026-12"
 ---
@@ -29,7 +29,7 @@ Morgan's point is about behavior, not about being tiny on purpose. The challenge
 
 ## The Upgrade
 
-Read alone, sacrifice is often misheard as "find a small tribe of devoted fans." Byron Sharp's work on double jeopardy says that route is a dead end: brands with smaller share have far fewer buyers and those buyers are slightly less loyal, not more. A challenger still grows by gaining many buyers. The two ideas fit together once you change what gets sacrificed.
+Read alone, sacrifice is often misheard as "find a small tribe of devoted fans." The double jeopardy pattern, named by the sociologist William McPhee, documented across many categories by Andrew Ehrenberg and set out for marketers in Byron Sharp's *How Brands Grow*, says that route is a dead end: brands with smaller share have far fewer buyers and those buyers are slightly less loyal, not more. A challenger still grows by gaining many buyers. The two ideas fit together once you change what gets sacrificed.
 
 **Sacrifice breadth of arena, never breadth of buyers inside it.** An arena is a slice of the market defined by something you can buy reach against: a region, a retailer, a channel, a profession, a use within the category. Inside the arena you target every category buyer, light ones included.
 

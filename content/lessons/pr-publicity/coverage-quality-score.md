@@ -23,7 +23,7 @@ A count of clips tells you that you were busy. It does not tell you whether the 
 
 ## The Baseline
 
-The Barcelona Principles, first agreed in 2010 by AMEC, the international association for communication measurement, and revised since, set out what sound PR measurement looks like. The core points: set goals before you measure, measure outcomes and not just outputs, use both quantitative and qualitative methods, and do not use advertising value equivalents. An AVE prices coverage as if it were bought ad space, which measures neither whether anyone read it nor what it said.
+The Barcelona Principles, first agreed in 2010 at a summit convened by AMEC, the international association for communication measurement, and revised several times since, set out what sound PR measurement looks like. The core points: set goals before you measure, measure outcomes and not just outputs, use both quantitative and qualitative methods, and do not use advertising value equivalents. An AVE prices coverage as if it were bought ad space, which measures neither whether anyone read it nor what it said.
 
 Katie Delahaye Paine's *Measure What Matters* makes the same case from the practitioner's side: start with the business objective, define the audience, and choose measures that show whether the relationship with that audience changed.
 
@@ -49,7 +49,7 @@ Read the bands as: 0-3 weak, 4-6 useful, 7-10 strong. Negative coverage is logge
 
 ### Tool 2: signal triangulation
 
-Readers see an article on a phone, search your name three days later on a laptop, and arrive as "direct" or "organic". Click-level attribution misses most of it, and privacy limits on tracking make that worse, not better. So stop looking for a single proof and look for agreement among five imperfect signals:
+Readers see an article on a phone, search your name three days later on a laptop, and arrive as "direct" or "organic". Click-level attribution cannot see that path, and privacy limits on tracking make that worse, not better. So stop looking for a single proof and look for agreement among five imperfect signals:
 
 1. **Branded search trend.** Searches for your name, from your search console data, compared with the same weeks last quarter.
 2. **Direct traffic around coverage dates.** Mark each publication date on the chart and look at the following seven days against your normal week.
@@ -94,7 +94,7 @@ It was the second flat quarter for regional press. The drop rule applies: its pi
 - **Reporting reach or "impressions" as results.** Report average quality and confirmed signals instead.
 - **Scoring your own coverage generously.** Have someone outside the PR effort score a sample and compare.
 - **Declaring victory on one signal.** Require two, and note competing causes.
-- **Using a dropdown for "how did you hear".** Buyers pick the first option. Use free text.
+- **Using a dropdown for "how did you hear".** A fixed list invites a quick, careless pick and hides sources you did not think to list. Use free text.
 - **Never acting on the numbers.** If the review changes no pitching decisions, shorten the report and apply the drop rule.
 
 ## Action Step

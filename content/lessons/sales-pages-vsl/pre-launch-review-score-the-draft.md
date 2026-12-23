@@ -23,13 +23,13 @@ Traffic is the most expensive reviewer you will ever hire. A structured review b
 
 ## The Baseline
 
-Dan Kennedy's system in *The Ultimate Sales Letter* does not end at the final draft. Its late steps tell you to put the letter away so you can return to it with fresh eyes, to get second opinions, and to pretest before a full rollout. The point is that the writer is the worst-placed person to judge the letter, because the writer already knows what it means.
+Dan Kennedy's system in *The Ultimate Sales Letter* does not end at the final draft. Its late steps include pretesting the letter, putting it away so you can return to it with fresh eyes, and getting second opinions. The logic is that the writer is the worst-placed person to judge the letter, because the writer already knows what it means.
 
 Gary Bencivenga supplies the yardstick. His persuasion equation says a sales message needs four things: an urgent **problem**, a **promise** that solves it, **proof** that the promise is true, and a **proposition**, meaning the deal itself. A page that is strong on three and absent on one does not persuade.
 
 ## The Upgrade
 
-Kennedy tells you to review; Bencivenga tells you what to look for. Neither gives you a procedure, and "get a second opinion" usually produces comments about adjectives. Combine them into three passes, each with a defined output.
+Kennedy tells you to review; Bencivenga tells you what to look for. Neither ties the two into one scoring procedure, and "get a second opinion", taken on its own, usually produces comments about adjectives. Combine them into three passes, each with a defined output.
 
 ### Pass 1: Score the four elements
 

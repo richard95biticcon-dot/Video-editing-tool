@@ -39,7 +39,7 @@ The baseline explains why raw scores mislead. This is the working correction: th
 
 **For single measures** such as consideration, put every tracked brand on a scatter chart: penetration (share of respondents who bought the brand in your chosen period) on one axis, the score on the other. Add a straight trend line. The line's value at your penetration is your expected score. Deviation is actual minus expected.
 
-**For attribute or situation grids**, use the row-and-column method:
+**For attribute or situation grids**, use the row-and-column method, the standard expected-value calculation that Romaniuk and other Ehrenberg-Bass researchers apply to brand image data:
 
 ```text
 Expected % = (brand's average across all attributes x attribute's average across all brands)

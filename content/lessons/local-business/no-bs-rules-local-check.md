@@ -23,7 +23,7 @@ Every piece of local marketing should do two jobs: give the few people who need 
 
 ## The Baseline
 
-In *No B.S. Direct Marketing*, Dan Kennedy sets out rules that hold an ordinary business's marketing to the mail-order standard: it must produce a response you can count. Five of them do most of the work for a local owner.
+In *No B.S. Direct Marketing*, Dan Kennedy sets out rules that hold an ordinary business's marketing to the mail-order standard: it must produce a response you can count. Five of them do most of the work for a local owner (the selection, wording and numbering below are this lesson's, not his).
 
 1. **There is always an offer.** Not a description of the business; a specific thing the reader can get.
 2. **There is a reason to respond now.** Without one, "later" becomes "never."

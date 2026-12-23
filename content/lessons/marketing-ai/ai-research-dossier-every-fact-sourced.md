@@ -11,7 +11,7 @@ objectives:
   - "Grade every line as primary, reputable secondary or unverified and restrict what each tier may be used for"
   - "Run a five-citation spot check and decide whether the whole dossier needs a full audit"
 builds_on:
-  - "David Ogilvy — Ogilvy on Advertising: study the product, the consumer and the competing advertising before you write"
+  - "David Ogilvy — Ogilvy on Advertising: study the product, the competing advertising and the consumer before you write"
 tags: ["ai-research", "research-dossier", "source-grading", "fact-checking", "copy-research"]
 updated: "2026-12"
 ---
@@ -22,13 +22,13 @@ Research used to be slow, so the risk was writing with too little of it. With AI
 
 ## The Baseline
 
-In *Ogilvy on Advertising*, David Ogilvy insists that the work before the writing decides the quality of the writing. His instruction is to study three things thoroughly: the product itself, the people who buy it, and the advertising competitors are already running. His view is that the selling idea is usually found in the material and rarely invented at the desk.
+In *Ogilvy on Advertising*, David Ogilvy insists that the work before the writing decides the quality of the writing. His instruction is to study three things thoroughly: the product itself, the advertising competitors are already running, and the people who buy it. His view is that deep knowledge of the product is what makes a strong selling idea likely, and that skipping the homework leaves a writer with nothing to draw on.
 
 The principle has held up. A writer who knows one true, specific fact about the product that competitors have not used will beat a writer with better sentences and nothing to say.
 
 ## The Upgrade
 
-Ogilvy's homework had a built-in quality control: he read the sources himself, so he knew what each fact rested on. An AI research assistant removes that control. It returns fluent paragraphs where a line from your own spec sheet, a line from a trade publication and a line the model made up all look identical.
+Homework done by hand has a built-in quality control: the person who read the sources knows what each fact rests on. An AI research assistant removes that control. It returns fluent paragraphs where a line from your own spec sheet, a line from a trade publication and a line the model made up all look identical.
 
 The upgrade is a structure that restores the control without giving up the speed.
 

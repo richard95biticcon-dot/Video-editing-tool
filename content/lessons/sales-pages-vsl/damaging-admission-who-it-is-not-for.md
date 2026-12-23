@@ -25,11 +25,11 @@ A page that claims no weaknesses reads like an advertisement, and readers discou
 
 Dan Kennedy's advice in *The Ultimate Sales Letter* is to face the flaws in your offer in the open. Readers will spot the high price, the effort required or the missing feature anyway, and a seller who names the drawback first looks honest, while one who hides it looks evasive once it is found. He calls this making a damaging admission.
 
-The advice works, but it is incomplete as stated. It does not say where the admission goes, and it does not say which flaw to pick. Writers who take it literally sometimes open a page with an apology, or confess something trivial ("we're almost too dedicated to quality"), which readers recognise as a boast in disguise.
+The advice works, but applying it leaves you two decisions: where on the page the admission goes, and which flaw to lead with. Writers who skip those decisions sometimes open a page with an apology, or confess something trivial ("we're almost too dedicated to quality"), which readers recognise as a boast in disguise.
 
 ## The Upgrade
 
-Social psychologist Elliot Aronson and colleagues studied what happens when someone makes a clumsy mistake in front of others. In their experiment, a person who had come across as highly capable became more likeable after the blunder, while a person who had come across as average became less likeable. The effect became known as the pratfall effect. It was a study of how people judge other people, not sales pages, so treat it as a guide for a hypothesis you check on your own page rather than as a law. Still, combined with Kennedy's advice, it supplies the missing rules.
+Social psychologist Elliot Aronson and colleagues studied how people judge someone who makes a clumsy mistake. In their experiment, which used recorded interviews, a person who had come across as highly capable became more likeable after the blunder, while a person who had come across as average became less likeable. The effect became known as the pratfall effect. It was a study of how people judge other people, not sales pages, so treat it as a guide for a hypothesis you check on your own page rather than as a law. Still, combined with Kennedy's advice, it supplies the missing rules.
 
 **Placement rule: prove capability first.** An admission made before the reader has seen evidence of competence is just a reason to leave. Put it after the mechanism and at least one strong proof, and before the price. On most pages that is the stretch between the proof and the offer section.
 

@@ -36,7 +36,7 @@ The ladder gives teams a shared language. Work that aims at a sales spike and wo
 
 ## The Upgrade
 
-The ladder classifies effects after the fact. It does not say when each can be observed or what to do when one is missing. A pre-agreed plan adds both.
+The ladder is mostly used to classify effects after the fact. Its levels imply rough durations, from a short-term spike to an idea that lasts for years, but it does not give a small team a calendar of what to check when, or say what to do when an effect is missing. A pre-agreed plan adds both.
 
 ### Step one: name the rung
 

@@ -12,7 +12,7 @@ objectives:
   - "Fill in one opener template for each segment on your list with a problem-led reason"
 builds_on:
   - "Jeb Blount — Fanatical Prospecting: the five-step telephone prospecting framework"
-  - "Armand Farrokh and Nick Cegelski — Cold Calling Sucks (And That's Why It Works): the permission-based opener and the problem-led pitch"
+  - "Armand Farrokh and Nick Cegelski — Cold Calling Sucks (And That's Why It Works): a permission-based opener that leads with context, and the problem-led pitch"
 tags: ["cold-calling", "call-opener", "call-scripts", "permission-opener", "segmentation"]
 updated: "2026-12"
 ---
@@ -31,15 +31,15 @@ In *Fanatical Prospecting*, Jeb Blount lays out a five-step framework for the op
 4. **Give a because:** the reason the call might be worth their time.
 5. **Ask for what you want**, then stop talking.
 
-His reasoning is that you have interrupted someone's day, so the respectful move is to be quick and direct. He is firm about what to leave out: small talk with strangers, questions about how their day is going, and long pauses that make them work out what is happening. The ask is specific, usually a meeting or a few minutes of conversation now.
+His reasoning is that you have interrupted someone's day, so the respectful move is to be quick and direct. He is firm about what to leave out: small talk with strangers, questions about how their day is going, and long pauses that make them work out what is happening. The ask is specific, most often a meeting.
 
 ## The Upgrade
 
-The framework is sound, but it leaves two things open. It does not say what the "because" should contain, and many people fill it with a description of their product. It also goes straight to the reason every time, which works well with some prospects and feels like being talked at with others.
+The framework is sound, but two things go wrong in use. Blount wants the because to be about the prospect, yet many people fill it with a description of their product. And the framework goes straight to the reason every time, which works well with some prospects and feels like being talked at with others.
 
-Armand Farrokh and Nick Cegelski, in *Cold Calling Sucks (And That's Why It Works)*, address both. They teach a **permission-based opener**: admit that this is a cold call and ask for a short window, which gives the prospect a small sense of control. And they teach a **problem-led pitch**: describe a problem people in this role commonly have, in their language, before saying anything about what you sell.
+Armand Farrokh and Nick Cegelski, in *Cold Calling Sucks (And That's Why It Works)*, address both. They teach a **permission-based opener** that leads with context: say something that shows why you picked this person, own that it is a cold call, then ask for a moment to explain, which gives the prospect a small sense of control. And they teach a **problem-led pitch**: spend most of it on a problem people in this role commonly have, in their language, and very little on what you sell.
 
-Combining the two gives you one opener with a switch in the middle.
+Combining the two gives you one opener with a switch in the middle. The switch, the decision rule and the template below are this lesson's own simplification, not a script from either book.
 
 ### The decision rule: ask permission or go direct?
 

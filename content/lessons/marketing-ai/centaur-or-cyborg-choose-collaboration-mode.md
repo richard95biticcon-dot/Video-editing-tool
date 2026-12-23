@@ -49,7 +49,7 @@ Typical centaur tasks: turning a transcript into meeting notes, producing ten si
 
 ### Part 2 — Judge before you see
 
-In separate research on recruiters reviewing job applications with AI support, Dell'Acqua found that those given a high-quality AI tended to coast: they applied less effort and attention of their own than those given a weaker tool, a pattern he compared to falling asleep at the wheel. The better the tool, the stronger the pull to accept.
+In separate research on recruiters reviewing job applications with AI support, Dell'Acqua found that those given a high-quality AI tended to coast: they applied less effort and attention of their own than those given a weaker tool, a pattern he compared to falling asleep at the wheel. The lesson to take from it: a better tool brings a stronger pull to accept.
 
 The fix is a habit with a fixed sequence: **commit your own judgment to paper before the output exists.**
 

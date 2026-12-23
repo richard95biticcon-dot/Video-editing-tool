@@ -28,7 +28,7 @@ Trust matters as much as the action. If you only half-believe your list is compl
 
 ## The Upgrade
 
-Allen's method is built for one person managing their own commitments. A shared pipeline breaks it in three ways: a record can belong to nobody, a next action can sit in someone's private notebook where colleagues cannot see it, and nobody does a "weekly review" of the whole team's open loops. Here is the shared-pipeline version.
+The method in *Getting Things Done* is built around one person managing their own commitments. A shared pipeline breaks it in three ways: a record can belong to nobody, a next action can sit in someone's private notebook where colleagues cannot see it, and nobody does a "weekly review" of the whole team's open loops. Here is the shared-pipeline version.
 
 ### Rule: one owner, one future date
 

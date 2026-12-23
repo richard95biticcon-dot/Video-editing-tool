@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-An image generator never produces the same thing twice, and recognition depends on showing the same thing every time. Resolve the conflict by splitting your visuals in two: the parts that make you recognizable are never generated, and the parts that can change are generated inside tight guidance.
+An image generator tends to draw something a little different every time, and recognition depends on showing the same thing every time. Resolve the conflict by splitting your visuals in two: the parts that make you recognizable are never generated, and the parts that can change are generated inside tight guidance.
 
 ## The Baseline
 
@@ -28,7 +28,7 @@ Two properties make an asset valuable in her framework. **Fame**: how many categ
 
 ## The Upgrade
 
-Image models work against that consistency in two ways. They **reinterpret**: ask for your mascot or logo and you get a near miss, with a different shade, a redrawn shape, lettering that almost spells your name. And they **drift to a house look**: glossy lighting, over-smooth surfaces, a familiar stock-like composition that viewers increasingly recognize as machine-made and that belongs to no brand in particular. Use raw output and you spend your media budget building recognition for a generic style.
+Image models tend to work against that consistency in two ways. They **reinterpret**: ask for your mascot or logo and you often get a near miss, with a different shade, a redrawn shape, lettering that almost spells your name. And they **drift to a house look**: glossy lighting, over-smooth surfaces, a familiar stock-like composition that many viewers read as machine-made and that belongs to no brand in particular. Use raw output and you spend your media budget building recognition for a generic style.
 
 The tool is a one-page **visual prompt sheet** with three parts.
 
@@ -92,7 +92,7 @@ One appealing image showed tea brewed to a vivid red that this blend does not pr
 
 ## Common Mistakes
 
-- **Asking the model to draw the logo or pack.** It will approximate them. Leave space and composite the real files.
+- **Asking the model to draw the logo or pack.** It is likely to approximate them. Leave space and composite the real files.
 - **Describing the brand in adjectives.** Words like warm and premium steer toward the generic look. Use reference images and concrete style terms.
 - **Judging at thumbnail size.** Distortions hide when the image is small. Check at full size before approving.
 - **Generating the product itself.** A rendered product that differs from what ships is a false picture of what the buyer receives. Use real product photography.

@@ -28,7 +28,7 @@ In *How Brands Grow Part 2*, Jenni Romaniuk and Byron Sharp treat physical avail
 - **Prominence**: being easy to spot once the buyer is there, rather than present but buried.
 - **Relevance**: being offered in a form that fits the buying situation, such as the right size, price point, pack or variant.
 
-The framework grew out of packaged goods, so its examples lean on retailers, shelves and pack ranges. The logic is general: buyers are not very loyal and not very patient, so a brand that is slightly harder to buy loses the sale to one that is slightly easier.
+Much of the evidence behind it comes from packaged goods, so the best-known examples involve retailers, shelves and pack ranges, although the authors also apply it to services and online buying. The logic is general: buyers are not very loyal and not very patient, so a brand that is slightly harder to buy loses the sale to one that is slightly easier.
 
 ## The Upgrade
 

@@ -22,9 +22,9 @@ Map results are decided by three things, and you control only two of them. You c
 
 ## The Baseline
 
-Google's own help guidance for business owners says local results are based mainly on three factors.
+Google's own help guidance for business owners has for years described local results as based mainly on three factors.
 
-- **Relevance** is how well a business profile matches what the person searched for. Categories, listed services, the business description and the content connected to the listing all feed it.
+- **Relevance** is how well a business profile matches what the person searched for. Google's advice is to keep business information complete and detailed so the match can be made; practitioners generally treat categories and listed services as the strongest inputs.
 - **Distance** is how far the business is from the place named in the search, or from the searcher's location when no place is named.
 - **Prominence** is how well known the business is. Google describes it as drawing on information from across the web, including the number of reviews and the rating, links and mentions, and how the business performs in ordinary web results.
 

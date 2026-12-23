@@ -4,17 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" content="%BRAND_THEME_COLOR%" />
+    <meta name="application-name" content="%BRAND_NAME%" />
+    <meta name="apple-mobile-web-app-title" content="%BRAND_NAME%" />
     <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Loading…</title>
+    <title>%BRAND_NAME%</title>
     <!-- Resolves the theme before first paint. External file (not inline) so strict CSPs in the native shells allow it. -->
     <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>This app needs JavaScript. Please enable it in your browser and reload.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -28,7 +28,7 @@ The discipline is in the narrowing. A brief that lists five messages has not mad
 
 ## The Upgrade
 
-A human creative team pushes back on a thin brief. A model does not. It accepts one line and answers confidently, which hides the fact that it invented your audience, tone and offer. The brief therefore has to be stricter for a machine than for a person. Three tools make it so.
+A human creative team pushes back on a thin brief. A model usually does not. It accepts one line and answers confidently, which hides the fact that it invented your audience, tone and offer. The brief therefore has to be stricter for a machine than for a person. Three tools make it so.
 
 ### 1. The six-part prompt
 

@@ -22,7 +22,7 @@ A test only teaches you something when the versions differ in a way the buyer fe
 
 ## The Baseline
 
-John Caples spent a career in mail-order advertising, where every ad carried a coupon or a key and response could be counted. In *Tested Advertising Methods* he argued that the biggest swings in response come from the **appeal**, meaning the reason you give the reader to care, and from the **headline** that carries it. Two ads for the same product in the same space could pull very different numbers of replies because one led with a stronger appeal.
+John Caples built his career on mail-order and direct-response advertising, where an ad carried a coupon or a key and response could be counted. In *Tested Advertising Methods* he argued that the biggest swings in response come from the **appeal**, meaning the reason you give the reader to care, and from the **headline** that carries it. Two ads for the same product in the same space could pull very different numbers of replies because one led with a stronger appeal.
 
 His working method followed from that. Stop arguing about which ad is better. Run them against each other, count the responses, keep the winner, and test again. He also warned against judging by taste: the ad a team admires is often not the one that sells.
 

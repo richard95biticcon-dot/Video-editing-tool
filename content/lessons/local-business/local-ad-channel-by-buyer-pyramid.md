@@ -25,11 +25,11 @@ On any given day, only a few people in your area need what you sell. Some ad cha
 
 In *The Ultimate Sales Machine*, Chet Holmes describes the market as a pyramid. At the tip is a small slice of people buying right now; he puts it at about three percent. Below them is a slightly larger group that is open to buying, and below that the large majority who are not thinking about it, believe they are not interested, or are sure they are not. Holmes offers the percentages as a rule of thumb from his selling experience, not as measured research, so treat the shape as the lesson, not the digits.
 
-His conclusion: most advertising fights over the tip, where every competitor is also shouting. The business that earns the attention of the lower layers before they are ready meets far less competition when they finally are.
+His conclusion: most advertising fights over the tip, where every competitor is also shouting. The business that earns the attention of the lower layers before they are ready, which he does by offering useful education instead of a pitch, meets far less competition when they finally are.
 
 ## The Upgrade
 
-Holmes sold mostly business to business, and he does not say which media reach which layer of a town, or how much money each layer deserves. Two additions make the pyramid a budgeting tool.
+Holmes wrote mainly from business-to-business selling, and the pyramid alone does not tell you which media reach which layer of a town, or how much money each layer deserves. Two additions make the pyramid a budgeting tool.
 
 ### 1. Give each layer its local media
 

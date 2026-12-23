@@ -23,7 +23,7 @@ If the model writes first, you never find out what you think. You find out what 
 
 ## The Baseline
 
-In *Bird by Bird*, Anne Lamott argues that nearly every good piece of writing starts as a bad one. Her point is about permission: let the first version be clumsy, overlong and embarrassing, because nobody will see it and something useful is usually buried in it. You write the mess, then you find the two good paragraphs and the real subject, and the second draft begins there.
+In *Bird by Bird*, Anne Lamott argues that nearly every good piece of writing starts as a bad one. Her point is about permission: let the first version be clumsy, overlong and embarrassing, because nobody will see it and something useful is usually buried in it. You write the mess, then you find the few good lines and the real subject, and the second draft begins there.
 
 The part marketers tend to miss is what the bad draft is for. Its job is discovery. You start out believing you know your argument, and the act of writing shows you that you do not, or that the interesting claim is a different one. The mess is the thinking.
 

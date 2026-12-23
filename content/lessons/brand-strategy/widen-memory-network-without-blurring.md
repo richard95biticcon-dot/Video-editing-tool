@@ -12,7 +12,7 @@ objectives:
   - "Apply a coverage and delivery rule to choose between adding a new entry point and deepening an existing one"
 builds_on:
   - "Jenni Romaniuk — Better Brand Health: mental network size, the breadth of a brand's links to category entry points"
-  - "Al Ries and Jack Trout — Positioning: The Battle for Your Mind: focus the brand on owning a single idea in the prospect's mind"
+  - "Al Ries and Jack Trout — Positioning: The Battle for Your Mind and The 22 Immutable Laws of Marketing: focus the brand on owning a single idea in the prospect's mind"
 tags: ["category-entry-points", "mental-network", "brand-focus", "brand-consistency", "decision-rule"]
 updated: "2026-12"
 ---
@@ -25,7 +25,7 @@ Two respected pieces of advice appear to collide. One says a brand should stand 
 
 In *Better Brand Health*, Jenni Romaniuk measures mental availability with several metrics. One of them, mental network size, captures breadth: among people who link the brand to anything, how many category entry points do they link it to? Her argument is that a brand tied to more entry points, in more buyers' heads, has more chances to be thought of. A brand known for one situation waits for that situation.
 
-Al Ries and Jack Trout, in *Positioning: The Battle for Your Mind* and later writing, argue from a different starting point. Minds are crowded and defensive, so a brand should aim to own one simple idea and sacrifice the rest. A brand that tries to mean everything ends up meaning nothing.
+Al Ries and Jack Trout, in *Positioning: The Battle for Your Mind* and later in *The 22 Immutable Laws of Marketing*, argue from a different starting point. Minds are crowded and defensive, so a brand should aim to own one simple idea and sacrifice the rest. A brand that tries to mean everything ends up meaning nothing.
 
 ## The Upgrade
 

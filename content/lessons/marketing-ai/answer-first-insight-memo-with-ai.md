@@ -22,7 +22,7 @@ Research that ends in a list of themes changes nothing, because a theme is not a
 
 ## The Baseline
 
-Barbara Minto developed the pyramid principle while training consultants to write. Her structure reverses how most people report: instead of walking the reader through what you did and arriving at a conclusion on the last page, you state the answer first. Under it sit a small number of supporting arguments, and under each of those the facts that support it. Each level summarizes the level below, and the items in any group belong together and do not overlap.
+Barbara Minto developed the pyramid principle while training consultants to write. Her structure reverses how most people report: instead of walking the reader through what you did and arriving at a conclusion on the last page, you state the answer first. Under it sit a small number of supporting arguments, and under each of those the facts that support it. Each level summarizes the level below, and the items in any group are the same kind of idea, set in a logical order, without overlap.
 
 The benefit goes beyond the reader's time. A writer forced to put the answer at the top finds out quickly whether they have one.
 

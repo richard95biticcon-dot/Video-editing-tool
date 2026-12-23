@@ -23,7 +23,7 @@ Outreach works when it happens every working day and fails when it happens in bu
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi offers the **Rule of 100** as a cure for inconsistent lead generation. Pick one way of advertising and do 100 primary actions every day for 100 days. For outreach, that means 100 reach-outs a day. The number is large on purpose. It ends the daily debate about whether you have done enough, and it produces enough attempts for skill and data to build up.
+In *$100M Leads*, Alex Hormozi offers the **Rule of 100** as a cure for inconsistent lead generation. Pick one way of advertising and do 100 primary actions every day for 100 days. For outreach, that means 100 reach-outs a day. The appeal of a large fixed number is practical. It ends the daily debate about whether you have done enough, and it produces enough attempts for skill and data to build up.
 
 In *Fanatical Prospecting*, Jeb Blount supplies the scheduling side. The **golden hours** are the hours when your prospects can be reached. He argues they should be spent only on contacting people, in blocks of time that are booked in the calendar and defended like a client meeting. Research, list building and admin belong outside those hours.
 
@@ -31,7 +31,7 @@ Together: a fixed daily quantity, done in a protected slot. That combination sti
 
 ## The Upgrade
 
-The blind spot is what 100 a day means on channels that watch your behaviour. Email providers judge senders by signals such as bounces, spam complaints and whether recipients engage. Social platforms limit accounts that send many unsolicited requests or messages. A new mailbox or profile that jumps to 100 cold contacts a day looks exactly like the thing those systems exist to stop. The phone is more forgiving on volume, though calling rules still apply and differ by country.
+The risk is in taking 100 a day literally on channels that watch your behaviour. Email providers judge senders by signals such as bounces, spam complaints and whether recipients engage. Social platforms limit accounts that send many unsolicited requests or messages. A new mailbox or profile that jumps to 100 cold contacts a day looks exactly like the thing those systems exist to stop. The phone is more forgiving on volume, though calling rules still apply and differ by country.
 
 So keep the daily discipline and change what the 100 is made of.
 

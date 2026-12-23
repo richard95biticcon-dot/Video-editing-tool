@@ -24,17 +24,17 @@ An AI model with a code tool can turn a spreadsheet export into charts and concl
 
 The statistician John Tukey argued, most fully in *Exploratory Data Analysis*, that analysts were too quick to test hypotheses and too slow to look at their data. He championed exploration: plot it, summarize it in several ways, and let the data suggest questions you did not think to ask. He compared this work to detective work, gathering clues.
 
-He paired that with a discipline. **Exploratory** analysis finds patterns and generates ideas. **Confirmatory** analysis tests whether a pattern is real. They are different jobs, and a pattern you discovered by searching a dataset has not been confirmed by that same dataset. Search enough cuts of any data and something will look striking by chance.
+He paired that with a discipline. **Exploratory** analysis finds patterns and generates ideas. **Confirmatory** analysis tests whether a pattern is real. They are different jobs, and he argued that analysts need both. The practical consequence, now standard in statistics: a pattern you discovered by searching a dataset has not been confirmed by that same dataset. Search enough cuts of any data and something will look striking by chance.
 
 ## The Upgrade
 
-AI makes exploration nearly free, which is what Tukey would have wanted. It also makes it easy to skip his discipline, for three reasons. You did not write the steps, so you do not know what the model assumed. The model can produce dozens of cuts in a minute, which multiplies chance patterns. And the output arrives polished, so it looks confirmed when it is not.
+AI makes exploration nearly free, which serves the open looking Tukey championed. It also makes it easy to skip the discipline, for three reasons. You did not write the steps, so you do not know what the model assumed. The model can produce dozens of cuts in a minute, which multiplies chance patterns. And the output arrives polished, so it looks confirmed when it is not.
 
 The workflow has five parts. The mnemonic is **D-S-R-L-I**: decision, steps, recompute, label, integrity.
 
 **1. Decision first.** Before uploading, write one sentence: *We are deciding whether to ___, and the number that would change our mind is ___.* This stops a tour of interesting charts and tells you which figure deserves checking.
 
-**2. Show the steps.** Use a tool that runs code on your file, since a model estimating from pasted rows is not calculating anything. Ask for the code or the plain-language steps, and for the definition behind every metric.
+**2. Show the steps.** Use a tool that runs code on your file, since a model working from pasted rows may be estimating, not calculating. Ask for the code or the plain-language steps, and for the definition behind every metric.
 
 **3. Recompute one figure.** Pick the number the decision rests on. Rebuild it yourself in a spreadsheet, from the raw export, using a filter and a sum. If your figure and the model's differ, nothing goes forward until you know why.
 

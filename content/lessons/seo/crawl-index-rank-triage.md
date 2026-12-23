@@ -57,7 +57,7 @@ The table tells you where to work, not that the work will succeed. And "crawled 
 
 ## How to Apply It
 
-1. **List the pages that matter and get no organic traffic.** Start with pages that could bring revenue, not every forgotten post.
+1. **List the pages that matter and get no organic traffic.** Start with pages that could bring revenue.
 2. **Run the site: search for each.** Note "appears" or "does not appear".
 3. **Inspect every page that did not appear.** Copy the stated reason into your list word for word.
 4. **Open the performance report for every indexed page.** Record impressions, average position and clicks for three months.
@@ -74,7 +74,7 @@ The table tells you where to work, not that the work will succeed. And "crawled 
 
 **Page 3, a bike size guide.** It appears in the site: search. Over three months it had 2,400 impressions at an average position of 6.8 and earned 19 clicks, a click-through rate of 0.8 percent. Stage: click. The title reads "Size Guide | Quarry Lane Cycle Hire", which never says what is being sized. Fix: a title such as "What Size Bike Do I Need? Frame Chart by Height".
 
-Only one of the three pages needed new content, and none needed the full rewrite.
+Only one of the three pages needed new content.
 
 ## Common Mistakes
 

@@ -39,7 +39,7 @@ Moving down the table, the new offering borrows less from the parent and is also
 
 Two additions turn the spectrum into a decision.
 
-**Fit decides what transfers.** David Aaker and Kevin Lane Keller's research on brand extensions found that buyers' attitudes toward a parent carry over to an extension mainly when they see the two as fitting together: the new product seems like something this company would plausibly be good at. Where fit is poor, the goodwill stays behind, and the parent's credibility can be questioned.
+**Fit decides what transfers.** David Aaker and Kevin Lane Keller's research on brand extensions found that buyers' attitudes toward a parent carry over to an extension mainly when they see the two as fitting together: the new product seems like something this company would plausibly be good at. Where fit is poor, the goodwill stays behind. Later research on extensions adds that a poorly fitting one can also weaken what buyers believe about the parent.
 
 **A new name has a memory cost.** In the Ehrenberg-Bass view associated with Byron Sharp and Jenni Romaniuk, a brand is worth what buyers can retrieve: links to buying situations and assets they recognize. A new name has neither. You are funding a second brand from zero while the first still needs feeding.
 

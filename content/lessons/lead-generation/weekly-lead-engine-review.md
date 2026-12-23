@@ -23,9 +23,9 @@ Commit to the goal, not to the route. Persistence is what gets most lead engines
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi describes working "open to goal". Instead of committing to a fixed block of effort, a month of posting or a set number of messages, you commit to continuing the lead-getting work until the target is reached. The fixed-effort mindset gives you permission to stop when the block ends, whether or not anything has happened. The open-to-goal mindset removes that exit. It is a statement about commitment, and for people who quit after three weeks it is the right correction.
+In *$100M Leads*, Alex Hormozi describes working "open to goal". Instead of committing to a fixed block of time, set hours each day or a month of posting, you commit to continuing the lead-getting work until the target is reached. The fixed-time mindset gives you permission to stop when the block ends, whether or not anything has happened. The open-to-goal mindset removes that exit. It is a statement about commitment, and for people who quit after three weeks it is the right correction.
 
-Its gap is that it says nothing about how to tell a slow channel from a broken one.
+On its own, though, a commitment to keep going does not tell you how to distinguish a slow channel from a broken one.
 
 ## The Upgrade
 

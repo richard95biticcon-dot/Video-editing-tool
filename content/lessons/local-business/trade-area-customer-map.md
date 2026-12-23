@@ -25,15 +25,15 @@ Your market is not your town. It is the patch of ground from which people are ac
 
 Two classic models explain why trade areas have edges.
 
-**William J. Reilly's law of retail gravitation**, from the early 1930s, borrowed its shape from physics. Reilly observed that two towns draw shoppers from the country between them in proportion to their size and in inverse proportion to distance: the bigger place pulls harder, and pull drops off quickly as the trip gets longer. It lets you estimate a break-point between two centers where a shopper is equally likely to go either way.
+**William J. Reilly's law of retail gravitation**, from the early 1930s, borrowed its shape from physics. Reilly proposed that two towns draw shoppers from the country between them roughly in proportion to their populations and in inverse proportion to the square of the distance: the bigger place pulls harder, and pull drops off quickly as the trip gets longer. A later reworking, usually credited to Paul Converse, turned it into a break-point between two centers where a shopper is equally likely to go either way.
 
-**David Huff's model**, developed in the 1960s, moved from towns to individual stores and from fixed boundaries to probabilities. The chance that a person in a given neighborhood chooses a store depends on how attractive it is (Huff used floor area as a stand-in) and how long the trip takes, compared with the same calculation for every competing store. Nobody belongs to one store; each household splits its visits according to those odds.
+**David Huff's model**, developed in the 1960s, moved from towns to individual shopping centers and stores, and from fixed boundaries to probabilities. The chance that a person in a given neighborhood chooses a store depends on how attractive it is (Huff used floor area as a stand-in) and how long the trip takes, compared with the same calculation for every competing store. Nobody belongs to one store; each household splits its visits according to those odds.
 
 Together they give you three durable truths: distance costs you customers, being more attractive buys you distance, and your reach depends on who else is nearby.
 
 ## The Upgrade
 
-The models were built for planners who had no customer data and had to estimate. You have something better than an estimate: a record of who actually came. The models also assume distance works the same in every direction, which a river, a motorway or a one-way system will happily disprove. So replace the assumptions with your own records.
+The models were built for planners who had no customer data and had to estimate. You have something better than an estimate: a record of who actually came. Simple versions also get applied with straight-line distance, which a river, a motorway or a one-way system will happily disprove. So replace the assumptions with your own records.
 
 ### Build the ring from revenue
 

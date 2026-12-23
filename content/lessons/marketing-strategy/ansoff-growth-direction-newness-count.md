@@ -44,7 +44,7 @@ Many plans fill the penetration box with "get existing customers to buy more oft
 
 So apply a **loyalty-only check** to any penetration or product-development option. Split the growth target into two parts: revenue from additional buyers, and revenue from existing buyers spending more. If more than half depends on existing buyers spending more, the plan needs a reason your business would escape the usual pattern, or a rewrite.
 
-A fair limit: this evidence comes mainly from established, repeat-purchase categories. If your retention is clearly worse than similar competitors, repairing it is sensible. That is fixing a leak, though, and should not be mistaken for the growth engine.
+A fair limit: this evidence is strongest in established, repeat-purchase categories, although the researchers report the pattern in many others. If your retention is clearly worse than similar competitors, repairing it is sensible. That is fixing a leak, though, and should not be mistaken for the growth engine.
 
 ### Fix 2: count newness on four dimensions, not two
 

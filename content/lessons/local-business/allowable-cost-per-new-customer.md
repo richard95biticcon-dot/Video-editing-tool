@@ -24,7 +24,7 @@ An ad is too expensive or a bargain only in relation to what the customer it bri
 
 Jay Abraham taught business owners to calculate what he called the marginal net worth of a customer: the profit an average customer produces over the whole time they keep buying from you, not only on the first sale. Once you know that figure, his argument runs, you know what you can afford to spend to win a customer. You may even accept breaking even or losing a little on the first transaction, because the later purchases repay it. Competitors who judge every ad on the first sale will stop spending long before you need to.
 
-The logic is correct, and for a small local business it is risky in three ways. A lifetime figure is a forecast, and forecasts flatter. The repeat profit arrives over months while the ad bill arrives now. And the idea says nothing about when to stop.
+The logic is correct, and for a small local business it is risky in three ways. A lifetime figure is a forecast, and forecasts flatter. The repeat profit arrives over months while the ad bill arrives now. And a lifetime figure alone gives you no rule for when to stop an ad that is not working.
 
 ## The Upgrade
 

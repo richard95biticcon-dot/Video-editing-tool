@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Readers who suspect a machine wrote something stop giving it the benefit of the doubt. What triggers the suspicion is a small set of repeating patterns, and those patterns can be removed. Do it in a fixed order, biggest decisions first, or you will spend your time polishing sentences that should not exist.
+Readers who suspect a machine wrote something tend to stop giving it the benefit of the doubt. What triggers the suspicion is a small set of repeating patterns, and those patterns can be removed. Do it in a fixed order, biggest decisions first, or you will spend your time polishing sentences that should not exist.
 
 ## The Baseline
 
 In his 1946 essay *Politics and the English Language*, George Orwell argued that bad prose and lazy thinking feed each other. A writer in a hurry reaches for phrases that arrive already assembled. The phrases sound acceptable, so the writer never has to work out what they mean to say, and the result is language that covers a subject without stating anything about it.
 
-He ended with a short set of rules. In paraphrase: drop figures of speech you have seen many times in print; choose the short word over the long one; delete every word you can; prefer the active voice; use everyday English in place of jargon or foreign phrases; and break any of these before writing something ugly. The rules are a discipline for forcing the writer back to the meaning.
+Near the end he set out six rules. In paraphrase: drop figures of speech you have seen many times in print; choose the short word over the long one; delete every word you can; prefer the active voice; use everyday English in place of jargon or foreign phrases; and break any of these before writing something ugly. The rules are a discipline for forcing the writer back to the meaning.
 
 ## The Upgrade
 

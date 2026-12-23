@@ -28,7 +28,7 @@ His central observation is that customer service has become something people wat
 
 ## The Upgrade
 
-Baer tells you to answer. He leaves the wording, the timing and the edge cases to you, and that is where busy owners stall or paste the same line under everything. Four additions make the rule runnable.
+Baer's book goes further than the rule: it also stresses speed and empathy, and advises limiting the public back-and-forth before moving a drawn-out exchange to a private channel. What a busy local owner still lacks is ready wording for a review listing, a written timing standard and a way through the edge cases, and that is where owners stall or paste the same line under everything. Four additions make the rule runnable.
 
 ### 1. Four review types, four reply shapes
 

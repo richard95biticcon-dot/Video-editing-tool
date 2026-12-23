@@ -22,9 +22,9 @@ A badge transfers authority only when your buyer respects the body that issued i
 
 ## The Baseline
 
-In *Influence*, Robert Cialdini describes authority as one of the principles that shape decisions. People tend to defer to those they perceive as experts, and they often judge expertise by its outward signals, such as titles, credentials and the endorsement of recognised institutions, without examining the substance behind them. The shortcut is usually reasonable, because real experts are often right. Cialdini also warns that the symbols of authority can be imitated, and that the shortcut can be exploited by anyone who displays the symbol without the substance.
+In *Influence*, Robert Cialdini describes authority as one of the principles that shape decisions. People tend to defer to those they perceive as experts, and they often judge expertise by its outward signals, such as titles, clothing and other trappings of status, without examining the substance behind them. The shortcut is usually reasonable, because real experts are often right. Cialdini also warns that the symbols of authority can be imitated, and that the shortcut can be exploited by anyone who displays the symbol without the substance.
 
-For marketers, the usual lesson drawn is simple: collect signals of authority and show them.
+For marketers, the usual lesson drawn is simple: collect signals of authority, such as awards, rankings and speaking credits, and show them. That extension to institutional badges is marketing practice, not Cialdini's own list.
 
 ## The Upgrade
 

@@ -23,7 +23,7 @@ The moment after someone pays is not the end of persuasion. It is the point wher
 
 ## The Baseline
 
-Joey Coleman, in *Never Lose a Customer Again*, calls this stretch the **Affirm** phase. The excitement of buying fades fast, and what replaces it is buyer's remorse: the worry that the money was wasted, the choice was wrong, or the promise will not be kept. Coleman's observation is that most companies respond to this emotional low with the coldest communication they own, such as a receipt, a login, a contract copy, or nothing. His instruction is to reinforce the decision straight away so the customer feels they chose well.
+Joey Coleman, in *Never Lose a Customer Again*, calls this stretch the **Affirm** phase. The excitement of buying fades fast, and what replaces it is buyer's remorse: the worry that the money was wasted, the choice was wrong, or the promise will not be kept. Coleman's observation is that most companies do little to counter this emotional low. What typically arrives is the coldest communication a business owns: a receipt, a login, a contract copy, or nothing. His instruction is to reinforce the decision straight away so the customer feels they chose well.
 
 
 
@@ -31,7 +31,7 @@ Joey Coleman, in *Never Lose a Customer Again*, calls this stretch the **Affirm*
 
 Leon Festinger's theory of **cognitive dissonance** explains the mechanics. Dissonance is the discomfort of holding two thoughts that clash. After a purchase the clash is: "I am careful with money" against "I just spent a lot on something I cannot yet judge."
 
-People do not sit in that discomfort. They resolve it one of two ways:
+People are driven to reduce that discomfort. After a purchase, that tends to go one of two ways:
 
 - **Justify the choice:** look for evidence it was a good decision and commit harder.
 - **Reverse the choice:** refund, cancel, or mentally write it off and never engage.

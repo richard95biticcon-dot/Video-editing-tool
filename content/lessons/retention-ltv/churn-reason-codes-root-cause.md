@@ -11,7 +11,8 @@ objectives:
   - "Trace a price complaint to missing value, poor fit or a real budget limit using four questions"
   - "Run a monthly review that ranks root causes by lost revenue and assigns one fix to one owner"
 builds_on:
-  - "Fred Reichheld — Learning from Customer Defections (Harvard Business Review): study departing customers as rigorously as a manufacturer studies defects"
+  - "Fred Reichheld — Learning from Customer Defections (Harvard Business Review): search for the root causes of customer departures"
+  - "Fred Reichheld and W. Earl Sasser — Zero Defections: Quality Comes to Services (Harvard Business Review): treat lost customers the way manufacturers treat defects"
 tags: ["churn", "reason-codes", "root-cause", "churn-diagnosis", "retention"]
 updated: "2026-12"
 ---
@@ -24,13 +25,16 @@ pile of goodbyes turns into a ranked list of things you can fix.
 
 ## The Baseline
 
-In his Harvard Business Review article *Learning from Customer Defections*, Fred Reichheld argued that companies
-should study the customers who leave with the same discipline a manufacturer applies to defective parts. A factory
-does not shrug at a failed unit. It finds the step that produced the failure and changes that step.
+In the Harvard Business Review article *Zero Defections: Quality Comes to Services*, Fred Reichheld and W. Earl
+Sasser argued that service companies should treat lost customers the way manufacturers had learned to treat
+defects. A factory does not shrug at a failed unit. It finds the step that produced the failure and changes that
+step. Reichheld developed the idea in a later article, *Learning from Customer Defections*, which is about
+searching for the root causes of departures.
 
 His argument was that a departing customer points at something specific that went wrong, that the people leaving
-often see the weakness more clearly than the people staying, and that the learning only happens if someone with
-authority takes it seriously. Without that, each loss is treated as bad luck and the same failure keeps repeating.
+can show you weaknesses that are hard to see from inside the business, and that the learning only happens if
+senior people take it seriously. Without that, each loss is treated as bad luck and the same failure keeps
+repeating.
 
 ## The Upgrade
 

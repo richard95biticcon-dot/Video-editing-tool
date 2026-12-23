@@ -23,10 +23,10 @@ An ad that people enjoy but cannot connect to your brand has built a memory for 
 
 ## The Baseline
 
-Jenni Romaniuk's research into how brands are executed inside advertising, which she draws on in *Building Distinctive Brand Assets*, looked at the tactics that separate ads people attribute correctly from ads they do not. Three stand out:
+Jenni Romaniuk's research into how brands are executed inside advertising, which she draws on in *Building Distinctive Brand Assets*, tested the tactics that might separate ads people attribute correctly from ads they do not. Three are worth knowing:
 
 - **Early.** Bring the brand in near the start rather than saving it for a reveal at the end. Many viewers never reach the end, and those who do have nothing to hang the story on until then.
-- **Often.** Show or say the brand more than once. Each appearance is another chance for a half-attentive viewer to catch it.
+- **Often.** Show or say the brand more than once, so a half-attentive viewer gets another chance to catch it. This is the least clear-cut of the three: her evidence on repeating the name was mixed, and simply leaving the brand on screen for longer did not help.
 - **Dual mode.** Present the brand in both words and visuals, so it reaches people who are listening but not looking, and the reverse.
 
 Her wider point is that the brand does not have to mean the logo. A well-learned distinctive asset, such as a color, a character or a sound, can do the branding job with less interruption to the story.

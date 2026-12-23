@@ -11,7 +11,7 @@ objectives:
   - "Build a warning, breach alert and automatic reassignment for an overdue lead"
   - "Use a required accept-or-reject step to give marketing weekly feedback on lead quality"
 builds_on:
-  - "HubSpot — the marketing and sales service-level agreement, often called smarketing"
+  - "HubSpot — the marketing and sales service-level agreement, part of the alignment approach it calls smarketing"
 tags: ["sla", "lead-handoff", "crm-automation", "alerts", "sales-alignment", "marketing-ops"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ An agreement that lives in a document depends on people remembering it at the ex
 
 ## The Baseline
 
-HubSpot popularized the marketing and sales service-level agreement, or SLA, under the label "smarketing". The idea borrows from IT service contracts: two parties write down what each owes the other, in numbers. Marketing commits to delivering a stated quantity of leads that meet an agreed quality definition. Sales commits to following up on those leads within a stated time and with a stated depth, meaning a minimum number of attempts before giving up.
+HubSpot popularized the marketing and sales service-level agreement, or SLA, as part of the sales-and-marketing alignment approach it calls "smarketing". The idea borrows from IT service contracts: two parties write down what each owes the other, in numbers. Marketing commits to delivering a stated quantity of leads that meet an agreed quality definition. Sales commits to following up on those leads within a stated time and with a stated depth, meaning a minimum number of attempts before giving up.
 
 The strength of the idea is reciprocity. Marketing cannot dump unqualified names on sales, and sales cannot let good leads go cold, without breaking a visible commitment. Deciding what those commitments should be is alignment strategy, covered in the B2B track. This lesson assumes you have the promises and need them kept.
 

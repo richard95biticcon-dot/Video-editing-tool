@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A logo is one asset, and it cannot go everywhere your brand goes. It is silent in a podcast, tiny in a thumbnail and absent from the first two seconds of most videos. You need a palette of assets, and the way to decide what to add is to find the formats where you currently have nothing that says it is you.
+A logo is one asset, and it cannot go everywhere your brand goes. It is silent in a podcast, tiny in a thumbnail and often missing from the first two seconds of a video. You need a palette of assets, and the way to decide what to add is to find the formats where you currently have nothing that says it is you.
 
 ## The Baseline
 

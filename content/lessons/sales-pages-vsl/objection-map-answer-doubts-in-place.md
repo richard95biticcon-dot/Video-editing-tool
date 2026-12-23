@@ -25,7 +25,7 @@ A doubt has an address. It forms at a particular sentence on your page: the clai
 
 In *The Adweek Copywriting Handbook*, Joseph Sugarman teaches that when a reader is bound to think of an objection, you should bring it up yourself and then resolve it. Ignoring it does not make it go away; it only tells the reader you are hiding something or have not thought about their situation. Dan Kennedy, in *The Ultimate Sales Letter*, treats answering questions and objections as a separate step of his letter-writing system rather than something that happens by accident.
 
-Both are right, and both leave three practical questions open. Which objections? How much space does each deserve? And where on the page does each answer go? Without answers, writers fall back on guessing the objections, giving them equal weight, and stacking the replies in a block near the end.
+Both are right. On a real page, three practical questions still have to be settled. Which objections? How much space does each deserve? And where on the page does each answer go? Without answers, writers fall back on guessing the objections, giving them equal weight, and stacking the replies in a block near the end.
 
 ## The Upgrade
 

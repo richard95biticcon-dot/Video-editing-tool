@@ -22,13 +22,13 @@ A claim is judged partly by who gains from it. When you say your product is good
 
 ## The Baseline
 
-Edward Bernays, writing in the 1920s in *Crystallizing Public Opinion* and *Propaganda*, argued that people rarely form opinions alone. They take cues from the groups they belong to and from the figures those groups respect: doctors, clergy, club presidents, editors, experts. A company that addresses the public directly is one voice among many with an obvious motive. A company that wins over the people a group already listens to reaches everyone who follows them.
+Edward Bernays, writing in the 1920s in *Crystallizing Public Opinion* and *Propaganda*, argued that people rarely form opinions alone. They take cues from the groups they belong to and from the figures those groups respect, such as doctors, clergy, club presidents, editors and other experts. A company that addresses the public directly is one voice among many with an obvious motive. A company that wins over the people a group already listens to reaches everyone who follows them.
 
-So his method ran backwards from ordinary advertising. Instead of asking "what shall we say to customers?", he asked "whom do these customers already trust, and what would lead those people to speak?" That question is still the foundation of public relations.
+So his method ran backwards from ordinary advertising. Instead of starting from what to say to customers, he started from whom those customers already trust and what would lead those people to speak. That starting point is still central to public relations.
 
 ## The Upgrade
 
-Bernays's principle is sound. His practice had a flaw that matters more now than it did then: he frequently worked through committees, institutes and experts whose link to the paying client was not made clear to the public. The audience believed it was hearing an independent voice when it was hearing a sponsored one.
+Bernays's principle is sound. His practice had a flaw that matters more now than it did then: in several of his best-documented campaigns he worked through committees, institutes and experts whose link to the paying client was not made clear to the public. The audience believed it was hearing an independent voice when it was hearing a sponsored one.
 
 That approach fails today for three reasons. Hidden sponsorship is easy to uncover and spreads fast when it is. Once exposed, it destroys the very independence you were borrowing, and taints your honest coverage as well. And many countries have advertising and consumer protection rules requiring that paid or materially connected endorsements be disclosed. Rules differ by country and this is not legal advice, so check the ones that apply to you.
 
@@ -46,7 +46,7 @@ Sending a reviewer a free sample is fine when the reviewer says so. Writing a cu
 
 ### The validator ladder
 
-Bernays pointed at "authorities" in general. A small business needs to know which ones to approach first. Rank them by two things: **reachability** (how likely you are to get a response) and **trust transfer** (how much a stranger's belief changes when this person speaks).
+Bernays pointed at group leaders and authorities in general. A small business needs to know which ones to approach first. Rank them by two things: **reachability** (how likely you are to get a response) and **trust transfer** (how much a stranger's belief changes when this person speaks).
 
 | Rung | Validator | Reachability | Trust transfer |
 | --- | --- | --- | --- |

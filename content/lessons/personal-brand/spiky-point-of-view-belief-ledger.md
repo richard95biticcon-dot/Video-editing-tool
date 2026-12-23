@@ -25,7 +25,7 @@ Agreeable advice no longer earns attention, because any AI assistant produces th
 
 Wes Kao calls this a **spiky point of view**. As she describes it, a spiky point of view is a perspective that other people can disagree with. It comes from your own conviction and experience, not from a wish to provoke, and it teaches the audience something useful instead of repeating what they already accept. She is clear that it is not controversy for its own sake, and that it should be grounded in evidence without needing to be a proven fact.
 
-Seth Godin's *Tribes* explains why this matters for a brand. In his account, a tribe is a group of people connected to one another, to a leader and to an idea. Without an idea that some people choose and others do not, there is nothing to gather around.
+Seth Godin's *Tribes* explains why this matters for a brand. In his account, a tribe forms when people are linked to each other, to someone who leads them and to an idea they share. Without an idea that some people choose and others do not, there is nothing to gather around.
 
 ## The Upgrade
 

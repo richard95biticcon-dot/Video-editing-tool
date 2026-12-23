@@ -22,7 +22,7 @@ Readers do not weigh your page as a whole. They judge it one claim at a time, an
 
 ## The Baseline
 
-Gary Bencivenga, one of the most respected direct-response copywriters, taught that proof is what most sales copy lacks. Writers pour effort into the promise and assume belief will follow. His view was the reverse: readers want the benefit already, and what holds them back is doubt that they will get it. So a claim that is modest but thoroughly proven will usually outsell a larger claim the reader cannot bring themselves to believe. The practical instruction is to treat every promise as something that creates a debt, and to pay that debt with evidence.
+Gary Bencivenga, one of the most respected direct-response copywriters, taught that proof is what most sales copy lacks. Writers pour effort into the promise and assume belief will follow. His view was the reverse: readers want the benefit already, and what holds them back is doubt that they will get it. So a claim that is modest but thoroughly proven will usually outsell a larger claim the reader cannot bring themselves to believe. Put practically for this lesson: every promise creates a debt, and the page pays it with evidence.
 
 ## The Upgrade
 

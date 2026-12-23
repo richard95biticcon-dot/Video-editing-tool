@@ -1,12 +1,68 @@
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+// A relative import (not '@guild/shared') so Vite bundles it into the config instead of asking Node to load TypeScript.
+import { BRAND } from '../../packages/shared/src/brand.ts';
 
 const API_TARGET = process.env.GUILD_API_TARGET ?? 'http://localhost:8787';
 
+/** Canvas colours of the two themes (see src/styles/tokens.css); used before any CSS has loaded. */
+const CANVAS_LIGHT = '#faf8f4';
+
+/**
+ * The web app manifest, generated from BRAND so the product name lives in one place.
+ * Served at /manifest.webmanifest by the dev server and written to the build output.
+ */
+function webManifest(): Plugin {
+  const manifest = JSON.stringify(
+    {
+      id: '/',
+      name: BRAND.name,
+      short_name: BRAND.shortName,
+      description: BRAND.tagline,
+      start_url: '/home',
+      scope: '/',
+      display: 'standalone',
+      orientation: 'any',
+      background_color: CANVAS_LIGHT,
+      theme_color: BRAND.themeColor,
+      categories: ['education', 'business', 'social'],
+      icons: [
+        { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+      ],
+      shortcuts: [
+        { name: 'Library', url: '/learn' },
+        { name: 'Community', url: '/community' },
+        { name: 'AI coach', url: '/coach' },
+      ],
+    },
+    null,
+    2,
+  );
+  return {
+    name: 'guild:web-manifest',
+    configureServer(server) {
+      server.middlewares.use('/manifest.webmanifest', (_req, res) => {
+        res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+        res.end(manifest);
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'manifest.webmanifest', source: manifest });
+    },
+    transformIndexHtml(html) {
+      return html.replaceAll('%BRAND_NAME%', BRAND.name).replaceAll('%BRAND_THEME_COLOR%', BRAND.themeColor);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), webManifest()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -42,6 +98,17 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: false,
     chunkSizeWarningLimit: 600,
+    rolldownOptions: {
+      output: {
+        // Long-lived vendor chunks: a release that only changes app code leaves these cached.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/, priority: 30 },
+            { name: 'data', test: /node_modules[\\/](@tanstack|zod)[\\/]/, priority: 20 },
+          ],
+        },
+      },
+    },
   },
   test: {
     environment: 'jsdom',

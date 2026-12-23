@@ -22,7 +22,7 @@ The offer section has two jobs: make the buyer understand exactly what they get,
 
 ## The Baseline
 
-In *Expert Secrets*, Russell Brunson teaches the Stack as the way to present an offer. You introduce one element at a time, say what it is and what it is worth, then show the whole list again with the new item added and a running total. By the time the price appears, the buyer is comparing it with the total of the list rather than with the single core product.
+In *Expert Secrets*, Russell Brunson teaches the Stack as the way to present an offer. You introduce one element at a time, say what it is and what it is worth, then show the whole list again with the new item added, building to a total value for everything on it. By the time the price appears, the buyer is comparing it with the total of the list rather than with the single core product.
 
 The technique solves two real problems. It stops the buyer from mentally shrinking the offer to "a course" or "a tool", and the repeated list means nobody forgets the early items. Both are worth keeping.
 
@@ -57,7 +57,7 @@ The third line is the one most stacks lack. An item that removes no objection is
 
 ### 3. The recap box above the button
 
-Directly above the buy button, place a box that lists every item in one line each, the price, the terms and the guarantee. The buyer should never have to scroll back up to remember the deal. This keeps the benefit of the repeated list without the theatre of a running total.
+Directly above the buy button, place a box that lists every item in one line each, the price, the terms and the guarantee. The buyer should never have to scroll back up to remember the deal. This keeps the benefit of the repeated list without the theatre of a mounting total.
 
 ## How to Apply It
 

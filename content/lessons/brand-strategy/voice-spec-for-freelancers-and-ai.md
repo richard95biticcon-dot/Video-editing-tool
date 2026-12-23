@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-"Warm, clear and confident" is how most voice guides begin, and it is exactly what an AI writing tool produces when given no guidance at all. If your voice can be described only in adjectives, anyone drafting for you will fall back to the average of everything. A voice survives being handed to someone else only when it is written as rules and examples.
+"Warm, clear and confident" is how most voice guides begin, and it is close to what an AI writing tool tends to produce when given no guidance at all. If your voice can be described only in adjectives, anyone drafting for you will fall back to the average of everything. A voice survives being handed to someone else only when it is written as rules and examples.
 
 ## The Baseline
 

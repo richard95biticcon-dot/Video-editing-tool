@@ -24,7 +24,7 @@ The same message to the same person gets ignored in March and answered in June, 
 
 In *SHiFT!*, Craig Elias and Tibor Shanto argue that timing is the neglected variable in selling. Buyers spend most of their time content enough with how things are. Something then happens that disturbs that state, and for a while they are open to a different way of doing things before they settle on a new arrangement. The seller who arrives during that opening with something credible has a large advantage over one who arrives before it or after the decision is made.
 
-The events they point to are changes: a new person taking over a role, fast growth or contraction, a supplier that lets the customer down, a new rule or deadline. A change of decision-maker matters especially, since someone new to a role tends to review what they inherited.
+The events they point to are changes, such as a new person taking over a role, a supplier that lets the customer down, or a shift in the company's circumstances or priorities. A change of decision-maker matters especially, since someone new to a role tends to review what they inherited.
 
 ## The Upgrade
 

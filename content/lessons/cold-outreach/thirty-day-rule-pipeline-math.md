@@ -32,7 +32,7 @@ Blount's conclusion is that prospecting has to happen daily, and most of all whe
 
 ## The Upgrade
 
-Blount's 30 and 90 are good averages for the selling he describes. Your delay is your own sales cycle, and it may be two weeks or eight months. The rules also tell you to prospect steadily without saying how much is enough for your target. A replacement calculator supplies both.
+Treat Blount's 30 and 90 as round numbers. Your delay is your own sales cycle, and it may be two weeks or eight months. The two rules also tell you to prospect steadily; on their own they do not give you a number for your target. A replacement calculator supplies both.
 
 ### Define the unit first
 

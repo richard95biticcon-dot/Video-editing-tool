@@ -11,7 +11,7 @@ objectives:
   - "Spot a lead mix that is all fast or all slow before it causes a cash or growth problem"
   - "Write a 90-day plan that splits effort between a paying source and a building source"
 builds_on:
-  - "Aaron Ross — Predictable Revenue: seeds, nets and spears as three kinds of leads"
+  - "Aaron Ross and Marylou Tyler — Predictable Revenue: seeds, nets and spears as three kinds of leads"
   - "Aaron Ross and Jason Lemkin — From Impossible to Inevitable: the expanded treatment of the three lead types"
   - "Alex Hormozi — $100M Leads: the core four and lead getters"
 tags: ["lead-portfolio", "seeds-nets-spears", "planning", "compounding", "channel-mix"]
@@ -24,7 +24,7 @@ Lead sources run on different clocks. Some produce a lead this week and nothing 
 
 ## The Baseline
 
-Aaron Ross, in *Predictable Revenue* and later with Jason Lemkin in *From Impossible to Inevitable*, sorts leads into three kinds:
+Aaron Ross, in *Predictable Revenue* (written with Marylou Tyler) and later with Jason Lemkin in *From Impossible to Inevitable*, sorts leads into three kinds:
 
 - **Seeds** grow from relationships: happy customers, word of mouth, personal networks. They tend to convert well and close quickly, but they are slow to grow and hard to force.
 - **Nets** are one-to-many marketing: content, events, advertising. You cast wide and accept that quality varies.

@@ -12,7 +12,7 @@ objectives:
   - "Add customer-side lifecycle stages so progress after the sale is visible in the CRM"
 builds_on:
   - "Joey Coleman — Never Lose a Customer Again: the Affirm phase just after purchase"
-  - "Jacco van der Kooij, Winning by Design — the bowtie model that extends the funnel past the sale"
+  - "Jacco van der Kooij, Winning by Design — the bowtie model, as that firm popularized it, extending the funnel past the sale"
 tags: ["customer-onboarding", "handoff", "crm-automation", "closed-won", "customer-lifecycle", "retention"]
 updated: "2026-12"
 ---
@@ -25,11 +25,11 @@ The buyer spent weeks telling your salesperson what they need, why now, and what
 
 In *Never Lose a Customer Again*, Joey Coleman divides the customer's first stretch with a business into eight phases. The third, **Affirm**, begins right after the purchase. The excitement of deciding fades and doubt arrives: was this the right call? Coleman observes that this is exactly when most businesses go quiet, because the sales team has moved on and delivery has not started. His prescription is to fill that silence deliberately with reassurance that the decision was sound.
 
-That tells you what the customer feels and when. It leaves open how to make the right response happen every single time, including the week your best salesperson is on holiday.
+That tells you what the customer feels and when, and Coleman offers many ways to respond. What remains for your CRM is making the right response happen every single time, including the week your best salesperson is on holiday.
 
 ## The Upgrade
 
-Pair Coleman's phase with the **bowtie model** from Winning by Design, founded by Jacco van der Kooij. The bowtie redraws the funnel: the left side narrows to the sale as usual, but the sale is the knot in the middle, and a right side widens out through onboarding, the customer achieving results, and expansion. Its point is that the won deal is the midpoint of the record's journey.
+Pair Coleman's phase with the **bowtie model** popularized by Winning by Design, the firm founded by Jacco van der Kooij. The bowtie redraws the funnel: the left side narrows to the sale as usual, but the sale is the knot in the middle, and a right side widens out through onboarding, the customer achieving results, and expansion. Its point is that the won deal is the midpoint of the record's journey.
 
 Coleman supplies the urgency; the bowtie supplies the structure. Together they give you three things to build.
 

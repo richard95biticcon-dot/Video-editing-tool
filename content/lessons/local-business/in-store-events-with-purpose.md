@@ -24,7 +24,7 @@ Most in-store events fail quietly: a few regulars come, eat the snacks and leave
 
 In *The Art of Gathering*, Priya Parker argues that people confuse a category with a purpose. An open evening, a launch party and a customer appreciation night are categories. They tell you nothing about what should happen or who should be there. A purpose, in her sense, is specific enough that someone could disagree with it, and it makes decisions for you.
 
-Two consequences follow. First, a real purpose excludes. If everyone is welcome, the gathering is for no one in particular, and Parker treats thoughtful exclusion as a kindness to the people the event is for. Second, the host has to actually host: set the frame, connect guests and protect the purpose, instead of putting out drinks and hoping.
+Two consequences follow. First, a real purpose excludes. If everyone is welcome, the gathering is for no one in particular, and Parker treats thoughtful exclusion as a kindness to the people the event is for. Second, the host has to actually host: set the frame, connect and protect the guests, and hold the evening to its purpose, instead of putting out drinks and hoping.
 
 ## The Upgrade
 

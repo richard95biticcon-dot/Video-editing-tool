@@ -34,7 +34,7 @@ Two things make the recipe stronger than it looks. It treats the complaint as a 
 
 ## The Upgrade
 
-The five steps describe a conversation. In a small local business they tend to break at step three, because the employee does not know what they are allowed to give, and at step five, because nothing happens to the notes. Four additions let the steps run when you are not in the building.
+The five steps describe a conversation, and Zingerman's backs them by trusting frontline staff to make things right. A small local business that borrows the steps without spelling out that authority finds they break at step three, because the employee does not know what they are allowed to give, and at step five, because nothing happens to the notes. Four additions let the steps run when you are not in the building.
 
 ### 1. A recovery budget
 

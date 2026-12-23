@@ -12,7 +12,7 @@ objectives:
   - "Evaluate a pre-sell page on end-to-end revenue per visitor instead of its own click-through rate"
 builds_on:
   - "Eugene Schwartz — Breakthrough Advertising: camouflage, borrowing the editorial format readers already trust"
-  - "Gary Halbert — The Boron Letters: the A-pile and B-pile, where mail that looks personal gets opened and obvious advertising gets discarded"
+  - "Gary Halbert — The Boron Letters: the A-pile and B-pile, where mail that looks personal always gets opened and obvious advertising often does not"
 tags: ["pre-sell-page", "advertorial", "cold-traffic", "awareness-stages", "advertising-disclosure"]
 updated: "2026-12"
 ---
@@ -23,7 +23,7 @@ When a control stops working on colder audiences, the page is usually not the pr
 
 ## The Baseline
 
-Eugene Schwartz, in *Breakthrough Advertising*, describes a technique he calls camouflage: giving an advertisement the look and tone of the editorial content around it, so it inherits some of the attention and belief readers give that content. Gary Halbert makes a related point about envelopes in *The Boron Letters*. People sort their mail into an A-pile of things that look personal and a B-pile of obvious advertising, and the B-pile is discarded unopened. To get read, he argued, your piece must land in the A-pile.
+Eugene Schwartz, in *Breakthrough Advertising*, describes a technique he calls camouflage: giving an advertisement the look and tone of the editorial content around it, so it inherits some of the attention and belief readers give that content. Gary Halbert makes a related point about envelopes in *The Boron Letters*. People sort their mail into an A-pile of things that look personal and a B-pile of everything else, including obvious advertising. The A-pile always gets opened; much of the B-pile does not. To get read, he argued, your piece must land in the A-pile.
 
 Both observations are sound about attention. People skip what looks like an ad and read what looks like information.
 

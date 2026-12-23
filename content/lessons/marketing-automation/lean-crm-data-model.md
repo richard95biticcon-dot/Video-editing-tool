@@ -22,7 +22,7 @@ Every field in a CRM is a small promise that somebody, or something, will keep i
 
 ## The Baseline
 
-A data model is the set of things your CRM stores and how they connect. Nearly every CRM starts from the same three **objects** (types of record):
+A data model is the set of things your CRM stores and how they connect. Most CRMs start from much the same three **objects** (types of record):
 
 - **Contacts:** individual people.
 - **Companies** (sometimes called accounts): the organisations those people belong to.

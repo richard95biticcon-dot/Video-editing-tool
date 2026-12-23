@@ -25,7 +25,7 @@ A page can raise its conversion rate by promising more than the product delivers
 
 Direct-response marketers call their best-performing piece the **control**. Every new version is a **challenger**, and it runs against the control under the same conditions: same period, same traffic, random split. The control is replaced only when a challenger beats it. The discipline protects you from changing a working page because you have grown tired of it.
 
-The practice says little about what "beats" means. In mail order the answer was usually orders per thousand pieces, and on the web it became conversion rate.
+The practice says little about what "beats" means. In mail order the answer was typically a response measure such as orders per thousand pieces mailed, and on the web it usually became conversion rate.
 
 ## The Upgrade
 

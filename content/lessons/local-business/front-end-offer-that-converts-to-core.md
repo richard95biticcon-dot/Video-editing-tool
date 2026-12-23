@@ -24,7 +24,7 @@ A stranger will not commit to "ongoing" anything with a business they have never
 
 In *$100M Offers*, Alex Hormozi describes the model he taught gym owners through Gym Launch. Instead of advertising a membership, which looks the same as every other gym's membership and invites price comparison, the gym sells a defined program: a fixed number of weeks, a specific outcome, and everything needed to reach it bundled in.
 
-Two things make this work. A specific result is easier to want than open-ended access. And a fixed term lowers the risk of saying yes, because the buyer can see where the commitment stops. The gym then earns the right to offer membership to people who have already experienced a win.
+Two things make this work. A specific result is easier to want than open-ended access. And a fixed term lowers the risk of saying yes, because the buyer can see where the commitment stops. The gym is then in a position to offer membership to people who have already experienced a win.
 
 ## The Upgrade
 

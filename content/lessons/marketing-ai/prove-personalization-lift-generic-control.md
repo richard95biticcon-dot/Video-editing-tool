@@ -23,7 +23,7 @@ Personalization is a cost you take on in the hope of a return, and the return is
 
 ## The Baseline
 
-Direct marketers have worked with a **control** for more than a century. The control is the current best-performing mailing, ad or page. Any new idea is split-tested against it on a portion of the audience, and it replaces the control only if it wins. Claude Hopkins made the case in *Scientific Advertising* that advertising should be judged by tracked results from such comparisons and not by opinion.
+Direct marketers have long worked with a **control**. The control is the current best-performing mailing, ad or page. Any new idea is split-tested against it on a portion of the audience, and it replaces the control only if it wins. Claude Hopkins made the case in *Scientific Advertising* that advertising should be judged by tracked results from such comparisons and not by opinion.
 
 The discipline has two parts that are easy to forget: the challenger faces the *best* existing version, and the winner is chosen on *response that matters to the business*.
 
@@ -35,7 +35,7 @@ Personalization programs tend to escape this discipline in four ways. Each has a
 
 Programs are usually compared with what came before, often a stale message nobody had touched in a year. Then the "lift" is partly just the effect of fresh copy.
 
-Hold out a randomly chosen share of the audience — commonly somewhere between 10 and 20 percent — who receive one generic message for everyone. Keep the group in place for every cycle, not for a single test. And maintain the generic message: each time personalization teaches you something that applies to all customers, put it into the control. The control should be the best message you can write without per-person data.
+Hold out a randomly chosen share of the audience — as a working range, somewhere between 10 and 20 percent, large enough to measure — who receive one generic message for everyone. Keep the group in place for every cycle, not for a single test. And maintain the generic message: each time personalization teaches you something that applies to all customers, put it into the control. The control should be the best message you can write without per-person data.
 
 ### 2. The decision metric
 

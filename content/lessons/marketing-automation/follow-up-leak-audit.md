@@ -11,7 +11,7 @@ objectives:
   - "Log time to first response, number of touches in 14 days and channels used for each entry point"
   - "Score and rank the leaks so the first fix goes where the most leads are being lost"
 builds_on:
-  - "Chet Holmes — The Ultimate Sales Machine: pigheaded discipline and determination applied to a few essentials, including systematic follow-up"
+  - "Chet Holmes — The Ultimate Sales Machine: pigheaded discipline and determination applied to twelve core strategies, including systematic follow-up"
 tags: ["follow-up", "audit", "mystery-shopping", "lead-response", "scorecard"]
 updated: "2026-12"
 ---
@@ -22,13 +22,13 @@ You do not know how your business follows up. You know how it is supposed to. Th
 
 ## The Baseline
 
-In *The Ultimate Sales Machine*, Chet Holmes argues that businesses do not fail for lack of ideas. They fail because they try many things occasionally instead of doing a handful of essentials relentlessly. He calls the missing ingredient pigheaded discipline and determination, and he treats follow-up as one of those essentials: a skill to be planned and repeated in a set way, not left to whoever feels like chasing a prospect that week.
+In *The Ultimate Sales Machine*, Chet Holmes argues that businesses do not fail for lack of ideas. They fail because they try many things occasionally instead of doing a short list of core strategies (he names twelve) relentlessly. He calls the missing ingredient pigheaded discipline and determination, and he treats follow-up as one of the twelve: a skill to be planned and repeated in a set way, not left to whoever feels like chasing a prospect that week.
 
 The point holds up. A modest follow-up routine done every single time will usually outperform a clever one done when people remember.
 
 ## The Upgrade
 
-Holmes asks for discipline. The blind spot is that discipline is almost always *asserted* rather than *checked*. Ask an owner how quickly inquiries get a reply and you hear the policy. Nobody is lying; they simply see the leads that got answered, not the ones that sat in a shared inbox over a weekend. And since Holmes wrote, entry points have multiplied: forms, chat widgets, social messages, listings on map and directory sites, text lines. Each one is a separate place for discipline to quietly lapse.
+Holmes asks for discipline. The blind spot in practice is that discipline is almost always *asserted* rather than *checked*. Ask an owner how quickly inquiries get a reply and you hear the policy. Nobody is lying; they simply see the leads that got answered, not the ones that sat in a shared inbox over a weekend. And since Holmes wrote, entry points have multiplied: forms, chat widgets, social messages, listings on map and directory sites, text lines. Each one is a separate place for discipline to quietly lapse.
 
 So replace the assertion with a test. The audit has three measures and one scoring sheet.
 

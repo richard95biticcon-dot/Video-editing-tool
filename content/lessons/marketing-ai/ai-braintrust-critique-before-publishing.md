@@ -24,7 +24,7 @@ Ask a model what it thinks of your draft and it will tell you the draft is stron
 
 In *Creativity, Inc.*, Ed Catmull describes the Braintrust, the group at Pixar that reviews films in progress. Two features make it work.
 
-The first is candor. People in the room are expected to say what is not working, plainly, about the film and not about the person who made it. Catmull's view is that early versions of every project are bad, and that politeness keeps them bad.
+The first is candor. People in the room are expected to say what is not working, plainly, about the film and not about the person who made it. Catmull's view is that early versions of every film are bad, and that politeness keeps them bad.
 
 The second is that the group has no authority. Its notes diagnose: this part is confusing, this character's motive is missing, this scene does not land. The notes do not prescribe, and the director is free to ignore any of them. Catmull's reasoning is that the person who owns the work is best placed to find a fix once the problem is clearly named, and that a mandated fix removes their ownership.
 
@@ -44,7 +44,7 @@ Swap in others when the piece demands it, such as the finance director for a pri
 
 **2. Three weakest points, with the line.** Each reader names their three most serious problems and quotes the exact line that causes each one. A cap forces ranking. The quoted line makes the note checkable: you can look at it and agree or disagree.
 
-**3. No rewriting.** The model says what is wrong and why. It does not supply replacement copy. This is the Braintrust rule, and it keeps the fix in your voice.
+**3. No rewriting.** The model says what is wrong and why. It does not supply replacement copy. This goes a step beyond the Braintrust, where a note may suggest a fix as long as nobody imposes it, and it keeps the fix in your voice.
 
 **4. A fresh session.** Run the critique in a new conversation that did not help write the draft and does not know you wrote it. A session that produced the text carries all the reasoning that led to it, which makes it a poor outside reader.
 

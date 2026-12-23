@@ -11,7 +11,7 @@ objectives:
   - "Apply a mobile formatting standard for paragraphs, subheads, type, buttons and images"
   - "Run a two-minute thumb-scroll audit on a real device and log the faults to fix"
 builds_on:
-  - "Gary Halbert — The Boron Letters: eye relief"
+  - "Gary Halbert — The Boron Letters: copy has to look inviting and easy to read (eye relief)"
 tags: ["mobile-formatting", "readability", "eye-relief", "sales-pages", "page-audit"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Readers judge a page by its shape before they read a word of it. A screen filled
 
 ## The Baseline
 
-In *The Boron Letters*, a series of letters Gary Halbert wrote to his son about copywriting and selling, he makes a point that sounds cosmetic and is not: copy should look inviting at a glance. His advice was to use short words, short sentences and short paragraphs, and to leave plenty of white space around them. He called the effect **eye relief**. A page with frequent breaks tells the reader that this will be quick and painless, so they start; a dense block tells them the opposite.
+In *The Boron Letters*, a series of letters Gary Halbert wrote to his son about copywriting and selling, he makes a point that sounds cosmetic and is not: copy should look inviting at a glance. His advice was to use short words, short sentences and short paragraphs, and to leave plenty of white space around them. Copywriters call the effect **eye relief**, a phrase Halbert uses in the letters. A page with frequent breaks tells the reader that this will be quick and painless, so they start; a dense block tells them the opposite.
 
 Halbert was writing about letters on paper, where the reader held the whole page at once and could see how much was left.
 
@@ -39,7 +39,7 @@ Halbert's principle survives. The standard has to be rewritten for the device.
 | 1 | Paragraph length | No paragraph taller than about a third of the phone screen as rendered, usually one to three sentences. |
 | 2 | Subhead frequency | A subhead, image, pull-out line or list at least every two to three screens. |
 | 3 | Type size and line spacing | Body text at 16 px or larger, with line spacing around one and a half times the type size. |
-| 4 | Contrast | Dark text on a light background or the reverse. The Web Content Accessibility Guidelines set 4.5 to 1 as the minimum contrast ratio for normal body text; pale grey on white usually fails it. |
+| 4 | Contrast | Dark text on a light background or the reverse. The Web Content Accessibility Guidelines set 4.5 to 1 as the minimum contrast ratio for normal body text at their AA level; pale grey on white usually fails it. |
 | 5 | Buttons | Full column width or close to it, tall enough for a thumb (roughly 44 to 48 px or more), with clear space above and below and no second link crowding it. |
 | 6 | Image weight | Every image compressed and sized for a phone column, with images below the first screen set to load as the reader approaches. |
 | 7 | Persistent action button | Once the offer has been shown, a slim button fixed to the bottom of the screen that jumps to the offer or checkout. It must not cover text and must not appear before the reader knows what it is for. |

@@ -24,7 +24,7 @@ A search ad account reports clicks and calls. Your bank account only notices boo
 
 In *Ultimate Guide to Local Business Marketing*, Perry Marshall and Talor Zamir lay out a deliberately narrow method. Bid on searches that show someone nearby wants the service now. Send the click to a single-purpose page, not the homepage: one service, a clear headline, proof, and a phone number that is impossible to miss. Strip out anything that does not help the visitor call. The approach works because it respects intent; a person searching for a repair wants a repairer, not a brochure.
 
-The method concentrates on the click and the page. Three things on either side of them decide whether a local business makes money from it.
+This lesson takes the ad and the page as given and adds three controls around them that decide whether a local business makes money from the method.
 
 ## The Upgrade
 

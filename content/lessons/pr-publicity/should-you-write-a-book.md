@@ -22,13 +22,13 @@ A book is the most expensive credibility asset most experts will ever make, and 
 
 ## The Baseline
 
-In *Key Person of Influence*, Daniel Priestley sets out five steps, each beginning with P, for becoming the person an industry turns to: pitch, publish, product, profile and partnership. Publishing sits second. His reasoning is that written work shows depth in a way conversation cannot. An author has organized their thinking, put it on record and invited judgment, so authorship works as evidence of expertise before a buyer has met you. He treats a book as the strongest form of that evidence, alongside articles and other published material.
+In *Key Person of Influence*, Daniel Priestley sets out five steps, each beginning with P, for becoming the person an industry turns to: pitch, publish, product, profile and partnership. Publishing sits second. His argument, in outline, is that published work builds credibility and authority: it puts your thinking on record, so it works as evidence of expertise before a buyer has met you. He gives the book a prominent place among the forms publishing can take, alongside articles and other published material.
 
 The argument is sound as far as it goes.
 
 ## The Upgrade
 
-Priestley argues for publishing. He does not help you decide when a book is the wrong form of it. That decision has become more important, because drafting tools have made it easy to produce a book-length manuscript with very little in it, and readers have learned to notice.
+Priestley argues for publishing. His five steps are not designed as a test for when a book is the wrong form of it. That decision has become more important, because drafting tools have made it easy to produce a book-length manuscript with very little in it, and readers have learned to notice.
 
 ### The four-criteria rule
 

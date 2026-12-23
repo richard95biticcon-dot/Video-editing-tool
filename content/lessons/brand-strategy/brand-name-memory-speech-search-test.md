@@ -18,29 +18,29 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A name is the one brand asset that has to work in every channel, including the ones with no visuals at all. Most naming decisions are made by looking at a word on a slide, yet buyers increasingly meet names by hearing them in a podcast, typing them into a search bar or looking for a handle. Test the name the way it will be met.
+A name is the one brand asset that has to work in every channel, including the ones with no visuals at all. Most naming decisions are made by looking at a word on a slide, yet buyers often meet names by hearing them in a podcast, typing them into a search bar or looking for a handle. Test the name the way it will be met.
 
 ## The Baseline
 
-In *Hello, My Name Is Awesome*, Alexandra Watkins offers a two-part filter. **SMILE** lists five qualities that make a name appealing; **SCRATCH** lists seven flaws that mean you should scratch it off the list.
+In *Hello, My Name Is Awesome*, Alexandra Watkins offers a two-part filter. **SMILE** lists five qualities that make a name appealing; **SCRATCH** lists seven flaws that mean you should scratch it off the list. The letters are hers; the one-line glosses below are this lesson's paraphrase. Wording has varied a little between versions of the test (the M has appeared as both Meaningful and Memorable), so check the edition you own.
 
 | SMILE: keep it if it is | Meaning |
 | --- | --- |
-| Suggestive | Evokes something about the brand |
-| Memorable | Connects to something already familiar |
-| Imagery | Creates a picture in the mind |
-| Legs | Lends itself to a theme you can extend |
-| Emotional | Moves people |
+| Suggestive | Hints at what the brand is or does |
+| Memorable | Hooks onto something people already know |
+| Imagery | Puts a picture in the listener's head |
+| Legs | Opens up a theme you can keep building on |
+| Emotional | Stirs a feeling |
 
 | SCRATCH: drop it if it is | Meaning |
 | --- | --- |
-| Spelling-challenged | Looks like a typo |
-| Copycat | Resembles competitors' names |
-| Restrictive | Limits future growth |
-| Annoying | Forced or frustrating |
-| Tame | Flat and descriptive |
-| Curse of knowledge | Only insiders understand it |
-| Hard to pronounce | Not obvious how to say it |
+| Spelling-challenged | Reads like a mistake |
+| Copycat | Too close to names already in the category |
+| Restrictive | Boxes the business in as it grows |
+| Annoying | Feels contrived or makes customers work |
+| Tame | Plain, purely descriptive, easy to ignore |
+| Curse of knowledge | Makes sense only to insiders |
+| Hard to pronounce | People are unsure how to say it |
 
 Her underlying view is that a good name makes people smile instead of scratch their heads, and that cleverness which needs explaining is a cost.
 
@@ -137,7 +137,7 @@ Take your current brand or product name, or your leading candidate. Call or voic
 
 ### Q2. In the say-aloud test, two of five listeners type the name correctly. The team argues the spelling will be learned once people see the logo. What is the sound decision?
 - [ ] Keep the name and add a pronunciation guide to the website
-- [x] Drop the name, because a growing share of first encounters are heard, not seen
+- [x] Drop the name, because many first encounters are heard, not seen
 - [ ] Rerun the test with listeners who have already seen it written
 - [ ] Keep the name but buy the misspelled domains
 

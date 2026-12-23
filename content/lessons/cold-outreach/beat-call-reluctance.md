@@ -11,7 +11,7 @@ objectives:
   - "Build a four-rung dial ladder that starts with calls where little is at stake"
   - "Track dials and collected nos so progress is measured in attempts, not confidence"
 builds_on:
-  - "George Dudley and Shannon Goodson — The Psychology of Sales Call Reluctance: call avoidance as a learned, measurable habit with distinct forms"
+  - "George Dudley and Shannon Goodson — The Psychology of Sales Call Reluctance: call avoidance as a measurable, correctable habit with distinct forms"
   - "Jia Jiang — Rejection Proof: deliberately seeking rejection to weaken its sting"
 tags: ["cold-calling", "call-reluctance", "prospecting-habits", "rejection", "dial-ladder"]
 updated: "2026-12"
@@ -25,13 +25,13 @@ Confidence on the phone is a result of dialing, not a requirement for it. If you
 
 George Dudley and Shannon Goodson spent years studying why capable salespeople fail to prospect. Their book *The Psychology of Sales Call Reluctance* makes two points that matter here.
 
-First, avoiding calls is **learned behaviour**, not a character flaw or proof you are in the wrong job. What was learned can be unlearned.
+First, avoiding calls is a **measurable, correctable habit**, much of it learned, not a character flaw or proof you are in the wrong job. What can be measured can be worked on.
 
 Second, reluctance has **distinct forms**, and they do not look like fear. One person prepares endlessly and never feels informed enough to dial. Another imagines the worst outcome of every call. Another dreads the phone itself but is comfortable face to face. Another will not call people of higher status. Because the forms differ, "just make more calls" fails: each person has built a different escape route, and most escape routes look like work.
 
 ## The Upgrade
 
-Dudley and Goodson tell you what you are doing. They leave a practical gap for the solo marketer or founder: what to do at nine tomorrow morning. Jia Jiang's *Rejection Proof* fills it. Jiang set out to be turned down on purpose, day after day, and found that rejection lost most of its force once he had collected enough of it. A no stopped being a verdict and became an ordinary event.
+Dudley and Goodson tell you what you are doing, and their book goes on to prescribe countermeasures matched to each form. A solo marketer or founder often needs something simpler: one plan for nine tomorrow morning. Jia Jiang's *Rejection Proof* supplies the idea for it. Jiang set out to be turned down on purpose, day after day, and found that rejection lost most of its force once he had collected enough of it. A no stopped being a verdict and became an ordinary event.
 
 Put the two together and you get a graded plan with three parts.
 

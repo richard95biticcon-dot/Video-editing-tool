@@ -29,7 +29,7 @@ Godin wrote about people competing with cheaper labor and rigid systems. The sam
 
 ## The Upgrade
 
-Godin's line is drawn at "cannot be reduced to instructions." That line moves. Ethan Mollick's working rule in *Co-Intelligence* is to assume the AI you use today is the worst you will ever use. Put the two together and a problem appears: if your human-only list is "strategy, humor, nuanced client emails" because the model is currently clumsy at them, each release shortens the list and nobody decided anything.
+Godin's line is drawn at work that cannot be reduced to instructions. That line moves. Ethan Mollick's working rule in *Co-Intelligence* is to assume the AI you use today is the worst you will ever use. Put the two together and a problem appears: if your human-only list is "strategy, humor, nuanced client emails" because the model is currently clumsy at them, each release shortens the list and nobody decided anything.
 
 So keep Godin's categories and change the basis. A task stays human when it passes at least one of three tests, none of which depends on how capable the machine is.
 

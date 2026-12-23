@@ -31,7 +31,7 @@ Both are sound. Both describe what to find out.
 
 ## The Upgrade
 
-Neither tells you **how you will know**, and both quietly assume a salesperson asking questions in a live conversation. That assumption fails in three common situations:
+Neither spells out **how you will know** in your particular business. BANT assumes a salesperson asking questions in a live conversation. Marshall does want people screened before anyone talks to them, but his list leaves the evidence for each line to you. Qualifying only in conversation fails in three common situations:
 
 - **Self-serve leads.** Nobody interviews a person who downloaded a checklist. If qualification only happens on a call, every lead needs a call.
 - **Small teams.** When the founder, a part-time assistant and a contractor all handle leads, an unwritten standard produces three standards.

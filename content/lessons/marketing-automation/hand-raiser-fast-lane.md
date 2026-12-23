@@ -24,9 +24,9 @@ Someone who asks you for a quote and someone who downloads your checklist have t
 
 Chris Walker built much of his argument about business-to-business marketing on this distinction. In a classic lead generation model, marketing gates content behind a form, counts every form fill as a lead, and passes those leads to sales. Walker's criticism is that the person wanted the content, not a sales conversation. Sales then spends its time chasing people who never asked to be called, conversion from lead to revenue is poor, and marketing is still rewarded because lead volume looks healthy.
 
-His alternative is to measure marketing on people who actually ask to buy, and to give away education freely so that buyers arrive when they are ready.
+His alternative is to measure marketing on people who actually ask to buy, which he calls declared intent, and to give away education freely so that buyers arrive when they are ready. His firm's split-the-funnel analysis reports the two groups separately to show how differently they convert.
 
-The argument is persuasive. It is also a strategy argument. Many teams agree with it and still have one form handler, one lead queue and one notification going to sales for everything.
+The argument is persuasive. It works at the level of strategy and reporting. Many teams agree with it and still have one form handler, one lead queue and one notification going to sales for everything.
 
 ## The Upgrade
 
@@ -66,7 +66,7 @@ Keeping the second path separate preserves the meaning of the field, which is wh
 
 ### The proof
 
-Report **conversion to opportunity by lane** each month: of the leads that entered each lane, what share became a real sales opportunity. Add opportunities per sales hour if you track time. Expect the fast lane to convert far better. If the lanes convert at similar rates, either your declared-intent list is too loose or your nurture lane contains hand-raisers who had no easy way to ask.
+This is Walker's split comparison run on your own lanes. Report **conversion to opportunity by lane** each month: of the leads that entered each lane, what share became a real sales opportunity. Add opportunities per sales hour if you track time. Expect the fast lane to convert far better. If the lanes convert at similar rates, either your declared-intent list is too loose or your nurture lane contains hand-raisers who had no easy way to ask.
 
 ## How to Apply It
 

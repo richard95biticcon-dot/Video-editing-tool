@@ -45,7 +45,7 @@ your show, or simply your honest view by reply. No obligation
 either way, and say what you really think.
 ```
 
-Never ask for a positive review, and never make the copy conditional on coverage. If someone receives anything of value beyond the book, disclosure rules may apply to what they post; these differ by country, so check.
+Never ask for a positive review, and never make the copy conditional on coverage. If someone receives a free copy or anything else of value, disclosure rules may apply to what they post; these differ by country, so check.
 
 ### Phase 2: excerpts at launch (month 0)
 
@@ -77,7 +77,7 @@ If two consecutive months show nothing on all four, change the peg type or the o
 
 ### The hard line
 
-Do not buy or engineer bestseller status. Bulk-purchase schemes, a narrow sub-category chosen so a handful of sales earns a label, and review swaps all present readers with a signal that is not what it appears to be. They mislead, they breach many retailers' terms, and the label is easy for a curious reporter to take apart. If you earn a list placement, state which list and when. If you do not, your case studies are the stronger proof anyway.
+Do not buy or engineer bestseller status. Bulk-purchase schemes, a narrow sub-category chosen so a handful of sales earns a label, and review swaps all present readers with a signal that is not what it appears to be. They mislead, some of them breach retailers' terms, and the label is easy for a curious reporter to take apart. If you earn a list placement, state which list and when. If you do not, your case studies are the stronger proof anyway.
 
 ## How to Apply It
 

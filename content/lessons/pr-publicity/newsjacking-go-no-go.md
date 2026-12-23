@@ -22,7 +22,7 @@ A breaking story creates a short period in which reporters need things they do n
 
 ## The Baseline
 
-David Meerman Scott gave the practice its name in his book *Newsjacking*. His central observation is about timing. A news story has a life cycle: it breaks, reporters rush to find additional information for follow-up pieces, public interest climbs to a peak, and then the story goes stale. Most organizations react near the peak, when everyone has noticed. By then reporters have their sources and their angles.
+David Meerman Scott popularized the term for this practice in his book *Newsjacking*. His central observation is about timing. A news story has a life cycle: it breaks, reporters rush to find additional information for follow-up pieces, public interest climbs to a peak, and then the story goes stale. Most organizations react near the peak, when everyone has noticed. By then reporters have their sources and their angles.
 
 Scott's advice is to act much earlier, in the gap right after the story breaks and before the scramble for follow-up material is over. At that point a journalist writing the second-day piece is actively looking for something the first reports did not contain. A blog post, a short statement or a direct note with a fresh angle can be picked up because it solves the reporter's immediate problem.
 

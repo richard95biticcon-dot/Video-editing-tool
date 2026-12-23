@@ -22,13 +22,13 @@ An AI draft is general because the model does not know your particulars, and no 
 
 ## The Baseline
 
-Claude Hopkins made the case in *Scientific Advertising*, published in 1923. Phrases such as "best quality" or "lowest prices" are what every advertiser says, so readers treat them as noise and often as exaggeration. A definite statement gets a different reception. A figure, a named process or an exact detail sounds like something the advertiser had to check, and readers tend to assume a precise claim would not be made unless it were true. His practical advice follows: study the product until you find the concrete facts, then state them exactly.
+Claude Hopkins made the case in *Scientific Advertising*, published in 1923. Superlatives and claims to be the best or the cheapest are what every advertiser says, so readers treat them as noise and often as exaggeration. A definite statement gets a different reception. A figure, a named process or an exact detail sounds like something the advertiser had to check, and readers tend to assume a precise claim would not be made unless it were true. His practical advice follows: study the product until you find the concrete facts, then state them exactly.
 
 The principle carries an obligation Hopkins took for granted: the specific has to be real. Precision borrows credibility from the assumption that someone verified it.
 
 ## The Upgrade
 
-Hopkins was writing for people who knew their product and were too lazy to say anything definite. A model has the opposite problem. It writes definite-sounding prose with ease but holds none of your facts: not your turnaround time, not what a customer said last month, not why your process works. Asked for copy, it fills each slot with the statement that would be true of any business in your category. That is the mechanism behind the generic draft, and it explains why "make it more specific" fails. The model can only respond by inventing details, which is worse than being vague.
+Hopkins was writing for advertisers who could get the facts about their product and still fell back on generalities. A model has the opposite problem. It writes definite-sounding prose with ease but holds none of your facts: not your turnaround time, not what a customer said last month, not why your process works. Asked for copy, it fills each slot with the statement that would be true of any business in your category. That is the mechanism behind the generic draft, and it explains why "make it more specific" fails. The model can only respond by inventing details, which is worse than being vague.
 
 Two tools fix this, one on each side of the draft.
 

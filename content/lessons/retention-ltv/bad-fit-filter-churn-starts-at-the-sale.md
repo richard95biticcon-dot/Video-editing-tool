@@ -24,7 +24,7 @@ A share of your churn is decided before the customer's first day. It was created
 
 In *Customer Success*, Nick Mehta, Dan Steinman and Lincoln Murphy set out ten laws for companies that depend on recurring revenue. The first is to sell to the right customer.
 
-Their reasoning is that a customer who is a poor fit costs far more than their lost revenue. They absorb support and onboarding time, they are unlikely to renew, and they tell others about a bad experience. The authors also make it an organizational point: a company that rewards sales for every signed deal, regardless of whether the customer stays, will keep producing churn that the rest of the team cannot fix.
+The reasoning is that a customer who is a poor fit costs far more than their lost revenue. Such customers tend to absorb support and onboarding time, are unlikely to renew, and may tell others about a bad experience. The book also treats this as an organizational point: the whole company, not only sales, has to agree on who the right customer is and is not. A practical consequence is that a company that rewards sales for every signed deal, regardless of whether the customer stays, will keep producing churn that the rest of the team cannot fix.
 
 ## The Upgrade
 

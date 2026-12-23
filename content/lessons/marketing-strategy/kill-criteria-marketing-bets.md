@@ -28,7 +28,7 @@ Her main remedy is **kill criteria**: signals, defined before you start, that te
 
 ## The Upgrade
 
-Kill criteria protect you from one error: staying too long. Marketing teams commit the opposite error at least as often. A channel gets three weeks, a thin budget and a rushed landing page, then is declared dead and never tried again. A kill date alone can make that worse, because it gives a hasty verdict the look of discipline.
+Kill criteria protect you from one error: staying too long. Marketing teams also commit the opposite error. A channel gets three weeks, a thin budget and a rushed landing page, then is declared dead and never tried again. A kill date alone can make that worse, because it gives a hasty verdict the look of discipline.
 
 The fix is to write two things together, as one contract.
 

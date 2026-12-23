@@ -29,7 +29,7 @@ That discipline still holds. The market is the only judge of which message persu
 
 ## The Upgrade
 
-Hopkins assumed the thing being tested was fit to show a customer. A person wrote each ad, and a bad one cost only a weak response. An AI workflow is different in two ways. It produces a new output for every input, so you are not testing one ad but a machine that writes thousands. And its failures are not just weak; they can be wrong: an invented policy, a promise you cannot keep, a reply that leaks something private. You cannot let the market discover those.
+Hopkins's method works when the thing being tested is fit to show a customer. In his world a person wrote each ad, and a bad one mostly cost a weak response. An AI workflow is different in two ways. It produces a new output for every input, so you are not testing one ad but a machine that writes thousands. And its failures are not just weak; they can be wrong: an invented policy, a promise you cannot keep, a reply that leaks something private. You cannot let the market discover those.
 
 So add a stage in front of the market test.
 

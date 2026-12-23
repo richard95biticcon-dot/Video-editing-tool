@@ -22,13 +22,13 @@ A subject line makes a promise about what is inside. In cold email the job is no
 
 ## The Baseline
 
-In *To Sell Is Human*, Daniel Pink includes the subject line among the short pitches worth learning. Drawing on research into why people open email, he describes two reliable motives. People open messages that are plainly **useful** to their work, and messages that make them **curious**. His advice is to choose one or the other for a given email, since a line that tries to do both tends to do neither. Over both he sets a third requirement: be **specific**. A vague subject is neither useful nor intriguing.
+In *To Sell Is Human*, Daniel Pink includes the subject line among the short pitches worth learning. Drawing on research into why people open email, he describes two reliable motives. People open messages that are plainly **useful** to their work, and messages that make them **curious**. His advice is to choose one or the other for a given email and not to attempt both in the same line. Over both he sets a third requirement: be **specific**. A vague subject is neither useful nor intriguing.
 
 So the baseline is a simple choice: utility or curiosity, expressed with a concrete detail.
 
 ## The Upgrade
 
-Pink's advice was written about email in general, mostly between people who know each other. A cold email adds a stranger's name in the sender column, a reader trained to spot marketing, and tracking that no longer tells you the truth. Four adjustments make the idea fit.
+Pink's advice covers email in general, not specifically a first message to a stranger. A cold email adds a stranger's name in the sender column, a reader trained to spot marketing, and tracking that no longer tells you the truth. Four adjustments make the idea fit.
 
 ### 1. Write it like a colleague would
 

@@ -18,17 +18,17 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A ringing phone is the most expensive lead a local business ever gets, because every listing, review and ad you paid for was working toward that ring. If nobody picks up, the caller does not leave a message and wait. They tap the next result on the map. Your answer rate is therefore a marketing number, and usually the cheapest one to improve.
+A ringing phone is the most expensive lead a local business ever gets, because every listing, review and ad you paid for was working toward that ring. If nobody picks up, the caller often does not leave a message and wait. They tap the next result on the map. Your answer rate is therefore a marketing number, and usually the cheapest one to improve.
 
 ## The Baseline
 
-In a Harvard Business Review article, James Oldroyd, Kristina McElheran and David Elkington reported what happened when companies were sent enquiries through their own web forms. Most responded slowly and many never responded at all. The companies that got back to a lead within the hour were several times more likely to reach and qualify that person than companies that waited longer, and the odds kept falling as the delay grew.
+In a Harvard Business Review article, James Oldroyd, Kristina McElheran and David Elkington reported what happened when a large sample of companies was sent a test enquiry through each company's own web form. Only a minority replied within the hour, and a sizeable share never replied at all. A separate analysis in the same article, covering a large set of real sales leads, found that firms that tried to make contact within an hour were several times more likely to qualify the lead, meaning a real conversation with a decision-maker, than firms that tried even an hour later, and the odds kept falling as the delay grew.
 
 The lesson usually drawn from this is about web leads: reply to form fills in minutes, not days. It is a sound lesson. It also leaves the local owner with a blind spot, because most local enquiries do not arrive through a form.
 
 ## The Upgrade
 
-A phone call is a lead whose response window is measured in rings. The research finding still applies, only compressed: the caller with a leaking tap or a toothache has already decided to act and will act with whoever answers. So the upgrade is to move the response-time discipline from the inbox to the phone line, and to manage it with one number.
+A phone call is a lead whose response window is measured in rings. The same logic plausibly applies, only compressed: the caller with a leaking tap or a toothache has already decided to act and will act with whoever answers. So the upgrade is to move the response-time discipline from the inbox to the phone line, and to manage it with one number.
 
 **The number:**
 

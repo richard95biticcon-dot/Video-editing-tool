@@ -48,7 +48,7 @@ The five stars are usually used as a yes-or-no filter: five-star or not. That le
 Two rules keep it honest:
 
 - **Stars come from evidence.** A lead "knows when" only if they told you a timeframe. Unanswered means unscored, and the next action is to ask.
-- **Star 2 is a real filter.** A lead who is hostile or evasive in dialogue goes to Later regardless of urgency. Courtesy in the sales process predicts what serving them will be like.
+- **Star 2 is a real filter.** A lead who is hostile or evasive in dialogue goes to Later regardless of urgency. How someone treats you in the sales process is often a preview of what serving them will be like.
 
 ### The one-question follow-up for Soon
 

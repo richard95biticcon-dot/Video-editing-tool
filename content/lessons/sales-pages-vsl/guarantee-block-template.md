@@ -25,7 +25,7 @@ Most guarantees fail on the page, not in the policy. The promise is fine, but it
 
 Joseph Sugarman, in *The Adweek Copywriting Handbook*, describes the **satisfaction conviction**: a guarantee that goes far enough beyond the routine trial period that it shows you are sure the buyer will be happy. The strength of the commitment is the message. Jay Abraham's **risk reversal** makes the same move from the other side: in any sale somebody carries the risk that it will not work out, and the seller who takes that risk off the buyer removes a major reason for hesitation.
 
-Both are about what to promise. This lesson assumes you have already chosen your guarantee and deals with what neither covers in detail: the words and position on the page.
+Both are about what to promise. This lesson assumes you have already chosen your guarantee and deals with the part that is left to you: the exact words and where they sit on a web page.
 
 ## The Upgrade
 

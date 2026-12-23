@@ -32,7 +32,7 @@ The rule tells you the list matters. It does not tell you whether *your* list is
 
 ### The four parts
 
-Mayer's mailers bought lists of postal addresses, which were mostly deliverable. A modern outbound list fails in more ways, so "list" is split into four questions asked of each record:
+A direct mail list was a set of postal addresses. A modern outbound list can fail in more ways, so "list" is split into four questions asked of each record:
 
 | Part | Question | Pass looks like |
 | --- | --- | --- |

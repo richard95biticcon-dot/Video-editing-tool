@@ -26,11 +26,11 @@ In *The Crux*, Richard Rumelt borrows a term from rock climbing, where the crux 
 
 His definition has two halves, and both are required. The crux must be **important**, meaning that solving it would make a real difference. It must also be **addressable**, meaning you have a credible way to make progress with the resources and skills available. A vital problem you cannot move is not a crux. A movable problem that hardly matters is not one either.
 
-Rumelt presents this as a matter of judgment built from experience. That is honest, and it gives a small team little to work with on a Tuesday morning.
+Rumelt presents this largely as a matter of judgment, and the structured process he describes for reaching it is a facilitated workshop for a senior leadership group. A small marketing team needs something quicker for a Tuesday morning.
 
 ## The Upgrade
 
-Here is a method that makes the judgment explicit, so a team can argue about numbers on a page and not about who speaks loudest.
+Here is a scoring method of this lesson's own that makes the judgment explicit, so a team can argue about numbers on a page and not about who speaks loudest.
 
 ### Step 1: state the gap
 

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Pasting text into an AI tool sends it to another organisation's systems. Most of the time that is harmless; sometimes it hands over a customer's personal details or a client's unannounced plans. A simple colour rule, decided in advance, removes the judgment call from the moment when you are in a hurry.
+Pasting text into a hosted AI tool sends it to another organisation's systems. Most of the time that is harmless; sometimes it hands over a customer's personal details or a client's unannounced plans. A simple colour rule, decided in advance, removes the judgment call from the moment when you are in a hurry.
 
 This lesson is educational, not legal advice. Privacy and confidentiality rules differ by country and by contract.
 

@@ -59,7 +59,7 @@ Each part of the loop changes when the interval is long:
 
 ### 3. Gate it, then measure intervals
 
-Before building, pass the two Manipulation Matrix questions, plus a third of my own: **would the customer agree this trigger arrived at a useful moment?** If not, cut it.
+Before building, pass the two Manipulation Matrix questions, plus a third that this lesson adds: **would the customer agree this trigger arrived at a useful moment?** If not, cut it.
 
 Then replace daily-active counts with a usage-interval metric:
 

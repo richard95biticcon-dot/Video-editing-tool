@@ -210,9 +210,17 @@
   padding-inline: var(--page-gutter);
 }
 
-/* An ember underline for one emphasised word in a display heading. */
+/*
+ * An ember marker stroke under one emphasised word in a display heading.
+ * Set --mark-color on an ancestor to change the ink (the always-dark auth panel uses a brighter one).
+ */
 @utility mark-ember {
-  background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 38%, transparent) 62%, color-mix(in srgb, var(--accent) 38%, transparent) 92%, transparent 92%);
+  background-image: linear-gradient(
+    transparent 68%,
+    var(--mark-color, color-mix(in srgb, var(--accent) 42%, transparent)) 68%,
+    var(--mark-color, color-mix(in srgb, var(--accent) 42%, transparent)) 90%,
+    transparent 90%
+  );
   padding-inline: 0.08em;
   margin-inline: -0.08em;
   border-radius: 0.1em;
@@ -399,6 +407,15 @@
 
 .prose-guild :where(li)::marker {
   font-variant-numeric: tabular-nums;
+}
+
+/* GFM task lists: the checkbox replaces the bullet. */
+.prose-guild :where(ul.contains-task-list):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  list-style: none;
+  padding-inline-start: 0.25em;
+}
+.prose-guild :where(li.task-list-item):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding-inline-start: 0;
 }
 
 /* ------------------------------------------------------------------------------------------------

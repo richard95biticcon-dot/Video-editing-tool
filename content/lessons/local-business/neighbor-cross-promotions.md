@@ -11,7 +11,7 @@ objectives:
   - "Set up a coded offer and a tally so each partner's new customers can be counted"
   - "Run a 60-day review that continues, changes or ends the partnership on agreed numbers"
 builds_on:
-  - "Jeff Slutsky — Street Fighter Marketing: neighborhood cross-promotions between non-competing local businesses"
+  - "Jeff Slutsky — the Street Fighter Marketing program and books: neighborhood cross-promotions between non-competing local businesses"
 tags: ["cross-promotion", "local-partnerships", "partner-scoring", "offer-codes", "neighborhood-marketing"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ A neighboring business already has the trust of people who could be your custome
 
 ## The Baseline
 
-Jeff Slutsky built his Street Fighter approach for businesses with little money and a fixed neighborhood. One of his core tactics is the cross-promotion: two local businesses that do not compete each hand the other's offer to their own customers.
+Jeff Slutsky built his Street Fighter approach for businesses with little money and a fixed neighborhood. One of his core tactics is the cross-promotion: a local business that does not compete with you hands your offer to its own customers, and you can do the same for them.
 
-The detail that makes it work is the framing. The partner does not leave your flyers in a pile. Their staff hand your offer to a paying customer as a thank-you from them. The partner gets a free gift to give, which makes them look generous. You get your offer delivered by hand, with an implied endorsement, to people who live or work close enough to use it. Nobody pays for media. The costs are printing, the value of the offer itself and some staff attention.
+The detail that makes it work, as the tactic is usually taught, is the framing. The partner does not leave your flyers in a pile. Their staff hand your offer to a paying customer as a thank-you from them. The partner gets a free gift to give, which makes them look generous. You get your offer delivered by hand, with an implied endorsement, to people who live or work close enough to use it. Nobody pays for media. The costs are printing, the value of the offer itself and some staff attention.
 
 ## The Upgrade
 

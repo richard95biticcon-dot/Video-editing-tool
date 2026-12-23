@@ -81,25 +81,25 @@ The fix follows the overlap rule. If the conflicting pages serve one intent, pic
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Ostler Coffee Roasters sells beans by subscription and has a blog of about 60 posts. The marketer is planning cold-brew content and checks four keywords against "how to make cold brew at home":
+*Hypothetical business; all numbers are illustrative.* Ostler Mill sells stone-ground flour and baking kits online and has a blog of about 60 posts. The marketer is planning sourdough-starter content and checks four keywords against "how to make a sourdough starter":
 
-| Keyword | Shared URLs with "how to make cold brew at home" | Decision |
+| Keyword | Shared URLs with "how to make a sourdough starter" | Decision |
 | --- | --- | --- |
-| cold brew recipe | 8 of 10 | Same page, secondary keyword |
-| cold brew coffee ratio | 3 of 10 | Grey zone: the ratio results are calculators and short dedicated ratio pages, so split |
-| cold brew vs iced coffee | 1 of 10 | Separate page |
-| best coffee for cold brew | 0 of 10 | Separate page, commercial investigation |
+| sourdough starter recipe | 8 of 10 | Same page, secondary keyword |
+| sourdough starter feeding ratio | 3 of 10 | Grey zone: the ratio results are calculators and short dedicated feeding pages, so split |
+| sourdough starter vs yeast | 1 of 10 | Separate page |
+| best flour for sourdough starter | 0 of 10 | Separate page, commercial investigation |
 
 The instinctive plan had been one giant guide covering all five. The map now reads:
 
 | URL | Primary keyword | Secondary keywords | Intent | Status |
 | --- | --- | --- | --- | --- |
-| /blog/cold-brew-at-home | how to make cold brew at home | cold brew recipe | Informational | Live, needs refresh |
-| /blog/cold-brew-ratio | cold brew coffee ratio | — | Informational | Planned |
-| /blog/cold-brew-vs-iced-coffee | cold brew vs iced coffee | — | Informational | Planned |
-| /collections/cold-brew-beans | best coffee for cold brew | — | Commercial investigation | Live |
+| /blog/sourdough-starter | how to make a sourdough starter | sourdough starter recipe | Informational | Live, needs refresh |
+| /blog/starter-feeding-ratio | sourdough starter feeding ratio | — | Informational | Planned |
+| /blog/starter-vs-yeast | sourdough starter vs yeast | — | Informational | Planned |
+| /collections/starter-flours | best flour for sourdough starter | — | Commercial investigation | Live |
 
-Then the Search Console check. For the exact query "cold brew coffee ratio" over three months, two URLs appear: the main guide with 610 impressions at an average position of 14, and an older post on cold-brew mistakes with 540 impressions at position 17. That is 1,150 impressions split between two pages, neither on the first page. Since the ratio query deserves its own page, the marketer builds it, trims the ratio sections in both older posts to a short summary, and links each to the new page with descriptive anchor text.
+Then the Search Console check. For the exact query "sourdough starter feeding ratio" over three months, two URLs appear: the main guide with 610 impressions at an average position of 14, and an older post on starter mistakes with 540 impressions at position 17. That is 1,150 impressions split between two pages, neither on the first page. Since the ratio query deserves its own page, the marketer builds it, trims the ratio sections in both older posts to a short summary, and links each to the new page with descriptive anchor text.
 
 ## Common Mistakes
 

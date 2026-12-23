@@ -22,7 +22,7 @@ Cost per lead tells you what you paid for a name. It says nothing about whether 
 
 ## The Baseline
 
-The standard way to compare channels is cost per lead: divide what you spent on a source by the leads it produced, then favor the cheapest. It is popular for good reasons. The number is available within days, every ad platform reports it, and it does catch real problems such as a campaign whose costs have doubled.
+The standard way to compare channels is cost per lead: divide what you spent on a source by the leads it produced, then favor the cheapest. It is popular for good reasons. The number is available within days, ad platforms report it as standard, and it does catch real problems such as a campaign whose costs have doubled.
 
 It has two blind spots. It stops at the form, so a source of cheap, unqualified leads looks like a winner. And it counts only cash, so a channel that eats 30 of your hours a month appears to be free.
 
@@ -52,7 +52,7 @@ Two rules keep it honest:
 
 ### Fixing the attribution gap
 
-Platform reports now miss a lot. Privacy settings, cross-device journeys and private sharing all break the trail, and platforms tend to credit themselves when in doubt. Add one required free-text question to your form or first call: **How did you hear about us?** Free text, because a dropdown gets the first option clicked.
+Platform reports now miss a lot. Privacy settings, cross-device journeys and private sharing can all break the trail, and a platform's default reporting tends to favor its own contribution. Add one required free-text question to your form or first call: **How did you hear about us?** Free text, because a dropdown makes it easy to click the first option without thinking.
 
 Then reconcile with a fixed rule:
 

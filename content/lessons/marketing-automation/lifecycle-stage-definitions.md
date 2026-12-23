@@ -24,7 +24,7 @@ A lifecycle stage is only useful if two people looking at the same record would 
 
 The Demand Waterfall, introduced by the research firm SiriusDecisions, gave marketing and sales a shared vocabulary for the path from first contact to revenue. In its classic form a person starts as an **inquiry** (they responded to something), becomes a **marketing qualified lead** or MQL (marketing judges them worth a salesperson's time), then a **sales accepted lead** or SAL (sales agrees to work them), then a **sales qualified lead** or SQL (sales confirms a real opportunity), and finally a closed deal.
 
-Its lasting contribution is the middle of that list. By separating "marketing thinks this is good" from "sales agrees", the model made the handoff a visible, countable step instead of a gap where both teams blame each other. Later versions of the waterfall added more detail, but the shared-stages idea is the part nearly every CRM has inherited.
+Its lasting contribution is the middle of that list. By separating "marketing thinks this is good" from "sales agrees", the model made the handoff a visible, countable step instead of a gap where both teams blame each other. Later versions of the waterfall added more detail, but the shared-stages idea is the part many CRMs and marketing platforms have inherited.
 
 ## The Upgrade
 

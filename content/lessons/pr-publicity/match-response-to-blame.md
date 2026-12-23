@@ -27,15 +27,15 @@ W. Timothy Coombs's Situational Crisis Communication Theory starts from attribut
 
 | Cluster | What it covers | Responsibility attributed |
 | --- | --- | --- |
-| Victim | Natural disasters, false rumors, tampering or attacks by outsiders | Low |
-| Accidental | Technical failures and unintended harm despite reasonable care | Moderate |
+| Victim | Natural disasters, false rumors, tampering or attacks by outsiders | Very low |
+| Accidental | Technical failures and unintended harm despite reasonable care | Low |
 | Preventable | Knowingly taking risks, breaking rules, human error that proper care would have stopped | High |
 
 Two factors push the attribution up: a **history** of similar crises, and a **poor prior reputation**. Coombs then matches response strategies to the level: denial fits only where there is truly no responsibility, diminishing strategies (explaining limits on your control or the scale of harm) suit the middle, and rebuilding strategies (apology, compensation) suit the top. In every case, the first duty is information that helps people protect themselves, and expressing concern for those affected.
 
 ## The Upgrade
 
-The theory is hard to recall with a phone ringing, and it says little about what a real apology must contain. Two additions make it usable.
+The theory is hard to recall with a phone ringing, and it is a guide to which response to choose, not a template for writing a real apology. Two additions make it usable.
 
 **1. A decision table.** Classify by how the *affected people* see it, not how your team sees it, then read across.
 
@@ -60,7 +60,7 @@ Remove any one part and it reads as a non-apology.
 
 **The two mismatches to watch for.**
 
-- **Over-apologizing for a false rumor.** Saying sorry for something that did not happen confirms it in readers' minds. Correct it, and express concern without confessing.
+- **Over-apologizing for a false rumor.** Saying sorry for something that did not happen can confirm it in readers' minds. Correct it, and express concern without confessing.
 - **Explaining away a preventable failure.** A Level 2 response to a Level 3 event (context, mitigating factors, how rare it is) sounds like excuses and usually prolongs the story.
 
 A statement that admits fault can carry legal, insurance or regulatory consequences, and these differ by country. Have a lawyer review Level 3 statements. The purpose of that review is to make the apology accurate, not to delete the responsibility from it.

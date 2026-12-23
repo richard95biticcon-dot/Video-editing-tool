@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-If a new customer walks in and you cannot say what brought them, you are funding your marketing by guesswork. Online shops get source data automatically; a business whose customers phone or turn up has to build it by hand. The build is simple: every source gets a key, every new customer gets one question, and everything lands in a single weekly log.
+If a new customer walks in and you cannot say what brought them, you are funding your marketing by guesswork. Online shops get much of their source data automatically; a business whose customers phone or turn up has to build it by hand. The build is simple: every source gets a key, every new customer gets one question, and everything lands in a single weekly log.
 
 ## The Baseline
 
-Claude Hopkins, writing in *Scientific Advertising* a century ago, insisted that advertising be held to account the way a salesperson is. His tool was the **key**: a code on each coupon, or a slightly different return address for each ad, so that every reply identified the ad that produced it. With keyed replies an advertiser could compare two headlines or two publications on cost per response and stop paying for the loser.
+Claude Hopkins, writing in *Scientific Advertising* a century ago, insisted that advertising be held to account the way a salesperson is. His tool was the **key**: a mark on each coupon or reply that identified the ad that produced it. Mail-order advertisers of the period commonly used a code or a slightly varied return address. With keyed replies an advertiser could compare two headlines or two publications on cost per response and stop paying for the loser.
 
-Hopkins worked with mailed coupons. Each response arrived on paper with its key attached. A local business gets a ringing phone and a person at the counter, neither of which carries a label.
+Hopkins worked largely with printed coupons. Each response arrived on paper with its key attached. A local business gets a ringing phone and a person at the counter, neither of which carries a label.
 
 ## The Upgrade
 

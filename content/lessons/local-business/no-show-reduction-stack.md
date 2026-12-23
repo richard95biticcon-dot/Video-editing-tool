@@ -24,13 +24,13 @@ An empty appointment slot cannot be sold tomorrow. The marketing that filled it 
 
 In *Influence*, Robert Cialdini describes the principle of **commitment and consistency**: once people take a position actively, especially aloud or in writing, they feel pressure to behave in line with it.
 
-His illustration is a restaurant owner troubled by reservations that never turned up. The receptionist had been ending booking calls with a polite instruction to ring if plans changed. The owner had her turn it into a question, asking whether the caller would ring if plans changed, and then wait for the answer. Callers said yes. Having given their word, far fewer of them simply failed to appear.
+An illustration he uses, in later editions of the book and in other writing, is a restaurant owner troubled by reservations that never turned up. The receptionist had been ending booking calls with a polite instruction to ring if plans changed. The owner had her turn it into a question, asking whether the caller would ring if plans changed, and then wait for the answer. Callers said yes. Having given their word, far fewer of them simply failed to appear.
 
 One sentence, changed from a request into a question, with a pause. It is an elegant result, and it is one layer of what a local business needs.
 
 ## The Upgrade
 
-The restaurant took bookings by phone and had a queue of diners to fill gaps. Today most appointments are booked online with no conversation, life intervenes between booking and visit, and a missed 90-minute slot costs far more than a missed table. The upgrade is a stack of five layers, each catching what the last one lets through.
+The restaurant took bookings by phone, so a person could ask the question and hear the answer. Today many appointments are booked online with no conversation, life intervenes between booking and visit, and a missed 90-minute slot with a named practitioner is hard to refill at short notice. The upgrade is a stack of five layers, each catching what the last one lets through.
 
 **Layer 1: A confirmation that asks for a reply.** A message that says "you are booked" asks for nothing. Ask for the commitment:
 

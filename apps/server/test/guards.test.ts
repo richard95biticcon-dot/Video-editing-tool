@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { streamSSE } from 'hono/streaming';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {
@@ -62,6 +63,14 @@ const probe: ServerModule = {
     });
     app.route('/api/probe/sub', sub);
     app.post('/api/probe/limited', ctx.rateLimit({ name: 'probe.limited', limit: 2, windowMs: 60_000 }), (c) => ok(c, {}));
+    // A streamed answer (the AI coach): validate and authorize first, then stream server-sent events.
+    app.post('/api/probe/stream', requireAuth, async (c) => {
+      const { words } = await parseBody(c, z.object({ words: z.array(z.string()).min(1) }));
+      return streamSSE(c, async (stream) => {
+        for (const word of words) await stream.writeSSE({ event: 'delta', data: JSON.stringify({ text: word }) });
+        await stream.writeSSE({ event: 'done', data: JSON.stringify({ words: words.length }) });
+      });
+    });
   },
 };
 
@@ -228,6 +237,39 @@ describe('validation and the response envelope', () => {
     expect(denied.headers.get('x-content-type-options')).toBe('nosniff');
     expect(denied.headers.get('access-control-allow-origin')).toBe('capacitor://localhost');
     expect(denied.headers.get('access-control-allow-credentials')).toBe('true');
+  });
+});
+
+describe('streamed responses', () => {
+  it('streams server-sent events uncompressed, after the usual auth and validation', async () => {
+    t = createTestApp({ modules: [probe] });
+    const member = await t.signUp();
+
+    expect((await t.anon.post('/api/probe/stream', { words: ['a'] })).error?.code).toBe('unauthorized');
+    const invalid = await member.post('/api/probe/stream', { words: [] });
+    expect(invalid.status).toBe(400);
+    expect(invalid.error?.code).toBe('bad_request');
+
+    const res = await member.raw('POST', '/api/probe/stream', { body: { words: ['Hello', 'there'] }, headers: { 'Accept-Encoding': 'gzip' } });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/event-stream');
+    expect(res.headers.get('content-encoding')).toBeNull();
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    const events = (await res.text())
+      .split('\n\n')
+      .filter(Boolean)
+      .map((frame) => {
+        const lines = frame.split('\n');
+        return {
+          event: lines.find((line) => line.startsWith('event: '))?.slice(7),
+          data: JSON.parse(lines.find((line) => line.startsWith('data: '))?.slice(6) ?? 'null') as unknown,
+        };
+      });
+    expect(events).toEqual([
+      { event: 'delta', data: { text: 'Hello' } },
+      { event: 'delta', data: { text: 'there' } },
+      { event: 'done', data: { words: 2 } },
+    ]);
   });
 });
 

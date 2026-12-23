@@ -33,11 +33,11 @@ In *Playing to Win*, A.G. Lafley and Roger Martin describe strategy as a cascade
 
 A how-to-win that needs a capability you cannot build sends you back up to pick a different playing field.
 
-Martin also offers a way to end arguments about options. Rather than debating which option is right, ask what would have to be true for each option to be a good one.
+Martin also offers a way to end arguments about options. Rather than debating which option is right, ask what would have to be true for each option to be a good one. His process then has the team pick out the conditions it doubts most and test those first.
 
 ## The Upgrade
 
-The cascade was written for a consumer-goods corporation. Two things go wrong when a marketing lead or a small-business owner borrows it: the page fills with corporate-sounding sentences nobody can act on, and the assumptions stay in people's heads. Fix both.
+Lafley and Martin say the cascade works at any level of an organisation, but most of their examples come from a consumer-goods corporation. Two things tend to go wrong when a marketing lead or a small-business owner borrows it: the page fills with corporate-sounding sentences nobody can act on, and the assumptions stay in people's heads. The four steps below fix both, and give Martin's test-the-doubtful-condition step a score and a budget rule.
 
 **1. Translate each box into a marketing-sized question.**
 

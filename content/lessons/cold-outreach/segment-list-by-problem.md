@@ -22,7 +22,7 @@ There are two ways to make a cold message feel written for its reader. You can r
 
 ## The Baseline
 
-In *Gap Selling*, Keenan argues that people do not buy products; they buy a change. A buyer has a **current state** containing a specific problem and the effects of that problem, and a **desired future state** in which it is gone. The distance between the two is the gap, and the size of that gap is what gives a purchase its value and its urgency. No gap, no sale.
+In *Gap Selling*, Keenan argues that people do not buy products; they buy a change. A buyer has a **current state** containing a specific problem and the effects of that problem, and a **desired future state** in which it is gone. The distance between the two is the gap, and the size of that gap is what gives a purchase its value and its urgency. Where there is no gap, there is nothing to sell.
 
 The consequence for a seller is that the work begins with the problem. Before talking about a product, you need to understand what is going wrong for the buyer today, what it is costing them, and what they would rather have.
 

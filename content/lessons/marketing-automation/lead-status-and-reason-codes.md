@@ -22,7 +22,7 @@ Lifecycle stage answers "what is this person to us?" Lead status answers "what i
 
 ## The Baseline
 
-HubSpot's CRM ships with two distinct contact properties, and the convention has spread well beyond that product. **Lifecycle stage** describes the relationship as a whole: subscriber, lead, qualified lead, opportunity, customer. It moves slowly and mostly forward. **Lead status** describes the progress of sales outreach on a lead that has been handed over: not yet touched, being worked, reached, parked, ruled out. It can change several times in a week.
+HubSpot's CRM keeps two distinct contact properties, and the same separation is common in other CRMs. **Lifecycle stage** describes the relationship as a whole, with values such as subscriber, lead, qualified lead, opportunity and customer. It moves slowly and mostly forward. **Lead status** describes the progress of sales outreach on a lead that has been handed over: not yet touched, being worked, reached, parked, ruled out. It can change several times in a week.
 
 The separation matters because the two questions have different owners and different clocks. Marketing cares that 200 people are at the qualified stage. A sales manager cares that 60 of those have never been called. One field cannot show both without turning into a list of fifteen hybrid values nobody uses consistently.
 

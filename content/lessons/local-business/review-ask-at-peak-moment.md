@@ -11,7 +11,7 @@ objectives:
   - "Write a two-sentence ask and set up a one-tap link that any team member can use"
   - "Track asks made and reviews per hundred customers while staying inside platform and consumer-protection rules"
 builds_on:
-  - "Daniel Kahneman — the peak-end rule: experiences are remembered by their most intense moment and their ending"
+  - "Daniel Kahneman — the peak-end rule: experiences are remembered largely by their most intense moment and their ending"
 tags: ["reviews", "peak-end-rule", "review-requests", "local-reputation", "team-scripts"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ Most local businesses ask for reviews at the worst possible time: days later, by
 
 ## The Baseline
 
-Daniel Kahneman and his research collaborators found that people do not judge an experience by averaging every minute of it. Memory keeps two snapshots: the most intense point (the peak) and the way it finished (the end). This pattern is known as the peak-end rule.
+Daniel Kahneman and his research collaborators found that people do not judge an experience by averaging every minute of it. Remembered judgments lean heavily on two points: the most intense one (the peak) and the way it finished (the end). This pattern is known as the peak-end rule.
 
-For a service business the implication is practical. A customer who waited ten minutes, then got a brilliant result and a warm goodbye, will remember the result and the goodbye. The feeling that produces a generous review is concentrated in a short window, and it is strongest while it is happening.
+For a service business the implication is practical. A customer who waited ten minutes, then got a brilliant result and a warm goodbye, will mostly remember the result and the goodbye. The feeling that produces a generous review is concentrated in a short window, and it is strongest while it is happening.
 
 ## The Upgrade
 
@@ -48,7 +48,7 @@ The link opens the review form directly: a QR code on a card at the handover poi
 
 ### The line you do not cross
 
-Major review platforms prohibit, and consumer-protection regulators in many countries act against, three shortcuts. This is educational, not legal advice, and rules differ by country and platform, so read the current policy of each platform you use.
+Major review platforms generally prohibit three shortcuts, and consumer-protection regulators in a number of countries act against misleading versions of them. Policies are not identical: at least one large platform discourages asking for reviews at all. This is educational, not legal advice, and rules differ by country and platform, so read the current policy of each platform you use.
 
 | Shortcut | Why it is out | Do this instead |
 | --- | --- | --- |

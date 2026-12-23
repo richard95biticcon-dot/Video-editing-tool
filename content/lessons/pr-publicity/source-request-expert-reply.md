@@ -24,13 +24,13 @@ When a reporter publicly asks for a source, the story already exists and the onl
 
 Peter Shankman started Help a Reporter Out, usually shortened to HARO, in 2008. The model is simple. Reporters submit a query describing the story, the kind of source they need and their deadline. Queries are sent out to subscribers. Anyone qualified can reply directly with an answer.
 
-The arrangement helps both sides. Reporters reach sources beyond their own contacts, and a small business with real expertise can be quoted without having a relationship with the outlet. Shankman's rules for sources were plain: answer only requests you are qualified for, stay on topic and respect the deadline.
+The arrangement helps both sides. Reporters reach sources beyond their own contacts, and a small business with real expertise can be quoted without having a relationship with the outlet. The service's best-known rule for sources was plain: answer what the reporter asked and never pitch something off topic. Replying only when you are qualified, and before the deadline, follows from the same idea.
 
 The model outlived its original form. Services built on it have been sold, renamed, closed and relaunched, and reporters also post requests on social platforms and through paid databases. This lesson teaches the durable skill and leaves the choice of service to you.
 
 ## The Upgrade
 
-The original model assumed that replying took effort, which kept volume manageable. That is no longer true. Anyone can generate a fluent 300-word answer to any query in seconds, so request channels fill with replies that sound competent and say nothing a reporter could not have written alone. Many reporters now state in their requests that machine-written answers will be discarded.
+The original model assumed that replying took effort, which kept volume manageable. That is no longer true. Anyone can generate a fluent 300-word answer to any query in seconds, so request channels fill with replies that sound competent and say nothing a reporter could not have written alone. Some reporters now state in their requests that machine-written answers will be discarded.
 
 Your advantage is the one thing a generated answer cannot have: experience. The upgrade is a way to make that visible quickly.
 
@@ -80,7 +80,7 @@ Log every reply and count **placements per ten replies**. If the figure is zero 
 
 1. **Choose your channels.** Pick one or two places where reporters in your field post requests, and set alerts for a handful of keywords.
 2. **Prepare your signature block** with credential, contact details and profile so it is ready to paste.
-3. **Check requests at fixed times,** for example morning and mid-afternoon, since early replies are more likely to be read.
+3. **Check requests at fixed times,** for example morning and mid-afternoon, since early replies tend to stand a better chance of being read.
 4. **Run the four triage checks** on each relevant request. Expect to skip most of them.
 5. **Write the reply** with the template. Cut until it is under 150 words.
 6. **Log it:** date, outlet, topic, minutes spent, and later whether it was used.

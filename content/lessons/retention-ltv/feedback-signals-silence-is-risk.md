@@ -11,7 +11,8 @@ objectives:
   - "Add one question that surfaces customers who have already thought about leaving"
   - "Sort customers by stated score and actual usage, with non-responders treated as their own group"
 builds_on:
-  - "Fred Reichheld — The Ultimate Question: the Net Promoter question and closing the loop with detractors"
+  - "Fred Reichheld — The Ultimate Question: the Net Promoter question"
+  - "Fred Reichheld and Rob Markey — The Ultimate Question 2.0: closing the loop with customers who give low scores"
 tags: ["customer-feedback", "net-promoter", "closing-the-loop", "churn-signals", "non-response"]
 updated: "2026-12"
 ---
@@ -25,14 +26,15 @@ dashboard.
 
 ## The Baseline
 
-In *The Ultimate Question*, Fred Reichheld proposed asking customers a single question: how likely are you to
-recommend us to a friend or colleague, on a scale from 0 to 10. Those answering 9 or 10 are **promoters**, 7 or 8
-are **passives**, and 0 to 6 are **detractors**. Subtract the percentage of detractors from the percentage of
-promoters and you have the Net Promoter Score.
+In *The Ultimate Question*, Fred Reichheld set out the case for asking customers a single question: how likely
+are you to recommend us to a friend or colleague, on a scale from 0 to 10. Those answering 9 or 10 are
+**promoters**, 7 or 8 are **passives**, and 0 to 6 are **detractors**. Subtract the percentage of detractors from
+the percentage of promoters and you have the Net Promoter Score.
 
-Reichheld was clear that the number is the smaller half of the system. The other half is **closing the loop**:
-someone contacts customers who gave low scores, learns what went wrong and puts it right, and the organization
-learns from the pattern. A score that is collected and reported but never acted on has done nothing for anyone.
+The number was never meant to stand alone. The revised edition, *The Ultimate Question 2.0*, written with Rob
+Markey, puts the weight on **closing the loop**: someone contacts customers who gave low scores, learns what went
+wrong and puts it right, and the organization learns from the pattern. A score that is collected and reported but
+never acted on has done nothing for anyone.
 
 ## The Upgrade
 

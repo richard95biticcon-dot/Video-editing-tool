@@ -71,18 +71,18 @@ Buyer's words | Big 5 subject | Typed query | Demand? | Top of page | Verdict | 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Northgate Heat Pumps installs home heat pumps in a region with hard winters. The two salespeople list 12 questions from last month's quotes. Six of them:
+*Hypothetical business; details are illustrative.* Kestrel Ridge Solar installs rooftop solar panels and home batteries across one region. The two salespeople list 12 questions from last month's quotes. Six of them:
 
 | Buyer's words | Typed query | What the results page showed | Verdict |
 | --- | --- | --- | --- |
-| "What's this going to run me for a house my size?" | heat pump installation cost [region] | National cost guides for the generic query; with the region added, two thin installer pages and a forum thread | Rank |
-| "Do these even work when it's properly cold?" | do heat pumps work below freezing | Autocomplete and a long "people also ask" list; a brief instant answer, but forum threads ranking beneath it | Rank |
-| "Should I just replace the gas furnace like for like?" | heat pump vs gas furnace cold climate | Clear demand; large publishers on the generic query, weaker pages once "cold climate" is added | Rank |
-| "How are you different from the other firm that quoted?" | Northgate vs [local competitor] | No autocomplete, no relevant results | Sales use only |
-| "Which brands are actually the good ones?" | best cold climate heat pump brands | Strong demand, but review publishers and manufacturers hold every top spot | Sales use only; re-check in six months |
-| "Can the outdoor unit be painted to match my siding?" | — | Asked once, not part of the buying decision | Skip |
+| "What's this going to run me for a roof my size?" | solar panel installation cost [region] | National cost guides for the generic query; with the region added, two thin installer pages and a forum thread | Rank |
+| "Is it even worth it with a north-facing roof?" | are solar panels worth it north facing roof | Autocomplete and a long "people also ask" list; a brief instant answer, but forum threads ranking beneath it | Rank |
+| "Should I get the battery now or add it later?" | add battery to solar later vs now | Clear demand; one manufacturer page, an old blog post and two community threads | Rank |
+| "How are you different from the other firm that quoted?" | Kestrel Ridge vs [local competitor] | No autocomplete, no relevant results | Sales use only |
+| "Which panel brands are actually the good ones?" | best solar panel brands | Strong demand, but review publishers and manufacturers hold every top spot | Sales use only; re-check in six months |
+| "Can the inverter go in a different colour box?" | — | Asked once, not part of the buying decision | Skip |
 
-Across all 12 questions the split is five rank, five sales use only, two skip. Northgate now has five SEO projects instead of twelve. The five sales-use pages are short and sent by email before the site visit. The brand comparison includes brands Northgate does not install; a best-of list naming only your own stock is an advert.
+Across all 12 questions the split is five rank, five sales use only, two skip. Kestrel Ridge now has five SEO projects instead of twelve. The five sales-use pages are short and sent by email before the site survey. The brand comparison includes brands Kestrel Ridge does not install; a best-of list naming only your own stock is an advert.
 
 ## Common Mistakes
 

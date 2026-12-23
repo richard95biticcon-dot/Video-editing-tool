@@ -28,7 +28,7 @@ One of his best-known findings is the **transition zone**, the first few steps i
 
 ## The Upgrade
 
-Underhill studied shops, mostly large ones. Two things are missing for a clinic, a studio, a workshop or a cafe. First, the visit begins long before the door: on the road, at the sign, in the car park. Second, a small owner has no research team, so the method must be something one person can do with a clipboard.
+Underhill's research was done largely for retail chains and other big operators, with teams of trained observers. A clinic, a studio, a workshop or a cafe needs two adjustments. First, the audit has to start well before the door: on the road, at the sign, in the car park. Second, a small owner has no research team, so the method must be something one person can do with a clipboard.
 
 ### The seven-point walk-through
 

@@ -22,14 +22,14 @@ Earned media is coverage you did not pay for and do not control: an article, a n
 
 ## The Baseline
 
-In *Spin Sucks*, Gini Dietrich lays out the PESO model. It sorts communications into four types:
+In *Spin Sucks*, Gini Dietrich lays out the PESO model. It extends the older split of paid, owned and earned media by adding shared media, and sorts communications into four types:
 
 - **Paid:** attention you buy, such as ads and sponsored placements.
-- **Earned:** attention others give you, such as press coverage and reviews.
+- **Earned:** attention others give you, such as press coverage and mentions by independent writers.
 - **Shared:** attention that moves through social platforms and communities.
 - **Owned:** channels you control, such as your website, email list and blog.
 
-Her argument is that the four work best together. A piece of coverage does more when you also publish it on your own site, share it, and put a small budget behind it. PR people who only chase press, she argues, leave most of the value unused.
+Her argument is that the four work best together. A piece of coverage does more when you also publish it on your own site, share it, and put a small budget behind it. PR people who only chase press, she argues, leave much of the value unused.
 
 ## The Upgrade
 

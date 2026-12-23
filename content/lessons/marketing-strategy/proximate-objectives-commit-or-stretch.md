@@ -29,7 +29,7 @@ Rumelt adds that the more uncertain and fast-moving the situation, the closer th
 
 ## The Upgrade
 
-Rumelt gives the principle and leaves two practical gaps. He offers no quick test for "close enough", and he does not deal with what happens to ambition once everything is feasible. Teams that only set safe objectives stop reaching. Teams that only set bold ones cannot forecast.
+Rumelt gives the principle and leaves two practical gaps. He offers no quick test for "close enough", and because his subject is feasibility, he says little about how to carry a deliberate reach alongside it. Teams that only set safe objectives stop reaching. Teams that only set bold ones cannot forecast.
 
 John Doerr's *Measure What Matters* covers the second gap. In the OKR practice he describes, **committed** objectives are ones the team agrees will be achieved in full, with resources and schedules adjusted to make sure. **Aspirational** objectives are deliberate reaches where falling short is expected and acceptable. The trouble starts when nobody says which is which. Combine the two ideas into three tools.
 

@@ -26,7 +26,7 @@ Jon Benson's VSL formula begins with what he calls the snap suggestion: a brief 
 
 ## The Upgrade
 
-The baseline tells you to seize attention. It does not tell you what you are allowed to seize it with, and many VSL openings filled that gap with teases about a secret, a warning that the video may be taken down, or a strange trick the video never clearly reveals. Viewers have now seen thousands of those lines. Many treat them as a signal to leave, and the ones who stay feel cheated when the secret turns out to be a product.
+Stated that briefly, the step tells you to seize attention, not what you may seize it with, and many VSL openings on the web have filled that gap with teases about a secret, a warning that the video may be taken down, or a strange trick the video never clearly reveals. Viewers have now seen thousands of those lines. Many treat them as a signal to leave, and the ones who stay feel cheated when the secret turns out to be a product.
 
 Here is an opening that works because it is specific, with a test and two numbers to keep it honest.
 

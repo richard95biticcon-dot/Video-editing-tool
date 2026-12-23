@@ -22,11 +22,11 @@ A lead score answers two different questions: could this person ever buy from us
 
 ## The Baseline
 
-Marketo's *Definitive Guide to Lead Scoring* gave most marketing teams their vocabulary for this. It separates **explicit** scoring from **implicit** scoring. Explicit data is what you know about who the lead is: job title, company size, industry, location, budget. Implicit data is what you observe them doing: pages visited, emails clicked, webinars attended, forms filled in.
+Marketo's *Definitive Guide to Lead Scoring* gave many marketing teams their vocabulary for this. It separates **explicit** scoring from **implicit** scoring. Explicit data is what you know about who the lead is: job title, company size, industry, location, budget. Implicit data is what you observe them doing: pages visited, emails clicked, webinars attended, forms filled in.
 
 The guide's lasting contribution is the insistence that both kinds matter. Demographics alone pass along perfect-looking companies that have no interest. Behavior alone passes along anyone curious. A scoring model has to look at both, and sales and marketing have to agree on what the points mean.
 
-In practice, most automation tools then put both kinds of points into one field and compare the total with a threshold.
+In practice, many teams then add both kinds of points into one field and compare the total with a threshold.
 
 ## The Upgrade
 
@@ -39,7 +39,7 @@ Sales gets the student. The director waits in a nurture sequence. After a few we
 
 The fix has three parts.
 
-**1. Keep two grades, never a sum.** Store fit as a letter (A, B, C, D) and intent as a number (1 to 4, with 1 the hottest). A lead is an "A3" or a "C1". Nobody can read "A3" as the same thing as "C1", which is the whole point.
+**1. Keep two grades, never a sum.** Store fit as a letter (A, B, C, D) and intent as a number (1 to 4, with 1 the hottest). A lead is an "A3" or a "C1". Nobody can read "A3" as the same thing as "C1", which is the whole point. The grid itself is an existing convention that several automation vendors describe: a letter for fit and a number for engagement. What this lesson adds is how to fill it and what to do with each cell.
 
 **2. Build the fit list from evidence, not from a brainstorm.** Pull your last twenty won deals and write down the traits they share. A trait earns a place on the fit list only if at least fourteen of the twenty have it *and* you can know it early from a form answer or a CRM field. Three to five traits is enough. Then check your last twenty lost or disqualified leads: a trait that is just as common there does not separate anyone and comes off the list.
 

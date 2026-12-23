@@ -13,7 +13,8 @@ objectives:
 builds_on:
   - "Byron Sharp — How Brands Grow: brands grow mainly by reaching all buyers of the category, including light and occasional ones"
   - "Philip Kotler — target marketing: choose segments and tailor the marketing to them"
-  - "Mark Ritson — bothism: marketers need both mass marketing and targeting, not one or the other"
+  - "Les Binet and Peter Field — The Long and the Short of It: long-term brand building and short-term sales activation work differently, and a brand needs both"
+  - "Mark Ritson — bothism and two-speed targeting: mass reach for long-term brand building, tight segments for short-term activation"
 tags: ["targeting", "reach", "brand-building", "activation", "media-planning"]
 updated: "2026-12"
 ---
@@ -28,11 +29,11 @@ Byron Sharp's *How Brands Grow* challenged the habit of targeting narrowly. His 
 
 Philip Kotler's target marketing points the other way. Segments differ, resources are limited, so pick the groups you can serve best and shape the marketing for them.
 
-Mark Ritson's position, which he calls bothism, is that this is a false fight. Marketers need mass reach and targeting, just as they need long-term brand building and short-term sales activation. The skill is in assigning each approach to the job it suits.
+Mark Ritson's position, which he calls bothism, is that this is a false fight. He builds on Les Binet and Peter Field's research into long-term brand building and short-term sales activation, and describes his own approach as two-speed: build the brand with mass reach across the category, and use tight targeting for the work meant to sell now.
 
 ## The Upgrade
 
-Bothism settles the argument but leaves the practical question open: how broad, for which work, on what budget? The two-speed rule answers it.
+Ritson's two-speed answer settles the argument but leaves the practical question open: how broad, exactly, on what budget? Written out as a rule, with a decision table and a presence check added, it becomes something you can plan with.
 
 ### Two speeds, two audiences
 
@@ -76,7 +77,7 @@ Narrow in this order: first by geography, then by channel or context, and only l
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Harrow and Finch is an independent optician with three shops in neighbouring towns, inside a metro area of 900,000 adults. Most people replace glasses every two to three years, so the cycle is long. The annual marketing budget is $90,000, of which $45,000 is set aside for long-term work.
+*Hypothetical business; all figures are illustrative.* Harrow and Finch is an independent optician with three shops in neighbouring towns, inside a metro area of 900,000 adults. Its customers typically replace glasses every two to three years, so the cycle is long. The annual marketing budget is $90,000, of which $45,000 is set aside for long-term work.
 
 The agency proposes a metro-wide campaign aimed at "style-conscious women aged 35 to 54". That is narrow by person and broad by geography: the reverse of the rule.
 

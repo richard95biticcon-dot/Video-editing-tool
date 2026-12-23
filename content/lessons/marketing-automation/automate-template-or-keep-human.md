@@ -28,7 +28,7 @@ Applied to follow-up, the lesson is plain. "We always call new inquiries back" i
 
 ## The Upgrade
 
-Gerber tells you to systematize. He does not tell you what form each system should take, and in follow-up that choice is the whole game. Automate the wrong task and a grieving customer gets a cheerful robot. Keep the wrong task human and forty leads a month wait for someone to find time.
+Gerber tells you to systematize. He was not writing about follow-up tools, so which form each follow-up system should take is left to you, and in follow-up that choice is the whole game. Automate the wrong task and a grieving customer gets a cheerful robot. Keep the wrong task human and forty leads a month wait for someone to find time.
 
 There are three forms, not two:
 

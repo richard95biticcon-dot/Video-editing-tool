@@ -27,7 +27,7 @@ Dan Kennedy has argued for decades that one is the most dangerous number a busin
 
 Alex Hormozi makes the opposite case in *$100M Leads*. A beginner who works four channels at once does each of them badly. His sequence is to pick one, do more of it, get better at it, and only then add something new. Depth produces skill, and skill produces leads.
 
-Kennedy is describing risk. Hormozi is describing focus. Neither tells you when to switch from one concern to the other.
+Kennedy is describing risk. Hormozi is describing focus. Neither gives you a measurable trigger for moving from one concern to the other.
 
 ## The Upgrade
 

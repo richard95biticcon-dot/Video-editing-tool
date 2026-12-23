@@ -32,7 +32,7 @@ Philip Kotler's *Marketing Management* describes four common ways companies set 
 | Competitive-parity | Match what rivals appear to spend | Assumes rivals know what they are doing and share your goals |
 | Objective-and-task | Define objectives, list the tasks needed, cost the tasks | Demands that you understand how spending connects to results |
 
-Kotler presents the fourth as the most logical, because it is the only one that begins with what you want to happen.
+Kotler's textbooks favour the fourth: it is the only one that begins with what you want to happen, and it forces you to spell out how you think spending leads to results.
 
 Peter Pyhrr's zero-based budgeting pushes in the same direction from the finance side. Nothing is carried forward automatically. Each activity must be justified as if it were new, so last year's spending earns no right to continue.
 

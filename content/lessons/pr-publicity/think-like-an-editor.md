@@ -52,7 +52,7 @@ The last line keeps you honest: if you cannot list three recent pieces, you do n
 
 ### Change 2: update the picture for who is writing now
 
-Many newsrooms employ fewer people than they once did, more work is commissioned from freelancers, and many respected writers now publish under their own name on newsletters and similar platforms. Each has a different job, so each needs something different from you.
+Many newsrooms employ fewer people than they once did, many outlets lean on freelancers, and many respected writers now publish under their own name on newsletters and similar platforms. Each has a different job, so each needs something different from you.
 
 | Type | Their real constraint | What to send |
 | --- | --- | --- |

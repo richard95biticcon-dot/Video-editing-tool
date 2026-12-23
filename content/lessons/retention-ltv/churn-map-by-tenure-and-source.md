@@ -11,7 +11,8 @@ objectives:
   - "Read early, mid-life and late clusters as different problems that need different fixes"
   - "Report discount-led and incentive-led cohorts separately so they do not distort the overall churn figure"
 builds_on:
-  - "Established subscription practice, also taught by Alex Hormozi: churn concentrates at predictable checkpoints in the customer's life"
+  - "Established subscription practice: churn concentrates at predictable checkpoints in the customer's life"
+  - "Alex Hormozi — retention teaching: get new customers to an early activation point"
 tags: ["churn-map", "cohorts", "acquisition-source", "churn-diagnosis", "discounting"]
 updated: "2026-12"
 ---
@@ -26,12 +27,13 @@ had been with you and how they arrived, so you can see which leak you are lookin
 
 People who run subscriptions and memberships have long observed that cancellations are not spread evenly over
 time. They bunch around certain moments: the end of a trial or first billing, the end of an initial commitment,
-a renewal date, the point where the novelty has worn off. Alex Hormozi teaches the same idea in his retention
-material: find the checkpoints where customers tend to drop, and put your effort just before each one instead of
-spreading it thinly across the whole customer life.
+a renewal date, the point where the novelty has worn off. The usual advice follows: find the checkpoints where
+customers tend to drop, and put your effort just before each one instead of spreading it thinly across the whole
+customer life. Alex Hormozi makes a related point in his retention teaching: find the activation point, the early
+action or result that customers who stay tend to reach, and concentrate on getting new customers there.
 
-It is good advice, and it leaves two gaps. It assumes the checkpoints are the same for everyone, and it tells you
-when people leave without telling you why.
+It is good advice, and the checkpoint view leaves two gaps. It is easy to assume the checkpoints are the same for
+everyone, and it tells you when people leave without telling you why.
 
 ## The Upgrade
 

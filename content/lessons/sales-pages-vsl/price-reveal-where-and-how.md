@@ -22,17 +22,19 @@ A price is never judged alone. The buyer weighs it against whatever number is al
 
 ## The Baseline
 
-In *The Ultimate Sales Letter*, Dan Kennedy treats price as something to be presented, not just stated. He describes several ways to make a number feel smaller:
+In *The Ultimate Sales Letter*, Dan Kennedy treats price as something to be presented, not just stated. Among the ways he describes to make a number feel smaller:
 
 - **Compare it with a different kind of expense**, so the buyer measures your product against something larger or more familiar than a direct competitor.
 - **Show the worth of the parts**, so the whole looks like a saving against the sum.
-- **Break it into small units**, such as the cost per day or per use.
+- **State it in instalments**, so the reader meets a smaller figure than the lump sum.
+
+Breaking a price into a cost per day or per use is a close cousin of that last one and is common direct-response practice.
 
 The principle underneath is sound: people need a frame before a number means anything.
 
 ## The Upgrade
 
-Kennedy's techniques tell you how to dress the price. They do not tell you where it goes, and used carelessly they produce comparisons nobody believes, such as measuring a four-figure programme against a daily coffee. Two tools fix that.
+These techniques tell you how to dress the price. On their own they do not settle where it goes, and used carelessly they produce comparisons nobody believes, such as measuring a four-figure programme against a daily coffee. Two tools fix that.
 
 ### Tool 1: the placement rule
 
@@ -64,7 +66,7 @@ Step 2 replaces the unrelated-expense comparison. The test: **would this buyer, 
 ### The honesty line
 
 - Alternatives are described fairly, including what they do well.
-- Per-day or per-use breakdowns appear only next to the full price, never instead of it.
+- Instalment, per-day or per-use figures appear only next to the full price, never instead of it.
 - Everything the buyer will pay, including setup, shipping, taxes where known and renewals, is visible before the order form.
 
 ## How to Apply It

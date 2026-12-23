@@ -22,7 +22,7 @@ Most automation failures are not exotic. They are a blank first name, a link to 
 
 ## The Baseline
 
-In *The Checklist Manifesto*, surgeon Atul Gawande separates two kinds of failure. One comes from not knowing enough. The other comes from failing to apply what you know, and in complex work it is the more common of the two, even among experts. Experience does not protect against it, because the missed step is usually boring and usually fine.
+In *The Checklist Manifesto*, surgeon Atul Gawande separates two kinds of failure. One comes from not knowing enough. The other comes from failing to apply what you know, and in complex modern work, he argues, it has become the bigger problem, even among experts. Experience does not protect against it, because the missed step is usually boring and usually fine.
 
 Drawing on aviation and surgery, he argues for checklists that are short, precise and used at defined pause points, moments where work stops until the list is done. A good checklist does not explain how to do the job. It covers only the few steps that are both easy to miss and costly when missed, and it is tested in real use and revised.
 
@@ -34,7 +34,7 @@ Gawande tells you what a good checklist looks like. He cannot give you the one f
 
 First create **test contacts, one per branch**. If the automation splits on "existing customer: yes or no" and then on "has phone number: yes or no", you need four. Use addresses you control, name them so they are obvious (for example `QA-NoPhone-Customer`), and exclude them from reporting. Include one deliberately incomplete contact with no first name and no company.
 
-Then run eight checks. This is a do-then-confirm list: build as usual, stop, confirm each line.
+Then run eight checks. This is the kind Gawande calls a do-confirm list: build as usual, stop, confirm each line.
 
 | # | Check | Pass means |
 | --- | --- | --- |

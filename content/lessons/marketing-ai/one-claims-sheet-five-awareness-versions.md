@@ -22,7 +22,7 @@ When you ask AI for five versions of a message, you also get five chances for th
 
 ## The Baseline
 
-In *Breakthrough Advertising*, Eugene Schwartz taught that the right opening for an ad depends on how much the prospect already knows. He described five levels of awareness:
+In *Breakthrough Advertising*, Eugene Schwartz taught that the right opening for an ad depends on how much the prospect already knows. He described five levels of awareness, working down from the most aware prospect to the least. They are listed here in the opposite order, under the short labels copywriters commonly use for them today:
 
 - **Unaware** — does not yet recognise the problem.
 - **Problem aware** — feels the problem, does not know solutions exist.
@@ -34,7 +34,7 @@ The more aware the reader, the more directly you can lead with the product and t
 
 ## The Upgrade
 
-Schwartz wrote each version by hand, with the facts in his head. A model has no such anchor. Asked to make copy more compelling for a cold audience, it tends to make the promise bigger. Asked to reassure a sceptical one, it tends to produce proof — a review count, a study, a customer story — whether or not you have any. Each version reads well on its own. The problem only shows when you lay them side by side and find that five audiences have been told five slightly different things.
+A copywriter writing each version by hand works from one set of facts about the product. A model has no such anchor. Asked to make copy more compelling for a cold audience, it tends to make the promise bigger. Asked to reassure a sceptical one, it tends to produce proof — a review count, a study, a customer story — whether or not you have any. Each version reads well on its own. The problem only shows when you lay them side by side and find that five audiences have been told five slightly different things.
 
 The fix has three parts.
 

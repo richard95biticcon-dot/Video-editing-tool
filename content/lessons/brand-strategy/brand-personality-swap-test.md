@@ -34,7 +34,7 @@ The work gave marketers a shared vocabulary and a way to measure how a brand is 
 
 ## The Upgrade
 
-Teams turn the five dimensions into a workshop exercise: pick the words that feel like us. Everyone picks the nice ones. The result describes the whole category, and with AI drafting tools defaulting to the same pleasant, competent register, sameness now arrives without effort.
+Teams turn the five dimensions into a workshop exercise: pick the words that feel like us. Everyone picks the nice ones. The result describes the whole category, and with AI drafting tools tending to default to the same pleasant, competent register, sameness now arrives without effort.
 
 Fix it in two moves.
 

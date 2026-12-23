@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Stop asking strangers to call you back. Hardly anyone returns a call from a number they do not know, but many people do glance at a voicemail or its transcript, and almost all of them read email. Use the voicemail to make one email stand out from the rest of the inbox, and count replies to that email as the result.
+Stop asking strangers to call you back. Few buyers return a call from a number they do not know, but a voicemail or its transcript often still gets a glance, and an email is far easier for them to answer. Use the voicemail to make one email stand out from the rest of the inbox, and count replies to that email as the result.
 
 ## The Baseline
 
@@ -35,7 +35,7 @@ The principles underneath are worth keeping: be brief, say who you are, state a 
 
 ## The Upgrade
 
-The framework is built around one outcome, the callback, and devotes two of five steps to reciting a phone number. That made sense when the number had to be written down. Now phones show the caller's number, many transcribe the message, and buyers are wary of ringing unknown numbers back. A voicemail judged on callbacks will look like a failure almost every time, so people stop leaving them and lose a touch that still gets heard.
+The five steps are built to earn a callback, and two of them are spent reciting a phone number. That made sense when the number had to be written down. Now phones show the caller's number, many transcribe the message, and buyers are wary of ringing unknown numbers back. Blount also values a voicemail for the familiarity it builds when nobody rings back, and this lesson leans on that second purpose. A voicemail judged only on callbacks will look like a failure most of the time, so people stop leaving them and lose a touch that still gets heard.
 
 Change the job. The voicemail becomes a **pointer** to an email that arrives minutes later. This pairing is widely known in outbound as the double tap.
 
@@ -77,7 +77,7 @@ The subject must match word for word. The first line connects the two touches so
 
 ### The measurement
 
-Callbacks will stay close to zero; ignore them. Split a segment in two:
+Callbacks will be rare; do not judge by them. Split a segment in two:
 
 ```text
 Reply rate (double tap) = replies / emails sent after a voicemail
@@ -119,7 +119,7 @@ He alternates the 120 names: 60 get the call, voicemail and email; 60 get the em
 
 ## Common Mistakes
 
-- **Judging by callbacks.** You will conclude voicemail is dead and drop a touch that was working. Measure email replies.
+- **Judging by callbacks.** You will conclude voicemail is dead and drop a touch that may be working. Measure email replies.
 - **Being vague to provoke curiosity.** Withholding your company or purpose so they ring back is a trick, and it sours the first conversation. Say who you are and why.
 - **Sending the email an hour later.** The link between the two is lost. Draft first, send within minutes.
 - **A subject line that differs from what you said.** They will not find it. Match it exactly.

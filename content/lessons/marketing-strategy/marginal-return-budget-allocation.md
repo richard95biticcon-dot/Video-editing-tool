@@ -29,7 +29,7 @@ Two long-established ideas sit under this lesson.
 
 **The equimarginal principle.** Economics teaches that a fixed resource is best divided when the return on the last unit is the same in every use. If the last dollar in channel A returns less than the last dollar in channel B, moving a dollar from A to B raises the total. You keep moving until the margins meet.
 
-Large advertisers estimate these curves with marketing mix models, statistical models that relate sales to spend across channels over time. Those need years of data and specialist skill.
+Large advertisers estimate these curves with marketing mix models, statistical models that relate sales to spend across channels over time. Those typically need years of data and specialist skill.
 
 ## The Upgrade
 

@@ -11,7 +11,7 @@ objectives:
   - "Build a three-part demonstration block for software, a service or an information product"
   - "Compare purchase rates for visitors who engaged with the demonstration and those who did not, and read the result with care"
 builds_on:
-  - "Claude Hopkins — Scientific Advertising: samples and demonstration outperform argument"
+  - "Claude Hopkins — Scientific Advertising: the product is its own best salesperson, so let people sample it"
   - "Frank Kern: results in advance, helping the prospect get a small result before they buy"
 tags: ["demonstration", "proof", "results-in-advance", "sales-page", "measurement"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ When a visitor sees the product do the thing you promise, you no longer need the
 
 ## The Baseline
 
-Claude Hopkins made the case in *Scientific Advertising* a century ago. He argued that a product sells itself better than any description of it can, and that letting people sample it wins customers whom argument would never reach. He favoured advertising that showed what a product does over advertising that merely praised it.
+Claude Hopkins made the case in *Scientific Advertising* a century ago. He argued that a product sells itself better than any description of it can, and that letting people sample it wins customers whom argument would never reach. He also distrusted advertising that merely praised a product, and preferred specific facts about what it does.
 
 Much later, the marketer Frank Kern popularized a related idea for information and service businesses, usually called **results in advance**: help the prospect achieve a small, real result before asking for money, so that buying becomes a continuation of something already working.
 

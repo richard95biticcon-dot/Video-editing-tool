@@ -34,11 +34,11 @@ In *Great Leads*, Michael Masterson and John Forde argue that the lead, the open
 | Proclamation | Opens with a bold, surprising statement | Largely unaware |
 | Story | Starts with a narrative | Unaware or resistant to being sold |
 
-Their rule of thumb: the more aware the reader, the more direct the lead; the less aware, the more indirect.
+Their rule of thumb: the more aware the reader, the more direct the lead; the less aware, the more indirect. The right-hand column is a short summary of where each type sits on that line, not a strict one-to-one match.
 
 ## The Upgrade
 
-The six types tell you how to start. They say nothing about what the start obliges you to do afterwards, and the indirect leads create the largest obligations. A secret lead owes a reveal. A proclamation owes evidence. A story owes a point. Pages often lose readers not in the lead but just after it, where the reader senses that the opening was a hook with nothing attached.
+The six types tell you how to start. The book's subject is the opening, so it gives far less help with what the start obliges you to do afterwards, and the indirect leads create the largest obligations. A secret lead owes a reveal. A proclamation owes evidence. A story owes a point. Pages often lose readers not in the lead but just after it, where the reader senses that the opening was a hook with nothing attached.
 
 Two tools close that gap.
 

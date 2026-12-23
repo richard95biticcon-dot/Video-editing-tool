@@ -22,9 +22,9 @@ AI has made an individually written message almost free to produce, so productio
 
 ## The Baseline
 
-In *The One to One Future*, Don Peppers and Martha Rogers argued that a business should stop treating its market as one mass and start treating different customers differently. The company learns something about each customer — what they bought, what they need, what they are worth — and uses it to change what it offers and says to that customer. Over time the relationship gets harder for a competitor to copy, because the competitor does not have the history.
+In *The One to One Future*, Don Peppers and Martha Rogers argued that a business should stop treating its market as one mass and start treating different customers differently. The company learns something about each customer — what they bought, what they need, what they are worth — and uses it to change what it offers and says to that customer. A theme that runs through their work is that the relationship gets harder for a competitor to copy over time, because the competitor does not have the history.
 
-When the book came out in the early 1990s, this was a strategy for companies that could afford databases and tailored production. For everyone else, individual treatment was something to aspire to and ration.
+When the book came out in the early 1990s, acting on this took customer databases and tailored production that many smaller businesses did not have. For them, individual treatment was something to aspire to and ration.
 
 ## The Upgrade
 

@@ -13,7 +13,7 @@ objectives:
 builds_on:
   - "Byron Sharp — How Brands Grow: the double jeopardy law as a guide to growth strategy"
   - "William McPhee — Formal Theories of Mass Behavior: the original double jeopardy observation"
-  - "Andrew Ehrenberg — Repeat-Buying: the pattern generalized across brands and categories"
+  - "Andrew Ehrenberg, Gerald Goodhardt and Patrick Barwise — the paper Double Jeopardy Revisited (1990): the pattern generalized across brands and categories"
 tags: ["double-jeopardy", "penetration", "retention", "growth-objectives", "loyalty"]
 updated: "2026-12"
 ---
@@ -24,7 +24,7 @@ Small brands look disloyal because they are small. Across categories, brands wit
 
 ## The Baseline
 
-The sociologist William McPhee noticed the pattern first and named it double jeopardy: less popular options are chosen by fewer people, and those people are also a little less devoted to them. Andrew Ehrenberg found the same shape in buying data across many product categories. Byron Sharp, in *How Brands Grow*, made it a foundation of brand strategy.
+The sociologist William McPhee noticed the pattern first and named it double jeopardy: less popular options are chosen by fewer people, and those people are also a little less devoted to them. Andrew Ehrenberg and his colleagues found the same shape in buying data across many product categories. Byron Sharp, in *How Brands Grow*, made it a foundation of brand strategy.
 
 The law has two parts with very different sizes:
 

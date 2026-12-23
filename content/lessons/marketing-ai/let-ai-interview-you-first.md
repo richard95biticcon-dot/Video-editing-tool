@@ -28,7 +28,7 @@ A skilled interviewer also plays the conversation back at the end and asks the c
 
 ## The Upgrade
 
-A model never holds this meeting unless told to. Its default is to answer immediately, quietly choosing an audience, a tone and an offer on your behalf. Simply adding "ask me questions first" helps, but untuned it produces a wall of fifteen questions at once, half of them trivial, and you skim them. The interview needs rules.
+A model rarely holds this meeting unless told to. Its usual default is to answer immediately, quietly choosing an audience, a tone and an offer on your behalf. Simply adding "ask me questions first" helps, but untuned it produces a wall of fifteen questions at once, half of them trivial, and you skim them. The interview needs rules.
 
 ### The interview prompt
 

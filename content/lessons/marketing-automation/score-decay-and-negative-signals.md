@@ -22,7 +22,7 @@ A score that only goes up is a record of history, not a reading of interest. Som
 
 ## The Baseline
 
-Most marketing automation platforms support two corrections to a basic points model, and both are long-standing practice with no single originator.
+Many marketing automation platforms support two corrections to a basic points model, and both are long-standing practice with no single originator.
 
 **Score degradation** (often called decay) lowers a lead's score as time passes without activity. The usual implementation is a rule such as "subtract some points after a set number of inactive days."
 

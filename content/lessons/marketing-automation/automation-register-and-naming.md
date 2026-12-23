@@ -24,7 +24,7 @@ An automation nobody can explain is a liability, even while it works. The moment
 
 In *Work the System*, Sam Carpenter argues that a business is a collection of separate systems, and that most recurring trouble comes from systems that run on habit and memory. His remedy is to write each recurring process down as a working procedure: a plain, step-by-step document that the people doing the work help write, that is kept where they can reach it, and that is revised whenever someone finds a better way. Once the procedure exists, the result stops depending on who happens to be on shift.
 
-Carpenter wrote mainly about tasks people perform: answering a call, closing the books, handling a complaint. The procedure describes what a person should do.
+Carpenter wrote mainly about tasks people perform. Think of answering a call, closing the books or handling a complaint: the procedure describes what a person should do.
 
 ## The Upgrade
 

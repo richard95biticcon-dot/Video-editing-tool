@@ -30,7 +30,7 @@ Two ideas sit inside this. The first is to open with the lowest-friction touch a
 
 The system was designed for a particular buyer: a manager at a company who works at a desk, has a named business address, and reads that inbox all day. For that buyer, at that time, email was the reachable and uncrowded channel.
 
-Both facts have moved. The method's own success filled business inboxes with look-alike emails, and mailbox providers have tightened how they filter unsolicited mail in response. And many buyers were never at a desk to begin with: a café owner, a dental practice manager, a building contractor, a fitness creator. For them, email to a shared address may be the least reachable channel available.
+Both facts have moved. As email-first outbound was copied widely, business inboxes filled with look-alike emails, and mailbox providers have tightened how they filter unsolicited mail. And many buyers were never at a desk to begin with: a café owner, a dental practice manager, a building contractor, a fitness creator. For them, email to a shared address may be the least reachable channel available.
 
 Keep Ross's principle, which is to lead with the touch most likely to open a door, and stop assuming that touch is email.
 

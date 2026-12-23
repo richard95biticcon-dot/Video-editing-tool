@@ -22,7 +22,7 @@ Your analytics show only the people who already found you. A market-level funnel
 
 ## The Baseline
 
-Mark Ritson teaches that diagnosis should include a funnel built for the target market, not for website visitors. You take the buyers you want and ask how many reach each stage:
+Mark Ritson teaches that diagnosis should include a funnel built for the target market, not for website visitors. You take the buyers you want and ask how many reach each stage. The stages should fit how your category is actually bought; a common set is:
 
 - **Awareness:** they know your brand exists in the category.
 - **Consideration:** they would include you on a shortlist.
@@ -33,7 +33,7 @@ Different stages call for different work and different objectives. Low awareness
 
 ## The Upgrade
 
-The usual objection is cost: large companies buy brand tracking, and you cannot. The second problem is interpretation: people look at the funnel and attack the smallest number, which is always the bottom. Here is a low-budget build and a rule that avoids that trap.
+The usual objection is cost: large companies buy brand tracking, and you cannot. The second problem is interpretation: people look at the funnel and attack the smallest number, which is always the bottom. Here is a low-budget build, and an explicit rule for the stage-to-stage reading that brand tracking relies on, so you avoid that trap.
 
 ### Build it small
 

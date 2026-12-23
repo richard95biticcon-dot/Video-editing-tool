@@ -22,7 +22,7 @@ Most teams believe they respond to leads quickly, and most have never timed it. 
 
 ## The Baseline
 
-In a 2011 Harvard Business Review article, *The Short Life of Online Sales Leads*, James Oldroyd, Kristina McElheran and David Elkington reported on an audit of how companies handled web-generated leads. Their two findings have shaped lead management ever since. First, the chance of reaching and qualifying a lead drops steeply as the time to first contact grows, and the drop begins within the first hour rather than after days. Second, most of the companies they examined responded far more slowly than that, and a meaningful share never responded at all.
+In a 2011 Harvard Business Review article, *The Short Life of Online Sales Leads*, James Oldroyd, Kristina McElheran and David Elkington reported on research into how companies handled web-generated leads: an analysis of lead records from a group of companies, and an audit that sent test inquiries to a much larger set. Two findings have been widely cited in lead management ever since. First, companies that tried to make contact within an hour were far more likely to qualify the lead than those that waited even an hour longer, and the odds kept falling as the delay grew. Second, most of the audited companies did not respond within that first hour, and a meaningful share never responded at all.
 
 The practical message: an online inquiry is perishable. The person is at their desk or on their phone, thinking about the problem, right now. An hour later they are doing something else, or talking to whoever replied first.
 

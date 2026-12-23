@@ -11,7 +11,7 @@ objectives:
   - "Apply a go or no-go rule that compares the required repeat rate with your own records"
   - "Replace a deep discount with a bonus, a first-visit add-on or a bundle that leaves the regular price intact"
 builds_on:
-  - "Utpal Dholakia — research on daily-deal promotions for small businesses: profitability depended on deal buyers spending beyond the voucher and returning at full price"
+  - "Utpal Dholakia — survey research on daily-deal promotions for small businesses: profitable promotions saw more deal buyers spend beyond the voucher and return at full price"
 tags: ["local-offers", "discounts", "break-even", "promotion-math", "pricing"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A deal is a purchase: you are buying new customers with margin. Like any purchas
 
 ## The Baseline
 
-Utpal Dholakia, a marketing professor at Rice University, studied small businesses that ran daily-deal promotions, the kind where a platform sells a steeply discounted voucher to its local subscribers. He found that a substantial share of those promotions were unprofitable for the business. The ones that worked shared two features: deal buyers spent more than the voucher's value while they were there, and a meaningful number came back later and paid the regular price.
+Utpal Dholakia, a marketing professor at Rice University, surveyed small businesses that had run daily-deal promotions, the kind where a platform sells a steeply discounted voucher to its local subscribers. A substantial minority reported that the promotion was unprofitable. Two things, among others, set the profitable ones apart: more deal buyers spent beyond the voucher's value while they were there, and more of them came back later and paid the regular price. He also reported that how satisfied employees were with the promotion was a strong predictor of whether it paid, which no sum captures.
 
 The lesson generalizes beyond deal platforms. A deep discount loses money on the day. It only pays if it brings in people who are new, who buy more than the deal, and who return.
 

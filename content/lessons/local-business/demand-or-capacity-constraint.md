@@ -22,13 +22,13 @@ Advertising can only sell hours you have free. If your Saturdays are turning peo
 
 ## The Baseline
 
-In his 1984 business novel *The Goal*, Eliyahu Goldratt set out the theory of constraints. Any system that produces something has one tightest point, the bottleneck, and the output of the whole system is set by that point. Time lost at the bottleneck is lost for the entire system; time saved anywhere else changes nothing, because the work simply queues at the bottleneck.
+In the 1984 business novel *The Goal*, written with Jeff Cox, Eliyahu Goldratt introduced the thinking that became known as the theory of constraints. Any system that produces something has one tightest point, the bottleneck, and the output of the whole system is set by that point. Time lost at the bottleneck is lost for the entire system; time saved anywhere else changes nothing, because the work simply queues at the bottleneck.
 
-From this he drew a sequence usually called the five focusing steps: identify the constraint; exploit it (get everything you can from it as it stands); subordinate everything else to it; elevate it (add capacity); and then go back to the start, because the constraint will have moved. One of his subtler points is that the constraint is sometimes outside the building: when capacity exceeds orders, the market is the bottleneck.
+He later formalised this as a sequence usually called the five focusing steps: identify the constraint; exploit it (get everything you can from it as it stands); subordinate everything else to it; elevate it (add capacity); and then go back to the start, because the constraint will have moved. One of his subtler points is that the constraint is sometimes outside the building: when capacity exceeds orders, the market is the bottleneck.
 
 ## The Upgrade
 
-Goldratt wrote about a factory, where the constraint is a machine and it stays put. A local service business has a twist he did not need to cover: **your constraint changes by the hour.** At 10 am on Saturday the constraint is your capacity. At 2 pm on Tuesday the constraint is the market. One business, two different bottlenecks in one week, and a single marketing message cannot serve both.
+The story is set in a factory, where the constraint is typically a machine that stays the bottleneck until someone deals with it. A local service business has a twist the factory story does not need to cover: **your constraint changes by the hour.** At 10 am on Saturday the constraint is your capacity. At 2 pm on Tuesday the constraint is the market. One business, two different bottlenecks in one week, and a single marketing message cannot serve both.
 
 So the tool is a map, not a single answer.
 

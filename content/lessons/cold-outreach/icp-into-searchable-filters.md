@@ -22,9 +22,9 @@ Most ideal customer profiles describe how a good customer feels: ambitious, frus
 
 ## The Baseline
 
-In *Predictable Revenue*, Aaron Ross and Marylou Tyler argue that prospecting should start with an Ideal Customer Profile, or ICP: a description of the kind of account most likely to buy, succeed with the product and stay.
+In *Predictable Revenue*, Aaron Ross and Marylou Tyler argue that prospecting should start with an Ideal Customer Profile, or ICP: a description of the kind of account most likely to buy and most worth winning.
 
-Their reasoning is about waste. A prospector's hours are limited, and time spent on accounts that will never close, or that close and then leave, is paid for twice: once in the effort and again in the good accounts that went uncontacted. A narrow profile keeps the work pointed at the accounts where it pays.
+The reasoning is about waste. A prospector's hours are limited, and time spent on accounts that will never close, or that close and then leave, is paid for twice: once in the effort and again in the good accounts that went uncontacted. A narrow profile keeps the work pointed at the accounts where it pays.
 
 ## The Upgrade
 

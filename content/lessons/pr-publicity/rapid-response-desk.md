@@ -22,7 +22,7 @@ Reacting to news within hours is a matter of operations more than talent. Teams 
 
 ## The Baseline
 
-In *Real-Time Marketing and PR*, David Meerman Scott argues that the pace of news and online conversation has outrun the way most organizations communicate. Campaigns planned over months and statements cleared through several layers arrive after the moment has passed. His case is that speed and agility now beat careful slowness, and that the main obstacle is permission: people close to the news must be trusted, within guidelines, to respond without a long approval chain.
+In *Real-Time Marketing and PR*, David Meerman Scott argues that the pace of news and online conversation has outrun the way most organizations communicate. Campaigns planned over months and statements cleared through several layers arrive after the moment has passed. His case is that speed and agility now beat careful slowness, and that a large part of the obstacle is permission: people close to the news must be trusted, within guidelines, to respond without a long approval chain.
 
 That is a statement about mindset and culture. It is correct, and it leaves a small team with a practical question: what exactly do we set up on Monday?
 

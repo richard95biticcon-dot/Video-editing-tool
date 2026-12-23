@@ -29,11 +29,11 @@ Philip Kotler describes four ways to cover a market, running from broadest to na
 - **Concentrated (niche) marketing** — a large share of one or a few small segments.
 - **Micromarketing** — tailoring to specific localities or individuals.
 
-He is clear about the trade-off. Differentiated marketing tends to produce more sales than a single program, and it also multiplies costs, because each segment needs its own research, product adjustments, communication and management. Concentrated marketing is efficient but carries the risk of depending on one segment.
+He is clear about the trade-off. Differentiated marketing tends to produce more sales than a single program, and it also multiplies costs, because each segment needs its own research, product adjustments, communication and management. Concentrated marketing is efficient but carries the risk of depending on one segment. He also notes that the choice depends on the company's resources, and that limited resources point toward concentrating.
 
 ## The Upgrade
 
-Kotler gives you the menu and the warning. He does not give you the sum that tells a specific team with a specific budget where on the menu it can afford to sit. Here it is.
+Kotler gives you the menu, the warning and the principle. He does not give you the sum that tells a specific team with a specific budget where on the menu it can afford to sit. Here it is.
 
 ### Step one: cost a minimum viable program
 

@@ -23,7 +23,7 @@ Length is not a style choice. It is the amount of persuasion left to do after th
 
 ## The Baseline
 
-The argument between "nobody reads" and "long copy sells" is old. David Ogilvy took a clear side in *Ogilvy on Advertising*: in his experience, and that of the direct-response advertisers who could count their orders, long copy packed with facts sold more than short copy, provided the reader was a real prospect. Someone weighing a serious purchase wants information, and the more relevant facts you give, the more you sell.
+The argument between "nobody reads" and "long copy sells" is old. David Ogilvy took a clear side in *Ogilvy on Advertising*: in his experience, and that of the direct-response advertisers who could count their orders, long copy packed with facts sold more than short copy for a great many products, particularly when the reader was being asked to spend a lot of money. Someone weighing a serious purchase wants information, and the more relevant facts you give, the more you sell.
 
 Dan Kennedy makes the same case for letters in *The Ultimate Sales Letter*. Worrying about length is the wrong worry: people who are not interested will not read a short letter either, and people who are interested will read everything that helps them decide. The real danger is being dull or leaving a question unanswered.
 
