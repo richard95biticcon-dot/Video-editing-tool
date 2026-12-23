@@ -61,10 +61,10 @@ test('the admin schedules an event and a member replies that they are going', as
   await test.step('replying "going" takes a seat, reveals the join link and offers a calendar file', async () => {
     await expect(page.getByText('2 in total, 2 spots left')).toBeVisible();
     await page.getByRole('button', { name: 'Save my spot' }).click();
+    await expect(page.getByText('You are going').first()).toBeVisible();
     await expect(page.getByText('2 in total, 1 spot left')).toBeVisible();
     await expect(page.getByRole('region', { name: 'Attendees' })).toContainText(member.name);
     await expect(page.getByRole('link', { name: 'Open the join link' })).toHaveAttribute('href', 'https://meet.example.com/teardown');
-    await page.screenshot({ path: 'e2e/test-results/_rsvp.png' });
 
     const calendar = page.getByRole('link', { name: 'Add to calendar' });
     const href = await calendar.getAttribute('href');
