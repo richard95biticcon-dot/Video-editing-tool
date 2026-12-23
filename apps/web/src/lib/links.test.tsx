@@ -17,6 +17,19 @@ describe('shareUrl', () => {
     expect(shareUrl('/u/ada')).toBe(`${window.location.origin}/u/ada`);
   });
 
+  it('does not hand out a shell’s own loopback address', () => {
+    // The Android shell serves the app from https://localhost: a link built from it would reach nobody.
+    const shell = window as unknown as { Capacitor?: { isNativePlatform: () => boolean } };
+    shell.Capacitor = { isNativePlatform: () => true };
+    try {
+      expect(shareUrl('/u/ada')).toBe('/u/ada');
+      setPublicUrl('https://guild.example.com');
+      expect(shareUrl('/u/ada')).toBe('https://guild.example.com/u/ada');
+    } finally {
+      delete shell.Capacitor;
+    }
+  });
+
   it('follows the server’s configuration as soon as it has loaded', async () => {
     function Probe() {
       const config = useConfig();

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { LibraryBig, Search, SearchX } from 'lucide-react';
 import { BRAND, type Catalog } from '@guild/shared';
-import { useCatalog } from '@/lib/config.ts';
+import { useCatalog, useSupportEmail } from '@/lib/config.ts';
 import { Alert, Card, EmptyState, ErrorState, Field, Input, Skeleton, SkeletonGroup, formatNumber, pluralize } from '@/ui';
 import { PublicHeader, PublicSection, TEXT_LINK } from '../components/PublicPage.tsx';
 import { creditedPeople, groupByCategory, parseCredit, type CategoryGroup } from '../lib/catalog.ts';
@@ -130,6 +130,7 @@ function Credits({ catalog }: { catalog: Catalog }) {
 
 /** /sources — the thinkers and works each track builds on, from the live catalog, with the independence notice. */
 export default function SourcesPage() {
+  const supportEmail = useSupportEmail();
   const catalog = useCatalog();
 
   let body;
@@ -187,8 +188,8 @@ export default function SourcesPage() {
           <h2 className="text-heading">Spotted a wrong credit?</h2>
           <p className="mt-2 max-w-2xl text-body text-muted">
             If an idea is attributed to the wrong person or work, or you are an author and want something corrected or removed, write to{' '}
-            <a className={TEXT_LINK} href={`mailto:${BRAND.supportEmail}`}>
-              {BRAND.supportEmail}
+            <a className={TEXT_LINK} href={`mailto:${supportEmail}`}>
+              {supportEmail}
             </a>
             .
           </p>
