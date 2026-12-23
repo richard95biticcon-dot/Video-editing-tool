@@ -10,6 +10,12 @@ import type { Tier } from './core.ts';
 export interface DomainEvents {
   'user.registered': { userId: string };
   'user.onboarded': { userId: string };
+  /** a member closed their account; the core has already anonymised the user row and revoked their sessions */
+  'user.deleted': { userId: string };
+
+  /** emitted by community after the delete commits, so reports and notifications can let go of the item */
+  'post.deleted': { postId: string; authorId: string; deletedBy: string };
+  'comment.deleted': { commentId: string; postId: string; authorId: string; deletedBy: string };
 
   'lesson.completed': { userId: string; lessonId: string; trackId: string; firstTime: boolean };
   'quiz.passed': { userId: string; lessonId: string; trackId: string; score: number; total: number; firstTime: boolean };

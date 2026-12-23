@@ -286,7 +286,7 @@ export const test = base.extend<{ app: App }>({
 export { expect };
 
 /** Things that must never be on a finished page. */
-const BROKEN_MARKERS = ['This page hit a problem', 'The app hit a problem', 'is being built', 'No such endpoint', 'undefined', 'NaN', '[object Object]'];
+const BROKEN_MARKERS = ['This page hit a problem', 'The app hit a problem', 'Something went wrong', 'You appear to be offline', 'is being built', 'No such endpoint', 'undefined', 'NaN', '[object Object]'];
 
 /**
  * The page is whole: one visible h1 (pages under /settings share the frame's), none of the texts a broken page

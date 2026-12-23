@@ -192,6 +192,18 @@ export interface PublicConfig {
     tracks: number;
     lessons: number;
   };
+  /** the address members reach the community at (PUBLIC_URL); null when the operator has not set one */
+  publicUrl?: string | null;
+  /** where members write for help; set by the operator, falls back to BRAND.supportEmail */
+  supportEmail?: string;
+  /** which legal documents the operator has published (served by GET /api/legal/:doc) */
+  legal?: { terms: boolean; privacy: boolean };
+}
+
+/** A legal document published by the operator: GET /api/legal/terms and GET /api/legal/privacy. */
+export interface LegalDocument {
+  markdown: string;
+  updatedAt: string;
 }
 
 /** One message on the realtime stream (server-sent events). `type` is namespaced, e.g. "notification.new". */
