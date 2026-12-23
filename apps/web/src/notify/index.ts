@@ -2,10 +2,13 @@
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { useChat } from '../ai/agent/chat';
+import { useOutside } from '../ai/agent/outside';
+import { usePriceQuestion } from '../ai/generate';
 import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { openLeft } from '../state/view';
-import { endedSince, isActive, isLong, LONG, newsOf, type News } from './news';
+import { copilotNews, endedSince, isActive, isLong, LONG, newsOf, priceNews, type News } from './news';
 
 interface Telling {
   on: boolean;
@@ -46,6 +49,8 @@ export async function allowMessages(): Promise<void> {
 
 /** The page is behind something else, or another program has the keyboard. */
 const away = (): boolean => document.visibilityState === 'hidden' || !document.hasFocus();
+/** Whoever looks at the page sees it there. */
+const wanted = (): boolean => away() && permission() === 'granted' && useTelling.getState().on;
 
 function show({ kind, title, body, tag }: News): void {
   try {
@@ -77,8 +82,7 @@ export function useSystemNews(): void {
       if (jobs === before) return;
       const now = mine();
       const ended = endedSince(before, now);
-      // Whoever looks at the page sees it there.
-      if (!away() || permission() !== 'granted' || !useTelling.getState().on) {
+      if (!wanted()) {
         waiting = [];
         return;
       }
@@ -96,4 +100,25 @@ export function useSystemNews(): void {
       clearInterval(wondering);
     };
   }, [id, name]);
+}
+
+/** Watches the copilot and other assistants: they wait for answers, and may be done while the person does something else. */
+export function useAssistantNews(): void {
+  useEffect(() => {
+    let began = 0;
+    const say = (news: News | null) => void (news && wanted() && show(news));
+    const offs = [
+      useChat.subscribe((now, before) => {
+        if (now.busy && !before.busy) began = Date.now();
+        say(copilotNews(before, now, Date.now() - began));
+      }),
+      useOutside.subscribe(({ question, client }, before) => {
+        if (question && question !== before.question) say(priceNews(client, question.title, question.lines));
+      }),
+      usePriceQuestion.subscribe(({ question }, before) => {
+        if (question && question !== before.question) say(priceNews('A price', question.title, question.lines));
+      }),
+    ];
+    return () => offs.forEach((off) => off());
+  }, []);
 }

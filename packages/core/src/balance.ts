@@ -1,4 +1,5 @@
 /** A mix in which every word is understood: how far each sound has to go up or down, worked out from what was measured. */
+import { busOf, gainOf } from './buses';
 import { soundGroup, type SoundGroup } from './sounds';
 import { heardTracks } from './timeline';
 import { SILENCE_DB, type Asset, type Clip, type Project, type Sequence, type Track } from './types';
@@ -56,26 +57,48 @@ export function volumeOf({ audio, keyframes }: Clip): number {
   return keys?.length ? Math.max(...keys.map((k) => k.v)) : audio.volume;
 }
 
+/**
+ * LUFS at which a sound group comes in, before anything is done to the group: what its recordings measure at the volume they are set to, and the longer
+ * one lasts, the more it counts. Undefined while none of them was measured. Listening to one track alone does not change it.
+ */
+export function busLoudness({ assets }: Pick<Project, 'assets'>, seq: Sequence, busId: string): number | undefined {
+  let [power, frames] = [0, 0];
+  for (const track of seq.tracks) {
+    if (track.muted || track.volume <= SILENCE_DB || busOf(seq, track, assets).id !== busId) continue;
+    for (const clip of track.clips) {
+      const { loudness } = assets[clip.assetId ?? ''] ?? {};
+      const volume = volumeOf(clip);
+      if (loudness === undefined || !clip.enabled || clip.audio.muted || volume <= SILENCE_DB) continue;
+      power += clip.duration * 10 ** ((loudness + volume + track.volume) / 10);
+      frames += clip.duration;
+    }
+  }
+  return frames ? 10 * Math.log10(power / frames) : undefined;
+}
+
 /** `fps` is that of the sequence, exact. */
 export function balance({ assets }: Pick<Project, 'assets'>, seq: Sequence, levels: readonly Level[], fps: number): Balance {
   const measured = new Map(levels.flatMap((level) => level.clipIds.map((id) => [id, level] as const)));
-  const heard = heardTracks(seq).flatMap((track) => track.clips.flatMap((clip) => {
-    const level = measured.get(clip.id);
-    const volume = volumeOf(clip);
-    if (!level || !clip.enabled || clip.audio.muted || volume <= SILENCE_DB || track.volume <= SILENCE_DB) return [];
-    const asset = assets[clip.assetId ?? ''];
-    return [{ clip, track, asset, group: soundGroup(track, asset), level, volume }];
-  }));
+  const heard = heardTracks(seq, assets).flatMap((track) => {
+    const gain = gainOf(seq, track, assets);
+    return track.clips.flatMap((clip) => {
+      const level = measured.get(clip.id);
+      const volume = volumeOf(clip);
+      if (!level || !clip.enabled || clip.audio.muted || volume <= SILENCE_DB || gain <= SILENCE_DB) return [];
+      const asset = assets[clip.assetId ?? ''];
+      return [{ clip, track, gain, asset, group: soundGroup(track, asset), level, volume }];
+    });
+  });
   const voices = heard.filter((h) => h.group === 'voice');
-  const voice = Math.max(LOWEST_VOICE, Math.min(VOICE, ...voices.map((v) => v.level.loudness + v.track.volume + MOST)));
+  const voice = Math.max(LOWEST_VOICE, Math.min(VOICE, ...voices.map((v) => v.level.loudness + v.gain + MOST)));
   const spoken = (clip: Clip) => voices.some((v) => v.clip.start < clip.start + clip.duration && v.clip.start + v.clip.duration > clip.start);
-  const wanted = ({ clip, track, group, level, volume }: (typeof heard)[number]): number => {
-    if (group === 'voice') return voice - level.loudness - track.volume;
+  const wanted = ({ clip, track, gain, group, level, volume }: (typeof heard)[number]): number => {
+    if (group === 'voice') return voice - level.loudness - gain;
     // Without anyone speaking the music is what people came to hear.
-    if (group === 'music') return voice - (voices.length ? Math.max(MUSIC_ALONE, MUSIC_UNDER - duckBy(track)) : 0) - level.loudness - track.volume;
+    if (group === 'music') return voice - (voices.length ? Math.max(MUSIC_ALONE, MUSIC_UNDER - duckBy(track)) : 0) - level.loudness - gain;
     const background = clip.duration / fps > ACCENT && spoken(clip);
     const [now, most, to] = background ? [level.loudness, voice - BACKGROUND.least, voice - BACKGROUND.wanted] : [level.loudest, voice, voice - 1];
-    return now + volume + track.volume > most ? to - now - track.volume : volume;
+    return now + volume + gain > most ? to - now - gain : volume;
   };
   return {
     changes: heard.flatMap((h) => {

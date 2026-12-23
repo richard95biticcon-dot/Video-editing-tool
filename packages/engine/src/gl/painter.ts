@@ -305,10 +305,11 @@ export class Painter {
     const key = clip.key.enabled && isPicture(layer) ? keyUniforms(clip.key) : null;
     if (!clip.color.enabled || job.options.bypass?.has(clip.id)) return { key, grade: null };
     const grade = resolveGrade(clip.color);
+    const only = !!job.options.kept?.has(clip.id) && !!clip.color.keep?.length;
     const table = grade.lut && grade.lutMix > 0 && !builtInLook(grade.lut) ? job.project.assets[grade.lut] : undefined;
     const lut = table ? job.pictures.lut(table) : null;
     if (table && !lut) job.report.missing.push({ clipId: clip.id, assetId: table.id });
-    return { key, grade: lut || !isNeutral(grade) ? this.grades.uniforms(grade, lut) : null };
+    return { key, grade: lut || only || !isNeutral(grade) ? this.grades.uniforms(grade, lut, clip.color, only) : null };
   }
 
   /** Corners, stroke and mask of a clip. A cut-out has no box edge to draw a line on; its stroke follows its shape instead. */

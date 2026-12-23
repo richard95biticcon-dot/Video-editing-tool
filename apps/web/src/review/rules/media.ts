@@ -1,5 +1,5 @@
 /** Is everything there? The only area that can stop an export. */
-import type { Asset } from '@cutroom/core';
+import { heardTracks, soundTracks, type Asset } from '@cutroom/core';
 import { clock, plural } from '../../lib/format';
 import { tracksOf, type Context, type Placed, type Rule, type Use } from '../context';
 import type { Finding } from '../finding';
@@ -59,12 +59,16 @@ const shots: Rule = (c) => c.shown.filter(isMissingShot).map(({ clip }) => ({
 /** Solo is for listening while editing. Left on, it quietly drops the other tracks from the file. */
 const solo: Rule = (c) => {
   const on = c.seq.tracks.filter((t) => t.solo);
-  const left = c.seq.tracks.filter((t) => t.clips.some((clip) => clip.enabled) && !on.includes(t) && (t.kind === 'audio' ? !t.muted && on.some((s) => s.kind === 'audio') : !t.hidden && on.some((s) => s.kind === 'video')));
-  if (!left.length) return [];
+  const groups = (c.seq.buses ?? []).filter((b) => b.solo);
+  const others = c.seq.tracks.filter((t) => !t.solo && t.clips.some((clip) => clip.enabled));
+  const unseen = on.some((t) => t.kind === 'video') ? others.filter((t) => t.kind === 'video' && !t.hidden) : [];
+  const [heard, sounds] = [heardTracks(c.seq, c.project.assets), soundTracks(c.seq, c.project.assets)];
+  const unheard = groups.length || on.some((t) => t.kind === 'audio') ? others.filter((t) => sounds.includes(t) && !t.muted && !heard.includes(t) && !unseen.includes(t)) : [];
+  if (!unseen.length && !unheard.length) return [];
   return [{
     id: 'solo', severity: 'problem', area: 'media', title: 'Solo is still on',
-    detail: `Only ${listed(on.map((t) => quote(t.name)))} will be in the file. ${listed(left.map((t) => quote(t.name)))} will be left out.`,
-    ...c.fix('Turn solo off', on.map((t) => ({ name: 'set_track', input: { trackId: t.id, solo: false } }))),
+    detail: `Only ${listed([...on, ...groups].map((t) => quote(t.name)))} will be in the file, without ${listed([...unseen, ...unheard].map((t) => (t.kind === 'video' && unheard.includes(t) ? `the sound of ${quote(t.name)}` : quote(t.name))))}.`,
+    ...c.fix('Turn solo off', [...on.map((t) => ({ name: 'set_track' as const, input: { trackId: t.id, solo: false } })), ...groups.map((b) => ({ name: 'set_sound_group' as const, input: { groupId: b.id, solo: false } }))]),
   }];
 };
 

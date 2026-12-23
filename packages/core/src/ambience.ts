@@ -17,7 +17,7 @@ export const backgroundsIn = ({ tracks }: Pick<Sequence, 'tracks'>, span: Span):
 /** dB that keep a sound in the background for as long as it lasts. */
 export function backgroundLevel({ assets }: Pick<Project, 'assets'>, seq: Sequence, { loudness }: Pick<Asset, 'loudness'>, span: Span): number {
   if (loudness === undefined) return UNMEASURED;
-  const spoken = heardTracks(seq).some((track) => track.clips.some((c) => {
+  const spoken = heardTracks(seq, assets).some((track) => track.clips.some((c) => {
     const file = assets[c.assetId ?? ''];
     return c.enabled && !c.audio.muted && file?.hasAudio && c.start < clipEnd(span) && clipEnd(c) > span.start && talks(track, file);
   }));

@@ -319,6 +319,8 @@ export interface Job {
   downloadUrl?: string;
   fileName?: string;
   sizeBytes?: number;
+  /** An export that waits for a window to draw it. Whoever has the project open can carry on with it. */
+  idle?: boolean;
 }
 
 // POST /api/jobs/:id/cancel -> { job }      POST /api/jobs/:id/retry -> { job }       DELETE /api/jobs/:id (dismiss)
@@ -653,11 +655,16 @@ export interface SpendSummary {
 // ---------------------------------------------------------------------------------------------------------------------
 // Export
 //
-// 1. POST /api/projects/:id/exports ExportRequest -> { job }
-// 2. WebSocket /api/exports/:jobId/frames   binary messages in order, answered with ExportAck so memory stays flat
+// 1. POST /api/projects/:id/exports StartExportBody -> { job }
+// 2. WebSocket /api/exports/:jobId/frames   one binary message per frame, in order, answered with ExportAck so memory stays flat
 // 3. PUT  /api/exports/:jobId/audio         WAV body (skipped when hasAudio is false)
 //    PUT  /api/exports/:jobId/cover         JPG body (only when cover is true)
 // 4. POST /api/exports/:jobId/finish -> { job }   the job turns "done" and gets downloadUrl
+//
+// One that came with an `order` outlives the window that draws it: a reload, a crash, a restart of the server. A window begins with it, or goes
+// on with it, by asking what is left to do.
+//    POST /api/exports/:jobId/carry-on -> ExportLeft      also after a failure
+//    WebSocket /api/exports/:jobId/frames?from=<kept>     without "from" everything is drawn anew
 
 export type ExportFormat = 'mp4' | 'mov' | 'webm' | 'gif' | 'png' | 'wav' | 'mp3';
 
@@ -690,8 +697,25 @@ export interface ExportRequest {
   footprint?: Footprint;
 }
 
+export interface StartExportBody extends ExportRequest {
+  /** All that a window needs to draw it, such as the project as it is now. It is kept with the job, and only windows read it. */
+  order?: unknown;
+}
+
+export interface ExportLeft {
+  /** Done already when another window was faster. */
+  job: Job;
+  request: ExportRequest;
+  order: unknown;
+  /** Frames that are written for good. The next one is the first to send. */
+  kept: number;
+  /** Whether they have arrived. */
+  sound: boolean;
+  cover: boolean;
+}
+
 export interface ExportAck {
-  /** Frames (or bytes for h264) written so far. The browser keeps at most a few messages in flight. */
+  /** Frames written so far. The browser keeps at most a few messages in flight. */
   received: number;
   error?: ApiError;
 }

@@ -1,4 +1,4 @@
-import { sequenceDuration, transitionDef, transitionWindows, type Track } from '@cutroom/core';
+import { heardTracks, sequenceDuration, transitionDef, transitionWindows, type Track } from '@cutroom/core';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
@@ -29,6 +29,7 @@ export function Timeline() {
   const tool = useView((s) => s.tool);
   const seqId = useSequence((s) => s.id);
   const tracks = useSequence((s) => s.tracks);
+  const buses = useSequence((s) => s.buses);
   const fps = useSequence((s) => s.fps);
   const seq = useSequence((s) => s);
   const zone = useDragUi((s) => s.zone);
@@ -38,7 +39,8 @@ export function Timeline() {
   const shown = useMemo(() => displayTracks(seq), [seq]);
   const width = Math.max(view.width, end * ppf + view.width * 0.6);
   const menuAt = useRef<{ target: HTMLElement; x: number } | null>(null);
-  const anySolo = tracks.some((t) => t.solo);
+  const assets = useProject((p) => p.assets);
+  const heard = useMemo(() => new Set(heardTracks({ tracks, buses }, assets)), [tracks, buses, assets]);
 
   useLayoutEffect(() => {
     const element = scroller.current!;
@@ -125,7 +127,7 @@ export function Timeline() {
             <div className={css.rows} data-timeline-lanes>
               <Strip kind="video" on={zone === 'video' || ghost?.trackId === 'new-video'} />
               {shown.map((track) => (
-                <Row key={track.id} track={track} fps={fps} ppf={ppf} from={view.from} width={view.width} quiet={anySolo && !track.solo && track.kind === 'audio'} />
+                <Row key={track.id} track={track} fps={fps} ppf={ppf} from={view.from} width={view.width} quiet={track.kind === 'audio' && !heard.has(track)} />
               ))}
               <Strip kind="audio" on={zone === 'audio' || ghost?.trackId === 'new-audio'} />
             </div>

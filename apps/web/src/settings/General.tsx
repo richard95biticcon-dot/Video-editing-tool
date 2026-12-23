@@ -83,7 +83,7 @@ function Messages() {
   const { on } = useTelling();
   const change = (wanted: boolean) => (wanted ? void allowMessages().catch(showError) : useTelling.setState({ on: false }));
   return (
-    <Part title="When something is done" about="Exports, AI generations and transcripts can take minutes. While you do something else, your system shows a message when they are finished or have failed.">
+    <Part title="When something is done" about="Exports, AI generations and transcripts can take minutes, and so can the copilot. While you do something else, your system shows a message when they are finished or have failed, and when an assistant waits for your answer.">
       {permission === 'missing' ? <span className={css.note}>This browser cannot show such messages.</span>
         : permission === 'denied' ? <span className={css.answer}><CircleAlert size={14} />The browser does not let this page show messages. Allow them with the icon beside the address, then come back here.</span>
         : <Toggle label="Show a message" checked={on && permission === 'granted'} onChange={change} />}

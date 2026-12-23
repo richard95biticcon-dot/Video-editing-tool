@@ -1,6 +1,6 @@
 /** What the keyboard, the toolbar and the menus do. Each action works out what the user means from the selection and playhead. */
 import {
-  allClips, clipEnd, exactFps, findClip, framesToSeconds, sequenceDuration, withPartners, type Clip, type CommandInput, type Sequence,
+  allClips, clipEnd, exactFps, findClip, framesToSeconds, nestedIn, sequenceDuration, withPartners, type Clip, type CommandInput, type Sequence,
 } from '@cutroom/core';
 import { toast } from '../state/app';
 import { getProject, getSequence, run, runTogether, select, useProjectStore } from '../state/project';
@@ -86,19 +86,20 @@ export function duplicate(): void {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Copy and paste. The clipboard holds the clips themselves, so they can be pasted after the originals are gone, into
-// another sequence, or into another project that has the same media.
+// Copy and paste. The clipboard holds the clips themselves and what is nested in them, so they can be pasted after the
+// originals are gone, into another sequence, or into another project that has the same media.
 
-let clipboard: Sequence | null = null;
+let clipboard: { from: Sequence; sequences: Record<string, Sequence> } | null = null;
 
 export const canPaste = (): boolean => clipboard !== null;
-export const copiedClips = (): Clip[] => clipboard?.tracks.flatMap((t) => t.clips) ?? [];
+export const copiedClips = (): Clip[] => clipboard?.from.tracks.flatMap((t) => t.clips) ?? [];
 
 export function copy(quiet = false): boolean {
   const ids = withPartners(getSequence(), selectedIds());
   if (!ids.size) return false;
   const seq = getSequence();
-  clipboard = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => ids.has(c.id)) })) };
+  const from = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => ids.has(c.id)) })) };
+  clipboard = { from, sequences: nestedIn(getProject(), from) };
   if (!quiet) toast(ids.size === 1 ? 'Clip copied.' : `${ids.size} clips copied.`, { life: 1500 });
   return true;
 }
@@ -112,7 +113,7 @@ export function paste(mode: 'place' | 'insert' | 'overwrite' = 'place'): void {
     toast('Nothing to paste yet. Copy a clip first.');
     return;
   }
-  const made = run('paste_clips', { from: clipboard, at: currentSeconds(), mode });
+  const made = run('paste_clips', { ...clipboard, at: currentSeconds(), mode });
   if (!made) return;
   const ids = made.output.newClipIds;
   select(ids);

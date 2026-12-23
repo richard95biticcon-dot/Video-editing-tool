@@ -6,6 +6,7 @@ export * from './helpers';
 export * from './hooks';
 export * from './platforms';
 export * from './playbook';
+export * from './roles';
 export * from './shots';
 export * from './structures';
 export type * from './types';

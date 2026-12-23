@@ -1,4 +1,4 @@
-/** Tools that take a video as an example: how it is made beside the open timeline, and doing it the same way. */
+/** Tools that take a video as an example: how it is made beside the open timeline, doing it the same way, and writing on the structure of an ad. */
 import { z } from 'zod';
 import { getProject } from '../../state/project';
 import { beside, doLike, study } from '../like';
@@ -42,6 +42,25 @@ export const likeTools = [
       const done = await doLike(film, traits.filter((t) => points.includes(t)), { run: how, signal, approve });
       const said = done.length ? done.map(({ trait, words }) => `${TRAITS[trait]}: ${words}`).join('\n') : 'Nothing was changed.';
       return `${said}\n\nNow, beside ${nameOf(assetId)}:\n${await rowsOf(film)}`;
+    },
+  }),
+  tool({
+    name: 'borrow_structure',
+    changes: true,
+    description:
+      'Reads how an ad in the library is built, from its shots and its words, and keeps that as a structure of the project: which beats it has, what each is there for, how long it takes, how many shots and spoken words it holds. For "write me an ad built like this one": borrow_structure, then add_script with its structureId, the same beats in the same order and times, about the product of this project. Never use the words, claims, names, numbers or pictures of that ad. An ad without a transcript is transcribed first, which may cost something and is asked about. When the person pastes the text of an ad instead, work out its beats yourself and call keep_structure.',
+    input: z.object({ assetId: id.describe('An ad in the library, up to five minutes long.') }),
+    title: ({ assetId }) => `How ${short(nameOf(assetId), 40)} is built`,
+    async run({ assetId }, { signal, approve, how }) {
+      // The studio's writers are loaded with the studio.
+      const [{ borrowStructure }, { structureText }] = await Promise.all([import('../../studios/ads/borrow'), import('../../studios/ads/writer/craft')]);
+      const found = await borrowStructure(assetId, { run: how, signal, approve });
+      if (!found) return 'Nothing was read: the person did not want to pay for the transcript. Ask them what the ad does, one part after the other, and use keep_structure.';
+      const kept = getProject().ad.structures!.find((s) => s.id === found.structureId)!;
+      return [
+        `Kept as ${kept.id} "${kept.name}", ${kept.from!.seconds} s. ${kept.summary}`.trim(), structureText(kept),
+        found.doubt ? `This is only a guess. ${found.doubt} Compare it with get_transcript and look, and put it right with keep_structure and structureId before you write on it.` : '',
+      ].filter(Boolean).join('\n');
     },
   }),
 ];

@@ -223,6 +223,7 @@
 .scale > span {
   position: absolute;
   translate: -50% 0;
+  white-space: nowrap;
 }
 .gutter {
   padding-left: 34px;
@@ -310,4 +311,33 @@
   width: 16px;
   height: 12px;
   overflow: visible;
+}
+
+/* Colours that stay */
+.kept {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.kept code {
+  flex: 1;
+  color: var(--text-2);
+  font: 11px var(--mono);
+}
+.swatch {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-s);
+  box-shadow: inset 0 0 0 1px #ffffff30;
+}
+.swatch:hover {
+  box-shadow: inset 0 0 0 1px #ffffff30, 0 0 0 2px var(--line-strong);
+}
+.truths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
 }

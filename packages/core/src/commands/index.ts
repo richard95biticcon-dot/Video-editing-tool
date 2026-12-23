@@ -20,6 +20,7 @@ import { repairCommands } from './repair';
 import { onwardCommands } from './onward';
 import { ambienceCommands } from './ambience';
 import { paceCommands } from './pace';
+import { borrowedCommands } from './borrowed';
 import { dubCommands } from './dub';
 import { shelfCommands } from './shelf';
 import { smartCommands } from './smart';
@@ -33,6 +34,7 @@ import { seeingCommands } from './seeing';
 import { paperCommands } from './paper';
 import { wordCommands } from './words';
 import { soundCommands } from './sound';
+import { busCommands } from './buses';
 import { cameraCommands } from './cameras';
 import { pieceCommands } from './pieces';
 import { nestingCommands } from './nesting';
@@ -57,7 +59,7 @@ import { recordedCommands } from './recorded';
 
 enablePatches();
 
-const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...cameraCommands, ...pieceCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands] as const;
+const ALL = [...editCommands, ...lookCommands, ...graphicsCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];

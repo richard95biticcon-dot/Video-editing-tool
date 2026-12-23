@@ -11,7 +11,7 @@ export const ANGLE_LIST = ANGLES.map((a) => `- ${a.id}: ${a.name}. ${a.idea} Whe
 /** What gets ads rejected, as short as it can be said. */
 export const RULE_LIST = COMPLIANCE.filter((r) => r.severity === 'block').map((r) => `- ${r.why} Instead: ${r.fix}`).join('\n');
 
-export const structureText = (s: AdStructure): string => s.beats.map((b, i) => `${i + 1}. ${b.role} "${b.name}" (${Math.round(b.share * 100)}% of the time). Job: ${b.goal} Voice: ${b.vo} Text: ${b.overlay} Shots: ${b.shots.join(', ')}`).join('\n');
+export const structureText = (s: AdStructure): string => s.beats.map((b, i) => `${i + 1}. ${b.role} "${b.name}" (${Math.round(b.share * 100)}% of the time). Job: ${b.goal} Voice: ${b.vo} Text: ${b.overlay} Shots: ${b.shots.join(', ')}${b.counted ? `. In the ad it was read from: ${b.counted.words || 'no'} spoken words, ${b.counted.shots} shot${b.counted.shots === 1 ? '' : 's'}` : ''}`).join('\n');
 
 export const SOURCE_LIST: Record<BeatSource, string> = {
   footage: 'filmed on a phone: people, hands, the product in use, anything that has to be believed',

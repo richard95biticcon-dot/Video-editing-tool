@@ -113,6 +113,8 @@ export interface Beat {
   overlay: string;
   /** ShotType ids, best first. */
   shots: string[];
+  /** How much there is of it in the video it was read from. */
+  counted?: { shots: number; words: number };
 }
 
 export interface AdStructure {
@@ -123,6 +125,8 @@ export interface AdStructure {
   seconds: [min: number, max: number];
   awareness: Awareness[];
   beats: Beat[];
+  /** The ad it was read from, when it is none of the library: its file, if there is one, and how long it is. */
+  from?: { assetId: string | null; seconds: number };
 }
 
 export interface Placement {

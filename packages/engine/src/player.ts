@@ -32,6 +32,7 @@ const ROUGH_AFTER_MS = 60;
 const DRAG_MS = 300;
 const RESUME_MS = 180;
 
+const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean => a.size === b.size && [...a].every((id) => b.has(id));
 const sameLayers = (a: DrawnLayer[], b: DrawnLayer[]): boolean =>
   a.length === b.length && a.every((x, i) => x.clipId === b[i]!.clipId && (Object.keys(x.box) as (keyof DrawnLayer['box'])[]).every((k) => x.box[k] === b[i]!.box[k]));
 
@@ -56,6 +57,7 @@ class ScreenPlayer implements Player {
   private readonly needs = new Map<number, MediaNeed[]>();
   private status: PlayerState = { playing: false, waiting: false, rate: 1, loop: false };
   private bypass: ReadonlySet<string> = new Set();
+  private kept: ReadonlySet<string> = new Set();
   private readonly watchers = new Set<Watcher>();
   private layers: DrawnLayer[] = [];
 
@@ -179,8 +181,14 @@ class ScreenPlayer implements Player {
   }
 
   setBypass(clipIds: ReadonlySet<string>): void {
-    if (clipIds.size === this.bypass.size && [...clipIds].every((id) => this.bypass.has(id))) return;
+    if (sameSet(clipIds, this.bypass)) return;
     this.bypass = new Set(clipIds);
+    this.redraw();
+  }
+
+  setKept(clipIds: ReadonlySet<string>): void {
+    if (sameSet(clipIds, this.kept)) return;
+    this.kept = new Set(clipIds);
     this.redraw();
   }
 
@@ -292,7 +300,7 @@ class ScreenPlayer implements Player {
 
   private draw(frame: number, rough: boolean): void {
     this.pictures.loose = rough;
-    const { layers } = this.compositor.render(this.project!, this.sequenceId, frame, this.pictures, { bypass: this.bypass });
+    const { layers } = this.compositor.render(this.project!, this.sequenceId, frame, this.pictures, { bypass: this.bypass, kept: this.kept });
     this.shown = { frame, exact: !rough };
     for (const watcher of this.watchers) this.report(watcher, frame);
     if (sameLayers(layers, this.layers)) return;

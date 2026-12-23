@@ -89,7 +89,7 @@ export function effectsOf(clip: Pick<Clip, 'effects' | 'keyframes'>, fps: number
 /** False when a grade would change nothing. */
 export const isGraded = (grade: ColorGrade): boolean => {
   const { enabled: _on, lutMix: _mix, ...neutral } = neutralGrade();
-  return Object.entries(neutral).some(([key, value]) => JSON.stringify(grade[key as keyof ColorGrade]) !== JSON.stringify(value));
+  return !!grade.keep?.length || Object.entries(neutral).some(([key, value]) => JSON.stringify(grade[key as keyof ColorGrade]) !== JSON.stringify(value));
 };
 
 /** What is being sold, with everything that is known about it. A picture whose file is gone must not stand in the way of the rest. */
@@ -99,7 +99,7 @@ export function productOf({ ad: { product }, assets }: Pick<Project, 'ad' | 'ass
 }
 
 /** Every sequence that is nested in this one, also inside others. */
-function nestedIn(project: Project, seq: Sequence, found: Record<string, Sequence> = {}): Record<string, Sequence> {
+export function nestedIn(project: Project, seq: Sequence, found: Record<string, Sequence> = {}): Record<string, Sequence> {
   for (const { clip } of allClips(seq)) {
     const inner = clip.sequenceId ? project.sequences[clip.sequenceId] : undefined;
     if (!inner || found[inner.id]) continue;

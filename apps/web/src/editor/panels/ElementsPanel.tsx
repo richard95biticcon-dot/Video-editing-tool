@@ -151,9 +151,9 @@ function Drawn({ square, query }: ShownProps) {
   return marks.length > 0 && <Section title="Drawn by hand" {...(query ? {} : { about: 'Select something on the picture first, and the mark goes around it.' })}><ElementCards all={marks} look={square} over="nothing" /></Section>;
 }
 
-function Shapes({ look, query }: ShownProps) {
+function Shapes({ square, query }: ShownProps) {
   const shapes = find(query, SHAPES);
-  return shapes.length > 0 && <Section title="Shapes"><ElementCards all={shapes} look={look} over="nothing" /></Section>;
+  return shapes.length > 0 && <Section title="Shapes"><ElementCards all={shapes} look={square} over="nothing" /></Section>;
 }
 
 function Basics({ look }: ShownProps) {

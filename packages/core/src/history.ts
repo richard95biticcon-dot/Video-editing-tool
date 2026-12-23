@@ -5,7 +5,8 @@
 import { applyPatches, type Patch } from 'immer';
 import type { Actor, CommandResult } from './commands';
 import { logOf } from './log';
-import type { LogLine, Project } from './types';
+import { allClips, timelinesOf } from './timeline';
+import type { LogLine, Project, Sequence } from './types';
 
 /** One edit as it was made: with what it was given, what it answered, and the project it was made on. */
 export interface Made {
@@ -115,6 +116,20 @@ export function withOpen(project: Project, before = project): Project {
   const newest = Object.values(sequences).filter((s) => !s.scene).sort((a, b) => b.createdAt - a.createdAt);
   const next = [sequences[under?.id ?? ''], sequences[before.sequences[gone]?.madeFrom ?? ''], ...newest].find(Boolean);
   return next ? { ...project, activeSequenceId: next.id } : project;
+}
+
+/** A scene stays when its clip is deleted, for undo and for pasting. Neither is there any more when the project is opened the next time. */
+export function withoutLeftovers(project: Project): Project {
+  const { sequences, activeSequenceId } = project;
+  const used = new Set<string>();
+  const visit = (seq: Sequence | undefined): void => {
+    if (!seq || used.has(seq.id)) return;
+    used.add(seq.id);
+    for (const { clip } of allClips(seq)) visit(sequences[clip.sequenceId ?? '']);
+  };
+  timelinesOf(project, activeSequenceId).forEach(visit);
+  const all = Object.values(sequences);
+  return used.size === all.length ? project : { ...project, sequences: Object.fromEntries(all.filter((s) => used.has(s.id)).map((s) => [s.id, s])) };
 }
 
 export function undo(project: Project, history: History): { project: Project; history: History; entry: HistoryEntry } | null {

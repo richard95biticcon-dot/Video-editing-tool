@@ -13,7 +13,7 @@ import { adDraft } from '../media/draft';
 import { speak } from '../media/speech';
 import { Screen } from '../parts/Screen';
 import { angleOf, contextFor, goTo, hookNumber, pickedHooks, setOpen, useAd, useClaude, useDoing } from '../state';
-import { directionFor } from './BeatRow';
+import { measured, useDirection } from './BeatRow';
 import css from './script.module.css';
 
 /** Which hook stands in front in the previews. Null: the script's own opening. */
@@ -97,12 +97,14 @@ function BeatHelp({ script, beat }: { script: AdScript; beat: ScriptBeat }) {
   const [wish, setWish] = useState('');
   const { facts, awareness } = contextFor(ad, angleOf(ad, script.angleId));
   const pace = paceOf(ad.voice.speed);
-  const wanted = directionFor(script, beat);
+  const wanted = useDirection(script, beat);
+  const there = measured(wanted);
   const asks = useMemo(() => (beat.role === 'cta' ? endings(facts, awareness).filter((e) => e.vo !== beat.vo).slice(0, 8) : []), [beat.role, beat.vo, facts, awareness]);
   const rewrite = (title: string, ask: string) => void rewriteBeat(script, beat, title, ask);
   return (
     <div className={css.help}>
-      {wanted && <div className={css.goal}><p><b>Its job</b>{wanted.goal}</p><p><b>Say</b>{wanted.vo}</p><p><b>Show</b>{wanted.overlay}</p></div>}
+      <div className={css.goal}><p><b>Its job</b>{wanted.goal}</p><p><b>Say</b>{wanted.vo}</p><p><b>Show</b>{wanted.overlay}</p></div>
+      {there && <p className={css.quiet}>{there}</p>}
       {beat.role === 'hook' && <p className={css.quiet}>{pickedHooks(ad).length ? 'In the ads, the hooks of your test stand here one after the other.' : 'Pick hooks for the test, and each of them gets this place once.'} <button type="button" onClick={() => goTo('hooks')}>Go to the hooks</button></p>}
       <div className={css.ways}>
         {claude

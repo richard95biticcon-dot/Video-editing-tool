@@ -1,4 +1,4 @@
-import { fieldsOf, makeAsset, makeProject, runCommand, type Project } from '@cutroom/core';
+import { fieldsOf, findClip, makeAsset, makeProject, READY_SCENES, runCommand, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, rowNames } from './rows';
 
@@ -87,5 +87,18 @@ describe('a row on paper', () => {
     // Name from 30 to 90, price from 60 to 180, the picture all the time: at 90 the name is gone, at 60 all three are there.
     expect(bestFrame(seq, fieldsOf(seq))).toBe(60);
     expect(bestFrame(seq, [])).toBe(0);
+  });
+
+  it('is looked at when everything on a scene has come', () => {
+    let project = makeProject('Pans', 'ad');
+    for (const { id, name } of READY_SCENES.filter((s) => !s.pictures.length)) {
+      const { project: next, output } = runCommand(project, 'add_ready_scene', { scene: id, at: 10 });
+      const { clipId, sequenceId } = output as { clipId: string; sequenceId: string };
+      const { start } = findClip(seqOf(next), clipId)!.clip;
+      const inside = bestFrame(seqOf(next), [{ name: 'price', kind: 'text', clipIds: [clipId] }]) - start;
+      const texts = next.sequences[sequenceId]!.tracks.flatMap((t) => t.clips).filter((c) => c.text);
+      expect(texts.filter((c) => c.start + (c.motionIn?.duration ?? 0) > inside || c.start + c.duration - (c.motionOut?.duration ?? 0) < inside), name).toEqual([]);
+      project = next;
+    }
   });
 });

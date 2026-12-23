@@ -1,9 +1,10 @@
 /** Timelines inside of timelines: one put into another as a single clip, and such a clip taken apart again. */
 import { z } from 'zod';
+import { busOf, gainOf, isTreated } from '../buses';
 import { makeClip } from '../defaults';
 import { exactFps } from '../time';
-import { allClips, clearRange, clipEnd, holdsSequence, insertClip, isFree, removeClip, sequenceDuration } from '../timeline';
-import type { Clip, Sequence, Track } from '../types';
+import { allClips, clearRange, clipEnd, heardTracks, holdsSequence, insertClip, isFree, removeClip, sequenceDuration } from '../timeline';
+import { SILENCE_DB, type Clip, type Sequence, type Track } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { placeMode, putClip } from './edit';
 import { refit } from './reshape';
@@ -28,13 +29,16 @@ function seenThrough(ctx: CommandContext, clip: Clip, inner: Sequence): Track[] 
   conformFps(copy, ctx.fps);
   const from = Math.round(clip.sourceIn * exactFps(ctx.fps));
   const to = from + clip.duration;
+  const heard = new Set(heardTracks(copy, ctx.project.assets));
+  // Its sound groups stay behind, so their levels go into the tracks.
+  for (const track of copy.tracks) track.volume = Math.min(12, Math.max(SILENCE_DB, gainOf(copy, track, ctx.project.assets)));
   for (const track of copy.tracks) {
     clearRange(track, 0, from, ctx.fps, ctx.clipId);
     clearRange(track, to, Math.max(to, sequenceDuration(copy)), ctx.fps, ctx.clipId);
     for (const c of track.clips) {
       c.start += clip.start - from;
       if (track.hidden) c.enabled = false;
-      if (track.muted || clip.audio.muted) c.audio.muted = true;
+      if (!heard.has(track) || clip.audio.muted) c.audio.muted = true;
     }
   }
   return copy.tracks.filter((t) => t.clips.length);
@@ -47,7 +51,7 @@ function homeFor(ctx: CommandContext, lane: Track, above: number, start: number,
   const fits = (t: Track, i: number): boolean => t.kind === lane.kind && t.role === (lane.kind === 'audio' ? lane.role : role) && ctx.canEdit(t) && isFree(t, start, end) && (lane.kind === 'audio' || i > above);
   const free = tracks.find(fits);
   if (free) return free;
-  const { clips: _clips, id: _id, name: _name, role: _role, target: _target, ...settings } = lane;
+  const { clips: _clips, id: _id, name: _name, role: _role, target: _target, bus: _bus, ...settings } = lane;
   const made = ctx.newTrack(lane.kind, { ...settings, locked: false, aiLocked: false, solo: false, hidden: false, muted: false, ...(role ? { role } : {}) });
   tracks.splice(lane.kind === 'audio' ? tracks.length : above + 1, 0, made);
   // Reading it back gives the draft that is part of the document.
@@ -94,14 +98,16 @@ export const nestingCommands = [
         // The lowest picture lies where the clip lay. That may be under titles, which stay in front of it.
         const home = lane.kind === 'video' && !placed.some((c) => c.kind !== 'audio') && lane.role !== 'captions' ? track : homeFor(ctx, lane, above, clip.start, end);
         if (home.kind === 'video') above = Math.max(above, ctx.seq.tracks.indexOf(home));
+        const group = busOf(ctx.seq, { ...home, clips: [...home.clips, ...lane.clips] }, ctx.project.assets);
         for (const c of lane.clips) {
-          c.audio.volume += clip.audio.volume + lane.volume - home.volume;
+          c.audio.volume += clip.audio.volume + lane.volume - home.volume - group.volume;
           insertClip(home, c);
         }
         placed.push(...home.clips.filter((c) => lane.clips.some((l) => l.id === c.id)));
       }
       refit(ctx, ctx.seq, placed, inner);
       if (lost.length) ctx.note(`What the clip had as a whole went with it: ${lost.join(', ')}.`);
+      if (inner.buses?.some((bus) => bus.pan || isTreated(bus))) ctx.note(`The sound groups of "${inner.name}" stay behind. Their levels were handed on, their tone, repairs and balance were not.`);
       // What was folded together only for this clip is not a timeline that anybody would look for.
       const { sequences } = ctx.project;
       if ((inner.scene || inner.background === '#00000000') && !Object.values(sequences).some((s) => allClips(s).some((c) => c.clip.sequenceId === inner.id))) delete sequences[inner.id];

@@ -1,6 +1,7 @@
 /** Plain-text views of the project for the AI. Short on purpose: these are sent on most turns, and defaults carry no information. */
 import { isMadeByAi, takesOf } from './alternates';
 import { standing } from './behind';
+import { busesOf, busOf, isStanding, makeBus, soundTracks } from './buses';
 import { cardTexts } from './cards';
 import { DEFAULT_TEXT_STYLE, aspectOf, makeClip, neutralGrade } from './defaults';
 import { hiddenBetween, isFollowed } from './follow';
@@ -38,6 +39,7 @@ function lookOf(clip: Clip): string[] {
   if (clip.backdrop.type !== 'none') out.push(`${clip.backdrop.type} backdrop`);
   if (clip.color.lut) out.push(`look ${clip.color.lut}`);
   else if (JSON.stringify(clip.color) !== JSON.stringify(neutralGrade())) out.push('graded');
+  if (clip.color.keep?.length) out.push(`keeps ${clip.color.keep.map((k) => k.color).join(', ')}`);
   if (clip.effects.length) out.push(`fx ${clip.effects.map((e) => `${e.type}#${e.id}`).join('+')}`);
   if (clip.motionIn) out.push(`in:${clip.motionIn.id}`);
   if (clip.motionLoop) out.push(`loop:${clip.motionLoop.id}`);
@@ -67,7 +69,7 @@ function animatedPaths(clip: Clip): string[] {
 /** What stands on a small moving graphic, by the names it is filled in by. */
 function writtenOn(scene: Sequence | undefined): string[] {
   if (!scene?.scene) return [];
-  const pieces = allClips(scene).flatMap(({ clip: { name, text, assetId } }) => (text ? [`${name}=${quote(text.text)}`] : assetId ? [`${name}=${assetId}`] : []));
+  const pieces = allClips(scene).flatMap(({ clip: { name, text, assetId, column } }) => (text ? [`${name}=${quote(text.text)}`] : assetId ? [`${name}=${assetId}${column ? ` column=${quote(column, 60)}` : ''}`] : []));
   return [`scene=${scene.scene.id} (${pieces.join(', ')})`];
 }
 
@@ -141,6 +143,18 @@ function behindState(project: Project, seq: Sequence, title: Clip): string {
 /** Never the words: other people wrote them, and this text is taken as what the app says. read_notes hands them over marked as theirs. */
 const noteState = ({ done, gone }: Feedback): string => `note ${done ? 'done' : 'open'}${gone ? ', what it was about is cut out' : ''}`;
 
+/** Which track plays into which sound group, and what is set on the groups. Nothing until somebody has touched one: then every track plays where its role says. */
+function soundGroups(project: Project, seq: Sequence): string[] {
+  if (!seq.buses?.length && !seq.tracks.some((t) => t.bus)) return [];
+  const tracks = soundTracks(seq, project.assets);
+  const parts = busesOf(seq).flatMap((bus) => {
+    const set = Object.entries((changed(bus, makeBus({ id: bus.id, name: bus.name })) as object | undefined) ?? {}).map(([key, v]) => (v === true ? key : `${key} ${v}`));
+    const own = tracks.filter((t) => busOf(seq, t, project.assets).id === bus.id).map((t) => t.id);
+    return set.length || own.length || !isStanding(bus.id) ? `${bus.id}${isStanding(bus.id) ? '' : ` ${quote(bus.name)}`} (${[...set, own.join(' + ') || 'no tracks'].join(', ')})` : [];
+  });
+  return [`sound groups: ${parts.join('; ')}`];
+}
+
 /** A sequence, track by track, top layer first. `from` and `to` are seconds and leave out the clips that lie outside. */
 export function describeSequence(project: Project, seq: Sequence, opts: { captions?: boolean; from?: number; to?: number } = {}): string {
   const { from = 0, to = Infinity } = opts;
@@ -168,6 +182,7 @@ export function describeSequence(project: Project, seq: Sequence, opts: { captio
     }
     if (left) lines.push(`  (${left} more outside this stretch)`);
   }
+  lines.push(...soundGroups(project, seq));
   if (seq.markers.length) lines.push(`markers: ${seq.markers.map((m) => `${m.id} ${num(m.at / exactFps(seq.fps))}s ${m.feedback ? noteState(m.feedback) : `${m.kind} ${quote(m.name, 50)}`}`).join('; ')}`);
   if (seq.cover) lines.push(`cover: ${seq.cover.gone ? 'its moment was cut out, so it needs another one' : `${num(seq.cover.at / exactFps(seq.fps))}s`}${seq.cover.title ? `, title ${quote(seq.cover.title.text.text, 80)}` : ', no title'}`);
   const used = new Set(seq.tracks.flatMap((t) => t.clips.map((c) => c.assetId)));
@@ -235,7 +250,7 @@ export function describeClip(clip: Clip, fps: number): Record<string, unknown> {
     text: text && { text: text.text, style: changed(text.style, DEFAULT_TEXT_STYLE) ?? {}, follows: text.follows },
     behind: behind?.map((c) => ({ assetId: c.assetId, of: c.of, ...(c.end ? { from: Math.round(c.start * 1000) / 1000, to: Math.round(c.end * 1000) / 1000 } : {}) })),
     inFront: front && 'Cut out of the picture and kept in step with it. Change the clip below instead, or the title it belongs to.',
-    caption: caption && { words: caption.words.map((w, i) => `${i}:${w.text}${w.emphasis ? ' (highlighted)' : ''}${w.bleep ? ' (bleeped)' : ''}${w.emoji ? ` (${w.emoji})` : ''}`).join(' '), style: Object.keys(caption.style).length ? caption.style : 'as the track' },
+    caption: caption && { words: caption.words.map((w, i) => `${i}:${w.text}${w.emphasis ? ' (highlighted)' : ''}${w.bleep ? ' (bleeped)' : ''}${w.emoji ? ` (${w.emoji})` : ''}`).join(' '), wordStarts: caption.words.map((w) => Math.round((seconds(start) + w.start) * 100) / 100), style: Object.keys(caption.style).length ? caption.style : 'as the track' },
     in: motion(motionIn), out: motion(motionOut), loop: motion(motionLoop),
     transition: transition(transitionIn), transitionAtEnd: transition(transitionOut),
     steady: steady && { on: steady.enabled, strength: steady.strength, zoom: steady.zoom },

@@ -11,7 +11,7 @@ import { fetchTranscript, getProject, run, useProjectStore, type RunOptions } fr
 import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
 import { fillPictures, type Wanted } from './craft/match';
-import { fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
+import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, timeBeats, writeScript } from './craft/script';
 import { beatTimes } from './craft/timing';
 import { cardOfBeat, cardOfHook, follow, isMaking, type Card as StoryCard } from './media/card';
 import { pictureRequest, voiceRequest } from './media/requests';
@@ -220,11 +220,13 @@ export interface ScriptOrder {
   wish?: string;
   /** Replace the beats of this script instead of adding one. */
   scriptId?: string;
+  /** Only the beats: the person writes the words. */
+  empty?: boolean;
 }
 
 const letter = (n: number): string => String.fromCharCode(65 + (n % 26));
 
-export async function writeNewScript({ by = bestWriter(), structure, seconds, wish, scriptId }: ScriptOrder = {}): Promise<void> {
+export async function writeNewScript({ empty = false, by = empty ? 'library' : bestWriter(), structure, seconds, wish, scriptId }: ScriptOrder = {}): Promise<void> {
   const step = oneStep(scriptId ? 'Write the script again' : 'Write a script', by);
   if (!getAd().hooks.length) settleAngles(step);
   suggestHooks(step);
@@ -232,7 +234,7 @@ export async function writeNewScript({ by = bestWriter(), structure, seconds, wi
   const hooks = pickedHooks(ad);
   const angle = ad.angles.find((a) => a.id === (hooks[0]?.angleId ?? pickedAngles(ad)[0]?.id)) ?? null;
   const context = contextFor(ad, angle);
-  const shape = structure ?? fitStructures(context.facts, angle)[0]!.structure;
+  const shape = structure ?? fitStructures(context.facts, angle, ad.structures)[0]!.structure;
   const length = seconds ?? lengthFor(shape, context.awareness);
   const pace = paceOf(ad.voice.speed);
   const strongest = [...hooks].sort((a, b) => scoreIn(ad, b).total - scoreIn(ad, a).total);
@@ -242,7 +244,8 @@ export async function writeNewScript({ by = bestWriter(), structure, seconds, wi
   };
   const naming = (name: string) => (ad.scripts.length && !scriptId ? `${name} ${letter(ad.scripts.length)}` : name);
   if (by === 'library') {
-    keep(naming(shape.name), writeScript(shape, context.facts, { awareness: context.awareness, seconds: length, pace, hook: strongest[0] ?? null, ending: ad.scripts.length }));
+    const options = { awareness: context.awareness, seconds: length, pace, hook: strongest[0] ?? null, ending: ad.scripts.length };
+    keep(naming(shape.name), empty ? emptyScript(shape, options) : writeScript(shape, context.facts, options));
     return;
   }
   await doing('script', 'Claude is writing the script', async ({ signal, count }) => {

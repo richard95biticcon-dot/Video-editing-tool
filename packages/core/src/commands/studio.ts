@@ -180,7 +180,7 @@ export const studioCommands = [
 
   command({
     name: 'remove_ideas', title: 'Remove ideas', group: 'ads',
-    description: 'Removes angles, hooks, scripts or clip suggestions by id.',
+    description: 'Removes angles, hooks, scripts, structures of other ads or clip suggestions by id.',
     input: z.object({ ids: z.array(z.string()).min(1) }),
     run(ctx, { ids }) {
       const { ad, clip } = ctx.project;
@@ -188,6 +188,7 @@ export const studioCommands = [
       ad.angles = ad.angles.filter((a) => !gone.has(a.id));
       ad.hooks = ad.hooks.filter((h) => !gone.has(h.id));
       ad.scripts = ad.scripts.filter((s) => !gone.has(s.id));
+      if (ad.structures) ad.structures = ad.structures.filter((s) => !gone.has(s.id));
       clip.candidates = clip.candidates.filter((c) => !gone.has(c.id));
       return { ok: true };
     },

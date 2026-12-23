@@ -1,6 +1,6 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, positionOfSourceTime, safeArea, sequenceDuration, targetPlatforms, timelineWords, visibleTracks,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, gainOf, heardTracks, positionOfSourceTime, safeArea, sequenceDuration, targetPlatforms, timelineWords, visibleTracks,
   type Asset, type CaptionStyle, type Clip, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
 import { PLATFORMS, type Platform } from '@cutroom/core/marketing';
@@ -21,6 +21,8 @@ export interface Use extends Placed {
   /** The file it needs, also when that is no longer in the project. */
   assetId: string | undefined;
   asset: Asset | undefined;
+  /** Decibels that its track and the sound group of that add. */
+  gain: number;
   seen: boolean;
   heard: boolean;
 }
@@ -38,7 +40,7 @@ export interface Context {
   /** Clips people see, bottom to top. Nested sequences count as one. */
   shown: Placed[];
   /** Clips people hear. */
-  heard: (Placed & { asset: Asset })[];
+  heard: (Placed & { asset: Asset; gain: number })[];
   /** Everything that is said, where the words are known. */
   words: TimelineWord[];
   /** Platform ids this video is for. */
@@ -60,21 +62,15 @@ export type Rule = (context: Context) => Finding[];
 /** "Meta ads" and "Instagram organic" are the same apps to the person who looks at the picture. */
 export const appName = ({ name }: Pick<Platform, 'name'>): string => name.replace(/ (ads|organic)$/, '');
 
-/** A soloed sound track silences everything else, a soloed picture track only the other pictures. The mixer does the same. */
-function audibleTracks(seq: Sequence): Set<Track> {
-  const sound = seq.tracks.some((t) => t.solo && t.kind === 'audio');
-  const picture = seq.tracks.some((t) => t.solo && t.kind === 'video');
-  return new Set(seq.tracks.filter((t) => !t.muted && t.volume > SILENCE_DB && (t.solo || !(sound || (picture && t.kind === 'video')))));
-}
-
 export function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
   const visible = new Set(visibleTracks(seq));
-  const audible = audibleTracks(seq);
+  const gains = new Map(heardTracks(seq, project.assets).map((t) => [t, gainOf(seq, t, project.assets)]));
   return seq.tracks.flatMap((track) => track.clips.flatMap((clip): Use[] => {
+    const gain = gains.get(track) ?? -Infinity;
     const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
     const seen = clip.enabled && visible.has(track) && clip.kind !== 'audio' && (clip.opacity > 0 || !!clip.keyframes.opacity);
-    const heard = clip.enabled && audible.has(track) && !clip.audio.muted && (clip.audio.volume > SILENCE_DB || !!clip.keyframes['audio.volume']) && (clip.kind === 'audio' || clip.kind === 'sequence' || !!asset?.hasAudio);
-    const own: Use = { clip, track, outer: clip, at: clip.start, assetId: clip.assetId, asset, seen, heard };
+    const heard = clip.enabled && gain > SILENCE_DB && !clip.audio.muted && (clip.audio.volume > SILENCE_DB || !!clip.keyframes['audio.volume']) && (clip.kind === 'audio' || clip.kind === 'sequence' || !!asset?.hasAudio);
+    const own: Use = { clip, track, outer: clip, at: clip.start, assetId: clip.assetId, asset, gain, seen, heard };
     if (clip.card) return [own, ...cardPictures(clip.card).map((id): Use => ({ ...own, assetId: id, asset: project.assets[id] }))];
     const nested = clip.sequenceId ? project.sequences[clip.sequenceId] : undefined;
     if (!nested || depth > 6) return [own];

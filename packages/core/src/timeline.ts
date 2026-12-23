@@ -4,6 +4,7 @@
  *  - clips on one track are sorted and never overlap
  *  - positions are whole frames
  */
+import { busOf } from './buses';
 import { makeTransition } from './transitions';
 import { exactFps, secondsToFrames } from './time';
 import { clone } from './util';
@@ -38,11 +39,14 @@ export function findClip(seq: Sequence, clipId: string): ClipLocation | null {
   return null;
 }
 
-/** Tracks whose sound is on. A soloed sound track silences everything else, a soloed picture only the other pictures. */
-export function heardTracks(seq: Pick<Sequence, 'tracks'>): Track[] {
-  const audio = seq.tracks.some((t) => t.solo && t.kind === 'audio');
+/** Tracks whose sound is on. A soloed sound track or group silences everything else, a soloed picture only the other pictures. */
+export function heardTracks(seq: Pick<Sequence, 'tracks' | 'buses'>, assets: Project['assets']): Track[] {
+  const audio = seq.tracks.some((t) => t.solo && t.kind === 'audio') || !!seq.buses?.some((b) => b.solo);
   const video = seq.tracks.some((t) => t.solo && t.kind === 'video');
-  return seq.tracks.filter((t) => !t.muted && (t.solo || !(audio || (video && t.kind === 'video'))));
+  return seq.tracks.filter((t) => {
+    const bus = busOf(seq, t, assets);
+    return !t.muted && !bus.muted && (t.solo || bus.solo || !(audio || (video && t.kind === 'video')));
+  });
 }
 
 export const findTrack = (seq: Sequence, trackId: string): Track | undefined => seq.tracks.find((t) => t.id === trackId);
@@ -425,8 +429,8 @@ export function withPartners(seq: Sequence, ids: Iterable<string>, groups = true
 }
 
 /** Best existing track for a new clip: right role and free, then any free track of that kind above `main`. */
-export function freeTrack(seq: Sequence, kind: Track['kind'], start: number, end: number, role?: TrackRole, aiOnly = false): Track | undefined {
-  const usable = seq.tracks.filter((t) => t.kind === kind && !t.locked && !(aiOnly && t.aiLocked) && isFree(t, start, end));
+export function freeTrack(seq: Sequence, kind: Track['kind'], start: number, end: number, role?: TrackRole, aiOnly = false, fits: (track: Track) => boolean = () => true): Track | undefined {
+  const usable = seq.tracks.filter((t) => t.kind === kind && !t.locked && !(aiOnly && t.aiLocked) && isFree(t, start, end) && fits(t));
   if (role) return usable.find((t) => t.role === role) ?? usable.find((t) => !t.role);
   return usable.find((t) => t.role !== 'captions') ?? usable[0];
 }

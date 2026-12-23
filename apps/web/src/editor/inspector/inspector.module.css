@@ -625,3 +625,78 @@
 .body .grip:active {
   cursor: grabbing;
 }
+
+/* When each word of a caption lights up */
+.wordTimes {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.wordTimes > div:first-child {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--bg-0);
+}
+.wordTimes i {
+  position: absolute;
+  top: 0;
+  opacity: 0.45;
+}
+.wordTimes span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 4px 0 0 6px;
+  overflow: hidden;
+  border-left: 2px solid var(--clip-caption);
+  color: var(--text-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.wordTimes span[data-now='true'] {
+  background: color-mix(in srgb, var(--clip-caption) 26%, transparent);
+  color: var(--text);
+}
+.wordTimes [role='slider'] {
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 9px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.wordTimes [role='slider']:is(:hover, :focus-visible) {
+  background: linear-gradient(to right, var(--clip-caption) 3px, transparent 3px);
+}
+.wordTimes hr {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: var(--accent);
+  pointer-events: none;
+}
+.tapping {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.tapping > button:first-child {
+  flex: 1;
+  display: grid;
+  padding: 8px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  font-size: 18px;
+  font-weight: 650;
+}
+.tapping small {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 400;
+}

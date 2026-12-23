@@ -43,6 +43,7 @@ describe('spelling and corrections', () => {
     ['we loved cut room today', { 'a:1': 'loved' }],
     ['we really love cut room today', { 'a:0': 'we really' }],
     ['we love cut room', { 'a:4': '' }],
+    ['love a cut room now', { 'a:0': '', 'a:1': 'love a', 'a:4': 'now' }],
   ])('turns the edit "%s" into fixes that rebuild the same text', (text, fixes) => {
     expect(captionFixes(caption, text)).toEqual(fixes);
     const project = makeProject('p', 'edit');
@@ -56,6 +57,14 @@ describe('spelling and corrections', () => {
     expect(out[3]).toEqual(caption[4]);
     expect(out[2]!.start).toBeCloseTo(caption[2]!.start);
     expect(out[2]!.end).toBeCloseTo(caption[3]!.end);
+  });
+
+  it('keeps the words between two changes where they are', () => {
+    const long = words('so I really think that this pan saves you time you know').map((w, i) => ({ ...w, ref: `a:${i}` }));
+    const out = retimeWords(long, 'I think this pan saves time');
+    expect(out).toEqual([1, 3, 5, 6, 7, 9].map((i) => long[i]));
+    expect(retimeWords(long.slice(6, 8), 'Our pan saves money').map((w) => w.text)).toEqual(['Our', 'pan', 'saves', 'money']);
+    expect(retimeWords(long.slice(6, 7), 'Our pan here')).toMatchObject([{ text: 'Our', start: long[6]!.start }, { text: 'pan' }, { text: 'here', end: expect.closeTo(long[6]!.end) }]);
   });
 });
 

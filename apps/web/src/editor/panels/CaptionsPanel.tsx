@@ -7,13 +7,12 @@ import { plural } from '../../lib/format';
 import { applyCaptionStyle, captionsIn, useShelf, wearsCaptions, YourCaptions } from '../../shelf';
 import { toast } from '../../state/app';
 import { endLive, getProject, getSequence, liveEdit, run, runTogether, undo, useProject, useSequence, type RunOptions } from '../../state/project';
-import { askCopilot } from '../../state/view';
 import { Button, ColorField, IconButton, Menu, Row, SliderNumber } from '../../ui';
 import { openDub } from '../dub/work';
 import css from './captions/captions.module.css';
-import { restyle, wordsPerCaption } from './captions/edits';
 import { CaptionList } from './captions/CaptionList';
 import { BySpeaker } from './captions/BySpeaker';
+import { openGoOver } from './captions/GoOver';
 import { captionTrack } from './captions/lines';
 import { PresetGrid } from './captions/PresetGrid';
 import { Panel, PanelBody, PanelTabs, Section } from './parts';
@@ -78,6 +77,11 @@ export function CaptionsPanel() {
     const made = run('add_caption_emoji', {})?.output.emoji;
     if (made?.length) toast(`${plural(made.length, 'caption')} got an emoji.`, { tone: 'ok', detail: 'Open a caption in the list to choose another one, or none.', action: { label: 'Undo', run: undo } });
   };
+  const strong = track.clips.filter((c) => c.caption?.words.some((w) => w.emphasis)).length;
+  const pickOut = () => {
+    const made = run('pick_out_words', {})?.output.picked;
+    if (made?.length) toast(`Something stands out in ${plural(made.length, 'more caption', 'more captions')}.`, { tone: 'ok', detail: 'Numbers, prices, names and strong words. Click a word of a caption in the Inspector to change it.', action: { label: 'Undo', run: undo } });
+  };
   return (
     <Panel>
       <PanelTabs label="Captions" value={tab} options={[{ value: 'list', label: 'Captions' }, { value: 'style', label: 'Style' }]} onChange={setTab}>
@@ -91,12 +95,13 @@ export function CaptionsPanel() {
             { label: 'Save as .srt', run: () => save('srt') },
             { label: 'Save as .vtt', run: () => save('vtt') },
             'line',
+            { label: 'Go over them with Claude…', tone: 'ai', run: openGoOver },
+            { label: 'Translate them…', tone: 'ai', run: () => openDub({ captionsOnly: true }) },
+            'line',
+            { label: strong ? 'Pick out more strong words' : 'Pick out strong words', run: pickOut },
+            { label: 'Let no word stand out', disabled: !strong, why: 'No word stands out.', run: () => void run('pick_out_words', { clear: true }) },
             { label: emoji ? 'Add more emoji' : 'Add emoji', run: addEmoji },
             { label: 'Take the emoji away', disabled: !emoji, why: 'No caption has an emoji.', run: () => void run('add_caption_emoji', { clear: true }) },
-            { label: 'Ask the copilot to choose emoji', tone: 'ai', run: () => askCopilot('Choose emoji for the captions where a picture adds something, at most one in every four captions, and none on serious lines.') },
-            'line',
-            { label: 'Ask the copilot to pick out the strong words', tone: 'ai', run: () => askCopilot('Pick out the one or two strongest words in each caption, at most in every second caption, so that they show in the accent colour.') },
-            { label: 'Translate them', tone: 'ai', run: () => openDub({ captionsOnly: true }) },
             'line',
             { label: 'Delete all captions', tone: 'danger', run: () => void run('delete_clips', { clipIds: track.clips.map((c) => c.id), ripple: 'none' }) },
           ]}
@@ -162,11 +167,11 @@ function Look({ track }: { track: Track }) {
   return (
     <PanelBody>
       <YourCaptions words={words} wears={track.captionStyle} use="Click to use it for all captions." empty="Set captions the way you like them once, save the style here, and every other project has it too." onUse={(item) => void applyCaptionStyle(item)} />
-      <Section title="Ready-made"><PresetGrid value={yours?.some((item) => wearsCaptions(track.captionStyle, item.content!)) ? null : style.preset} onChange={restyle} words={words} /></Section>
+      <Section title="Ready-made"><PresetGrid value={yours?.some((item) => wearsCaptions(track.captionStyle, item.content!)) ? null : style.preset} onChange={(preset) => run('set_caption_style', { preset })} words={words} /></Section>
       <Section title="Adjust">
         <Row label="Words at once">
           <SliderNumber label="Words at once" min={1} max={12} step={1} digits={0} value={maxWords ?? style.maxWords} onChange={(n) => setMaxWords((wished.current = n))} onDone={() => {
-            if (wished.current !== null && wished.current !== style.maxWords) wordsPerCaption(wished.current);
+            if (wished.current !== null && wished.current !== style.maxWords) run('set_caption_style', { style: { maxWords: wished.current } });
             setMaxWords((wished.current = null));
           }} />
         </Row>

@@ -8,6 +8,7 @@ import { musicOf } from '../editor/musicFit';
 import { PANELS } from '../editor/panels';
 import { setAudio } from '../editor/panels/audio/store';
 import { openDub } from '../editor/dub/work';
+import { openGoOver } from '../editor/panels/captions/GoOver';
 import { captionTrack } from '../editor/panels/captions/lines';
 import { save as saveCaptions } from '../editor/panels/CaptionsPanel';
 import { setEffects } from '../editor/panels/effects/store';
@@ -34,15 +35,16 @@ const PANEL_WORDS: Record<LeftTab, string> = {
 /** What nobody would look for under the name of its panel. */
 const PAGES: [id: string, label: string, words: string, tab: LeftTab, turn?: () => void][] = [
   ['stock', 'Free stock videos and pictures', 'pexels pixabay b-roll broll footage photos download', 'media', () => setMedia({ tab: 'stock' })],
-  ['mixer', 'Mixer', 'volume levels tracks solo mute duck loudness master', 'audio', () => setAudio({ tab: 'mixer' })],
+  ['mixer', 'Mixer', 'volume levels tracks solo mute duck loudness master', 'audio', () => setAudio({ tab: 'mixer', channel: null })],
+  ['groups', 'Sound groups', 'bus buses submix stem voice music effects route routing group tracks set together equaliser eq compressor even out repair noise', 'audio', () => setAudio({ tab: 'mixer', channel: 'voice' })],
   ['music', 'Music to put under the video', 'song background free beds', 'audio', () => setAudio({ tab: 'music' })],
   ['sounds', 'Sound effects to choose from', 'sfx free built in', 'audio', () => setAudio({ tab: 'sounds' })],
   ['voice', 'Record your voice', 'voiceover narration recording microphone', 'audio', () => setAudio({ tab: 'record' })],
   ['ideas', 'Ideas for titles', 'hooks offers call to action words lines suggestions', 'text', () => setText({ tab: 'ideas' })],
   ['title-styles', 'Title styles of this project', 'linked master style follow same look change all titles at once consistent', 'text', () => setText({ tab: 'styles', styling: null })],
   ['luts', 'Looks from .cube files', 'lut luts import own colour table', 'effects', () => setEffects({ tab: 'looks', query: '' })],
-  ['stickers', 'Stickers to choose from', 'emoji badge label button sale icon clipart decoration', 'elements', () => setElements({ tab: 'stickers', query: '' })],
-  ['drawn', 'Marks drawn by hand', 'arrow circle underline highlighter scribble annotate pen draw point', 'elements', () => setElements({ tab: 'drawn', query: '' })],
+  ['stickers', 'Stickers to choose from', 'emoji badge label button sale icon clipart decoration own words', 'elements', () => setElements({ tab: 'stickers', query: '' })],
+  ['drawn', 'Marks drawn by hand', 'arrow circle underline highlighter scribble annotate pen draw point red video picture product', 'elements', () => setElements({ tab: 'drawn', query: '' })],
   ['speakers', 'Who speaks: names and colours', 'speakers colors people diarization', 'transcript'],
   ['bleep', 'Bleep words', 'swearing swear curse censor beep mute', 'transcript'],
   ['differently', 'Say it differently', 'change replace fix word words sentence respeak overdub retake rewrite new voice said wrong mistake', 'transcript', () => reword('waiting')],
@@ -63,13 +65,17 @@ export function captions(): Entry[] {
   const track = captionTrack(getSequence());
   const none = !track?.clips.length && 'There are no captions on this timeline yet.';
   const pictured = track?.clips.some((c) => c.caption?.words.some((w) => w.emoji));
-  const emoji = (clear: boolean) => () => {
+  const strong = track?.clips.some((c) => c.caption?.words.some((w) => w.emphasis));
+  const dress = (name: 'add_caption_emoji' | 'pick_out_words', clear: boolean) => () => {
     openLeft('captions');
-    run('add_caption_emoji', { clear });
+    run(name, { clear });
   };
   return under('Captions', Captions, [
-    { id: 'caption.emoji', label: 'Add emoji to the captions', words: 'emojis smiley icons', blocked: none, run: emoji(false) },
-    { id: 'caption.no-emoji', label: 'Take the emoji off the captions', words: 'emojis remove smiley icons', blocked: none || (!pictured && 'No caption has an emoji.'), run: emoji(true) },
+    { id: 'caption.over', label: 'Go over the captions with Claude', detail: 'Suggests what was misheard, strong words, emoji and shorter wording.', words: 'proofread correct spelling typos keywords highlight emphasis shorten condense check subtitles', ai: true, blocked: none, run: openGoOver },
+    { id: 'caption.strong', label: 'Pick out strong words in the captions', words: 'keywords highlight emphasis accent colour color important numbers', blocked: none, run: dress('pick_out_words', false) },
+    { id: 'caption.no-strong', label: 'Let no word of the captions stand out', words: 'keywords highlight emphasis remove clear', blocked: none || (!strong && 'No word stands out.'), run: dress('pick_out_words', true) },
+    { id: 'caption.emoji', label: 'Add emoji to the captions', words: 'emojis smiley icons', blocked: none, run: dress('add_caption_emoji', false) },
+    { id: 'caption.no-emoji', label: 'Take the emoji off the captions', words: 'emojis remove smiley icons', blocked: none || (!pictured && 'No caption has an emoji.'), run: dress('add_caption_emoji', true) },
     { id: 'caption.translate', label: 'Translate the captions', words: 'translation language dub subtitles localise localize foreign', ai: true, blocked: none, run: () => openDub({ captionsOnly: true }) },
     { id: 'caption.srt', label: 'Save the captions as .srt', words: 'subtitles export file youtube download', blocked: none, run: () => saveCaptions('srt') },
     { id: 'caption.vtt', label: 'Save the captions as .vtt', words: 'subtitles export file web download', blocked: none, run: () => saveCaptions('vtt') },
@@ -97,7 +103,7 @@ const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) 
   ['frame', 'Position and size', 'transform place scale zoom rotate flip mirror opacity transparency blend mode multiply center centre fit fill frame pip picture in picture', seen], ['frame.crop', 'Crop', 'trim edges cut off', isMedia],
   ['frame.stretch', 'Stretch and anchor', 'anchor point pivot squeeze width height', seen], ['text', 'Text settings', 'font size letters weight bold capitals uppercase align center centre colour color gradient fill tracking spacing line height import own font', written],
   ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['text.behind', 'Words behind the person', 'text depth layer 3d in front of subject product cut out sandwich', written], ['speed', 'Speed', 'slow motion slowmo smooth optical flow frame interpolation in between judder stutter fast forward time ramp curve remapping velocity hero bullet impact time-lapse timelapse reverse backwards duration', hasSpeed],
-  ['color', 'Colour', 'color grade lumetri correct exposure brightness contrast white balance temperature saturation', graded], ['color.wheels', 'Colour wheels', 'color lift gamma gain shadows midtones highlights', graded], ['color.curves', 'Curves', 'color rgb luma contrast', graded], ['color.hues', 'Hues', 'color hsl secondary single range', graded],
+  ['color', 'Colour', 'color grade lumetri correct exposure brightness contrast white balance temperature saturation', graded], ['color.wheels', 'Colour wheels', 'color lift gamma gain shadows midtones highlights', graded], ['color.curves', 'Curves', 'color rgb luma contrast', graded], ['color.hues', 'Hues', 'color hsl secondary single range', graded], ['color.kept', 'Colours that stay', 'color product packaging brand keep protect guard true splash all grey but one selective', graded],
   ['repair', 'Repair the picture', 'video noise reduction denoise grain grainy dark night low light flicker flickering banding bands lamp pulsing restore clean up', film],
   ['sound', 'Sound', 'volume audio gain louder quieter fade pan channels stereo mono left right compressor compress even out dynamics', heard], ['sound.repair', 'Repair a voice', 'noise reduction hiss fan hum echo reverb de-esser sibilance clean denoise', heard], ['sound.tone', 'Equaliser', 'eq equalizer bass treble tone', heard],
   ['sound.fit', 'Music that ends with the video', 'length shorter longer loop repeat fit ending outro marker', (clip) => !!musicOf(getProject().assets, getSequence(), [clip.id])],
@@ -106,6 +112,7 @@ const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) 
   ['seeing.surface', 'Lay it on a screen or wall', 'corner pin perspective tilt 3d phone laptop mockup poster sign screen replacement', seen], ['seeing.faces', 'Hide faces', 'blur anonymise anonymize privacy censor pixelate', filmed],
   ['effects', 'Effects on this clip', 'filter settings', seen], ['cutout.key', 'Green screen', 'chroma key remove background colour color', filmed], ['cutout.mask', 'Mask', 'shape cut out window circle pen draw freehand path bezier outline roto rotoscope lasso', (clip) => seen(clip) && clip.kind !== 'caption'],
   ['cutout.inside', 'Inside the layer above', 'track matte clipping mask luma alpha letters video in text knockout punch out window', (clip) => seen(clip) && clip.kind !== 'caption'], ['cutout.backdrop', 'Blur or colour behind the picture', 'background backdrop fill black bars', isMedia],
+  ['caption', 'Words of a caption and their times', 'subtitle word timing karaoke tap in beat lyrics sync highlight emphasis edit text', (clip) => clip.kind === 'caption'],
   ['animation', 'Keyframes', 'animation graph curve easing', () => true],
 ];
 const LINE_PARTS: [id: string, label: string, words: string][] = [

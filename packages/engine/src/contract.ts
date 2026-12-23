@@ -62,6 +62,8 @@ export interface RenderOptions {
   transparent?: boolean;
   /** Draw these clips without their grade and effects, for "before / after". */
   bypass?: ReadonlySet<string>;
+  /** Show on these clips which colours are kept (`ColorGrade.keep`): everything else is dim and grey. */
+  kept?: ReadonlySet<string>;
   /** Leave these clips out, to see what is under them. */
   without?: ReadonlySet<string>;
 }
@@ -109,6 +111,7 @@ export interface Levels {
   /** Peak amplitude 0..1 since the last call. */
   left: number;
   right: number;
+  /** By the id of a track, and by that of every sound group (`busesOf`). */
   tracks: Record<string, number>;
 }
 
@@ -145,6 +148,8 @@ export interface Player {
   /** Size of the preview in device pixels. */
   resize(width: number, height: number): void;
   setBypass(clipIds: ReadonlySet<string>): void;
+  /** Dims everything on these clips but the colours that are kept. */
+  setKept(clipIds: ReadonlySet<string>): void;
   levels(): Levels;
   on<K extends keyof PlayerEvents>(event: K, listener: (value: PlayerEvents[K]) => void): () => void;
   /** Hands over pixels of what is on screen, this many times a second at most and always once it comes to rest. Playback does not notice. */

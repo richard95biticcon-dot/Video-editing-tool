@@ -219,7 +219,7 @@ function BackdropGroup({ clips }: { clips: Clip[] }) {
 function KeyGroup({ clips }: { clips: Clip[] }) {
   const { value: on } = useProperty<boolean>(clips, 'key.enabled');
   const ids = clips.map((c) => c.id);
-  const pick = () => pickColor((hex) => runEdits('Pick the screen colour', [setProperty(ids, 'key.color', hex.slice(0, 7)), setProperty(ids, 'key.enabled', true)]));
+  const pick = () => pickColor((hex) => runEdits('Pick the screen colour', [setProperty(ids, 'key.color', hex.slice(0, 7)), setProperty(ids, 'key.enabled', true)]), ids);
   return (
     <Group id="cutout.key" title="Green screen" words="chroma key remove colour" {...resettable('Green screen', clips, KEY)}>
       <ToggleRow clips={clips} path="key.enabled" label="Remove" title="Removes one colour from the picture">

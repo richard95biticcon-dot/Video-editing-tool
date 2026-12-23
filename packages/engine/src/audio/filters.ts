@@ -6,9 +6,17 @@ export const fromDb = (db: number): number => 10 ** (db / 20);
 
 type Coefficients = [b0: number, b1: number, b2: number, a1: number, a2: number];
 
+/** Both sides of a sound, and of the one that is treated along with it, with the place of each in the memory of a filter. */
+const sidesOf = ({ left, right }: Stereo, along?: Stereo): (readonly [Float32Array, number])[] => (along ? [[left, 0], [right, 2], [along.left, 4], [along.right, 6]] : [[left, 0], [right, 2]]);
+
+/*
+ * Every filter can treat a second sound `along` with the first: exactly as it treats the first one, whatever the second one is like. That is how a part
+ * of a group is evened out by all of the group, so that its parts still add up to it.
+ */
+
 /** A second-order filter for both channels (transposed direct form II). */
 export class Biquad {
-  private readonly state = new Float64Array(4);
+  private readonly state = new Float64Array(8);
 
   constructor(private readonly c: Coefficients) {}
 
@@ -16,9 +24,9 @@ export class Biquad {
     this.state.fill(0);
   }
 
-  run({ left, right }: Stereo, count: number): void {
+  run(sound: Stereo, count: number, along?: Stereo): void {
     const [b0, b1, b2, a1, a2] = this.c;
-    for (const [side, at] of [[left, 0], [right, 2]] as const) {
+    for (const [side, at] of sidesOf(sound, along)) {
       let z1 = this.state[at]!;
       let z2 = this.state[at + 1]!;
       for (let i = 0; i < count; i++) {
@@ -92,7 +100,7 @@ const PACE = 8;
 class DeEsser {
   private readonly ear = highpass(SHARP);
   private readonly pitch = Math.tan((Math.PI * SHARP) / RATE);
-  private readonly state = new Float64Array(4);
+  private readonly state = new Float64Array(8);
   private readonly threshold: number;
   private readonly most: number;
   private readonly attack = 1 - Math.exp(-1 / (0.001 * RATE));
@@ -112,8 +120,9 @@ class DeEsser {
     this.envelope = 0;
   }
 
-  run(sound: Stereo, count: number): void {
+  run(sound: Stereo, count: number, along?: Stereo): void {
     const { state, attack, release, threshold, most, pitch } = this;
+    const sides = sidesOf(sound, along);
     if (this.heard.left.length < count) this.heard = stereo(count);
     const { heard } = this;
     heard.left.set(sound.left.subarray(0, count));
@@ -134,7 +143,7 @@ class DeEsser {
       const a2 = g * a1;
       const a3 = g * a2;
       const [m0, m1, m2] = [a * a, Math.SQRT2 * (1 - a) * a, 1 - a * a];
-      for (const [side, s] of [[sound.left, 0], [sound.right, 2]] as const) {
+      for (const [side, s] of sides) {
         let one = state[s]!;
         let two = state[s + 1]!;
         for (let i = at; i < end; i++) {
@@ -174,7 +183,7 @@ class Compressor {
     this.envelope = 0;
   }
 
-  run({ left, right }: Stereo, count: number): void {
+  run({ left, right }: Stereo, count: number, along?: Stereo): void {
     const { threshold, slope, makeup, attack, release } = this;
     let { envelope } = this;
     for (let i = 0; i < count; i++) {
@@ -184,13 +193,18 @@ class Compressor {
       const gain = makeup * (over ? 10 ** ((-over * slope) / 20) : 1);
       left[i]! *= gain;
       right[i]! *= gain;
+      if (!along) continue;
+      along.left[i]! *= gain;
+      along.right[i]! *= gain;
     }
     this.envelope = envelope;
   }
 }
 
-/** The filters a clip's settings ask for, in order. Empty when it plays as recorded. The echo of a room is taken out before them (room.ts). */
-export function toneChain(audio: ClipAudio, loudness = -20): (Biquad | DeEsser | Compressor)[] {
+type Tone = Pick<ClipAudio, 'highpass' | 'deHum' | 'humHz' | 'deEss' | 'eqLow' | 'eqMid' | 'eqHigh' | 'compress'>;
+
+/** The filters that the settings of a clip or of a sound group ask for, in order. Empty when it plays as it is. The echo of a room is taken out before them (room.ts). */
+export function toneChain(audio: Tone, loudness = -20): (Biquad | DeEsser | Compressor)[] {
   const { deHum = 0, humHz = 50, deEss = 0 } = audio;
   return [
     ...(audio.highpass > 0 ? [highpass(audio.highpass)] : []),

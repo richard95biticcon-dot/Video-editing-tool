@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { allowOutside, useOutside } from '../ai/agent/outside';
 import { APP_NAME } from '../brand';
 import { ago } from '../lib/format';
+import { allowMessages, usePermission } from '../notify';
 import { showError } from '../state/app';
-import { Toggle } from '../ui';
+import { Button, Toggle } from '../ui';
 import { Code, Part } from './General';
 import css from './settings.module.css';
 
@@ -28,11 +29,15 @@ export function Assistants() {
     setBusy(true);
     allowOutside(on).catch((error: unknown) => showError(error)).finally(() => setBusy(false));
   };
+  const permission = usePermission();
   if (!status) return <p className={css.lead}>The server has not answered yet.</p>;
   return (
     <div className={css.page}>
       <Part title="Other assistants on this computer" about={`Claude Code or the Claude app can work in the project that is open here, with the same tools as the copilot. They do their own thinking, on the plan you use them with, so this needs no key in ${APP_NAME}. You see every step, can stop it and undo it, and anything that costs money is still asked here.`}>
         <Toggle checked={status.on} onChange={(on) => !busy && allow(on)} label="Let them work here" about="Only programs that run under your name on this computer can connect. Web pages cannot." />
+        {status.on && permission === 'default' && (
+          <p className={css.note}>When one of them asks about a price, the question is in this window. <Button size="sm" onClick={() => void allowMessages().catch(showError)}>Show a message then</Button></p>
+        )}
       </Part>
       {status.on && (
         <>

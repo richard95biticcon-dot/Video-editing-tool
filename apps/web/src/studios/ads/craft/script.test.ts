@@ -1,9 +1,9 @@
 import { emptyProduct, type Product } from '@cutroom/core';
-import { STRUCTURES, getStructure } from '@cutroom/core/marketing';
-import { expect, it } from 'vitest';
+import { ROLE_CRAFT, STRUCTURES, getStructure, type AdStructure, type BeatRole } from '@cutroom/core/marketing';
+import { describe, expect, it } from 'vitest';
 import { factsOf } from './facts';
 import { BY_STRUCTURE, OWN_ENDINGS } from './lines';
-import { endings, fitStructures, hasBlank, lengthFor, otherLines, timeBeats, wordBudget, writeScript, type BeatDraft } from './script';
+import { emptyScript, endings, fitStructures, hasBlank, lengthFor, lengthsOf, otherLines, structureOf, timeBeats, wordBudget, writeScript, type BeatDraft } from './script';
 import { countWords } from './wording';
 
 const pan: Product = {
@@ -86,4 +86,49 @@ it('offers other words for a beat without repeating the ones it has', () => {
   expect(others.length).toBeGreaterThan(2);
   expect(others.map((o) => o.vo)).not.toContain(beat.vo);
   expect(others.every((o) => countWords(o.vo) > 3)).toBe(true);
+});
+
+describe('the structure of another ad', () => {
+  const readFrom = (...beats: [role: BeatRole, seconds: number, shots: number, words: number][]): AdStructure => {
+    const seconds = beats.reduce((n, [, length]) => n + length, 0);
+    return { id: 'str_1', name: 'Theirs', summary: 'Trouble first.', seconds: [18, 32], awareness: [], from: { assetId: null, seconds }, beats: beats.map(([role, length, shots, words]) => ({ role, ...ROLE_CRAFT[role], share: length / seconds, counted: { shots, words } })) };
+  };
+  const theirs = readFrom(['hook', 3.4, 2, 9], ['demo', 6, 4, 0], ['demo', 5, 1, 14], ['demo', 5, 2, 14], ['cta', 4, 1, 8]);
+  const options = { awareness: 'solution' as const, seconds: 23, pace: 2.7, hook };
+
+  it('stands before the library, and says what it is like', () => {
+    const [first, second] = fitStructures(factsOf(pan), null, [theirs]);
+    expect(first).toMatchObject({ structure: { id: 'str_1' }, real: null, reason: 'Built like an ad of 23 s: 5 beats, 10 shots, 45 words. Trouble first.' });
+    expect(second!.structure.id).toBe('problem-demo-proof-cta');
+    expect(structureOf('str_1', [theirs])).toBe(theirs);
+    expect(structureOf('str_1')).toBeUndefined();
+  });
+
+  it('is as long as that ad, whoever watches', () => {
+    expect(lengthFor(theirs, 'most')).toBe(23);
+    expect(lengthsOf(theirs)).toEqual([15, 20, 23, 30, 45, 60]);
+    expect(lengthsOf(getStructure('pas'))).toEqual([15, 20, 30, 45, 60]);
+  });
+
+  it('is quiet where that ad is, and says nothing twice', () => {
+    const [opening, quiet, second, third, ask] = writeScript(theirs, factsOf(emptyProduct()), options);
+    expect(opening!.vo).toBe('Hook.');
+    expect(quiet).toMatchObject({ vo: '' });
+    expect(quiet!.overlay).toBeTruthy();
+    // The library has one demo for a product it knows nothing about. The rest is left open.
+    expect([second!.vo, third!.vo]).toEqual(['', '']);
+    expect(ask!.vo).toBeTruthy();
+    const silent = writeScript(readFrom(['hook', 3, 1, 0], ['demo', 9, 3, 0], ['cta', 4, 1, 0]), factsOf(pan), options);
+    expect(silent.map((b) => b.vo)).toEqual(['', '', '']);
+    expect(silent[0]!.overlay).toBe('Hook.');
+  });
+
+  it('can be had as beats to fill in, with the hook in its place', () => {
+    const beats = emptyScript(theirs, options);
+    // 23 s out of the 23.4 it takes there.
+    expect(beats.map((b) => b.seconds)).toEqual([3.3, 5.9, 4.9, 4.9, 3.9]);
+    expect(beats[0]).toMatchObject({ vo: 'Hook.', overlay: 'text', visual: 'frame', shotId: ROLE_CRAFT.hook.shots[0] });
+    expect(beats.slice(1).every((b) => !b.vo && !b.overlay && !b.visual && b.shotId)).toBe(true);
+    expect(emptyScript(theirs, { ...options, hook: null })[0]).toMatchObject({ vo: '', visual: '' });
+  });
 });

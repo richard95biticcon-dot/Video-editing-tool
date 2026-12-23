@@ -1,6 +1,7 @@
 /** Takes back single differences between a timeline and an earlier state of it, or another timeline. What they are is worked out in compare.ts. */
 import { current, isDraft, type Draft } from 'immer';
 import { z } from 'zod';
+import { takeBuses } from '../buses';
 import { retimeWords, wordsText } from '../captions';
 import { freePlace, goAlong, mainTrack } from '../closed';
 import { atRate, compare, type Comparison, type Piece, type Remedy } from '../compare';
@@ -115,6 +116,7 @@ class Back {
       case 'lane': return this.lane(step);
       case 'unlane': return this.unlane(step);
       case 'track': return this.track(step);
+      case 'buses': return takeBuses(this.ctx.seq, this.then);
       case 'frame': this.ctx.seq.background = this.then.background;
     }
   }
@@ -548,10 +550,12 @@ class Back {
   }
 
   private track({ was, is, fields }: Step<'track'>): void {
-    const old = this.then.tracks.find((t) => t.id === was)! as unknown as Record<string, unknown>;
-    const now = this.ctx.track(is);
+    const [old, now] = [this.then.tracks.find((t) => t.id === was)!, this.ctx.track(is)] as unknown as [Record<string, unknown>, Record<string, unknown>];
     // A lock keeps clips from being changed. Whether a track is heard or seen can be set at any time.
-    for (const field of fields) (now as unknown as Record<string, unknown>)[field] = clone(old[field]);
+    for (const field of fields) {
+      if (old[field] === undefined) delete now[field];
+      else now[field] = clone(old[field]);
+    }
   }
 }
 

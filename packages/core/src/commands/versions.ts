@@ -1,14 +1,16 @@
 /** Keeps ads together: the body of one goes into others that open differently, and another shape is made again from its original. */
 import { z } from 'zod';
+import { takeBuses } from '../buses';
 import { numbered } from '../defaults';
 import { exactFps } from '../time';
-import { clipEnd, frameOfSourceTime, handles, sequenceDuration, sortTrack, splitClip, trimHead, trimTail } from '../timeline';
+import { allClips, clipEnd, frameOfSourceTime, handles, sequenceDuration, sortTrack, splitClip, trimHead, trimTail } from '../timeline';
 import type { CaptionWord, Clip, Project, Sequence, Track } from '../types';
 import { clone } from '../util';
 import { openingEnd, sameShape, whyNoBody, whyNotAgain } from '../versions';
 import { command, CommandError, type CommandContext } from './define';
 import { fillSequence } from './fill';
 import { refit } from './reshape';
+import { dropScenes } from './scenes';
 import { conformFps, copySequence } from './structure';
 
 /** Where a clip belongs. Music, a progress bar or a logo in the corner lie over the whole ad. */
@@ -193,6 +195,8 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
     if (!last || target.tracks.indexOf(home) > target.tracks.indexOf(last)) below[track.kind] = home;
     taken.add(home.id);
     Object.assign(home, clone({ volume: track.volume, pan: track.pan, duck: track.duck, muted: track.muted, hidden: track.hidden }));
+    if (track.bus) home.bus = track.bus;
+    else delete home.bus;
     // In another shape the captions keep the height they have there.
     if (track.captionStyle) home.captionStyle = { ...clone(track.captionStyle), ...(home.captionStyle && !sameShape(source, target) ? { y: home.captionStyle.y } : {}) };
     const first = Math.min(...track.clips.map((c) => c.start));
@@ -227,6 +231,7 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   if (target.inPoint !== null && target.inPoint >= end) target.inPoint = null;
   if (target.outPoint !== null && target.outPoint > end) target.outPoint = null;
   Object.assign(target, { background: source.background, loudness: source.loudness, masterVolume: source.masterVolume });
+  takeBuses(target, source);
   refit(ctx, target, [...fresh], source);
   const script = source.variant?.scriptId;
   if (script && target.variant) {
@@ -275,7 +280,9 @@ export const versionCommands = [
         if (target.id === from.id) throw new CommandError(`"${from.name}" is the one the others are updated from.`, 'Leave it out of `to`.');
         const why = input.part === 'body' ? whyNoBody(from, target) : whyNotAgain(ctx.project, from, target);
         if (why) throw new CommandError(why, input.part === 'body' ? HOW_TO_MARK : openingEnd(target) ? 'Take over only the body, so that it keeps its own opening.' : 'Leave it out.');
+        const nested = allClips(target).map(({ clip }) => clip.sequenceId);
         const { opening, replaced } = input.part === 'body' ? giveBody(ctx, from, target) : makeAgain(ctx, from, target);
+        dropScenes(ctx, nested);
         const seq = ctx.project.sequences[id]!;
         const tenth = (n: number) => Math.round(n * 10) / 10;
         return { sequenceId: id, name: seq.name, ...(opening ? { keptOpening: tenth(opening) } : {}), replacedSeconds: tenth(replaced), seconds: tenth(sequenceDuration(seq) / exactFps(seq.fps)) };

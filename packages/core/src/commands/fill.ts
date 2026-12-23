@@ -3,11 +3,14 @@ import { z } from 'zod';
 import { retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { fieldKey, fieldsOf, pictureNamed, readRow, writeLines, writeRow } from '../fill';
+import { picturesOn } from '../readyScenes';
+import { allClips, findClip } from '../timeline';
 import type { Clip, Sequence } from '../types';
 import { freeName } from '../versions';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
-import { rewriteScene } from './readyScenes';
+import { rewriteScene, swapOnScene } from './readyScenes';
+import { insideOf } from './scenes';
 import { clipIds } from './schemas';
 import { addCopy, copySequence } from './structure';
 
@@ -68,11 +71,17 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
       return !missing.length;
     });
   }
-  for (const clip of seq.tracks.flatMap((t) => t.clips.filter((c) => c.column))) {
-    const value = row.get(fieldKey(clip.column!)) ?? '';
+  const marked = (clip: Clip) => picturesOn(ctx.project, clip).filter((c) => c.column);
+  const pictures = seq.tracks.flatMap((t) => t.clips).filter((c) => marked(c).length).flatMap((clip) => {
+    const scene = clip.sequenceId ? insideOf(ctx, clip) : null;
+    return marked(clip).map((piece) => ({ clip, scene, piece, column: piece.column! }));
+  });
+  for (const { clip, scene, piece, column } of pictures) {
+    const value = row.get(fieldKey(column)) ?? '';
     const asset = pictureNamed(ctx.project.assets, value);
-    if (!value) lacks([clip.column!], 'the picture of the original stays');
+    if (!value) lacks([column], 'the picture of the original stays');
     else if (!asset) throw new CommandError(`There is no picture "${value}" in the library.`, 'Add it first, or leave the cell empty to keep the picture of the original. The file behind a web address has to be in the library too, see import_from_web.');
+    else if (scene) swapOnScene(ctx, clip, scene, findClip(scene, piece.id)!.clip, asset);
     else {
       // The other versions are of the picture of the original.
       delete clip.takes;
@@ -95,14 +104,20 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
 export const fillCommands = [
   command({
     name: 'set_column', title: 'Picture from a table', group: 'clip',
-    description: 'Marks pictures or videos that fill_table swaps for each row, by the name of the column that holds the file names. null takes the mark off. Texts need no mark: write {price} into them.',
+    description: 'Marks pictures or videos that fill_table swaps for each row, by the name of the column that holds the file names. The clip of a scene stands for the pictures on it. null takes the mark off. Texts need no mark: write {price} into them.',
     input: z.object({ clipIds, column: z.string().trim().min(1).max(60).nullable() }),
     run(ctx, input) {
+      const at = (id: string, clip: Clip) => picturesOn(ctx.project, clip).some((piece) => piece.id === id);
       for (const id of input.clipIds) {
-        const { clip } = ctx.clip(id);
-        if (clip.kind !== 'image' && clip.kind !== 'video') throw new CommandError(`"${clip.name}" is not a picture or video.`, clip.text ? 'Write the field into the text instead, e.g. "Only {price}".' : 'Choose a clip that shows a picture.');
-        if (input.column === null) delete clip.column;
-        else clip.column = input.column;
+        // One piece of a scene is found through the clip that lies on the timeline.
+        const on = allClips(ctx.seq).find(({ clip }) => clip.id !== id && at(id, clip))?.clip.id;
+        const { clip } = ctx.clip(on ?? id);
+        const pictures = picturesOn(ctx.project, clip).filter((piece) => !on || piece.id === id);
+        if (!pictures.length) throw new CommandError(`"${clip.name}" is not a picture or video.`, clip.text ? 'Write the field into the text instead, e.g. "Only {price}".' : 'Choose a clip that shows a picture.');
+        for (const piece of pictures) {
+          if (input.column === null) delete piece.column;
+          else piece.column = input.column;
+        }
       }
       return { changed: input.clipIds };
     },

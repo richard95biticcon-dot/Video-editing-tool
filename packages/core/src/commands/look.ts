@@ -115,6 +115,7 @@ export const lookCommands = [
         if (clip.kind === 'audio') throw new CommandError('Audio clips have no colour.');
         if (reset) clip.color = neutralGrade();
         patch(clip.color, v);
+        if (!clip.color.keep?.length) delete clip.color.keep;
         patch(clip.color.lift, lift);
         patch(clip.color.gamma, gamma);
         patch(clip.color.gain, gain);

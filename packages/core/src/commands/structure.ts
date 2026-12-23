@@ -9,10 +9,11 @@ import { allClips, clipEnd, holdsSequence, openGap, sequenceDuration } from '../
 import type { Sequence } from '../types';
 import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
+import { playInto } from './buses';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { clearCaptions } from './graphics';
-import { refitScene } from './readyScenes';
+import { bringScenes, refitScene } from './readyScenes';
 import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
 import { refitParts } from './seam';
@@ -128,12 +129,14 @@ export const structureCommands = [
       volume: z.number().min(-60).max(12).optional().describe('dB.'), pan: z.number().min(-1).max(1).optional(),
       duck: z.object({ enabled: z.boolean(), amount: z.number().min(0).max(40).describe('dB of reduction under speech.'), attack: z.number().min(0.01).max(2), release: z.number().min(0.01).max(4) }).partial().optional(),
       height: z.number().min(24).max(300).optional(),
+      group: z.string().nullable().optional().describe('Sound group it plays into: "voice", "music", "effects" or the id of another one. null = by what lies on it.'),
     }),
-    run(ctx, { trackId, role, duck, ...v }) {
+    run(ctx, { trackId, role, duck, group, ...v }) {
       const track = ctx.track(trackId);
       if (ctx.actor === 'ai' && (track.locked || track.aiLocked)) ctx.assertEditable(track);
       for (const [key, value] of Object.entries(v)) if (value !== undefined) (track as unknown as Record<string, unknown>)[key] = value;
       if (duck) Object.assign(track.duck, duck);
+      if (group !== undefined) playInto(ctx, track, group);
       if (role === null) delete track.role;
       else if (role) track.role = role;
       return { trackId };
@@ -338,9 +341,10 @@ export const structureCommands = [
 
   command({
     name: 'paste_clips', title: 'Paste', group: 'edit', ai: false,
-    description: 'Puts copied clips on the open sequence. "from" is the sequence they were copied from, holding only those clips, so a copy survives deleting the original and works across sequences with other frame rates.',
+    description: 'Puts copied clips on the open sequence. "from" is the sequence they were copied from, holding only those clips, so a copy survives deleting the original and works across sequences with other frame rates. "sequences" are those nested in them, for when they are not there any more.',
     input: z.object({
       from: z.custom<Sequence>((v) => typeof v === 'object' && v !== null && 'tracks' in v),
+      sequences: z.record(z.string(), z.custom<Sequence>((v) => typeof v === 'object' && v !== null && 'tracks' in v)).default({}),
       at,
       mode: z.enum(['place', 'insert', 'overwrite']).default('place'),
     }),
@@ -349,7 +353,9 @@ export const structureCommands = [
       conformFps(source, ctx.fps);
       const found = source.tracks.flatMap((track, i) => track.clips.map((clip, j) => ({ clip, track, originalTrackId: input.from.tracks[i]!.id, joined: j > 0 && clipEnd(track.clips[j - 1]!) === clip.start })));
       if (!found.length) throw new CommandError('There is nothing to paste.', 'Select clips and copy them first.');
-      for (const { clip } of found) {
+      const brought = Object.values(input.sequences).filter(({ id }) => !ctx.project.sequences[id]).map(clone);
+      for (const seq of brought) ctx.project.sequences[seq.id] = seq;
+      for (const { clip } of [...found, ...brought.flatMap(allClips)]) {
         const inner = ctx.project.sequences[clip.sequenceId ?? ''];
         if (inner && (inner.id === ctx.seq.id || holdsSequence(ctx.project, inner, ctx.seq.id))) throw new CommandError(`"${clip.name}" shows this timeline, so it cannot lie in it as well.`, 'Paste it on another one.');
         if ((clip.assetId && !ctx.project.assets[clip.assetId]) || (clip.sequenceId && !ctx.project.sequences[clip.sequenceId])) throw new CommandError(`"${clip.name}" uses media that is not in this project.`, 'Import that file here first, then paste again.');
@@ -366,6 +372,7 @@ export const structureCommands = [
         if (!joined) delete clip.transitionIn;
         putClip(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode === 'insert' ? 'overwrite' : input.mode });
       }
+      bringScenes(ctx, ctx.seq, found.map(({ clip }) => clip), input.from);
       return { newClipIds: found.map(({ clip }) => clip.id) };
     },
   }),

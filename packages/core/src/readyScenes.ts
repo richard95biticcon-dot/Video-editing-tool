@@ -263,7 +263,7 @@ const FEATURES: ReadyScene = {
 
 const COLUMNS: ReadyScene = {
   id: 'columns', name: 'Two columns', about: 'You against the usual way, one point after the other.',
-  words: 'comparison compare versus vs us them table side by side pros cons better difference alternative',
+  words: 'comparison compare versus vs us them table side by side pros cons better difference alternative price',
   blanks: [
     { name: 'Left', sample: ({ brand }) => bracketed('You', 16)(brand), max: 24, hint: 'What stands above the left column.' },
     ...[1, 2, 3].map((n) => ({ name: `Left ${n}`, sample: benefit(n, `[Your point ${n}]`), max: 60 })),
@@ -307,7 +307,7 @@ const COLUMNS: ReadyScene = {
 
 const LADDER: ReadyScene = {
   id: 'ladder', name: 'Price ladder', about: 'From the highest price down to yours. The others are crossed out by hand.',
-  words: 'price drop anchor offer discount sale instead of now today only deal value steps stairs cheaper save',
+  words: 'price prices drop anchor offer discount sale instead of now today only deal value steps stairs cheaper save old new list comparison compare tiers packages plans next each other',
   blanks: [
     { name: 'First', sample: 'Elsewhere', max: 28 }, { name: 'First price', sample: '[Price]', max: 14, hint: 'Only a price that is really asked.' },
     { name: 'Second', sample: 'Normally', max: 28 }, { name: 'Second price', sample: '[Price]', max: 14, hint: 'Only a price that was really asked.' },
@@ -502,6 +502,12 @@ export function textsInside({ sequences }: Pick<Project, 'sequences'>, clip: Cli
 
 /** The same for a scene, which is a piece of the timeline it lies on. Nothing for a clip that is none. */
 export const textsOn = (project: Pick<Project, 'sequences'>, clip: Clip): SceneText[] => (project.sequences[clip.sequenceId ?? '']?.scene ? textsInside(project, clip) : []);
+
+/** What shows a picture or a video: the clip itself, or the pieces inside when it is a scene. */
+export function picturesOn({ sequences }: Pick<Project, 'sequences'>, clip: Clip): Clip[] {
+  const scene = sequences[clip.sequenceId ?? ''];
+  return (scene?.scene ? allClips(scene).map((piece) => piece.clip) : [clip]).filter((c) => c.kind === 'image' || c.kind === 'video');
+}
 
 /** Seconds a scene takes until everything on it has come and been read. Null for a clip that is none. */
 export function sceneSeconds(project: Project, seq: Sequence, clip: Clip): number | null {

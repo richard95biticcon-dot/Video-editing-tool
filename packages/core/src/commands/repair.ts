@@ -1,5 +1,6 @@
 /** Mending instead of doing it again: words that are spoken anew, and new footage over a stretch that went wrong. */
 import { z } from 'zod';
+import { busOf } from '../buses';
 import { captionsFor } from '../captions';
 import { clipAtFrame } from '../evaluate';
 import { readProperty } from '../properties';
@@ -267,7 +268,8 @@ export const repairCommands = [
       const hole = holeFor(words, span, { start: first.clip.start / rate, end: clipEnd(last.clip) / rate });
 
       const asset = ctx.asset(input.assetId);
-      const loud = first.track.volume + readProperty(clipAtFrame(first.clip, ctx.frames(hole.at) - first.clip.start), 'audio.volume')! + input.volume;
+      const levelOf = (track: Track) => track.volume + busOf(seq, track, ctx.project.assets).volume;
+      const loud = levelOf(first.track) + readProperty(clipAtFrame(first.clip, ctx.frames(hole.at) - first.clip.start), 'audio.volume')! + input.volume;
       const part = spokenPart(asset, ctx.transcripts[asset.id]?.words);
       const alone = first.track.kind === 'audio';
       const fit = fitWords(part.end - part.start, hole, !alone);
@@ -293,7 +295,7 @@ export const repairCommands = [
       voice.audio.pan = first.clip.audio.pan;
       if (alone && isFree(first.track, start, start + length)) insertClip(first.track, voice);
       else addSound(ctx, voice, 'voice');
-      voice.audio.volume = Math.round(Math.min(12, Math.max(-60, loud - findClip(seq, voice.id)!.track.volume)) * 10) / 10;
+      voice.audio.volume = Math.round(Math.min(12, Math.max(-60, loud - levelOf(findClip(seq, voice.id)!.track))) * 10) / 10;
       // One picture and its new voice belong together like any other. Several pictures would all be trimmed at once.
       if (pictures.length === 1) voice.linkId = pictures[0]!.linkId = ctx.newId('lnk');
       if (input.room) layRoom(ctx, first.clip, input.room, from, to + by);

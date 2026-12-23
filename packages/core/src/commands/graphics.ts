@@ -5,7 +5,7 @@ import { CAPTION_PRESETS, captionFixes, captionPreset, captionsFor, inkOn, pageW
 import { changeCard, rewriteCard } from '../cards';
 import { makeClip } from '../defaults';
 import { changeMark, DRAWN, drawnMark, SHAPE_NAMES } from '../drawn';
-import { dresser, keepEmoji } from '../dress';
+import { dresser, keepWords } from '../dress';
 import { nearestWeight } from '../fonts';
 import { refScale } from '../layout';
 import { misfit, motionPreset, moveFits } from '../motion';
@@ -16,7 +16,7 @@ import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { titleStyles } from '../titleStyles';
 import { timelineWords, type TimelineWord } from '../transcripts';
-import type { CaptionChoice, CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
+import type { CaptionChoice, CaptionContent, CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
@@ -124,37 +124,60 @@ export function styleCaptions(ctx: CommandContext, track: Track, look?: string |
 
 /** Below this the transcriber was guessing, and the caption marks the word for a look. */
 const UNSURE = 0.55;
+/** Seconds. The least a word is lit up for, and how close two of them are when one ends where the next begins. */
+const LEAST_WORD = 0.04;
+const TOUCHING = 0.06;
 
-/** Lays spoken words out as caption clips on a track, replacing what was there in the same time span. None of them goes on after the frame `until`. */
-export function layCaptions(ctx: CommandContext, track: Track, words: (TranscriptWord & Partial<Pick<TimelineWord, 'assetId' | 'index'>>)[], maxWords: number, until = Infinity): string[] {
+/** Puts words on pages, a caption clip each, replacing what was there in the same time span. `caption` makes the page that starts at so many seconds. */
+function layPages<W extends TranscriptWord>(ctx: CommandContext, track: Track, words: W[], maxWords: number, until: number, caption: (page: W[], origin: number) => CaptionContent): string[] {
   const style = track.captionStyle!;
   const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;
   const ids: string[] = [];
   // A page stays up a moment after its last word, but never past everything else: that would end the video on black.
   const last = Math.min(until, Math.max(0, ...ctx.seq.tracks.filter((t) => t !== track).flatMap((t) => t.clips.map(clipEnd))) || Infinity);
   let cursor = 0;
-  const dress = dresser(ctx.project, ctx.transcripts);
   for (const page of pageWords(words, { maxWords, maxChars: Math.max(8, maxChars) })) {
     const start = Math.max(cursor, ctx.frames(page.start));
     const end = Math.max(start + 1, Math.min(ctx.frames(page.end), last));
-    const origin = start / (ctx.frames(1000) / 1000);
-    const clip = makeClip('caption', {
-      id: ctx.clipId(), start, duration: end - start, name: wordsText(page.words), origin: ctx.actor,
-      caption: {
-        words: (page.words as typeof words).map((w) => ({
-          text: w.text.trim(), start: w.start - origin, end: w.end - origin,
-          ...(w.assetId ? { ref: `${w.assetId}:${w.index}` } : {}), ...(w.confidence !== undefined && w.confidence < UNSURE ? { unsure: true } : {}),
-        })),
-        style: {},
-      },
-    });
-    dress(clip.caption!);
+    const content = caption(page.words as W[], start / ctx.fps);
+    const clip = makeClip('caption', { id: ctx.clipId(), start, duration: end - start, name: wordsText(content.words), origin: ctx.actor, caption: content });
     clearRange(track, start, end, ctx.fps, ctx.clipId);
     insertClip(track, clip);
     ids.push(clip.id);
     cursor = end;
   }
   return ids;
+}
+
+/** Lays spoken words out as captions. None of them goes on after the frame `until`. */
+export function layCaptions(ctx: CommandContext, track: Track, words: (TranscriptWord & Partial<Pick<TimelineWord, 'assetId' | 'index'>>)[], maxWords: number, until = Infinity): string[] {
+  const dress = dresser(ctx.project, ctx.transcripts);
+  return layPages(ctx, track, words, maxWords, until, (page, origin) => {
+    const caption: CaptionContent = {
+      words: page.map((w) => ({
+        text: w.text.trim(), start: w.start - origin, end: w.end - origin,
+        ...(w.assetId ? { ref: `${w.assetId}:${w.index}` } : {}), ...(w.confidence !== undefined && w.confidence < UNSURE ? { unsure: true } : {}),
+      })),
+      style: {},
+    };
+    dress(caption);
+    return caption;
+  });
+}
+
+/** The words that are there on pages of another length. Whatever somebody decided about single ones goes along. */
+function layAgain(ctx: CommandContext, track: Track): void {
+  const { clips } = track;
+  const words = clips.flatMap(({ start, caption }) => (caption?.words ?? []).map((word) => ({
+    text: word.text, start: word.start + start / ctx.fps, end: word.end + start / ctx.fps, word, style: caption!.style, ...(caption!.speaker ? { speaker: caption!.speaker } : {}),
+  })));
+  track.clips = [];
+  layPages(ctx, track, words, track.captionStyle!.maxWords, Infinity, (page, origin) => ({
+    words: page.map(({ word, start, end }) => ({ ...word, start: start - origin, end: end - origin })),
+    style: new Set(page.map((w) => JSON.stringify(w.style))).size === 1 ? clone(page[0]!.style) : {},
+    ...(page[0]!.speaker ? { speaker: page[0]!.speaker } : {}),
+  }));
+  if (track.clips.length !== clips.length) ctx.note(`${track.clips.length} captions instead of ${clips.length}, with up to ${track.captionStyle!.maxWords} words at once.`);
 }
 
 /** A close enough guess at how tall a title is, for placing it. The renderer measures the real thing. */
@@ -177,6 +200,13 @@ function startOf(ctx: CommandContext, follows: string | undefined, preset: strin
   if (follows !== undefined) return titleStyle(ctx, follows);
   const { motionIn: start, motionOut: end, motionLoop: loop, ...rest } = titlePreset(preset);
   return { ...rest, in: start ? { id: start } : undefined, out: end ? { id: end } : undefined, loop: loop ? { id: loop } : undefined };
+}
+
+/** Another wording for a caption. What was `heard` wrong is remembered; what is only written shorter leaves the transcript as it is. */
+export function reword(ctx: CommandContext, clip: Clip, text: string, heard = true): void {
+  if (heard) Object.assign(ctx.project.fixes, captionFixes(clip.caption!.words, text));
+  clip.caption!.words = retimeWords(clip.caption!.words, text);
+  clip.name = text;
 }
 
 export const graphicsCommands = [
@@ -353,9 +383,9 @@ export const graphicsCommands = [
       const track = captionTrack(ctx);
       const style = styleCaptions(ctx, track, input.preset);
       if (input.maxWords) style.maxWords = input.maxWords;
-      const giveBack = keepEmoji(track);
+      const { timed, giveBack } = keepWords(track);
       track.clips = [];
-      const ids = layCaptions(ctx, track, words, style.maxWords);
+      const ids = layCaptions(ctx, track, timed(words), style.maxWords);
       giveBack();
       if (input.emphasize?.length) {
         const wanted = new Set(input.emphasize.flatMap((w) => w.toLowerCase().split(/\s+/)).map((w) => w.replace(/[^\p{L}\p{N}%$€£]/gu, '')).filter(Boolean));
@@ -385,8 +415,8 @@ export const graphicsCommands = [
 
   command({
     name: 'set_caption_style', title: 'Caption style', group: 'text',
-    description: `Restyles all captions, or only some when clipIds is given. Styles: ${captionList}. Changing maxWords needs add_captions to be run again.`,
-    input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional(), reset: z.boolean().default(false).describe('With clipIds: these captions drop their own style and follow the others again.') }),
+    description: `Restyles all captions, or only some when clipIds is given. Styles: ${captionList}. Another number of words at once (maxWords, or a style that shows more or fewer) lays the captions out again; corrections, times, emoji and highlighted words stay.`,
+    input: z.object({ preset: captionPresetId.optional(), style: captionStyle.optional(), clipIds: z.array(z.string()).optional(), reset: z.boolean().default(false).describe('With clipIds: these captions drop their own style and follow the others again.'), keepPages: z.boolean().default(false).describe('Leaves the captions divided as they are, also when the style shows another number of words at once. For subtitles out of a file, and for captions divided by hand.') }),
     run(ctx, input) {
       if (input.style?.font) input.style.font = ctx.font(input.style.font);
       if (input.clipIds?.length) {
@@ -414,10 +444,12 @@ export const graphicsCommands = [
       const tracks = ctx.seq.tracks.filter((t) => t.role === 'captions' && ctx.canEdit(t));
       if (!tracks.length) throw new CommandError('There is no caption track.', 'Use add_captions first.');
       for (const track of tracks) {
+        const most = track.captionStyle?.maxWords ?? captionPreset('punch').maxWords;
         if (input.preset) setTrackPreset(track, input.preset);
         if (input.style) track.captionStyle = restyleCaptions(track.captionStyle ?? captionPreset('punch'), input.style);
         // A whole-track restyle should be visible everywhere, so one-off overrides of the same fields go.
         for (const clip of track.clips) if (clip.caption) clip.caption.style = input.preset ? {} : Object.fromEntries(Object.entries(clip.caption.style).filter(([k]) => !(k in (input.style ?? {}))));
+        if (track.clips.length && track.captionStyle!.maxWords !== most && !input.keepPages) layAgain(ctx, track);
       }
       return { changed: tracks.reduce((n, t) => n + t.clips.length, 0) };
     },
@@ -458,13 +490,47 @@ export const graphicsCommands = [
     run(ctx, input) {
       const { clip } = ctx.clip(input.clipId);
       if (!clip.caption) throw new CommandError(`${input.clipId} is a ${clip.kind} clip, not a caption.`);
-      if (input.text !== undefined) {
-        Object.assign(ctx.project.fixes, captionFixes(clip.caption.words, input.text));
-        clip.caption.words = retimeWords(clip.caption.words, input.text);
-        clip.name = input.text;
-      }
+      if (input.text !== undefined) reword(ctx, clip, input.text);
       if (input.emphasize) clip.caption.words.forEach((w, i) => { if (input.emphasize!.includes(i)) w.emphasis = true; else delete w.emphasis; });
       return { text: wordsText(clip.caption.words) };
+    },
+  }),
+
+  command({
+    name: 'set_word_times', title: 'Time caption words', group: 'text',
+    description: 'Moves the moment at which single words of a caption light up: where the transcriber was early or late, for lyrics, or for captions nobody speaks. A word cannot pass its neighbours or leave its caption. Kept when the captions are made again.',
+    input: z.object({ clipId: z.string(), words: z.array(z.object({ word: z.number().int().min(0).describe('Its position in the caption, from 0, as get_clip shows it.'), start: at })).min(1).max(100) }),
+    run(ctx, input) {
+      const { clip } = ctx.clip(input.clipId);
+      if (!clip.caption) throw new CommandError(`${input.clipId} is a ${clip.kind} clip, not a caption.`);
+      const { words } = clip.caption;
+      const wished = new Map(input.words.map((w) => [w.word, w.start - clip.start / ctx.fps]));
+      const none = [...wished.keys()].find((i) => !words[i]);
+      if (none !== undefined) throw new CommandError(`This caption has no word ${none}.`, `Its ${words.length} words are numbered from 0.`);
+      const were = words.map((w) => ({ start: w.start, end: w.end, next: false }));
+      were.forEach((w, i) => (w.next = !words[i + 1] || words[i + 1]!.start - w.end < TOUCHING));
+      let floor = 0;
+      let held = 0;
+      words.forEach((word, i) => {
+        const wish = wished.get(i);
+        if (wish !== undefined) {
+          // The next one that stays where it is, with room for those that lie between and move as well.
+          const wall = words.findIndex((_, j) => j > i && !wished.has(j));
+          const ceiling = (wall < 0 ? framesToSeconds(clip.duration, ctx.fps) : words[wall]!.start) - ((wall < 0 ? words.length : wall) - i) * LEAST_WORD;
+          word.start = Math.max(floor, Math.min(wish, ceiling));
+          if (Math.abs(word.start - wish) > 0.02) held++;
+          const moved = Math.round(((word.moved ?? 0) + word.start - were[i]!.start) * 1000) / 1000;
+          if (word.ref && moved) word.moved = moved;
+          else delete word.moved;
+        }
+        floor = word.start + LEAST_WORD;
+      });
+      words.forEach((word, i) => {
+        const until = words[i + 1]?.start ?? Math.max(word.end, word.start + LEAST_WORD);
+        word.end = were[i]!.next ? until : Math.min(until, word.start + were[i]!.end - were[i]!.start);
+      });
+      if (held) ctx.note(held === 1 ? 'One word stopped at its neighbour or at the edge of its caption.' : `${held} words stopped at their neighbours or at the edge of their caption.`);
+      return { words: words.map((w, i) => ({ word: i, text: w.text, start: Math.round((clip.start / ctx.fps + w.start) * 1000) / 1000 })) };
     },
   }),
 

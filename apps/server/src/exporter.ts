@@ -1,25 +1,30 @@
 /**
  * Exports. The browser draws the frames and mixes the sound; this side turns them into a file. Everything is written in a
  * folder of its own, and the result only gets its final name after its frames were counted.
+ *
+ * An export that came with an order outlives the window that draws it. The order and what has arrived lie in its folder, and the next window
+ * goes on from there: after a reload, a crash, a restart of the server, a full disk.
  */
-import { aiNoteForVideo, footprintShape, makeId, type ApiError, type ExportAck, type ExportFormat, type ExportRequest, type Job } from '@cutroom/core';
-import { createWriteStream } from 'node:fs';
-import { appendFile, mkdir, rm, stat } from 'node:fs/promises';
+import { aiNoteForVideo, footprintShape, isId, makeId, type ApiError, type ExportAck, type ExportFormat, type ExportLeft, type ExportRequest, type Job, type StartExportBody } from '@cutroom/core';
+import { appendFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { Readable, Writable } from 'node:stream';
+import type { Readable } from 'node:stream';
 import type { RawData, WebSocket } from 'ws';
 import { z } from 'zod';
 import { ServerError, type JobContext } from './contracts';
 import { notFound, toApiError } from './errors';
 import type { EventHub } from './events';
 import { fromUs, type Ffmpeg } from './ffmpeg';
-import { exists, moveInto, receive, safeName, tempPath, writeAtomic } from './files';
+import { exists, moveInto, moveWhole, readJson, receive, safeName, tempPath, writeAtomic } from './files';
 import { isFinished, type JobQueue } from './jobs';
 import type { Paths } from './paths';
 import { bytesPerFrame, frameRate, hasPicture, recipe, seconds, type Recipe } from './recipes';
+import { Stretches } from './stretches';
 
-/** How long an export waits for a browser that is not connected. Mixing the sound of a long film takes minutes. */
+/** How long an export without an order waits for a browser that is not connected. Mixing the sound of a long film takes minutes. */
 const AWAY_MS = 10 * 60_000;
+/** How long one with an order waits for somebody to carry on with it. */
+const KEEP_IDLE_MS = 14 * 86_400_000;
 /** The last frames may still be on their way when the browser asks for the file. */
 const GRACE_MS = 3_000;
 /** Messages held in memory before the browser is made to wait. */
@@ -79,97 +84,145 @@ interface Names {
   cover: string | null;
 }
 
+interface Saved {
+  request: ExportRequest;
+  /** Only with an order: where its work lies inside "exporting", and what its files will be called. */
+  work?: { folder: string; names: Names };
+}
+
+/** The folder of a project in which exports are written, and what lies in that of one export. */
+const WORK = 'exporting';
+const [ORDER, SOUND, COVER] = ['order.json', 'sound.wav', 'cover.jpg'];
+
 /** One export on its way from the browser to the disk. */
 class Session {
   readonly stop = new AbortController();
-  /** Frames, or bytes for a stream that was encoded in the browser. */
-  received = 0;
-  sound: string | null = null;
-  cover: string | null = null;
-  readonly folder: string;
-  /** Messages with picture that are written. */
-  arrived = 0;
-  onProgress: (frames: number) => void = () => {};
-  private readonly picture: string | null;
+  onChange: () => void = () => {};
+  private sound = false;
+  private cover = false;
+  private readonly picture: Stretches | null;
   /** Messages that have arrived and are not written yet. */
   private waiting = 0;
+  /** The window that sends the frames. No other may as long as it is there. */
   private socket: WebSocket | undefined;
   private uploads = 0;
   private asked = false;
-  private target: { stream: Writable; ended: Promise<void> } | null = null;
-  private written: Promise<void> = Promise.resolve();
-  private complete = false;
+  /** One after the other: writing the frames, and beginning and ending with a window. */
+  private work: Promise<unknown> = Promise.resolve();
   private timer: NodeJS.Timeout | undefined;
   private changed: () => void = () => {};
 
-  constructor(readonly request: ExportRequest, readonly plan: Recipe, readonly names: Names, folder: string, private readonly ffmpeg: Ffmpeg) {
-    this.folder = folder;
-    this.picture = plan.picture ? join(folder, plan.picture.file) : hasPicture(request) ? join(folder, 'picture.h264') : null;
-    this.complete = !this.picture;
+  /** `lasting`: another window may carry on with it. */
+  constructor(readonly request: ExportRequest, private readonly plan: Recipe, readonly folder: string, public lasting: boolean, ffmpeg: Ffmpeg, version: string) {
+    this.picture = plan.picture && new Stretches({ ...plan.picture, version, folder, frames: request.frames, rate: frameRate(request) }, ffmpeg, this.stop.signal, (error) => this.fail(error));
     this.stop.signal.addEventListener('abort', () => this.hangUp(toApiError(this.stop.signal.reason)), { once: true });
     this.watch();
+  }
+
+  /** Finds what had arrived before the server was started again. */
+  async recall(): Promise<void> {
+    await this.picture?.recall();
+    [this.sound, this.cover] = await Promise.all([SOUND, COVER].map((name) => exists(join(this.folder, name))) as [Promise<boolean>, Promise<boolean>]);
+  }
+
+  /** Forgets it again. */
+  async clear(): Promise<void> {
+    await this.picture?.goOn(0);
+    [this.sound, this.cover] = [false, false];
+    for (const name of [SOUND, COVER]) await rm(join(this.folder, name), { force: true });
+  }
+
+  /** Frames that are written, or on their way there. */
+  get frames(): number {
+    return this.picture?.taken ?? this.request.frames;
+  }
+
+  /** Nobody is drawing it, and there is something left to draw or to send. */
+  get idle(): boolean {
+    return this.lasting && !this.socket && !this.ready;
+  }
+
+  /** What the next window does not have to do again. */
+  async arrived(): Promise<Pick<ExportLeft, 'kept' | 'sound' | 'cover'>> {
+    await this.work;
+    await this.picture?.settled();
+    return { kept: this.picture ? this.picture.kept : this.request.frames, sound: this.sound, cover: this.cover };
   }
 
   fail(error: unknown): void {
     this.stop.abort(error);
   }
 
-  /** Resolves when the browser has sent everything and has asked for the file. */
-  async everything(): Promise<{ picture: string | null; sound: string | null; cover: string | null }> {
+  /** Resolves when the browser has sent everything. One without an order also has to ask for the file. */
+  async everything(): Promise<void> {
     const { signal } = this.stop;
     const aborted = new Promise<never>((_, reject) => {
       if (signal.aborted) reject(signal.reason);
       signal.addEventListener('abort', () => reject(signal.reason), { once: true });
     });
     aborted.catch(() => {});
-    while (!(this.asked && this.complete && !this.uploads)) await Promise.race([new Promise<void>((next) => (this.changed = next)), aborted]);
-    await Promise.race([this.target?.ended, aborted]);
+    while (!this.ready) await Promise.race([new Promise<void>((next) => (this.changed = next)), aborted]);
+    await Promise.race([this.picture?.settled(), aborted]);
+    signal.throwIfAborted();
     if (this.request.hasAudio && !this.sound) throw new ServerError('incomplete', 'The sound of this export did not arrive.', 'Start the export again.', 422);
     if (this.request.cover && !this.cover) throw new ServerError('incomplete', 'The cover of this export did not arrive.', 'Start the export again.', 422);
-    return { picture: this.picture, sound: this.sound, cover: this.cover };
   }
 
-  connect(socket: WebSocket): void {
-    if (!this.picture) return refuse(socket, invalid('This export has no picture.'));
-    if (this.target) return refuse(socket, new ServerError('conflict', 'Another window is already sending the frames of this export.', 'Start a new export.', 409));
+  /** The runs that make the file. */
+  async runs(out: string): Promise<string[][]> {
+    return this.plan.finish({ picture: this.picture ? await this.picture.list() : '', sound: this.request.hasAudio ? join(this.folder, SOUND) : null, folder: this.folder, out });
+  }
+
+  /** Lets a window send the frames from this one on. */
+  async connect(socket: WebSocket, from: number): Promise<void> {
+    await this.work;
+    this.stop.signal.throwIfAborted();
+    if (this.socket) throw new ServerError('conflict', 'Another window is already sending the frames of this export.', 'Start a new export.', 409);
     this.socket = socket;
-    this.target = this.open(this.picture);
-    this.target.ended.catch((error) => this.fail(error));
+    const begun = this.picture?.goOn(from) ?? Promise.resolve();
+    this.work = begun.catch(() => {});
+    await begun.catch((error) => {
+      this.socket = undefined;
+      throw error;
+    });
     socket.on('message', (data: RawData, binary: boolean) => {
       if (++this.waiting >= MAX_WAITING) socket.pause();
-      this.written = this.written.then(async () => {
+      this.next(async () => {
         if (!this.stop.signal.aborted) await this.take(data as Buffer, binary);
         this.waiting--;
         if (this.waiting < MAX_WAITING && socket.isPaused) socket.resume();
         this.watch();
-      }).catch((error) => this.fail(error));
+      });
     });
     socket.on('error', () => {}); // followed by "close"
-    socket.on('close', (code) => void this.written.then(() => this.left(code)));
+    const gone = () => this.next(() => this.left(socket));
+    socket.on('close', gone);
+    if (socket.readyState === socket.CLOSED) gone();
     this.watch();
+    this.onChange();
   }
 
   /** Stores the sound. Sending it again replaces it. */
   async listen(body: Readable): Promise<void> {
     if (!this.request.hasAudio) throw invalid('This export has no sound.');
-    await this.keep(body, 'sound.wav', (path) => (this.sound = path));
+    await this.keep(body, SOUND, () => (this.sound = true));
   }
 
   /** Stores the cover, which is a finished picture. */
   async show(body: Readable): Promise<void> {
     if (!this.request.cover) throw invalid('This export has no cover.');
-    await this.keep(body, 'cover.jpg', (path) => (this.cover = path));
+    await this.keep(body, COVER, () => (this.cover = true));
   }
 
-  private async keep(body: Readable, name: string, arrived: (path: string) => void): Promise<void> {
+  private async keep(body: Readable, name: string, arrived: () => void): Promise<void> {
     const path = join(this.folder, name);
     const temp = tempPath(path);
     this.uploads++;
     this.watch();
     try {
       await receive(body, temp, this.stop.signal);
-      await moveInto(temp, path);
-      arrived(path);
+      await moveWhole(temp, path);
+      arrived();
     } finally {
       this.uploads--;
       this.watch();
@@ -180,74 +233,69 @@ class Session {
 
   finish(): void {
     this.asked = true;
-    // Nobody knows beforehand how long such a stream will be; this is where it ends.
-    if (!this.plan.picture) void this.written.then(() => this.close());
     this.watch();
     this.changed();
   }
 
-  dispose(): void {
+  /** Lets go of the window. Resolves when nothing writes into the folder any more. */
+  async dispose(): Promise<void> {
+    this.onChange = () => {};
     clearTimeout(this.timer);
-    this.target?.stream.destroy();
     this.socket?.close(1000);
+    await this.work;
+    await this.picture?.leave();
   }
 
-  private open(path: string): { stream: Writable; ended: Promise<void> } {
-    const { picture } = this.plan;
-    if (picture) {
-      const { stdin, ended } = this.ffmpeg.feed([...picture.args, path], { signal: this.stop.signal });
-      return { stream: stdin, ended };
-    }
-    const stream = createWriteStream(path);
-    return { stream, ended: new Promise((resolve, reject) => stream.once('close', resolve).once('error', reject)) };
+  private next(step: () => Promise<void>): void {
+    this.work = this.work.then(step).catch((error) => this.fail(error));
+  }
+
+  private get complete(): boolean {
+    return !this.picture || this.picture.complete;
+  }
+
+  private get ready(): boolean {
+    const { hasAudio, cover } = this.request;
+    return this.complete && !this.uploads && (this.asked || (this.lasting && (!hasAudio || this.sound) && (!cover || this.cover)));
   }
 
   /** Writes one message and answers it. The answer waits for the encoder, which is what keeps memory flat. */
   private async take(data: Buffer, binary: boolean): Promise<void> {
-    const { request, plan } = this;
+    const { request, picture } = this;
+    if (!picture) throw invalid('This export has no picture.');
     if (!binary) throw invalid('Frames have to be sent as binary messages.');
-    if (this.complete) throw invalid(`More frames arrived than the ${request.frames} that were announced.`);
-    if (plan.picture && data.length !== bytesPerFrame(request)) throw invalid(`Frame ${this.received + 1} has ${data.length} bytes instead of ${bytesPerFrame(request)}.`);
-    if (!plan.picture && buildsOnLater(data)) throw new ServerError('unsupported', 'This browser encodes the frames in an order that cannot be put into a file here.', 'Export from Chrome or Edge, or install a full build of ffmpeg so that Cutroom does the encoding. "npm run doctor" shows how.', 422);
-    const { stream, ended } = this.target!;
-    await Promise.race([new Promise<void>((resolve, reject) => stream.write(data, (error) => (error ? reject(error) : resolve()))), ended]).catch(async (error) => {
-      // A closed pipe says nothing; how the encoder ended does.
-      await ended;
-      throw error;
-    });
-    this.arrived++;
-    this.received += plan.picture ? 1 : data.length;
-    this.answer({ received: this.received });
-    this.onProgress(this.arrived);
-    if (plan.picture && this.received === request.frames) this.close();
+    if (picture.complete) throw invalid(`More frames arrived than the ${request.frames} that were announced.`);
+    if (request.transport === 'h264') {
+      if (buildsOnLater(data)) throw new ServerError('unsupported', 'This browser encodes the frames in an order that cannot be put into a file here.', 'Export from Chrome or Edge, or install a full build of ffmpeg so that Cutroom does the encoding. "npm run doctor" shows how.', 422);
+    } else if (data.length !== bytesPerFrame(request)) throw invalid(`Frame ${picture.taken + 1} has ${data.length} bytes instead of ${bytesPerFrame(request)}.`);
+    await picture.write(data);
+    this.answer({ received: picture.taken });
+    this.onChange();
+    if (picture.complete) this.changed();
   }
 
-  /** No more frames. */
-  private close(): void {
-    if (this.complete) return;
-    this.complete = true;
-    this.target?.stream.end();
-    if (!this.target) this.fail(this.short());
-    this.changed();
-  }
-
-  private left(code: number): void {
+  private async left(socket: WebSocket): Promise<void> {
+    if (this.socket !== socket) return;
+    if (!this.complete) {
+      if (!this.lasting) this.fail(this.asked ? this.short() : new ServerError('interrupted', 'The window that was drawing the frames was closed or reloaded before the export was done.', 'Start the export again and keep the window open.', 422));
+      await this.picture?.leave();
+      this.asked = false;
+    }
     this.socket = undefined;
-    const onPurpose = code === 1000 || code === 1005;
-    if (!this.complete && (this.plan.picture || !onPurpose)) this.fail(this.asked ? this.short() : new ServerError('interrupted', 'The window that was drawing the frames was closed or reloaded before the export was done.', 'Start the export again and keep the window open.', 422));
     this.watch();
+    this.onChange();
   }
 
   private short(): ServerError {
-    return incomplete(this.arrived, this.request.frames);
+    return incomplete(this.frames, this.request.frames);
   }
 
   /** Gives up when nobody is there any more. */
   private watch(): void {
     clearTimeout(this.timer);
-    if (this.stop.signal.aborted || this.uploads || this.waiting || (this.asked && this.complete)) return;
+    if (this.stop.signal.aborted || this.uploads || this.waiting || this.ready) return;
     if (this.asked) this.timer = setTimeout(() => this.fail(this.short()), GRACE_MS);
-    else if (!this.socket) this.timer = setTimeout(() => this.fail(new ServerError('interrupted', 'The browser stopped sending this export.', 'Keep the window open, and start the export again.', 422)), AWAY_MS).unref();
+    else if (!this.lasting && !this.socket) this.timer = setTimeout(() => this.fail(new ServerError('interrupted', 'The browser stopped sending this export.', 'Keep the window open, and start the export again.', 422)), AWAY_MS).unref();
   }
 
   private answer(ack: ExportAck): void {
@@ -256,7 +304,7 @@ class Session {
 
   private hangUp(error: ApiError): void {
     clearTimeout(this.timer);
-    this.answer({ received: this.received, error });
+    this.answer({ received: this.frames, error });
     this.socket?.resume();
     this.socket?.close(1000);
   }
@@ -285,37 +333,77 @@ export function refuse(socket: WebSocket, error: unknown): void {
 }
 
 export class Exporter {
-  private readonly sessions = new Map<string, Session>();
-  /** File names given to exports that are still being written. */
+  private readonly sessions = new Map<string, Promise<Session>>();
+  /** Where the unfinished ones lie, and the names their files will have. */
+  private readonly works = new Map<string, { projectId: string; folder: string; names: Names }>();
+  /** File names given to exports that are not finished. */
   private readonly promised = new Set<string>();
+  private found = () => {};
+  /** Windows may ask before the server has looked for what it left behind. */
+  private readonly looked = new Promise<void>((done) => (this.found = done));
 
   constructor(private readonly paths: Paths, private readonly queue: JobQueue, private readonly ffmpeg: Ffmpeg, private readonly events: EventHub) {
-    queue.register<{ request: ExportRequest }>('export', {
+    queue.register<Saved>('export', {
       concurrency: 1000,
-      onRestart: () => 'fail',
+      onRestart: (_job, { work }) => (work ? 'resume' : 'fail'),
       run: (context) => this.run(context),
     });
     events.subscribe((event) => {
-      if (event.type === 'job' && event.job.kind === 'export' && isFinished(event.job.status)) void this.end(event.job).catch((error) => console.error('Cleaning up after an export failed:', error));
+      const gone = event.type === 'job-removed' ? event.jobId : event.type === 'job' && isFinished(event.job.status) ? event.job.id : undefined;
+      if (gone && this.works.has(gone)) void this.end(gone).catch((error) => console.error('Cleaning up after an export failed:', error));
     });
+  }
+
+  /** Before the queues start: finds the exports that somebody can carry on with, and removes what is left of all others. */
+  async recall(): Promise<void> {
+    const wanted = new Set<string>();
+    for (const job of this.queue.list()) {
+      const work = job.kind === 'export' ? this.queue.state<Saved>(job.id)?.work : undefined;
+      if (!work || !isId(work.folder, 'job') || !(job.idle || !isFinished(job.status))) continue;
+      const folder = this.paths.project(job.projectId, WORK, work.folder);
+      wanted.add(folder);
+      this.works.set(job.id, { projectId: job.projectId, folder, names: work.names });
+      for (const key of keysOf(job.projectId, work.names)) this.promised.add(key);
+    }
+    for (const projectId of await readdir(this.paths.projects)) {
+      const root = join(this.paths.projects, projectId, WORK);
+      const there = (await readdir(root).catch(() => [])).map((name) => join(root, name));
+      const over = there.some((path) => wanted.has(path)) ? there.filter((path) => !wanted.has(path)) : [root];
+      for (const path of over) await rm(path, { recursive: true, force: true });
+    }
+    this.found();
+  }
+
+  /** Gives up what nobody has carried on with for two weeks. */
+  async tidy(): Promise<void> {
+    for (const [jobId, { folder }] of this.works) {
+      const job = this.queue.get(jobId);
+      if (!job?.idle || Date.now() - (await lastTouched(folder)) < KEEP_IDLE_MS) continue;
+      if (isFinished(job.status)) {
+        await this.queue.dismiss(jobId);
+        continue;
+      }
+      const session = await this.session(jobId);
+      session.lasting = false;
+      session.fail(new ServerError('interrupted', 'Nobody carried on with this export for two weeks, so what was drawn of it was removed.', 'Start it again.', 422));
+    }
   }
 
   async start(projectId: string, body: unknown): Promise<Job> {
     const request = check(body);
+    const { order } = body as StartExportBody;
     if (!(await exists(this.paths.project(projectId)))) throw notFound('That project');
-    const info = await this.ffmpeg.info();
-    if (!info) await this.ffmpeg.run([]); // says how to install it
-    const plan = recipe(request, info!);
-    for (const [encoder, name] of Object.entries(plan.needs)) {
-      if (!info!.encoders.has(encoder)) throw new ServerError('unsupported', `The ffmpeg on this computer cannot write ${name}.`, 'Choose another format, or install a full build of ffmpeg. "npm run doctor" shows how.', 422);
-    }
+    const begin = await this.prepare(request);
     const names = await this.promise(projectId, request);
-    const folder = this.paths.project(projectId, 'exporting', makeId('job'));
+    const work = { folder: makeId('job'), names };
+    const folder = this.paths.project(projectId, WORK, work.folder);
     try {
       await mkdir(folder, { recursive: true });
-      const job = await this.queue.start({ projectId, kind: 'export', title: `Exporting "${names.file}"`, fileName: names.file }, { request });
+      if (order) await writeAtomic(join(folder, ORDER), JSON.stringify(order));
+      const job = await this.queue.start<Saved>({ projectId, kind: 'export', title: `Exporting "${names.file}"`, fileName: names.file }, { request, ...(order ? { work } : {}) });
       // At once, because the job begins as soon as it has been written to disk.
-      this.sessions.set(job.id, new Session(request, plan, names, folder, this.ffmpeg));
+      this.works.set(job.id, { projectId, folder, names });
+      this.sessions.set(job.id, Promise.resolve(begin(folder, Boolean(order))));
       return job;
     } catch (error) {
       this.release(projectId, names);
@@ -324,28 +412,47 @@ export class Exporter {
     }
   }
 
-  frames(jobId: string, socket: WebSocket): void {
+  /** What a window needs to go on with an export that has an order. One that had failed runs again. */
+  async carryOn(jobId: string): Promise<ExportLeft> {
+    const job = this.queue.get(jobId);
+    const request = this.queue.state<Saved>(jobId)?.request;
+    if (job?.kind !== 'export' || !request) throw notFound('That export', 'Start it again.');
+    if (job.status === 'done') return { job, request, order: null, kept: request.frames, sound: true, cover: true };
+    if (job.status === 'failed' && job.idle) await this.queue.retry(jobId);
+    const session = await this.session(jobId);
+    const order = await readJson<unknown>(join(session.folder, ORDER));
+    if (!order) throw new ServerError('conflict', 'Another window cannot carry on with this export.', 'Start it again.', 409);
+    const arrived = await session.arrived();
+    return { job: this.queue.get(jobId) ?? job, request, order, ...arrived };
+  }
+
+  /** `from` is the number of the first frame that will come. */
+  async frames(jobId: string, socket: WebSocket, from: number): Promise<void> {
+    // Nobody listens yet, and what comes in the meantime would be lost.
+    socket.pause();
     try {
-      this.session(jobId).connect(socket);
+      await (await this.session(jobId)).connect(socket, from);
     } catch (error) {
       refuse(socket, error);
+    } finally {
+      socket.resume();
     }
   }
 
   async audio(jobId: string, body: Readable): Promise<void> {
-    await this.session(jobId).listen(body);
+    await (await this.session(jobId)).listen(body);
   }
 
   async cover(jobId: string, body: Readable): Promise<void> {
-    await this.session(jobId).show(body);
+    await (await this.session(jobId)).show(body);
   }
 
   /** Answers when the file is there. Throws the reason when it could not be made. */
   async finish(jobId: string): Promise<Job> {
+    const session = await this.sessions.get(jobId);
     const known = this.queue.get(jobId);
-    const running = this.sessions.get(jobId);
-    if (known && !running) return result(known);
-    const session = this.session(jobId);
+    if (known?.kind === 'export' && isFinished(known.status)) return result(known);
+    const running = session ?? (await this.session(jobId));
     const ended = new Promise<Job>((resolve) => {
       const leave = this.events.subscribe((event) => {
         if (event.type !== 'job' || event.job.id !== jobId || !isFinished(event.job.status)) return;
@@ -353,7 +460,7 @@ export class Exporter {
         resolve(event.job);
       });
     });
-    session.finish();
+    running.finish();
     return result(await ended);
   }
 
@@ -377,52 +484,67 @@ export class Exporter {
 
   // -------------------------------------------------------------------------------------------------------------------
 
-  private async run({ job, signal, progress }: JobContext<{ request: ExportRequest }>): Promise<Partial<Job>> {
-    const session = this.sessions.get(job.id);
-    if (!session) throw new ServerError('interrupted', 'An export cannot be repeated from here, because the browser has to draw the frames again.', 'Open the project and export it once more.', 422);
-    const { request, names, folder } = session;
+  private async run({ job, signal, progress, idle }: JobContext<Saved>): Promise<Partial<Job>> {
+    const session = await this.session(job.id);
+    const { request, folder } = session;
+    const { names } = this.works.get(job.id)!;
     const onAbort = () => session.fail(signal.reason);
+    if (signal.aborted) onAbort();
     signal.addEventListener('abort', onAbort, { once: true });
-    session.onProgress = (frames) => progress((frames / request.frames) * FRAMES_SHARE, `${frames} of ${request.frames} frames`);
+    const waiting = hasPicture(request) ? 'Waiting for the first frame' : 'Waiting for the sound';
+    session.onChange = () => {
+      progress(hasPicture(request) ? (session.frames / request.frames) * FRAMES_SHARE : 0, hasPicture(request) && session.frames ? `${session.frames} of ${request.frames} frames` : waiting);
+      idle(session.idle);
+    };
     // Some may have come while the job was still being written to disk.
-    if (session.arrived) session.onProgress(session.arrived);
-    else progress(0, hasPicture(request) ? 'Waiting for the first frame' : 'Waiting for the sound');
+    session.onChange();
     try {
-      const parts = await session.everything();
+      await session.everything();
+      session.onChange = () => {};
+      idle(false);
       const exports = this.paths.project(job.projectId, 'exports');
       const out = join(folder, `final.${request.format}`);
       progress(FRAMES_SHARE, request.format === 'gif' ? 'Choosing the best colours' : 'Putting everything together');
-      const runs = session.plan.finish({ picture: parts.picture ?? '', sound: parts.sound, folder, out });
+      const runs = await session.runs(out);
       const length = seconds(request);
       for (const [i, args] of runs.entries()) {
         await this.ffmpeg.run(args, { signal: session.stop.signal, onTime: (t) => progress(FRAMES_SHARE + (1 - FRAMES_SHARE) * Math.min(1, (i + Math.min(1, t / length)) / runs.length)) });
       }
       if (request.madeWithAi && ['mp4', 'mov'].includes(request.format)) await appendFile(out, aiNoteForVideo(request.madeWithAi));
-      await this.inspect(out, request);
+      await this.inspect(out, request).catch(async (error) => {
+        // Put together once more it would be wrong once more.
+        await session.clear();
+        throw error;
+      });
       signal.throwIfAborted();
       await mkdir(exports, { recursive: true });
       if (names.subtitles) await writeAtomic(join(exports, names.subtitles), request.subtitles!);
-      if (names.cover) await moveInto(parts.cover!, join(exports, names.cover));
+      if (names.cover) await moveInto(join(folder, COVER), join(exports, names.cover));
       const { size } = await stat(out);
       await moveInto(out, join(exports, names.file));
       return { fileName: names.file, sizeBytes: size, downloadUrl: `/api/exports/${job.id}/file`, title: names.file };
     } catch (error) {
       session.fail(error);
+      idle(session.lasting);
       throw error;
     } finally {
       signal.removeEventListener('abort', onAbort);
+      await session.dispose();
+      this.sessions.delete(job.id);
     }
   }
 
-  /** Also reached by a job that was cancelled before it could begin. */
-  private async end(job: Job): Promise<void> {
-    const session = this.sessions.get(job.id);
-    if (!session) return;
-    this.sessions.delete(job.id);
-    if (job.status !== 'done') session.fail(new ServerError('cancelled', 'This export was cancelled.'));
-    session.dispose();
-    this.release(job.projectId, session.names);
-    await rm(session.folder, { recursive: true, force: true });
+  /** The export is done, has failed, or was cancelled, maybe before it could begin. Only a failed one can still be carried on with. */
+  private async end(jobId: string): Promise<void> {
+    const { projectId, folder, names } = this.works.get(jobId)!;
+    if (this.queue.get(jobId)?.idle) return;
+    this.works.delete(jobId);
+    const session = await this.sessions.get(jobId);
+    this.sessions.delete(jobId);
+    session?.fail(new ServerError('cancelled', 'This export was cancelled.'));
+    await session?.dispose();
+    this.release(projectId, names);
+    await rm(folder, { recursive: true, force: true });
   }
 
   /** The last look before a file gets its real name. A film that stops short must never look finished. */
@@ -446,13 +568,40 @@ export class Exporter {
     if (picture?.duration) isLong('The picture of the finished file', Number(picture.duration), 0.02 + frame);
   }
 
-  private session(jobId: string): Session {
-    const session = this.sessions.get(jobId);
-    if (session) return session;
+  /** An export that is not finished, also when it was begun before the server was started again. */
+  private session(jobId: string): Promise<Session> {
+    let session = this.sessions.get(jobId);
+    if (!session) {
+      session = this.reopen(jobId);
+      this.sessions.set(jobId, session);
+      session.catch(() => this.sessions.delete(jobId));
+    }
+    return session;
+  }
+
+  private async reopen(jobId: string): Promise<Session> {
+    await this.looked;
     const job = this.queue.get(jobId);
-    if (!job || job.kind !== 'export') throw notFound('That export', 'Start it again.');
+    const saved = this.queue.state<Saved>(jobId);
+    if (job?.kind !== 'export' || !saved) throw notFound('That export', 'Start it again.');
     if (job.error) throw new ServerError(job.error.code, job.error.message, job.error.hint, 409);
-    throw new ServerError('conflict', job.status === 'cancelled' ? 'This export was cancelled.' : 'This export is already finished.', undefined, 409);
+    if (isFinished(job.status)) throw new ServerError('conflict', job.status === 'cancelled' ? 'This export was cancelled.' : 'This export is already finished.', undefined, 409);
+    const folder = saved.work && this.works.get(jobId)?.folder;
+    if (!folder || !(await exists(folder))) throw new ServerError('interrupted', 'An export cannot be repeated from here, because the browser has to draw the frames again.', 'Open the project and export it once more.', 422);
+    const session = (await this.prepare(saved.request))(folder, true);
+    await session.recall();
+    return session;
+  }
+
+  /** Finds out how it is written here, or why this computer cannot. */
+  private async prepare(request: ExportRequest): Promise<(folder: string, lasting: boolean) => Session> {
+    const info = await this.ffmpeg.info();
+    if (!info) await this.ffmpeg.run([]); // says how to install it
+    const plan = recipe(request, info!);
+    for (const [encoder, name] of Object.entries(plan.needs)) {
+      if (!info!.encoders.has(encoder)) throw new ServerError('unsupported', `The ffmpeg on this computer cannot write ${name}.`, 'Choose another format, or install a full build of ffmpeg. "npm run doctor" shows how.', 422);
+    }
+    return (folder, lasting) => new Session(request, plan, folder, lasting, this.ffmpeg, info!.version);
   }
 
   /** "Ad.mp4", then "Ad 2.mp4"… The captions and the cover get the same name, so all of them must be free. */
@@ -462,18 +611,26 @@ export class Exporter {
     for (let n = 1; ; n++) {
       const title = n > 1 ? `${stem} ${n}` : stem;
       const names = { file: `${title}.${format}`, subtitles: subtitles?.trim() ? `${title}.srt` : null, cover: cover ? `${title}.jpg` : null };
-      const wanted = [names.file, names.subtitles, names.cover].filter((file) => file !== null);
-      const keys = wanted.map((file) => `${projectId}/${file.toLowerCase()}`);
+      const keys = keysOf(projectId, names);
       if (keys.some((key) => this.promised.has(key))) continue;
       keys.forEach((key) => this.promised.add(key));
-      if (!(await Promise.all(wanted.map((file) => exists(join(folder, file))))).some(Boolean)) return names;
-      keys.forEach((key) => this.promised.delete(key));
+      if (!(await Promise.all(filesOf(names).map((file) => exists(join(folder, file))))).some(Boolean)) return names;
+      this.release(projectId, names);
     }
   }
 
   private release(projectId: string, names: Names): void {
-    for (const file of [names.file, names.subtitles, names.cover]) if (file) this.promised.delete(`${projectId}/${file.toLowerCase()}`);
+    for (const key of keysOf(projectId, names)) this.promised.delete(key);
   }
+}
+
+const filesOf = ({ file, subtitles, cover }: Names): string[] => [file, subtitles, cover].filter((name) => name !== null);
+const keysOf = (projectId: string, names: Names): string[] => filesOf(names).map((file) => `${projectId}/${file.toLowerCase()}`);
+
+/** When something in the folder was written last. 0 when it is gone. */
+async function lastTouched(folder: string): Promise<number> {
+  const names = await readdir(folder).catch(() => []);
+  return Math.max(0, ...(await Promise.all(names.map((name) => stat(join(folder, name)).then(({ mtimeMs }) => mtimeMs, () => 0)))));
 }
 
 function result(job: Job): Job {

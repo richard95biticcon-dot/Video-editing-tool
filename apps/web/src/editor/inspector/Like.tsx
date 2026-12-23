@@ -2,7 +2,7 @@
 import type { Asset, Sequence } from '@cutroom/core';
 import { Check, FileVideo, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { capitalOf, captionLetters, doLike, known, study, useLiked } from '../../ai/like';
+import { asReference, capitalOf, captionLetters, doLike, known, study, useLiked } from '../../ai/like';
 import { compared, ownManner, TRAITS, traits, type Compared, type Manner, type Trait } from '../../ai/manner';
 import { pickAsset, Thumb } from '../../kit';
 import { clock } from '../../lib/format';
@@ -18,10 +18,7 @@ const ID = 'seq.like';
 
 /** Puts a film beside the open timeline and measures what is not known of it yet. */
 async function likeVideo(assetId: string): Promise<void> {
-  const { assets, sequences } = getProject();
-  const used = Object.values(sequences).some((s) => s.tracks.some((t) => t.clips.some((c) => c.assetId === assetId)));
-  // Or its pictures would soon be proposed as footage.
-  if (!assets[assetId]?.role && !used) run('set_asset', { assetIds: [assetId], role: 'reference' });
+  asReference(assetId);
   useLiked.setState((s) => ({ chosen: { ...s.chosen, [getSequence().id]: assetId }, measuring: assetId }));
   try {
     await study(assetId);

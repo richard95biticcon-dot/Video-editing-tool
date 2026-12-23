@@ -1,6 +1,7 @@
 /** Scripts without AI: a structure from the library, filled with lines that this product's facts can carry. */
 import type { AdAngle, BeatSource, ScriptBeat } from '@cutroom/core';
-import { beatsToTimeline, CLIP_CTAS, CTAS, getAngle, getShot, getStructure, STRUCTURES, type AdStructure, type Awareness, type BeatRole } from '@cutroom/core/marketing';
+import { beatsToTimeline, CLIP_CTAS, CTAS, getAngle, getShot, getStructure, ROLE_CRAFT, STRUCTURES, type AdStructure, type Awareness, type BeatRole, type TimedBeat } from '@cutroom/core/marketing';
+import { plural } from '../../../lib/format';
 import { fill, type Facts } from './facts';
 import { BY_ROLE, BY_STRUCTURE, NEEDS_REAL, OWN_ENDINGS, type Version } from './lines';
 import type { HookDraft } from './hooks';
@@ -9,9 +10,7 @@ import { countWords, lower, sameLine, secondsToSay, upper } from './wording';
 export type BeatDraft = Pick<ScriptBeat, 'role' | 'name' | 'vo' | 'overlay' | 'visual' | 'shotId' | 'seconds' | 'source'>;
 
 export const LENGTHS = [15, 20, 30, 45, 60] as const;
-export const ROLE_NAMES: Record<BeatRole, string> = {
-  hook: 'Hook', problem: 'Problem', agitate: 'What it costs', turn: 'Turn', mechanism: 'How it works', demo: 'Demo', benefit: 'Benefit', proof: 'Proof', objection: 'Doubt', comparison: 'Comparison', story: 'Story', offer: 'Offer', cta: 'Ask',
-};
+export const ROLE_NAMES = Object.fromEntries(Object.entries(ROLE_CRAFT).map(([role, { name }]) => [role, name])) as Record<BeatRole, string>;
 export const SOURCE_NAMES: Record<BeatSource, string> = { footage: 'Your footage', product: 'Product picture', 'ai-image': 'AI picture', 'ai-video': 'AI video', stock: 'Stock', avatar: 'Presenter', text: 'Text card' };
 
 /** Words a second for this voice setting. Voices read between a narrator and somebody talking to the camera. */
@@ -86,12 +85,12 @@ function filled(versions: readonly Version[], values: Partial<Record<string, str
 
 const sentences = (text: string): string[] => text.split(/(?<=[.?!]["”]?)\s+/).filter((s) => countWords(s) >= 3);
 
-/** The best version that does not say again what an earlier beat has said, the price included. */
-function choose(versions: readonly Version[], values: Partial<Record<string, string[]>>, said: readonly string[] = []): Line {
+/** The best version that does not say again what an earlier beat has said, the price included. Without any: the first one, or with `once` none at all. */
+function choose(versions: readonly Version[], values: Partial<Record<string, string[]>>, said: readonly string[] = [], once = false): Line {
   const price = values.price?.[0];
   const repeats = ({ vo }: Line) => sentences(vo).some((s) => said.some((t) => sameLine(t) === sameLine(s))) || (!!price && vo.includes(price) && said.some((t) => t.includes(price)));
   const all = filled(versions, values);
-  return all.find((v) => !repeats(v)) ?? all[0] ?? { vo: '', overlay: '' };
+  return all.find((v) => !repeats(v)) ?? (once ? undefined : all[0]) ?? { vo: '', overlay: '' };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -165,8 +164,12 @@ export function timeBeats<T extends Pick<ScriptBeat, 'vo' | 'seconds'>>(beats: T
   return beats.map((b, i) => ({ ...b, seconds: Math.round((wanted[i]! - (wanted[i]! - least[i]!) * give) * 10) / 10 }));
 }
 
-/** The length that suits how much the viewer knows, inside what the structure can carry. */
+/** The lengths to choose from. When it is built like another ad, that of the ad is one of them. */
+export const lengthsOf = (structure: AdStructure | undefined): number[] => [...new Set([...LENGTHS, ...(structure?.from ? [Math.round(structure.from.seconds)] : [])])].sort((a, b) => a - b);
+
+/** The length that suits how much the viewer knows, inside what the structure can carry. When it is built like another ad: as long as that one. */
 export function lengthFor(structure: AdStructure, awareness: Awareness): number {
+  if (structure.from) return Math.round(structure.from.seconds);
   const wanted = { unaware: 45, problem: 30, solution: 30, product: 20, most: 15 }[awareness];
   const [from, to] = structure.seconds;
   const inside = LENGTHS.filter((l) => l >= from && l <= to);
@@ -184,10 +187,17 @@ export interface StructureFit {
   real: string | null;
 }
 
-export function fitStructures(facts: Facts, angle: Pick<AdAngle, 'patternId' | 'awareness'> | null): StructureFit[] {
+/** "Built like an ad of 28 s: 7 beats, 22 shots, 74 words." */
+function madeLike({ beats, from, summary }: AdStructure): string {
+  const [shots, words] = (['shots', 'words'] as const).map((what) => beats.reduce((n, b) => n + (b.counted?.[what] ?? 0), 0));
+  return `Built like an ad of ${Math.round(from!.seconds)} s: ${[plural(beats.length, 'beat'), shots && plural(shots, 'shot'), shots && (words ? plural(words, 'word') : 'nobody speaks')].filter(Boolean).join(', ')}. ${summary}`.trim();
+}
+
+/** Every structure there is to choose from, the best one first. Those of other ads come before the library: somebody brought them here to use them. */
+export function fitStructures(facts: Facts, angle: Pick<AdAngle, 'patternId' | 'awareness'> | null, others: readonly AdStructure[] = []): StructureFit[] {
   const listed = getAngle(angle?.patternId ?? '')?.structures ?? [];
   const awareness = angle?.awareness ?? facts.awareness;
-  return STRUCTURES.map((structure) => {
+  const library = STRUCTURES.map((structure): StructureFit => {
     const place = listed.indexOf(structure.id);
     const suits = structure.awareness.includes(awareness);
     const real = NEEDS_REAL[structure.id] ?? null;
@@ -197,6 +207,7 @@ export function fitStructures(facts: Facts, angle: Pick<AdAngle, 'patternId' | '
     const reason = place >= 0 ? `Made for this angle. ${structure.summary}` : structure.summary;
     return { structure, score, reason, real };
   }).sort((a, b) => b.score - a.score);
+  return [...others.map((structure): StructureFit => ({ structure, score: Infinity, reason: madeLike(structure), real: null })), ...library];
 }
 
 export interface ScriptOptions {
@@ -208,23 +219,39 @@ export interface ScriptOptions {
   ending?: number;
 }
 
+/** What a beat is before anybody has written anything for it. */
+function blank({ role, name, shots, duration }: TimedBeat): BeatDraft {
+  const shotId = shots[0] ?? null;
+  return { role, name, shotId, seconds: Math.max(0.5, Math.round(duration * 10) / 10), source: sourceForShot(shotId), vo: '', overlay: '', visual: '' };
+}
+
+/** Only the beats, for somebody who writes the words. The hook of the test keeps its place. */
+export const emptyScript = (structure: AdStructure, { seconds, pace, hook }: Pick<ScriptOptions, 'seconds' | 'pace' | 'hook'>): BeatDraft[] =>
+  timeBeats(beatsToTimeline(structure, seconds).map((beat, i): BeatDraft => (
+    i || !hook ? blank(beat) : { ...blank(beat), vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual, ...(hook.shotId ? { shotId: hook.shotId, source: sourceForShot(hook.shotId) } : {}) }
+  )), seconds, pace);
+
 export function writeScript(structure: AdStructure, facts: Facts, { awareness, seconds, pace, hook, ending = 0 }: ScriptOptions): BeatDraft[] {
   const values = valuesOf(facts);
   const lines = BY_STRUCTURE[structure.id];
-  const silent = structure.id === 'text-over-broll';
+  const silent = structure.id === 'text-over-broll' || structure.beats.every((b) => b.counted?.words === 0);
   const said: string[] = [];
   const beats = beatsToTimeline(structure, seconds).map((beat, i): BeatDraft => {
-    const shotId = beat.shots[0] ?? null;
-    const base = { role: beat.role, name: beat.name, shotId, seconds: Math.max(0.5, Math.round(beat.duration * 10) / 10), source: sourceForShot(shotId), visual: shotId ? visualFor(shotId, beat.role, facts) : '' };
+    const draft = blank(beat);
+    const { shotId } = draft;
+    const base = { ...draft, visual: shotId ? visualFor(shotId, beat.role, facts) : '' };
+    // Where the other ad lets the picture speak, this one does too.
+    const quiet = silent || beat.counted?.words === 0;
     if (beat.role === 'hook') return { ...base, vo: silent ? '' : (hook?.verbal ?? ''), overlay: silent ? (hook?.verbal ?? '') : (hook?.onScreen ?? ''), visual: hook?.visual || base.visual, shotId: hook?.shotId ?? shotId, source: hook ? sourceForShot(hook.shotId) : base.source };
     if (beat.role === 'cta') {
       const list = endings(facts, awareness).filter((e) => e.fits && e.sure);
       const ask = list[ending % Math.max(1, list.length)] ?? endings(facts, awareness)[0];
-      return { ...base, vo: silent ? '' : (ask?.vo ?? ''), overlay: ask?.overlay ?? '', source: 'product' };
+      return { ...base, vo: quiet ? '' : (ask?.vo ?? ''), overlay: ask?.overlay ?? '', source: 'product' };
     }
-    const { vo, overlay } = choose(lines?.[i]?.length ? lines[i]! : BY_ROLE[beat.role], values, said);
+    // Another ad may have three demos. What the library cannot say in a new way is left for the person.
+    const { vo, overlay } = choose(lines?.[i]?.length ? lines[i]! : BY_ROLE[beat.role], values, said, !!structure.from);
     said.push(...sentences(vo));
-    return { ...base, vo: silent ? '' : vo, overlay };
+    return { ...base, vo: quiet ? '' : vo, overlay };
   });
   return timeBeats(beats, seconds, pace);
 }
@@ -235,4 +262,4 @@ export function otherLines(beat: Pick<ScriptBeat, 'role' | 'vo'>, index: number,
   return filled([...(BY_STRUCTURE[structureId]?.[index] ?? []), ...BY_ROLE[beat.role]], valuesOf(facts)).filter(({ vo }) => vo && !seen.has(vo) && seen.add(vo));
 }
 
-export const structureOf = (id: string) => getStructure(id);
+export const structureOf = (id: string, others: readonly AdStructure[] = []): AdStructure | undefined => getStructure(id) ?? others.find((s) => s.id === id);

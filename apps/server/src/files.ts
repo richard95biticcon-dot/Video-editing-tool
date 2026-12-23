@@ -46,6 +46,13 @@ export async function moveInto(from: string, to: string): Promise<void> {
   await folder.sync().catch(() => {}).finally(() => folder.close());
 }
 
+/** Gives a file its name once all of it is on the disk, so that the name can be trusted even after the power went out. */
+export async function moveWhole(from: string, to: string): Promise<void> {
+  const file = await open(from, 'r+');
+  await file.sync().finally(() => file.close());
+  await moveInto(from, to);
+}
+
 /** Moves between folders, also when they are on different disks. */
 export async function moveFile(from: string, to: string): Promise<void> {
   try {

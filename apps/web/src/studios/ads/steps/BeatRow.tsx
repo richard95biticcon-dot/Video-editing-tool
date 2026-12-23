@@ -1,9 +1,9 @@
 import type { AdScript, ScriptBeat } from '@cutroom/core';
-import { SHOTS, type BeatRole } from '@cutroom/core/marketing';
+import { getShot, ROLE_CRAFT, SHOTS, type Beat, type BeatRole } from '@cutroom/core/marketing';
 import { ArrowDown, ArrowUp, Clock, Copy, MoreHorizontal, OctagonAlert, Plus, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
 import { memo } from 'react';
 import { plural } from '../../../lib/format';
-import { endLive, liveEdit, run } from '../../../state/project';
+import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { IconButton, Menu, NumberField, Select, Tip, type MenuEntry } from '../../../ui';
 import { nameOf, type Concern } from '../craft/check';
 import { ROLE_NAMES, secondsFor, structureOf } from '../craft/script';
@@ -14,11 +14,18 @@ import { EditText, typing } from '../parts/EditText';
 import { oneStep, setOpen } from '../state';
 import css from './script.module.css';
 
-/** What the structure wants from this beat. */
-export function directionFor(script: AdScript, beat: ScriptBeat) {
-  const beats = structureOf(script.structureId)?.beats ?? [];
-  return beats.find((b) => b.name === beat.name) ?? beats.find((b) => b.role === beat.role);
+/** What the structure wants from this beat, or else what such a beat does in any ad. */
+export function useDirection(script: AdScript, beat: ScriptBeat): Omit<Beat, 'role' | 'share'> {
+  const others = useProject((p) => p.ad.structures);
+  const beats = structureOf(script.structureId, others)?.beats ?? [];
+  const alike = beats.filter((b) => b.role === beat.role && (!beat.name || b.name === beat.name));
+  // An ad may have three demos that are called the same.
+  const nth = script.beats.filter((b) => b.role === beat.role && b.name === beat.name).indexOf(beat);
+  return alike[nth] ?? alike[0] ?? beats.find((b) => b.name === beat.name) ?? beats.find((b) => b.role === beat.role) ?? ROLE_CRAFT[beat.role];
 }
+
+/** "In that ad: 3 shots, 14 words." */
+export const measured = ({ counted }: Pick<Beat, 'counted'>): string | null => (counted ? `In that ad: ${plural(counted.shots, 'shot')}, ${counted.words ? plural(counted.words, 'word') : 'nobody speaks'}.` : null);
 
 const beatText = (script: AdScript, beat: ScriptBeat, field: 'vo' | 'overlay' | 'visual' | 'name') => typing(`${field} ${beat.id}`, (value) => [{ name: 'set_beat', input: { scriptId: script.id, beatId: beat.id, [field]: value } }]);
 
@@ -45,7 +52,8 @@ export const BeatRow = memo(function BeatRow({ script, beat, index, concerns, pa
   const words = countWords(beat.vo);
   const needs = secondsFor(beat.vo, pace);
   const over = !beat.voAssetId && needs > beat.seconds + 0.3;
-  const wanted = directionFor(script, beat);
+  const wanted = useDirection(script, beat);
+  const there = !beat.vo && measured(wanted);
   const [worst] = concerns.filter((c) => c.tone !== 'open' || c.title.startsWith('Fill in'));
   const ids = script.beats.map((b) => b.id);
   const move = (by: number) => {
@@ -72,17 +80,18 @@ export const BeatRow = memo(function BeatRow({ script, beat, index, concerns, pa
         <span><NumberField label={`Seconds of ${nameOf(beat)}`} value={beat.seconds} min={0.5} max={120} step={0.1} digits={1} unit="s" onChange={(seconds) => liveEdit(`seconds ${beat.id}`, [{ name: 'set_beat', input: { scriptId: script.id, beatId: beat.id, seconds } }])} onDone={endLive} /></span>
       </div>
       <div className={css.said}>
-        <EditText bare label={`${nameOf(beat)}, spoken`} value={beat.vo} placeholder={wanted?.vo ?? 'What the voice says'} {...beatText(script, beat, 'vo')} />
+        <EditText bare label={`${nameOf(beat)}, spoken`} value={beat.vo} placeholder={wanted.vo} {...beatText(script, beat, 'vo')} />
         <p className={css.fit} data-over={over || undefined}>
           {words > 0 && <span>{plural(words, 'word')}, {needs.toFixed(1)} s to say</span>}
+          {there && <span>{there}</span>}
           {over && <button type="button" onClick={() => run('set_beat', { scriptId: script.id, beatId: beat.id, seconds: needs })}><Clock size={11} />Give it the time</button>}
           {hooks > 0 && <span>{hooks === 1 ? 'The hook of your test takes' : `The ${hooks} hooks of your test take`} this place</span>}
         </p>
         {worst && <p className={css.concern} data-tone={worst.tone}>{worst.tone === 'block' ? <OctagonAlert size={12} /> : <TriangleAlert size={12} />}<span><b>{worst.title}</b> {worst.why}{concerns.length > 1 && ` And ${concerns.length - 1} more.`}</span></p>}
       </div>
-      <EditText bare single label={`${nameOf(beat)}, text on screen`} className={css.shownText} value={beat.overlay} placeholder={wanted?.overlay ?? 'Text on screen'} {...beatText(script, beat, 'overlay')} />
+      <EditText bare single label={`${nameOf(beat)}, text on screen`} className={css.shownText} value={beat.overlay} placeholder={wanted.overlay} {...beatText(script, beat, 'overlay')} />
       <div className={css.seen}>
-        <EditText bare label={`${nameOf(beat)}, what we see`} value={beat.visual} placeholder="What we see" {...beatText(script, beat, 'visual')} />
+        <EditText bare label={`${nameOf(beat)}, what we see`} value={beat.visual} placeholder={getShot(beat.shotId ?? '')?.description ?? 'What we see'} {...beatText(script, beat, 'visual')} />
         <Select className={css.shot!} label="Kind of shot" value={beat.shotId} placeholder="Kind of shot" options={SHOTS.map((s) => ({ value: s.id, label: s.name, about: s.description }))} onChange={(shotId) => run('set_beat', { scriptId: script.id, beatId: beat.id, shotId })} />
       </div>
       <div className={css.tools}>

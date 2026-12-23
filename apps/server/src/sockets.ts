@@ -39,7 +39,7 @@ export function openSockets(server: Server, { config, events, exporter }: MediaS
 
   server.on('upgrade', (request, socket: Duplex, head) => {
     socket.on('error', () => socket.destroy());
-    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    const { pathname, searchParams } = new URL(request.url ?? '/', 'http://localhost');
     const jobId = /^\/api\/exports\/([\w-]+)\/frames$/.exec(pathname)?.[1];
     try {
       checkSender(request, port(), true);
@@ -47,7 +47,7 @@ export function openSockets(server: Server, { config, events, exporter }: MediaS
       return decline(socket, 403, toServerError(error).message);
     }
     if (pathname === '/api/events') sockets.handleUpgrade(request, socket, head, tell);
-    else if (jobId) sockets.handleUpgrade(request, socket, head, (ws) => exporter.frames(jobId, ws));
+    else if (jobId) sockets.handleUpgrade(request, socket, head, (ws) => void exporter.frames(jobId, ws, Number(searchParams.get('from') ?? 0)));
     else decline(socket, 404, 'There is no such socket.');
   });
 

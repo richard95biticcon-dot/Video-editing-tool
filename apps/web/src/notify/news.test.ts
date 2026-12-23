@@ -1,6 +1,7 @@
 import type { Job } from '@cutroom/core';
-import { expect, it } from 'vitest';
-import { endedSince, newsOf } from './news';
+import { describe, expect, it } from 'vitest';
+import type { Item } from '../ai/agent/chat';
+import { copilotNews, endedSince, newsOf, priceNews } from './news';
 
 const job = (id: string, fields: Partial<Job> = {}): Job => ({ id, projectId: 'p', kind: 'generate', title: id, status: 'done', progress: 1, createdAt: 0, updatedAt: 60_000, ...fields });
 const list = (...jobs: Job[]) => Object.fromEntries(jobs.map((j) => [j.id, j]));
@@ -31,4 +32,26 @@ it('tells a failure at once, with what to do about it', () => {
 });
 it('says nothing about work that took a moment', () => {
   expect(newsOf([job('Pan', { updatedAt: 3000 })], [], 'Halden')).toEqual({ tell: [], wait: [] });
+});
+
+describe('assistants', () => {
+  const text = (words: string): Item => ({ id: 1, type: 'text', text: words });
+  const price: Item = { id: 2, type: 'price', title: 'Three voiceovers', lines: [{ name: 'Voiceover', usd: 0.04, explain: '' }, { name: 'Voiceover', usd: 0.05, explain: '' }], answer: 'open' };
+  const busy = (...items: Item[]) => ({ items, busy: true });
+  const idle = (...items: Item[]) => ({ items, busy: false });
+
+  it('says once that somebody has to answer', () => {
+    expect(copilotNews(busy(), busy(price), 0)).toMatchObject({ title: 'The copilot waits for your answer.', body: 'Three voiceovers. It costs 9¢.' });
+    expect(copilotNews(busy(price), busy(price, text('…')), 0)).toBeNull();
+    expect(copilotNews(busy(price), busy({ ...price, answer: 'yes' }), 0)).toBeNull();
+    expect(priceNews('Claude Code', 'A shot of the pan', [{ usd: null }]).body).toBe('A shot of the pan. The vendor does not say what it costs.');
+  });
+
+  it('says that the copilot is done, unless that took only a moment', () => {
+    const end = idle(text('**Done.** The hook comes first now.\nAnything else?'));
+    expect(copilotNews(busy(), end, 30_000)).toMatchObject({ title: 'The copilot is done.', body: 'Done. The hook comes first now.' });
+    expect(copilotNews(busy(), end, 2000)).toBeNull();
+    expect(copilotNews(busy(), idle({ id: 3, type: 'trouble', code: 'x', message: 'No connection.', hint: 'Try again.' }), 30_000)).toMatchObject({ title: 'The copilot could not go on.', body: 'No connection. Try again.' });
+    expect(copilotNews(busy(), idle({ id: 4, type: 'pause' }), 90_000)?.title).toBe('The copilot waits for your go.');
+  });
 });

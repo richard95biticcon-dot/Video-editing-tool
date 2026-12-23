@@ -48,6 +48,7 @@ export function describeStudio(project: Project): string {
   return [
     `Step: ${ad.step}. Runs on: ${ad.platforms.join(', ') || 'not chosen'}. Voice: ${ad.voice.voiceId ? `${ad.voice.provider} ${ad.voice.voiceId}, speed ${ad.voice.speed}` : 'not chosen'}. Music: ${ad.musicAssetId ?? 'none'}. Caption style: ${ad.captionStyle ? `a look of its own, which began as ${ad.captionPreset}` : ad.captionPreset}.`,
     describeProduct(project),
+    ...(ad.structures ?? []).map((s) => `Structure ${s.id} "${s.name}", built like an ad of ${s.from?.seconds} s: ${s.beats.map((b) => b.role).join(', ')}. Its directions: get_craft structures.`),
     variants.length ? `Ads built:\n${variants.join('\n')}` : 'No ads built yet.',
     ...(ad.results ? [`Results are in for ${new Set(ad.results.rows.map((row) => row.sequenceId).filter(Boolean)).size} of them: read_ad_results.`] : []),
     ...describePosts(project),
@@ -80,8 +81,8 @@ function craft({ topic, mode = getProject().kind === 'clip' ? 'clip' : 'ad', awa
         .map((a) => `${a.id}: ${a.name}. ${a.idea} When: ${a.when} Needs: ${a.proof.join('; ')}. Ask first: ${a.questions.join(' ')} Hook families: ${a.hookFamilies.join(', ')}. Structures: ${a.structures.join(', ')}. Example: ${a.example}`)
         .join('\n');
     case 'structures':
-      return only(awareness && !ids ? STRUCTURES.filter((s) => s.awareness.includes(awareness)) : STRUCTURES)
-        .map((s) => `${s.id}: ${s.name}, ${s.seconds.join('-')} s. ${s.summary}\n${s.beats.map((b) => `  ${b.role} ${Math.round(b.share * 100)}%: ${b.goal} Voice: ${b.vo} Text: ${b.overlay} Shots: ${b.shots.join(', ')}`).join('\n')}`)
+      return only([...(getProject().ad.structures ?? []), ...(awareness && !ids ? STRUCTURES.filter((s) => s.awareness.includes(awareness)) : STRUCTURES)])
+        .map((s) => `${s.id}: ${s.name}, ${s.seconds.join('-')} s. ${s.from ? `Built like an ad of ${s.from.seconds} s. ` : ''}${s.summary}\n${s.beats.map((b) => `  ${b.role} ${Math.round(b.share * 100)}%: ${b.goal} Voice: ${b.vo} Text: ${b.overlay} Shots: ${b.shots.join(', ')}${b.counted ? `. There: ${b.counted.shots} shots, ${b.counted.words} words` : ''}`).join('\n')}`)
         .join('\n');
     case 'shots':
       return only(SHOTS).map((s) => `${s.id}: ${s.name}, ${s.seconds.join('-')} s. ${s.description} Camera: ${s.camera}. Prompt: ${s.prompt} Stock: ${s.stock.join(', ')}`).join('\n');

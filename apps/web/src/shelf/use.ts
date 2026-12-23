@@ -3,11 +3,8 @@
  * buttons and the copilot both go through here, each with its own way to run an edit.
  */
 import { clone, emptyProduct, type BrandKit, type CaptionStyle, type Clip, type ColorGrade, type CommandInput, type Effect, type Product, type SavedEffect, type SavedMotion, type SavedPiece, type SavedTitle } from '@cutroom/core';
-import { captionTrack } from '../editor/panels/captions/lines';
-import { again } from '../editor/panels/captions/edits';
 import type { Act } from '../editor/panels/elements/build';
 import { secondsFor } from '../editor/panels/text/words';
-import { getSequence } from '../state/project';
 
 export interface Place {
   /** Seconds on the timeline. */
@@ -19,19 +16,13 @@ export interface Place {
 /** Left out, the second colour of a gradient would stay. */
 const whole = <T extends { fillTo?: string }>({ fillTo, ...style }: T) => ({ ...style, fillTo: fillTo ?? null });
 
-/** Only the look of the captions, which stay divided as they are. */
-export function dressCaptions(act: Act, { preset, speakerColors: _people, ...style }: CaptionStyle): void {
-  act('set_caption_style', { preset, style: whole(style) });
+/** The look of all captions. Where it shows another number of words at once, they are laid out again. */
+export function wearCaptions(act: Act, { preset, speakerColors: _people, ...style }: CaptionStyle, keepPages = false): void {
+  act('set_caption_style', { preset, style: whole(style), keepPages });
 }
 export type CaptionPlace = CommandInput<'set_usual_captions'>['where'][number];
 /** Captions that are made from now on look like this. */
 export const wearUsual = (act: Act, { preset, speakerColors: _people, ...style }: CaptionStyle, where: CaptionPlace): void => void act('set_usual_captions', { where: [where], preset, style: whole(style) });
-/** Styles differ in how many words they show at once, so the captions of the open sequence are laid out again when they need it. */
-export function wearCaptions(act: Act, saved: CaptionStyle): void {
-  const track = captionTrack(getSequence());
-  if (track?.clips.length && track.captionStyle?.maxWords !== saved.maxWords) for (const { name, input } of again(saved, saved.preset)) act(name, input as never);
-  dressCaptions(act, saved);
-}
 
 const within = (n: number, least: number, most: number): number => Math.min(most, Math.max(least, n));
 const move = (motion: SavedMotion | undefined, least: number, most: number) => motion ? { id: motion.id, seconds: within(motion.seconds, least, most), strength: motion.strength } : null;

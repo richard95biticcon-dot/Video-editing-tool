@@ -26,7 +26,7 @@
   color: var(--ai);
   background: var(--ai-soft);
 }
-.working span {
+.working > :nth-child(2) {
   flex: 1;
 }
 .working button {
@@ -542,14 +542,25 @@
   gap: 24px;
   height: min(58vh, 540px);
 }
-.maker > ul {
+.maker > :first-child {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.maker .working {
+  padding: 6px 10px;
+  border-radius: var(--radius);
+}
+.maker ul {
+  flex: 1;
   min-height: 0;
   overflow: auto;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.maker li button {
+.maker ul button {
   width: 100%;
   display: grid;
   gap: 8px;
@@ -557,13 +568,13 @@
   text-align: left;
   border-radius: var(--radius);
 }
-.maker li button:hover {
+.maker ul button:hover {
   background: var(--bg-2);
 }
-.maker li button[aria-checked='true'] {
+.maker ul button[aria-checked='true'] {
   background: var(--bg-4);
 }
-.maker li button > span {
+.maker ul button > span {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -580,6 +591,18 @@
   margin: 0 0 4px;
   font-size: 16px;
   font-weight: 650;
+}
+.structure header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px 0 2px -8px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.structure header > :first-child {
+  flex: 1;
 }
 .structure > p {
   margin: 0 0 8px;
@@ -620,14 +643,21 @@
   display: block;
   color: var(--text-3);
 }
+.role {
+  width: 148px;
+  height: 24px;
+  margin: 0 0 4px;
+}
 .makerLength {
-  flex: 1;
+  flex: none;
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-right: auto;
   text-align: left;
 }
 .makerLength small {
+  max-width: 96px;
   color: var(--text-3);
 }
 .makerLength small[data-off] {

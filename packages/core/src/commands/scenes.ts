@@ -271,6 +271,12 @@ export function insideOf(ctx: CommandContext, clip: Clip): Sequence {
   return copy;
 }
 
+/** Takes those of some scenes out of the project that nothing shows any more. */
+export function dropScenes({ project: { sequences, activeSequenceId } }: CommandContext, ids: readonly (string | undefined)[]): void {
+  const shown = new Set([activeSequenceId, ...Object.values(sequences).flatMap(allClips).map(({ clip }) => clip.sequenceId)]);
+  for (const id of ids) if (id && sequences[id]?.scene && !shown.has(id)) delete sequences[id];
+}
+
 /** Another picture where one is, in the room that one took up. */
 export function swapPicture(ctx: CommandContext, scene: Sequence, clip: Clip, asset: Asset): void {
   if (!isPicture(asset)) throw new CommandError(`"${asset.name}" is not a picture or a video.`, `Choose another file for "${clip.name}".`);

@@ -41,7 +41,7 @@ import { useTransport } from '../state/transport';
 import { pickAndImport, reportImport } from '../state/uploads';
 import { askCopilot, openExport, openGenerate, openLeft, setView, useView } from '../state/view';
 import { lacksTakes, putTakes } from '../studios/ads/media/recorded';
-import { goTo, useOpen } from '../studios/ads/state';
+import { goTo, useOpen, writeLike } from '../studios/ads/state';
 import { openTakesOfSelection } from '../takes/store';
 import type { MenuEntry } from '../ui';
 import { CLIP_MENU, TRACK_MENU, type Known } from './clipMenu';
@@ -188,6 +188,7 @@ const ai = (mode: Mode): Entry[] => [
     { id: 'cut.paper', label: 'Cut on paper', detail: 'Choose what was said, line by line, and get a timeline from it.', words: 'edit first rough cut transcript interview takes assembly order', run: () => on('edit', () => openPaper()) },
     { id: 'cut.cameras', label: 'One cut from several cameras', detail: 'Lined up by their sound. The picture goes to whoever speaks.', words: 'multicam multi camera sync angle switch podcast', run: () => on('edit', () => openCameras()) },
     { id: 'cut.takes', label: 'Find the takes of a script', detail: 'Every line of the ad gets the recording in which it is said best.', words: 'match lines recordings footage filmed best take select selects voice storyboard', icon: ListChecks, blocked: lacksTakes(getProject(), useProjectStore.getState().transcripts, useOpen.getState().scriptId) ?? false, run: () => on('ads', () => { goTo('storyboard'); putTakes(); }) },
+    { id: 'cut.like', label: 'Write a script built like another ad', detail: 'Its beats, by its shots and words, to fill in. Nothing that it says or shows.', words: 'structure borrow reference example competitor inspiration swipe file template breakdown teardown analyse analyze copy beats advert', icon: Megaphone, run: () => writeLike() },
   ]),
   ...under('With AI', Sparkles, [
     { id: 'ai.ask', label: 'Write to the copilot', words: 'chat assistant claude help question', ai: true, run: () => askCopilot('') },
@@ -231,7 +232,7 @@ function places(mode: Mode): Entry[] {
       { id: 'go.home', label: 'All projects', words: 'home start open another project close new create duplicate delete template', icon: Home, run: () => go('/') },
     ]),
     ...under('Project', FolderInput, [
-      { id: 'project.import', label: 'Import files', words: 'upload add media footage open', icon: Import, run: bring(false) },
+      { id: 'project.import', label: 'Import files', words: 'upload add media footage open gif', icon: Import, run: bring(false) },
       { id: 'project.folder', label: 'Import a folder', words: 'upload add media footage directory', icon: FolderInput, run: bring(true) },
       { id: 'project.link', label: 'Import from a link or a path', detail: 'Also a sharing link of Google Drive or Dropbox.', words: 'url web address download add media onedrive cloud shared', icon: Link, run: byLink },
       { id: 'project.podcast', label: 'Bring in an episode of a podcast', detail: 'From its web page, its page on Apple Podcasts, or its feed.', words: 'rss feed itunes import link show recording download', icon: Podcast, run: byLink },

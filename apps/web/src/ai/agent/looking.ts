@@ -2,10 +2,13 @@
 import { clipEnd, exactFps, findClip, secondsToFrames, sequenceDuration, timecode, type Asset, type Project } from '@cutroom/core';
 import { assetSheet, contactSheet } from '@cutroom/engine';
 import { z } from 'zod';
+import { mainColors } from '../../brandkit/colors';
 import { bare, pairsOf } from '../../editor/trim/cut';
 import { ApiFailure, mediaUrl } from '../../lib/api';
+import { colorAt } from '../../lib/pixels';
 import { getProject, getSequence } from '../../state/project';
 import { fileNumbers, frameNumbers } from '../colors';
+import { pixelsOf } from '../frames';
 import { id, short, tool, type Answer } from './tool';
 
 /** Big enough to read a caption, small enough that a sheet of twelve stays one ordinary picture. */
@@ -36,6 +39,10 @@ async function cutsSheet(clipIds: readonly string[], signal: AbortSignal): Promi
   const names = pairs.map(([, { frame, clip }]) => `into "${short(clip!.name, 32)}" at ${(frame / exactFps(seq.fps)).toFixed(2)} s`);
   return { text: `Two pictures for each cut, the last before it and the first after it, without its transition: ${names.join(', ')}. Left to right, top to bottom.`, pictures: [picture], clipIds: [...clipIds] };
 }
+
+/** Pixels around a point that are averaged, and how wide the picture is for that. */
+const AROUND = 3;
+const MEASURED = 640;
 
 export const lookingTools = [
   tool({
@@ -82,6 +89,24 @@ export const lookingTools = [
       const picture = await contactSheet({ project, sequenceId: seq.id, mediaUrl, frames, ...grid(frames.length, seq.width / seq.height), signal });
       const measured = numbers ? listed(frames.map((f) => f / fps), await frameNumbers(frames, signal)) : '';
       return { text: `"${seq.name}" at ${frames.map((f) => `${(f / fps).toFixed(2)} s (${timecode(f, seq.fps)})`).join(', ')}, left to right, top to bottom.${measured}`, pictures: [picture], at: frames[0]! / fps, ...(clip ? { clipIds: [clip.id] } : {}) };
+    },
+  }),
+  tool({
+    name: 'read_colors',
+    description:
+      'Reads colours of a video or picture as they are in the file, before grading: at points you give, and the main ones of the whole frame. For a colour that has to stay (set_color keep), a green screen (set_clip key), or what a product really looks like, from its own picture. Look at the file first to know where the thing is.',
+    input: z.object({
+      assetId: id,
+      at: z.number().min(0).default(0).describe('Seconds in the file.'),
+      points: z.array(z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) })).max(12).default([]).describe('Fractions of the picture from its top left corner, as look shows the file.'),
+    }),
+    title: ({ assetId }) => `Reading the colours of "${short(getProject().assets[assetId]?.name ?? 'a file', 32)}"`,
+    async run({ assetId, at, points }, { signal }) {
+      const asset = getProject().assets[assetId];
+      if (!asset || (asset.kind !== 'video' && asset.kind !== 'image')) throw new ApiFailure('not_found', `There is no video or picture "${assetId}".`, undefined, 404);
+      const [image] = await pixelsOf(asset, [asset.kind === 'image' ? 0 : Math.min(at, Math.max(0, asset.duration - 0.05))], { width: Math.min(MEASURED, asset.width || MEASURED), signal });
+      const there = points.map((p) => `(${p.x}, ${p.y}): ${colorAt(image!, p.x, p.y, AROUND)}`);
+      return `${there.length ? `${there.join('; ')}. ` : ''}Main colours, most of it first: ${mainColors(image!).join(', ')}.`;
     },
   }),
 ];

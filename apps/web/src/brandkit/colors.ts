@@ -1,5 +1,5 @@
 /** Colour sums for the brand kit: reading a logo's colours on this computer, and keeping type readable on them. */
-import type { Asset } from '@cutroom/core';
+import { labOf, type Asset, type Lab } from '@cutroom/core';
 import { mediaUrl } from '../lib/api';
 
 export interface Pixels {
@@ -8,31 +8,18 @@ export interface Pixels {
   height: number;
 }
 
-interface Lab {
-  l: number;
-  a: number;
-  b: number;
-}
-
 const channels = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 const toHex = (rgb: number[]): string => `#${rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('')}`;
 const linear = (v: number): number => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
 
-/** OKLab, where equal distances look equally different. */
-function lab([red, green, blue]: [number, number, number]): Lab {
-  const [r, g, b] = [linear(red), linear(green), linear(blue)];
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  return { l: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, a: 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, b: 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s };
-}
-
-const distance = (x: Lab, y: Lab): number => Math.hypot(x.l - y.l, x.a - y.a, x.b - y.b);
+/** Of channels from 0 to 255. */
+const lab = (rgb: [number, number, number]): Lab => labOf(rgb.map((v) => v / 255) as [number, number, number]);
+const distance = (x: Lab, y: Lab): number => Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
 const chroma = (hex: string): number => {
-  const { a, b } = lab(channels(hex));
+  const [, a, b] = lab(channels(hex));
   return Math.hypot(a, b);
 };
-const lightness = (hex: string): number => lab(channels(hex)).l;
+const lightness = (hex: string): number => lab(channels(hex))[0];
 
 /** Contrast as the accessibility guidelines measure it: 1 (none) to 21 (black on white). */
 export function contrast(one: string, other: string): number {

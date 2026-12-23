@@ -1,9 +1,10 @@
 /** What happens to unfinished work when the server ends, in order or all of a sudden. */
-import type { Asset, Job, JobKind, OpenProject } from '@cutroom/core';
+import type { Asset, ExportAck, ExportLeft, Job, JobKind, OpenProject } from '@cutroom/core';
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { WebSocket } from 'ws';
 import { ROOT } from './config';
 import { ServerError, type JobHandler } from './contracts';
 import { isFinished } from './jobs';
@@ -136,7 +137,7 @@ describe('a real server that is killed', () => {
     const second = await launch(data);
     const opened = await call<OpenProject>(second.url, `/projects/${project.id}`);
     expect(opened).toMatchObject({ rev: 2, project: { name: 'Saved before', assets: { [asset!.id]: { name: 'long.mp4', status: 'processing' } } } });
-    // Frames come from a browser that is gone, so an export cannot go on.
+    // Frames come from a browser that is gone, and nothing says how another one could draw the rest.
     expect(opened.jobs.find((j) => j.id === exporting.id)).toMatchObject({ status: 'failed', error: { code: 'interrupted', hint: 'Start it again.' } });
     expect(existsSync(join(data, 'projects', project.id, 'exporting'))).toBe(false);
     const done = await until(async () => {
@@ -151,6 +152,38 @@ describe('a real server that is killed', () => {
     if (process.platform !== 'win32') expect(execFileSync('ps', ['-eo', 'args']).toString().split('\n').filter((line) => line.includes(folder))).toEqual([]);
     await second.stop('SIGTERM');
     expect(existsSync(join(data, 'server.lock'))).toBe(false);
+  }, 60_000);
+
+  it('goes on with an export that has an order, from the last stretch that is complete', async () => {
+    const data = join(dir, 'exporting');
+    const [frame, frames] = [Buffer.alloc((160 * 120 * 3) / 2, 128), 100];
+    /** Sends frames one by one, as fast as they are answered. */
+    const draw = async (url: string, id: string, from: number, to: number) => {
+      const socket = new WebSocket(`${url.replace('http', 'ws')}/api/exports/${id}/frames?from=${from}`, { origin: url });
+      socket.on('error', () => {});
+      await new Promise<void>((all, failed) => {
+        socket.on('open', () => socket.send(frame)).on('close', () => failed(new Error('closed'))).on('message', (text) => {
+          const { received, error } = JSON.parse(String(text)) as ExportAck;
+          if (error) failed(new Error(error.message));
+          else if (received === to) all();
+          else socket.send(frame);
+        });
+      });
+    };
+    const first = await launch(data);
+    const { project } = await call<OpenProject>(first.url, '/projects', 'POST', { name: 'Test', kind: 'edit' });
+    // A stretch has 30 frames at this speed.
+    const { job } = await call<{ job: Job }>(first.url, `/projects/${project.id}/exports`, 'POST', { sequenceId: project.activeSequenceId, name: 'Ad', format: 'mp4', codec: 'h264', quality: 'draft', width: 160, height: 120, fps: [5, 1], frames, hasAudio: false, transport: 'nv12', order: { words: 'as it was' } });
+    await draw(first.url, job.id, 0, 75);
+    await first.stop('SIGKILL');
+
+    const second = await launch(data);
+    const left = await call<ExportLeft>(second.url, `/exports/${job.id}/carry-on`, 'POST', {});
+    expect(left).toMatchObject({ order: { words: 'as it was' }, kept: 60 });
+    await draw(second.url, job.id, left.kept, frames);
+    const done = await until(async () => (await call<OpenProject>(second.url, `/projects/${project.id}`)).jobs.find((j) => j.id === job.id && j.status === 'done'), 'the file to be made');
+    expect(levels(join(data, 'projects', project.id, 'exports', done.fileName!))).toHaveLength(frames);
+    await second.stop('SIGTERM');
   }, 60_000);
 
   it('starts again although the notes of the last one say it is still running', async () => {

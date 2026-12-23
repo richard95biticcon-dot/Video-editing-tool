@@ -95,7 +95,7 @@ export class JobQueue implements Jobs {
     if (!isFinished(entry.job.status)) throw new ServerError('conflict', 'That job is still running.', undefined, 409);
     if (entry.job.status === 'done') throw new ServerError('conflict', 'That job is already done.', undefined, 409);
     delete entry.dismissed;
-    await this.change(entry, { status: 'queued', progress: null, message: undefined, error: undefined });
+    await this.change(entry, { status: 'queued', progress: null, message: undefined, error: undefined, idle: undefined });
     this.pump(entry.job.kind);
     return { ...entry.job };
   }
@@ -156,7 +156,7 @@ export class JobQueue implements Jobs {
 
   private async recover(entry: Entry): Promise<void> {
     const choice = this.handlers.get(entry.job.kind)?.onRestart({ ...entry.job }, entry.state) ?? 'fail';
-    if (choice === 'resume') return this.change(entry, { status: 'queued', progress: null, message: undefined });
+    if (choice === 'resume') return this.change(entry, { status: 'queued', progress: null, message: undefined, idle: undefined });
     if (choice === 'unknown') {
       const error = { code: 'unknown', message: 'Cutroom was closed while this request was being sent, so it is not certain whether it went through.', hint: 'Check your account with the provider before you run it again.' };
       return this.change(entry, { status: 'unknown', message: undefined, error });
@@ -193,7 +193,7 @@ export class JobQueue implements Jobs {
       else outcome = stop.signal.aborted ? { status: 'cancelled' } : { status: 'failed', error };
       if (error.code === 'internal' && !stop.signal.aborted) console.error(`Job ${entry.job.id} (${entry.job.title}) failed:`, failure);
     }
-    if (!this.closing) await this.change(entry, { message: undefined, ...outcome });
+    if (!this.closing) await this.change(entry, { message: undefined, ...(outcome.status === 'failed' ? {} : { idle: undefined }), ...outcome });
   }
 
   private context(entry: Entry, signal: AbortSignal): JobContext<unknown> {
@@ -210,6 +210,12 @@ export class JobQueue implements Jobs {
       progress: (value, message) => {
         Object.assign(entry.job, { progress: value === null ? null : Math.min(1, Math.max(0, value)), updatedAt: Date.now() }, message === undefined ? {} : { message });
         entry.timer ??= setTimeout(() => this.tell(entry), TELL_EVERY_MS);
+      },
+      idle: (waits) => {
+        if (waits === Boolean(entry.job.idle)) return;
+        if (waits) entry.job.idle = true;
+        else delete entry.job.idle;
+        this.tell(entry);
       },
     };
   }

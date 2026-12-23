@@ -168,42 +168,73 @@ const retyped = (word: CaptionWord, text: string): CaptionWord => {
   return { ...rest, text };
 };
 
-/** Where an edited text differs from the old words: everything before `from` and after `to`/`until` is unchanged. */
-function changedSpan(oldWords: { text: string }[], next: string[]): { from: number; to: number; until: number } {
-  let from = 0;
-  while (from < oldWords.length && from < next.length && oldWords[from]!.text === next[from]) from++;
-  let to = oldWords.length;
-  let until = next.length;
-  while (to > from && until > from && oldWords[to - 1]!.text === next[until - 1]) { to--; until--; }
-  return { from, to, until };
+/** Old words `from` to `to` that became the new words `at` to `until`. */
+interface Change { from: number; to: number; at: number; until: number }
+
+/** Where an edited text differs from the old words. Everything in between is the same word in the same order. */
+function changesOf(oldWords: readonly { text: string }[], next: readonly string[]): Change[] {
+  const [n, m] = [oldWords.length, next.length];
+  /** How many words the rest of the old text and the rest of the new one have in common. */
+  const common = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  const same = (i: number, j: number) => i < n && j < m && oldWords[i]!.text === next[j];
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) common[i]![j] = same(i, j) ? common[i + 1]![j + 1]! + 1 : Math.max(common[i + 1]![j]!, common[i]![j + 1]!);
+  const out: Change[] = [];
+  let [from, at, i, j] = [0, 0, 0, 0];
+  const close = () => { if (i > from || j > at) out.push({ from, to: i, at, until: j }); };
+  while (i < n || j < m) {
+    if (same(i, j)) {
+      close();
+      [from, at] = [++i, ++j];
+    } else if (j === m || (i < n && common[i + 1]![j]! >= common[i]![j + 1]!)) i++;
+    else j++;
+  }
+  close();
+  return out;
+}
+
+/** Words typed in between two others need time from a neighbour. */
+function withRoom(changes: Change[], last: number): Change[] {
+  const out: Change[] = [];
+  for (const { from, to, at, until } of changes) {
+    const change = from < to ? { from, to, at, until } : from > 0 ? { from: from - 1, to, at: at - 1, until } : { from, to: Math.min(last, to + 1), at, until: until + Math.min(last, 1) };
+    const before = out.at(-1);
+    // Both sides of one word at the start asked for the time of that word.
+    if (before && change.from < before.to) Object.assign(before, { to: Math.max(before.to, change.to), until: change.until });
+    else out.push(change);
+  }
+  return out;
+}
+
+/** New words over the time of old ones, longer ones for longer. */
+function spread(old: CaptionWord[], texts: string[]): CaptionWord[] {
+  const [start, end] = [old[0]?.start ?? 0, old.at(-1)?.end ?? texts.length * 0.3];
+  const weights = texts.map((t) => t.length + 2);
+  const total = weights.reduce((a, b) => a + b, 0) || 1;
+  let at = start;
+  return texts.map((text, i) => {
+    const length = ((end - start) * weights[i]!) / total;
+    // The first word keeps its link to the transcript, so correcting it again still knows what it stands for.
+    const { ref, moved } = i === 0 ? (old[0] ?? {}) : {};
+    const emoji = i === 0 ? old.find((w) => w.emoji)?.emoji : undefined;
+    const bleep = old.some((w) => w.bleep && w.text === text);
+    const word: CaptionWord = { text, start: at, end: at + length, ...(ref ? { ref } : {}), ...(ref && moved ? { moved } : {}), ...(emoji ? { emoji } : {}), ...(bleep ? { bleep } : {}) };
+    at += length;
+    return word;
+  });
 }
 
 /** Spreads edited text over the old timing, so retyping a caption does not lose its sync. Untouched words keep theirs exactly. */
 export function retimeWords(oldWords: CaptionWord[], text: string): CaptionWord[] {
   const next = text.split(/\s+/).filter(Boolean);
   if (!next.length) return [];
-  if (next.length === oldWords.length) return next.map((t, i) => retyped(oldWords[i]!, t));
-  const { from, to, until } = changedSpan(oldWords, next);
-  // Words typed in between two others need time from a neighbour.
-  const lo = from === to && from > 0 ? from - 1 : from;
-  const hi = from === to && from === 0 ? Math.min(oldWords.length, to + 1) : to;
-  const fresh = next.slice(lo, until + (hi - to));
-  const start = oldWords[lo]?.start ?? 0;
-  const end = oldWords[hi - 1]?.end ?? fresh.length * 0.3;
-  const weights = fresh.map((t) => t.length + 2);
-  const total = weights.reduce((a, b) => a + b, 0) || 1;
-  let at = start;
-  const spread = fresh.map((t, i) => {
-    const length = ((end - start) * weights[i]!) / total;
-    // The first word keeps its link to the transcript, so correcting it again still knows what it stands for.
-    const ref = i === 0 ? oldWords[lo]?.ref : undefined;
-    const old = oldWords.slice(lo, hi);
-    const emoji = i === 0 ? old.find((w) => w.emoji)?.emoji : undefined;
-    const word: CaptionWord = { text: t, start: at, end: at + length, ...(ref ? { ref } : {}), ...(emoji ? { emoji } : {}), ...(old.some((w) => w.bleep && w.text === t) ? { bleep: true } : {}) };
-    at += length;
-    return word;
-  });
-  return [...oldWords.slice(0, lo), ...spread, ...oldWords.slice(hi)];
+  const out: CaptionWord[] = [];
+  let done = 0;
+  for (const { from, to, at, until } of withRoom(changesOf(oldWords, next), oldWords.length)) {
+    const [old, texts] = [oldWords.slice(from, to), next.slice(at, until)];
+    out.push(...oldWords.slice(done, from), ...(old.length === texts.length ? texts.map((t, i) => retyped(old[i]!, t)) : spread(old, texts)));
+    done = to;
+  }
+  return [...out, ...oldWords.slice(done)];
 }
 
 /**
@@ -212,20 +243,17 @@ export function retimeWords(oldWords: CaptionWord[], text: string): CaptionWord[
  */
 export function captionFixes(oldWords: CaptionWord[], text: string): Record<string, string> {
   const next = text.split(/\s+/).filter(Boolean);
-  const { from, to, until } = changedSpan(oldWords, next);
   const out: Record<string, string> = {};
-  const before = oldWords.slice(from, to);
-  const after = next.slice(from, until);
-  if (!before.length) {
+  for (const { from, to, at, until } of changesOf(oldWords, next)) {
+    const after = next.slice(at, until);
     const host = oldWords[from - 1];
-    if (host?.ref && after.length) out[host.ref] = [host.text, ...after].join(' ');
-    return out;
+    if (from === to && host?.ref) out[host.ref] = [host.text, ...after].join(' ');
+    oldWords.slice(from, to).forEach((word, i) => {
+      if (!word.ref) return;
+      const last = i === to - from - 1;
+      out[word.ref] = i >= after.length ? '' : last ? after.slice(i).join(' ') : after[i]!;
+    });
   }
-  before.forEach((word, i) => {
-    if (!word.ref) return;
-    const last = i === before.length - 1;
-    out[word.ref] = i >= after.length ? '' : last ? after.slice(i).join(' ') : after[i]!;
-  });
   return out;
 }
 

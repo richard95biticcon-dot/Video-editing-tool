@@ -6,7 +6,7 @@ import { ask, material } from '../../../ai/claude';
 import { sourceForShot, wordBudget, type BeatDraft } from '../craft/script';
 import { angleText, bodyCraft, ctaCraft, factSheet, RULE_LIST, scriptCraft, SHOT_LIST, SOURCE_LIST, stageText, structureText, visualCraft } from './craft';
 
-const ROLES = ['hook', 'problem', 'agitate', 'turn', 'mechanism', 'demo', 'benefit', 'proof', 'objection', 'comparison', 'story', 'offer', 'cta'] as const satisfies BeatRole[];
+export const ROLES = ['hook', 'problem', 'agitate', 'turn', 'mechanism', 'demo', 'benefit', 'proof', 'objection', 'comparison', 'story', 'offer', 'cta'] as const satisfies BeatRole[];
 const SOURCES = Object.keys(SOURCE_LIST) as [BeatSource, ...BeatSource[]];
 
 const SYSTEM = `You write the scripts of performance ads, beat by beat: what is said, what stands on the picture, and what we see.
@@ -70,6 +70,7 @@ export async function askForScript({ project, angle, awareness, structure, secon
     `Structure: ${structure.name}. ${structure.summary}\n${structureText(structure)}`,
     first ? `The ad opens with this hook. Make it the first beat, word for word:\nspoken: "${first.verbal}"\non screen: "${first.onScreen}"\npicture: ${first.visual}` : 'Write the hook yourself, as the first beat.',
     others.length ? `The same body will also run after these hooks. So the second beat must follow on naturally from every one of them, without repeating any:\n${others.map((h) => `- ${h.verbal}`).join('\n')}` : '',
+    structure.beats.some((b) => b.counted?.words === 0) ? 'Where the ad that the structure was read from has no spoken words, leave voice empty here too. The picture and the text on it carry that beat.' : '',
     wish?.trim() ? `The person adds: ${wish.trim()}` : '',
     `Length: ${seconds} seconds, at most ${wordBudget(seconds, pace)} spoken words in total. Write one entry for each of the ${structure.beats.length} beats, in this order.`,
   ].filter(Boolean).join('\n\n');

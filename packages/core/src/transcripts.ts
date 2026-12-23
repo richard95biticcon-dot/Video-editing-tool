@@ -81,7 +81,7 @@ const MUSICAL: ReadonlySet<string> = new Set(['music', 'sfx']);
 
 /** Clips whose sound a viewer actually hears as speech: not muted, not music, not faded out of existence. */
 export function audibleClips(project: Pick<Project, 'assets'>, seq: Sequence, trackIds?: string[]): { clip: Clip; track: Track; asset: Asset }[] {
-  const tracks = trackIds ? seq.tracks.filter((t) => trackIds.includes(t.id)) : heardTracks(seq).filter((t) => !t.role || !MUSICAL.has(t.role));
+  const tracks = trackIds ? seq.tracks.filter((t) => trackIds.includes(t.id)) : heardTracks(seq, project.assets).filter((t) => !t.role || !MUSICAL.has(t.role));
   return tracks.flatMap((track) => {
     return track.clips.flatMap((clip) => {
       const asset = clip.assetId ? project.assets[clip.assetId] : undefined;

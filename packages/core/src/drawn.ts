@@ -35,19 +35,19 @@ export interface DrawnMark {
 }
 
 export const DRAWN: DrawnMark[] = [
-  { id: 'drawn-arrow', name: 'Drawn arrow', about: 'Points at the part that matters.', words: 'arrow hand pointer point at show this here look sketch', width: 440, height: 170, thickness: 19, use: 'point' },
-  { id: 'curved-arrow', name: 'Bent arrow', about: 'Swings over from the words to the thing.', words: 'arrow curved hand bent swoosh pointer point at show this here look', width: 420, height: 230, thickness: 19, use: 'point' },
+  { id: 'drawn-arrow', name: 'Drawn arrow', about: 'Points at the part that matters.', words: 'arrow hand pointer point at show this here look sketch red product price', width: 440, height: 170, thickness: 19, use: 'point' },
+  { id: 'curved-arrow', name: 'Bent arrow', about: 'Swings over from the words to the thing.', words: 'arrow curved hand bent swoosh pointer point at show this here look red product price', width: 420, height: 230, thickness: 19, use: 'point' },
   { id: 'looped-arrow', name: 'Loop arrow', about: 'Takes a detour. Playful.', words: 'arrow looped hand loop curly swirl pointer show', width: 480, height: 230, thickness: 17, use: 'point' },
-  { id: 'circled', name: 'Drawn circle', about: 'Rings the thing people should see.', words: 'circle ring round ellipse oval highlight hand around surround encircle', width: 480, height: 380, thickness: 17, use: 'around' },
+  { id: 'circled', name: 'Drawn circle', about: 'Rings the thing people should see.', words: 'circle circled ring round ellipse oval highlight hand around surround encircle red product price', width: 480, height: 380, thickness: 17, use: 'around' },
   { id: 'boxed', name: 'Drawn box', about: 'Frames a detail, a word or a price.', words: 'box frame rectangle square border hand around surround', width: 480, height: 320, thickness: 15, use: 'around' },
   { id: 'brackets', name: 'Brackets', about: 'Hold a thing or a line of words together.', words: 'brackets parentheses square hold frame corner around', width: 520, height: 300, thickness: 17, use: 'around' },
   { id: 'underline', name: 'Underline', about: 'One stroke under the word that counts.', words: 'underline line stroke under word emphasis', width: 520, height: 40, thickness: 20, use: 'under' },
   { id: 'double-underline', name: 'Double line', about: 'Two strokes, for the one word nobody may miss.', words: 'underline double two lines under word emphasis', width: 520, height: 74, thickness: 17, use: 'under' },
   { id: 'squiggle', name: 'Wavy line', about: 'A friendly line under a word.', words: 'underline wave wavy squiggle zigzag line under word', width: 520, height: 56, thickness: 15, use: 'under' },
-  { id: 'cross', name: 'Cross', about: 'Not this one. Over the old way, or a mistake.', words: 'cross x no wrong delete strike out mistake', width: 300, height: 300, thickness: 32, use: 'over' },
+  { id: 'cross', name: 'Cross', about: 'Not this one. Over the old way, or a mistake.', words: 'cross x no wrong delete strike out through old price mistake', width: 300, height: 300, thickness: 32, use: 'over' },
   { id: 'tick', name: 'Tick', about: 'This one. Next to the thing that is right.', words: 'tick check checkmark yes right correct done', width: 300, height: 240, thickness: 32, use: 'over' },
   { id: 'highlighter', name: 'Highlighter', about: 'Marks words the way a text marker does.', words: 'highlighter marker text pen yellow mark words', width: 560, height: 74, thickness: 74, use: 'over' },
-  { id: 'scribble', name: 'Scribble', about: 'Crosses something out, or fills it with energy.', words: 'scribble scratch cross out cover censor doodle fill', width: 440, height: 190, thickness: 17, use: 'over' },
+  { id: 'scribble', name: 'Scribble', about: 'Crosses something out, or fills it with energy.', words: 'scribble scratch cross strike out through old price cover censor doodle fill', width: 440, height: 190, thickness: 17, use: 'over' },
   { id: 'sparks', name: 'Sparks', about: 'Three short lines at a corner: look, something happened.', words: 'sparks lines surprise emphasis attention shine wow', width: 220, height: 150, thickness: 20, use: 'beside' },
   { id: 'burst', name: 'Rays', about: 'Short lines on every side of the thing.', words: 'rays burst sparks shine sun lines all around emphasis', width: 560, height: 480, thickness: 17, use: 'around' },
 ];

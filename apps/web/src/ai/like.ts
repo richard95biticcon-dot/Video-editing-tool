@@ -11,6 +11,7 @@ import { lettering, once } from '../local/run';
 import { perProject } from '../state/perProject';
 import { getProject, getSequence, run, type RunOptions } from '../state/project';
 import { runTask, type Work } from '../state/tasks';
+import { whenUsable } from '../state/uploads';
 import { captionTimeline, ensureBeats, measure } from './actions';
 import { match } from './colors';
 import { pixelsOf } from './frames';
@@ -65,16 +66,27 @@ async function lookThrough(asset: Asset, { signal, progress }: Work): Promise<Se
   });
 }
 
+/** Marks a video that only serves as an example, or its pictures would soon be proposed as footage. One that is used somewhere stays what it is. */
+export function asReference(assetId: string, how?: RunOptions): void {
+  const { assets, sequences, ad } = getProject();
+  const used = Object.values(sequences).some((s) => s.tracks.some((t) => t.clips.some((c) => c.assetId === assetId))) || [...ad.hooks, ...ad.scripts.flatMap((s) => s.beats)].some((idea) => idea.assetId === assetId);
+  if (assets[assetId] && !assets[assetId].role && !used) run('set_asset', { assetIds: [assetId], role: 'reference' }, how);
+}
+
 const unheard = ({ hasAudio, scenes, beats, loudness }: Asset): AnalysisKind[] => [...(scenes ? [] : ['scenes' as const]), ...(hasAudio && !beats ? ['beats' as const] : []), ...(hasAudio && loudness === undefined ? ['loudness' as const] : [])];
 
 /** What is known of a film already. Null as long as anything has to be measured. */
 export const known = (asset: Asset | undefined, seen: Seen | undefined): Manner | null => (asset && seen && !unheard(asset).length ? { ...heardAndCut(asset), ...seen } : null);
 
+/** A video to take as an example. One that was brought in a moment ago is waited for. */
+export async function exampleOf(assetId: string, signal?: AbortSignal): Promise<Asset> {
+  if (getProject().assets[assetId]?.kind !== 'video') throw new ApiFailure('kind', 'Only a video can be measured like this.', 'Choose a video from your library.', 422);
+  return whenUsable(assetId, signal, ({ status }) => status === 'ready');
+}
+
 /** How a film from the library is made. The server listens to it and finds its cuts, once for each file. */
 export async function study(assetId: string, signal?: AbortSignal): Promise<Manner> {
-  const asset = getProject().assets[assetId];
-  if (asset?.kind !== 'video') throw new ApiFailure('kind', 'Only a video can be measured like this.', 'Choose a video from your library.', 422);
-  if (asset.status !== 'ready') throw new ApiFailure('not_ready', `"${asset.name}" is still being prepared.`, 'Try again in a moment.', 409);
+  const asset = await exampleOf(assetId, signal);
   const missing = unheard(asset);
   const seen = useLiked.getState().seen[assetId];
   const [heard, looked] = await Promise.all([

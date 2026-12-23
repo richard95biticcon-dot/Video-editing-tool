@@ -15,6 +15,7 @@ import { Curves, isStraight } from './Curves';
 import { Actions, SelectRow, SliderRow } from './fields';
 import { Hues, resetHues } from './Hues';
 import css from './inspector.module.css';
+import { Kept, resetKept } from './Kept';
 import { Matching } from './Matching';
 import { Group, Part, Section } from './section';
 import { Wheels, wheelChanged } from './Wheels';
@@ -65,6 +66,9 @@ export function ColorSection({ clips, open }: { clips: Clip[]; open?: boolean })
       </Group>
       <Group id="color.hues" title="Hues" words="hsl secondary range" changed={clips.some((c) => c.color.bands.length > 0)} onReset={() => resetHues(clips)}>
         <Hues clips={clips} />
+      </Group>
+      <Group id="color.kept" title="Colours that stay" words="product packaging brand protect keep true guard" changed={clips.some((c) => !!c.color.keep?.length)} onReset={() => resetKept(clips)}>
+        <Kept clips={clips} />
       </Group>
       <Part words="copy grade paste other clips on off">
         <Actions className={css.ends}>

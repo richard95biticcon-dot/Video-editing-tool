@@ -9,7 +9,7 @@ import { clipUnderPlayhead, currentSeconds } from '../state/transport';
 import { pictureOf } from './picture';
 import { savedAs } from './store';
 import { lacks, take, type Takeable, type Taken } from './take';
-import { dressCaptions, putPiece, putTitle, takeOffEffects, wearBrand, wearCaptions, wearEffects, wearLook, wearProduct, wearsEffects, wearTitle, wearUsual, type CaptionPlace, type Place } from './use';
+import { putPiece, putTitle, takeOffEffects, wearBrand, wearCaptions, wearEffects, wearLook, wearProduct, wearsEffects, wearTitle, wearUsual, type CaptionPlace, type Place } from './use';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Saving
@@ -109,13 +109,13 @@ async function put<K extends ShelfKind>(item: ShelfItemOf<K>, title: string, wor
   }
 }
 
-export const applyCaptionStyle = (item: ShelfItemOf<'caption'>): Promise<boolean> => put(item, `Caption style "${item.name}"`, wearCaptions);
+export const applyCaptionStyle = (item: ShelfItemOf<'caption'>): Promise<boolean> => put(item, `Caption style "${item.name}"`, (act, style) => wearCaptions(act, style));
 export const setUsualCaptions = (item: ShelfItemOf<'caption'>, where: CaptionPlace): Promise<boolean> => put(item, `New captions in "${item.name}"`, (act, style) => wearUsual(act, style, where));
-/** Captions that `write` makes, dressed in the same step. */
+/** Captions that `write` makes, dressed in the same step. Those out of a file stay divided the way it has them. */
 export const captionsIn = (item: ShelfItemOf<'caption'>, title: string, write: (options: RunOptions, style: CaptionStyle) => void): Promise<boolean> =>
   put(item, title, (act, style, options) => {
     write(options, style);
-    dressCaptions(act, style);
+    wearCaptions(act, style, true);
   });
 
 /** `words` is what the new title says, if not what the saved one said. */

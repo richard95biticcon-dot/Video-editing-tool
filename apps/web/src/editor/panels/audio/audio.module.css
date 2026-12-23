@@ -1,27 +1,81 @@
-.strips {
+.desk {
   display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 10px 0 12px;
+}
+.desk > ul {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+/* A group is a card, and its tracks stand in it one step further in. */
+.bus {
+  padding: 4px 8px 6px 4px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+.bus > ul {
+  margin-left: 7px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line-strong);
+}
+.bus > .none {
+  padding: 2px 4px 2px 18px;
 }
 .strip {
   display: grid;
-  gap: 4px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1fr) 138px 20px 20px;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 2px 0 4px;
 }
-.strip header {
+.name {
   display: flex;
   align-items: center;
   gap: 4px;
-}
-.strip b {
-  flex: 1;
   min-width: 0;
+  height: 24px;
+  text-align: left;
+  color: var(--text-2);
+}
+.name > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.name:hover,
+.name[aria-expanded='true'] {
+  color: var(--text);
+}
+.bus > .strip .name {
+  color: var(--text);
   font-weight: 650;
 }
-.strip header button {
-  width: 22px;
+.name > svg {
+  flex: none;
+  color: var(--text-3);
+  transition: rotate 120ms var(--ease);
+}
+.name[aria-expanded='true'] > svg {
+  rotate: 90deg;
+}
+/* The same dot as on a section of the inspector in which something was changed. */
+.name > em {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.fader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.key {
+  width: 20px;
   height: 20px;
   border-radius: var(--radius-s);
   background: var(--bg-3);
@@ -29,16 +83,38 @@
   font-size: 11px;
   font-weight: 650;
 }
-.strip header button:hover {
+.key:hover {
   color: var(--text);
 }
-.strip header button[aria-pressed='true'] {
+.key[aria-pressed='true'] {
   background: var(--accent-soft);
   color: var(--accent);
 }
-.strip header button[data-tone='mute'][aria-pressed='true'] {
+.key[data-tone='mute'][aria-pressed='true'] {
   background: var(--danger-soft);
   color: var(--danger);
+}
+.more {
+  display: grid;
+  gap: 2px;
+  justify-items: stretch;
+  margin-bottom: 8px;
+  padding: 4px 0 8px 16px;
+}
+/* Lines of the inspector keep room for a keyframe button, which a mixer does not have. */
+.more > [data-hit],
+.more > section {
+  margin-left: -16px;
+}
+.more > section {
+  margin-right: 0;
+}
+.more > section > * {
+  background: none;
+}
+.more > button {
+  justify-self: start;
+  margin-top: 4px;
 }
 .muted .level {
   opacity: 0.35;
@@ -46,8 +122,8 @@
 .level {
   position: relative;
   display: block;
+  grid-column: 1 / -1;
   height: 4px;
-  margin-bottom: 2px;
   overflow: hidden;
   border-radius: 2px;
   background: var(--bg-3);

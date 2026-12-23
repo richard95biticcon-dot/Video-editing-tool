@@ -7,9 +7,9 @@ import { cardName, cardTexts } from './cards';
 import { goAlong, mainTrack } from './closed';
 import { conformFps } from './commands/structure';
 import { filmOf, footprintOf, placesIn, storyOf, type Place } from './notes';
-import { textsOn } from './readyScenes';
+import { textsOn, type SceneText } from './readyScenes';
 import { clockTime, exactFps } from './time';
-import { allClips, clipEnd, positionOfSourceTime, sequenceDuration, sourceSpan } from './timeline';
+import { allClips, clipEnd, findClip, frameOfSourceTime, positionOfSourceTime, sequenceDuration, sourceSpan } from './timeline';
 import type { Clip, Project, Sequence, Track } from './types';
 import { same, unlikeClips, unlikeFrames, unlikeTracks, type Seen } from './unlike';
 import { clone } from './util';
@@ -53,7 +53,9 @@ export type Remedy =
   | { type: 'lane'; was: string }
   | { type: 'unlane'; is: string }
   | { type: 'track'; was: string; is: string; fields: (keyof Track)[] }
-  | { type: 'frame' };
+  /** The background behind everything, or the sound groups. */
+  | { type: 'frame' }
+  | { type: 'buses' };
 
 export interface Difference {
   /** Stays as long as the difference does, so that several can be taken back one after another. */
@@ -322,6 +324,30 @@ function isRest(words: readonly string[], all: readonly string[]): boolean {
   let next = 0;
   for (const word of all) if (word === words[next]) next++;
   return next === words.length;
+}
+
+/** What two clips show that hold a scene, as it was in one project and is in another: how it differs, and the second of it from which on that can be seen. */
+function unlikeScenes([a, then]: [Clip, Sequence], [b, now]: [Clip, Sequence], earlier: Pick<Project, 'sequences'>, project: Assets): { kind: 'words' | 'look'; how: string; from: number } | null {
+  const [old, fresh] = [textsOn(earlier, a), textsOn(project, b)];
+  const others = (own: readonly SceneText[], than: readonly SceneText[]) => own.filter((t) => than.find((o) => o.key === t.key)?.text !== t.text);
+  const [gone, come] = [others(old, fresh), others(fresh, old)];
+  if (gone.length || come.length) {
+    const [no, yes] = [gone, come].map((texts) => quote(texts.map((t) => t.text).join(', '))) as [string, string];
+    const begin = (scene: Sequence, texts: readonly SceneText[]) => texts.map((t) => findClip(scene, t.pieceId)!.clip.start / exactFps(scene.fps));
+    return { kind: 'words', how: !gone.length ? `also says ${yes}` : !come.length ? `does not say ${no} any more` : `says ${yes} instead of ${no}`, from: Math.min(...begin(then, gone), ...begin(now, come)) };
+  }
+  // Laid out for another shape, all of it looks a little different.
+  const looks = sameShape(then, now) ? compare(then, now, project, then, earlier).differences.filter((d) => d.kind !== 'frame' || typeof d.back !== 'string') : [];
+  return looks.length ? { kind: 'look', how: 'set differently', from: Math.min(...looks.map((d) => d.now.at)) / exactFps(now.fps) } : null;
+}
+
+/** From a second of a scene on, for as long as the clip lasts that shows it on a timeline. */
+function momentOn(seq: Sequence, scene: Sequence, from: number): Moment | null {
+  for (const { clip } of allClips(seq)) {
+    const at = clip.sequenceId === scene.id ? frameOfSourceTime(clip, Math.max(clip.sourceIn, from), seq.fps) : null;
+    if (at !== null && at < clipEnd(clip)) return { at, duration: clipEnd(clip) - at };
+  }
+  return null;
 }
 
 /** A stretch of the story that is gone, or that is new. */
@@ -742,14 +768,12 @@ class Comparer {
       // Both halves of one that was cut show the same.
       if (!then || !now || then === now || this.met.has(`${then.id} ${now.id}`)) return;
       this.met.add(`${then.id} ${now.id}`);
-      const alike = sameShape(then, now);
+      const found = unlikeScenes([a, then], [b, now], this.earlier, this.project);
+      if (!found) return;
+      const { kind, how, from } = found;
       const parts = is.filter(({ clip }) => clip.sequenceId === now.id);
-      const back: Difference['back'] = alike ? this.lacking(allClips(then)) ?? [{ type: 'scene', was: a.id, is: b.id }] : 'It was laid out for another shape. Change its words in the Inspector.';
-      const say = (kind: 'words' | 'look', how: string, extra = '') => this.add(kind, { was, is: parts }, how, momentOf(was), momentOf(parts), back, `${extra}${i ? `-${b.id}` : ''}`);
-      const [old, fresh] = [textsOn(this.earlier, a), textsOn(this.project, b)];
-      const [gone, come] = [[old, fresh], [fresh, old]].map(([own, others]) => own!.filter((t) => others!.find((o) => o.key === t.key)?.text !== t.text).map((t) => t.text).join(', ')) as [string, string];
-      if (gone || come) say('words', !gone ? `also says ${quote(come)}` : !come ? `does not say ${quote(gone)} any more` : `says ${quote(come)} instead of ${quote(gone)}`);
-      else if (alike && (then.background !== now.background || compare(then, now, this.project, then, this.earlier).differences.some((d) => d.kind !== 'frame'))) say('look', 'set differently', '-scene');
+      const back: Difference['back'] = sameShape(then, now) ? this.lacking(allClips(then)) ?? [{ type: 'scene', was: a.id, is: b.id }] : 'It was laid out for another shape. Change its words in the Inspector.';
+      this.add(kind, { was, is: parts }, how, momentOn(this.then, then, from) ?? momentOf(was), momentOn(this.now, now, from) ?? momentOf(parts), back, `${kind === 'look' ? '-scene' : ''}${i ? `-${b.id}` : ''}`);
     });
   }
 
@@ -792,7 +816,7 @@ class Comparer {
     const all = (seq: Sequence): Moment => ({ at: 0, duration: sequenceDuration(seq) });
     return unlikeFrames(this.original, this.now).map(({ says, field }): Difference => ({
       id: `frame-${field}`, kind: 'frame', what: 'The whole video', how: says, track: '', then: all(this.then), now: all(this.now), along: [], clipIds: [],
-      back: field === 'background' ? [{ type: 'frame' }] : 'Every clip was fitted to it. Change it in the Inspector, under Frame.',
+      back: field === 'background' ? [{ type: 'frame' }] : field === 'buses' ? [{ type: 'buses' }] : 'Every clip was fitted to it. Change it in the Inspector, under Frame.',
     }));
   }
 

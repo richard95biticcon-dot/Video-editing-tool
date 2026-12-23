@@ -1,10 +1,12 @@
-/** Mixes a sequence: clips into tracks, tracks into the master, with nested sequences as sounds of their own. */
-import { clipEnd, heardTracks, soundGroup, talks, transitionDef, transitionWindows, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
+/** Mixes a sequence: clips into tracks, tracks into sound groups, and those into the master, with nested sequences as sounds of their own. */
+import { busLoudness, busOf, clipEnd, gainOf, heardTracks, isIdle, soundGroup, talks, transitionDef, transitionWindows, TREATMENT, type Bus, type Clip, type Project, type Sequence, type SoundGroup, type Track } from '@cutroom/core';
 import { Bleeps } from './bleep';
 import { Ducker, type Talker } from './duck';
 import { Rounds } from './round';
 import { stereo, type Sound, type SoundLibrary, type Stereo } from './sound';
-import { amplitude, frameToSample, Gains, POINTS, QUANTUM, Voice, type Edge } from './voice';
+import { add, clear, peakOf, Strip } from './strip';
+import { evens, Submix } from './submix';
+import { amplitude, frameToSample, QUANTUM, Voice, type Edge } from './voice';
 
 /** Samples: half the crossfade that keeps a cut from clicking, and the fade where a clip has no neighbour. 2.5 and 2 ms. */
 const CUT = 120;
@@ -13,18 +15,19 @@ const MAX_DEPTH = 8;
 /** Mixed pieces that are kept: enough for everything that is waiting to be heard. */
 const KEEP = 256;
 
-interface Strip {
-  track: Track;
-  voices: Voice[];
-  ducker: Ducker | null;
-}
-
 export interface Mixed extends Stereo {
-  /** Loudest sample of each track that is playing. */
+  /** Loudest sample of each track that is playing, and of each group. */
   peaks: Map<string, number>;
 }
 
-const audibleTracks = (seq: Sequence): Track[] => heardTracks(seq).filter((t) => amplitude(t.volume) > 0);
+/** What a group has a say in. */
+const SETTINGS = ['volume', 'pan', 'humHz', ...TREATMENT] as const satisfies readonly (keyof Bus)[];
+
+const audibleTracks = (seq: Sequence, assets: Project['assets']): Track[] => heardTracks(seq, assets).filter((t) => gainOf(seq, t, assets) > -Infinity);
+
+/** Noise and echo belong to a recording. A group therefore has them taken out of each clip in it and not out of the sum. */
+const repaired = (clip: Clip, { deNoise, deReverb }: Bus): Clip =>
+  deNoise || deReverb ? { ...clip, audio: { ...clip.audio, deNoise: Math.min(1, (clip.audio.deNoise ?? 0) + deNoise), deReverb: Math.min(1, (clip.audio.deReverb ?? 0) + deReverb) } } : clip;
 
 /** Where each clip's sound comes in and goes out: along its transitions, and in a hairline crossfade at every other cut. */
 function edgesOf(track: Track, sounds: ReadonlyMap<Clip, Sound>, fps: number): Map<Clip, { in: Edge; out: Edge }> {
@@ -49,26 +52,22 @@ function edgesOf(track: Track, sounds: ReadonlyMap<Clip, Sound>, fps: number): M
   return edges;
 }
 
-const peakOf = ({ left, right }: Stereo): number => {
-  let peak = 0;
-  for (let i = 0; i < QUANTUM; i++) peak = Math.max(peak, Math.abs(left[i]!), Math.abs(right[i]!));
-  return peak;
-};
-
 export class Mixer implements Sound {
   /** Goes up whenever the sound changes. */
   version = 0;
 
+  /** Tracks whose group leaves them as they are. They are added up in the order they have. */
   private strips: Strip[] = [];
+  /** What the groups of those come to. It is only shown. */
+  private sums = new Map<string, Stereo>();
+  /** Groups that change their sound, by id. */
+  private submixes = new Map<string, Submix>();
   private master = 1;
   /** Everything that has a say in the sound, in a fixed order. */
   private recipe: unknown[] = [];
   private voices = new Map<string, Voice>();
   private nested = new Map<string, Mixer>();
   private readonly mixed = new Map<number, Mixed>();
-  private readonly clipBus = stereo(QUANTUM);
-  private readonly trackBus = stereo(QUANTUM);
-  private readonly gains = new Gains();
   private readonly bleeps = new Bleeps();
   private readonly rounds = new Rounds();
 
@@ -88,11 +87,14 @@ export class Mixer implements Sound {
     const voices = new Map<string, Voice>();
     const nested = new Map<string, Mixer>();
     const strips: Strip[] = [];
+    const buses = new Map<string, { bus: Bus; loudness: number | undefined }>();
     const talkers: (Talker & { track: Track })[] = [];
-    for (const track of seq ? audibleTracks(seq) : []) {
+    for (const track of seq ? audibleTracks(seq, project.assets) : []) {
       const { fps } = seq!;
-      const strip: Strip = { track, voices: [], ducker: null };
-      recipe.push(track.id, track.volume, track.pan, track.duck, track.role);
+      const bus = busOf(seq!, track, project.assets);
+      const strip = new Strip(track, bus.id, amplitude(track.volume));
+      if (!buses.has(bus.id)) buses.set(bus.id, { bus, loudness: evens(bus) ? busLoudness(project, seq!, bus.id) : undefined });
+      recipe.push(track.id, track.volume, track.pan, track.duck, track.role, bus.id, buses.get(bus.id)!.loudness, ...SETTINGS.map((key) => bus[key]));
       const sounds = new Map<Clip, Sound>();
       for (const clip of track.clips) {
         const sound = this.soundOf(project, clip, sequenceId, nested, this.only);
@@ -102,20 +104,25 @@ export class Mixer implements Sound {
         const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
         const sound = sounds.get(clip)!;
         const measured = { loudness: asset?.loudness, noise: asset?.voice?.noise };
+        const played = repaired(clip, bus);
         const voiceOf = (key: string, heard: Sound): Voice => {
           const known = this.voices.get(key);
-          const voice = known?.fits(clip, heard, fps, measured) ? known : new Voice(clip, heard, fps, measured);
-          voice.set(clip, edge.in, edge.out);
+          const voice = known?.fits(played, heard, fps, measured) ? known : new Voice(played, heard, fps, measured);
+          voice.set(played, edge.in, edge.out);
           voices.set(key, voice);
           return voice;
         };
         const voice = voiceOf(clip.id, sound);
         const inner = clip.kind === 'sequence';
-        if (!this.only || inner || soundGroup(track, asset) === this.only) strip.voices.push(voice);
         const talking = talks(track, asset);
+        const keyed = evens(bus);
         // Who speaks inside a nested sequence has to be heard even where only its music is mixed.
-        const whole = talking && inner && this.only ? this.soundOf(project, clip, sequenceId, nested) : null;
-        if (talking) talkers.push({ voice: whole ? voiceOf(`${clip.id} whole`, whole) : voice, level: amplitude(track.volume), track });
+        const all = this.only && inner && (talking || keyed) ? this.soundOf(project, clip, sequenceId, nested) : null;
+        const whole = all ? voiceOf(`${clip.id} whole`, all) : voice;
+        if (!this.only || (inner && !keyed) || (!inner && soundGroup(track, asset) === this.only)) strip.add(voice);
+        else if (inner) strip.add(voice, 'heard');
+        if (this.only && keyed && (inner || soundGroup(track, asset) !== this.only)) strip.add(whole, 'key');
+        if (talking) talkers.push({ voice: whole, level: amplitude(track.volume) * amplitude(bus.volume), track });
         recipe.push(voice, clip.audio, clip.keyframes['audio.volume'], clip.keyframes['audio.pan'], edge.in.from, edge.in.to, edge.in.same, edge.out.from, edge.out.to, edge.out.same, talking);
       }
       strips.push(strip);
@@ -130,7 +137,7 @@ export class Mixer implements Sound {
     this.recipe = recipe;
     this.voices = voices;
     this.nested = nested;
-    this.strips = strips;
+    this.gather(strips, buses);
     this.mixed.clear();
     this.version++;
     return true;
@@ -144,12 +151,7 @@ export class Mixer implements Sound {
 
   load(from: number, to: number): Promise<unknown> | null {
     const [a, b] = [Math.floor(from / QUANTUM) * QUANTUM, Math.ceil(to / QUANTUM) * QUANTUM];
-    const jobs: (Promise<unknown> | null)[] = [];
-    for (const { voices, ducker } of this.strips) {
-      const playing = voices.filter((v) => v.begin < b && v.end > a);
-      for (const voice of playing) jobs.push(voice.load(a, b));
-      if (playing.length && ducker) jobs.push(ducker.load(a, b));
-    }
+    const jobs = [...this.strips.flatMap((strip) => strip.load(a, b)), ...[...this.submixes.values()].flatMap((submix) => submix.load(a, b))];
     const open = jobs.filter((job) => job !== null);
     return open.length ? Promise.all(open) : null;
   }
@@ -170,22 +172,21 @@ export class Mixer implements Sound {
   quantum(index: number): Mixed {
     const known = this.mixed.get(index);
     if (known) return known;
-    const { clipBus, trackBus, gains } = this;
     const out: Mixed = { ...stereo(QUANTUM), peaks: new Map() };
-    const from = index * QUANTUM;
-    for (const { track, voices, ducker } of this.strips) {
-      const playing = voices.filter((v) => v.begin < from + QUANTUM && v.end > from);
-      if (!playing.length) continue;
-      for (const side of [clipBus.left, clipBus.right, trackBus.left, trackBus.right]) side.fill(0);
-      for (const voice of playing) voice.mix(index, clipBus);
-      const level = amplitude(track.volume) * this.master;
-      for (let p = 0; p < POINTS; p++) gains.set(p, level * (ducker?.level(from + (p * QUANTUM) / (POINTS - 1)) ?? 1), track.pan);
-      gains.mix(clipBus, trackBus);
-      out.peaks.set(track.id, peakOf(trackBus));
-      for (let i = 0; i < QUANTUM; i++) {
-        out.left[i]! += trackBus.left[i]!;
-        out.right[i]! += trackBus.right[i]!;
-      }
+    for (const sum of this.sums.values()) clear(sum);
+    for (const strip of this.strips) {
+      if (!strip.plays(index * QUANTUM, (index + 1) * QUANTUM)) continue;
+      const sound = strip.mix(index, this.master);
+      out.peaks.set(strip.track.id, peakOf(sound));
+      add(sound, out);
+      add(sound, this.sums.get(strip.busId)!);
+    }
+    for (const [id, sum] of this.sums) out.peaks.set(id, peakOf(sum));
+    for (const [id, submix] of this.submixes) {
+      const sound = submix.mix(index, this.master, out.peaks);
+      if (!sound) continue;
+      out.peaks.set(id, peakOf(sound));
+      add(sound, out);
     }
     this.mixed.set(index, out);
     for (const old of this.mixed.keys()) {
@@ -193,6 +194,21 @@ export class Mixer implements Sound {
       this.mixed.delete(old);
     }
     return out;
+  }
+
+  /** Tracks whose group does something to them are heard through it, and all others as if there were no groups. A group whose filters stay the same carries on. */
+  private gather(strips: Strip[], buses: ReadonlyMap<string, { bus: Bus; loudness: number | undefined }>): void {
+    const submixes = new Map<string, Submix>();
+    for (const [id, { bus, loudness }] of buses) {
+      if (isIdle(bus)) continue;
+      const known = this.submixes.get(id);
+      const submix = known?.fits(bus, loudness) ? known : new Submix(bus, loudness);
+      submix.set(bus, strips.filter((s) => s.busId === id), this.only !== undefined);
+      submixes.set(id, submix);
+    }
+    this.submixes = submixes;
+    this.strips = strips.filter((s) => !submixes.has(s.busId));
+    this.sums = new Map(this.strips.map((s) => [s.busId, stereo(QUANTUM)]));
   }
 
   private soundOf(project: Project, clip: Clip, sequenceId: string, nested: Map<string, Mixer>, only?: SoundGroup): Sound | null {

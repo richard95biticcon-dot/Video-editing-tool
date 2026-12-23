@@ -4,12 +4,13 @@ import { changeCard, givenBy } from '../cards';
 import type { Size } from '../layout';
 import { basisOf, clearOf, lookOf, sceneParts, planScene, readyScene, READY_SCENES, samplesOf, sceneSeconds, textsInside, textsOn, type Basis, type ReadyScene, type SceneLook } from '../readyScenes';
 import { findClip, removeClip } from '../timeline';
-import type { Clip, Sequence } from '../types';
+import type { Asset, Clip, Sequence } from '../types';
 import { sameShape } from '../versions';
 import { command, CommandError, type CommandContext } from './define';
 import { onScenes } from './graphics';
 import { insideOf, layOver, layScene, refitInside, sceneElement, setWords, swapPicture } from './scenes';
 import { at, hex } from './schemas';
+import { copySequence } from './structure';
 
 function lay(ctx: CommandContext, ready: ReadyScene, frame: Pick<Sequence, 'width' | 'height' | 'fps'>, basis: Basis): { scene: Sequence; seconds: number } {
   if (!Object.values(basis.words).some((words) => words.trim())) throw new CommandError(`Nothing would be left to read on "${ready.name}".`, 'Fill in at least one of its texts.');
@@ -61,6 +62,22 @@ export function refitScene(ctx: CommandContext, seq: Sequence, clip: Clip, was: 
   else refitInside(scene, frame);
 }
 
+/** The scenes on clips that come from a timeline of another shape. What they were copied from stays as it is, so that it can be pasted once more. */
+export function bringScenes(ctx: CommandContext, seq: Sequence, clips: readonly Clip[], was: Size): void {
+  if (sameShape(was, seq)) return;
+  const { sequences } = ctx.project;
+  const own = new Map<string, Sequence>();
+  for (const clip of clips) {
+    const scene = sequences[clip.sequenceId ?? ''];
+    if (!scene?.scene) continue;
+    const copy = own.get(scene.id) ?? copySequence(scene, ctx.newId, ctx.now);
+    own.set(scene.id, copy);
+    sequences[copy.id] ??= copy;
+    clip.sequenceId = copy.id;
+    refitScene(ctx, seq, clip, was);
+  }
+}
+
 /** New texts by their keys. A ready scene is laid out again for its own; what somebody added to it only gets its words. An empty text goes. */
 function writeTexts(ctx: CommandContext, clip: Clip, scene: Sequence, given: ReadonlyMap<string, string>, more?: Omit<Change, 'words'>): void {
   const ready = readyScene(scene.scene?.id);
@@ -94,6 +111,12 @@ export function rewriteScene(ctx: CommandContext, clip: Clip, write: (text: stri
   return true;
 }
 onScenes.rewrite = rewriteScene;
+
+/** Another picture in place of one on a scene. A ready one is laid out again around it. */
+export function swapOnScene(ctx: CommandContext, clip: Clip, scene: Sequence, piece: Clip, asset: Asset): void {
+  if (readyScene(scene.scene?.id)?.pictures.some((p) => p.name === piece.name)) writeTexts(ctx, clip, scene, new Map(), { pictures: { [piece.name]: asset } });
+  else swapPicture(ctx, scene, piece, asset);
+}
 
 /** What was given has to be there. */
 function known(given: object, there: readonly string[], what: string, scene: string): void {

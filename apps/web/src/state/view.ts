@@ -63,14 +63,17 @@ export const setView = (change: Partial<ViewState> | ((now: ViewState) => Partia
 });
 
 /** Set while `overlay` is "pick": receives the colour under the click. */
-let picked: ((hex: string) => void) | null = null;
-export function pickColor(use: (hex: string) => void): void {
-  picked = use;
+let picking: { use: (hex: string) => void; filmed: readonly string[] } | null = null;
+/** `filmed`: these clips show their footage as it is in the file meanwhile, without grade, effects and key. */
+export function pickColor(use: (hex: string) => void, filmed: readonly string[] = []): void {
+  picking = { use, filmed };
   setView({ overlay: 'pick' });
 }
+export const pickedAsFilmed = (): readonly string[] => picking?.filmed ?? [];
 export function finishPick(hex: string | null): void {
-  if (hex) picked?.(hex);
-  picked = null;
+  const use = picking?.use;
+  picking = null;
+  if (hex) use?.(hex);
   setView({ overlay: 'transform' });
 }
 

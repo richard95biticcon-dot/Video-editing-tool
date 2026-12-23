@@ -12,6 +12,7 @@ import { CamerasHost } from './editor/cameras/CamerasDialog';
 import { CoverHost } from './editor/cover/CoverDialog';
 import { DubHost } from './editor/dub/DubDialog';
 import { PaperHost } from './editor/paper/PaperDialog';
+import { GoOverHost } from './editor/panels/captions/GoOver';
 import { ShorterHost } from './editor/shorter/ShorterDialog';
 import { TableHost } from './editor/table/TableDialog';
 import { VersionsHost } from './editor/versions/VersionsDialog';
@@ -101,6 +102,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <Conflict />
       <AssetPicker />
       <ShorterHost />
+      <GoOverHost />
       <DubHost />
       <PaperHost />
       <CamerasHost />

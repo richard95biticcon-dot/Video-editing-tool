@@ -33,7 +33,7 @@ function alike(project: Project, seq: Sequence, transcripts: Transcripts): Clip[
     return most && most[1] >= 4 * others.reduce((sum, [, seconds]) => sum + seconds, 0) ? most[0] : '';
   };
   const groups = new Map<string, Clip[]>();
-  for (const track of heardTracks(seq)) {
+  for (const track of heardTracks(seq, project.assets)) {
     for (const clip of track.clips) {
       const asset = project.assets[clip.assetId ?? ''];
       if (!clip.enabled || clip.audio.muted || !(clip.kind === 'sequence' || asset?.hasAudio)) continue;
@@ -46,7 +46,7 @@ function alike(project: Project, seq: Sequence, transcripts: Transcripts): Clip[
   return [...groups.values()];
 }
 
-/** The clips one after the other on a track of their own, at the volume they were recorded with. */
+/** The clips one after the other on a track of their own, at the volume they were recorded with and outside of any sound group. */
 function alone(project: Project, seq: Sequence, clips: Clip[]): { project: Project; end: number } {
   let end = 0;
   const most = Math.round(ENOUGH * exactFps(seq.fps));
@@ -59,7 +59,8 @@ function alone(project: Project, seq: Sequence, clips: Clip[]): { project: Proje
     return [placed];
   });
   const id = `${seq.id} alone`;
-  return { project: { ...project, sequences: { ...project.sequences, [id]: { ...seq, id, masterVolume: 0, tracks: [makeTrack('audio', { clips: laid })] } }, activeSequenceId: id }, end };
+  const { buses: _buses, ...plain } = seq;
+  return { project: { ...project, sequences: { ...project.sequences, [id]: { ...plain, id, masterVolume: 0, tracks: [makeTrack('audio', { clips: laid })] } }, activeSequenceId: id }, end };
 }
 
 /** How loud clips of the open sequence are together, before anybody turned them up or down. LUFS, -Infinity when they are silent. */

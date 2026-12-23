@@ -2,10 +2,8 @@
 import { CAPTION_ANIMATIONS, CAPTION_PRESETS, captionPreset, clipEnd, exactFps, findClip, wordsText, type CaptionStyle, type Clip } from '@cutroom/core';
 import { LayoutTemplate, Merge, Scissors } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { captionTimeline } from '../../ai/actions';
 import { CaptionSample } from '../../kit';
 import { SaveThis } from '../../shelf';
-import { showError } from '../../state/app';
 import { endLive, getSequence, liveEdit, run, useSequence, type Edit } from '../../state/project';
 import { seek, useTransport } from '../../state/transport';
 import { Button, NumberField, Popover, Segmented, TextArea } from '../../ui';
@@ -13,6 +11,7 @@ import { Actions, ColorRow, Line, SelectRow, SliderRow, plain, useSource, type B
 import css from './inspector.module.css';
 import { Group, Part, Section } from './section';
 import { StyleRows, readStyle } from './TextStyle';
+import { WordTimes } from './WordTimes';
 
 export function CaptionSection({ clips }: { clips: Clip[] }) {
   const [clip] = clips;
@@ -21,6 +20,7 @@ export function CaptionSection({ clips }: { clips: Clip[] }) {
     <Section id="caption" title="Caption" words="words text subtitle" open>
       <Wording clip={clip} />
       <Spoken clip={clip} />
+      <WordTimes key={clip.id} clip={clip} />
     </Section>
   );
 }
@@ -136,14 +136,16 @@ function SpokenColors({ bind }: { bind: Bind }) {
   );
 }
 
-/** How many words show together decides where captions begin and end, so changing it writes them anew. */
+/** How many words show together decides where captions begin and end, so changing it lays them out anew. */
 function WordsAtOnce({ style }: { style: CaptionStyle }) {
   const [count, setCount] = useState<number | null>(null);
   const changed = count !== null && count !== style.maxWords;
   return (
     <Line label="Words at once" words="per caption maximum">
       <NumberField label="Words at once" value={count ?? style.maxWords} min={1} max={12} step={1} onChange={(n) => setCount(Math.round(n))} />
-      <Button size="sm" disabled={!changed} title="Writes all captions again with this many words. Corrections are kept, picked-out words are not." onClick={() => void captionTimeline({ maxWords: count! }).then(() => setCount(null), showError)}>Write again</Button>
+      <Button size="sm" disabled={!changed} title="Puts the same words on other pages. What you changed about single words stays." onClick={() => {
+        if (run('set_caption_style', { style: { maxWords: count! } })) setCount(null);
+      }}>Lay out again</Button>
     </Line>
   );
 }

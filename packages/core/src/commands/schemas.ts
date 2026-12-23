@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { EASE_NAMES } from '../ease';
 import { FONT_NAMES } from '../fonts';
+import { KEPT, MOST_KEPT } from '../kept';
 import { MOTIONS } from '../motion';
 
 export const font = z.string().min(1).max(120).describe(`One of ${FONT_NAMES.join(', ')}, or the family of a font file in the media library.`);
@@ -78,6 +79,12 @@ export const grade = z
     lift: wheel.describe('Shadows wheel.'), gamma: wheel.describe('Midtones wheel.'), gain: wheel.describe('Highlights wheel.'),
     curves: z.object({ master: curve, r: curve, g: curve, b: curve }).partial(),
     bands: z.array(z.object({ id: z.string(), hue: z.number(), range: z.number().min(1).max(180), hueShift: z.number().min(-180).max(180), saturation: unit, luminance: unit })).max(8),
+    keep: z.array(z.object({
+      color: hex.describe('As it is in the file, before grading; read it with read_colors.'),
+      range: z.number().min(0).max(1).default(KEPT.range).describe('How much that is like it stays too.'),
+      softness: z.number().min(0).max(1).default(KEPT.softness),
+      as: hex.optional().describe('Its true colour, such as that of the packaging: the tone is moved there.'),
+    })).max(MOST_KEPT).describe('Colours that the look, saturation, wheels, curves and hues leave alone: the product. Replaces the list; [] ends it. With saturation -1 everything else is grey.'),
     lut: z.string().nullable().describe('Look id, or the id of an imported .cube file. null removes it.'),
     lutMix: z.number().min(0).max(1),
   })

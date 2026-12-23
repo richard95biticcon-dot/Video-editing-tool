@@ -184,6 +184,7 @@ export function unlikeTracks(was: Track, is: Track, reshaped: boolean): Unlike<T
   add('volume', `${num(Math.abs(is.volume - was.volume))} dB ${is.volume > was.volume ? 'louder' : 'quieter'}`);
   add('pan', is.pan > was.pan ? 'further right in the ears' : 'further left in the ears');
   add('duck', is.duck.enabled === was.duck.enabled ? 'makes way for speech differently' : is.duck.enabled ? 'gets quieter under speech' : 'does not get quieter under speech any more');
+  add('bus', 'plays into another sound group');
   if (!was.captionStyle || !is.captionStyle) return out;
   const [a, b] = [was.captionStyle, is.captionStyle];
   const { size: _a, y: _y, width: _w, ...style } = a;
@@ -199,5 +200,6 @@ export function unlikeFrames(was: Sequence, is: Sequence): Unlike<Sequence>[] {
   if (was.width !== is.width || was.height !== is.height) out.push({ field: 'width', says: from === to ? `${is.width} x ${is.height} instead of ${was.width} x ${was.height}` : `${to} instead of ${from}` });
   if (was.fps !== is.fps) out.push({ field: 'fps', says: `${is.fps} instead of ${was.fps} frames a second` });
   if (!same(was.background, is.background)) out.push({ field: 'background', says: 'another background' });
+  if (!same(was.buses ?? [], is.buses ?? [])) out.push({ field: 'buses', says: 'the sound groups are set differently' });
   return out;
 }

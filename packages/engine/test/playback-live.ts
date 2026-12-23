@@ -482,7 +482,8 @@ const soundsLikeTheExport = (from: number, settings: Partial<Clip['audio']>) => 
   for (let i = 0; i < sound.length; i++) worst = Math.max(worst, Math.abs(sound[i]! - mix[i + best]!));
   console.log(`::       largest difference ${worst.toExponential(1)}, it began ${(best / 48).toFixed(0)} ms into the timeline; levels ${levels.left.toFixed(2)} ${JSON.stringify(levels.tracks)}`);
   near(worst, 0, 2e-3, 'difference between preview and export');
-  assert(levels.left > 0.02 && levels.left <= 1 && Object.keys(levels.tracks).length === 2, 'meters show both tracks');
+  assert(levels.left > 0.02 && levels.left <= 1, 'the whole has a level');
+  for (const id of [...seq.tracks.map((t) => t.id), 'voice', 'music']) assert(levels.tracks[id]! > 0, `the meter of ${id} moves`);
 };
 
 test('what is heard while editing is what gets exported', soundsLikeTheExport(0, { eqLow: 3, highpass: 80, compress: 0.5 }));

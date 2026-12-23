@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
-import { redo, undo, withOpen } from './history';
+import { redo, undo, withoutLeftovers, withOpen } from './history';
+import { timelinesOf } from './timeline';
 
 function back(e: Editor): void {
   const { project, history } = undo(e.project, e.history)!;
@@ -47,5 +48,34 @@ describe('a step that is taken back while the timeline it made is open', () => {
     const home = e.seq.id;
     e.run('add_ready_scene', { scene: 'name', at: 0 });
     expect(withOpen({ ...e.project, activeSequenceId: 'seq_gone' }).activeSequenceId).toBe(home);
+  });
+});
+
+describe('scenes that nothing shows any more', () => {
+  const add = (e: Editor) => e.run<{ clipId: string; sequenceId: string }>('add_ready_scene', { scene: 'name', at: 0 });
+
+  it('stay as long as they can be brought back, and are gone the next time the project is opened', () => {
+    const e = new Editor();
+    const [kept, gone] = [add(e), add(e)];
+    e.run('create_sequence', { name: 'Not used yet', activate: false });
+    expect(withoutLeftovers(e.project)).toBe(e.project);
+    e.run('delete_clips', { clipIds: [gone.clipId] });
+    expect(e.project.sequences[gone.sequenceId]).toBeDefined();
+    const opened = withoutLeftovers(e.project);
+    expect(Object.keys(opened.sequences)).toEqual(Object.keys(e.project.sequences).filter((id) => id !== gone.sequenceId));
+    expect(opened.sequences[kept.sequenceId]).toBe(e.project.sequences[kept.sequenceId]);
+    expect(timelinesOf(opened)).toEqual(timelinesOf(e.project));
+  });
+
+  it('stay when one of them is open, or lies in a timeline that does', () => {
+    const e = new Editor();
+    const { clipId, sequenceId } = add(e);
+    e.run('nest_clips', { clipIds: [clipId], name: 'Inside' });
+    expect(withoutLeftovers(e.project)).toBe(e.project);
+    const other = add(e);
+    e.run('delete_clips', { clipIds: [other.clipId] });
+    e.run('activate_sequence', { sequenceId: other.sequenceId });
+    expect(withoutLeftovers(e.project).sequences).toHaveProperty(other.sequenceId);
+    expect(withoutLeftovers(e.project).sequences).toHaveProperty(sequenceId);
   });
 });

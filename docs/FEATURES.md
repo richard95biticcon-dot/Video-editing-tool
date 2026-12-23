@@ -17,13 +17,13 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
 | [Transform and layout](#transform-and-layout) | 17 | 1 | 0 | 0 |
 | [Compositing, masks and keying](#compositing-masks-and-keying) | 12 | 3 | 0 | 3 |
-| [Color](#color) | 15 | 1 | 0 | 2 |
+| [Color](#color) | 16 | 0 | 0 | 2 |
 | [Effects](#effects) | 12 | 2 | 1 | 1 |
 | [Transitions](#transitions) | 8 | 0 | 0 | 0 |
 | [Titles and graphics](#titles-and-graphics) | 23 | 0 | 0 | 0 |
 | [Captions](#captions) | 17 | 0 | 0 | 0 |
-| [Audio](#audio) | 22 | 3 | 3 | 3 |
-| [AI assist](#ai-assist) | 28 | 2 | 1 | 0 |
+| [Audio](#audio) | 23 | 2 | 3 | 3 |
+| [AI assist](#ai-assist) | 30 | 0 | 1 | 0 |
 | [Generative](#generative) | 17 | 2 | 1 | 0 |
 | [Export and delivery](#export-and-delivery) | 15 | 2 | 3 | 1 |
 | [Project and workflow](#project-and-workflow) | 14 | 1 | 5 | 0 |
@@ -212,7 +212,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Grade a whole sequence or group | One change across many shots | Adjustment clip over the whole video | `add_adjustment` | should | Built |
 | Video noise reduction | Cleans dark, grainy footage | Inspector, Repair the picture, Less noise: three strengths, worked out over several frames. Or the effect of the same name, which shows at once | `repair_picture`, `add_effect` | could | Built |
 | Film look, grain | Adds texture | Film grain, old film | `add_effect` | could | Built |
-| Product-color guard | Keeps packaging color true after looks | Look strength per clip | The copilot leaves the product alone when told | should | Partly |
+| Product-color guard | Keeps packaging color true after looks | Color, "Colors that stay": pick up to four on the picture. Looks, saturation, wheels, curves and hues leave them alone; light and white balance still count | `set_color` with `keep`; `read_colors` reads the color of a place in the picture | should | Built |
 
 ## Effects
 
@@ -270,7 +270,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Before and after | Split screen with a moving divider | Elements, Before and after: two clips or pictures with a line that moves between them | `before_after` | should | Built |
 | Callouts, arrows, highlights | Point at a feature | Elements, Drawn: 15 marks by hand (arrows, circles, underlines, brackets, highlighter) that draw themselves | `add_mark` | should | Built |
 | Layouts that adapt to shape | Titles stay pinned when 9:16 becomes 1:1 | A version in another shape moves text and people to fit | `duplicate_sequence` with a shape | must | Built |
-| Fill from a spreadsheet | One template, many rows | Fill from a table: a CSV file or pasted cells, with a preview, up to 60 at once. {fields} in texts, and pictures by file name | `fill_table`, `set_column` | should | Built |
+| Fill from a spreadsheet | One template, many rows | Fill from a table: a CSV file or pasted cells, with a preview, up to 60 at once. {fields} in texts, and pictures by file name, both also inside scenes | `fill_table`, `set_column` | should | Built |
 | Logo reveal | Animated brand sign-off | Elements, Graphics, Sign-offs: five ways for your logo to arrive, as pieces you can change | `sign_off` | could | Built |
 | Legal and disclosure text | Readable small print | Notice styles; checked for size and time before export | Adds the notice a rule asks for | must | Built |
 | Charts from speech | Spoken numbers become graphics | Elements, "Numbers somebody says": bars, line, ring or a counting number at the moment they are said, as they were said. Numbers written as words are read in English only | `find_numbers`, `add_card` | could | Built |
@@ -281,12 +281,12 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
 | Speech to captions | Automatic subtitles | Captions panel | `add_captions` | must | Built |
-| Caption editor | Fix text and timing, split, merge | Captions panel and Inspector | `edit_caption`, `merge_captions` | must | Built |
+| Caption editor | Fix text and timing, split, merge | Captions panel and Inspector; the times of single words by dragging or tapping along; "Go over them with Claude" for what was misheard, with every change to accept or refuse | `edit_caption`, `edit_captions`, `merge_captions`, `set_word_times` | must | Built |
 | Word-level timing | Each word has its own time | Automatic from the transcript | Always | must | Built |
 | Spoken-word highlight | The current word lights up | Styles with a moving highlight | `set_caption_style` | must | Built |
 | Single-word captions | One word at a time | Words per caption: 1 | `set_caption_style` | must | Built |
 | Caption style presets | Looks that can be saved | Ready-made styles, and your own under a name in every project, in both studios and the brand kit. "Make this the look of new captions" | `set_caption_style`, `set_usual_captions`, `save_to_shelf`, `use_from_shelf` | must | Built |
-| Keyword emphasis, emoji | Colors or enlarges key words | Pick out words; one emoji per caption where it fits | `add_captions`, `add_caption_emoji` | must | Built |
+| Keyword emphasis, emoji | Colors or enlarges key words | Click a word, or let the app pick out the strong ones without a key; one emoji per caption where it fits | `pick_out_words`, `edit_captions`, `add_caption_emoji` | must | Built |
 | Speaker colors | One color per person | Captions, By speaker | `color_captions_by_speaker` | should | Built |
 | Keep clear of faces, product, app buttons | Captions move when they would cover something | Moves clear of app buttons; and of faces after "Follow people" looked at the video | Same | must | Built |
 | Caption files in and out | SRT and VTT exchange | Read .srt and .vtt, write .srt and .vtt |  | should | Built |
@@ -303,7 +303,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
 | Clip volume, volume keyframes, fades | Basic levels | Line on the clip, corner handles, Inspector | `set_audio`, `set_keyframes` | must | Built |
-| Track mixer and buses | Console-style mixing | A mixer with a level per track. No buses | `set_track` | could | Partly |
+| Track mixer and buses | Console-style mixing | A mixer with a level per track and sound groups: Voice, Music, Effects and up to nine of your own, each with level, left and right, mute, solo, meter, even out, repair and equalizer | `set_track`, `add_sound_group`, `set_sound_group`, `remove_sound_group` | could | Built |
 | Level and loudness meters | See peaks and LUFS | Meters under the picture; loudness of the whole video in the mixer | measured when asked | must | Built |
 | Equalizer | Shapes tone | Three bands | `set_audio` | should | Built |
 | Compressor, limiter, gate | Evens out level | "Even out" on a clip, limiter on the whole video | `set_audio` | must | Built |
@@ -355,7 +355,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | AI-made B-roll | Fills in missing shots | Per line of the storyboard | text-to-video, image-to-video | should | Built |
 | Variant matrix | Hooks x bodies x calls to action x shapes | Hooks, scripts, voices and shapes, then all at once | `build_ads` | must | Built |
 | Angle, brief and script writer | From product facts to scripts | Ads studio | Same | must | Built |
-| Borrow a reference ad's structure | Its timing and beats, not its content | 18 ready structures | Attach the ad or its text and ask for its structure | should | Partly |
+| Borrow a reference ad's structure | Its timing and beats, not its content | Script, "Built like an ad you have…": its beats with length, shots and words, to fill in or to write on. Without a key the roles are guessed, and it says so | `borrow_structure`, `keep_structure`; 18 ready structures | should | Built |
 | Pattern interrupts | Something changes every few seconds | Rhythm check marks stretches where nothing changes | Same | should | Built |
 | Titles, descriptions, hashtags | Post copy | Post texts per clip and per ad, for every platform it runs on | Same | should | Built |
 | Cover frame | Picks and titles a thumbnail | Inspector of a timeline, Cover: six moments to choose from, words on it, a picture beside the export | `find_covers`, `set_cover`, `look_at_cover` | should | Built |
@@ -363,7 +363,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Quality check before export | A second look for mistakes | Before export | `check_video`: Claude looks at the finished frames | must | Built |
 | Claims and ad-policy check | Flags risky wording | Before export and while writing | Same | should | Built |
 | Saved recipes | Reuse a whole editing setup | Templates keep the style recipe, the brand and the settings of the studios | `save_to_shelf` | should | Built |
-| Match a reference video's style | Pace, captions, color |  | Attach the reference and describe what to match | could | Partly |
+| Match a reference video's style | Pace, captions, color | "Like another video": what was measured of it, and which of that to take over | `read_video_style`, `match_video_style` | could | Built |
 | Batch operations | The same change over many clips | Select many, change once; combine as one undo | Same | should | Built |
 | Outside agents over MCP | Claude or ChatGPT can drive the editor | Settings, Other assistants: switch it on, copy one command | All tools of the copilot, for Claude Code, the Claude app and anything else that starts a local MCP server | should | Built |
 | Own API keys and model choice | Pay providers directly | Settings, Keys; a default per job |  | must | Built |

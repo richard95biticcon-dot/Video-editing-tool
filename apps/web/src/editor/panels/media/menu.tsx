@@ -6,6 +6,7 @@ import {
 import { modelsFor } from '../../../ai/generate';
 import { placeBoth } from '../../../record';
 import { getProject, useProjectStore } from '../../../state/project';
+import { writeLike } from '../../../studios/ads/state';
 import { fileTakes } from '../../../takes/entries';
 import type { MenuEntry } from '../../../ui';
 import { openCameras } from '../../cameras/CamerasDialog';
@@ -104,6 +105,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     single && single.status === 'ready' && single.kind !== 'lut' && single.kind !== 'font' && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
     fileTakes(files),
     single?.kind === 'video' && single.status === 'ready' && { label: 'Make this timeline like it…', icon: <GitCompareArrows size={14} />, run: () => openLike(single.id) },
+    single?.kind === 'video' && single.status === 'ready' && getProject().kind === 'ad' && { label: 'Write a script built like it…', icon: <FileText size={14} />, run: () => writeLike(single.id) },
     single?.subclips?.length && single.status === 'ready' ? { label: 'Subclips', icon: <Bookmark size={14} />, items: single.subclips.map((part) => ({ label: part.name, run: () => showSubclip(single.id, part) })) } : null,
     'line',
     visual.length + heard.length > 0 && {

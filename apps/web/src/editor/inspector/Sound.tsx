@@ -7,7 +7,7 @@ import { Button, IconButton } from '../../ui';
 import { useProperty } from '../properties';
 import { hear, useHearing } from '../studioVoice';
 import { assetOf } from './clips';
-import { Actions, ChoiceRow, PairRow, SliderRow, ToggleRow, plain, resettable, useSource } from './fields';
+import { Actions, ChoiceRow, PairRow, SliderRow, ToggleRow, plain, resettable, useSource, type Bind } from './fields';
 import css from './graphs.module.css';
 import { EQ_BANDS, clamp, curvePath, hzToX, toneResponse, xToHz, type Point } from './maths';
 import { MusicFitGroup } from './MusicFit';
@@ -35,6 +35,8 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
     muted.set(!muted.value);
     muted.done();
   };
+  const bind: Bind = (key) => ({ clips, path: `audio.${key}` });
+  const cleaned = (seq: Sequence) => ids.flatMap((id) => findClip(seq, id)?.clip ?? []).filter((clip) => clip.audio.deNoise);
   const summary = [studio.length === clips.length && 'Studio voice', !!volume.value && signed(volume.value)].filter(Boolean).join(', ');
   return (
     <Section
@@ -55,8 +57,8 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
       <Leveller clips={clips} />
       {clips.length === 1 && <CleanVoice clip={clips[0]!} />}
       <MusicFitGroup clips={clips} />
-      <Group id="sound.repair" title="Repair" words="voice fix noise clean" about="Common faults of a recording, each with its own amount. Works on this computer, without a key." {...resettable('Repair', clips, REPAIR)}><Repair clips={clips} /></Group>
-      <Group id="sound.tone" title="Equaliser" words="eq bass treble tone" {...resettable('Equaliser', clips, TONE)}><Tone clips={clips} /></Group>
+      <Group id="sound.repair" title="Repair" words="voice fix noise clean" about="Common faults of a recording, each with its own amount. Works on this computer, without a key." {...resettable('Repair', clips, REPAIR)}><Repair bind={bind} cleaned={cleaned} /></Group>
+      <Group id="sound.tone" title="Equaliser" words="eq bass treble tone" {...resettable('Equaliser', clips, TONE)}><Tone audio={clips[0]!.audio} bind={bind} edit={(band) => ({ name: 'set_audio', input: { clipIds: ids, ...band } })} /></Group>
       <TrackGroup clips={clips} />
     </Section>
   );
@@ -128,12 +130,13 @@ const BANDS = [
   { key: 'eqLow' as const, name: 'Bass', title: 'Bass, 120 Hz and below' }, { key: 'eqMid' as const, name: 'Middle', title: 'Middle, around 1.8 kHz, where speech is understood' }, { key: 'eqHigh' as const, name: 'Treble', title: 'Treble, 7 kHz and above' },
 ];
 
-function Tone({ clips }: { clips: Clip[] }) {
-  const { audio } = clips[0]!;
-  const ids = clips.map((c) => c.id);
+type Bands = Record<(typeof BANDS)[number]['key'], number>;
+
+/** The equaliser of clips or of a sound group. `bind` says where a band is kept, `edit` sets one. */
+export function Tone({ audio, bind, edit }: { audio: Parameters<typeof toneResponse>[0] & Bands; bind: Bind; edit: (band: Partial<Bands>) => Edit }) {
   const respond = toneResponse(audio);
   const toY = (db: number) => clamp(0.5 + db / (GAIN * 2), 0, 1);
-  const move = (i: number, to: Point | null): Edit[] => [{ name: 'set_audio', input: { clipIds: ids, [BANDS[i]!.key]: to ? Math.round((to.y - 0.5) * GAIN * 2 * 2) / 2 : 0 } }];
+  const move = (i: number, to: Point | null): Edit[] => [edit({ [BANDS[i]!.key]: to ? Math.round((to.y - 0.5) * GAIN * 2 * 2) / 2 : 0 })];
   return (
     <>
       <Part words="curve graph">
@@ -147,26 +150,34 @@ function Tone({ clips }: { clips: Clip[] }) {
         </Plot>
         <div className={css.scale}>{[['100 Hz', 100], ['1 kHz', 1000], ['10 kHz', 10000]].map(([text, hz]) => <span key={text} style={{ left: `calc(7px + ${hzToX(Number(hz))} * (100% - 14px))` }}>{text}</span>)}</div>
       </Part>
-      {BANDS.map(({ key, name, title }) => <SliderRow key={key} clips={clips} path={`audio.${key}`} label={name} words="eq" title={title} min={-GAIN / 2} max={GAIN / 2} limits={[-GAIN, GAIN]} step={0.5} digits={1} unit="dB" />)}
+      {BANDS.map(({ key, name, title }) => <SliderRow key={key} {...bind<number>(key)} label={name} words="eq" title={title} min={-GAIN / 2} max={GAIN / 2} limits={[-GAIN, GAIN]} step={0.5} digits={1} unit="dB" />)}
     </>
   );
 }
 
 const MAINS = [{ value: '50' as const, label: '50 Hz', title: '50 Hz: Europe, Asia, Africa, Australia' }, { value: '60' as const, label: '60 Hz', title: '60 Hz: North America, parts of South America and Japan' }];
 
-function Repair({ clips }: { clips: Clip[] }) {
-  const hum = useProperty(clips, 'audio.deHum');
-  const pitch = useProperty(clips, 'audio.humHz');
+interface RepairProps {
+  /** Where each amount is kept. */
+  bind: Bind;
+  /** The clips whose noise is to go, as things are then. */
+  cleaned: (seq: Sequence) => Clip[];
+}
+
+/** Common faults of a recording, for clips and for a sound group. */
+export function Repair({ bind, cleaned }: RepairProps) {
+  const hum = useSource(bind<number>('deHum'));
+  const pitch = useSource(bind<number>('humHz'));
   const mains = plain<'50' | '60'>(pitch.value === null ? null : pitch.value > 55 ? '60' : '50', (hz) => pitch.set(Number(hz)), pitch.done);
   return (
     <>
-      <Noise clips={clips} />
-      <SliderRow clips={clips} path="audio.deEss" label="S sounds" words="de-ess deess sibilance sharp" title="Softens sharp S sounds, and leaves everything between them alone. 30 to 60% is enough for most voices." min={0} max={1} scale={100} unit="%" />
-      <SliderRow clips={clips} path="audio.highpass" label="Rumble" words="high-pass highpass low cut wind traffic" title="High-pass: takes away everything below this pitch. 80 to 100 Hz frees a voice from rumble." min={0} max={400} limits={[0, 1000]} step={5} unit="Hz" />
-      <SliderRow clips={clips} path="audio.deHum" label="Hum" words="de-hum buzz mains electricity 50 60 hz" title="Takes out the steady tone that mains current leaves in a recording, with everything above it" min={0} max={1} scale={100} unit="%" />
+      <Noise bind={bind} cleaned={cleaned} />
+      <SliderRow {...bind<number>('deEss')} label="S sounds" words="de-ess deess sibilance sharp" title="Softens sharp S sounds, and leaves everything between them alone. 30 to 60% is enough for most voices." min={0} max={1} scale={100} unit="%" />
+      <SliderRow {...bind<number>('highpass')} label="Rumble" words="high-pass highpass low cut wind traffic" title="High-pass: takes away everything below this pitch. 80 to 100 Hz frees a voice from rumble." min={0} max={400} limits={[0, 1000]} step={5} unit="Hz" />
+      <SliderRow {...bind<number>('deHum')} label="Hum" words="de-hum buzz mains electricity 50 60 hz" title="Takes out the steady tone that mains current leaves in a recording, with everything above it" min={0} max={1} scale={100} unit="%" />
       {hum.value !== 0 && <ChoiceRow property={mains} label="Mains" words="hum 50 60 hz" title="The pitch of the hum: that of the current where it was recorded" options={MAINS} />}
       <SliderRow
-        clips={clips} path="audio.deReverb" label="Room" words="de-reverb dereverb echo hall reverb"
+        {...bind<number>('deReverb')} label="Room" words="de-reverb dereverb echo hall reverb"
         title="Turns down what rings on after each word: 3 to 5 dB at 30%, 6 to 15 dB at 100%, least in rooms that echo long. The echo within words stays, and high amounts sound processed. For more, use Clean up this voice." min={0} max={1} scale={100} unit="%"
       />
     </>
@@ -174,30 +185,26 @@ function Repair({ clips }: { clips: Clip[] }) {
 }
 
 /** A noise has to be known before it can be taken out, so somebody listens to the recording the first time. */
-function Noise({ clips }: { clips: Clip[] }) {
+function Noise({ bind, cleaned }: RepairProps) {
   const assets = useProject((p) => p.assets);
-  const ids = clips.map((c) => c.id);
-  /** The recordings whose noise is to go, as things are now. */
-  const wanted = (seq: Sequence) => [...new Set(ids.flatMap((id) => {
-    const { audio, assetId = '' } = findClip(seq, id)?.clip ?? {};
-    return audio?.deNoise && assets[assetId]?.hasAudio ? [assets[assetId]] : [];
-  }))];
+  const wanted = (seq: Sequence) => [...new Set(cleaned(seq).flatMap(({ assetId = '' }) => assets[assetId] ?? []))].filter((asset) => asset.hasAudio);
   const files = wanted(useSequence((s) => s));
   const busy = useHearing((s) => files.some(({ id }) => s[id]));
-  const amount = useProperty(clips, 'audio.deNoise');
+  const amount = useSource(bind<number>('deNoise'));
   const done = () => {
     amount.done();
     void hear(wanted(getSequence()));
   };
   const why = files.map(noNoise).find(Boolean);
+  const unknown = files.filter((a) => !a.voice).length;
   return (
     <>
       <SliderRow
-        clips={clips} path="audio.deNoise" property={{ ...amount, done }} label="Noise" words="de-noise denoise hiss fan air conditioning wind background steady"
+        {...bind<number>('deNoise')} property={{ ...amount, done }} label="Noise" words="de-noise denoise hiss fan air conditioning wind background steady"
         title="Less of a steady noise such as hiss, a fan or traffic far away: 10 dB at 40%, 17 dB at 70%. Listens to the recording first. People talking or music behind the voice stay; for those, use Clean up this voice." min={0} max={1} scale={100} unit="%"
       />
-      {busy ? <Part><p className={css.hint} role="status">Listening to the recording, to learn its noise.</p></Part>
-        : files.some((a) => !a.voice) ? <Part><Actions className={css.level}><span>Its noise is not known yet.</span><Button size="sm" onClick={() => void hear(files)}>Listen to it</Button></Actions></Part>
+      {busy ? <Part><p className={css.hint} role="status">Listening to {files.length > 1 ? 'the recordings, to learn their' : 'the recording, to learn its'} noise.</p></Part>
+        : unknown ? <Part><Actions className={css.level}><span>{unknown > 1 ? `The noise of ${unknown} recordings is not known yet.` : 'Its noise is not known yet.'}</span><Button size="sm" onClick={() => void hear(files)}>Listen{unknown > 1 ? '' : ' to it'}</Button></Actions></Part>
           : why && <Part><p className={css.hint}>{why}</p></Part>}
     </>
   );

@@ -2,7 +2,7 @@
  * Colour grading. Everything that treats red, green and blue separately is worked out once on the CPU and baked into a
  * small table; the shader looks colours up there and does the rest, which needs all three channels at once.
  */
-import { toneCurve, type ColorGrade, type CurvePoint, type Wheel } from '@cutroom/core';
+import { LEAN_FLOOR, MOST_KEPT, labOf, leanOf, lightOf, reachOf, rgbOf, toneCurve, type ColorGrade, type CurvePoint, type KeptColor, type Wheel } from '@cutroom/core';
 import type { Lut } from '../contract';
 import { LUMA_GLSL } from './glsl';
 import type { Gpu, Texture, UniformValue } from './gpu';
@@ -18,6 +18,11 @@ uniform mat3 uHue;
 uniform int uBands;
 uniform vec4 uBand[${MAX_BANDS}];
 uniform float uBandLevel[${MAX_BANDS}];
+// Colours that stay: how light they are, how they lean, and what a difference in lightness counts for; then how far they reach, and where their lean moves to.
+uniform int uKeeps;
+uniform bool uKeepOnly;
+uniform vec4 uKeep[${MOST_KEPT}], uKeepTo[${MOST_KEPT}];
+uniform sampler2D uLight;
 
 float hueOf(vec3 c) {
   float high = max(c.r, max(c.g, c.b));
@@ -59,16 +64,58 @@ vec3 cube(vec3 c) {
   return low * (1.0 - sorted.x) + a * (sorted.x - sorted.y) + b * (sorted.y - sorted.z) + high * sorted.z;
 }
 
-vec4 tone(float x) { return texture(uTone, vec2((clamp(x, 0.0, 1.0) * ${STEPS - 1}.0 + 0.5) / ${STEPS}.0, 0.5)); }
+vec4 tone(sampler2D table, float x) { return texture(table, vec2((clamp(x, 0.0, 1.0) * ${STEPS - 1}.0 + 0.5) / ${STEPS}.0, 0.5)); }
 
-vec3 grade(vec3 c) {
-  c = vec3(tone(c.r).r, tone(c.g).g, tone(c.b).b);
+vec3 toned(sampler2D table, vec3 c) {
+  c = vec3(tone(table, c.r).r, tone(table, c.g).g, tone(table, c.b).b);
   // Tonal moves follow brightness. Half as a gain and half as an offset: a pure gain turns noise in the shadows into
   // colour, a pure offset washes them out.
   float y = dot(c, LUMA);
-  float wanted = tone(y).a;
-  c = mix(c + wanted - y, c * wanted / max(y, 0.004), 0.5);
-  y = dot(c, LUMA);
+  float wanted = tone(table, y).a;
+  return mix(c + wanted - y, c * wanted / max(y, 0.004), 0.5);
+}
+
+// OKLab, where equal distances look equally different.
+vec3 toLab(vec3 c) {
+  c = max(c, 0.0);
+  c = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+  vec3 lms = pow(mat3(0.4122214708, 0.2119034982, 0.0883024619, 0.5363325363, 0.6806995451, 0.2817188376, 0.0514459929, 0.1073969566, 0.6299787005) * c, vec3(1.0 / 3.0));
+  return mat3(0.2104542553, 1.9779984951, 0.0259040371, 0.793617785, -2.428592205, 0.7827717662, -0.0040720468, 0.4505937099, -0.808675766) * lms;
+}
+vec3 fromLab(vec3 c) {
+  vec3 lms = mat3(1.0, 1.0, 1.0, 0.3963377774, -0.1055613458, -0.0894841775, 0.2158037573, -0.0638541728, -1.291485548) * c;
+  c = max(mat3(4.0767416621, -1.2684380046, -0.0041960863, -3.3077115913, 2.6097574011, -0.7034186147, 0.2309699292, -0.3413193965, 1.707614701) * (lms * lms * lms), 0.0);
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+// What stays of a colour as it was filmed, and how much of it.
+vec4 kept(vec3 filmed) {
+  vec3 lab = toLab(filmed);
+  vec2 lean = lab.yz / (lab.x + ${LEAN_FLOOR});
+  float most = 0.0;
+  vec2 shift = vec2(0.0);
+  for (int i = 0; i < uKeeps; i++) {
+    float away = length(vec3(lean - uKeep[i].yz, (lab.x - uKeep[i].x) * uKeep[i].w));
+    float near = 1.0 - smoothstep(uKeepTo[i].x, uKeepTo[i].y, away);
+    if (near > most) { most = near; shift = uKeepTo[i].zw; }
+  }
+  vec3 own = toned(uLight, filmed);
+  if (most > 0.0 && dot(shift, shift) > 0.0) {
+    vec3 to = toLab(own);
+    to.yz += shift * (to.x + ${LEAN_FLOOR});
+    own = fromLab(to);
+  }
+  return vec4(own, most);
+}
+
+vec3 grade(vec3 c) {
+  vec4 held = vec4(0.0);
+  if (uKeeps > 0) {
+    held = kept(c);
+    if (uKeepOnly) return mix(vec3(dot(c, LUMA) * 0.4 + 0.04), c, held.a);
+  }
+  c = toned(uTone, c);
+  float y = dot(c, LUMA);
   float vivid = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
   float skin = 0.4 + 0.6 * smoothstep(8.0, 38.0, hueGap(hueOf(c), 24.0));
   float boost = (1.0 + uSaturation) * (1.0 + uVibrance * (uVibrance > 0.0 ? (1.0 - smoothstep(0.0, 0.9, vivid)) * skin : 1.0));
@@ -89,7 +136,7 @@ vec3 grade(vec3 c) {
   }
   c = clamp(c, 0.0, 1.0);
   if (uLutMix > 0.0) c = mix(c, cube(c), uLutMix);
-  return c;
+  return clamp(mix(c, held.rgb, held.a), 0.0, 1.0);
 }
 `;
 
@@ -155,8 +202,32 @@ export function isNeutral(g: ColorGrade): boolean {
   return (
     !g.exposure && !g.contrast && !g.highlights && !g.shadows && !g.whites && !g.blacks && !g.temperature && !g.tint && !g.vibrance && !g.saturation && !g.hue &&
     still(g.lift) && still(g.gamma) && still(g.gain) && straight(c.master) && straight(c.r) && straight(c.g) && straight(c.b) &&
-    g.bands.every((b) => !b.hueShift && !b.saturation && !b.luminance)
+    g.bands.every((b) => !b.hueShift && !b.saturation && !b.luminance) && !g.keep?.some((k) => k.as)
   );
+}
+
+/** What the first half of the shader does to a single colour, from the same table. */
+function tonedBy(table: Float32Array, rgb: readonly number[]): [number, number, number] {
+  const at = (x: number, channel: number): number => {
+    const place = clamp01(x) * (STEPS - 1);
+    const low = Math.min(STEPS - 2, Math.floor(place));
+    return table[low * 4 + channel]! + (table[low * 4 + 4 + channel]! - table[low * 4 + channel]!) * (place - low);
+  };
+  const c = rgb.map(at);
+  const y = c[0]! * 0.2126 + c[1]! * 0.7152 + c[2]! * 0.0722;
+  const wanted = at(y, 3);
+  return c.map((v) => clamp01((v + wanted - y + (v * wanted) / Math.max(y, 0.004)) / 2)) as [number, number, number];
+}
+
+/** Kept colours as the shader wants them. `light` is the table of the light and white balance they take part in. */
+export function keptUniforms(keep: readonly KeptColor[], light: Float32Array): Record<string, UniformValue> {
+  const all = keep.slice(0, MOST_KEPT).map((kept) => {
+    const reach = reachOf(kept);
+    const from = leanOf(labOf(tonedBy(light, rgbOf(kept.color))));
+    const to = kept.as ? leanOf(labOf(rgbOf(kept.as))) : from;
+    return { place: [reach.lightness, ...reach.lean, reach.weight], move: [reach.inner, reach.outer, to[0] - from[0], to[1] - from[1]] };
+  });
+  return { uKeeps: all.length, uKeep: all.flatMap((k) => k.place), uKeepTo: all.flatMap((k) => k.move) };
 }
 
 /** Column-major matrix that turns hue while greys and brightness stay put. */
@@ -176,15 +247,16 @@ export function hueMatrix(degrees: number): number[] {
 
 /** Keeps the baked tables of recent grades, so a clip that is not being graded right now costs nothing on the CPU. */
 export class Grades {
-  private tones = new Map<string, Texture>();
+  private tones = new Map<string, { texture: Texture; table: Float32Array }>();
   private luts = new Map<Lut, Texture>();
 
   constructor(private readonly gpu: Gpu) {}
 
-  uniforms(g: ColorGrade, lut: Lut | null): Record<string, UniformValue> {
+  /** `own` is the grade as somebody set it, before the look was added to it: kept colours take part in its light alone. With `only`, one sees which colours those are. */
+  uniforms(g: ColorGrade, lut: Lut | null, own = g, only = false): Record<string, UniformValue> {
     const bands = g.bands.filter((b) => b.hueShift || b.saturation || b.luminance).slice(0, MAX_BANDS);
     return {
-      uTone: this.tone(g),
+      uTone: this.tone(g).texture,
       uSaturation: g.saturation,
       uVibrance: g.vibrance,
       uHue: hueMatrix(g.hue),
@@ -192,18 +264,27 @@ export class Grades {
       uBand: bands.flatMap((b) => [b.hue, Math.max(1, b.range), b.hueShift, b.saturation]),
       uBandLevel: bands.map((b) => b.luminance),
       ...(lut && g.lutMix > 0 ? { uLut: this.lut(lut), uLutSize: lut.size, uLutMix: g.lutMix } : {}),
+      ...(own.keep?.length ? this.kept(own, own.keep, only) : {}),
     };
   }
 
-  private tone(g: ColorGrade): Texture {
+  private kept(own: ColorGrade, keep: readonly KeptColor[], uKeepOnly: boolean): Record<string, UniformValue> {
+    const { texture, table } = this.tone(lightOf(own));
+    return { uLight: texture, uKeepOnly, ...keptUniforms(keep, table) };
+  }
+
+  private tone(g: ColorGrade): { texture: Texture; table: Float32Array } {
     const key = JSON.stringify([g.exposure, g.contrast, g.highlights, g.shadows, g.whites, g.blacks, g.temperature, g.tint, g.lift, g.gamma, g.gain, g.curves]);
     const { gl } = this.gpu;
-    let texture = this.tones.get(key);
-    if (texture) this.tones.delete(key);
-    else texture = this.gpu.texture(STEPS, 1, gl.RGBA16F, gl.RGBA, gl.FLOAT, bake(g));
-    this.tones.set(key, texture);
-    if (this.tones.size > 64) this.forget(this.tones);
-    return texture;
+    let tone = this.tones.get(key);
+    if (tone) this.tones.delete(key);
+    else {
+      const table = bake(g);
+      tone = { table, texture: this.gpu.texture(STEPS, 1, gl.RGBA16F, gl.RGBA, gl.FLOAT, table) };
+    }
+    this.tones.set(key, tone);
+    if (this.tones.size > 64) this.gpu.free(oldest(this.tones).texture.handle);
+    return tone;
   }
 
   private lut(lut: Lut): Texture {
@@ -220,14 +301,14 @@ export class Grades {
     gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA16F, size, size, size, 0, gl.RGBA, gl.FLOAT, rgba);
     texture = { handle, width: size, height: size };
     this.luts.set(lut, texture);
-    if (this.luts.size > 12) this.forget(this.luts);
+    if (this.luts.size > 12) this.gpu.free(oldest(this.luts).handle);
     return texture;
   }
+}
 
-  /** Drops the entry that has gone unused the longest. */
-  private forget<K>(from: Map<K, Texture>): void {
-    const [key, texture] = from.entries().next().value!;
-    from.delete(key);
-    this.gpu.free(texture.handle);
-  }
+/** Takes out the entry that has gone unused the longest. */
+function oldest<K, V>(from: Map<K, V>): V {
+  const [key, value] = from.entries().next().value!;
+  from.delete(key);
+  return value;
 }

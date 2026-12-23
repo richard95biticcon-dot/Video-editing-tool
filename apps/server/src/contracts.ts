@@ -46,6 +46,8 @@ export interface JobContext<S> {
   /** On disk before it resolves. Call it the moment a vendor returns an id, before polling. */
   save(state: S): Promise<void>;
   progress(value: number | null, message?: string): void;
+  /** Says whether the job waits for somebody to carry on with it. That stays with a job that has failed. */
+  idle(waits: boolean): void;
 }
 
 export interface JobHandler<S> {

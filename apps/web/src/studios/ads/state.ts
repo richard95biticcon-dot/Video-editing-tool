@@ -72,6 +72,10 @@ interface Open {
   angleId: string | null;
   /** The product field to put the cursor in. */
   field: string | null;
+  /** Script step: the window with the structures, for another script or for this one again. `choose`: an ad is chosen there first. */
+  maker: { again: string | null; choose: boolean } | null;
+  /** The structure that is open in it. */
+  structureId: string | null;
   /** What the panel beside a hook shows. */
   tab: 'score' | 'vary' | 'picture' | 'voice';
   /** Last step: the timeline of the ad beside the list. */
@@ -79,10 +83,21 @@ interface Open {
   /** Last step: what was built, or how it did. */
   view: 'ads' | 'results';
 }
-export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardId: null, angleId: null, field: null, tab: 'score', adId: null, view: 'ads' }));
+export const useOpen = create<Open>(() => ({ hookId: null, scriptId: null, cardId: null, angleId: null, field: null, maker: null, structureId: null, tab: 'score', adId: null, view: 'ads' }));
 export const setOpen = useOpen.setState;
 
+export interface MakerOptions {
+  /** The script that is written again. */
+  again?: AdScript;
+  structureId?: string;
+  choose?: boolean;
+}
+export const openMaker = ({ again, structureId = again?.structureId, choose = false }: MakerOptions = {}): void => setOpen({ maker: { again: again?.id ?? null, choose }, structureId: structureId ?? null });
+
 export const openScript = (ad: AdWorkspace, scriptId: string | null): AdScript | null => ad.scripts.find((s) => s.id === scriptId) ?? ad.scripts[0] ?? null;
+
+/** From anywhere in the app: to a script that is built like this ad, or like one that is chosen there. The studio is loaded for it. */
+export const writeLike = (assetId?: string): void => void import('./borrow').then((m) => m.borrowFrom(assetId), showError);
 
 /** To a field of the product page, with the cursor in it. */
 export function goToField(field: string): void {
@@ -93,7 +108,7 @@ export function goToField(field: string): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Work that takes a while. It belongs to the project, not to a screen, so changing steps does not stop it.
 
-export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'script' | 'beat' | 'storyboard' | 'pictures' | 'posts';
+export type Task = 'page' | 'product' | 'angles' | 'hooks' | 'vary' | 'judge' | 'structure' | 'script' | 'beat' | 'storyboard' | 'pictures' | 'posts';
 
 export interface Doing {
   label: string;

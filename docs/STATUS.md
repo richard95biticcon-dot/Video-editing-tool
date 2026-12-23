@@ -13,7 +13,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 180 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Project document, 187 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
 | Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
@@ -64,9 +64,9 @@ Described in `docs/briefs/fourth-round.md`. Its code is in the repository, also 
 
 | Part | Where | State |
 | - | - | - |
-| O. Stickers, drawn marks, sign-offs, charts, a scene from a description | `web/src/editor/panels/elements`, `core/src/{cards,readyScenes.ts}`, `engine/src/raster/stickers` | Finished. Prices on a scene in the table window are still being looked at |
+| O. Stickers, drawn marks, sign-offs, charts, a scene from a description | `web/src/editor/panels/elements`, `core/src/{cards,readyScenes.ts}`, `engine/src/raster/stickers` | Finished. Words typed inside an opened scene do not move its other pieces, and the running band of words stops after 16 seconds |
 | P. Clients kept apart, layouts, learned rules, macros, trimming with both pictures, reference stills | `web/src/{clients,macros}`, `web/src/editor/{layouts,trim,stills}` | Finished. Whether the real Claude proposes rules at the right moment is not known |
-| Q. A shot between two shots, longer shots, takes in one place, a sound for a picture; like another video | `web/src/ai/{onward,like,manner}.ts`, `core/src/{onward,pace,beats}.ts`, `core/src/commands/{onward,alternates}.ts` | The first four are finished, with pretend services. "Like another video" is being written |
+| Q. A shot between two shots, longer shots, takes in one place, a sound for a picture; like another video, built like another ad | `web/src/ai/{onward,like,manner}.ts`, `core/src/{onward,pace,beats}.ts`, `core/src/commands/{onward,alternates}.ts` | Finished, with pretend services. The documentation of fal and ElevenLabs could not be opened from here, so there are no new models |
 | R. Drawn masks, a clip inside another, something laid on a screen, correcting one place | `core/src/{inside,surface,follow}.ts`, `web/src/local/{plane,planeFilm,snap}.ts`, `web/src/editor/preview/{drawing,mark,place}.ts`, `web/src/editor/inspector/{Mask,Surface}.tsx` | Finished |
 | R. Less noise, no flicker, smooth slow motion; as effects: less noise, smoother skin, a straighter lens | `server/src/ai/local/{noise,steady,repair}.ts`, `web/src/repairs`, `engine/src/gl/effects.ts` | Finished. Tried on films spoiled on purpose, not on real dark or flickering footage |
 
@@ -78,8 +78,8 @@ Described in `docs/briefs/fifth-round.md`.
 | - | - | - |
 | One timeline inside another and apart again; the smooth cut; own caption styles in the studios; every shape can become any other | `core/src/commands/nesting.ts`, `core/src/jumps.ts`, `engine/src/gl/flow.ts`, `web/src/editor/panels/captions/UsualCaptions.tsx` | Finished |
 | S. Exports that go on after the page was closed, heavy sections that play smoothly | `web/src/export`, `server/src/exporter.ts` | Being written |
-| T. Groups in the mixer, timelines from Premiere, Resolve and Final Cut | `engine/src/audio`, `core/src/xmeml.ts` | Being written |
-| U. Colours that a look leaves alone, times of single caption words | `core/src/kept.ts`, `engine/src/gl/grade.ts` | Being written |
+| T. Groups in the mixer, timelines from Premiere, Resolve and Final Cut | `core/src/buses.ts`, `engine/src/audio`, `core/src/xmeml.ts` | The groups are finished. Opening and writing timelines of other programs is being written |
+| U. Colours that a look leaves alone, times of single caption words, going over captions with Claude, system messages when an assistant waits | `core/src/{kept,strong}.ts`, `engine/src/gl/grade.ts`, `web/src/editor/inspector/{Kept,WordTimes}.tsx`, `web/src/editor/panels/captions/GoOver.tsx`, `web/src/notify` | Finished, with a pretend Claude |
 
 ## Next, in this order
 
@@ -107,12 +107,11 @@ On Linux, without a graphics card and without real keys:
 **Editing**
 - A smooth cut bends the two pictures towards each other. Where somebody has moved a lot in between, one picture in the middle shows both; a busy picture from a
   moving hand is better off with a punch in.
-- The captions panel has no AI for emphasis, shortening or translating inside it. Ask the copilot.
 - Undo takes a recorded voice off the timeline; the file stays in the library. A picture or voice that arrives on an empty ad card is outside undo.
 - Changing a script does not change ads that were built from it. "Build it again" does.
 - A result of the AI goes into its clip only while the page stays open. Otherwise it is in the library.
 - Free models in the browser look at a whole file, also when the clip uses a part of it. Finding people is the exception: it looks at the chosen moments.
-- `set_speed` leaves linked sound alone. There is no edit for the times of single caption words.
+- `set_speed` leaves linked sound alone.
 - The camera picture of a stream is found by its straight edges. A round one, and one without a border in a game, needs the free face model, or two drags.
 - The script panel reads the timeline, not single library files.
 - Playing backwards and faster than four times is silent.

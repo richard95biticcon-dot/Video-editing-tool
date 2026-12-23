@@ -4,7 +4,6 @@ import { CLIP_CTAS, getCta } from '@cutroom/core/marketing';
 import { Captions, Copy, MoreHorizontal, RefreshCw, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { captionTimeline } from '../../ai/actions';
-import { restyle } from '../../editor/panels/captions/edits';
 import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
 import { placeText } from '../../editor/panels/transcript/text';
 import { CaptionSample } from '../../kit';
@@ -103,7 +102,7 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
       <Part title="Captions">
         {track ? (
           <Popover width={420} align="end" trigger={<button type="button" className={css.sample} aria-label="Change the caption style"><CaptionSample style={style} words={words} scale={0.2} /></button>}>
-            <PresetGrid value={style.preset} words={words} onChange={restyle} />
+            <PresetGrid value={style.preset} words={words} onChange={(preset) => run('set_caption_style', { preset })} />
           </Popover>
         ) : <Button size="sm" busy={busy} icon={<Captions size={13} />} onClick={write}>Write captions</Button>}
       </Part>

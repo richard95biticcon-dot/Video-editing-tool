@@ -1,9 +1,11 @@
-import { aspectOf, parseTimecode, placementsFor, safeArea, sequenceDuration, targetPlatforms, timecode } from '@cutroom/core';
-import type { Player } from '@cutroom/engine';
+import { aspectOf, neutralGrade, parseTimecode, placementsFor, safeArea, sequenceDuration, targetPlatforms, timecode, type Project } from '@cutroom/core';
+import { renderPixels, type Player } from '@cutroom/engine';
 import {
   Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, SquareSplitHorizontal, StepBack, StepForward, Volume2, VolumeX,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { mediaUrl } from '../../lib/api';
+import { colorAt } from '../../lib/pixels';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
 import { NotesColumn } from '../../notes/Column';
 import { NotesButton } from '../../notes/NotesButton';
@@ -13,7 +15,7 @@ import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, useProject, useProjectStore, useSelectedClip, useSequence } from '../../state/project';
 import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
-import { finishPick, setView, useView } from '../../state/view';
+import { finishPick, pickedAsFilmed, setView, useView } from '../../state/view';
 import { addToTimeline } from '../actions';
 import { StillBar } from '../stills/StillBar';
 import { closeStills, openStills, useStills } from '../stills/store';
@@ -142,18 +144,28 @@ function SafeZones() {
   );
 }
 
-/** Click a colour in the picture, for the green-screen key and for matching brand colours. */
+/** The project with these clips of the open sequence as their files have them. */
+function asFilmed(project: Project, clipIds: readonly string[]): Project {
+  const seq = project.sequences[project.activeSequenceId]!;
+  const tracks = seq.tracks.map((t) => ({ ...t, clips: t.clips.map((c) => (clipIds.includes(c.id) ? { ...c, color: neutralGrade(), effects: [], key: { ...c.key, enabled: false } } : c)) }));
+  return { ...project, sequences: { ...project.sequences, [seq.id]: { ...seq, tracks } } };
+}
+
+/** Click a colour in the picture, for the green-screen key, for colours that stay and for matching brand colours. */
 function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> }) {
   const [at, setAt] = useState<{ x: number; y: number; hex: string } | null>(null);
-  const pixels = useRef<{ data: Uint8ClampedArray; width: number; height: number } | null>(null);
+  const pixels = useRef<ImageData | null>(null);
+  const shown = useRef<HTMLCanvasElement>(null);
+  const filmed = pickedAsFilmed();
   useEffect(() => {
     let live = true;
-    void getPlayer()?.stills([currentFrame()], { width: canvas.current!.width, type: 'image/png' }).then(async ([blob]) => {
-      if (!live || !blob) return;
-      const image = await createImageBitmap(blob);
-      const copy = new OffscreenCanvas(image.width, image.height).getContext('2d', { willReadFrequently: true })!;
-      copy.drawImage(image, 0, 0);
-      pixels.current = { data: copy.getImageData(0, 0, image.width, image.height).data, width: image.width, height: image.height };
+    const project = getProject();
+    void renderPixels({ project: filmed.length ? asFilmed(project, filmed) : project, sequenceId: project.activeSequenceId, mediaUrl, frames: [currentFrame()], width: canvas.current!.width }).then(([image]) => {
+      if (!live || !image) return;
+      pixels.current = image;
+      if (!shown.current) return;
+      Object.assign(shown.current, { width: image.width, height: image.height });
+      shown.current.getContext('2d')!.putImageData(image, 0, 0);
     }).catch(showError);
     const cancel = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -170,10 +182,7 @@ function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> 
     const p = pixels.current;
     if (!p) return null;
     const box = e.currentTarget.getBoundingClientRect();
-    const x = Math.min(p.width - 1, Math.floor(((e.clientX - box.left) / box.width) * p.width));
-    const y = Math.min(p.height - 1, Math.floor(((e.clientY - box.top) / box.height) * p.height));
-    const i = (y * p.width + x) * 4;
-    return `#${[0, 1, 2].map((c) => p.data[i + c]!.toString(16).padStart(2, '0')).join('')}`;
+    return colorAt(p, (e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height, filmed.length ? 2 : 0);
   };
   return (
     <>
@@ -185,7 +194,9 @@ function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> 
         }}
         onPointerLeave={() => setAt(null)}
         onPointerDown={(e) => finishPick(read(e))}
-      />
+      >
+        {filmed.length > 0 && <canvas ref={shown} />}
+      </div>
       {at && <div className={css.loupe} style={{ left: at.x, top: at.y, background: at.hex }} />}
     </>
   );

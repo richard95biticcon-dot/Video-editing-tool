@@ -9,13 +9,19 @@ interface Sheet {
   frames: number[];
   columns: number;
 }
-const { contactSheet } = vi.hoisted(() => ({ contactSheet: vi.fn(async (_: Sheet) => new Blob()) }));
-vi.mock('@cutroom/engine', async (original) => ({ ...(await original<typeof import('@cutroom/engine')>()), contactSheet }));
+/** Left half orange, right half white. */
+const HALVES = { width: 80, height: 40, data: Uint8ClampedArray.from({ length: 80 * 40 * 4 }, (_, i) => (Math.floor(i / 4) % 80 < 40 ? [232, 98, 44, 255] : [255, 255, 255, 255])[i % 4]!) };
+const { contactSheet, renderPixels } = vi.hoisted(() => ({ contactSheet: vi.fn(async (_: Sheet) => new Blob()), renderPixels: vi.fn() }));
+vi.mock('@cutroom/engine', async (original) => ({ ...(await original<typeof import('@cutroom/engine')>()), contactSheet, renderPixels }));
 
 const { useProjectStore } = await import('../../state/project');
 const { lookingTools } = await import('./looking');
 
-const [look] = lookingTools as unknown as [{ input: { parse: (input: unknown) => unknown }; run: (input: unknown, hands: { signal: AbortSignal }) => Promise<{ text: string; clipIds?: string[] }> }];
+interface Tool<T> {
+  input: { parse: (input: unknown) => unknown };
+  run: (input: unknown, hands: { signal: AbortSignal }) => Promise<T>;
+}
+const [look, readColors] = lookingTools as unknown as [Tool<{ text: string; clipIds?: string[] }>, Tool<string>];
 const ask = (cuts: string[]) => look.run(look.input.parse({ cuts }), { signal: new AbortController().signal });
 const clipsOf = (project: Project) => allClips(project.sequences[project.activeSequenceId]!).map((c) => c.clip);
 
@@ -47,4 +53,13 @@ it('shows both sides of every cut beside each other, without its transition', as
 it('says what is wrong with a clip that has no cut before it, or is not there', async () => {
   await expect(ask([ids[0]!])).rejects.toThrow('The video begins with this clip');
   await expect(ask(['clp_gone'])).rejects.toThrow('There is no clip "clp_gone"');
+});
+
+it('reads colours as they are in the file, at a point and of the whole picture', async () => {
+  renderPixels.mockResolvedValue([HALVES]);
+  const text = await readColors.run(readColors.input.parse({ assetId: 'ast_wide', at: 3, points: [{ x: 0.2, y: 0.5 }, { x: 1, y: 0 }] }), { signal: new AbortController().signal });
+  expect(text).toBe('(0.2, 0.5): #e8622c; (1, 0): #ffffff. Main colours, most of it first: #e8622c, #ffffff.');
+  const { project } = renderPixels.mock.calls[0]![0] as Sheet;
+  expect(clipsOf(project)).toMatchObject([{ assetId: 'ast_wide', sourceIn: 3, effects: [] }]);
+  await expect(readColors.run(readColors.input.parse({ assetId: 'ast_gone' }), { signal: new AbortController().signal })).rejects.toThrow('There is no video or picture "ast_gone"');
 });

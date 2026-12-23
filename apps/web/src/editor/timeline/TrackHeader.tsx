@@ -1,9 +1,10 @@
-import { mainTrack, type Track, type TrackRole } from '@cutroom/core';
+import { busesOf, busOf, mainTrack, soundTracks, type Track, type TrackRole } from '@cutroom/core';
 import { Eye, EyeOff, Inbox, Lock, LockOpen, MoreHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { memo, useState, type CSSProperties } from 'react';
-import { getSequence, run } from '../../state/project';
+import { getProject, getSequence, run } from '../../state/project';
 import { IconButton, Menu, Tip, type MenuEntry } from '../../ui';
 import { toggleClosedUp } from '../actions';
+import { newSoundGroup } from '../panels/audio/store';
 import { HEADER } from './geometry';
 import { resizeTrack } from './gestures';
 import css from './timeline.module.css';
@@ -27,6 +28,7 @@ const LOCKED = 'This track is locked.';
 
 export function trackMenu(track: Track): MenuEntry[] {
   const seq = getSequence();
+  const { assets } = getProject();
   const same = seq.tracks.filter((t) => t.kind === track.kind);
   const index = same.indexOf(track);
   // On screen, sound tracks run downward while picture tracks stack upward.
@@ -43,6 +45,11 @@ export function trackMenu(track: Track): MenuEntry[] {
     { label: 'Lock', checked: track.locked, run: () => void set({ locked: !track.locked }) },
     track.kind === 'audio' && { label: 'Solo', checked: track.solo, run: () => void set({ solo: !track.solo }) },
     track.kind === 'audio' && { label: 'Lower under speech', checked: track.duck.enabled, run: () => void set({ duck: { enabled: !track.duck.enabled } }) },
+    soundTracks(seq, assets).includes(track) && { label: 'Plays into', items: [
+      ...busesOf(seq).map(({ id, name }): MenuEntry => ({ label: name, checked: busOf(seq, track, assets).id === id, run: () => void set({ group: id }) })),
+      'line',
+      { label: 'New group…', run: () => newSoundGroup(track.name, [track.id]) },
+    ] },
     'line',
     { label: 'Close gaps', disabled: !track.clips.length || track.locked, why: track.locked ? LOCKED : 'This track is empty.', run: () => void run('close_gaps', { trackId: track.id }) },
     { label: 'Move up', disabled: !same[index + up], why: 'It is the top one already.', run: () => void run('move_track', { trackId: track.id, index: index + up }) },

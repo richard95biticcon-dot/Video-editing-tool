@@ -1,5 +1,5 @@
 /** Makes one timeline for every row of a table, and shows the first ones filled in before anything is made. */
-import { fieldKey, fieldsOf, textsOn, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { fieldKey, fieldsOf, picturesOn, textsOn, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { Check, ChevronLeft, ChevronRight, FileSpreadsheet, ImagePlus, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
@@ -30,8 +30,8 @@ export function openTable(sequenceId: string): void {
   const project = getProject();
   const { id, sequences } = project;
   const seq = sequences[sequenceId]!;
-  // A copy that was filled in has no fields left. Its original has.
-  const original = !fieldsOf(seq, project).length && seq.row && seq.madeFrom && sequences[seq.madeFrom] ? seq.madeFrom : sequenceId;
+  // A copy that was filled in has no fields left in its texts. Its original has.
+  const original = !fieldsOf(seq, project).some((f) => f.kind === 'text') && seq.row && seq.madeFrom && sequences[seq.madeFrom] ? seq.madeFrom : sequenceId;
   run('activate_sequence', { sequenceId: original });
   useTable.setState((s) => ({ sequenceId: original, projectId: id, ...(s.projectId === id ? {} : { table: null, file: '' }) }));
 }
@@ -272,7 +272,8 @@ function TextLine({ line, columns, onLook }: { line: Line; columns: string[]; on
 
 function Pictures({ seq, columns, matches, onLook }: { seq: Sequence; columns: string[]; matches: Match[]; onLook: (field: string | null) => void }) {
   const assets = useProject((p) => p.assets);
-  const clips = clipsOf(seq).filter((c) => (c.kind === 'image' || c.kind === 'video') && c.assetId && assets[c.assetId]);
+  const sequences = useProject((p) => p.sequences);
+  const clips = clipsOf(seq).flatMap((c) => picturesOn({ sequences }, c)).filter((c) => c.assetId && assets[c.assetId]);
   const ids = [...new Set(clips.map((c) => c.assetId!))].sort((a, b) => Number(assets[b]!.kind === 'image') - Number(assets[a]!.kind === 'image'));
   if (!ids.length) return null;
   const options = [{ value: NONE, label: 'Stays the same' }, ...columns.map((c) => ({ value: c, label: c }))];

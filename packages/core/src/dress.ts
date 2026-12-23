@@ -2,7 +2,7 @@
 import { isBleeped } from './bleep';
 import type { Transcripts } from './commands/define';
 import { personNamed, whoSpeaks } from './speakers';
-import type { CaptionContent, Person, Project, Track, TranscriptWord } from './types';
+import type { CaptionContent, CaptionWord, Person, Project, Track, TranscriptWord } from './types';
 
 type Known = Pick<Project, 'people' | 'voices' | 'bleep'>;
 
@@ -42,14 +42,21 @@ export function dresser(project: Known, transcripts: Transcripts): (caption: Cap
   };
 }
 
-/** Remembers the emoji of captions that are about to be made again, and gives them back to the same words. */
-export function keepEmoji(track: Track): () => void {
-  const wordsOf = () => track.clips.flatMap((c) => c.caption?.words ?? []);
-  const kept = new Map(wordsOf().flatMap((w) => (w.emoji && w.ref ? [[w.ref, w.emoji] as const] : [])));
-  return () => {
-    for (const word of kept.size ? wordsOf() : []) {
-      const emoji = word.ref && kept.get(word.ref);
-      if (emoji) word.emoji = emoji;
-    }
+/** What somebody decided about single words of captions that are about to be made again: their emoji, their accent, and when they come. */
+export function keepWords(track: Track) {
+  const wordsOf = (): CaptionWord[] => track.clips.flatMap((c) => c.caption?.words ?? []);
+  const kept = new Map(wordsOf().flatMap((w) => (w.ref && (w.emoji || w.emphasis || w.moved) ? [[w.ref, w] as const] : [])));
+  return {
+    /** The words as they are heard, each at the time somebody gave it. */
+    timed: <W extends TranscriptWord & { assetId: string; index: number }>(words: W[]): W[] => words.map((w) => {
+      const by = kept.get(`${w.assetId}:${w.index}`)?.moved;
+      return by ? { ...w, start: w.start + by, end: w.end + by } : w;
+    }),
+    giveBack: (): void => {
+      for (const word of kept.size ? wordsOf() : []) {
+        const old = word.ref && kept.get(word.ref);
+        if (old) Object.assign(word, old.emoji && { emoji: old.emoji }, old.emphasis && { emphasis: true }, old.moved && { moved: old.moved });
+      }
+    },
   };
 }

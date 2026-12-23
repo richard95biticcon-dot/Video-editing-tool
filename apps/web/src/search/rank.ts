@@ -52,9 +52,9 @@ function points(word: string, { label, names, words, around }: Reading): number 
   return word.length > 2 && names.some((n) => inOrder(word, n)) ? 2 : 0;
 }
 
-/** Words that may be missing: "remove the background", "how do I split a clip", "make it slower". */
+/** Words that may be missing: "remove the background", "how do I split a clip", "circle something". */
 const SMALL: ReadonlySet<string> = new Set([
-  'a', 'add', 'an', 'and', 'can', 'do', 'for', 'get', 'how', 'i', 'in', 'is', 'it', 'make', 'me', 'more', 'my', 'of', 'on', 'please', 'put', 'some', 'the', 'this', 'to', 'want', 'with',
+  'a', 'add', 'an', 'and', 'at', 'can', 'do', 'for', 'get', 'how', 'i', 'in', 'is', 'it', 'make', 'me', 'more', 'my', 'of', 'on', 'please', 'put', 'some', 'something', 'the', 'this', 'to', 'want', 'with',
 ]);
 
 /** Null when one of the typed words is nowhere to be found. */

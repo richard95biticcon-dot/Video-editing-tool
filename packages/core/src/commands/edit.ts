@@ -37,14 +37,16 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
 
   const preferred = opts.track ?? seq.tracks.find((t) => t.kind === kind && t.role === opts.role && ctx.canEdit(t)) ?? seq.tracks.find((t) => t.kind === kind && t.role !== 'captions' && ctx.canEdit(t));
   let track = preferred;
+  // A new graphic or b-roll goes in front of the others there. A free place behind a full scene would hide it.
+  const covered = (t: Track) => (t.role === 'overlay' || t.role === 'broll') && seq.tracks.slice(seq.tracks.indexOf(t) + 1).some((o) => o.role === t.role && !o.hidden && !isFree(o, clip.start, clipEnd(clip)));
   if (track && opts.mode === 'append') clip.start = track.clips.length ? clipEnd(track.clips[track.clips.length - 1]!) : 0;
   else if (track && opts.mode === 'insert') openGap(openedBy(seq, [track], ctx.editableTracks()), clip.start, clip.duration, ctx.fps, ctx.clipId);
   else if (track && opts.mode === 'overwrite') clearRange(track, clip.start, clipEnd(clip), ctx.fps, ctx.clipId);
-  else if (!track || !isFree(track, clip.start, clipEnd(clip))) {
+  else if (!track || !isFree(track, clip.start, clipEnd(clip)) || (!opts.track && covered(track))) {
     const lane = opts.track ? opts.track.role : opts.role;
     // The main track holds the story. What does not fit in there is shown over it.
     const role = lane === 'main' ? 'broll' : lane === 'captions' ? undefined : lane;
-    const free = freeTrack(seq, kind, clip.start, clipEnd(clip), role, ctx.actor === 'ai');
+    const free = freeTrack(seq, kind, clip.start, clipEnd(clip), role, ctx.actor === 'ai', (t) => !covered(t));
     const row = (t: Track | undefined) => (t ? seq.tracks.indexOf(t) : -1);
     const titles = seq.tracks.findIndex((t) => t.role === 'overlay');
     // A picture that silently lands underneath the one it was meant to sit beside would be invisible, and one in front of the titles would hide them.
@@ -58,7 +60,7 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
       seq.tracks.splice(index, 0, ctx.newTrack(kind, role ? { role } : {}));
       track = seq.tracks[index]!;
     }
-    if (preferred) ctx.note(`"${preferred.name}" was occupied there, so it went on ${track.name === preferred.name ? 'another track like it' : `"${track.name}"`}.`);
+    if (preferred && !isFree(preferred, clip.start, clipEnd(clip))) ctx.note(`"${preferred.name}" was occupied there, so it went on ${track.name === preferred.name ? 'another track like it' : `"${track.name}"`}.`);
   }
   insertClip(track!, clip);
 }

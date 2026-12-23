@@ -44,6 +44,7 @@ describe('finding', () => {
     expect(found('how do i blur')).toEqual(['Gaussian blur', 'Zoom blur']);
     expect(found('on the interview')).toEqual(['Café interview.mp4']);
     expect(found('make it slow')).toEqual(['Stretch: drag an end to change the speed']);
+    expect(ranked('circle something at the price', [item('Drawn circle', 'Elements', 'ring round price')])).toHaveLength(1);
     expect(ranked('fade in', [item('Fade: goes out'), item('Fade: comes in')]).map((i) => i.label)).toEqual(['Fade: comes in', 'Fade: goes out']);
     // Alone it does not bring up everything.
     expect(found('the')).toHaveLength(3);

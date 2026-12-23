@@ -129,6 +129,7 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
     await heard(c.env.incoming, exporter.cover(c.req.param('jobId'), c.env.incoming));
     return c.json({ ok: true });
   });
+  app.post('/exports/:jobId/carry-on', async (c) => c.json(await exporter.carryOn(c.req.param('jobId'))));
   app.post('/exports/:jobId/finish', async (c) => c.json({ job: await exporter.finish(c.req.param('jobId')) }));
   for (const part of ['file', 'subtitles', 'cover'] as const) {
     app.get(`/exports/:jobId/${part}`, async (c) => {

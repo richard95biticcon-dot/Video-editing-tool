@@ -53,11 +53,20 @@ describe('media', () => {
 
   it('notices a solo button that was left on', () => {
     const film = Film.finished();
+    film.run('set_track', { trackId: film.track('main').id, muted: true });
     film.run('set_track', { trackId: film.track('music').id, solo: true });
     expect(film.found('solo')).toEqual([]);
     film.run('add_clip', { assetId: 'talk', at: 0, duration: 3, role: 'voice', part: 'sound' });
-    expect(film.found('solo')[0]!.detail).toContain('"Voice" will be left out');
+    expect(film.found('solo')[0]!.detail).toBe('Only "Music" will be in the file, without "Voice".');
     expect(film.fix('solo')).toEqual([]);
+  });
+
+  it('notices one on a sound group, and that it takes the sound of a picture away', () => {
+    const film = Film.finished();
+    film.run('set_sound_group', { groupId: 'music', solo: true });
+    expect(film.found('solo')[0]!.detail).toBe(`Only "Music" will be in the file, without the sound of "${film.track('main').name}".`);
+    expect(film.fix('solo')).toEqual([]);
+    expect(film.project.sequences[film.project.activeSequenceId]).not.toHaveProperty('buses');
   });
 
   it('says that a cover stays behind when its moment was cut out', () => {

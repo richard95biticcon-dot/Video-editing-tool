@@ -9,7 +9,7 @@
  *  - picture sizes that must look the same in 9:16, 1:1 and 16:9 (type, strokes, blur): pixels at a 1080px short side
  *  - levels: decibels, 0 = unchanged, SILENCE_DB or lower = silent
  */
-import type { Awareness, BeatRole } from './marketing/types';
+import type { AdStructure, Awareness, BeatRole } from './marketing/types';
 import type { SavedTitle } from './shelf';
 
 export const SCHEMA_VERSION = 1;
@@ -506,6 +506,18 @@ export interface HueBand {
   luminance: number;
 }
 
+/** A colour that the look, saturation, wheels, curves and hues leave alone, such as that of a product. Light and white balance still count for it. */
+export interface KeptColor {
+  /** As it is in the file, before any grading. */
+  color: string;
+  /** 0..1, how much that is like it stays as well. */
+  range: number;
+  /** 0..1, how softly that ends. */
+  softness: number;
+  /** What it is in truth. Its tone is moved there; how light it is still comes from the scene. Left out: as it was filmed. */
+  as?: string;
+}
+
 export interface ColorGrade {
   enabled: boolean;
   /** Stops, -3..3 */
@@ -527,6 +539,7 @@ export interface ColorGrade {
   gain: Wheel;
   curves: Curves;
   bands: HueBand[];
+  keep?: KeptColor[];
   /** Built-in look id (see looks.ts) or the id of an imported .cube asset. */
   lut: string | null;
   lutMix: number;
@@ -665,6 +678,8 @@ export interface CaptionWord {
   bleep?: boolean;
   /** Drawn above the caption from the moment this word is said. */
   emoji?: string;
+  /** Seconds by which somebody moved its beginning away from where the transcript has it, for when the captions are made again. */
+  moved?: number;
 }
 
 export interface CaptionContent {
@@ -917,7 +932,20 @@ export interface Track {
   volume: number;
   pan: number;
   duck: Ducking;
+  /** The sound group it plays into, when somebody chose one. Left out, that is the one for what lies on it. */
+  bus?: string;
   captionStyle?: CaptionStyle;
+}
+
+/**
+ * A sound group: tracks that are heard as one, such as all voices. They play into it, and it plays into the whole, with the settings a clip has too.
+ * Noise and room are taken out of every recording in it on its own, all the rest is done to the sum. See buses.ts.
+ */
+export interface Bus extends Required<Pick<ClipAudio, 'volume' | 'pan' | 'muted' | 'highpass' | 'deHum' | 'humHz' | 'deNoise' | 'deReverb' | 'deEss' | 'eqLow' | 'eqMid' | 'eqHigh' | 'compress'>> {
+  /** "voice", "music" and "effects" are always there. */
+  id: string;
+  name: string;
+  solo: boolean;
 }
 
 export interface Marker {
@@ -1008,6 +1036,8 @@ export interface Sequence {
   /** Target loudness for the master bus, LUFS. */
   loudness: number;
   masterVolume: number;
+  /** Sound groups that somebody set or made. */
+  buses?: Bus[];
   variant?: VariantTag;
   /** Placement id (platforms.ts) whose safe zone is shown and checked. */
   placement?: string;
@@ -1263,6 +1293,8 @@ export interface AdWorkspace extends CaptionChoice {
   platforms: string[];
   voice: { provider: string; voiceId: string; model: string; speed: number };
   musicAssetId: string | null;
+  /** How other ads are built, to write scripts on the same frame. The newest is first. */
+  structures?: AdStructure[];
   /** How the ads did, as far as anybody has said. */
   results?: AdResults;
 }

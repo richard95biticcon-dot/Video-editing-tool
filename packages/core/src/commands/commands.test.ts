@@ -49,6 +49,21 @@ describe('placing clips', () => {
     expect(used.map((t) => t.name)).toEqual(['Main', 'B-roll', 'B-roll 2', 'B-roll 3', 'Overlay', 'Overlay 2']);
   });
 
+  it('puts a new graphic in front of the ones that show at the same time', () => {
+    const e = new Editor();
+    e.run('add_clip', { assetId: 'ast_wide', to: 10 });
+    e.run('add_text', { text: 'Early', at: 0, duration: 2 });
+    e.run('add_text', { text: 'Also early', at: 0, duration: 8 });
+    const lane = (id: string) => e.seq.tracks.find((t) => t.clips.some((c) => c.id === id))!.name;
+    // The first overlay track is free from second two on, but what is there would lie behind the long one.
+    const over = e.run('add_text', { text: 'Over the long one', at: 4, duration: 2 }).clipId;
+    expect(lane(over)).toBe('Overlay 3');
+    expect(e.lastNotes).toEqual([]);
+    // Alone at its time it takes the first track, and a named track is always kept.
+    expect(lane(e.run('add_text', { text: 'Alone', at: 8, duration: 1 }).clipId)).toBe('Overlay');
+    expect(lane(e.run('add_text', { text: 'There', at: 6, duration: 1, trackId: e.seq.tracks.find((t) => t.name === 'Overlay')!.id }).clipId)).toBe('Overlay');
+  });
+
   it('insert pushes everything later, overwrite replaces it', () => {
     const e = new Editor();
     e.run('add_clip', { assetId: 'ast_wide', to: 4 });

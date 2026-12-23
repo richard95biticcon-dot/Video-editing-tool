@@ -144,7 +144,7 @@
   color: var(--ai);
   background: var(--ai-soft);
 }
-.working span {
+.working > :nth-child(2) {
   flex: 1;
 }
 .working button {

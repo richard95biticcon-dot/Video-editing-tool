@@ -247,3 +247,54 @@ describe('emoji in captions', () => {
     expect(e.clip(id).caption!.words.some((w) => w.emoji)).toBe(false);
   });
 });
+
+describe('many captions at once', () => {
+  const WORDS = 'Speaker 1: We tested the hollow den pan for 40 days. You know it is just so easy to clean. It costs $29 today. Nobody told me.';
+  const setUp = () => {
+    const e = talk(WORDS);
+    e.run('add_captions', { preset: 'clean' });
+    const all = () => e.track('captions').clips;
+    return { e, all, strong: () => all().flatMap((c) => c.caption!.words.filter((w) => w.emphasis).map((w) => w.text)), said: () => all().map((c) => c.name) };
+  };
+
+  it('picks out strong words, and lets go of them again', () => {
+    const { e, strong } = setUp();
+    e.run('pick_out_words', { every: 1 });
+    expect(strong()).toEqual(expect.arrayContaining(['40', 'days.', '$29']));
+    const once = strong();
+    e.run('add_captions', {});
+    expect(strong()).toEqual(once);
+    e.run('pick_out_words', { clear: true });
+    expect(strong()).toEqual([]);
+  });
+
+  it('corrects what was misheard for good, and shortens only what is written', () => {
+    const { e, all, said } = setUp();
+    const at = (part: string) => all().find((c) => c.name.includes(part))!;
+    const [name, easy] = [at('hollow'), at('just')];
+    const were = easy.caption!.words;
+    const fixed = name.name.replace('hollow den', 'Halden');
+    e.run('edit_captions', { captions: [
+      { clipId: name.id, text: fixed },
+      { clipId: easy.id, text: were.filter((w) => w.text !== 'just').map((w) => w.text).join(' '), heard: false, strong: [were[0]!.text], emoji: '🧽' },
+    ] });
+    expect(said()).toContain(fixed);
+    // What stays is still lit while it is said.
+    expect(e.clip(easy.id).caption!.words.map(({ text, start, end }) => ({ text, start, end }))).toEqual(were.filter((w) => w.text !== 'just').map(({ text, start, end }) => ({ text, start, end })));
+    expect(e.clip(easy.id).caption!.words[0]).toMatchObject({ emphasis: true });
+    expect(e.clip(easy.id).caption!.words.filter((w) => w.emoji)).toHaveLength(1);
+    expect(Object.values(e.project.fixes)).toEqual(['Halden', '']);
+    // Made again from the sound, the name is still right and nothing is missing.
+    e.run('add_captions', {});
+    expect(said().join(' ')).toContain('Halden pan');
+    expect(said().join(' ')).toContain('it is just so easy');
+  });
+
+  it('says which words it did not find, and refuses what is no caption', () => {
+    const { e, all } = setUp();
+    const { id } = all()[0]!;
+    expect(e.run('edit_captions', { captions: [{ clipId: id, strong: ['banana'] }] })).toEqual({ changed: 0 });
+    expect(e.lastNotes.join()).toContain('banana');
+    expect(() => e.run('edit_captions', { captions: [{ clipId: id, emoji: 'wow' }] })).toThrow(CommandError);
+  });
+});

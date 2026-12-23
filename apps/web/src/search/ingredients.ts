@@ -4,7 +4,6 @@ import { AudioLines, Blend, Bookmark, Captions, Layers, ListRestart, Move, Music
 import { modelsFor } from '../ai/generate';
 import { targets } from '../editor/actions';
 import { addMusic, builtIns, put } from '../editor/panels/audio/sounds';
-import { restyle } from '../editor/panels/captions/edits';
 import { captionTrack } from '../editor/panels/captions/lines';
 import { applyEffect, applyLook, applyMotion, hasEffect, hasLook, hasMotion } from '../editor/panels/effects/apply';
 import { findMoves, missing, SLOTS } from '../editor/panels/effects/find';
@@ -25,7 +24,7 @@ import { runMacro, stepsInLine, useMacroKeys } from '../macros';
 import { actionFor } from '../macros/keys';
 import { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, applyProduct, toggleEffects, toggleLook } from '../shelf/actions';
 import { wearsEffects, wearsLook } from '../shelf/use';
-import { getProject, getSequence, useProjectStore } from '../state/project';
+import { getProject, getSequence, run, useProjectStore } from '../state/project';
 import { currentFrame } from '../state/transport';
 import { goTo } from '../studios/ads/state';
 import { inEditor, on as onPage, under, type Entry, type Row } from './entries';
@@ -96,7 +95,7 @@ export function ingredients(): Entry[] {
       id: `motion.${value}.${m.id}`, label: `${m.name}: ${title.toLowerCase()}`, detail: state(hasMotion(clips, value, m.id), m.about), words: 'motion animation animate move entrance exit', blocked: nobody || missing(m, clips), run: () => applyMotion(subjects(), value, m.id),
     })))),
     ...under('Titles', Type, also(TITLE_PRESETS.map((t) => ({ id: `title.${t.id}`, label: `Title: ${t.name}`, detail: `"${t.sample.replace(/\*/g, '').replace(/\n/g, ' ')}"`, words: `add text title headline ${t.group}`, run: () => addTitle(t.sample, t.id) })))),
-    ...under('Captions', Captions, CAPTION_PRESETS.map((c) => ({ id: `captions.${c.id}`, label: `Captions: ${c.name}`, detail: c.use, words: 'caption style subtitles look karaoke word by word', blocked: !captionTrack(seq)?.clips.length && SILENT, run: () => restyle(c.id) }))),
+    ...under('Captions', Captions, CAPTION_PRESETS.map((c) => ({ id: `captions.${c.id}`, label: `Captions: ${c.name}`, detail: c.use, words: 'caption style subtitles look karaoke word by word', blocked: !captionTrack(seq)?.clips.length && SILENT, run: () => void run('set_caption_style', { preset: c.id }) }))),
     ...under('Sounds', AudioLines, [
       ...sounds.choices.map((sound): Row => ({ id: `sound.${sound.value}`, label: `Sound: ${sound.label}`, detail: sound.about ?? 'Built in and free. Goes to the playhead.', words: 'sound effect sfx built in', run: () => put(sound) })),
       ...music.choices.map(({ value, label, about }): Row => ({ id: `music.${value}`, label: `Music: ${label}`, detail: about ?? 'Built in and free. As long as the video.', words: 'music song beat background built in', icon: Music, run: () => void addMusic(music.model!, value, label) })),

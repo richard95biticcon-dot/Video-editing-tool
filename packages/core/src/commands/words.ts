@@ -7,12 +7,13 @@ import { chooseEmoji, emojiIdeas, inColor, isEmoji } from '../emoji';
 import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
 import { freeColor, giveTurn, isNumbered, personNamed, sameName, stretchesOf } from '../speakers';
 import { exactFps } from '../time';
+import { chooseStrong } from '../strong';
 import { clipEnd, findClip } from '../timeline';
 import { correctedWords, timelineWords } from '../transcripts';
 import type { Clip, Person, Project, TranscriptWord } from '../types';
 import { clone } from '../util';
 import { command, CommandError, invoke, type CommandContext } from './define';
-import { graphicsCommands, textHeight } from './graphics';
+import { graphicsCommands, reword, textHeight } from './graphics';
 import { hex } from './schemas';
 
 interface Script {
@@ -142,6 +143,24 @@ function giveEmoji(clip: Clip, emoji: string | null, word = 0): void {
   for (const w of clip.caption!.words) delete w.emoji;
   if (emoji) clip.caption!.words[Math.min(word, clip.caption!.words.length - 1)]!.emoji = emoji;
 }
+
+/** With the word that suits it when none is named. */
+function dressWithEmoji(clip: Clip, emoji: string | null, word?: number): void {
+  if (emoji !== null && !isEmoji(emoji.trim())) throw new CommandError(`"${emoji}" is not one emoji.`, 'Give a single emoji character, or null for none.');
+  if (!clip.caption!.words.length) throw new CommandError('This caption has no words.', 'Write something in it first.');
+  const chosen = emoji === null ? null : inColor(emoji.trim());
+  giveEmoji(clip, chosen, word ?? emojiIdeas(clip.caption!.words).find((idea) => idea.emoji === chosen)?.word);
+}
+
+/** The captions that were asked for, or all that may be changed, in the order they are read. */
+function captionsIn(ctx: CommandContext, ids?: readonly string[]): Clip[] {
+  const clips = ids ? ids.map((id) => captionOf(ctx, id)) : ctx.editableTracks().flatMap((t) => t.clips.filter((c) => c.caption?.words.length));
+  if (!clips.length) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
+  return clips.sort((a, b) => a.start - b.start);
+}
+
+/** A word as it is compared with another: "$40," and "40" are the same one, and so are "It’s" and "it's". */
+const bareWord = (text: string): string => text.normalize('NFKC').toLowerCase().replace(/[’]/g, '\'').replace(/[^\p{L}\p{N}']/gu, '');
 
 export const wordCommands = [
   command({
@@ -347,13 +366,66 @@ export const wordCommands = [
   }),
 
   command({
+    name: 'pick_out_words', title: 'Pick out strong words', group: 'text',
+    description: 'Picks out the words that carry the captions in the accent colour, by simple rules and in one go: prices and numbers with what they count, names of the product and the brand, words such as free, never and only. The strongest places win, at most one caption in `every`. Captions where something stands out already are left alone. To choose words by their meaning use edit_captions.',
+    input: z.object({ every: z.number().int().min(1).max(30).default(2).describe('At most one caption in this many.'), clipIds: z.array(z.string()).optional().describe('Only these captions.'), clear: z.boolean().optional().describe('Take all of it away instead.') }),
+    run(ctx, input) {
+      const clips = captionsIn(ctx, input.clipIds);
+      if (input.clear) {
+        const had = clips.filter((c) => c.caption!.words.some((w) => w.emphasis));
+        for (const clip of had) for (const word of clip.caption!.words) delete word.emphasis;
+        return { removed: had.length, picked: [] };
+      }
+      const { brand, ad } = ctx.project;
+      const picked = chooseStrong(clips.map((c) => c.caption!.words), input.every, [brand.name, ad.product.name, ad.product.callIt]).flatMap((at, i) => {
+        const { id, caption } = clips[i]!;
+        for (const n of at ?? []) caption!.words[n]!.emphasis = true;
+        return at ? [{ clipId: id, words: at.map((n) => caption!.words[n]!.text).join(' ') }] : [];
+      });
+      if (!picked.length) ctx.note('No other caption has a number, a name or a strong word. Click a word of a caption in the Inspector to pick it out by hand.');
+      return { removed: 0, picked };
+    },
+  }),
+
+  command({
+    name: 'edit_captions', title: 'Go over the captions', group: 'text',
+    description: 'Edits many captions in one step: corrects what was misheard, picks out the words that matter, gives an emoji, or writes something shorter. Words that stay keep their timing. Better than many calls of edit_caption.',
+    input: z.object({
+      captions: z.array(z.object({
+        clipId: z.string(),
+        text: z.string().trim().min(1).max(400).optional().describe('Its whole new wording.'),
+        heard: z.boolean().optional().describe('false when the wording is shorter or different on purpose. Otherwise it corrects what was heard, and is remembered when captions are made again.'),
+        strong: z.array(z.string()).max(8).optional().describe('Words of this caption to pick out in the accent colour, as they are written there. [] picks out none.'),
+        emoji: z.string().max(20).nullable().optional().describe('One emoji above the caption, or null to take it away.'),
+      })).min(1).max(1000).describe('Done one after the other, so a caption can first be corrected and then shortened.'),
+    }),
+    run(ctx, input) {
+      const changed = new Set<string>();
+      const missed: string[] = [];
+      for (const { clipId, text, heard, strong, emoji } of input.captions) {
+        const clip = captionOf(ctx, clipId);
+        const before = JSON.stringify(clip.caption!.words);
+        if (text !== undefined) reword(ctx, clip, text, heard ?? true);
+        const { words } = clip.caption!;
+        if (strong) {
+          const wanted = strong.flatMap((s) => s.split(/\s+/)).map(bareWord).filter(Boolean);
+          missed.push(...wanted.filter((w) => !words.some(({ text: said }) => bareWord(said) === w)));
+          for (const word of words) if (wanted.includes(bareWord(word.text))) word.emphasis = true; else delete word.emphasis;
+        }
+        if (emoji !== undefined) dressWithEmoji(clip, emoji);
+        if (JSON.stringify(words) !== before) changed.add(clipId);
+      }
+      if (missed.length) ctx.note(`Not in their captions, so not picked out: ${[...new Set(missed)].slice(0, 12).join(', ')}.`);
+      return { changed: changed.size };
+    },
+  }),
+
+  command({
     name: 'add_caption_emoji', title: 'Add emoji to captions', group: 'text',
     description: 'Picks emoji that suit the words from a built-in table and shows each above its caption from the moment the word is said, never more than one in a few captions. Good for casual clips, wrong for serious topics. To choose them yourself, use set_caption_emoji.',
     input: z.object({ every: z.number().int().min(1).max(30).default(4).describe('At most one emoji in this many captions.'), clipIds: z.array(z.string()).optional().describe('Only these captions.'), clear: z.boolean().default(false).describe('Takes the emoji away instead.') }),
     run(ctx, input) {
-      const clips = input.clipIds ? input.clipIds.map((id) => captionOf(ctx, id)) : ctx.editableTracks().flatMap((t) => t.clips.filter((c) => c.caption?.words.length));
-      if (!clips.length) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
-      clips.sort((a, b) => a.start - b.start);
+      const clips = captionsIn(ctx, input.clipIds);
       if (input.clear) {
         const had = clips.filter((c) => c.caption!.words.some((w) => w.emoji));
         for (const clip of had) giveEmoji(clip, null);
@@ -377,11 +449,7 @@ export const wordCommands = [
     input: z.object({ captions: z.array(z.object({ clipId: z.string(), emoji: z.string().max(20).nullable(), word: z.number().int().min(0).optional().describe('Zero-based word it appears with. Omit it to use the word it fits, or the first.') })).min(1).max(300) }),
     run(ctx, input) {
       for (const { clipId, emoji, word } of input.captions) {
-        const clip = captionOf(ctx, clipId);
-        if (emoji !== null && !isEmoji(emoji.trim())) throw new CommandError(`"${emoji}" is not one emoji.`, 'Give a single emoji character, or null for none.');
-        if (!clip.caption!.words.length) throw new CommandError('This caption has no words.', 'Write something in it first.');
-        const chosen = emoji === null ? null : inColor(emoji.trim());
-        giveEmoji(clip, chosen, word ?? emojiIdeas(clip.caption!.words).find((idea) => idea.emoji === chosen)?.word);
+        dressWithEmoji(captionOf(ctx, clipId), emoji, word);
       }
       return { changed: input.captions.length };
     },

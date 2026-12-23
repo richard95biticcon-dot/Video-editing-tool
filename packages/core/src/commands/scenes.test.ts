@@ -9,6 +9,7 @@ import { makeLayer, nestedFrame } from '../evaluate';
 import { fieldsOf } from '../fill';
 import { undo } from '../history';
 import { clearOf, READY_SCENES, sceneParts, sceneSeconds, textsOn, usualSeconds, type ReadyScene } from '../readyScenes';
+import { nestedIn, pieceOf } from '../shelf';
 import { clipEnd, sequenceDuration, timelinesOf } from '../timeline';
 import type { Clip, Project, Sequence } from '../types';
 import { versionsOf } from '../versions';
@@ -539,6 +540,21 @@ describe('scenes in a comparison', () => {
     expect(lines(e, less)).toEqual(['Price ladder also says "Everything, €49"']);
   });
 
+  it('are shown from the moment on at which the first of the other words comes, also behind a cut', () => {
+    const { e, clipId, start } = ladder();
+    const comes = e.clip(clipId).start + part(e, clipId, 'Last price').start;
+    const moment = { at: comes, duration: clipEnd(e.clip(clipId)) - comes };
+    const then = e.project;
+    e.run('fill_scene', { clipId, words: { 'Last price': '€59' } });
+    expect(sees(e, then)).toMatchObject([{ now: moment, then: moment }]);
+    e.run('split_clip', { clipIds: [clipId], at: start + 1 });
+    expect(sees(e, then)).toMatchObject([{ now: moment, then: moment }]);
+    // Trimmed away before it comes, there is only the whole of it to point at.
+    e.run('trim_clip', { clipId, end: start + 0.5 });
+    e.run('delete_clips', { clipIds: e.seq.tracks.flatMap((t) => t.clips).filter((c) => c.sequenceId && c.id !== clipId).map((c) => c.id) });
+    expect(sees(e, then).find((d) => d.kind === 'words')!.now).toEqual({ at: e.clip(clipId).start, duration: e.clip(clipId).duration });
+  });
+
   it('are said to be set differently when only their looks are others, once for both halves of one that was cut', () => {
     const { e, clipId, start } = ladder();
     e.run('split_clip', { clipIds: [clipId], at: start + 1 });
@@ -581,5 +597,153 @@ describe('scenes in a comparison', () => {
     const { ast_bottle: _gone, ...assets } = e.project.assets;
     e.project = { ...e.project, assets };
     expect(sees(e, then)[0]).toMatchObject({ kind: 'words', back: expect.stringContaining('not in this project any more') });
+  });
+});
+
+describe('scenes that come from elsewhere', () => {
+  /** What the clipboard holds: these clips, and what is nested in them. */
+  const copied = (e: Editor, clipIds: string[]) => {
+    const from = { ...e.seq, markers: [], tracks: e.seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => clipIds.includes(c.id)) })) };
+    return { from, sequences: nestedIn(e.project, from) };
+  };
+  const words = { 'First price': '€19', 'Second price': '€29', 'Last price': '€49' };
+  const ladder = (e: Editor) => e.run<Made>('add_ready_scene', { scene: 'ladder', at: 2, words });
+  const shown = (e: Editor): Clip => e.seq.tracks.flatMap((t) => t.clips).find((c) => c.sequenceId)!;
+
+  it('are laid out for the frame they are pasted into, again and again', () => {
+    const e = film();
+    const made = ladder(e);
+    const [tall, clips] = [e.seq.id, copied(e, [made.clipId])];
+    // Cut out: what is on the clipboard has to stay as it was, wherever it is pasted.
+    e.run('delete_clips', { clipIds: [made.clipId] });
+    const { sequenceId: wide } = e.run<{ sequenceId: string }>('create_sequence', { name: 'Wide', aspect: '16:9' });
+    e.run('paste_clips', { ...clips, at: 1 });
+    expect(inside(e, shown(e).id)).toMatchObject({ width: 1920, height: 1080, scene: { id: 'ladder' } });
+    for (const { clip } of sceneParts(inside(e, shown(e).id)).values()) expect(upright(roughBox(e.project, inside(e, shown(e).id), clip)!).height).toBeLessThan(1080);
+    expect(textsOn(e.project, shown(e)).map((t) => t.text)).toEqual(textsOn({ sequences: clips.sequences }, clips.from.tracks.flatMap((t) => t.clips)[0]!).map((t) => t.text));
+    e.run('activate_sequence', { sequenceId: tall });
+    e.run('paste_clips', { ...clips, at: 2 });
+    expect(inside(e, shown(e).id)).toEqual(clips.sequences[made.sequenceId]);
+    e.run('activate_sequence', { sequenceId: wide });
+    expect(inside(e, shown(e).id).width).toBe(1920);
+  });
+
+  it('stay one scene when both halves of it are pasted', () => {
+    const e = film();
+    const { clipId, start } = ladder(e);
+    e.run('split_clip', { clipIds: [clipId], at: start + 1 });
+    const clips = copied(e, e.seq.tracks.flatMap((t) => t.clips).filter((c) => c.sequenceId).map((c) => c.id));
+    e.run('create_sequence', { name: 'Wide', aspect: '16:9' });
+    const { newClipIds } = e.run<{ newClipIds: string[] }>('paste_clips', { ...clips, at: 1 });
+    expect(new Set(newClipIds.map((id) => e.clip(id).sequenceId)).size).toBe(1);
+    expect(newClipIds.map((id) => e.clip(id).sourceIn)).toEqual([0, 1]);
+  });
+
+  it('can be pasted into another project, as long as it has the pictures on them', () => {
+    const [a, b] = [film(), new Editor()];
+    const clips = copied(a, [ladder(a).clipId]);
+    b.run('set_sequence', { width: 1080, height: 1920 });
+    b.run('paste_clips', { ...clips, at: 0 });
+    expect(inside(b, shown(b).id)).toEqual(Object.values(clips.sequences)[0]);
+    const { clipId } = a.run<Made>('add_ready_scene', { scene: 'features', at: 8, pictures: { Product: 'ast_bottle' } });
+    const before = b.project;
+    expect(() => b.run('paste_clips', { ...copied(a, [clipId]), at: 8 })).toThrow('not in this project');
+    expect(b.project).toBe(before);
+  });
+
+  it('come from the shelf in the shape that is needed, and leave nothing behind', () => {
+    const e = film();
+    const { clipId } = ladder(e);
+    const piece = pieceOf(e.project, e.seq, [clipId])!;
+    const other = new Editor();
+    other.run('set_sequence', { width: 1920, height: 1080 });
+    other.run('add_piece', { ...piece, at: 1 });
+    expect(Object.values(other.project.sequences).filter((s) => s.scene).map((s) => [s.id, s.width])).toEqual([[shown(other).sequenceId, 1920]]);
+  });
+
+  it('are replaced and not piled up when versions are brought up to date', () => {
+    const e = film();
+    const { clipId } = ladder(e);
+    const { sequenceId } = e.run<{ sequenceId: string }>('duplicate_sequence', { aspect: '1:1', activate: false });
+    const count = () => Object.keys(e.project.sequences).length;
+    expect(count()).toBe(4);
+    e.run('fill_scene', { clipId, words: { 'Last price': '€59' } });
+    const before = e.project;
+    e.run('update_versions', { to: [sequenceId], part: 'all' });
+    expect(count()).toBe(4);
+    const square = e.project.sequences[sequenceId]!;
+    expect(textsOn(e.project, square.tracks.flatMap((t) => t.clips).find((c) => c.sequenceId)!).map((t) => t.text)).toContain('€59');
+    undone(e, before);
+  });
+});
+
+describe('the pictures on scenes', () => {
+  type Filled = { sequences: { sequenceId: string; gaps?: string[] }[] };
+  /** With two more products in the library, one of them of another shape. */
+  function shop(): Editor {
+    const e = film();
+    const [pan, lid] = [['ast_pan', 'pan.png', 1600, 700], ['ast_lid', 'lid.png', 900, 900]].map(([id, name, width, height]) => makeAsset({ id: id as string, kind: 'image', name: name as string, width: width as number, height: height as number, hasAlpha: true }));
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_pan: pan!, ast_lid: lid! } };
+    return e;
+  }
+  const words = { 'Feature 1': '{first}', 'Feature 2': 'Lasts for years', 'Feature 3': 'Made in Ghent' };
+  const features = (e: Editor) => e.run<Made>('add_ready_scene', { scene: 'features', at: 2, words, pictures: { Product: 'ast_bottle' } });
+  const sceneOf = (e: Editor, sequenceId: string): Sequence => e.project.sequences[e.project.sequences[sequenceId]!.tracks.flatMap((t) => t.clips).find((c) => c.sequenceId)!.sequenceId!]!;
+  const product = (scene: Sequence): Clip => sceneParts(scene).get('Product')!.clip;
+
+  it('are swapped for each row of a table, and the rest is laid out around them', () => {
+    const e = shop();
+    const { clipId } = features(e);
+    e.run('set_column', { clipIds: [clipId], column: 'Photo' });
+    expect(fieldsOf(e.seq, e.project)).toEqual([{ name: 'first', kind: 'text', clipIds: [clipId] }, { name: 'Photo', kind: 'picture', clipIds: [clipId] }]);
+    expect(describeSequence(e.project, e.seq)).toContain('Product=ast_bottle column="Photo"');
+    const [before, scene] = [e.project, inside(e, clipId)];
+    const { sequences } = e.run<Filled>('fill_table', { rows: [{ photo: 'pan.png', first: 'Heats evenly' }, { photo: '', first: 'Seals tight' }] });
+    const [pan, none] = sequences.map((s) => sceneOf(e, s.sequenceId)) as [Sequence, Sequence];
+    expect(product(pan)).toMatchObject({ name: 'Product', assetId: 'ast_pan' });
+    // As if it had been made with that picture.
+    const typed = shop();
+    const twin = typed.run<Made>('add_ready_scene', { scene: 'features', at: 2, words: { ...words, 'Feature 1': 'Heats evenly' }, pictures: { Product: 'ast_pan' } });
+    const places = (s: Sequence) => [...sceneParts(s)].map(([name, { clip }]) => [name, clip.assetId, clip.transform, clip.shape, clip.text]);
+    expect(places(pan)).toEqual(places(inside(typed, twin.clipId)));
+    expect(product(none).assetId).toBe('ast_bottle');
+    expect(sequences.map((s) => s.gaps)).toEqual([undefined, ['has no Photo, so the picture of the original stays']]);
+    expect(inside(e, clipId)).toBe(scene);
+    undone(e, before);
+    expect(() => e.run('fill_table', { rows: [{ photo: 'pot.png', first: 'Big' }] })).toThrow('There is no picture "pot.png"');
+  });
+
+  it('keep their mark when the scene is filled in anew, and follow it when the copies are brought up to date', () => {
+    const e = shop();
+    const { clipId } = features(e);
+    e.run('set_column', { clipIds: [clipId], column: 'photo' });
+    const { sequences: [made] } = e.run<Filled>('fill_table', { rows: [{ photo: 'pan', first: 'Heats evenly' }] });
+    e.run('fill_scene', { clipId, words: { 'Feature 3': 'Made in Bruges' }, pictures: { Product: 'ast_lid' } });
+    expect(part(e, clipId, 'Product')).toMatchObject({ assetId: 'ast_lid', column: 'photo' });
+    e.run('update_versions', { to: [made!.sequenceId], part: 'all' });
+    expect(product(sceneOf(e, made!.sequenceId)).assetId).toBe('ast_pan');
+    expect(sceneParts(sceneOf(e, made!.sequenceId)).get('Feature 3')!.clip.text!.text).toBe('Made in Bruges');
+    e.run('set_column', { clipIds: [clipId], column: null });
+    expect(fieldsOf(e.seq, e.project).map((f) => f.name)).toEqual(['first']);
+  });
+
+  it('are marked one by one where there are several', () => {
+    const e = shop();
+    const { clipId, pieces } = e.run<Made>('add_scene', { at: 2, elements: [
+      { name: 'Left', assetId: 'ast_bottle', x: -0.25, width: 0.4, height: 0.3 }, { name: 'Right', assetId: 'ast_pan', x: 0.25, width: 0.4, height: 0.3 }, { name: 'Words', text: 'Or both', y: 0.3 },
+    ] });
+    const [twin] = e.run<{ newClipIds: string[] }>('duplicate_clips', { clipIds: [clipId] }).newClipIds as [string];
+    e.run('set_column', { clipIds: [pieces.Right!], column: 'other' });
+    expect(['Left', 'Right'].map((name) => part(e, clipId, name).column)).toEqual([undefined, 'other']);
+    const { sequences: [made] } = e.run<Filled>('fill_table', { rows: [{ other: 'lid.png' }] });
+    const filled = e.project.sequences[made!.sequenceId]!.tracks.flatMap((t) => t.clips).filter((c) => c.sequenceId).map((c) => sceneParts(e.project.sequences[c.sequenceId!]!));
+    // A copy of the clip shows the same scene until one of them is changed.
+    expect(part(e, twin, 'Right').column).toBe('other');
+    expect(filled.map((parts) => [parts.get('Left')!.clip.assetId, parts.get('Right')!.clip.assetId])).toEqual([['ast_bottle', 'ast_lid'], ['ast_bottle', 'ast_lid']]);
+    expect(roughBox(e.project, inside(e, clipId), filled[0]!.get('Right')!.clip)!.width).toBeLessThanOrEqual(0.4 * 1080 + 1);
+    const words = e.run<Made>('add_scene', { at: 6, elements: [{ name: 'Words', text: 'No picture' }] });
+    expect(() => e.run('set_column', { clipIds: [words.clipId], column: 'photo' })).toThrow('is not a picture');
+    e.run('set_track', { trackId: e.seq.tracks[layer(e, clipId)]!.id, locked: true });
+    expect(() => e.run('set_column', { clipIds: [pieces.Left!], column: 'photo' })).toThrow('locked');
   });
 });

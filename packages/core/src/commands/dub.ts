@@ -1,6 +1,7 @@
 /** A copy of a timeline in another language, and single lines of it said again. */
 import { z } from 'zod';
 import { volumeOf } from '../balance';
+import { busesOf, busOf } from '../buses';
 import { retimeWords, withoutSpaces } from '../captions';
 import { makeClip } from '../defaults';
 import { languageName, linesToDub, paceFor, spokenLines } from '../dub';
@@ -108,12 +109,14 @@ export const dubCommands = [
       addCopy(ctx, source, copy);
       project.activeSequenceId = copy.id;
 
-      // How loud each person was, so that the mix stays as it is.
+      // How loud each person was, so that the mix stays as it is. The new voices play into the group for voices, which may be set to another level.
       const loud = new Map<string | undefined, number[]>();
+      const groupOf = (track: Track) => busOf(copy, track, project.assets).volume - busesOf(copy)[0]!.volume;
       const trackOf = new Map(copy.tracks.flatMap((track) => track.clips.map((clip) => [clip.id, track])));
       for (const { clipIds, speaker } of input.lines) for (const clip of clipIds.map(twin)) {
         const { loudness } = project.assets[clip.assetId ?? ''] ?? {};
-        if (loudness !== undefined) loud.set(speaker, [...(loud.get(speaker) ?? []), loudness + volumeOf(clip) + trackOf.get(clip.id)!.volume]);
+        const track = trackOf.get(clip.id)!;
+        if (loudness !== undefined) loud.set(speaker, [...(loud.get(speaker) ?? []), loudness + volumeOf(clip) + track.volume + groupOf(track)]);
       }
       if (input.old !== 'stays') for (const clip of new Set(input.lines.flatMap((l) => l.clipIds.map(twin)))) {
         delete clip.line;

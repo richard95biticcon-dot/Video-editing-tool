@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { Sequence } from '../types';
 import { clone } from '../util';
 import { command, invoke } from './define';
+import { dropScenes } from './scenes';
 import { at } from './schemas';
 import { copySequence, structureCommands } from './structure';
 
@@ -25,6 +26,8 @@ export const shelfCommands = [
         const groupId = ctx.newId('grp');
         for (const id of newClipIds) ctx.clip(id).clip.groupId = groupId;
       }
+      // In a frame of another shape, scenes were laid out as new ones.
+      dropScenes(ctx, [...copies.values()].map((copy) => copy.id));
       return { newClipIds };
     },
   }),

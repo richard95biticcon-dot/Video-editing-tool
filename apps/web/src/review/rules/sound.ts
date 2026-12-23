@@ -6,14 +6,14 @@ import { appName, during, isSpeech, tracksOf, type Context, type Placed, type Ru
 import type { Finding } from '../finding';
 import { lasts, listed, quote } from '../say';
 
-type Heard = Placed & { asset: Asset };
+type Heard = Placed & { asset: Asset; gain: number };
 
 const isMusic = ({ track, asset }: Heard): boolean => track.role === 'music' || asset.role === 'music';
 const half = (db: number): number => Math.round(db * 2) / 2;
 /** Typical loudness (LUFS) of media that has not been measured. */
 const USUAL = { voice: -18, music: -12 };
 /** How loud a clip comes out in the mix, before the music makes way for speech. */
-const levelOf = (p: Heard): number => (p.asset.loudness ?? (isMusic(p) ? USUAL.music : USUAL.voice)) + p.clip.audio.volume + p.track.volume;
+const levelOf = (p: Heard): number => (p.asset.loudness ?? (isMusic(p) ? USUAL.music : USUAL.voice)) + p.clip.audio.volume + p.gain;
 const louder = ({ clip }: Heard, by: number): Edit => ({ name: 'set_audio', input: { clipIds: [clip.id], volume: Math.min(12, Math.max(-60, half(clip.audio.volume + by))) } });
 
 const silent: Rule = (c) => {
@@ -86,10 +86,10 @@ const unevenVoices: Rule = (c) => {
 /** LUFS of one clip in the mix. Above it, speech and music leave no room for their own peaks. */
 const HOT = -7;
 
-const tooHot: Rule = (c) => c.heard.filter((p) => !p.clip.keyframes['audio.volume'] && (p.asset.loudness === undefined ? p.clip.audio.volume + p.track.volume > 10 : levelOf(p) > HOT && p.clip.audio.volume + p.track.volume > 3)).map((p) => ({
+const tooHot: Rule = (c) => c.heard.filter((p) => !p.clip.keyframes['audio.volume'] && (p.asset.loudness === undefined ? p.clip.audio.volume + p.gain > 10 : levelOf(p) > HOT && p.clip.audio.volume + p.gain > 3)).map((p) => ({
   id: `hot:${p.clip.id}`, severity: 'tip', area: 'sound', title: 'A clip is turned up very far', at: c.seconds(p.clip.start), clipIds: [p.clip.id],
   detail: `${quote(p.asset.name)} is so loud in the mix that its peaks are cut off, which sounds harsh.`,
-  ...c.fix('Turn it down', [louder(p, p.asset.loudness === undefined ? -(p.clip.audio.volume + p.track.volume) : -14 - levelOf(p))], [p.track]),
+  ...c.fix('Turn it down', [louder(p, p.asset.loudness === undefined ? -(p.clip.audio.volume + p.gain) : -14 - levelOf(p))], [p.track]),
 }));
 
 // ---------------------------------------------------------------------------------------------------------------------

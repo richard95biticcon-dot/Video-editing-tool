@@ -1,4 +1,5 @@
 /** How loud the timeline is at a moment, read from the waveforms of its media, for drawing it. The mixer in packages/engine makes the real sound. */
+import { gainOf } from '../buses';
 import { sampleKeyframes } from '../ease';
 import { byteToPeak, type Peaks } from '../peaks';
 import { talks } from '../sounds';
@@ -76,7 +77,7 @@ const HOLD = 0.6;
 
 function levelAt(hearing: Hearing, seq: Sequence, frame: number, span: number, only: Only, depth = 0): number {
   const { assets } = hearing.project;
-  const now = heardTracks(seq).flatMap((track) => {
+  const now = heardTracks(seq, assets).flatMap((track) => {
     const clip = clipAt(track, Math.floor(frame));
     return clip && isHeard(clip) ? [{ track, clip }] : [];
   });
@@ -86,7 +87,7 @@ function levelAt(hearing: Hearing, seq: Sequence, frame: number, span: number, o
     if (!only(track, clip)) continue;
     const { duck } = track;
     const spoken = duck.enabled && duck.amount > 0 && voices.some((v) => v.track !== track && levelOf(hearing, v.clip, frame, seq.fps, HOLD, () => true, depth) > 0.05);
-    level = Math.max(level, levelOf(hearing, clip, frame, seq.fps, span, only, depth) * gain(track.volume - (spoken ? duck.amount : 0)));
+    level = Math.max(level, levelOf(hearing, clip, frame, seq.fps, span, only, depth) * gain(gainOf(seq, track, assets) - (spoken ? duck.amount : 0)));
   }
   return level;
 }
@@ -95,7 +96,7 @@ function levelAt(hearing: Hearing, seq: Sequence, frame: number, span: number, o
 export function heardMedia(project: Project, seq: Sequence, seen = new Set<string>()): Asset[] {
   if (seen.has(seq.id)) return [];
   seen.add(seq.id);
-  const found = heardTracks(seq).flatMap((track) => track.clips.filter(isHeard).flatMap((clip) => {
+  const found = heardTracks(seq, project.assets).flatMap((track) => track.clips.filter(isHeard).flatMap((clip) => {
     const inner = clip.kind === 'sequence' ? project.sequences[clip.sequenceId ?? ''] : undefined;
     const asset = project.assets[clip.assetId ?? ''];
     return inner ? heardMedia(project, inner, seen) : asset?.hasAudio ? [asset] : [];
@@ -110,6 +111,6 @@ export function heardMedia(project: Project, seq: Sequence, seen = new Set<strin
 export function heardLevels(hearing: Hearing, seq: Sequence, what: 'voice' | 'all', frames: readonly number[], span: number): number[] {
   const { assets } = hearing.project;
   const voice: Only = (track, clip) => clip.kind === 'sequence' || talks(track, assets[clip.assetId ?? '']);
-  const spoken = what === 'voice' && heardTracks(seq).some((track) => track.clips.some((clip) => isHeard(clip) && (clip.kind === 'sequence' || assets[clip.assetId ?? '']?.hasAudio) && voice(track, clip)));
+  const spoken = what === 'voice' && heardTracks(seq, assets).some((track) => track.clips.some((clip) => isHeard(clip) && (clip.kind === 'sequence' || assets[clip.assetId ?? '']?.hasAudio) && voice(track, clip)));
   return frames.map((frame) => levelAt(hearing, seq, frame, span, spoken ? voice : () => true));
 }

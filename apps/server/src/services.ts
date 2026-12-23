@@ -81,6 +81,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
 
   const clean = async () => {
     await projects.purge();
+    await exporter.tidy();
     for (const projectId of await readdir(paths.projects)) for (const assetId of await readdir(join(paths.projects, projectId, 'media')).catch(() => [])) await preparer.tidy(join(paths.projects, projectId, 'media', assetId));
   };
   let timer: NodeJS.Timeout | undefined;
@@ -89,7 +90,8 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
     async open() {
       // Uploads and exports that were cut off when the server stopped.
       await rm(paths.opening, { recursive: true, force: true });
-      for (const projectId of await readdir(paths.projects)) for (const folder of ['incoming', 'exporting']) await rm(join(paths.projects, projectId, folder), { recursive: true, force: true });
+      for (const projectId of await readdir(paths.projects)) await rm(join(paths.projects, projectId, 'incoming'), { recursive: true, force: true });
+      await exporter.recall();
       await jobs.open();
       const tidy = () => void clean().catch((error) => console.error('Cleaning up failed:', error));
       tidy();

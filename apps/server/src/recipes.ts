@@ -1,6 +1,6 @@
 /**
- * How each kind of export is written. The picture is encoded while its frames arrive; when the sound is there too, both
- * are put into the final file without touching the picture again.
+ * How each kind of export is written. The picture is encoded while its frames arrive, in stretches of some seconds; when the
+ * sound is there too, all of them are put into the final file without touching the picture again.
  */
 import type { ExportRequest } from '@cutroom/core';
 import { fromUs, type FfmpegInfo } from './ffmpeg';
@@ -10,9 +10,9 @@ type Quality = ExportRequest['quality'];
 export interface Recipe {
   /** Encoders this ffmpeg must have, with the name people know them by. */
   needs: Record<string, string>;
-  /** Writes the frames that arrive on standard input. Null when there are none, or when they arrive already encoded. */
-  picture: { file: string; args: string[] } | null;
-  /** The runs that make the final file `out`. */
+  /** Writes the frames that arrive on standard input into files with this ending, each with `step` frames. Null when there are none. */
+  picture: { ending: string; step: number; args: string[] } | null;
+  /** The runs that make the final file `out`. `picture` is the list of the files with the picture. */
   finish(parts: { picture: string; sound: string | null; folder: string; out: string }): string[][];
 }
 
@@ -28,6 +28,8 @@ const VP9: Record<Quality, [deadline: string, speed: number, crf: number]> = { d
 const PRORES: Record<Quality, number> = { draft: 1, standard: 2, high: 3 };
 const SOUND: Record<Quality, string> = { draft: '128k', standard: '192k', high: '256k' };
 const KEY_SECONDS = 2;
+/** So many key frames in one stretch. More would lose more when a window is closed; fewer would cost quality at every seam. */
+const KEYS_PER_STRETCH = 3;
 const SAMPLE_RATE = 48_000;
 
 const COLOUR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
@@ -36,6 +38,8 @@ const FROM_RGB = 'scale=flags=bicubic+accurate_rnd+full_chroma_int:out_color_mat
 /** Browsers write no colour description into the stream, and players would have to guess. */
 const DESCRIBE = 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0';
 const PLAIN = ['-map_metadata', '-1', '-map_chapters', '-1'];
+/** The stretches as one film. Nothing is converted at the seams: the same encoder wrote all of them, with the same options. */
+const fromList = (path: string): string[] => ['-f', 'concat', '-auto_convert', '0', ...fromUs(path)];
 
 export const frameRate = ({ fps: [num, den] }: ExportRequest): number => num / den;
 export const seconds = (request: ExportRequest): number => request.frames / frameRate(request);
@@ -51,10 +55,12 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
   const fit = `aresample=${SAMPLE_RATE},apad,atrim=end_sample=${Math.round(seconds(request) * SAMPLE_RATE)}`;
   const sound = (...encoder: string[]) => ['-af', fit, '-ac', '2', '-ar', String(SAMPLE_RATE), ...encoder];
   const pcm = ['-c:a', quality === 'high' ? 'pcm_s24le' : 'pcm_s16le'];
-  const join = (picture: string[], encoder: string[], ...container: string[]): Recipe['finish'] => (parts) => [[
-    ...picture, ...fromUs(parts.picture), ...(parts.sound ? fromUs(parts.sound) : []), '-map', '0:v:0', ...(parts.sound ? ['-map', '1:a:0', ...sound(...encoder)] : []), '-c:v', 'copy', ...PLAIN, ...container, parts.out,
+  const join = (encoder: string[], ...container: string[]): Recipe['finish'] => (parts) => [[
+    ...fromList(parts.picture), ...(parts.sound ? fromUs(parts.sound) : []), '-map', '0:v:0', ...(parts.sound ? ['-map', '1:a:0', ...sound(...encoder)] : []), '-c:v', 'copy', ...PLAIN, ...container, parts.out,
   ]];
-  const gop = String(Math.max(1, Math.round(frameRate(request) * KEY_SECONDS)));
+  const keyEvery = Math.max(1, Math.round(frameRate(request) * KEY_SECONDS));
+  const gop = String(keyEvery);
+  const step = keyEvery * KEYS_PER_STRETCH;
   const capped = (cap: number) => {
     const rate = Math.round(Math.max(500_000, width * height * frameRate(request) ** 0.75 * cap));
     return ['-maxrate', String(rate), '-bufsize', String(rate * 2)];
@@ -64,38 +70,44 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
     case 'mp4': {
       const aac = ['-c:a', 'aac', '-b:a', SOUND[quality]];
       const container = ['-movflags', '+faststart', '-f', 'mp4'];
-      // With -framerate, ffmpeg 6 gives raw H.264 the wrong speed; -r times every frame.
-      if (transport === 'h264') return { needs: {}, picture: null, finish: join(['-f', 'h264', '-r', fps.join('/')], aac, '-bsf:v', DESCRIBE, ...container) };
+      if (transport === 'h264') return {
+        needs: {},
+        // In one piece, because the next window would have to begin a stream of its own, and two of those cannot be joined without encoding them again.
+        // With -framerate, ffmpeg 6 gives raw H.264 the wrong speed; -r times every frame.
+        picture: { ending: 'mp4', step: request.frames, args: ['-protocol_whitelist', 'pipe', '-f', 'h264', '-r', fps.join('/'), '-i', 'pipe:0', '-c:v', 'copy', '-bsf:v', DESCRIBE, '-f', 'mp4'] },
+        finish: join(aac, ...container),
+      };
       if (request.codec === 'h265') {
         const [preset, crf, cap] = H265[quality];
         return {
           needs: { libx265: 'H.265' },
-          picture: { file: 'picture.mp4', args: [...video('yuv420p', '-c:v', 'libx265', '-preset', preset, '-crf', String(crf), ...capped(cap), '-g', gop, '-x265-params', 'log-level=error', '-tag:v', 'hvc1'), '-f', 'mp4'] },
+          picture: { ending: 'mp4', step, args: [...video('yuv420p', '-c:v', 'libx265', '-preset', preset, '-crf', String(crf), ...capped(cap), '-g', gop, '-x265-params', 'log-level=error', '-tag:v', 'hvc1'), '-f', 'mp4'] },
           // Apple devices only play H.265 with this label.
-          finish: join([], aac, '-tag:v', 'hvc1', ...container),
+          finish: join(aac, '-tag:v', 'hvc1', ...container),
         };
       }
       const [preset, crf, cap] = H264[quality];
       // NV12 is what x264 uses inside, so it is passed on as it is.
       return {
         needs: { libx264: 'H.264' },
-        picture: { file: 'picture.mp4', args: [...video(alpha ? 'yuv420p' : 'nv12', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), ...capped(cap), '-g', gop), '-f', 'mp4'] },
-        finish: join([], aac, ...container),
+        picture: { ending: 'mp4', step, args: [...video(alpha ? 'yuv420p' : 'nv12', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), ...capped(cap), '-g', gop), '-f', 'mp4'] },
+        finish: join(aac, ...container),
       };
     }
     case 'mov': {
       // This encoder is three times as fast as prores_ks. Some programs refuse files that do not name Apple as the maker.
       const encoder = ['-c:v', 'prores_aw', '-profile:v', String(alpha ? 4 : PRORES[quality]), '-vendor', 'apl0'];
       const container = ['-movflags', '+write_colr', '-f', 'mov'];
-      return { needs: { prores_aw: 'ProRes' }, picture: { file: 'picture.mov', args: [...video(alpha ? 'yuva444p10le' : 'yuv422p10le', ...encoder), ...container] }, finish: join([], pcm, ...container) };
+      return { needs: { prores_aw: 'ProRes' }, picture: { ending: 'mov', step, args: [...video(alpha ? 'yuva444p10le' : 'yuv422p10le', ...encoder), ...container] }, finish: join(pcm, ...container) };
     }
     case 'webm': {
       const [deadline, speed, crf] = VP9[quality];
       const encoder = ['-c:v', 'libvpx-vp9', '-deadline', deadline, '-cpu-used', String(speed), '-crf', String(crf), '-b:v', '0', '-row-mt', '1', '-tile-columns', '2', '-g', gop, ...(alpha ? ['-auto-alt-ref', '0'] : [])];
       return {
         needs: { 'libvpx-vp9': 'VP9', libopus: 'Opus' },
-        picture: { file: 'picture.webm', args: [...video(alpha ? 'yuva420p' : 'yuv420p', ...encoder), '-f', 'webm'] },
-        finish: join([], ['-c:a', 'libopus', '-b:a', SOUND[quality]], '-f', 'webm'),
+        picture: { ending: 'webm', step, args: [...video(alpha ? 'yuva420p' : 'yuv420p', ...encoder), '-f', 'webm'] },
+        // Browsers show the transparency only when the file says that it has some, and that went away with the other notes.
+        finish: join(['-c:a', 'libopus', '-b:a', SOUND[quality]], ...(alpha ? ['-metadata:s:v:0', 'alpha_mode=1'] : []), '-f', 'webm'),
       };
     }
     case 'gif': {
@@ -104,18 +116,18 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
       return {
         needs: { gif: 'GIF', ffv1: 'FFV1' },
         // Kept without loss first: a good palette can only be chosen when all frames are known.
-        picture: { file: 'picture.nut', args: [...input, '-vf', `${alpha ? '' : 'scale=in_color_matrix=bt709:in_range=tv,'}format=bgra`, '-c:v', 'ffv1', '-level', '3', '-slices', '4', '-f', 'nut'] },
+        picture: { ending: 'nut', step, args: [...input, '-vf', `${alpha ? '' : 'scale=in_color_matrix=bt709:in_range=tv,'}format=bgra`, '-c:v', 'ffv1', '-level', '3', '-slices', '4', '-f', 'nut'] },
         finish: ({ picture, folder, out }) => [
-          [...fromUs(picture), '-vf', `palettegen=max_colors=${colours}:stats_mode=full:reserve_transparent=1`, '-frames:v', '1', '-f', 'image2', '-update', '1', `${folder}/palette.png`],
-          [...fromUs(picture), ...fromUs(`${folder}/palette.png`), '-lavfi', `paletteuse=dither=${dither}:diff_mode=rectangle:alpha_threshold=128`, '-loop', '0', '-f', 'gif', out],
+          [...fromList(picture), '-vf', `palettegen=max_colors=${colours}:stats_mode=full:reserve_transparent=1`, '-frames:v', '1', '-f', 'image2', '-update', '1', `${folder}/palette.png`],
+          [...fromList(picture), ...fromUs(`${folder}/palette.png`), '-lavfi', `paletteuse=dither=${dither}:diff_mode=rectangle:alpha_threshold=128`, '-loop', '0', '-f', 'gif', out],
         ],
       };
     }
     case 'png':
       return {
         needs: { png: 'PNG' },
-        picture: { file: 'picture.nut', args: [...input, '-vf', alpha ? 'format=rgba' : 'scale=in_color_matrix=bt709:in_range=tv,format=rgb24', '-c:v', 'png', '-f', 'nut'] },
-        finish: ({ picture, out }) => [[...fromUs(picture), '-frames:v', '1', '-c:v', 'copy', '-f', 'image2', '-update', '1', out]],
+        picture: { ending: 'nut', step, args: [...input, '-vf', alpha ? 'format=rgba' : 'scale=in_color_matrix=bt709:in_range=tv,format=rgb24', '-c:v', 'png', '-f', 'nut'] },
+        finish: ({ picture, out }) => [[...fromList(picture), '-frames:v', '1', '-c:v', 'copy', '-f', 'image2', '-update', '1', out]],
       };
     case 'wav':
       return { needs: {}, picture: null, finish: ({ sound: wav, out }) => [[...fromUs(wav!), ...sound(...pcm), ...PLAIN, '-f', 'wav', out]] };

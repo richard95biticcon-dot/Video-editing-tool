@@ -69,11 +69,11 @@ export function missingPictures({ assets }: Pick<Project, 'assets'>, rows: reado
   return { files: missing.filter((v) => !isAddress(v)), addresses: missing.filter(isAddress) };
 }
 
-/** The frame that shows the most of what the table fills: the middle of a clip, when nothing moves in or out. */
+/** The frame that shows the most of what the table fills: the middle of a clip, when nothing moves in or out. On a scene one thing comes after the other, and all of it is there later. */
 export function bestFrame({ tracks }: Pick<Sequence, 'tracks'>, fields: readonly Field[]): number {
   const ids = new Set(fields.flatMap((f) => f.clipIds));
   const clips = tracks.flatMap((t) => t.clips).filter((c) => ids.has(c.id));
-  const middle = (clip: Clip) => Math.floor((clip.start + clipEnd(clip)) / 2);
+  const whole = (clip: Clip) => Math.floor(clip.start + clip.duration * (clip.sequenceId ? 0.8 : 0.5));
   const seen = (frame: number) => clips.filter((c) => c.start <= frame && clipEnd(c) > frame).length;
-  return clips.map(middle).sort((a, b) => seen(b) - seen(a) || a - b)[0] ?? 0;
+  return clips.map(whole).sort((a, b) => seen(b) - seen(a) || a - b)[0] ?? 0;
 }

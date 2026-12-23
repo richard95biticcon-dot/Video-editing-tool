@@ -1,6 +1,6 @@
 import type { ColorGrade, Wheel } from './types';
 
-type LookGrade = Partial<Omit<ColorGrade, 'enabled' | 'curves' | 'bands' | 'lut' | 'lutMix' | 'lift' | 'gamma' | 'gain'>> & { lift?: Partial<Wheel>; gamma?: Partial<Wheel>; gain?: Partial<Wheel> };
+type LookGrade = Partial<Omit<ColorGrade, 'enabled' | 'curves' | 'bands' | 'keep' | 'lut' | 'lutMix' | 'lift' | 'gamma' | 'gain'>> & { lift?: Partial<Wheel>; gamma?: Partial<Wheel>; gain?: Partial<Wheel> };
 
 export interface Look {
   id: string;
