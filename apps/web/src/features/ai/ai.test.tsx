@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -19,11 +19,12 @@ import type {
 } from '@guild/shared/ai';
 import { AI_CREDITS_RULE } from '@guild/shared/ai';
 import { ApiError } from '@/lib/api.ts';
-import { RequireAuth } from '@/lib/auth.tsx';
+import { RequireAuth, useAuth } from '@/lib/auth.tsx';
 import { eventStream, fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import LessonCoach from './LessonCoach.tsx';
 import { aiProblemOf, balanceAfterFailure } from './api.ts';
 import { coachStore, threadMessages, type LiveTurn } from './coachStore.ts';
+import { CreditMeter } from './components/CreditMeter.tsx';
 import AiSettingsPage from './pages/AiSettingsPage.tsx';
 import CoachConversationPage from './pages/CoachConversationPage.tsx';
 import CoachPage from './pages/CoachPage.tsx';
@@ -290,6 +291,37 @@ describe('the coach', () => {
     expect((await screen.findAllByRole('link', { name: /600 AI credits left of 600/ })).length).toBeGreaterThan(0);
     expect(screen.queryByText('You are out of AI credits')).not.toBeInTheDocument();
     expect(box).toBeEnabled();
+  });
+
+  it('does not let a status it already had overwrite a newer balance', async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const { patchUser } = useAuth();
+      const [second, setSecond] = useState(false);
+      return (
+        <>
+          <CreditMeter />
+          <button type="button" onClick={() => patchUser({ aiCredits: 590 })}>
+            a reply was charged
+          </button>
+          <button type="button" onClick={() => setSecond(true)}>
+            open another screen
+          </button>
+          {second ? <CreditMeter className="second" /> : null}
+        </>
+      );
+    }
+    const fetchMock = mockApi({ 'GET /api/auth/me': ok(makeUser({ tier: 'pro', aiCredits: 600 })), 'GET /api/ai/status': ok(statusWith(600)) });
+    renderApp(authed(<Harness />));
+    expect(await screen.findByRole('link', { name: /600 AI credits left of 600/ })).toBeInTheDocument();
+
+    // The balance moved (a charge arrived over the realtime stream); the status in the cache still says 600.
+    await user.click(screen.getByRole('button', { name: 'a reply was charged' }));
+    expect(await screen.findByRole('link', { name: /590 AI credits left of 600/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'open another screen' }));
+    expect(await screen.findAllByRole('link', { name: /590 AI credits left of 600/ })).toHaveLength(2);
+    expect(screen.queryByRole('link', { name: /600 AI credits left of 600/ })).not.toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'GET /api/ai/status')).toHaveLength(1);
   });
 
   it('shows what an empty reply cost and takes it off the balance', async () => {

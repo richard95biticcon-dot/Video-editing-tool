@@ -132,6 +132,64 @@ describe('RealtimeClient', () => {
     expect(statuses).toEqual(['connecting', 'open', 'reconnecting', 'open']);
   });
 
+  it('does not fight other tabs for a stream: a background tab that was replaced waits until it is looked at', async () => {
+    vi.useFakeTimers();
+    const first = controlledStream();
+    const second = controlledStream();
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(first.response).mockResolvedValueOnce(second.response);
+    vi.stubGlobal('fetch', fetchMock);
+    // The member is working in another tab: this one is in the background.
+    const focused = vi.spyOn(document, 'hasFocus').mockReturnValue(false);
+
+    client = new RealtimeClient();
+    const onReconnect = vi.fn();
+    const seen: string[] = [];
+    client.onReconnect(onReconnect);
+    client.subscribe('*', (_data, message) => void seen.push(message.type));
+    client.start();
+    await flush();
+    expect(client.getStatus()).toBe('open');
+
+    // The member opened one tab too many: the server gives this tab's stream to the new one.
+    first.send('stream.replaced', {});
+    first.end();
+    await flush();
+    expect(client.getStatus()).toBe('idle');
+    expect(seen).not.toContain('stream.replaced');
+    // Reconnecting now would only close the next tab's stream, which would reconnect in turn, without end.
+    await vi.advanceTimersByTimeAsync(120_000);
+    window.dispatchEvent(new Event('online'));
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // The member comes back to this tab: it connects again and tells its listeners to catch up.
+    focused.mockReturnValue(true);
+    window.dispatchEvent(new Event('focus'));
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(client.getStatus()).toBe('open');
+    expect(onReconnect).toHaveBeenCalledTimes(1);
+  });
+
+  it('reconnects as usual when the tab in use is the one that was replaced', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const first = controlledStream();
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(first.response).mockResolvedValue(controlledStream().response);
+    vi.stubGlobal('fetch', fetchMock);
+    vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+
+    client = new RealtimeClient();
+    client.start();
+    await flush();
+    first.send('stream.replaced', {});
+    first.end();
+    await flush();
+    expect(client.getStatus()).toBe('reconnecting');
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it('gives up when the server says the session is gone, until started again', async () => {
     vi.useFakeTimers();
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(fail(401, 'unauthorized', 'Sign in to continue'));

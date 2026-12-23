@@ -14,7 +14,7 @@ import { PublicLayout } from './shell/PublicLayout.tsx';
  *
  *   RootLayout
  *   ├─ PublicLayout                    every feature's `publicRoutes`
- *   ├─ /login, /register               the auth screens
+ *   ├─ /login, /register, /reset/:token  the auth screens
  *   ├─ RequireAuth › AppShell          /home, /me and every feature's `routes`
  *   │    ├─ SettingsLayout             …routes under /settings (shared header and tabs)
  *   │    └─ RequireRole moderator      …routes under /admin
@@ -44,6 +44,7 @@ export function buildRoutes(): RouteObject[] {
         { element: <PublicLayout />, children: featurePublicRoutes },
         { path: '/login', element: lazyPage(() => import('./auth/LoginPage.tsx')), handle: { title: 'Sign in' } },
         { path: '/register', element: lazyPage(() => import('./auth/RegisterPage.tsx')), handle: { title: 'Create your account' } },
+        { path: '/reset/:token', element: lazyPage(() => import('./auth/ResetPasswordPage.tsx')), handle: { title: 'Reset your password' } },
         {
           element: (
             <RequireAuth>

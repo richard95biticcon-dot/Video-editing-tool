@@ -41,15 +41,10 @@ export function createAiModule(options: AiModuleOptions = {}): ServerModule {
 
       ctx.features.set('ai', () => service.platformKey() !== null);
 
-      // A new plan applies at once, and this module alone decides what it adds to the balance. It does so one
-      // step after the event, when the module that changed the plan has finished what it was doing: whatever
-      // that module wrote to the balance itself has then been announced below and taken back.
-      ctx.bus.on('tier.changed', async ({ userId, from }) => {
-        await Promise.resolve();
-        service.onTierChanged(userId, from);
-      });
+      // A new plan applies at once, and this module alone decides what it adds to the balance.
+      ctx.bus.on('tier.changed', ({ userId, from }) => service.onTierChanged(userId, from));
       // A balance changed by another module: an admin's correction goes into the member's ledger, credits
-      // added along with a plan change are taken back (see `recordOutsideChange`).
+      // added along with a plan change are replaced by this module's own decision (see `recordOutsideChange`).
       ctx.bus.on('credits.adjusted', (event) => service.recordOutsideChange(event));
       // A closed account keeps nothing that was the member's own: their API key, their conversations with
       // the coach and their tool results go. Usage and ledger rows stay; they are the community's accounts.

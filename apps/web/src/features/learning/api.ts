@@ -208,10 +208,10 @@ const withProgress = (detail: LessonDetail, progress: LessonProgress): LessonDet
 
 /**
  * The server announces a change on every open stream of the member, the tab that made the change included.
- * That tab has already updated its cache from the response, so the announcement of its own write is let pass:
- * one per write, expected from the moment the request leaves until a little after it returns (the announcement
- * and the response travel on different connections and arrive in either order). Not every write is announced
- * (a second completion is not), which is why an expectation expires.
+ * That tab has already updated its cache from the response, so it does nothing for the announcement of its own
+ * write: one per write, expected from the moment the request leaves until a little after it returns (the
+ * announcement and the response travel on different connections and arrive in either order). Not every write
+ * is announced (a second completion is not), which is why an expectation expires.
  */
 type OwnWrite = LearningProgressMessage['state'] | 'bookmark' | 'note';
 

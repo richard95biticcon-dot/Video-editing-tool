@@ -225,10 +225,18 @@ describe('reports and the moderation queue', () => {
     expect((await mod.post(`/api/admin/reports/${postReport}/resolve`, { action: 'member_warned' })).status).toBe(409);
     expect((await mod.post(`/api/admin/reports/${postReport}/dismiss`, {})).status).toBe(409);
 
+    // A comment also goes when the author of its post deletes the post. That member is not staff: they are
+    // not named as the one who closed the report, and nothing is written to the audit log in their name.
+    await grace.post('/api/reports', { targetType: 'comment', targetId: 'comment_10', reason: 'Rude' });
+    t.ctx.bus.emit('comment.deleted', { commentId: 'comment_10', postId: 'post_3', authorId: ada.id, deletedBy: author.id });
+    const [swept] = (await mod.get<Page<Report>>('/api/admin/reports', { query: { status: 'resolved' } })).data.items;
+    expect(swept).toMatchObject({ targetId: 'comment_10', closedBy: null, note: 'Closed automatically: the comment was deleted together with its post.' });
+    expect((await auditOf(boss, { action: 'admin.report_resolved' }))[0]).toMatchObject({ actor: null, actorName: 'System' });
+
     // Deleting something nobody reported, or reported and already closed, writes nothing.
     t.ctx.bus.emit('post.deleted', { postId: 'post_1', authorId: author.id, deletedBy: mod.id });
     t.ctx.bus.emit('post.deleted', { postId: 'post_77', authorId: author.id, deletedBy: author.id });
-    expect(await auditOf(boss, { action: 'admin.report_resolved' })).toHaveLength(2);
+    expect(await auditOf(boss, { action: 'admin.report_resolved' })).toHaveLength(3);
   });
 
   it('resolves the reports about a member who closes their account', async () => {

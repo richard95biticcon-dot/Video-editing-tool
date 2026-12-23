@@ -293,6 +293,17 @@ try {
 
     await community.stop();
     stops.pop();
+
+    // The community is down: the same build has nowhere else to go, and says so without offering one.
+    const down = await launch(pinnedProfile);
+    open.push(down);
+    const downPage = await windowAt(down, /^app:\/\/shell\/error\.html/);
+    await downPage.getByRole('heading', { level: 1, name: `Cannot reach ${new URL(community.url).host}` }).waitFor();
+    await downPage.getByRole('button', { name: 'Try again' }).waitFor();
+    assert.equal(await downPage.getByRole('button', { name: 'Connection settings' }).count(), 0, 'no connection settings to offer');
+    pass('when that community cannot be reached, the app offers to try again and nothing else');
+    await down.close();
+    open.pop();
   }
 
   if (only !== 'community') {

@@ -22,6 +22,7 @@ export function PublicLayout() {
   const location = useLocation();
   const handle = useRouteHandle();
   const registrationOpen = config.data?.registrationOpen ?? true;
+  const supportEmail = config.data?.supportEmail || BRAND.supportEmail;
 
   const page = (
     <ErrorBoundary resetKey={location.pathname}>
@@ -92,7 +93,7 @@ export function PublicLayout() {
             </ul>
           </nav>
           <p className="text-caption text-faint md:col-span-2">
-            © {new Date().getFullYear()} {BRAND.legalName}. Questions? <a className="underline underline-offset-2 hover:text-fg" href={`mailto:${BRAND.supportEmail}`}>{BRAND.supportEmail}</a>
+            © {new Date().getFullYear()} {BRAND.legalName}. Questions? <a className="underline underline-offset-2 hover:text-fg" href={`mailto:${supportEmail}`}>{supportEmail}</a>
           </p>
         </div>
       </footer>

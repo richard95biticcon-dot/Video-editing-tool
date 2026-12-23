@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router-dom';
+import { useConfig } from '@/lib/config.ts';
 import { setRouteTitle } from '@/lib/title.ts';
 import { PageLoader } from '@/ui';
 import type { RouteHandle } from './feature.tsx';
@@ -31,6 +32,8 @@ function RouteTitle() {
 
 /** The root route: everything that must exist exactly once, around every page. */
 export function RootLayout() {
+  // Loaded here, for every page: links that members copy (shareUrl) need the community's public address.
+  useConfig();
   return (
     <>
       <RouteTitle />

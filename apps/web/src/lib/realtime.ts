@@ -8,6 +8,7 @@ import { ApiError, openStream, readServerSentEvents } from './api.ts';
  * The stream is read with fetch (not EventSource) so it carries the same headers as every other
  * request: the client header and, in native shells, the bearer token. The AuthProvider starts it
  * when a member signs in and stops it when they sign out; it reconnects by itself with backoff.
+ * A background tab whose stream the server gave to a newer tab waits until it is looked at again.
  *
  *   useRealtime<NotificationPayload>('notification.new', (data) => { ... });
  *   useRealtime('message.*', () => queryClient.invalidateQueries({ queryKey: ['messaging'] }));
@@ -23,6 +24,16 @@ const MAX_DELAY_MS = 30_000;
 const STABLE_AFTER_MS = 10_000;
 /** No bytes (not even a keep-alive comment) for this long means the connection is dead. */
 const SILENCE_TIMEOUT_MS = 90_000;
+/**
+ * The server's last word on a stream it closed to make room for a newer one: a member may hold only a few
+ * streams (each tab has one, and a browser has only six connections per site for everything).
+ */
+const STREAM_REPLACED = 'stream.replaced';
+
+/** True when this tab is the one the member is looking at and working in. */
+function inUse(): boolean {
+  return typeof document === 'undefined' || (document.visibilityState === 'visible' && document.hasFocus());
+}
 
 function matches(pattern: string, type: string): boolean {
   if (pattern === '*' || pattern === type) return true;
@@ -54,6 +65,12 @@ export class RealtimeClient {
   private silenceTimer: ReturnType<typeof setTimeout> | null = null;
   private attempt = 0;
   private everOpened = false;
+  /**
+   * Set when the server closed this tab's stream in favour of a newer one while the tab was in the
+   * background. Reconnecting then would only push out the next tab, which would reconnect and push out
+   * another, without end: the tab waits until the member comes back to it.
+   */
+  private parked = false;
   private readonly handlers = new Map<string, Set<RealtimeHandler>>();
   private readonly statusListeners = new Set<() => void>();
   private readonly reconnectListeners = new Set<() => void>();
@@ -64,7 +81,10 @@ export class RealtimeClient {
     this.wanted = true;
     this.attempt = 0;
     this.everOpened = false;
+    this.parked = false;
     window.addEventListener('online', this.handleOnline);
+    window.addEventListener('focus', this.handleReturn);
+    document.addEventListener('visibilitychange', this.handleReturn);
     void this.connect();
   }
 
@@ -72,7 +92,10 @@ export class RealtimeClient {
   stop(): void {
     if (!this.wanted) return;
     this.wanted = false;
+    this.parked = false;
     window.removeEventListener('online', this.handleOnline);
+    window.removeEventListener('focus', this.handleReturn);
+    document.removeEventListener('visibilitychange', this.handleReturn);
     this.clearTimers();
     this.controller?.abort();
     this.controller = null;
@@ -133,8 +156,16 @@ export class RealtimeClient {
     this.silenceTimer = null;
   }
 
+  /** The member came back to a tab whose stream was given to a newer one: connect again and catch up. */
+  private readonly handleReturn = (): void => {
+    if (!this.wanted || !this.parked || document.visibilityState !== 'visible') return;
+    this.parked = false;
+    this.attempt = 0;
+    void this.connect();
+  };
+
   private readonly handleOnline = (): void => {
-    if (!this.wanted || this.status === 'open' || this.status === 'connecting') return;
+    if (!this.wanted || this.parked || this.status === 'open' || this.status === 'connecting') return;
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.retryTimer = null;
     void this.connect();
@@ -152,6 +183,7 @@ export class RealtimeClient {
     this.setStatus(this.everOpened || this.attempt > 0 ? 'reconnecting' : 'connecting');
 
     let openedAt = 0;
+    let replaced = false;
     try {
       const response = await openStream(STREAM_PATH, { signal: controller.signal });
       openedAt = Date.now();
@@ -163,7 +195,8 @@ export class RealtimeClient {
       this.armSilenceTimer(controller);
       for await (const event of readServerSentEvents(response, () => this.armSilenceTimer(controller))) {
         const message = decodeRealtimeEvent(event.event, event.data);
-        if (message) this.dispatch(message);
+        if (message?.type === STREAM_REPLACED) replaced = true;
+        else if (message) this.dispatch(message);
       }
     } catch (error) {
       // Signed out (or the session expired): reconnecting cannot succeed until the next sign-in.
@@ -179,6 +212,11 @@ export class RealtimeClient {
     if (!this.wanted || this.controller !== controller) return;
     this.controller = null;
     if (openedAt && Date.now() - openedAt >= STABLE_AFTER_MS) this.attempt = 0;
+    if (replaced && !inUse()) {
+      this.parked = true;
+      this.setStatus('idle');
+      return;
+    }
     this.scheduleReconnect();
   }
 

@@ -118,6 +118,15 @@ describe('Avatar', () => {
   });
 });
 
+describe('Avatar pictures', () => {
+  it('are requested without a referrer, so the host of the picture never learns which page showed it', () => {
+    const { container } = render(<Avatar name="Ada Lovelace" src="https://pictures.example/ada.png" />);
+    const image = container.querySelector('img');
+    expect(image).toHaveAttribute('src', 'https://pictures.example/ada.png');
+    expect(image).toHaveAttribute('referrerpolicy', 'no-referrer');
+  });
+});
+
 describe('ProgressBar', () => {
   it('exposes its value to assistive technology and clamps it', () => {
     render(<ProgressBar value={7} max={5} label="Lessons this week" valueText="5 of 5" />);
@@ -190,6 +199,29 @@ describe('Markdown', () => {
     expect(screen.getByRole('link', { name: 'in' })).not.toHaveAttribute('target');
     expect(screen.queryByRole('link', { name: 'bad' })).not.toBeInTheDocument();
     expect(document.querySelector('a[href^="javascript"]')).toBeNull();
+  });
+
+  it('never loads a picture from another server: it becomes a link the reader may follow', async () => {
+    const source = [
+      '![a tracking pixel](https://their-server.example/p.png?post=123)',
+      '![](//their-server.example/q.png)',
+      '![our own chart](/media/chart.png)',
+      `![same origin](${window.location.origin}/media/full.png)`,
+    ].join('\n\n');
+    const { container } = render(
+      <MemoryRouter>
+        <Markdown>{source}</Markdown>
+      </MemoryRouter>,
+    );
+    const link = await screen.findByRole('link', { name: /Image: a tracking pixel/ });
+    expect(link).toHaveAttribute('href', 'https://their-server.example/p.png?post=123');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer nofollow');
+    expect(screen.getByRole('link', { name: /^Image\s*\(opens in a new tab\)$/ })).toHaveAttribute('href', '//their-server.example/q.png');
+    // Only the pictures the app hosts itself are requested.
+    const loaded = [...container.querySelectorAll('img')].map((image) => image.getAttribute('src'));
+    expect(loaded).toEqual(['/media/chart.png', `${window.location.origin}/media/full.png`]);
+    expect(container.innerHTML).not.toMatch(/<img[^>]+their-server/);
   });
 
   it('gives code blocks a copy button that copies the code', async () => {

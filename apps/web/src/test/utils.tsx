@@ -122,6 +122,9 @@ export function makeConfig(overrides: Partial<PublicConfig> = {}): PublicConfig 
     inviteOnly: false,
     features: { ai: false, billing: false },
     library: { tracks: 2, lessons: 10 },
+    publicUrl: null,
+    supportEmail: 'support@example.com',
+    legal: { terms: false, privacy: false },
     ...overrides,
   };
 }

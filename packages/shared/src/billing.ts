@@ -26,6 +26,10 @@ import { TIERS, type Tier } from './core.ts';
  *
  * When Stripe is not configured, checkout, confirm, portal and the webhook answer `billing_not_configured`
  * (503). Codes and grants work without Stripe. Every tier change is announced as `tier.changed`.
+ *
+ * A member who cannot sign in cannot cancel, so the server does it: within a minute of a suspension the
+ * member's subscription is set to end with the period already paid for, and the subscription of a closed
+ * account (`user.deleted`) is cancelled at once. Both are written to the audit log, as is a failure to do so.
  */
 
 // ---------------------------------------------------------------------------

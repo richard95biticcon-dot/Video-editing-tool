@@ -1,9 +1,13 @@
 // Checks the installable-app behaviour of a running production build in a real browser (Playwright's Chromium):
 //
+//   node apps/web/src/platform/tooling/verify-pwa.mjs --serve [--content=<library folder>]
 //   node apps/web/src/platform/tooling/verify-pwa.mjs --url=http://localhost:8787 [--lesson=/learn/<track>/<slug>]
 //                                                     [--web-dist=apps/web/dist] [--screenshots=<folder>]
 //
-// It registers a throw-away member on that server, so point it at a development or test instance.
+// --serve starts the production build itself (apps/server/dist/server.mjs hosting apps/web/dist, after
+// "npm run build") on a free loopback port with a throw-away database, and stops it afterwards. This is what
+// CI runs. With --url it checks a server that is already running; it registers a throw-away member there, so
+// point it at a development or test instance.
 //
 //   manifest      served, complete, and every icon it names exists with the stated size
 //   offline       the service worker takes control on the first visit; with the network cut, a reload still
@@ -14,16 +18,75 @@
 //   updates       (with --web-dist) after a new build, the "new version" prompt appears and applying it reloads
 //                 the page under the new worker
 import assert from 'node:assert/strict';
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const option = (name) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
-const base = (option('url') ?? '').replace(/\/+$/, '');
-if (!base) {
-  console.error('Usage: node verify-pwa.mjs --url=http://localhost:8787 [--lesson=/learn/<track>/<slug>] [--web-dist=<folder>] [--screenshots=<folder>]');
+const serve = process.argv.includes('--serve');
+if (serve === Boolean(option('url'))) {
+  console.error(
+    'Usage: node verify-pwa.mjs --serve [--content=<folder>] | --url=http://localhost:8787  [--lesson=/learn/<track>/<slug>] [--web-dist=<folder>] [--screenshots=<folder>]',
+  );
   process.exit(2);
 }
+
+/** The throw-away member this check signs up. */
+const email = `pwa-check-${Date.now()}@example.com`;
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..');
+
+/** A free loopback port: bound once to learn the number, then released. */
+const freePort = () =>
+  new Promise((done, fail) => {
+    const probe = createServer();
+    probe.once('error', fail);
+    probe.listen(0, '127.0.0.1', () => {
+      const { port } = probe.address();
+      probe.close(() => done(port));
+    });
+  });
+
+/** --serve: the production build on a free port, as a hosted community runs it, with nothing kept afterwards. */
+async function startBuiltServer() {
+  const bundle = join(repo, 'apps', 'server', 'dist', 'server.mjs');
+  const builtWeb = join(repo, 'apps', 'web', 'dist');
+  if (!existsSync(bundle) || !existsSync(join(builtWeb, 'index.html'))) {
+    console.error('--serve checks the production build. Run "npm run build" first.');
+    process.exit(2);
+  }
+  const workDir = mkdtempSync(join(tmpdir(), 'guild-pwa-check-'));
+  const port = await freePort();
+  const { startServer } = await import(pathToFileURL(bundle).href);
+  const running = await startServer({
+    // No environment and no .env: only what is listed here.
+    processEnv: {},
+    env: 'production',
+    appSecret: randomBytes(48).toString('base64'),
+    host: '127.0.0.1',
+    port,
+    publicUrl: `http://localhost:${port}`,
+    dataDir: join(workDir, 'data'),
+    contentDir: resolve(option('content') ?? join(repo, 'content')),
+    webDist: builtWeb,
+    // A hosted server lets only its owner create the first account: that is this check's member.
+    adminEmail: email,
+    logLevel: 'warn',
+  });
+  return {
+    url: `http://localhost:${port}`,
+    async stop() {
+      await running.stop().catch(() => undefined);
+      rmSync(workDir, { recursive: true, force: true });
+    },
+  };
+}
+
+const served = serve ? await startBuiltServer() : null;
+const base = served ? served.url : option('url').replace(/\/+$/, '');
 const webDist = option('web-dist') ? resolve(option('web-dist')) : null;
 const screenshots = option('screenshots') ? resolve(option('screenshots')) : null;
 if (screenshots) mkdirSync(screenshots, { recursive: true });
@@ -86,7 +149,6 @@ try {
 
   // ------------------------------------------------------------------------------------------------------
   step('Offline');
-  const email = `pwa-check-${Date.now()}@example.com`;
   const registered = await context.request.post(`${base}/api/auth/register`, {
     headers: { 'X-Guild-Client': 'web' },
     data: { name: 'PWA Check', email, password: 'correct-horse-battery-staple' },
@@ -234,6 +296,7 @@ try {
   console.error(`\nFAILED: ${error instanceof Error ? error.stack : error}`);
 } finally {
   await browser.close();
+  await served?.stop();
 }
 console.log(failed ? '\nPWA check failed.' : '\nPWA check passed.');
 process.exit(failed ? 1 : 0);

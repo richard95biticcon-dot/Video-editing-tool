@@ -178,7 +178,7 @@ describe('/pricing', () => {
     expect(row('Lessons in every track')).toEqual(['Module 1', 'All', 'All']);
     expect(row('AI coach credits every month')).toEqual(['25', '600', '3,000']);
     expect(row('AI coach on your own API key')).toEqual(['Yes', 'Yes', 'Yes']);
-    expect(row('AI tools')).toEqual(['Own key only', 'Included', 'Included']);
+    expect(row('AI tools')).toEqual(['Own key only', 'Yes', 'Yes']);
     expect(row('Direct messages')).toEqual(['Reply only', 'Start and reply', 'Start and reply']);
     expect(row('Open community spaces and live events')).toEqual(['Yes', 'Yes', 'Yes']);
     expect(row('Spaces and events the team reserves for a plan')).toEqual(['None', 'Pro', 'Pro and Elite']);

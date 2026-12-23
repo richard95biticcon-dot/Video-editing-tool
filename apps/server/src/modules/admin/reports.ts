@@ -272,12 +272,19 @@ export function registerReportRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
   };
 
   const contentDeleted = (targetType: 'post' | 'comment', targetId: string, authorId: string, deletedBy: string): void => {
+    const thing = TARGET_NAMES[targetType];
     if (deletedBy === authorId) {
-      closeOpenReports(targetType, targetId, 'content_removed', `the author deleted the ${TARGET_NAMES[targetType]}`, null);
+      closeOpenReports(targetType, targetId, 'content_removed', `the author deleted the ${thing}`, null);
       return;
     }
+    // Only a member of the team is named as the one who closed the reports. Anyone else who caused the
+    // deletion did so from their own side (a comment goes when the author of its post deletes the post).
     const remover = users.getById(deletedBy);
-    closeOpenReports(targetType, targetId, 'content_removed', `${remover ? remover.name : 'a member of the team'} removed the ${TARGET_NAMES[targetType]}`, remover);
+    if (remover && remover.role !== 'member') {
+      closeOpenReports(targetType, targetId, 'content_removed', `${remover.name} removed the ${thing}`, remover);
+      return;
+    }
+    closeOpenReports(targetType, targetId, 'content_removed', targetType === 'comment' ? 'the comment was deleted together with its post' : 'the post was deleted', null);
   };
 
   bus.on('post.deleted', ({ postId, authorId, deletedBy }) => contentDeleted('post', postId, authorId, deletedBy));

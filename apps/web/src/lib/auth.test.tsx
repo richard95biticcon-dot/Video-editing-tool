@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import LoginPage from '@/app/auth/LoginPage.tsx';
 import RegisterPage from '@/app/auth/RegisterPage.tsx';
+import ResetPasswordPage from '@/app/auth/ResetPasswordPage.tsx';
 import { fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
 import { getAuthToken } from './api.ts';
 import { RequireAuth, RequireRole, RequireTier, postAuthPath, safeNextPath, useAuth, useMe } from './auth.tsx';
@@ -107,7 +108,7 @@ describe('AuthProvider', () => {
     setAuthToken('device-token-1234567890');
     let online = false;
     const fetchMock = mockApi({
-      'GET /api/auth/me': ({ headers }) => (headers.get('Authorization') ? ok(makeUser()) : SIGNED_OUT),
+      'GET /api/auth/me': ({ headers }) => (headers.get('Authorization') ? ok(makeUser()) : SIGNED_OUT.clone()),
       'POST /api/auth/logout': () => (online ? ok({}) : Promise.reject(new TypeError('Failed to fetch'))),
     });
     const first = renderApp(<Probe />);
@@ -325,6 +326,21 @@ describe('sign-in screen', () => {
     expect(getAuthToken()).toBe('tok_native');
   });
 
+  it('tells a member who forgot their password how recovery really works, with the community’s own address', async () => {
+    mockApi({ 'GET /api/auth/me': SIGNED_OUT, 'GET /api/config': ok(makeConfig({ supportEmail: 'help@guild.example' })) });
+    renderApp(<LoginPage />, { path: '/login', routes: landings });
+    const toggle = await screen.findByRole('button', { name: 'Forgot your password?' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/does not send email/)).not.toBeVisible();
+
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const help = screen.getByText(/does not send email/);
+    expect(help).toBeVisible();
+    expect(help).toHaveTextContent(/An admin of this community can issue you a one-time reset link, valid for 24 hours/);
+    expect(await screen.findByRole('link', { name: 'help@guild.example' })).toHaveAttribute('href', 'mailto:help@guild.example');
+  });
+
   it('skips the screen for a visitor who is already signed in', async () => {
     mockApi({ 'GET /api/auth/me': ok(makeUser()), 'GET /api/config': ok(makeConfig()) });
     renderApp(<LoginPage />, { path: '/login', routes: landings });
@@ -427,3 +443,181 @@ describe('sign-up screen', () => {
     expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
   });
 });
+
+describe('sign-up screen, the rest', () => {
+  const fill = async () => {
+    await userEvent.type(await screen.findByLabelText('Name'), 'Ada Lovelace');
+    await userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
+    await userEvent.type(screen.getByLabelText('Password'), 'correct horse');
+  };
+
+  it('shows why a used-up invite link failed, next to a field the visitor can clear to join without it', async () => {
+    const fetchMock = mockApi({
+      'GET /api/auth/me': SIGNED_OUT,
+      'GET /api/config': ok(makeConfig()),
+      'POST /api/auth/register': ({ body }) =>
+        (body as { inviteCode?: string }).inviteCode
+          ? fail(403, 'forbidden', 'That invite code has no uses left')
+          : ok({ user: makeUser({ onboarded: false }), token: 't' }),
+    });
+    renderApp(<RegisterPage />, { path: '/register?invite=GUILD-6BS3-388A', routes: landings });
+    await fill();
+    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+
+    const invite = screen.getByRole('textbox', { name: /^Invite code/ });
+    await waitFor(() => expect(invite).toHaveAccessibleDescription(/That invite code has no uses left/));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Create account' })).toBeEnabled());
+
+    await userEvent.clear(invite);
+    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(await screen.findByText('welcome page')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'POST /api/auth/register')[1]?.body).toEqual({ name: 'Ada Lovelace', email: 'ada@example.com', password: 'correct horse' });
+  });
+
+  it('gives an invite error a place even when the page did not know an invite was needed', async () => {
+    // The page loaded while registration was open; an admin switched to invitations before the form was sent.
+    mockApi({
+      'GET /api/auth/me': SIGNED_OUT,
+      'GET /api/config': ok(makeConfig()),
+      'POST /api/auth/register': fail(403, 'forbidden', 'A valid invite code is needed to join'),
+    });
+    renderApp(<RegisterPage />, { path: '/register', routes: landings });
+    await fill();
+    expect(screen.queryByRole('textbox', { name: /^Invite code/ })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    const invite = await screen.findByRole('textbox', { name: /^Invite code/ });
+    expect(invite).toHaveAccessibleDescription(/A valid invite code is needed to join/);
+  });
+
+  it('asks the first account of a hosted server for the setup code, prefilled from the link in the server log', async () => {
+    const fetchMock = mockApi({
+      'GET /api/auth/me': SIGNED_OUT,
+      'GET /api/config': ok(makeConfig({ setupRequired: true })),
+      'POST /api/auth/register': ({ body }) =>
+        (body as { setupCode?: string }).setupCode === 'K7QF-2M9X-HTRC'
+          ? ok({ user: makeUser({ onboarded: false, role: 'admin' }), token: 't' })
+          : fail(403, 'forbidden', 'That setup code is not right. Copy it from the server log.', { field: 'setupCode', fields: { setupCode: 'That setup code is not right. Copy it from the server log.' } }),
+    });
+    renderApp(<RegisterPage />, { path: '/register?setup=K7QF-2M9X-HTRC', routes: landings });
+    const code = await screen.findByLabelText('Setup code');
+    expect(code).toHaveValue('K7QF-2M9X-HTRC');
+    expect(screen.getByText(/The account you create now becomes its admin/)).toBeInTheDocument();
+
+    await fill();
+    await userEvent.clear(code);
+    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(screen.getByText('Enter the setup code from the server log')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'POST /api/auth/register')).toHaveLength(0);
+
+    await userEvent.type(code, 'WRONG-CODE');
+    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await waitFor(() => expect(code).toHaveAccessibleDescription(/That setup code is not right/));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Create account' })).toBeEnabled());
+
+    await userEvent.clear(code);
+    await userEvent.type(code, 'K7QF-2M9X-HTRC');
+    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(await screen.findByText('welcome page')).toBeInTheDocument();
+  });
+
+  it('has no setup field on a server that is already set up', async () => {
+    mockApi({ 'GET /api/auth/me': SIGNED_OUT, 'GET /api/config': ok(makeConfig()) });
+    renderApp(<RegisterPage />, { path: '/register?setup=K7QF-2M9X-HTRC', routes: landings });
+    await screen.findByLabelText('Name');
+    expect(screen.queryByLabelText('Setup code')).not.toBeInTheDocument();
+  });
+
+  it('asks a new member to agree only to documents that exist', async () => {
+    mockApi({ 'GET /api/auth/me': SIGNED_OUT, 'GET /api/config': ok(makeConfig()) });
+    const first = renderApp(<RegisterPage />, { path: '/register', routes: landings });
+    const agreement = (await screen.findByText(/By creating an account you agree to/)).closest('p');
+    expect(agreement).toHaveTextContent('By creating an account you agree to the Community Guidelines.');
+    expect(screen.queryByRole('link', { name: 'Terms' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Privacy Policy' })).not.toBeInTheDocument();
+    first.unmount();
+
+    mockApi({ 'GET /api/auth/me': SIGNED_OUT, 'GET /api/config': ok(makeConfig({ legal: { terms: true, privacy: false } })) });
+    const second = renderApp(<RegisterPage />, { path: '/register', routes: landings });
+    expect((await screen.findByText(/By creating an account you agree to/)).closest('p')).toHaveTextContent(
+      'By creating an account you agree to the Terms and the Community Guidelines.',
+    );
+    second.unmount();
+
+    mockApi({ 'GET /api/auth/me': SIGNED_OUT, 'GET /api/config': ok(makeConfig({ legal: { terms: true, privacy: true } })) });
+    renderApp(<RegisterPage />, { path: '/register', routes: landings });
+    expect((await screen.findByText(/By creating an account you agree to/)).closest('p')).toHaveTextContent(
+      'By creating an account you agree to the Terms, the Privacy Policy and the Community Guidelines.',
+    );
+    expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms');
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
+  });
+});
+
+describe('password reset screen', () => {
+  const TOKEN = 'a-one-time-token-a-one-time-token-0123456789';
+  const open = () => renderApp(<ResetPasswordPage />, { path: `/reset/${TOKEN}`, route: '/reset/:token', routes: [{ path: '/login', element: <p>login page</p> }] });
+
+  it('lets the member choose a new password with a valid link, then sends them to sign in', async () => {
+    const fetchMock = mockApi({
+      'GET /api/auth/me': SIGNED_OUT,
+      'GET /api/config': ok(makeConfig()),
+      [`GET /api/auth/reset/${TOKEN}`]: ok({ valid: true }),
+      'POST /api/auth/reset': ok({}),
+    });
+    open();
+    const password = await screen.findByLabelText('New password');
+    await userEvent.type(password, 'short');
+    await userEvent.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(screen.getByText('Use at least 8 characters')).toBeInTheDocument();
+
+    await userEvent.clear(password);
+    await userEvent.type(password, 'a-brand-new-password');
+    await userEvent.type(screen.getByLabelText('Repeat the new password'), 'a-brand-new-passwor');
+    await userEvent.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(screen.getByText('The two passwords are not the same')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'POST /api/auth/reset')).toHaveLength(0);
+
+    await userEvent.type(screen.getByLabelText('Repeat the new password'), 'd');
+    await userEvent.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(await screen.findByRole('heading', { name: 'Your password has been changed' })).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'POST /api/auth/reset')[0]?.body).toEqual({ token: TOKEN, newPassword: 'a-brand-new-password' });
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+
+    await userEvent.click(screen.getByRole('link', { name: 'Sign in' }));
+    expect(await screen.findByText('login page')).toBeInTheDocument();
+  });
+
+  it('says so when the link was used or has expired, and how to get a new one', async () => {
+    mockApi({
+      'GET /api/auth/me': SIGNED_OUT,
+      'GET /api/config': ok(makeConfig({ supportEmail: 'help@guild.example' })),
+      [`GET /api/auth/reset/${TOKEN}`]: ok({ valid: false }),
+    });
+    open();
+    expect(await screen.findByRole('heading', { name: 'This reset link no longer works' })).toBeInTheDocument();
+    expect(screen.getByText(/works once and for 24 hours/)).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'help@guild.example' })).toHaveAttribute('href', 'mailto:help@guild.example');
+    expect(screen.queryByLabelText('New password')).not.toBeInTheDocument();
+  });
+
+  it('handles a link that stops working while the form is open, and a server that cannot be reached', async () => {
+    mockApi({
+      'GET /api/auth/me': SIGNED_OUT,
+      'GET /api/config': ok(makeConfig()),
+      [`GET /api/auth/reset/${TOKEN}`]: ok({ valid: true }),
+      'POST /api/auth/reset': fail(400, 'bad_request', 'This reset link is not valid any more.', [{ path: ['token'], message: 'This reset link is not valid any more', code: 'custom' }]),
+    });
+    const first = open();
+    await userEvent.type(await screen.findByLabelText('New password'), 'a-brand-new-password');
+    await userEvent.type(screen.getByLabelText('Repeat the new password'), 'a-brand-new-password');
+    await userEvent.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(await screen.findByRole('heading', { name: 'This reset link no longer works' })).toBeInTheDocument();
+    first.unmount();
+
+    mockApi({ 'GET /api/auth/me': SIGNED_OUT, 'GET /api/config': ok(makeConfig()), [`GET /api/auth/reset/${TOKEN}`]: fail(429, 'rate_limited', 'Too many attempts. Please wait a few minutes and try again.') });
+    open();
+    expect(await screen.findByText('We could not check this link')).toBeInTheDocument();
+    expect(screen.getByText(/Too many attempts/)).toBeInTheDocument();
+  });
+});
+

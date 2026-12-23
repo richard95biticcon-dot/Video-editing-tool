@@ -1,11 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import type { Me, Page } from '@guild/shared';
+import { BRAND, type Me, type Page, type PublicConfig, type SiteSettings } from '@guild/shared';
 import type { AdminMember, AdminMemberDetail, AdminOverview, AuditEntry, ContentHealth, PlatformSettings, Report } from '@guild/shared/admin';
-import type { AdminMembership, InviteCode } from '@guild/shared/billing';
+import type { AdminMembership, InviteCode, PriceReport } from '@guild/shared/billing';
 import { RequireAuth } from '@/lib/auth.tsx';
-import { fail, makeUser, mockApi, ok, renderApp, requestsTo, type MockRoute } from '@/test/utils.tsx';
+import { fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo, type MockRoute } from '@/test/utils.tsx';
 import { humanize } from './labels.ts';
 import AdminPage from './pages/AdminPage.tsx';
 
@@ -59,7 +59,7 @@ const SETTINGS: PlatformSettings = {
 
 const OVERVIEW: AdminOverview = {
   generatedAt: '2026-03-10T10:00:00.000Z',
-  members: { total: 40, byTier: { free: 30, pro: 8, elite: 2 }, byRole: { member: 37, moderator: 2, admin: 1 }, suspended: 1, onboarded: 35, activeLast7Days: 20, online: 3 },
+  members: { total: 40, byTier: { free: 30, pro: 8, elite: 2 }, byRole: { member: 37, moderator: 2, admin: 1 }, suspended: 1, closed: 4, onboarded: 35, activeLast7Days: 20, online: 3 },
   signups: [
     { date: '2026-03-04', count: 0 },
     { date: '2026-03-05', count: 2 },
@@ -219,7 +219,12 @@ describe('admin console', () => {
         endsAt: null,
         tierAfterEnd: null,
         paymentIssue: false,
-        billing: { configured: false, prices: { pro: { month: false, year: false }, elite: { month: false, year: false } }, portal: false },
+        billing: {
+          configured: false,
+          prices: { pro: { month: false, year: false }, elite: { month: false, year: false } },
+          amounts: { pro: { month: { amount: 49, currency: 'usd' }, year: { amount: 468, currency: 'usd' } }, elite: { month: { amount: 149, currency: 'usd' }, year: { amount: 1428, currency: 'usd' } } },
+          portal: false,
+        },
       },
       subscriptions: [],
       grants: [],
@@ -261,6 +266,221 @@ describe('admin console', () => {
     expect(await screen.findByText('In force')).toBeInTheDocument();
     expect(screen.getByText(/“Conference speaker”/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Revoke' })).toBeInTheDocument();
+  });
+
+  const DETAIL: AdminMemberDetail = {
+    ...makeMember(),
+    headline: '',
+    bio: '',
+    streak: 0,
+    business: { businessName: '', industry: '', audience: '', offer: '', stage: '', goals: '' },
+    sessions: [],
+    reports: { against: 0, openAgainst: 0, filed: 0 },
+    history: [],
+  };
+
+  it('creates a one-time password reset link for the admin to pass on, and corrects an email address', async () => {
+    let detail = DETAIL;
+    const { fetchMock, user } = renderAdmin('/admin/members/u_grace', admin, {
+      'GET /api/admin/members/u_grace': () => ok(detail),
+      'POST /api/users/u_grace/password-reset': ok({ url: 'https://guild.test/reset/tok_0123456789abcdefghij', expiresAt: '2026-03-11T10:00:00.000Z' }),
+      'PATCH /api/users/u_grace/email': ({ body }) => {
+        const { email } = body as { email: string };
+        if (email === 'taken@example.com') return fail(409, 'conflict', 'An account with this email already exists', { field: 'email', fields: { email: 'An account with this email already exists' } });
+        detail = { ...detail, email };
+        return ok({ id: 'u_grace', handle: 'grace', name: 'Grace Hopper' });
+      },
+    });
+
+    const card = (await screen.findByRole('heading', { name: 'Sign-in and account' })).closest<HTMLElement>('div[class*="rounded"]') ?? document.body;
+    expect(within(card).getByText('grace@example.com')).toBeInTheDocument();
+    // The product sends no email, and says so where the link is made.
+    expect(within(card).getByText(/The product does not send email, so you pass the link on yourself\. It works once, for 24 hours/)).toBeInTheDocument();
+
+    await user.click(within(card).getByRole('button', { name: 'Create password reset link' }));
+    const linkDialog = await screen.findByRole('dialog', { name: 'Password reset link for Grace Hopper' });
+    expect(within(linkDialog).getByLabelText('One-time link')).toHaveValue('https://guild.test/reset/tok_0123456789abcdefghij');
+    expect(within(linkDialog).getByLabelText('One-time link')).toHaveAttribute('readonly');
+    expect(within(linkDialog).getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
+    expect(within(linkDialog).getByText(/^Works once, until .*2026/)).toBeInTheDocument();
+    expect(within(linkDialog).getByText(/every device signed in to the account is signed out/)).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'POST /api/users/u_grace/password-reset')).toHaveLength(1);
+    await user.click(within(linkDialog).getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+    await user.click(within(card).getByRole('button', { name: 'Change email' }));
+    const emailDialog = await screen.findByRole('dialog', { name: 'Change the email address of Grace Hopper' });
+    const field = within(emailDialog).getByLabelText('New email address');
+    expect(field).toHaveValue('grace@example.com');
+    await user.clear(field);
+    await user.type(field, 'not an address');
+    await user.click(within(emailDialog).getByRole('button', { name: 'Change email' }));
+    expect(await within(emailDialog).findByText('Enter a valid email address')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'PATCH /api/users/u_grace/email')).toHaveLength(0);
+
+    await user.clear(field);
+    await user.type(field, 'taken@example.com');
+    await user.click(within(emailDialog).getByRole('button', { name: 'Change email' }));
+    expect(await within(emailDialog).findByText('An account with this email already exists')).toBeInTheDocument();
+
+    await user.clear(field);
+    await user.type(field, 'Grace.Hopper@Example.com');
+    await user.click(within(emailDialog).getByRole('button', { name: 'Change email' }));
+    expect(await screen.findByText('Grace Hopper now signs in with grace.hopper@example.com')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'PATCH /api/users/u_grace/email').at(-1)?.body).toEqual({ email: 'grace.hopper@example.com' });
+    expect(await within(card).findByText('grace.hopper@example.com')).toBeInTheDocument();
+
+    // What closing an account does, for the admin who is asked about it.
+    expect(within(card).getByText(/Only the member can close their account/)).toBeInTheDocument();
+    expect(within(card).getByText(/A card subscription is cancelled at once/)).toBeInTheDocument();
+    expect(within(card).getByText(/It cannot be undone/)).toBeInTheDocument();
+  });
+
+  it('shows an account its owner closed as a record that cannot be changed', async () => {
+    renderAdmin('/admin/members/u_grace', admin, {
+      'GET /api/admin/members/u_grace': ok({ ...DETAIL, name: 'Deleted member', handle: 'deleted_abc', email: 'deleted_u_grace@deleted.invalid', status: 'deleted' }),
+    });
+
+    expect(await screen.findByText('The owner closed this account')).toBeInTheDocument();
+    expect(screen.getByText('Closed')).toBeInTheDocument();
+    expect(screen.getByText('The name, handle and email address were erased')).toBeInTheDocument();
+    expect(screen.queryByText(/deleted\.invalid/)).not.toBeInTheDocument();
+    for (const name of ['Change plan', 'Change role', 'Suspend', 'Reinstate', 'Grant a plan', 'Create password reset link', 'Change email', 'View profile']) {
+      expect(screen.queryByRole('button', { name })).not.toBeInTheDocument();
+      expect(screen.queryByRole('link', { name })).not.toBeInTheDocument();
+    }
+  });
+
+  it('warns on the overview about what still has to be set before launch, and links to where the AI key is connected', async () => {
+    const config: PublicConfig = makeConfig({ features: { ai: false, billing: true }, publicUrl: null, supportEmail: BRAND.supportEmail, legal: { terms: false, privacy: true } });
+    renderAdmin('/admin', admin, {
+      'GET /api/config': ok(config),
+      'GET /api/admin/overview': ok({
+        ...OVERVIEW,
+        stats: { ...OVERVIEW.stats, billing: { activeSubscriptions: 7, paymentIssues: 1, pricesNeedingAttention: 1 } },
+        platform: { ...OVERVIEW.platform, features: { ai: false, billing: true } },
+      }),
+    });
+
+    const notice = (await screen.findByText('Before you open the doors')).closest<HTMLElement>('[role="status"]') ?? document.body;
+    expect(within(notice).getByText(`Members are told to write to ${BRAND.supportEmail} for help, a placeholder that reaches nobody. Set your support address.`)).toBeInTheDocument();
+    expect(within(notice).getByText('Terms is not published, and card payments are switched on. Publish before you take payments.')).toBeInTheDocument();
+    expect(within(notice).getByText(/does not know its public address \(PUBLIC_URL\)/)).toBeInTheDocument();
+    expect(within(notice).getByText(/A Stripe price differs from the pricing page/)).toBeInTheDocument();
+    expect(within(notice).getByRole('link', { name: /Open settings/ })).toHaveAttribute('href', '/admin/settings');
+
+    // "Not connected" comes with the place to connect it.
+    expect(screen.getByText('Not connected')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Connect an API key' })).toHaveAttribute('href', '/settings/ai');
+    expect(screen.getByText('Closed by members')).toBeInTheDocument();
+  });
+
+  it('says nothing about launch when everything is in place', async () => {
+    const config: PublicConfig = makeConfig({ publicUrl: 'https://guild.test', supportEmail: 'help@guild.test', legal: { terms: true, privacy: true } });
+    renderAdmin('/admin', admin, { 'GET /api/config': ok(config), 'GET /api/admin/overview': ok(OVERVIEW) });
+    expect(await screen.findByText('3 online now')).toBeInTheDocument();
+    expect(screen.queryByText('Before you open the doors')).not.toBeInTheDocument();
+    // The AI connection is in place, so there is nothing to connect.
+    expect(screen.queryByRole('link', { name: 'Connect an API key' })).not.toBeInTheDocument();
+  });
+
+  it('lets the operator set the support address and publish the Terms from Markdown, with a preview', async () => {
+    let site: SiteSettings = { supportEmail: BRAND.supportEmail, terms: '', privacy: '# Privacy\n\nWe keep little.', termsUpdatedAt: null, privacyUpdatedAt: '2026-03-01T10:00:00.000Z' };
+    const { fetchMock, user } = renderAdmin('/admin/settings', admin, {
+      'GET /api/admin/settings': ok(SETTINGS),
+      'GET /api/admin/announcements': ok(page([])),
+      'GET /api/config': ok(makeConfig({ features: { ai: false, billing: true }, publicUrl: null, supportEmail: BRAND.supportEmail, legal: { terms: false, privacy: true } })),
+      'GET /api/site': () => ok(site),
+      'PUT /api/site': ({ body }) => {
+        const patch = body as Partial<Pick<SiteSettings, 'supportEmail' | 'terms' | 'privacy'>>;
+        site = {
+          ...site,
+          ...patch,
+          supportEmail: patch.supportEmail === '' ? BRAND.supportEmail : (patch.supportEmail ?? site.supportEmail),
+          termsUpdatedAt: patch.terms === undefined ? site.termsUpdatedAt : patch.terms === '' ? null : '2026-03-10T12:00:00.000Z',
+        };
+        return ok(site);
+      },
+    });
+
+    // The placeholder address is called what it is.
+    expect(await screen.findByText('No support address is set')).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`members are told to write to ${BRAND.supportEmail.replace('.', '\\.')}, a placeholder that reaches nobody`))).toBeInTheDocument();
+    const address = screen.getByLabelText('Email address');
+    expect(address).toHaveValue('');
+    await user.type(address, 'not-an-address');
+    await user.click(screen.getByRole('button', { name: 'Save address' }));
+    expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'PUT /api/site')).toHaveLength(0);
+    await user.clear(address);
+    await user.type(address, 'help@guild.test');
+    await user.click(screen.getByRole('button', { name: 'Save address' }));
+    expect(await screen.findByText('Members are now told to write to help@guild.test')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'PUT /api/site')[0]?.body).toEqual({ supportEmail: 'help@guild.test' });
+    await waitFor(() => expect(screen.queryByText('No support address is set')).not.toBeInTheDocument());
+
+    // Terms: not published, and payments are on, so the card says what is at stake.
+    const terms = (await screen.findByRole('heading', { name: 'Terms' })).closest<HTMLElement>('div[class*="rounded"]') ?? document.body;
+    expect(within(terms).getByText('Not published yet.')).toBeInTheDocument();
+    expect(within(terms).getByText('Card payments are switched on. Publish the Terms before you take payments.')).toBeInTheDocument();
+    expect(within(terms).getByRole('button', { name: 'Publish terms' })).toBeDisabled();
+
+    await user.type(within(terms).getByLabelText('Terms in Markdown'), '# House rules{Enter}{Enter}Be kind. Pay on time.');
+    await user.click(within(terms).getByRole('radio', { name: 'Preview' }));
+    expect(await within(terms).findByRole('heading', { name: 'House rules' })).toBeInTheDocument();
+    expect(within(terms).getByText('Be kind. Pay on time.')).toBeInTheDocument();
+    expect(within(terms).getByText('You have changes that are not saved.')).toBeInTheDocument();
+
+    await user.click(within(terms).getByRole('button', { name: 'Publish terms' }));
+    expect(await screen.findByText('Terms published')).toBeInTheDocument();
+    expect(requestsTo(fetchMock, 'PUT /api/site')[1]?.body).toEqual({ terms: '# House rules\n\nBe kind. Pay on time.' });
+    expect(await within(terms).findByText(/^Published\. Last changed .*2026/)).toBeInTheDocument();
+    expect(within(terms).getByRole('link', { name: /Open the public page/ })).toHaveAttribute('href', '/terms');
+    expect(within(terms).getByRole('button', { name: 'Save changes' })).toBeDisabled();
+
+    // The Privacy policy was published earlier and can be taken down again, after a confirmation.
+    const privacy = screen.getByRole('heading', { name: 'Privacy policy' }).closest<HTMLElement>('div[class*="rounded"]') ?? document.body;
+    expect(within(privacy).getByLabelText('Privacy policy in Markdown')).toHaveValue('# Privacy\n\nWe keep little.');
+    await user.click(within(privacy).getByRole('button', { name: 'Unpublish' }));
+    const confirm = await screen.findByRole('dialog', { name: 'Unpublish the Privacy policy?' });
+    await user.click(within(confirm).getByRole('button', { name: 'Unpublish' }));
+    await waitFor(() => expect(requestsTo(fetchMock, 'PUT /api/site')[2]?.body).toEqual({ privacy: '' }));
+  });
+
+  it('compares the pricing page with what Stripe charges, and says where the AI key is connected', async () => {
+    const report: PriceReport = {
+      configured: true,
+      checkedAt: '2026-03-10T10:00:00.000Z',
+      prices: [
+        { tier: 'pro', interval: 'month', variable: 'STRIPE_PRICE_PRO_MONTHLY', configured: true, list: { amount: 49, currency: 'usd' }, charged: { amount: 59, currency: 'usd' }, sellable: true, problems: ['Stripe charges $59 a month for Pro, but the public pricing pages show the list price of $49.'] },
+        { tier: 'pro', interval: 'year', variable: 'STRIPE_PRICE_PRO_YEARLY', configured: true, list: { amount: 468, currency: 'usd' }, charged: { amount: 468, currency: 'usd' }, sellable: true, problems: [] },
+        { tier: 'elite', interval: 'month', variable: 'STRIPE_PRICE_ELITE_MONTHLY', configured: true, list: { amount: 149, currency: 'usd' }, charged: null, sellable: false, problems: ['Stripe has no price with the id in STRIPE_PRICE_ELITE_MONTHLY.'] },
+        { tier: 'elite', interval: 'year', variable: 'STRIPE_PRICE_ELITE_YEARLY', configured: false, list: { amount: 1428, currency: 'usd' }, charged: null, sellable: false, problems: [] },
+      ],
+    };
+    renderAdmin('/admin/settings', admin, {
+      'GET /api/admin/settings': ok(SETTINGS),
+      'GET /api/admin/announcements': ok(page([])),
+      'GET /api/billing/prices': ok(report),
+    });
+
+    const prices = (await screen.findByRole('heading', { name: 'Prices' })).closest<HTMLElement>('div[class*="rounded"]') ?? document.body;
+    expect(await within(prices).findByText('Some prices need your attention')).toBeInTheDocument();
+    expect(within(prices).getByText('Stripe charges $59 a month for Pro, but the public pricing pages show the list price of $49.')).toBeInTheDocument();
+    const rows = within(prices).getAllByRole('listitem').filter((item) => /STRIPE_PRICE_/.test(item.textContent ?? '') && !/Stripe (charges|has no)/.test(item.textContent ?? ''));
+    expect(rows.map((row) => row.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+      'Pro, monthlySTRIPE_PRICE_PRO_MONTHLYPricing page $49 · Stripe $59Needs attention',
+      'Pro, yearlySTRIPE_PRICE_PRO_YEARLYPricing page $468 · Stripe $468Matches',
+      'Elite, monthlySTRIPE_PRICE_ELITE_MONTHLYPricing page $149 · Stripe unknownOff sale',
+      'Elite, yearlySTRIPE_PRICE_ELITE_YEARLYPricing page $1,428Not on sale',
+    ]);
+
+    // The AI connection is not an environment value: the console says where it is set.
+    const server = screen.getByRole('heading', { name: 'This server' }).closest<HTMLElement>('div[class*="rounded"]') ?? document.body;
+    expect(within(server).getByText(/the AI connection is set in the app/)).toBeInTheDocument();
+    expect(within(server).queryByText(/These values come from the server's environment/)).not.toBeInTheDocument();
+    expect(within(server).getByRole('link', { name: 'Connect an API key' })).toHaveAttribute('href', '/settings/ai');
+    expect(within(server).getByText(/“Community connection” card/)).toBeInTheDocument();
   });
 
   it('shows a reported post, resolves a report with a note, and removes content through the community API', async () => {

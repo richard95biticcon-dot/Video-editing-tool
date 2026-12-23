@@ -32,6 +32,9 @@ export const aiKeys = {
   lessons: (trackId: string) => ['ai', 'lessons', trackId] as const,
 };
 
+/** Status responses whose balance has been written through to the signed-in member. */
+const writtenThrough = new WeakSet<AiStatus>();
+
 /**
  * Which connection the member's next request uses, their credits and whether the tools are open to them.
  *
@@ -53,13 +56,14 @@ export function useAiStatus(): UseQueryResult<AiStatus, ApiError> {
 
   const known = useRef<number | null>(null);
   known.current = user?.aiCredits ?? null;
-  const balance = query.data?.credits.balance;
-  const receivedAt = query.dataUpdatedAt;
+  const status = query.data;
   // Before the browser paints, so no screen shows "out of credits" for a moment next to a balance that is full.
   useLayoutEffect(() => {
-    // Only when a response arrives: a cached status must never overwrite a newer balance.
-    if (balance !== undefined && known.current !== null && known.current !== balance) patchUser({ aiCredits: balance });
-  }, [balance, receivedAt, patchUser]);
+    // Each response once, when it arrives: a cached status shown again later must not overwrite a newer balance.
+    if (!status || writtenThrough.has(status)) return;
+    writtenThrough.add(status);
+    if (known.current !== null && known.current !== status.credits.balance) patchUser({ aiCredits: status.credits.balance });
+  }, [status, patchUser]);
   return query;
 }
 

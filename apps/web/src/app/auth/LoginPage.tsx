@@ -1,10 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { BRAND } from '@guild/shared';
 import { errorMessage, fieldErrors, isApiError } from '@/lib/api.ts';
 import { RedirectIfAuthenticated, postAuthPath, useAuth } from '@/lib/auth.tsx';
-import { useConfig } from '@/lib/config.ts';
+import { useConfig, useSupportEmail } from '@/lib/config.ts';
 import { Alert, Button, Field, Input, PasswordInput } from '@/ui';
 import { AuthLayout } from './AuthLayout.tsx';
 import { EMAIL_RE } from './validation.ts';
@@ -31,6 +31,9 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [showRecovery, setShowRecovery] = useState(false);
+  const recoveryId = useId();
+  const supportEmail = useSupportEmail();
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -95,6 +98,21 @@ export default function LoginPage() {
           <Button type="submit" size="lg" fullWidth loading={submitting} iconRight={ArrowRight} className="mt-1">
             Sign in
           </Button>
+          <div>
+            <Button type="button" variant="link" aria-expanded={showRecovery} aria-controls={recoveryId} onClick={() => setShowRecovery((open) => !open)}>
+              Forgot your password?
+            </Button>
+            <div id={recoveryId} hidden={!showRecovery} className="mt-3">
+              <Alert tone="info" title="How to get back in">
+                {BRAND.name} does not send email, so there is no automatic reset. An admin of this community can issue you a one-time reset link,
+                valid for 24 hours, that lets you choose a new password. Write to{' '}
+                <a className="font-semibold underline underline-offset-2" href={`mailto:${supportEmail}`}>
+                  {supportEmail}
+                </a>{' '}
+                from the address on your account and ask for one.
+              </Alert>
+            </div>
+          </div>
         </form>
       </AuthLayout>
     </RedirectIfAuthenticated>

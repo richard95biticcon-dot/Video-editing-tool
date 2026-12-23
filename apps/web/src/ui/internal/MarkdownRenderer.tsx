@@ -67,6 +67,32 @@ function MarkdownLink({ href, children, inRouter }: { href?: string; children?: 
   );
 }
 
+/** True for a picture the app itself hosts: a path on this site, or a full address on this site's origin. */
+function isOwnImage(src: string): boolean {
+  if (src.startsWith('/') && !src.startsWith('//')) return true;
+  try {
+    return new URL(src).origin === window.location.origin;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Pictures in Markdown. Members write Markdown (posts, comments, messages) and so does the AI coach, and a
+ * picture loads as soon as the text is on screen: an address on someone else's server would tell that server
+ * who read what, when and from where, and could carry text out in its query string. So only pictures hosted
+ * by the app itself are shown; any other becomes a link the reader may choose to follow.
+ */
+function MarkdownImage({ src, alt, inRouter }: { src?: string; alt?: string; inRouter: boolean }) {
+  if (!src) return null;
+  if (isOwnImage(src)) return <img src={src} alt={alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="rounded-lg border border-line" />;
+  return (
+    <MarkdownLink href={src} inRouter={inRouter}>
+      {alt?.trim() ? `Image: ${alt.trim()}` : 'Image'}
+    </MarkdownLink>
+  );
+}
+
 /** The react-markdown implementation behind <Markdown>. Loaded on demand: import Markdown from '@/ui' instead. */
 export default function MarkdownRenderer({ children, compact = false, className }: MarkdownProps) {
   const inRouter = useInRouterContext();
@@ -86,7 +112,7 @@ export default function MarkdownRenderer({ children, compact = false, className 
         </table>
       </div>
     ),
-    img: ({ src, alt }) => (typeof src === 'string' ? <img src={src} alt={alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="rounded-lg border border-line" /> : null),
+    img: ({ src, alt }) => <MarkdownImage src={typeof src === 'string' ? src : undefined} alt={alt} inRouter={inRouter} />,
     input: ({ checked, type }) => (type === 'checkbox' ? <input type="checkbox" checked={Boolean(checked)} readOnly disabled className="mr-1.5 size-4 translate-y-0.5 accent-(--brand)" /> : null),
   };
 

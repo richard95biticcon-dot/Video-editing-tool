@@ -30,7 +30,7 @@ describe('route tree', () => {
   it('contains every route of the product', () => {
     const paths = new Set(allPaths(buildRoutes()));
     const required = [
-      '/login', '/register', '/home', '/me',
+      '/login', '/register', '/reset/:token', '/home', '/me',
       // onboarding
       '/', '/pricing', '/terms', '/privacy', '/guidelines', '/sources', '/welcome',
       '/settings', '/settings/profile', '/settings/account', '/settings/appearance', '/settings/learning',

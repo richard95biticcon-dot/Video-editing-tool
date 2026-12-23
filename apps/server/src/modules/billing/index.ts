@@ -242,10 +242,6 @@ export default defineModule({
         inviteAccepted: true,
         onRegistered: (user) => {
           service.redeemCode(code, user.id, 'registration', holdId);
-          // The code may just have changed the member's plan and credits. The sign-up answer is built from
-          // this object, so bring it up to date: a new Pro member is not told they are on the free plan.
-          const fresh = users.getById(user.id);
-          if (fresh) Object.assign(user, fresh);
         },
       };
     });
@@ -292,6 +288,10 @@ export default defineModule({
           try {
             const updated = closed ? await stripe.cancelSubscription(row.stripe_subscription_id) : await stripe.stopRenewal(row.stripe_subscription_id);
             service.applySubscription(updated, Math.floor(Date.now() / 1000), row.user_id);
+            // Believe the stored result, not the request: an answer that leaves the subscription charging is a failure.
+            if (service.subscriptionsToStop(1000).some((pending) => pending.id === row.id)) {
+              throw new StripeApiError('The payment provider answered, but the subscription would still be charged', 200);
+            }
             stopRetryAt.delete(row.id);
             audit(
               null,

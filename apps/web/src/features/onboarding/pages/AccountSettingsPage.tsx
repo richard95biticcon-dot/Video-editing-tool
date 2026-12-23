@@ -113,6 +113,13 @@ function CloseAccountCard() {
   const [fieldError, setFieldError] = useState<string | undefined>(undefined);
   const [formError, setFormError] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const [focusRequest, setFocusRequest] = useState(0);
+
+  // The password field sits below the two lists: a problem with it must scroll it into view, not hide under the fold.
+  useEffect(() => {
+    if (focusRequest > 0) focusFirstInvalid(form.current);
+  }, [focusRequest]);
 
   const cancel = () => {
     if (closing) return;
@@ -128,6 +135,7 @@ function CloseAccountCard() {
     setFormError(null);
     if (password === '') {
       setFieldError('Enter your password to confirm');
+      setFocusRequest((count) => count + 1);
       return;
     }
     setClosing(true);
@@ -135,8 +143,13 @@ function CloseAccountCard() {
       await api.delete<unknown>('/me', { body: { password } });
     } catch (error) {
       const field = serverFieldErrors(error, ['password'] as const).password;
-      if (field) setFieldError(field);
-      else setFormError(errorMessage(error));
+      if (field) {
+        setFieldError(field);
+        setFocusRequest((count) => count + 1);
+      } else {
+        setFormError(errorMessage(error));
+        form.current?.scrollIntoView({ block: 'start' });
+      }
       setClosing(false);
       return;
     }
@@ -170,10 +183,11 @@ function CloseAccountCard() {
           </>
         }
       >
-        <form id="close-account-form" onSubmit={(event) => void submit(event)} noValidate className="flex flex-col gap-5">
+        <form ref={form} id="close-account-form" onSubmit={(event) => void submit(event)} noValidate className="flex flex-col gap-5">
           {formError ? <Alert tone="danger">{formError}</Alert> : null}
           <section aria-labelledby="close-removed-title">
-            <h3 id="close-removed-title" className="text-subheading text-fg">
+            {/* Focus starts on the explanation, not on the password field: on a phone the keyboard would cover what must be read first. */}
+            <h3 id="close-removed-title" tabIndex={-1} data-autofocus="" className="text-subheading text-fg outline-none">
               What is removed
             </h3>
             <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted">

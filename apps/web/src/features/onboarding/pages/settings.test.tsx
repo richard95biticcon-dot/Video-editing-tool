@@ -222,6 +222,8 @@ describe('closing the account', () => {
     // Nothing is sent without the password.
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close my account for good' }));
     expect(within(dialog).getByText('Enter your password to confirm')).toBeInTheDocument();
+    // The field is below the two lists: it takes the focus, which also scrolls it into view.
+    await waitFor(() => expect(within(dialog).getByLabelText('Your password')).toHaveFocus());
     expect(requestsTo(fetchMock, 'DELETE /api/me')).toHaveLength(0);
 
     await userEvent.type(within(dialog).getByLabelText('Your password'), 'my-secret-1');

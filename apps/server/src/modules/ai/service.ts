@@ -269,10 +269,12 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
 
   // --- credits ---------------------------------------------------------------------------------------------
 
-  function addLedger(userId: string, kind: CreditLedgerKind, delta: number, balanceAfter: number, note: string, usageId: string | null = null): void {
+  /** Writes one ledger line and returns its id. */
+  function addLedger(userId: string, kind: CreditLedgerKind, delta: number, balanceAfter: number, note: string, usageId: string | null = null): string {
+    const id = newId();
     db.run(
       'INSERT INTO ai_credit_ledger (id, user_id, kind, delta, balance_after, note, usage_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      newId(),
+      id,
       userId,
       kind,
       delta,
@@ -281,6 +283,7 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
       usageId,
       nowIso(),
     );
+    return id;
   }
 
   interface PeriodRow {
@@ -302,17 +305,20 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     );
   };
 
+  /** Writes a balance only when it differs, so that nothing is announced that did not change. */
+  const setBalance = (user: User, balance: number): number => (balance === user.aiCredits ? balance : users.setCredits(user.id, balance));
+
   /**
-   * The monthly top-up: raises the balance to the plan's allowance if it is below it, and remembers that this
-   * allowance has been given for `period`. Run inside a transaction. Returns the balance that applies now.
+   * The monthly top-up: raises `base` (the member's balance) to the plan's allowance if it is below it, and
+   * remembers that this allowance has been given for `period`. Run inside a transaction. Returns the ledger
+   * line it wrote, if any.
    */
-  function monthlyTopUp(user: User, period: string): number {
+  function monthlyTopUp(user: User, base: number, period: string): string | null {
     const plan = planFor(user.tier);
     setPeriod(user.id, period, plan.monthlyAiCredits);
-    if (user.aiCredits >= plan.monthlyAiCredits) return user.aiCredits;
-    const balance = users.setCredits(user.id, plan.monthlyAiCredits);
-    addLedger(user.id, 'monthly_topup', plan.monthlyAiCredits - user.aiCredits, balance, `Monthly top-up to ${plan.monthlyAiCredits.toLocaleString('en-US')} (${plan.name})`);
-    return balance;
+    const balance = setBalance(user, Math.max(base, plan.monthlyAiCredits));
+    if (base >= plan.monthlyAiCredits) return null;
+    return addLedger(user.id, 'monthly_topup', plan.monthlyAiCredits - base, balance, `Monthly top-up to ${plan.monthlyAiCredits.toLocaleString('en-US')} (${plan.name})`);
   }
 
   /**
@@ -331,37 +337,59 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
       return user;
     }
     if (row.period >= period) return user;
-    const balance = db.transaction(() => monthlyTopUp(user, period));
-    return balance === user.aiCredits ? user : { ...user, aiCredits: balance };
+    db.transaction(() => monthlyTopUp(user, user.aiCredits, period));
+    return users.getById(userId) ?? user;
+  }
+
+  /** One plan change as it was applied: everything needed to apply it again from another starting balance. */
+  interface PlanChange {
+    from: Tier;
+    period: string;
+    /** the member's memory before the change */
+    row: PeriodRow | undefined;
+    /** the balance the change started from */
+    base: number;
+    /** the ledger line the change wrote, if it added credits */
+    ledgerId: string | null;
   }
 
   /**
-   * A plan change, applied by this module alone. Within a month a member is given each plan allowance at most
-   * once: moving up adds only the part of the new allowance that the month has not given them yet, and moving
-   * down adds nothing. So going back and forth between plans cannot add credits twice, however often it is
-   * done. `from` is the plan the member held before; it stands in for the memory when there is none yet.
+   * Plan changes applied in the code that is running right now, per member. An entry lives only until that
+   * code has finished (it is dropped in a microtask), which is exactly as long as the module that changed the
+   * plan needs to announce a balance write of its own (see `recordOutsideChange`).
    */
+  const planChanges = new Map<string, PlanChange>();
+
+  /**
+   * What a plan change is worth, written as absolute values from `change.row` and `change.base`, so applying
+   * it again from a corrected balance simply replaces the first result. Run inside a transaction.
+   *
+   * Within a month a member is given each plan allowance at most once: moving up adds only the part of the
+   * new allowance that the month has not given them yet, and moving down adds nothing. So going back and
+   * forth between plans cannot add credits twice, however often it is done.
+   */
+  function applyPlanChange(user: User, change: PlanChange): string | null {
+    const plan = planFor(user.tier);
+    // The month's top-up has not happened yet: it is due now, at the allowance of the plan they are on.
+    if (change.row && change.row.period < change.period) return monthlyTopUp(user, change.base, change.period);
+    // Without a memory, the plan held until now stands in for it: its allowance is what the member was given.
+    const granted = change.row?.granted ?? planFor(change.from).monthlyAiCredits;
+    const due = Math.max(0, plan.monthlyAiCredits - granted);
+    setPeriod(user.id, change.period, Math.max(granted, plan.monthlyAiCredits));
+    const balance = setBalance(user, change.base + due);
+    if (due === 0) return null;
+    return addLedger(user.id, 'plan_change', due, balance, `Plan changed to ${plan.name}: ${due.toLocaleString('en-US')} credits added`);
+  }
+
+  /** A plan change, applied by this module alone and at once. `from` is the plan the member held before. */
   function onTierChanged(userId: string, from: Tier, now: Date = new Date()): void {
     const user = users.getById(userId);
     if (!user) return;
-    const period = periodOf(now);
-    const plan = planFor(user.tier);
-    db.transaction(() => {
-      const row = periodRow(userId);
-      // The month's top-up has not happened yet: it is due now, at the allowance of the plan they are on.
-      if (row && row.period < period) {
-        monthlyTopUp(user, period);
-        return;
-      }
-      const granted = row?.granted ?? planFor(from).monthlyAiCredits;
-      const due = plan.monthlyAiCredits - granted;
-      if (due <= 0) {
-        if (!row || row.granted === null) setPeriod(userId, period, granted);
-        return;
-      }
-      setPeriod(userId, period, plan.monthlyAiCredits);
-      const balance = users.adjustCredits(userId, due);
-      addLedger(userId, 'plan_change', due, balance, `Plan changed to ${plan.name}: ${due.toLocaleString('en-US')} credits added`);
+    const change: PlanChange = { from, period: periodOf(now), row: periodRow(userId), base: user.aiCredits, ledgerId: null };
+    change.ledgerId = db.transaction(() => applyPlanChange(user, change));
+    planChanges.set(userId, change);
+    queueMicrotask(() => {
+      if (planChanges.get(userId) === change) planChanges.delete(userId);
     });
   }
 
@@ -369,19 +397,30 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
    * A balance change made outside this module, announced after the write.
    *
    * - An admin correcting a balance is recorded in the member's ledger as it is.
-   * - Credits another module added together with a plan change are taken back at once and leave no trace:
-   *   what a plan change is worth is decided in `onTierChanged`, which remembers what the month already gave.
-   *   A writer without that memory would hand out the whole allowance again on every move up.
+   * - Credits another module added together with a plan change do not count. What a plan change is worth is
+   *   decided here, with the memory of what the month already gave; a writer without that memory would hand
+   *   out the whole allowance again on every move up. The plan change it belongs to has just been applied on
+   *   top of that write, so it is applied again from the balance the member had before it. With no plan
+   *   change to go with it, the credits are simply taken back.
    */
   function recordOutsideChange(event: DomainEvents['credits.adjusted']): void {
     const user = users.getById(event.userId);
     if (event.delta === 0 || !user) return;
-    if (event.reason === 'plan_change' && event.delta > 0) {
-      const back = Math.min(event.delta, user.aiCredits);
-      if (back > 0) users.adjustCredits(user.id, -back);
+    if (event.reason !== 'plan_change' || event.delta < 0) {
+      addLedger(event.userId, event.reason === 'plan_change' ? 'plan_change' : 'admin_grant', event.delta, event.balance, event.note);
       return;
     }
-    addLedger(event.userId, event.reason === 'plan_change' ? 'plan_change' : 'admin_grant', event.delta, event.balance, event.note);
+    const change = planChanges.get(user.id);
+    planChanges.delete(user.id);
+    db.transaction(() => {
+      if (!change || change.base < event.delta) {
+        const back = Math.min(event.delta, user.aiCredits);
+        if (back > 0) users.adjustCredits(user.id, -back);
+        return;
+      }
+      if (change.ledgerId) db.run('DELETE FROM ai_credit_ledger WHERE id = ?', change.ledgerId);
+      applyPlanChange(user, { ...change, base: change.base - event.delta });
+    });
   }
 
   function grant(user: User, amount: number, note: string): number {

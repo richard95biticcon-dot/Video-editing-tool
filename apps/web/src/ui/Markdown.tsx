@@ -24,7 +24,8 @@ export function preloadMarkdown(): void {
 /**
  * Renders member- and library-authored Markdown safely: GFM tables, task lists and strikethrough,
  * no raw HTML, sanitised URLs, external links in a new tab with `noopener`, tables that scroll on
- * phones and code blocks with a copy button.
+ * phones and code blocks with a copy button. Pictures are shown only when the app itself hosts them;
+ * a picture on any other server is rendered as a link, so reading a post never contacts a third party.
  *
  * The parser is a separate chunk that loads the first time Markdown is shown; until then a text
  * skeleton of roughly the right height holds the space.

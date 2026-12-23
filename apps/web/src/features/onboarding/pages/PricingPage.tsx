@@ -38,7 +38,7 @@ const ROWS: ReadonlyArray<Row> = [
   { label: 'Lessons in every track', value: (plan) => (canAccessLesson(plan.tier, PAID_LESSON) ? 'All' : `Module ${FREE_MODULES}`) },
   { label: 'AI coach credits every month', value: (plan) => formatNumber(plan.monthlyAiCredits) },
   { label: 'AI coach on your own API key, with no cap from us', value: () => 'Yes' },
-  { label: 'AI tools', value: (plan) => (tierAtLeast(plan.tier, AI_TOOLS_TIER) ? 'Included' : 'Own key only') },
+  { label: 'AI tools', value: (plan) => (tierAtLeast(plan.tier, AI_TOOLS_TIER) ? 'Yes' : 'Own key only') },
   { label: 'Direct messages', value: (plan) => (tierAtLeast(plan.tier, START_CONVERSATION_TIER) ? 'Start and reply' : 'Reply only') },
   { label: 'Open community spaces and live events', value: () => 'Yes' },
   { label: 'Spaces and events the team reserves for a plan', value: reservedFor },
@@ -52,7 +52,7 @@ function ComparisonTable() {
         <colgroup>
           <col />
           {PLANS.map((plan) => (
-            <col key={plan.tier} className="w-[20%] sm:w-[18%]" />
+            <col key={plan.tier} className="w-[21%] sm:w-[18%]" />
           ))}
         </colgroup>
         <thead>
@@ -74,7 +74,7 @@ function ComparisonTable() {
                 {row.label}
               </th>
               {PLANS.map((plan) => (
-                <td key={plan.tier} className="px-1.5 py-3 text-center text-[0.8125rem] leading-snug font-semibold break-words text-fg tabular-nums sm:text-sm">
+                <td key={plan.tier} className="px-1 py-3 text-center text-[0.8125rem] leading-snug font-semibold text-fg tabular-nums sm:px-1.5 sm:text-sm">
                   {row.value(plan)}
                 </td>
               ))}

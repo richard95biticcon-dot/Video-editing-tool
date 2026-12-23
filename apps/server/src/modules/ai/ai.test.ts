@@ -826,22 +826,19 @@ describe('credits', () => {
     const ada = await t.signUp({ tier: 'pro' });
     await ada.get('/api/ai/status');
     const spendAll = (): void => void t.ctx.users.setCredits(ada.id, 0);
-    const move = async (tier: 'free' | 'pro' | 'elite'): Promise<number> => {
-      t.ctx.users.setTier(ada.id, tier, { source: 'billing' });
-      await t.settled();
-      return ada.fresh().aiCredits;
-    };
+    // The new balance is there as soon as the plan has changed: whoever changed it can read it back at once.
+    const move = (tier: 'free' | 'pro' | 'elite'): number => t.ctx.users.setTier(ada.id, tier, { source: 'billing' }) && ada.fresh().aiCredits;
 
     spendAll();
-    expect(await move('elite')).toBe(2400);
+    expect(move('elite')).toBe(2400);
     // Round trips through the billing portal: every one of them used to refill the balance.
     for (let round = 0; round < 3; round++) {
       spendAll();
-      expect(await move('pro')).toBe(0);
-      expect(await move('elite')).toBe(0);
+      expect(move('pro')).toBe(0);
+      expect(move('elite')).toBe(0);
     }
-    expect(await move('free')).toBe(0);
-    expect(await move('elite')).toBe(0);
+    expect(move('free')).toBe(0);
+    expect(move('elite')).toBe(0);
 
     // In all, the month gave this member the Elite allowance once: 600 with Pro, 2,400 more with Elite.
     const ledger = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
@@ -851,34 +848,49 @@ describe('credits', () => {
     t.ctx.db.run("UPDATE ai_credit_periods SET period = '2020-01' WHERE user_id = ?", ada.id);
     expect((await ada.get<AiStatus>('/api/ai/status')).data.credits.balance).toBe(3000);
     spendAll();
-    expect(await move('pro')).toBe(0);
-    expect(await move('elite')).toBe(0);
+    expect(move('pro')).toBe(0);
+    expect(move('elite')).toBe(0);
   });
 
   it('decides alone what a plan change adds, even when the module that changed the plan wrote the allowance itself', async () => {
     const ada = await t.signUp({ tier: 'pro' });
     await ada.get('/api/ai/status');
     /** What billing and the admin area do on a move up: the tier and max(balance, allowance) in one write, then the announcement. */
-    const outsideUpgrade = async (tier: 'pro' | 'elite'): Promise<number> => {
-      const before = t.ctx.users.getById(ada.id)?.aiCredits ?? 0;
+    const outsideUpgrade = (member: { id: string; fresh(): { aiCredits: number } }, tier: 'pro' | 'elite'): number => {
+      const before = member.fresh().aiCredits;
       const allowance = planFor(tier).monthlyAiCredits;
-      const after = t.ctx.users.setTier(ada.id, tier, { source: 'billing', aiCredits: Math.max(before, allowance) }).aiCredits;
-      if (after !== before) t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: after - before, balance: after, reason: 'plan_change', note: `Plan changed: topped up to ${allowance}` });
-      await t.settled();
-      return ada.fresh().aiCredits;
+      const after = t.ctx.users.setTier(member.id, tier, { source: 'billing', aiCredits: Math.max(before, allowance) }).aiCredits;
+      if (after !== before) t.ctx.bus.emit('credits.adjusted', { userId: member.id, delta: after - before, balance: after, reason: 'plan_change', note: `Plan changed: topped up to ${allowance}` });
+      // Read back in the same breath, as the sign-up and redeem routes do.
+      return member.fresh().aiCredits;
     };
 
     t.ctx.users.setCredits(ada.id, 100);
     // Not 3,000 (the outside write) and not 3,000 + 2,400 (both): the 100 left plus the 2,400 Elite adds to Pro.
-    expect(await outsideUpgrade('elite')).toBe(2500);
+    expect(outsideUpgrade(ada, 'elite')).toBe(2500);
     t.ctx.users.setCredits(ada.id, 0);
     t.ctx.users.setTier(ada.id, 'pro', { source: 'billing' });
-    await t.settled();
-    expect(await outsideUpgrade('elite')).toBe(0);
-    expect(await outsideUpgrade('elite')).toBe(0);
+    expect(outsideUpgrade(ada, 'elite')).toBe(0);
+    // The same write again without a plan change to go with it is simply taken back.
+    expect(outsideUpgrade(ada, 'elite')).toBe(0);
 
     const ledger = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
     expect(ledger).toMatchObject([{ kind: 'plan_change', delta: 2400, balanceAfter: 2500, note: 'Plan changed to Elite: 2,400 credits added' }]);
+
+    // A new member who signs up with a plan code: free for an instant, then Pro, read back at once.
+    const bo = await t.signUp();
+    expect(outsideUpgrade(bo, 'pro')).toBe(600);
+    expect((await bo.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items).toMatchObject([{ kind: 'plan_change', delta: 575, balanceAfter: 600 }]);
+
+    // In a month whose top-up is still due, the move up is that top-up: to the new allowance, once.
+    const cy = await t.signUp({ tier: 'pro', aiCredits: 40 });
+    await cy.get('/api/ai/status');
+    t.ctx.db.run("UPDATE ai_credit_periods SET period = '2020-01' WHERE user_id = ?", cy.id);
+    expect(outsideUpgrade(cy, 'elite')).toBe(3000);
+    expect((await cy.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items).toMatchObject([{ kind: 'monthly_topup', delta: 2960, balanceAfter: 3000 }]);
+    t.ctx.users.setCredits(cy.id, 0);
+    t.ctx.users.setTier(cy.id, 'pro', { source: 'billing' });
+    expect(outsideUpgrade(cy, 'elite')).toBe(0);
   });
 
   it('gives a member who changes plan before their first AI request the difference between the two plans', async () => {
