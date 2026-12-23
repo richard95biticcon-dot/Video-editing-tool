@@ -56,7 +56,7 @@ describe('a clip nobody has worked on', () => {
     expect(moved()).toBe(false);
   });
 
-  it.each([{}, { punchIns: true, smoothJumps: true, progressBar: true, pace: 1.1 }, { layout: 'split', both: true }])('counts nothing as work that the app does everywhere, nor a clip that was only split: %j', (recipe) => {
+  it.each([{}, { punchIns: true, smoothJumps: true, progressBar: true, pace: 1.1, musicAssetId: 'ast_music' }, { layout: 'split', both: true }])('counts nothing as work that the app does everywhere, nor a clip that was only split: %j', (recipe) => {
     const { e, id, moment, work, lost } = made(recipe);
     e.run('split_clip', { at: 5 });
     e.run('fix_words', { words: [{ assetId: 'ast_talk', index: 12, text: 'Right' }] });
@@ -100,6 +100,18 @@ describe('work on a clip', () => {
     e.run('set_headline', { look: 'loud' });
     e.run('set_headline', { size: 50 });
     expect(work()).toEqual(['headline']);
+  });
+
+  it('is noted on the music that the app has laid, but not when that is handed on, nor where it ends', () => {
+    const { e, on, work, lost } = made({ musicAssetId: 'ast_music' });
+    e.run('set_ending', { text: 'part two is up' });
+    expect(work()).toEqual([]);
+    e.run('set_clip_settings', { recipe: { musicAssetId: 'ast_voice' } });
+    e.run('hand_on_look', { captions: false, headline: false, music: true });
+    expect([on('music')[0]!.assetId, work()]).toEqual(['ast_voice', []]);
+    e.run('set_audio', { clipIds: [on('music')[0]!.id], volume: -20 });
+    expect(work()).toEqual(['music']);
+    expect(lost()).toEqual({ known: true, lost: ['What was changed on its music'] });
   });
 
   it('is named before it is lost, and only lost when somebody says so', () => {

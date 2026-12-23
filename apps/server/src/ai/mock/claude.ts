@@ -178,6 +178,13 @@ interface Tokens {
   cache_creation: { ephemeral_5m_input_tokens: number; ephemeral_1h_input_tokens: number };
 }
 
+/** What it costs to read a block: its words, and a price for every picture, which may also stand in what a tool has answered. */
+function sizeOf(part: unknown): number {
+  let pictures = 0;
+  const words = JSON.stringify(part, (key, value: unknown) => (key === 'cache_control' ? undefined : (value as { type?: unknown } | null)?.type === 'image' ? void pictures++ : value)) ?? '';
+  return pictures * PRICED_AS_PICTURE + Math.ceil(words.length / 4);
+}
+
 /** Counts what was read before under the same beginning, the way the real cache does. */
 class Memory {
   private readonly seen = new Set<string>();
@@ -187,10 +194,9 @@ class Memory {
     let beginning = name;
     let tokens = 0;
     const points = parts.map((part, i) => {
-      const text = canonical(part);
-      beginning = sha(beginning + text);
+      beginning = sha(beginning + canonical(part));
       // A tool that waits to be searched for is not read, and not paid for, until it is found.
-      tokens += part.defer_loading ? 0 : part.type === 'image' ? PRICED_AS_PICTURE : Math.ceil(text.length / 4);
+      tokens += part.defer_loading ? 0 : sizeOf(part);
       const mark = part.cache_control ?? (i === parts.length - 1 ? automatic : null);
       return { beginning, tokens, ttl: mark && (mark.ttl ?? '5m') };
     });

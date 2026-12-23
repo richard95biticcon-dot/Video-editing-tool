@@ -1,4 +1,4 @@
-import { captionPreset, captionsFor, clipsThatDiffer, givenBy, headlineOf, type Asset, type CaptionStyle, type ClipCandidate, type ClipRecipe, type CommandInput, type Sequence } from '@cutroom/core';
+import { captionPreset, captionsFor, clipsThatDiffer, clipsWithOtherMusic, givenBy, headlineOf, type Asset, type CaptionStyle, type ClipCandidate, type ClipRecipe, type CommandInput, type Sequence } from '@cutroom/core';
 import { getPlacement } from '@cutroom/core/marketing';
 import { ChevronLeft, ChevronRight, CircleAlert, Palette, ScanFace } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -9,9 +9,11 @@ import { setHeadline, setUsualCaptions } from '../../shelf';
 import { useApp } from '../../state/app';
 import { endLive, getProject, liveEdit, run, useProject, useProjectStore } from '../../state/project';
 import { Button, ColorField, Empty, IconButton, Progress, Segmented, SliderNumber, Switch, Tip } from '../../ui';
+import { MusicChoice } from '../MusicChoice';
 import { AppButtons, APPS, type AppId } from './AppButtons';
 import { CameraPart, lookForCamera } from './CameraPart';
-import { BrandLine, CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
+import { BrandLine, CaptionLooks, handOn, handOnMusic, HeadlineLooks, type HeadlineEdit } from './looks';
+import { lengthOf } from './moments';
 import { findPeople, lookAt, makeClips, needsCamera, needsFaces, shortfalls, useProducing, type Preview } from './produce';
 import { Screen, ScreenBar, toggleScreen } from './Screen';
 import { goTo, setClips, useClips } from './state';
@@ -35,10 +37,9 @@ const LAYOUTS: { value: ClipRecipe['layout']; label: string; about: string }[] =
 
 export function StyleStep() {
   const candidates = useProject((p) => p.clip.candidates);
-  const ready = useMemo(() => candidates.filter((c) => c.status === 'kept'), [candidates]);
+  // Without a moment that waits for its clip, those that have one show what the style looks like, and before that the best suggestion.
+  const list = useMemo(() => [candidates.filter((c) => c.status === 'kept'), candidates.filter((c) => c.status === 'made'), candidates.filter((c) => c.status === 'suggested').slice(0, 1)].find((l) => l.length) ?? [], [candidates]);
   const [chosen, setChosen] = useState<string | null>(null);
-  // Without a kept moment, the best suggestion still shows what the style looks like.
-  const list = ready.length ? ready : candidates.filter((c) => c.status === 'suggested').slice(0, 1);
   const moment = list.find((c) => c.id === chosen) ?? list[0];
   const asset = useProject((p) => (moment ? p.assets[moment.assetId] : undefined));
   if (!moment || !asset) {
@@ -150,6 +151,10 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
           />
         )}
       </Part>
+      <Part title="Music" about="Quietly under the voice, from the start of every clip to its end.">
+        <div className={css.music}><MusicChoice use="clip" value={recipe.musicAssetId ?? null} seconds={Math.max(...moments.map(lengthOf))} onChange={(musicAssetId) => set({ musicAssetId })} /></div>
+        <MusicOfOthers />
+      </Part>
       <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })} about="Laughs and cheers stay.">
         {removeSilences && (
           <div className={css.slider}>
@@ -169,6 +174,20 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
       </Part>
       <Part title="Progress bar" on={progressBar} onToggle={(value) => set({ progressBar: value })} about="A thin line along the bottom that fills up." />
     </section>
+  );
+}
+
+/** Finished clips keep the music they have until somebody says otherwise. */
+function MusicOfOthers() {
+  const project = useProject((p) => p);
+  const others = useMemo(() => clipsWithOtherMusic(project).length, [project.clip, project.sequences]);
+  if (!others) return null;
+  const [on, them] = [project.clip.recipe.musicAssetId, others === 1 ? 'it' : 'them'];
+  return (
+    <p className={css.others} role="status">
+      {on ? `${plural(others, 'finished clip plays', 'finished clips play')} without it.` : `${plural(others, 'finished clip has', 'finished clips have')} music.`}
+      <Button size="sm" title="Clips with music of your own keep that" onClick={handOnMusic}>{on ? `Put it under ${them} too` : `Take it off ${them} too`}</Button>
+    </p>
   );
 }
 

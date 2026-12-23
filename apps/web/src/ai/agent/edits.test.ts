@@ -142,6 +142,12 @@ describe('making clips', () => {
     expect(getProject().clip.step).toBe('review');
   });
 
+  it('reads the moments that are made when none is named', async () => {
+    await call('build_clips', {}, hands);
+    expect(findFaces.mock.calls.map(([asset]) => asset.id)).toEqual(['talk']);
+    expect(getProject().clip.candidates[0]!.status).toBe('made');
+  });
+
   it('looks for faces first, and again where a clip reaches after its moment was moved', async () => {
     const looked = (start: number, end: number) => expect(findFaces.mock.calls.map(([asset, , parts]) => [asset.id, parts])).toEqual([['talk', [{ start: expect.closeTo(start, 0), end: expect.closeTo(end, 0) }]]]);
     await call('build_clips', { candidateIds: ['cnd_1'] }, hands);

@@ -8,6 +8,7 @@ import { ensureShots } from '../../ai/shots';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { getProject, run } from '../../state/project';
+import { openTimeline } from '../visit';
 import type { Look } from './Screen';
 import { goTo } from './state';
 
@@ -114,7 +115,7 @@ export const makeClips = (candidateIds: string[]): Promise<void> => produce(mome
 export const renewClip = ({ id, sequenceId }: ClipCandidate): Promise<void> => produce(momentsFor([id]), () => {
   const { output: { left }, notes } = run('renew_clips', { sequenceIds: [sequenceId!], anyway: true }, { strict: true });
   if (left[0]) throw new Error(`"${left[0].name}" stays as it is. ${left[0].reason}`);
-  run('activate_sequence', { sequenceId: sequenceId! });
+  openTimeline(sequenceId!);
   return { done: 'The clip was made again.', notes };
 });
 

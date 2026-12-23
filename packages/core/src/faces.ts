@@ -2,7 +2,7 @@
 import { SLIP } from './glimpses';
 import { sourceSpan } from './timeline';
 import { mergeRanges, subtractRanges, type Range } from './transcripts';
-import type { Asset, Clip, ClipCandidate, FaceTrack } from './types';
+import type { Asset, Clip, ClipCandidate, FaceTrack, Project } from './types';
 
 /** What a clip shows of its file. */
 export const clipSource = (clip: Clip, fps: number): Range => ({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, fps) });
@@ -19,6 +19,16 @@ const withRoom = ({ start, end }: Range, before: number, after: number, scenes: 
  */
 export const momentRanges = ({ start, end, opening }: Pick<ClipCandidate, 'start' | 'end' | 'opening'>, scenes: readonly number[] = []): Range[] =>
   [...(opening ? [withRoom(opening, 0.04, 0.1, scenes)] : []), withRoom({ start, end }, 0.06, 0.18, scenes)];
+
+/** As many as can be made into clips at once. */
+export const MOST_CLIPS = 40;
+
+/** The moments to make clips of: those that are named. Otherwise the ones that somebody has kept, or every suggestion where none was kept. */
+export function momentsToMake({ clip: { candidates } }: Pick<Project, 'clip'>, named?: readonly string[]): readonly string[] {
+  const open = (status: ClipCandidate['status']) => candidates.filter((c) => c.status === status).map((c) => c.id);
+  const kept = open('kept');
+  return named ?? (kept.length ? kept : open('suggested')).slice(0, MOST_CLIPS);
+}
 
 /** The parts of these ranges nobody has looked at yet. */
 export function unseen({ kind, duration, faces }: Pick<Asset, 'kind' | 'duration' | 'faces'>, needed: readonly Range[]): Range[] {

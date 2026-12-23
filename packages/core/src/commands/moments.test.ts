@@ -67,6 +67,20 @@ describe('a suggested moment', () => {
     expect(e.lastNotes).toContain('"By hand": no transcript, so no captions.');
   });
 
+  it('is taken with all others that are no clip yet when nobody says which: the kept ones, or every suggestion', () => {
+    const e = new Editor();
+    e.run('add_candidates', { assetId: 'ast_wide', candidates: ['One', 'Two', 'Three', 'Four'].map((title, i) => ({ start: i * 10, end: i * 10 + 8, title })) });
+    const [one, two, three, four] = e.project.clip.candidates.map((c) => c.id);
+    const made = () => e.run<{ sequences: { name: string }[] }>('build_clips', {}).sequences.map((s) => s.name);
+    e.run('set_candidate', { candidateId: one!, status: 'rejected' });
+    e.run('set_candidate', { candidateId: three!, status: 'kept' });
+    expect(made()).toEqual(['Three']);
+    e.run('set_candidate', { candidateId: two!, status: 'suggested' });
+    e.run('set_candidate', { candidateId: four!, status: 'suggested' });
+    expect(made()).toEqual(['Two', 'Four']);
+    expect(made).toThrow('There is no moment left that is no clip yet.');
+  });
+
   it('gives its clip a name without the dots of a title that goes on', () => {
     const { e, moment } = suggest({ title: 'I had eleven pounds…' });
     e.run('build_clips', { candidateIds: [moment().id] });

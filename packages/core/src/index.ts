@@ -46,7 +46,7 @@ export { clearPlace, coveredBy, inTheWay, takenBy, type Wanted as WantedPlace } 
 export { captionPlace, captionsInTheWay, captionWish, wornCaptions } from './captionSeat';
 export { brandHasLook, HEADLINE_LOOKS, HEADLINE_SECONDS, headlineOf, headlineStyle, usualHeadline } from './headlines';
 export { headlineEnd, wornHeadline, type HeadlineChange } from './commands/headline';
-export { clipLook, clipsThatDiffer, finishedClips, usualLook, type ClipLook } from './commands/clipLook';
+export { clipLook, clipsThatDiffer, clipsWithOtherMusic, finishedClips, usualLook, type ClipLook } from './commands/clipLook';
 export { lossesOf, momentOf, movedSince, type Losses } from './commands/renewClips';
 export { lineAt as seamAt, seams } from './seams';
 export { behindAt, behindWords, enoughFor, groundFor, inkFor, mostOf, ownGround, showsOn, type Behind, type Ink } from './legible';

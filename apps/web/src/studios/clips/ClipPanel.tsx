@@ -19,17 +19,19 @@ import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runTogether, useProject } from '../../state/project';
 import { openExport } from '../../state/view';
 import { Button, IconButton, Input, Menu, Popover, Segmented, TextArea, type MenuEntry } from '../../ui';
+import { openTimeline } from '../visit';
 import { askAgain } from './Again';
 import { ClipWords } from './ClipWords';
-import { beginning, CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
+import { CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
 import type { Made } from './made';
 import { PostTexts } from './PostTexts';
 import css from './review.module.css';
+import { beginning } from './sampleWords';
 import { goTo, setClips, useClips, type Tab } from './state';
 import { useMainVoices } from './WhoSpeaks';
 
 export function openInEditor(sequenceId: string): void {
-  run('activate_sequence', { sequenceId });
+  openTimeline(sequenceId);
   go(projectPath(getProject().id, 'edit'));
 }
 
@@ -76,7 +78,7 @@ function entries(seq: Sequence, made: Made): MenuEntry[] {
     { label: main ? 'Delete the clip' : 'Delete this version', icon: <Trash2 size={14} />, tone: 'danger', run: () => {
       const next = main ? undefined : made.sequence.id;
       if (!run('delete_sequence', { sequenceId: seq.id })) return;
-      if (next) run('activate_sequence', { sequenceId: next });
+      if (next) openTimeline(next);
       toast(main ? 'The clip was deleted. Its moment is still kept.' : 'The version was deleted.');
     } },
   ];
@@ -125,7 +127,7 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
           {(['9:16', '4:5', '1:1', '16:9'] as const).map((aspect) => {
             const there = [sequence, ...versions].find((s) => aspectOf(s.width, s.height) === aspect);
             return (
-              <button key={aspect} type="button" aria-pressed={there?.id === seq.id} data-there={!!there || undefined} title={there ? 'Show it' : `Make a ${aspect} version`} onClick={() => (there ? run('activate_sequence', { sequenceId: there.id }) : reshape(seq, sequence.name, aspect))}>
+              <button key={aspect} type="button" aria-pressed={there?.id === seq.id} data-there={!!there || undefined} title={there ? 'Show it' : `Make a ${aspect} version`} onClick={() => (there ? openTimeline(there.id) : reshape(seq, sequence.name, aspect))}>
                 <i style={{ aspectRatio: aspect.replace(':', '/') }} />{aspect}<small>{there ? (there.id === seq.id ? 'This one' : 'Show') : 'Make'}</small>
               </button>
             );

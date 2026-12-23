@@ -147,6 +147,19 @@
   gap: 12px;
   color: var(--text-2);
 }
+.music {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.others {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
 .slider {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 64px;

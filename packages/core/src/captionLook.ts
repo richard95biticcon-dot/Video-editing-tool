@@ -108,7 +108,7 @@ export function captionChoice({ clip, ad, brand }: Pick<Project, 'clip' | 'ad' |
 }
 
 /** What captions that are made now look like. */
-export const captionsFor =({ captionPreset: id, captionStyle }: CaptionChoice, brand: BrandKit): CaptionStyle => (captionStyle ? clone(captionStyle) : brandedCaptions(id, brand));
+export const captionsFor = ({ captionPreset: id, captionStyle }: CaptionChoice, brand: BrandKit): CaptionStyle => (captionStyle ? clone(captionStyle) : brandedCaptions(id, brand));
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 /** In which settings two looks differ. */

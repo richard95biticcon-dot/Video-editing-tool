@@ -1,20 +1,19 @@
 import { beatTimes, totalSeconds, type AdScript, type AdWorkspace, type ModelInfo } from '@cutroom/core';
-import { Clapperboard, Film, Globe, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, Video, X } from 'lucide-react';
+import { Clapperboard, Film, ImagePlus, Mic, Sparkles, Square, Type, Video } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
-import { make, type MakeOptions } from '../../../ai/generate';
 import { UsualCaptionsSelect } from '../../../editor/panels/captions/UsualCaptions';
-import { ClaudeButton, pickAsset, PlayAsset, PricedButton, Thumb, useModel } from '../../../kit';
+import { ClaudeButton, pickAsset, PricedButton, Thumb, useModel } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { openSettings, showError, toast, useApp } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
 import { Button, Empty, IconButton, Popover, Segmented, Spinner, Tip } from '../../../ui';
+import { MusicChoice } from '../../MusicChoice';
 import { leadingShape } from '../craft/plan';
 import { SOURCE_NAMES } from '../craft/script';
 import { findPictures, makeForCards, openCards, pictureOrders, shotsPrice, speakAgain, voiceOrders, writeNewScript, type Revoice } from '../flow';
 import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
 import { filmCards } from '../media/film';
 import { useRecorded } from '../media/recorded';
-import { MOODS, musicRequest, type Mood } from '../media/requests';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
 import { FindTakes } from '../media/TakeList';
 import { AdVoice, useVoiceName, VoiceTake } from '../media/VoiceTake';
@@ -150,7 +149,10 @@ function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; sec
               {missing.length > 0 ? <PricedButton size="sm" requests={missing.map((o) => o.request)} start={(agreed) => makeForCards('Voices', missing, agreed)}>{`Make ${plural(missing.length, 'voice')}`}</PricedButton> : (coming > 0 || !old.length) && <small>{coming > 0 ? `${plural(coming, 'voice')} on the way.` : 'Every line has a voice.'}</small>}</>
             : <small>Record or upload each line, or <button type="button" onClick={() => openSettings('keys')}>add a key</button> for a service that speaks.</small>}
         </div>
-        <MusicChoice ad={ad} seconds={seconds} />
+        <div>
+          <span>Music</span>
+          <MusicChoice use="ad" value={ad.musicAssetId} seconds={seconds} onChange={(musicAssetId) => run('set_ad_settings', { musicAssetId })} />
+        </div>
         <div>
           <span>Captions</span>
           <UsualCaptionsSelect className={css.captions!} where="ads" choice={ad} />
@@ -179,53 +181,3 @@ function OldVoices({ lines, speaker }: { lines: Revoice[]; speaker: ModelInfo })
   );
 }
 
-function MusicChoice({ ad, seconds }: { ad: AdWorkspace; seconds: number }) {
-  const asset = useProject((p) => (ad.musicAssetId ? p.assets[ad.musicAssetId] : undefined));
-  const free = useModel('music', 'local/music');
-  const composer = useModel('music', null);
-  const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState<string | null>(null);
-  const set = (musicAssetId: string | null) => {
-    run('set_ad_settings', { musicAssetId });
-    setOpen(false);
-  };
-  const choose = (from: 'library' | 'web') => void pickAsset({ title: 'Music for the ads', kinds: ['audio'], role: 'music', from }).then((id) => id && set(id));
-  const compose = async (mood: Mood, modelId: string, agreed: Pick<MakeOptions, 'approvedUsd'> = {}) => {
-    setBusy(`${mood} ${modelId}`);
-    try {
-      const { id } = getProject();
-      const made = await make(musicRequest(mood, seconds + 1, modelId), { ...agreed, quiet: true });
-      if (!made) return;
-      const track = await made.done;
-      if (getProject().id === id) set(track.id);
-    } catch (error) {
-      showError(error);
-    } finally {
-      setBusy(null);
-    }
-  };
-  const row = (mood: (typeof MOODS)[number]) => (
-    <li key={mood.id}>
-      <div><b>{mood.name}</b><small>{mood.about}</small></div>
-      {free && <Button size="sm" busy={busy === `${mood.id} ${free.id}`} disabled={!!busy} onClick={() => void compose(mood.id, free.id)}>Built in</Button>}
-      {composer && composer.id !== free?.id && <PricedButton size="sm" variant="aiSoft" requests={[musicRequest(mood.id, seconds + 1, composer.id)]} disabled={!!busy} start={(agreed) => compose(mood.id, composer.id, agreed)}>Compose</PricedButton>}
-    </li>
-  );
-  return (
-    <div>
-      <span>Music</span>
-      {asset && <PlayAsset asset={asset} />}
-      <Popover open={open} onOpenChange={setOpen} width={380} trigger={<button type="button" className={css.music}><Music size={13} /><span>{asset?.name ?? 'None'}</span></button>}>
-        <div className={css.moods}>
-          <ul>{MOODS.map(row)}</ul>
-          <div>
-            <Button size="sm" icon={<LibraryBig size={13} />} onClick={() => choose('library')}>Library or upload</Button>
-            <Button size="sm" icon={<Globe size={13} />} onClick={() => choose('web')}>Free music from the web</Button>
-          </div>
-          <p>Only use music you may advertise with. Songs from the apps' own libraries are not cleared for ads.</p>
-        </div>
-      </Popover>
-      {asset && <IconButton size="sm" label="No music" icon={<X size={13} />} onClick={() => set(null)} />}
-    </div>
-  );
-}

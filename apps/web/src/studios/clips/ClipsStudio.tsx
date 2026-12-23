@@ -3,7 +3,7 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLevels, watchLevels } from '../../ai/levels';
 import { useShots } from '../../ai/shots';
 import { usePeopleKnown } from '../../ai/who';
-import { clock } from '../../lib/format';
+import { clock, plural } from '../../lib/format';
 import { getProject, useProject } from '../../state/project';
 import { openExport } from '../../state/view';
 import { Button } from '../../ui';
@@ -50,11 +50,12 @@ function Path({ step }: { step: Step }) {
   const sequences = useProject((p) => p.sequences);
   const clips = useMemo(() => madeClips(getProject()), [candidates, sequences]);
   const made = clips.length;
+  const files = clips.flatMap((m) => [m.sequence.id, ...m.versions.map((v) => v.id)]);
   const steps: { id: Step; label: string; state: string; done: boolean }[] = [
     { id: 'source', label: 'Source', state: source ? `${source.name.replace(/\.[^.]+$/, '')}, ${clock(source.duration)}` : 'Pick a long video', done: !!source?.hasTranscript },
     { id: 'moments', label: 'Moments', state: [count(found.length, 'found'), count(kept, 'kept')].filter(Boolean).join(', ') || 'What is worth posting', done: kept + made > 0 },
     { id: 'style', label: 'Style', state: `${aspect}, ${source?.kind === 'audio' ? 'sound only' : LAYOUT[layout]}`, done: made > 0 },
-    { id: 'review', label: 'Clips', state: made ? `${made} made` : 'Finished clips', done: false },
+    { id: 'review', label: 'Clips', state: [count(made, 'made'), files.length > made && plural(files.length - made, 'more version')].filter(Boolean).join(', ') || 'Finished clips', done: false },
   ];
   return (
     <nav className={css.path} aria-label="Steps">
@@ -69,7 +70,7 @@ function Path({ step }: { step: Step }) {
           </li>
         ))}
       </ol>
-      <Next step={step} kept={kept} files={clips.flatMap((m) => [m.sequence.id, ...m.versions.map((v) => v.id)])} />
+      <Next step={step} kept={kept} files={files} />
     </nav>
   );
 }

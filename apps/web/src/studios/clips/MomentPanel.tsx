@@ -8,6 +8,7 @@ import { ClaudeButton } from '../../kit';
 import { cx, list, plural } from '../../lib/format';
 import { endCoalescing, endLive, liveEdit, run, useProject } from '../../state/project';
 import { Button, IconButton, Input, Menu, Segmented, Tip, type ButtonProps } from '../../ui';
+import { openTimeline } from '../visit';
 import { askAgain } from './Again';
 import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
 import { findMoments, searchCost, useSearch } from './find';
@@ -105,7 +106,7 @@ function AlreadyMade({ moment, sequenceId }: { moment: ClipCandidate; sequenceId
   const moved = useProject((p) => movedSince(p, moment));
   const now = useProducing((s) => s.now);
   const show = () => {
-    run('activate_sequence', { sequenceId });
+    openTimeline(sequenceId);
     goTo('review');
   };
   return (

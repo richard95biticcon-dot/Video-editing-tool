@@ -173,6 +173,7 @@ export const libraryCommands = [
       }
       if (clips.sourceAssetId && ids.has(clips.sourceAssetId)) clips.sourceAssetId = null;
       if (clips.recipe.backdropAssetId && ids.has(clips.recipe.backdropAssetId)) clips.recipe.backdropAssetId = null;
+      if (clips.recipe.musicAssetId && ids.has(clips.recipe.musicAssetId)) clips.recipe.musicAssetId = null;
       clips.candidates = clips.candidates.filter((c) => !ids.has(c.assetId));
       return { removed: input.assetIds };
     },

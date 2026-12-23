@@ -1,0 +1,55 @@
+.music {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  max-width: 190px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.music:hover {
+  border-color: var(--line-strong);
+}
+.music span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.moods {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.moods ul {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.moods li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.moods li > div {
+  flex: 1;
+  display: grid;
+}
+.moods > div {
+  display: flex;
+  gap: 6px;
+}
+.moods b {
+  font-weight: 550;
+}
+.moods small,
+.moods p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-3);
+}

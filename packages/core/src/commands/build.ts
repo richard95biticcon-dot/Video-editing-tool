@@ -4,7 +4,6 @@
  */
 import { z } from 'zod';
 import { closingWords } from '../ask';
-import { musicBeside } from '../balance';
 import { ingredients, packshotOf, takesPackshot, usable, withHook } from '../built';
 import { captionsFor } from '../captionLook';
 import { momentMark } from '../clipWork';
@@ -12,7 +11,7 @@ import { startClosed } from '../closed';
 import { apart, givenBy, readable } from '../cards';
 import { readableOn } from '../contrast';
 import { ASPECTS, makeSequence } from '../defaults';
-import { clipSource, facesKnown, momentRanges } from '../faces';
+import { clipSource, facesKnown, momentRanges, momentsToMake, MOST_CLIPS } from '../faces';
 import { spokenSeconds, spokenShot, voicePart } from '../filmed';
 import { jumpsOn } from '../jumps';
 import { CAMERA_SCREEN, turned } from '../pieces';
@@ -24,6 +23,7 @@ import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { speakingSeconds } from '../transcripts';
 import type { AdHook, AdScript, Asset, Clip, ClipRecipe, ScriptBeat, Sequence } from '../types';
 import { freeName, nextVersion } from '../versions';
+import { changeBed, layMusic } from './bed';
 import { brandStyle } from './brandStyle';
 import { cardCommands } from './cards';
 import { command, CommandError, invoke, type CommandContext } from './define';
@@ -248,13 +248,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   });
 
   const music = ad.musicAssetId ? assets[ad.musicAssetId] : undefined;
-  if (opts.music && usable(music) && music.kind !== 'image') {
-    for (let cursor = 0; cursor < at - 0.1; cursor += music.duration) {
-      const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: music.id, at: cursor, duration: Math.min(music.duration, at - cursor), role: 'music', mode: 'overwrite' }));
-      clip.audio.volume = musicBeside(music, [...spoken].map((id) => assets[id]!));
-      if (cursor + music.duration >= at - 0.1) clip.audio.fadeOut = Math.min(clip.duration, ctx.frames(0.8));
-    }
-  }
+  if (opts.music && usable(music) && music.kind !== 'image') layMusic(ctx, music, at, [...spoken].map((id) => assets[id]!));
   if (opts.captions && (spoken.size || unspoken.length)) styleCaptions(ctx, captionTrack(ctx), ad);
   if (opts.captions && spoken.size) {
     if ([...spoken].some((id) => ctx.transcripts[id]?.words.length)) run(ctx, 'add_captions', { trackIds: seq.tracks.filter((t) => t.role === 'voice' || t.clips.some((c) => c.audio.compress && spoken.has(c.assetId ?? ''))).map((t) => t.id) });
@@ -342,13 +336,15 @@ export const buildCommands = [
 
   command({
     name: 'build_clips', title: 'Make clips', group: 'clips',
-    description: 'Turns suggested moments of a long video into finished vertical clips, one new sequence each, following the clip recipe: framing, tightened speech, punch-ins, captions, headline and progress bar, in the look that was chosen for them or that of the brand kit. A recording that is only sound gets a background, a sound wave, and the headline for all of its length. A moment that is a clip already gets a second one beside it: to bring one up to date use renew_clips.',
-    input: z.object({ candidateIds: z.array(z.string()).min(1).max(40) }),
+    description: 'Turns suggested moments of a long video into finished vertical clips, one new sequence each, following the clip recipe: framing, tightened speech, punch-ins, captions, headline, music and progress bar, in the look that was chosen for them or that of the brand kit. A recording that is only sound gets a background, a sound wave, and the headline for all of its length. A moment that is a clip already gets a second one beside it: to bring one up to date use renew_clips.',
+    input: z.object({ candidateIds: z.array(z.string()).min(1).max(MOST_CLIPS).optional().describe('Leave out for all that were kept and are no clip yet, or for all suggested ones when none was kept') }),
     run(ctx, input) {
       const { clip: studio } = ctx.project;
       const { recipe } = studio;
       const built = [];
-      for (const id of input.candidateIds) {
+      const wanted = momentsToMake(ctx.project, input.candidateIds);
+      if (!wanted.length) throw new CommandError('There is no moment left that is no clip yet.', ctx.actor === 'ai' ? 'Suggest more with add_candidates, or name the moments that should get another version of their clip.' : 'Find or mark another moment first.');
+      for (const id of wanted) {
         const candidate = studio.candidates.find((c) => c.id === id);
         if (!candidate) throw new CommandError(`No clip suggestion "${id}".`, `Suggestions: ${studio.candidates.map((c) => c.id).join(', ') || 'none yet; use add_candidates'}.`);
         const asset = ctx.asset(candidate.assetId);
@@ -411,6 +407,7 @@ export const buildCommands = [
           run(ctx, 'set_pace', { by: recipe.pace });
           seconds = sequenceDuration(seq) / exactFps(seq.fps);
         }
+        if (recipe.musicAssetId) changeBed(ctx, ctx.project.assets[recipe.musicAssetId]);
         startClosed(seq);
         seq.built = { clip: { moment: momentMark(candidate), work: [] } };
         candidate.status = 'made';

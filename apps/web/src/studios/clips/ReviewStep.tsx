@@ -5,8 +5,9 @@ import { Thumb } from '../../kit';
 import { clock, plural } from '../../lib/format';
 import { listen } from '../../lib/shortcuts';
 import { ReviewSummary } from '../../review';
-import { getProject, run, useProject } from '../../state/project';
+import { getProject, useProject } from '../../state/project';
 import { Button, Empty, Segmented } from '../../ui';
+import { openTimeline, useVisit } from '../visit';
 import { AppButtons, APPS, type AppId } from './AppButtons';
 import { ClipPanel, openInEditor } from './ClipPanel';
 import { madeClips } from './made';
@@ -27,14 +28,12 @@ export function ReviewStep() {
   const first = all[0]?.id;
 
   // What is shown here is the open sequence, so the copilot and the editor work on the same one.
-  useEffect(() => {
-    if (!open && first) run('activate_sequence', { sequenceId: first });
-  }, [open, first]);
+  useVisit(open ? undefined : first);
   useEffect(() => {
     const step = (by: 1 | -1) => {
       const ids = madeClips(getProject()).flatMap((m) => [m.sequence.id, ...m.versions.map((v) => v.id)]);
       const next = ids[ids.indexOf(getProject().activeSequenceId) + by];
-      if (next) run('activate_sequence', { sequenceId: next });
+      if (next) openTimeline(next);
     };
     return listen([
       { id: 'edit.play', run: toggleScreen },
@@ -70,14 +69,13 @@ export function ReviewStep() {
   );
 }
 
-const show = (sequenceId: string): void => void run('activate_sequence', { sequenceId });
-export const secondsOf = (seq: Sequence): number => sequenceDuration(seq) / exactFps(seq.fps);
+const secondsOf = (seq: Sequence): number => sequenceDuration(seq) / exactFps(seq.fps);
 
 function Card({ number, moment, seq, open }: { number: number; moment: ClipCandidate; seq: Sequence; open: boolean }) {
   const asset = useProject((p) => p.assets[moment.assetId]);
   const picture = usePicture(seq);
   return (
-    <button type="button" className={css.card} aria-current={open || undefined} onClick={() => show(seq.id)}>
+    <button type="button" className={css.card} aria-current={open || undefined} onClick={() => openTimeline(seq.id)}>
       <span className={css.picture}>{picture ? <img src={picture} alt="" /> : asset && <Thumb asset={asset} at={moment.start + 1} scrub={false} badge={false} />}</span>
       <span className={css.about}>
         <b title={seq.name}>{number}. {seq.name}</b>
@@ -90,7 +88,7 @@ function Card({ number, moment, seq, open }: { number: number; moment: ClipCandi
 
 function Version({ seq, open }: { seq: Sequence; open: boolean }) {
   return (
-    <button type="button" className={css.version} aria-current={open || undefined} onClick={() => show(seq.id)}>
+    <button type="button" className={css.version} aria-current={open || undefined} onClick={() => openTimeline(seq.id)}>
       <i style={{ aspectRatio: `${seq.width} / ${seq.height}` }} />
       <span title={seq.name}>{seq.name}</span>
       <small>{aspectOf(seq.width, seq.height)}</small>

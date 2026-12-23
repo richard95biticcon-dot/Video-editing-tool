@@ -8,7 +8,7 @@ import { undo } from '../history';
 import { areaFor } from '../safe';
 import { clipEnd, sequenceDuration } from '../timeline';
 import type { BrandKit, Clip, FaceBox } from '../types';
-import { clipsThatDiffer, finishedClips } from './clipLook';
+import { clipsThatDiffer, clipsWithOtherMusic, finishedClips } from './clipLook';
 import { textHeight } from './graphics';
 import { wornHeadline } from './headline';
 import { Editor } from './testing';
@@ -308,5 +308,71 @@ describe('the look of all clips', () => {
     expect(e.run('hand_on_look', { from: one, to: [two] })).toEqual({ changed: [] });
     e.run('hand_on_look', { to: [two], headline: false });
     expect([worn(e, two).look, e.project.sequences[two]!.tracks.find((t) => t.role === 'captions')!.captionStyle!.preset]).toEqual(['card', captionPreset('punch').preset]);
+  });
+});
+
+describe('music under the clips', () => {
+  const music = (e: Editor, id: string) => e.project.sequences[id]!.tracks.filter((t) => t.role === 'music').flatMap((t) => t.clips);
+  const under = (e: Editor, assetId: string | null) => e.run('set_clip_settings', { recipe: { musicAssetId: assetId } });
+  const handOn = (e: Editor) => e.run<{ changed: { sequenceId: string }[] }>('hand_on_look', { captions: false, headline: false, music: true }).changed.map((c) => c.sequenceId);
+
+  it('plays from the start of a clip to its end, quieter than the voice, and fades out', () => {
+    const e = session();
+    under(e, 'ast_music');
+    const [id] = clips(e, ['One thing']);
+    const [bed, ...more] = music(e, id!);
+    expect(more).toEqual([]);
+    expect([bed!.start, clipEnd(bed!)]).toEqual([0, sequenceDuration(e.seq)]);
+    expect(bed!.audio.volume).toBeLessThan(-5);
+    expect(bed!.audio.fadeOut).toBe(24);
+    expect(e.seq.tracks.find((t) => t.role === 'music')!.duck.enabled).toBe(true);
+  });
+
+  it('begins again where it is shorter than the clip, and leaves the pace of the voice alone', () => {
+    const e = session({ recipe: { pace: 1.25 } });
+    under(e, 'ast_music');
+    const [moment] = e.run<{ candidates: { id: string }[] }>('add_candidates', { assetId: 'ast_talk', candidates: [{ start: 0, end: 52, title: 'Long' }] }).candidates;
+    e.run('build_clips', { candidateIds: [moment!.id] });
+    const [first, second, ...more] = music(e, e.project.activeSequenceId);
+    expect(more).toEqual([]);
+    expect([first!.start, clipEnd(first!), second!.start, clipEnd(second!)]).toEqual([0, 900, 900, sequenceDuration(e.seq)]);
+    expect([first!.speed, second!.speed, first!.audio.fadeOut, second!.audio.fadeOut]).toEqual([1, 1, 0, 24]);
+  });
+
+  it('is handed on to finished clips, changed there and taken off again, but never where somebody laid their own', () => {
+    const e = session();
+    const [one, two, own] = clips(e);
+    expect(clipsWithOtherMusic(e.project)).toEqual([]);
+    open(e, own!);
+    e.run('add_clip', { assetId: 'ast_voice', at: 0, role: 'music' });
+    under(e, 'ast_music');
+    expect(clipsWithOtherMusic(e.project).map((s) => s.id)).toEqual([one, two]);
+    expect(handOn(e)).toEqual([one, two]);
+    expect([one, two, own].map((id) => music(e, id!).map((c) => c.assetId))).toEqual([['ast_music'], ['ast_music'], ['ast_voice']]);
+    expect([clipsWithOtherMusic(e.project), handOn(e)]).toEqual([[], []]);
+    under(e, 'ast_voice');
+    handOn(e);
+    expect(new Set(music(e, one!).map((c) => c.assetId))).toEqual(new Set(['ast_voice']));
+    under(e, null);
+    expect(handOn(e)).toEqual([one, two]);
+    expect([one, two, own].map((id) => music(e, id!).length)).toEqual([0, 0, 1]);
+  });
+
+  it('stays off where somebody has taken it off, until other music is chosen', () => {
+    const e = session();
+    under(e, 'ast_music');
+    const [id] = clips(e, ['One thing']);
+    e.run('delete_clips', { clipIds: music(e, id!).map((c) => c.id) });
+    expect(clipsWithOtherMusic(e.project)).toEqual([]);
+    under(e, 'ast_voice');
+    expect(clipsWithOtherMusic(e.project)).toHaveLength(1);
+  });
+
+  it('is forgotten when its file is removed, and has to be a sound', () => {
+    const e = session();
+    under(e, 'ast_music');
+    e.run('remove_assets', { assetIds: ['ast_music'] });
+    expect(e.project.clip.recipe.musicAssetId).toBeNull();
+    expect(() => under(e, 'ast_still')).toThrow('is not a piece of music');
   });
 });

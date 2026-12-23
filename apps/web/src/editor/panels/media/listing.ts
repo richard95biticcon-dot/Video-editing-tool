@@ -168,6 +168,7 @@ export function usesOf(project: Project, ids: ReadonlySet<string>): Use[] {
   for (const script of ad.scripts) if (script.beats.some((b) => has(b.assetId) || has(b.voAssetId))) uses.push({ where: 'Ads', what: 'Script' });
   if (has(clip.sourceAssetId) || clip.candidates.some((c) => has(c.assetId))) uses.push({ where: 'Clips', what: 'Source video' });
   if (has(clip.recipe.backdropAssetId)) uses.push({ where: 'Clips', what: 'Background' });
+  if (has(clip.recipe.musicAssetId)) uses.push({ where: 'Clips', what: 'Music' });
   return uses;
 }
 

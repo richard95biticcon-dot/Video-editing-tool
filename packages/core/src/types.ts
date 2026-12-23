@@ -1081,7 +1081,7 @@ export interface Built {
 }
 
 /** What can be somebody's work on a clip that the app has made. What they have added is seen on the timeline. */
-export type ClipWork = 'cuts' | 'framing' | 'colour' | 'sound' | 'headline' | 'captions' | 'words';
+export type ClipWork = 'cuts' | 'framing' | 'colour' | 'sound' | 'music' | 'headline' | 'captions' | 'words';
 
 export interface PostText {
   title: string;
@@ -1132,6 +1132,8 @@ export interface Sequence {
   madeFrom?: string;
   /** Left out when somebody made it by hand, and on what was built before this was noted. */
   built?: Built;
+  /** The file that the app has laid under all of a clip as its music, see bed.ts. */
+  bed?: string;
   /** The kind of file it was opened from, when it was made in another program. */
   cameFrom?: TimelineFormat;
   /** Only on a small moving graphic. Its last picture stays while its clip goes on. */
@@ -1500,6 +1502,8 @@ export interface ClipRecipe extends CaptionChoice {
   backdropColor?: string | null;
   /** For recordings without a picture: show the voice as a sound wave. Absent means yes. */
   wave?: boolean;
+  /** Plays quietly under every clip, from its start to its end. */
+  musicAssetId?: string | null;
 }
 
 export interface ClipWorkspace {

@@ -1,5 +1,6 @@
 /** Makes finished clips again from their moments, each in its place, and says before what of somebody's work that would cost. */
 import { z } from 'zod';
+import { bedOf } from '../bed';
 import { momentMark, recordingIn } from '../clipWork';
 import { headlineOf } from '../headlines';
 import { exactFps } from '../time';
@@ -33,7 +34,7 @@ const sortOf = (clip: Clip, { kind, role }: Track): keyof typeof ADDED =>
 
 /** What lies on a clip that the app never puts there by itself, such as music, counted by kind and with the first names. */
 function addedTo({ clip: { recipe } }: Project, seq: Sequence, { assetId }: ClipCandidate): string[] {
-  const own = new Set([headlineOf(seq), ...endingsOf(seq), ...recordingIn(seq, assetId)]);
+  const own = new Set([headlineOf(seq), ...endingsOf(seq), ...recordingIn(seq, assetId), ...bedOf(seq)]);
   // A recording that is only sound has a background and a wave.
   const onlySound = seq.tracks.some((t) => t.role === 'voice' && t.clips.some((c) => c.assetId === assetId));
   const made = (clip: Clip, track: Track) => own.has(clip) || clip.caption || clip.shape?.shape === 'progress' || (onlySound && (clip.card?.template === 'wave' || (track.role === 'main' && (!clip.assetId || clip.assetId === recipe.backdropAssetId))));
@@ -50,7 +51,7 @@ function addedTo({ clip: { recipe } }: Project, seq: Sequence, { assetId }: Clip
 }
 
 const CHANGED: Record<Exclude<ClipWork, 'headline' | 'captions'>, string> = {
-  cuts: 'Cuts that were made on its timeline', framing: 'How its picture was framed', colour: 'Its colours, effects and transitions', sound: 'Its volumes and other settings of the sound', words: 'Words that were picked out, moved or taken off in its captions',
+  cuts: 'Cuts that were made on its timeline', framing: 'How its picture was framed', colour: 'Its colours, effects and transitions', sound: 'Its volumes and other settings of the sound', music: 'What was changed on its music', words: 'Words that were picked out, moved or taken off in its captions',
 };
 
 export interface Losses {

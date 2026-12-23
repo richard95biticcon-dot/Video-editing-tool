@@ -517,6 +517,9 @@
   margin: 0;
   font-weight: 600;
 }
+.post h3 + button {
+  margin-left: auto;
+}
 .post > header > span {
   color: var(--text-2);
 }

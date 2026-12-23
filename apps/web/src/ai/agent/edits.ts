@@ -2,7 +2,7 @@
  * How Claude's calls reach the app's own edits: what is nearly right is taken as it was meant, an edit finds its timeline by the clips it names, and what a
  * button finds out before the same edit is found out here as well.
  */
-import { allClips, audibleClips, checkedInput, clipSource, commandDef, quote, type ClipCandidate, type CommandDef, type CommandInput, type CommandName, type Sequence } from '@cutroom/core';
+import { allClips, audibleClips, checkedInput, clipSource, commandDef, momentsToMake, quote, type ClipCandidate, type CommandDef, type CommandInput, type CommandName, type Sequence } from '@cutroom/core';
 import { z } from 'zod';
 import { findPeople as findIn } from '../../editor/versions/update';
 import { ApiFailure } from '../../lib/api';
@@ -110,7 +110,10 @@ const BEFORE: Before = {
     if (!only) await locatePeople(wanted, signal);
     await awaitWords(wanted, { signal, say });
   },
-  build_clips: ({ candidateIds }, _, signal) => readMoments((c) => candidateIds.includes(c.id), signal),
+  build_clips({ candidateIds }, _, signal) {
+    const wanted = momentsToMake(getProject(), candidateIds);
+    return readMoments((c) => wanted.includes(c.id), signal);
+  },
   renew_clips: ({ sequenceIds }, _, signal) => readMoments((c) => c.sequenceId !== null && sequenceIds.includes(c.sequenceId), signal),
 };
 

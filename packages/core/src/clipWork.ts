@@ -2,6 +2,7 @@
  * What somebody has changed in a clip since the app cut it from a recording. Making the clip again begins with its moment and the style, so all of this
  * would be gone. It is noted after every edit (built.ts) and said before anything is lost (commands/renewClips.ts).
  */
+import { bedOf } from './bed';
 import { wornCaptions } from './captionSeat';
 import { clipSource } from './faces';
 import { headlineOf } from './headlines';
@@ -54,6 +55,11 @@ const TOLD: Record<Exclude<ClipWork, 'cuts' | 'words'>, (project: Project, seq: 
   sound: (_p, { tracks, buses, loudness, masterVolume }, clips, exact) => values([
     [buses, loudness, masterVolume], ...tracks.filter((t) => t.clips.some((c) => clips.includes(c))).map((t) => [t.muted, t.volume, t.pan, t.duck, t.bus]), ...clips.map(({ audio: { balanced: _by, ...audio }, keyframes }) => [audio, movesOf(keyframes, SOUND, false, exact)]),
   ]),
+  // Where it ends goes by the picture, and is nobody's work.
+  music: (_p, seq) => {
+    const bed = bedOf(seq);
+    return JSON.stringify([bed.length > 0, values(bed.map(({ enabled, audio: { volume, muted }, keyframes }) => [enabled, volume, muted, keyframes])), values(seq.tracks.filter((t) => t.clips.some((c) => bed.includes(c))).map((t) => [t.muted, t.volume, t.duck]))]);
+  },
   headline: (_p, seq) => {
     const clip = headlineOf(seq);
     if (!clip) return '';

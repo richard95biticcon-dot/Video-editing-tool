@@ -12,9 +12,10 @@ import { FontSelect } from '../../kit';
 import { list, plural } from '../../lib/format';
 import { useShelf, wearsCaptions, wearsHeadline, YourCaptions, YourHeadlines } from '../../shelf';
 import { toast } from '../../state/app';
-import { endLive, run, undo, useProject } from '../../state/project';
+import { endLive, getProject, run, undo, useProject } from '../../state/project';
 import { Button, ColorField, NumberField, Row, SliderNumber } from '../../ui';
 import css from './looks.module.css';
+import { beginning } from './sampleWords';
 
 /** Whose colours and type all of it comes in, and the way to change them. */
 export function BrandLine() {
@@ -138,15 +139,6 @@ interface HeadlineLooksProps {
 const STILL = {};
 /** So wide that its two lines are never broken again: every line has a label of its own. */
 const WIDE = 2.4;
-/** The first words of a headline on two lines, enough to see the letters. */
-export function beginning(headline: string): string {
-  const words = headline.replace(/\*/g, '').trim().split(/\s+/).slice(0, 4);
-  if (words.length < 2) return words[0] || 'What it\nis about';
-  const uneven = (at: number) => Math.abs(words.slice(0, at).join(' ').length - words.slice(at).join(' ').length);
-  const at = words.slice(1).map((_, i) => i + 1).sort((a, b) => uneven(a) - uneven(b))[0]!;
-  return `${words.slice(0, at).join(' ')}\n${words.slice(at).join(' ')}`;
-}
-
 export function HeadlineLooks({ look, words, y, onChange, onSaved, onlySound }: HeadlineLooksProps) {
   const brand = useProject((p) => p.brand);
   const saved = useShelf('title');
@@ -180,13 +172,17 @@ export function HeadlineLooks({ look, words, y, onChange, onSaved, onlySound }: 
   );
 }
 
-/** Gives all finished clips one look: that of the step Style, or of one of them, which new clips then get as well. */
-export function handOn(from?: Sequence): void {
-  const output = run('hand_on_look', from ? { from: from.id } : {})?.output;
+function hand(input: CommandInput<'hand_on_look'>, done: (clips: number) => [title: string, detail?: string]): void {
+  const output = run('hand_on_look', input)?.output;
   if (!output) return;
   const { changed, left = [] } = output;
   const locked = left.length ? `${list(left.map((l) => `"${l.name}"`))} ${left.length === 1 ? 'was' : 'were'} left alone: ${left[0]!.reason}` : '';
-  toast(changed.length ? `${plural(changed.length, 'clip looks', 'clips look')} like this now.` : 'No clip was changed.', {
-    tone: left.length ? 'info' : 'ok', detail: [changed.length ? `Captions and headline. Words and cuts stayed as they were.${from ? ' New clips get this look as well.' : ''}` : '', locked].filter(Boolean).join(' '), action: { label: 'Undo', run: undo },
-  });
+  const [title, detail = ''] = changed.length ? done(changed.length) : ['No clip was changed.'];
+  toast(title, { tone: left.length ? 'info' : 'ok', detail: [detail, locked].filter(Boolean).join(' '), action: { label: 'Undo', run: undo } });
 }
+
+/** Gives all finished clips one look: that of the step Style, or of one of them, which new clips then get as well. */
+export const handOn = (from?: Sequence): void => hand(from ? { from: from.id } : {}, (n) => [`${plural(n, 'clip looks', 'clips look')} like this now.`, `Captions and headline. Words and cuts stayed as they were.${from ? ' New clips get this look as well.' : ''}`]);
+
+/** Puts the music of new clips under the finished ones, or takes it off them when new ones have none. */
+export const handOnMusic = (): void => hand({ captions: false, headline: false, music: true }, (n) => [getProject().clip.recipe.musicAssetId ? `${plural(n, 'clip has', 'clips have')} this music now.` : `The music is off ${plural(n, 'clip')}.`]);

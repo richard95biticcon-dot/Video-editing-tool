@@ -355,12 +355,15 @@ export const studioCommands = [
         backdropAssetId: z.string().nullable().describe('For recordings that are only sound: an image to show, such as the cover of the podcast.'),
         backdropColor: hex.nullable().describe('For the same: the colour behind the words. null is the background of the brand.'),
         wave: z.boolean().describe('For the same: show the voice as a sound wave.'),
+        musicAssetId: z.string().nullable().describe('Music that plays quietly under every clip, from its start to its end. null is none. Finished clips get it with hand_on_look and "music".'),
       }).partial(),
     }).partial(),
     run(ctx, { recipe, ...v }) {
       if (v.sourceAssetId) ctx.asset(v.sourceAssetId);
       const image = recipe?.backdropAssetId ? ctx.asset(recipe.backdropAssetId) : null;
       if (image && image.kind !== 'image') throw new CommandError(`"${image.name}" is not a picture.`, 'Choose an image to show with the sound.');
+      const music = recipe?.musicAssetId ? ctx.asset(recipe.musicAssetId) : null;
+      if (music && music.kind !== 'audio') throw new CommandError(`"${music.name}" is not a piece of music.`, 'Choose a sound file.');
       merge(ctx.project.clip, v);
       const { recipe: own } = ctx.project.clip;
       if (recipe) merge(own, { ...recipe, ...(recipe.camera ? { camera: { ...own.camera, ...recipe.camera } } : {}), ...(recipe.headlineLook ? { headlineLook: changeHeadline(ctx, own.headlineLook ?? {}, recipe.headlineLook) } : {}) });

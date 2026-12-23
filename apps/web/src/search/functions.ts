@@ -254,7 +254,7 @@ const ADS = [
 ] as const;
 const CLIPS = [
   ['source', 'Recording', 'words transcribe'], ['moments', 'Moments', 'find best mark by hand yourself in out points'],
-  ['style', 'Style', 'captions look shape vertical framing follow speaker both people split screen pauses laughs filler words pace headline progress bar brand colours colors fonts'],
+  ['style', 'Style', 'captions look shape vertical framing follow speaker both people split screen pauses laughs filler words pace headline progress bar brand colours colors fonts music background song under every clip'],
   ['review', 'Finished clips', 'posts hashtags description publish'],
 ] as const;
 

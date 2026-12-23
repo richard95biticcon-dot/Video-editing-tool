@@ -1,10 +1,12 @@
 /** One look for all clips that were cut from recordings: captions and headline of one of them, or of the recipe, for the others as well. */
 import { z } from 'zod';
+import { bedOf, ownMusic } from '../bed';
 import { captionsFor, chooseCaptions } from '../captionLook';
 import { placeLook, wornCaptions } from '../captionSeat';
 import { headlineOf } from '../headlines';
 import type { CaptionStyle, Clip, ClipCandidate, HeadlineLook, Project, Sequence, Track } from '../types';
 import { clone } from '../util';
+import { changeBed } from './bed';
 import { command, CommandError, type CommandContext } from './define';
 import { dressCaptions } from './graphics';
 import { wearHeadline, wearsHeadline, wornHeadline } from './headline';
@@ -63,26 +65,31 @@ export function clipsThatDiffer(project: Project, from?: Sequence): Sequence[] {
   return finishedClips(project).filter((seq) => seq.id !== from?.id && Object.keys(lacks(project, seq, look)).length);
 }
 
+/** Whether other music plays under this clip than under new ones. Not when somebody has given it their own, or has taken off what new ones have. */
+const otherMusic = ({ clip: { recipe } }: Pick<Project, 'clip'>, seq: Sequence): boolean => !ownMusic(seq) && (recipe.musicAssetId ? seq.bed !== recipe.musicAssetId : bedOf(seq).length > 0);
+export const clipsWithOtherMusic = (project: Project): Sequence[] => finishedClips(project).filter((seq) => otherMusic(project, seq));
+
 export const clipLookCommands = [
   command({
     name: 'hand_on_look', title: 'One look for the clips', group: 'clips',
-    description: 'Gives finished clips the captions and the headline of one of them: fonts, colours, size, height, whether captions are in the colours of the speakers, and how long the headline stays. Words and cuts stay as they are. Without "from" it is the look that new clips get (set_clip_settings, set_usual_captions). Without "to" all finished clips get it, in every shape, and new clips will have it as well.',
+    description: 'Gives finished clips the captions and the headline of one of them: fonts, colours, size, height, whether captions are in the colours of the speakers, and how long the headline stays. Words and cuts stay as they are. Without "from" it is the look that new clips get (set_clip_settings, set_usual_captions). Without "to" all finished clips get it, in every shape, and new clips will have it as well. With "music" they also get the music that new clips have, except where somebody has laid their own.',
     input: z.object({
       from: z.string().optional().describe('The clip that looks right.'),
       to: z.array(z.string()).min(1).max(200).optional().describe('Only these clips.'),
       captions: z.boolean().default(true), headline: z.boolean().default(true),
+      music: z.boolean().default(false).describe('Also the music of the recipe (musicAssetId in set_clip_settings), or none when there is none.'),
     }),
     run(ctx, input) {
       const { project } = ctx;
       const from = input.from === undefined ? undefined : ctx.sequence(input.from);
       const all = from ? clipLook(project, from) : usualLook(project);
       const look: ClipLook = { ...(input.captions && all.captions ? { captions: all.captions, speakerColors: all.speakerColors === true } : {}), ...(input.headline && all.headline ? { headline: all.headline } : {}) };
-      if (!look.captions && !look.headline) throw new CommandError(from ? `"${from.name}" has nothing of that to hand on.` : 'There is nothing to hand on.', 'Choose a clip with captions or a headline.');
+      if (!look.captions && !look.headline && !input.music) throw new CommandError(from ? `"${from.name}" has nothing of that to hand on.` : 'There is nothing to hand on.', 'Choose a clip with captions or a headline.');
       const targets = (input.to?.map((id) => ctx.sequence(id)) ?? finishedClips(project)).filter((seq) => seq.id !== from?.id);
       const changed: { sequenceId: string; name: string }[] = [];
       const left: { sequenceId: string; name: string; reason: string }[] = [];
       for (const { id: sequenceId, name } of targets) {
-        const reason = within(ctx, sequenceId, () => give(ctx, look));
+        const reason = within(ctx, sequenceId, () => give(ctx, look, input.music));
         if (typeof reason === 'string') left.push({ sequenceId, name, reason });
         else if (reason) changed.push({ sequenceId, name });
       }
@@ -101,16 +108,18 @@ export const clipLookCommands = [
   }),
 ];
 
-/** Gives the open clip what it lacks of a look. True when that was something, or why it could not be done. */
-function give(ctx: CommandContext, look: ClipLook): boolean | string {
+/** Gives the open clip what it lacks of a look, and the music of new clips when that is wanted. True when that was something, or why it could not be done. */
+function give(ctx: CommandContext, look: ClipLook, music: boolean): boolean | string {
   const { track, colors, title } = lacks(ctx.project, ctx.seq, look);
-  const shut = ctx.seq.tracks.find((t) => (t === track || t === colors || t.clips.some((c) => c.id === title?.id)) && !ctx.canEdit(t));
+  const bed = music && otherMusic(ctx.project, ctx.seq);
+  const shut = ctx.seq.tracks.find((t) => (t === track || t === colors || t.clips.some((c) => c.id === title?.id) || (bed && t.role === 'music')) && !ctx.canEdit(t));
   if (shut) return `Its track "${shut.name}" is ${shut.locked ? 'locked' : 'protected from AI edits'}.`;
   const notes = ctx.notes.length;
   if (track) dressCaptions(ctx, track, look.captions!);
   if (colors) colorBySpeaker(ctx, colors, look.speakerColors === true);
   if (title) wearHeadline(ctx, title, look.headline!);
+  if (bed) changeBed(ctx, ctx.project.assets[ctx.project.clip.recipe.musicAssetId ?? '']);
   // Which track it took, or that it stands clear of the buttons, is nothing to say once for every clip.
   ctx.notes.length = notes;
-  return Boolean(track || colors || title);
+  return Boolean(track || colors || title || bed);
 }

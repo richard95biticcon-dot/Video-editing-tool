@@ -116,21 +116,3 @@ export function sceneRequest(assetId: string, others: string[], idea: SceneIdea,
     inputs: { image: assetId, ...(others.length ? { references: others.slice(0, 2) } : {}) }, params: { aspect },
   };
 }
-
-export type Mood = 'upbeat' | 'chill' | 'driving' | 'warm' | 'tense';
-export const MOODS: { id: Mood; name: string; about: string }[] = [
-  { id: 'upbeat', name: 'Upbeat', about: 'Light and moving. The safe choice for demos and lists.' },
-  { id: 'warm', name: 'Warm', about: 'Soft and close, for stories and reviews.' },
-  { id: 'driving', name: 'Driving', about: 'A steady push, for comparisons and offers.' },
-  { id: 'chill', name: 'Calm', about: 'Stays out of the way of the voice.' },
-  { id: 'tense', name: 'Tense', about: 'Holds a question open, for problems and tests.' },
-];
-
-export function musicRequest(mood: Mood, seconds: number, modelId: string | undefined, wish = ''): MakeRequest {
-  const { about } = MOODS.find((m) => m.id === mood)!;
-  return {
-    capability: 'music', name: `${MOODS.find((m) => m.id === mood)!.name} bed`, role: 'music', tags: ['ad'], ...(modelId ? { modelId } : {}),
-    prompt: wish.trim() || `Instrumental background music for a short ad. ${about} Starts at once without an intro, leaves room for a voice, ends cleanly.`,
-    params: { mood, seconds: Math.max(10, Math.min(120, Math.ceil(seconds))) },
-  };
-}

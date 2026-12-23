@@ -164,7 +164,7 @@ const SLOT = '#2b2e33';
 export function templateOf(project: Project, keeps: (asset: Asset) => boolean): Project {
   const copy = clone(project);
   const { brand, ad, clip: clips } = copy;
-  const setUp = (asset: Asset): boolean => asset.kind === 'font' || asset.kind === 'lut' || asset.id === brand.logoAssetId || asset.id === clips.recipe.backdropAssetId;
+  const setUp = (asset: Asset): boolean => asset.kind === 'font' || asset.kind === 'lut' || asset.id === brand.logoAssetId || asset.id === clips.recipe.backdropAssetId || asset.id === clips.recipe.musicAssetId;
   copy.assets = Object.fromEntries(Object.entries(copy.assets).filter(([, asset]) => setUp(asset) || keeps(asset)));
   const has = (id: string | null | undefined): boolean => !!id && Object.hasOwn(copy.assets, id);
   const kept = (id: string | null): string | null => (has(id) ? id : null);

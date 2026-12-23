@@ -242,6 +242,10 @@
   font-size: 11px;
   line-height: 1.25;
 }
+.strip button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .strip button::after {
   content: '';
   position: absolute;
