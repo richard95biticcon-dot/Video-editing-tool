@@ -82,7 +82,7 @@ Both answers are fine. If they choose notes, or do not answer, drop it for good 
 ## How to Apply It
 
 1. **Scan for signals twice a week.** Go through your notifications and list everyone who meets a trigger.
-2. **Pick five.** Favor people who fit your follow promise or your relationship list.
+2. **Pick up to five a week.** Favor people who fit your follow promise or your relationship list.
 3. **Reread what they wrote.** Open the actual comment or reply so your opener can quote or name it.
 4. **Send one opener each,** chosen from the three templates and rewritten in your own voice.
 5. **Reply like a person.** Ask about their situation. Share something useful with no strings.
@@ -91,13 +91,13 @@ Both answers are fine. If they choose notes, or do not answer, drop it for good 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dawn runs Northgate Strength, online strength coaching for women over 45, mostly through Instagram. She has 3,200 followers. In the past she messaged new followers a welcome note with a link to her program. Out of 60 sent, 4 replied and one told her it felt like spam.
+*Hypothetical business; numbers are illustrative.* Dawn runs Clear Shelf, a home-organizing service that works with clients by video call and finds most of them through Instagram. She has 3,200 followers. In the past she messaged new followers a welcome note with a link to her packages. Out of 60 sent, 4 replied and one told her it felt like spam.
 
-She switches to the trigger rule. On Monday her notifications show eleven qualifying people. She picks five. One, Carol, voted "knees" on a Story poll about what stops people squatting and had commented the week before about a physiotherapist's advice.
+She switches to the trigger rule. On Monday her notifications show eleven qualifying people. She picks five. One, Carol, voted "the garage" on a Story poll about which room people avoid and had commented the week before about inheriting her mother's furniture.
 
-Dawn sends the first template: she mentions the poll vote and the earlier comment, and asks what the physiotherapist had Carol doing. Carol replies with a paragraph. Dawn answers with two box-squat adjustments and asks how the stairs feel now. Three messages later Carol says she would like to lift properly but is afraid of making her knees worse. Dawn uses the permission step. Carol says yes, and Dawn explains how her intake assessment works.
+Dawn sends the first template: she mentions the poll vote and the earlier comment, and asks where the furniture ended up. Carol replies with a paragraph. Dawn answers with two ways to start on a single shelf and asks what Carol most wants the garage to be used for. Three messages later Carol says she would like to clear it properly but is afraid of throwing out something that mattered to her mother. Dawn uses the permission step. Carol says yes, and Dawn explains how her first session works.
 
-After four weeks Dawn's log shows 20 openers, 13 replies, 8 real conversations, 3 permission questions and 2 new clients. Five of the eight conversations had nothing to do with coaching.
+After four weeks Dawn's log shows 20 openers, 13 replies (a 65% reply rate), 8 real conversations, 3 permission questions and 2 new clients. Five of the eight conversations had nothing to do with her service.
 
 ## Common Mistakes
 
@@ -109,7 +109,7 @@ After four weeks Dawn's log shows 20 openers, 13 replies, 8 real conversations, 
 
 ## Action Step
 
-Open your notifications from the last seven days and write down everyone who meets a trigger. Choose three, reread what each one wrote, and send three openers using three different templates. Start a log with the seven columns from step 7.
+Open your notifications from the last seven days and write down everyone who meets a trigger. Choose three, reread what each one wrote, and send each the opener template that fits their signal, rewritten in your own words. Start a log with the seven columns from step 7.
 
 ## Quiz
 
@@ -123,14 +123,14 @@ Open your notifications from the last seven days and write down everyone who mee
 
 ### Q2. Midway through a friendly DM exchange, the person mentions they are struggling with exactly what you sell. What is the right next message?
 - [ ] Send your booking link while the interest is fresh
-- [ ] Say nothing about your work so you never seem salesy
+- [ ] Say nothing about your work in this thread, so that you never come across as salesy
 - [ ] Describe your full program and its price
-- [x] Ask whether they would like to hear how you would approach it or prefer to keep swapping notes
+- [x] Ask if they want to hear how you would approach it, or keep swapping notes
 
 **Why:** The permission step lets them choose. It avoids both pitching uninvited and withholding help they might want.
 
 ### Q3. You sent 30 openers last week and got 6 replies. What should you check first?
-- [x] Whether the recipients met a real trigger and whether each opener named something specific they did
+- [x] Whether each recipient met a trigger and each opener named something they did
 - [ ] Whether you should send 60 next week to double the replies
 - [ ] Whether adding a link to your offer would raise interest
 - [ ] Whether a longer first message would explain your business better

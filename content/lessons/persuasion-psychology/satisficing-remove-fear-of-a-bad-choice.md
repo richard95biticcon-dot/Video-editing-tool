@@ -81,21 +81,21 @@ If the stall rate falls after you add the inventory, you answered the right fear
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tillpay sells payroll software to independent restaurants at $180 a month. Its site leads with "The most advanced payroll engine in hospitality." Of the last 50 owners who took a demo, 12 bought, 9 said no and 29 said they would think about it. Stall rate: 29 ÷ 50 = 58 percent.
+*Hypothetical business; numbers are illustrative.* Castlegate Coaches hires out coaches with drivers, and school day trips at about $640 are its main business. Its site leads with "The most modern fleet in the county." Of the last 50 teachers who received a quote, 12 booked, 9 said no and 29 said they would think about it. Stall rate: 29 ÷ 50 = 58 percent.
 
-**Lead rule:** restaurant owners are novices in payroll software, and a failure is highly visible, since staff paid late or wrongly will know immediately. Lead with safe, strongly.
+**Lead rule:** a teacher organizing a trip is a novice at hiring coaches, and a failure is highly visible, since pupils, parents and the head teacher all know if the coach is late. Lead with safe, strongly.
 
 **Worst-case inventory:**
 
 | Fear | Reassurance | Where |
 | --- | --- | --- |
-| "What if the first pay run is wrong and my staff are short?" | First two pay runs are run in parallel with your old system and checked line by line by a named specialist before anything is paid | Demo close, pricing page |
-| "My business partner will ask why we switched from what works." | A one-page comparison of hours spent per pay run before and after, built from the owner's own figures in the demo | Follow-up email |
-| "What if I hate it and I'm locked in?" | Monthly billing, no contract, and a full export of employee records on request | Beside the price |
+| "What if the coach does not turn up and I have 50 children on the pavement?" | A named dispatcher phones you the afternoon before, and a standby coach and driver are held at the depot every school-trip morning | Quote email, booking page |
+| "My head teacher will ask why I did not use the firm we always use." | A one-page summary of the operator licence number, driver vetting and insurance, ready to attach to the trip approval form | Sent with the quote |
+| "What if numbers change or the trip is called off?" | Free changes to passenger numbers, and a full refund if you cancel up to 14 days before the trip | Beside the price |
 
-The headline changes to "Switch payroll without a single wrong payslip: your first two runs are double-checked by a specialist." The "most advanced" claim moves to a section for multi-site operators, who are closer to experts.
+Each reassurance describes something Castlegate already does. The headline changes to "School trips with a backup built in: a standby coach waits at the depot every trip morning." The "most modern fleet" claim moves to a section for tour operators, who book coaches every week and are closer to experts.
 
-Over the next 50 demos, Tillpay will compare the stall rate with 58 percent and interview stalled buyers if it has not dropped.
+Over the next 50 quotes, Castlegate will compare the stall rate with 58 percent and interview stalled teachers if it has not dropped.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Fill in the worst-case inventory for your main offer: three fears in the buyer's
 ## Quiz
 
 ### Q1. You sell a scheduling tool to first-time salon owners whose clients would see any booking errors. According to the lead rule, how should you open?
-- [ ] With benchmark results showing it is the fastest tool available
+- [ ] With independent benchmark results showing it is the fastest scheduling tool available
 - [x] With strong, specific reassurance about what happens if something goes wrong
 - [ ] With the longest feature list in the category
 - [ ] With a discount for signing an annual contract today
@@ -120,10 +120,10 @@ Fill in the worst-case inventory for your main offer: three fears in the buyer's
 **Why:** These buyers are novices and failure is visible, so they cannot verify "best" and fear a public mistake. Safe is the lead.
 
 ### Q2. Which of these is a usable reassurance for the fear "what if it doesn't work for a business like mine?"
-- [ ] "We are trusted by businesses everywhere"
+- [ ] "We are trusted by businesses of every size and in every industry, all around the world"
 - [ ] "Our team is passionate about your success"
 - [ ] "Results guaranteed"
-- [x] "Full refund within 30 days by replying to your receipt, and here are two customers in your trade you can contact"
+- [x] "30-day refund by replying to your receipt, and two customers in your trade to call"
 
 **Why:** A reassurance must be specific enough to check or enforce. It names the term, the mechanism and evidence from similar buyers.
 

@@ -91,7 +91,7 @@ Drop the daily streak. Track **consistent weeks**: the number of the last 12 wee
 
 *Hypothetical business; numbers are illustrative.* Steady Paws is a one-person dog training business run by Lucia, who posts on Instagram. In January she committed to daily posts, managed 23 days, then caught flu and posted nothing for five weeks.
 
-Looking back, her worst working weeks produced one post. Floor: **1 per week**. She teaches classes four evenings a week and can reliably give three 30-minute reply windows. Ceiling: **4 per week**. Starting target: **2**.
+Looking back, her worst working weeks produced one post. Floor: **1 per week**. She teaches classes four evenings a week and can reliably give four 30-minute reply windows. Ceiling: **4 per week**. Starting target: **2**.
 
 First review: target hit four weeks out of four, median engagement per impression up slightly on the prior period, all comments answered the same day. She moves to 3.
 
@@ -132,7 +132,7 @@ Consistent weeks (last 12):
 **Why:** One week below the floor is a miss; the job is to avoid a second. Compensating leads to rushed posts and treats the system as broken when it is not.
 
 ### Q2. At your review you hit 4 posts every week, but median engagement per impression fell and you have comments from three days ago unanswered. What is the right call?
-- [ ] Add a fifth post to recover the lost engagement
+- [ ] Add a fifth post to recover the lost engagement, then review again in four weeks
 - [x] Hold or drop to 3 and put the time back into replies and editing
 - [ ] Keep 4 and stop replying to comments
 - [ ] Change platforms
@@ -141,8 +141,8 @@ Consistent weeks (last 12):
 
 ### Q3. Why does the lesson track consistent weeks out of the last 12 rather than a daily streak?
 - [ ] Platforms reward weekly posting more than daily posting
-- [ ] Streaks are impossible to measure
-- [x] A streak drops to zero after one miss, which invites quitting, while a rolling count stays useful after a bad week
-- [ ] Weekly counts make the numbers look larger
+- [ ] A weekly count is easier to pull from platform analytics than a daily streak
+- [x] A streak resets to zero after one miss; a rolling count survives a bad week
+- [ ] A count out of 12 looks more impressive in a report than a streak does
 
 **Why:** The measure should encourage coming back. A rolling count of weeks at or above the floor reflects the system's reliability without an all-or-nothing reset.

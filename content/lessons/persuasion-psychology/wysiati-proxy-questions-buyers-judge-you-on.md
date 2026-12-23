@@ -29,7 +29,7 @@ The companion idea, developed by Kahneman with Shane Frederick, is **attribute s
 
 ## The Upgrade
 
-Knowing that buyers substitute is interesting. Knowing *which* substitutes they use for your business is useful. The proxy-question worksheet turns the two ideas into an audit.
+Knowing that buyers substitute is interesting. Knowing *which* substitutes they use for your business is useful. Call each substitute a **proxy question**: an easy question answered in place of the hard one. The proxy-question worksheet turns the two ideas into an audit.
 
 ### The proxy-question worksheet
 
@@ -59,7 +59,7 @@ Knowing that buyers substitute is interesting. Knowing *which* substitutes they 
 | High | Low | Bring it up to an acceptable standard, but do not build your pitch on it. |
 | Low | Low | Ignore. |
 
-Pick the top three by multiplying the two scores, and fix those.
+**Step E. Pick three.** Multiply the two scores and rank the list. Working down from the top, choose the proxies you currently handle badly; a high scorer you already do well needs no fix. The product undersells one row: a low-visibility, high-honesty proxy scores poorly only because buyers cannot see it yet, so give one of your three slots to making your best hidden strength visible.
 
 ### The line
 
@@ -74,29 +74,29 @@ There is also a modern reason to prioritize the honesty scale. Polished copy and
 1. **Write the hard question** for your main offer in the buyer's words.
 2. **Collect proxies from buyers, not from guesses.** Ask five recent customers: "Before you chose us, what made you think we would be good?" Their answers are your proxy list.
 3. **Walk your own path as a stranger.** Send an enquiry, read the auto-reply, open the quote on a phone. Add every clue you notice.
-4. **Score each proxy** for visibility and honesty, multiply, and rank.
-5. **Fix the top three** with a specific standard, an owner and a date, for example "every enquiry answered by a named person within two working hours".
+4. **Score each proxy** for visibility and honesty, multiply, and rank. Note beside each whether you do it well today.
+5. **Fix three**, chosen as in Step E, each with a specific standard, an owner and a date, for example "every enquiry answered by a named person within two working hours".
 6. **Recheck in a month** by asking the next five customers the same question.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow & Pine builds fitted kitchens, with projects averaging $28,000. The work is excellent, but about half of the people who request a quote never respond to it.
+*Hypothetical business; numbers are illustrative.* Harrow & Pine designs and builds exhibition stands for trade shows, with projects averaging $28,000. The work is excellent, but about half of the companies that request a quote never respond to it.
 
-**Hard question:** "Will this kitchen be built properly and finished on time without wrecking my house for months?"
+**Hard question:** "Will this stand be built properly and be ready on the show floor on time, without a last-minute panic?"
 
-The owner asks five past customers what convinced them, then walks the enquiry path herself.
+The owner asks five past clients what convinced them, then walks the enquiry path herself.
 
-| Proxy question | Visibility | Honesty | Score |
-| --- | --- | --- | --- |
-| How long did the quote take to arrive? | 5 | 4 | 20 |
-| Did the designer measure carefully and ask how we cook? | 5 | 5 | 25 |
-| Does the quote explain what is included? | 5 | 4 | 20 |
-| Can I see how joints and drawers are made? | 1 | 5 | 5 |
-| Is the showroom stylish? | 2 | 2 | 4 |
+| Proxy question | Visibility | Honesty | Score | Done well today? |
+| --- | --- | --- | --- | --- |
+| Did the designer ask about our products and how visitors should move through the stand? | 5 | 5 | 25 | Yes |
+| How long did the quote take to arrive? | 5 | 4 | 20 | No: eleven days |
+| Does the quote explain what is included? | 5 | 4 | 20 | No: a one-line total |
+| Can I see how the frames and joints are built? | 1 | 5 | 5 | Hidden |
+| Is their own office stylish? | 2 | 2 | 4 | Average |
 
-Quotes currently take eleven days and arrive as a one-line total. Two true signals are failing in full view. The fixes: quotes sent within three working days, each one itemized with a week-by-week schedule and the name of the fitter. The hidden strength is also made visible, lifting its visibility score: every quote now includes four photos of drawer construction from a recent job, with a sentence on why it is built that way.
+The top-scoring proxy is already a strength, so it is left alone. The next two are true signals failing in full view. The fixes: quotes sent within three working days, each one itemized with a week-by-week build schedule and the name of the build lead. The third slot goes to the hidden strength, whose score of 5 reflects only that buyers cannot see it: every quote now includes four photos of frame construction from a recent stand, with a sentence on why it is built that way.
 
-The showroom refit the owner had been considering is shelved. It scored 4.
+The office refit the owner had been considering is shelved. It scored 4.
 
 ## Common Mistakes
 
@@ -108,20 +108,20 @@ The showroom refit the owner had been considering is shelved. It scored 4.
 
 ## Action Step
 
-Write your hard question at the top of a page. Under it, list eight proxy questions a buyer can answer before paying you. Score each for visibility and honesty, multiply, and circle the top three. Next to each, write the standard you will hold from tomorrow.
+Write your hard question at the top of a page. Under it, list eight proxy questions a buyer can answer before paying you. Score each for visibility and honesty, multiply, and circle the three highest that you are not yet doing well. Next to each, write the standard you will hold from tomorrow.
 
 ## Quiz
 
 ### Q1. A freelance bookkeeper does meticulous work but takes four days to answer new enquiries. Prospects keep choosing someone else. What does this lesson suggest is happening?
-- [x] Prospects cannot judge the bookkeeping, so they are judging reply speed as a stand-in for reliability
-- [ ] Prospects have compared the quality of the work and found it lacking
+- [x] They cannot judge the bookkeeping, so reply speed is standing in for reliability
+- [ ] Prospects have compared samples of the work with competitors' and found the quality lacking
 - [ ] The bookkeeper's prices must be too high
 - [ ] Prospects need more testimonials before they will reply
 
 **Why:** The hard question cannot be answered before purchase, so buyers substitute an easy one they can observe. Slow replies are a highly visible proxy.
 
 ### Q2. You score a proxy as visibility 1, honesty 5. What is the right move?
-- [ ] Ignore it, because buyers do not notice it
+- [ ] Ignore it, because a clue buyers never notice cannot affect their choice
 - [ ] Lower its honesty score to match
 - [ ] Replace it with a more impressive claim
 - [x] Find a way to show it to buyers before they decide

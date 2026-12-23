@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The same person reads your ad in one second and your contract for twenty minutes. Those are two different mental modes, and a message built for one fails in the other. Work out which mode a buyer is in at each touchpoint, then give that touchpoint the kind of message that mode can use.
+The same person reads your ad in one second and your contract for twenty minutes. Those are two different mental modes, and a message built for one fails in the other. Work out which mode a buyer is in at each touchpoint (any moment they meet your marketing, from an ad to a contract), then give that touchpoint the kind of message that mode can use.
 
 ## The Baseline
 
@@ -54,7 +54,7 @@ Both layers must state the same true claim. The fast layer is the slow layer com
 
 ## How to Apply It
 
-1. **List the touchpoints** for one offer in the order a buyer meets them: ad, landing page top, pricing section, sales call, proposal, checkout.
+1. **List the touchpoints** for one offer in the order a buyer meets them: ad, top of the landing page (the page the ad leads to), pricing section, sales call, proposal, checkout.
 2. **Run the three questions** on each and mark it G (glance) or D (deliberate).
 3. **Audit for mismatches.** Circle any G touchpoint carrying more than one claim or one action, and any D touchpoint that offers only slogans.
 4. **Write the fast layer** using this template:
@@ -70,7 +70,7 @@ Action: [one verb + what happens next]
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs rooftop solar for homeowners, with a typical system costing $14,000. Its social ads carry a headline, three bullet points about panel efficiency, a financing note and two buttons. Its proposal, by contrast, is a two-page brochure with the phrase "save big" and a total price.
+*Hypothetical business; numbers are illustrative.* Farcrest Journeys runs small-group walking holidays, with a typical booking for two costing $14,000. Its social ads carry a headline, three bullet points about the lodges, a payment-plan note and two buttons. Its proposal, by contrast, is a two-page brochure with the phrase "trip of a lifetime" and a total price.
 
 The marketing lead runs the predictor:
 
@@ -78,14 +78,16 @@ The marketing lead runs the predictor:
 | --- | --- | --- | --- | --- |
 | Social ad | None | 2 seconds | Yes | G |
 | Landing page top | None | 10 seconds | Yes | G |
-| Savings estimate page | Low | 5 minutes | Yes | D |
-| Proposal | $14,000 | Days | No | D |
+| Route finder page | Low | 5 minutes | Yes | G |
+| Proposal | $14,000 | Days | No, deposit paid | D |
+
+The route finder is a split vote: the visitor lingers, but nothing is at stake and they can leave at any moment. Two of three answers say glance, so it keeps to one question and one button.
 
 Both ends are mismatched. The ad asks for deliberation nobody will give it, and the proposal offers a glance to someone ready to study.
 
-The new ad: a photo of a real customer's roof, the claim "See what your roof would produce, in 60 seconds", and one button, "Check my address". The new proposal: a year-by-year production estimate with its assumptions stated, the full price with every fee, three references in the same postcode area, the warranty terms, and a plain section titled "When solar is not worth it" covering shaded roofs and plans to move within a few years.
+The new ad: a photo taken by a past guest on the trail, the claim "Find the route that fits your pace, in 60 seconds", and one button, "Match my pace". The new proposal: a day-by-day itinerary with distances and climbs stated, the full price with every fee and what is not included, three past guests of similar fitness who will take a call, the cancellation terms, and a plain section titled "When this trip is not a good fit" covering knee problems and anyone who dislikes shared tables at dinner.
 
-The claim is the same in both: your roof, your numbers. One takes two seconds, the other twenty minutes.
+The claim is the same in both: a route matched to your pace. One takes two seconds, the other twenty minutes.
 
 ## Common Mistakes
 
@@ -104,14 +106,14 @@ Pick one offer and list its five main touchpoints. Mark each G or D using the th
 ### Q1. A returning visitor is on your pricing page comparing a 12-month contract against a competitor's. Which message fits that moment?
 - [ ] A bold lifestyle image with a single short tagline
 - [ ] A countdown banner to speed the decision up
-- [x] Total cost, what is included, proof from similar customers and the exit terms
-- [ ] A shorter page with the plan details removed to reduce friction
+- [x] Total cost, inclusions, similar customers' results and exit terms
+- [ ] A shorter page with the plan details and terms removed, so nothing slows the sign-up
 
 **Why:** Stakes are high, time is available and the choice is hard to reverse, so the buyer is in deliberate mode and needs checkable evidence, not a cue.
 
 ### Q2. Your ad for a $9,000 training program is being judged in about two seconds. A colleague wants to add the curriculum, the instructor's credentials and the payment plan to it. What is the best response?
 - [x] Keep one image, one claim and one action, and put that material on the page the ad leads to
-- [ ] Add all of it, because an expensive product always needs a detailed ad
+- [ ] Add all of it, because a product at that price needs a detailed ad before buyers take it seriously
 - [ ] Replace the claim with a bigger promise so it stands out more
 - [ ] Remove the ad's link so viewers are not rushed
 

@@ -29,7 +29,7 @@ Sales trainers have long taught a rougher version: people decide emotionally and
 
 ## The Upgrade
 
-**The blind spot.** "Sell with emotion" usually gets heard as "turn up the volume": bigger adjectives, exclamation marks, dramatic before-and-afters. That misreads the idea twice. Affect is not intensity. It is a quiet lean toward good or bad, and it is often set by tone, clarity, faces and pace more than by claims. And for skeptical buyers, loud claims produce a feeling, but it is suspicion.
+**Where the advice goes wrong.** "Sell with emotion" usually gets heard as "turn up the volume": bigger adjectives, exclamation marks, dramatic before-and-afters. That misreads the idea twice. Affect is not intensity. It is a quiet lean toward good or bad, and it is often set by tone, clarity, faces and pace more than by claims. And for skeptical buyers, loud claims produce a feeling, but it is suspicion.
 
 ### Tool 1: The five-second first-impression test
 
@@ -105,9 +105,9 @@ Write your target feeling in one word. Show your homepage or main ad to three pe
 ## Quiz
 
 ### Q1. A financial planner wants prospects to feel safe. In a five-second test of her homepage, people answer "flashy", "expensive" and "slick". What should she do first?
-- [ ] Add more detail about her qualifications further down the page
+- [ ] Add more detail about her qualifications and regulatory record further down the page
 - [ ] Increase the size of the headline so the message is clearer
-- [x] Change the opening's image, first line and tone until the reported feeling matches the intended one
+- [x] Change the opening's image, first line and tone, then retest the feeling
 - [ ] Ignore the result, because three people is not a proper sample
 
 **Why:** The first feeling colors how every later fact is judged. Until the opening produces the intended affect, extra reasons will be read through the wrong lens.
@@ -116,14 +116,14 @@ Write your target feeling in one word. Show your homepage or main ad to three pe
 - [ ] "It simply feels like a better class of product"
 - [x] "It is repairable, and the maker supplies spare parts for ten years"
 - [ ] "Everyone will be impressed"
-- [ ] "It is the ultimate choice for people who know quality"
+- [ ] "It is the ultimate choice for people who truly know and appreciate real quality"
 
 **Why:** The buyer can say it in one breath to a skeptic, and it survives being checked. The others are feelings restated as claims.
 
 ### Q3. Your landing page has a warm, well-tested opening, but visitors who reach the pricing section rarely buy and often say they need to "run it past someone". What is most likely missing?
-- [ ] A stronger emotional headline
-- [ ] More urgency near the price
-- [ ] A longer brand story
-- [x] Factual reasons placed near the price that the buyer can repeat to the person they must convince
+- [ ] A stronger emotional headline at the top of the page
+- [ ] More urgency near the price, such as a deadline or an expiring bonus
+- [ ] A longer brand story that explains the founder's motivation
+- [x] Facts near the price that the buyer can repeat to whoever they must convince
 
 **Why:** The feeling is working, but the buyer lacks the material to justify the decision to someone else. That is the justification kit's job.

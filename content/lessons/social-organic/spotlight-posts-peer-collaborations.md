@@ -40,7 +40,7 @@ Score each candidate 0, 1 or 2 on three questions.
 | **Relevance:** does their work illustrate your follow promise? | A stretch | Related | A direct example |
 | **Admiration:** would you recommend them with nothing to gain? | No | Somewhat | Without hesitation |
 
-Feature only candidates who score 5 or 6, and never anyone with a 0 on admiration. Size is deliberately absent. A peer with an engaged audience of 3,000 who shares your post is worth more than a famous account that never sees it.
+Feature only candidates who score 5 or 6. That threshold allows a single 1 and no 0 on any question. Size is deliberately absent. A peer with an engaged audience of 3,000 who shares your post is worth more than a famous account that never sees it.
 
 ### 2. A credit-and-accuracy checklist
 
@@ -106,23 +106,23 @@ Write down five people whose work you sincerely admire and score each with the f
 ## Quiz
 
 ### Q1. You are choosing between four spotlight candidates. Which one passes the fit test?
-- [ ] A famous author in your field whose followers rarely overlap with yours, though you admire the work
+- [ ] A famous author in your field whose followers rarely overlap with yours, though you sincerely admire the work
 - [ ] A fast-growing account in your niche whose advice you privately think is poor
-- [x] A peer with a modest following whose readers match yours and whose latest project shows your core topic in action
+- [x] A peer with a small following, readers like yours and a new project that shows your topic in action
 - [ ] An account outside your niche with a very large audience and a recent viral post
 
 **Why:** The peer scores high on overlap, relevance and admiration. Size is not part of the test, and a zero on admiration or relevance rules a candidate out.
 
-### Q2. Your draft says "Excited to team up with Dana on this breakdown" when Dana has not been contacted. What should you do?
-- [ ] Keep it, since the tag will notify Dana anyway
-- [ ] Remove the tag so Dana does not see the wording
-- [ ] Message Dana afterward to ask for approval
-- [x] Rewrite it to say this is your own analysis of Dana's public work
+### Q2. Your draft says "Excited to team up with Farah on this breakdown" when Farah has not been contacted. What should you do?
+- [ ] Keep it, since the tag will notify Farah anyway
+- [ ] Remove the tag so Farah does not see the wording
+- [ ] Publish as written, then message Farah to ask whether the wording is fine
+- [x] Rewrite it to say this is your own analysis of Farah's public work
 
 **Why:** Implying a partnership or endorsement that does not exist misrepresents the person. A spotlight is your commentary, and the wording must say so.
 
 ### Q3. A spotlight post earns many likes but the featured person never shares it. How do you judge it?
-- [x] By whether it was useful to your own audience and by followers gained from the person's niche in the following 72 hours
+- [x] By its usefulness to your own audience and the followers gained from the person's niche over 72 hours
 - [ ] As a failure, because amplification was the purpose
 - [ ] By sending the person a reminder to share it
 - [ ] By tagging more people in the next one to improve the odds

@@ -41,6 +41,8 @@ Put together, the two ideas give a list with three tiers and a fixed split of ef
 | B: Peers | Accounts at roughly your stage, in or beside your niche | 25-30 | 60% | Mutual support, introductions, collaborations |
 | C: Potential buyers | People who fit your customer profile and post or comment | 10-15 | 30% | Familiarity before any business conversation |
 
+This is a separate list from the commenting target list in the lesson "Comment Your Way to Reach: Replies That Earn Profile Visits". That one picks accounts for the audience reading their comment sections; this one picks people for the relationship. A name can sit on both.
+
 **Rules for choosing names:**
 
 - **Tier B is a band, not a number.** Look for accounts between about a third and three times your follower count who post regularly and answer their comments. Include adjacent niches; those are your weak ties, and they reach rooms you are not in.
@@ -70,11 +72,11 @@ Removing a name is not a judgment of the person. It keeps the list honest about 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Renata runs Marrow & Pine Recruiting, a two-person firm that places veterinarians and practice managers in independent clinics. She has 1,100 LinkedIn connections. For three months she commented daily on posts by six well-known veterinary industry figures. One of them reacted to a comment once.
+*Hypothetical business; numbers are illustrative.* Renata runs Marrow & Pine Surveys, a two-person firm that carries out building surveys for housing associations. She has 1,100 LinkedIn connections. For three months she commented daily on posts by six well-known housing-sector figures. One of them reacted to a comment once.
 
-She rebuilds the list. Tier A keeps those six. Tier B gets 28 names: veterinary practice consultants, two clinic-software trainers, a locum vet who writes about burnout, recruiters in dental and optometry (adjacent niches with the same independent-practice problems), and several practice managers who post weekly. Tier C gets 14 clinic owners and managers who comment regularly on industry posts.
+She rebuilds the list. Tier A keeps those six. Tier B gets 30 names: other independent surveyors, two retrofit assessors, an asbestos consultant who writes about survey reports nobody reads, surveyors who work with schools and care homes (adjacent niches with the same ageing-building problems), and several housing asset managers who post weekly. Tier C gets 14 heads of property and maintenance managers who comment regularly on sector posts.
 
-After her first monthly review, the sheet shows 11 tier B names responded at least twice, 3 tier C names replied to her comments, and tier A is unchanged. She promotes four peers: a practice consultant agrees to a short call, and the dental recruiter suggests comparing notes on retention. That call leads to an introduction to a clinic group owner, someone Renata had no path to before. Nine silent names are replaced.
+At her second monthly review, the sheet shows 11 tier B names have responded at least twice, 3 tier C names have replied to her comments, and tier A is unchanged. The eleven qualify for promotion and she starts with four: one independent surveyor agrees to a short call, and a surveyor who works with schools suggests comparing notes on report formats. That conversation leads to an introduction to the property director of a regional housing group, someone Renata had no path to before. Nine names with six or more unanswered attempts are replaced.
 
 Her time on tier A drops to ten minutes a week, and she stops reading silence from famous accounts as a verdict on her work.
 
@@ -88,21 +90,21 @@ Her time on tier A drops to ten minutes a week, and she stops reading silence fr
 
 ## Action Step
 
-Open a spreadsheet, create the six columns, and enter 15 tier B names: accounts within about a third to three times your size who post regularly and reply to comments. Write one line for each on why they belong. Then leave a substantive comment on one post from the list.
+Open a spreadsheet, create the six columns, and enter your first 10 tier B names: accounts within about a third to three times your size who post regularly and reply to comments. Write one line for each on why they belong, and put the date of your first monthly review in your calendar.
 
 ## Quiz
 
 ### Q1. You have 90 minutes a week for relationship building. How does the tiered split allocate it?
-- [ ] 60 minutes on large accounts, 20 on peers, 10 on buyers
+- [ ] 60 minutes on large accounts, 20 on peers and 10 on potential buyers
 - [ ] 30 minutes on each tier
 - [ ] All 90 on potential buyers, since they produce revenue
-- [x] About 54 minutes on peers, 27 on potential buyers and 9 on large accounts
+- [x] 54 minutes on peers, 27 on potential buyers and 9 on large accounts
 
 **Why:** The split is 60/30/10, weighted toward the people most likely to notice and reciprocate. Large accounts get the least time because the odds of a response are lowest.
 
 ### Q2. Why does the list deliberately include peers from adjacent niches?
-- [ ] They are easier to impress than peers in your own niche
-- [x] As weak ties they connect you to people and opportunities outside the circle you already know
+- [ ] They are easier to impress than peers in your own niche, so they reply sooner
+- [x] As weak ties, they connect you to people outside the circle you already know
 - [ ] Their audiences are always larger
 - [ ] They will not compete with you for clients
 

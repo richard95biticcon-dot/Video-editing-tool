@@ -105,17 +105,17 @@ Open your most recent post that received comments. Reply to every unanswered com
 **Why:** It gives the commenter an easy, specific thing to answer, which turns agreement into a conversation. Thanks and likes close the exchange, and a pitch changes the subject to you.
 
 ### Q2. A peer invites you to a group whose members comment on each other's posts within ten minutes of publishing. What is the strongest reason to decline?
-- [ ] It takes too much time each day
-- [ ] The members might have fewer followers than you
-- [ ] Comments from peers never count for anything
-- [x] It makes the wrong people your post's first audience and leaves you unable to read what your real readers respond to
+- [ ] It takes too much time each day, and that time is better spent writing posts
+- [ ] Pod members usually have small followings, so their comments carry little weight
+- [ ] Platforms ignore comments from accounts in the same field as yours
+- [x] It puts the wrong people first on your post and corrupts your own engagement data
 
 **Why:** Pod comments come from people outside your audience, so they can mislead the feed about who the post is for and make your own engagement data useless for decisions.
 
 ### Q3. Which closing line is an honest question and not engagement bait?
-- [x] "If you've raised your prices this year, what did you say to existing clients?"
+- [x] "If you raised prices this year, what did you tell existing clients?"
 - [ ] "Comment YES if you agree."
 - [ ] "Tag someone who needs to hear this."
-- [ ] "Drop a fire emoji and I'll send you the template."
+- [ ] "Drop a fire emoji below and I'll send you the template I mentioned."
 
 **Why:** It is tied to the post, answerable from experience, and the answers are useful to other readers. The others ask for a reaction as a transaction.

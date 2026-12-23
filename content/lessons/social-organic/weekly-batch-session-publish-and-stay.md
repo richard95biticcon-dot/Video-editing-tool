@@ -82,7 +82,7 @@ Each week, record three things: posts planned versus posts published, minutes th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rostered is a small software company that sells shift-scheduling to independent restaurants. Its marketer, Imran, posts on LinkedIn five times a week and writes each post the same morning, usually between other tasks.
+*Hypothetical business; numbers are illustrative.* Rostered is a small software company that sells shift-scheduling to independent restaurants. Its marketer, Callum, posts on LinkedIn five times a week and writes each post the same morning, usually between other tasks.
 
 He moves to a Monday session from 9:00 to 11:00. In the choose pass he picks four ideas and a spare: a guide on posting rotas two weeks ahead, an opinion against split shifts, a customer story about fewer no-shows, a list of five questions to ask before swapping shifts, and a spare on holiday staffing.
 
@@ -107,24 +107,24 @@ Open your calendar for next week. Book a two-hour session, then find the slots w
 
 ### Q1. Your audience is most active at 8:00, but you are in a standing meeting from 8:00 to 9:00 on Wednesdays. Where does Wednesday's post go?
 - [ ] At 8:00, since audience activity matters most
-- [ ] At 8:00, with replies handled that evening
-- [x] At a time on Wednesday when the following 30 minutes are free on your calendar
+- [ ] At 8:00 as usual, with all the replies handled later that same evening
+- [x] At a time on Wednesday with the next 30 minutes free
 - [ ] Nowhere; skip Wednesday permanently
 
 **Why:** Publish-and-stay puts your presence first. A slightly less active hour with you in the comments beats a peak hour with no one answering.
 
 ### Q2. Forty minutes into the draft pass you realize the second idea is weaker than you thought. What do you do?
-- [x] Finish the draft and let the edit pass decide whether to swap in the spare
-- [ ] Stop and browse the idea bank for a replacement
+- [x] Finish the draft; the edit pass decides whether to use the spare
+- [ ] Stop and browse the idea bank for a stronger replacement before going on
 - [ ] Rewrite the opener until the idea feels stronger
 - [ ] End the session and try again tomorrow
 
 **Why:** Going backward into choosing or editing mid-draft is what stalls a batch. The spare exists so the decision can wait for the edit pass.
 
 ### Q3. Your log shows four weeks of every post published on time, but the open slot was filled with the spare every week. What is the likely problem?
-- [ ] The spare ideas are too strong
+- [ ] The spare ideas are stronger than the batch and should be scheduled first
 - [ ] You are posting too often
-- [ ] The session is too long
-- [x] Nothing from the current week is reaching your posts, so you are not capturing questions and events as they happen
+- [ ] The batch session runs too long, leaving no energy to write a fresh post
+- [x] Nothing from the current week is reaching your posts
 
 **Why:** The open slot exists to carry something from the present. Using the spare every time means the account is fully pre-recorded, and the fix is in weekly capture.

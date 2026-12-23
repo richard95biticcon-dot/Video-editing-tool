@@ -60,7 +60,7 @@ A second boundary: perception fixes are for problems of experience. If the produ
 
 ### The cheap test
 
-Before funding the logical fix, give the best perception fix to a slice of customers, around 10 to 20 percent or one location or one week's cohort, and compare the complaint itself:
+Before funding the logical fix, give the best perception fix to a slice of customers, around 10 to 20 percent or one location or one week's cohort, follow them for as long as the complaint normally takes to appear, and compare the complaint itself:
 
 **Complaint rate = complaints about this issue ÷ orders or customers in the group**
 
@@ -73,7 +73,7 @@ If the rate falls sharply in the test group, you have saved the engineering budg
 3. **Generate at least one idea under each of the three prompts.** Try the opposite too: if the instinct is to hide the thing, consider featuring it.
 4. **Run the disclosure rule** on each idea and delete any that fail.
 5. **Pick the cheapest surviving idea** and build the smallest version: an email, a status page, a paragraph, a sign.
-6. **Test on a slice** and compare complaint rates.
+6. **Test on a slice**, follow it until the complaint would normally have surfaced, and compare complaint rates.
 7. **Decide:** keep the perception fix, combine it with a smaller engineering fix, or fund the full one.
 
 ## Worked Example
@@ -92,7 +92,7 @@ If the rate falls sharply in the test group, you have saved the engineering budg
 
 **Disclosure rule:** every item is true and Fernhill would happily explain each one. An earlier idea, sending "your sofa is nearly ready" in week two to calm people down, is deleted because it is false.
 
-**Test:** for four weeks, every fifth order gets the timeline and the bench photo. The setup costs about $3,000 in staff time. Suppose the test group's complaint rate comes in at 6 percent against 18 percent for the rest, with fewer cancellations. Fernhill rolls it out and revisits the second shift only if demand outgrows capacity. Had the rate stayed near 18 percent, the shift would be justified.
+**Test:** every fifth order placed over the next quarter gets the timeline and the bench photo, and each order is followed through its seven weeks to delivery. The setup costs about $3,000 in staff time. Suppose 5 of the 80 test orders generate a complaint about the wait (about 6 percent) against 58 of the other 320 (about 18 percent), with fewer cancellations. Fernhill rolls it out and revisits the second shift only if demand outgrows capacity. Had the test group stayed near 18 percent, the shift would be justified.
 
 ## Common Mistakes
 
@@ -108,7 +108,7 @@ Take your most frequent customer complaint and fill in the four-line drill: the 
 ## Quiz
 
 ### Q1. Customers of a car repair shop complain that jobs "take forever", though turnaround matches local competitors. Which fix should be tested first?
-- [ ] Hire two more mechanics to cut turnaround by a day
+- [ ] Hire two more mechanics so that the average turnaround comes down by a full working day
 - [x] Send a message when work starts, when parts arrive and when the car will be ready
 - [ ] Tell customers the job is nearly done whenever they call
 - [ ] Offer a discount to anyone who complains
@@ -116,7 +116,7 @@ Take your most frequent customer complaint and fill in the four-line drill: the 
 **Why:** Turnaround is already normal, so the discomfort is likely uncertainty. Real status updates are cheap, honest and testable before paying for more staff.
 
 ### Q2. A team proposes a checkout progress bar that fills quickly at first regardless of actual processing, so the wait feels shorter. How does the disclosure rule treat it?
-- [ ] It passes, because the total wait is unchanged
+- [ ] It passes, because the total wait is unchanged and customers end up feeling better about it
 - [ ] It passes, as long as customers do not ask
 - [ ] It fails only if a regulator objects
 - [x] It fails, because customers who learned how it works would feel deceived

@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A post that worked once is an asset, and most accounts use each asset exactly one time. Reusing proven ideas on purpose fills part of your calendar with material you already know people want, and it tells you something no single post can: whether an idea keeps working or just got lucky.
+Most accounts use each of their best posts exactly once and then let it sink. Reusing proven ideas on purpose fills part of your calendar with material you already know people want, and it tells you something no single post can: whether an idea keeps working or just got lucky.
 
 ## The Baseline
 
@@ -53,7 +53,7 @@ Level 4 has a condition. Only argue the opposite if you believe the exception is
 
 ### The translation queue
 
-A winner on your primary platform is a strong candidate for a second platform, where almost nobody has seen it. Do not paste it. Run it through the native checklist from the lesson "Translate, Don't Cross-Post": change the opening, format, length and ending to fit why people open that app. Translation needs no gap, since the audiences largely differ.
+A winner on your primary platform is a strong candidate for a second platform, where almost nobody has seen it. Do not paste it. Run it through the native checklist from the lesson "Translate, Don't Cross-Post: Make Every Post Native to Its Platform": change the opening, format, length and ending to fit why people open that app. Translation needs no gap, since the audiences largely differ.
 
 ### The comparison
 
@@ -85,7 +85,7 @@ These thresholds are rules of thumb to adjust against your own history, not indu
 
 *Hypothetical business; numbers are illustrative.* Palabra Lab sells an online Spanish course for nurses and care staff. Its founder, Mateo, posts on LinkedIn four times a week and has an Instagram account he rarely feeds.
 
-From 110 posts over the past year, 27 fall in the top quarter. Six fail eligibility: four refer to a course intake that has closed, and two quote a price that has changed. Twenty-one go into the queue.
+From 200 posts over the past year, 50 fall in the top quarter. Six fail eligibility: four refer to a course intake that has closed, and two quote a price that has changed. Forty-four go into the queue.
 
 Three early decisions:
 
@@ -120,9 +120,9 @@ Find your five best posts of the past year by engagement per impression. Run the
 
 ### Q2. A reposted list earns a reuse ratio of 1.0, and a reposted story earns 0.35. What should you conclude?
 - [ ] Stories should never be posted again on this account
-- [ ] The list was reposted at a better time of day
+- [ ] The list was reposted at a better time of day, so the two cannot be compared
 - [ ] Both should be reposted monthly from now on
-- [x] The list idea is durable and stays in the queue; that story was a one-time hit and leaves it
+- [x] The list idea is durable and stays; that story was a one-time hit and leaves
 
 **Why:** The ratio separates ideas that keep working from ones that depended on a moment. It says nothing against writing new stories, only against reusing that one.
 

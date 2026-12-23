@@ -35,12 +35,12 @@ Forte's method covers everything a knowledge worker might ever keep. For social 
 | Stream | Where to look | What it tends to become |
 | --- | --- | --- |
 | Customer questions | Sales calls, support emails, quote requests | Guides and how-to posts |
-| Comments and DMs | Replies on your posts and on others' posts | Clarifications, follow-up posts |
+| Comments and DMs (direct messages) | Replies on your posts and on others' posts, and private messages | Clarifications, follow-up posts |
 | Work in progress | What you did, decided or fixed this week | Stories and proof |
 | Disagreements | Advice in your field you think is wrong or incomplete | Opinion posts |
 | Past winners | Your own posts that performed well | A new angle on a proven topic |
 
-**2. Give every entry a form tag.** An idea without a shape still leaves you staring at a blank page. Tag each entry with its likely form from the lesson "Match the Post Form to the Job": guide, opinion, list, story or proof. Use this entry format:
+**2. Give every entry a form tag.** An idea without a shape still leaves you staring at a blank page. Tag each entry with its likely form from the lesson "Match the Post Form to the Job: Guides, Opinions, Lists, Stories and Proof": guide, opinion, list, story or proof. Use this entry format:
 
 ```
 Idea: [one sentence, in plain words]
@@ -71,17 +71,17 @@ The raw material line is what makes the post specific later. Paste the customer'
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Kitchens is a two-person kitchen remodeling firm that posts on Instagram three times a week. The owner, Dana, writes each post on the morning it is due, and most weeks one of the three never goes out.
+*Hypothetical business; numbers are illustrative.* Hearth & Hinge Kitchens is a two-person kitchen remodeling firm that posts on Instagram three times a week. The owner, Dana, writes each post on the morning it is due, and most weeks one of the three never goes out.
 
-Dana sets up a spreadsheet with the four-line format and seeds it in one sitting:
+Dana sets up a spreadsheet with the four-line format and seeds it with ten entries in one sitting, including:
 
 - **Customer questions:** "Can we keep our cabinets and just replace the doors?" (guide); "Why did two quotes differ by so much?" (list of what each quote left out).
 - **Comments and DMs:** a follower asked whether an island fits in a narrow room (guide with the clearance Dana actually works to).
 - **Work in progress:** this week the crew found a hidden pipe behind a wall and re-planned the sink run in a day (story).
 - **Disagreements:** Dana thinks open shelving is oversold for households that cook daily (opinion).
-- **Past winners:** a before-and-after carousel from spring (proof; new angle: what it looked like a year later).
+- **Past winners:** a before-and-after carousel (a swipeable multi-image post) from spring (proof; new angle: what it looked like a year later).
 
-After four weeks the review shows 26 ideas captured and 12 posts published, a capture ratio just over 2. Nine ideas are unused, so depth is 3 weeks. One stream is thin: only one disagreement in a month. Dana adds a habit of saving one renovation post she disagrees with each week. No post was written from a blank page that month, and none was skipped.
+After four weeks the review shows 26 ideas captured and 12 posts published, a capture ratio just over 2. Twelve ideas were used and five deleted as stale, which leaves nine unused: at three posts a week, depth is 3 weeks. One stream is thin: only one disagreement in a month. Dana adds a habit of saving one renovation post she disagrees with each week. No post was written from a blank page that month, and none was skipped.
 
 ## Common Mistakes
 
@@ -93,13 +93,13 @@ After four weeks the review shows 26 ideas captured and 12 posts published, a ca
 
 ## Action Step
 
-Create your idea bank now, paste in the four-line entry format, and add two entries from each of the five streams. Start with your sent messages from the last two weeks for the customer-question stream. Finish by writing today's bank depth at the top of the page.
+Create your idea bank now, paste in the four-line entry format, and add one entry from each of the five streams. Start with your sent messages from the last two weeks for the customer-question stream. Finish by writing today's bank depth at the top of the page.
 
 ## Quiz
 
 ### Q1. Your bank holds 4 unused ideas and you post 4 times a week. What does the lesson say to do?
-- [ ] Cut back to two posts a week until inspiration returns
-- [x] Run a short stream sprint through recent emails and DMs to pull out the questions you answered
+- [ ] Cut back to two posts a week until the bank refills by itself
+- [x] Run a 20-minute stream sprint through recent emails and DMs
 - [ ] Spend an hour brainstorming new topics from scratch
 - [ ] Save a batch of competitors' top posts to rework
 
@@ -107,15 +107,15 @@ Create your idea bank now, paste in the four-line entry format, and add two entr
 
 ### Q2. Which entry is ready to become a post?
 - [ ] "Something about pricing"
-- [ ] "Pricing — list?"
+- [ ] "Pricing: maybe deposits, maybe discounts, maybe a list? Stream: not sure. Form: decide later. Raw: nothing yet"
 - [ ] A saved link to a popular post about pricing
 - [x] "Clients ask why our deposit is 40 percent; explain what it pays for. Stream: question. Form: guide. Raw: exact email wording"
 
 **Why:** It states the idea as a sentence, names the stream and form, and keeps the raw material that will make the post specific.
 
 ### Q3. For three weeks you have captured nothing in the disagreement stream. What is the most useful reading of that?
-- [x] You are not reading enough of what others in your field are saying, so add a habit that exposes you to it
-- [ ] Your field has no bad advice in it
+- [x] You are reading too little of what others in your field are saying
+- [ ] Your field has matured to the point where little bad advice is left
 - [ ] The stream should be removed from your bank
 - [ ] You should post opinions you do not hold to fill the gap
 

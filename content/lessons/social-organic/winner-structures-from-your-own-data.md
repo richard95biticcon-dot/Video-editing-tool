@@ -45,7 +45,7 @@ A **winner** is a post in the top tenth of your posts by this score. Two guards 
 
 ### Extract the skeleton
 
-For each winner, fill in four lines. Describe the shape only, with no trace of the topic.
+For each winner, fill in a card: four lines that describe the shape, with no trace of the topic, and two that track where it came from and how each reuse performed.
 
 ```
 SKELETON CARD
@@ -80,7 +80,7 @@ Reusing what works has a known failure: the feed starts to feel like a template,
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Analytics is a freelance data consultant, Priya, who helps e-commerce brands build reporting. She posts on LinkedIn four times a week and believes her opinion posts are her best work because they get the most likes.
+*Hypothetical business; numbers are illustrative.* Priya is a freelance data consultant, trading as Longtable Analytics, who helps e-commerce brands build reporting. She posts on LinkedIn five times a week and believes her opinion posts are her best work because they get the most likes.
 
 She pulls 40 posts. Her median winner score is 0.4 percent. The top four posts, after removing one with very few impressions, score between 1.6 and 2.3 percent. None is an opinion post.
 
@@ -93,9 +93,9 @@ Three of the four produce nearly the same card:
 
 She names it the "three failures" structure. The fourth winner is a short story with a before-and-after number; she files it as a hypothesis.
 
-The next week, two of her four posts use the structure with new ideas from her idea bank: three metrics she stopped reporting, and three client questions that revealed a tracking gap. They score 1.4 and 1.9 percent. The other two posts are written fresh, including an opinion post, because the cap leaves room for it.
+The next week, two of her five posts use the structure with new ideas from her idea bank: three metrics she stopped reporting, and three client questions that revealed a tracking gap. They score 1.4 and 1.9 percent. The other three posts are written fresh, including an opinion post, because the cap leaves room for it.
 
-Four months on, the last three uses average 0.5 percent, close to her median. She retires the structure. By then two newer cards are in rotation, both found among the fresh posts the cap protected.
+Four months on, the last three uses average 0.4 percent, no better than her median. She retires the structure. By then two newer cards are in rotation, both found among the fresh posts the cap protected.
 
 ## Common Mistakes
 
@@ -107,12 +107,12 @@ Four months on, the last three uses average 0.5 percent, close to her median. Sh
 
 ## Action Step
 
-Pull your last 30 posts into a sheet, compute saves plus sends divided by impressions, and sort. Write one skeleton card for the top post using the four lines, then write the opener of a new post that uses the same card with a different idea.
+Pull impressions, saves and sends for your 15 most recent posts into a sheet, compute saves plus sends divided by impressions, and sort. Write one skeleton card for the top post, then write the opener of a new post that uses the same card with a different idea. Extend the sheet to 30 posts before you name any winners.
 
 ## Quiz
 
-### Q1. Post A has 900 likes, 12 saves and 40,000 impressions. Post B has 150 likes, 45 saves and sends, and 5,000 impressions. Which is the winner by this lesson's definition?
-- [ ] Post A, because it reached more people
+### Q1. Post A has 900 likes, 12 saves and sends, and 40,000 impressions. Post B has 150 likes, 45 saves and sends, and 5,000 impressions. Which is the winner by this lesson's definition?
+- [ ] Post A, because it earned six times the likes and reached eight times as many people
 - [x] Post B, because its saves and sends per impression are far higher
 - [ ] Post A, because likes show approval
 - [ ] Neither, because the two cannot be compared
@@ -121,9 +121,9 @@ Pull your last 30 posts into a sheet, compute saves plus sends divided by impres
 
 ### Q2. A structure's last three uses scored about the same as your account median. What do you do?
 - [ ] Use it more often to rebuild its performance
-- [ ] Keep using it at the same rate, since median is acceptable
+- [ ] Keep using it at the same rate, since matching the median is acceptable
 - [ ] Delete the original winning post
-- [x] Retire the structure and give its slots to fresh posts or newer structures
+- [x] Retire it and give its slots to fresh posts or newer structures
 
 **Why:** A structure earns reuse by beating what you would get anyway. Once it matches the median it has worn out, and the slot is better spent finding the next one.
 

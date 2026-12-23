@@ -43,12 +43,12 @@ The routine needs three changes to work where text-led accounts grow now.
 
 Run the **author-and-stranger test** before posting: would the author want to answer it, and would a stranger learn something from it without reading the original post twice? If both answers are no, it is praise. Praise is polite and earns nothing.
 
-**3. Measure the session, not the comment.** Likes on a comment tell you little. Before each session, note your profile visits and follower count from the platform's analytics. Check again the next morning. Two numbers go in your log: **profile visits per session** and **follows per session**. After two weeks, also mark which target accounts your best-performing comments sat under.
+**3. Measure the session, not the comment.** Likes on a comment tell you little. Before each session, note your profile visits and follower count from the platform's analytics. Check again the next morning. Two numbers go in your log: **profile visits per session** and **follows per session**. After two weeks, also mark which target accounts your best comments sat under, meaning the ones that drew a reply from the author or from other readers.
 
 Decision rule for the list, reviewed every two weeks:
 
 ```text
-Keep    : accounts where your comments drew replies or visible profile visits
+Keep    : accounts where your comments drew replies, or sessions that included them lifted visits
 Replace : accounts where four or more comments drew nothing
 Add     : accounts that the author's commenters also engage with
 ```
@@ -67,13 +67,13 @@ One caution on timing. Early comments on a fresh post tend to be seen by more pe
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imani runs Tidewater Food Safety, a one-person consultancy that prepares small food manufacturers for audits. She posts on LinkedIn twice a week to 640 followers and gets a handful of reactions.
+*Hypothetical business; numbers are illustrative.* Imani runs Saltbox Food Safety, a one-person consultancy that prepares small food manufacturers for audits. She posts on LinkedIn twice a week to 640 followers and gets a handful of reactions.
 
 Her target list has 24 accounts: three large food-industry voices, twelve plant managers and operations leaders who post regularly, five packaging and equipment suppliers, and four trade association pages.
 
 At 8:10 each morning she sets a timer. One plant manager posts about failing a mock audit on allergen changeover. Imani uses the example move: she describes, without naming the client, a bakery that passed its cleaning checks but failed because the changeover log was signed before the line was inspected, and the one-line fix they made to the form. The author replies and two of his connections ask follow-up questions.
 
-After ten sessions her log shows an average of 31 profile visits and 4 follows per session, against roughly 6 visits a day before. Fourteen of her best comments sat under the plant managers; none of the trade association pages produced anything. She drops the four association pages and adds four operations leaders who kept appearing in the same threads.
+After ten sessions her log shows an average of 31 profile visits and 4 follows per session, against roughly 6 visits a day before. Of the 19 comments that drew a reply, fourteen sat under plant managers' posts and none under the trade association pages. She drops the four association pages and adds four operations leaders who kept appearing in the same threads.
 
 ## Common Mistakes
 
@@ -85,21 +85,21 @@ After ten sessions her log shows an average of 31 profile visits and 4 follows p
 
 ## Action Step
 
-Build the first version of your target list now: 20 accounts, with one line each on why their audience matches yours. Then find one post from the list published today and write a single comment using the example move. Note your profile visits before you post it and check the number tomorrow.
+Build the first version of your target list now: 10 accounts, with one line each on why their audience matches yours. Add the rest over the coming week. Then find one post from the list published today and write a single comment using the example move. Note your profile visits before you post it and check the number tomorrow.
 
 ## Quiz
 
 ### Q1. You have 20 minutes and a target list. Which comment best fits the session?
 - [ ] A short line thanking the author for sharing such a valuable post
-- [ ] A summary of the post's three points in your own words
-- [x] A specific case from your own work that shows where the post's advice needed one extra step
+- [ ] A careful summary of the post's three points in your own words, so readers can skim it
+- [x] A case from your own work where the post's advice needed one extra step
 - [ ] A friendly note with a link to your article on the same topic
 
 **Why:** The example move adds something the author and readers did not have, which is what gives a stranger a reason to tap your name. Praise, summaries and links add nothing or look like hijacking.
 
-### Q2. After two weeks, comments under five of your target accounts have drawn no replies and no visible lift in profile visits. What does the decision rule say?
-- [x] Replace those accounts with ones whose commenters overlap with your best threads
-- [ ] Comment on those accounts twice as often to break through
+### Q2. After two weeks, you have left four or more comments under each of five target accounts and drawn no replies and no lift in profile visits. What does the decision rule say?
+- [x] Replace them with accounts whose commenters appear in your best threads
+- [ ] Comment on those five accounts twice as often for two more weeks to break through
 - [ ] Abandon commenting and put the time into extra posts
 - [ ] Switch to shorter comments so you can cover more accounts
 
@@ -109,6 +109,6 @@ Build the first version of your target list now: 20 accounts, with one line each
 - [ ] Nothing, comment likes are the clearest signal available
 - [ ] A count of how many comments they wrote per day
 - [ ] The follower counts of the accounts they commented on
-- [x] Profile visits and follows per session, which show whether comments move people toward the account
+- [x] Profile visits and follows per session
 
 **Why:** The goal of the session is to bring the right people to your profile. Comment likes can be high while nobody visits, so the session is judged by visits and follows.
