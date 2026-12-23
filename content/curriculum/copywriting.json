@@ -19,7 +19,7 @@
           "title": "Salesmanship in Print: Write the Way Your Best Salesperson Sells",
           "level": "beginner",
           "objective": "Turn a real one-to-one sales conversation into the backbone of a piece of copy, so every paragraph answers a question a live buyer would ask.",
-          "baseline": "John E. Kennedy's definition of advertising as salesmanship in print, developed by Claude Hopkins in Scientific Advertising: judge copy by the standard of a salesperson talking to one prospect.",
+          "baseline": "John E. Kennedy — the definition of advertising as salesmanship in print · Claude Hopkins — Scientific Advertising: judge advertising by the standard of a salesperson",
           "upgrade": "Turns the principle into a tool: a question-sequence map built from recorded sales calls or chats (what buyers ask, and in what order). Then fixes the blind spot that a page cannot hear objections or see confusion, with a rule that each claim is followed by the answer to the doubt it raises."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Copy Cannot Create Desire: Pick the One Your Market Already Has",
           "level": "beginner",
           "objective": "Identify the strongest existing desire in a market and aim a piece of copy at it, instead of trying to make people want something new.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: mass desire. Copy cannot create desire; it can only channel desire that already exists onto a product, chosen by its urgency, staying power and scope.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: mass desire and its three dimensions",
           "upgrade": "A desire scorecard: rate each candidate desire 1-5 on Schwartz's three dimensions using evidence (what people already spend money and time on, search for and complain about) rather than opinion. Adds a tiebreak for small niches, where scope cannot vary: rank by urgency first."
         },
         {
@@ -35,7 +35,7 @@
           "title": "From Feature to Felt Benefit: Climb the So-What Ladder Without Tipping Into Hype",
           "level": "beginner",
           "objective": "Translate any product feature into a benefit the reader cares about, and know when to stop before the promise becomes unbelievable.",
-          "baseline": "Established practice: sell benefits, not features, expressed in Elmer Wheeler's advice to sell the sizzle rather than the steak (Tested Sentences That Sell).",
+          "baseline": "Elmer Wheeler — Tested Sentences That Sell: sell the sizzle rather than the steak · Established copywriting practice: sell benefits, not features",
           "upgrade": "Fixes the blind spot that benefit-only copy now reads as an empty promise: a three-rung ladder (feature, functional benefit, felt outcome) with a stop rule — stop at the rung the buyer would say out loud — and a pairing rule that every benefit sentence keeps the feature that makes it believable."
         },
         {
@@ -43,7 +43,7 @@
           "title": "The Rule of One: One Reader, One Idea, One Action per Piece",
           "level": "beginner",
           "objective": "Write a one-sentence brief that fixes the single reader, idea and action for a piece of copy, and cut whatever does not serve it.",
-          "baseline": "Michael Masterson and John Forde — Great Leads: the Rule of One, building a piece around one good idea, one core emotion, one story and one desired response.",
+          "baseline": "Michael Masterson and John Forde — Great Leads: the Rule of One",
           "upgrade": "A one-sentence copy brief template you fill in before drafting, a cut test (any paragraph that does not serve the sentence is deleted or moved to its own piece), and a decision rule for when two audiences need two versions instead of one blended message."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Plain Talk Sells: Write Conversational Copy a Busy Reader Never Has to Reread",
           "level": "beginner",
           "objective": "Rewrite stiff, formal copy into plain conversational language and check it with a read-aloud pass and three simple counts.",
-          "baseline": "Rudolf Flesch — The Art of Plain Talk and the Flesch Reading Ease formula: short sentences and familiar words are easier to read. Paired with Gary Halbert's advice in The Boron Letters to read copy aloud and smooth every place you stumble.",
+          "baseline": "Rudolf Flesch — The Art of Plain Talk and the Flesch Reading Ease formula · Gary Halbert — The Boron Letters: read your copy aloud and smooth every stumble",
           "upgrade": "Treats the readability score as a floor rather than a goal and adds three countable checks: average sentence length, share of sentences that address the reader as 'you', and undefined jargon terms. Adds the exception for expert audiences: keep the precise technical term they use and simplify everything around it."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Do Your Homework Fast: A Four-Bucket Research Sprint Before You Write a Word",
           "level": "beginner",
           "objective": "Run a time-boxed research sprint that produces enough product facts, customer language, competitor claims and proof to write from.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: do your homework. Study the product, the buyer and the competing advertising before writing, as he did for the Rolls-Royce electric clock headline.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: do your homework on the product, the buyer and competing advertising before you write",
           "upgrade": "Time-boxes the habit into a sprint with four buckets (product facts, customer language, competitor claims, proof assets), a minimum count for each, and a stop rule — stop when three sources in a row add nothing new — so research is neither skipped nor endless."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Assemble, Don't Invent: Turn Customers' Exact Words Into Copy Lines",
           "level": "beginner",
           "objective": "Sort raw customer quotes into a tagged copy bank and tighten the best ones into headlines, leads and bullets without changing their meaning.",
-          "baseline": "Eugene Schwartz's view that copy is assembled from the market's own desires rather than written from imagination, and Joanna Wiebe's (Copyhackers) voice-of-customer method of mining reviews and interviews for messages.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: copy channels desires that already exist in the market rather than creating them · Joanna Wiebe — Copyhackers: voice-of-customer research, mining reviews and interviews for messages",
           "upgrade": "Adds the step between a pile of quotes and finished copy: a copy bank tagged by pain, trigger moment, desired outcome, objection and vivid phrase, mapped to copy slots (headline, lead, bullets, proof), with editing rules for tightening a quote into a line without inventing words nobody said."
         },
         {
@@ -82,7 +82,7 @@
           "title": "The Preemptive Claim: Find the Ordinary Fact Your Competitors Never Bothered to Explain",
           "level": "beginner",
           "objective": "Uncover true process facts about a product that feel routine to insiders but persuasive to buyers, and write them up as a claim.",
-          "baseline": "Claude Hopkins — My Life in Advertising: the Schlitz campaign, which described purification steps that every brewer used but none had told the public about.",
+          "baseline": "Claude Hopkins — My Life in Advertising: the Schlitz campaign, which explained purification steps common to the whole brewing industry",
           "upgrade": "A ten-question 'factory tour' interview for uncovering process facts and a four-part filter: true, specific, unclaimed in your market, and tied to a doubt buyers actually have. Adds the modern caveat that rivals can copy a claim in days, so anchor it to detail only you can show: numbers, names, footage, records."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Five Stages of Awareness: Diagnose Where Your Reader Starts Before You Choose a First Line",
           "level": "beginner",
           "objective": "Place a specific audience on the awareness scale using observable signals and decide where the copy has to begin.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness, from completely unaware to most aware, and the rule that copy must begin where the prospect already is.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness and beginning where the prospect already is",
           "upgrade": "Replaces guessing with a five-question diagnostic based on observable signals: what they searched or clicked, what they have already tried, and the words they use. Adds a rule for mixed audiences: write for the least aware reader who is still qualified, and give aware readers an early route to the offer."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Market Sophistication: Audit Rival Claims to Decide What Your Copy Must Say Next",
           "level": "intermediate",
           "objective": "Classify the claims a market has already heard and choose whether your copy should lead with a claim, a mechanism, proof or identification.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of market sophistication, in which a market tires of direct claims, then of bigger claims, then of mechanisms, and finally responds to identification with the product.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of market sophistication",
           "upgrade": "A competitor claim audit: collect the headlines buyers actually see, classify each by stage, and apply a decision rule for your next move. Updates the model for AI-generated copy, which pushes markets through the stages faster: re-run the audit on a schedule and lean on proof rather than ever-larger promises."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Self-Interest, News, Curiosity: Choose the Appeal Before You Write the Headline",
           "level": "beginner",
           "objective": "Decide which appeal a headline should lead with and score any headline against three questions before publishing it.",
-          "baseline": "John Caples — Tested Advertising Methods: the most effective headlines appeal to self-interest, then news, then curiosity, and curiosity alone rarely works. With David Ogilvy's observation that far more people read the headline than the body copy.",
+          "baseline": "John Caples — Tested Advertising Methods: headlines appeal to self-interest, news or curiosity, in that order of strength · David Ogilvy — Ogilvy on Advertising: far more people read the headline than the body copy",
           "upgrade": "A three-question headline rubric (what do I get, what is new, why read on) scored 0-2 each, with a pass mark and a rule that a headline scoring zero on self-interest is rewritten however clever it is. Applied to the places headlines now live: page titles, post openers and video titles."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Flag Down the Right Reader: Headlines That Select Your Buyer and Lose Everyone Else",
           "level": "intermediate",
           "objective": "Write headlines that make the right buyer feel addressed and let poor-fit readers leave within one line.",
-          "baseline": "Claude Hopkins — Scientific Advertising: the purpose of a headline is to pick out the people you can interest, the way a news headline lets readers choose what concerns them.",
+          "baseline": "Claude Hopkins — Scientific Advertising: the headline exists to pick out the people you can interest",
           "upgrade": "Updates it for broad, algorithm-driven distribution, where the copy now does much of the targeting: select by situation or trigger moment rather than demographics, using three callout patterns. Adds a wrong-reader test — someone outside the market should know within one line that the piece is not for them."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Write 25 Headlines Before You Pick One: Caples's Formulas as Angle Prompts",
           "level": "intermediate",
           "objective": "Generate 25 distinct headline options for one piece and narrow them to a winner using stated criteria instead of taste.",
-          "baseline": "John Caples — Tested Advertising Methods: his catalog of proven headline formulas, such as how-to, news, question and testimonial headlines.",
+          "baseline": "John Caples — Tested Advertising Methods: a catalog of tested headline types such as how-to, news, question and testimonial headlines",
           "upgrade": "Fixes template sameness: use each formula as a prompt for a different angle rather than a fill-in-the-blank, draft 25 across at least five formula families, then narrow with a two-step filter (is it true and can we prove it, then is it specific) so the winner is chosen by criteria."
         },
         {
@@ -137,7 +137,7 @@
           "title": "The Four U's: Score a Weak Headline and Rewrite Its Lowest Score",
           "level": "intermediate",
           "objective": "Score a headline on usefulness, urgency, uniqueness and specificity, and improve it by rewriting only its weakest dimension.",
-          "baseline": "Michael Masterson — the Four U's taught through AWAI: a strong headline is useful, urgent, unique and ultra-specific.",
+          "baseline": "Michael Masterson — the Four U's, taught through American Writers and Artists Institute (AWAI): useful, urgent, unique, ultra-specific",
           "upgrade": "Makes the checklist a rewrite method: score each U from 1 to 4, rewrite only the lowest, and repeat. Fixes the urgency trap by defining urgency as a real reason this matters to the reader now, never an invented deadline, and adds a believability check so a high score cannot be reached by exaggeration."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Curiosity That Pays Off: Open a Gap Your Copy Honestly Closes",
           "level": "intermediate",
           "objective": "Add curiosity to a headline or opening in a way that raises readership and keeps the promise made to the reader.",
-          "baseline": "George Loewenstein's information-gap theory of curiosity (people feel a pull to close a gap between what they know and what they want to know), alongside John Caples's warning that curiosity without self-interest seldom sells.",
+          "baseline": "George Loewenstein — the information-gap theory of curiosity · John Caples — Tested Advertising Methods: curiosity without self-interest seldom works",
           "upgrade": "A three-part test that separates earned curiosity from clickbait: the gap concerns something the reader wants, the answer is in the piece, and it arrives where it was promised. Adds a pattern pairing every curiosity element with a stated benefit, and the metric to watch: read-through after the click, not the click alone."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Six Ways to Open: Match Your Lead Type to How Much the Reader Already Knows",
           "level": "intermediate",
           "objective": "Choose between a direct and an indirect opening for a piece of copy and draft the lead type that fits the reader's awareness.",
-          "baseline": "Michael Masterson and John Forde — Great Leads: six lead types (offer, promise, problem-solution, big secret, proclamation, story) ordered from direct to indirect and matched to the reader's awareness.",
+          "baseline": "Michael Masterson and John Forde — Great Leads: six lead types ordered from direct to indirect · Eugene Schwartz — Breakthrough Advertising: the five stages of awareness",
           "upgrade": "A decision tree that picks the lead from two inputs, awareness stage and how skeptical the market has become, with a word budget for each lead type and a 'get to the point' checkpoint — because indirect leads built for long sales letters lose readers quickly on small screens."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Enter the Conversation Already in Their Head: Opening Lines That Feel Like Mind Reading",
           "level": "intermediate",
           "objective": "Write an opening sentence that continues what the reader was just thinking about, based on where they came from and what triggered them.",
-          "baseline": "Robert Collier — The Robert Collier Letter Book: begin with what the reader is already thinking about, then lead from that thought to your proposition.",
+          "baseline": "Robert Collier — The Robert Collier Letter Book: start with what the reader is already thinking about",
           "upgrade": "Collier wrote for a letter arriving cold; today's reader arrives from a specific ad, search, post or referral. Adds an entry-context inventory (where they came from, what they just read, what triggered them) and an opening-line template per context, so the first sentence continues their thought instead of restarting it."
         },
         {
@@ -176,7 +176,7 @@
           "title": "The Slippery Slide: Make Every Line Sell the Next One, for Readers and Scanners",
           "level": "intermediate",
           "objective": "Find the points in a draft where readers stop and rebuild them so both careful readers and scanners reach the call to action.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: every element exists to get the first sentence read, the first sentence exists to get the second read, and seeds of curiosity keep readers sliding to the end.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the slippery slide and seeds of curiosity",
           "upgrade": "Adds a second reading path Sugarman's print readers did not need: scanners. A subhead-only test (headline, subheads, captions and bolded lines must carry the whole argument alone) plus a friction audit that marks every point where a reader could stop and plants a reason to continue there."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Problem-Agitate-Solve Without the Fear-Mongering: Agitate With Costs the Reader Already Feels",
           "level": "intermediate",
           "objective": "Write a problem-agitate-solve passage that makes a real problem vivid without inventing threats, and recognize when the formula is the wrong choice.",
-          "baseline": "Established practice: the problem-agitate-solve formula, taught by Dan Kennedy in The Ultimate Sales Letter — state the problem, intensify its consequences, then present the solution.",
+          "baseline": "Established practice: the problem-agitate-solve formula, taught by Dan Kennedy in The Ultimate Sales Letter",
           "upgrade": "Draws the line classic PAS leaves open: agitate only with consequences the reader already experiences or can verify, sized in their own time, money or stress. Adds an agitation ladder (annoyance, cost, compounding cost) and the rule for when PAS is the wrong formula: readers who do not yet feel the problem."
         },
         {
@@ -192,7 +192,7 @@
           "title": "AIDA Is Missing a Step: Use Schwab's Five to Check Your Structure for Gaps",
           "level": "intermediate",
           "objective": "Label the job of every paragraph in a draft, find the missing or misplaced step, and pick the structure formula that suits the situation.",
-          "baseline": "Elias St. Elmo Lewis's AIDA sequence (attention, interest, desire, action) and Victor Schwab's five steps in How to Write a Good Advertisement: get attention, show an advantage, prove it, persuade people to grasp the advantage, ask for action.",
+          "baseline": "Elias St. Elmo Lewis — the AIDA sequence: attention, interest, desire, action · Victor Schwab — How to Write a Good Advertisement: the five-step sequence",
           "upgrade": "Combines the two into a structure check for any draft: label each paragraph with its job and find the missing or out-of-order step, most often proof. Adds a chooser table for when to use AIDA, problem-agitate-solve or a proof-first order, based on awareness and skepticism."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Fascination Bullets: Write Benefit Bullets People Cannot Skim Past",
           "level": "intermediate",
           "objective": "Write a set of bullets that combine a concrete benefit with curiosity, each tied to something the buyer actually receives.",
-          "baseline": "Mel Martin's fascinations for Boardroom: short bullets that pair a specific benefit with a curiosity hook, often pointing to where in the product the answer is found.",
+          "baseline": "Mel Martin — fascination bullets written for Boardroom: a specific benefit joined to a curiosity hook, often with a pointer to where the answer is",
           "upgrade": "Six bullet patterns with a mix rule (open bullets that give an answer away build the trust that makes blind bullets work) and a payoff rule: every bullet maps to something delivered. Converts the technique for services, software and physical products, where there is no page number to point to."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Proof Beats Promise: Pair Every Claim With Evidence in the Very Next Line",
           "level": "intermediate",
           "objective": "Audit a draft for unsupported claims and attach the right type of proof to each one, or reduce the claim to what can be proven.",
-          "baseline": "Gary Bencivenga — Bencivenga Bullets: persuasion requires an urgent problem, a unique promise, unquestionable proof and a user-friendly proposition, and proof is the element most copy is missing.",
+          "baseline": "Gary Bencivenga — Marketing Bullets (the Bencivenga Bullets): urgent problem, unique promise, unquestionable proof and user-friendly proposition, with proof as the element he stresses most",
           "upgrade": "Turns the principle into an audit: highlight every claim, count the 'orphans' with no proof beside them, and fill each from a proof menu (demonstration, numbers, named customer result, credential, guarantee, third-party source). Rule for skeptical markets: when proof is thin, shrink the claim to what you can prove."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Specifics Sell: Replace Every Vague Claim With a Detail Readers Can Picture",
           "level": "intermediate",
           "objective": "Find the generalities and superlatives in a draft and replace each with a concrete, checkable detail at the right level of precision.",
-          "baseline": "Claude Hopkins — Scientific Advertising: generalities and superlatives slide off the reader, while specific, definite claims are taken seriously and remembered.",
+          "baseline": "Claude Hopkins — Scientific Advertising: generalities and superlatives make no impression, while definite, specific claims are believed and remembered",
           "upgrade": "A specificity ladder (vague claim, concrete example, exact figure, exact figure with source and conditions) and a rule for which rung each claim needs. Updates Hopkins for AI-written sameness, since checkable detail is what generic copy cannot supply, and marks the line at false precision and numbers you cannot substantiate."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Give the Reason Why: Make Offers, Prices and Deadlines Believable With a Real Because",
           "level": "intermediate",
           "objective": "Supply a true, stated reason for every claim, discount, bonus and deadline in a piece of copy, scaled to the size of what you are asking.",
-          "baseline": "John E. Kennedy's reason-why advertising, carried forward by Claude Hopkins: claims persuade when the copy explains why they are true and why the deal exists.",
+          "baseline": "John E. Kennedy — reason-why advertising, carried forward by Claude Hopkins in Scientific Advertising · Ellen Langer, Arthur Blank and Benzion Chanowitz — the 1978 copy-machine study on reasons attached to requests",
           "upgrade": "A 'because' audit for every claim, discount, bonus and deadline in a draft, combined with Ellen Langer's copy-machine study, in which an empty reason worked only for a small request. Decision rule: the bigger the ask, the more substantial and checkable the reason — and if no true reason exists, change the offer, not the wording."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Admit a Flaw to Earn Belief: The Damaging Admission Done Right",
           "level": "intermediate",
           "objective": "Choose a genuine limitation of a product and write an admission that raises the credibility of everything said after it.",
-          "baseline": "Established practice: the damaging admission, shown in Doyle Dane Bernbach's Volkswagen and Avis campaigns, which openly stated a weakness and turned it into a reason to buy.",
+          "baseline": "Established advertising practice: the damaging admission, as seen in Doyle Dane Bernbach's campaigns for Volkswagen and Avis",
           "upgrade": "An admission-to-strength template with three conditions: the flaw is real, it matters little to your best-fit buyer, and it connects logically to a strength. Adds a 'who this is not for' line and fixes the current failure mode of performative fake flaws, which skeptical readers spot at once."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Long Copy or Short? Size Your Copy to the Questions Still Unanswered",
           "level": "intermediate",
           "objective": "Decide how long a piece of copy should be from the questions the buyer still has, and compress the same message to fit a shorter format.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: copy should be long enough to make the sale and no longer, with higher prices and less familiar products needing more of it.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: copy should be long enough to make the sale and no longer",
           "upgrade": "Replaces the long-versus-short argument with a question inventory: list every question a buyer must have answered, subtract what the reader already knows at their awareness stage, and write to the remainder. Adds a compression ladder (one line, one paragraph, one screen, full length) so the message fits any medium."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Close With the Whole Deal: Write Final Lines That Make Yes Easy",
           "level": "intermediate",
           "objective": "Write a closing passage that restates what the reader gets, what it costs and what to do now, in any format that has a last line.",
-          "baseline": "Established direct-mail practice: summarize the offer at the close and use the P.S. to restate the main promise or the deadline, since the end of a letter is traditionally treated as one of its most-read parts.",
+          "baseline": "Established direct-mail practice: summarize the offer at the close and use the P.S. to restate the main promise or the deadline",
           "upgrade": "Translates the P.S. to every medium with a last line: the final section of a page, the end of a post, the closing seconds of a video. Gives a three-part close template (what you get, what it costs you, what to do now) and three ending types to choose from: restate the promise, add one more proof, or name the cost of waiting."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Tell Them Exactly What to Do: Calls to Action That Remove Every Doubt About the Next Step",
           "level": "intermediate",
           "objective": "Write a call to action that states the action, the reward, what happens next and what it costs, sized to how much trust has been earned.",
-          "baseline": "Dan Kennedy — No B.S. Direct Marketing: always give clear instructions, because confused or uncertain prospects do nothing.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: always give clear instructions",
           "upgrade": "A four-part CTA spec: action verb, what they get, what happens next, and what it costs in time or money, with a 'what happens after I click' line. Adds an ask-size rule: the colder the reader and the higher the price, the smaller the first step you ask for."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Button Copy and Click Triggers: The Few Words That Decide Whether They Act",
           "level": "intermediate",
           "objective": "Rewrite button text and the short lines around it so they answer the reader's last hesitation at the moment of action.",
-          "baseline": "Joanna Wiebe (Copyhackers): write button copy that completes the reader's sentence 'I want to...' and place click triggers beside the button. With Kinneret Yifrah's Microcopy: The Complete Guide on the small words around forms and actions.",
+          "baseline": "Joanna Wiebe (Copyhackers): button copy that completes the reader's sentence 'I want to...' and click triggers placed beside the button · Kinneret Yifrah — Microcopy: The Complete Guide: the small words around forms and actions",
           "upgrade": "An anxiety-to-microcopy table: name the top three hesitations at the moment of action (commitment, cost, effort, privacy, what happens next) and answer each in a short line at the button. Caps it at what is true and necessary, so reassurance never becomes clutter or a way of hiding terms."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Why Now? Write Urgency From Real Reasons, Not Invented Deadlines",
           "level": "intermediate",
           "objective": "Find a true reason for a reader to act now and word it plainly, or reduce the size of the ask when no such reason exists.",
-          "baseline": "Dan Kennedy — No B.S. Direct Marketing: every piece should give the prospect a reason to respond right now.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: every piece should give the prospect a reason to respond right now",
           "upgrade": "Where the classic advice tempts writers toward fake countdowns, this gives three honest sources of urgency: a true limit, the reader's own calendar, and the measurable cost of waiting, with a wording template for each. Decision rule: if none is true, lower the size of the ask instead of manufacturing pressure."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Intensification: Make One Benefit Vivid From Many Angles Instead of Shouting It Louder",
           "level": "advanced",
           "objective": "Develop a single core benefit across several distinct angles so desire builds through the copy without the claim itself growing.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: intensification, the technique of strengthening desire by presenting the same satisfaction again and again from fresh perspectives.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: intensification, strengthening desire by presenting the same satisfaction from fresh perspectives",
           "upgrade": "A benefit prism with six angles (the first day, a typical week, what other people notice, the contrast with before, what it replaces, life without it) and a truth anchor for each: every angle must trace to something the product demonstrably does, so intensity rises while the claim stays the same size."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Gradualization: Build a Chain of Agreements Before You Make the Big Claim",
           "level": "advanced",
           "objective": "Map the beliefs a buyer needs before purchasing and order a piece of copy so each is accepted before the next is asked for.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: gradualization, arranging statements so the reader accepts each one in turn and arrives at the main claim already agreeing.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: gradualization, arranging statements so the reader accepts each in turn and reaches the main claim already agreeing",
           "upgrade": "A belief-chain map: list the beliefs a buyer must hold, order them from already accepted to hardest, attach proof to each link, and find the break by watching where readers stop (scroll depth, replies, sales-call objections). Rule: every link must be true — agreement won from false premises is manipulation."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Redefinition: Reframe the Drawback That Is Blocking the Sale",
           "level": "advanced",
           "objective": "Identify the perceived drawback that stops buyers and rewrite how it is presented so it no longer blocks the decision, without misleading anyone.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: redefinition, removing an objection by changing how the prospect sees a product's apparent drawback, such as its difficulty, its importance or its price.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: redefinition, removing an objection by changing how the prospect sees a product's apparent drawback · Established direct-response practice: the damaging admission, conceding a real weakness to earn belief",
           "upgrade": "A reframe worksheet for the three most common blockers (too hard, not important enough, too expensive) with an honesty test for each: the new frame must survive the buyer's first week of ownership. Combines it with the damaging admission: concede the part of the objection that is true before reframing the rest."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Sell With Emotion, Justify With Logic: Give Buyers the Reasons They Will Repeat to Others",
           "level": "advanced",
           "objective": "Write to the one emotion already present in the reader and then supply the rational reasons they need to defend the purchase.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: people buy on emotion and justify the purchase with logic, so copy must supply both.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: people buy on emotion and justify the purchase with logic · Clayton Makepeace — teaching on the prospect's dominant emotion as the starting point for copy",
           "upgrade": "Combines Sugarman with Clayton Makepeace's teaching on the prospect's dominant emotion: name the one feeling already present, write to it, then hand over a justification kit — the three rational sentences a buyer will use with a partner, a boss or themselves. A two-column check flags copy that is all feeling or all spec sheet."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Build a Voice No Competitor Could Publish: The Sales Voice Chart and Sameness Test",
           "level": "advanced",
           "objective": "Define a recognizable voice for selling copy, document it with examples, and remove lines any competitor could have written.",
-          "baseline": "Nielsen Norman Group's four dimensions of tone of voice (funny to serious, formal to casual, respectful to irreverent, enthusiastic to matter-of-fact) as a way to define how writing should sound.",
+          "baseline": "Nielsen Norman Group — the four dimensions of tone of voice: funny to serious, formal to casual, respectful to irreverent, enthusiastic to matter-of-fact",
           "upgrade": "Turns the four dials into a working chart for selling copy: a position on each dial, 'we say / we never say' examples, and how the voice flexes at the moment of the ask. Adds a sameness test for the AI era: cover the name, and if a rival could run the line unchanged, replace it with an opinion, a detail or a phrase only you would use."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Edit in Layers: Five Passes That Turn a Rough Draft Into Tight Copy",
           "level": "intermediate",
           "objective": "Edit a draft in five ordered passes, each with one goal, so effort goes into copy that survives rather than copy about to be cut.",
-          "baseline": "Joseph Sugarman's teaching in The Adweek Copywriting Handbook that editing is where copy is refined to say the same thing in fewer words, and William Zinsser's attack on clutter in On Writing Well.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: editing refines copy until it says the same thing in fewer words · William Zinsser — On Writing Well: clutter, and stripping each sentence to the words that do work",
           "upgrade": "Fixes the habit of line-editing too early: a fixed order of five passes (structure, claims and proof, clarity, rhythm and emphasis, final accuracy check) so you never polish a paragraph you are about to cut, with a target for each pass and one exception: proof and specifics are protected from the word-count cut."
         },
         {
@@ -356,7 +356,7 @@
           "title": "The CUB Critique: Find Every Confusing, Unbelievable or Boring Line Before Readers Do",
           "level": "advanced",
           "objective": "Run a structured critique of a draft with outside readers and convert each mark into a specific fix.",
-          "baseline": "Michael Masterson and AWAI's CUB review: readers mark each place where copy is confusing, unbelievable or boring.",
+          "baseline": "Michael Masterson and AWAI — the CUB review: readers flag where copy is confusing, unbelievable or boring",
           "upgrade": "Adds what to do with the marks: a fix table (confusing: simplify or define; unbelievable: add proof or shrink the claim; boring: cut, or add a specific or a story). Includes a reviewer protocol (three readers from the target market, marks only, no rewriting) and a solo version using read-aloud and an AI first reader, with a human making the final call."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Test What Matters: A Hierarchy for Copy Tests That Actually Teach You Something",
           "level": "advanced",
           "objective": "Choose which copy element to test first, pick a method that suits the traffic available, and record the result as a lesson about the market.",
-          "baseline": "John Caples — Tested Advertising Methods: let measured response, not opinion, decide between versions, and test the appeal first because it makes the largest difference.",
+          "baseline": "John Caples — Tested Advertising Methods: let measured response decide between versions, and test the appeal first because it makes the largest difference",
           "upgrade": "A testing hierarchy (appeal and promise, then headline, then lead and proof, and only then wording) with a rule against testing small changes on small traffic. Adds low-volume alternatives (headline tests in ads, comprehension and recall checks, reading drafts on sales calls) and a copy log that records each result as a reusable lesson."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Study the Greats Without Copying Them: Swipe-File Teardowns That Build Real Skill",
           "level": "advanced",
           "objective": "Break down a proven piece of copy by function and apply one of its structural moves to a different product in your own words.",
-          "baseline": "Gary Halbert — The Boron Letters: copy out great advertisements by hand to absorb how good selling copy is built.",
+          "baseline": "Gary Halbert — The Boron Letters: copy out great advertisements by hand to absorb how good selling copy is built",
           "upgrade": "Replaces passive copying with an annotated teardown: label each section by function (awareness stage addressed, lead type, claim-to-proof pairs, the ask), note why each choice fit that market, then apply one structural move to your own product. Draws the line between learning structure and lifting wording, which is plagiarism and produces stale copy."
         },
         {
@@ -380,7 +380,7 @@
           "title": "From Brief to Final Draft: A Repeatable Copy Process With AI in the Right Seats",
           "level": "advanced",
           "objective": "Run a six-stage copy process from brief to final draft, knowing which stages AI can speed up and which decisions must stay with you.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the incubation process, in which you load up on research, step away, then let a first draft pour out before editing.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the incubation process of loading up on research, stepping away, then letting the first draft pour out before editing",
           "upgrade": "Updates the process for AI-assisted work: a six-stage workflow (brief, research bank, incubation, fast draft, layered edit, critique) that assigns AI to synthesis, variant generation and first-read critique, and keeps three steps human-only: choosing the desire to channel, verifying every claim and proof, and the final voice pass."
         }
       ]

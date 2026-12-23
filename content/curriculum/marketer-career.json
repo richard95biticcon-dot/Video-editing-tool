@@ -19,7 +19,7 @@
           "title": "Career Capital: Stop Chasing the Perfect Job and Build the Skills That Buy It",
           "level": "beginner",
           "objective": "Explain career capital and the craftsman mindset, and keep a quarterly ledger of the rare and valuable skills you are actually accumulating.",
-          "baseline": "Cal Newport — So Good They Can't Ignore You: great work is bought with career capital (rare and valuable skills), built through a craftsman mindset rather than by following a pre-existing passion.",
+          "baseline": "Cal Newport — So Good They Can't Ignore You: career capital and the craftsman mindset",
           "upgrade": "Turns the principle into a tool: a career-capital ledger that scores each skill on rare, valuable and provable (evidence a stranger could check), reviewed every quarter. Fixes the blind spot that years in a role feel like capital: a skill only counts when it produced a shipped result you can show, and a quarter with no new entry is the signal to change projects before changing jobs."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Map Your T-Shape: Decide What to Know Broadly and Where to Go Deep",
           "level": "beginner",
           "objective": "Score your current breadth and depth across marketing with evidence, and choose one depth area to invest in for the next year.",
-          "baseline": "Established practice: the T-shaped professional, popularized by Tim Brown of IDEO and applied to marketing by Rand Fishkin and others — broad working knowledge across the discipline plus real depth in one or two areas.",
+          "baseline": "Established practice: the T-shaped professional, popularized by Tim Brown of IDEO and applied to marketing by Rand Fishkin and others",
           "upgrade": "Turns the diagram into a scored map with three layers (business and customer fundamentals, channel breadth, one or two depth areas) and an evidence rule: a level only counts if you can name work you shipped at that level. Adds a decision rule for choosing the depth area: demand you can see in job posts, aptitude shown by your results, and how much of the skill is judgment rather than execution that AI tools now handle."
         },
         {
@@ -35,7 +35,7 @@
           "title": "The Talent Stack: Pair Marketing With One Skill That Makes You Rare",
           "level": "beginner",
           "objective": "Choose a second skill that multiplies your marketing ability and plan a 90-day project that proves you can use both together.",
-          "baseline": "Scott Adams — How to Fail at Almost Everything and Still Win Big: you can become valuable by being good at a useful combination of skills rather than world-class at one (the talent stack).",
+          "baseline": "Scott Adams — How to Fail at Almost Everything and Still Win Big: combining ordinary skills into a rare mix, the idea he calls the talent stack",
           "upgrade": "Fixes the blind spot that random skills do not stack: adds a pairing test (the second skill must change which marketing decisions you can make alone, such as finance, data querying, sales, design or deep knowledge of one industry) and a rarity check against live job descriptions and freelancer profiles. Ends with a 90-day plan to reach useful rather than expert in the chosen pair, proven by one shipped project that needed both skills."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Become Indispensable Without Becoming the Bottleneck",
           "level": "beginner",
           "objective": "Separate the judgment work that makes you valuable from the procedural work you should document and hand off, and pick one unowned problem to solve.",
-          "baseline": "Seth Godin — Linchpin: the valuable people are those who solve problems that have no map, bring judgment and emotional labor, and cannot be replaced by someone following instructions.",
+          "baseline": "Seth Godin — Linchpin: indispensable people solve problems that have no map",
           "upgrade": "Fixes a blind spot: being the only person who can do a task makes you hard to promote and easy to burn out. Splits your work into judgment (keep and deepen) and procedure (document and hand off), adds an unowned-problem log for choosing one map-less problem per quarter, and a test for the right kind of indispensable: results would suffer without your judgment, but nothing stops when you take a week off."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Choose Your Next Role as a Tour of Duty: Compare In-House, Agency and Freelance Paths",
           "level": "beginner",
           "objective": "Compare in-house, agency and freelance roles on what they will teach you, and write a one-paragraph mission for your next role before accepting it.",
-          "baseline": "Reid Hoffman, Ben Casnocha and Chris Yeh — The Alliance: frame a job as a tour of duty, a defined mission of a few years that benefits both the company and your career.",
+          "baseline": "Reid Hoffman, Ben Casnocha and Chris Yeh — The Alliance: the tour of duty",
           "upgrade": "Applies the tour of duty to the marketer's first big path choice with a scorecard comparing in-house, agency and freelance roles on five factors: volume of reps, depth of ownership, quality of feedback, access to people better than you, and the proof of work you leave with. Adds a one-paragraph tour mission to write before accepting any role, and the interview questions that let you score each factor honestly."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Deliberate Practice for Marketers: Design Reps When Feedback Is Slow and Noisy",
           "level": "beginner",
           "objective": "Break a marketing skill into practicable sub-skills and set up a weekly practice loop with feedback that arrives within days.",
-          "baseline": "Anders Ericsson and Robert Pool — Peak: expertise comes from deliberate practice — focused work on a specific sub-skill just beyond your current ability, with prompt feedback — not from experience alone.",
+          "baseline": "Anders Ericsson and Robert Pool — Peak: deliberate practice on a specific sub-skill with prompt feedback",
           "upgrade": "Fixes the gap for marketing, where results arrive late and are confounded by budget, offer and timing. Breaks the craft into practicable sub-skills (headlines, briefs, audience research, analysis write-ups) and supplies three fast feedback substitutes: a small live test, a scored critique from someone better, and comparing your version with a proven one. Sets a weekly rep quota and a log so progress is counted in reps completed, not hours studied."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Ship on a Schedule: Beat Perfectionism With a Smallest Shippable Version",
           "level": "beginner",
           "objective": "Set a ship date, define the smallest version worth releasing, and track how often and how fast your work goes live.",
-          "baseline": "Seth Godin — Linchpin: the discipline of shipping, and the internal resistance (his 'lizard brain', building on Steven Pressfield's idea of Resistance) that stalls work just before it goes out.",
+          "baseline": "Seth Godin — Linchpin: the discipline of shipping and the lizard brain that resists it · Steven Pressfield — The War of Art: Resistance",
           "upgrade": "Turns the exhortation into a system: a ship date fixed before work starts, a written definition of the smallest shippable version (one audience, one message, one channel, one metric), and debate moved to the start so late changes are off the table. Adds the measurement: a ship log tracking pieces shipped per month and days from idea to live, plus a rule for what must never be rushed — claims, pricing and anything hard to reverse."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Run a Practice Property: A Small Live Project Where You Own the Whole Funnel",
           "level": "beginner",
           "objective": "Set up a tiny live marketing asset with a capped budget and run one-variable learning cycles that each become a portfolio entry.",
-          "baseline": "Eric Ries — The Lean Startup: the build-measure-learn loop and learning from real customer behavior with the smallest possible product.",
+          "baseline": "Eric Ries — The Lean Startup: the build-measure-learn loop and the minimum viable product",
           "upgrade": "Adapts the loop to skill-building rather than startup-building: a deliberately tiny live asset (a niche newsletter, a one-product store, a local service page) with a capped monthly budget, where you run every stage a job normally splits across teams. Adds a one-page experiment log, a rule of one variable per cycle, and a step that converts each cycle into a portfolio entry. States plainly that the goal is learning per dollar, not income."
         },
         {
@@ -90,7 +90,7 @@
           "title": "The Teardown Habit: Reverse-Engineer Proven Campaigns Into Your Own Playbook",
           "level": "beginner",
           "objective": "Analyze a proven campaign with a repeatable template and store what you learn so you can find and reuse it.",
-          "baseline": "Gary Halbert — The Boron Letters: study proven ads closely, including copying them out by hand, to absorb how they are built.",
+          "baseline": "Gary Halbert — The Boron Letters: study proven ads closely, including copying them out by hand · Eugene Schwartz — Breakthrough Advertising: stages of customer awareness",
           "upgrade": "Extends hand-copying from copy to whole campaigns with a teardown template: audience and awareness level, offer, mechanism, proof, call to action, follow-up path, and one thing you would test. Adds a reconstruct-from-memory step that exposes what you did not understand, an evidence rule for what counts as proven (long-running or repeated, not merely polished), and a library tagged by problem so teardowns get reused. Marks the line between learning a structure and copying someone's words."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Keep a Prediction Log: Train Your Marketing Judgment Before the Results Come In",
           "level": "beginner",
           "objective": "Record a predicted range and confidence before each launch, then score your calibration and reasoning separately afterwards.",
-          "baseline": "Annie Duke — Thinking in Bets: judging a decision by its outcome ('resulting') hides whether the thinking was good; decisions are bets made under uncertainty.",
+          "baseline": "Annie Duke — Thinking in Bets: resulting, and decisions as bets made under uncertainty",
           "upgrade": "Turns the idea into a habit: before any launch, write the expected result as a range with a confidence level and the reason. Afterwards score two things separately — whether the result fell inside your range, and whether the reasoning was sound given what you knew. A monthly calibration tally shows whether you are overconfident and which kinds of calls (creative, audience, offer, channel) you misjudge most, which tells you what to practice next."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Write Portfolio Case Studies That Show Your Decisions, Not Just the Deliverables",
           "level": "beginner",
           "objective": "Write a one-page case study that shows the decision you made, your personal contribution and the result against a baseline.",
-          "baseline": "Austin Kleon — Show Your Work!: share the process behind your work, not only the finished product, so people can see how you think.",
+          "baseline": "Austin Kleon — Show Your Work!: share the process behind the work, not only the finished product",
           "upgrade": "A six-part case study template (situation, constraint, the decision you made and the options you rejected, what you personally did, result against a stated baseline, what you would change) built for hiring managers who skim. Adds an honesty rule separating your contribution from the team's, and a confidentiality-safe format using indexed or ranged numbers when real figures cannot be shared."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Turn Responsibilities Into Results: Resume Bullets a Hiring Manager Can Trust",
           "level": "beginner",
           "objective": "Rewrite resume lines as specific, defensible results, including when you have no clean numbers to cite.",
-          "baseline": "Laszlo Bock — Work Rules! and his widely shared resume advice: write each line as accomplished X, as measured by Y, by doing Z.",
+          "baseline": "Laszlo Bock — his widely shared resume advice, published as articles: accomplished X, as measured by Y, by doing Z",
           "upgrade": "Updates the formula for marketing, where results are shared and attribution is contested: every bullet states the baseline, the time frame and your actual role, and labels the metric as an outcome (revenue, pipeline, retention) or a leading indicator. Adds a fallback ladder for when you have no numbers — scope, speed, adoption, or a decision your work informed — and a credibility check that removes any claim you could not defend through five minutes of follow-up questions."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Find Marketing Roles Through Weak Ties: A Weekly Outreach System That Gives First",
           "level": "intermediate",
           "objective": "Build a list of acquaintances who can surface opportunities and run a weekly give-first outreach routine with two tracked numbers.",
-          "baseline": "Mark Granovetter — The Strength of Weak Ties: acquaintances connect you to information and opportunities that your close circle does not have.",
+          "baseline": "Mark Granovetter — The Strength of Weak Ties: acquaintances carry information your close circle does not have · Adam Grant — Give and Take: giving without keeping score, including the five-minute favor he credits to Adam Rifkin",
           "upgrade": "Combines it with the giver approach from Adam Grant's Give and Take so outreach is useful to the other person: a list of thirty weak ties sorted by relevance, a short give-first message template (a specific observation, resource or introduction), and one small, clear ask. Adds a tracker for the two numbers that matter — conversations per week and introductions per conversation — and the rule to follow up once, then move on."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Ace the Marketing Take-Home: Show Diagnosis, Priorities and Measurement in Four Parts",
           "level": "intermediate",
           "objective": "Structure a take-home exercise so it demonstrates judgment, and set limits that keep it from becoming unpaid consulting.",
-          "baseline": "Established practice: work-sample exercises and take-home assignments in marketing hiring, where candidates produce a plan, an audit or a piece of work.",
+          "baseline": "Established practice: work-sample exercises and take-home assignments in marketing hiring",
           "upgrade": "A four-part answer structure most candidates skip: a diagnosis with stated assumptions, three prioritized moves with what you chose not to do, a first-30-days plan, and how you would know it worked. Adds a time-box and scope note that keeps the exercise from becoming unpaid consulting, guidance on being open about AI assistance while showing your own judgment, and a pre-submission rubric scored the way a hiring manager would score it."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Negotiate the Conditions of Success, Not Just the Salary",
           "level": "intermediate",
           "objective": "Identify the resources and decision rights a marketing role needs and negotiate them before accepting an offer.",
-          "baseline": "Roger Fisher and William Ury — Getting to Yes: negotiate on interests rather than positions, and know your best alternative to a negotiated agreement (BATNA).",
+          "baseline": "Roger Fisher and William Ury — Getting to Yes: negotiate on interests, not positions, and know your BATNA",
           "upgrade": "Applies interest-based negotiation to what actually decides whether a marketer succeeds: budget, tools, headcount or freelance support, reporting line, decision rights and the metric you will be judged on. Provides a conditions-of-success checklist to raise before signing, questions that reveal whether the company's expectations match its investment, and a walk-away rule for roles where the target and the resources cannot both be true."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "When to Go Freelance: A Four-Gate Readiness Test Before You Quit Your Job",
           "level": "intermediate",
           "objective": "Assess whether you are ready to go independent using four gates, and plan a staged exit with conditions written in advance.",
-          "baseline": "Cal Newport — So Good They Can't Ignore You: control over your work must be earned with career capital, and the test (which Newport credits to Derek Sivers) is whether people are willing to pay you for it.",
+          "baseline": "Cal Newport — So Good They Can't Ignore You: control must be bought with career capital · Derek Sivers, as credited by Newport: pursue an idea when people are willing to pay for it",
           "upgrade": "Turns Newport's warning about seeking control too early into a readiness test with four gates: paid proof (people have already paid you for this work outside your job), a source of leads you can name, a runway in months that you set in advance, and a skill clients buy without needing to be educated. Adds a staged exit — side work where your contract allows it, then reduced hours, then full-time — with a written condition for each step and for returning in-house without treating it as failure."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Stop Being a Pair of Hands: Run the Contracting Conversation Before Any Engagement",
           "level": "intermediate",
           "objective": "Lead a contracting conversation that makes the result, the client's obligations, decision rights and success measure explicit.",
-          "baseline": "Peter Block — Flawless Consulting: the consultant's three roles (expert, pair of hands, collaborative) and the contracting meeting in which wants, offers and conditions are made explicit.",
+          "baseline": "Peter Block — Flawless Consulting: the expert, pair-of-hands and collaborative roles, and the contracting meeting",
           "upgrade": "A contracting script for marketing engagements covering the five things that sink them when left unsaid: the business result wanted, what the client must provide (access, data, approvals, time), who decides, how success is measured, and what happens when priorities change. Adds early-warning signs that you are drifting into the pair-of-hands role and a re-contracting line to use mid-project."
         },
         {
@@ -176,7 +176,7 @@
           "title": "The Trust Equation: Become the Advisor Clients Keep and Recommend",
           "level": "intermediate",
           "objective": "Score your trust with each client on four factors and use a weekly written update to raise the weakest one.",
-          "baseline": "David Maister, Charles Green and Robert Galford — The Trusted Advisor: trust rises with credibility, reliability and intimacy and falls with self-orientation.",
+          "baseline": "David Maister, Charles Green and Robert Galford — The Trusted Advisor: the trust equation",
           "upgrade": "Turns the equation into a per-client score reviewed quarterly, with a specific behavior for the lowest factor. Updates it for remote, asynchronous work, where reliability is mostly visible through writing: a weekly client update template (results, what I learned, what I need from you, what I recommend even if it reduces my scope). Adds the measurement: renewals, expanded scope and unprompted referrals rather than compliments."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Choose Clients Like a Portfolio: The Fit Filter That Protects Your Results",
           "level": "intermediate",
           "objective": "Score a prospective client for both working fit and winnability, and decline or refer on the ones that fail.",
-          "baseline": "Michael Port — Book Yourself Solid: the red velvet rope policy of working only with clients who energize you and suit how you do your best work.",
+          "baseline": "Michael Port — Book Yourself Solid: the red velvet rope policy",
           "upgrade": "Fixes the blind spot that a pleasant client can still be unwinnable: adds result-fit criteria a marketer must check before saying yes — an offer that already sells to someone, access to the decision-maker, usable data, and a budget that matches the goal. Packages it as a ten-minute scoring sheet with a pass mark, a self-set cap on how much of your income one client may represent, and a respectful script for declining or referring on."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Freelancer, Fractional Leader or Small Studio: Pick the Solo Model That Fits Your Life",
           "level": "intermediate",
           "objective": "Compare three shapes of independent marketing work and choose one using a capacity worksheet and your own definition of enough.",
-          "baseline": "Paul Jarvis — Company of One: question growth by default; staying small can be a deliberate end state rather than a stage on the way to something bigger.",
+          "baseline": "Paul Jarvis — Company of One: staying small as a deliberate end state",
           "upgrade": "Adds the decision Jarvis leaves open for marketers: which shape of small. Compares execution freelancer, fractional marketing leader and small studio on what each sells (hands, judgment or managed output), the skills each demands, and the ceiling on time and income. Provides a capacity worksheet — available hours, non-billable load, your enough number — and a decision rule for when to be more selective, add a subcontractor, or return in-house."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Your First 90 Days in a Marketing Role: Learn Fast and Pick the Right Early Win",
           "level": "intermediate",
           "objective": "Plan the first 90 days of a new marketing role, including a listening tour, a day-30 diagnosis and an early win that does not cost you later.",
-          "baseline": "Michael Watkins — The First 90 Days: accelerate your learning, match your approach to the situation (the STARS model), and secure early wins that build credibility.",
+          "baseline": "Michael Watkins — The First 90 Days: accelerate your learning, match strategy to the situation (STARS) and secure early wins",
           "upgrade": "A marketing-specific 30-60-90 plan: a listening tour with a fixed question set for customers, sales, support and finance; an audit of what is already working before changing anything; and a day-30 diagnosis memo. Adds a filter for early wins that fixes a common trap — choosing wins that look good fast but cost later, such as heavy discounting or a rebrand — by requiring each to be visible, reversible and tied to a number the business already tracks."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Manage Up to a Founder: Write the One-Page Manual for How Your Boss Decides",
           "level": "intermediate",
           "objective": "Document how your founder or manager decides and communicates, and run a weekly update that gets decisions made.",
-          "baseline": "John Gabarro and John Kotter — Managing Your Boss (Harvard Business Review): understand your boss's goals, pressures, strengths and working style, and manage the relationship deliberately.",
+          "baseline": "John Gabarro and John Kotter — Managing Your Boss (Harvard Business Review): understand your boss's goals, pressures, strengths and style, and manage the relationship deliberately",
           "upgrade": "Adapts it to founder-led companies, where the boss used to do your job, holds strong opinions on the brand and changes priorities often. A one-page founder manual (goals this quarter, pressures, how they like information, what they will not delegate yet) plus a weekly update in three parts: results, decisions needed, risks. Adds a script for moving a new idea into a ranked backlog instead of answering yes or no on the spot."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Translate Marketing Into Money: The Contribution Statement Founders and Finance Respect",
           "level": "intermediate",
           "objective": "Write a contribution statement that links a marketing project to a business number and is honest about what is measured, estimated or a bet.",
-          "baseline": "Peter Drucker — The Effective Executive: effective people ask what they can contribute to the results of the whole organization rather than focusing on their own effort or specialty.",
+          "baseline": "Peter Drucker — The Effective Executive: focus on contribution by asking what you can contribute to the results of the whole organization",
           "upgrade": "Turns the question into a contribution statement for every project: the business number it should move (revenue, margin, cash, retention), the mechanism, the expected range and when it will show. Adds a plain-language translation table from marketing metrics to finance terms, and an honesty rule for work with indirect effects: say what is measured, what is estimated and what is a bet, rather than claiming credit that attribution cannot support."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Earn the Sales Team's Trust in 30 Days: Call Listening, Shared Definitions, Fast Feedback",
           "level": "intermediate",
           "objective": "Set up four routines with a sales team that an individual marketer can start without a reorganization, and track whether they are working.",
-          "baseline": "Philip Kotler, Neil Rackham and Suj Krishnaswamy — Ending the War Between Sales and Marketing (Harvard Business Review): the two functions clash over economics and culture, and their relationship matures from undefined to integrated.",
+          "baseline": "Philip Kotler, Neil Rackham and Suj Krishnaswamy — Ending the War Between Sales and Marketing (Harvard Business Review): economic and cultural friction, and four stages of the relationship",
           "upgrade": "Brings the organization-level model down to what one marketer can do without a reorganization: a weekly quota of sales calls to listen to, a one-page agreement on what counts as a good lead, a five-question lead feedback form a rep can finish in under a minute, and one asset built from a real objection. Adds the proof it is working: reps use the material unprompted and the share of leads sales accepts goes up."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Write the One-Page Decision Memo That Gets a Yes Without a Meeting",
           "level": "intermediate",
           "objective": "Write a marketing recommendation a busy decision-maker can approve from the page alone.",
-          "baseline": "Barbara Minto — The Pyramid Principle: lead with the answer, then group the supporting arguments beneath it. Complemented by Amazon's narrative-memo practice, described by Colin Bryar and Bill Carr in Working Backwards.",
+          "baseline": "Barbara Minto — The Pyramid Principle: lead with the answer and group the supporting arguments beneath it · Colin Bryar and Bill Carr — Working Backwards: Amazon's practice of narrative memos in place of slide decks",
           "upgrade": "Combines the two into a marketing decision memo template: the recommendation and the exact ask first, then the evidence, the options rejected and why, the cost, the main risk, and the result that would make you stop. Adds a five-minute approval test (could a busy founder decide from this alone?) and a rule for AI drafting that keeps the argument yours: write the recommendation and reasons yourself, then use tools only to tighten."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Write the Scorecard Before the Job Ad: Define a Marketing Hire by Outcomes",
           "level": "intermediate",
           "objective": "Write a role scorecard with a mission, three verifiable outcomes and the competencies needed, and decide between a generalist and a specialist.",
-          "baseline": "Geoff Smart and Randy Street — Who: begin hiring with a scorecard that states the role's mission, measurable outcomes and competencies.",
+          "baseline": "Geoff Smart and Randy Street — Who: the hiring scorecard of mission, outcomes and competencies",
           "upgrade": "Fixes the unicorn-marketer job description: caps the scorecard at three outcomes verifiable within a year and adds a stage rule for early marketing hires — a generalist while the winning channel is unknown, a specialist once one channel has proven itself. Includes a check that the budget, tools and decision rights on offer can actually produce the outcomes listed."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Hire on Evidence: Design a Paid Work Sample That Predicts Marketing Performance",
           "level": "intermediate",
           "objective": "Design a short, paid, realistic work sample with a written rubric that tests judgment even when candidates use AI tools.",
-          "baseline": "Laszlo Bock — Work Rules!: work-sample tests and structured interviews predict job performance better than unstructured conversations.",
+          "baseline": "Laszlo Bock — Work Rules!: work-sample tests and structured interviews predict performance better than unstructured interviews",
           "upgrade": "A design recipe for a short, paid, realistic marketing exercise drawn from the scorecard and scored against a written rubric by reviewers who do not see names. Updates it for AI-assisted candidates: allow the tools and grade what they cannot supply — the diagnosis, the trade-offs chosen and the reasoning shown in a live follow-up. Sets ethical limits: pay for the time, keep it brief, never use submitted work."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Hire People Better Than You, Then Manage Expertise You Do Not Have",
           "level": "intermediate",
           "objective": "Assess a specialist skill you lack during hiring and manage that specialist by outcomes and questions afterwards.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: his Russian-dolls principle that leaders who hire people smaller than themselves shrink the company, while those who hire people bigger than themselves build a company of giants.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: the Russian-dolls principle of hiring people bigger than yourself",
           "upgrade": "Adds the two things the principle leaves out: how to assess a skill you do not have (borrow an outside expert for one interview, and ask candidates to teach you a past decision and its trade-offs), and how to manage it afterwards (agree outcomes and constraints, then review by asking about reasoning rather than dictating method). Includes a short self-check for the ego reactions that quietly veto stronger candidates."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Who Should Do the Work? A Decision Rule for In-House Teams, Agencies and Freelancers",
           "level": "intermediate",
           "objective": "Score a piece of marketing work on four factors and decide whether to keep it in-house, hire an agency or contract a freelancer.",
-          "baseline": "Established practice: the build, buy or partner decision applied to marketing work — keep it in-house, hire an agency, or contract a freelancer.",
+          "baseline": "Established practice: the build, buy or partner decision applied to marketing work",
           "upgrade": "Replaces habit and cost-per-hour comparisons with a four-factor scoring rule for each piece of work: how core it is to strategy, how constant the volume is, how scarce the skill is, and how much company context it needs. Adds the default that strategy, customer insight and measurement stay in-house, and a rule that the company — not the supplier — owns the ad accounts, data and creative files."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Be the Client Agencies Do Their Best Work For: The Brief, the Scorecard and the Review",
           "level": "intermediate",
           "objective": "Brief an agency on one page, review it quarterly against a scorecard, and agree exit criteria at the start.",
-          "baseline": "David Ogilvy — Confessions of an Advertising Man: his rules for being a good client, including briefing thoroughly, freeing the agency from fear, and not straining work through layers of approval.",
+          "baseline": "David Ogilvy — Confessions of an Advertising Man: his rules for how to be a good client",
           "upgrade": "Ogilvy wrote from the agency's chair; this adds the client-side controls he left out. A one-page brief template (objective, audience, single message, proof, constraints, measure), one named approver, a quarterly scorecard covering results, proactivity and reporting honesty, and exit criteria agreed on day one. Explains how to read agency reports for metrics that flatter rather than inform."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "From Doer to Manager: Delegate by Task-Relevant Maturity, Not by Job Title",
           "level": "advanced",
           "objective": "Write a delegation brief and set check-in frequency from the person's experience with the task and the cost of a mistake.",
-          "baseline": "Andrew Grove — High Output Management: a manager's output is the output of their team, and how closely to supervise depends on the person's task-relevant maturity for that specific task.",
+          "baseline": "Andrew Grove — High Output Management: managerial output and task-relevant maturity",
           "upgrade": "A delegation brief for marketing work (outcome, audience, constraints, examples of good, decision rights, check-in points) and a matrix that sets check-in frequency from two inputs: the person's experience with this exact task and how costly a mistake would be. Fixes the new-manager failure of rewriting the work yourself by defining in advance the only three reasons you may step in."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Give Feedback on Creative Work That Improves It Without Flattening It",
           "level": "advanced",
           "objective": "Run a creative review that separates brief violations from taste and cuts the number of revision rounds.",
-          "baseline": "Kim Scott — Radical Candor: care personally and challenge directly. Combined with the Braintrust practice Ed Catmull describes in Creativity, Inc.: candid notes on the work, with the decision left to its owner.",
+          "baseline": "Kim Scott — Radical Candor: care personally and challenge directly · Ed Catmull — Creativity, Inc.: the Braintrust, candid notes with the decision left to the work's owner",
           "upgrade": "Combines the two into a review protocol for copy, design and video: restate the brief, react first as the audience would, name problems rather than prescribe fixes, and separate brief violations (must change) from taste (owner decides). Adds a limit of one consolidated round with all approvers present, and the metrics that show it works: fewer revision rounds and a shorter time from brief to live."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Pre-Mortems and Blameless Retros: Build a Team That Learns From Every Campaign",
           "level": "advanced",
           "objective": "Facilitate a pre-mortem and a blameless post-campaign review, and maintain a learning log that changes how the team works.",
-          "baseline": "Gary Klein — the project pre-mortem: before starting, imagine the project has failed and list the reasons why.",
+          "baseline": "Gary Klein — Performing a Project Premortem (Harvard Business Review): imagine the project has failed and list why · Amy Edmondson — The Fearless Organization: psychological safety and speaking up about problems · Established engineering practice: the blameless post-incident review",
           "upgrade": "Pairs the pre-mortem with a blameless post-campaign review and connects both to Amy Edmondson's work on psychological safety, so people report bad news early. Supplies a 30-minute agenda for each, a shared learning log tagged by cause (audience, offer, creative, channel, execution), and a rule that every retro changes one checklist or brief. Measures learning by how often the same cause appears twice."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Design the Marketing Team: One Accountable Owner per Outcome at Every Stage",
           "level": "advanced",
           "objective": "Map business outcomes to named owners and choose a functional, pod or hybrid team structure for your company's stage.",
-          "baseline": "Neil McElroy — the 1931 Procter & Gamble memo that created brand management: give each brand a dedicated owner responsible for its performance.",
+          "baseline": "Neil McElroy — the 1931 Procter & Gamble brand management memo: a dedicated owner for each brand",
           "upgrade": "Updates single ownership for modern teams organized around channels and tools: map each business outcome (new customers, retention, a segment or product line) to one named owner, then choose a structure — functional, pod or hybrid — by company stage and number of products. Adds a diagnostic for the usual failure modes: outcomes with no owner, owners with no authority, and specialists stretched across too many pods."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Design the Marketing Leader Role Before You Accept It: Match Authority to Expectations",
           "level": "advanced",
           "objective": "Draft a role-design one-pager that aligns accountability, authority and metrics with the chief executive before taking a leadership role.",
-          "baseline": "Kimberly Whitler and Neil Morgan — Why CMOs Never Last (Harvard Business Review): marketing leaders often fail because the role's responsibilities, the results expected and the authority granted do not match.",
+          "baseline": "Kimberly Whitler and Neil Morgan — Why CMOs Never Last (Harvard Business Review): mismatched responsibility, expectations and authority in the marketing leader role",
           "upgrade": "Turns the finding into a role-design one-pager to agree with the chief executive before starting or at the next review: the outcomes you are accountable for, what you control (pricing, product input, sales, budget), what you only influence, and the metrics and time frame you will be judged on. Adds a mismatch score and three ways to close a gap: gain the authority, change the expectation, or decline the role."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Specialize or Stay Broad? A Stage-Based Rule for Explore Versus Exploit",
           "level": "advanced",
           "objective": "Decide how much of the coming year to spend exploring versus deepening, and spot the signs that a specialty is narrowing your options.",
-          "baseline": "David Epstein — Range: sampling widely before specializing builds the judgment to handle unfamiliar problems — set against Cal Newport's case for deep, rare skill in So Good They Can't Ignore You.",
+          "baseline": "David Epstein — Range: a sampling period before specializing improves match quality and judgment in unpredictable fields · Cal Newport — So Good They Can't Ignore You: rare and valuable skills are built through sustained, deliberate depth",
           "upgrade": "Resolves the apparent conflict with a stage rule: sample across channels and business models early, commit to depth once your results and market demand point the same way, then widen again when moving into leadership. Adds an explore/exploit time budget to set each year, and three signals that a specialty is narrowing your options: it depends on a single platform, AI tools now do most of the execution, or demand for it has stopped growing."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Find a Career Mission Through Little Bets Instead of a Five-Year Plan",
           "level": "advanced",
           "objective": "Run a quarterly portfolio of three small career experiments with pre-set criteria to stop, continue or double down.",
-          "baseline": "Cal Newport — So Good They Can't Ignore You: a compelling mission is found at the cutting edge of a field after building career capital, and explored through small experiments — the 'little bets' idea Newport takes from Peter Sims.",
+          "baseline": "Cal Newport — So Good They Can't Ignore You: mission is found at the edge of a field after building career capital, and explored with small experiments · Peter Sims — Little Bets: small, cheap experiments that reveal a direction through quick failures and small wins",
           "upgrade": "Turns the idea into a quarterly bet portfolio: three small projects, each completable in under a month, with a concrete output and a signal to look for. Adds pre-set criteria for stopping, continuing or doubling a bet, and makes Newport's remarkability test practical with two questions: would a peer bring this project up unprompted, and is it published where such people gather."
         },
         {
@@ -364,7 +364,7 @@
           "title": "The Dip: Decide Whether to Push Through or Quit a Job, Niche or Specialty",
           "level": "advanced",
           "objective": "Tell a temporary dip from a dead end using three leading indicators, and write quit criteria before you need them.",
-          "baseline": "Seth Godin — The Dip: worthwhile pursuits have a hard middle that screens out most people; winners push through the right dips and quit dead ends early.",
+          "baseline": "Seth Godin — The Dip: push through the hard middle of worthwhile pursuits and quit dead ends early · Annie Duke — Quit: kill criteria set in advance as states and dates",
           "upgrade": "Godin says to tell a dip from a dead end but offers little help doing it mid-struggle. Adds three leading indicators — your learning rate, the career capital you are still gaining, and the direction of market demand — and the kill criteria from Annie Duke's Quit: a date and a state written in advance that mean you stop. Includes a way to quit well: finish the tour, document the work, keep the relationships."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Stay Valuable as AI Takes the Tasks: Re-Audit Your Skills Against the Jagged Frontier",
           "level": "advanced",
           "objective": "Sort your weekly tasks by how AI changes them and redirect freed time to the work that keeps you hard to replace.",
-          "baseline": "Ethan Mollick — Co-Intelligence: AI capability is a jagged frontier, strong at some tasks and unexpectedly weak at others that look similar, so you learn where it helps only by using it on your real work.",
+          "baseline": "Ethan Mollick — Co-Intelligence: the jagged frontier of AI capability, learned only by using AI on your own real work",
           "upgrade": "Applies the frontier to career investment rather than daily workflow: list your weekly tasks and sort each into delegate to AI, do with AI, or own yourself, then re-sort every six months because the frontier moves. Adds a rule for where to invest the freed hours — direct customer contact, diagnosis, taste and accountability for results — and a warning sign: if most of your value sits in the first column, your role is at risk before your title changes."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Run an Annual Career Review: Use Feedback Analysis to Choose Your Next Move",
           "level": "advanced",
           "objective": "Produce a yearly career review that compares expectations with results and ends in a clear decision and three first-quarter bets.",
-          "baseline": "Peter Drucker — Managing Oneself: feedback analysis — write down what you expect from each key decision, compare it with the results months later, and learn where your strengths really lie.",
+          "baseline": "Peter Drucker — Managing Oneself: feedback analysis, comparing written expectations with actual results to find your real strengths",
           "upgrade": "Extends feedback analysis into a yearly career review document that pulls the track together: expectations versus results for the year's main decisions, the career-capital ledger, strengths shown by evidence, the conditions under which you did your best work, and one thing to stop. Ends with a decision — stay and deepen, change scope, or change path — and the three bets for the first quarter."
         }
       ]

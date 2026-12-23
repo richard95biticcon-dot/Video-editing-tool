@@ -19,7 +19,7 @@
           "title": "Your Product Is Not Your Offer: The Six Parts Buyers Actually Weigh",
           "level": "beginner",
           "objective": "Separate the product from the offer and write a one-sentence offer statement that covers all six parts of an offer.",
-          "baseline": "Mark Joyner — The Irresistible Offer: every buyer silently asks what you are selling, what it costs, why they should believe you and what is in it for them; alongside Alex Hormozi's definition of a Grand Slam Offer in $100M Offers.",
+          "baseline": "Mark Joyner — The Irresistible Offer: the four questions every buyer silently asks · Alex Hormozi — $100M Offers: the Grand Slam Offer",
           "upgrade": "Turns the principle into an offer-anatomy checklist (outcome, delivery vehicle, stack, proof, risk reversal, reason to act now) with a fill-in offer statement and a gap test: any part you cannot state in one plain line is the part to design next. Flags which decisions belong elsewhere (the price point, the upsell sequence) so the core offer is settled first."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Value Equation: Find the One Lever That Is Holding Your Offer Back",
           "level": "beginner",
           "objective": "Score an offer on the four value levers and redesign the weakest one instead of making a bigger promise.",
-          "baseline": "Alex Hormozi — $100M Offers: the value equation (dream outcome, perceived likelihood of achievement, time delay, effort and sacrifice).",
+          "baseline": "Alex Hormozi — $100M Offers: the value equation · April Dunford — Obviously Awesome: competitive alternatives as the reference point for value",
           "upgrade": "Adds a bottleneck diagnostic: score each lever against the buyer's real alternative (April Dunford's competitive alternatives), tag real objections to the lever they reveal, and fix only the lowest-scoring lever. Progress is tracked with close rate and refund rate."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Escape Price Shopping: Build an Offer Buyers Cannot Line Up Against Competitors",
           "level": "beginner",
           "objective": "Identify the unit buyers use to compare you with competitors and redesign the offer around a unit nobody else quotes.",
-          "baseline": "Alex Hormozi — $100M Offers: commoditized offers are bought on price, while a differentiated Grand Slam Offer is bought on value because nothing else compares with it directly.",
+          "baseline": "Alex Hormozi — $100M Offers: commoditized offers are bought on price, differentiated offers on value",
           "upgrade": "Adds a comparison-unit test: list the units buyers use to compare you (hours, sessions, features, seats) and rebuild the offer around a unit competitors do not quote, such as a finished result, a deadline or a guarantee term. Includes a decision rule for spotting when a weak offer is really a market or positioning problem that offer design cannot fix."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Sell the Whole Product: Use Levitt's Four Rings to Find What Your Offer Is Missing",
           "level": "beginner",
           "objective": "Sort every component of an offer into generic, expected, augmented and potential, and find where the offer stops short of what the buyer needs to succeed.",
-          "baseline": "Theodore Levitt — the total product concept (generic, expected, augmented and potential product) from his Harvard Business Review article 'Marketing Success Through Differentiation - of Anything'.",
+          "baseline": "Theodore Levitt — Marketing Success Through Differentiation - of Anything (Harvard Business Review): the total product concept",
           "upgrade": "Turns the rings into a recurring audit: place every component in a ring, compare it with the buyer's best alternative, and shift effort from the expected ring to the augmented one. Updates it for a market where information and basic features are free: augmentation now comes from implementation help, access and accountability, and every augmentation gets an expiry check because buyers soon treat it as expected."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Offer, Audience or Message? Triage What Is Broken Before You Rebuild Anything",
           "level": "beginner",
           "objective": "Use observable signals to decide whether poor results come from the offer, the audience or the message before changing anything.",
-          "baseline": "Established direct-response practice, usually credited to Ed Mayer: the 40/40/20 rule, which says results depend mostly on the list and the offer and far less on the creative.",
+          "baseline": "Established direct-response practice, usually credited to Ed Mayer: the 40/40/20 rule",
           "upgrade": "Turns the rule of thumb into a triage tree driven by signals you can observe: attention without inquiries points to the offer, qualified conversations that stall point to belief or risk, sales followed by refunds point to a gap between promise and delivery, and no attention at all points to audience or message. Each branch names the metric to check and the one thing to change first."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Define the Dream Outcome in the Buyer's Words, Not Your Product's",
           "level": "beginner",
           "objective": "Write a specific, checkable dream-outcome statement that your best-fit buyer would recognise as their own goal.",
-          "baseline": "Alex Hormozi — $100M Offers: the dream outcome as the first lever of value; and Theodore Levitt's much-repeated point that people buy the hole, not the drill.",
+          "baseline": "Alex Hormozi — $100M Offers: the dream outcome as the first lever of the value equation · Theodore Levitt — The Marketing Imagination: people buy the hole, not the drill (a line he passed on and made famous)",
           "upgrade": "Adds an outcome-statement template with four slots (starting state, end state, visible marker of success, time frame) and a three-question test: would the buyer phrase it this way, could a stranger verify it happened, and can your delivery really produce it. Fixes the common failure of an outcome so large that the buyer stops believing it."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Go Beyond the Functional Result: Add the Emotional and Social Value Buyers Pay For",
           "level": "beginner",
           "objective": "Choose the emotional and social kinds of value that matter most to a buyer and attach each to a tangible part of the offer.",
-          "baseline": "Eric Almquist, John Senior and Nicolas Bloch (Bain & Company) — 'The Elements of Value', Harvard Business Review: a pyramid of functional, emotional, life-changing and social-impact elements.",
+          "baseline": "Eric Almquist, John Senior and Nicolas Bloch (Bain & Company) — The Elements of Value, Harvard Business Review: the value pyramid",
           "upgrade": "Adds a selection rule and a build rule: pick the three to five elements where the buyer's current alternative underdelivers, then attach each one to a tangible component rather than a claim (reduced anxiety becomes a weekly status report, belonging becomes a peer group). Any element with no component behind it is removed from the promise."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Map Every Obstacle Between Your Buyer and the Result: Before, During and After",
           "level": "beginner",
           "objective": "Build a ranked obstacle map from real buyer language that covers what goes wrong before, during and after using the product.",
-          "baseline": "Alex Hormozi — $100M Offers: list every problem the buyer will meet on the way to the dream outcome, each viewed through the four value levers (not worth it, will not work for me, takes too long, too hard).",
+          "baseline": "Alex Hormozi — $100M Offers: listing every problem between the buyer and the dream outcome, viewed through the four value levers",
           "upgrade": "Makes the list evidence-based and ranked: obstacles are pulled from sales calls, support messages and reviews in the buyer's own wording, placed on a before-during-after timeline, and scored for frequency and severity so the top ten drive the offer. Adds the stage most lists miss: the new problems that appear once the result has been achieved."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Flip Each Obstacle Into a Solution and Tag the Value Lever It Moves",
           "level": "beginner",
           "objective": "Convert a ranked obstacle list into a short, costed list of candidate solutions, each tied to one value lever.",
-          "baseline": "Alex Hormozi — $100M Offers: rewrite every problem as a solution statement, then brainstorm the ways you could deliver each solution.",
+          "baseline": "Alex Hormozi — $100M Offers: turning each problem into a solution statement and brainstorming ways to deliver it",
           "upgrade": "Adds a solution-tagging table that stops the list turning into bloat: each solution is tagged with the lever it moves and the cheapest form that would work (a deliverable, a process change, or simply proof), with a kill rule for solutions aimed at obstacles few buyers raise. The output is a short candidate list ready for the delivery and stacking decisions that follow."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Use the Four Forces to Design for the Buyer Who Wants to Switch but Does Not",
           "level": "intermediate",
           "objective": "Map the push, pull, anxiety and habit acting on a buyer and add offer elements that reduce the two forces holding them back.",
-          "baseline": "Bob Moesta — Demand-Side Sales 101: the forces of progress (push, pull, anxiety, habit), building on Clayton Christensen's jobs-to-be-done theory.",
+          "baseline": "Bob Moesta — Demand-Side Sales 101: the four forces of progress (push, pull, anxiety, habit) · Clayton Christensen — jobs-to-be-done theory: customers hire a product to make progress in a situation",
           "upgrade": "Converts the research model into an offer-design map: each force gets an offer element (the push named in the promise, the pull shown as the outcome, anxiety answered by proof and risk reversal, habit answered by migration help or done-for-you switching). Adds a switching-cost checklist, because most offers strengthen the pull and leave anxiety and habit untouched."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Do-It-Yourself, Done-With-You or Done-For-You: Choose the Right Level of Help",
           "level": "intermediate",
           "objective": "Choose the level of help an offer should provide using the buyer's scarcest resource and your own delivery capacity.",
-          "baseline": "Alex Hormozi — $100M Offers: the delivery cube, starting with how much effort is expected from the customer (do it yourself, done with you, done for you).",
+          "baseline": "Alex Hormozi — $100M Offers: the delivery cube, specifically the level of effort expected from the customer",
           "upgrade": "Adds a decision rule based on the buyer's scarcest resource (time, money or skill) and your delivery capacity per customer, with a hybrid option that does the hardest step for the buyer and teaches the rest. Updates it for AI: generic how-to information is now free, so a do-it-yourself offer must add feedback, tools or accountability to hold its value."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Design Access on Purpose: Group Size, Support Channel and Response Speed",
           "level": "intermediate",
           "objective": "Specify the group size, support channel and response time of an offer so access is valuable to the buyer and sustainable to deliver.",
-          "baseline": "Alex Hormozi — $100M Offers: the delivery cube dimensions of personal attention (one-on-one, small group, one-to-many), the support medium, and how quickly you respond.",
+          "baseline": "Alex Hormozi — $100M Offers: the delivery cube dimensions of personal attention, support medium and response speed",
           "upgrade": "Adds an access budget: calculate delivery minutes per customer per week for each option, then sell a specific response-time promise instead of open-ended access. Includes a table matching the buyer's need (speed, depth or reassurance) to the cheapest access format that satisfies it, and the metric to watch: support load per customer against completion or renewal."
         },
         {
@@ -129,7 +129,7 @@
           "title": "The 10x and One-Tenth Test: Stretch Your Delivery Ideas Past the Obvious",
           "level": "intermediate",
           "objective": "Run the 10x and one-tenth exercise and bring the best ideas from both extremes back into a real offer.",
-          "baseline": "Alex Hormozi — $100M Offers: imagine what you would provide if customers paid ten times your price, then how you would still deliver the result at one-tenth of it.",
+          "baseline": "Alex Hormozi — $100M Offers: the 10x and one-tenth delivery thought experiment",
           "upgrade": "Turns the thought experiment into a timed two-column exercise with a port-back rule: bring two ideas from each extreme into the real offer, choosing the high-end ideas that raise belief and the low-end ideas that cut delivery cost. Adds automation and AI assistance as a route to the one-tenth version, with a check that quality on the core promise does not fall."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Shorten the Wait: Design a First Win the Buyer Feels in the First Week",
           "level": "intermediate",
           "objective": "Design a named early win and a milestone map that make a long outcome feel fast, and measure time-to-first-win.",
-          "baseline": "Alex Hormozi — $100M Offers: time delay and the value of fast early wins; supported by Teresa Amabile and Steven Kramer's The Progress Principle on the motivating power of small, visible progress.",
+          "baseline": "Alex Hormozi — $100M Offers: time delay and the value of fast early wins · Teresa Amabile and Steven Kramer — The Progress Principle: small, visible progress sustains motivation",
           "upgrade": "Adds a first-win specification (delivered within days, visible to the buyer without interpretation, clearly connected to the larger outcome) and makes it a named, dated part of the offer rather than an onboarding afterthought. Measured with time-to-first-win, and paired with a milestone map so a long outcome is sold as a series of short ones."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Make It Easier to Succeed: Audit the Hidden Costs That Make Buyers Give Up",
           "level": "intermediate",
           "objective": "Audit the first thirty days of the customer experience for effort and sacrifice and add a component that removes the largest cost.",
-          "baseline": "BJ Fogg — the Fogg Behavior Model and the ability factors described in Tiny Habits (time, money, physical effort, mental effort, fit with routine), applied to Alex Hormozi's effort-and-sacrifice lever.",
+          "baseline": "BJ Fogg — Tiny Habits: the Fogg Behavior Model and its ability factors · Alex Hormozi — $100M Offers: effort and sacrifice as a lever of perceived value",
           "upgrade": "Combines the two into an effort audit: walk through the customer's first thirty days, score each step on the five ability factors plus social cost (what they must admit or change in front of others), and add one offer component that removes the highest-scoring cost. Replaces the vague claim of being easy with a named mechanism for each cost removed."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Trim and Stack With Evidence: Keep What Buyers Value and You Can Deliver Cheaply",
           "level": "intermediate",
           "objective": "Rate every candidate component on real delivery cost and buyer-rated value, then decide what leads the offer, what is included quietly and what is cut.",
-          "baseline": "Alex Hormozi — $100M Offers: trim and stack, removing high-cost low-value items and keeping low-cost high-value ones; combined with Noriaki Kano's model of must-be, performance and attractive features.",
+          "baseline": "Alex Hormozi — $100M Offers: trim and stack · Noriaki Kano — the Kano model: must-be, performance and attractive features",
           "upgrade": "Replaces founder guesswork with two inputs: a real cost-per-customer figure for each component and a buyer ranking exercise. Kano's categories then decide placement: must-be items are included quietly, performance items lead the promise, and attractive items become bonuses. Adds a scalability column so the stack still works at three times the customer count."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Build a Stack Buyers Can Follow: One Component, One Problem, One Plain Line",
           "level": "intermediate",
           "objective": "Structure an offer stack so each component names the problem it solves, the deliverable and its proof, with value figures a skeptic could check.",
-          "baseline": "Russell Brunson — Expert Secrets: the Stack, presenting each element of the offer with its value so the whole clearly outweighs the price.",
+          "baseline": "Russell Brunson — Expert Secrets: the Stack",
           "upgrade": "Fixes the blind spot that skeptical buyers now discount inflated total-value figures. Each component must name the problem it solves, the tangible deliverable and one piece of proof; value figures are used only when anchored to something checkable, such as the price it sells for separately or the cost of the alternative. Includes a cap on stack size and a rule for components that fail the test."
         },
         {
@@ -176,7 +176,7 @@
           "title": "More Can Feel Like Less: Cut the Weak Components That Drag Your Offer Down",
           "level": "intermediate",
           "objective": "Find and remove the components that lower the perceived value of an offer even though they add to what the buyer receives.",
-          "baseline": "Kimberlee Weaver, Stephen Garcia and Norbert Schwarz — 'The Presenter's Paradox' (Journal of Consumer Research): people judging a bundle tend to average its parts, so a mediocre addition can lower the overall impression.",
+          "baseline": "Kimberlee Weaver, Stephen Garcia and Norbert Schwarz — The Presenter's Paradox (Journal of Consumer Research): evaluators average a bundle's parts",
           "upgrade": "Turns the finding into an averaging test for offer design: rate every component on its own, then remove, upgrade or stop advertising anything below the stack's average. Adds usage data as a second filter and a home for cut items (an unannounced extra after purchase), so the offer gets stronger by subtraction."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Aim Every Bonus at One Objection, and Know When a Bonus Beats a Discount",
           "level": "intermediate",
           "objective": "Design up to three bonuses that each answer a top buyer objection, and compare the margin cost of a bonus with an equivalent discount.",
-          "baseline": "Alex Hormozi — $100M Offers: add bonuses rather than cut the price, and design each bonus to answer a specific concern or obstacle.",
+          "baseline": "Alex Hormozi — $100M Offers: add bonuses instead of discounting, and aim each bonus at a specific objection",
           "upgrade": "Adds an objection-to-bonus map built from tagged lost deals, a three-bonus cap, and a one-page bonus spec (the objection, what the buyer receives, how they will use it, proof it works). Supplies the margin comparison between a bonus and an equivalent discount, and the honest exception: when the objection is simply affordability, a bonus will not solve it."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Bonuses Buyers Actually Use: Tools and Shortcuts Over More Content",
           "level": "intermediate",
           "objective": "Replace low-use content bonuses with tools, access or done-for-you work, and track bonus usage to decide what to retire.",
-          "baseline": "Alex Hormozi — $100M Offers: tools and checklists make better bonuses than extra training because they lower the buyer's time and effort.",
+          "baseline": "Alex Hormozi — $100M Offers: tools and checklists make better bonuses than additional training",
           "upgrade": "Updates the idea for a market where generic templates and information can be generated free in minutes. A bonus now has to contain something that cannot be generated: your own data or benchmarks, access to a person, done-for-you work, or a negotiated perk from a partner. Adds a usage-rate metric per bonus and a rule to retire or replace any bonus most buyers never open."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Reverse the Right Risk: Find the Fear Your Guarantee Actually Has to Remove",
           "level": "intermediate",
           "objective": "Identify the dominant risk a buyer perceives and match it to the form of risk reversal that removes it.",
-          "baseline": "Jay Abraham — risk reversal (Getting Everything You Can Out of All You've Got): take the risk of the transaction off the buyer and carry it yourself.",
+          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: risk reversal · Raymond Bauer — consumer behaviour as risk taking: the concept of perceived risk",
           "upgrade": "Combines risk reversal with the consumer-research idea of perceived risk (introduced by Raymond Bauer and later divided into financial, performance, time, social and psychological risk). A five-question diagnostic finds the dominant risk and matches it to a remedy: a refund, a pilot or trial, milestone payments, done-for-you setup, or a quiet way out. Fixes the common mistake of offering a refund when the real fear is wasted time or looking foolish."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Pick the Guarantee Type That Fits: Unconditional, Conditional, Anti or Performance",
           "level": "intermediate",
           "objective": "Select the guarantee type that fits an offer using three facts about the business and its buyers.",
-          "baseline": "Alex Hormozi — $100M Offers: the four kinds of guarantee (unconditional, conditional, anti-guarantee, and implied or performance-based) and how they can be combined.",
+          "baseline": "Alex Hormozi — $100M Offers: the four types of guarantee and how they can be combined",
           "upgrade": "Adds a selection matrix with three inputs: how much the result depends on the buyer's own effort, what a claim costs you once delivery has happened, and how much the buyer already trusts the category. Each combination points to a type, with a rule for when no refund is the honest choice and how to state that plainly rather than hide it."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Write a Guarantee People Believe: Specific, Meaningful and Easy to Claim",
           "level": "intermediate",
           "objective": "Score a guarantee against five tests and rewrite it with a clear trigger, remedy, time window and claim process.",
-          "baseline": "Christopher Hart — 'The Power of Unconditional Service Guarantees' (Harvard Business Review): a strong guarantee is unconditional, easy to understand, meaningful, easy to invoke and quick to collect on.",
+          "baseline": "Christopher Hart — The Power of Unconditional Service Guarantees (Harvard Business Review): five qualities of a strong guarantee",
           "upgrade": "Turns Hart's criteria into a five-point scoring rubric and a fill-in guarantee template (trigger, remedy, time window, how to claim, how fast you pay). Adds the trust line for today's buyers: any condition that would surprise a customer at claim time is a hidden term, so conditions sit beside the promise, not in the small print."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Do the Guarantee Math: Know Your Break-Even Claim Rate Before You Promise",
           "level": "intermediate",
           "objective": "Calculate the claim rate at which a guarantee stops paying for itself and plan a small pilot before offering it to everyone.",
-          "baseline": "Jay Abraham and Alex Hormozi both teach that a stronger guarantee usually adds more sales than it costs in refunds; Hormozi adds that you should run the numbers before committing.",
+          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: a stronger guarantee usually wins more sales than it costs · Alex Hormozi — $100M Offers: check the numbers on sales gained against refunds before committing to a guarantee",
           "upgrade": "Supplies the calculation: extra sales multiplied by margin per sale, compared with extra claims multiplied by the full cost of a claim (the refund plus delivery already spent). Produces a break-even claim rate, a pilot plan on a small segment before full rollout, and a rule for reading claims as feedback on which promise or customer type to change."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Conditional Guarantees That Raise Results: Tie the Promise to the Actions That Work",
           "level": "intermediate",
           "objective": "Write a conditional guarantee whose conditions are the verifiable actions that successful customers actually take.",
-          "baseline": "Alex Hormozi — $100M Offers: the conditional guarantee, where the buyer qualifies by completing specified actions, which also pushes them toward the result.",
+          "baseline": "Alex Hormozi — $100M Offers: the conditional guarantee, where the buyer qualifies by completing specified actions",
           "upgrade": "Chooses the conditions from evidence rather than self-protection: study what your successful customers did, pick three to five actions that are verifiable and within the buyer's control, and track them where the buyer can see their own progress. States the ethical line exactly: conditions are disclosed before purchase, realistically achievable, and never designed so that almost nobody qualifies."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Scarcity vs Urgency: Two Levers, and the Audit Test That Keeps Both Honest",
           "level": "intermediate",
           "objective": "Distinguish scarcity from urgency and list the real constraints in a business that can honestly support each.",
-          "baseline": "Robert Cialdini — Influence: the scarcity principle; and Alex Hormozi's distinction in $100M Offers between scarcity (limited quantity) and urgency (limited time).",
+          "baseline": "Robert Cialdini — Influence: the scarcity principle · Alex Hormozi — $100M Offers: scarcity as limited quantity, urgency as limited time",
           "upgrade": "Adds the true-if-audited test: every limit you state must trace to a real constraint a third party could verify (delivery capacity, inventory, a cohort start, a supplier cost, a season). Includes a constraint inventory worksheet to find the limits your business already has, and names what crosses the line: resetting timers, invented stock counts and deadlines after which nothing changes."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Capacity Scarcity: Cap the Offer at What You Can Deliver Well",
           "level": "intermediate",
           "objective": "Calculate a real capacity limit for an offer, publish it truthfully and run a waitlist around it.",
-          "baseline": "Daniel Priestley — Oversubscribed: demand should exceed a clearly defined capacity; and Alex Hormozi's limited-seat scarcity in $100M Offers.",
+          "baseline": "Daniel Priestley — Oversubscribed: demand should exceed a clearly defined capacity · Alex Hormozi — $100M Offers: limited-seat scarcity",
           "upgrade": "Adds the capacity calculation behind the cap (delivery hours per customer against the hours available at your quality standard), then shows how to publish the number, run a waitlist and report remaining places truthfully. Measured by waitlist size and waitlist-to-customer conversion, with a rule for raising the cap only when delivery quality holds."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Cohorts and Start Dates: Build Deadlines That Are Real by Design",
           "level": "intermediate",
           "objective": "Set a cohort or start-date cadence that creates genuine enrolment deadlines without punishing buyers who miss one.",
-          "baseline": "Alex Hormozi — $100M Offers: cohort-based and rolling urgency, where enrolment closes because the next group starts on a fixed date.",
+          "baseline": "Alex Hormozi — $100M Offers: cohort-based and rolling urgency",
           "upgrade": "Adds a cadence rule that sets how often cohorts start from lead flow and delivery capacity, plus next-date messaging so missing a cohort delays the buyer rather than punishing them. Addresses evergreen per-person deadlines directly: they are honest only if the system truly enforces them, and the lesson gives a checklist for verifying that it does."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Give Every Deadline a Reason Why Buyers Can Check",
           "level": "intermediate",
           "objective": "Write a deadline statement that names the real constraint behind it and exactly what changes when it passes.",
-          "baseline": "Reason-why advertising (John E. Kennedy and Claude Hopkins) and Ellen Langer's 'because' experiment as popularized in Robert Cialdini's Influence; plus Dan Kennedy's insistence that direct-response offers carry a deadline.",
+          "baseline": "John E. Kennedy and Claude Hopkins — reason-why advertising · Ellen Langer — the photocopier study, as popularized in Robert Cialdini's Influence · Dan Kennedy — No B.S. Direct Marketing: every offer needs a reason to respond right now",
           "upgrade": "Fixes the popular misreading that any reason will do: in Langer's experiment a weak reason only helped with a small request, and buying is a large one. Adds a reason-strength ladder (a real cost or capacity limit, then a calendar event, then an arbitrary date) and a deadline sentence template stating the constraint, the date and exactly what changes afterwards, which must then actually change."
         },
         {
@@ -286,7 +286,7 @@
           "title": "The Cost of Waiting: Build Urgency From the Buyer's Problem, Not Your Calendar",
           "level": "intermediate",
           "objective": "Build a cost-of-delay worksheet from the buyer's own numbers so the reason to act comes from their situation.",
-          "baseline": "Daniel Kahneman and Amos Tversky — prospect theory and loss aversion; and the established sales practice of quantifying the cost of inaction.",
+          "baseline": "Daniel Kahneman and Amos Tversky — prospect theory and loss aversion · Established sales practice: quantifying the cost of inaction",
           "upgrade": "Turns loss framing into a cost-of-delay worksheet filled in with the buyer's own numbers (what the unsolved problem costs per week in money, time or missed opportunity), so the urgency comes from their situation and survives after your promotion ends. Sets the honesty limits: use figures the buyer supplies or can verify, show a range, and never invent a catastrophe."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Read Market Sophistication: Know When a Bigger Promise Has Stopped Working",
           "level": "advanced",
           "objective": "Classify a market's stage of sophistication from competing offers and decide what your offer must be built around as a result.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of market sophistication, from the first direct claim to markets that have heard every claim and every mechanism.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of market sophistication",
           "upgrade": "Adds a field diagnostic for offer design: collect ten competing offers, classify what each leads with (claim, bigger claim, mechanism, improved mechanism, identity), and apply a decision rule for what your offer must be built around. Updates the model for AI-generated marketing, which pushes markets through the stages faster and makes verifiable proof the differentiator at every stage."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Build a Real Mechanism Into the Offer: Show Why This Works When Other Things Failed",
           "level": "advanced",
           "objective": "Find a true mechanism in how you deliver, test it against three criteria and explain it in a paragraph a customer could repeat.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: when direct claims are exhausted, lead with the mechanism, the new way the product delivers the result.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: leading with the mechanism when direct claims are exhausted",
           "upgrade": "Insists that the mechanism be found in delivery, not invented in copy. A process-difference inventory lists what you really do differently, and a three-part test checks each candidate: is it true and demonstrable, is it different from what the buyer already tried, and does it explain why those attempts failed. Ends with a naming step and a one-paragraph explanation a customer could repeat."
         },
         {
@@ -317,7 +317,7 @@
           "title": "New Opportunity or Better Version? Choose the Frame Your Offer Can Honestly Support",
           "level": "advanced",
           "objective": "Decide whether an offer should be framed as a new opportunity or an improvement, and make the honest frame sell.",
-          "baseline": "Russell Brunson — Expert Secrets: buyers resist improvement offers and respond to a new opportunity (the opportunity switch and the opportunity stack).",
+          "baseline": "Russell Brunson — Expert Secrets: the new opportunity versus the improvement offer, the opportunity switch and the opportunity stack",
           "upgrade": "Fixes the blind spot that many sound offers are improvements, and that forcing a new-opportunity frame onto them reads as hype. A decision rule based on whether buyers have already tried and failed in the category picks the frame, and an improvement playbook makes the honest version sell: a quantified difference, a low-effort switch and proof from people who changed over."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Name the Offer So People Understand It, Remember It and Repeat It",
           "level": "intermediate",
           "objective": "Generate offer names with the MAGIC formula, screen them with a four-part test and pick a winner using real audience response.",
-          "baseline": "Alex Hormozi — $100M Offers: the MAGIC naming formula (magnetic reason why, avatar, goal, interval, container word); and Al Ries and Jack Trout on the power of the name in Positioning.",
+          "baseline": "Alex Hormozi — $100M Offers: the MAGIC naming formula · Al Ries and Jack Trout — Positioning: the name as the most important positioning decision",
           "upgrade": "Adds a four-part name test (says who it is for and what result, easy to say aloud, true if audited, unlike competitors' names) and a counter to formula sameness: use two or three MAGIC elements, not all five, and replace worn-out container words. Finishes with a quick comparison of five candidate names using response from a real audience instead of internal preference."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Refresh a Tired Offer: Change the Wrapper Before You Change the Substance",
           "level": "intermediate",
           "objective": "Tell offer fatigue apart from a weakened offer and refresh in the right order while logging what changed.",
-          "baseline": "Alex Hormozi — $100M Offers: offers fatigue, especially in small markets, and should be refreshed in order, starting with the creative and the name before the structure of the offer itself.",
+          "baseline": "Alex Hormozi — $100M Offers: offer fatigue and refreshing the presentation before the substance",
           "upgrade": "Adds a fatigue diagnostic that separates a tired wrapper (response falls while reach and audience quality hold) from a weakened offer (qualified buyers decline and the objections change). Supplies a change ladder with a signal for moving to the next rung, and an offer change log so you can tell which change produced which result."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Test Offers, Not Just Ads: Compare Two Versions Using Real Commitments",
           "level": "advanced",
           "objective": "Design a fair test between two versions of an offer and judge it on commitments rather than opinions or clicks.",
-          "baseline": "Claude Hopkins — Scientific Advertising: test offers against each other and let measured response decide; and Alberto Savoia — The Right It: trust data that comes with skin in the game over opinions.",
+          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions by measured response to competing versions · Alberto Savoia — The Right It: trust evidence that comes with skin in the game over opinions",
           "upgrade": "Adds an offer-test design: change one offer variable at a time (guarantee, delivery vehicle, bonus, outcome framing) and count commitments such as deposits, pre-orders or booked calls rather than clicks or compliments. Includes a low-volume method for businesses with few leads: alternate offers across sales conversations in fixed blocks and tally objections alongside closes."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Read Your Offer's Vital Signs: Take Rate, Refunds, Guarantee Claims and Completion",
           "level": "advanced",
           "objective": "Run a monthly offer review that reads four metrics in pairs and names the part of the offer to change.",
-          "baseline": "Established practice: judging an offer by its conversion rate and refund rate; Alex Hormozi's value equation supplies the levers those numbers point back to.",
+          "baseline": "Established practice: judging an offer by its conversion rate and refund rate · Alex Hormozi — $100M Offers: the value equation as the set of levers the numbers point back to",
           "upgrade": "Adds the measurement layer as paired readings, each with a prescribed response: a high take rate with high refunds means the promise outruns delivery; a low take rate with no guarantee claims means the risk reversal is too timid; low completion points to the effort lever; slow first results point to time delay. Produces a one-page monthly offer review."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Performance-Based Offers: When to Tie What You Earn to the Result You Deliver",
           "level": "advanced",
           "objective": "Judge whether a performance-based offer suits a business and structure one that both sides can measure and trust.",
-          "baseline": "Alex Hormozi — $100M Offers: implied guarantees such as revenue share, profit share and pay-for-performance arrangements, where you are paid only when the client gets the result.",
+          "baseline": "Alex Hormozi — $100M Offers: implied guarantees such as revenue share, profit share and pay-for-performance",
           "upgrade": "Adds a suitability checklist (both sides can measure the result, you control the main inputs, attribution is agreed in advance, and you can fund the wait) and a hybrid structure of a base fee plus a performance component for when one test fails. Lists the terms to define in writing; this is educational, not legal advice, and rules differ by country."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Offers for Skeptical Buyers: Promise Less, Admit the Downside, Prove Every Line",
           "level": "advanced",
           "objective": "Build a claim-proof ledger for an offer, cut what cannot be proven and state plainly who the offer is not for.",
-          "baseline": "Gary Bencivenga — proof as the strongest element of persuasion; and Robert Cialdini's point that admitting a weakness early raises trust in what follows.",
+          "baseline": "Gary Bencivenga — his teaching that proof is the strongest element of persuasion · Robert Cialdini — Influence: admitting a weakness early raises trust in what follows",
           "upgrade": "Adds a claim-proof ledger: every promise in the offer is paired with a type of proof, and unproven lines are cut or downgraded. Includes a who-this-is-not-for statement and an update for a market where reviews and testimonials can be fabricated: favour proof a buyer can verify independently, such as named customers, raw results and live demonstrations."
         },
         {
@@ -380,7 +380,7 @@
           "title": "When Information Is Free: Rebuild Knowledge Offers Around What Cannot Be Copied",
           "level": "advanced",
           "objective": "Audit a knowledge-based offer for components AI can replace and rebuild them around value that cannot be copied.",
-          "baseline": "Kevin Kelly — 'Better Than Free': when copies cost nothing, value moves to qualities that cannot be copied, such as immediacy, personalization, interpretation, accessibility and authenticity.",
+          "baseline": "Kevin Kelly — Better Than Free: when copies are free, value moves to qualities that cannot be copied",
           "upgrade": "Applies Kelly's idea to the AI era with a component audit: mark anything a capable AI assistant could produce in an hour, then rebuild that part around an uncopyable quality (personal feedback, accountability, live access, proprietary data, a peer group, a guaranteed outcome). Gives a mapping table from each quality to concrete offer components and a rule for how much of the stack must pass the audit."
         }
       ]

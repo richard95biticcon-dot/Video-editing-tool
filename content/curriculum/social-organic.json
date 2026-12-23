@@ -19,7 +19,7 @@
           "title": "Choose One Primary Platform by Where Your Buyers Already Pay Attention",
           "level": "beginner",
           "objective": "Score LinkedIn, X and Instagram against your audience and strengths, commit to one primary platform, and know in advance what would justify switching or adding a second.",
-          "baseline": "Rand Fishkin — SparkToro audience research: find the sources of influence your audience already follows, reads and listens to, and show up there instead of where marketers assume people are.",
+          "baseline": "Rand Fishkin — SparkToro audience research: go where your audience's existing sources of influence are",
           "upgrade": "Turns the principle into a five-factor scoring rubric (audience presence, format fit with your strengths, how crowded your topic is, path to an owned channel, weekly time cost) plus a 90-day single-platform commitment with written switch-or-add criteria, so the choice is made once from evidence rather than re-made every time a post underperforms."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Translate, Don't Cross-Post: Make Every Post Native to Its Platform",
           "level": "beginner",
           "objective": "Rewrite one idea so it fits the reason people open LinkedIn, X or Instagram, instead of pasting the same post everywhere.",
-          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: content has to respect the context of the platform it appears on; the same message needs a different execution on each network.",
+          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: content must respect the context of the platform it appears on",
           "upgrade": "Adds a per-platform native checklist (the job the user opened the app to do, default format, length, tone, and where an ask can live) and a translation worksheet that changes the opening, format and ending while keeping the idea. Adds the measurement: run the same idea natively on two platforms and compare engagement per impression against a pasted version."
         },
         {
@@ -35,7 +35,7 @@
           "title": "How Feeds Decide Who Sees You: Pass the First-Audience Test",
           "level": "beginner",
           "objective": "Explain how recommendation-driven feeds distribute a post and use a pre-publish check to give each post its best chance with the first people who see it.",
-          "baseline": "Gary Vaynerchuk — Day Trading Attention: feeds have shifted from the social graph (who you follow) toward the interest graph (what you respond to), so every post is judged on its own merit rather than on follower count.",
+          "baseline": "Gary Vaynerchuk — Day Trading Attention: the shift from the social graph to the interest graph",
           "upgrade": "Replaces algorithm folklore with one durable model: each post is shown to a small first audience and widened only if they respond. Adds a ladder of response signals ordered by effort (stopping to read, reacting, commenting, saving, sending to someone), a four-question pre-publish check built on it, and a decision rule for which algorithm advice to trust: public platform statements and your own data only."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Zero-Click Content: Give the Value in the Feed Without Losing the Business Result",
           "level": "beginner",
           "objective": "Write posts that are complete without a link and still lead interested readers toward your profile and your owned channels.",
-          "baseline": "Amanda Natividad and Rand Fishkin (SparkToro) — zero-click content: platforms reward posts that keep people on the platform, so deliver standalone value in the post instead of teasing a link.",
+          "baseline": "Amanda Natividad and Rand Fishkin (SparkToro) — zero-click content: deliver standalone value in the post instead of teasing a link",
           "upgrade": "Fixes the blind spot that zero-click posts can earn reach and no business. Adds a completeness test (would the post be useful if the reader never clicked anything?), a soft trail from post to profile to one next step, and replacement metrics for the missing click: profile visits per post, follows, and direct or branded signups in the days after a strong post."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Write a Follow Promise: Who Your Account Is For and What They Get",
           "level": "beginner",
           "objective": "Write a one-sentence follow promise for your account and check that your recent posts actually keep it.",
-          "baseline": "Seth Godin — This Is Marketing: serve the smallest viable audience, a specific group you can be essential to, rather than trying to reach everyone.",
+          "baseline": "Seth Godin — This Is Marketing: the smallest viable market, which he also calls the smallest viable audience",
           "upgrade": "Applies the idea to a social account with a follow-promise formula (who it is for, the change they want, what you post and how often) and a three-post test: show a stranger three recent posts and ask them to predict the fourth. If they cannot, the account has a topic problem, not a reach problem. Includes a rule for how far off-promise a post can go."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Turn Your Profile Into a Landing Page That Passes the Five-Second Test",
           "level": "beginner",
           "objective": "Audit each element of your profile against a rubric and fix the ones that stop a visitor from following.",
-          "baseline": "Justin Welsh — The LinkedIn Operating System: treat your profile as a landing page built for one audience rather than as a résumé about you.",
+          "baseline": "Justin Welsh — LinkedIn profile advice: think of your profile as a sales page · Established LinkedIn practice: the profile as a landing page for one audience, not a resume · Usability testing practice: the five-second test of a first impression",
           "upgrade": "Extends the idea to X and Instagram and turns it into a tool: an element-by-element rubric (photo, name line, bio or headline, banner, pinned or featured content, link) and a five-second test borrowed from usability practice, where a stranger glances at the profile and says who it is for and why to follow. Adds the metric that shows it worked: follows per profile visit before and after."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Write a Bio That Says Who You Help, How, and Why to Follow",
           "level": "beginner",
           "objective": "Draft a bio or headline for each platform that names the audience, the result and a reason to follow, inside tight character limits.",
-          "baseline": "Donald Miller — Building a StoryBrand and Marketing Made Simple: the one-liner that states the customer's problem, your solution and the result.",
+          "baseline": "Donald Miller — Marketing Made Simple: the one-liner (problem, solution, result), first introduced in Building a StoryBrand",
           "upgrade": "Adapts a sentence written for websites and introductions to short social bios: three fill-in templates sized for a LinkedIn headline, an X bio and an Instagram bio, each with a slot for one proof token and one follow reason. Adds a search check so the words your audience would type into in-app search appear in the name line or bio."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Pick the Pinned Post That Matches Your Current Goal",
           "level": "beginner",
           "objective": "Choose what to pin or feature based on the stage your account is in, and know when to replace it.",
-          "baseline": "Established practice: pinning a post or featuring content at the top of a profile so new visitors see your best work first.",
+          "baseline": "Established social media practice: pinning or featuring your best content at the top of a profile",
           "upgrade": "Adds a decision rule that ties the pin to the goal: when growing, pin the post that best proves the follow promise; when capturing, pin the lead magnet or newsletter invitation; when selling, pin a case story with the offer. Adds a rotation trigger based on the pin's own engagement and click data instead of leaving the same post up for a year."
         },
         {
@@ -90,7 +90,7 @@
           "title": "One Link, One Next Step: Fix the Path From Profile to Signup",
           "level": "beginner",
           "objective": "Reduce your profile link to a single primary action and track how many visitors complete it from each platform.",
-          "baseline": "Steve Krug — Don't Make Me Think: a page should be self-evident, so a visitor never has to puzzle over what to do next.",
+          "baseline": "Steve Krug — Don't Make Me Think: a page should be self-evident · Established analytics practice: campaign-tagged links (UTM parameters)",
           "upgrade": "Applies the principle to the link-in-bio step, where a menu of ten buttons is the usual failure. Adds a one-primary-action rule, a message-match check from post to bio to destination page, and tagged links per platform so you can read click-to-signup rate by source rather than guessing which network sends subscribers."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Look Credible Before You Have Followers: Build a Proof Inventory",
           "level": "beginner",
           "objective": "List the honest proof you already have and place it on your profile and in your posts so a small follower count stops costing you follows.",
-          "baseline": "Robert Cialdini — Influence: people rely on social proof and authority as shortcuts when deciding whom to trust.",
+          "baseline": "Robert Cialdini — Influence: social proof and authority as decision shortcuts",
           "upgrade": "Fixes the blind spot for small accounts, where the visible follower number is negative social proof. Adds a proof inventory of non-follower evidence (results with context, volume of work done, who you have worked with, artifacts and screenshots of process) and a placement map for each. Draws the line clearly: no bought followers, no inflated numbers, and why fake followers also damage how feeds test your posts."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Earn the See-More Click: Write the Two Lines Above the Fold",
           "level": "beginner",
           "objective": "Write and compare several openers for the same post and pick the one that earns the expand without promising more than the post delivers.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the job of the first sentence is to get the second sentence read, so the reader slides down the page.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the first sentence exists to get the second sentence read",
           "upgrade": "Applies the idea to feeds that truncate posts, where only the first two lines are visible. Adds six opener types with examples, a payoff test (the body must deliver what the opener promises, or it is bait), and a way to learn without see-more data: tag each post's opener type and compare engagement per impression across types over a month."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Format for the Scroll: Make Posts Scannable Without One-Line Gimmicks",
           "level": "intermediate",
           "objective": "Restructure a dense post so it reads easily on a phone, using line breaks and rhythm that follow the meaning.",
-          "baseline": "Jakob Nielsen — How Users Read on the Web: people scan rather than read word by word, so concise, scannable text with one idea per paragraph is far more usable.",
+          "baseline": "Jakob Nielsen — How Users Read on the Web: people scan, so write concise, scannable text with one idea per paragraph · Nicolas Cole — The Art and Business of Online Writing: the 1/3/1 paragraph rhythm",
           "upgrade": "Combines Nielsen's scanning research with Nicolas Cole's 1/3/1 paragraph rhythm and adds a rule that stops the format turning into a gimmick: break a line where the meaning changes, not after every sentence. Includes a phone-preview thumb test and accessibility checks that most formatting advice skips, such as avoiding decorative symbols that screen readers read aloud."
         },
         {
@@ -129,7 +129,7 @@
           "title": "The Specificity Pass: Edit Out Every Line a Competitor Could Have Posted",
           "level": "intermediate",
           "objective": "Run an editing pass that replaces generic claims with named audiences, numbers, examples and situations from your own work.",
-          "baseline": "Nicolas Cole — The Art and Business of Online Writing: specificity is what makes online writing stand out; the more precisely a piece names who it is for and what it delivers, the better it performs.",
+          "baseline": "Nicolas Cole — The Art and Business of Online Writing: specificity about who a piece is for and what it delivers is what makes online writing stand out",
           "upgrade": "Turns the principle into a four-rung specificity ladder (who exactly, how much, which example, what situation) applied line by line, plus a swap test updated for AI-generated sameness: if a competitor or a chatbot could have published the sentence unchanged, it gets rewritten or cut. Notes the limit: specifics must be true and must not expose client details."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Match the Post Form to the Job: Guides, Opinions, Lists, Stories and Proof",
           "level": "intermediate",
           "objective": "Pick the right form for an idea based on what the post needs to achieve, and plan a mix that does not repeat one form all week.",
-          "baseline": "Nicolas Cole — The Art and Business of Online Writing: the five forms of online writing (actionable guide, opinion, curated list, story, credible talking head).",
+          "baseline": "Nicolas Cole — The Art and Business of Online Writing: the five forms of online writing",
           "upgrade": "Maps each form to the job it does best (reach with new people, trust with followers, or movement toward an offer) and to the platform where it travels furthest, in a single decision table. Adds a weekly rotation rule and a check for the common failure where an account posts only guides, earns saves, and never shows a point of view or evidence of results."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Turn One Topic Into Four Posts With the 4A Angles",
           "level": "intermediate",
           "objective": "Take a single topic and write four distinct post angles from it, then use the response to decide which angle your audience wants most.",
-          "baseline": "Dickie Bush and Nicolas Cole — Ship 30 for 30: the 4A framework, which turns any topic into an actionable, analytical, aspirational or anthropological piece.",
+          "baseline": "Dickie Bush and Nicolas Cole — Ship 30 for 30: the 4A framework",
           "upgrade": "Adds a selection rule the framework leaves open: choose the angle by what the reader needs next (how-to for people already trying, analysis for skeptics, aspiration for people not yet started, observation for peers). Adds a four-week angle test that publishes all four on core topics and reads saves and sends per impression to find the account's strongest lane."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Build X Threads Where Every Post Earns the Next One",
           "level": "intermediate",
           "objective": "Outline and write a thread whose posts each make sense alone, and decide when an idea should be a thread, a single post or a long-form article instead.",
-          "baseline": "Established practice on X: the thread, a hook post followed by a sequence of connected posts and a closing post.",
+          "baseline": "Established practice on X: the thread, a hook post followed by connected posts and a closing post",
           "upgrade": "Adds a standalone rule (each post must be worth reposting without the others), a drop-off audit that uses per-post view counts to find where readers leave, and a closing post that gives one next step. Includes a decision rule for thread versus single post versus long-form, based on how many separable points the idea really contains."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Design Carousels That Get Swiped to the End and Saved",
           "level": "intermediate",
           "objective": "Plan a carousel slide by slide so the cover earns the first swipe and the content earns the save.",
-          "baseline": "Barbara Minto — The Pyramid Principle: lead with the answer, then support it with grouped points in a logical order.",
+          "baseline": "Barbara Minto — The Pyramid Principle: lead with the answer, then support it with grouped points in a logical order",
           "upgrade": "Translates a structure made for business documents into a slide template for Instagram and LinkedIn carousels: a cover that states the payoff, one idea per slide, a recap slide built to be saved, and a final slide with a single action. Adds the measurement that fits the format: saves and sends per account reached, and how far viewers swipe, rather than likes."
         },
         {
@@ -176,7 +176,7 @@
           "title": "One Idea, One Image: Simple Visuals That Read in Three Seconds",
           "level": "intermediate",
           "objective": "Turn a written idea into a single simple image that is legible at phone size and still makes sense when shared without the caption.",
-          "baseline": "Edward Tufte — The Visual Display of Quantitative Information: the data-ink ratio, which says to remove every mark that does not carry information.",
+          "baseline": "Edward Tufte — The Visual Display of Quantitative Information: the data-ink ratio · Jack Butcher — Visualize Value: minimal visuals that each carry a single idea",
           "upgrade": "Applies Tufte's rule to feed graphics, in the spirit of the minimal one-idea visuals Jack Butcher popularized with Visualize Value. Adds four reusable visual types (comparison, before and after, framework diagram, annotated screenshot), a three-second thumb test at phone size, and requirements designers often skip: alt text, readable contrast, and a caption that carries the context."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Use Instagram Stories as a Daily Touchpoint That Starts Conversations",
           "level": "intermediate",
           "objective": "Plan a short Stories sequence that shows your work in progress and invites a reply, and organize highlights so new visitors can catch up.",
-          "baseline": "Gary Vaynerchuk — document, don't create: share what you are already doing and learning instead of manufacturing polished content.",
+          "baseline": "Gary Vaynerchuk — document, don't create: share what you are already doing and learning",
           "upgrade": "Gives documenting a structure so it is worth watching: a three-frame sequence (context, the thing itself, an interaction prompt such as a poll or question), a reply path that turns sticker responses into real conversations, and highlights arranged as onboarding for new profile visitors. Measures replies and sticker taps per viewer, not views, and sets a privacy rule for what stays off camera."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Founder Profile or Company Page: Decide What Gets Posted Where",
           "level": "intermediate",
           "objective": "Split content between personal profiles and the company page with a clear rule, and involve teammates without handing them scripts.",
-          "baseline": "Dave Gerhardt — Founder Brand: people prefer to follow people, so a founder's own voice and story can be a company's most effective social channel.",
+          "baseline": "Dave Gerhardt — Founder Brand: a founder's own voice and story as a company's social channel",
           "upgrade": "Fixes the gaps the founder-first advice leaves: what the company page is still for (proof, hiring, product news, a home for searchers), how to reduce dependence on one person, and how to involve employees with source material they rewrite in their own words instead of copy-paste reshares. Adds a posting matrix and a combined view of reach and inbound across all profiles."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Comment Your Way to Reach: Replies That Earn Profile Visits",
           "level": "intermediate",
           "objective": "Run a time-boxed daily commenting session that adds to conversations in your niche and brings the right people to your profile.",
-          "baseline": "Gary Vaynerchuk — the $1.80 strategy: leave your two cents on the top posts in your niche every day to become part of the community before asking for attention.",
+          "baseline": "Gary Vaynerchuk — the $1.80 strategy: leave your two cents on the top posts in your niche every day",
           "upgrade": "Updates a hashtag-era Instagram routine for LinkedIn and X, where a good comment is shown to the author's audience. Adds four comment moves that add something (extend, give an example, disagree respectfully, ask a sharp question), a target list of accounts in place of hashtags, a 20-minute time box, and the metric: profile visits and follows per session."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Run a Reply Protocol That Turns Comments Into Conversations",
           "level": "intermediate",
           "objective": "Handle the comments on your own posts in a way that deepens the thread, rewards commenters and produces ideas for future posts.",
-          "baseline": "Paul Graham — Do Things That Don't Scale: early on, win people one at a time with attention that will not be possible later.",
+          "baseline": "Paul Graham — Do Things That Don't Scale: win early users one at a time with attention that will not be possible later",
           "upgrade": "Turns unscalable attention into a repeatable protocol: be present after publishing, answer with something that invites a second reply, and log the best comments as future post ideas. Draws the line between an honest question that people want to answer and engagement bait, and explains why engagement pods and scripted comments mislead both the feed and your own data."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Build a Tiered Relationship List Instead of Chasing Big Accounts",
           "level": "intermediate",
           "objective": "Create and maintain a list of accounts to build real relationships with, weighted toward people who are likely to notice and reciprocate.",
-          "baseline": "Chet Holmes — The Ultimate Sales Machine: the Dream 100, concentrating effort on a short list of the relationships that would matter most.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the Dream 100 · Mark Granovetter — The Strength of Weak Ties: acquaintances carry new information and opportunities",
           "upgrade": "Fixes the blind spot that a list of famous accounts rarely answers a small one. Combines the Dream 100 with Mark Granovetter's finding on the strength of weak ties to build three tiers (large accounts, peers at your stage, and potential buyers), with most effort on peers and acquaintances. Adds a monthly review that promotes or removes names based on actual interaction."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Start Warm DMs From Public Signals, Without Pitching",
           "level": "intermediate",
           "objective": "Open direct-message conversations with people who have already engaged with you, and move toward a business conversation only with permission.",
-          "baseline": "Dale Carnegie — How to Win Friends and Influence People: become genuinely interested in other people and talk in terms of what matters to them.",
+          "baseline": "Dale Carnegie — How to Win Friends and Influence People: become genuinely interested in other people and talk in terms of their interests",
           "upgrade": "Adds a trigger rule that keeps this distinct from cold outreach: message only after a public signal such as repeated comments, a follow plus a reply, or a story response. Provides three no-pitch opener templates that reference the signal, a permission step before any offer is mentioned, and two numbers to watch: reply rate and real conversations started per week."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Borrow Reach Honestly: Spotlight Posts and Peer Collaborations",
           "level": "intermediate",
           "objective": "Plan a post that features someone else's work in a way they will want to share, and set up a fair collaboration with a peer account.",
-          "baseline": "Amanda Natividad (SparkToro) — permissionless co-marketing: feature other people's work without asking first, in a way that makes them glad to amplify it.",
+          "baseline": "Amanda Natividad (SparkToro), with Corey Haines — permissionless co-marketing: feature someone's work without asking first, in a way they are glad to amplify",
           "upgrade": "Adds a fit test for whom to spotlight (audience overlap, relevance to your follow promise, real admiration), a credit-and-accuracy checklist so the feature never misrepresents the person, and a step up to agreed collaborations such as co-written posts and joint sessions. Measures followers gained from the partner's audience and names the failure mode: tagging people who are irrelevant to the post just to borrow reach."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Never Face a Blank Page: Build an Idea Bank With Five Source Streams",
           "level": "beginner",
           "objective": "Set up a single capture place for post ideas and fill it each week from five reliable sources.",
-          "baseline": "Tiago Forte — Building a Second Brain: capture ideas in a trusted place outside your head so that creating starts from collected material, not from nothing.",
+          "baseline": "Tiago Forte — Building a Second Brain: capture ideas in a trusted place outside your head",
           "upgrade": "Narrows a general note-taking method to social posting with five named source streams (customer questions, comments and DMs, your own work in progress, things you disagree with, and past winners), a tag for likely post form, and a weekly minimum. Adds a health metric: ideas captured versus posts published, with a rule for what to do when the bank runs low."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Batch a Week of Posts in One Session, Then Show Up to Reply",
           "level": "intermediate",
           "objective": "Run a weekly session that produces the week's posts, and schedule them only for times when you can be present afterward.",
-          "baseline": "Justin Welsh — The Content Operating System: a repeatable weekly system that produces a week of content in one focused block instead of daily scrambling.",
+          "baseline": "Justin Welsh — The Content Operating System: a repeatable weekly system for producing a newsletter and a batch of social posts",
           "upgrade": "Adds a session template that separates choosing, drafting and editing, because mixing them is where batching stalls. Fixes the main failure of scheduling tools with a publish-and-stay rule: a post goes out only when you can reply for the half hour after. Reserves a share of weekly slots for timely posts so the account does not sound pre-recorded."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Set a Floor-and-Ceiling Cadence You Can Keep for a Year",
           "level": "intermediate",
           "objective": "Choose a posting frequency per platform with a minimum you never drop below and a maximum you do not exceed, and plan for breaks.",
-          "baseline": "James Clear — Atomic Habits: results come from systems rather than goals; start small enough to be reliable and never miss twice.",
+          "baseline": "James Clear — Atomic Habits: systems over goals, start small, and never miss twice",
           "upgrade": "Converts habit principles into a cadence rule for social: a floor you can hit in your worst week, a ceiling that protects quality and engagement time, and a pause protocol for holidays and launches. Adds a decision rule for changing frequency based on median post performance and on whether you can still reply to comments, and tracks consistent weeks instead of daily streaks."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Turn Your Top Posts Into Reusable Structures",
           "level": "intermediate",
           "objective": "Identify your true top posts, extract the structure that made them work, and reuse that structure with new ideas.",
-          "baseline": "Nicolas Cole — The Art and Business of Online Writing: write in public and let the response data, not your own preference, tell you what to write more of.",
+          "baseline": "Nicolas Cole — The Art and Business of Online Writing: let response data, not preference, decide what you write more of",
           "upgrade": "Defines a winner precisely (top tenth of your posts by saves and sends per impression, not by likes), then breaks each one into a skeleton of opener type, form, length and ending. Adds limits so the method does not make an account repetitive: a cap on how many posts per week come from saved structures, and a rule for retiring a structure once its results fall back to your median."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Repost, Remix, Translate: Get More From Posts That Already Worked",
           "level": "intermediate",
           "objective": "Build a queue that reuses proven posts on the same platform and adapts them for a second one, without annoying existing followers.",
-          "baseline": "Established practice: resurfacing past top posts, because only a fraction of followers see any single post and new followers have seen none of the old ones.",
+          "baseline": "Established social media practice: resurfacing past top posts for followers who missed them",
           "upgrade": "Adds a remix ladder with four levels (repost unchanged after a gap, change the format, update the example, argue the opposite side), an eligibility rule and minimum spacing, and a translation queue for a second platform that follows the native checklist. Compares each reuse with the original's engagement per impression to learn which ideas are durable and which were a one-time hit."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Stop Building on Rented Land: Climb the Ownership Ladder",
           "level": "intermediate",
           "objective": "Audit how dependent your audience is on one platform and choose the next rung to move followers onto.",
-          "baseline": "Russell Brunson — DotCom Secrets: the three types of traffic (traffic you control, traffic you do not control, and traffic you own), with the goal of turning the first two into the third.",
+          "baseline": "Russell Brunson — DotCom Secrets: the three types of traffic (control, do not control, own) · Joe Pulizzi — Content Inc.: the warning against building an audience on rented land",
           "upgrade": "Combines Brunson's model with Joe Pulizzi's warning in Content Inc. about building on rented land, and adds an ownership ladder: follower, platform-native subscriber (such as a platform newsletter or broadcast channel), email subscriber, customer. Adds an owned ratio (owned subscribers divided by followers) with a decision rule for which rung to promote next."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Make the Ask: Where to Put the Call to Action and How Often",
           "level": "intermediate",
           "objective": "Add clear asks to your posting plan, choosing the placement and frequency that your audience's response supports.",
-          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: give value repeatedly before you ask, and make the ask (the right hook) clear when it comes.",
+          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: give value repeatedly before asking, and make the ask clear",
           "upgrade": "Fixes the two usual misreadings: never asking at all, and treating the ratio as fixed. Adds a placement map (inside the post, first comment, profile link, reply to interested commenters) with the trade-offs of each, and a cadence rule that reads the audience instead of counting jabs: increase asks while signup rate per ask holds, and pull back when unfollows or muted reach rise."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Run a Comment-to-Get Offer That Stays Honest and Converts",
           "level": "advanced",
           "objective": "Plan a post that offers a resource to commenters, deliver it reliably, and measure each step from comment to signup.",
-          "baseline": "Established practice: the comment-to-receive post, where people comment a keyword and the resource is sent to them by direct message.",
+          "baseline": "Established practice: the comment-to-receive post, where a commented keyword triggers a direct message with a resource",
           "upgrade": "Adds the parts that separate a useful offer from engagement bait: the post must teach something on its own, the resource must be worth an email address, and delivery must happen for every commenter. Covers manual versus automated delivery within platform rules, and a step-by-step funnel count (comments, messages delivered, signups) that shows where people drop out."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Build a One-Page Social Scorecard From Four Honest Metrics",
           "level": "advanced",
           "objective": "Replace follower and like counts with a short weekly scorecard of rates that connect posting to business value.",
-          "baseline": "Avinash Kaushik — Best Social Media Metrics: conversation rate, amplification rate, applause rate and economic value, measured per post rather than as raw totals.",
+          "baseline": "Avinash Kaushik — Best Social Media Metrics: conversation rate, amplification rate, applause rate and economic value",
           "upgrade": "Updates the four metrics for current feeds by adding saves and private sends, normalizing everything per impression so non-follower reach does not distort the picture, and comparing against your own rolling median rather than outside benchmarks. Adds the review habit that makes it useful: one weekly decision recorded for each metric that moved."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Prove Social Works When the Clicks Never Show Up",
           "level": "advanced",
           "objective": "Gather evidence of organic social's contribution to leads and sales using methods that do not rely on tracked link clicks.",
-          "baseline": "Alexis Madrigal — Dark Social (The Atlantic, 2012): much sharing happens in private messages and other channels that analytics tools cannot see or label correctly.",
+          "baseline": "Alexis Madrigal — Dark Social (The Atlantic, 2012): sharing through private channels that analytics cannot see · Jakob Nielsen — Participation Inequality: the 90-9-1 rule of online participation",
           "upgrade": "Combines dark social with Jakob Nielsen's 90-9-1 participation inequality: most of the people your posts influence never react publicly or click. Adds three practical evidence sources (an open-text question asking how people heard about you, tagging sales conversations that mention your posts, and watching direct and branded signups after strong posts) and how to report them honestly as evidence, not precise attribution."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Diagnose a Growth Plateau: Find the One Stage That Is Stuck",
           "level": "advanced",
           "objective": "Map your account as a four-stage flow, locate the stage that is limiting growth, and choose the fix that matches it.",
-          "baseline": "Eliyahu Goldratt — The Goal: the theory of constraints, which says a system's output is limited by a single constraint and improving anything else does little.",
+          "baseline": "Eliyahu Goldratt — The Goal: the theory of constraints",
           "upgrade": "Applies the theory to a social account as four stages with a rate between each: impressions, profile visits, follows, owned subscribers. Adds a diagnostic table that reads the weakest rate against your own history and points to the matching fix (distribution and openers, profile, follow promise, or the ask), so a plateau stops being answered with the default of posting more."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Beat Format Fatigue With a 70/20/10 Post Portfolio",
           "level": "advanced",
           "objective": "Spot when a format or hook style is wearing out and keep a planned share of posts for testing what could replace it.",
-          "baseline": "Andrew Chen — The Law of Shitty Clickthroughs: every marketing channel and tactic loses effectiveness over time as it becomes crowded and people learn to ignore it.",
+          "baseline": "Andrew Chen — The Law of Shitty Clickthroughs: every tactic decays as it gets crowded · Common portfolio practice: the 70/20/10 split between core, adjacent and experimental work",
           "upgrade": "Applies channel decay to post formats and opener styles, which wear out faster as templates are copied. Adds a decay signal (a format's rolling engagement per impression falling toward your account median), a 70/20/10 allocation across proven formats, variations and experiments, and a short protocol for testing a new platform feature early without betting the whole calendar on it."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Stand Out From AI Sameness With Lived-Proof Posts and a Voice Guide",
           "level": "advanced",
           "objective": "Identify the kinds of posts only you can write, document your voice, and decide where AI tools help without flattening it.",
-          "baseline": "Mark Schaefer — Content Shock: the supply of content grows much faster than people's capacity to consume it, so competent content alone stops earning attention.",
+          "baseline": "Mark Schaefer — Content Shock: content supply outgrows the attention available to consume it",
           "upgrade": "Updates the argument for a feed where AI makes competent posts nearly free. Adds a lived-proof test (does the post contain something only your experience could supply: your own data, a decision you made, a mistake, an opinion with a stake?), a one-page voice guide built from your best past posts, and a division of labor that keeps the idea and the evidence human while using AI for editing and reformatting."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Write Posts People Share to Look Good: The Sender Test",
           "level": "advanced",
           "objective": "Evaluate a draft by who would send it to whom and why, and revise it so sharing it says something good about the sender.",
-          "baseline": "Eugene Wei — Status as a Service: social networks run on social capital, and people post and share partly because of what it signals about them.",
+          "baseline": "Eugene Wei — Status as a Service: social networks as systems for earning social capital · Jonah Berger — Contagious: social currency as a reason people share",
           "upgrade": "Turns the theory into a pre-publish sender test: name a specific follower, the person they would send the post to, and what sending it says about them (helpful, well informed, part of a group). Adds revision moves when no sender can be named, sets sends and reposts per impression as the metric to watch, and marks the ethical line against outrage and humiliation as share triggers."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Post Strong Opinions and Handle Pushback Without Rage-Bait",
           "level": "advanced",
           "objective": "Write a pointed opinion post that argues with ideas rather than people, and respond to criticism with a clear triage rule.",
-          "baseline": "Paul Graham — How to Disagree: a hierarchy of disagreement that runs from name-calling at the bottom to refuting the central point at the top.",
+          "baseline": "Paul Graham — How to Disagree: the hierarchy of disagreement · Jay Baer — Hug Your Haters: answer complaints in public, where others are watching",
           "upgrade": "Uses the hierarchy in both directions: as a writing standard (state the view you oppose fairly and argue with its central point) and as a triage rule for replies. Combines it with Jay Baer's advice in Hug Your Haters to answer complaints publicly: engage good-faith critique, clarify a misunderstanding once, mute bad faith. Adds a pre-publish check for whether the opinion is one you would defend to a customer."
         }
       ]

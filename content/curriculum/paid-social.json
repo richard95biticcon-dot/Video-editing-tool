@@ -19,7 +19,7 @@
           "title": "Know Your Break-Even CPA Before You Spend a Dollar on Ads",
           "level": "beginner",
           "objective": "Calculate a break-even and a target cost per acquisition from your own margins, and use them as the pass or fail line for every campaign.",
-          "baseline": "Claude Hopkins — Scientific Advertising: advertising is judged by traced cost per customer and per dollar of sale, not by opinion or activity.",
+          "baseline": "Claude Hopkins — Scientific Advertising: judge advertising by traced cost per customer and per dollar of sale",
           "upgrade": "Turns the principle into a one-page worksheet: contribution margin per first order gives break-even CPA and break-even ROAS, a chosen profit buffer gives target CPA, and each number is tied to a specific decision (launch, keep, cut). Adds the check Hopkins never needed: what to do when the platform's reported CPA and your bank account disagree."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Is Paid Social Right for Your Offer? A Five-Question Fit Test",
           "level": "beginner",
           "objective": "Decide whether paid social deserves budget for a given offer now, later or never, and say what would have to change first.",
-          "baseline": "Brian Balfour — the four fits essays: products have to be shaped to fit a channel, because a channel's rules will not bend to fit a product.",
+          "baseline": "Brian Balfour — the four fits essays: product-channel fit, where the product is shaped to the channel",
           "upgrade": "Converts product-channel fit into a scored test specific to interruption-based feeds: margin room for a realistic CPA, how broad the buyer pool is, whether the value can be shown in seconds, price and decision length, and whether a first-step offer exists. Each low score maps to a fix or to a better-suited channel, so the answer is a decision rather than a hunch."
         },
         {
@@ -35,7 +35,7 @@
           "title": "How the Ad Auction Decides Who Sees Your Ad and What You Pay",
           "level": "beginner",
           "objective": "Explain the three inputs that decide whether your ad wins an impression and use them to understand why your costs move.",
-          "baseline": "Platform documentation (Meta's ad auction): the winner is the ad with the highest total value, a combination of the advertiser's bid, the estimated likelihood the person takes the desired action, and ad quality.",
+          "baseline": "Meta — ad auction documentation: total value combines advertiser bid, estimated action rate and ad quality",
           "upgrade": "Turns the auction formula into a cost diagnostic: for any CPM or CPA change, a short checklist separates competition (the market's bids), predicted action rate (your creative and conversion history) and quality penalties (negative feedback, poor landing experience), and names the one action that addresses each. Shows why a more relevant ad works like a discount on the bid."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Choose the Optimization Event: You Get Exactly What You Ask the Algorithm For",
           "level": "beginner",
           "objective": "Pick a campaign objective and optimization event that match the business result you want and avoid buying cheap actions that never become customers.",
-          "baseline": "Goodhart's law (Charles Goodhart): once a measure becomes the target, it stops being a reliable measure of what you actually care about.",
+          "baseline": "Charles Goodhart — Goodhart's law: a measure that becomes a target stops being a reliable measure",
           "upgrade": "Applies Goodhart's law to delivery systems that find the cheapest people who will do the stated action. Adds an event ladder (view, click, lead or add-to-cart, purchase, qualified sale) and a decision rule: optimize for the deepest event that still fires often enough for the system to learn, and step down one rung only with a written plan to step back up."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Your First 100 Days of Ad Spend: A Learning Budget, Not a Profit Plan",
           "level": "beginner",
           "objective": "Plan the first months of advertising as staged learning with a capped downside and clear criteria for continuing, changing or stopping.",
-          "baseline": "Alex Hormozi — $100M Leads: the Rule of 100 (a fixed daily volume of advertising sustained for 100 days) and his point that paid ads usually lose money while you learn to track and improve them before they pay.",
+          "baseline": "Alex Hormozi — $100M Leads: the Rule of 100 and his warning that paid ads often lose money before they pay",
           "upgrade": "Replaces a flat daily figure with a budget sized to your own target CPA, splits the period into three stages with one question each (does tracking work, does anything convert, can it convert at target), and sets a maximum total loss agreed in advance. Each stage ends with a written stop, fix or continue verdict so persistence does not turn into unexamined spending."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Campaign, Ad Set, Ad: Put Each Decision at the Level That Controls It",
           "level": "beginner",
           "objective": "Map any campaign idea onto the three account levels correctly and spot structures that will produce unreadable results.",
-          "baseline": "Established practice: social ad platforms use a three-level hierarchy in which the campaign holds the objective, the ad set (or ad group) holds audience, placement, schedule and optimization, and the ad holds the creative and destination.",
+          "baseline": "Established practice: the three-level campaign, ad set (or ad group) and ad hierarchy used by social ad platforms · Claude Hopkins — Scientific Advertising: test one version against another and trace the returns to the specific ad",
           "upgrade": "Adds a one-decision-per-level rule and an account map template: before building, you write what varies at each level and why. Includes a short list of structural errors that make reports useless (audience and creative varied at once, one ad per ad set, duplicate ad sets bidding against each other) and the corrected layout for each."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Fewer Campaigns, More Signal: When to Consolidate and When to Split",
           "level": "beginner",
           "objective": "Decide how many campaigns and ad sets an account should have and justify every separation with a reason the algorithm cannot handle on its own.",
-          "baseline": "Meta's Power5 guidance on account simplification, alongside Perry Marshall — 80/20 Sales and Marketing: a small share of inputs produces most of the results, so effort spread evenly is effort wasted.",
+          "baseline": "Meta — Power5 guidance: account simplification as one of five recommended automation practices · Perry Marshall — 80/20 Sales and Marketing: a small share of inputs produces most of the results",
           "upgrade": "Supplies a split test with four legitimate reasons to separate (different objective or conversion event, different unit economics, different country or language, a budget you must protect such as new-customer spend) and a merge rule for anything else that cannot gather enough conversions on its own. The result is a structure you can defend line by line."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Name Everything So You Can Analyze Anything: Naming Conventions and UTMs",
           "level": "beginner",
           "objective": "Create a naming scheme and URL parameter template that let you slice results by angle, format, audience and date without opening a single ad.",
-          "baseline": "Established practice: structured campaign names and UTM parameters on destination URLs so that ad platform data and site analytics can be joined.",
+          "baseline": "Established practice: structured campaign names and UTM parameters on destination URLs so ad platform data and site analytics can be joined",
           "upgrade": "Provides a fill-in template with fixed field order for campaign, ad set and ad names, plus dynamic URL parameters that pass those names automatically. Adds the stranger test (could someone new read last quarter's report without asking you anything) and a monthly five-minute audit that catches drift before the data becomes unusable."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Feed the Algorithm Clean Signal: Browser Pixel, Server Events and a Signal Audit",
           "level": "intermediate",
           "objective": "Verify that the conversions the platform receives match what actually happened in your business closely enough to optimize on.",
-          "baseline": "Platform documentation: pairing a browser pixel with server-side conversion events (such as Meta's Conversions API) and deduplicating them, a practice that became standard after Apple's App Tracking Transparency reduced browser-based tracking.",
+          "baseline": "Platform documentation: pairing a browser pixel with server-side conversion events (such as Meta Conversions API) and deduplicating them · Charles Goodhart — Goodhart's law: a measure that becomes a target stops being a good measure",
           "upgrade": "Adds a signal audit you can run without a developer: compare platform-received events with backend orders or CRM records for the same week, set a tolerance band, and check duplicates, missing values and customer-match quality. Each failure pattern (over-counting, under-counting, wrong value, late events) is linked to its likely cause and to the damage it does to delivery."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Protect the Ad Account: Ownership, Access, Policy Checks and a Recovery Plan",
           "level": "beginner",
           "objective": "Set up account ownership and access so that a rejected ad, a departed freelancer or a restriction does not stop your advertising.",
-          "baseline": "Established practice: holding ad accounts, pages, pixels and payment methods inside a business-level account you own, granting role-based access, and reading the platform's advertising policies before launching.",
+          "baseline": "Established practice: holding ad accounts, pages, pixels and payment methods in a business-level account you own, with role-based access and a policy read before launch",
           "upgrade": "Turns scattered advice into a pre-flight checklist (who owns each asset, two administrators, two-factor login, verified domain, backup payment method) and a rejection triage flow that separates edit-and-resubmit, request review, and change the claim. Adds one metric to watch, the share of ads rejected, because a rising rate is an early warning of account-level trouble. Educational, not legal advice."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Go Broad: Why Fewer Targeting Rules Usually Beat Clever Interest Stacks",
           "level": "intermediate",
           "objective": "Decide when to run broad targeting, when narrower targeting is still justified, and how to test the two fairly.",
-          "baseline": "Byron Sharp — How Brands Grow: brands grow mainly by reaching many light and non-buyers across the whole category rather than by concentrating on narrow, supposedly ideal segments.",
+          "baseline": "Byron Sharp — How Brands Grow: growth comes mainly from reaching many light and non-buyers across the category",
           "upgrade": "Connects Sharp's reach argument to how delivery systems work today, where conversion data and creative do the sorting that interest lists once did. Adds the conditions under which broad underperforms (little conversion history, a tiny or strictly defined buyer pool, local service areas) and a like-for-like test design so the comparison is not decided by budget or creative differences."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Creative Is the Targeting: Plan an Ad Portfolio That Finds Each Buyer Segment",
           "level": "intermediate",
           "objective": "Plan which buyer segments your active ads are meant to reach and confirm from delivery data that they did.",
-          "baseline": "Alex Hormozi — $100M Leads: the callout at the start of an ad exists to make the right people notice it and everyone else ignore it.",
+          "baseline": "Alex Hormozi — $100M Leads: the callout that makes the right people notice an ad and everyone else pass by",
           "upgrade": "Moves the callout from a copy device to a media-buying tool. You build a segment-by-ad coverage grid, find the segments no live ad speaks to, and use delivery breakdowns (age, gender, placement, region) to verify who each ad actually reached. Gaps in the grid become the next creative requests, so targeting decisions are made through the brief rather than the audience menu."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Seed the Algorithm With Your Best Customers, Not All Your Customers",
           "level": "intermediate",
           "objective": "Build customer lists ranked by value and use them as seeds, suggestions and exclusions that steer delivery toward profitable buyers.",
-          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the 80/20 pattern repeats inside itself, so a small fraction of customers accounts for a disproportionate share of profit.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the 80/20 pattern repeats inside the top 20 percent",
           "upgrade": "Applies the fractal 80/20 to first-party data: rank customers by gross profit, upload the top slice rather than the whole list, and pass purchase value with conversion events so the system can favor higher-value buyers. Adds a refresh schedule, a minimum list size check, and consent and hashing basics, with a note that many platforms now treat such lists as hints rather than hard limits."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Retargeting Without Paying for Customers You Already Had",
           "level": "intermediate",
           "objective": "Set retargeting windows, exclusions and budget limits so that retargeting adds sales instead of claiming credit for them.",
-          "baseline": "Perry Marshall — 80/20 Sales and Marketing: racking the shotgun, the idea that people who react to a signal identify themselves as the prospects worth following up.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: racking the shotgun to see which prospects identify themselves",
           "upgrade": "Fixes the blind spot that people who raised their hand were often going to buy anyway. Adds window lengths matched to the purchase cycle, buyer exclusions, a frequency ceiling, a cap on retargeting as a share of total spend, and a simple pause test that estimates how many retargeting conversions were truly incremental. Covers how to keep new-customer spend visible when automated campaigns mix both."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Guardrails, Not Micromanagement: Which Targeting Restrictions Earn Their Cost",
           "level": "intermediate",
           "objective": "Choose the location, age, language, placement and exclusion settings that are necessary and remove those that only raise costs.",
-          "baseline": "Meta's Power5 guidance on automatic placements: giving the delivery system more inventory to choose from generally lowers the cost of the result you asked for.",
+          "baseline": "Meta — Power5 guidance: automatic placements give the delivery system more inventory and generally lower cost per result",
           "upgrade": "Adds the judgment the guidance leaves out. A two-column test sorts every restriction into hard guardrails (legal limits, where you can deliver, language, existing customers, brand suitability) and preferences, and each preference must pass a cost check: compare cost per result with and without it at campaign level, not in a breakdown. Includes when cheap placements bring low-quality results and how to tell."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Size Your Daily Budget From Your CPA, Not From Your Comfort Level",
           "level": "intermediate",
           "objective": "Calculate the minimum budget an ad set needs to learn at your target CPA and choose what to change when you cannot afford it.",
-          "baseline": "Platform documentation: the learning phase, in which a new or significantly edited ad set performs unstably until it has gathered a threshold number of optimization events within a set period.",
+          "baseline": "Platform documentation (Meta, TikTok and others): the learning phase and its optimization-event threshold",
           "upgrade": "Turns the learning threshold into a formula (target CPA multiplied by the events the platform asks for, divided by the days it allows) and a decision tree for when the answer exceeds your budget: consolidate ad sets, optimize for an earlier event, or accept slower learning knowingly. Teaches the threshold as a platform-set figure to look up, not a permanent number to memorize."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Campaign Budget or Ad Set Budget? A Decision Rule for Who Controls the Money",
           "level": "intermediate",
           "objective": "Choose between algorithm-allocated and manually set budgets for a given campaign and apply spend limits only where they help.",
-          "baseline": "Meta's Power5 guidance on campaign budget optimization: let the system distribute one campaign budget across ad sets toward the lowest-cost results.",
+          "baseline": "Meta — Power5 guidance: campaign budget optimization",
           "upgrade": "Adds the cases the default ignores. A decision rule assigns campaign-level budgets to proven campaigns you want to scale and ad-set budgets to tests that need guaranteed spend, with minimum and maximum limits used sparingly and removed on a date. Includes the symptom list for misallocation (one ad set absorbing everything, new ads starved) and the fix for each."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Highest Volume, Cost Goal, Bid Cap or ROAS Goal: Match the Bid Strategy to Your Constraint",
           "level": "intermediate",
           "objective": "Select a bid strategy from your real constraint, set any cap from your own economics, and recognize the signs of a cap set too tight.",
-          "baseline": "Platform documentation: the standard bid strategy families, which are spend the budget for the most results, aim for an average cost per result, cap the bid in each auction, or aim for a minimum return on ad spend.",
+          "baseline": "Platform documentation (Meta, TikTok and others): the standard bid strategy families",
           "upgrade": "Replaces feature descriptions with a decision table keyed to what limits you (volume, efficiency, or cash). Shows how to derive a cost goal from break-even CPA rather than from last week's results, and provides an under-delivery diagnostic that distinguishes a cap that is too low from weak creative or a small audience, with the adjustment for each."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Stop Touching Your Campaigns: An Edit Schedule That Protects Learning",
           "level": "intermediate",
           "objective": "Tell normal day-to-day variation from a real change and restrict edits to planned windows with minimum data thresholds.",
-          "baseline": "W. Edwards Deming — the funnel experiment on tampering: adjusting a stable process in response to each random result makes its output more variable, not less.",
+          "baseline": "W. Edwards Deming — Out of the Crisis: the funnel experiment and tampering",
           "upgrade": "Applies tampering to ad accounts, where reactive edits also restart learning. Adds an edit calendar with fixed weekly change windows, a list of which edits count as significant, a minimum spend per decision expressed as a multiple of target CPA, and a change log. Includes the short list of true emergencies (broken tracking, wrong link, runaway spend) that justify acting immediately."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Plan for Expensive Weeks: Auction Seasonality, Promotions and Budget Pacing",
           "level": "intermediate",
           "objective": "Build a budget calendar that anticipates periods of high auction competition and ramps spend before promotions rather than during them.",
-          "baseline": "Established practice: auction prices rise when more advertisers compete for the same audience, most visibly around major retail holidays, so budgets and targets are planned by period rather than held flat.",
+          "baseline": "Established paid media practice: auction prices rise when more advertisers compete, so budgets and targets are planned by period",
           "upgrade": "Turns the observation into a planning tool: a calendar that sets a CPA tolerance for each period from your own prior-year data, a ramp rule that raises budgets in steps ahead of a promotion so the system is stable when demand peaks, and a pre-written decision for the week after, when conversion rates drop and many accounts overspend out of momentum."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Run Creative Tests Like Hopkins: One Hypothesis, One Budget, One Verdict",
           "level": "intermediate",
           "objective": "Write a test card before launching any creative test so that the result produces a decision and a reusable learning.",
-          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions with small test campaigns compared on cost per customer; John Caples — Tested Advertising Methods: split-run testing of one element against another.",
+          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions with small test campaigns judged on cost per customer · John Caples — Tested Advertising Methods: split-run testing of one element against another · Research practice: pre-registration, writing the hypothesis and analysis plan before collecting data",
           "upgrade": "Adds pre-registration, borrowed from research practice: the hypothesis, the single variable, the deciding metric, the budget, the kill and keep thresholds and the end date are written before launch. Addresses what Hopkins and Caples did not face, namely that delivery systems do not split spend evenly, and shows two test setups that force a fair comparison."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Concept Tests Before Variation Tests: Spend Test Budget Where the Big Swings Are",
           "level": "intermediate",
           "objective": "Order your tests from largest expected effect to smallest and allocate test budget accordingly.",
-          "baseline": "Perry Marshall — 80/20 Sales and Marketing: results are distributed unevenly, so a few causes account for most of the outcome and deserve most of the attention.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: a few causes produce most of the result and deserve most of the attention",
           "upgrade": "Turns 80/20 into a testing hierarchy for ad accounts (concept or angle, then format, then opening, then small edits) with a rule for how test budget is divided across the levels and when a concept has earned variation testing. Adds the metric that shows whether the process works: the share of tested concepts that graduate to scaled spend, tracked per quarter."
         },
         {
@@ -223,7 +223,7 @@
           "title": "How Much Data Is Enough? Kill and Keep Rules That Survive Random Noise",
           "level": "intermediate",
           "objective": "Set spend-based and conversion-based thresholds for ending a creative test and avoid crowning winners that were only lucky.",
-          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: stopping a test the moment it looks good inflates false winners, and surprising results deserve extra suspicion (Twyman's law).",
+          "baseline": "Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: stopping a test when it looks good inflates false winners · Twyman's law, as discussed by Kohavi, Tang and Xu: a result that looks unusually interesting is usually wrong",
           "upgrade": "Adapts experiment discipline to accounts too small for formal significance. A decision table sets when to kill (spend reaches a stated multiple of target CPA without a conversion), when to keep (a minimum number of conversions at or under target) and when to extend. Early indicators such as hold rate and click-through rate are allowed only as tie-breakers, and winners are re-checked after scaling for regression toward the average."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Where to Test: A Dedicated Testing Campaign or Inside Your Scaling Campaign",
           "level": "intermediate",
           "objective": "Choose a testing setup that fits your spend level and move winning ads into scaled delivery without losing what they earned.",
-          "baseline": "Established practice: running new ads in a separate testing campaign with controlled budgets and graduating winners into a main scaling campaign.",
+          "baseline": "Established practice: testing new ads in a separate campaign with controlled budgets and graduating winners into a main scaling campaign",
           "upgrade": "Adds a decision rule by account size and conversion volume, since a separate testing campaign starves small accounts of signal while in-campaign testing lets established ads absorb all delivery. Provides a graduation protocol (reuse the existing post so engagement carries over, add rather than replace, watch the first week) and a check for winners that fail once they face the full audience."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Build a Creative Testing Cadence: Backlog, Weekly Volume and a Review Ritual",
           "level": "intermediate",
           "objective": "Run creative testing as a weekly operating rhythm with a prioritized backlog, a sustainable test volume and a documented review.",
-          "baseline": "Sean Ellis — ICE scoring (impact, confidence, ease) for prioritizing a backlog of growth experiments.",
+          "baseline": "Sean Ellis — ICE scoring: ranking growth experiments by impact, confidence and ease",
           "upgrade": "Adapts ICE to ad testing by defining what counts as evidence for confidence (customer language, past winners, competitor longevity) and pricing ease in production cost. Adds a capacity formula (weekly tests equal test budget divided by cost per verdict), a 30-minute review agenda, and a learning log so results change the next brief. Health metric: share of spend going to ads launched in the last 30 days."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Raise Budgets Without Breaking What Works: Vertical Scaling Rules",
           "level": "intermediate",
           "objective": "Increase the budget of a working campaign in steps sized to its stability and reverse quickly when a step fails.",
-          "baseline": "Established practice: the media buyer's rule of thumb of raising budgets in small increments, commonly quoted as around twenty percent at a time, to avoid destabilizing delivery.",
+          "baseline": "Common media-buying practice: raising budgets in small increments, often quoted as about twenty percent at a time · Platform documentation: the learning phase and what counts as a significant edit",
           "upgrade": "Explains what the rule of thumb is actually protecting (a restart of learning, and reaching into more expensive impressions) and replaces the fixed percentage with a step-size table driven by CPA headroom and weekly conversion volume. Adds a written rollback trigger and observation period for every increase, so scaling becomes a series of reversible experiments."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Marginal CPA: The Number That Tells You When to Stop Scaling",
           "level": "advanced",
           "objective": "Calculate the cost of the additional customers bought by your last budget increase and use it to set a spending ceiling.",
-          "baseline": "Established practice from economics: diminishing returns and marginal analysis, where the decision to produce more depends on the cost of the next unit rather than the average cost of all units.",
+          "baseline": "Established economics: diminishing returns and marginal analysis, deciding on the cost of the next unit rather than the average of all units",
           "upgrade": "Gives a simple method to estimate marginal CPA from two spend levels in your own account and a rule: keep scaling until marginal CPA reaches allowable acquisition cost, not until average CPA hits target. Shows how an attractive average hides unprofitable last dollars, and includes a spreadsheet layout plus guidance on noisy weeks and promotions that distort the estimate."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Horizontal Scaling: Expand Angles, Formats, Placements and Countries in the Right Order",
           "level": "intermediate",
           "objective": "Choose the next expansion move for a campaign that has hit its ceiling and test it with a defined budget and success line.",
-          "baseline": "Alex Hormozi — $100M Leads: once something works, grow it by doing more of it, doing it better, and only then adding something new.",
+          "baseline": "Alex Hormozi — $100M Leads: more, better, new as the order in which to grow something that works",
           "upgrade": "Makes more, better, new specific to an ad account with an ordered ladder: new angles for the same buyers, new formats of proven angles, ads run from creator or partner handles, additional placements, then new countries and languages. Each rung has an expected effort, a main risk and an entry test, so expansion follows evidence instead of whichever idea is most exciting."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Scale at the Speed of Cash: Payback Windows and Client-Financed Ad Spend",
           "level": "advanced",
           "objective": "Set a maximum daily ad spend from your payback period and cash reserve, and choose CPA targets that match how fast customers repay you.",
-          "baseline": "Alex Hormozi — $100M Leads: client-financed acquisition, where gross profit collected in a customer's first 30 days more than covers the cost of acquiring and serving them, so growth is not limited by cash.",
+          "baseline": "Alex Hormozi — $100M Leads: client-financed acquisition, where a customer's first 30 days of gross profit pay back the cost of acquiring them",
           "upgrade": "Turns the idea into an ad-account control. A cash model converts payback days and the reserve you can afford to tie up into a daily spend ceiling, and CPA targets are set in tiers by payback window (immediate, 30 days, longer). Adds the diagnosis for when the account is not the problem and the fix belongs to the offer or its follow-on sales rather than to bids and budgets."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Balance Demand Creation and Demand Harvesting as Your Paid Social Budget Grows",
           "level": "advanced",
           "objective": "Decide what share of a growing budget should go to reach-oriented activity and judge it with measures suited to its time horizon.",
-          "baseline": "Les Binet and Peter Field — The Long and the Short of It: sales activation produces quick, short-lived responses while brand building produces slower, longer-lasting growth, and short-term metrics systematically favor activation.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: sales activation works fast and fades, brand building works slowly and lasts, and short-term metrics favor activation",
           "upgrade": "Applies the finding inside an ad account without treating their budget split as a law for every business. A stage-based rule says when a direct-response advertiser should start funding reach (rising marginal CPA despite fresh creative, shrinking first-time reach), which campaign types to use, and which slower indicators to watch: branded search, direct visits, new-customer share and blended acquisition cost over quarters."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Read Platform Numbers Correctly: Attribution Windows, View-Throughs and Modeled Conversions",
           "level": "intermediate",
           "objective": "Interpret platform-reported conversions under different attribution settings and avoid comparisons that are invalid by construction.",
-          "baseline": "Platform documentation: attribution settings that credit a conversion to an ad within a set period after a click or a view, and statistical modeling used to estimate conversions that can no longer be observed directly.",
+          "baseline": "Platform documentation: attribution settings that credit conversions within a set period after a click or a view, and statistical modeling of conversions that cannot be observed directly",
           "upgrade": "Adds a reading routine: view the same campaign under click-only and click-plus-view settings, note how much of the result depends on views, and apply a stated discount to view-through credit until a test says otherwise. Includes the three comparisons never to make (across different windows, across platforms' self-reported totals, and before versus after a settings change)."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Steer by Blended Efficiency: A Three-Layer Scoreboard Beyond Platform ROAS",
           "level": "advanced",
           "objective": "Build a scoreboard that uses business-level, channel-level and ad-level numbers for the decisions each can actually support.",
-          "baseline": "Established practice among direct-to-consumer advertisers: judging advertising by total revenue against total ad spend (often called marketing efficiency ratio) and by blended new-customer acquisition cost, because per-platform attribution became unreliable.",
+          "baseline": "Established practice among direct-to-consumer advertisers: marketing efficiency ratio and blended new-customer acquisition cost",
           "upgrade": "Fixes the weakness of blended metrics, which say whether to spend but not where. The three layers assign each decision to the right number: total budget to blended efficiency and new-customer cost, channel allocation to platform CPA adjusted by a tested correction factor, and creative choices to relative rankings only. Adds a weekly routine for spotting when the layers disagree and what that means."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Prove Your Ads Cause Sales: Lift Studies, Geo Holdouts and Switch-Off Tests",
           "level": "advanced",
           "objective": "Run an incrementality test suited to your budget and convert the result into a correction factor for platform-reported performance.",
-          "baseline": "Brett Gordon, Florian Zettelmeyer, Neha Bhargava and Dan Chapsky — A Comparison of Approaches to Advertising Measurement (field experiments at Facebook): observational methods frequently failed to reproduce the results of randomized experiments.",
+          "baseline": "Brett Gordon, Florian Zettelmeyer, Neha Bhargava and Dan Chapsky — A Comparison of Approaches to Advertising Measurement: observational methods often failed to match randomized experiments",
           "upgrade": "Translates the research into a menu a small or mid-sized advertiser can use: platform-run lift studies, matched-region holdouts, and a planned switch-off test when neither is possible, with the minimum conditions for each to be readable. Shows how to compute an incrementality factor, apply it to reported CPA, and schedule re-tests, while being explicit about how wide the uncertainty remains."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Ask the Customer: Post-Purchase Surveys That Reveal What Tracking Cannot See",
           "level": "intermediate",
           "objective": "Design a one-question attribution survey and combine its answers with click data to estimate each channel's real contribution.",
-          "baseline": "Alexis Madrigal — the dark social essay (2012): a large share of sharing and influence happens in places analytics cannot observe; together with the established practice of asking buyers how they heard about you.",
+          "baseline": "Alexis Madrigal — the dark social essay: much sharing and influence happens where analytics cannot observe it · Established practice: asking buyers how they heard about you",
           "upgrade": "Adds survey design rules that make the answers usable (ask at confirmation, one question, shuffled options, separate where you first heard from what made you buy today) and a method for setting survey shares beside click-based shares to find channels that are under- or over-credited. States the known biases, including recall error and the tendency to name the most recent touch."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Close the Loop on Lead Quality: Send Sales Outcomes Back to the Platform",
           "level": "advanced",
           "objective": "Measure and optimize lead campaigns on qualified leads and sales rather than raw form fills.",
-          "baseline": "Alex Hormozi — $100M Leads: the goal of advertising is engaged leads, people who show real interest, rather than the largest possible count of names; alongside the established practice of uploading offline conversion events from a CRM.",
+          "baseline": "Alex Hormozi — $100M Leads: the aim of advertising is engaged leads, not the largest count of names · Established practice: uploading offline conversion events from a CRM to the ad platform",
           "upgrade": "Builds the feedback loop that makes the principle operational: define a qualified-lead event, pass it from the CRM back to the platform, and switch optimization to it once volume allows. Adds a cost-per-qualified-lead scoreboard by ad, a decision rule for native lead forms versus landing pages with deliberate friction, and a way to handle long sales cycles using an earlier proxy event."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Diagnose a Bad Week in 15 Minutes: The Metric Chain From CPM to CPA",
           "level": "advanced",
           "objective": "Locate which link in the chain from impression to purchase caused a rise in acquisition cost and choose the matching fix.",
-          "baseline": "Eliyahu Goldratt — The Goal: the output of any system is limited by one constraint at a time, and improving anything else does not improve the whole.",
+          "baseline": "Eliyahu Goldratt — The Goal: a system's output is limited by its constraint, and improving anything else does not improve the whole",
           "upgrade": "Turns the theory of constraints into an ad-account diagnostic: CPA is decomposed into cost per thousand impressions, click-through rate and conversion rate, each compared with the account's own trailing baseline rather than outside benchmarks. A cause-and-fix table for each link (auction pressure, creative, landing page or offer, tracking fault) stops the common error of editing ads when the page broke."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Fatigue, Saturation or Auction Pressure? Read Frequency and Reach Before You Blame the Ad",
           "level": "advanced",
           "objective": "Distinguish a worn-out ad from an exhausted audience and from a more expensive market, and respond to each correctly.",
-          "baseline": "Andrew Chen — The Law of Shitty Clickthroughs: response in any marketing channel declines as novelty wears off; and Erwin Ephron — recency planning: reaching more people once tends to be worth more than reaching the same people repeatedly.",
+          "baseline": "Andrew Chen — The Law of Shitty Clickthroughs: response in any marketing channel declines as novelty wears off · Erwin Ephron — recency planning: reaching more people once tends to be worth more than reaching the same people repeatedly",
           "upgrade": "Combines the two into a three-way diagnostic using data already in the account. One ad declining while new ads hold points to fatigue; every ad declining as frequency rises and first-time reach falls points to saturation; costs rising with stable click and conversion rates points to the auction. Each diagnosis has its own response: refresh the ad, widen reach or the offer, or adjust targets for the period."
         },
         {
@@ -364,7 +364,7 @@
           "title": "The Breakdown Effect: Why Pausing Your Worst-Looking Ad Set Can Raise Your Costs",
           "level": "advanced",
           "objective": "Interpret segment-level results inside automated campaigns correctly and decide when overriding the system's allocation is justified.",
-          "baseline": "Platform documentation (Meta): the breakdown effect, in which the delivery system shifts budget toward a segment with a higher average cost because its next results are cheaper than the next results elsewhere.",
+          "baseline": "Platform documentation (Meta): the breakdown effect, where budget shifts toward a segment with a higher average cost because its next results are cheaper than the next results elsewhere",
           "upgrade": "Adds a decision rule for intervention: judge the campaign total first, override only when a segment is wrong for a business reason the system cannot see (unserviceable region, low-quality leads, poor repeat purchase), and confirm with a before-and-after test at campaign level. Includes the breakdown views most often misread, such as placement and age, and how to check lead or customer quality per segment."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Work With Automation: The Five Inputs You Still Control in AI-Run Campaigns",
           "level": "advanced",
           "objective": "Improve the results of heavily automated campaign types by managing the inputs they depend on and auditing what they do on your behalf.",
-          "baseline": "Established practice: automated campaign types (for example Meta's Advantage+ campaigns and TikTok's Smart+ campaigns) that take over audience, placement, budget distribution and parts of creative assembly.",
+          "baseline": "Established practice: automated campaign types such as Meta's Advantage+ campaigns and TikTok's Smart+ campaigns, which take over audience, placement, budget distribution and parts of creative assembly",
           "upgrade": "Reframes the media buyer's job as an inputs audit across five levers: conversion signal quality, creative variety, offer and landing page, the budget or bid constraint, and guardrails such as exclusions. Adds a fair test of automated versus manual setups and a monitoring list for the things automation obscures: share of spend on existing customers, automatic creative alterations, and where ads actually ran."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Beyond Your First Platform: When and How to Add TikTok, LinkedIn, Pinterest or Others",
           "level": "advanced",
           "objective": "Decide whether a second social platform is worth testing now, and run the test with a budget, duration and success measure set in advance.",
-          "baseline": "Dan Kennedy — the message-market-media match from his Magnetic Marketing teaching: results come from the right message reaching the right market through the right medium, and a mismatch in any one undoes the other two.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: the message-market-media match, where a mismatch in any one of the three undoes the other two",
           "upgrade": "Adds an expansion trigger and a test protocol. You add a platform when marginal CPA on the first keeps rising despite fresh creative, not out of boredom. A platform brief covers who is reachable there, how buying intent differs, and what native creative it demands; the test has a minimum budget and duration fixed beforehand and is judged on blended new-customer cost, since each platform's own reporting overstates its share."
         }
       ]

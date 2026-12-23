@@ -19,7 +19,7 @@
           "title": "Turn AIDA Into a Funnel You Can See: One Observable Action per Stage",
           "level": "beginner",
           "objective": "Translate the attention, interest, desire, action sequence into a funnel sketch where every stage has a named asset and an action you can count.",
-          "baseline": "Elias St. Elmo Lewis - AIDA (commonly credited to him): a prospect moves through attention, interest, desire and action, so selling is a sequence rather than a single moment.",
+          "baseline": "Elias St. Elmo Lewis — AIDA (commonly credited to him): attention, interest, desire, action as a selling sequence",
           "upgrade": "AIDA describes states of mind, which cannot be measured, and it stops at the sale. The lesson converts it into a tool: an AIDA-to-action map that assigns each letter one asset and one observable action (a click, an opt-in, a reply, a purchase), then adds the two stages AIDA leaves out - the first use of the product and the second purchase - so the sketch covers the whole path."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Customer Value Journey: Find the Stage Your Business Skips",
           "level": "beginner",
           "objective": "Lay your current marketing against the eight stages of the Customer Value Journey and identify the stage where prospects have no next step to take.",
-          "baseline": "Ryan Deiss (DigitalMarketer) - the Customer Value Journey: eight stages from Aware, Engage and Subscribe through Convert, Excite and Ascend to Advocate and Promote.",
+          "baseline": "Ryan Deiss (DigitalMarketer) — the Customer Value Journey: eight stages from Aware to Promote",
           "upgrade": "Turns the model into a diagnostic. A one-page journey audit asks three things of every stage: what asset exists, what triggers the move to the next stage, and what number shows it happened. Any stage with a blank is a missing step, and the lesson gives a rule for which blank to fill first: the earliest one after the point where people already arrive in volume."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Before, During, After: Decide Which Third of Your Business to Fix First",
           "level": "beginner",
           "objective": "Divide your business into before, during and after units and decide which one deserves your next month of effort.",
-          "baseline": "Dean Jackson - the before unit (turning strangers into customers), the during unit (delivering the result) and the after unit (repeat business and referrals) as three separate businesses to run and measure.",
+          "baseline": "Dean Jackson — the before unit, during unit and after unit as three separate businesses · Jay Abraham — three ways to grow a business: more customers, larger purchases, more frequent purchases",
           "upgrade": "Jackson's split shows where work happens but not where to start. The lesson combines it with Jay Abraham's three ways to grow a business (more customers, larger purchases, more frequent purchases) into a three-row scorecard, and adds a decision rule: never pour more leads into a during unit that is producing refunds or silence, because the before unit only multiplies whatever the other two deliver."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Match Your First Step to Traffic Temperature and Awareness",
           "level": "beginner",
           "objective": "Choose the right first step of a funnel for a given audience based on how well they know you and how well they understand their problem.",
-          "baseline": "Russell Brunson - DotCom Secrets: hot, warm and cold traffic each need a different pre-frame bridge before they see the offer.",
+          "baseline": "Russell Brunson — DotCom Secrets: hot, warm and cold traffic and the pre-frame bridge · Eugene Schwartz — Breakthrough Advertising: the stages of prospect awareness",
           "upgrade": "Temperature measures how well people know you, not how well they understand their problem, so a warm follower can still be unaware they need what you sell. The lesson combines Brunson's temperature with Eugene Schwartz's stages of awareness into a two-axis grid and a decision table that names the entry step for each cell - from an educational bridge for cold and problem-unaware visitors to a direct offer for hot and product-aware ones."
         },
         {
@@ -51,7 +51,7 @@
           "title": "One Step, One Job: Write a Spec Card for Every Page in Your Funnel",
           "level": "beginner",
           "objective": "Write a five-line spec for each funnel step so every page, email and form asks for exactly one action and hands off cleanly to the next.",
-          "baseline": "Dan Kennedy - No B.S. Direct Marketing: every piece of marketing carries an offer and clear instructions on how to respond.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: every piece of marketing carries an offer and clear instructions on how to respond",
           "upgrade": "Kennedy's rule was written for a single mail piece; a funnel is a chain of them, and most leaks come from steps that try to do two jobs. The lesson adds a step spec card template (who arrives and from where, what they believe on arrival, the one action, where a yes goes, the number that proves it) and a second-job test: if a step has two goals, split it into two steps or demote one goal to a quiet secondary link."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Map the Journey From Five Real Buyer Timelines, Not a Whiteboard Guess",
           "level": "beginner",
           "objective": "Build a customer journey map from the actual sequence of events five recent buyers went through, and mark where your funnel was present and where it was absent.",
-          "baseline": "David Court and colleagues at McKinsey - the consumer decision journey (2009): buyers move through initial consideration, active evaluation, purchase and post-purchase experience in a loop rather than a straight line.",
+          "baseline": "David Court, Dave Elzinga, Susan Mulder and Ole Jorgen Vetvik (McKinsey) — The Consumer Decision Journey (2009): buying as a loop of consideration, evaluation, purchase and post-purchase experience · Established customer-research practice: reconstructing a purchase as a timeline of events",
           "upgrade": "Decision-journey models are averages built for large brands, and most teams fill them in from imagination. The lesson supplies a timeline template to complete from five recent buyers (first trigger, each thing they looked at, who they asked, what nearly stopped them, time between steps), then overlays your funnel on top so you can see the touchpoints you do not own and the gaps where buyers left to find an answer elsewhere."
         },
         {
@@ -74,7 +74,7 @@
           "title": "The Messy Middle: Keep Evaluating Buyers Inside Your Funnel",
           "level": "intermediate",
           "objective": "Identify the questions buyers loop on between first interest and purchase, and place an asset in your funnel that answers each one.",
-          "baseline": "Alistair Rennie and Jonny Protheroe (Google) - Decoding Decisions (2020): between trigger and purchase, buyers cycle between exploring options and evaluating them in a messy middle.",
+          "baseline": "Alistair Rennie and Jonny Protheroe (Google) — Decoding Decisions: Making Sense of the Messy Middle (2020): the loop of exploration and evaluation between trigger and purchase",
           "upgrade": "The research explains the loop but leaves the funnel builder asking where to put what. The lesson adds a loop-exit checklist: list the evaluation questions buyers leave your pages to answer (how it compares, whether it works for someone like them, what it really costs, what happens if it fails), then give each one a visible answer inside the funnel, and track the share of buyers who purchase in the same session or sequence they started."
         },
         {
@@ -82,7 +82,7 @@
           "title": "The Zero Moment of Truth: Audit What Buyers See Before They Click",
           "level": "beginner",
           "objective": "Run the same checks a skeptical buyer runs before entering your funnel, and fix the weakest thing they find.",
-          "baseline": "Jim Lecinski (Google) - Winning the Zero Moment of Truth (2011): buyers research online and make up much of their mind before they ever reach the seller.",
+          "baseline": "Jim Lecinski (Google) — Winning the Zero Moment of Truth (2011): buyers research and form a view before they reach the seller · Procter & Gamble — the first moment of truth: the decision made in front of the product on the shelf",
           "upgrade": "Updates the idea for how research happens now. Alongside search results and reviews, buyers ask AI assistants, scan creator content and check community threads. The lesson provides a five-check off-funnel audit (brand search, reviews, social profiles, an AI assistant's summary of you, and what peers say in communities) with a simple pass or patch score, so the step before your first page stops undoing the work of every step after it."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Build an Entry Point for Every Readiness Tier, Not Just Buyers Who Are Ready Now",
           "level": "beginner",
           "objective": "Sort your market into readiness tiers and check that your funnel offers a fitting first step to more than the small group ready to buy today.",
-          "baseline": "Chet Holmes - The Ultimate Sales Machine: the buyer's pyramid, in which only a small slice of any market is buying now and far more are open to it or not yet thinking about it.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the buyer's pyramid and education-based marketing",
           "upgrade": "Holmes used the pyramid to argue for education-based marketing. The lesson makes it a coverage check for funnel design: one entry point for buyers ready now (a direct offer), one for people who are open (a comparison or diagnostic), one for people not yet thinking about it (a problem-led piece), plus an ordering rule - build from the top tier down, and only widen once the ready-now path converts."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Put a Number on Every Stage: Micro-Conversions That Predict a Sale",
           "level": "intermediate",
           "objective": "Choose one micro-conversion for each stage of your journey map and confirm that it genuinely signals progress toward a purchase.",
-          "baseline": "Avinash Kaushik - macro and micro conversions: alongside the main outcome, measure the smaller actions that show a visitor is moving toward it.",
+          "baseline": "Avinash Kaushik — Occam's Razor and Web Analytics 2.0: macro and micro conversions",
           "upgrade": "Any small action can be called a micro-conversion, and teams end up optimizing ones that predict nothing. The lesson adds a validation test: compare how often eventual buyers and non-buyers took the action, keep it only when buyers clearly did it more, and limit yourself to one per stage. It also says what to do when privacy limits hide the data - use actions you record first-hand, such as replies, bookings and logins."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Choose the Right Funnel Type With a Three-Question Selector",
           "level": "intermediate",
           "objective": "Select a funnel type for an offer by answering three questions about price, traffic temperature and how much explanation the sale needs.",
-          "baseline": "Russell Brunson - DotCom Secrets: different funnel types suit different rungs of the value ladder, from lead funnels at the front to presentation and application funnels for higher-priced offers.",
+          "baseline": "Russell Brunson — DotCom Secrets: different funnel types suit different rungs of the value ladder",
           "upgrade": "Brunson's catalogue is long, and newcomers pick the funnel that looks most impressive. The lesson reduces the choice to a decision table on three variables - price relative to the buyer's budget, how cold the traffic is, and whether the buyer needs a conversation or a trial before deciding - and adds the rule of thumb to choose the shortest funnel that can carry the belief shift the sale requires."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Direct-to-Offer Funnels: When Skipping the Opt-In Wins",
           "level": "beginner",
           "objective": "Decide whether an offer should be sold straight from the first click or placed behind a lead-capture step, and set up the direct version correctly.",
-          "baseline": "Established practice: the direct sales funnel, in which an ad or post leads straight to a product or sales page and then to checkout.",
+          "baseline": "Established practice: the direct sales funnel, where an ad or post leads to a product or sales page and then to checkout",
           "upgrade": "The common advice to always capture the email first costs sales on simple, low-priced products. The lesson gives a decision rule (sell direct when the product is easy to understand, low in risk and the visitor arrives with intent), shows how to capture the contact inside checkout instead, and names the two numbers to watch together: revenue per visitor and contacts captured per visitor."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Application Funnels: Qualify High-Ticket Buyers Before the Call",
           "level": "intermediate",
           "objective": "Design an application step that routes the right prospects to a sales conversation and everyone else to a path that fits them.",
-          "baseline": "Russell Brunson - DotCom Secrets: the high-ticket application funnel, where prospects apply before they are offered a call.",
+          "baseline": "Russell Brunson — DotCom Secrets: the high-ticket application funnel, where prospects apply before a call is offered",
           "upgrade": "Most application forms collect answers nobody uses. The lesson fixes that with a routing rule: every question must map to one of three outcomes (book a call, enter nurture, or get pointed to a lower-priced option), which keeps the form to a handful of questions. It also moves the success metric from applications received to qualified calls held, so the funnel is judged on the scarce resource - the seller's time."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Quiz and Survey Funnels: Segment Leads Into Buckets That Change the Next Step",
           "level": "intermediate",
           "objective": "Plan a quiz or survey funnel that sorts prospects into a few buckets, each with its own result page and follow-up path.",
-          "baseline": "Ryan Levesque - Ask: use survey questions to sort prospects into buckets and then speak to each bucket's situation.",
+          "baseline": "Ryan Levesque — Ask: use survey questions to sort prospects into buckets and speak to each bucket's situation",
           "upgrade": "Quiz funnels fail when they grow long and every bucket ends up on the same page. The lesson adds two constraints: no more than three or four buckets, each tied to a different next step, and a cut rule - if an answer does not change what the person sees next, delete the question. It also updates the case for quizzes: answers people give willingly are first-hand data that still works when tracking is limited."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Funnel Hacking Done Right: Borrow the Structure, Never the Copy",
           "level": "intermediate",
           "objective": "Document a competitor's funnel step by step and extract testable hypotheses about structure without copying their words or assuming it is profitable.",
-          "baseline": "Russell Brunson - DotCom Secrets: funnel hacking, the practice of going through a successful competitor's funnel to see how it is built.",
+          "baseline": "Russell Brunson — DotCom Secrets: funnel hacking, going through a successful competitor's funnel to see how it is built",
           "upgrade": "Fixes two blind spots. You cannot see a competitor's numbers, so a funnel that runs for months may still lose money, and lifting their copy is both an ethical problem and a source of sameness. The lesson supplies a teardown sheet that records each step's job and the belief it seems to build, turns each into a hypothesis, and requires checking it against your own customers' timelines before you build anything."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Design the Opt-In Flow as One Promise Kept Across Four Handoffs",
           "level": "intermediate",
           "objective": "Audit an opt-in flow from traffic source to first email and repair any handoff where the promise changes or disappears.",
-          "baseline": "Russell Brunson - DotCom Secrets: the lead squeeze funnel, a focused opt-in page followed by a thank-you page.",
+          "baseline": "Russell Brunson — DotCom Secrets: the lead squeeze funnel, an opt-in page followed by a thank-you page",
           "upgrade": "The two-page view hides where leads are actually lost: between the pages. The lesson treats the flow as four handoffs (source to page, page to thank-you, thank-you to delivery, delivery to first follow-up) and adds a promise-chain check that the same promise appears in recognisably the same words at each one. It also changes the metric from opt-in rate to consumption rate - the share of new leads who open or use what they asked for."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Design the Lead Magnet Backward From the Offer It Should Lead To",
           "level": "intermediate",
           "objective": "Choose a lead magnet by starting from the belief a buyer needs before your core offer makes sense, so the opt-in leads naturally to the next step.",
-          "baseline": "Alex Hormozi - $100M Leads: a lead magnet fully solves one narrow problem and, in doing so, reveals the next problem that the core offer solves.",
+          "baseline": "Alex Hormozi — $100M Leads: a lead magnet solves one narrow problem completely and reveals the next problem the core offer solves",
           "upgrade": "From the funnel's point of view the magnet is a step, not a gift, and many popular magnets attract people who never take the next one. The lesson adds a next-step test: write the first belief your sales page or call depends on, pick the magnet that creates that belief, and judge magnets by the rate at which their leads take the following step rather than by cost per lead."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Set Opt-In Friction on Purpose: How Much to Ask and When",
           "level": "intermediate",
           "objective": "Decide how many questions and steps an opt-in should contain based on what the rest of the funnel can handle.",
-          "baseline": "BJ Fogg - the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together, so making an action easier raises the chance it happens.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: behavior happens when motivation, ability and a prompt come together",
           "upgrade": "Read alone, the model says remove all friction, which floods sales teams and nurture sequences with poor-fit leads. The lesson adds a field rule (a question stays only if its answer routes the lead or is needed to deliver what was promised), shows how to move extra questions to a second step after the email is captured, and ties the right level of friction to downstream capacity, measured by cost per qualified lead."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Build a Commitment Ladder of Small Yeses Without Bait and Switch",
           "level": "intermediate",
           "objective": "Sequence the early steps of a funnel as small commitments that each deliver something, and recognise when the technique becomes manipulation.",
-          "baseline": "Jonathan Freedman and Scott Fraser - the foot-in-the-door effect (1966), and Robert Cialdini - Influence: people who agree to a small request are more likely to agree to a related larger one.",
+          "baseline": "Jonathan Freedman and Scott Fraser — the foot-in-the-door effect (1966) · Robert Cialdini — Influence: commitment and consistency",
           "upgrade": "Applied carelessly, this becomes a string of hidden steps that leave buyers feeling tricked. The lesson draws the line precisely - each step must be worth taking on its own, and the next step must be visible before it is asked for - and adds a commitment ladder worksheet that lists each ask, what the person receives for it, and the completion rate from one rung to the next so you can see which ask is too steep."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Gate It or Give It Away: A Decision Rule for What Deserves an Opt-In",
           "level": "intermediate",
           "objective": "Decide which content and tools to place behind an opt-in and which to publish openly, using a rule you can defend.",
-          "baseline": "Seth Godin - Permission Marketing: earn the privilege of sending messages that are anticipated, personal and relevant, instead of interrupting strangers.",
+          "baseline": "Seth Godin — Permission Marketing: earn the privilege of sending anticipated, personal and relevant messages",
           "upgrade": "Updates permission for a market where information is free and AI assistants summarise it on request, which has weakened the gated PDF. The decision rule: publish explanation openly, and gate only what is personal or usable - templates, calculators, assessments, results worth saving. The lesson also introduces the soft gate, where the value comes first and the email is requested to save or send it, and compares lead quality across the two."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Tripwire Offers: Pass the Fit Test Before You Turn Leads Into Buyers",
           "level": "intermediate",
           "objective": "Evaluate a low-priced first offer against four criteria so it creates the right customers for your core offer.",
-          "baseline": "Ryan Deiss (DigitalMarketer) - the tripwire: a low-priced offer whose job is to change a lead into a customer rather than to make a profit.",
+          "baseline": "Ryan Deiss (DigitalMarketer) — the tripwire: a low-priced offer whose job is to turn a lead into a customer",
           "upgrade": "A tripwire that sells well can still fill the customer list with bargain hunters. The lesson adds a four-part fit test (it is a real slice of the core offer, it delivers a quick result, it appeals to the same buyer as the core offer, and it leaves an obvious next problem) and moves the measure of success from tripwire sales to the share of tripwire buyers who later take the core offer. Offer economics stay in the money-models track."
         },
         {
@@ -215,7 +215,7 @@
           "title": "The Two-Step Order Form: Capture the Lead First, Then Recover the Sale",
           "level": "intermediate",
           "objective": "Structure a first-purchase flow so contact details are captured before payment and people who stop halfway receive a fitting follow-up.",
-          "baseline": "Russell Brunson - DotCom Secrets: the two-step order form used in free-plus-shipping funnels, where step one takes contact details and step two takes payment.",
+          "baseline": "Russell Brunson — DotCom Secrets: the two-step order form in free-plus-shipping funnels",
           "upgrade": "The form is usually taught as a conversion trick; its real value is the path it opens for people who complete only step one. The lesson designs that path deliberately: what the first message says, when it is sent, and when the sequence stops. It also marks the line - be clear at step one that you will be in touch, follow up only where consent allows (rules differ by country) - and tracks recovered orders as a share of all orders."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Thank-You Pages: Pick the One Next Step Your New Lead Should Take",
           "level": "intermediate",
           "objective": "Redesign the page a person sees right after opting in so it moves them one step forward instead of ending the visit.",
-          "baseline": "Established practice: using the thank-you page that follows an opt-in to present a next step while attention is at its highest.",
+          "baseline": "Established practice: using the thank-you page after an opt-in to present a next step while attention is high",
           "upgrade": "The usual advice is to put an offer there, which fits some leads and repels others. The lesson gives three thank-you patterns - consume what you just requested, take a buying step such as a booking or a small purchase, or tell us about yourself - and a decision rule for choosing among them based on how ready the lead was when they arrived. The measure is the next-step rate of the page, tracked for each traffic source."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Confirmation Pages: Beat Buyer's Remorse in the First Ten Minutes",
           "level": "intermediate",
           "objective": "Write the confirmation page and first message a new customer sees so they feel sure of the decision and take a first action.",
-          "baseline": "Joey Coleman - Never Lose a Customer Again: the Affirm phase, the period right after purchase when doubt sets in and the seller usually goes quiet.",
+          "baseline": "Joey Coleman — Never Lose a Customer Again: the Affirm phase, when doubt follows a purchase",
           "upgrade": "Coleman describes the phase across the whole customer relationship; the lesson turns it into a template for the funnel's most neglected page. Four blocks in order - confirm what was bought, reassure with a reason the choice was sound, set expectations for what happens and when, and give one first action that takes under five minutes - plus two measures: first-action completion and the number of where-is-my-order or refund messages in the first week."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Trigger the Next Offer on a Customer Win, Not a Timer",
           "level": "intermediate",
           "objective": "Define the observable moment a customer gets value from a first purchase and use it as the trigger for presenting the next step.",
-          "baseline": "Ryan Deiss (DigitalMarketer) - the Customer Value Journey places Excite before Ascend: a customer should get value from the first purchase before being asked to buy more.",
+          "baseline": "Ryan Deiss (DigitalMarketer) — the Customer Value Journey: Excite comes before Ascend",
           "upgrade": "Most funnels ignore this order and send the next offer on a fixed day whether or not the customer has used anything. The lesson adds the mechanism: name an excite event you can observe (a completed setup, a first result, a second login, a reply), trigger the next offer on it, and set a time-based fallback that sends help rather than a pitch to customers who have not reached it. Compare ascension rates between the two triggers."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "The Exit Map: Give Every Way Out of Your Funnel a Follow-Up Path",
           "level": "intermediate",
           "objective": "List every point where a person can leave your funnel and assign each one a follow-up path with a first message, timing and stop condition.",
-          "baseline": "Dan Kennedy - No B.S. Direct Marketing: there will be follow-up; a single contact is never the whole campaign.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: follow-up is part of the campaign, and one contact is never the whole of it",
           "upgrade": "Kennedy's rule says to follow up but not whom. The lesson makes it a tool: an exit map with a row for each way out (opted in and did nothing, started checkout, booked and missed the call, bought once, was turned down) and columns for channel, first message, timing and the condition that ends the sequence. Exit coverage - the share of exits that have a path - becomes the first number to improve."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Branch Follow-Up by Behavior: Subscribers, Buyers and Hyperactive Buyers",
           "level": "intermediate",
           "objective": "Split follow-up into a small number of branches driven by what people have done, without building automations too tangled to maintain.",
-          "baseline": "Russell Brunson - DotCom Secrets: the phases of a funnel that qualify subscribers, qualify buyers and identify hyperactive buyers.",
+          "baseline": "Russell Brunson — DotCom Secrets: the funnel phases that qualify subscribers, qualify buyers and identify hyperactive buyers",
           "upgrade": "Brunson names the groups; the lesson defines each one by a trigger you can observe (opted in, bought once, bought again or bought the add-on quickly) and gives each a different pace and next offer. It adds a guard against over-building: create a branch only when the next message would be different, and cap the design at three branches until each has enough people to produce a readable result."
         },
         {
@@ -270,7 +270,7 @@
           "title": "The Long-Game Path: Convert Leads Who Buy Months Later",
           "level": "intermediate",
           "objective": "Design a nurture path for leads who are not ready now, with regular easy ways for them to signal when they are.",
-          "baseline": "Dean Jackson - before unit thinking: many leads who will eventually buy are not ready in the first weeks, so keep educating them and keep inviting them to take the next step.",
+          "baseline": "Dean Jackson — before unit thinking: many eventual buyers are not ready in the first weeks, so keep educating and keep inviting the next step",
           "upgrade": "Adds the mechanism and the measurement. Every nurture message carries a low-effort hand-raise (a reply, a one-click link, a short question), and a direct check-in goes out at a set interval. The lesson also introduces lagged conversion - the share of sales that come from leads older than ninety days - so a funnel is not judged a failure, and good leads are not discarded, on the strength of its first two weeks."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Recover Abandoned Carts and No-Shows by Reason, Not by Reminder",
           "level": "intermediate",
           "objective": "Build recovery paths for people who nearly bought or nearly showed up that address why they stopped rather than repeating the same request.",
-          "baseline": "Established practice: abandonment and no-show sequences that remind people to finish an order or rebook a call.",
+          "baseline": "Established practice: abandonment and no-show sequences that remind people to finish an order or rebook a call",
           "upgrade": "A reminder assumes the person forgot; most stopped for a reason. The lesson restructures recovery around four reasons - an unanswered question, price, timing and trust - with a first message that makes it easy to say which, and a branch for each. It sets timing and stop rules, rules out invented deadlines and pressure, and tracks recovery rate by reason so the most common one can be fixed at its source in the funnel."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Blueprint the Handoffs Where Leads Die Between Marketing, Sales and Delivery",
           "level": "intermediate",
           "objective": "Add the behind-the-scenes people and systems to your funnel map and close the gaps where a lead or customer waits with nobody responsible.",
-          "baseline": "G. Lynn Shostack - service blueprinting (Harvard Business Review, 1984): map what the customer sees together with the backstage actions that support it.",
+          "baseline": "G. Lynn Shostack — Designing Services That Deliver (Harvard Business Review, 1984): service blueprinting, mapping what the customer sees with the backstage actions that support it",
           "upgrade": "Funnel maps show pages and emails and leave out the people and systems between them. The lesson combines Shostack's blueprint with the funnel map by adding a backstage row, then runs a three-point check on every handoff: a named owner, a clear trigger and a time limit. The measure is the wait at each handoff - for example the time from a form being submitted to a first human reply."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Build a One-Page Funnel Model With Ranges, Time Lags and Capacity Limits",
           "level": "intermediate",
           "objective": "Work backward from a revenue goal to the visitors, leads and conversations it requires, and test whether the plan is physically possible.",
-          "baseline": "Established practice: reverse funnel math, working back from a revenue target through stage-by-stage conversion rates to the volume needed at the top.",
+          "baseline": "Established practice: reverse funnel math, working back from a revenue target through stage conversion rates to top-of-funnel volume",
           "upgrade": "The standard spreadsheet uses single-point guesses and assumes everything happens at once. The lesson adds three corrections: a low, expected and high value for every rate, the time lag between stages so revenue is placed in the month it will actually arrive, and capacity limits such as calls per week or orders that can be fulfilled. The result shows the real ceiling of the funnel and which assumption the plan depends on most."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Revenue per Visitor and the Equal-Lift Rule: Where a Fix Pays Most",
           "level": "advanced",
           "objective": "Break revenue per visitor into its component rates and choose which step to work on using headroom and cost rather than instinct.",
-          "baseline": "Established direct-response practice: judge a funnel by its earnings per click or revenue per visitor set against what a click costs.",
+          "baseline": "Established direct-response practice: judging a funnel by earnings per click or revenue per visitor against the cost of a click",
           "upgrade": "Adds the equal-lift rule. Because funnel steps multiply, the same relative improvement at any step produces the same improvement in revenue per visitor, so no step is inherently the high-leverage one. What differs is headroom (how far a step sits below what it has achieved before or achieves for your best segment) and the cost of the fix. The lesson provides a worksheet that ranks steps on both, and notes the exception when a capacity limit applies."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Split the Funnel by Source and Segment Before You Trust an Average",
           "level": "advanced",
           "objective": "Break funnel numbers down by traffic source and customer segment to find the strong path hidden inside a mediocre blended rate.",
-          "baseline": "Perry Marshall - 80/20 Sales and Marketing: results are distributed unevenly, and the same uneven pattern repeats inside each group you examine.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: results are distributed unevenly, and the same uneven pattern repeats inside each group",
           "upgrade": "Applies the principle to funnel diagnosis as a procedure. Read every stage rate by source and by segment before reading it in total, because a blended rate can fall while every segment improves if the traffic mix shifts. The lesson adds a minimum-volume rule for when a segment is too small to judge, and a decision: build a separate path for a segment only when its rate at the same step differs widely and consistently."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Find the Funnel's Constraint: Why the Lowest Conversion Rate Is Often the Wrong Answer",
           "level": "advanced",
           "objective": "Identify the one stage that currently limits your funnel's output, using evidence rather than the stage with the smallest percentage.",
-          "baseline": "Eliyahu Goldratt - The Goal: the output of a system is set by its constraint, and the first of the five focusing steps is to identify it.",
+          "baseline": "Eliyahu Goldratt — The Goal: a system's output is set by its constraint, and the first focusing step is to identify it",
           "upgrade": "Goldratt's factory had visible piles of inventory in front of the bottleneck; a funnel does not, and stages naturally convert at very different rates, so the smallest number proves nothing. The lesson offers three funnel-specific tests: where people queue (leads waiting for a call, orders waiting on fulfilment), which stage sits furthest below its own best past performance, and which stage, if it doubled, the next stage could actually absorb."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Exploit, Subordinate, Elevate: Fix the Constraint and Catch It When It Moves",
           "level": "advanced",
           "objective": "Apply the remaining focusing steps to a funnel constraint, including the uncomfortable step of slowing down stages that are not the constraint.",
-          "baseline": "Eliyahu Goldratt - The Goal: after identifying the constraint, exploit it, subordinate everything else to it, elevate it, and then start again so that inertia does not become the constraint.",
+          "baseline": "Eliyahu Goldratt — The Goal: exploit the constraint, subordinate everything else to it, elevate it, then repeat so inertia does not become the constraint",
           "upgrade": "Translates each step into marketing decisions most teams resist. Exploit: stop wasting the constrained stage on poor-fit prospects. Subordinate: tighten qualification upstream even if lead volume and cost per lead look worse. Elevate: add capacity only after the first two. The lesson adds a monthly constraint log recording the current constraint, the evidence and the next review date, so the team notices when it has moved."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Connect Your Funnels Into One System With No Orphan Exits",
           "level": "advanced",
           "objective": "Draw all of your funnels on a single map and connect each one's exits to another funnel's entrance, so no customer reaches a dead end.",
-          "baseline": "Russell Brunson - DotCom Secrets: the value ladder, with a separate funnel serving each rung.",
+          "baseline": "Russell Brunson — DotCom Secrets: the value ladder, with a separate funnel serving each rung",
           "upgrade": "Funnels built one at a time, often by different people, rarely connect. The lesson adds a system map and an orphan check: every funnel must state where its buyers go next, where its non-buyers go next, and which funnel feeds it. It also sets a build order - deepen the connections around the funnel that already works before adding another - and leaves the pricing and economics of the sequence to the money-models track."
         },
         {
@@ -356,7 +356,7 @@
           "title": "From Funnel to Flywheel: Wire Customer Outputs Back Into the Top",
           "level": "advanced",
           "objective": "Identify what your funnel produces besides revenue and route those outputs back in as inputs to earlier stages.",
-          "baseline": "Brian Halligan (HubSpot) - the flywheel: attract, engage and delight, with satisfied customers adding momentum instead of dropping out of the bottom of a funnel.",
+          "baseline": "Brian Halligan (HubSpot) — the flywheel: attract, engage and delight, with satisfied customers adding momentum",
           "upgrade": "The flywheel is a persuasive picture with no wiring diagram. The lesson supplies one: list the outputs of the after stage (reviews, results and case data, referrals, questions customers ask, content customers make), connect each to the specific funnel step it strengthens, and name the request or trigger that collects it. The measure is the share of new customers whose journey began with something an existing customer produced."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Conversational and DM Funnels: Design the Chat Path From Comment to Customer",
           "level": "advanced",
           "objective": "Design a funnel that runs through direct messages or chat, with defined steps, a handoff from automation to a person, and numbers for each stage.",
-          "baseline": "David Cancel and Dave Gerhardt - Conversational Marketing: replace forms and waiting with real-time conversations for the visitors most likely to buy.",
+          "baseline": "David Cancel and Dave Gerhardt — Conversational Marketing: real-time conversations in place of forms and waiting",
           "upgrade": "Updates the idea for creator-led and social selling, where the path runs from a post to a comment or keyword, into a message thread and on to an offer. The lesson maps that path as a funnel with a step spec for each message, a rule for when automation must hand over to a person, plain disclosure when a reply is automated, and stage rates you can count yourself: conversations started, qualified, offered and closed."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Design for Dark Social and AI Assistants: Funnels for Journeys You Cannot Track",
           "level": "advanced",
           "objective": "Adapt a funnel for buyers whose research happens in private messages, communities and AI assistants, where no analytics tool can follow them.",
-          "baseline": "Alexis Madrigal - dark social (The Atlantic, 2012): a large share of sharing happens in private channels that analytics tools cannot see and often record as direct traffic.",
+          "baseline": "Alexis Madrigal — dark social (The Atlantic, 2012): sharing in private channels that analytics tools cannot see",
           "upgrade": "Extends the idea to AI assistants and moves it from a measurement complaint to a design brief. Make the entry point easy to reach from memory (a name people can spell, a short address, a clear result when they search for you), give people something worth forwarding privately, and ask how they first heard about you, in their own words, at the conversion step. Then compare those answers with what your tracking reports."
         },
         {
@@ -380,7 +380,7 @@
           "title": "The Subtraction Audit: Remove Funnel Steps That No Longer Earn Their Place",
           "level": "advanced",
           "objective": "Walk through your own funnel as a customer and remove or merge the steps that do not change a belief, collect needed information or route the person.",
-          "baseline": "Leidy Klotz - Subtract: when people try to improve something they tend to add to it and overlook the option of taking something away.",
+          "baseline": "Leidy Klotz — Subtract: people improving something tend to add and overlook taking away",
           "upgrade": "Applies subtraction to funnels, which grow a step at a time and are almost never pruned. The lesson sets a quarterly walkthrough in which you go through the funnel yourself on a phone, and a three-question keep test for every step: does it change a belief the sale depends on, collect information that is used, or route the person somewhere different? A step that fails all three is removed in a controlled way while you watch the rate of the step after it."
         }
       ]

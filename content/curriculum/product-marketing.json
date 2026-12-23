@@ -19,7 +19,7 @@
           "title": "What Product Marketing Actually Owns: Audit Your Work Against the Four Fundamentals",
           "level": "beginner",
           "objective": "Score your current product marketing work against four core responsibilities and decide which one to strengthen first.",
-          "baseline": "Martina Lauchengco — Loved: the four fundamentals of product marketing (ambassador for customer and market insight, strategist for go-to-market, storyteller for how the product is understood, evangelist who enables others to tell the story).",
+          "baseline": "Martina Lauchengco — Loved: the four fundamentals of product marketing",
           "upgrade": "Turns the four fundamentals into a 0-3 scoring rubric that demands evidence for each score (a named artifact from the last 90 days), adds a fix-the-lowest rule, and gives a weekly time split for solo founders and freelancers who do all four alone. Names the most common failure mode - product marketing reduced to a launch-asset factory - and the decision rights to ask for instead."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Whole Product: Find the Gaps That Stop Buyers Getting the Result You Promise",
           "level": "beginner",
           "objective": "List everything a target customer needs beyond the core product to get the promised result, and decide how each gap will be filled before launch.",
-          "baseline": "Geoffrey Moore — Crossing the Chasm: the whole product concept (building on Theodore Levitt), which says mainstream buyers purchase the complete solution to their problem, not the core product alone.",
+          "baseline": "Geoffrey Moore — Crossing the Chasm: the whole product concept · Theodore Levitt — The Marketing Imagination: the total product concept that Moore adapts",
           "upgrade": "Adds a gap audit tool: write the buyer's compelling reason to buy, list every element needed to achieve it (integrations, setup, data import, templates, training, support, partners), and mark each as own, partner, or missing. Any missing item becomes a launch blocker, a partner task, or a reason to narrow the target segment. This turns Moore's principle into the go-to-market readiness list most teams never write."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Pick Your Go-To-Market Motion by Deal Size and Buying Complexity, Not by Fashion",
           "level": "beginner",
           "objective": "Choose between self-serve, sales-assisted, sales-led and partner-led motions using the economics of your own product.",
-          "baseline": "Peter Thiel — Zero to One: the distribution spectrum from viral marketing to complex sales, with a dead zone in the middle; and Christoph Janz — the essay on five ways to build a $100 million business, which matches customer size to the acquisition method it can pay for.",
+          "baseline": "Peter Thiel — Zero to One: the distribution spectrum and its dead zone · Christoph Janz — Five ways to build a $100 million business: matching customer size to acquisition method",
           "upgrade": "Converts both ideas into a decision table using three inputs you can estimate today: annual revenue per customer, number of people involved in the decision, and time to first value. Adds a payback check - if the motion's cost to win a customer cannot be recovered from that customer in a reasonable period, change the motion, the price or the segment - and shows how to run a hybrid without building two half-funded motions."
         },
         {
@@ -43,7 +43,7 @@
           "title": "The One-Page Go-To-Market Plan for a Single Product",
           "level": "beginner",
           "objective": "Write a go-to-market plan for one product that fits on a page and that sales, product and leadership can all agree to.",
-          "baseline": "Martina Lauchengco — Loved: the one-sheet product go-to-market canvas that ties marketing activities to customer reality and business goals; and the established practice of a go-to-market plan covering target customer, value, channels, pricing and launch.",
+          "baseline": "Martina Lauchengco — Loved: the one-sheet product go-to-market canvas · Established practice: the go-to-market plan covering target customer, value, channels, pricing and launch",
           "upgrade": "Adds the three lines most plans leave out: an explicit not-for segment, a single motion bet with a kill criterion agreed in advance, and one leading indicator per quarter. Ends with a five-question stress test (for example: could a new hire say who this is for and why they switch after reading it once?) so the plan is checked rather than admired."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Set Launch Expectations by Market Type Before Anyone Sets Targets",
           "level": "beginner",
           "objective": "Identify which market type a product is entering and set the messaging job, budget posture and success metrics that fit it.",
-          "baseline": "Steve Blank — The Four Steps to the Epiphany: market type (existing market, resegmented market, new market) changes how fast revenue arrives and what marketing must do.",
+          "baseline": "Steve Blank — The Four Steps to the Epiphany: market type",
           "upgrade": "Adds a mapping table from market type to the messaging job (compare, reframe, or educate), the realistic early metric to report, and the mistake each type invites - such as judging a new-market product by existing-market sales curves. Includes three diagnostic questions, starting with which existing budget line the purchase comes from, so the type is decided by evidence rather than ambition."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "From Feature to Outcome: Translate What You Built Into Why Anyone Cares",
           "level": "beginner",
           "objective": "Rewrite any feature as a capability, an outcome and a proof point, and know where to stop climbing.",
-          "baseline": "Theodore Levitt popularized the saying that people do not want a quarter-inch drill, they want a quarter-inch hole; and established sales practice: feature, advantage, benefit.",
+          "baseline": "Theodore Levitt — popularized the saying that buyers want the hole, not the drill · Established sales practice: feature, advantage, benefit",
           "upgrade": "Adds a four-rung ladder (feature, capability, outcome, proof) with a stopping rule: stop at the outcome a buyer would write in a budget request, not at a vague top rung like growth or efficiency. Fixes the blind spot of benefit-only messaging, which leaves skeptical and technical buyers unable to tell what the product is, by keeping the what and the why in the same sentence."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Build a Messaging Source Document the Whole Company Can Copy From",
           "level": "beginner",
           "objective": "Produce a single messaging document with copy-ready blocks that other teams reuse instead of rewriting.",
-          "baseline": "Established practice: the messaging framework or message house, a single source of truth for the main claim, supporting points and proof.",
+          "baseline": "Established practice: the messaging framework or message house as a single source of truth",
           "upgrade": "Turns the framework from a strategy slide into a working tool: copy-ready blocks at fixed lengths (about 10, 25 and 100 words), a do-not-say list, a proof inventory with an owner and a review date for every statistic and customer quote, and an adoption metric - the share of new pages, decks and emails that use the approved blocks unchanged."
         },
         {
@@ -82,7 +82,7 @@
           "title": "The Value Proposition Canvas: Match Every Claim to a Pain Buyers Already Feel",
           "level": "beginner",
           "objective": "Map customer jobs, pains and gains against what the product does and cut every claim that matches nothing.",
-          "baseline": "Alexander Osterwalder and co-authors — Value Proposition Design: the value proposition canvas, which seeks fit between a customer profile (jobs, pains, gains) and a value map (products, pain relievers, gain creators).",
+          "baseline": "Alexander Osterwalder, Yves Pigneur, Greg Bernarda and Alan Smith — Value Proposition Design: the value proposition canvas",
           "upgrade": "Fixes two common failures of the canvas: boxes filled with guesses, and every item given equal weight. Each pain is tagged evidence or assumption, ranked by how often it occurs and how much it costs the buyer, and only the top three earn a place in the messaging. Any claim without a matching ranked pain is cut, however proud the team is of the feature."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Write for the Skeptical Reader: Plain, Specific Claims Beat Impressive Ones",
           "level": "beginner",
           "objective": "Remove jargon and interchangeable claims from product messaging using three quick tests.",
-          "baseline": "Chip and Dan Heath — Made to Stick: the curse of knowledge (experts forget what it is like not to know) and the power of concrete language.",
+          "baseline": "Chip Heath and Dan Heath — Made to Stick: the curse of knowledge and concrete language",
           "upgrade": "Adds three tests and a five-point rubric: the competitor swap test (if a rival's name fits the sentence and it still reads true, rewrite it), the say-it-aloud test (would a customer use these words to a colleague?), and the number-or-noun test (each claim contains a quantity, a named workflow or a constraint). Updated for AI-generated sameness: when everyone's first draft sounds alike, specificity is the differentiator."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Message Testing on a Small Budget: Find Out What Buyers Hear Before You Launch",
           "level": "intermediate",
           "objective": "Run a five-person message test and use a pass or fail threshold to decide whether messaging is ready to launch.",
-          "baseline": "Established practice: qualitative message testing with target buyers, borrowing the method of Steve Krug's do-it-yourself usability tests (Rocket Surgery Made Easy) - a few real target readers thinking aloud.",
+          "baseline": "Steve Krug — Rocket Surgery Made Easy: do-it-yourself usability testing with a few participants thinking aloud · Established practice: qualitative message testing with target buyers",
           "upgrade": "Adds a fixed protocol: five buyers from the target segment, four questions (what does this do, who is it for, what would you compare it with, what do you doubt), and a pass threshold of four out of five playing back the main claim unprompted. Includes a rule for when numbers-based tests are worth running and when low traffic makes them misleading, and a log that separates what buyers said from what the team hoped they meant."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Tier Your Launches So Big News Gets Big Effort and Small News Still Ships",
           "level": "intermediate",
           "objective": "Assign any release to a launch tier using a scoring rubric and a fixed menu of activities per tier.",
-          "baseline": "Established practice in product marketing: launch tiering, where releases are sorted into levels (often Tier 1, 2 and 3) that determine the size of the launch.",
+          "baseline": "Established product marketing practice: launch tiering, where releases are sorted into levels that set the size of the launch",
           "upgrade": "Adds a two-axis scoring rubric (impact on existing customers, and power to win new buyers or change how the product is perceived), a fixed activity menu for each tier so scope is not renegotiated every time, a cap on top-tier launches per year, and a rule that the tier is set by the rubric at kickoff - not by whichever stakeholder asks loudest in the final week."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Write the Press Release First: Use a PR/FAQ to Test the Launch Story Before the Build",
           "level": "intermediate",
           "objective": "Draft a short future press release and FAQ for a planned product and use it to expose a weak launch story early.",
-          "baseline": "Colin Bryar and Bill Carr — Working Backwards: Amazon's PR/FAQ, a future press release and list of questions written before development to force clarity about the customer and the benefit.",
+          "baseline": "Colin Bryar and Bill Carr — Working Backwards: Amazon's PR/FAQ, a future press release and FAQ written before development",
           "upgrade": "Adapts the document for product marketers: adds a skeptical-buyer FAQ with the five hardest objections answered honestly, a what-we-are-not-claiming line, and a go or no-go test - if the headline needs more than one and, it is two launches or none. The finished PR/FAQ then becomes the message brief, so launch copy is derived from an agreed promise instead of from the feature list."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Internal Launch Before External Launch: The Readiness Scorecard That Prevents Launch-Day Chaos",
           "level": "intermediate",
           "objective": "Run a go or no-go review that confirms sales, support and success are ready before the public announcement.",
-          "baseline": "Established practice: the launch plan with a readiness review; and the software practice of separating the release of code from the launch announcement.",
+          "baseline": "Established launch practice: the launch plan with a readiness review before the announcement · Established software delivery practice: separating the release of code from the launch announcement",
           "upgrade": "Adds a red-amber-green scorecard with a named owner per function and concrete tests - for example, can a support agent answer the ten most likely customer questions, and can a salesperson explain who the release is not for. Uses the release-versus-launch separation as a decision rule: ship quietly when the product is ready, announce only when the organization is, and move the date rather than launch on red."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Beta and Early Access Programs That Produce Proof, Not Just Bug Reports",
           "level": "intermediate",
           "objective": "Design an early access program whose exit criteria include the evidence and customer stories the launch will need.",
-          "baseline": "Eric Ries — The Lean Startup: validated learning with early adopters; and Steve Blank — The Four Steps to the Epiphany: earlyvangelists, the early customers who have the problem badly enough to tolerate an unfinished product.",
+          "baseline": "Eric Ries — The Lean Startup: validated learning with early adopters · Steve Blank — The Four Steps to the Epiphany: earlyvangelists",
           "upgrade": "Designs the beta backwards from launch day. Adds recruiting criteria that match the target segment rather than the friendliest accounts, and exit criteria agreed up front: a usage threshold, at least one before-and-after result measured the same way, and a set number of participants who have given written permission to be quoted. States the honesty line: only real, permissioned, unedited-in-meaning customer statements are used."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Rolling Thunder: Stretch One Launch Day Into Eight Weeks of Momentum",
           "level": "intermediate",
           "objective": "Plan a sequence of launch waves, each with one message and one metric, and review results at 30 and 90 days.",
-          "baseline": "Established practice in technology marketing: the rolling thunder launch, a planned series of announcements and activities instead of a single launch day.",
+          "baseline": "Established technology marketing practice: the rolling thunder launch, a planned series of announcements instead of a single launch day",
           "upgrade": "Adds a wave calendar template - customer preview, launch day, proof wave with early results, objection wave, use-case wave - where each wave carries one message for one audience and one metric. Replaces launch-day reach as the success measure with adoption and pipeline at 30 and 90 days, and includes a short retrospective format that feeds the next launch's tiering decision."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Map the Real Competitive Set: Direct Rivals, Substitutes and Doing Nothing",
           "level": "intermediate",
           "objective": "Rank everything buyers choose instead of you by how often it appears in real deals and set an effort level for each.",
-          "baseline": "Clayton Christensen — Competing Against Luck: a product competes with anything a customer could hire for the same job, including workarounds and choosing nothing at all.",
+          "baseline": "Clayton Christensen — Competing Against Luck: a product competes with anything a customer could hire for the same job, including choosing nothing",
           "upgrade": "Adds a tiering rule driven by deal data instead of founder rivalry: count how often each alternative appears in recent won, lost and stalled opportunities, then assign a full battlecard, a one-page brief, or watch-only status. Makes do nothing, build it in-house, the spreadsheet and the general-purpose AI assistant named competitors with their own cards, since they often take more deals than any rival vendor."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Win/Loss Interviews: Learn Why Deals Were Really Decided",
           "level": "intermediate",
           "objective": "Run a small win/loss interview program and report findings in a form that changes product, messaging and sales decisions.",
-          "baseline": "Established practice: win/loss analysis, in which recent buyers and non-buyers are interviewed about how and why they decided.",
+          "baseline": "Established practice: win/loss analysis, interviewing recent buyers and non-buyers about how and why they decided",
           "upgrade": "Fixes the blind spot of relying on loss reasons typed into the CRM by the salesperson, which over-report price. Adds a neutral-interviewer rule, a five-question guide that reconstructs the decision in order, a fixed reason taxonomy (product gap, proof and trust, price and packaging, buying experience, no decision), and a quarterly one-page report that must end with one decision each for product, marketing and sales. Wins and no-decisions are interviewed too."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Build a Weekly Competitive Intelligence Habit From Public Sources - Ethically",
           "level": "intermediate",
           "objective": "Set up a 30-minute weekly routine that turns public competitor signals into a short digest with clear actions.",
-          "baseline": "Established practice: competitive intelligence gathered from public sources such as pricing pages, release notes, documentation, customer reviews, job postings and public statements.",
+          "baseline": "Established practice: competitive intelligence gathered from public sources such as pricing pages, release notes, reviews and job postings",
           "upgrade": "Adds a source list ranked by signal value, a so-what template (signal, implication, action, owner) and a cap of three items per digest so it is read. Draws the ethical line precisely: no false identities to obtain trials or pricing, no asking new hires for a former employer's confidential material, no passing on rumors as fact - and every claim about a competitor carries a source and a date."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Battlecards Reps Actually Use: One Page, Honest, Built for the Live Call",
           "level": "intermediate",
           "objective": "Write a one-page competitive battlecard that a salesperson can use mid-call and keep it current.",
-          "baseline": "Established practice in sales enablement: the competitive battlecard, a short reference that helps sellers handle a specific competitor.",
+          "baseline": "Established practice in sales enablement: the competitive battlecard, a short reference for handling a specific competitor",
           "upgrade": "Adds a strict format: where we win, where we lose (stated honestly), questions that help the buyer discover the difference themselves, the competitor's likely criticism of us with a truthful answer, and one proof point. Every card carries a review date and expires if not refreshed. Adds the measures that show it works: usage by reps and win rate in deals where that competitor appears."
         },
         {
@@ -192,7 +192,7 @@
           "title": "When a Competitor Makes a Move: A Decision Rule for Respond, Reframe or Ignore",
           "level": "intermediate",
           "objective": "Decide within a day whether a competitor's launch, price change or attack deserves a response, and what kind.",
-          "baseline": "Al Ries and Jack Trout — Marketing Warfare: the defensive principle that a market leader should block strong competitive moves, alongside the offensive, flanking and guerrilla postures for everyone else.",
+          "baseline": "Al Ries and Jack Trout — Marketing Warfare: the defensive principle that a leader should block strong competitive moves",
           "upgrade": "Fixes the blind spot that blocking every move drags you into the rival's frame and a feature-parity race. Adds three questions - is it showing up in live deals, does it attack our core differentiator or a segment we do not want, can we answer with proof within two weeks - that lead to respond, reframe or ignore. Includes a response kit template and the two numbers to watch afterwards: mention rate in deals and competitive win rate."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "The Sales Pitch Structure: Set Up the Market Before You Show the Product",
           "level": "intermediate",
           "objective": "Build a first-call pitch that frames the buyer's options before presenting differentiated value, and score it on real calls.",
-          "baseline": "April Dunford — Sales Pitch: a two-part structure with a setup (market insight, the alternatives with their trade-offs, the perfect world) and a follow-through (introduction, differentiated value, proof, objections, the ask).",
+          "baseline": "April Dunford — Sales Pitch: the setup and follow-through pitch structure",
           "upgrade": "Adds a call-review scorecard that checks each stage was present and how many minutes passed before the product appeared, plus branching by the alternative the buyer is actually considering. Updates the structure for buyers who never take a call: the same sequence compressed into a homepage and a two-minute video for self-serve evaluation."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Message by Buying Role: A Matrix for the User, the Budget Holder and the Gatekeeper",
           "level": "intermediate",
           "objective": "Create a role-by-role messaging matrix that keeps one core claim while changing the proof and the asset for each person in the decision.",
-          "baseline": "Robert Miller and Stephen Heiman — Strategic Selling: the buying influences in a complex sale (economic buyer, user buyer, technical buyer and coach).",
+          "baseline": "Robert Miller and Stephen Heiman — Strategic Selling: the buying influences in a complex sale",
           "upgrade": "Turns the roles into a matrix with four columns per role: what they are judged on, what they fear, the proof they need, and the one asset built for them. Adds the gatekeepers who now stall many deals - security, legal, procurement and AI governance - and a forwardable champion kit, because much of the selling happens in internal conversations no seller attends."
         },
         {
@@ -223,7 +223,7 @@
           "title": "The Enablement Content Audit: Map Every Asset to a Deal Stage and Retire the Rest",
           "level": "intermediate",
           "objective": "Audit sales content against deal stages and buyer questions, and cut the library down to what gets used.",
-          "baseline": "Established practice: mapping sales content to the stages of the buyer's journey so sellers have the right material at each step.",
+          "baseline": "Established sales-enablement practice: mapping sales content to the stages of the buyer's journey",
           "upgrade": "Adds an audit sheet with five fields per asset (deal stage, buyer question answered, last used, last updated, owner) and a keep, fix or retire decision. Sets a rule of one best asset per question per stage, a single place to find them, and a usage measure - which assets appear in deals that progress - so the library shrinks on purpose instead of growing by request."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Product Demos That Sell the Outcome: Open With the Result, Not the Login Screen",
           "level": "intermediate",
           "objective": "Restructure a product demo around the buyer's desired result and a small number of value moments tied to their stated problems.",
-          "baseline": "Peter Cohan — Great Demo!: do the last thing first, meaning show the end result the buyer wants at the start and then explain how it is produced only as far as they ask.",
+          "baseline": "Peter Cohan — Great Demo!: do the last thing first · April Dunford — Obviously Awesome and Sales Pitch: differentiated value",
           "upgrade": "Combines Cohan's order with April Dunford's differentiated value: limit the demo to three value moments, each linked to a problem named in discovery and to something alternatives cannot do. Adds storyboards for demos nobody presents live (interactive tours and short videos), a time-to-first-result target, and an honesty rule: real product, realistic data, and unreleased features clearly labelled as such."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Train, Practice, Certify: Make New Messaging Stick With Sales in 30 Days",
           "level": "intermediate",
           "objective": "Plan a 30-day rollout that gets sellers using new messaging on calls and measures whether they do.",
-          "baseline": "Hermann Ebbinghaus — the forgetting curve: new material fades quickly unless it is revisited at intervals; and the established sales-enablement practice of pitch certification.",
+          "baseline": "Hermann Ebbinghaus — the forgetting curve: memory fades quickly unless material is revisited · Established sales-enablement practice: pitch certification",
           "upgrade": "Replaces the single launch-training session with a sequence: a live walkthrough, a recorded practice pitch, manager scoring against a short rubric, and spaced refreshers in weeks one, two and four. Adds the adoption measure - the share of reviewed first calls that use the new setup - and a feedback loop so objections sellers hear in the field revise the messaging rather than quietly killing it."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Free Trial, Freemium or Demo: Choose With a Scored MOAT Test",
           "level": "intermediate",
           "objective": "Decide which entry model suits a product by scoring its market strategy, competitive conditions, audience and time to value.",
-          "baseline": "Wes Bush — Product-Led Growth: the MOAT framework (market strategy, ocean conditions, audience, time-to-value) for choosing between a free trial, a freemium model and a demo-led approach.",
+          "baseline": "Wes Bush — Product-Led Growth: the MOAT framework for choosing a free trial, freemium or demo",
           "upgrade": "Adds a scored version with a tie-breaker (time to value decides close calls), a cost check that compares the expense of serving a free user with the conversion rate needed to cover it, and hybrid options such as a time-limited full-access trial that drops to a free plan, or a sandbox demo. Lists the events that should trigger a re-test, such as a new segment or a large change in serving cost."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Draw the Free-to-Paid Line Where Value Is Proven, Not Where It Is Withheld",
           "level": "intermediate",
           "objective": "Decide which capabilities belong in a free experience and which should trigger an upgrade, without resorting to manipulative prompts.",
-          "baseline": "Claude Hopkins — Scientific Advertising: on samples, the product is its own best salesman when it reaches genuinely interested prospects; and Wes Bush — Product-Led Growth: deliver value before asking for payment.",
+          "baseline": "Claude Hopkins — Scientific Advertising: samples let the product sell itself when they reach interested prospects · Wes Bush — Product-Led Growth: deliver value before asking for payment",
           "upgrade": "Adds a classification rule: features that prove the core value stay free; features that scale it (volume, collaboration, administration and control) are paid. Places the upgrade prompt at the moment value has just been demonstrated, and states the line on dark patterns: no surprise locks on a user's own data, no hidden limits, easy downgrade. Tracks free-to-paid conversion and time to upgrade by signup cohort."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Product-Qualified Leads: Tell Sales Which Free Users Are Ready for a Conversation",
           "level": "intermediate",
           "objective": "Define a product-qualified lead for your product, validate the definition against past conversions, and set a handoff rule.",
-          "baseline": "Established practice in product-led growth: the product-qualified lead (PQL), a user or account whose behavior in the product signals readiness to buy.",
+          "baseline": "Established practice in product-led growth: the product-qualified lead, an account whose product behavior signals readiness to buy",
           "upgrade": "Adds a three-part definition template - customer fit, a usage threshold tied to the product's core value, and an intent signal such as hitting a limit, inviting colleagues or viewing plans - and a backtest: apply the definition to past accounts and see whether it separates those who paid from those who did not. Includes a helpful-first outreach script and a monthly review of false positives."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Packaging Input: Use Leaders, Fillers and Killers to Decide What Goes in Each Plan",
           "level": "intermediate",
           "objective": "Bring buyer evidence to packaging decisions and give every plan a clear reason to exist and a clear reason to upgrade.",
-          "baseline": "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: classifying features as leaders, fillers and killers when building bundles, so a bundle is not weakened by features some buyers actively do not want.",
+          "baseline": "Madhavan Ramanujam and Georg Tacke — Monetizing Innovation: leaders, fillers and killers in bundle design",
           "upgrade": "Defines product marketing's contribution to packaging: a feature-by-segment demand table built from win/loss interviews and usage data rather than internal opinion. Adds three rules - name plans for the buyer they serve, write one reason-to-upgrade sentence per plan before anything is priced, and move killer features to add-ons - and a low-cost check: walk the draft through ten sales conversations before it reaches the pricing page."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Land and Expand: Turn One Team's Adoption Into a Company-Wide Deal",
           "level": "advanced",
           "objective": "Plan how usage spreads from a first team to the wider organization and when to bring in sales and executive-level proof.",
-          "baseline": "Established practice in software go-to-market: land and expand, where a small initial purchase or free team grows into a larger account over time.",
+          "baseline": "Established practice in software go-to-market: land and expand, growing a small initial purchase into a larger account · Geoffrey Moore — Crossing the Chasm: the whole product a mainstream buyer needs around the core product",
           "upgrade": "Adds an expansion map with four parts: the spread mechanic (invites, shared outputs, integrations), the champion kit (an internal business case and security answers), usage thresholds that trigger sales involvement, and the whole-product gaps an enterprise buyer will raise. Fixes the blind spot that bottom-up adoption stalls at procurement and security, and names the measures: seats or usage per account over time and net revenue retention."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Rogers' Five Factors: Diagnose Why a Good Feature Is Not Being Adopted",
           "level": "intermediate",
           "objective": "Score a product or feature on the five attributes that drive adoption and choose an intervention for the weakest one.",
-          "baseline": "Everett Rogers — Diffusion of Innovations: five perceived attributes that influence how quickly an innovation is adopted (relative advantage, compatibility, complexity, trialability and observability).",
+          "baseline": "Everett Rogers — Diffusion of Innovations: the five perceived attributes of an innovation",
           "upgrade": "Turns the attributes into a 1-5 scoring sheet completed from the user's point of view with evidence from support tickets and interviews, plus a fix-the-lowest rule and a menu of interventions per attribute - for example sample data or a sandbox for trialability, and shareable outputs for observability. Shows how to separate a marketing problem from a product problem before spending on promotion."
         },
         {
@@ -309,7 +309,7 @@
           "title": "The Feature Adoption Funnel: Measure Aware, Tried and Repeated - Then Fix the Leak",
           "level": "intermediate",
           "objective": "Measure adoption of a single feature in stages and match the intervention to the stage where users drop out.",
-          "baseline": "Established practice in product analytics: the feature adoption funnel, which tracks how many users are exposed to a feature, try it, and use it again.",
+          "baseline": "Established practice in product analytics: the feature adoption funnel of exposed, tried and repeated use",
           "upgrade": "Adds a relevant-audience denominator (only users for whom the feature solves a current problem), comparison against your own previous launches rather than borrowed industry benchmarks, and a matched fix per leak: placement and timing of announcements for awareness, guided first use for trial, use-case education for repeat. Sets reviews at 30, 60 and 90 days with an owner for each stage."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Forces of Progress: Market the Switch, Not Just the Product",
           "level": "advanced",
           "objective": "Build a switching campaign with assets that address what pushes buyers away from the old way and what holds them back from the new one.",
-          "baseline": "Bob Moesta — Demand-Side Sales 101: the four forces of progress acting on a buyer (the push of the current situation, the pull of the new solution, anxiety about the new, and the habit of the present).",
+          "baseline": "Bob Moesta — Demand-Side Sales 101: the four forces of progress",
           "upgrade": "Converts the four forces into a campaign brief with one asset per force: a cost-of-staying estimate for push, outcome proof for pull, migration help and clear guarantees for anxiety, and side-by-side workflow mapping for habit. Adds a switching-cost inventory so the heaviest cost is tackled first, and the measures that show progress: evaluation-to-switch rate and time to complete migration."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Announce to Existing Customers First: Relevance-Based In-Product and Lifecycle Messages",
           "level": "advanced",
           "objective": "Plan feature announcements to existing customers by segment and moment of need, and measure whether they drive first use.",
-          "baseline": "Established practice in customer marketing: release notes, in-product announcements and customer emails that tell existing users what is new.",
+          "baseline": "Established practice in customer marketing: release notes, in-product announcements and customer emails about what is new",
           "upgrade": "Replaces the announce-everything-to-everyone blast with a targeting rule (role, plan and prior behavior), a contextual trigger that shows the message when the user meets the problem the feature solves, and a frequency cap. Release notes are rewritten outcome-first. Adds a simple holdout comparison - first use within two weeks among users who saw the message versus a small group who did not."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Sunsets, Migrations and Plan Changes: Communicate Bad News Without Losing Trust",
           "level": "advanced",
           "objective": "Write a communication plan for retiring a feature or changing a plan that protects customer trust and limits churn.",
-          "baseline": "Established practice: end-of-life and migration communication plans that give customers notice, reasons and a path forward.",
+          "baseline": "Established practice: end-of-life and migration communication plans that give customers notice, reasons and a path forward",
           "upgrade": "Adds a message template in a fixed order - what changes, for whom, by when, what you need to do, what we will do for you - a three-touch notice timeline, and segmentation by how badly each customer is affected so the hardest-hit hear from a person. States the trust rule: no burying the change in a long update, and an honest reason. Tracks migration completion, support volume and churn in the affected group."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Product Marketing Metrics: Prove Your Impact Without Claiming Other Teams' Numbers",
           "level": "advanced",
           "objective": "Choose a small set of product marketing measures that separate what you own from what you influence, and report them credibly.",
-          "baseline": "John Doerr — Measure What Matters: objectives and key results, the goal-setting method developed by Andy Grove at Intel, pairing a qualitative objective with a few measurable results.",
+          "baseline": "John Doerr — Measure What Matters: objectives and key results · Andy Grove — the goal-setting method he developed at Intel, which Doerr later popularized",
           "upgrade": "Adds a metric tree specific to product marketing: owned leading measures (message playback score from tests, share of calls using the pitch, feature adoption at 30 days, win rate against named competitors) beneath shared lagging results (pipeline, overall win rate, revenue). Every number is labelled own or influence, the list is capped at four, and a one-page quarterly report template states what changed and what was decided because of it."
         },
         {
@@ -356,7 +356,7 @@
           "title": "The Sales Learning Curve: Do Not Scale a Go-To-Market Motion That Is Not Repeatable Yet",
           "level": "advanced",
           "objective": "Judge whether a go-to-market motion is repeatable enough to add budget and people, using criteria set in advance.",
-          "baseline": "Mark Leslie and Charles Holloway — The Sales Learning Curve (Harvard Business Review): a new product needs a learning period before sales capacity is scaled, and hiring ahead of that learning wastes money.",
+          "baseline": "Mark Leslie and Charles Holloway — The Sales Learning Curve (Harvard Business Review): learn how to sell a new product before scaling the sales force",
           "upgrade": "Adds a repeatability gate with pass criteria decided before the data arrives: a set number of deals won by people other than the founder, using the same pitch for the same segment, with a consistent cycle length and no custom product work. Defines product marketing's job in the learning phase - writing the playbook as it is discovered - and applies the same gate to self-serve motions, new segments and new regions."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Buyers Decide Before They Call: Build the Evaluation Kit for Self-Directed and AI-Assisted Research",
           "level": "advanced",
           "objective": "Assemble the public materials a buying group needs to evaluate, compare and justify a purchase without a salesperson.",
-          "baseline": "Nicholas Toman, Brent Adamson and Cristina Gomez — The New Sales Imperative (Harvard Business Review): buying has become harder for customers, so suppliers win by making the purchase easier to complete; Adamson's later work at Gartner calls this buyer enablement.",
+          "baseline": "Nicholas Toman, Brent Adamson and Cristina Gomez — The New Sales Imperative (Harvard Business Review): make buying easier, not just selling better · Gartner research associated with Brent Adamson — buyer enablement: help customers complete the tasks of buying",
           "upgrade": "Updates the idea for buyers who research through peers, review sites and AI assistants before any contact. Adds an evaluation kit checklist - plain pricing logic, an honest comparison page that says when a rival is the better fit, security and implementation answers, a business case template - and a consistency audit: check that your site, documentation and third-party profiles state the same facts, since assistants and reviewers summarize whatever they find."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Kano Decay: Refresh Your Messaging When Yesterday's Differentiator Becomes Table Stakes",
           "level": "advanced",
           "objective": "Audit current differentiators, reclassify those buyers now expect, and decide what replaces them at the top of the message.",
-          "baseline": "Noriaki Kano — the Kano model: product attributes are must-be, performance or attractive, and attributes that once delighted customers become expected over time.",
+          "baseline": "Noriaki Kano — the Kano model: must-be, performance and attractive attributes, and the drift of attractive attributes toward expected ones",
           "upgrade": "Adds a quarterly differentiator audit: for each headline claim, check competitor parity and listen for the phrase everyone has that in sales calls and win/loss interviews. Claims that have decayed move down to a checklist or requirements page; a new lead claim is promoted only if it has proof. Updated for AI features, which can go from novel to expected within months, with trigger events that force an early review."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Marketing AI Features Honestly: Sell the Job Done, Show the Limits, Earn the Trust",
           "level": "advanced",
           "objective": "Write claims and design demos for AI-powered capabilities that are specific, verifiable and candid about limitations.",
-          "baseline": "Theodore Levitt — Marketing Intangible Products and Product Intangibles (Harvard Business Review): when buyers cannot inspect a product in advance they are buying a promise, so the marketer's task is to make that promise tangible.",
+          "baseline": "Theodore Levitt — Marketing Intangible Products and Product Intangibles (Harvard Business Review): buyers of what cannot be inspected in advance are buying a promise",
           "upgrade": "Adapts Levitt's point to products whose output varies from run to run. Adds a four-part claim rubric - what it does, on which inputs, how reliably under which conditions, and what human review is still needed - plus demos run on unscripted inputs and a published list of known limits. Replaces AI-powered as a benefit with the job completed, notes that unsupported AI claims draw regulatory attention in several countries (educational, not legal advice), and tracks repeat use after trial as the trust measure."
         }
       ]

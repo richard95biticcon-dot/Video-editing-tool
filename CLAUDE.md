@@ -126,63 +126,50 @@ Each is a default export. `apps/web/src/platform/index.ts` additionally exports 
 
 ## Server conventions (as built)
 
-This section describes the server foundation exactly as it exists in `apps/server`. Every example is taken from
-code that runs in the test suite: the complete example module is `apps/server/test/module-example.test.ts`
-(migration, routes, guards, events, settings, stats, seed and tests in one file) — read it once before you start.
+What exists in `apps/server` today, checked by the server's test suite and by running the built bundle. Every
+example is taken from code that runs in the tests:
 
-### Where things are, and what you may edit
+- `apps/server/test/module-example.test.ts` — a complete module (migrations, routes, guards, events, realtime,
+  settings, stats, seed) with its tests. Read it once before you start.
+- `apps/server/test/extension-points.test.ts` — one small test per extension point. If one fails, the core is
+  broken: fix the core, not the test.
+
+### Files and rules
 
 ```
-apps/server/src/app.ts            createApp(options) -> { app, ctx, close }        (core, do not edit)
-apps/server/src/main.ts           startServer(options), signal handling           (core, do not edit)
-apps/server/src/core/**           everything below                                (core, do not edit)
+apps/server/src/app.ts            createApp(options) -> { app, ctx, close }            core, do not edit
+apps/server/src/main.ts           startServer(options), signals, .env                  core, do not edit
+apps/server/src/core/**           everything below                                     core, do not edit
 apps/server/src/core/index.ts     the ONE import path for modules
 apps/server/src/modules/index.ts  registry: learning, community, messaging, gamification, ai, billing, admin
-apps/server/src/modules/<name>/   YOUR directory: index.ts (default export) + any other files and tests
+apps/server/src/modules/<name>/   YOURS: index.ts (default export) plus any other files and *.test.ts
 apps/server/src/testing.ts        createTestApp(), FIXTURE, TEST_PASSWORD
-apps/server/test/fixtures/content the fixture library used by every test (2 tracks, 6 valid lessons, 1 broken file)
-packages/shared/src/<feature>.ts  your API contract (types + zod schemas), imported as '@guild/shared/<feature>'
+apps/server/test/fixtures/content the fixture library for tests: 2 tracks, 6 valid lessons, 1 broken file
+packages/shared/src/<feature>.ts  YOUR contract (types + zod schemas), imported as '@guild/shared/<feature>'
 ```
 
-- Replace the stub in `src/modules/<name>/index.ts`. The registry already imports it: never edit
-  `src/modules/index.ts`, `src/app.ts` or anything in `src/core/`.
-- Import core things only from `'../../core/index.ts'` (relative imports carry the `.ts` extension), contracts from
-  `'@guild/shared'` / `'@guild/shared/<feature>'`. Never import another module's directory.
-- Routes live under `/api/<name>/...` (short aliases such as `/api/tracks` are fine for your own resources). Tables that
-  could clash are prefixed with the module name. Realtime message types are `<name>.<event>`. Setting keys, rate limit
-  names and stats groups start with `<name>.` / are `<name>`.
-- New npm packages must be pure JavaScript (the bundle has no `node_modules` at runtime; `build.mjs` fails if a
-  package cannot be bundled). `@anthropic-ai/sdk` bundles fine.
-
-Commands (run from `apps/server`, or from the root with `-w @guild/server`):
+- Each of the seven modules is a stub today (`defineModule({ name, migrations: [], register() {} })`). Replace
+  the contents of `src/modules/<name>/index.ts`; the registry already imports it.
+- Import core things only from `'../../core/index.ts'` (relative imports carry the `.ts` extension) and
+  contracts from `'@guild/shared'` / `'@guild/shared/<feature>'`. Never import another module's directory.
+- Namespacing: routes under `/api/<name>/...` (a short alias such as `/api/tracks` is fine for your own
+  resource), tables prefixed with the module name where a clash is possible, realtime types `<name>.<event>`,
+  setting keys and rate limit names `<name>.<what>`, one stats group called `<name>`.
+- New npm packages must be pure JavaScript: `build.mjs` bundles everything into `dist/server.mjs` and fails if
+  a package cannot be bundled. `@anthropic-ai/sdk` is installed and bundles.
 
 ```bash
-npx tsc --noEmit -p apps/server                 # typecheck (from the repo root)
-cd apps/server && npx vitest run                # all server tests
+npx tsc --noEmit -p apps/server                         # typecheck (from the repo root)
+cd apps/server && npx vitest run                        # all server tests
 cd apps/server && npx vitest run src/modules/learning   # one module's tests
-node apps/server/build.mjs                      # bundle to apps/server/dist/server.mjs
-npm run seed                                    # demo members + every module's seed hook (never in production)
+node apps/server/build.mjs                              # bundle to apps/server/dist/server.mjs
+npm run seed                                            # demo members + every module's seed (never in production)
 ```
 
-### The module contract
+### A module
 
 ```ts
-// apps/server/src/core/module.ts
-export interface ServerModule {
-  name: string;                          // lowercase letters/digits, unique, e.g. "learning"
-  migrations: Migration[];               // append-only, ids "<name>-NNN-<what>"
-  register(app: App, ctx: Ctx): void;    // synchronous; called once, after ALL migrations have run
-  seed?(ctx: Ctx): void | Promise<void>; // demo data for `npm run seed`; must be safe to run twice
-}
-```
-
-Start-up order: core migrations, then each module's migrations in registry order, then the core routes, then
-each module's `register` in registry order, then static hosting. A module that throws in `register` (or has a bad
-migration) stops the server with a message naming it — so keep `register` free of I/O beyond SQL.
-
-A module file looks like this (from the example module; a real one imports from `'../../core/index.ts'`):
-
-```ts
+// apps/server/src/modules/bookmarks/index.ts
 import { type Page, canAccessLesson, requiredTierForLesson } from '@guild/shared';
 import { z } from 'zod';
 import {
@@ -191,72 +178,65 @@ import {
 } from '../../core/index.ts';
 
 export default defineModule({
-  name: 'bookmarks',
-  migrations: [/* see "Migrations" */],
-  register(app, ctx) {
+  name: 'bookmarks',                    // lowercase letters and digits, unique
+  migrations: [/* "How to add a migration" */],
+  register(app, ctx) {                  // synchronous; called once, after ALL migrations have run
     const { db, bus, content, realtime, users } = ctx;
     const log = ctx.log.child('bookmarks');
-    /* routes, bus.on(...), ctx.stats.register(...), ctx.features.set(...) */
+    /* routes, bus.on(...), ctx.stats.register(...), ctx.features.set(...), ctx.registrationGuards.push(...) */
   },
-  seed(ctx) {
-    /* INSERT OR IGNORE demo rows */
-  },
+  seed(ctx) {/* optional demo data, "How to add seed data" */},
 });
 ```
 
-### ctx — what every module receives
+Start-up order: core migrations, each module's migrations in registry order, core routes, each module's
+`register` in registry order, static hosting. A bad migration or a `register` that throws stops the server with
+a message naming the module, so do nothing in `register` beyond SQL and wiring.
+
+### ctx
 
 | Member | What it is |
 | --- | --- |
-| `ctx.config` | Resolved configuration (`Config` in `core/config.ts`): `env`, `isProduction`, `version`, `port`, `host`, `dataDir`, `databasePath`, `contentDir`, `webDist`, `appSecret` (never log it), `publicUrl`, `corsOrigins`, `registration`, `adminEmail`, `anthropicApiKey` (`string \| null`), `stripe` (`secretKey`, `webhookSecret`, `publishableKey`, `prices.{proMonthly,proYearly,eliteMonthly,eliteYearly}`, each `string \| null`), `standalone`, `cookieSecure`, `trustProxy`, `bodyLimitBytes`, `rateLimits`, `scryptCost`, `logLevel`. |
-| `ctx.db` | SQLite helpers (below). |
-| `ctx.log` | `debug / info / warn / error(message, fields?)` and `child(scope)`. Use `ctx.log.child('<name>')`. Pass errors as `{ error: err }`. Never log secrets. |
-| `ctx.bus` | Typed domain events: `on(event, handler) -> unsubscribe`, `emit(event, payload)`, `settled()` (tests). |
-| `ctx.realtime` | `publish(userId, message)`, `publishMany(userIds, message)`, `broadcast(message, filter?)`, `isOnline(userId)`, `onlineUserIds()`, `connectionCount()`, `disconnect(userId)`, `disconnectAll()`. A message is `{ type, data }` (`RealtimeMessage`). |
+| `ctx.db` | SQLite: `get<T>(sql, ...params)` first row or `undefined`, `all<T>` every row, `run` → `{ changes, lastInsertRowid }`, `exec(sql)` for DDL, `transaction(() => T)`, `raw` (the `DatabaseSync`). |
+| `ctx.users` | Members: lookups, API shapes, updates, tier and AI credits (below). |
+| `ctx.auth` | `createUser(input)` (what registration does, emits `user.registered`), `createSession(userId, meta?)` → `{ token, session }`, `resolveToken`, `revokeSession(id)`, `revokeSessions(userId, exceptSessionId?)`, `verifyPassword(userId, password)`, `setPassword(userId, password, keepSessionId?)`. |
+| `ctx.bus` | Typed domain events: `on(event, handler)` → unsubscribe, `emit(event, payload)`, `settled()`. |
+| `ctx.realtime` | `publish(userId, message)`, `publishMany(userIds, message)`, `broadcast(message, filter?)`, `isOnline(userId)`, `onlineUserIds()`, `connectionCount()`, `disconnect(userId)`, `disconnectAll()`. A message is `{ type, data }`. |
 | `ctx.content` | The validated lesson library in memory (below). |
-| `ctx.settings` | Key/value JSON store: `get<T>(key, fallback?)`, `set(key, value)`, `delete(key)`, `has(key)`, `define(key, zodSchema, fallback) -> { key, get(), set(value), reset() }`. |
-| `ctx.secrets` | `encrypt(plaintext)` / `decrypt(sealed)` / `tryDecrypt(sealed)` (AES-256-GCM keyed from `APP_SECRET`), `mask(secret)` for display (`"sk-ant-…1234"`), `sign(value)` / `verify(value, signature)` (HMAC). |
-| `ctx.users` | Members (below). |
-| `ctx.auth` | `createUser(input)`, `createSession(userId, meta?) -> { token, session }`, `resolveToken(token, via)`, `revokeSession(id)`, `revokeSessions(userId, exceptSessionId?)`, `verifyPassword(userId, password)`, `setPassword(userId, password, keepSessionId?)`. |
-| `ctx.features` | Flags shown in `GET /api/config`: `set('ai' \| 'billing', boolean \| (() => boolean))`, `get(name)`, `all()`. Pass a function when the answer changes at runtime. |
-| `ctx.registration` | `mode()` (`'open' \| 'invite' \| 'closed'`), `setMode(mode \| null)` (admin override, stored in settings; `null` returns to the configured default), `guards`. |
-| `ctx.registrationGuards` | The same array as `ctx.registration.guards`. Push a function that may reject a sign-up (below). |
-| `ctx.stats` | `register(name, () => Record<string, number>)` (throws if the name is taken), `collect()`, `names()`. The core registers `members` and `library`. |
-| `ctx.rateLimit(options)` | Sliding-window middleware: `{ name, limit, windowMs, key?, message? }`. Keyed by member id, or client address when signed out. |
-| `ctx.rateLimiter(options)` | The same limiter without the middleware: `{ name, limit, windowMs } -> { take(key) -> { allowed, remaining, retryAfterSeconds }, reset(key) }`; throw `rateLimited(decision, message?)`. |
-| `ctx.csp` | `allow(directive, ...sources)` extends the web app's Content-Security-Policy (for example `ctx.csp.allow('script-src', 'https://js.stripe.com')`). |
-| `ctx.onClose(hook)` | Cleanup (timers, connections) when the app closes. Every `setInterval` you start needs one, and should be `.unref()`ed. |
+| `ctx.settings` | JSON key/value store in the database: `get<T>(key, fallback?)`, `set`, `delete`, `has`, and `define(key, zodSchema, fallback)` → `{ key, get(), set(value), reset() }`. |
+| `ctx.secrets` | `encrypt(plaintext)` / `decrypt(sealed)` / `tryDecrypt(sealed)` (AES-256-GCM keyed from `APP_SECRET`), `mask(secret)` → `"sk-ant-…6789"`, `sign(value)` / `verify(value, signature)` (HMAC). |
+| `ctx.features` | Flags in `GET /api/config`: `set('ai' \| 'billing', boolean \| (() => boolean))`, `get(name)`, `all()`. Both are `false` until a module sets them. |
+| `ctx.registration` | `mode()` → `'open' \| 'invite' \| 'closed'`, `setMode(mode \| null)` (an admin override kept in settings; `null` returns to the configured default), `guards`. |
+| `ctx.registrationGuards` | The same array as `ctx.registration.guards`. |
+| `ctx.stats` | `register(group, () => Record<string, number>)` (a taken name throws), `collect()`, `names()`. The core registers `members` and `library`. |
+| `ctx.rateLimit(options)` | Middleware: `{ name, limit, windowMs, key?, message? }`, keyed by member id, or by client address when signed out. |
+| `ctx.rateLimiter(options)` | The limiter without the middleware: `{ name, limit, windowMs }` → `{ take(key), reset(key) }`; `take` returns `{ allowed, remaining, retryAfterSeconds }`; refuse with `throw rateLimited(decision, message?)`. |
+| `ctx.csp` | `allow(directive, ...sources)` extends the web app's Content-Security-Policy, e.g. `ctx.csp.allow('script-src', 'https://js.stripe.com')`. |
+| `ctx.log` | `debug / info / warn / error(message, fields?)`, `child(scope)`. Pass errors as `{ error: err }`. Never log secrets. |
+| `ctx.config` | Resolved configuration (`Config` in `core/config.ts`): `env`, `isProduction`, `version`, `publicUrl`, `dataDir`, `contentDir`, `registration`, `adminEmail`, `anthropicApiKey` (`string \| null`), `stripe` (`secretKey`, `webhookSecret`, `publishableKey`, `prices.{proMonthly,proYearly,eliteMonthly,eliteYearly}`, each `string \| null`), `standalone`, and the rest. `appSecret` is in there: never log or return it. |
+| `ctx.onClose(hook)` | Cleanup when the app closes. Every `setInterval` you start needs one and should be `.unref()`ed. |
 
-Rate limit names are unique per app (defining one twice throws), so create each limiter once inside `register`, not
-per request. Limits are in memory and are switched off in tests unless you pass `createTestApp({ rateLimits: true })`.
+Rate limit names are unique per app (defining one twice throws): create each limiter once inside `register`,
+never per request. Limits live in memory, and are off in tests unless you pass `createTestApp({ rateLimits: true })`.
 
-#### ctx.db
-
-```ts
-db.get<T>(sql, ...params): T | undefined      // first row
-db.all<T>(sql, ...params): T[]                // every row
-db.run(sql, ...params): { changes, lastInsertRowid }
-db.exec(sql): void                            // several statements, no parameters (DDL)
-db.transaction(() => T): T                    // commits on return, rolls back on throw; nests as savepoints
-db.raw                                        // the node:sqlite DatabaseSync, if the helpers are not enough
-```
+Database rules:
 
 - Parameters are positional (`?`) or one object of named parameters (`:name` in SQL, `{ name }` in the object).
-  A key the statement does not use is an error ("Unknown named parameter"); a parameter missing from the object
-  is bound as `NULL`. Booleans are stored as `0/1`, `undefined` as `NULL`.
-- `node:sqlite` is synchronous. **Never `await` inside `db.transaction`** (it throws if the callback returns a
-  promise): do the async work first (an API call, password hashing), then write.
-- The database runs in WAL mode with foreign keys on and a 5 s busy timeout. FTS5 is available.
-- Columns are `snake_case`, API fields `camelCase`: map rows explicitly. Timestamps are ISO-8601 UTC strings from
-  `nowIso()` / `isoFromNow(ms)`. Ids are `newId()`: 26 lowercase characters that sort by creation time and are
-  strictly increasing within the process, so `ORDER BY id DESC` is "newest first" and ids make good cursors.
-  `newId(timestampMs)` backdates an id (seeding history). `randomToken(bytes?)` and `sha256Hex(value)` are there
-  for tokens: store only the hash.
-- `users.id` is the foreign key target: `user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE`.
-  Read member columns through `ctx.users`, never `SELECT * FROM users` (it holds the password hash); when you must
-  join, select `USER_COLUMNS`-style explicit columns.
+  A key the statement does not use is an error; a named parameter missing from the object is bound as `NULL`.
+  Booleans are stored as `0/1`, `undefined` as `NULL`.
+- `node:sqlite` is synchronous. **Never `await` inside `db.transaction`** (a callback that returns a promise
+  throws): do the async work first (an API call, password hashing), then write. Nested calls are savepoints.
+- WAL mode, foreign keys on, 5 s busy timeout. FTS5 is available.
+- Columns are `snake_case`, API fields `camelCase`: map rows explicitly. Timestamps are ISO-8601 UTC strings
+  from `nowIso()` / `isoFromNow(ms)`.
+- Ids are `newId()`: 26 lowercase characters, sortable by creation time and strictly increasing within the
+  process, so `ORDER BY id DESC` is "newest first" and an id is a good cursor. `newId(timestampMs)` backdates an
+  id (seeding history). For tokens use `randomToken(bytes?)` and store only `sha256Hex(token)`.
+- Reference members with `user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE`. Read member data
+  through `ctx.users`; never `SELECT * FROM users` (it holds the password hash). In a join, select the columns
+  you need by name (`USER_COLUMNS` lists the safe ones). Do not alter `users`, `sessions` or `settings`.
 
-### How to write a migration
+### How to add a migration
 
 ```ts
 migrations: [
@@ -285,24 +265,22 @@ migrations: [
 ],
 ```
 
-- The id must match `<module name>-<3 digits>-<kebab-name>` and start with your module's name; give exactly one of
-  `sql` (one or more statements) or `up(db)`. Each migration runs once, in its own transaction, in array order, and
-  is recorded in `_migrations`. A failing migration is rolled back and stops start-up with its id in the message.
+- The id is `<module name>-<3 digits>-<kebab-name>`; give exactly one of `sql` (one or more statements) or
+  `up(db)`. Anything else stops start-up with a message.
+- Each migration runs once, in its own transaction, in array order, and is recorded in `_migrations`. A failing
+  one is rolled back and stops start-up with its id in the message.
 - Editing a migration that was already applied changes nothing (the server logs a warning): append a new one.
   While developing, delete `data/` to start from an empty database.
-- Core tables you can reference: `users` (`id, email, handle, name, headline, bio, avatar_url, role, tier, xp, level,
-  streak, onboarded, onboarded_at, business, settings, ai_credits, status, created_at, updated_at, last_seen_at`),
-  `sessions`, `settings`. Do not alter them from a module.
 
-### How to write a route
+### How to add a route
 
-Every `/api` response is the envelope. Return `ok(c, data, status?)`; throw `AppError` for every expected failure.
-The session is already resolved for every `/api` request, and unknown paths, malformed JSON, oversized bodies and
-unexpected errors are turned into envelopes for you (unexpected errors are logged and answered with `internal`,
-without details).
+Every `/api` response is the envelope. Return `ok(c, data, status?)`; throw `AppError` for every expected
+failure. The session is already resolved for every `/api` request. Unknown paths, malformed JSON, oversized
+bodies and unexpected errors become envelopes by themselves (unexpected errors are logged and answered with
+`internal`, without details).
 
 ```ts
-const CreateBookmarkSchema = z.object({
+const CreateBookmarkSchema = z.object({          // in a real module: packages/shared/src/bookmarks.ts
   lessonId: z.string().min(3).max(200),
   note: z.string().trim().max(500).default(''),
 });
@@ -331,11 +309,8 @@ app.post(
     return ok(c, bookmark, 201);
   },
 );
-```
 
-A list endpoint with cursor pagination (`Page<T>` from `@guild/shared`; `?limit=` 1-100, default 20):
-
-```ts
+// A list with cursor pagination: Page<T> from '@guild/shared'; ?limit= is 1-100, default 20.
 app.get('/api/bookmarks', requireAuth, (c) => {
   const me = authUser(c);
   const query = parseQuery(c, PageQuerySchema);
@@ -345,10 +320,7 @@ app.get('/api/bookmarks', requireAuth, (c) => {
     `SELECT id, user_id, lesson_id, note, created_at FROM bookmarks
       WHERE user_id = ? AND (? IS NULL OR id < ?)
       ORDER BY id DESC LIMIT ?`,
-    me.id,
-    before,
-    before,
-    query.limit + 1,
+    me.id, before, before, query.limit + 1,
   );
   const page = toPage(rows, query.limit, (last) => ({ id: last.id }));
   const body: Page<Bookmark> = { items: page.items.map((row) => toBookmark(ctx, row)), nextCursor: page.nextCursor };
@@ -364,13 +336,18 @@ app.delete('/api/bookmarks/:id', requireAuth, (c) => {
 });
 ```
 
-Validation helpers (all throw `bad_request` with `details: { path, message, code }[]`, one entry per field, which
-the web forms show next to the fields): `parseBody(c, schema)` (async; an empty body reads as `{}`),
-`parseQuery(c, schema)` (repeated keys arrive as arrays; extend `PageQuerySchema` with your filters and use
-`z.coerce` for numbers), `parseParams(c, schema)`, `validate(schema, value)`, `readJson(c)` (the raw body).
-A sub-app also works: `const sub = new Hono<AppEnv>(); ...; app.route('/api/<name>', sub)`.
+- Validation: `parseBody(c, schema)` (async; an empty body reads as `{}`), `parseQuery(c, schema)` (repeated keys
+  arrive as arrays; extend `PageQuerySchema` with your filters and use `z.coerce` for numbers),
+  `parseParams(c, schema)`, `validate(schema, value)`, `readJson(c)` (the raw body). A failure is a
+  `bad_request` whose `details` is `{ path, message, code }[]`, one entry per field; the web forms show them
+  next to the fields, so give your schemas messages a member can read (`z.string().min(1, 'Enter a title')`).
+- A sub-app works too: `const sub = new Hono<AppEnv>(); ...; app.route('/api/<name>', sub)`.
+- Applied to every route already: bodies up to 1 MB (`BODY_LIMIT_BYTES`), compression, CORS with credentials
+  for `PUBLIC_URL`, `CORS_ORIGINS`, the native shells (`capacitor://localhost`, `http://localhost`,
+  `https://localhost`, `app://guild`) and, outside production, the Vite dev server; `Cache-Control: no-store`
+  unless you set your own; nosniff, referrer policy and frame-ancestors headers.
 
-Errors and their HTTP status:
+Errors and their HTTP status. Messages are shown to members: write them as plain sentences.
 
 | Throw | code | status |
 | --- | --- | --- |
@@ -386,11 +363,11 @@ Errors and their HTTP status:
 | `new AppError('ai_error', message)` | `ai_error` | 502 |
 | anything else that is thrown | `internal` | 500 |
 
-`new AppError(code, message, details?, headers?)` is the general form. Messages are shown to members: write them
-as plain sentences.
+`new AppError(code, message, details?, headers?)` is the general form.
 
-Streamed answers (the AI coach) authorize and validate first, then stream; compression skips event streams and
-the security headers still apply:
+A streamed answer authorizes and validates first, then streams. Compression skips event streams and the
+security headers still apply. Once the stream has started the status is already 200: report a late failure as
+a final `event: error` with `{ code, message }` (the web client throws it as an `ApiError`), not by throwing.
 
 ```ts
 import { streamSSE } from 'hono/streaming';
@@ -404,14 +381,6 @@ app.post('/api/probe/stream', requireAuth, async (c) => {
 });
 ```
 
-Once the stream has started the status is already 200: report a late failure as a final event (for example
-`event: error` with `{ code, message }`), not by throwing.
-
-Request limits and security that already apply to your routes: bodies up to 1 MB (`BODY_LIMIT_BYTES`); CORS with
-credentials for `PUBLIC_URL`, `CORS_ORIGINS`, the native shells (`capacitor://localhost`, `http://localhost`,
-`https://localhost`, `app://guild`) and, outside production, the Vite dev server; `Cache-Control: no-store` on
-API responses unless you set your own; nosniff, referrer policy and frame-ancestors headers everywhere.
-
 ### How to guard a route
 
 ```ts
@@ -423,21 +392,20 @@ app.get('/api/probe/pro', requireTier('pro'), (c) => ok(c, { tier: authUser(c).t
 
 - `requireAuth` → 401 `unauthorized` for visitors. `requireRole(role)` → 401, or 403 `forbidden` below the role
   (`member < moderator < admin`). `requireTier(tier)` → 401, or 402 `upgrade_required` with
-  `details: { requiredTier }` below the tier (`free < pro < elite`). `requireRole` and `requireTier` include
-  `requireAuth`.
-- Inside a handler: `authUser(c)` returns the signed-in `User` (throws `unauthorized`), `maybeUser(c)` returns
-  `User | null`, `c.get('session')` is `{ id, userId, via: 'cookie' | 'bearer', expiresAt } | null`, and
-  `c.get('clientIp')` is the client address. `optionalAuth` only documents that visitors are welcome.
+  `details: { requiredTier }` below the tier (`free < pro < elite`). Both include `requireAuth`.
+- In a handler: `authUser(c)` is the signed-in `User` (throws `unauthorized`), `maybeUser(c)` is `User | null`,
+  `c.get('session')` is `{ id, userId, via: 'cookie' | 'bearer', expiresAt } | null`, `c.get('clientIp')` is the
+  client address. `optionalAuth` only documents that visitors are welcome.
 - Lesson access is decided only by `canAccessLesson(tier, lesson)` / `requiredTierForLesson(lesson)` from
   `@guild/shared`, as in the route above.
-- Authentication is a session token: browsers send it as the httpOnly cookie `guild_session`, native shells as
-  `Authorization: Bearer <token>` (when both are sent, the bearer token wins). Sessions last 30 days and roll
+- A session is one token: browsers send it as the httpOnly cookie `guild_session`, native shells as
+  `Authorization: Bearer <token>` (the bearer token wins when both are sent). Sessions last 30 days and roll
   forward while they are used. Suspended members are rejected everywhere and their streams are closed.
-- CSRF: a cookie-authenticated `POST/PUT/PATCH/DELETE` must carry the `X-Guild-Client` header (the web client sends
-  `X-Guild-Client: web`), and any mutation whose `Origin` is not an allowed origin or the request's own host is
-  refused with 403. Bearer requests are exempt. You do not add anything for this — but never change state in a `GET`.
-- Webhooks from other services (no cookie, no `Origin`) pass the CSRF rules; verify their signature yourself from
-  the raw body (`await c.req.text()`).
+- CSRF is handled for you: a cookie-authenticated `POST/PUT/PATCH/DELETE` must carry the `X-Guild-Client`
+  header (the web client always sends it), and any mutation whose `Origin` is neither an allowed origin nor the
+  request's own host is refused with 403. Bearer requests are exempt. So never change state in a `GET`.
+- A webhook from another service (no cookie, no `Origin`) passes those rules: verify its signature yourself
+  from the raw body (`await c.req.text()`).
 
 ### Members: ctx.users
 
@@ -449,27 +417,31 @@ anyone, `users.toMe(user)` (`Me`) only for the member themself.
 ```ts
 users.getById(id) / getByHandle(handle) / getByEmail(email)   // User | null
 users.getMany(ids)            // Map<id, User>        one query for a whole list
-users.publicByIds(ids)        // Map<id, PublicUser>  attach authors to lists
+users.publicByIds(ids)        // Map<id, PublicUser>  attach authors to a list
 users.count()
 users.update(id, patch)       // name, handle, headline, bio, avatarUrl, onboarded, business, settings (merged),
                               // role, status, xp, level, streak -> User
-users.adjustCredits(id, delta)      // atomic; returns the new balance; overspending throws insufficient_credits
-users.setCredits(id, amount)        // exact balance (monthly renewal, admin correction)
+users.adjustCredits(id, delta)                   // atomic; returns the new balance
+users.setCredits(id, amount)                     // exact balance (monthly renewal, admin correction)
 users.setTier(id, tier, { source, aiCredits? })  // tier (+ credits) in one transaction; emits tier.changed
 users.suggestHandle(seed) / isHandleAvailable(handle, exceptUserId?) / touch(id)
 ```
 
-- `users.update(id, { status: 'suspended' })` also ends the member's sessions and streams. Setting `onboarded` to
-  true for the first time emits `user.onboarded`. Gamification stores `xp`, `level` and `streak` through `update`.
-- AI credits: spend with `users.adjustCredits(userId, -cost)` and catch nothing — the `insufficient_credits`
-  error (402) is the response. New members start with `planFor(tier).monthlyAiCredits`.
-- `ctx.auth.createUser({ email, password, name, handle?, role?, tier?, aiCredits?, onboarded?, ... })` creates a
-  member exactly like registration does (and emits `user.registered`).
-- Registration rules to know: the first account ever created, and the account registered with `ADMIN_EMAIL`,
-  become `admin` **and are put on the `elite` tier** (the owner is never locked out of the library); everyone
-  else starts as a `free` `member`. The first account can always be created, whatever the registration mode.
+- Spending AI credits is `users.adjustCredits(userId, -cost)`; do not catch its error: overspending throws
+  `insufficient_credits` (402, details `{ balance, required }`) and changes nothing.
+- Gamification state (`xp`, `level`, `streak`) is stored with `users.update`. `update(id, { status: 'suspended' })`
+  also ends the member's sessions and streams. Setting `onboarded` to true for the first time emits
+  `user.onboarded`.
+- Every change made through `update`, `adjustCredits`, `setCredits` or `setTier` pushes the realtime message
+  `{ type: 'me.updated', data: {} }` to that member, and the web app answers by refetching `GET /api/auth/me`.
+  So the tier, credits and XP on screen follow the server without any module doing anything.
+- `ctx.auth.createUser({ email, password, name, handle?, role?, tier?, aiCredits?, onboarded?, headline?, bio?,
+  avatarUrl?, business?, settings? })` creates a member exactly like registration does.
+- Registration rules: the first account ever created, and the account registered with `ADMIN_EMAIL`, become
+  `admin` on the `elite` tier with that plan's AI credits. Everyone else starts as a `free` `member` with
+  `planFor('free').monthlyAiCredits`. The first account can always be created, whatever the mode.
 
-Core endpoints (already implemented — do not redefine them):
+Core endpoints (implemented; do not redefine them):
 
 | Endpoint | Auth | Result |
 | --- | --- | --- |
@@ -481,17 +453,17 @@ Core endpoints (already implemented — do not redefine them):
 | `POST /api/me/password` (`ChangePasswordSchema`) | member | `{}`; ends the member's other sessions |
 | `GET /api/users/:handle` | member | `PublicUser`; 404 for unknown or suspended members |
 | `GET /api/config` | none | `PublicConfig` |
-| `GET /api/catalog` | none | `Catalog` (cached for 60 s by clients) |
+| `GET /api/catalog` | none | `Catalog` (clients may cache it for 60 s) |
 | `GET /api/health` | none | `{ status: 'ok', version, lessons }` |
 | `GET /api/stream` | member | server-sent events of `RealtimeMessage` |
 
-### Events and realtime
+### How to subscribe to an event, and emit one
 
-Modules never import each other; they announce facts on the bus and react to them. Event names and payloads are
-`DomainEvents` in `packages/shared/src/events.ts` (add yours there if it is missing — additions only).
+Modules never import each other; they announce facts on the bus and react to them. Names and payloads are
+`DomainEvents` in `packages/shared/src/events.ts` (add yours there if it is missing; additions only).
 
 ```ts
-// Other modules are reached through events only. Handlers may be async; a failure is logged, never propagated.
+// Handlers may be async. A handler that throws or rejects is logged; the emitter and the other handlers carry on.
 bus.on('lesson.completed', ({ userId, lessonId }) => {
   const removed = db.run('DELETE FROM bookmarks WHERE user_id = ? AND lesson_id = ?', userId, lessonId);
   if (removed.changes > 0) {
@@ -499,22 +471,36 @@ bus.on('lesson.completed', ({ userId, lessonId }) => {
     realtime.publish(userId, { type: 'bookmark.removed', data: { lessonId } });
   }
 });
+
+bus.emit('lesson.completed', { userId, lessonId, trackId, firstTime: true });   // the payload is type-checked
 ```
 
-- `emit` calls the handlers immediately, in subscription order; synchronous handlers have finished when `emit`
-  returns. A handler that throws or rejects is logged and affects neither the emitter nor the other handlers.
+- `emit` calls the handlers immediately, in subscription order; synchronous handlers have finished when it
+  returns. In a test, `await t.settled()` waits for the asynchronous ones.
 - Emit **after** your own write is committed (outside `db.transaction`), so subscribers read the new state.
-  The core emits `user.registered`, `user.onboarded` and `tier.changed`.
-- `ctx.realtime.publish(userId, { type: '<name>.<event>', data })` reaches every open tab and device of that member
-  over `GET /api/stream`; offline members simply miss it, so realtime is a hint to refetch, never the only copy of
-  the data. The stream starts with `{ type: 'stream.ready', data: {} }`, sends a comment heartbeat every 25 s and
-  keeps at most 6 streams per member.
+- The core emits `user.registered`, `user.onboarded` and `tier.changed`. Every other event in `DomainEvents`
+  belongs to the module its name points at; nobody emits it until that module does.
+
+### How to send a realtime message
+
+```ts
+realtime.publish(userId, { type: 'bookmark.created', data: bookmark });            // every tab and device of one member
+realtime.publishMany(recipientIds, { type: 'message.new', data: { conversationId } });
+realtime.broadcast({ type: 'announcement.new', data: { title } });                  // everyone who is connected
+realtime.broadcast({ type: 'staff.only', data: {} }, (userId) => staffIds.has(userId));
+```
+
+- Types are `<module>.<event>`; the web subscribes by exact type or by namespace (`'message.*'`). The core's
+  own types are `stream.ready` (first message of every stream) and `me.updated`.
+- Offline members simply miss a message, so realtime is a hint to refetch, never the only copy of the data.
+- `GET /api/stream` sends a comment heartbeat every 25 s and keeps at most 6 streams per member (the oldest is
+  closed).
 
 ### The lesson library: ctx.content
 
-Loaded with `loadContent` from `@guild/content/node`; only lessons that pass validation are in it. The library
-may be empty or partial, and it changes when `reload()` runs — **read from `ctx.content` on every request and never
-keep lessons in module-level variables** (use `content.revision` as a cache key, or `content.onReload(listener)`).
+Only lessons that pass validation are in it. The library may be empty or partial, and it changes when
+`reload()` runs: **read from `ctx.content` on every request and never keep lessons in module-level variables**
+(use `content.revision` as a cache key, or `content.onReload(listener)`).
 
 ```ts
 content.tracks        // LoadedTrack[]: id, title, category, tagline, scope, thinkers, curriculum | null,
@@ -525,20 +511,22 @@ content.getLesson(id) // id is "<track>/<slug>" -> LoadedLesson | undefined
 content.getTrack(id)  // LoadedTrack | undefined
 content.lessonsOfTrack(trackId)
 content.totals        // { tracks, lessons, minutes }
-content.problems      // { file, errors }[] — files that failed validation in the latest load
+content.problems      // { file, errors }[]: files that failed validation in the latest load
 content.revision / content.loadedAt
 content.catalog()     // the Catalog served by GET /api/catalog
 content.reload()      // { ok, tracks, lessons, problems, error }; keeps the previous library if the read fails
 content.onReload(listener) // -> unsubscribe
 ```
 
-A `LoadedLesson` has `id, track, slug, title, module, order, level, summary, objectives, buildsOn, tags, updated,
-minutes, wordCount, markdown` (the body without the quiz) and `quiz` (`{ question, options, answer, why }[]` —
-`answer` is the index of the correct option; never send `answer` or `why` to a client before it has answered).
-A lesson a member has progress on can disappear after a reload: handle `getLesson(...) === undefined`.
-Set `CONTENT_WATCH=true` to reload automatically while lessons are being written.
+- A `LoadedLesson` has `id, track, slug, title, module, order, level, summary, objectives, buildsOn, tags, updated,
+  minutes, wordCount, markdown` (the body without the quiz) and `quiz` (`{ question, options, answer, why }[]`;
+  `answer` is the index of the correct option). Never send `answer` or `why` to a client before it has answered.
+- A `PlannedLesson` (`slug, title, level, objective, baseline, upgrade, module, order`) is a lesson the
+  curriculum plans; its id would be `<track>/<slug>`. It is published only if it is also in `lessons`.
+- A lesson a member has progress on can disappear after a reload: handle `getLesson(...) === undefined`.
+- `CONTENT_WATCH=true` reloads automatically while lessons are being written.
 
-### Settings, secrets, feature flags, stats, registration guards
+### How to add a setting, a secret, a feature flag, a stat, a registration guard
 
 ```ts
 const limit = ctx.settings.define('bookmarks.limit', z.number().int().min(1).max(10_000), 500);
@@ -565,18 +553,37 @@ ctx.registrationGuards.push(({ input }) => {
 - A registration guard receives `{ input, mode, isFirstUser, clientIp }`, may be async, rejects by throwing an
   `AppError`, and may return `{ inviteAccepted?, onRegistered?(user) }`. In `invite` mode a sign-up succeeds only
   if some guard returned `inviteAccepted: true`; in `closed` mode nobody but the first member can register.
-- `ctx.stats.collect()` returns `{ [group]: { [counter]: number } }` for the admin overview; a provider that throws
-  contributes `{}` and is logged.
+- `ctx.stats.collect()` returns `{ [group]: { [counter]: number } }` (this is what an admin overview reads). A
+  provider that throws contributes `{}` and is logged.
+
+### How to add seed data
+
+```ts
+seed(ctx) {
+  const first = ctx.content.lessons[0];
+  if (!first) return;                                     // the library may be empty
+  for (const user of ctx.db.all<{ id: string }>('SELECT id FROM users ORDER BY id LIMIT 3')) {
+    ctx.db.run(
+      'INSERT OR IGNORE INTO bookmarks (id, user_id, lesson_id, note, created_at) VALUES (?, ?, ?, ?, ?)',
+      newId(), user.id, first.id, 'Start here', nowIso(),
+    );
+  }
+},
+```
+
+`npm run seed` creates six demo members first (admin, moderator, two pro, two free; the list and the shared
+password are in `apps/server/src/seed.ts`), then calls every module's `seed(ctx)` in registry order. A seed may
+be async and **must be safe to run twice**. It refuses to run in production.
 
 ### How to write a test
 
 Tests are vitest files named `*.test.ts` under `apps/server/src/**` (next to your module) or `apps/server/test/`.
-Each test app has its own temporary database and the fixture library — never the real `content/`.
+Each test app has its own temporary database and the fixture library, never the real `content/`.
 
 ```ts
 import type { Page } from '@guild/shared';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { Bookmark } from '@guild/shared/bookmarks'; // the module's contract
+import type { Bookmark } from '@guild/shared/bookmarks';
+import { afterEach, beforeEach, expect, it } from 'vitest';
 import { type TestApp, FIXTURE, createTestApp } from '../../testing.ts';
 import bookmarks from './index.ts';
 
@@ -613,89 +620,124 @@ it('reacts to domain events from other modules and reports stats', async () => {
 
   expect((await ada.get<Page<Bookmark>>('/api/bookmarks')).data.items).toEqual([]);
 });
+
+it('pushes realtime messages to the member', async () => {
+  const ada = await t.signUp();
+  const inbox = await ada.listen();
+
+  await ada.post('/api/bookmarks', { lessonId: FIXTURE.freeLesson, note: 'Reread this' });
+  expect(await inbox.next<Bookmark>('bookmark.created')).toMatchObject({ data: { lessonId: FIXTURE.freeLesson, note: 'Reread this' } });
+});
 ```
 
 - `createTestApp(options?)` returns `{ app, ctx, close, anon, signUp, client, settled, dataDir }`. Options are any
   `createApp` option (`registration`, `adminEmail`, `anthropicApiKey`, `stripe`, `rateLimits`, `bodyLimitBytes`,
-  `logSink`, ...) plus `modules` and `writableContent` (copies the fixture library to a temporary directory so
-  the test can add or break files and call `t.ctx.content.reload()`).
-- **Pass `modules: [yourModule]`** in your module's tests: you then depend only on the core, not on the other
-  teams' modules being finished. Other modules' behaviour is simulated by emitting their events
-  (`t.ctx.bus.emit(...)`) and awaiting `t.settled()`. Plain `createTestApp()` loads the whole registry.
+  `appSecret`, `logLevel`, `logSink`, ...) plus `modules` and `writableContent` (copies the fixture library to a
+  temporary directory so the test can add or break files and call `t.ctx.content.reload()`).
+- **Pass `modules: [yourModule]`**: you then depend only on the core, not on the other teams' modules being
+  finished. Simulate another module by emitting its events (`t.ctx.bus.emit(...)`, then `await t.settled()`).
+  Plain `createTestApp()` loads the whole registry.
 - `await t.signUp({ email?, password?, name?, handle?, role?, tier?, aiCredits?, onboarded? })` creates a member
   directly (no HTTP, no rate limit) and returns a client signed in with a bearer token. Defaults: role `member`
-  (even for the first member), tier `free`, `onboarded: true`, the free plan's credits. The member has `id`,
-  `email`, `handle`, `password`, `token`, `me`, `fresh()` (reload from the database), `update({ tier, role,
-  status, aiCredits, xp, ... })`, and `browser` — a second client that authenticates like the web app
+  (even for the first member), tier `free`, `onboarded: true`, the plan's credits. The member has `id`, `email`,
+  `handle`, `password`, `token`, `me`, `fresh()` (reload from the database), `update({ tier, role, status,
+  aiCredits, xp, ... })`, `listen()` and `browser` — a second client that authenticates like the web app
   (cookie + `X-Guild-Client`).
 - Clients (`t.anon`, a member, `member.browser`, `t.client(headers)`) have `get(path, { query?, headers? })`,
   `post / put / patch(path, body?, init?)`, `delete(path, init?)`, `request(method, path, init?)` and
   `raw(method, path, init?)` (the fetch `Response`, for streams and static files). A response has `status`,
-  `headers`, `ok`, `body` (the envelope), `text`, `error` (`{ code, message, details? } | null`) and `data`
-  (the payload; reading it throws a readable error when the request failed — so `res.data` doubles as an
-  assertion that the call succeeded).
-- `FIXTURE` describes the fixture library: `tracks` (`offers`, `email-marketing`), `lessons` (6 ids in library
-  order), `freeLesson` (module 1), `proLesson` (module 2), `plannedOnlyLesson` (in the curriculum, not written),
-  `quizAnswers` (`[1, 0, 3]`, the same in every fixture lesson) and `invalidFile`. `TEST_PASSWORD` is the default
-  password. Do not edit the fixtures; if a test needs other content, use `writableContent`.
-- In tests rate limits are off, logging is silent, scrypt is cheap and `publicUrl` is `http://localhost`.
-  To assert on log lines pass `logLevel` and `logSink: (level, line) => ...`.
-- Every module ships tests for its main flows **and** its authorization failures (401 visitor, 403 wrong role,
-  402 wrong tier, 404 for another member's data).
+  `headers`, `ok`, `body` (the envelope), `text`, `error` (`{ code, message, details? } | null`) and `data` (the
+  payload; reading it throws a readable error when the request failed, so `res.data` doubles as an assertion).
+- `await member.listen()` opens the member's realtime stream. `inbox.next()` resolves with the next message
+  pushed to them and `inbox.next('bookmark.created')` with the next one of that type, skipping others (a member
+  also receives `me.updated` whenever their record changes). It rejects after 2 s when nothing arrives.
+- `FIXTURE`: `tracks` (`offers`, `email-marketing`), `lessons` (6 ids in library order), `freeLesson` (module 1),
+  `proLesson` (module 2), `plannedOnlyLesson` (in the curriculum, not written), `quizAnswers` (`[1, 0, 3]`, the
+  same in every fixture lesson) and `invalidFile`. `TEST_PASSWORD` is the default password. Do not edit the
+  fixtures; a test that needs other content uses `writableContent`.
+- In tests rate limits are off, logging is silent, scrypt is cheap and `publicUrl` is `http://localhost`. To
+  assert on log lines pass `logLevel` and `logSink: (level, line) => ...`.
+- Every module ships tests for its main flows **and** its authorization failures: 401 for a visitor, 403 for the
+  wrong role, 402 for the wrong tier, 404 for another member's data.
 
 ### Configuration and running
 
-- Options passed to `createApp(options)` win over environment variables, which win over defaults; `processEnv: {}`
-  ignores the environment. Variables are documented in `.env.example` (loaded from the repository root).
-  Relative paths in `DATA_DIR`, `DATABASE_PATH`, `CONTENT_DIR` and `WEB_DIST` are resolved from the repository root.
+- Options passed to `createApp(options)` win over environment variables, which win over defaults;
+  `processEnv: {}` ignores the environment. The variables are documented in `.env.example`; `main.ts` loads `.env`
+  from the repository root. Relative paths in `DATA_DIR`, `DATABASE_PATH`, `CONTENT_DIR` and `WEB_DIST` are
+  resolved from the repository root.
 - Defaults: `PORT=8787`, `HOST=0.0.0.0`, data in `<repo>/data`, content in `<repo>/content`, web build in
-  `<repo>/apps/web/dist`, `REGISTRATION=open`. `APP_SECRET` (32+ characters) is required in production; in
-  development it is generated once and kept in `DATA_DIR/app-secret`. The built bundle defaults to production.
-- The server hosts the web build: hashed files under `/assets/` are cached forever, `index.html`, the service
-  worker and the manifest are revalidated, and any other non-`/api` GET falls back to `index.html`. Without a
-  build it answers 503 with instructions.
-- The desktop shell imports the bundle and calls
-  `startServer({ port: 0, standalone: true, dataDir, contentDir, webDist })`, which resolves to
-  `{ app, ctx, close, server, port, url, stop }`; `standalone` keeps the generated secret in `dataDir`, listens on
-  `127.0.0.1` and leaves cookies without `Secure`.
+  `<repo>/apps/web/dist`, `REGISTRATION=open`. The built bundle defaults to production, where `APP_SECRET` (32+
+  characters) is required; in development a secret is generated once and kept in `DATA_DIR/app-secret`.
+- In production set `PUBLIC_URL` to the address members use: it is the origin allowed to make requests, and
+  it decides whether session cookies are marked `Secure` (they are unless it is an `http://localhost` address).
+- The server hosts the web build: files under `/assets/` are cached forever, `index.html`, `/sw.js` and the
+  manifest are revalidated, and any other non-`/api` GET without a file extension falls back to `index.html`.
+  Without a build it answers 503 with instructions.
+- `startServer(options)` (exported by the bundle) resolves to `{ app, ctx, close, server, port, url, stop }` once
+  the port is bound. With `{ port: 0, standalone: true, dataDir, contentDir, webDist }` it listens on a free port
+  on `127.0.0.1`, keeps the generated secret in `dataDir` and leaves cookies without `Secure`: this is how a
+  desktop shell embeds the server.
 
 ## Web conventions (as built)
 
-Everything below describes code that exists in `apps/web` and is covered by `npm test -w @guild/web`.
-Read this before writing a page. Open `/dev/ui` on the dev server to see every component in both themes.
+What exists in `apps/web` today, covered by `npm test -w @guild/web` and checked in a real browser against the
+real server at 360, 390 and 1440 px in both themes. Read this before writing a page. `/dev/ui` on the dev server
+shows every component of the kit in both themes.
 
-### Where things are, and what you may edit
+### Files and rules
 
 ```
 apps/web/
   index.html, vite.config.ts      foundation. Manifest, theme colour and <title> are generated from BRAND.
-  public/                         favicon, app icons, theme-init.js. A service worker goes here as /sw.js.
+  public/                         favicon, app icons, theme-init.js. There is no service worker yet.
   src/main.tsx                    calls initPlatform() once, then renders <App />
-  src/app/                        FOUNDATION - do not edit: App (providers), router, registry, feature contract,
+  src/app/                        FOUNDATION, do not edit: App (providers), router, registry, feature contract,
                                   shell (sidebar, top bar, bottom tabs, /me hub), auth screens, /home, settings
-                                  frame, error boundary, not-found page, dev/UiGallery
-  src/lib/                        FOUNDATION - do not edit: api, auth, realtime, config, query, platform,
+                                  frame, error boundary, not-found page, StubPage, dev/UiGallery
+  src/lib/                        FOUNDATION, do not edit: api, auth, realtime, config, query, platform,
                                   storage, theme, title, cn
-  src/ui/                         FOUNDATION - do not edit: the design system (import from '@/ui')
+  src/ui/                         FOUNDATION, do not edit: the design system (import from '@/ui')
   src/styles/                     tokens.css (design tokens) and index.css (Tailwind theme, type scale, prose)
   src/test/                       setup.ts and utils.tsx (mockApi, renderApp, makeUser ...)
   src/features/<name>/            YOURS: index.tsx (routes / publicRoutes / nav), pages/, widgets/, slot files
-  src/platform/                   the platform team's: initPlatform() and InstallPrompt
+  src/platform/                   the platform team's: index.ts (initPlatform), InstallPrompt.tsx, install.ts
 ```
 
-Features are `onboarding`, `learning`, `community`, `messaging`, `gamification`, `ai`, `billing`, `admin`.
-Every route and slot already exists as a stub: replace the file's contents, keep its path and default export.
-Imports use the `@/` alias and always carry the file extension: `import { api } from '@/lib/api.ts'`.
+- Imports use the `@/` alias and always carry the file extension: `import { api } from '@/lib/api.ts'`.
+- Every route below already exists and renders `StubPage` (or a small stand-in). Replace the contents of the page
+  file; keep its path and its default export. The same goes for every slot component.
+- Features never import each other's files, except the slot components in the table near the top of this
+  document.
+- Every page renders exactly one `<h1>`: `PageHeader` does it; a page that is only a state uses
+  `<EmptyState headingLevel={1} />`. Pages under `/settings` render none (the settings frame owns it).
 
-### The feature contract (`src/app/feature.tsx`)
+Routes that exist, by feature (`src/features/<name>/pages/<File>.tsx`, unless noted):
 
-`src/features/<name>/index.tsx` exports `routes`, and optionally `publicRoutes` and `nav`.
-`src/app/registry.ts` lists the eight features and `src/app/router.tsx` composes them; neither needs editing to
-add a page, a nav item or a settings tab.
+| Feature | Routes |
+| --- | --- |
+| `onboarding` | public: `/` (LandingPage), `/pricing`, `/terms`, `/privacy`, `/guidelines`, `/sources`; app: `/welcome` (no shell), `/settings` (redirects to `/settings/profile`), `/settings/profile`, `/settings/account`, `/settings/appearance`, `/settings/learning` |
+| `learning` | `/learn` (LibraryPage), `/learn/paths`, `/learn/:trackId`, `/learn/:trackId/:lessonSlug`, `/search`, `/saved` |
+| `community` | `/community` (FeedPage), `/community/s/:spaceSlug`, `/community/post/:postId`, `/members`, `/u/:handle` (ProfilePage) |
+| `messaging` | `/messages`, `/messages/:conversationId`, `/notifications`, `/events`, `/events/:eventId` |
+| `gamification` | `/leaderboard`, `/achievements` |
+| `ai` | `/coach`, `/coach/:conversationId`, `/tools`, `/tools/:toolId`, `/settings/ai` |
+| `billing` | `/upgrade`, `/settings/billing` |
+| `admin` | `/admin`, `/admin/*` (both AdminPage; moderators and admins only) |
+| foundation | `/login`, `/register`, `/home`, `/me`, `/dev/ui` (development), `*` (not found) |
+
+The foundation already links to these: the top bar search opens `/search?q=`, the avatar menu and `/me` open
+`/u/<handle>` and `/settings`, the sidebar and `/me` link to `/upgrade` for free members, and `UpgradePrompt`
+sends members to `/upgrade?plan=<tier>`.
+
+### How to add a route and a nav item
+
+`src/features/<name>/index.tsx` exports `routes`, and optionally `publicRoutes` and `nav`. `src/app/registry.ts`
+lists the eight features and `src/app/router.tsx` composes them; neither needs editing.
 
 ```tsx
 // src/features/learning/index.tsx (abridged)
-import { Bookmark, LibraryBig, Route } from 'lucide-react';
+import { Bookmark, LibraryBig } from 'lucide-react';
 import { lazyPage, type FeatureRoute, type NavItem } from '@/app/feature.tsx';
 
 export const routes: FeatureRoute[] = [
@@ -710,41 +752,41 @@ export const nav: NavItem[] = [
 ];
 ```
 
-- `FeatureRoute` is a React Router `RouteObject` with a typed `handle`. Paths are absolute. Pages are default
-  exports loaded with `lazyPage(() => import(...))` (route-level code splitting; the shell owns the Suspense
-  fallback and an error boundary that resets on navigation).
-- `handle` (`RouteHandle`):
-  - `title?: string` - document title ("<title> · <BRAND.name>") and the screen-reader route announcement.
-    Pages whose title depends on data call `useDocumentTitle(lesson?.title)` from `@/lib/title.ts`.
-  - `layout?: 'default' | 'wide' | 'full'` - `default` is a centred column (max 72rem, gutters, vertical
-    padding); `wide` is full width with gutters; `full` gives the page the whole area between the bars with no
-    padding (chat, lesson reader). A full page can size itself with `h-(--shell-content-h)`.
-  - `hideTabBar?: boolean` - hides the bottom tab bar on small screens (a conversation, a quiz).
-  - `chrome?: 'none'` - no shell at all (the `/welcome` wizard) or no public header and footer.
-- Where a route lands, decided by its list and path:
-  - `publicRoutes` render inside `PublicLayout` (header, footer with the independence notice), signed in or not.
+- A `FeatureRoute` is a React Router `RouteObject` with a typed `handle`. Paths are absolute. A page is a default
+  export loaded with `lazyPage(() => import(...))`: its own chunk, with the shell's loading state and an error
+  boundary that resets on navigation around it.
+- `handle`:
+  - `title?: string` — the document title ("<title> · <BRAND.name>") and the screen-reader announcement. A page
+    whose title depends on data also calls `useDocumentTitle(lesson?.title)` from `@/lib/title.ts`.
+  - `layout?: 'default' | 'wide' | 'full'` — `default` is a centred column (max 72rem, gutters, vertical
+    padding); `wide` is full width with gutters; `full` has no padding at all (chat, lesson reader) and can size
+    itself with `h-(--shell-content-h)`.
+  - `hideTabBar?: boolean` — hides the bottom tab bar on small screens (a conversation, a quiz).
+  - `chrome?: 'none'` — no shell at all (`/welcome`), or no public header and footer.
+- Where a route renders is decided by its list and its path:
+  - `publicRoutes` → inside `PublicLayout` (header, footer with the independence notice), signed in or not.
     Wrap a page in `<RedirectIfAuthenticated>` to send members to `/home` (the landing page does).
-  - `routes` render inside `<RequireAuth><AppShell>`: `useMe()` is always safe there.
-  - `routes` under `/settings` additionally render inside `SettingsLayout`, which draws the "Settings" header and
-    the tab row. A settings page renders only its own section (no `PageHeader`).
-  - `routes` under `/admin` are additionally wrapped in `<RequireRole role="moderator">`.
-- `NavItem`: `{ to, label, icon, group, order?, end?, minRole?, minTier?, badge? }`.
-  - `group` is one of `'learn' | 'community' | 'coach' | 'progress' | 'manage' | 'settings'` (`NAV_GROUPS`).
-    Items appear in the sidebar (large screens) and on the `/me` hub (phones), grouped and sorted by `order`
-    (default 100). Items in the `settings` group become the tabs of `/settings` instead.
-  - `end` highlights only on an exact match (use it for a section index such as `/learn`).
+  - `routes` → inside `<RequireAuth><AppShell>`: `useMe()` is always safe there. A member who has not finished
+    onboarding sees a "Finish setting up your account" notice above every page (except `layout: 'full'` ones)
+    until `onboarded` is true.
+  - `routes` under `/settings` → additionally inside `SettingsLayout` (the "Settings" `<h1>` and the tab row). A
+    settings page renders only its own section, without a `PageHeader`.
+  - `routes` under `/admin` → additionally inside `<RequireRole role="moderator">`.
+- `NavItem` is `{ to, label, icon, group, order?, end?, minRole?, minTier?, badge? }`:
+  - `group` is `'learn' | 'community' | 'coach' | 'progress' | 'manage' | 'settings'`. Items appear in the
+    sidebar (large screens) and on the `/me` hub (phones), grouped and sorted by `order` (default 100). Items in
+    the `settings` group become the tabs of `/settings` instead.
+  - `end` highlights only on an exact match (a section index such as `/learn`).
   - `minRole` hides the item below that role; `minTier` shows it with a lock below that tier.
-  - `badge` is a props-less component rendered at the end of the row (an unread count). It is isolated in an
-    error boundary, like every slot.
-- The bottom tab bar is fixed: Home, Learn, Community, Coach, Me. A tab stays highlighted for the path prefixes
-  listed in `src/app/shell/BottomTabs.tsx`. `/me` is the foundation's hub page for everything else.
-- Slot components (table above) are rendered by the shell, `/home` and other features inside an error boundary
-  and a Suspense boundary. A dashboard widget renders its own `<Card>` with a `<CardHeader title>` and handles
-  its own loading, empty and error states.
+  - `badge` is a props-less component rendered at the end of the row (an unread count), inside an error boundary.
+- The bottom tab bar is fixed: Home, Learn, Community, Coach, Me. Each tab stays highlighted for the path
+  prefixes listed in `src/app/shell/BottomTabs.tsx`. `/me` is the foundation's hub for everything else.
+- Slot components are rendered inside an error boundary and a Suspense boundary. A dashboard widget renders its
+  own `<Card>` with a `<CardHeader title>` and its own loading, empty and error states.
 
-### Calling the API (`src/lib/api.ts`)
+### How to call the API (`src/lib/api.ts`)
 
-`api` is the only fetch layer. Paths are relative to `/api`. Helpers return the envelope's `data` or throw
+`api` is the only fetch layer. Paths are relative to `/api`. A helper returns the envelope's `data` or throws
 `ApiError`.
 
 ```ts
@@ -752,18 +794,18 @@ import { api, errorMessage, fieldErrors, isApiError, type ApiError } from '@/lib
 
 const posts = await api.get<Page<Post>>('/community/posts', { query: { space: 'wins', cursor }, signal });
 const post = await api.post<Post>('/community/posts', { title, body });
-await api.patch<Post>(`/community/posts/${id}`, { title });   // also api.put, api.delete, api.request
-const href = api.url('/learn/tracks', { category: 'offers' });  // absolute URL, honours the API origin
+await api.patch<Post>(`/community/posts/${id}`, { title });    // also api.put, api.delete, api.request
+const href = api.url('/learn/tracks', { category: 'offers' }); // absolute URL, honours the API origin
 ```
 
 - Every request sends `X-Guild-Client: web`, `Accept: application/json` and `credentials: 'include'`. Plain
-  bodies are sent as JSON; `FormData` / `Blob` / strings pass through. Query values that are `undefined`, `null`
-  or `''` are skipped and arrays repeat the key.
+  bodies are sent as JSON; `FormData`, `Blob` and strings pass through. Query values that are `undefined`, `null`
+  or `''` are skipped; arrays repeat the key.
 - `ApiError` has `code` (the server's `ErrorCode`, or `'network'` / `'invalid_response'`), `message` (safe to
   show), `status` (0 when there was no response), `details` and `transient` (network and 5xx).
   `isApiError(error, 'conflict')` narrows; `errorMessage(error, fallback?)` gives a safe string for anything.
-- `fieldErrors(error)` turns `bad_request` zod issues and `conflict` field maps into `{ field: message }`
-  (nested paths joined with dots). The register screen (`src/app/auth/RegisterPage.tsx`) does this:
+- `fieldErrors(error)` turns the server's `bad_request` issues and `conflict` field maps into
+  `{ field: message }` (nested paths joined with dots). From `src/app/auth/RegisterPage.tsx`:
 
   ```tsx
   } catch (error) {
@@ -783,7 +825,24 @@ const href = api.url('/learn/tracks', { category: 'offers' });  // absolute URL,
     setSubmitting(false);
   }
   // ...
+  {formError ? <Alert tone="danger">{formError}</Alert> : null}
   <Field label="Email" error={errors.email}><Input type="email" value={values.email} onChange={set('email')} /></Field>
+  ```
+
+- Data fetching is TanStack Query with the defaults in `src/lib/query.ts`: `staleTime` 30 s, two retries for
+  network and 5xx failures only, none for 4xx or for mutations. Namespace query keys by feature
+  (`['learning', 'track', trackId]`); the foundation's are `queryKeys.me`, `queryKeys.config`,
+  `queryKeys.catalog`. Sign-out removes every cached query except the config and the catalog.
+
+  ```ts
+  // src/lib/config.ts, as shipped: useConfig() (GET /api/config) and useCatalog() (GET /api/catalog)
+  export function useCatalog(): UseQueryResult<Catalog, ApiError> {
+    return useQuery<Catalog, ApiError>({
+      queryKey: queryKeys.catalog,
+      queryFn: ({ signal }) => api.get<Catalog>('/catalog', { signal }),
+      staleTime: 10 * 60_000,
+    });
+  }
   ```
 
 - Streaming endpoints (server-sent events over `fetch`, so POST bodies and headers work):
@@ -796,31 +855,14 @@ const href = api.url('/learn/tracks', { category: 'offers' });  // absolute URL,
   ```
 
   A refused request throws `ApiError` before the first event; an `event: error` frame whose data is
-  `{ code, message }` throws mid-stream. `data` is parsed as JSON when it is JSON. Lower level:
-  `openStream(path, options)` and `readServerSentEvents(response)`.
-- Auth transport: browsers use the httpOnly session cookie. In a native shell (Electron, Capacitor) or when the
+  `{ code, message }` throws mid-stream. `data` is parsed as JSON when it is JSON.
+- Auth transport: browsers use the httpOnly session cookie. In a native shell (Electron, Capacitor), or when the
   API is on another origin, the token from `AuthResult` is kept in storage and sent as `Authorization: Bearer`.
-  The API origin is `VITE_API_URL` at build time; a shell can override it at runtime with
+  The API origin is `VITE_API_URL` at build time; a shell overrides it at runtime with
   `window.guildDesktop.apiUrl`, `window.__GUILD_API_URL__` or `setApiBase(url)`.
-- A 401 on any path outside `/auth/*` signs the member out locally (`onUnauthorized`); guards then redirect.
-- Data fetching is TanStack Query with the defaults in `src/lib/query.ts`: `staleTime` 30 s, retry twice for
-  network and 5xx only, never for 4xx, mutations never. Namespace query keys by feature:
-  `['learning', 'track', trackId]`. Foundation keys: `queryKeys.me`, `queryKeys.config`, `queryKeys.catalog`.
+- A 401 on any path outside `/auth/*` signs the member out locally; the guards then redirect to `/login`.
 
-  ```ts
-  // src/lib/config.ts (as shipped)
-  export function useCatalog(): UseQueryResult<Catalog, ApiError> {
-    return useQuery<Catalog, ApiError>({
-      queryKey: queryKeys.catalog,
-      queryFn: ({ signal }) => api.get<Catalog>('/catalog', { signal }),
-      staleTime: 10 * 60_000,
-    });
-  }
-  ```
-
-- `useConfig()` (`GET /api/config`) and `useCatalog()` (`GET /api/catalog`) are in `@/lib/config.ts`.
-
-### Auth (`src/lib/auth.tsx`)
+### How to use auth (`src/lib/auth.tsx`)
 
 ```tsx
 const { status, user, login, register, logout, refresh, updateMe, patchUser } = useAuth();
@@ -834,35 +876,39 @@ patchUser({ xp: me.xp + 10 });            // merge into the cached member withou
 <RequireTier tier="pro" feature="Live events">...</RequireTier>   // otherwise <UpgradePrompt> linking to /upgrade?plan=pro
 ```
 
-- `status` is `'loading' | 'authenticated' | 'anonymous'`. `refresh()` refetches the member after something
-  changed their tier, credits or XP on the server.
+- `status` is `'loading' | 'authenticated' | 'anonymous'`. `user` is the `Me` from `@guild/shared`.
+- **The member stays current by itself.** Whenever the server changes the signed-in member (tier, AI credits,
+  XP, level, streak, profile, settings — whoever changed it, on any device) it pushes `me.updated`, and the
+  `AuthProvider` refetches `GET /api/auth/me`; it does the same after the stream reconnects. Read `useMe()` and
+  do not keep your own copy. `refresh()` forces the same refetch; `patchUser` is for optimistic UI only.
 - After sign-in or sign-up the screens go to `postAuthPath(user, next)`: `/welcome` while `user.onboarded` is
-  false, otherwise the validated `?next=` path or `/home`. The onboarding wizard ends with
-  `updateMe({ onboarded: true })` and `navigate('/home', { replace: true })`.
+  false, otherwise the validated `?next=` path or `/home`. The stand-in `/welcome` page ends the way the real
+  wizard must: `await updateMe({ onboarded: true })`, then `navigate('/home', { replace: true })`.
 - `<ErrorState error={query.error} />` renders the upgrade prompt by itself for an `upgrade_required` error, so
-  a page that simply forwards its query error handles locked content correctly.
+  a page that forwards its query error handles locked content correctly.
 - `/register` shows the invite field when `config.inviteOnly` is true and accepts `?invite=CODE`.
 - Theme: `useTheme()` from `@/lib/theme.tsx` gives `{ preference, resolved, setPreference }`
-  (`'system' | 'light' | 'dark'`). Calling `setPreference` is all a settings screen does: the choice is stored
-  locally for the first paint and synced to `settings.theme` on the account by the shell.
+  (`'system' | 'light' | 'dark'`). A settings screen only calls `setPreference`: the choice is stored locally for
+  the first paint and synced with `settings.theme` on the account, in both directions.
 
-### Realtime (`src/lib/realtime.ts`)
+### How to use realtime (`src/lib/realtime.ts`)
 
 One shared `fetch` stream to `GET /api/stream`, opened by the `AuthProvider` while a member is signed in. It
-reconnects with backoff (1 s doubling to 30 s, with jitter), immediately when the browser comes back online, and
+reconnects with backoff (1 s doubling to 30 s, with jitter), at once when the browser comes back online, and
 treats 90 s of silence as a dead connection.
 
 ```tsx
 import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
 
-useRealtime<{ id: string }>('notification.new', (data) => { /* exact type */ });
+useRealtime<{ id: string }>('notification.new', (data) => { /* an exact type */ });
 useRealtime('message.*', () => void queryClient.invalidateQueries({ queryKey: ['messaging'] }));  // a namespace
 useRealtimeReconnect(() => void queryClient.invalidateQueries({ queryKey: ['messaging'] }));        // missed events
 ```
 
-The handler may change every render without resubscribing. `'*'` matches everything. Realtime is a hint to
-refetch, never the only copy of the data. `useRealtimeStatus()` returns `'idle' | 'connecting' | 'open' |
-'reconnecting'`; `realtime.dispatch({ type, data })` injects a message (tests, optimistic UI).
+- The handler may change on every render without resubscribing. `'*'` matches everything.
+- A message is a hint to refetch, never the only copy of the data: invalidate the query and let it load.
+- `useRealtimeStatus()` returns `'idle' | 'connecting' | 'open' | 'reconnecting'`.
+- In a test, `realtime.dispatch({ type, data })` delivers a message to the subscribers (no connection needed).
 
 ### Other helpers in `src/lib`
 
@@ -871,10 +917,10 @@ refetch, never the only copy of the data. `useRealtimeStatus()` returns `'idle' 
   with `guild.`; namespace yours by feature. A write that fails is kept in memory for the page load.
 - `getPlatformInfo()` returns `{ platform: 'web' | 'pwa' | 'electron' | 'capacitor', os, isNativeShell,
   isStandalone, isTouch }`. `<html>` carries `data-platform` and `data-os` for CSS.
-- `useDocumentTitle(title)` and `cn(...)`. `cn` merges Tailwind conflicts so the last class wins, which is what
-  makes `className` overrides on `@/ui` components reliable: `<PageHeader className="mb-4" />`.
+- `useDocumentTitle(title)`, and `cn(...)`, which merges Tailwind conflicts so the last class wins. That is what
+  makes a `className` passed to a `@/ui` component a reliable override: `<PageHeader className="mb-4" />`.
 
-### The UI kit (`import { ... } from '@/ui'`)
+### How to use the UI kit (`import { ... } from '@/ui'`)
 
 Build screens from these and do not restyle them per feature; pass `className` for layout tweaks.
 
@@ -882,14 +928,14 @@ Build screens from these and do not restyle them per feature; pass `className` f
 | --- | --- |
 | Actions | `Button` (`variant`: primary, secondary, ghost, accent, danger, inverse, link; `size`: sm, md, lg; `loading`, `icon`, `iconRight`, `fullWidth`; a `<button>`, a router link with `to`, an anchor with `href`), `IconButton` (`label` required, `icon`, `variant`, `size`, `loading`, `badge`) |
 | Forms | `Field` (`label`, `hint`, `error`, `required`, `optional`, `labelAction`, `hideLabel`), `Input` (`leading`, `trailing`), `PasswordInput`, `Textarea`, `Select` (`options`, `placeholder`), `Checkbox`, `Switch` (`trailing`), `RadioGroup` (`variant`: list or cards, `columns`), `SegmentedControl`, `useFieldControl`, `CONTROL_CLASSES` |
-| Surfaces | `Card` (`variant`: surface, raised, outline, sunken, brand, inverse; `padding`: none, sm, md, lg; `to`, `interactive`, `as`), `CardHeader` (`title`, `description`, `eyebrow`, `action`), `CardTitle`, `CardDescription`, `CardFooter`, `PageHeader` (`title`, `eyebrow`, `description`, `actions`, `back`), `Section` (`title`, `description`, `action`), `Divider`, `Kbd`, `VisuallyHidden`, `Logo`, `LogoMark`, `ThemeScope`, `Portal` |
+| Surfaces | `Card` (`variant`: surface, raised, outline, sunken, brand, inverse; `padding`: none, sm, md, lg; `to`, `interactive`, `as`), `CardHeader` (`title`, `description`, `eyebrow`, `action`), `CardTitle`, `CardDescription`, `CardFooter`, `PageHeader` (`title`, `eyebrow`, `description`, `actions`, `back`, children under the header row), `Section` (`title`, `description`, `action`), `Divider`, `Kbd`, `VisuallyHidden`, `Logo`, `LogoMark`, `ThemeScope`, `Portal` |
 | Data display | `Badge` (`tone`: neutral, brand, accent, success, warning, danger, info, gold; `variant`: soft, solid, outline; `dot`, `icon`), `CountBadge`, `Tag` (static, `selected` + `onSelectedChange`, `onClick`, `onRemove`), `Avatar` (`name`, `src`, `seed`, `size` xs to 2xl, `square`, `badge`), `AvatarGroup`, `avatarColor`, `ProgressBar`, `ProgressRing`, `RelativeTime`, `Markdown` (`compact`), `preloadMarkdown`, `Prose`, `CopyButton` |
 | Navigation | `Tabs` + `TabList` + `Tab` + `TabPanel`, `NavTabs` (tabs that are routes), `Pagination`, `pageRange`, `LoadMore` |
-| Overlays | `Dialog` (`size`), `Sheet` (`side`: bottom, right, left), `ConfirmDialog`, `DropdownMenu` + `DropdownMenuItem` / `Label` / `Separator` / `RadioGroup` / `RadioItem`, `Tooltip`, `ToastProvider`, `useToast` |
-| States | `Alert` (`tone`, `title`, `actions`, `onDismiss`), `Spinner`, `PageLoader`, `Skeleton`, `SkeletonText`, `SkeletonGroup`, `EmptyState`, `ErrorState`, `UpgradePrompt` |
+| Overlays | `Dialog` (`size`: sm, md, lg, xl), `Sheet` (`side`: bottom, right, left), `ConfirmDialog`, `DropdownMenu` + `DropdownMenuItem` / `Label` / `Separator` / `RadioGroup` / `RadioItem`, `Tooltip`, `ToastProvider`, `useToast` |
+| States | `Alert` (`tone`, `title`, `actions`, `onDismiss`), `Spinner`, `PageLoader`, `Skeleton`, `SkeletonText`, `SkeletonGroup`, `EmptyState` (`icon`, `title`, `description`, `action`, `secondaryAction`, `size`, `headingLevel`), `ErrorState` (`error`, `onRetry`, `title`, `description`, `size`), `UpgradePrompt` (`tier`, `feature`, `compact`) |
 | Formatting | `formatNumber`, `formatCompactNumber`, `formatPercent`, `formatMoney`, `formatDuration`, `formatDate`, `formatTime`, `formatDateTime`, `formatRelativeTime`, `formatShortRelativeTime`, `pluralize`, `initialsOf`, `cn` |
 
-The shape of a data view (loading, error, empty, content):
+A data view handles loading, error, empty and content, in that order:
 
 ```tsx
 const query = useInfiniteQuery({ /* ... Page<T> from the API ... */ });
@@ -924,21 +970,23 @@ toast({ title: 'Post deleted', action: { label: 'Undo', onClick: restore } });
 </DropdownMenu>
 ```
 
-- `Dialog` is a centred modal on large screens and a bottom sheet on phones; use `Sheet` for filters and pickers.
-  Both trap focus, close on Escape and an overlay click (unless `dismissable={false}`), lock page scroll and
-  return focus to the trigger. Initial focus: `initialFocusRef`, else `[data-autofocus]`, else the first control.
+- `Dialog` is a centred modal on large screens and a bottom sheet on phones; use `Sheet` for filters and
+  pickers. Both trap focus, close on Escape and on an overlay click (unless `dismissable={false}`), lock page
+  scroll and return focus to the trigger. Initial focus: `initialFocusRef`, else `[data-autofocus]`, else the
+  first control. Open one dialog at a time: a dialog opened from inside another in the same render closes in the
+  wrong order on Escape.
 - `Markdown` never renders raw HTML, opens external links in a new tab with `rel="noopener noreferrer nofollow"`,
   routes in-app links (`/learn/...`) through the router, and gives code blocks a copy button. Its parser is a
   separate chunk: call `preloadMarkdown()` from a page that is about to show Markdown to avoid the placeholder.
-- Controls are 44px tall below the `sm` breakpoint. Small interactive elements get the `touch-target` utility,
-  which extends the hit area to 44px without changing the visual size.
+- Controls are 44px tall below the `sm` breakpoint. Give a small interactive element the `touch-target` utility:
+  it extends the hit area to 44px without changing the visual size.
 - Icons come from `lucide-react`; pass the component (`icon={Plus}`), not an element.
 
 ### Design tokens (`src/styles/tokens.css`, `src/styles/index.css`)
 
 The identity: warm paper neutrals and deep ink, the brand indigo (`BRAND.themeColor`, `#4f46e5`) for action, an
-ember accent for energy (streaks, highlights), gold for paid plans and XP. Display type is Fraunces (serif),
-text is Instrument Sans, code is JetBrains Mono; all three are bundled, nothing loads from a CDN.
+ember accent for energy (streaks, highlights), gold for paid plans and XP. Display type is Fraunces (serif), text
+is Instrument Sans, code is JetBrains Mono; all three are bundled, nothing loads from a CDN.
 
 - Themes switch with `data-theme="light" | "dark"` on `<html>` (set before first paint by `/theme-init.js`).
   Components never branch on the theme: use the semantic colour utilities. The default Tailwind palette is
@@ -952,10 +1000,10 @@ text is Instrument Sans, code is JetBrains Mono; all three are bundled, nothing 
   - `success`, `warning`, `danger`, `info`, `gold`, each with `-soft` and `-text` (and `on-success`, `on-warning`,
     `on-danger`); pair `bg-*-soft` with `text-*-text` for tinted blocks
   - `viz-1` to `viz-6` for charts, `ring`, `overlay`
-- Type scale utilities: `text-display` (hero), `text-title` (page h1), `text-heading` (cards, sections),
-  `text-subheading`, `text-body`, `text-caption`, `text-eyebrow` (small caps label, usually with
-  `text-accent-text`). `font-display`, `font-sans`, `font-mono` select a family. `mark-ember` puts an ember
-  marker stroke under one emphasised word of a display heading.
+- Type scale: `text-display` (hero), `text-title` (page h1), `text-heading` (cards, sections), `text-subheading`,
+  `text-body`, `text-caption`, `text-eyebrow` (small caps label, usually with `text-accent-text`).
+  `font-display`, `font-sans`, `font-mono` select a family. `mark-ember` puts an ember marker stroke under one
+  emphasised word of a display heading.
 - Radii `rounded-xs` 4px, `sm` 6px, `md` 10px, `lg` 14px (controls), `xl` 20px (cards), `2xl` 28px (dialogs),
   `full` (buttons, chips). Elevation `shadow-xs`, `shadow-md`, `shadow-lg`, `shadow-xl`.
 - Motion: `duration-(--duration-fast)` 120ms, `--duration-base` 200ms, `--duration-slow` 320ms, easings
@@ -966,9 +1014,9 @@ text is Instrument Sans, code is JetBrains Mono; all three are bundled, nothing 
   (height between the bars) and the safe-area insets `--safe-top|right|bottom|left`. Utilities:
   `page-container`, `touch-target`, `scrollbar-none`.
 - Breakpoints are Tailwind's; the shell switches from bottom tabs to the sidebar at `lg` (64rem). Design for
-  360px first.
+  360px first: nothing may scroll sideways, and touch targets are at least 44px.
 
-### Tests
+### How to write a test
 
 `vitest` + Testing Library + jsdom; files are `src/**/*.test.ts(x)`. Helpers in `@/test/utils.tsx`:
 
@@ -986,18 +1034,27 @@ await userEvent.type(await screen.findByLabelText('Email'), 'ada@example.com');
 expect(requestsTo(fetchMock, 'POST /api/auth/login')[0]?.body).toEqual({ /* ... */ });
 ```
 
-- `mockApi` keys are `"METHOD /path"` without the query string; anything unmatched answers 404 `not_found`.
-- `renderApp(ui, { path, route, routes })` mounts the element in the real providers (query client, theme,
-  toasts, auth without realtime) and a memory router; pass `route: '/learn/:trackId'` when the page reads params.
-- `eventStream(chunks)` builds a `text/event-stream` response for streaming endpoints.
-- Never depend on the real lesson library or a running server in unit tests.
+- `mockApi` keys are `"METHOD /path"` without the query string; a route is a `Response` or a function of
+  `{ url, method, headers, body }`. Anything unmatched answers 404 `not_found`.
+- `renderApp(ui, { path, route, routes })` mounts the element in the real providers (query client, theme, toasts,
+  auth without a realtime connection) and a memory router; pass `route: '/learn/:trackId'` when the page reads
+  params.
+- `eventStream(chunks)` builds a `text/event-stream` response for a streaming endpoint.
+- `realtime.dispatch({ type: 'notification.new', data })` from `@/lib/realtime.ts` delivers a realtime message.
+- Never depend on the real lesson library or a running server in a unit test.
 
 ### Build and run
 
+```bash
+npx tsc --noEmit -p apps/web             # typecheck (from the repo root)
+cd apps/web && npx vitest run            # all web tests
+cd apps/web && npx vitest run src/features/learning
+cd apps/web && npx vite build            # writes dist/, which the server hosts
+```
+
 - `npm run dev -w @guild/web` serves on 5173 and proxies `/api` to `http://localhost:8787` (override with
   `GUILD_API_TARGET`); event streams pass through unbuffered.
-- `npx vite build` (in `apps/web`) writes `dist/`, which the server hosts. Vendor code is split into long-lived
-  `react` and `data` chunks; every page is its own chunk.
-- `/dev/ui` exists in development, or in a build made with `VITE_ENABLE_UI_GALLERY=true`. It is not in normal
-  production builds.
+- The build splits vendor code into long-lived `react` and `data` chunks, and every page into its own chunk.
+- `/dev/ui` exists in development, or in a build made with `VITE_ENABLE_UI_GALLERY=true`; not in a normal
+  production build.
 - `VITE_API_URL` sets the API origin for native shells and split deployments.

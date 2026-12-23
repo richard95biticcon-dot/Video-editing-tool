@@ -19,7 +19,7 @@
           "title": "Map the Buying Center: Find Everyone Who Can Say Yes, No or Not Yet",
           "level": "beginner",
           "objective": "Draw a role-by-role map of the people involved in a typical purchase of your product and spot the roles your marketing currently ignores.",
-          "baseline": "Frederick Webster and Yoram Wind — Organizational Buying Behavior (1972): the buying center, in which users, influencers, buyers, deciders and gatekeepers each play a different part in one purchase.",
+          "baseline": "Frederick Webster and Yoram Wind — Organizational Buying Behavior (1972): the buying center and its roles of user, influencer, buyer, decider and gatekeeper",
           "upgrade": "Turns the role list into a one-page map with three added columns (what each role fears, what evidence it needs, where it gets information) and adds the roles the original model predates in practice: security, procurement, finance and data or AI governance reviewers. Includes a decision rule: no campaign brief is approved until it names at least three roles and the asset meant for each."
         },
         {
@@ -27,7 +27,7 @@
           "title": "New Task, Modified Rebuy, Straight Rebuy: Match Your Marketing to the Purchase Type",
           "level": "beginner",
           "objective": "Classify the purchase situations your buyers are in and choose the marketing job that fits each one: educate, displace or defend.",
-          "baseline": "Patrick Robinson, Charles Faris and Yoram Wind — Industrial Buying and Creative Marketing (1967): the buygrid and its three buy classes, new task, modified rebuy and straight rebuy.",
+          "baseline": "Patrick Robinson, Charles Faris and Yoram Wind — Industrial Buying and Creative Marketing (1967): the buygrid and its three buy classes",
           "upgrade": "Updates the model for subscription and contract renewals, where every renewal date is a scheduled chance to turn a straight rebuy into a modified one. Adds a decision table that maps each buy class to the message, proof and channel that fit it, and a trigger list (contract end, new executive, failed audit, merger) for telling which class an account is in right now."
         },
         {
@@ -35,7 +35,7 @@
           "title": "The 95-5 Rule: Why Most of Your Market Cannot Buy From You This Quarter",
           "level": "beginner",
           "objective": "Estimate what share of your market is in-market in a given period and use it to set realistic expectations for lead volume and budget.",
-          "baseline": "John Dawes (Ehrenberg-Bass Institute, published with the LinkedIn B2B Institute) — the 95-5 rule: because businesses replace most products and services only every few years, the large majority of potential buyers are out of market at any moment.",
+          "baseline": "John Dawes (Ehrenberg-Bass Institute, published with the LinkedIn B2B Institute) — the 95-5 rule: most potential business buyers are out of market at any given time",
           "upgrade": "Fixes the common misreading of 95-5 as a fixed law. Gives the formula to work out your own in-market share from your category's replacement cycle or contract length, shows how the share changes for short-cycle categories, and converts the result into two numbers a team can plan with: the ceiling on capturable demand this quarter and the size of the future-buyer audience that must be reached anyway."
         },
         {
@@ -43,7 +43,7 @@
           "title": "The Six Buying Jobs: Find Where Your Buyers Get Stuck in a Journey That Loops",
           "level": "beginner",
           "objective": "Describe a purchase as a set of jobs the buying group revisits rather than a straight funnel, and identify the job where your deals most often stall.",
-          "baseline": "Brent Adamson and Gartner — the new B2B buying journey: buyers work through problem identification, solution exploration, requirements building, supplier selection, validation and consensus creation, looping back rather than moving in a line.",
+          "baseline": "Brent Adamson and Gartner — the new B2B buying journey: six buying jobs that buying groups complete and revisit",
           "upgrade": "Turns the model into an audit grid: six jobs across the top, buying-center roles down the side, existing content and tools in each cell. Empty cells show what is missing; a stall-point review of recent lost and stalled deals shows which job to fix first. Adds the measure to watch: time spent between two named jobs before and after the gap is filled."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Business Buyers Have Careers at Stake: Add Personal Value to a Business Case",
           "level": "beginner",
           "objective": "Write messaging that pairs the business case with what the individual buyer personally gains and risks by championing the purchase.",
-          "baseline": "CEB Marketing Leadership Council with Google — From Promotion to Emotion: business buyers respond strongly to personal value such as career advancement, confidence and pride, not only to business value, because a bad purchase carries personal risk.",
+          "baseline": "CEB Marketing Leadership Council with Google — From Promotion to Emotion: personal value in B2B purchases",
           "upgrade": "Adds a personal stake map per role (what this person gains, what they could lose, who they must convince) and a three-part message template: business outcome, personal outcome, risk reducer. Draws the ethical line clearly: reduce real risk with proof, phased starts and references rather than inflating fear of blame."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Demand Generation vs Lead Generation: Stop Counting Leads That Never Buy",
           "level": "beginner",
           "objective": "Separate buyers who have declared intent from contacts who only traded an email address, and report on each with different goals.",
-          "baseline": "Chris Walker (Refine Labs) — demand generation versus lead generation: optimizing for cheap contact volume fills the database with people who are not buying, while revenue comes from a small flow of buyers who ask to talk.",
+          "baseline": "Chris Walker (Refine Labs) — demand generation versus lead generation",
           "upgrade": "Makes the argument testable with a source audit: take the last hundred or so leads, split them into declared-intent and content leads, and compare each group's conversion to opportunity and to revenue. Adds a two-lane operating rule (hand-raisers go to sales at once, content leads are never called cold) and fixes the over-correction of abandoning lead capture altogether when the audit shows a lane still pays."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Capture the Demand That Already Exists Before You Pay to Create More",
           "level": "beginner",
           "objective": "Audit and fix the path an in-market buyer takes to reach you before investing in demand creation.",
-          "baseline": "Brian Halligan and Dharmesh Shah — Inbound Marketing: be found by people who are already searching for a solution, rather than interrupting people who are not.",
+          "baseline": "Brian Halligan and Dharmesh Shah — Inbound Marketing: be found by people already looking",
           "upgrade": "Adds an ordered capture checklist for B2B (demo and pricing pages, comparison and alternative pages, review-site presence, branded search) and names the blind spot of inbound: it is capped by the small in-market share of the category. Includes a saturation rule for when to move the next unit of budget into creation: rising cost per qualified opportunity with flat volume on capture channels."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Gate or Ungate? A Decision Rule for Every B2B Content Asset",
           "level": "beginner",
           "objective": "Decide, asset by asset, whether a form belongs in front of it, and measure ungated content without relying on form fills.",
-          "baseline": "David Meerman Scott — The New Rules of Marketing and PR: content offered freely, without a registration form, is read and shared far more widely than content locked behind one.",
+          "baseline": "David Meerman Scott — The New Rules of Marketing and PR: freely available content spreads further than gated content",
           "upgrade": "Replaces the all-or-nothing debate with a decision rule based on the asset's job: content meant to create demand is open, tools and assessments that return something personal may ask for details, and only a request to talk is treated as a sales lead. Adds the measurement that makes ungating defensible: consumption by target account and later hand-raiser volume, in place of download counts."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Dark Social: Find the Channels Your Attribution Software Cannot See",
           "level": "intermediate",
           "objective": "Add self-reported attribution to your hand-raiser forms and reconcile it with what your tracking software says.",
-          "baseline": "Chris Walker (Refine Labs) — dark social and self-reported attribution: much B2B influence happens in podcasts, communities, private messages and word of mouth that click tracking misses, so ask buyers directly how they heard about you.",
+          "baseline": "Chris Walker (Refine Labs) — dark social and self-reported attribution",
           "upgrade": "Provides the working method: a required open-text field, a coding scheme for the answers, and a two-column monthly report that sets software attribution beside buyer-stated source for the same opportunities. Adds rules for reading disagreements and names the limits of self-report (recency and memory bias), so it is used as a second lens rather than a new single truth."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Get on the Day-One Shortlist Before the Buying Process Starts",
           "level": "intermediate",
           "objective": "Measure how often you are already on a buyer's list when their research begins, and set demand creation goals around raising that rate.",
-          "baseline": "Bain & Company B2B buyer research (conducted with Google) — the day-one list: most buying groups begin with a set of vendors already in mind and usually end up choosing from that set.",
+          "baseline": "Bain & Company B2B buyer research, conducted with Google — the day-one list",
           "upgrade": "Turns the finding into a metric you can own: a shortlist audit that asks every new opportunity and every lost deal which vendors were in mind before research began, tracked as a day-one inclusion rate by segment. Adds the decision rule that follows: where inclusion is low, the fix is reach among future buyers, not more late-stage conversion work."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Future Buyers vs Current Buyers: Set Your B2B Brand and Activation Split",
           "level": "intermediate",
           "objective": "Set and defend a split of budget between long-term brand building and short-term activation that fits your company's stage and sales cycle.",
-          "baseline": "Les Binet and Peter Field — The 5 Principles of Growth in B2B Marketing (LinkedIn B2B Institute): B2B growth needs both brand building and sales activation, in a split much closer to even than most B2B companies run.",
+          "baseline": "Les Binet and Peter Field — The 5 Principles of Growth in B2B Marketing (LinkedIn B2B Institute): balancing brand building and sales activation",
           "upgrade": "Adds a decision rule for moving away from the average: shift toward activation when capture channels are unsaturated or cash runway is short, toward brand when capture costs are rising and the cycle is long. Includes a minimum viable brand program for small budgets (one audience, one channel, one idea, always on) and the lagging and leading signs to review each quarter."
         },
         {
@@ -121,7 +121,7 @@
           "title": "B2B Category Entry Points: Tie Your Brand to the Triggers That Start a Purchase",
           "level": "intermediate",
           "objective": "Identify the situations that push companies into your category and build messaging that links your brand to each one.",
-          "baseline": "Jenni Romaniuk (Ehrenberg-Bass Institute, with the LinkedIn B2B Institute) — category entry points in B2B: buyers recall brands through the situations and needs that bring the category to mind, so a brand grows by being linked to more of them.",
+          "baseline": "Jenni Romaniuk — Ehrenberg-Bass Institute research on category entry points, including B2B work published with the LinkedIn B2B Institute",
           "upgrade": "Adds a B2B-specific way to find entry points without a survey budget: mine closed-won opportunity notes and first-call recordings for the event that started the search (new leader, funding, failed audit, contract end, growth pain). Turns them into a trigger-to-message matrix and a coverage score showing which entry points your content and ads never mention."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Creative Commitment: Why Short, Thin B2B Campaigns Fail Before They Start",
           "level": "intermediate",
           "objective": "Score a campaign plan on budget, duration and channel count, and restructure a calendar of small campaigns into fewer, longer ones.",
-          "baseline": "James Hurman with Peter Field — The B2B Effectiveness Code (LinkedIn B2B Institute): creative commitment, the combination of spend, duration and number of channels behind an idea, is strongly tied to how effective the work is.",
+          "baseline": "James Hurman with Peter Field — The B2B Effectiveness Code (LinkedIn B2B Institute): creative commitment",
           "upgrade": "Turns the finding into a pre-launch commitment scorecard and a planning rule: cut the number of campaigns before cutting the life of any one. Addresses the team-side blind spot that marketers tire of an idea long before rarely-buying audiences have noticed it, and shows how a small team earns duration by refreshing executions around one idea for a year."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Share of Voice on a Small Budget: Be Loud to a Narrow Audience, Not Quiet to a Market",
           "level": "intermediate",
           "objective": "Define an audience small enough that your budget buys a meaningful share of voice inside it, and track that share with practical proxies.",
-          "baseline": "Les Binet and Peter Field — share of voice and excess share of voice: brands whose share of voice exceeds their share of market tend to grow, a principle they carry into B2B in The 5 Principles of Growth in B2B Marketing.",
+          "baseline": "Les Binet and Peter Field — share of voice and excess share of voice, applied to B2B in The 5 Principles of Growth in B2B Marketing (LinkedIn B2B Institute) · Les Binet — share of search as a measurable stand-in for brand strength",
           "upgrade": "Fixes the problem that category-wide share of voice is unaffordable and unmeasurable for most B2B firms. Shrinks the denominator to a named segment or account list, gives a budget test for whether the segment is narrow enough, and supplies proxies when competitor spend is unknown: share of search within the category and share of impressions among target accounts."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Prove B2B Brand Is Working: Leading Indicators Your Finance Team Will Accept",
           "level": "intermediate",
           "objective": "Build a brand scorecard with agreed leading indicators and expected time lags, so brand investment is judged on evidence rather than faith.",
-          "baseline": "Les Binet — share of search: a brand's share of category search interest tends to move ahead of its market share, making it a usable early signal of brand strength.",
+          "baseline": "Les Binet — share of search as a leading indicator of market share · Common B2B revenue operations practice: cohort comparison of win rate, cycle length and discount",
           "upgrade": "Combines share of search with signals a B2B revenue system already holds: hand-raiser volume from target segments, win rate and cycle length for accounts that knew the brand before first contact versus those that did not, and discount depth. Adds the step that makes the scorecard stick: agreeing the indicators and their expected lags with finance before the spend, with a rule for what happens if they do not move."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "One-to-One, One-to-Few, One-to-Many: Choose the ABM Tier Your Deal Size Can Fund",
           "level": "intermediate",
           "objective": "Choose which type of account-based marketing fits your deal value and team capacity, and decide when not to run ABM at all.",
-          "baseline": "Bev Burgess and Dave Munn (ITSMA) — A Practitioner's Guide to Account-Based Marketing: three types of ABM, strategic one-to-one, ABM lite one-to-few and programmatic one-to-many, each with a different level of investment per account.",
+          "baseline": "Bev Burgess and Dave Munn (ITSMA) — A Practitioner's Guide to Account-Based Marketing: the three types of ABM",
           "upgrade": "Adds the economics test the tier choice needs: a ceiling on spend per account worked out from expected deal value, realistic win-rate lift and gross margin, so the tier follows the numbers rather than ambition. Includes a capacity check on how many accounts a team can truly treat one-to-one, and a short list of conditions under which broad demand generation beats ABM."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Build a Target Account List That Sales Will Actually Work",
           "level": "intermediate",
           "objective": "Build a named account list jointly with sales, scored on fit, timing and relationship, and sized to what the team can cover.",
-          "baseline": "Established practice: target account selection — scoring companies against an ideal customer profile and agreeing a named list before any account-based program starts.",
+          "baseline": "Established account-based marketing practice: selecting target accounts against an ideal customer profile before a program starts",
           "upgrade": "Fixes the usual failure, a marketing-built list sales ignores, with a joint process: a three-part score (fit, timing signals, existing relationships), a cap set by sales capacity rather than market size, a sales veto-and-add round with reasons recorded, and a quarterly refresh rule. Adds the adoption metric: the share of listed accounts with logged sales activity in the first thirty days."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Flip the Funnel: Close the Role Gaps in an Account Before You Push for a Meeting",
           "level": "intermediate",
           "objective": "Find which buying roles you have no contact with in a target account and reach them before asking the account for a sales conversation.",
-          "baseline": "Sangram Vajre — Account-Based Marketing For Dummies and the flipped funnel: identify the right accounts, expand to more contacts within them, engage those contacts, then turn customers into advocates.",
+          "baseline": "Sangram Vajre — Account-Based Marketing For Dummies: the flipped funnel of identify, expand, engage, advocate",
           "upgrade": "Makes the expand stage concrete with a role-gap map per account (roles needed, contacts known, contacts engaged) and an expand-before-engage rule that sets a minimum number of engaged roles before a meeting push. Shows how to reach missing roles through channels suited to each one, and adapts the rule for small companies where one or two people hold every role."
         },
         {
@@ -184,7 +184,7 @@
           "title": "ABM Plays: Coordinate Marketing, SDR and Executive Touches Around One Trigger",
           "level": "intermediate",
           "objective": "Write a cross-functional play that sequences marketing, sales development and executive actions toward one account outcome.",
-          "baseline": "Jon Miller (Engagio) — account-based everything: marketing, sales development, sales and executives run coordinated plays at target accounts instead of each team working its own disconnected sequence.",
+          "baseline": "Jon Miller (Engagio), adopting a term from the analyst firm TOPO — account-based everything: coordinated plays across marketing, sales development, sales and executives",
           "upgrade": "Supplies a one-page play template (trigger, target roles, step-by-step touches with channel and owner, timing, exit criterion, what happens after no response) and a limit of three live plays so quality survives. Adds a relevance test for every touch to keep coordination from becoming synchronized spam, and a play-level measure: accounts reaching the exit criterion versus similar accounts not in the play."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Measure ABM by Account Progression and Lift, Not by Leads",
           "level": "intermediate",
           "objective": "Report an account-based program by how accounts move through stages and by how they compare with similar accounts left out.",
-          "baseline": "Bev Burgess (ITSMA) — the three Rs of ABM measurement: relationships, reputation and revenue, tracked at account level rather than as lead counts.",
+          "baseline": "Bev Burgess (ITSMA) — the three Rs of ABM measurement: relationships, reputation and revenue",
           "upgrade": "Adds an account progression board with defined stages (unaware, aware, engaged, opportunity, customer, expanding) and stage-to-stage movement per quarter, so slow revenue has visible leading steps. Adds a comparison group of similar, untreated accounts to estimate lift, plus guidance for small lists where the comparison is directional rather than statistical."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Commercial Insight: Content That Changes How Buyers See Their Own Problem",
           "level": "intermediate",
           "objective": "Develop one piece of commercial insight that reframes a costly problem your buyers underestimate and leads back to a strength only you have.",
-          "baseline": "Brent Adamson, Matthew Dixon, Pat Spenner and Nick Toman — The Challenger Customer: commercial insight teaches customers something new about their own business that challenges how they think and leads toward the supplier's unique strengths.",
+          "baseline": "Brent Adamson, Matthew Dixon, Pat Spenner and Nick Toman — The Challenger Customer: commercial insight",
           "upgrade": "Adds a four-question rubric for separating commercial insight from ordinary thought leadership: is it news to the buyer, is it about their business rather than your product, does it put a cost on staying the same, does it lead to a capability only you offer. Updates the sourcing for a market flooded with generated content: start from proprietary data or front-line observation that a competitor could not produce."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Equip the Mobilizer: Content Your Champion Can Carry Into Rooms You Never Enter",
           "level": "intermediate",
           "objective": "Build a kit of forwardable material that helps an internal champion win agreement from colleagues you will never meet.",
-          "baseline": "Brent Adamson, Matthew Dixon, Pat Spenner and Nick Toman — The Challenger Customer: deals are driven by mobilizers who build consensus inside the customer, and messages tailored to each stakeholder separately can pull a group further apart.",
+          "baseline": "Brent Adamson, Matthew Dixon, Pat Spenner and Nick Toman — The Challenger Customer: mobilizers and group consensus",
           "upgrade": "Turns the idea into a champion kit: a one-page internal memo the mobilizer can edit, a business-case skeleton with their numbers, answers to each role's likely objection, and a two-minute summary built to be forwarded. Applies the consensus finding by writing every piece in shared language about one problem, and adds the signal to watch: how many new roles from the account appear after the kit is sent."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Buyer Enablement: Make the Purchase Easier to Finish, Not Just Easier to Want",
           "level": "intermediate",
           "objective": "Create practical tools that help buyers complete validation, approval and procurement steps that stall deals after the decision to buy.",
-          "baseline": "Gartner (Brent Adamson) — buyer enablement: suppliers win by providing information and tools that help customers complete their buying jobs, the way sales enablement helps sellers sell.",
+          "baseline": "Gartner (Brent Adamson) — buyer enablement: information and tools that help customers complete their buying jobs",
           "upgrade": "Focuses the idea on the late-stage friction marketing usually leaves to sales: a ready security and compliance pack, a procurement and legal FAQ, a return calculator with editable assumptions, and an implementation plan with named effort on the buyer's side. Adds the metric that shows it worked: elapsed time from verbal agreement to signature before and after the tools exist."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Put Experts, Not Logos, in the Feed: Run a Subject-Matter-Expert Content Program",
           "level": "intermediate",
           "objective": "Set up a repeatable program that turns the knowledge of internal experts into regular content published under their own names.",
-          "baseline": "Dave Gerhardt — Founder Brand: in B2B, people follow and trust people more readily than company pages, so a visible founder becomes a marketing channel.",
+          "baseline": "Dave Gerhardt — Founder Brand: people follow and trust people more readily than company pages",
           "upgrade": "Fixes the single-point-of-failure in founder-led content by widening it to a bench of subject-matter experts, with a system that asks little of them: a monthly thirty-minute interview turned into posts they approve. Adds governance for claims and departures, and a business measure in place of likes: engagement from people at target accounts and mentions in self-reported attribution."
         },
         {
@@ -239,7 +239,7 @@
           "title": "B2B Events That Progress Deals: Plan Around Target Accounts, Not Badge Scans",
           "level": "intermediate",
           "objective": "Plan, run and follow up a B2B event so that it moves named accounts forward, and judge it on that movement.",
-          "baseline": "Established practice: B2B field marketing — trade shows, hosted dinners, roundtables and webinars used to meet prospects and customers, traditionally judged by leads or badge scans collected.",
+          "baseline": "Established practice: B2B field marketing — trade shows, hosted dinners, roundtables and webinars judged by leads or badge scans",
           "upgrade": "Rebuilds the event around an account list: pre-booked conversations with named roles before the event, peer-to-peer formats that put prospects beside customers during it, and account-level follow-up within two working days. Replaces badge counts with a scorecard of cost per target-account conversation and opportunities created or advanced within ninety days, with a rule for dropping events that miss it twice."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Undefined, Defined, Aligned or Integrated: Diagnose Your Sales-Marketing Relationship",
           "level": "intermediate",
           "objective": "Place your sales and marketing relationship on a four-stage scale and pick the single next step that fits the stage you are in.",
-          "baseline": "Philip Kotler, Neil Rackham and Suj Krishnaswamy — Ending the War Between Sales and Marketing (Harvard Business Review, 2006): four types of relationship, undefined, defined, aligned and integrated.",
+          "baseline": "Philip Kotler, Neil Rackham and Suj Krishnaswamy — Ending the War Between Sales and Marketing (Harvard Business Review, 2006): four types of sales-marketing relationship",
           "upgrade": "Adds a ten-question diagnostic both teams answer separately, so the gap between their answers becomes the first agenda. Maps one next move to each stage instead of a full reorganization, and updates the integrated stage for current practice: one shared pipeline target, one set of stage definitions and one weekly review."
         },
         {
@@ -262,7 +262,7 @@
           "title": "The Sales-Marketing SLA: Trade a Pipeline Promise for a Follow-Up Promise",
           "level": "intermediate",
           "objective": "Write a two-way service-level agreement in which marketing commits to pipeline quality and volume and sales commits to follow-up standards.",
-          "baseline": "Mark Roberge — The Sales Acceleration Formula: the marketing and sales service-level agreement used at HubSpot, where marketing commits to a quantity and quality of leads and sales commits to how fast and how persistently it follows up.",
+          "baseline": "Mark Roberge — The Sales Acceleration Formula: the marketing and sales service-level agreement used at HubSpot",
           "upgrade": "Fixes the weakness of a lead-count promise, which rewards volume over fit, by denominating marketing's side in qualified pipeline value by segment and sales' side in follow-up standards by intent tier. Adds a published monthly scorecard for both sides and a pre-agreed process for a missed month, so the agreement survives its first bad quarter."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Beyond BANT: Agree What Qualified Means So Both Teams Trust the Pipeline",
           "level": "intermediate",
           "objective": "Write stage exit criteria based on things the buyer has verifiably done, and get sales and marketing to sign the same definition.",
-          "baseline": "IBM — BANT: qualifying an opportunity on budget, authority, need and timeline.",
+          "baseline": "IBM — BANT: qualifying an opportunity on budget, authority, need and timeline",
           "upgrade": "Names where BANT breaks: created demand rarely has a budget or timeline yet, and authority is spread across a group. Replaces seller-judged fields with observable buyer actions as exit criteria (problem stated in their words, a second role involved, a dated next step, a named mobilizer), and adds a monthly sample review of accepted and rejected opportunities to keep the definition honest."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Nurture for the Long Cycle: Stay Useful Between First Interest and Real Budget",
           "level": "intermediate",
           "objective": "Design a nurture and recycle process that keeps not-yet-ready accounts warm and returns them to sales when their situation changes.",
-          "baseline": "Brian Carroll — Lead Generation for the Complex Sale: lead nurturing, a steady and relevant conversation with prospects who fit but are not ready to buy, regardless of their timing.",
+          "baseline": "Brian Carroll — Lead Generation for the Complex Sale: lead nurturing as a steady, relevant conversation with fitting prospects regardless of their timing · Brent Adamson and Gartner — the B2B buying jobs that groups work through and revisit",
           "upgrade": "Replaces the time-based drip with a recycle loop: sales returns stalled or early opportunities with a reason code, each reason maps to a nurture track built around the buying job the account was stuck on, and defined signals (a new stakeholder, a pricing-page visit, a trigger event) send it back to sales. Adds the proof metric: recycled-to-opportunity rate compared with new-lead conversion."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Marketing Does Not Stop at the Opportunity: Give Open Deals Air Cover",
           "level": "intermediate",
           "objective": "Run marketing programs aimed at accounts with open opportunities, triggered by deal stage and by how long a deal has sat still.",
-          "baseline": "Established practice: pipeline acceleration — marketing programs directed at accounts that already have an open sales opportunity, rather than only at new prospects.",
+          "baseline": "Established practice: pipeline acceleration, marketing programs aimed at accounts with an open sales opportunity",
           "upgrade": "Turns a vague idea into a stage-based menu: reaching the unengaged members of the buying group, matching a reference customer to the account, an executive-to-executive note, and a stalled-deal play that fires when a deal exceeds its normal time in stage. Adds a weekly deal-desk request process with sales and a measure of stage velocity for supported deals against comparable unsupported ones."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "The Demand Waterfall: Read Your Funnel Stage by Stage and Find the Leak",
           "level": "intermediate",
           "objective": "Lay out your funnel in defined stages, calculate conversion between them by cohort, and locate the stage that most limits revenue.",
-          "baseline": "SiriusDecisions — the Demand Waterfall: a shared set of stages from inquiry through marketing-qualified, sales-accepted and sales-qualified lead to closed deal, used to measure conversion at each handoff.",
+          "baseline": "SiriusDecisions — the Demand Waterfall: shared funnel stages from inquiry to closed deal, measured at each handoff",
           "upgrade": "Fixes the snapshot error of dividing this month's deals by this month's leads when the cycle is long: conversion is calculated by cohort, following the leads created in one period to their eventual outcome. Adds a symptom-to-cause table for each weak stage and a caution about where the marketing-qualified stage flatters results by scoring activity rather than intent."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Pipeline Coverage: Replace the 3x Rule of Thumb With Your Own Number",
           "level": "intermediate",
           "objective": "Calculate the pipeline coverage your own win rates require, by segment, and use it to judge whether next quarter is at risk.",
-          "baseline": "Established practice: the pipeline coverage ratio — holding open pipeline worth a multiple of the revenue target, commonly quoted as about three times.",
+          "baseline": "Established practice: the pipeline coverage ratio, commonly quoted as about three times the revenue target",
           "upgrade": "Derives the required multiple from your own data: one divided by win rate from the stage where pipeline is counted, worked out separately by segment and source. Adds two corrections the rule of thumb misses: discounting aged pipeline that has outlived a normal cycle, and separating coverage that exists at the start of a period from pipeline that still has to be created and closed within it."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Pipeline Velocity: Four Levers, and How to Choose the One Marketing Should Pull",
           "level": "advanced",
           "objective": "Calculate pipeline velocity by segment and use a sensitivity check to decide which of its four inputs marketing should work on next.",
-          "baseline": "Established practice: the sales velocity equation — number of opportunities times average deal value times win rate, divided by length of sales cycle.",
+          "baseline": "Established practice: the sales velocity equation of opportunities times deal value times win rate, divided by sales cycle length",
           "upgrade": "Turns the formula into a choice: calculate it per segment and source, then test which input produces the largest gain for a realistic improvement. Maps marketing actions to each lever (more qualified opportunities, larger deals through better-fit accounts, win rate through brand and proof, cycle length through buyer enablement) and warns about trade-offs, such as volume gains that lower win rate."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Sourced vs Influenced Pipeline: End the Credit Fight With One Shared Target",
           "level": "advanced",
           "objective": "Set up pipeline reporting that keeps sourced and influenced views for learning while holding sales and marketing to one shared number.",
-          "baseline": "Established practice: reporting marketing-sourced pipeline (opportunities that began with a marketing touch) alongside marketing-influenced pipeline (opportunities marketing touched at any point).",
+          "baseline": "Established practice: reporting marketing-sourced pipeline alongside marketing-influenced pipeline",
           "upgrade": "Names the blind spots: sourced credit rewards whoever logged the first touch and ignores the buying group, while influenced credit grows until it means nothing. Moves accountability to a shared pipeline target by segment, keeps both views as diagnostics with written counting rules, and adds a periodic holdout of accounts or regions as the check on whether a program adds pipeline at all."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Plan Pipeline Backward From the Revenue Target, With the Sales-Cycle Lag Built In",
           "level": "advanced",
           "objective": "Build a month-by-month pipeline creation plan that works backward from a revenue target and accounts for how long deals take to close.",
-          "baseline": "Established practice: reverse funnel planning — working backward from a revenue target through win rate and stage conversion rates to the number of opportunities and leads required.",
+          "baseline": "Established practice: reverse funnel planning from a revenue target through win rate and stage conversion · John Dawes — the 95-5 rule: most potential buyers are out of market at any given time",
           "upgrade": "Adds the element that most plans omit: time. Pipeline is shifted earlier by the measured sales cycle for each segment, showing that a quarter's revenue is largely decided by pipeline created one or more quarters before. Adds a ceiling check against the in-market share of the addressable market, so a plan that needs more buyers than exist is caught before it is signed."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "From MQLs to Buying Groups: Qualify the Opportunity, Not the Individual",
           "level": "advanced",
           "objective": "Pilot a qualification process that treats several engaged people from one account as a single buying group rather than as separate leads.",
-          "baseline": "SiriusDecisions and Forrester — the Demand Unit Waterfall and the B2B Revenue Waterfall: the unit of demand is a buying group pursuing one solution inside an account, not an individual lead.",
+          "baseline": "SiriusDecisions — the Demand Unit Waterfall: demand is a buying group with a need, not a lead · Forrester — the B2B Revenue Waterfall: opportunities tracked as buying groups inside accounts",
           "upgrade": "Provides a way to run the idea without specialist software: group contacts by account and solution interest in the existing CRM, set a threshold of distinct roles engaged within a time window, and pass the group to sales as one record with its role map. Adds a one-quarter side-by-side test against the individual-lead process on acceptance rate, conversion and cycle length before switching."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Intent Signals: Separate Real Buying Research From Noise in the Dark Funnel",
           "level": "advanced",
           "objective": "Grade intent signals by reliability and set rules for when a signal justifies sales or marketing action on an account.",
-          "baseline": "Latané Conant (6sense) — No Forms. No Spam. No Cold Calls.: the dark funnel, the anonymous research buying teams do before they identify themselves, which intent data tries to reveal.",
+          "baseline": "Latané Conant (6sense) — No Forms. No Spam. No Cold Calls.: the dark funnel of anonymous buyer research",
           "upgrade": "Adds a reliability rubric that ranks signals by source (your own site and product, review and comparison sites, third-party topic data) and a two-signal rule: act only when two independent signals agree and the account fits. Includes a back-test against last quarter's won and lost deals to see whether a signal predicted anything, and a reminder that consent and privacy rules differ by country."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Your Biggest Competitor Is No Decision: Marketing That Reduces Buyer Indecision",
           "level": "advanced",
           "objective": "Tell apart deals lost to a preference for the status quo from deals lost to fear of choosing wrongly, and build marketing that addresses the second.",
-          "baseline": "Matthew Dixon and Ted McKenna — The JOLT Effect: many lost deals end in no decision because buyers fear making a mistake, which is a different problem from preferring the status quo and is made worse by piling on more reasons to buy.",
+          "baseline": "Matthew Dixon and Ted McKenna — The JOLT Effect: buyer indecision as a separate cause of lost deals from status-quo preference",
           "upgrade": "Carries a sales finding into marketing work: a tagging scheme that splits no-decision losses into status-quo preference and indecision, and assets for the second kind that narrow choice and lower risk (a recommended default package, a phased start, plain implementation commitments, outcome ranges instead of best cases). Adds no-decision rate by segment as a tracked pipeline metric."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Crossing the Chasm With Demand Gen: Build Reference Density in One Segment",
           "level": "advanced",
           "objective": "Concentrate demand generation and customer advocacy in one segment until pragmatist buyers there can find peers who already use you.",
-          "baseline": "Geoffrey Moore — Crossing the Chasm: pragmatist buyers in the mainstream market look to references from companies like their own, so a vendor crosses the gap from early adopters by dominating one segment at a time.",
+          "baseline": "Geoffrey Moore — Crossing the Chasm: pragmatist buyers rely on references from companies like their own, so win one segment at a time",
           "upgrade": "Adds a working measure, reference density: referenceable customers as a share of the accounts in a defined segment, with programs held in that segment until peer proof is easy to find. Supplies a reference-matching rule (same industry, similar size, same role), a simple advocacy program that respects customers' time, and a check that tells real mainstream pull from a string of visionary one-off deals."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Design for the Rep-Free, AI-Assisted Buyer Without Raising Purchase Regret",
           "level": "advanced",
           "objective": "Build a self-serve evaluation path for buyers who avoid salespeople, with human help offered at the points where unaided buyers tend to go wrong.",
-          "baseline": "Gartner B2B buying research — many buyers say they prefer a rep-free buying experience, yet purchases made entirely through self-service are more likely to end in regret.",
+          "baseline": "Gartner B2B buying research — the rep-free preference and the higher purchase regret seen in fully self-service purchases",
           "upgrade": "Resolves the tension with a hybrid design: open pricing logic, self-guided demos and plain documentation for the parts buyers want to do alone, and offered checkpoints with a person at the high-regret moments of scoping, validation and consensus. Updates it for buyers who ask AI assistants to compare vendors by keeping public facts specific and consistent, and tracks self-serve-started deals for win rate and early churn."
         }
       ]

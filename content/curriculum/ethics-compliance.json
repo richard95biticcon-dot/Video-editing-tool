@@ -19,7 +19,7 @@
           "title": "Fib or Fraud? Test Whether Your Marketing Story Holds Up After the Sale",
           "level": "beginner",
           "objective": "Tell a story that makes the product genuinely better for the buyer apart from one that only helps the seller, and screen any campaign with three questions.",
-          "baseline": "Seth Godin — All Marketers Are Liars: marketers tell stories buyers choose to believe; an authentic story (a fib) makes the experience better for the buyer, while a fraud serves only the marketer and collapses once the buyer learns the truth.",
+          "baseline": "Seth Godin — All Marketers Are Liars: the difference between a fib and a fraud",
           "upgrade": "Turns Godin's distinction into a three-question after-the-sale test (Would the buyer still be glad once they know how it was made, priced and sold? Does the product deliver the feeling the story promises? Could a skeptical reviewer verify the facts underneath?) and updates it for a market where reviews, creator teardowns and AI answers surface the truth within days, with a rewrite rule for any story that fails."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Write for the Buyer Who Will Check: The Informed-Buyer Rewrite",
           "level": "beginner",
           "objective": "Rewrite a piece of marketing so that every sentence survives a buyer who verifies it, without making the copy less persuasive.",
-          "baseline": "David Ogilvy — Confessions of an Advertising Man: the consumer is not a moron; respect her intelligence, give her the facts, and never run an advertisement you would not want your own family to read.",
+          "baseline": "David Ogilvy — Confessions of an Advertising Man: respect the consumer's intelligence and give her the facts",
           "upgrade": "Updates Ogilvy for buyers who check claims in seconds with search, reviews and AI assistants: a line-by-line method that tags every sentence as fact, opinion or promise, replaces vague superlatives with checkable specifics, and ends with the family test as a final pass, scored on a before-and-after sheet."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Why Honest Sellers Get Mistaken for Liars, and the Costly Signals That Fix It",
           "level": "beginner",
           "objective": "Explain why buyers discount every promise in a low-trust market and choose trust signals that a dishonest competitor could not afford to copy.",
-          "baseline": "George Akerlof — The Market for Lemons: when buyers cannot tell good from bad they assume the worst, and honest sellers are punished for it. Rory Sutherland — Alchemy: a message is believed in proportion to what it costs the sender (costly signalling).",
+          "baseline": "George Akerlof — The Market for Lemons: quality uncertainty drives buyers to assume the worst · Rory Sutherland — Alchemy: costly signalling as the source of a message's credibility",
           "upgrade": "Combines the two into a signal audit: list every trust signal you send, score each by how expensive it would be for a dishonest competitor to fake (a guarantee you really pay out, public pricing, named customers, try-before-you-buy, published limitations), retire the cheap ones that AI can now mass-produce, and pick one costly signal to add this month."
         },
         {
@@ -43,7 +43,7 @@
           "title": "The Five-Minute Ethics Check to Run Before Any Campaign Ships",
           "level": "beginner",
           "objective": "Run a structured ethics check on a campaign in five minutes and know exactly which answers should stop a launch.",
-          "baseline": "Sherry Baker and David Martinson — the TARES test for ethical persuasion: Truthfulness of the message, Authenticity of the persuader, Respect for the person being persuaded, Equity of the appeal, and Social responsibility.",
+          "baseline": "Sherry Baker and David Martinson — The TARES Test: five principles for ethical persuasion · Sissela Bok — Lying: the test of publicity",
           "upgrade": "Turns the five principles into a scored pre-launch checklist with one plain yes-or-no question per letter and a stop rule (a no on truthfulness or respect blocks the launch), then adds a publicity check drawn from Sissela Bok's test of publicity in Lying: would you explain this tactic, unedited, to the people it is aimed at?"
         },
         {
@@ -51,7 +51,7 @@
           "title": "Map the Rules That Apply to You: A One-Page Compliance Map by Market",
           "level": "beginner",
           "objective": "Build a one-page map of the marketing rules that apply to each market you sell into and know when to stop and get legal advice.",
-          "baseline": "Established practice: consumer-protection rules follow the customer rather than the seller and share one core idea, do not mislead, expressed in laws such as the US FTC Act's ban on deceptive practices and the EU Unfair Commercial Practices Directive.",
+          "baseline": "Established consumer-protection practice: rules follow the customer, and the common core is do not mislead",
           "upgrade": "A one-page rule map: rows for the five areas where marketers get caught (claims, endorsements, pricing, privacy, messaging), a column for each market you sell into, a strictest-market-wins default so you run one standard instead of several, and a short list of triggers that mean stop and ask a qualified lawyer."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Find the Claims You Did Not Mean to Make: The Net-Impression Inventory",
           "level": "beginner",
           "objective": "List every express and implied claim an ad makes, as a real reader would understand it, and fix the ones you cannot support.",
-          "baseline": "US Federal Trade Commission — Policy Statement on Deception (1983): an ad is judged by the overall impression it leaves on a reasonable consumer, so implied claims and material omissions count as much as the literal words.",
+          "baseline": "US Federal Trade Commission — Policy Statement on Deception (1983): ads are judged by the overall impression on a reasonable consumer · Paul Grice — Logic and Conversation: conversational implicature",
           "upgrade": "Combines the net-impression standard with philosopher Paul Grice's idea of conversational implicature (people infer more than is said) to build a claim inventory: show the ad to five outsiders for ten seconds, record what they believe it promises, list express and implied claims side by side, and fix every implied claim you cannot back, including those made by images, product names and before-and-after layouts."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Proof Before You Publish: Build a Claim File for Every Objective Claim",
           "level": "beginner",
           "objective": "Set up a claim file that records the evidence behind each factual claim before the marketing goes live.",
-          "baseline": "US Federal Trade Commission — Policy Statement Regarding Advertising Substantiation (1984): an advertiser needs a reasonable basis for objective claims before the ad runs, not after someone complains.",
+          "baseline": "US Federal Trade Commission — Policy Statement Regarding Advertising Substantiation (1984): a reasonable basis for objective claims before the ad runs",
           "upgrade": "A claim-file template (exact wording, where it appears, evidence, date gathered, owner, review date) with an evidence ladder that matches proof to claim type, from your own records and customer data up to test results and independent studies, and an expiry rule so claims are re-checked whenever the product, price or underlying data changes."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Puffery or Promise? A Decision Rule for Words Like Best, Fastest and Number One",
           "level": "beginner",
           "objective": "Sort any superlative into opinion that needs no proof or a factual claim that does, and rewrite the risky ones into specifics you can prove.",
-          "baseline": "Established legal doctrine of puffery: vague, subjective boasting that no reasonable buyer takes literally is generally tolerated, while specific, measurable statements are treated as factual claims. Claude Hopkins — Scientific Advertising: specific claims are believed and generalities are ignored.",
+          "baseline": "Established legal doctrine of puffery: vague, subjective boasting is generally tolerated while specific, measurable statements are treated as factual claims · Claude Hopkins — Scientific Advertising: specific claims are believed and generalities are ignored",
           "upgrade": "Fixes the blind spot between the two ideas: the copy that persuades best (specific) is exactly the copy that creates a duty of proof. A three-question decision rule (Can it be measured? Does it name a number, rank or comparison? Would a buyer rely on it?) sorts each superlative into keep, prove or rewrite, with a swap list that turns empty boasts into provable specifics."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Show Typical Results, Not Your Best Day: Honest Numbers for Outcomes and Savings",
           "level": "beginner",
           "objective": "Report customer results, savings and earnings figures in a way that shows what a typical buyer can expect.",
-          "baseline": "US Federal Trade Commission position on results and earnings claims, reflected in its Endorsement Guides and business guidance: a stated result implies buyers can generally expect it, so the advertiser must be able to show it is typical or clearly say what is.",
+          "baseline": "US Federal Trade Commission — Endorsement Guides and related business guidance: a stated result implies buyers can generally expect it",
           "upgrade": "A results-reporting template: the median next to the best case, the sample size and time period, who was left out, and what the customer had to do to get there, plus wording rules for up to, average and as much as, and a tracking sheet so typical results come from real customer data instead of memory."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Compare Yourself to Competitors Without Misleading Anyone or Inviting a Challenge",
           "level": "intermediate",
           "objective": "Build a competitor comparison that is accurate, like-for-like and kept up to date, and that would survive a challenge from the competitor.",
-          "baseline": "Established practice in comparative advertising, permitted when truthful under the US FTC's 1979 policy statement on comparative advertising and, with conditions, under the EU directive on misleading and comparative advertising: compare like with like on verifiable features.",
+          "baseline": "US Federal Trade Commission — Statement of Policy Regarding Comparative Advertising (1979): truthful, non-deceptive comparisons that name competitors are permitted · European Union — Directive 2006/114/EC on misleading and comparative advertising: comparison allowed when conditions such as objectivity and verifiability are met",
           "upgrade": "A comparison template with a source and date for every cell, a rule to include the attributes where the competitor wins when a buyer would consider them material, a re-check trigger for when a competitor changes price or features, and a plain account of how competitors and self-regulators such as the NAD in the US and the ASA in the UK challenge comparisons."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Testimonials You Can Defend: Verified, Permitted and Honest About What Is Typical",
           "level": "intermediate",
           "objective": "Collect and publish testimonials with permission, verification and context so each one is a claim you can stand behind.",
-          "baseline": "US Federal Trade Commission — Endorsement Guides, which since their 2009 revision no longer treat a results-not-typical line as enough: a testimonial is read as a claim that other buyers can expect similar results.",
+          "baseline": "US Federal Trade Commission — Endorsement Guides: a testimonial about results is read as a claim that buyers can generally expect similar results",
           "upgrade": "A testimonial intake system: written permission, verification of the person and the result, date and context captured at the moment of collection, a typicality line designed into the layout next to the quote, and a review date after which it is re-confirmed or retired, plus a rule for trimming quotes without changing their meaning."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Collect Reviews the Honest Way: Ask Everyone, Hide Nothing, Buy No Praise",
           "level": "intermediate",
           "objective": "Run a review-request process that produces more reviews without gating, buying sentiment or suppressing criticism.",
-          "baseline": "US Federal Trade Commission — Rule on the Use of Consumer Reviews and Testimonials (2024), with similar bans in other countries such as the UK: no fake or AI-written reviews, no incentives conditioned on a positive rating, no suppression of negative reviews, and no undisclosed insider reviews.",
+          "baseline": "US Federal Trade Commission — Rule on the Use of Consumer Reviews and Testimonials (2024): bans on fake reviews, sentiment-conditioned incentives, review suppression and undisclosed insider reviews",
           "upgrade": "A review system that is compliant by design: the same request to every customer at the same trigger point, incentive wording that rewards the review rather than the rating and is disclosed, a response protocol for negative reviews, and two health metrics (request coverage and rating distribution) that reveal gating before a platform or regulator does."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Anyone With a Stake Says So: A Disclosure System for Creators, Affiliates and Staff",
           "level": "intermediate",
           "objective": "Make sure every creator, affiliate, employee and agency partner who promotes you discloses the connection, and check that it happens.",
-          "baseline": "US Federal Trade Commission — Endorsement Guides and its Disclosures 101 for Social Media Influencers: any material connection between an endorser and a brand (payment, free product, commission, employment, family) must be disclosed, and the brand shares responsibility for it.",
+          "baseline": "US Federal Trade Commission — Endorsement Guides and Disclosures 101 for Social Media Influencers: material connections must be disclosed, and the brand shares responsibility",
           "upgrade": "Moves the duty from hoping partners comply to a brand-side system: a disclosure clause and exact wording in every brief and contract, placement rules by format (spoken and on screen in video, before the cut-off in captions, next to the link for affiliates), a monthly spot-check sample, and a fix-or-pause rule for repeat misses that also covers employees and agency staff."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Disclosures People Actually Notice: A Mobile-First Clear-and-Conspicuous Test",
           "level": "intermediate",
           "objective": "Judge whether a disclosure or qualifier is genuinely clear and conspicuous on a phone, and fix it when it is not.",
-          "baseline": "US Federal Trade Commission — .com Disclosures guidance: a disclosure only works if it is clear and conspicuous, judged by its proximity to the claim, its prominence, whether it can be missed, competing distractions, and language the audience understands.",
+          "baseline": "US Federal Trade Commission — .com Disclosures guidance: the clear-and-conspicuous standard and the factors used to judge it",
           "upgrade": "Converts the guidance into a scored screenshot test on a phone (visible without tapping, on the same screen as the claim, readable size and contrast, plain words, spoken aloud when the claim is spoken) and fixes the fine-print blind spot: if a qualifier changes what the headline means, it belongs in the headline."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Label Paid Content So Readers Never Feel Tricked: Native Ads and Sponsorships",
           "level": "intermediate",
           "objective": "Decide when content needs an advertising label and apply one consistent, visible label across newsletters, podcasts, articles and posts.",
-          "baseline": "US Federal Trade Commission — Enforcement Policy Statement on Deceptively Formatted Advertisements (2015): an ad that looks like editorial, a review or a personal post is deceptive unless people can tell it is advertising before they engage with it.",
+          "baseline": "US Federal Trade Commission — Enforcement Policy Statement on Deceptively Formatted Advertisements (2015): advertising must be recognisable as advertising before people engage with it",
           "upgrade": "A labelling decision tree built on two questions (did money or value change hands, and who controlled the content?) that produces one consistent label vocabulary across formats, a placement rule (label before the click, not after it), and a reader-trust metric: unsubscribe and complaint rates on sponsored issues compared with regular ones."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Show the Real Price First: All-In Pricing That Ends Drip Fees and Checkout Shock",
           "level": "intermediate",
           "objective": "Restructure how a price is displayed so the first figure a buyer sees includes every charge they cannot avoid.",
-          "baseline": "Established consumer-protection principle, now written into rules such as the US FTC's Rule on Unfair or Deceptive Fees (covering live-event tickets and short-term lodging) and the UK's ban on dripped mandatory fees: the first price shown should include every unavoidable charge.",
+          "baseline": "Established consumer-protection principle: the first price shown should include every unavoidable charge · US Federal Trade Commission — Rule on Unfair or Deceptive Fees (live-event tickets and short-term lodging) · UK Digital Markets, Competition and Consumers Act 2024: the ban on dripped mandatory fees",
           "upgrade": "A fee audit that sorts every charge into mandatory, optional or variable, a display rule for each (mandatory fees inside the headline price, variable ones estimated early with the method shown), and the measurement that wins the internal argument: track checkout abandonment, refund requests and fee-related support contacts before and after the change, not only first-click conversion."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Was/Now Prices That Are True: Run Sales Without Inventing the Discount",
           "level": "intermediate",
           "objective": "Run promotions whose reference prices and savings figures are genuine and can be shown from your own price history.",
-          "baseline": "US Federal Trade Commission — Guides Against Deceptive Pricing: a former price must be a real price at which the product was genuinely offered for a reasonable period. The EU's price-reduction rule goes further and uses the lowest price of the prior 30 days as the reference.",
+          "baseline": "US Federal Trade Commission — Guides Against Deceptive Pricing: a former price must be a genuine price offered for a reasonably substantial period · EU Price Indication Directive, as amended: the reference for a price reduction is the lowest price of the prior 30 days",
           "upgrade": "A price-history log and a reference-price decision rule (which earlier price may be shown, and how long a sale can run before the sale price becomes the real price), with templates for honest alternatives when you have no history: launch pricing with a stated end date, bundle value shown item by item, and comparison with a named alternative."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Real Deadlines Only: An Evidence Standard for Every Urgency and Scarcity Claim",
           "level": "intermediate",
           "objective": "Check every deadline, countdown and limited-stock message against evidence and remove any that would not survive a buyer coming back the next day.",
-          "baseline": "Robert Cialdini — Influence: scarcity moves people, and his distinction between sleuths who point to scarcity that genuinely exists and smugglers who manufacture it. Alex Hormozi — $100M Offers: use limits that are real, such as capacity caps, cohort start dates and expiring bonuses.",
+          "baseline": "Robert Cialdini — Influence: the scarcity principle · Robert Cialdini — talks and interviews on ethical influence: sleuths who point to real scarcity versus smugglers who manufacture it · Alex Hormozi — $100M Offers: build urgency and scarcity from limits that are real",
           "upgrade": "An evidence standard for each urgency element: what is actually limited, who can verify it, and what happens when the limit is reached, with rules that timers track a real deadline instead of resetting per visitor, stock counts reflect real inventory, and closing offers really close. Adds a post-deadline audit and the metric that exposes fake urgency: sales made after the stated deadline."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Audit Your Funnel for Dark Patterns Before a Customer or Regulator Does",
           "level": "intermediate",
           "objective": "Walk through your own sign-up, checkout, consent and cancellation flows and produce a prioritised list of deceptive patterns to remove.",
-          "baseline": "Harry Brignull — who coined the term dark patterns (now deceptive patterns) and catalogued types such as sneak into basket, hidden costs, confirmshaming, trick wording, preselection and hard-to-cancel flows.",
+          "baseline": "Harry Brignull — coined the term dark patterns (now deceptive patterns) and catalogued the main types",
           "upgrade": "Turns the catalogue into a walk-through audit: go through each flow as a first-time user on a phone, score every screen against a ten-item pattern checklist, rate severity by the money or data at risk, and produce a fix list ordered by harm, including patterns that arrived through templates, plugins and growth experiments nobody remembers approving."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Nudge or Manipulation? A Three-Question Line Test for Persuasive Design",
           "level": "intermediate",
           "objective": "Decide whether a default, pre-selected option, pop-up or friction point is fair persuasion or manipulation, and redesign it when it fails.",
-          "baseline": "Richard Thaler — co-author of Nudge, who set three conditions for nudging for good (transparent and not misleading, easy to opt out of, in the interest of the person nudged) and named the opposite sludge. Nir Eyal — Hooked: the Manipulation Matrix.",
+          "baseline": "Richard Thaler — co-author of Nudge: three conditions for nudging for good, and the term sludge for the opposite · Nir Eyal — Hooked: the Manipulation Matrix",
           "upgrade": "Combines the two into a line test for any design choice: Would it still work if we explained it on the screen? Can the buyer undo it in one step? Would the buyer thank us a month later? Two no answers mean redesign, with worked gray-area cases such as default plan tiers, exit pop-ups and opt-out add-ons."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "The Surprise Test: Use Customer Data Only in Ways People Expected When They Shared It",
           "level": "beginner",
           "objective": "Review how you use customer data and separate the uses people expect from the ones that would surprise or unsettle them.",
-          "baseline": "Seth Godin — Permission Marketing: permission is a privilege that makes messages anticipated, personal and relevant. Helen Nissenbaum — Privacy in Context: an information flow is appropriate when it matches the norms of the context in which the data was shared (contextual integrity).",
+          "baseline": "Seth Godin — Permission Marketing: permission makes messages anticipated, personal and relevant, and the customer can withdraw it at any time · Helen Nissenbaum — Privacy in Context: contextual integrity, the idea that an information flow should match the norms of the context it came from",
           "upgrade": "Combines the two into a surprise test: list each data source and each use, ask whether the person would be surprised or uneasy to learn of it, and sort uses into expected, explain first, and do not do. This catches moves that may be legal but feel creepy, such as retargeting sensitive purchases or enriching email addresses with third-party data."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Consent That Counts: Design Opt-Ins That Are Specific, Informed and Easy to Withdraw",
           "level": "intermediate",
           "objective": "Design an opt-in that meets a high consent standard and keep the record that proves each person agreed.",
-          "baseline": "The EU General Data Protection Regulation's standard for consent: freely given, specific, informed and unambiguous, shown by a clear affirmative act, and as easy to withdraw as to give, which rules out pre-ticked boxes and bundled consent.",
+          "baseline": "EU General Data Protection Regulation: consent must be freely given, specific, informed and unambiguous, shown by a clear affirmative act, and as easy to withdraw as to give",
           "upgrade": "A consent-design rubric and wording template (one purpose per checkbox, who is asking, what the person will receive and how often, how to stop), a consent log that records wording version, timestamp and source so you can prove it later, and a decision rule for holding the same standard in markets that legally ask for less."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Collect Less, Convert More: The Form-Field and Retention Audit",
           "level": "intermediate",
           "objective": "Cut the personal data you collect and keep down to what you actually use, and set deletion rules for the rest.",
-          "baseline": "Ann Cavoukian — Privacy by Design: build privacy in as the default instead of bolting it on. The data-minimisation principle in the GDPR: collect only what is needed for a stated purpose and keep it no longer than necessary.",
+          "baseline": "Ann Cavoukian — Privacy by Design: build privacy in as the default instead of adding it afterwards · EU General Data Protection Regulation: the data-minimisation and storage-limitation principles",
           "upgrade": "A field-by-field audit: for every form field and tracked attribute, name the decision it will change in the next 90 days or remove it, set a retention period and a deletion owner for what stays, and measure both sides of the result: form completion rate, and the volume of personal data you would have to report if you were breached."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Ask, Don't Spy: Design a Zero-Party Data Exchange Customers Welcome",
           "level": "intermediate",
           "objective": "Replace inferred or tracked data with information customers choose to give, in exchange for a benefit they can see.",
-          "baseline": "Forrester Research — the concept of zero-party data: information a customer intentionally and proactively shares with a brand, such as preferences and purchase intentions.",
+          "baseline": "Forrester Research — zero-party data: information a customer intentionally and proactively shares with a brand",
           "upgrade": "A value-exchange design rule: every question you ask must produce a visible benefit for the customer in the same session or the very next message (a better recommendation, fewer emails, the right size), with a quiz and preference-centre template, a never-ask-what-you-will-not-use filter, and the metrics that show the trade is working: answer rate and the lift in clicks among people who answered."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Know Every Tag on Your Site: The Tracking Inventory and an Honest Consent Banner",
           "level": "intermediate",
           "objective": "Document every tracker on your site and run a consent banner that gives visitors a real choice which the site then respects.",
-          "baseline": "Established practice under EU cookie rules (the ePrivacy Directive with GDPR-standard consent) and US state privacy laws such as California's CCPA: non-essential tracking needs consent in some markets and a working opt-out in others.",
+          "baseline": "Established practice under EU cookie rules (the ePrivacy Directive with GDPR-standard consent): non-essential tracking needs consent first · Established practice under US state privacy laws such as California's CCPA: people can opt out of the sale or sharing of their data",
           "upgrade": "A tracking inventory (each tag and pixel, its purpose, the data it sends, the vendor, its consent category and an owner) that surfaces trackers nobody remembers installing, plus a banner standard with equally easy accept and reject, tags that genuinely wait for consent, and respect for browser opt-out signals such as Global Privacy Control, verified by a quarterly test instead of assumed."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "One Email Standard for Every Market: The Strictest-Rule Send Checklist",
           "level": "intermediate",
           "objective": "Compare the main email marketing regimes and run every send through one checklist that satisfies the strictest of them.",
-          "baseline": "The US CAN-SPAM Act (honest headers and subject lines, identification as advertising, a physical address, a working opt-out) contrasted with opt-in regimes such as the EU's GDPR and ePrivacy rules, the UK's PECR and Canada's CASL.",
+          "baseline": "US CAN-SPAM Act: honest headers and subject lines, identification as advertising, a postal address and a working opt-out · EU GDPR and ePrivacy rules, UK PECR and Canada's CASL: permission before marketing email, with narrow exceptions",
           "upgrade": "A side-by-side table of what each regime requires and a decision rule for small teams: adopt the strictest applicable rule as the default instead of segmenting compliance by country. Delivered as a ten-point pre-send checklist that also covers honest subject lines (no fake reply prefixes or false urgency) and clear sender identity."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Who May You Actually Email? A Source-by-Source Decision Table for Your List",
           "level": "intermediate",
           "objective": "Decide, for each way a contact reached your database, whether you may send them marketing and what proof you need to keep.",
-          "baseline": "Established email practice: confirmed (double) opt-in and a record of where and how each subscriber joined the list.",
+          "baseline": "Established email practice: confirmed (double) opt-in and a record of where and how each subscriber joined",
           "upgrade": "A decision table for the sources that cause trouble (purchased and rented lists, giveaway and co-registration leads, event badge scans, checkout emails, business cards, lead-form partners) stating for each whether you may mail, what the contact was told, and what proof to keep, plus a re-permission script for contacts of unclear origin."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Make Leaving Easy: An Unsubscribe Flow That Protects Trust and Deliverability",
           "level": "intermediate",
           "objective": "Test and rebuild your unsubscribe flow so that anyone can leave in two clicks and stays suppressed across every tool.",
-          "baseline": "The opt-out requirement in the US CAN-SPAM Act and the one-click unsubscribe that major mailbox providers expect of bulk senders: a recipient must be able to stop marketing email without obstacles.",
+          "baseline": "US CAN-SPAM Act: the opt-out requirement for commercial email · Bulk-sender requirements published by major mailbox providers: one-click unsubscribe and low complaint rates",
           "upgrade": "A two-click test (no login, no survey wall, no waiting period, no guilt copy), an opt-down preference centre that offers fewer emails without hiding the full exit, suppression that holds across every tool and list, and the metric pair that shows why it pays: unsubscribes compared with spam complaints."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Text Without Trespassing: SMS Consent, Wording and Sending Rules",
           "level": "intermediate",
           "objective": "Write an SMS opt-in and sending policy that meets the higher consent bar for text messages and respects the channel.",
-          "baseline": "The US Telephone Consumer Protection Act's requirement of prior express written consent for marketing texts, and the CTIA's Messaging Principles and Best Practices: clear opt-in, opt-out by reply, and help information.",
+          "baseline": "US Telephone Consumer Protection Act: prior express written consent for marketing texts · CTIA — Messaging Principles and Best Practices: clear opt-in, opt-out by reply and help information",
           "upgrade": "An SMS consent template kept separate from email consent and never made a condition of purchase (program name, message type and frequency, rates notice, STOP and HELP), a sending policy with quiet hours and a frequency cap, a consent log, and a rule for treating SMS as the highest-trust channel: send only what a customer would want to be interrupted for."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Is This Cold Message Allowed? A Country-by-Country Triage Before You Hit Send",
           "level": "intermediate",
           "objective": "Check whether a planned cold email, call or DM campaign is permitted for the recipients' locations and document the basis for sending it.",
-          "baseline": "Established practice: the rules for unsolicited commercial messages differ by country, from opt-out with honest identification under the US CAN-SPAM Act, to consent with narrow exceptions under Canada's CASL, to legitimate interests or consent depending on the country in Europe.",
+          "baseline": "Established practice: rules for unsolicited commercial messages differ by country, from opt-out under the US CAN-SPAM Act to consent with narrow exceptions under Canada's CASL to consent or legitimate interests in Europe",
           "upgrade": "A triage table by recipient location and type (business or individual; email, phone or DM), a short legitimate-interest note to complete before a campaign (who, why it is relevant, what they would expect, how they stop it), and a shared suppression list that every sender and tool must honour, so one opt-out ends all outreach."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Subscriptions Without the Trap: Clear Renewal Terms and Cancellation as Easy as Sign-Up",
           "level": "advanced",
           "objective": "Design sign-up, renewal and cancellation flows for recurring billing that keep customers by choice instead of by obstruction.",
-          "baseline": "The US Restore Online Shoppers' Confidence Act and state automatic-renewal laws such as California's: disclose renewal terms clearly before taking payment details, get express consent, and give a simple way to cancel. Harry Brignull's roach motel pattern names the failure.",
+          "baseline": "US Restore Online Shoppers' Confidence Act (ROSCA): clear disclosure before billing details, express informed consent, and a simple way to stop recurring charges · California Automatic Renewal Law: renewal terms disclosed near the request for consent, and online cancellation for online sign-ups · Harry Brignull — dark patterns catalogue: the roach motel, easy to get into and hard to get out of",
           "upgrade": "A renewal-flow standard (terms next to the pay button, a reminder before trials convert and annual plans renew, cancellation in the same channel with no more steps than sign-up), the line for save offers (one clear offer, one click to decline), and metrics that separate healthy retention from trapped customers: chargebacks, refund requests after renewal, and how-do-I-cancel support tickets."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Health, Money and Safety Claims: Raise the Evidence Bar to Match the Stakes",
           "level": "advanced",
           "objective": "Rank claims by the harm they could cause if wrong and apply the level of evidence, qualification and sign-off each tier requires.",
-          "baseline": "US Federal Trade Commission substantiation doctrine (the Pfizer factors): the proof required rises with the type of claim and the harm if it is false. Its Health Products Compliance Guidance expects competent and reliable scientific evidence for health claims, and earnings claims draw similar scrutiny.",
+          "baseline": "US Federal Trade Commission — advertising substantiation doctrine (the Pfizer factors): the proof required depends on the claim, the product and the consequences if the claim is false · US Federal Trade Commission — Health Products Compliance Guidance: health claims need competent and reliable scientific evidence",
           "upgrade": "A claim-risk tiering tool: score each claim by potential harm to the buyer's health, money or safety and by how much the buyer must rely on you, then map the tier to minimum evidence, required qualifiers and sign-off level, with risky-phrase and safer-phrase lists for coaches, course creators, supplement and finance marketers, and a rule for customer stories that imply a medical or income result."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Green Claims Without Greenwashing: Make Environmental Benefits Specific and Provable",
           "level": "advanced",
           "objective": "Rewrite broad environmental claims into specific, qualified statements that are backed by evidence and do not overstate the benefit.",
-          "baseline": "The US FTC's Green Guides and the UK Competition and Markets Authority's Green Claims Code: broad terms like eco-friendly or sustainable imply far more than most products can prove, so environmental claims should be specific, qualified and supported across the product's life cycle.",
+          "baseline": "US Federal Trade Commission — Green Guides: unqualified general environmental benefit claims are hard to substantiate and should be qualified · UK Competition and Markets Authority — Green Claims Code: claims must be truthful, clear, complete, fairly compared, substantiated, and consider the full life cycle",
           "upgrade": "A green-claim rewrite method: name the attribute, the part of the product or process it applies to, the comparison point and the evidence, then check the whole-life trade-off and any offset-based claim separately, with a one-page claim sheet and a test for imagery and naming (leaves, green palettes, the word natural) that make an implied claim on their own."
         },
         {
@@ -325,7 +325,7 @@
           "title": "AI in Your Marketing: When to Disclose Synthetic People, Voices, Reviews and Chatbots",
           "level": "advanced",
           "objective": "Decide when AI-generated content needs disclosure, where it must not be used at all, and how to keep AI-drafted claims accurate.",
-          "baseline": "Established regulatory position, stated by the US Federal Trade Commission and reflected in its 2024 reviews rule, that existing deception law applies fully to AI-generated content, alongside the EU AI Act's transparency duties for chatbots and synthetic media.",
+          "baseline": "US Federal Trade Commission — position that existing deception law applies to AI-generated content, reflected in its 2024 rule on consumer reviews and testimonials · European Union — AI Act transparency duties: people should know when they are dealing with an AI system or seeing synthetic media",
           "upgrade": "A disclosure decision rule based on what the audience would assume: disclose whenever AI output could be mistaken for a real person, a real customer experience, a real event or a human conversation, and never use it for testimonials or reviews. Adds a likeness-and-voice consent checklist, a fact-check gate for AI-drafted claims before they enter the claim file, and chatbot rules for identity, human handoff and promises the bot may not make."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Personalize Without Preying: Targeting Rules for Vulnerable Moments and Audiences",
           "level": "advanced",
           "objective": "Screen segments, triggers and automated ad delivery for targeting that exploits vulnerability, and put limits in place where it does.",
-          "baseline": "Ryan Calo — Digital Market Manipulation: data and personalisation let firms find and exploit each person's moments of weakness at scale, a risk that ordinary consumer-protection thinking was not built for.",
+          "baseline": "Ryan Calo — Digital Market Manipulation: data and personalisation let firms find and exploit individual moments of weakness at scale",
           "upgrade": "A targeting-ethics screen for segments, triggers and AI-optimised delivery: flag any rule that keys on distress, addiction, financial hardship, health conditions, age or inexperience; apply exclusion lists, frequency caps and a cooling-off default to those cases; and review what the algorithm actually optimised toward, because an automated system can find a vulnerable segment without anyone choosing it."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Write the One-Page Marketing Code Your Team Will Actually Use Under Pressure",
           "level": "advanced",
           "objective": "Draft a one-page marketing code of specific commitments that settles real gray-area decisions at deadline time.",
-          "baseline": "American Marketing Association — Statement of Ethics: marketers commit to the values of honesty, responsibility, fairness, respect, transparency and citizenship.",
+          "baseline": "American Marketing Association — Statement of Ethics: the values of honesty, responsibility, equity, transparency and citizenship (earlier versions listed fairness and respect)",
           "upgrade": "Fixes the weakness of value statements, that nobody consults them at a deadline, by converting each value into specific we-never and we-always lines drawn from your own past gray-area decisions, naming the revenue each line may cost, adding a tie-breaker for conflicts and a named person anyone can escalate to, and testing the code against three real campaigns."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Fast and Safe: A Risk-Tiered Review Process That Does Not Slow Marketing Down",
           "level": "advanced",
           "objective": "Set up a review process that lets low-risk marketing ship immediately and routes only the risky work to a second reviewer or a lawyer.",
-          "baseline": "Established practice: legal or compliance review of marketing materials before publication, as run in regulated industries.",
+          "baseline": "Established practice: legal or compliance review of marketing materials before publication, as run in regulated industries",
           "upgrade": "A three-tier triage a small team can run without in-house counsel: green (pre-approved claims and templates ship at once), amber (new claims, prices, endorsements or data uses need a second trained reviewer within a set time), red (health, earnings, comparative, children or new markets go to a lawyer), with a pre-approved claims library, written triggers for each tier, and review time and rework rate tracked as metrics."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Pair Every Growth Metric With a Guardrail So Targets Cannot Reward Deception",
           "level": "advanced",
           "objective": "Attach a guardrail metric and a tripwire to each growth target so that short-term wins bought with customer harm show up and stop.",
-          "baseline": "Fred Reichheld — The Ultimate Question: bad profits are earned at the expense of customer relationships. Robert Cialdini — Pre-Suasion: organisations that deceive customers pay internally through poorer performance, higher turnover and more employee misconduct.",
+          "baseline": "Fred Reichheld — The Ultimate Question: bad profits are earned at the expense of customer relationships · Robert Cialdini — Pre-Suasion: organisations that deceive customers pay internally through poorer performance, higher turnover and more employee misconduct · Established experimentation practice: guardrail metrics that a test must not damage",
           "upgrade": "Adds the measurement that makes both visible: for each growth KPI choose a guardrail metric (refund rate, chargebacks, complaint rate, spam complaints, early cancellation, review rating) with a tripwire that pauses the campaign or test, write the guardrail into bonus and agency incentives, and judge A/B tests on downstream outcomes instead of the first click."
         },
         {
@@ -372,7 +372,7 @@
           "title": "When Your Marketing Was Wrong: A Correction Protocol That Repairs Trust",
           "level": "advanced",
           "objective": "Respond to a wrong claim, price, email or disclosure with a correction and remedy that are proportionate to the harm caused.",
-          "baseline": "Established practice in service recovery and corrective advertising: an error that is acknowledged, fixed and made right quickly does less damage than one that is hidden or defended.",
+          "baseline": "Established practice in service recovery and corrective advertising: an acknowledged, promptly fixed error does less damage than a hidden or defended one",
           "upgrade": "A six-step protocol for marketing that turns out to be wrong (stop, scope who saw it and who bought, correct with the same prominence as the original, remedy in proportion to the harm, record, fix the cause) with a severity scale that decides who must be told, message templates, and a rule against quiet edits when customers relied on the original."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Run a Quarterly Trust Audit: The Scorecard That Keeps Honest Marketing Honest",
           "level": "advanced",
           "objective": "Audit live marketing across the whole track's standards each quarter and turn the findings into a short, owned fix list.",
-          "baseline": "Don Peppers and Martha Rogers — Extreme Trust: being trustworthy now means proactively protecting the customer's interest, not merely avoiding lies. Stephen M. R. Covey — The Speed of Trust: low trust acts as a tax on every transaction and high trust as a dividend.",
+          "baseline": "Don Peppers and Martha Rogers — Extreme Trust: trustworthiness means proactively protecting the customer's interest · Stephen M. R. Covey — The Speed of Trust: low trust acts as a tax and high trust as a dividend",
           "upgrade": "A capstone scorecard that samples live marketing across six areas (claims, proof, pricing, interfaces, data, messaging), scores each against the standards in this track, tracks trend indicators (complaints, refunds, opt-outs, review ratings, repeat purchase), and adds a proactive-trust backlog: three moments each quarter where you warn customers against a mistake that would have made you money."
         }
       ]

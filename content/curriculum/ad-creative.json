@@ -19,7 +19,7 @@
           "title": "The Three Jobs of Every Ad: Stop, Hold, Move - and the Metric for Each",
           "level": "beginner",
           "objective": "Break any ad into its three jobs and name which job is failing, using one metric per job.",
-          "baseline": "Claude Hopkins - Scientific Advertising: advertising is salesmanship multiplied and should be judged the way you judge a salesperson, by what it sells (building on John E. Kennedy's definition of advertising as salesmanship in print).",
+          "baseline": "Claude Hopkins — Scientific Advertising: advertising is salesmanship and should be judged by what it sells · John E. Kennedy: the definition of advertising as salesmanship in print",
           "upgrade": "Hopkins wrote for readers who chose to read; a feed ad interrupts someone who did not. The lesson splits the salesperson's work into three jobs - stop, hold, move - and assigns each a metric (share of impressions that watch the first seconds, share of those who keep watching, click-through and conversion), producing a one-page scorecard that replaces 'this ad is bad' with 'this ad fails at job two'."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Nobody Wants Your Ad: Pass the Interest Test Before You Spend a Dollar",
           "level": "beginner",
           "objective": "Judge an ad idea before production by whether a stranger would give it attention if it were not an ad.",
-          "baseline": "Howard Luck Gossage: people do not read advertising; they read what interests them, and sometimes that happens to be an ad.",
+          "baseline": "Howard Luck Gossage: people do not read advertising, they read what interests them, and sometimes that is an ad",
           "upgrade": "Turns Gossage's observation into a four-question interest test scored before anything is filmed (useful, surprising, about the viewer, or entertaining?), and fixes the modern failure the idea invites: ads so native that the product disappears. Adds the rule that the product must be the reason the content is interesting, and that native style never means hiding that it is an ad."
         },
         {
@@ -35,7 +35,7 @@
           "title": "You Cannot Create Desire: Build a Desire Inventory and Aim Your Ad at the Strongest One",
           "level": "beginner",
           "objective": "List the desires your product can serve, score them, and choose the one your next ad should lead with.",
-          "baseline": "Eugene Schwartz - Breakthrough Advertising: copy cannot create desire, only channel the mass desire that already exists, and desires differ in urgency, staying power and scope.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: copy channels existing mass desire and cannot create it",
           "upgrade": "Converts Schwartz's three dimensions into a 1-5 scoring sheet for every desire the product touches, then adds a fourth column he did not need in print: can you show this desire being satisfied on screen within five seconds? The highest total becomes the lead desire and the runners-up become the next angles to test."
         },
         {
@@ -43,7 +43,7 @@
           "title": "One Ad, One Idea: Use the Rule of One to Cut Ads That Try to Say Everything",
           "level": "beginner",
           "objective": "Reduce a crowded ad to a single idea and split the leftovers into separate ads worth testing.",
-          "baseline": "Michael Masterson and John Forde - Great Leads: the Rule of One, which builds a piece of copy around one big idea, one core emotion, one story and one action.",
+          "baseline": "Michael Masterson and John Forde — Great Leads: the Rule of One",
           "upgrade": "The Rule of One was written for long sales letters; a short ad has far less room, and a multi-claim ad hides which claim did the work. Adds the fifteen-word test (the whole ad stated in one sentence), a method for splitting a crowded ad into several single-idea ads, and a way to read their results as a ranking of ideas rather than a verdict on one ad."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Angle, Concept, Format, Hook: The Four Layers That Tell You What You Are Really Testing",
           "level": "beginner",
           "objective": "Label any ad by its angle, concept, format and hook so you know which layer a new version changes.",
-          "baseline": "David Ogilvy - Ogilvy on Advertising: what you say matters more than how you say it, set against Bill Bernbach's conviction that how you say something is part of what you say.",
+          "baseline": "David Ogilvy — Confessions of an Advertising Man: what you say matters more than how you say it · Bill Bernbach: how you say something is part of what you say",
           "upgrade": "Settles the Ogilvy-Bernbach argument with a working vocabulary instead of a winner: angle (what you say), concept (the idea that dramatizes it), format (the container) and hook (the first seconds). Adds a decision rule - change one layer per new ad, starting with the highest layer that is still unproven - and a labelling template so every ad records its four layers."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Do Your Homework in 90 Minutes: The Research Sprint That Fills an Ad Fact File",
           "level": "beginner",
           "objective": "Run a timed research sprint that ends with a file of specific, checkable facts to build ads from.",
-          "baseline": "David Ogilvy - Ogilvy on Advertising: do your homework first; study the product, the consumer and the competition before writing a word.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: do your homework on the product, the consumer and the competition before you write",
           "upgrade": "Ogilvy had an agency and weeks; most members have an afternoon. Compresses the homework into a timed sprint across four sources (product, customers, competitors, culture) that must end in a fact file of 25 specific, checkable facts. Adds the rule that every claim in an ad traces back to a line in the file, which doubles as your substantiation record."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Mine Customer Reviews for Hooks: Turn Their Exact Words into a Sorted Hook Bank",
           "level": "beginner",
           "objective": "Extract customer language from reviews and sort it into a hook bank you can write ads from.",
-          "baseline": "Joanna Wiebe - Copyhackers: review mining, which lifts messaging from the words customers use in reviews instead of inventing it.",
+          "baseline": "Joanna Wiebe — Copyhackers: review mining, taking messaging from the words customers use in reviews",
           "upgrade": "Aims review mining at ads specifically: sort every line into five columns (trigger moment, pain in their words, failed alternatives, desired after-state, lingering objection) and count how often each theme appears so one vivid quote cannot mislead you. Adds an AI step used only for clustering, with every line checked against the original review before it reaches an ad."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Tear Down Competitor Ads Without Copying Them: Find the Angles Nobody Is Running",
           "level": "beginner",
           "objective": "Deconstruct competitor ads into their parts and map which angles your market has left open.",
-          "baseline": "Established practice: the direct-response swipe file, now extended by the public ad libraries that let anyone see the ads a competitor is running.",
+          "baseline": "Established direct-response practice: the swipe file, extended by the public ad libraries that show which ads a competitor is running",
           "upgrade": "Swipe files tempt you to copy the surface. Replaces collecting with a teardown sheet (angle, awareness stage, hook type, format, proof, offer) filled in for 30 competitor ads, then a white-space map of the angles nobody is using. Adds the caution that how long an ad has run is a weak signal of profit, and how to treat it as a clue rather than proof."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Meet Cold Audiences Where They Are: Match Your Ad's Opening to the Five Stages of Awareness",
           "level": "beginner",
           "objective": "Write an ad opening for each stage of awareness and use the results to learn where your market sits.",
-          "baseline": "Eugene Schwartz - Breakthrough Advertising: the five stages of awareness, from unaware to most aware, each calling for a different opening.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness and the different opening each requires",
           "upgrade": "Schwartz assumed you knew which stage your reader was in; with broad, automated delivery you usually do not. Adds a table mapping each stage to an opening type and a first piece of proof, the practice of running one ad per stage as a set, and a way to read which stage's ad earns the cheapest qualified clicks as evidence of where the market actually is."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Push, Pull, Anxiety, Habit: Turn the Four Forces of Switching into Four Kinds of Ad",
           "level": "intermediate",
           "objective": "Tag your existing ads by the switching force they address and brief the forces you are missing.",
-          "baseline": "Bob Moesta - Demand-Side Sales 101 and the jobs-to-be-done forces of progress: push of the situation, pull of the new solution, anxiety about change and habit of the present.",
+          "baseline": "Bob Moesta — Demand-Side Sales 101 and the jobs-to-be-done forces of progress: push, pull, anxiety and habit",
           "upgrade": "The four forces are normally used for interviews and product decisions. Maps each force to an ad type - push ads dramatize the struggle moment, pull ads show the after, anxiety ads remove risk with proof and guarantees, habit ads make switching look easy - and adds an audit: tag every live ad by force and brief the missing ones, since ad sets that only sell the pull leave anxiety and habit unanswered."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Never Run Out of Angles: Build a Matrix That Produces Twenty from One Product",
           "level": "intermediate",
           "objective": "Generate at least twenty distinct angles for one product and shortlist the five most worth briefing.",
-          "baseline": "John Caples - Tested Advertising Methods: the appeal an ad is built on matters more than its wording, and the right appeal can outsell the wrong one many times over.",
+          "baseline": "John Caples — Tested Advertising Methods: the appeal matters more than the wording",
           "upgrade": "Caples shows that the appeal decides the result but not how to produce many appeals on demand. Adds an angle matrix - buyer situations down the side, desires, pains, objections and proof types across the top - and a three-part score for each cell (strength of desire, proof on hand, difference from competitors) that produces a ranked shortlist of five."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Score Your Big Idea Before You Shoot It: Ogilvy's Five Questions, Rebuilt for Performance Ads",
           "level": "intermediate",
           "objective": "Score an ad concept against a written rubric and decide whether it earns production time.",
-          "baseline": "David Ogilvy - Ogilvy on Advertising: the big idea, and his five questions for recognizing one, including whether it is unique, fits the strategy and could run for thirty years.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: the big idea and his five questions for recognizing one",
           "upgrade": "Ogilvy's questions are judged by gut and aimed at brand campaigns meant to last decades. Rebuilds them as a 1-5 scorecard, replaces the thirty-year question with a legs test (can you list ten different executions in ten minutes?), adds a stranger test (can five people outside the company restate the idea after one viewing?), and sets a minimum score for production."
         },
         {
@@ -129,7 +129,7 @@
           "title": "When Every Competitor Makes the Same Promise: Pick Your Angle by Market Sophistication",
           "level": "intermediate",
           "objective": "Diagnose your market's sophistication from competitor ads and choose the type of angle that fits it.",
-          "baseline": "Eugene Schwartz - Breakthrough Advertising: the five stages of market sophistication, which move from the direct claim to the enlarged claim, the mechanism, the improved mechanism and finally identification.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of market sophistication",
           "upgrade": "Makes the stage measurable: tally the lead claims of 30 competitor ads into direct claims, bigger claims, mechanisms and identity appeals; the dominant bucket names the stage and a decision table names your next move. Adds an honesty line Schwartz's imitators often skip - a mechanism must be real, explainable in one sentence and something you can show."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Claim What Everyone Does but Nobody Shows: The Preemptive Claim as Behind-the-Scenes Proof",
           "level": "intermediate",
           "objective": "Find an unclaimed fact about how your product is made or delivered and turn it into proof footage.",
-          "baseline": "Claude Hopkins - My Life in Advertising: the Schlitz campaign, which described purity steps every brewer used but none had told the public about - what later writers call the preemptive claim.",
+          "baseline": "Claude Hopkins — My Life in Advertising: the Schlitz campaign, later called the preemptive claim",
           "upgrade": "Hopkins's advantage lasted because competitors were slow to answer; today a claim is copied in weeks. Adds a process-walk checklist for finding unclaimed facts, the practice of filming the process as proof rather than asserting it, tying the claim to distinctive visuals so the story stays yours, and the line you must not cross: never imply competitors skip a step unless you can prove it."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Admit a Weakness, Win Belief: How to Choose the Flaw Your Ad Should Confess",
           "level": "intermediate",
           "objective": "Pick a true weakness to admit in an ad and frame it so it raises belief in your main claim.",
-          "baseline": "Bill Bernbach and Doyle Dane Bernbach - the Volkswagen 'Think Small' and 'Lemon' ads and Avis 'We Try Harder', which made candor about a shortcoming the centre of the ad.",
+          "baseline": "Bill Bernbach and Doyle Dane Bernbach — the Volkswagen Think Small and Lemon ads and Avis We Try Harder · Elliot Aronson — the pratfall effect",
           "upgrade": "Combines Bernbach's practice with Elliot Aronson's pratfall effect, which found that a blunder helps only someone already seen as competent. Turns the pair into a decision rule - the flaw must be true, minor to the buyer's main job and tied to a strength - plus a fill-in template and the instruction to establish competence with proof before confessing."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Build a Hook Stack: Align the Visual, the Spoken Line and the On-Screen Text",
           "level": "intermediate",
           "objective": "Write a three-layer hook in which the first frame, first spoken line and text overlay make one point.",
-          "baseline": "John Caples - Tested Advertising Methods: the strongest headlines appeal to self-interest, give news or arouse curiosity, and curiosity alone is the weakest of the three.",
+          "baseline": "John Caples — Tested Advertising Methods: headlines that appeal to self-interest, give news or arouse curiosity, with curiosity alone the weakest",
           "upgrade": "Caples wrote for a single line of print. A video hook has three layers that arrive at once - what is seen, what is said and what is written - and they often contradict each other. Adds a hook stack template that assigns Caples's appeals across the layers, a sound-off test and a first-frame-only test, so the hook still works for viewers who never hear a word."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Open a Curiosity Gap You Actually Close: Hooks That Intrigue Without Becoming Clickbait",
           "level": "intermediate",
           "objective": "Write curiosity hooks that the ad pays off, and spot clickbait in your own results.",
-          "baseline": "George Loewenstein's information-gap theory of curiosity, popularized for communicators by Chip and Dan Heath in Made to Stick: curiosity is the discomfort of a gap between what we know and what we want to know.",
+          "baseline": "George Loewenstein — The Psychology of Curiosity: the information-gap theory · Chip Heath and Dan Heath — Made to Stick: the gap theory applied to communication",
           "upgrade": "Adds three rules the theory leaves to the writer - the gap must be about the buyer's problem, the ad must close it before the call to action, and the answer must involve the product - and the metric signature of clickbait: a high share of viewers stopping, a collapse in the share who keep watching, and clicks that do not convert."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Stop the Scroll Without Vampire Creative: Pattern Interrupts That Stay Tied to the Product",
           "level": "intermediate",
           "objective": "Design an opening that stands out in the feed and connects to the product within two seconds.",
-          "baseline": "Hedwig von Restorff's isolation effect - the item that differs from its surroundings is the one remembered - set against Rosser Reeves's warning in Reality in Advertising about 'vampire video', arresting elements that drain attention from the message.",
+          "baseline": "Hedwig von Restorff — the isolation effect: the item that differs from its surroundings is more likely to be remembered · Rosser Reeves — Reality in Advertising: vampire video, arresting elements that drain attention from the message",
           "upgrade": "Each idea fixes the other's gap: distinctiveness is relative, so the lesson starts with a feed audit of what the audience's feed and your competitors look like right now; then a two-second tether rule requires the interrupt to be an expression of the product or problem. Adds a recall check - ask viewers what the ad was for - to catch vampire openings before you scale them."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Let the Hook Do the Targeting: Callouts That Make the Right People Self-Select",
           "level": "intermediate",
           "objective": "Write callouts at the right level of specificity that attract your buyer and respect platform rules.",
-          "baseline": "Alex Hormozi - $100M Leads: the callout, the opening of an ad whose job is to get the right people to notice that the ad is for them.",
+          "baseline": "Alex Hormozi — $100M Leads: the callout, the part of an ad that gets the right people to notice it is for them",
           "upgrade": "When platforms choose the audience, the callout is the targeting you still control. Adds a specificity ladder (identity, situation, symptom, moment) with the trade-off between relevance and reach at each rung, and a blind spot fix: callouts that assert a personal attribute about the viewer can break ad policies and feel invasive, so the lesson gives rewrite patterns that describe a situation instead."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Fix the Second Sentence: The Hook-to-Body Handoff That Keeps Viewers Past Second Five",
           "level": "intermediate",
           "objective": "Write the bridge line after a hook and test several hooks on one body without breaking the ad.",
-          "baseline": "Joseph Sugarman - The Adweek Copywriting Handbook: the first sentence exists to get the second one read, and copy should work like a slippery slide.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the first sentence exists to get the second one read, and the slippery slide",
           "upgrade": "Hook testing usually bolts new openings onto an unchanged body, which breaks the slide at the join. Adds the bridge line - one sentence that pays off the hook's promise and sets up the body - a hook-swap method in which every new hook gets its own bridge, and how to find a broken handoff as a cliff in the retention graph just after the hook ends."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Hook, Story, Offer as a Diagnostic: Find Which Third of Your Ad Is Broken",
           "level": "intermediate",
           "objective": "Map an underperforming ad's metrics to its hook, story or offer and decide which to fix first.",
-          "baseline": "Russell Brunson - hook, story, offer (DotCom Secrets and Traffic Secrets): every ad needs all three, and when something is not working the cause is one of them.",
+          "baseline": "Russell Brunson — DotCom Secrets and Traffic Secrets: hook, story, offer",
           "upgrade": "Brunson says the fault lies in one of the three but not how to tell which. Adds a metric for each part (share of impressions that stop, share that keep watching, click-through and conversion), a decision tree for which to fix first, and an update for short ads: the 'story' is often a demonstration or a customer moment rather than a narrative, and still has to raise belief."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Problem-Agitate-Solve Is Not the Only Structure: Pick the Right Skeleton for Each Ad",
           "level": "intermediate",
           "objective": "Choose an ad structure that fits the audience's awareness and outline an ad in it.",
-          "baseline": "Dan Kennedy - The Ultimate Sales Letter: problem, agitate, solve, the formula he popularized for building a sales message around a painful problem.",
+          "baseline": "Dan Kennedy — The Ultimate Sales Letter: problem, agitate, solve · Eugene Schwartz — Breakthrough Advertising: the five stages of awareness",
           "upgrade": "Used on everyone, problem-agitate-solve bores buyers who already know the problem, and heavy agitation in a feed ad reads as fear-mongering. Adds a structure picker - problem-led, comparison, demonstration, testimonial and offer-first skeletons matched to awareness stage - and a one-beat cap on agitation that shows the problem moment rather than exaggerating its consequences."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Show, Don't Claim: Design a Demonstration That Proves Your Promise in Seconds",
           "level": "intermediate",
           "objective": "Design an honest product demonstration that proves one claim early in the ad.",
-          "baseline": "David Ogilvy - Ogilvy on Advertising: demonstrations that show how well a product performs are among the commercial formats that persuade above the average.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: demonstrations as an above-average commercial format",
           "upgrade": "Moves the demonstration from the middle of a commercial to the opening seconds, where it doubles as the hook, and adds a four-point design checklist: the result is visible without explanation, it tests one claim, the buyer could repeat it, and nothing is rigged. Includes how to demonstrate services and software that have nothing physical to show, and why a faked demo is deception, not showmanship."
         },
         {
@@ -231,7 +231,7 @@
           "title": "How Long Should Your Ad Be? A Decision Rule for Ten Seconds Versus Three Minutes",
           "level": "intermediate",
           "objective": "Decide the right length for an ad from the price, the awareness stage and the proof it must carry.",
-          "baseline": "David Ogilvy - Ogilvy on Advertising: in his direct-response experience long copy sold more than short, because interested readers want information.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: long copy outsells short copy in direct response · Eugene Schwartz — Breakthrough Advertising: the five stages of awareness",
           "upgrade": "Ogilvy's finding came from readers who had already chosen the ad; a feed viewer has not. Adds a decision rule that sets length by price, awareness and how much explaining the mechanism needs, the front-loading principle (a complete short ad inside the opening seconds of a long one), and the right measure: how far buyers watched, not average watch time across everyone."
         },
         {
@@ -239,7 +239,7 @@
           "title": "End Your Ad with a Reason to Click: Calls to Action That Set the Right Expectation",
           "level": "intermediate",
           "objective": "Write an ad ending that tells viewers what to do, why now, and what they will find after the click.",
-          "baseline": "Alex Hormozi - $100M Leads: the call to action, which tells people exactly what to do next and gives them a reason to do it now.",
+          "baseline": "Alex Hormozi — $100M Leads: the call to action · Common conversion-optimization practice: message match between an ad and its landing page",
           "upgrade": "Adds the half the ad usually omits: what happens after the click. Gives a call-to-action ladder matched to how much commitment the viewer is ready for, combines it with the conversion-optimization practice of message match so the ad's last line and the page's first line agree, and names the symptom of a mismatch - strong click-through with weak conversion on the page."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "UGC Ads That Feel Real Because They Are: Brief Creators with Beats, Not Scripts",
           "level": "intermediate",
           "objective": "Brief a creator or customer so the ad sounds like them, proves a claim and stays honest.",
-          "baseline": "David Ogilvy - Ogilvy on Advertising: testimonials from real users add credibility; and Robert Cialdini - Influence: social proof is strongest when it comes from people similar to us.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: testimonials from real users add credibility · Robert Cialdini — Influence: social proof is strongest when it comes from people similar to us",
           "upgrade": "Scripted creator content loses the similarity that makes it work. Adds a beat-based creator brief (the moment before, the trial, the specific result, the recommendation), matching creators to buyers by situation rather than follower count, and the honesty rules: disclose the paid relationship, let people claim only what they experienced, and never present an actor as a customer."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Put the Founder on Camera: Four Founder Ad Formats and When Each One Works",
           "level": "intermediate",
           "objective": "Pick the founder ad format that fits your goal and outline it in the founder's own voice.",
-          "baseline": "Russell Brunson - DotCom Secrets: the Attractive Character, a real person with a backstory, flaws and a point of view whom an audience can follow.",
+          "baseline": "Russell Brunson — DotCom Secrets: the Attractive Character",
           "upgrade": "Brunson built the Attractive Character for email and long-form content. Adapts it to paid ads with four formats - why I built this, answering the top objection, behind the scenes, and the direct offer - a low-pressure route for founders who dislike the camera, and a risk rule: keep at least one concept line running that does not depend on the founder's face."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Static Ads That Win in One Glance: Ogilvy's Layout Rules for a Phone Screen",
           "level": "intermediate",
           "objective": "Design a static ad that delivers its whole message at a glance and choose the right static type.",
-          "baseline": "David Ogilvy - Ogilvy on Advertising: his layout findings - an image with story appeal, a headline that carries the promise, captions that get read, and editorial-style layouts that draw more readers.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: layout findings on story-appeal images, promise-carrying headlines, captions and editorial-style layouts",
           "upgrade": "Ogilvy designed for a magazine page a reader could linger on; a feed static is judged at thumbnail size in a moment. Adds the one-glance test (shrink it, look for one second, say what it was for), a set of static archetypes - headline on product, us versus them, customer review, handwritten note, benefit callouts - and a guide to which fits each awareness stage."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Lo-Fi or Polished? Choose Your Production Level on Purpose, Not by Budget",
           "level": "intermediate",
           "objective": "Choose the production level of an ad from where it runs, what it sells and what it must prove.",
-          "baseline": "Eugene Schwartz - Breakthrough Advertising: camouflage, borrowing believability from the look of the medium the ad appears in, as editorial-style ads did in print.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: camouflage, borrowing believability from the look of the medium",
           "upgrade": "Updates camouflage for feeds where the native look is a phone held by a person. Adds a decision rule - match the feed's grammar for cold prospecting, raise polish where price and brand cues demand it - treats production level as a variable to test rather than a belief, and marks the boundary: borrow the style of the medium, never disguise the fact that it is an ad."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Us Versus the Old Way: Comparison Ads Built on the Buyer's Real Alternative",
           "level": "intermediate",
           "objective": "Build a fair comparison ad against what your buyer actually does today instead of buying from you.",
-          "baseline": "April Dunford - Obviously Awesome: competitive alternatives, meaning what a customer would really do if your product did not exist, which is often not a direct competitor.",
+          "baseline": "April Dunford — Obviously Awesome: competitive alternatives",
           "upgrade": "Most comparison ads attack a named rival the buyer was never considering. Turns Dunford's positioning input into an ad template that compares against the real alternative - doing nothing, a spreadsheet, a do-it-yourself fix - on the three criteria buyers mention most, with fairness rules: compare like with like, use claims you can substantiate, and concede the point where the alternative wins."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Write a One-Page Creative Brief That Makes Every Ad a Test with a Hypothesis",
           "level": "intermediate",
           "objective": "Write a one-page brief that a creator or editor can execute and that states what the ad will prove.",
-          "baseline": "Jon Steel - Truth, Lies and Advertising: the creative brief is itself an ad, whose audience is the creative team and whose job is to inspire one clear idea.",
+          "baseline": "Jon Steel — Truth, Lies and Advertising: the creative brief as an ad aimed at the creative team · Common direct-response practice: every ad is run as a test against an existing ad",
           "upgrade": "Steel's brief serves big brand campaigns and stops at inspiration. Adds a performance version on one page - angle, awareness stage, single promise, proof to show, hook options, must-show and must-not-say, format - plus a hypothesis line (we believe this will beat that because...) and the metric that will confirm it, so a losing ad still produces a lesson."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Produce Ideas on Schedule: A Weekly Concept Sprint Built on a Technique for Producing Ideas",
           "level": "intermediate",
           "objective": "Run a repeatable weekly session that turns research into a quota of scored ad concepts.",
-          "baseline": "James Webb Young - A Technique for Producing Ideas: an idea is a new combination of old elements, reached by gathering material, working it over, stepping away, and then shaping the idea that arrives.",
+          "baseline": "James Webb Young — A Technique for Producing Ideas: an idea as a new combination of old elements, reached in stages",
           "upgrade": "Young describes how ideas come but leaves the schedule to chance. Turns his stages into a weekly sprint with a volume quota and a forced-combination grid (angle by format by hook type), and updates it for AI: use a model to widen the gathering and combining stages from your own research file, keep the stepping-away stage, and have a person select against the big-idea scorecard."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Read an Ad's Numbers Like a Creative Director: From Metrics to the Next Edit",
           "level": "advanced",
           "objective": "Interpret an ad's delivery and response metrics as creative feedback and specify the next version.",
-          "baseline": "John Caples - Tested Advertising Methods: let measured response, not opinion, decide which ad is better.",
+          "baseline": "John Caples — Tested Advertising Methods: measured response, not opinion, decides which ad is better",
           "upgrade": "Caples had one number per ad; you have a dozen, most of them noisy. Adds a diagnosis table that reads patterns across the share of viewers who stop, who keep watching, who click and who convert, and names the edit each pattern calls for, a minimum-evidence rule before judging, and a caution for privacy-limited tracking: use platform metrics for direction and blended results for the verdict. Test setup itself is left to the paid-social track."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Iterate or Start Over? The Iteration Ladder for Beating Your Own Control",
           "level": "advanced",
           "objective": "Decide whether to iterate on a winning ad or brief a new concept, and in what order to change things.",
-          "baseline": "Established direct-response practice, in the testing tradition of Claude Hopkins and John Caples: keep the best-performing ad as the control and run challengers against it.",
+          "baseline": "Claude Hopkins — Scientific Advertising: test ads against each other and keep what measured response favours · John Caples — Tested Advertising Methods: testing one element at a time · Established direct-response practice: the control and its challengers",
           "upgrade": "Beat-the-control says to challenge the winner but not how. Adds an iteration ladder that orders changes by likely impact (hook, first frame, format, presenter, proof, offer framing, angle), a stop rule for when repeated iterations fail and the concept is spent, and a portfolio split between iterations of winners and new concepts so you never depend on one ad."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Is It Really Creative Fatigue? Diagnose the Decline Before You Kill a Winner",
           "level": "advanced",
           "objective": "Tell real creative fatigue from other causes of decline and refresh an ad without losing what worked.",
-          "baseline": "Established practice among paid social teams: when frequency climbs and results decay, the creative is fatigued and should be replaced.",
+          "baseline": "Established practice among paid social teams: rising frequency plus decaying results means fatigue · System1 and the IPA — The Magic of Compound Creativity: the case for creative consistency over time · Jenni Romaniuk — Building Distinctive Brand Assets: the non-name cues that identify a brand",
           "upgrade": "Fixes the blind spot that every dip gets blamed on fatigue. Adds a four-signal check (frequency rising, stop rate falling, on-page conversion steady, no change in offer, season or auction) and a refresh order - new hook and first frame before a new concept. Combines it with System1 and the IPA's Compound Creativity research on consistency: keep your distinctive assets constant through every refresh."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Creative Is the Targeting: Audit Your Ads for Real Diversity, Not Cosmetic Variation",
           "level": "advanced",
           "objective": "Audit a set of live ads for genuine difference and plan new concepts that reach buyers you are missing.",
-          "baseline": "Established practice since ad platforms automated audience selection: the creative does the targeting, so an account needs different ads rather than more versions of one.",
+          "baseline": "Established paid-social practice since platforms automated audience selection: the creative does the targeting",
           "upgrade": "Turns the slogan into a tool: a diversity audit that places every live ad on a grid of buyer situation, angle, format and presenter, flags near-duplicates that add volume without adding reach, and exposes empty cells. Adds the measures that show it working - how concentrated spend is in a few ads, and whether new concepts bring in new customers rather than the same ones again."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Make Performance Ads That Also Build the Brand: Add Emotion Without Losing Response",
           "level": "advanced",
           "objective": "Add brand-building features to a direct-response ad and judge the result over the right time window.",
-          "baseline": "Les Binet and Peter Field - The Long and the Short of It: emotional brand building and rational activation work over different time scales; and Orlando Wood - Lemon: the features of advertising that hold broad attention, such as characters, a sense of place, story and music.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: brand building and activation work over different time scales · Orlando Wood — Lemon: the creative features that hold broad attention · Jenni Romaniuk — Building Distinctive Brand Assets: non-name cues that identify the brand",
           "upgrade": "Performance teams treat this research as someone else's budget. Adds a checklist for putting Wood's features into a response ad without removing the offer or call to action, combines it with Jenni Romaniuk's distinctive assets so the emotion is credited to your brand early, and adds measurement over a longer window: branded search, new-customer share and blended acquisition cost."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Design for the Two Seconds You Actually Get: Ads That Work Even When Skipped",
           "level": "advanced",
           "objective": "Build an ad whose brand and single claim register in the first two seconds, before most viewers leave.",
-          "baseline": "Karen Nelson-Field - The Attention Economy and How Media Works: most ad impressions receive only brief or passive attention, and the amount varies widely by format and platform.",
+          "baseline": "Karen Nelson-Field — The Attention Economy and How Media Works: most ad impressions receive brief or passive attention, varying by format and platform",
           "upgrade": "Turns the attention research into a design rule: every ad contains a two-second version - a distinctive brand cue and one claim, legible with the sound off - so that an impression that is scrolled past still leaves something behind. Adds a check for it (show two seconds, ask who it was from and what it promised) and how to layer a longer ad on top for viewers who stay."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Assemble, Don't Generate: A Modular Creative System That Uses AI Without Sounding Like It",
           "level": "advanced",
           "objective": "Set up a library of tested ad components and use AI to assemble variants that pass a human quality gate.",
-          "baseline": "Eugene Schwartz - Breakthrough Advertising: copy is not written but assembled, from the desires, language and facts that already exist in the market.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: copy is assembled from desires, language and facts that already exist in the market",
           "upgrade": "Updates Schwartz for AI-generated sameness: instead of prompting for whole ads, build a component library from your own research and results (hooks, bridges, proof clips, offers, endings) and use AI to assemble and adapt them. Adds a human gate with written reject criteria, and firm lines on synthetic media: disclose it where required and never generate customers, testimonials or results."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Turn Tests into Knowledge: Keep a Creative Learning Ledger Your Team Trusts",
           "level": "advanced",
           "objective": "Set up a naming and tagging system and a review ritual that turn ad results into reusable beliefs.",
-          "baseline": "Claude Hopkins - Scientific Advertising: record and compare the results of advertising so that tested experience, not opinion, becomes the guide for the next campaign.",
+          "baseline": "Claude Hopkins — Scientific Advertising: record and compare advertising results so tested experience guides the next campaign",
           "upgrade": "Hopkins trusted keyed coupons; modern results are noisier and teams over-learn from single ads. Adds a learning ledger: a tagging scheme for every ad (angle, format, hook type, presenter, awareness stage), a monthly 'what we now believe' review that grades each belief by how many independent tests support it, and a rule that a lesson is retested before it becomes a briefing standard."
         }
       ]

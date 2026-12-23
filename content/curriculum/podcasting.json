@@ -19,7 +19,7 @@
           "title": "Why Audio Earns Trust: Turning Hours of Attention Into Permission",
           "level": "beginner",
           "objective": "Explain what a podcast can do for a business that short content cannot, and map the steps a stranger takes from first listen to buyer.",
-          "baseline": "Seth Godin — Permission Marketing: marketing works best when messages are anticipated, personal and relevant, and permission is earned over time rather than interrupted into.",
+          "baseline": "Seth Godin — Permission Marketing: anticipated, personal and relevant messages, with permission earned over time · Donald Horton and R. Richard Wohl — Mass Communication and Para-Social Interaction (1956): the one-sided sense of relationship with a media figure",
           "upgrade": "Combines Godin with Horton and Wohl's 1956 concept of parasocial interaction to explain why a regular voice builds familiarity faster than text, then turns it into a five-rung listener permission ladder (sampler, follower, regular, email subscriber, buyer) with one metric and one host action assigned to each rung, so the show has a job beyond 'awareness'."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Host, Guest or Neither? A Decision Rule Before You Buy a Microphone",
           "level": "beginner",
           "objective": "Choose between hosting a show, running a guest tour, producing a limited series or skipping audio, based on your business rather than enthusiasm.",
-          "baseline": "Joe Pulizzi — Content Inc.: build the base by delivering one content type on one main channel consistently over a long period before diversifying.",
+          "baseline": "Joe Pulizzi — Content Inc.: build the base with one content type on one main channel, delivered consistently over a long period",
           "upgrade": "Pulizzi assumes you have already picked the right base. This lesson adds a five-question scorecard (does your buyer listen to podcasts, can you sustain 50 episodes, does your sale depend on trust built over time, would access to guests be valuable in itself, do you already own a channel to launch from) with score bands that route you to one of four paths: host, guest only, limited series, or not now."
         },
         {
@@ -35,7 +35,7 @@
           "title": "From Topic to Premise: Find the Tilt That Makes Your Show the Only One of Its Kind",
           "level": "beginner",
           "objective": "Turn a broad topic into a specific show premise that existing shows in the category do not already deliver.",
-          "baseline": "Joe Pulizzi — Content Inc.: the sweet spot (where your expertise meets what an audience wants) and the content tilt (the angle that sets you apart with little or no competition).",
+          "baseline": "Joe Pulizzi — Content Inc.: the sweet spot and the content tilt",
           "upgrade": "Turns the tilt into a testable premise template (Unlike other shows about X, this show does Y, so that this listener can Z) and a directory check: search the category, list the ten nearest shows and discard any tilt three of them already use. Updates it for AI sameness by requiring the tilt to rest on something a summary cannot copy: your access, your data, or work you do in public."
         },
         {
@@ -43,7 +43,7 @@
           "title": "The Ten-Word Show Description and the One Listener It Is For",
           "level": "beginner",
           "objective": "Write a ten-word description of your show and a one-page profile of the listener, including when and why they press play.",
-          "baseline": "Eric Nuzum — Make Noise: be able to describe your show in about ten words, and picture one specific listener you are making it for.",
+          "baseline": "Eric Nuzum — Make Noise: the ten-word description and starting from a specific listener · Clayton Christensen — jobs-to-be-done: people hire a product for a job in a particular circumstance",
           "upgrade": "Adds the listening occasion from Clayton Christensen's jobs-to-be-done thinking (the commute, the workout, the research before a purchase) because the occasion sets episode length, pace and density. Adds a play-back test: read the ten words to five target listeners and count how many can repeat who it is for and what they get; fewer than four means rewrite before recording."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Name, Cover Art and Description: Package the Show So the Right Listener Taps It",
           "level": "beginner",
           "objective": "Choose a show name, cover art and description that communicate the premise in a crowded podcast directory.",
-          "baseline": "Al Ries and Jack Trout — Positioning: the name is one of the most important marketing decisions because it is the hook that hangs the brand in the prospect's mind.",
+          "baseline": "Al Ries and Jack Trout — Positioning: the name as the hook that hangs the brand in the prospect's mind",
           "upgrade": "Converts the principle into a packaging rubric scored in the place the decision is really made, a phone-sized search result: is the art legible at thumbnail size, does the name carry the topic or the promise without the subtitle, does the first line of the description state who it is for and the result, does it include the words listeners would type. Includes a five-second stranger test and a rule for when a clever name must be traded for a clear one."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Solo, Interview, Co-Host or Narrative: Pick the Format You Can Sustain",
           "level": "beginner",
           "objective": "Compare the four main show formats against your goals and time, and commit to one with a known cost per episode.",
-          "baseline": "Established practice: podcasts fall into a few standard formats (solo, interview, co-hosted conversation, narrative or documentary), each with known strengths and production demands.",
+          "baseline": "Established podcasting practice: the four standard show formats (solo, interview, co-hosted conversation, narrative) and their known trade-offs",
           "upgrade": "Replaces 'pick what you enjoy' with a format matrix scored on five factors: production hours per episode, dependence on other people's calendars, how hard it is to copy, relationship value, and how many reusable pieces each episode yields. Adds an hours budget rule: if the realistic hours per episode exceed the weekly hours you can protect, change the format or the frequency before launch, not after."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Seasons, Limited Series or Weekly: Choose a Cadence That Survives Month Six",
           "level": "beginner",
           "objective": "Set a publishing cadence and a defined first run that matches your capacity, with criteria for continuing or stopping written in advance.",
-          "baseline": "Seth Godin — The Dip: every worthwhile project has a hard middle; decide before you start whether you will push through it, and quit the things you will not finish early.",
+          "baseline": "Seth Godin — The Dip: decide in advance whether you will push through the hard middle, and quit early what you will not finish",
           "upgrade": "Applies the Dip to podfade, the common pattern of shows going silent after a handful of episodes. Adds a capacity formula (protected hours per month divided by hours per episode equals the honest cadence), a first run with a fixed episode count and a review gate, and continue, change or stop criteria written before episode one so the decision is not made on a tired day."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Episode Architecture: A Cold Open, Clear Segments and an Ending People Remember",
           "level": "beginner",
           "objective": "Structure an episode so listeners stay past the first minutes, know where they are, and leave with one takeaway and one next step.",
-          "baseline": "Daniel Kahneman — the peak-end rule: people judge an experience largely by its most intense moment and by how it ends, not by the average of every minute.",
+          "baseline": "Daniel Kahneman — the peak-end rule: experiences are remembered largely by their most intense moment and their ending · Established broadcast practice: the cold open, starting with a strong moment before any introduction",
           "upgrade": "Combines the peak-end rule with the broadcast cold open to produce a fill-in episode template: best moment first, a one-sentence promise, signposted segments, one planned peak, and a close with a single takeaway and a single call to action. Adds the measurement: the drop in the first minutes and the share of listeners who reach the end on your app consumption charts, with a fix for each pattern."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Launch With a Trailer, a Starter Set and 100 Personal Invitations, Not a Chart Chase",
           "level": "beginner",
           "objective": "Plan a launch that produces retained listeners in the first 30 days rather than a one-day spike.",
-          "baseline": "Established podcast-launch practice, taught by educators such as Pat Flynn: publish a trailer and several episodes at launch, and ask early listeners to follow, rate and review.",
+          "baseline": "Established podcast-launch practice, taught by educators such as Pat Flynn: publish a trailer and several episodes at launch and ask early listeners to follow, rate and review · Alex Hormozi — $100M Leads: warm outreach, personal one-to-one messages to people who already know you",
           "upgrade": "Fixes the blind spot that chasing chart placement rewards a burst of taps from people who never return. Combines the starter set with Alex Hormozi's warm outreach from $100M Leads: a list of 100 people who fit the listener profile, each sent a personal message pointing to the one episode that suits them. Success is measured by followers at day 30 and how many launch listeners play a second episode, not by rank."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Set Your Enough Number: How Many Listeners the Business Actually Needs",
           "level": "beginner",
           "objective": "Calculate the audience size at which your show pays for itself under your business model, and stop comparing yourself with chart-topping shows.",
-          "baseline": "Kevin Kelly — 1,000 True Fans: a creator can make a living from a small number of people who value the work highly, without needing a mass audience.",
+          "baseline": "Kevin Kelly — 1,000 True Fans: a creator can make a living from a small number of people who value the work highly",
           "upgrade": "Turns the essay into a formula worked backward from a revenue goal: listeners needed equals the goal divided by (share of listeners who become customers times value per customer), run separately for a service business, a product business and a sponsorship model. Shows why a show serving high-value buyers can succeed with a few hundred of the right listeners, and sets three numbers to review each quarter: break-even, enough and stretch."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Book Guests Your Listener Needs, Not Just Guests With Big Names",
           "level": "intermediate",
           "objective": "Score potential guests on what they will give your listener and book a slate that makes better episodes than a fame-first list.",
-          "baseline": "Established practice: book the best-known guests you can reach in order to borrow their credibility and their audience.",
+          "baseline": "Established podcast practice: book the best-known guests you can reach to borrow their credibility and audience",
           "upgrade": "Fixes two blind spots: well-known guests have usually told the same stories on dozens of shows, and they seldom promote a small show's episode. Adds a five-factor guest scorecard (relevance to the listener's current problem, freshness of the story, ability to teach specifics, chemistry and clarity on mic, likelihood of sharing) with a minimum score to book, and a rule to reserve part of the calendar for practitioners nobody else has interviewed."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Prepare for the Story, Not the Biography: The XY Angle and the Pre-Interview",
           "level": "intermediate",
           "objective": "Prepare an interview around one interesting angle and a short pre-interview so the recording does not repeat every other appearance.",
-          "baseline": "Alex Blumberg — the story formula he teaches for audio, described in Jessica Abel's Out on the Wire: I am doing a story about X, and what is interesting about it is Y.",
+          "baseline": "Alex Blumberg — the X and Y story formula he teaches for audio, described in Jessica Abel's Out on the Wire",
           "upgrade": "Turns the formula into a one-page prep sheet: three candidate Ys per guest, a ban list of the questions the guest has answered on their last five appearances, and a ten-minute pre-interview script that tests which Y has a real story behind it. Adds an AI-assisted research step for summarizing past interviews, with the rule that every fact used on air is checked against a primary source."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Ask Short, Open, Neutral Questions: The Sawatsky Method for Podcast Hosts",
           "level": "intermediate",
           "objective": "Rewrite closed, loaded and double-barreled questions into short open ones, and audit your own interviews for question quality.",
-          "baseline": "John Sawatsky — his interviewing method, taught to journalists and broadcasters: ask lean, open, neutral questions (what, how, why) and avoid closed, double-barreled and loaded ones.",
+          "baseline": "John Sawatsky — his interviewing method for journalists and broadcasters: lean, open, neutral questions",
           "upgrade": "Adds a measurable self-audit for hosts who are not journalists: take the transcript of one episode, tag every question as open, closed, stacked or statement-not-question, and calculate the share of open questions and the host's share of talk time. Includes a rewrite drill for the ten worst questions and a note on the one place closed questions belong: pinning down a specific number, date or decision."
         },
         {
@@ -137,7 +137,7 @@
           "title": "The Follow-Up Is the Interview: Getting Past the Rehearsed Answer",
           "level": "intermediate",
           "objective": "Use listening and follow-up moves to draw out a specific scene and what it meant, instead of moving to the next question on your list.",
-          "baseline": "Ira Glass — his talks on storytelling: audio stories are built from two blocks, the anecdote (a sequence of actions) and the moment of reflection (what it means).",
+          "baseline": "Ira Glass — his talks on storytelling: the anecdote and the moment of reflection as the two building blocks of audio stories · Chris Voss — Never Split the Difference: mirroring and labeling as listening tools",
           "upgrade": "Combines Glass's two blocks with the listening tools from Chris Voss's Never Split the Difference (mirroring the last few words, labeling the emotion) to form a four-step follow-up ladder: mirror, ask for the specific moment, label what you heard, ask what it changed. Adds a working rule of two follow-ups before any new prepared question, and marks the line: these are tools for understanding a willing guest, not for cornering one."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Solo Episodes That Hold Attention Without a Guest to Lean On",
           "level": "intermediate",
           "objective": "Plan and deliver a solo episode from a bullet outline that stays concrete, easy to follow by ear and the right length.",
-          "baseline": "Chip and Dan Heath — Made to Stick: the curse of knowledge makes experts abstract, and ideas stick when they are simple, concrete and told through stories.",
+          "baseline": "Chip and Dan Heath — Made to Stick: the curse of knowledge, and ideas that stick are simple, concrete and told through stories",
           "upgrade": "Adapts the Heaths' principles to a medium nobody can skim. Adds an audio-specific solo outline: one listener question per episode, the answer stated in the first minute, a concrete example for every claim, spoken signposts that tell the listener where they are, and a recap they can act on. Includes the bullet-script method (talk from points, do not read sentences) and a length rule set by where your own consumption charts show listeners leaving."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Sound Quality Is Credibility: Reach the Good-Enough Floor Without a Studio",
           "level": "beginner",
           "objective": "Set up recording so your audio never costs you credibility, spending effort in the order that matters most.",
-          "baseline": "Eryn Newman and Norbert Schwarz — their 2018 research on audio quality: the same talk was judged less favorably, and the speaker less credible, when the sound quality was poor.",
+          "baseline": "Eryn Newman and Norbert Schwarz - Good Sound, Good Research (2018): the same talk, and the researcher giving it, were judged less favorably when the sound was poor",
           "upgrade": "Turns the finding into a priority-ordered checklist, because most beginners spend on the wrong item: room and soft furnishings first, distance and angle to the microphone second, the microphone itself third, software last. Adds a 60-second test recording routine before every session, a plain-language audio guide to send guests, and a decision rule for when a flawed recording should be fixed, re-recorded or released with a note."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Build an Episode Pipeline With Checklists So Nothing Ships Broken",
           "level": "intermediate",
           "objective": "Map your production into stages with a short checklist at each handoff, and keep a buffer of finished episodes.",
-          "baseline": "Atul Gawande — The Checklist Manifesto: short checklists used at defined pause points catch the routine errors that skilled people make under pressure.",
+          "baseline": "Atul Gawande - The Checklist Manifesto: short checklists at defined pause points catch routine errors skilled people make under pressure",
           "upgrade": "Applies checklists to a six-stage episode pipeline (plan, book, record, edit, publish, promote) with a definition of done for each stage and a status board anyone can read. Adds batching rules for recording days and two operating metrics: lead time from recording to publish, and episodes in the bank, with a minimum buffer below which you record before doing anything else."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Run a Guest Experience That Gets a Yes, a Prepared Guest and a Shared Episode",
           "level": "intermediate",
           "objective": "Design the guest's journey from invitation to publication so guests arrive ready and find it effortless to promote the episode.",
-          "baseline": "Established practice: send guests a scheduling link and prep notes before recording, and the episode link once it is published.",
+          "baseline": "Established podcast practice: send guests a scheduling link and prep notes before recording, and the episode link once it is published",
           "upgrade": "Fixes the reason most guests never share: promoting an episode is unpaid work with no ready material. Adds a five-touch guest journey with templates (invitation with the angle, confirmation with a tech guide and topics, day-before reminder, same-day thank-you, publish-day share kit with pre-written posts, a clip and a quote image). Tracks two numbers: no-show or reschedule rate, and the share of guests who post."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Edit for the Listener: Cut Wherever a Fresh Ear Gets Bored or Confused",
           "level": "intermediate",
           "objective": "Run an editing pass that removes what loses listeners and promotes the best moment, without distorting what a guest meant.",
-          "baseline": "Jessica Abel — Out on the Wire: narrative radio teams improve stories in a group edit, where colleagues listen and say where they were bored, confused or delighted.",
+          "baseline": "Jessica Abel - Out on the Wire: narrative radio teams improve stories in a group edit, where colleagues listen as an audience would and report how they reacted",
           "upgrade": "Scales the group edit down to a one-person marketing show: a single fresh-ear pass with three marks (bored, confused, great), a rule for what to cut, tighten or explain, and moving the strongest 'great' mark to the cold open. Covers transcript-based and AI-assisted editing with a human final listen, states the honesty line (never reorder or trim so a guest appears to say something they did not), and checks results against the episode's consumption chart."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Delegate Production to People and AI Without Losing the Show's Voice",
           "level": "intermediate",
           "objective": "Decide which production tasks stay with the host, document the rest, and hand them to a freelancer, a teammate or an AI tool with a quality check.",
-          "baseline": "Michael Gerber — The E-Myth Revisited: document the work as a system so results do not depend on the owner doing every task personally.",
+          "baseline": "Michael Gerber - The E-Myth Revisited: document the work as a system so results do not depend on the owner doing every task personally",
           "upgrade": "Adds a keep-or-delegate split specific to podcasts: premise, guest choice, on-mic performance and the final listen stay with the host; editing, show notes, scheduling and clips can go. Provides an SOP template with examples of 'good' and a style guide, an AI rule (AI produces first drafts of transcripts, notes and clip candidates; a named human approves anything published), and two metrics to watch: host hours per episode and cost per episode."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Build a Guesting Target List by Audience Fit, Not Show Size",
           "level": "intermediate",
           "objective": "Build a tiered list of podcasts your buyers already listen to and choose where to start based on fit and likelihood of a yes.",
-          "baseline": "Rand Fishkin — SparkToro's audience research approach: find the sources of influence your audience already pays attention to, including the podcasts they listen to, and show up there.",
+          "baseline": "Rand Fishkin — SparkToro audience research: find the sources of influence your audience already pays attention to and show up there",
           "upgrade": "Adds a three-tier target list scored on audience fit, signs of an engaged audience (recent reviews, active community, consistent publishing) rather than claimed size, host interview style, and whether guests are allowed a call to action. Deals with the fact that download numbers are not public by using these proxies, and adds a laddering rule: start with small, well-matched shows and use each appearance as proof for the tier above."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Write a Guest Pitch a Host Can Say Yes to in One Read",
           "level": "intermediate",
           "objective": "Write a short, host-first pitch with episode ideas built for that show's audience, and manage follow-up without becoming a nuisance.",
-          "baseline": "Established practice: send the host a personalized pitch email with suggested topics and a one-page guest sheet covering your bio, talking points and links.",
+          "baseline": "Established podcast-guesting practice: a personalized pitch email with suggested topics and a one-page guest sheet",
           "upgrade": "Rebuilds the pitch around the host's problem (filling the calendar with episodes the audience has not heard) instead of your biography: proof you listened, a gap in their back catalog, three episode titles written for their listener, a short clip showing you speak well, and an easy yes. Adds a one-follow-up rule, a tracking sheet, and decision thresholds: a low acceptance rate means fix the list or the topics before sending more."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Be the Guest Hosts Quote: Build a Story Bank Before You Go On Air",
           "level": "intermediate",
           "objective": "Prepare a small set of short stories and teachable points you can deliver naturally in answer to almost any host question.",
-          "baseline": "Matthew Dicks — Storyworthy: a good story is built around a brief moment of change, and everything in the telling should serve that moment.",
+          "baseline": "Matthew Dicks — Storyworthy: a story is about a brief moment of change, and everything in the telling should serve that moment",
           "upgrade": "Turns the storytelling principle into a guest tool: a story bank of three stories, each tied to one teachable point and one piece of proof, each tellable in about 90 seconds, mapped to the questions hosts most often ask. Adds the answer shape (answer, story, takeaway, hand back to the host), a rehearsal method that avoids sounding scripted, and a test of success: which of your lines the host repeats or uses in the episode title."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Convert Listeners Who Cannot Click: One Spoken Link and a Welcome Page Per Show",
           "level": "intermediate",
           "objective": "Give a single, memorable call to action on air and send listeners to a page built for that show's audience.",
-          "baseline": "Tom Schwab — Podcast Guest Profits: treat guest interviews as a targeted lead channel and send listeners to a dedicated welcome page rather than your home page.",
+          "baseline": "Tom Schwab — Podcast Guest Profits: treat guest interviews as a targeted lead channel and send listeners to a dedicated welcome page",
           "upgrade": "Updates the approach for a channel where clicks cannot be tracked and listeners have their hands full: one short spoken URL per show, said twice, leading to a templated page that names the host, repeats what was promised on air and offers one main next step. Adds a 'which show sent you' field, a three-email follow-up that references the conversation, and a per-appearance record of visits, opt-ins and replies."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Turn One Appearance Into the Next Three: The Before, During and After Campaign",
           "level": "intermediate",
           "objective": "Run each guest appearance as a small campaign that helps the host, extends the episode's reach and earns introductions to further shows.",
-          "baseline": "Robert Cialdini — Influence: reciprocity, the tendency to return a favor, is strongest when the first gift is meaningful, unexpected and tailored to the person.",
+          "baseline": "Robert Cialdini — Influence: reciprocity, the tendency to return what another person has given us · Robert Cialdini — Pre-Suasion: a first gift counts most when it is meaningful, unexpected and customized",
           "upgrade": "Applies reciprocity to the host relationship with a concrete checklist: before (promote the host's show to your audience, send clean audio and a headshot), during (name the host's listener, keep answers tight), after (share the episode in several formats, send a thank-you with one useful introduction). Adds an honest referral ask for two shows the host knows, and a per-appearance scorecard that decides which tier of show deserves more of your time."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Episode Titles and Descriptions That Earn the Tap in a Crowded Feed",
           "level": "intermediate",
           "objective": "Write episode titles and opening description lines that tell a browsing listener exactly what they will get.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: far more people read the headline than the body copy, so the headline carries most of the selling.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: the headline is read by far more people than the body copy",
           "upgrade": "Applies the headline principle where podcast choices are made: a truncated line in an app or search result. Adds a title formula (specific result or question first, guest name second unless the guest is the draw, episode number last or never), a first-two-lines rule for descriptions, a list of title patterns to retire, and a comparison method: review your top and bottom ten episodes by first-week plays and note what the titles have in common."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Plan the Repurposing Before You Record: One Episode, a Mapped Set of Assets",
           "level": "intermediate",
           "objective": "Decide in advance which derivative pieces each episode will produce and record so those pieces are easy to extract.",
-          "baseline": "Gary Vaynerchuk — the GaryVee Content Model: one piece of long-form pillar content is cut into many pieces of micro-content, distributed widely, and audience response guides what to make next.",
+          "baseline": "Gary Vaynerchuk — the GaryVee Content Model: pillar content cut into micro-content, with audience response guiding what to make next",
           "upgrade": "Fixes the reason podcast repurposing stalls: clips are hunted for after the fact, and random excerpts make poor standalone content. Adds an episode asset map filled in before recording (two questions designed to produce self-contained clips, one written piece, one email), limits you to three derivative formats chosen by where your listener spends time, sets a time budget, and measures whether each format produces new followers rather than views."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Borrow Podcast Listeners From Other Shows: Promo Swaps, Feed Drops and Guest Swaps",
           "level": "intermediate",
           "objective": "Set up cross-promotions with comparable shows and judge them by the followers they add.",
-          "baseline": "Established practice among podcasters: trade promotional spots, publish an episode of another show in your feed (a feed drop), or appear on each other's shows to reach people who already listen to podcasts.",
+          "baseline": "Established practice among podcasters: promo swaps, feed drops and guest swaps between comparable shows",
           "upgrade": "Adds the selection and measurement the practice usually lacks: a fit score for partner shows (shared listener, different premise, similar size and cadence), an outreach script, and a promo written as a recommendation with a reason rather than an ad. Tracks follower change in the two weeks after each swap against your normal weekly trend, and sets a rule to repeat only the partnerships that beat it."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Should Your Podcast Add Video? A Decision Rule for Audio-First Shows",
           "level": "intermediate",
           "objective": "Decide whether and how far to add video to your show, without degrading the audio version or doubling your workload by accident.",
-          "baseline": "Established practice: many shows now film their recordings and publish the video alongside the audio on video platforms and video-enabled podcast apps.",
+          "baseline": "Established practice: filming podcast recordings and publishing the video alongside the audio",
           "upgrade": "Replaces 'everyone is doing video' with a three-condition rule: your listener discovers shows on video platforms, the format gives a viewer something to watch, and you can fund the extra production hours from the buffer you already have. Defines three levels (audio with a static visual, simple filmed conversation, fully produced video) with the cost of each, keeps the edit audio-first so nothing depends on being seen, and reports audio and video audiences separately."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Beyond Downloads: A Four-Number Scorecard for a Show's Real Health",
           "level": "intermediate",
           "objective": "Track a small set of metrics that show whether people actually listen and return, and act on what they tell you.",
-          "baseline": "Established industry standard: the IAB Podcast Measurement Technical Guidelines define how a download is counted, and downloads remain the common currency for comparing shows.",
+          "baseline": "IAB Tech Lab — Podcast Measurement Technical Guidelines: the industry standard for how a download is counted · Tom Webster — audience research for podcasts: ask listeners directly rather than infer from server data",
           "upgrade": "Fixes the blind spot that a download is a file request, not a listen: it can overstate attention (automatic downloads never played) and misses listening on platforms that do not use downloads. Adds a four-number scorecard (followers, average consumption per episode, share of new listeners who play a second episode, email opt-ins per 1,000 plays), a twice-yearly listener survey in the spirit of Tom Webster's audience research, and one action for each number that falls."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "The Dream 100 Guest List: Open Doors With an Invitation Instead of a Pitch",
           "level": "advanced",
           "objective": "Build a guest list that includes ideal clients, partners and referrers, and invite them in a way that is honest and good for the listener.",
-          "baseline": "Chet Holmes — The Ultimate Sales Machine: the Dream 100, a sustained effort focused on the small number of best buyers who would transform the business.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the Dream 100 · James Carbary — Content-Based Networking: make content with the people you want to know",
           "upgrade": "Combines the Dream 100 with James Carbary's Content-Based Networking (make content with the people you want to know) and fixes the tactic's ethical weak point: an interview used as a disguised sales call damages the guest relationship and the show. Adds an honest-invitation rule (every guest must pass the listener scorecard on merit), a cap on relationship-first guests per quarter, and a simple tracker from invitation to recorded to ongoing conversation."
         },
         {
@@ -309,7 +309,7 @@
           "title": "After the Recording: A 90-Day Follow-Up Cadence That Builds a Real Relationship",
           "level": "advanced",
           "objective": "Keep a guest relationship alive after the interview with useful, low-pressure contact, and recognize when a business conversation is welcome.",
-          "baseline": "Keith Ferrazzi — Never Eat Alone: relationships are built through generosity first and kept alive by regular, light contact rather than by reaching out only when you need something.",
+          "baseline": "Keith Ferrazzi — Never Eat Alone: generosity first, and regular light contact to keep relationships alive · Adam Grant — Give and Take: the five-minute favor, which Grant credits to Adam Rifkin",
           "upgrade": "Fixes where podcast networking usually fails: the relationship peaks on recording day and decays in silence. Adds a 90-day cadence with a purpose for each touch (thank-you with a specific highlight, publish-day kit, listener feedback forwarded, a useful introduction, a check-in on something they mentioned), drawing on the five-minute favor Adam Grant describes in Give and Take. Sets a rule against pitching during or straight after a recording, and lists the signals that the guest has invited a commercial conversation."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Episodes as Sales Enablement: Send the Right 12 Minutes Before the Call",
           "level": "advanced",
           "objective": "Map your episodes to the questions and objections buyers raise, and use them inside the sales process to shorten conversations.",
-          "baseline": "Marcus Sheridan — They Ask, You Answer: assignment selling, where prospects are asked to consume specific educational content before a sales conversation so they arrive informed.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: assignment selling",
           "upgrade": "Adapts assignment selling to audio, where nobody will listen to a full hour as homework. Adds an objection-to-episode map with exact timestamps, short excerpt links or a private playlist for prospects, and a planning rule: when a common objection has no episode, it becomes the next solo episode. Measures by comparing call length, close rate and sales-cycle time for prospects who listened against those who did not, read as a signal of fit rather than proof of cause."
         },
         {
@@ -325,7 +325,7 @@
           "title": "One Call to Action Per Episode: Moving Listeners From Earbuds to Your Email List",
           "level": "intermediate",
           "objective": "Choose and deliver a single call to action per episode that a listener with busy hands can remember and act on later.",
-          "baseline": "Alex Hormozi — $100M Leads: give far more than you ask in content, and make asks either integrated into the content or placed intermittently between pieces of pure value.",
+          "baseline": "Alex Hormozi — $100M Leads: give far more than you ask, with asks integrated into content or placed intermittently",
           "upgrade": "Adds the constraints of audio that a general content rule ignores: the listener is driving or walking, cannot click, and will act minutes or hours later. Specifies one destination per episode, a short speakable URL that never changes, the ask stated once after the first payoff and once at the end, and an episode-specific resource as the reason to go. Explains why podcast-app follows are rented attention, and tracks email opt-ins per 1,000 plays as the conversion number."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Prove What the Show Is Worth: Three Attribution Signals and a Show P&L",
           "level": "advanced",
           "objective": "Estimate the revenue your podcast influences using signals that work for an untrackable channel, and report it against the show's full cost.",
-          "baseline": "Chris Walker — self-reported attribution, popularized through his work at Refine Labs: ask buyers directly how they heard about you, because software cannot see channels like podcasts and word of mouth.",
+          "baseline": "Chris Walker — self-reported attribution, popularized through his work at Refine Labs",
           "upgrade": "Builds a three-signal method for podcasts so no single weak measure decides the show's fate: a required free-text 'how did you hear about us' field, podcast-only URLs or codes, and a separate ledger for revenue that came through guest relationships. Combines them into a quarterly show P&L (hours and cash in, influenced pipeline and revenue out), states what each signal over- and under-counts, and sets the honest label for the result: influenced, not caused."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Choose How the Show Makes Money: Revenue Per Listener Across Four Models",
           "level": "advanced",
           "objective": "Compare your own offers, sponsorship, paid listener support and affiliate income for your show, and decide which to pursue first.",
-          "baseline": "Joe Pulizzi — Content Inc.: once an audience is built, revenue can come from several lines, including advertising and sponsorship, premium content, subscriptions, affiliate income, events, products and services.",
+          "baseline": "Joe Pulizzi — Content Inc.: an audience, once built, can be monetized through several revenue lines",
           "upgrade": "Pulizzi lists the options; this lesson adds the arithmetic for choosing among them. A revenue-per-1,000-listeners worksheet estimates each model from your own numbers, showing why a small show with a relevant offer usually earns more from its own product or service than from ad slots. Adds a sequencing rule by audience size and business type, and a check on what each model costs in listener trust and host time."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Price and Package Sponsorship for a Niche Show Without Selling by the Thousand",
           "level": "advanced",
           "objective": "Build a sponsorship package and a one-page sponsor kit priced on the value of your audience to a specific sponsor.",
-          "baseline": "Established practice: podcast advertising is priced per thousand downloads (CPM) and sold as pre-roll, mid-roll and post-roll placements, either recorded into the episode or inserted dynamically.",
+          "baseline": "Established practice: podcast ads priced per thousand downloads (CPM) and sold as pre-roll, mid-roll and post-roll placements · Justin Moore — Sponsor Magnet: sponsors buy for different goals, including awareness, reusable content and conversions",
           "upgrade": "Fixes the blind spot that CPM pricing undervalues small shows with valuable listeners. Combines it with Justin Moore's point in Sponsor Magnet that sponsors buy for different goals (awareness, reusable content, or conversions) to build flat-fee packages across episodes, newsletter and social, matched to the sponsor's goal. Adds a one-page kit with honest audience numbers, a sponsor-fit filter, and an end-of-campaign report designed to earn the renewal."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Host-Read Ads That Work for the Sponsor and Keep the Listener's Trust",
           "level": "intermediate",
           "objective": "Write and deliver a host-read sponsor message that is specific, clearly disclosed and true to your real experience of the product.",
-          "baseline": "Established practice: host-read ads, where the host personally delivers the sponsor message in their own voice, are the signature podcast ad format because they borrow the trust the host has earned.",
+          "baseline": "Established practice: the host-read ad, where the host delivers the sponsor message in their own voice",
           "upgrade": "Adds a script structure (clear sponsor identification, your real experience with the product, the one benefit that matters to this listener, one offer, the link said twice) and the honesty line: only endorse what you have used, never invent results, always make the sponsorship obvious, and check the endorsement rules where you operate because they vary by country. Measures with a dedicated link or code and, above all, whether sponsors renew."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Charge Your Most Committed Listeners: Designing a Paid Feed Worth Paying For",
           "level": "advanced",
           "objective": "Decide whether a paid subscriber feed or private podcast suits your show, what goes in it, and what it can realistically earn.",
-          "baseline": "Li Jin — the 2020 essay 1,000 True Fans? Try 100: building on Kevin Kelly, a creator can earn a living from far fewer fans if each pays much more for a premium, results-oriented product.",
+          "baseline": "Li Jin — 1,000 True Fans? Try 100: fewer fans can sustain a creator when each pays more for a premium, results-oriented product · Kevin Kelly — 1,000 True Fans: a small number of dedicated fans can support a creator",
           "upgrade": "Turns the essay into a design and forecasting tool for audio: what committed listeners pay for (depth, access, speed or a specific result, rarely just ad-free episodes), a conservative forecast worked from your regular listeners rather than total downloads, and a comparison of three vehicles (bonus feed, paid private series, private feed bundled with a product). Adds the delivery test: only launch a tier you can supply from the hours you already have."
         },
         {
@@ -380,7 +380,7 @@
           "title": "The Annual Show Audit: Continue, Reposition, Change Format or End Well",
           "level": "advanced",
           "objective": "Review your show once a year against audience, business and personal criteria, and make a deliberate decision about its future.",
-          "baseline": "Tom Webster — The Audience Is Listening: improve a show by studying its actual listeners through research rather than guessing from download counts.",
+          "baseline": "Tom Webster — The Audience Is Listening: improve a show by researching its actual listeners instead of guessing from downloads",
           "upgrade": "Extends listener research into a full decision tool: an audit scorecard that combines listener survey findings, the four-number health scorecard, the show P&L and an honest rating of host energy. A decision matrix leads to one of five outcomes (continue, reposition the premise, change format or cadence, move to seasons, end), with a relaunch checklist and a plan for ending well: a final episode that redirects listeners, and a feed left live as an evergreen asset."
         }
       ]

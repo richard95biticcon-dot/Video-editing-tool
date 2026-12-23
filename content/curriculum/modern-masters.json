@@ -19,7 +19,7 @@
           "title": "Hormozi's System on One Page: Offer, Leads, Money Model — and Which to Fix First",
           "level": "beginner",
           "objective": "Map your business onto Hormozi's three-part system and identify which part is currently limiting growth.",
-          "baseline": "Alex Hormozi — $100M Offers, $100M Leads and $100M Money Models: the three books as one sequence covering what to sell, how to get people interested, and how to make each customer worth more.",
+          "baseline": "Alex Hormozi — $100M Offers: an offer strong enough that qualified buyers say yes · Alex Hormozi — $100M Leads: the core four ways to get people interested · Alex Hormozi — $100M Money Models: sequencing offers so each customer is worth more, sooner",
           "upgrade": "Turns the trilogy into a constraint diagnostic: three observable symptoms (qualified prospects say no, too few conversations, growth that cash cannot fund) each point to one book, with a decision rule for the order of work so you stop improving a part that is not the bottleneck."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Math Under Every Hormozi Tactic: Gross Profit per Customer vs. Cost to Get One",
           "level": "beginner",
           "objective": "Classify any Hormozi tactic by the number it is meant to move and decide whether that number matters for your business right now.",
-          "baseline": "Alex Hormozi — $100M Leads: lifetime gross profit compared with customer acquisition cost, and client-financed acquisition, where early cash from a new customer pays for acquiring the next ones.",
+          "baseline": "Alex Hormozi — $100M Leads: lifetime gross profit compared with customer acquisition cost · Alex Hormozi — $100M Leads: client-financed acquisition, where early cash from a customer funds the next ones",
           "upgrade": "Adds a three-bucket sorting tool (raises gross profit per customer, lowers cost to acquire, or shortens payback time) for judging any tactic before you copy it, and fixes a blind spot: businesses with thin margins or long sales cycles need their own payback target rather than a borrowed ratio."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Volume Before Cleverness: Run the Rule of 100 Without Spamming or Burning Out",
           "level": "beginner",
           "objective": "Commit to a sustained daily volume of one promotional activity and build a weekly review that turns that volume into learning.",
-          "baseline": "Alex Hormozi — $100M Leads: the Rule of 100, a fixed daily amount of one advertising activity sustained for 100 days, and his wider view that controllable inputs matter more than early outcomes.",
+          "baseline": "Alex Hormozi — $100M Leads: the Rule of 100, a fixed daily amount of one advertising activity for 100 days",
           "upgrade": "Adds the feedback loop the rule leaves out: a quality floor for every action, a weekly review of one response metric (replies, saves, booked calls), a capacity-based version for people with a job or clients, and a stop rule tied to complaints and unsubscribes so volume never becomes spam."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Where Hormozi's Playbook Breaks: A Fit Check for Margins, Markets and Regulated Claims",
           "level": "intermediate",
           "objective": "Decide which parts of Hormozi's playbook transfer to your business model and which need adapting or dropping.",
-          "baseline": "Alex Hormozi — the $100M series as a playbook developed in gyms, licensing and other high-margin service businesses: premium prices, strong guarantees, heavy lead volume and fast cash collection.",
+          "baseline": "Alex Hormozi — the $100M series: premium prices, strong guarantees, heavy lead volume and fast cash collection as one playbook",
           "upgrade": "Names the main criticisms fairly (survivorship, high-margin context, bold promises that skeptical buyers discount) and supplies a five-question fit check covering gross margin, purchase frequency, sales-cycle length, delivery capacity and whether your claims are regulated, with the adaptation for each failed question."
         },
         {
@@ -51,7 +51,7 @@
           "title": "One Step Past Hormozi: Plan for the Buyers Who Are Not in the Market Yet",
           "level": "intermediate",
           "objective": "Add a small, deliberate future-demand program to a direct-response engine without starving the offers that pay today.",
-          "baseline": "Alex Hormozi — $100M Leads: the core four ways to get leads, all judged by engaged leads and sales produced now; combined with John Dawes — the 95-5 rule, which argues most potential buyers in a category are not in the market at any given time.",
+          "baseline": "Alex Hormozi — $100M Leads: the core four lead activities, judged by engaged leads and sales · John Dawes — the 95-5 rule: most potential buyers in a category are not in the market at any given time",
           "upgrade": "Combines the two so they cover each other's gaps: a rule for reserving a fixed share of effort for content and reach aimed at future buyers, the trust assets to build for them (proof, teaching, a consistent look and name), and lagging indicators such as branded search and direct inquiries to judge it over quarters rather than days."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Brunson's System in Three Words: Hook, Story, Offer — and How to Find the Broken One",
           "level": "beginner",
           "objective": "Describe how Brunson's three books fit together and use hook, story, offer to locate the weak point in any campaign.",
-          "baseline": "Russell Brunson — DotCom Secrets, Expert Secrets and Traffic Secrets: funnels, belief-changing stories and traffic as one system, summarized in his hook, story, offer framework and his advice that an underperforming campaign has a problem in one of the three.",
+          "baseline": "Russell Brunson — DotCom Secrets, Expert Secrets and Traffic Secrets: funnels, belief-changing stories and traffic as one system · Russell Brunson — Traffic Secrets: the hook, story, offer framework for diagnosing a campaign",
           "upgrade": "Makes the diagnosis measurable: pairs each element with the metric that exposes it (stop or click rate for the hook, watch time or read depth for the story, conversion among people who reached the offer), and gives a fixed order for testing so you change one element at a time instead of rebuilding everything."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Why Brunson Sells a Belief Before a Product: The Big Domino, Rebuilt From Real Objections",
           "level": "beginner",
           "objective": "Write the single belief your buyer must hold before your offer makes sense, and the three doubts that stand in its way.",
-          "baseline": "Russell Brunson — Expert Secrets: the Big Domino, the one belief that makes other objections fall, and the three false beliefs about the vehicle, the buyer's own ability, and outside obstacles.",
+          "baseline": "Russell Brunson — Expert Secrets: the Big Domino, the one belief that makes other objections fall · Russell Brunson — Expert Secrets: the three false beliefs about the vehicle, the buyer's ability and outside obstacles",
           "upgrade": "Replaces guessed beliefs with evidence and adds an honesty line: a belief audit built from the exact words in lost-deal notes, reviews and support messages, plus a test that you may only argue against a doubt that is actually false for that buyer — otherwise the doubt is a qualification signal, not an objection to break."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Control, Earn, Own: Brunson's Three Kinds of Traffic as a Risk Map for Your Audience",
           "level": "beginner",
           "objective": "Sort your current attention sources into controlled, earned and owned, and set a target for moving people into channels you own.",
-          "baseline": "Russell Brunson — DotCom Secrets and Traffic Secrets: traffic you control (paid), traffic you do not control (earned on other people's platforms) and traffic you own (your list), with the goal of converting the first two into the third.",
+          "baseline": "Russell Brunson — DotCom Secrets and Traffic Secrets: traffic you control, traffic you do not control and traffic you own",
           "upgrade": "Updates the model for platform dependence and privacy-limited tracking: an owned-audience ratio to track monthly, a concentration check that flags when one platform supplies most of your attention, and a rule that an owned contact only counts if the person has engaged recently."
         },
         {
@@ -90,7 +90,7 @@
           "title": "When \"New Opportunity\" Turns Into Hype: Keeping Brunson's Persuasion Believable",
           "level": "intermediate",
           "objective": "Choose between new-opportunity and improvement framing for your market and support whichever you choose with proof.",
-          "baseline": "Russell Brunson — Expert Secrets: present your offer as a new opportunity rather than an improvement on what the buyer already tried, as part of building a movement around a leader and a cause.",
+          "baseline": "Russell Brunson — Expert Secrets: presenting an offer as a new opportunity rather than an improvement · Eugene Schwartz — Breakthrough Advertising: the stages of market sophistication",
           "upgrade": "Answers the strongest criticism of the method by combining it with Eugene Schwartz's stages of market sophistication from Breakthrough Advertising: a decision rule for when newness still works and when a jaded market needs a specific mechanism or plain improvement framing, plus a claim-by-claim substantiation check before anything is published."
         },
         {
@@ -98,7 +98,7 @@
           "title": "After the First Funnel Works: Extend Brunson's Path Past the Purchase",
           "level": "intermediate",
           "objective": "Judge a funnel by what its customers do after buying and add the stages a front-end funnel leaves out.",
-          "baseline": "Russell Brunson — DotCom Secrets: the funnel as a guided, linear path that takes a visitor step by step to a purchase and then up to higher offers, and his view that one working funnel can change a business.",
+          "baseline": "Russell Brunson — DotCom Secrets: the funnel as a guided, step-by-step path to a purchase and on to higher offers",
           "upgrade": "Fixes two blind spots: buyers now research in reviews, communities and AI assistants outside your path, and front-end conversion says nothing about whether customers stay. Adds a post-purchase stage, an off-funnel proof checklist, and a cohort view (refund rate, repeat purchase, 90-day value) as the real scorecard."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Godin's Through-Line: From Permission to Purple Cow to Tribes in One Working Brief",
           "level": "beginner",
           "objective": "Explain the single argument that runs through Godin's major books and capture it in a one-page brief for your own project.",
-          "baseline": "Seth Godin — Permission Marketing, Purple Cow, Tribes and This Is Marketing: earn attention rather than interrupt, make something worth remarking on, serve a specific group, and start from his two questions of who it is for and what it is for.",
+          "baseline": "Seth Godin — Permission Marketing: earn the right to deliver messages people want instead of interrupting them · Seth Godin — Purple Cow: build something worth remarking on into the product itself · Seth Godin — Tribes: people want to belong to a group connected by a shared idea · Seth Godin — This Is Marketing: who is it for, what is it for, and the smallest viable audience",
           "upgrade": "Turns the philosophy into a tool: a five-line brief (who it is for, the change you seek, the permission asset you will build, the reason people will mention you, the group they join) where every line must name something observable, so a vague answer is visible immediately."
         },
         {
@@ -121,7 +121,7 @@
           "title": "\"People Like Us Do Things Like This\": Use Culture and Status as the Buying Mechanism",
           "level": "intermediate",
           "objective": "Write the cultural statement your best customers would recognize and check whether your marketing signals it.",
-          "baseline": "Seth Godin — This Is Marketing: people decide by asking what people like them do, and by how a choice affects their status through affiliation or dominance.",
+          "baseline": "Seth Godin — This Is Marketing: people decide by asking what people like them do, and by how a choice changes their status through affiliation or dominance",
           "upgrade": "Makes the idea testable and current for community-led buying: a template for the statement, a list of three visible behaviors that mark membership, and a listening check — whether customers use your language unprompted in reviews and communities — to tell a real culture from a slogan you invented."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Remarkable by Design: Applying Purple Cow When AI Makes Everything Look the Same",
           "level": "intermediate",
           "objective": "Identify one product or experience decision that would give customers a specific thing to tell others about.",
-          "baseline": "Seth Godin — Purple Cow: safe, average products are invisible, so being remarkable must be built into the product itself rather than added by advertising afterward.",
+          "baseline": "Seth Godin — Purple Cow: average products are invisible, so being remarkable must be built into the product rather than added by advertising",
           "upgrade": "Updates the idea for AI-generated sameness and adds the measurement: a remark test (can a customer finish the sentence about what is unusual here in their own words), a method for finding the edge in delivery, service or constraints rather than surface polish, and the share of new customers arriving by mention as the proof."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Godin vs. the Data: When a Smallest Viable Audience Helps and When It Caps Your Growth",
           "level": "intermediate",
           "objective": "Decide, for your stage, whether to deepen a niche or broaden reach, using your own numbers.",
-          "baseline": "Seth Godin — Tribes and This Is Marketing: serve the smallest viable audience deeply; set against Byron Sharp — How Brands Grow, whose evidence indicates brands grow mainly by gaining many light buyers rather than deepening loyalty among a few.",
+          "baseline": "Seth Godin — This Is Marketing: serve the smallest viable audience deeply · Seth Godin — Tribes: a committed group connected by a shared idea matters more than a crowd · Byron Sharp — How Brands Grow: brands grow mainly by gaining more buyers, most of them light buyers",
           "upgrade": "States the disagreement fairly and resolves it with a stage rule: start narrow to earn traction and word of mouth, then broaden when the signals appear — rising cost to reach the same people, high awareness inside the niche, flat new-customer counts — with a worksheet for spotting those signals."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Make Godin Operational: A Weekly Scorecard for Permission, Remarkability and Belonging",
           "level": "intermediate",
           "objective": "Track three numbers that show whether Godin's principles are actually at work in your marketing.",
-          "baseline": "Seth Godin — Permission Marketing, Purple Cow and Tribes: principles taught as a philosophy of marketing, deliberately without procedures or metrics.",
+          "baseline": "Seth Godin — Permission Marketing: messages people choose to receive and would miss · Seth Godin — Purple Cow: products worth remarking on spread by word of mouth · Seth Godin — Tribes: a group is people connected to each other around a shared idea",
           "upgrade": "Answers the most common criticism — inspiring but hard to act on — by adding measurement: one indicator per principle (replies and opt-ins for permission, referred share of new customers for remarkability, member-to-member interaction for belonging) and the specific action to take when each one stalls."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "GaryVee's Core Bet: Attention Is the Asset — Find Where It Is Underpriced for You",
           "level": "beginner",
           "objective": "Compare your channels by what a unit of qualified attention costs you and decide where to shift effort.",
-          "baseline": "Gary Vaynerchuk — Crush It! through Day Trading Attention: marketers should go where consumer attention actually is and exploit the places where it costs less than it is worth, before the market catches up.",
+          "baseline": "Gary Vaynerchuk — Crush It! through Day Trading Attention: go where consumer attention is and use it while it costs less than it is worth",
           "upgrade": "Turns the slogan into a comparison tool: estimate time and money spent per qualified minute of attention on each channel you use, filter for whether your buyers are actually present, and apply a rule for a small test allocation to one emerging channel with a fixed review date."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Give, Give, Give, Ask: Running Vaynerchuk's Generosity Logic as a Ledger",
           "level": "intermediate",
           "objective": "Plan a sequence of value-first content and a clear ask, and know when the audience is ready for the ask.",
-          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: give value several times in each platform's native style before making an ask, and respect the context of the platform you are on.",
+          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: give value several times in each platform's native style before making an ask",
           "upgrade": "Fixes the usual failure of the model — people who give forever and never ask, or ask with no goodwill banked — with a simple ledger: readiness signals that trigger an ask (replies, saves, direct questions about buying), a required explicit offer when they appear, and ask conversion tracked against the gives that preceded it."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Volume as Research: Use High-Output Content to Learn What Your Market Wants",
           "level": "intermediate",
           "objective": "Run a content volume system whose main output is evidence about which messages deserve more investment.",
-          "baseline": "Gary Vaynerchuk — the content model of cutting one pillar piece into many platform-native pieces, document rather than create, and using audience response to decide what to make next.",
+          "baseline": "Gary Vaynerchuk — his content model: cut one pillar piece into many platform-native pieces, document rather than create, and let audience response guide what to make next",
           "upgrade": "Adds the decision rules that make volume useful: judge each piece against your own median rather than outside benchmarks, promote only clear outliers into paid amplification, emails and sales material, and retire themes after a set number of below-median attempts — with a human-voice check so AI-assisted volume does not become generic."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Attention Is Not Revenue: The Fair Criticisms of the GaryVee Model and How to Answer Them",
           "level": "intermediate",
           "objective": "Build a sustainable output plan and connect attention metrics to business results.",
-          "baseline": "Gary Vaynerchuk — Crushing It! and his content model: relentless output across every relevant platform, patience over years, and attention as the leading measure of progress.",
+          "baseline": "Gary Vaynerchuk — Crushing It! and his content model: sustained high output across relevant platforms, patience over years, and attention as the leading measure of progress",
           "upgrade": "Takes the criticisms seriously — the model assumes a team and a personality brand, encourages burnout, and can reward views that never become sales — and adds two fixes: a minimum cadence set by your real weekly capacity, and bridge metrics (owned-audience sign-ups, branded search, inquiries that cite content) reviewed monthly."
         },
         {
@@ -192,7 +192,7 @@
           "title": "One Step Past GaryVee: Make High-Volume Content Build Memory, Not Just Views",
           "level": "intermediate",
           "objective": "Add consistent brand cues to a high-volume content system so each view strengthens recognition.",
-          "baseline": "Gary Vaynerchuk — native, high-volume content adapted to each platform; combined with Jenni Romaniuk — Building Distinctive Brand Assets, on the consistent cues that let people recognize a brand.",
+          "baseline": "Gary Vaynerchuk — native, high-volume content adapted to each platform's style and context · Jenni Romaniuk — Building Distinctive Brand Assets: consistent non-name cues that let people recognise a brand",
           "upgrade": "Combines two ideas that cover each other's gaps: platform-native variety often erases the brand, so the lesson sets a short list of fixed cues (name early, a visual or verbal signature, a recurring format) that stay constant across every variation, and checks the result with a simple unbranded recognition test among followers."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Cialdini's Real Insight: Decision Shortcuts, and Which Principle Fits Which Moment",
           "level": "intermediate",
           "objective": "Choose the one influence principle that matches the buyer's state at a given step instead of stacking all of them.",
-          "baseline": "Robert Cialdini — Influence and Pre-Suasion: people rely on mental shortcuts when deciding, described as reciprocity, commitment and consistency, social proof, liking, authority, scarcity and unity, which he later grouped by purpose: building a relationship, reducing uncertainty and motivating action.",
+          "baseline": "Robert Cialdini — Influence: people decide with mental shortcuts, described as principles of influence · Robert Cialdini — Pre-Suasion: the unity principle, and the grouping of principles by purpose that he credits to his colleague Gregory Neidert",
           "upgrade": "Turns his grouping into a selection tool: diagnose whether the buyer at this step does not yet trust you, is unsure it will work, or is ready but delaying, then use a principle only from the matching group — with a page audit that flags steps where cues from the wrong group are doing nothing."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Pre-Suasion in Practice: Design the Moment Before Your Message",
           "level": "intermediate",
           "objective": "Audit and redesign what a prospect sees or thinks about immediately before your key message.",
-          "baseline": "Robert Cialdini — Pre-Suasion: what a person's attention is directed to just before a message changes how receptive they are to it.",
+          "baseline": "Robert Cialdini — Pre-Suasion: what attention is directed to just before a message changes receptiveness to it",
           "upgrade": "Adapts the idea to channels where you control little of the surrounding context: an audit of four handoffs (ad to landing page, subject line to email body, call opener to pitch, checkout to confirmation), a rule that the opener must be true and relevant to the offer, and a split test of opener only to measure the effect."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Detective, Not Smuggler: Cialdini's Ethics Turned Into a Pre-Launch Checklist",
           "level": "intermediate",
           "objective": "Check every persuasion cue in a campaign against a clear standard for honest use.",
-          "baseline": "Robert Cialdini — his distinction between the detective of influence, who points to a principle that genuinely exists in the situation, and the smuggler, who imports one that does not.",
+          "baseline": "Robert Cialdini — his talks and training on ethical influence, building on Influence: the detective who uncovers a principle that genuinely exists versus the smuggler who imports one that does not",
           "upgrade": "Makes the distinction operational: three questions for each cue (is it true, is it naturally part of this situation, would the buyer still be comfortable knowing how it was produced), a required evidence source beside each claim, and refund and complaint rates as the long-run check that the standard is holding."
         },
         {
@@ -231,7 +231,7 @@
           "title": "When the Principles Stop Working: Skeptical Buyers, Worn-Out Cues and Uncertain Studies",
           "level": "intermediate",
           "objective": "Replace generic persuasion cues that buyers now ignore with specific, verifiable evidence, and test the result in your own market.",
-          "baseline": "Robert Cialdini — Influence: the principles as reliable triggers of compliance, drawn from laboratory and field studies.",
+          "baseline": "Robert Cialdini — Influence: the principles as reliable triggers of compliance, drawn from laboratory and field studies",
           "upgrade": "Presents the criticisms fairly — effect sizes vary by context and culture, some social-psychology findings have proved hard to replicate, and overused cues such as timers and vague popularity claims now signal manipulation — and adds a rule: treat each principle as a hypothesis, prefer specific and checkable evidence, and keep only what wins a test with your own buyers."
         },
         {
@@ -239,7 +239,7 @@
           "title": "One Step Past Cialdini: Fix Ability and Prompts Before You Add More Persuasion",
           "level": "advanced",
           "objective": "Diagnose whether a conversion problem is about motivation, difficulty or a missing prompt, and fix them in the right order.",
-          "baseline": "Robert Cialdini — Influence: principles that increase willingness to say yes; combined with BJ Fogg — the Fogg Behavior Model, in which behavior needs motivation, ability and a prompt at the same moment.",
+          "baseline": "Robert Cialdini — Influence: principles that increase a person's willingness to say yes · BJ Fogg — the Fogg Behavior Model and Tiny Habits: a behavior happens when motivation, ability and a prompt come together, and is troubleshot prompt first, motivation last",
           "upgrade": "Combines the two so persuasion is not asked to do a job it cannot do: a decision order (is there a clear prompt, is the action easy, only then is motivation the gap), evidence to look for at each step in recordings, form analytics and support messages, and a rule to remove friction before adding any influence cue."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Dunford's Core Idea: Positioning Sets the Context — a Scored Check for Weak Positioning",
           "level": "intermediate",
           "objective": "Explain positioning as context-setting and score your current positioning using evidence from sales and support.",
-          "baseline": "April Dunford — Obviously Awesome: positioning defines how a product is best at something a defined set of customers cares about, through competitive alternatives, unique attributes, value, best-fit customers and market category, and she lists common signs that positioning is weak.",
+          "baseline": "April Dunford — Obviously Awesome: positioning as context, its components, and the signs of weak positioning",
           "upgrade": "Turns her warning signs into a scored diagnostic: five signals gathered from call notes and site behavior (prospects compare you to the wrong thing, long explanations before the product makes sense, constant price pressure, poor-fit customers churning, the team describing the product differently), each mapped to the component to revisit."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Why Dunford's Order Matters: Build Positioning From Alternatives Forward, With Evidence at Each Link",
           "level": "intermediate",
           "objective": "Work through Dunford's components in sequence and support each one with a named piece of customer evidence.",
-          "baseline": "April Dunford — Obviously Awesome: each positioning component depends on the one before it, starting with what customers would do if you did not exist and ending with the market category.",
+          "baseline": "April Dunford — Obviously Awesome: the sequence of positioning components, starting from competitive alternatives · Bob Moesta — Jobs to Be Done interviewing and Demand-Side Sales 101: switch interviews and the four forces behind a purchase",
           "upgrade": "Fixes the main weakness of running the method as an internal workshop — it can encode team opinion — by combining it with Bob Moesta's switch interviews from Demand-Side Sales 101: every link in the chain must cite a customer source, and any link supported only by internal belief is marked as a hypothesis to test."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Positioning for the Stage You Are In: Hold It Loosely Early, Tighten on Evidence",
           "level": "intermediate",
           "objective": "Choose how tight your positioning should be for your stage and define what evidence would make you tighten it.",
-          "baseline": "April Dunford — Obviously Awesome: the method starts from customers who already love the product, and she advises very early products to keep positioning loose until a pattern of best-fit customers emerges.",
+          "baseline": "April Dunford — Obviously Awesome: positioning starts from customers who love the product, and very early products should keep positioning loose until a pattern emerges",
           "upgrade": "Gives early-stage teams a procedure the book only sketches: write two or three positioning hypotheses, run each with a small matched audience, record who buys fastest and stays, and apply a tightening rule — commit once a clear pattern repeats among your best customers — plus the triggers for repositioning later."
         },
         {
@@ -278,7 +278,7 @@
           "title": "From Positioning to Pitch: Carry One Story Across Sales Calls, Your Site and What Others Say",
           "level": "intermediate",
           "objective": "Translate your positioning into a sales narrative and check that every buyer-facing surface tells the same story.",
-          "baseline": "April Dunford — Sales Pitch: a pitch structure that sets up the market insight and the trade-offs of alternatives before presenting your differentiated value, proof, objections and the ask.",
+          "baseline": "April Dunford — Sales Pitch: a pitch structure that opens with market insight and the trade-offs of alternatives, then presents differentiated value, proof, objections and the ask",
           "upgrade": "Updates the pitch for buyers who research before they ever talk to you: put the setup and the honest view of alternatives on public pages, then run a consistency audit across the homepage, sales deck, review sites, community threads and AI assistant answers, with a list of the mismatches to correct first."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Where Dunford's Method Needs Help: Add Distinctiveness to Differentiated Value",
           "level": "advanced",
           "objective": "Decide how much to rely on differentiation versus recognition for your category and build both where needed.",
-          "baseline": "April Dunford — Obviously Awesome: win by making differentiated value obvious to best-fit customers; set against Byron Sharp — How Brands Grow, which argues buyers perceive little meaningful difference between competing brands and that being easily recognized matters more.",
+          "baseline": "April Dunford — Obviously Awesome: win by making differentiated value obvious to best-fit customers · Byron Sharp — How Brands Grow: buyers see little meaningful difference between rival brands, so being easily noticed and recognized matters more · Jenni Romaniuk — Building Distinctive Brand Assets: the non-name cues that identify a brand",
           "upgrade": "Presents the criticism fairly (the method grew out of considered B2B technology purchases) and resolves it with a decision rule: the more evaluation a purchase involves, the more differentiated value carries it; the quicker and more habitual, the more recognition does. A two-column worksheet pairs each value claim with the cue that gets it credited to you."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Sharp's Worldview: Growth Comes From Buyers Who Barely Know You — Audit Yours",
           "level": "intermediate",
           "objective": "Measure how much of your revenue comes from infrequent buyers and adjust your plans to match.",
-          "baseline": "Byron Sharp — How Brands Grow: brands grow mainly by increasing penetration, most buyers of any brand are light buyers, and heavy-buyer loyalty programs do less than marketers expect.",
+          "baseline": "Byron Sharp — How Brands Grow: growth through penetration, the dominance of light buyers, and the limits of loyalty programs · Andrew Ehrenberg — the buyer-behaviour research tradition that Sharp's book summarizes",
           "upgrade": "Turns the claim into an analysis you can run on your own customer file: group customers by purchases in the last year, calculate the share of customers and revenue from one-time and occasional buyers, and apply the implication to budget split, message assumptions and how you report loyalty activity."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Double Jeopardy as a Reality Check: Set Loyalty Targets Your Size Can Actually Hit",
           "level": "advanced",
           "objective": "Use the double jeopardy pattern to judge whether a loyalty or retention problem is real or simply a function of your size.",
-          "baseline": "Double jeopardy — first described by William McPhee, established in marketing by Andrew Ehrenberg and colleagues, and central to Byron Sharp's How Brands Grow: smaller brands have fewer buyers, and those buyers are also slightly less loyal.",
+          "baseline": "William McPhee — Formal Theories of Mass Behavior: the original description of double jeopardy · Andrew Ehrenberg and colleagues — the double jeopardy pattern in brand purchasing · Byron Sharp — How Brands Grow: double jeopardy as a law of brand growth",
           "upgrade": "Makes the law a planning tool: compare your repeat or retention figures with competitors of similar size where data exists, then apply a decision rule — loyalty in line with your size means invest in acquisition, loyalty clearly below it points to a product or experience defect to fix first — and drop targets that require defying the pattern."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Reach Over Frequency on a Small Budget: Apply Sharp When You Cannot Reach Everyone",
           "level": "advanced",
           "objective": "Define a category audience you can afford to cover and plan continuous, broad reach inside it.",
-          "baseline": "Byron Sharp — How Brands Grow: continuously reach all buyers of the category, avoid going silent, and favor reaching more people once over hitting the same people repeatedly.",
+          "baseline": "Byron Sharp — How Brands Grow: reach all category buyers, stay continuously present, prefer reach to frequency",
           "upgrade": "Fixes the blind spot for small advertisers: shrink the boundary (a geography, a category occasion, a profession) until full coverage is affordable, then go broad and always-on within it. Adds a planning check for unique reach against average frequency and a rule for widening the boundary as budget grows."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Where the Laws Bend: Startups, B2B, Subscriptions and New Categories",
           "level": "advanced",
           "objective": "Judge how strongly Sharp's findings apply to your category before using them to set strategy.",
-          "baseline": "Byron Sharp and the Ehrenberg-Bass Institute — How Brands Grow: empirical patterns drawn largely from established brands in mature, frequently bought categories; with John Dawes — the 95-5 rule extending the thinking to business buyers.",
+          "baseline": "Byron Sharp and the Ehrenberg-Bass Institute — How Brands Grow: empirical patterns of brand buying · John Dawes — the 95-5 rule: most business buyers are out of the market at any given time",
           "upgrade": "Sets out the strongest criticisms (weaker evidence for new brands and new categories, contract and subscription markets behaving differently from repertoire buying, an overly absolute stance against targeting) and gives a five-question applicability check that tells you which findings to rely on, which to treat as a starting assumption, and what to test."
         },
         {
@@ -333,7 +333,7 @@
           "title": "One Step Past Sharp: The Zero-Memory Test for Ads, Emails and Pages",
           "level": "advanced",
           "objective": "Redesign marketing assets so they work for someone who has forgotten almost everything about you.",
-          "baseline": "Byron Sharp — How Brands Grow, and Jenni Romaniuk — Building Distinctive Brand Assets: most buyers think about your brand rarely, so marketing must refresh memory, be clearly branded and make buying easy.",
+          "baseline": "Byron Sharp — How Brands Grow: mental and physical availability, and the need for clear branding · Jenni Romaniuk — Building Distinctive Brand Assets, and her separate work on category entry points",
           "upgrade": "Converts the theory into a review tool for any single asset: assume the viewer remembers nothing, then check four things in the first seconds — who this is from, what category it is, the buying situation it fits, and how to get it — with a scoring sheet and before-and-after rewrites for an ad, an email and a product page."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Ritson's Discipline: Diagnosis, Strategy, Tactics — and an Audit for Tactification",
           "level": "advanced",
           "objective": "Measure how much of your current marketing activity is connected to a stated strategy and decide what to stop.",
-          "baseline": "Mark Ritson — his Marketing Week columns and Mini MBA teaching: marketing proceeds from diagnosis to strategy to tactics, and the trade suffers from tactification, an obsession with tactics and communications at the expense of the first two stages.",
+          "baseline": "Mark Ritson — Marketing Week columns and Mini MBA in Marketing: diagnosis, then strategy, then tactics, and the critique of tactification",
           "upgrade": "Turns the critique into a tactification audit: list last quarter's activities, tag each to a named target segment, position and objective, and treat the untagged share as the score. Adds a stop, keep or justify decision for each untagged item and a single page that records the result."
         },
         {
@@ -356,7 +356,7 @@
           "title": "You Are Not the Customer: Prove It With a Prediction-Gap Test",
           "level": "advanced",
           "objective": "Expose the gap between what your team assumes about customers and what customers actually say.",
-          "baseline": "Mark Ritson — market orientation: the marketer is not the customer, so strategy must begin with research into the market rather than the opinions of the people inside the company.",
+          "baseline": "Mark Ritson — Marketing Week columns and Mini MBA in Marketing: market orientation, the principle that the marketer is not the customer",
           "upgrade": "Makes the bias visible instead of merely asserted: the team writes its predictions for a short set of customer questions before any research, a minimum viable diagnosis follows (a handful of interviews, a small survey, existing first-party data), and the size of the prediction gap decides how much more research the plan needs."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Strategy in Three Answers: Who, What Position, Which Objective — Set at the Biggest Leak",
           "level": "advanced",
           "objective": "Write a strategy that names a target, a position and a small number of objectives placed where the funnel loses the most people.",
-          "baseline": "Mark Ritson — strategy as three decisions (who you target, what you stand for with them, and what objectives you will achieve), with objectives set from a funnel built for each target segment.",
+          "baseline": "Mark Ritson — Marketing Week columns and Mini MBA in Marketing: strategy as targeting, positioning and objectives, with objectives drawn from a funnel per target segment",
           "upgrade": "Adds the selection rule and the discipline of exclusion: build a simple funnel per segment from available data, place one or two measurable objectives at the largest drop rather than everywhere, write an explicit list of what you will not do this period, and review on a quarterly cycle when the market moves faster than an annual plan."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Ritson Without the Corporate Budget: A 90-Day Version for Small Teams",
           "level": "advanced",
           "objective": "Run a compressed diagnosis, strategy and tactics cycle with limited time, data and money.",
-          "baseline": "Mark Ritson — the annual planning process taught for marketing departments: research and segmentation, targeting and positioning, objectives, then tactics across product, price, distribution and communications.",
+          "baseline": "Mark Ritson — Mini MBA in Marketing: the annual planning process from research and segmentation through targeting, positioning and objectives to tactics across the four Ps · Sean Ellis and Morgan Brown — Hacking Growth: high-tempo testing and ICE scoring of experiment ideas",
           "upgrade": "Answers the fair criticisms — the process assumes research budgets, authority over all four Ps and a slow annual rhythm — with a 90-day cycle: one week of diagnosis, a one-page strategy, a fixed share of effort for experiments in the style of Sean Ellis's growth testing, and a rule for which decisions you escalate when price or product is outside your control."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Bothism as a Capstone: Build One Operating System From All Eight Masters",
           "level": "advanced",
           "objective": "Combine the eight masters into a personal operating system with explicit rules for the trade-offs between them.",
-          "baseline": "Mark Ritson — bothism: the major debates in marketing (long term versus short term, mass reach versus targeting, differentiation versus distinctiveness) are false choices, and effective marketers do both.",
+          "baseline": "Mark Ritson — Marketing Week columns: bothism, the argument that marketing's major either-or debates are false choices · Les Binet and Peter Field — The Long and the Short of It: balancing long-term brand building with short-term sales activation",
           "upgrade": "Replaces doing both as a vague compromise with allocation rules: for each tension between the masters in this track, a default split and the conditions that shift it (stage, margin, purchase cycle, budget), assembled into a one-page operating system that assigns each thinker's tool to diagnosis, strategy, acquisition, conversion or memory."
         }
       ]

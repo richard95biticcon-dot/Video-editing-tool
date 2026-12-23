@@ -19,7 +19,7 @@
           "title": "Earn the Right to Interrupt: The Relevance Test for Every Cold Message",
           "level": "beginner",
           "objective": "Decide whether a cold message deserves to be sent by checking fit, a nameable problem and the size of the ask before it goes out.",
-          "baseline": "Seth Godin — Permission Marketing: interruption loses power as people learn to ignore it, while anticipated, personal and relevant messages earn attention. Jeb Blount — Fanatical Prospecting answers that prospecting is interruption by nature and a pipeline dies without it.",
+          "baseline": "Seth Godin — Permission Marketing: interruption loses power, while anticipated, personal and relevant messages earn attention · Jeb Blount — Fanatical Prospecting: prospecting is interruption by nature and a pipeline dies without it",
           "upgrade": "Reconciles the two views with a three-question relevance test run before any send (is there an observable reason this person has the problem, can you state it in their words, is the ask smaller than the value offered), plus a rule to cut any prospect or line that fails it instead of raising volume."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Does Your Deal Size Justify Outbound? Run the Numbers Before You Send",
           "level": "beginner",
           "objective": "Calculate whether one-to-one outbound can pay for itself at your deal size, and choose the level of effort per prospect that the economics allow.",
-          "baseline": "Christoph Janz — Five Ways to Build a $100 Million Business: the revenue per customer (from elephants down to flies) dictates which acquisition methods a company can afford, a model he wrote for software startups.",
+          "baseline": "Christoph Janz — Five Ways to Build a $100 Million Business: revenue per customer dictates which acquisition methods a company can afford",
           "upgrade": "Turns the idea into an outbound viability worksheet for any business: estimated cost per held meeting times meetings per sale, compared with first-year gross profit per customer, with a decision rule for full-touch outbound, light automated outbound, or leaving the job to other lead sources."
         },
         {
@@ -35,7 +35,7 @@
           "title": "The 30-Day Rule: Why This Month's Prospecting Decides Next Quarter's Pipeline",
           "level": "beginner",
           "objective": "Work backward from a revenue target to the number of new conversations you must start each week, and track it as a leading indicator.",
-          "baseline": "Jeb Blount — Fanatical Prospecting: the 30-Day Rule (prospecting done in one 30-day window pays off across the following 90 days) and the Law of Replacement (you must keep replacing the opportunities that leave your pipeline).",
+          "baseline": "Jeb Blount — Fanatical Prospecting: the 30-Day Rule and the Law of Replacement",
           "upgrade": "Adds a replacement calculator that uses your own close rate, deal size and sales cycle to set a weekly conversation target, tracked on a simple leading-indicator board with a catch-up rule for the weeks you miss."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Email, Phone, LinkedIn or DMs: Choose Your Lead Channel Before You Build a Sequence",
           "level": "beginner",
           "objective": "Pick one lead channel and one support channel for your outreach based on where your buyers can actually be reached.",
-          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: Cold Calling 2.0, which replaced unresearched cold calls with short, targeted emails that open the door before any phone conversation.",
+          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: Cold Calling 2.0, short targeted emails that open the door before any phone conversation",
           "upgrade": "Updates the email-first default for crowded inboxes and stricter spam filtering with a channel selection matrix: score each channel on buyer reachability, saturation and your own skill, then commit to one lead and one support channel instead of copying a B2B software playbook."
         },
         {
@@ -51,7 +51,7 @@
           "title": "The Rule of 100: Build a Daily Outreach Block You Can Sustain",
           "level": "beginner",
           "objective": "Set up a protected daily prospecting block with volume targets that build pipeline without damaging your sending accounts.",
-          "baseline": "Alex Hormozi — $100M Leads: the Rule of 100 (one hundred primary outreach actions every day). Jeb Blount — Fanatical Prospecting: protecting the golden hours for prospecting with time blocks.",
+          "baseline": "Alex Hormozi — $100M Leads: the Rule of 100 · Jeb Blount — Fanatical Prospecting: protecting the golden hours with time blocks",
           "upgrade": "Fixes the blind spot that raw volume now harms sending domains and gets social accounts restricted: converts the rule into a quality-capped daily block with per-channel ceilings, a gradual ramp, and a scoreboard that counts conversations started instead of messages sent."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "The 40/40/20 Rule: Grade Your List Before You Write a Word",
           "level": "beginner",
           "objective": "Score a prospect list on a small sample and decide whether to fix the list or move on to writing the message.",
-          "baseline": "Ed Mayer's 40/40/20 rule from direct mail: roughly 40 percent of a campaign's success comes from the list, 40 percent from the offer and 20 percent from the creative.",
+          "baseline": "Ed Mayer — the 40/40/20 rule of direct mail: list, offer, creative",
           "upgrade": "Turns the rule into a four-part list scorecard for outbound (fit, reachability, timing and data accuracy), scored on a 50-record sample, with a threshold below which you repair the list instead of rewriting the copy."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Turn Your Ideal Customer Profile into Filters You Can Actually Search",
           "level": "beginner",
           "objective": "Translate a description of your best customers into observable attributes and disqualifiers that a database or manual search can find.",
-          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: define an Ideal Customer Profile before prospecting so effort goes only to accounts likely to buy and succeed.",
+          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: the Ideal Customer Profile",
           "upgrade": "Adds the 'can I filter for it?' test: every trait drawn from your ten best customers must become an observable, searchable attribute, and explicit disqualifiers are added so poor-fit accounts are removed before they cost a single touch."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Software, Brokers or Manual Research: Pick the Right Way to Source Your List",
           "level": "beginner",
           "objective": "Choose a list-sourcing method that matches your deal size and volume, and verify the data before you rely on it.",
-          "baseline": "Alex Hormozi — $100M Leads: the three ways to build a cold list — pay for scraping software, buy from list brokers, or gather contacts manually.",
+          "baseline": "Alex Hormozi — $100M Leads: three ways to build a cold outreach list",
           "upgrade": "Adds a decision matrix by deal size and monthly volume, a 50-record sample test before paying for any data, a verification pass that removes invalid contacts, and a lawful-sourcing check so the list does not create deliverability or compliance problems later."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Trigger Events: Reach Prospects When the Timing Is Already on Your Side",
           "level": "intermediate",
           "objective": "Build a ranked list of trigger events for your offer and connect each one to the problem you solve in a single sentence.",
-          "baseline": "Craig Elias and Tibor Shanto — SHiFT!: trigger events (changes such as a new decision-maker, rapid growth or a failing supplier) open a window in which prospects are far more willing to consider a change.",
+          "baseline": "Craig Elias and Tibor Shanto — SHiFT!: trigger events open a window for change",
           "upgrade": "Builds a ranked trigger library with a freshness rule for how quickly each signal must be acted on, a one-sentence bridge from the trigger to the problem, and a clear line for when using a signal reads as intrusive instead of relevant."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Segment by Problem: Build Small Lists Where One Message Fits Everyone",
           "level": "intermediate",
           "objective": "Split a prospect list into segments that share one observable problem and write a problem hypothesis for each segment.",
-          "baseline": "Keenan — Gap Selling: buyers act to close the gap between a current state with a specific problem and a desired future state, so the seller's work starts with identifying that problem.",
+          "baseline": "Keenan — Gap Selling: the gap between current state and desired future state",
           "upgrade": "Applies the idea before the first message is written: segments are defined by one shared, observable problem, each gets a one-line problem hypothesis, and a nod test (would everyone in this segment recognise it?) lets relevance come from the segment instead of from individual research."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Hook, Relate, Bridge, Ask: A Four-Part Skeleton for Any Cold Email",
           "level": "beginner",
           "objective": "Draft a short cold email using a four-part structure and score it against a checklist before sending.",
-          "baseline": "Jeb Blount — Fanatical Prospecting: the four-part prospecting email (hook, relate, bridge, ask).",
+          "baseline": "Jeb Blount — Fanatical Prospecting: the four-part prospecting email (hook, relate, bridge, ask) · Common outbound practice: the interest-based call to action",
           "upgrade": "Updates the skeleton for phone-sized previews and AI-written sameness: a word budget for each part, a first line that works as the preview text, a plain one-to-one look, an interest-based ask in place of a calendar demand, and a ten-point scoring checklist to run before sending."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Show Me You Know Me: Personalization That Proves You Did the Work",
           "level": "intermediate",
           "objective": "Find a specific detail about a prospect in a few minutes and connect it to the problem you solve in one sentence.",
-          "baseline": "Sam McKenna — Show Me You Know Me: open with a specific, researched detail about the person, starting in the subject line, to prove the message was written for them.",
+          "baseline": "Sam McKenna — Show Me You Know Me: open with a specific, researched detail about the person, starting in the subject line",
           "upgrade": "Fixes the common failure where the personal detail is a compliment with no link to the pitch: adds a relevance bridge rule (every detail must connect to the problem in one sentence), a ranking of research sources by signal strength, and a five-minute research limit."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Poke the Bear: Questions That Make Prospects Curious Instead of Defensive",
           "level": "intermediate",
           "objective": "Write neutral questions that help a prospect notice a gap in how they do something today, without leading or lecturing.",
-          "baseline": "Josh Braun — poke the bear: instead of pitching, ask a neutral question that helps the prospect notice a problem or gap they may not have considered.",
+          "baseline": "Josh Braun — poke the bear: ask a neutral question that helps the prospect notice a gap they may not have considered",
           "upgrade": "Shows where it breaks down — copied templates that read as leading or condescending — and adds a four-point rubric for a good question (neutral, about a process they own, exposes a real risk, answerable in a line), with before-and-after rewrites and a proof line to pair it with."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Give Before You Ask: Design a Cold Offer Worth Replying To",
           "level": "intermediate",
           "objective": "Choose and describe a low-cost, high-value offer for cold prospects that is useful even if they never become customers.",
-          "baseline": "Alex Hormozi — $100M Leads: cold messages work when they are personalized and offer big, fast value up front. Chet Holmes — The Ultimate Sales Machine: offering education wins more appointments than offering a sales pitch.",
+          "baseline": "Alex Hormozi — $100M Leads: cold outreach works when it is personalized and gives big, fast value up front · Chet Holmes — The Ultimate Sales Machine: offering education wins more appointments than offering a sales pitch",
           "upgrade": "Adds a cold-offer ladder (insight, benchmark, audit, sample of work, briefing) plotted on cost to deliver against value to the prospect, with a rule that the offer must be useful without a purchase and described honestly so it is never bait for a disguised pitch."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Subject Lines for Cold Email: Get Opened Without Tricks",
           "level": "intermediate",
           "objective": "Write short, specific and honest subject lines for cold email and judge them by replies instead of opens.",
-          "baseline": "Daniel Pink — To Sell Is Human: the subject-line pitch, which holds that an effective subject line is either useful or curiosity-provoking, and always specific.",
+          "baseline": "Daniel Pink — To Sell Is Human: the subject-line pitch (useful or curiosity-provoking, and always specific)",
           "upgrade": "Adapts it to cold email: short subjects that read like a note from a colleague, paired deliberately with the preview text, a ban on fake reply or forward prefixes and misleading claims, and evaluation by reply rate because privacy features have made open rates unreliable."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Beat Call Reluctance: A Graded Plan for Picking Up the Phone",
           "level": "beginner",
           "objective": "Recognise how you avoid dialing and follow a graded plan that measures attempts instead of waiting to feel confident.",
-          "baseline": "George Dudley and Shannon Goodson — The Psychology of Sales Call Reluctance: avoiding prospecting calls is a learned, measurable habit that shows up in distinct forms, such as endless preparation.",
+          "baseline": "George Dudley and Shannon Goodson — The Psychology of Sales Call Reluctance: call avoidance as a measurable, correctable habit with distinct forms · Jia Jiang — Rejection Proof: deliberately seeking rejection to weaken its sting",
           "upgrade": "Combines it with the rejection-exposure idea in Jia Jiang — Rejection Proof: a graded dial ladder that starts with low-stakes calls, a daily target of collected nos, and a timer that caps preparation, so progress is counted in attempts made."
         },
         {
@@ -168,7 +168,7 @@
           "title": "The First Fifteen Seconds: A Five-Step Cold Call Opener",
           "level": "intermediate",
           "objective": "Script and deliver a cold call opening that states who you are, why you are calling and what you want before the prospect loses patience.",
-          "baseline": "Jeb Blount — Fanatical Prospecting: the five-step telephone prospecting framework (use their name, identify yourself, say why you are calling, give a because, ask for what you want).",
+          "baseline": "Jeb Blount — Fanatical Prospecting: the five-step telephone prospecting framework · Armand Farrokh and Nick Cegelski — Cold Calling Sucks (And That's Why It Works): a permission-based opener that leads with context, and the problem-led pitch",
           "upgrade": "Combines it with the permission-based opener and problem-led pitch taught by Armand Farrokh and Nick Cegelski in Cold Calling Sucks (And That's Why It Works), adding a decision rule for when to ask permission and when to go straight to the reason, plus a fill-in script template per segment."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Smart Calling: Three Minutes of Research That Changes the Whole Call",
           "level": "intermediate",
           "objective": "Prepare a call card for a prospect in three minutes and decide which prospects deserve that preparation at all.",
-          "baseline": "Art Sobczak — Smart Calling: gather intelligence about the prospect and company before dialing, and build the opening around a possible result for them.",
+          "baseline": "Art Sobczak — Smart Calling: gather intelligence before dialing and open with a possible result for the prospect",
           "upgrade": "Turns it into a three-field call card (trigger, likely problem, proof from a similar customer) with a three-minute limit, and a rule for which prospects get researched calls and which get segment-level calls, so preparation never becomes a way to avoid dialing."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Not Interested, Send Me an Email: Turn Around Brush-Offs Without Arguing",
           "level": "intermediate",
           "objective": "Respond to the most common prospecting brush-offs with a rehearsed, respectful turnaround, and know when to stop.",
-          "baseline": "Jeb Blount — Fanatical Prospecting: reflex responses, brush-offs and objections (RBOs), and the three-step turnaround of anchoring yourself, disrupting the expected pattern and asking again.",
+          "baseline": "Jeb Blount — Fanatical Prospecting: reflex responses, brush-offs and objections, and the anchor, disrupt, ask turnaround",
           "upgrade": "Adds a personal brush-off bank built from your own call log (the five responses you hear most, each with a rehearsed turnaround), a one-attempt rule that respects a second no, and turnaround rate as the metric that shows whether the scripts work."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Voicemails That Work as Part of a Sequence: The Double Tap",
           "level": "intermediate",
           "objective": "Leave a voicemail of under twenty seconds that sends the prospect to an email you send straight afterwards.",
-          "baseline": "Jeb Blount — Fanatical Prospecting: the five-step voicemail framework, which keeps messages short, states a reason for the call and gives a reason to call back.",
+          "baseline": "Jeb Blount — Fanatical Prospecting: the five-step voicemail framework · Common outbound practice: the double tap, a voicemail followed immediately by an email",
           "upgrade": "Updates the goal for buyers who rarely return calls from unknown numbers: the voicemail points to an email sent minutes later, is scripted to stay under twenty seconds, and is judged by the lift in email replies on voicemail days instead of by callbacks."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Turn Your Profile into a Landing Page for the People You Message",
           "level": "intermediate",
           "objective": "Rewrite a social profile so a stranger you contacted understands in ten seconds who you help and why to reply.",
-          "baseline": "Established practice in social selling: prospects check a sender's profile before deciding whether to reply, so the profile should speak to buyers instead of reading like a resume.",
+          "baseline": "Established social selling practice: prospects check the sender's profile before they reply, so it should speak to buyers and not read like a resume",
           "upgrade": "Adds a buyer-facing profile checklist (a headline that names who you help and with what, proof placed where it is seen first, one clear next step), a ten-second stranger test, and connection acceptance rate as the measure that the profile is supporting your outreach."
         },
         {
@@ -215,7 +215,7 @@
           "title": "The Law of Familiarity: Warm Up Cold Prospects Before You Message Them",
           "level": "intermediate",
           "objective": "Run a short routine of visible, useful engagement with a prospect before sending the first direct message.",
-          "baseline": "Jeb Blount — Fanatical Prospecting: the Law of Familiarity — the more familiar a prospect is with you, your brand or your company, the more likely they are to engage.",
+          "baseline": "Jeb Blount — Fanatical Prospecting: the Law of Familiarity",
           "upgrade": "Turns the law into a seven-day touch-before-message routine with a comment quality rule (add a specific point, never generic praise or AI filler), a limit on how long to warm up before asking, and a comparison of reply rates for warmed and unwarmed prospects."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Connection Requests and First Messages That Do Not Read Like a Pitch",
           "level": "intermediate",
           "objective": "Send connection requests and opening messages that start a conversation about the prospect's world before any offer is made.",
-          "baseline": "Dale Carnegie — How to Win Friends and Influence People: become genuinely interested in other people and talk in terms of their interests, not your own.",
+          "baseline": "Dale Carnegie — How to Win Friends and Influence People: take a genuine interest in other people and talk in terms of their interests",
           "upgrade": "Translates the principle into a three-message opening path (context, question, value) with a rule for when to send a blank request and when to add a note, a no-pitch-before-a-reply-signal rule, and acceptance and reply rates tracked per opener."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Cold DMs for Consumer and Creator Businesses: Start Conversations, Not Pitches",
           "level": "intermediate",
           "objective": "Run direct-message outreach to individual consumers or creators with a mapped conversation path and safe daily limits.",
-          "baseline": "Alex Hormozi — $100M Leads: cold outreach works on any platform where you can message strangers, provided the message is personalized and leads with value.",
+          "baseline": "Alex Hormozi — $100M Leads: cold outreach to strangers works on any platform that allows messages, when it is personalized and leads with value",
           "upgrade": "Adds a DM conversation map (opener, qualifying question, offer, next step) with branch rules for each kind of reply, daily limits that keep accounts in good standing, and an honesty line: no fake collaboration requests and no disguised pitches."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Video and Voice Messages: Prove a Real Person Did the Work",
           "level": "intermediate",
           "objective": "Record a short personalized video or voice note for a high-value prospect and decide when the extra time is justified.",
-          "baseline": "Established practice: personalized video and voice-note prospecting, in which the sender records a short message made for one prospect.",
+          "baseline": "Established practice: personalized video and voice-note prospecting, where the sender records a short message made for one prospect",
           "upgrade": "Positions it as the answer to AI-written sameness and adds a 45-second script (their page on screen, one observation, the problem, a small ask), a tier rule for which prospects earn a recording, and play-to-reply rate as the test of whether it pays back the time."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Design a Multichannel Sequence: Which Touch, Which Channel, Which Day",
           "level": "intermediate",
           "objective": "Lay out a complete outreach sequence with a set number of touches, channels, spacing and exit criteria for one segment.",
-          "baseline": "Trish Bertuzzi — The Sales Development Playbook: effective outreach uses planned multi-touch, multi-channel cadences instead of a single attempt.",
+          "baseline": "Trish Bertuzzi — The Sales Development Playbook: planned multi-touch, multi-channel cadences",
           "upgrade": "Adds a sequence blueprint: a touch budget set by account tier, channel-pairing rules (for example a call shortly after an email), spacing that widens over time, and explicit exit criteria so nobody is contacted indefinitely."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Follow Up Without Nagging: Give Every Touch a New Reason to Exist",
           "level": "intermediate",
           "objective": "Write follow-up messages that each add something new and would make sense even if the prospect never saw the earlier ones.",
-          "baseline": "Chet Holmes — The Ultimate Sales Machine: pigheaded discipline and determination in follow-up, echoed by Steli Efti's advice to keep following up until you get an answer.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: pigheaded discipline and determination in follow-up · Steli Efti — follow-up advice: keep following up with an engaged prospect until you get an answer",
           "upgrade": "Fixes the 'just bumping this' problem with a follow-up content menu (new proof, new angle, useful resource, fresh trigger, different contact), a rule that every touch must stand on its own, and a stop rule that honours a clear no."
         },
         {
@@ -270,7 +270,7 @@
           "title": "The Honest Breakup: Close the Loop and Reopen Silent Conversations",
           "level": "intermediate",
           "objective": "End a sequence with a truthful closing message that often restarts the conversation, and decide when a prospect may be contacted again.",
-          "baseline": "Chris Voss — Never Split the Difference: no-oriented questions, such as asking whether the other side has given up on a project, prompt replies because saying no feels safe.",
+          "baseline": "Chris Voss — Never Split the Difference: no-oriented questions",
           "upgrade": "Draws the line between an honest closing message and manufactured finality, and adds a close-the-loop template, a rule to send it only when you will really stop, and a recycle rule that returns the prospect to outreach only after a set interval or a new trigger."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Handle Every Reply: A Playbook for Yes, Not Now, Wrong Person and No",
           "level": "intermediate",
           "objective": "Sort incoming replies into categories and respond to each quickly with a prepared next step.",
-          "baseline": "Established practice in sales development: sorting replies into categories and answering each with a prepared next step.",
+          "baseline": "Established practice in sales development: sorting replies into categories with a prepared next step for each",
           "upgrade": "Adds a five-category triage matrix with a response-time target and script for each, a dated snooze for 'not now', immediate honouring of opt-outs, and positive-reply-to-meeting conversion as the metric that exposes slow or clumsy handling."
         },
         {
@@ -286,7 +286,7 @@
           "title": "From Interested to On the Calendar: Book Meetings That Actually Happen",
           "level": "intermediate",
           "objective": "Move a positive reply to a booked and attended meeting with as few steps and as little friction as possible.",
-          "baseline": "BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together, so making the action easier is often the fastest lever.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: behavior happens when motivation, ability and a prompt converge",
           "upgrade": "Applies the model to booking: a two-step ask (confirm interest, then propose times), a rule for offering specific slots versus a scheduling link, and a confirmation routine with an agenda and reminder, measured by reply-to-booked rate and show rate."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Set Up Sending Infrastructure That Protects Your Main Domain",
           "level": "intermediate",
           "objective": "Configure authenticated sending domains and mailboxes for cold email and verify that each record works.",
-          "baseline": "Established practice: authenticating email with SPF, DKIM and DMARC, and sending cold outreach from dedicated domains and mailboxes kept separate from the main business domain.",
+          "baseline": "Established practice: authenticating email with SPF, DKIM and DMARC · Established practice: sending cold outreach from dedicated domains and mailboxes kept apart from the main business domain",
           "upgrade": "Adds a setup checklist with a verification test for each record, a decision rule for how many domains and mailboxes your planned volume needs, and a principle-first explanation so the setup survives changes in provider rules."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Sender Reputation: The Tripwires That Keep Cold Email Out of Spam",
           "level": "advanced",
           "objective": "Monitor the signals mailbox providers use to judge a sender and pause or repair a campaign before reputation is damaged.",
-          "baseline": "Mailbox providers' published bulk-sender requirements (for example Google's and Yahoo's sender guidelines): authenticated mail, easy unsubscribing and low spam-complaint rates.",
+          "baseline": "Google and Yahoo — published bulk-sender guidelines: authenticated mail, easy unsubscribing and low spam-complaint rates",
           "upgrade": "Adds a reputation dashboard of bounce rate, complaint rate and reply rate with pause-and-fix tripwires set in advance, a volume ramp for new mailboxes, list verification before every campaign, and a recovery plan for a damaged domain."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Cold Outreach and the Law: A Pre-Send Checklist by Region and Channel",
           "level": "intermediate",
           "objective": "Check a planned campaign against the main rules for the prospect's region and the channel used, and know when to seek legal advice.",
-          "baseline": "Established practice: anti-spam, privacy and telemarketing rules such as CAN-SPAM in the United States, GDPR and ePrivacy rules in Europe and CASL in Canada set different conditions for contacting people cold.",
+          "baseline": "Established practice: complying with anti-spam, privacy and telemarketing rules such as CAN-SPAM in the United States, GDPR and ePrivacy rules in Europe and CASL in Canada",
           "upgrade": "Turns the rules into an educational pre-send checklist organised by prospect location, business or consumer recipient, and channel (email, phone, text, DM), with one shared suppression list and a note on when to get legal advice; rules differ by country and this is not legal advice."
         },
         {
@@ -325,7 +325,7 @@
           "title": "The Outbound Scorecard: Measure Conversations and Meetings, Not Opens",
           "level": "advanced",
           "objective": "Build a stage-by-stage scorecard for outbound and use it to find which part of the system is limiting results.",
-          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: judge outbound by results such as qualified opportunities created, not by activity counts like calls per day.",
+          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: judge outbound by results such as qualified opportunities, not by activity counts",
           "upgrade": "Updates measurement for privacy-limited tracking, where open rates are unreliable: a scorecard of delivered, positive reply, booked, held and qualified per segment and sequence, with a diagnostic that maps the weakest stage to its usual cause — list, deliverability, message, offer or booking."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Test in the Right Order: An Experiment System for Low-Volume Outbound",
           "level": "advanced",
           "objective": "Plan and log outbound tests in a priority order and avoid declaring winners from too little data.",
-          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions by testing one approach against another and counting the responses.",
+          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions by testing one approach against another and counting responses",
           "upgrade": "Fixes the small-sample problem in outbound: a test priority order (segment, offer, opening line, channel, subject line), a minimum number of replies before calling a winner, and a one-page test log, so conclusions are not drawn from noise."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Tiered Personalization: Spend Research Time Where the Deal Pays for It",
           "level": "advanced",
           "objective": "Sort accounts into tiers and assign each a fixed amount of research and a defined depth of personalization.",
-          "baseline": "Perry Marshall — 80/20 Sales and Marketing: a small share of prospects produces most of the revenue, and the same pattern repeats inside that top group.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: a small share of prospects produces most of the revenue, and the pattern repeats inside the top group",
           "upgrade": "Turns 80/20 into an effort budget: three account tiers with a fixed number of research minutes each, a definition of what is customised at every tier (segment, role, individual), and meetings per research hour as the metric that shows whether the tiers are set correctly."
         },
         {
@@ -356,7 +356,7 @@
           "title": "AI-Assisted Research and First Lines: Scale Without Sounding Like a Machine",
           "level": "advanced",
           "objective": "Use AI to research prospects and draft opening lines in bulk while catching errors and generic output before anything is sent.",
-          "baseline": "Established practice: using AI language models to research prospects and draft personalized opening lines in bulk.",
+          "baseline": "Established practice: using AI language models to research prospects and draft personalized opening lines in bulk",
           "upgrade": "Adds the quality control most teams skip: a sampled fact-check before each batch, a 'could this have been sent to anyone?' test, a list of machine-sounding phrases to strip out, and a fallback to a segment-level line when the research is thin, tracked by error rate per batch."
         },
         {
@@ -364,7 +364,7 @@
           "title": "The Dream 100: Win Your Best Buyers with a Coordinated, Patient Campaign",
           "level": "advanced",
           "objective": "Select a short list of ideal accounts and plan a quarter of coordinated touches across several channels for them.",
-          "baseline": "Chet Holmes — The Ultimate Sales Machine: the Dream 100, a sustained effort aimed at the small set of ideal buyers worth far more than the rest. Stu Heinecke — How to Get a Meeting with Anyone: contact marketing with memorable, personal touches.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the Dream 100, a sustained effort aimed at the small set of ideal buyers · Stu Heinecke — How to Get a Meeting with Anyone: contact marketing with memorable, personal touches",
           "upgrade": "Combines the two into a quarter-long touch plan mixing email, phone, social and one physical or creative touch, with a selection scorecard for the list, an account engagement stage to track, and a rule for retiring and replacing accounts that never respond."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Multi-Thread the Account: Reach Several Buyers Without Tripping Over Yourself",
           "level": "advanced",
           "objective": "Map the people involved in a purchase at one account and contact them in a planned order with an angle suited to each role.",
-          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: short emails to senior people asking to be pointed to the right contact. Robert Miller and Stephen Heiman — Strategic Selling: a complex purchase involves economic, user and technical buying influences and a coach.",
+          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: short emails to senior people asking to be pointed to the right contact · Robert Miller and Stephen Heiman — Strategic Selling: economic, user and technical buying influences and a coach",
           "upgrade": "Updates the now-overused 'who is the right person' email by combining it with a buying-role map: a thread plan that sets who is contacted first, the angle for each role, and how to mention colleagues truthfully, with contacts engaged per account as the measure."
         },
         {
@@ -380,7 +380,7 @@
           "title": "From Solo Prospector to Outbound Team: When to Specialize, Hire or Outsource",
           "level": "advanced",
           "objective": "Judge whether your outbound process is ready to hand to someone else and choose between hiring, outsourcing and staying solo.",
-          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: separate prospecting from closing into specialized roles. Trish Bertuzzi — The Sales Development Playbook: choose between setting introductory meetings and generating qualified opportunities.",
+          "baseline": "Aaron Ross and Marylou Tyler — Predictable Revenue: separating prospecting from closing into specialized roles · Trish Bertuzzi — The Sales Development Playbook: choosing between setting introductory meetings and generating qualified opportunities",
           "upgrade": "Adds a readiness rule (hand off only a documented sequence that already books meetings in the founder's hands), the contents of a one-page outbound playbook, pay tied to held and qualified meetings instead of bookings, and an in-house versus agency decision matrix."
         }
       ]

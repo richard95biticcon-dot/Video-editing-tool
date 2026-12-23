@@ -19,7 +19,7 @@
           "title": "A Brand Is What Buyers Remember: Audit the Memories You Actually Own",
           "level": "beginner",
           "objective": "Explain a brand as a set of memories held by buyers and run a simple audit that shows which memories your brand owns today.",
-          "baseline": "Marty Neumeier — The Brand Gap: a brand is not a logo or an identity system but a person's gut feeling about a product, service or company, so it lives in buyers' heads rather than in the company's files.",
+          "baseline": "Marty Neumeier — The Brand Gap: a brand is a person's gut feeling about a product, service or company · Byron Sharp — How Brands Grow: brands compete through the memory structures buyers hold · Jenni Romaniuk and Byron Sharp — How Brands Grow Part 2: mental availability as the network of memory links attached to a brand",
           "upgrade": "Combines Neumeier's definition with the Ehrenberg-Bass view of a brand as a network of memory links (Byron Sharp and Jenni Romaniuk) and turns it into a three-question memory audit run on ten category buyers: which situations bring the brand to mind, what they picture, and what they confuse it with. The output is a list of memories to build, refresh or stop paying for."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Double Jeopardy: Why Your Loyalty Problem Is Usually a Penetration Problem",
           "level": "beginner",
           "objective": "Use the double jeopardy law to set a realistic growth objective and to tell a size problem apart from a genuine retention problem.",
-          "baseline": "Byron Sharp — How Brands Grow, building on William McPhee and Andrew Ehrenberg: the double jeopardy law. Smaller brands have far fewer buyers, and those buyers are also slightly less loyal, so market share is driven mainly by how many people buy at all.",
+          "baseline": "Byron Sharp — How Brands Grow: the double jeopardy law as a guide to growth strategy · William McPhee — Formal Theories of Mass Behavior: the original double jeopardy observation · Andrew Ehrenberg, Gerald Goodhardt and Patrick Barwise — the paper Double Jeopardy Revisited (1990): the pattern generalized across brands and categories",
           "upgrade": "Adds a check members run on their own numbers: compare customer count and repeat rate with larger competitors or category norms to see whether a loyalty problem is really a size problem. Includes a decision rule for when retention is still the right priority (delivery that disappoints, churn far out of line for the brand's size) so the law is never used as an excuse to ignore a broken product."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Light Buyers Pay the Bills: Stop Building the Brand Only for Your Fans",
           "level": "beginner",
           "objective": "Show from your own order data how much of your customer base buys rarely, and adapt brand communication so it works for those buyers.",
-          "baseline": "Byron Sharp — How Brands Grow, drawing on Andrew Ehrenberg's buying-pattern research: most of a brand's customers buy it rarely, and growth comes largely from adding and nudging light and non-buyers rather than squeezing more from heavy ones.",
+          "baseline": "Byron Sharp — How Brands Grow: growth comes largely from light buyers and non-buyers · Andrew Ehrenberg — Repeat-Buying: the skewed pattern of purchase frequency across a customer base",
           "upgrade": "Fixes the blind spot for one-off and high-ticket businesses, where the light buyer is the future first-time buyer and the lapsed one. Adds a purchase-frequency chart members build from their own orders and a light-buyer test for any message: would someone who thinks about this category twice a year understand it, and know who it is from, in three seconds?"
         },
         {
@@ -43,7 +43,7 @@
           "title": "Mental and Physical Availability: Diagnose Which One Is Capping Your Growth",
           "level": "beginner",
           "objective": "Define mental and physical availability and identify which of the two is the current constraint on your brand.",
-          "baseline": "Byron Sharp — How Brands Grow: brands grow by becoming easier to think of in buying situations (mental availability) and easier to find and buy (physical availability).",
+          "baseline": "Byron Sharp — How Brands Grow: brands grow by building mental and physical availability",
           "upgrade": "Turns the pair into a two-by-two diagnostic with observable symptoms for each cell, such as many people searching the brand name but few completing a purchase, or wide distribution that nobody asks for. Adds a rule for which to fix first, because building memory is wasted when the brand is hard to buy, and distribution is wasted when nobody thinks of it."
         },
         {
@@ -51,7 +51,7 @@
           "title": "The 95-5 Rule: Market to the Buyers Who Are Not Shopping Yet",
           "level": "beginner",
           "objective": "Estimate what share of your category is in the market right now and plan separate jobs for in-market and out-of-market buyers.",
-          "baseline": "John Dawes (Ehrenberg-Bass Institute, published with the LinkedIn B2B Institute) — the 95-5 rule: at any moment only a small share of category buyers are in the market, so most advertising works by building memories that are used later.",
+          "baseline": "John Dawes — Ehrenberg-Bass Institute with the LinkedIn B2B Institute: the 95-5 rule · Byron Sharp — How Brands Grow: advertising works largely by building and refreshing memory",
           "upgrade": "Replaces the headline figure with the member's own number, estimated from the category's purchase cycle, since the split is very different for coffee and for accounting software. Then divides the plan into an in-market job (be found and chosen) and an out-of-market job (be remembered), each with its own message, audience size and success metric."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Salience Beats Awareness: Be Recalled in the Buying Situation, Not in a Survey",
           "level": "beginner",
           "objective": "Distinguish brand salience from top-of-mind awareness and check how often your brand is recalled across real buying situations.",
-          "baseline": "Jenni Romaniuk and Byron Sharp — the paper Conceptualizing and Measuring Brand Salience (2004): salience is the brand's likelihood of being noticed or thought of across buying situations, which is broader than top-of-mind awareness prompted by the category name.",
+          "baseline": "Jenni Romaniuk and Byron Sharp — Conceptualizing and Measuring Brand Salience (2004): salience as the likelihood of being thought of across buying situations",
           "upgrade": "Turns the distinction into a five-cue salience check: replace the question about which brands of a product people know with five real situations and count how often the brand is named. Explains how to read the common pattern of healthy awareness and weak situational recall that a standard awareness question hides, and what to change when you see it."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Find Your Category Entry Points With the W Questions",
           "level": "beginner",
           "objective": "Produce a long-list of category entry points for your category, phrased in buyers' own words.",
-          "baseline": "Jenni Romaniuk — How Brands Grow Part 2 and Better Brand Health: category entry points are the cues buyers use to access their memories when a buying situation arises, uncovered by asking why, when, where, with whom and with what the category is bought or used.",
+          "baseline": "Jenni Romaniuk — How Brands Grow Part 2 (with Byron Sharp) and Better Brand Health: category entry points and the W questions used to uncover them",
           "upgrade": "Adds a low-budget sourcing method for teams that cannot commission a category survey: mine search queries, reviews, sales-call notes and community threads for situations, cluster them (an AI tool can speed up the clustering, a human checks it), and phrase each entry point as a buyer's moment rather than a product benefit. Ends in a reusable long-list template."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Pick the Three to Five Entry Points Worth Owning",
           "level": "beginner",
           "objective": "Score a long-list of category entry points and choose a short priority set your brand can credibly build.",
-          "baseline": "Jenni Romaniuk — Better Brand Health: category entry points are not equally valuable; a brand should prioritize those that are common among category buyers, because links to rare situations add little mental availability.",
+          "baseline": "Jenni Romaniuk — Better Brand Health: prioritize the category entry points that are common among category buyers",
           "upgrade": "A scoring rubric that multiplies how common the situation is, how credibly the brand serves it, and how weakly competitors are linked to it, with a rule against choosing an entry point only because nobody else has claimed it. Shows how a small brand should weigh a large shared entry point against a smaller one it could dominate."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Link the Brand to the Moment: Build Entry-Point Cues Into Every Execution",
           "level": "intermediate",
           "objective": "Brief and review creative so each piece builds a clear link between one category entry point and the brand.",
-          "baseline": "Jenni Romaniuk — How Brands Grow Part 2: advertising builds mental availability when it refreshes or creates a link between the brand and a category entry point, so the entry point belongs in the message rather than being left to chance.",
+          "baseline": "Jenni Romaniuk — How Brands Grow Part 2: advertising builds mental availability by creating or refreshing links between the brand and category entry points",
           "upgrade": "A creative checklist: one entry point per execution, the situation shown or said before the product claim, and the brand present at the same moment as the cue. Adds a rotation calendar so each priority entry point gets regular exposure and a content tag that lets members count coverage per entry point every quarter."
         },
         {
@@ -98,7 +98,7 @@
           "title": "One Word or Many Doors? Widen Your Memory Network Without Blurring the Brand",
           "level": "intermediate",
           "objective": "Decide when to add a new entry point and when to deepen an existing one, while keeping the brand's identity constant.",
-          "baseline": "Jenni Romaniuk — Better Brand Health: brands linked to more category entry points in more buyers' minds are thought of in more situations; she measures this breadth as mental network size.",
+          "baseline": "Jenni Romaniuk — Better Brand Health: mental network size, the breadth of a brand's links to category entry points · Al Ries and Jack Trout — Positioning: The Battle for Your Mind and The 22 Immutable Laws of Marketing: focus the brand on owning a single idea in the prospect's mind",
           "upgrade": "Resolves the apparent clash with Al Ries and Jack Trout's advice to focus on owning a single idea: keep the identity fixed (name, assets, voice) while varying the entry point. Adds a decision rule for adding versus deepening, based on how much of the category the current links already reach and on whether the new situation is one the brand can deliver on."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Distinctive or Different? Know Which Job Each Brand Element Is Doing",
           "level": "intermediate",
           "objective": "Sort your brand elements into those that identify the brand and those that argue for choosing it, and spot which job is under-served.",
-          "baseline": "Byron Sharp — How Brands Grow: buyers see competing brands as broadly similar, so being easily identified (distinctiveness) matters more to growth than persuading people the brand is meaningfully different.",
+          "baseline": "Byron Sharp — How Brands Grow: distinctiveness over meaningful differentiation · Mark Ritson — columns and teaching arguing brands need both distinctiveness and differentiation · Kantar — the Meaningful, Different and Salient framework",
           "upgrade": "Fixes the either-or reading. Mark Ritson argues that brands need both, and Kantar's Meaningful, Different and Salient research finds that perceived difference still matters. The lesson separates the jobs: differentiation answers why to choose this and is a positioning decision; distinctiveness answers who this is and is an asset decision. A two-question sort is applied to every element on a homepage or pack."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Take Inventory of Your Asset Palette and Find the Gaps",
           "level": "intermediate",
           "objective": "List every candidate distinctive asset your brand uses and identify the formats and senses where you have nothing recognizable.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: distinctive assets are the non-name elements that trigger the brand in memory, such as colors, logos, shapes, characters, taglines, fonts, sounds and advertising styles, and a brand needs a palette of them rather than a single one.",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: the asset palette and asset types",
           "upgrade": "An inventory template plus a coverage test for current formats: does the brand have a usable asset when there is no sound, no screen at all (audio), two seconds of attention, a thumbnail-sized image, or dark mode? Gaps in coverage, not personal taste, decide which asset to develop next."
         },
         {
@@ -129,7 +129,7 @@
           "title": "The Fame and Uniqueness Grid: Measure Which Assets Really Signal You",
           "level": "intermediate",
           "objective": "Test your assets with category buyers and place each one on a fame and uniqueness grid to decide whether to use, build or avoid it.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: asset strength is measured on two dimensions, fame (how many category buyers link the asset to the brand) and uniqueness (how exclusively they link it to this brand rather than to competitors), plotted on a grid that guides use and investment.",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: the fame and uniqueness grid",
           "upgrade": "A do-it-yourself version for small budgets: show debranded assets to a modest sample of category buyers, record the brand they name without prompting, and calculate both scores in a spreadsheet. States the honest limits of small samples and gives a decision rule for each quadrant, including the case where a well-known but shared asset is working for a competitor."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Train a New Asset Until It Can Stand Alone",
           "level": "intermediate",
           "objective": "Choose a new distinctive asset with long-term potential and run the repetition plan that teaches buyers to connect it to your brand.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: assets become distinctive through learning; buyers must repeatedly encounter the asset together with the brand name before it can trigger the brand on its own.",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: assets are learned through repeated co-presentation with the brand name",
           "upgrade": "Adds selection criteria before training starts (not a category cliche, works across formats, can be protected, cheap to repeat) and a graduation rule: keep the name locked to the asset until a recognition check shows most category buyers name the brand unprompted, and only then use the asset solo. Notes that trademark questions need local legal advice."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Founder Face, Mascot or Recurring Scene: Pick a Character Asset That Lasts",
           "level": "intermediate",
           "objective": "Choose the kind of recurring character or scenario that suits your brand and plan for its risks before you depend on it.",
-          "baseline": "Orlando Wood (System1) — Lemon: fluent devices, meaning recurring characters or scenarios used across a campaign over time, make advertising easier to recognize and more emotionally engaging, yet their use has declined.",
+          "baseline": "Orlando Wood (System1) — Lemon: fluent devices, recurring characters and scenarios in advertising",
           "upgrade": "Updates the idea for creator-led and short-form marketing, where the founder's face often becomes the fluent device by accident. A rubric compares founder, employee, mascot and recurring scenario on recognizability, key-person risk, cost per execution and ability to work across channels, and adds a succession plan for any asset that is a real person."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Aaker's Identity System on One Page: Define the Core You Will Not Change",
           "level": "intermediate",
           "objective": "Write a one-page brand identity that separates the permanent core from the flexible extensions and ties each statement to something observable.",
-          "baseline": "David Aaker — Building Strong Brands: the brand identity system, which views a brand as product, organization, person and symbol and separates a timeless core identity from an extended identity that adds texture.",
+          "baseline": "David Aaker — Building Strong Brands: the brand identity system, with its four perspectives and its core and extended identity",
           "upgrade": "Turns the model into a one-page document with a removal test for the core (if we dropped this, would we still be us?) and a rule that every identity statement must be tied to an observable asset or behavior, such as how a support ticket is answered. Statements nobody could observe are cut."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Brand Purpose Without the Halo: When a 'Why' Helps and When It Is Decoration",
           "level": "intermediate",
           "objective": "Judge whether a purpose statement will do real work for your brand and express it without overclaiming.",
-          "baseline": "Simon Sinek — Start With Why: the Golden Circle, the argument that organizations inspire when they communicate from their purpose (why) outward to how they work and what they sell.",
+          "baseline": "Simon Sinek — Start With Why: the Golden Circle · Byron Sharp and Richard Shotton: published challenges to the evidence that purpose drives growth",
           "upgrade": "Fixes two blind spots: purpose statements are cheap to write and easy to copy, and the evidence that purpose drives growth is disputed (Byron Sharp and Richard Shotton have both challenged Jim Stengel's well-known study). A three-part test sorts a working purpose from decoration: does it cost the company something, is it connected to what is sold, and is it expressed through the brand's own assets. Adds an honest-claims check."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Brand Personality That Survives the Swap Test",
           "level": "intermediate",
           "objective": "Define a brand personality as trade-offs rather than flattering adjectives and verify that it is recognizably yours.",
-          "baseline": "Jennifer Aaker — the paper Dimensions of Brand Personality (1997): people describe brands with human traits that cluster into five dimensions: sincerity, excitement, competence, sophistication and ruggedness.",
+          "baseline": "Jennifer Aaker — Dimensions of Brand Personality (1997): the five dimensions of brand personality",
           "upgrade": "Fixes the adjective problem, where friendly, expert and innovative describe every competitor. Members write personality as contrast pairs with a stated cost, such as plain-spoken even when it sounds less impressive, then run a swap test by putting a competitor's name over their own copy. If nobody notices, the trait is not yet real."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Write a Voice Spec a Freelancer or an AI Could Follow",
           "level": "intermediate",
           "objective": "Create an operational voice and tone specification that produces recognizable writing regardless of who or what drafts it.",
-          "baseline": "Nielsen Norman Group (Kate Moran) — the four dimensions of tone of voice: funny to serious, formal to casual, respectful to irreverent, enthusiastic to matter-of-fact; together with the Mailchimp Content Style Guide's distinction between a constant voice and a tone that shifts with the reader's situation.",
+          "baseline": "Nielsen Norman Group (Kate Moran): the four dimensions of tone of voice · Mailchimp Content Style Guide: voice stays constant while tone changes with the reader's situation",
           "upgrade": "Updates voice work for AI-generated sameness. Adjectives are replaced by an operational spec: preferred and banned words, sentence-level rules, tone settings for four reader situations, and three annotated before-and-after samples. Success is measured with a blind test in which colleagues pick the brand's paragraph out of a line-up of competitor and default AI versions."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Name It So It Sticks: Test a Brand Name for Memory, Speech and Search",
           "level": "intermediate",
           "objective": "Evaluate candidate brand names against memory, pronunciation and findability checks before committing to one.",
-          "baseline": "Alexandra Watkins — Hello, My Name Is Awesome: the SMILE and SCRATCH test, which checks a name for the qualities that make it appealing and memorable and for the flaws that make it awkward or forgettable.",
+          "baseline": "Alexandra Watkins — Hello, My Name Is Awesome: the SMILE and SCRATCH test",
           "upgrade": "Extends the test with four checks for how names are met now: a say-it-aloud test for podcasts, video and voice search; a search-collision check for names that are ordinary words; consistency of domain and social handles; and whether the name can anchor distinctive assets. Flags that trademark clearance is a legal step that differs by country."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Brand Building and Activation Are Different Jobs: Label Every Activity Honestly",
           "level": "intermediate",
           "objective": "Classify your current marketing activities as brand building, activation or hybrid and calculate your real split.",
-          "baseline": "Les Binet and Peter Field — The Long and the Short of It: brand building creates long-lasting memories and works broadly and emotionally, while sales activation triggers immediate response from people close to buying and fades quickly; both are needed and they work differently.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: brand building and sales activation work differently and both are needed",
           "upgrade": "A classification rubric that labels each activity by what it does (breadth of audience, type of message, expected time to effect) rather than by channel, correcting the habit of calling all video brand and all digital performance. The result is the member's true split, which is often different from what the budget sheet implies."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Beyond 60/40: Set a Brand-to-Activation Split for Your Situation",
           "level": "intermediate",
           "objective": "Choose and justify a starting split between brand building and activation that fits your brand's size, category and sales model.",
-          "baseline": "Les Binet and Peter Field — The Long and the Short of It and Effectiveness in Context: on average the most effective campaigns in the IPA data put roughly 60 percent of budget into brand building and 40 percent into activation, and the best split shifts with category, brand size, price and how much buying happens online.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: the roughly 60/40 average split between brand building and activation · Les Binet and Peter Field — Effectiveness in Context: the best split varies with category, brand size, price and online buying",
           "upgrade": "Treats 60/40 as an average drawn mostly from established advertisers, not a law. A decision table adjusts the starting split for a new or small brand, an online-only business, a long purchase cycle and a premium price, and shows how to apply the idea when the main budget is hours of organic content rather than media spend. Sets a review rule tied to base sales, not last month's return."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Share of Voice: Work Out Whether You Are Loud Enough to Grow",
           "level": "intermediate",
           "objective": "Estimate your share of voice against your share of market and use the gap to sanity-check a growth target.",
-          "baseline": "Les Binet and Peter Field — Marketing in the Era of Accountability and The Long and the Short of It, building on John Philip Jones: brands whose share of voice exceeds their share of market tend to gain share, and the gap is called excess share of voice.",
+          "baseline": "John Philip Jones — the relationship between a brand's share of voice and its share of market · Les Binet and Peter Field — Marketing in the Era of Accountability and The Long and the Short of It: excess share of voice",
           "upgrade": "Updates the calculation for fragmented media where true share of voice cannot be read from one source: members build a proxy from estimated spend, share of search and share of social or creator mentions, and compare it with their market share. Adds the caveat that creative quality changes how hard each point of voice works, so the number is a planning guide, not a forecast."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Make Them Feel Something and Know Who Did It",
           "level": "intermediate",
           "objective": "Review brand creative for both emotional pull and brand linkage, and fix whichever is missing before it runs.",
-          "baseline": "Les Binet and Peter Field — The Long and the Short of It: campaigns that work through emotion and fame produce larger long-term business effects than rational, information-led campaigns, which tend to win only in the short term.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: emotional and fame-driven campaigns produce larger long-term effects · Orlando Wood — Lemon: the creative features that hold broad attention · Jenni Romaniuk — Building Distinctive Brand Assets: branding execution so the audience knows who is speaking",
           "upgrade": "Combines the finding with Orlando Wood's work in Lemon on the features that hold broad attention (characters, a sense of place, dialogue, humor, music) and with Jenni Romaniuk's branding rules, because emotion without attribution builds the category rather than the brand. A two-column checklist scores any draft for feeling and for brand linkage before it ships."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Bothism in Practice: Make Activation Harvest the Memories Brand Work Plants",
           "level": "intermediate",
           "objective": "Design brand and activation work as one connected system so short-term response benefits from long-term memory.",
-          "baseline": "Mark Ritson — bothism: the argument that marketers should reject the choice between long-term brand building and short-term performance and plan deliberately for both.",
+          "baseline": "Mark Ritson — bothism: plan deliberately for both long-term brand building and short-term performance · Les Binet and Peter Field — The Long and the Short of It: brand building makes activation work harder",
           "upgrade": "Turns the stance into a handoff design: brand work plants a specific entry point and asset; activation ads, landing pages and emails reuse the same asset and cue so the response is easier to earn. Includes a continuity check across the two sets of creative and two tracking signals: the share of traffic that arrives by brand name and the trend in activation conversion rate."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "You Are Bored Long Before Buyers Notice: A Change Gate for Campaigns and Assets",
           "level": "intermediate",
           "objective": "Apply an evidence-based gate before replacing a campaign, tagline or asset, and choose refreshing over replacing when the evidence is thin.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: assets and campaigns gain strength through consistent use over years, and changing them for internal reasons throws away the learning buyers have already done.",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: assets gain strength through consistent use over years · Common advertising practice: refreshing executions inside a long-running campaign idea",
           "upgrade": "A change gate: the evidence that must exist before something is replaced (falling recognition, confusion with a competitor, a legal or legibility problem) and the reasons that do not count (a new team, internal fatigue, a competitor's rebrand). Adds the middle option of refreshing the execution while keeping the idea and the assets."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Brand Early, Brand Often: Get Credit for the Attention You Pay For",
           "level": "intermediate",
           "objective": "Check any ad or piece of content for correct brand attribution and fix weak branding before spending behind it.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets and her research on brand-execution tactics in advertising: showing the brand early, more than once, and in both words and visuals raises the chance that people attribute an ad to the right brand.",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: branding execution and distinctive assets in advertising · Jenni Romaniuk — research on brand-execution tactics: early, frequent and dual-mode branding",
           "upgrade": "Updates the rules for skippable, sound-off and vertical formats: the brand or a strong asset inside the first two seconds, legible on a phone, present without audio and in the caption. Adds a cover-the-logo test and a ten-person correct-attribution check as the pass mark before spend is scaled."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Never Go Dark: Plan for Continuous Reach on Any Budget",
           "level": "intermediate",
           "objective": "Build a year-round presence plan that favors broad, continuous reach over bursts and heavy repetition.",
-          "baseline": "Byron Sharp — How Brands Grow, consistent with Erwin Ephron's recency planning: because memories fade and people enter the market unpredictably, media should reach as many category buyers as possible, continuously, rather than hitting a few people many times in bursts.",
+          "baseline": "Byron Sharp — How Brands Grow: reach category buyers continuously rather than a few people often · Erwin Ephron — recency planning: the exposure closest to the purchase matters most",
           "upgrade": "A floor rule for small budgets: fund the widest relevant audience that can be reached about once a week all year before paying for extra frequency or narrow retargeting. Uses a count of dark weeks as the metric and shows how owned channels and organic content can hold the floor when paid media cannot."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Be Easy to Buy: A Physical Availability Audit for Stores, Services and Screens",
           "level": "intermediate",
           "objective": "Audit how easy your brand is to find and buy across the places your category is shopped, and rank the fixes.",
-          "baseline": "Byron Sharp and Jenni Romaniuk — How Brands Grow Part 2: physical availability means being present where and when buyers shop, easy to spot there, and offered in forms that fit how they buy.",
+          "baseline": "Byron Sharp and Jenni Romaniuk — How Brands Grow Part 2: physical availability as presence, prominence and relevance",
           "upgrade": "Translates a framework built around retail shelves into an audit any business can score: what a buyer sees when they search the brand name, whether the brand appears where the category is browsed (marketplaces, maps, directories, comparison lists), response and booking speed, payment options, and stock or capacity. Each failure is a sale that mental availability had already earned."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Guidelines People Actually Use: Fixed, Flexible and Free",
           "level": "intermediate",
           "objective": "Restructure brand guidelines so staff, freelancers and AI tools produce consistent work, and audit that consistency monthly.",
-          "baseline": "Established practice: the brand guidelines document that specifies logo use, color, typography, imagery and tone so that many people can produce consistent work.",
+          "baseline": "Established practice: the brand guidelines document covering logo, color, typography, imagery and tone · Jenni Romaniuk — Building Distinctive Brand Assets: a small set of consistently used assets carries recognition",
           "upgrade": "Restructures guidelines around recognition instead of aesthetics, in three tiers: fixed (the measured distinctive assets, never altered), flexible (elements that adapt by channel within stated limits) and free (everything else). Adds ready-made templates and prompt blocks for freelancers and AI tools, and a monthly audit that scores twenty recent touchpoints for asset presence."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Read a Brand Tracker Without Being Fooled by Brand Size",
           "level": "advanced",
           "objective": "Interpret brand tracking results by separating genuine signals from scores that simply reflect brand size and usage.",
-          "baseline": "Jenni Romaniuk — Better Brand Health: brand health scores follow predictable patterns; bigger brands and current users give higher responses on almost every measure, so raw scores mostly restate market share.",
+          "baseline": "Jenni Romaniuk — Better Brand Health: brand health scores follow predictable patterns tied to brand size and usage · Andrew Ehrenberg — research on brand image data: users of a brand say more about it than non-users do",
           "upgrade": "A practical correction: compare each score with what a brand of that size would be expected to get, split results by users and non-users, and act only on the deviations. Adds a cut list of tracker questions that rarely change a decision and a one-page template for reporting the few that do."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Measure Mental Availability With a Small Entry-Point Survey",
           "level": "advanced",
           "objective": "Design, run and read a lightweight survey that measures how widely and how richly your brand is linked to buying situations.",
-          "baseline": "Jenni Romaniuk — Better Brand Health: mental availability is measured by asking category buyers which brands they link to each category entry point, then summarizing the links as mental market share, mental penetration and network size.",
+          "baseline": "Jenni Romaniuk — Better Brand Health: measuring mental availability through brand links to category entry points · Byron Sharp — How Brands Grow: mental availability as a driver of brand growth",
           "upgrade": "A lightweight quarterly version for small teams: a pick-any grid of priority entry points against six to eight brands, rules for sample and wording, and a spreadsheet layout. A decision rule reads the pattern: low mental penetration calls for reach, a narrow network calls for creative built on new entry points, and weak share on a priority entry point calls for focus."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Share of Search: A Free Early Signal, and Where It Misleads",
           "level": "intermediate",
           "objective": "Set up share-of-search tracking for your category and know when the signal can and cannot be trusted.",
-          "baseline": "Les Binet, and independently James Hankins — share of search: a brand's share of branded search volume within its category tends to track its market share and can move ahead of it.",
+          "baseline": "Les Binet — share of search: branded search share as a predictor of market share · James Hankins — share of search: independent development of the same measure",
           "upgrade": "Fixes three blind spots: brand names that are ordinary words, categories where discovery happens inside marketplaces, social apps or AI assistants rather than a search engine, and spikes caused by bad news. Members build a tracking sheet with a defined competitor set and add marketplace and social search signals where they apply."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Show the Money: Pricing Power, Base Sales and the Case a CFO Accepts",
           "level": "advanced",
           "objective": "Build a financial scorecard that connects brand strength to commercial outcomes without relying on a brand survey.",
-          "baseline": "Les Binet and Peter Field — The Long and the Short of It: reduced price sensitivity is among the most valuable long-term effects of brand building; alongside Tim Ambler's argument in Marketing and the Bottom Line that brand equity is a store of future cash flow that should be reported next to short-term results.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: reduced price sensitivity as a long-term effect of brand building · Tim Ambler — Marketing and the Bottom Line: brand equity as a store of future cash flow to be reported beside short-term results",
           "upgrade": "Adds a scorecard drawn from data most businesses already hold: the trend in base (non-promoted) sales, share of revenue sold at full price, the discount depth needed to hit target, acquisition cost over time, and share of traffic arriving by brand name. Pairs each with a leading memory metric so the argument is a chain of evidence rather than a claim."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Agree the Scoreboard First: A Measurement Ladder With Time Horizons",
           "level": "advanced",
           "objective": "Write a brand measurement plan that fixes the intended effect, the indicators at each time horizon and the continue-or-change criteria before launch.",
-          "baseline": "James Hurman and Peter Field — The Creative Effectiveness Ladder (Cannes Lions and WARC): a six-level hierarchy that classifies the effects of creative work, from an influential idea and behavior change up through sales, brand building, commercial results and enduring icon status.",
+          "baseline": "James Hurman and Peter Field — The Creative Effectiveness Ladder: six levels of effect that creative work can produce · Les Binet and Peter Field — The Long and the Short of It: brand effects build over longer periods than activation effects",
           "upgrade": "Converts the ladder into a pre-agreed plan: which rung the work aims at, the indicator expected within weeks (delivered reach, correct attribution), within quarters (mental availability, share of search) and within a year (base sales, pricing power), and continue-or-change criteria written down before launch so that brand work is not judged by last-click results."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "How Small Brands Grow When the Laws Favor Big Ones",
           "level": "advanced",
           "objective": "Define an arena small enough to reach completely and plan a challenger brand's growth from that base.",
-          "baseline": "Adam Morgan — Eating the Big Fish: challenger brands succeed by behaving unlike the market leader, including sacrificing secondary audiences and messages and overcommitting to the few things that matter.",
+          "baseline": "Adam Morgan — Eating the Big Fish: challenger brands, sacrifice and overcommitment · Byron Sharp — How Brands Grow: growth through penetration, and the double jeopardy pattern documented earlier by William McPhee and Andrew Ehrenberg",
           "upgrade": "Combines Morgan's sacrifice and overcommitment with Byron Sharp's double jeopardy, which says a challenger still needs many more buyers rather than a devoted few. The decision rule: narrow the arena (a region, channel or slice of the category) until the brand can reach nearly every buyer in it continuously, then expand, with a written sacrifice list and a penetration target for the arena."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Stretch the Brand or Start a New One? A Decision Rule for Your Next Product",
           "level": "advanced",
           "objective": "Decide how a new product or service should be branded relative to the existing brand and defend the choice.",
-          "baseline": "David Aaker and Erich Joachimsthaler — Brand Leadership: the brand relationship spectrum, which runs from a branded house through sub-brands and endorsed brands to a house of brands.",
+          "baseline": "David Aaker and Erich Joachimsthaler — Brand Leadership: the brand relationship spectrum · David Aaker and Kevin Lane Keller — research on consumer evaluations of brand extensions: the role of perceived fit · Byron Sharp and Jenni Romaniuk — How Brands Grow: mental availability and distinctive assets",
           "upgrade": "Combines the spectrum with David Aaker and Kevin Lane Keller's research on brand extensions, where perceived fit shapes whether associations transfer, and with a memory-cost view: every new name starts with no mental availability and no assets. A scorecard on fit, shared entry points, risk to the parent and available budget sets a default of extending the existing brand unless specific conditions are met."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Refresh Without Resetting: A Rebrand Protocol That Protects Hard-Won Memory",
           "level": "advanced",
           "objective": "Plan an identity refresh or rebrand that keeps the assets buyers already recognize and verifies recognition after launch.",
-          "baseline": "Established practice: the rebrand or identity refresh, usually triggered by a new strategy, a merger or a dated look, and usually judged by how the new design looks to the people inside the company.",
+          "baseline": "Established practice: the identity refresh or rebrand, usually judged by internal taste · Jenni Romaniuk — Building Distinctive Brand Assets: measuring assets by fame and uniqueness",
           "upgrade": "Applies Jenni Romaniuk's fame and uniqueness measurement before any design work begins: elements are classed as protect, evolve or free; evolved assets appear alongside the old ones for a transition period; and recognition is tested again after launch. Covers the legitimate triggers for a rebrand and the point at which to reverse a change that damaged recognition."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Borrowed Culture, Owned Codes: Brand Building With Creators and Communities",
           "level": "advanced",
           "objective": "Brief creator and community work so that cultural relevance is credited to your brand rather than only to the creator or the trend.",
-          "baseline": "Douglas Holt — How Brands Become Icons and the article Branding in the Age of Social Media: brands gain cultural power by speaking to tensions in society, and online that culture is now made by crowds and creators (crowdcultures) rather than by brand-owned content.",
+          "baseline": "Douglas Holt — How Brands Become Icons: cultural branding · Douglas Holt — Branding in the Age of Social Media: crowdcultures · Jenni Romaniuk — Building Distinctive Brand Assets: branding as attribution",
           "upgrade": "Fixes the attribution gap in cultural and creator-led work: relevance that carries none of the brand's assets or entry points builds the creator and the trend, not the brand. A brief template specifies which asset and cue must appear in partner content, what the creator fully controls, and a filter for which subcultures the brand has a credible right to join."
         },
         {
@@ -380,7 +380,7 @@
           "title": "When Content Costs Nothing, Costly Signals Build the Brand",
           "level": "advanced",
           "objective": "Identify the hard-to-fake signals your brand can send and build them into a plan that earns trust from skeptical buyers.",
-          "baseline": "Tim Ambler and E. Ann Hollier — the paper The Waste in Advertising Is the Part That Works (2004), an idea popularized by Rory Sutherland in Alchemy: visible expense and effort in communication signal a brand's confidence and quality, beyond the literal message.",
+          "baseline": "Tim Ambler and E. Ann Hollier — The Waste in Advertising Is the Part That Works (2004) · Rory Sutherland — Alchemy: costly signaling in marketing",
           "upgrade": "Updates signaling for AI-generated abundance, where polish and volume no longer imply effort. Members rank their options by how hard they are to fake (years of consistency, named people, physical presence, craft, public guarantees and commitments) and build a signal plan, with a rule against manufactured or deceptive signals. Also considers what recognition is worth when an AI assistant drafts the shortlist and a person still makes the final choice."
         }
       ]

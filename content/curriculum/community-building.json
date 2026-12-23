@@ -19,7 +19,7 @@
           "title": "Audience or Community? The Member-to-Member Test That Tells You Which One You Have",
           "level": "beginner",
           "objective": "Tell an audience from a community using observable behavior, and name the first change that moves yours toward member-to-member connection.",
-          "baseline": "Seth Godin — Tribes: a tribe is a group of people connected to one another, to a leader and to an idea, and it needs only a shared interest and a way to communicate.",
+          "baseline": "Seth Godin — Tribes: a tribe is people connected to one another, to a leader and to an idea",
           "upgrade": "Turns the definition into a measurable test: the share of activity that is member-to-member (replies between members, introductions, direct help) versus host-to-member, with a decision rule for when you still have an audience and three structural changes (reply-first hosting, member spotlights, peer asks) that raise the ratio."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Four Ingredients of Belonging: Audit Why Members Would Feel They Fit",
           "level": "beginner",
           "objective": "Score a community on the four elements of sense of community and choose one design fix for the weakest element.",
-          "baseline": "David McMillan and David Chavis — Sense of Community: A Definition and Theory (1986): belonging rests on membership, influence, integration and fulfillment of needs, and shared emotional connection.",
+          "baseline": "David McMillan and David Chavis — Sense of Community: A Definition and Theory (1986): the four elements of sense of community",
           "upgrade": "Converts the academic model into a twelve-question audit a host can run in a member survey or by reading the last month of posts, treats the lowest-scoring element as the bottleneck, and pairs each element with one concrete fix (for example, a member vote on the next topic when influence is the weak score)."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Should You Build a Community at All? Pick One Business Job and Set Kill Criteria",
           "level": "beginner",
           "objective": "Choose a single primary business objective for a community, the metric that proves it, and the conditions under which you would stop.",
-          "baseline": "David Spinks — The Business of Belonging: the SPACES model of community business value (support, product, acquisition, contribution, engagement, success).",
+          "baseline": "David Spinks — The Business of Belonging: the SPACES model of community business value",
           "upgrade": "Adds a go or no-go checklist the model lacks: do members have a reason to talk to each other and not just to you, is there a host with weekly hours for at least a year, and is one SPACES objective named with a proving metric and a review date. Includes the cases where a newsletter, course or customer-support channel is the better choice."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Decide What Members Actually Pay For: Content, Connection, Coaching or Access",
           "level": "beginner",
           "objective": "Define the value mix of a membership and identify which part members could not get free elsewhere.",
-          "baseline": "John Warrillow — The Automatic Customer: the nine subscription models, including the membership website, the all-you-can-eat library, the private club and the network model.",
+          "baseline": "John Warrillow — The Automatic Customer: the nine subscription models",
           "upgrade": "Collapses the models into a four-part value mix (content, connection, coaching, access) and scores each part against the member's free alternative, which now includes AI assistants and free groups. Adds a decision rule: lead the promise with the part that cannot be downloaded or generated, and treat content as support for it rather than the product."
         },
         {
@@ -51,7 +51,7 @@
           "title": "True-Fan Math: How Many Members You Need and Whether Your Audience Can Supply Them",
           "level": "beginner",
           "objective": "Calculate the member count, price and monthly stay rate a membership needs to hit an income target, and check it against the audience you have.",
-          "baseline": "Kevin Kelly — 1,000 True Fans: a creator can make a living from a modest number of people who buy nearly everything they make.",
+          "baseline": "Kevin Kelly — 1,000 True Fans: a living from a modest number of committed fans · Li Jin — 1,000 True Fans? Try 100: fewer fans paying more for higher value",
           "upgrade": "Combines Kelly's idea with Li Jin's argument that fewer fans paying more can also work, and turns both into a worksheet: target income, price, members needed, the joiners required each month to replace those who leave, and the share of your current audience that would have to join. Flags the plan as unrealistic when that share is far above what your past offers have converted."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Write a Community Purpose Specific Enough to Turn the Wrong People Away",
           "level": "beginner",
           "objective": "Write a one-sentence community purpose that names who it is for, what members do together and what changes for them.",
-          "baseline": "Priya Parker — The Art of Gathering: a category is not a purpose; a good purpose is specific and disputable, and it helps you decide what and whom to leave out.",
+          "baseline": "Priya Parker — The Art of Gathering: a category is not a purpose, and a good purpose is specific and disputable",
           "upgrade": "Applies Parker's standard for single gatherings to an ongoing community with a fill-in template (who, doing what together, so that what changes) and three pass or fail tests: could a reasonable person disagree with it, does it name someone it is not for, and does it settle a real decision such as which topics or events to refuse."
         },
         {
@@ -74,7 +74,7 @@
           "title": "People Like Us Do Things Like This: Build an Identity Members Want to Claim",
           "level": "beginner",
           "objective": "Draft an identity statement for a community and check whether members adopt its language without being prompted.",
-          "baseline": "Seth Godin — This Is Marketing: culture is defined by the idea that people like us do things like this.",
+          "baseline": "Seth Godin — This Is Marketing: people like us do things like this · Henri Tajfel and John Turner — social identity theory: people draw part of their self-image from the groups they belong to",
           "upgrade": "Combines Godin's line with Henri Tajfel's social identity theory to fix its risk: identity built against other people turns toxic. Provides a three-part template (who we are, what we do, what we never do), a rule that the opponent must be a problem or a status quo rather than a group of people, and a behavior metric: how often members use the identity language unprompted."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Design the Door: Applications, Gates and Honest Exclusivity",
           "level": "beginner",
           "objective": "Choose an entry process (open, paid, application or invitation) that fits the community's purpose and size, and explain it honestly.",
-          "baseline": "Charles Vogl — The Art of Community: the boundary and initiation principles; members need a recognized line between inside and outside and a moment of being welcomed across it.",
+          "baseline": "Charles Vogl — The Art of Community: the boundary and initiation principles",
           "upgrade": "Adds a decision rule for which gate to use based on purpose, price and how much members must trust each other, a short application that screens for fit rather than status, and the ethical line: no invented waitlists or fake caps. Measures the gate by the share of accepted members who become active in their first two weeks."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Map the Member Success Path So the Community Has a Destination",
           "level": "beginner",
           "objective": "Lay out the stages a member moves through from where they start to the result they joined for, with an observable milestone for each stage.",
-          "baseline": "Stu McLaren — membership teaching: the Success Path, a staged map that shows members where they are and what to do next.",
+          "baseline": "Stu McLaren — membership teaching: the Success Path, a staged map with a milestone and next actions for each stage",
           "upgrade": "Makes each stage verifiable by a behavior rather than a feeling, adds what a member at each stage can give to members one stage behind (so progress produces peer help, not just consumption), and introduces a stuck-stage count: the stage where the most members have sat longest is where the next resource or ritual goes."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Recruit Your First 30 Founding Members by Hand",
           "level": "beginner",
           "objective": "Select and personally invite a founding group, and run the first 30 days so that members talk to each other before you open the doors wider.",
-          "baseline": "Bailey Richardson, Kevin Huynh and Kai Elmer Sotto — Get Together: communities are built with people, not for them, starting by pinpointing your people and doing something together.",
+          "baseline": "Bailey Richardson, Kevin Huynh and Kai Elmer Sotto — Get Together: build communities with people, not for them · Andrew Chen — The Cold Start Problem: the atomic network",
           "upgrade": "Combines it with Andrew Chen's atomic network idea from The Cold Start Problem: define the smallest group that is lively on its own before adding anyone. Supplies a founding-member selection rubric (need, generosity, availability), a personal invitation script with honest founding terms, and a readiness rule for opening up: most founders have both posted and replied to another member."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Set Up the Space: Fewer Rooms, One Home Base and a Platform You Can Leave",
           "level": "beginner",
           "objective": "Lay out a community's spaces and choose a platform using criteria that keep conversation concentrated and the member relationship in your hands.",
-          "baseline": "Ray Oldenburg — The Great Good Place: third places thrive on neutral ground, easy access, regulars and conversation as the main activity.",
+          "baseline": "Ray Oldenburg — The Great Good Place: the characteristics of third places",
           "upgrade": "Translates third-place qualities into rules for online spaces: launch with as few spaces as possible, add one only when a topic repeatedly crowds the main feed, and retire any that go quiet. Adds a platform checklist built on durable criteria (where members already spend time, payment and gating, member contact ownership, data export) instead of feature lists that change."
         },
         {
@@ -121,7 +121,7 @@
           "title": "The First Seven Days: Onboard Members to One Connection and One Win",
           "level": "beginner",
           "objective": "Design a first-week onboarding sequence and define the activation milestone that predicts a member will stay.",
-          "baseline": "Robbie Kellman Baxter — The Membership Economy: onboarding is where membership becomes a habit, and the first experiences decide whether a new member turns into an engaged one.",
+          "baseline": "Robbie Kellman Baxter — The Membership Economy: onboarding as the point where membership becomes a habit",
           "upgrade": "Defines community activation as two events inside seven days (one exchange with another member, one small result from using the membership) and builds a day-by-day sequence around them, pointing to a single starting path instead of the full library. Tracks the share of each joining cohort that reaches both events and what to change when it falls."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Introductions That Get Replies: The Welcome Ritual and the First-Response Rule",
           "level": "intermediate",
           "objective": "Write an introduction prompt that invites useful replies and set up a system that guarantees every first post gets a timely human response.",
-          "baseline": "Robert Kraut and Paul Resnick — Building Successful Online Communities: newcomers who receive a response to their early contributions are more likely to come back and contribute again.",
+          "baseline": "Robert Kraut, Paul Resnick and co-authors — Building Successful Online Communities: research on responses to newcomers' early contributions and whether they return",
           "upgrade": "Turns the finding into an operating rule: an introduction template built on one ask and one offer (so other members have something to respond to), a first-response window the host commits to, and a rotating welcome crew of members so the rule survives growth. Measures the share of first posts answered inside the window by someone other than the host."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Member Matchmaking: Three Relationships in Thirty Days",
           "level": "intermediate",
           "objective": "Run an introduction system that gives each new member real relationships with other members during their first month.",
-          "baseline": "Alex Hormozi — community as a retention lever: members who have relationships with other members are much harder to lose, so link new members to each other early.",
+          "baseline": "Alex Hormozi — teaching on reducing churn: customers with relationships to other customers are harder to lose, so link them early",
           "upgrade": "Makes the principle a system: a matching rule (same goal, one step ahead, or same local area), a two-line introduction script that gives both people a reason to talk, and a target of three member relationships in thirty days. Adds the check that shows whether it works: compare the stay rate of matched members against unmatched ones, with the caveat that eager members self-select."
         },
         {
@@ -145,7 +145,7 @@
           "title": "From Lurker to Contributor: Build a Ladder of Small First Steps",
           "level": "intermediate",
           "objective": "Measure the value silent members receive and design a sequence of low-effort contributions that brings more of them into the conversation.",
-          "baseline": "Jakob Nielsen — participation inequality and the 90-9-1 rule: in most online communities a small minority creates nearly all the content while most members only read.",
+          "baseline": "Jakob Nielsen — participation inequality and the 90-9-1 rule · Blair Nonnecke and Jenny Preece — research on why members of online groups lurk",
           "upgrade": "Fixes the blind spot that readers are failures: research on lurking by Blair Nonnecke and Jenny Preece found many silent members feel they get what they need from reading. Separates value received (reads, saves, attendance) from contribution, then builds a four-rung ladder (react, vote, reply, post) with one invitation per rung, and tracks movement up the ladder rather than the raw ratio."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Anchor the Week With Rituals Members Can Set Their Clock By",
           "level": "intermediate",
           "objective": "Design a small set of recurring rituals and decide which to keep or retire based on participation.",
-          "baseline": "Charles Vogl — The Art of Community: the rituals principle; repeated shared practices mark what the community values and give members a way to take part.",
+          "baseline": "Charles Vogl — The Art of Community: the rituals principle",
           "upgrade": "Adds a ritual design canvas (the day it happens, the script, the member role, the payoff for taking part) and a limit of one anchor ritual per week for a new community. Sets a keep-or-kill rule based on the share of active members who join each ritual over four weeks, so the calendar does not fill with dead threads."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Close the Loop: Why Posts Die and How Validation Brings Members Back",
           "level": "intermediate",
           "objective": "Locate where a community's participation loop breaks and repair the validation step so members post a second time.",
-          "baseline": "David Spinks — The Business of Belonging: the Social Identity Cycle, in which members identify with the community, participate, and are validated, which strengthens identification.",
+          "baseline": "David Spinks — The Business of Belonging: the Social Identity Cycle",
           "upgrade": "Instruments each step with a number (profile completion and return visits for identification, first posts for participation, reply rate and time to first reply for validation) and shows that most stalled communities break at validation. Adds host and member practices that repair it: reply quotas, tagging the right member in, and closing threads with what was decided or learned."
         },
         {
@@ -176,7 +176,7 @@
           "title": "The Commitment Curve: Ask for the Right Contribution at the Right Time",
           "level": "intermediate",
           "objective": "Build a commitment curve of escalating asks for a community and match each member to the next step they are ready for.",
-          "baseline": "Douglas Atkin — the commitment curve, developed in his community work and popularized by David Spinks: members should be asked for small commitments first and larger ones as their attachment grows.",
+          "baseline": "Douglas Atkin — the commitment curve, popularized in community work by David Spinks · Amy Jo Kim — Community Building on the Web: the membership life cycle",
           "upgrade": "Combines the curve with Amy Jo Kim's membership life cycle (visitor, novice, regular, leader, elder) to produce a table of eight to ten asks ordered by effort, each tied to a stage. Adds the rule never to ask more than one step above a member's last completed action, and a step-to-step conversion count that shows which ask is too steep."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Discussion Prompts That Start Conversations Instead of Collecting Likes",
           "level": "intermediate",
           "objective": "Write and score discussion prompts so that they draw experience-based replies and member-to-member follow-ups.",
-          "baseline": "Established practice: recurring discussion prompts and question-of-the-week threads used by community managers to seed conversation.",
+          "baseline": "Established community management practice: recurring discussion prompts and question-of-the-week threads · Robert Kraut and Paul Resnick — Building Successful Online Communities: specific requests to specific people outperform broadcast requests",
           "upgrade": "Provides a five-point scoring rubric for a prompt (asks for experience rather than opinion, answerable in two minutes, specific to one situation, has a stake for the asker, invites a follow-up) and a tag-in rule drawn from Kraut and Resnick's point that specific requests to specific people beat broadcast asks. Judges prompts by replies between members, not by total reactions."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Points, Levels and Leaderboards That Reward Helpfulness, Not Noise",
           "level": "intermediate",
           "objective": "Set up or repair a points and levels system so that it reinforces useful contributions and does not crowd out genuine motivation.",
-          "baseline": "Edward Deci and Richard Ryan — self-determination theory: people are driven by autonomy, competence and relatedness, and controlling rewards can undermine intrinsic motivation.",
+          "baseline": "Edward Deci and Richard Ryan — self-determination theory: autonomy, competence, relatedness and the effect of controlling rewards",
           "upgrade": "Turns the theory into design rules for community gamification: award points for actions other members confirm as helpful rather than for volume, make levels unlock real access or responsibility rather than badges alone, and reset leaderboards so newcomers can appear. Adds a farming check: the share of high-scoring members' posts that received no reply."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Write Guidelines Members Will Enforce: Rules, Graduated Sanctions and Appeals",
           "level": "intermediate",
           "objective": "Draft one page of community guidelines with a graduated enforcement ladder and a simple way to contest a decision.",
-          "baseline": "Elinor Ostrom — Governing the Commons: shared resources are managed well when boundaries are clear, those affected help shape the rules, behavior is monitored, sanctions are graduated and disputes are cheap to resolve.",
+          "baseline": "Elinor Ostrom — Governing the Commons: design principles for long-lived shared resources, including graduated sanctions and low-cost conflict resolution",
           "upgrade": "Translates Ostrom's design principles into a community template: five or fewer rules written as behaviors, a four-step enforcement ladder (public nudge, private note, time-out, removal), a member comment period before rules change, and a moderation log. The log's repeat-offense count shows whether the ladder is working or being skipped."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Generous Authority: Moderator Scripts for the Five Moments That Test Your Culture",
           "level": "intermediate",
           "objective": "Intervene in common moderation situations quickly and respectfully using prepared scripts.",
-          "baseline": "Priya Parker — The Art of Gathering: generous authority; a host should use their power to protect, equalize and connect guests rather than staying hands-off.",
+          "baseline": "Priya Parker — The Art of Gathering: generous authority, using a host's power to protect, equalize and connect guests",
           "upgrade": "Carries the idea from live gatherings into written, asynchronous moderation with word-for-word scripts for five situations: a dominant member, a pile-on, confidently wrong advice, a thread drifting off purpose, and a member venting about another. Each script follows the same structure (name the purpose, name the behavior, offer the next step) and states when to move from public to private."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Make It Safe to Ask the Embarrassing Question",
           "level": "intermediate",
           "objective": "Raise the level of candor in a community through host behavior, post formats and response norms.",
-          "baseline": "Amy Edmondson — The Fearless Organization: psychological safety is the shared belief that you can speak up, ask or admit a mistake without being punished or humiliated.",
+          "baseline": "Amy Edmondson — The Fearless Organization: psychological safety as a shared belief that speaking up will not be punished or humiliated",
           "upgrade": "Adapts a workplace-team concept to a community of near-strangers: the host goes first with a real struggle, post formats separate wins from stuck points, and a response norm asks for a clarifying question before advice. Adds an observable signal: the share of posts that are questions or admissions of difficulty compared with announcements and wins."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Good Conflict: Turn Disagreement Into the Community's Best Threads",
           "level": "intermediate",
           "objective": "Host a structured disagreement on a topic that matters to members without letting it become personal.",
-          "baseline": "Bruce Tuckman — the forming, storming, norming and performing model of group development: conflict is a normal stage a group passes through, not a sign of failure.",
+          "baseline": "Bruce Tuckman — Developmental Sequence in Small Groups: forming, storming, norming and performing · Priya Parker — The Art of Gathering: good controversy, heat given structure and rules",
           "upgrade": "Combines Tuckman with Priya Parker's idea of good controversy: instead of waiting for conflict to erupt, the host picks a live question, sets ground rules, and gives it a format (two members argue opposite cases, then swap). Adds a decision rule for when a dispute is about ideas (host it) versus about a person (take it private), and a close that records what changed anyone's mind."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Self-Promotion Without the Spam: A Give-First Policy Members Respect",
           "level": "intermediate",
           "objective": "Write and enforce a self-promotion policy that lets members share their work without turning the community into an ad feed.",
-          "baseline": "Established practice: no-self-promotion rules and dedicated promotion threads used by community moderators.",
+          "baseline": "Established community moderation practice: no-self-promotion rules and dedicated promotion threads · Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: give value repeatedly before making an ask",
           "upgrade": "Replaces the blunt ban with a decision table covering the cases a ban handles badly (answering a question with your own resource, asking for feedback on an offer, hiring, unsolicited direct messages), borrows the give-before-you-ask logic of Gary Vaynerchuk's Jab, Jab, Jab, Right Hook as a contribution-first standard, and states the disclosure rule for affiliate links and paid relationships."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Open and Close Every Call on Purpose, Not on Logistics",
           "level": "intermediate",
           "objective": "Script the first and last five minutes of a community session so that members connect at the start and leave with a commitment.",
-          "baseline": "Priya Parker — The Art of Gathering: do not open or close a gathering with logistics; the opening should make people feel they belong in the room and the closing should help them carry something out of it.",
+          "baseline": "Priya Parker — The Art of Gathering: do not open or close a gathering with logistics",
           "upgrade": "Applies the principle to recurring online calls, where the temptation is to wait for latecomers and end when time runs out. Supplies a run-of-show template with a timed opening round, a fixed place for announcements in the middle, and a closing round of one stated next action, plus a follow-up thread that turns those actions into visible accountability."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Formats That Get Everyone Talking: Replace the Webinar With Participation",
           "level": "intermediate",
           "objective": "Choose a session format by group size and goal so that most members speak, not just the host and the confident few.",
-          "baseline": "Henri Lipmanowicz and Keith McCandless — Liberating Structures: simple formats such as 1-2-4-All distribute participation instead of relying on presentations or open discussion.",
+          "baseline": "Henri Lipmanowicz and Keith McCandless — The Surprising Power of Liberating Structures: 1-2-4-All and other formats that distribute participation",
           "upgrade": "Adds a format selection matrix for community sessions (group size against goal: generate ideas, get feedback, decide, bond) with timings adapted to video breakout rooms, and one measure to check after each session: the share of attendees who spoke or contributed in writing, with a target the host sets against their own baseline."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Run Hot Seats and Mastermind Pods That Produce Decisions",
           "level": "intermediate",
           "objective": "Facilitate a hot seat using a timed protocol and form small pods whose members hold each other to their commitments.",
-          "baseline": "Napoleon Hill — Think and Grow Rich: the Master Mind principle, the coordinated effort of two or more people working toward a definite purpose.",
+          "baseline": "Napoleon Hill — Think and Grow Rich: the Master Mind principle",
           "upgrade": "Turns the principle into a protocol: a written brief before the session, a timed sequence in which clarifying questions come before any advice, a single decision stated by the person in the seat, and a report-back at the next meeting. Adds pod composition rules (similar stage, different strengths, no direct competitors) and a completion rate for stated commitments."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Member-Hosted Meetups: A Two-Hour Format Any Member Can Run",
           "level": "intermediate",
           "objective": "Equip members to host small in-person meetups with a repeatable format, clear conduct expectations and a link back to the online community.",
-          "baseline": "Nick Gray — The 2-Hour Cocktail Party: a short, structured gathering with name tags, rounds of guided introductions and a firm end time helps strangers connect.",
+          "baseline": "Nick Gray — The 2-Hour Cocktail Party: a short, structured gathering with name tags, guided introductions and a firm end time",
           "upgrade": "Adapts a personal hosting formula into a community program: a one-page host kit, introduction rounds tied to the community's purpose, conduct and safety basics for meeting people from the internet, and a rule that every meetup ends with one post in the community. Measures the change in online activity among attendees in the weeks after."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Plan the Community Year Around Peak Moments",
           "level": "intermediate",
           "objective": "Build a twelve-month community calendar with a small number of deliberately memorable moments and member milestones.",
-          "baseline": "Chip and Dan Heath — The Power of Moments: defining moments are built from elevation, insight, pride and connection.",
+          "baseline": "Chip Heath and Dan Heath — The Power of Moments: elevation, insight, pride and connection · Daniel Kahneman — the peak-end rule",
           "upgrade": "Combines the Heaths' four elements with Daniel Kahneman's peak-end rule to argue for fewer, higher peaks rather than an even stream of events. Provides a calendar template (one flagship, a peak each quarter, automatic recognition of member milestones), a low-budget checklist for each element, and a way to place peaks just before the points where members typically go quiet."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Free, Freemium or Paid: Give Every Free Seat a Job",
           "level": "intermediate",
           "objective": "Decide whether a community should be free, paid or both, and design a free layer that serves a defined purpose.",
-          "baseline": "Robbie Kellman Baxter — The Membership Economy: free should be a tactic, not a strategy; a free tier or trial has to earn its place by driving acquisition, network value or conversion.",
+          "baseline": "Robbie Kellman Baxter — The Membership Economy: free is a tactic, not a strategy",
           "upgrade": "Adds a decision table by community objective and cost to serve, a rule for what the free layer may include (real usefulness, limited access to people and live time), and the trade-off free members create for culture. Sets two numbers to watch: the share of free members who become active, and the share who upgrade, with a review date after which a free tier that does neither job is closed."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Tier by Access, Not by Content Volume",
           "level": "advanced",
           "objective": "Structure membership tiers around closeness, group size and responsibility rather than around larger piles of material.",
-          "baseline": "Charles Vogl — The Art of Community: the inner rings principle; members want a visible path toward deeper involvement and greater trust within the community.",
+          "baseline": "Charles Vogl — The Art of Community: the inner rings principle",
           "upgrade": "Uses inner rings as a tier design method: each tier changes group size and proximity (open community, small pods, direct host time) rather than adding more content, which is cheap to copy. Adds honest capacity limits based on real host hours, criteria for moving up that are not only payment, and a tier migration rate to show whether the ladder is being climbed."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Spot Members Who Are About to Leave: The Engagement Early-Warning System",
           "level": "advanced",
           "objective": "Build a weekly at-risk list from engagement signals and run personal outreach before members cancel.",
-          "baseline": "Alex Hormozi — Gym Launch retention practices: track attendance, reach out personally to members who stop showing up, hold member events, send handwritten notes and run exit interviews.",
+          "baseline": "Alex Hormozi — Gym Launch retention practices: attendance tracking, personal reach-outs and exit interviews",
           "upgrade": "Translates a gym's attendance sheet for online and hybrid memberships: defines showing up as a weekly meaningful action, flags members whose activity drops against their own baseline rather than against the average, and supplies a reach-out script that asks about their goal instead of their inactivity. Codes exit interview reasons into categories so the top one drives the next change."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Cure Member Overwhelm: Replace the Content Library With a Monthly Focus",
           "level": "intermediate",
           "objective": "Restructure a membership's content and cadence so that members always know the one thing to do this month.",
-          "baseline": "Established practice among membership operators: the warning that overwhelm, more than a shortage of content, is a common reason members give for cancelling.",
+          "baseline": "Established practice among membership operators: overwhelm, more than too little content, is a common reason members give for cancelling",
           "upgrade": "Gives the warning a structure: one monthly focus tied to a stage of the success path, a single action for members to complete together, an archive organized by problem rather than by date, and a pruning pass for material nobody uses. Replaces content-published counts with the share of active members who complete the monthly action."
         },
         {
@@ -333,7 +333,7 @@
           "title": "The Community Health Dashboard: Six Numbers and What to Do About Each",
           "level": "advanced",
           "objective": "Assemble a small dashboard of community health metrics and decide on an action when each one moves.",
-          "baseline": "Richard Millington — Buzzing Communities: community management should be driven by data on growth, activity and sense of community rather than by instinct.",
+          "baseline": "Richard Millington — Buzzing Communities: manage a community from data on growth, activity and sense of community instead of instinct",
           "upgrade": "Reduces the measurement to six numbers with a paired response for each: new-member activation, active member share, reply rate, time to first reply, the share of activity between members, and retention by joining cohort. Adds one business metric tied to the community's chosen objective, and warns against vanity counts such as total members and total posts."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "The Member-Made Growth Loop: Let Wins and Artifacts Recruit the Next Members",
           "level": "advanced",
           "objective": "Design a growth loop in which the work and results members produce inside the community become the reason outsiders join.",
-          "baseline": "Susan Fournier and Lara Lee — Getting Brand Communities Right (Harvard Business Review): a community exists to serve its members, and it works as a business strategy only when it does.",
+          "baseline": "Susan Fournier and Lara Lee — Getting Brand Communities Right (Harvard Business Review): a community exists to serve its members, not the business · Established growth practice: the growth loop, in which the output of one cycle becomes the input of the next",
           "upgrade": "Builds growth on that member-first rule rather than against it: a loop of member win, documented story or artifact, public sharing with consent, and an invitation back, with no payment for referrals. Adds a consent and credit standard for using member stories, and the loop's measure: the share of new members who name a member or member-made artifact as how they found the community."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Pass the Torch: Build a Pipeline of Member Leaders Without Burning Them Out",
           "level": "advanced",
           "objective": "Identify potential member leaders, give them defined roles, and support them so the community no longer depends on one host.",
-          "baseline": "Bailey Richardson, Kevin Huynh and Kai Elmer Sotto — Get Together: pass the torch by noticing who keeps showing up, creating more leaders and supporting them.",
+          "baseline": "Bailey Richardson, Kevin Huynh and Kai Elmer Sotto — Get Together: pass the torch by creating more leaders and supporting them",
           "upgrade": "Adds the operating detail: a leader-spotting rubric based on observed behavior (answers others, shows up consistently, upholds the guidelines), one-page role cards with a time limit and an end date, a decision rule for when a role should be recognized, rewarded with access or paid, and burnout guardrails including a planned handover."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Split Before It Breaks: Pods, Chapters and Subgroups as You Grow",
           "level": "advanced",
           "objective": "Recognize the signs that a community has outgrown a single space and divide it into subgroups that keep members known to each other.",
-          "baseline": "Robin Dunbar — Dunbar's number: people can maintain only a limited number of stable relationships, organized in layers of decreasing closeness.",
+          "baseline": "Robin Dunbar — Dunbar's number: a limit on stable relationships, arranged in layers of decreasing closeness · Robert Putnam — Bowling Alone: bonding and bridging social capital",
           "upgrade": "Replaces a fixed headcount with observable split signals (falling reply rate, newcomers' posts going unanswered, regulars moving to private chats) and a choice of structures: pods by stage, chapters by place, groups by topic. Combines it with Robert Putnam's bonding and bridging social capital so that subgroups build closeness while shared rituals keep the whole connected."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Protect the Culture During Fast Growth: The Intake Governor",
           "level": "advanced",
           "objective": "Set an intake pace and newcomer orientation that let a community grow without its norms being overwritten.",
-          "baseline": "Clay Shirky — A Group Is Its Own Worst Enemy: groups need structure to defend themselves, a core of members who care about the whole, and protection from the effects of scale.",
+          "baseline": "Clay Shirky — A Group Is Its Own Worst Enemy: groups need structure, a core that cares about the whole, and protection from scale · Internet history: Eternal September, the continuous influx of new users into Usenet that began around 1993",
           "upgrade": "Adds a concrete governor using the Usenet lesson known as Eternal September, when newcomers arrived faster than existing members could pass on the norms: cap each intake relative to the number of active veterans, admit in batches with a norms orientation, and watch two early signals (guideline reminders per week and veteran activity) to decide whether to slow the next intake."
         },
         {
@@ -380,7 +380,7 @@
           "title": "What a Community Is For When AI Answers Every Question",
           "level": "advanced",
           "objective": "Reposition a community's value around what AI assistants cannot supply and set a clear policy for AI use inside it.",
-          "baseline": "Etienne Wenger — communities of practice: a community of practice combines a shared domain, relationships among members and a practice developed by doing the work together.",
+          "baseline": "Etienne Wenger, Richard McDermott and William Snyder — Cultivating Communities of Practice: a shared domain, a community of relationships and a practice developed together",
           "upgrade": "Updates the model for a market where generic answers are free: shift the community's weight from information to first-hand experience, feedback on real work, accountability and trusted relationships. Adds an AI policy (disclose generated posts, use AI for summaries and member matching, keep replies human) and a measure: the share of threads that contain first-hand experience rather than general advice."
         }
       ]

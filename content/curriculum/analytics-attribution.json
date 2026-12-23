@@ -19,7 +19,7 @@
           "title": "The So-What Test: Keep Only the Metrics That Change a Decision",
           "level": "beginner",
           "objective": "Audit the numbers you currently track and cut the list down to the ones that trigger a specific action when they move.",
-          "baseline": "Eric Ries — The Lean Startup: vanity metrics versus actionable metrics. Avinash Kaushik — the So What test: ask 'so what?' of any metric three times, and drop it if no action comes out.",
+          "baseline": "Eric Ries — The Lean Startup: vanity metrics versus actionable metrics · Avinash Kaushik — the So What test: ask so what three times and drop the metric if no action comes out",
           "upgrade": "Turns both ideas into a metric audit sheet: every reported number gets a named decision it informs, an owner, and a threshold set in advance that triggers action. Anything that fails three so-whats is cut or moved to a diagnostics tab, so the report shrinks to what is actually used."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Three Versions of CAC: Calculate the One Your Decision Actually Needs",
           "level": "beginner",
           "objective": "Calculate media-only, paid-loaded and fully loaded customer acquisition cost and choose the right one for a given decision.",
-          "baseline": "Established practice: customer acquisition cost as total sales and marketing spend in a period divided by the new customers won in that period.",
+          "baseline": "Established practice: customer acquisition cost as sales and marketing spend in a period divided by new customers won in that period",
           "upgrade": "Fixes the blind spot that a single CAC figure hides what was counted. Defines three tiers (media only; plus agency, creative and tools; plus salaries, commissions and acquisition discounts), a rule for which tier fits campaign, channel and business-viability decisions, and two counting rules: new customers only, and spend matched to the period it produced customers in."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Lifetime Gross Profit: Stop Counting Revenue You Never Get to Keep",
           "level": "beginner",
           "objective": "Work out what a customer is worth in gross profit rather than revenue, using a complete list of the costs of serving them.",
-          "baseline": "Alex Hormozi — $100M Leads: lifetime gross profit (LTGP), valuing a customer by the gross profit they generate over their lifetime instead of by revenue.",
+          "baseline": "Alex Hormozi — $100M Leads: lifetime gross profit (LTGP) as the measure of what a customer is worth",
           "upgrade": "Adds the variable-cost checklist that is usually left out of the gross profit figure (payment fees, shipping, refunds and chargebacks, onboarding and support labor, delivery costs) and a sensitivity table showing how customer value changes as each cost is added, calculated per product line because margins differ."
         },
         {
@@ -43,7 +43,7 @@
           "title": "LTV to CAC: Why a 3:1 Ratio Can Still Run You Out of Cash",
           "level": "beginner",
           "objective": "Interpret an LTV to CAC ratio correctly and decide whether to scale, fix cash timing, fix retention or stop.",
-          "baseline": "David Skok — SaaS Metrics 2.0: lifetime value of at least three times CAC, with CAC recovered in about twelve months. Alex Hormozi — $100M Leads: lifetime gross profit to CAC above 3:1.",
+          "baseline": "David Skok — SaaS Metrics 2.0: lifetime value at least three times CAC, with CAC recovered in about twelve months · Alex Hormozi — $100M Leads: lifetime gross profit to CAC above 3:1",
           "upgrade": "Fixes the blind spot that a ratio says nothing about time or cash. Pairs the ratio with payback months in a four-quadrant decision table (scale, fix cash timing, fix retention, stop), and explains why a very high ratio is often a sign of under-investment rather than excellence."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Payback Period: Measure How Fast Each Customer Repays Their Acquisition Cost",
           "level": "beginner",
           "objective": "Measure payback from real first-30, 60 and 90-day gross profit and estimate how much cash a given growth rate will tie up.",
-          "baseline": "Alex Hormozi — $100M Leads: client-financed acquisition, the idea that gross profit collected from a new customer in the first 30 days should more than cover the cost of acquiring them (ideally about twice), so customers fund the next customers.",
+          "baseline": "Alex Hormozi — $100M Leads: client-financed acquisition, where first-30-day gross profit covers the cost of acquiring the customer",
           "upgrade": "Adds the measurement: gross profit per new customer at 30, 60 and 90 days set against CAC to give payback in days, plus a cash-trough calculation showing the most cash you will have tied up at a chosen monthly growth rate, and a rule for setting a payback ceiling from your cash reserves. Offer changes that shorten payback are left to the money-models track."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "The One-Page Measurement Plan: From Business Objective to Tracked Target",
           "level": "beginner",
           "objective": "Write a one-page measurement plan that links each business objective to a goal, a KPI, a target and the segments to watch.",
-          "baseline": "Avinash Kaushik — the Digital Marketing and Measurement Model (Occam's Razor): business objectives, goals, KPIs, targets and segments, defined in that order before any tool is configured.",
+          "baseline": "Avinash Kaushik — Occam's Razor: the Digital Marketing and Measurement Model",
           "upgrade": "Adds two columns the model leaves implicit: the data source of record for each KPI, and the action taken when the target is missed. Delivered as a fill-in template short enough to complete in one sitting and written so it survives a change of analytics tool."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Micro-Conversions That Predict Revenue: Put a Value on the Steps Before the Sale",
           "level": "beginner",
           "objective": "Choose which pre-purchase actions to track and assign each one a value based on how often it leads to a sale.",
-          "baseline": "Avinash Kaushik — Web Analytics 2.0: macro and micro conversions, and assigning an economic value to the smaller actions that precede a purchase.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0: macro and micro conversions and their economic value",
           "upgrade": "Adds a validation step: calculate each micro-conversion's downstream purchase rate and value from your own data, keep only the ones that genuinely predict buying, and re-check quarterly. This fixes the common failure of optimizing ads toward cheap actions that never turn into customers."
         },
         {
@@ -82,7 +82,7 @@
           "title": "UTM Discipline: A Naming System That Keeps Your Traffic Sources Readable",
           "level": "beginner",
           "objective": "Set up a UTM naming convention and link sheet that anyone on the team can follow without breaking source reports.",
-          "baseline": "Established practice: tagging links with UTM campaign parameters, a convention inherited from Urchin, the analytics software Google acquired.",
+          "baseline": "Established practice: UTM campaign parameters, a convention inherited from Urchin, the analytics software Google acquired",
           "upgrade": "Turns the habit into a governed system: a fixed vocabulary for source and medium, lowercase-only rules, date-coded campaign names, a shared link-builder sheet, and a ban on tagging internal links. Adds a monthly health metric, the share of sessions and orders landing in direct or unassigned, to show whether the system is holding."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Reconcile Before You Report: Make Your Analytics Agree With Your Bank Account",
           "level": "beginner",
           "objective": "Run a weekly reconciliation between analytics, ad platforms and backend sales, and check the plumbing before explaining any surprising number.",
-          "baseline": "Established practice: treating payment and order records as the system of record. Twyman's law, as popularized by Ron Kohavi, Diane Tang and Ya Xu in Trustworthy Online Controlled Experiments: a figure that looks unusually interesting is usually an error.",
+          "baseline": "Established practice: payment and order records as the system of record · Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: Twyman's law",
           "upgrade": "Adds a source-of-truth hierarchy for each metric (payments, then store or CRM, then analytics, then ad platforms), a weekly reconciliation with a stated tolerance band, and a five-step plumbing checklist to run whenever a number moves sharply, before anyone attaches a marketing story to it."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Tracking After Privacy Changes: Measure How Much Your Pixels No Longer See",
           "level": "intermediate",
           "objective": "Estimate what share of real conversions your tracking captures, by channel and device, and adjust how much weight you give tracked numbers.",
-          "baseline": "Established practice: browser pixel and cookie-based conversion tracking, and its erosion through consent requirements, browser restrictions and Apple's App Tracking Transparency.",
+          "baseline": "Established practice: browser pixel and cookie-based conversion tracking, and its erosion through consent requirements, browser restrictions and Apple's App Tracking Transparency",
           "upgrade": "Updates the practice for privacy-limited tracking across all channels: explains what is lost versus modeled, what server-side event sending and first-party data can recover, and introduces a tracking coverage ratio (tracked conversions divided by backend conversions, cut by channel and device) that tells you how directional each reported number is."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Break-Even ROAS: Know the Return Each Product Needs Before You Spend",
           "level": "intermediate",
           "objective": "Calculate break-even and target ROAS or CPA for each product or offer from its contribution margin.",
-          "baseline": "Established practice: return on ad spend, revenue divided by ad spend, used as the main efficiency measure for paid campaigns.",
+          "baseline": "Established practice: return on ad spend (revenue divided by ad spend) as the main efficiency measure for paid campaigns · Established practice in management accounting: contribution margin, the revenue left after variable costs",
           "upgrade": "Fixes the blind spot that ROAS ignores margin. Derives break-even ROAS as one divided by the contribution margin rate before ad spend, calculated per product with discounts and returns included, and builds a target table showing why the same ROAS is a profit on one product and a loss on another."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Blended MER: Read Total Efficiency Without Letting Repeat Buyers Hide a Problem",
           "level": "intermediate",
           "objective": "Track blended marketing efficiency alongside new-customer efficiency and recognize when acquisition is weakening behind a healthy total.",
-          "baseline": "Established practice in DTC e-commerce: the marketing efficiency ratio (MER), total revenue divided by total marketing spend, used as a blended check on channel-reported results.",
+          "baseline": "Established practice in DTC e-commerce: the marketing efficiency ratio (MER), total revenue divided by total marketing spend",
           "upgrade": "Splits the blended figure into new-customer and returning-customer revenue, adds new-customer MER and blended new-customer CAC beside it, and names the warning pattern (blended MER steady while the new-customer figures slide) with a rule for what to investigate first when it appears."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Stop Maximizing ROAS: Steer by Contribution Dollars After Marketing",
           "level": "intermediate",
           "objective": "Set a profit-dollar steering metric for marketing and use efficiency ratios as guardrails rather than goals.",
-          "baseline": "Les Binet and Peter Field — The Long and the Short of It: ROI measures efficiency, not effectiveness, so pursuing the highest ROI tends to shrink budgets and total profit.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: ROI measures efficiency, not effectiveness, so chasing the highest ROI tends to shrink budgets and total profit · Established practice in economics: diminishing marginal returns",
           "upgrade": "Turns the warning into a tool: a weekly contribution-after-marketing figure (revenue minus variable costs minus marketing) as the number to steer by, efficiency ratios demoted to minimum guardrails, and a worked spend ladder showing ROAS falling while total profit rises, and the point where it stops rising."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Allowable CAC: Set a Spending Ceiling for Every Segment Before the Auction Does",
           "level": "intermediate",
           "objective": "Calculate the most you can afford to pay for a customer in each product line or segment and keep it current.",
-          "baseline": "The direct-response maxim widely credited to Dan Kennedy that the business able to spend the most to acquire a customer wins, and the established practice of setting an allowable acquisition cost.",
+          "baseline": "Direct-response maxim widely credited to Dan Kennedy: the business that can spend the most to acquire a customer wins · Established direct-marketing practice: setting an allowable acquisition cost",
           "upgrade": "Adds the formula and its guardrails: allowable CAC as gross profit earned inside your payback window multiplied by the share you are willing to reinvest, calculated per product line and customer segment, reduced by a margin for attribution uncertainty, and refreshed quarterly from cohort data instead of one company-wide target."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Conversion Lag: Stop Judging Campaigns Before Their Sales Have Arrived",
           "level": "intermediate",
           "objective": "Build a conversion lag curve from your own orders and set a rule for when recent campaign data is mature enough to judge.",
-          "baseline": "Established practice: time-to-conversion reports showing how many days pass between a first visit or click and the purchase.",
+          "baseline": "Established practice: time-to-conversion (time lag) reports showing the days between a first visit or click and the purchase",
           "upgrade": "Turns the report into a decision rule: a lag curve showing what share of eventual conversions has arrived by each day after the click, a maturity threshold before any campaign is paused or scaled, a correction factor for reading immature recent data, and matching of revenue to the date of the spend that produced it."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Attribution Models Compared: Use the Disagreement as Your Margin of Error",
           "level": "intermediate",
           "objective": "Run the same conversions through several attribution models and read the range of results as a measure of uncertainty per channel.",
-          "baseline": "Established practice: rule-based attribution models built into analytics tools, including last click, first click, linear, time decay and position-based.",
+          "baseline": "Established practice: rule-based attribution models in analytics tools (last click, first click, linear, time decay, position-based)",
           "upgrade": "Replaces the search for the one correct model with a comparison table: each channel's lowest and highest credit across three models is recorded as its uncertainty range, and any channel whose rank changes between models is flagged for an experiment instead of a budget change."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Platform-Reported Conversions: Find Out How Many Sales Are Being Claimed Twice",
           "level": "intermediate",
           "objective": "Quantify how far ad platforms collectively over-claim your sales and align their attribution settings so comparisons are fair.",
-          "baseline": "Established practice: each ad platform attributes conversions to its own ads within its own click and view windows, without knowledge of other channels.",
+          "baseline": "Established practice: each ad platform attributes conversions to its own ads within its own click and view windows",
           "upgrade": "Adds an over-claim ratio (the sum of platform-reported conversions divided by actual backend orders, tracked monthly), an attribution-window audit table for putting platforms on comparable settings, and a separate line for view-through conversions so they are never mixed with click-through results unexamined."
         },
         {
@@ -176,7 +176,7 @@
           "title": "The Would-Have-Bought-Anyway Problem: Audit Brand Search, Retargeting and Coupons",
           "level": "intermediate",
           "objective": "Identify the campaigns most likely to be harvesting sales that were already coming and plan a safe test of the largest one.",
-          "baseline": "Thomas Blake, Chris Nosko and Steven Tadelis — the eBay paid search field experiments, which found that branded search ads produced little incremental sales because most of those shoppers arrived anyway through organic results.",
+          "baseline": "Thomas Blake, Chris Nosko and Steven Tadelis — eBay paid search field experiments: branded search ads added little because those shoppers arrived through organic results anyway",
           "upgrade": "Adds a scoring rubric that rates every campaign by how close to buying its audience already was, flags the likeliest demand harvesters, and gives a staged brand-search pause protocol: what to watch (combined paid and organic brand clicks, total orders) and when competitors bidding on your name change the answer."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Ask Buyers Directly: Self-Reported Attribution for Channels Software Cannot See",
           "level": "intermediate",
           "objective": "Add a 'how did you hear about us' question, code the answers, and compare them with click-based attribution.",
-          "baseline": "Established practice: asking new customers how they heard about you. Alexis Madrigal — 'dark social' (The Atlantic, 2012): a large share of sharing happens in private channels that analytics records as direct traffic.",
+          "baseline": "Established practice: asking new customers how they heard about you · Alexis Madrigal — Dark Social (The Atlantic, 2012): much sharing happens in private channels that analytics records as direct traffic",
           "upgrade": "Adds the design details that make the answers usable: a free-text field placed right after purchase or on high-intent forms, a coding scheme for grouping answers, a side-by-side table against click-based attribution per channel, and the known biases (recency, faulty memory, naming the last thing seen) so it is read as a second lens rather than the truth."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Multi-Touch and Data-Driven Attribution: Know What the Algorithm Still Cannot See",
           "level": "intermediate",
           "objective": "Decide whether multi-touch attribution is worth adopting for your business and how to check its output before relying on it.",
-          "baseline": "Established practice: data-driven multi-touch attribution, which distributes credit across tracked touchpoints using methods such as Shapley values and Markov chains.",
+          "baseline": "Established practice: data-driven multi-touch attribution using methods such as Shapley values and Markov chains",
           "upgrade": "Names the blind spots: the output is still correlational, covers only tracked touches, and leans toward clickable lower-funnel channels. Adds a readiness checklist (conversion volume, share of journeys that are trackable, cross-device gaps) and a rule to calibrate its channel credits against at least one lift test before moving budget on it."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Read a Cohort Table Three Ways: Separate Better Customers From Better Months",
           "level": "intermediate",
           "objective": "Build a cohort table from order data and tell apart changes in customer quality, cohort maturity and calendar effects.",
-          "baseline": "Established practice: cohort analysis, grouping customers by when they were acquired. Eric Ries — The Lean Startup argues for cohorts over cumulative totals because totals hide whether newer customers behave better.",
+          "baseline": "Established practice: cohort analysis, grouping customers by when they were acquired · Eric Ries — The Lean Startup: cohorts over cumulative totals, because totals hide whether newer customers behave better",
           "upgrade": "Adds a reading method: down a column (are newer cohorts stronger at the same age), along a row (how one cohort matures) and along a diagonal (calendar events that hit every cohort at once), plus cohorting by acquisition channel and first product to see which sources bring customers who stay."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Segment Before You Conclude: Catch the Averages That Point the Wrong Way",
           "level": "intermediate",
           "objective": "Check any change in a rate against standard segments and separate a real change from a shift in traffic mix.",
-          "baseline": "Avinash Kaushik — Web Analytics 2.0: aggregate numbers hide what is happening, and insight comes from segmenting them.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0: aggregate numbers hide what is happening; insight comes from segmenting them · Edward Simpson — Simpson's paradox: a trend in a total can reverse inside every subgroup",
           "upgrade": "Combines segmentation with Simpson's paradox (Edward Simpson), where a trend in the total reverses inside every segment. Adds a default three-cut check (source, new versus returning, device or product) before reporting any rate change, a mix-shift calculation, and a minimum-sample rule that stops over-slicing into noise."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Observed LTV Curves: Replace the Lifetime Value Formula With Evidence",
           "level": "intermediate",
           "objective": "Plot cumulative gross profit per customer by cohort and report lifetime value with an explicit time horizon and range.",
-          "baseline": "Bill Gurley — The Dangerous Seduction of the Lifetime Value Formula (Above the Crowd): formula-based LTV rests on fragile assumptions and is easily used to justify overspending on acquisition.",
+          "baseline": "Bill Gurley — The Dangerous Seduction of the Lifetime Value (LTV) Formula (Above the Crowd): formula LTV rests on fragile assumptions and invites overspending on acquisition · Established practice: cohort analysis of customer revenue over time",
           "upgrade": "Replaces the formula with cumulative gross-profit-per-customer curves by acquisition cohort, a rule to project no further than your oldest cohort has actually lived, and reporting of LTV as a 6-, 12- or 24-month figure with a range between weakest and strongest cohorts instead of one lifetime number."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Double Jeopardy: Benchmark Loyalty Against Your Size Before Blaming Retention",
           "level": "intermediate",
           "objective": "Decompose growth into customer count, purchase frequency and order value, and judge your loyalty metrics against what your size predicts.",
-          "baseline": "Byron Sharp — How Brands Grow: the double jeopardy law (first described by William McPhee and developed by Andrew Ehrenberg), under which smaller brands have fewer buyers who are also slightly less loyal, so loyalty metrics largely follow penetration.",
+          "baseline": "Byron Sharp — How Brands Grow: the double jeopardy law and growth through penetration · William McPhee and Andrew Ehrenberg: the original description and later development of double jeopardy",
           "upgrade": "Turns the law into a reporting rule: split every revenue change into customer count, frequency and order value, compare repeat rates with larger and smaller competitors before setting a retention target, and note where the pattern is weaker, such as subscription and contract businesses, so the benchmark is applied only where it fits."
         },
         {
@@ -239,7 +239,7 @@
           "title": "The Customer-Base Audit: Find Out Who Really Produces Your Profit",
           "level": "intermediate",
           "objective": "Run a quarterly audit from one order export that shows how concentrated your profit is and where your best customers came from.",
-          "baseline": "Peter Fader, Bruce Hardie and Michael Ross — The Customer-Base Audit: a structured set of analyses of how customers differ in what they buy and how that changes over time.",
+          "baseline": "Peter Fader, Bruce Hardie and Michael Ross — The Customer-Base Audit: structured analyses of how customers differ and how their behaviour changes over time",
           "upgrade": "Scales the audit down to one spreadsheet: a decile table of customers by gross profit, new versus existing customers' share of the period's change, and a trace of the top decile back to acquisition source and first product, which feeds directly into segment-level allowable CAC."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "The Three-Tier Dashboard: Give Every Audience the Numbers They Can Act On",
           "level": "intermediate",
           "objective": "Design separate outcome, channel and diagnostic views, each with a small set of metrics tied to a review rhythm.",
-          "baseline": "Stephen Few — Information Dashboard Design: a dashboard shows the most important information needed for an objective on a single screen so it can be monitored at a glance.",
+          "baseline": "Stephen Few — Information Dashboard Design: the most important information for an objective, on a single screen, readable at a glance",
           "upgrade": "Adds a structure and a deletion rule: three tiers (business outcomes monthly, channel performance weekly, diagnostics on demand), each capped at a handful of metrics, and every tile required to carry a target, an owner and a written trigger action. A tile missing any of the three is removed."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Metric Trees: Connect Daily Inputs to the Profit Number You Report",
           "level": "intermediate",
           "objective": "Map a metric tree from contribution after marketing down to the inputs your team controls, and test that each input matters.",
-          "baseline": "Colin Bryar and Bill Carr — Working Backwards: Amazon's weekly business review and its focus on controllable input metrics rather than output metrics.",
+          "baseline": "Colin Bryar and Bill Carr — Working Backwards: Amazon's weekly business review and controllable input metrics",
           "upgrade": "Adapts the idea for a small marketing team with a template tree from contribution after marketing down to controllable inputs, and adds a lagged check that each input actually moves its output, so inputs that never do are retired instead of reported forever. Choosing a north star is left to the growth-strategy track."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Signal or Noise? Use Process Behavior Charts Before Reacting to a Bad Week",
           "level": "intermediate",
           "objective": "Build a process behavior chart for a weekly metric and react only to changes that fall outside its normal variation.",
-          "baseline": "Donald Wheeler — Understanding Variation: process behavior (XmR) charts separate routine variation from signals worth investigating, building on Walter Shewhart's control charts.",
+          "baseline": "Donald Wheeler — Understanding Variation: process behavior (XmR) charts · Walter Shewhart — control charts for separating routine from exceptional variation",
           "upgrade": "Adds a spreadsheet recipe for weekly CAC, conversion rate and lead volume: natural process limits calculated from the average moving range, two detection rules (a point outside the limits, a run of eight on one side of the average), and a reporting rule that only signals earn an investigation or a comment."
         },
         {
@@ -278,7 +278,7 @@
           "title": "The One-Page Marketing Report: Lead With the Decision, Label Your Evidence",
           "level": "intermediate",
           "objective": "Write a one-page report that opens with a recommendation and marks how strongly each causal claim is supported.",
-          "baseline": "Barbara Minto — The Pyramid Principle: state the answer first, then the supporting arguments, then the data.",
+          "baseline": "Barbara Minto — The Pyramid Principle: state the answer first, then the supporting arguments, then the data",
           "upgrade": "Adds a marketing-specific template (recommendation, what happened, why, what happens next, what is needed) and an evidence grade on every causal claim: tested, modeled, attributed or guessed. Readers see how much confidence each statement deserves instead of treating every chart as proof."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Goodhart-Proof Your KPIs: Pair Every Target With the Metric That Catches Gaming",
           "level": "intermediate",
           "objective": "Predict how each of your targets could be gamed and attach a counter-metric that makes the gaming visible.",
-          "baseline": "Goodhart's law (Charles Goodhart): a measure that becomes a target stops being a good measure. Andy Grove — High Output Management: pair indicators so that an effect and its counter-effect are measured together.",
+          "baseline": "Charles Goodhart — Goodhart's law: a measure that becomes a target stops being a good measure · Andy Grove — High Output Management: pairing indicators so an effect and its counter-effect are measured together",
           "upgrade": "Adds a working table of common marketing targets, the predictable way each one gets gamed, and its paired counter-metric (cost per lead with lead-to-customer rate, ROAS with new-customer share, open rate with revenue per recipient), plus a quarterly audit to catch targets that have drifted from the outcome they stood for."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "The Counterfactual Question: Separate What Marketing Caused From What It Watched",
           "level": "intermediate",
           "objective": "Classify the numbers in a report by the kind of evidence behind them and calculate incremental conversions and incremental ROAS.",
-          "baseline": "Judea Pearl and Dana Mackenzie — The Book of Why: the ladder of causation, which separates seeing an association, intervening, and reasoning about counterfactuals.",
+          "baseline": "Judea Pearl and Dana Mackenzie — The Book of Why: the ladder of causation (association, intervention, counterfactuals)",
           "upgrade": "Applies the ladder to a marketing report: each figure is labeled as association, intervention or counterfactual evidence. Defines incremental conversions, incremental ROAS and cost per incremental customer, and sets a rule for which budget decisions require at least intervention-level evidence."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Holdout Tests on Email, SMS and Retargeting: Measure Lift on Channels You Control",
           "level": "advanced",
           "objective": "Design and read a randomized holdout test on an owned or audience-based channel using your own customer list.",
-          "baseline": "Established direct-marketing practice: randomly withholding a campaign from a control group and comparing its sales with those of the group that received it.",
+          "baseline": "Established direct-marketing practice: the randomly withheld control group",
           "upgrade": "Adds a protocol sized for small lists: random assignment by customer ID, a holdout size chosen from a minimum-detectable-effect estimate, a fixed measurement window, incremental revenue per recipient as the readout, and a contamination checklist covering overlapping automations and holdouts leaking into ad audiences."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Geo Experiments: Test a Whole Channel by Switching Regions On and Off",
           "level": "advanced",
           "objective": "Plan a matched-market test for a channel that cannot be randomized at the customer level and read the result with a comparison group.",
-          "baseline": "Jon Vaver and Jim Koehler — Measuring Ad Effectiveness Using Geo Experiments (Google, 2011): assigning geographic regions to treatment and control to estimate an ad channel's causal effect.",
+          "baseline": "Jon Vaver and Jim Koehler — Measuring Ad Effectiveness Using Geo Experiments (Google, 2011): regions as treatment and control units",
           "upgrade": "Adds a small-budget version: a scoring method for choosing matched markets by how closely their past sales move together, a pre-test check that the groups track each other with no intervention, a difference-in-differences readout, and a fallback of scheduled on-off periods, with its weaknesses stated, for businesses that cannot split by region."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Read a Conversion Lift Study: Turn One Experiment Into an Everyday Correction Factor",
           "level": "advanced",
           "objective": "Interpret a platform lift study and use it to adjust routine platform-reported results between tests.",
-          "baseline": "Garrett Johnson, Randall Lewis and Elmar Nubbemeyer — Ghost Ads: a method for building valid control groups in ad experiments, the approach behind platform conversion lift tests.",
+          "baseline": "Garrett Johnson, Randall Lewis and Elmar Nubbemeyer — Ghost Ads: valid control groups for online ad experiments",
           "upgrade": "Adds the reading and the reuse: interpret the interval rather than the point estimate, compute an incrementality factor (incremental conversions divided by platform-attributed conversions), apply it as a range to day-to-day platform reporting, and re-test when creative, audience or spend level changes enough to make the old factor stale."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Underpowered Tests: Check Whether an Experiment Can Answer You Before You Run It",
           "level": "advanced",
           "objective": "Estimate the smallest lift a planned test could detect and decide whether to run it, enlarge it or decide without it.",
-          "baseline": "Randall Lewis and Justin Rao — The Unfavorable Economics of Measuring the Returns to Advertising: sales are so variable relative to ad effects that many experiments cannot distinguish a profitable campaign from a worthless one.",
+          "baseline": "Randall Lewis and Justin Rao — The Unfavorable Economics of Measuring the Returns to Advertising: sales noise swamps typical ad effects",
           "upgrade": "Adds a pre-test power worksheet: from your weekly sales variation and planned spend, estimate the smallest detectable lift and compare it with the lift needed to break even. A go or no-go rule follows: if the break-even lift is undetectable, make the test bigger, longer or pooled, or make the call without it and say so."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Marketing Mix Modeling Without the Mystery: What It Answers and Whether You Are Ready",
           "level": "advanced",
           "objective": "Explain what a marketing mix model does, judge whether your data can support one, and question a model someone else built.",
-          "baseline": "Established practice: marketing mix modeling, a regression of sales on marketing spend and control variables over time, made more accessible by open-source tools such as Meta's Robyn and Google's Meridian.",
+          "baseline": "Established practice: marketing mix modeling, a regression of sales on marketing spend and control variables over time · Open-source modeling tools such as Meta's Robyn and Google's Meridian, which made the method widely accessible",
           "upgrade": "Adds a readiness checklist (length and granularity of history, real variation in spend, number of channels relative to data points, recorded promotions and price changes), a list of questions a model can and cannot answer, and an interrogation checklist for any model or vendor: out-of-sample accuracy, plausible effect sizes, and stability when the data window shifts."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Adstock and Saturation: Find the Spend Level Where the Next Dollar Stops Paying",
           "level": "advanced",
           "objective": "Read a response curve for marginal rather than average return and use it to decide where the next budget increment goes.",
-          "baseline": "Simon Broadbent — adstock, the carry-over of advertising's effect into later periods. Established practice: saturation or diminishing-returns curves relating spend to response.",
+          "baseline": "Simon Broadbent — adstock: the carry-over of advertising's effect into later periods · Established practice: saturation (diminishing-returns) curves relating spend to response",
           "upgrade": "Adds a reallocation rule based on marginal return: move budget in capped steps from channels whose next dollar earns less than break-even to those whose next dollar earns more. Includes a spreadsheet approximation of marginal CAC from your own history of spend changes for teams with no model."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Measure the Long Game: Give Brand Spending a Scorecard Short-Term Dashboards Cannot",
           "level": "advanced",
           "objective": "Set up a long-horizon scorecard so brand-building spend is judged on the right indicators over the right period.",
-          "baseline": "Les Binet and Peter Field — The Long and the Short of It: sales activation shows up quickly while brand-building effects accumulate over years, so short-term metrics systematically undervalue brand building.",
+          "baseline": "Les Binet and Peter Field — The Long and the Short of It: activation effects are fast and fade, brand effects build slowly and last · Les Binet and James Hankins — share of search as an indicator of brand demand",
           "upgrade": "Adds the measurement side only (brand tactics stay in brand-strategy): a scorecard of base sales trend without promotions, branded search and direct demand, Les Binet's share of search, and reliance on discounts, reviewed quarterly, with a rule that keeps brand spend from being judged on last-click results."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Triangulate Attribution, Experiments and MMM: Decide Which Method Wins Each Argument",
           "level": "advanced",
           "objective": "Assign each measurement method to the decisions it suits and resolve conflicts between them with a stated evidence hierarchy.",
-          "baseline": "Established practice: triangulation, using attribution, experiments and marketing mix modeling together because each covers the others' weaknesses.",
+          "baseline": "Established practice: triangulation, using attribution, experiments and marketing mix modeling together because each covers the others' weaknesses",
           "upgrade": "Adds a decision matrix (in-flight creative and bid choices to attribution, whether a channel is worth running to experiments, budget split and total to modeling and blended results), an evidence hierarchy for when they disagree, and a routine for calibrating models and attribution with experiment results so the team works from one reconciled set of numbers."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Right-Size Your Measurement: Pay for Certainty Only Where It Changes a Decision",
           "level": "advanced",
           "objective": "Decide which measurement investments are worth making at your current scale and plan what to add as spend grows.",
-          "baseline": "Douglas Hubbard — How to Measure Anything: measurement is a reduction in uncertainty, and its value depends on the decision it could change.",
+          "baseline": "Douglas Hubbard — How to Measure Anything: measurement is a reduction in uncertainty, valued by the decision it could change",
           "upgrade": "Adds a value-of-measurement worksheet (size of the decision, chance the measurement changes it, cost of measuring) and a staged roadmap: reconciled backend numbers and buyer surveys first, then holdouts, then geo tests, then mix modeling, each with the trigger conditions that justify moving up a stage."
         }
       ]

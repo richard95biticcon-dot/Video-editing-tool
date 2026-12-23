@@ -19,7 +19,7 @@
           "title": "The Algorithm Follows the Audience: Audit the Shelf Your Video Has to Win",
           "level": "beginner",
           "objective": "Explain how recommendations match videos to individual viewers and produce a shelf audit of the videos your target viewer is already being offered.",
-          "baseline": "YouTube's published guidance on its recommendation system, and Derral Eves in The YouTube Formula: the system follows the audience, looking for videos each viewer will choose and enjoy rather than looking for viewers for a given video.",
+          "baseline": "YouTube — published creator guidance on its recommendation system: recommendations are built around what each viewer chooses and enjoys · Derral Eves — The YouTube Formula: the system follows the audience",
           "upgrade": "Turns the principle into a tool. Because your video competes on one viewer's screen against a handful of other options, you run a shelf audit: collect the ten videos your target viewer is shown for your topic, note what each promises, and write the one reason a viewer would pick yours instead. Adds a translation table that converts each 'the algorithm is ignoring me' complaint into a viewer-behavior question you can check in analytics."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Click, Watch, Satisfy: Find the Weakest Link in Any Video",
           "level": "beginner",
           "objective": "Diagnose whether a video is limited by its click-through rate, its watch time or viewer satisfaction, and decide which one to fix first.",
-          "baseline": "MrBeast's packaging and retention principles from his public interviews: a video's reach comes down to whether people click (click-through rate) and how long they keep watching (average view duration).",
+          "baseline": "MrBeast — public interviews on packaging and retention: reach depends on click-through rate and average view duration · YouTube — published guidance on its recommendation system: viewer satisfaction is weighed alongside watch time",
           "upgrade": "Fixes a blind spot and adds a decision rule. Two numbers miss the third stage YouTube says it also weighs: whether the viewer was glad they watched and comes back. The lesson treats click, watch and satisfy as stages that multiply, shows how to compare each against your own channel's normal range rather than someone else's benchmark, and gives a rule for fixing the weakest stage first instead of polishing the strongest."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Define Your Viewer by What They Watch, Not by Their Age",
           "level": "beginner",
           "objective": "Write a one-page viewer profile built on viewing behavior and the job the viewer wants a video to do, and use it to accept or reject video ideas.",
-          "baseline": "Derral Eves in The YouTube Formula: define the specific viewer you are making videos for before you make them, because the system learns who your videos are for from who watches.",
+          "baseline": "Derral Eves — The YouTube Formula: define the specific viewer you make videos for · Clayton Christensen and co-authors — Competing Against Luck: the jobs-to-be-done theory",
           "upgrade": "Combines the viewer persona with Clayton Christensen's jobs-to-be-done idea. Demographic personas do not predict clicks, so the profile is rebuilt around watch context: what the viewer watched just before, what they are trying to get done, what they would watch instead, and when and on what screen they watch. Includes a fill-in template and a rule for using it as an idea filter."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Write a Channel Promise That Lets a Stranger Predict Your Next Video",
           "level": "beginner",
           "objective": "Write a one-sentence channel promise and test whether your existing videos and channel page actually keep it.",
-          "baseline": "Joe Pulizzi in Content Inc.: the content tilt, the specific angle where your knowledge meets an audience need that few others are serving.",
+          "baseline": "Joe Pulizzi — Content Inc.: the content tilt",
           "upgrade": "Turns the tilt into a YouTube-specific test. You write the promise as viewer, outcome and format, then run the next-video test: show a stranger your channel page for ten seconds and ask what the next upload will be about. Adds a rule for handling off-promise videos and names the metric that shows the promise is landing: the share of viewers who return for another video."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Build a Library, Not a Feed: Give Every Idea a Shelf-Life Tag",
           "level": "beginner",
           "objective": "Classify video ideas by how long demand for them lasts and set a deliberate mix of evergreen, seasonal and timely videos for your channel.",
-          "baseline": "Established practice: evergreen content, meaning topics whose demand does not expire keep attracting viewers long after they are published, while news-driven content peaks and fades.",
+          "baseline": "Established content marketing practice: evergreen content keeps attracting an audience long after publication, while news-driven content peaks and fades",
           "upgrade": "Makes the principle operational for video, where remaking is expensive. Every idea gets a shelf-life tag (evergreen, seasonal or spike), a target mix is chosen on purpose for the channel's goal, and scripting rules keep evergreen videos from dating themselves. Adds the measurement: the share of this month's views coming from videos more than 90 days old, and what to change when that share stays low."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Score the Idea Before You Film: A Five-Factor Go or No-Go Scorecard",
           "level": "beginner",
           "objective": "Score any video idea on five factors and make a go, rework or kill decision before committing production time.",
-          "baseline": "MrBeast and Paddy Galloway both teach that the idea, together with how it can be packaged, decides most of a video's outcome before production starts, so idea selection deserves far more time than most creators give it.",
+          "baseline": "MrBeast — public interviews on idea selection: the idea and its packaging decide most of a video's outcome · Paddy Galloway — channel strategy: spend far more time choosing ideas than most creators do",
           "upgrade": "Turns 'ideas matter most' into a scoring rubric: breadth of appeal, built-in curiosity, evidence of demand, fit with the channel promise, and your ability to deliver it well. Adds a kill threshold, a rule to generate at least twenty candidates for every one you produce, and a simple log comparing each idea's score with how the video later performed so the scorecard improves."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Outlier Research: Find Proven Demand Without Cloning Someone Else's Video",
           "level": "intermediate",
           "objective": "Find videos that far outperformed their own channel's normal results and extract the reusable element from each without copying it.",
-          "baseline": "Paddy Galloway's channel strategy work: study outliers, the videos that performed several times better than a channel's usual upload, because they reveal demand that has already been proven.",
+          "baseline": "Paddy Galloway — channel strategy: study outlier videos as evidence of proven demand",
           "upgrade": "Fixes three weaknesses in casual outlier hunting. Compare against the channel's median recent video rather than its average so one hit does not distort the baseline; search adjacent niches, where borrowed ideas are still fresh to your audience; and break each outlier into topic, angle, format and packaging so you borrow one element and supply the rest yourself. Includes a recency filter and a plain rule on where inspiration ends and copying begins."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Familiar Topic, Fresh Twist: Use the MAYA Principle to Make Ideas Click",
           "level": "beginner",
           "objective": "Take a proven topic and generate fresh versions of it using a menu of twists, then pick the one that stays easy to understand at a glance.",
-          "baseline": "Industrial designer Raymond Loewy's MAYA principle (most advanced yet acceptable), retold by Derek Thompson in Hit Makers: people are drawn to things that feel familiar with one surprising element.",
+          "baseline": "Raymond Loewy — the MAYA principle: most advanced yet acceptable · Derek Thompson — Hit Makers: the retelling of MAYA as familiarity plus surprise",
           "upgrade": "Turns MAYA into a working tool for video ideas: a twist menu (scale, constraint, time limit, head-to-head comparison, contrarian position, personal stakes) applied to a topic the audience already watches. Adds the one-twist rule, because two twists make an idea too strange to grasp from a title and thumbnail, and a quick test with three people from the target audience."
         },
         {
@@ -90,7 +90,7 @@
           "title": "CCN Fit: Check That an Idea Serves Core, Casual and New Viewers",
           "level": "intermediate",
           "objective": "Rate a video idea for its appeal to core, casual and new viewers and adjust the idea or its packaging when one group is left out.",
-          "baseline": "Paddy Galloway's CCN fit: the strongest video ideas appeal at the same time to a channel's core audience, its casual viewers and people who have never seen the channel.",
+          "baseline": "Paddy Galloway — channel strategy: CCN fit (core, casual, new)",
           "upgrade": "Adds a scoring method and stage-specific weighting the original leaves open. Each idea is scored 0 to 2 for core, casual and new; channels with little audience weight new viewers most, established channels set a floor for core so they do not hollow out their base. Shows how to check the result afterwards using the mix of new and returning viewers on the video."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Document, Don't Create - With a Question That Makes Strangers Care",
           "level": "beginner",
           "objective": "Turn real work you are already doing into a video idea with a clear premise, stakes and an ending.",
-          "baseline": "Gary Vaynerchuk's document, don't create: share the process of what you are actually doing instead of waiting until you can produce polished, original content.",
+          "baseline": "Gary Vaynerchuk — document, don't create",
           "upgrade": "Fixes the blind spot that shows up on YouTube specifically: followers will watch an update, but strangers choosing from a screen of options will not click on one. Every documented video gets a wrapper of one dramatic question, a deadline or constraint, and something at stake, written in a three-line premise template. Adds a rule for when plain documenting is enough (members, existing customers) and when it is not."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Package First: Write the Title and Thumbnail Brief Before You Script",
           "level": "intermediate",
           "objective": "Produce a one-page packaging brief for a video before scripting and use it to decide whether the video should be made at all.",
-          "baseline": "MrBeast's practice, described in his public interviews, of settling the title and thumbnail before a video is made, and not making videos that lack a strong one.",
+          "baseline": "MrBeast — public interviews: settle the title and thumbnail before making the video · Colin Bryar and Bill Carr — Working Backwards: write the press release before building the product",
           "upgrade": "Combines it with Amazon's working-backwards method (Colin Bryar and Bill Carr, Working Backwards), where the announcement is written before the product is built. The packaging brief holds ten candidate titles, three thumbnail sketches, the single promise the opening must keep, and the footage the thumbnail needs so it is captured during the shoot. Adds a kill rule for ideas that cannot produce a clear package."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Open a Curiosity Gap You Can Close: Clicks Without Clickbait",
           "level": "intermediate",
           "objective": "Write titles and thumbnails that create real curiosity and check that the video pays off exactly what they imply.",
-          "baseline": "George Loewenstein's information-gap theory of curiosity, popularized for communicators by Chip and Dan Heath in Made to Stick: curiosity arises when people notice a gap between what they know and what they want to know.",
+          "baseline": "George Loewenstein — the information-gap theory of curiosity · Chip and Dan Heath — Made to Stick: opening gaps in what an audience knows",
           "upgrade": "Adds an honesty test and a metric. A usable gap names something specific the viewer already knows and something specific they do not, and the video closes it in full; a gap that withholds the subject or implies an event that never happens is where curiosity becomes deception. The lesson pairs click-through rate with early retention and satisfaction signals to detect an over-promise, with a rule for rewriting the package when they diverge."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Titles That Work Beside a Thumbnail: Self-Interest, News and Curiosity",
           "level": "intermediate",
           "objective": "Write twenty title options for one video across three appeal types and choose the one that completes the thumbnail rather than repeating it.",
-          "baseline": "John Caples in Tested Advertising Methods: the headlines that pull best appeal to the reader's self-interest, deliver news, or arouse curiosity, and self-interest matters most.",
+          "baseline": "John Caples — Tested Advertising Methods: headlines that appeal to self-interest, news or curiosity",
           "upgrade": "Updates headline craft for a medium where the title is usually read after the image and may be cut short on small screens. Covers division of labor between title and thumbnail, putting the meaning-carrying words first, and the trade-off between searchable wording and curiosity wording. Includes a twenty-title drill and a four-question rubric for picking the winner."
         },
         {
@@ -137,7 +137,7 @@
           "title": "The One-Second Thumbnail: Story Appeal You Can Read on a Phone",
           "level": "intermediate",
           "objective": "Design a thumbnail concept with a single focal point and a visible question, and check it at small size next to competing videos.",
-          "baseline": "David Ogilvy in Ogilvy on Advertising: the images that work hardest have story appeal, making the viewer wonder what is going on.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: photographs with story appeal",
           "upgrade": "Turns story appeal into checks built for a small, crowded screen: the glance test (the idea is readable in about a second at phone size), a three-element limit, a rule that any text adds something the title does not say, and a mock-up placing your thumbnail among the real videos it will sit beside. Also states where the line is: the image must show something that is actually in the video."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Test Thumbnails and Titles Like a Scientist, Not a Gambler",
           "level": "intermediate",
           "objective": "Plan and read a packaging test on YouTube so that you learn something reusable instead of reacting to noise.",
-          "baseline": "Claude Hopkins in Scientific Advertising: settle advertising questions by measured tests rather than by opinion or argument.",
+          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions by measured tests · Ron Kohavi, Diane Tang and Ya Xu — Trustworthy Online Controlled Experiments: experiment discipline",
           "upgrade": "Combines Hopkins with the experiment discipline Ron Kohavi describes in Trustworthy Online Controlled Experiments, applied to the platform's built-in packaging tests. Test different concepts rather than small tweaks, decide the question before starting, do not stop early on a lead, and judge by watch time gained rather than clicks alone. Adds a protocol for channels with too little traffic to test, and a results log that turns each test into a packaging rule."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Confirm the Click: A Four-Line Intro That Stops the Early Drop",
           "level": "beginner",
           "objective": "Write a video opening that confirms the title's promise within seconds and gives the viewer a reason to stay to the end.",
-          "baseline": "MrBeast's retention principles from his public interviews: the opening of a video must immediately deliver on what the title and thumbnail promised, because the largest loss of viewers happens at the start.",
+          "baseline": "MrBeast — public interviews on retention: the opening must immediately deliver on the title and thumbnail",
           "upgrade": "Turns the principle into a four-line intro template any niche can use: confirm the promise, raise the stakes, show evidence the video will pay off, and open the first question. Lists what to cut (greetings, channel branding, backstory) and where it can go instead. Adds the measurement: the share of viewers still watching at thirty seconds, compared with your own recent videos."
         },
         {
@@ -168,7 +168,7 @@
           "title": "But and Therefore: Outline Videos So Every Section Pulls the Next",
           "level": "intermediate",
           "objective": "Rewrite a video outline so that each section is connected to the next by cause or conflict instead of a list of points.",
-          "baseline": "South Park creators Trey Parker and Matt Stone: if the beats of a story are linked by 'and then' the story is weak; they should be linked by 'but' or 'therefore'.",
+          "baseline": "Trey Parker and Matt Stone — talk to university students: beats joined by 'and then' are weak; join them with 'but' or 'therefore'",
           "upgrade": "Adapts a fiction rule to the tutorials, explainers and case studies most marketers make. Sections are rewritten as claims joined by but or therefore, list-style videos are given a rising order so each item raises the stakes, and a transition audit counts the 'and then' joins in a draft. Any section that cannot be connected is cut, moved, or saved for another video."
         },
         {
@@ -176,7 +176,7 @@
           "title": "The Loop Ledger: Plan Every Open Question and Its Payoff",
           "level": "intermediate",
           "objective": "Map the open questions in a script, schedule each payoff, and make sure a new question is open before the previous one closes.",
-          "baseline": "Alex Hormozi in $100M Leads: content has to hook attention, retain it, and reward it so the audience feels the time was well spent.",
+          "baseline": "Alex Hormozi — $100M Leads: content must hook attention, retain it and reward it",
           "upgrade": "Extends a three-part model built for any content into a planning tool for long videos, where one hook cannot carry ten or twenty minutes. The loop ledger is a table of every question the script raises, where it opens and where it pays off, with two rules: open the next loop before closing the current one, and close every loop you open. Flags the dishonest version, teasing a payoff that never arrives."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Edit for Emotion and Clarity, Not for Noise: Pacing That Holds Attention",
           "level": "intermediate",
           "objective": "Make pacing and editing decisions against a clear order of priorities and plan pattern changes at the points where attention usually sags.",
-          "baseline": "Film editor Walter Murch in In the Blink of an Eye: the Rule of Six, which ranks what a cut should serve and puts emotion first, then story, then rhythm, above technical continuity.",
+          "baseline": "Walter Murch — In the Blink of an Eye: the Rule of Six for deciding where to cut",
           "upgrade": "Updates Murch for a platform where heavy effects-driven editing became a habit and now tires many viewers. Every cut, zoom, sound effect and graphic must pass a purpose test (it serves emotion, understanding or rhythm) or it goes. Pattern changes such as a new location, a demonstration or a raised stake are planned in the script rather than added in the edit, and pace is matched to the audience and to viewing on larger screens."
         },
         {
@@ -192,7 +192,7 @@
           "title": "End on the Peak and Hand Off: Turn One View Into the Next",
           "level": "intermediate",
           "objective": "Script an ending that finishes at a high point and gives the viewer one specific reason to watch a particular next video.",
-          "baseline": "Daniel Kahneman's peak-end rule: people judge an experience largely by its most intense moment and by how it ended, not by the average of every moment.",
+          "baseline": "Daniel Kahneman — peak-end rule: experiences are remembered largely by their most intense moment and their ending",
           "upgrade": "Applies the rule to video endings, where recaps and long sign-offs signal that the value is over and viewers leave. The lesson replaces the outro with a final payoff followed by a two-sentence handoff that pitches one next video as the answer to a question this video raised. Adds the measurement: end-screen click rate and how many videos a viewer watches in a visit, and what to change when they stay flat."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Win Search First: Pick Questions a Small Channel Can Actually Rank For",
           "level": "intermediate",
           "objective": "Choose search-led video topics a small channel can realistically win and structure the video so the searcher gets the answer quickly.",
-          "baseline": "Sean Cannell and Benji Travis in YouTube Secrets: new channels gain early traction by making videos that answer the specific questions people type into YouTube search.",
+          "baseline": "Sean Cannell and Benji Travis — YouTube Secrets: answer the specific questions people type into YouTube search",
           "upgrade": "Adds a winnable-query test the original approach leaves to instinct: confirm the phrasing through search suggestions, then inspect the current results for age, depth and channel size to see whether a better answer has room. Pairs it with an answer-first structure and labelled sections so the searcher is satisfied fast, and tracks the share of views arriving from YouTube search to show whether the approach is working."
         },
         {
@@ -215,7 +215,7 @@
           "title": "One Topic, Two Videos: Translate a Search Idea Into a Browse Idea",
           "level": "intermediate",
           "objective": "Rework a search-style topic into a version that appeals to viewers who were not looking for it, and decide which version to make.",
-          "baseline": "Eugene Schwartz in Breakthrough Advertising: the stages of awareness, where the message must start from how aware the prospect already is of the problem and the solution.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the stages of awareness",
           "upgrade": "Applies awareness stages to YouTube's discovery surfaces. Search viewers already know their problem and want an answer; home-feed viewers were not looking and need a reason to care. A translation template turns one topic into both versions by changing the framing, title style and opening, and a decision rule picks between them based on channel size, how much search demand exists, and how long the search version will stay relevant."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Get Suggested: Make the Obvious Next Video After a Bigger One",
           "level": "intermediate",
           "objective": "Identify the larger videos your target viewer already watches and plan videos that are a natural next watch after them and after your own.",
-          "baseline": "YouTube's published guidance on suggested videos: the recommendations shown beside and after a video draw on how closely videos are related and on what viewers of that video tend to watch next.",
+          "baseline": "YouTube — published guidance on suggested videos: recommendations beside and after a video draw on how related videos are and what viewers of that video watch next",
           "upgrade": "Turns a description of the system into a planning tool. A neighbor map lists five established videos your viewer watches, the question each one leaves unanswered, and the video you could make to answer it. The same logic is applied inside your own channel through sequels and tightly related clusters. Adds the check: which specific videos are sending you suggested traffic, and whether they match the map."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Hero, Hub, Help for Small Channels: Build a Format Before a Blockbuster",
           "level": "intermediate",
           "objective": "Plan a channel's mix of help, hub and hero videos for its current size and define one repeatable format in a short format guide.",
-          "baseline": "Google and YouTube's Hero, Hub, Help framework for brand channels (first published as Hero, Hub, Hygiene): large tent-pole videos, regular series for subscribers, and always-on videos that answer what people search for.",
+          "baseline": "Google and YouTube — Hero, Hub, Help framework for brand channels (first published as Hero, Hub, Hygiene)",
           "upgrade": "Fixes the way the framework misleads small channels and small businesses, who copy the hero layer first. The order is reversed: help videos, then one hub format, with hero videos only once an audience exists to launch them. Adds a one-page format guide separating what stays fixed from what changes each episode, and a rule that a format becomes a series only after three episodes beat the channel's median video."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Expand Without Confusing Your Audience: The Adjacent-Topic Probe",
           "level": "advanced",
           "objective": "Decide whether a new topic belongs on your existing channel by testing it with a small, planned set of videos and reading how returning viewers respond.",
-          "baseline": "Geoffrey Moore in Crossing the Chasm: win a narrow beachhead segment first, then expand into adjacent segments that share needs and references with the one you already hold.",
+          "baseline": "Geoffrey Moore — Crossing the Chasm: win a beachhead segment, then expand into adjacent segments that share needs and references",
           "upgrade": "Combines Moore's adjacency logic with how recommendations learn a channel's audience. The adjacency test asks whether the new topic shares the same viewer, not just the same creator. A three-video probe is then judged on returning-viewer response and on whether the new viewers go on to watch older videos. Ends with a decision rule for three outcomes: fold the topic in, keep it occasional, or give it a separate channel."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Find the Bottleneck in Your Video Pipeline and Set a Pace You Can Keep",
           "level": "intermediate",
           "objective": "Map your production stages, identify the one that limits output, and set an upload schedule based on that constraint.",
-          "baseline": "Eliyahu Goldratt in The Goal: the theory of constraints, where a system's output is set by its single tightest bottleneck and improving anything else changes little.",
+          "baseline": "Eliyahu Goldratt — The Goal: the theory of constraints",
           "upgrade": "Applies the theory to a video pipeline of idea, packaging, script, shoot, edit, publish and review. You log hours and waiting time per stage for three videos, find the constraint, and set cadence by what that stage can sustain rather than by an arbitrary posting rule. Adds a limit on unfinished videos in progress and a warning sign that quality, not quantity, has become the real constraint."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Fix Retention on Paper: Run a Script Review Before You Shoot",
           "level": "intermediate",
           "objective": "Run a structured review of a script or outline that finds the points where viewers would leave before any filming is done.",
-          "baseline": "Ed Catmull in Creativity, Inc.: Pixar's Braintrust, where early versions of a film are shown to candid peers because every project starts out weak and improves through honest notes.",
+          "baseline": "Ed Catmull — Creativity, Inc.: the Pixar Braintrust",
           "upgrade": "Scales the Braintrust down to a solo creator or small team with a read-aloud review: one or two people hear the script and mark the exact line where they would click away, where they got confused, and where the promise was paid off. Notes describe problems rather than prescribe fixes, the author decides, and a short rubric keeps the review to thirty minutes. The cheapest retention fix is the one made before shooting."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Good-Enough Production: Sound, Light and Framing Standards That Matter",
           "level": "beginner",
           "objective": "Set a minimum production standard for your videos and decide in what order, and on what evidence, to upgrade equipment.",
-          "baseline": "Established practice among video producers: viewers forgive an imperfect picture far sooner than unclear sound, and clear audio and lighting matter more than an expensive camera.",
+          "baseline": "Established practice among video producers: clear audio and lighting matter more than an expensive camera",
           "upgrade": "Turns the rule of thumb into a checklist and a spending rule. The minimum standard covers intelligible voice, a lit and uncluttered subject, steady framing, and on-screen text or screen recordings that are legible on a phone. Equipment is upgraded only when a production flaw shows up as evidence, in viewer comments or as a drop at the same kind of moment across videos, and in a fixed order starting with sound."
         },
         {
@@ -278,7 +278,7 @@
           "title": "The Publish Checklist: Never Waste a Good Video on a Sloppy Upload",
           "level": "intermediate",
           "objective": "Build and use a short publish checklist that catches the upload errors that cost views, leads and trust.",
-          "baseline": "Atul Gawande in The Checklist Manifesto: short checklists at defined pause points prevent skilled people from skipping routine but critical steps.",
+          "baseline": "Atul Gawande — The Checklist Manifesto: short checklists at defined pause points",
           "upgrade": "Builds a YouTube-specific checklist with two pause points, before upload and after the video is live. It covers the items that are easy to forget and costly to miss: the opening lines of the description, labelled sections, captions, end screen and next-video link, playlist, pinned comment with the call to action, working links, and any required disclosures. Kept under fifteen items and revised whenever a new mistake slips through."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Hand Off Editing Without Losing Your Style: The Brief and the Style Guide",
           "level": "intermediate",
           "objective": "Write an editing brief and a one-page style guide that let another person edit your videos to your standard with limited revision rounds.",
-          "baseline": "Michael Gerber in The E-Myth Revisited: build documented systems so the business does not depend on the owner personally doing every piece of technical work.",
+          "baseline": "Michael Gerber — The E-Myth Revisited: documented systems so the business does not depend on the owner doing the technical work",
           "upgrade": "Makes the systems idea specific to video. A per-video editing brief states the promise, the moments that must land and reference examples; a standing style guide covers pacing, graphics, music and what never to do. Feedback is given as timestamped notes capped at two rounds. Adds a delegation order: hand off editing and upload tasks first, and keep idea selection and packaging decisions with the person who owns the channel's results."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Read the Retention Graph: Turn Every Dip and Spike Into a Script Rule",
           "level": "intermediate",
           "objective": "Annotate a video's audience retention graph with likely causes and convert the findings into rules for the next script.",
-          "baseline": "YouTube's own guidance on the audience retention report: the curve shows where viewers leave, skip ahead or rewatch, and its typical shapes point to strong intros, lost interest or standout moments.",
+          "baseline": "YouTube Help and Creator guidance: the audience retention report and its typical curve shapes",
           "upgrade": "Adds a diagnostic method the report does not supply. Each drop, dip, flat stretch and spike is matched to the exact line of the script and given a cause code such as promise mismatch, slow setup, tangent, payoff delivered too early, or rewatched demonstration. Comparison is made against your own videos of similar length, never across channels, and each cause code becomes a standing rule added to your script template."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Read Click-Through Rate in Context: The Four-Box Video Diagnosis",
           "level": "advanced",
           "objective": "Interpret click-through rate alongside impressions, traffic source and view duration, and decide whether a video has a packaging, content or audience problem.",
-          "baseline": "YouTube's guidance on impressions click-through rate: the rate naturally falls as a video is shown to wider audiences beyond a channel's regular viewers, so it has to be read together with impressions.",
+          "baseline": "YouTube Help: guidance on impressions and impressions click-through rate",
           "upgrade": "Turns the caveat into a decision tool. Click-through rate and view duration are each rated against your channel's normal range and read by traffic source, giving four boxes: packaging problem, content problem, wrong audience, or a winner worth repeating. Each box has a prescribed next action, which stops the common errors of rewriting a title that was working or blaming a thumbnail for a video shown to the wrong viewers."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Segment Your Viewers: Find the Gateway Videos That Bring People Back",
           "level": "advanced",
           "objective": "Split channel data into meaningful viewer segments and identify which videos turn first-time viewers into returning ones.",
-          "baseline": "Avinash Kaushik in Web Analytics 2.0: totals and averages hide what is really happening, and insight comes from segmenting the data.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0: aggregate data hides the truth and insight comes from segmentation",
           "upgrade": "Specifies which segments matter on YouTube and what to ask of each: new versus returning viewers, traffic source, and subscribed versus not. The lesson then defines gateway videos, the uploads that introduce new viewers who go on to watch more, as distinct from videos that attract one-time views. Adds a monthly review question for each segment and a rule to make more of what creates returning viewers, not just what gets the most views."
         },
         {
@@ -325,7 +325,7 @@
           "title": "The Prediction Log: Review Every Upload Without Fooling Yourself",
           "level": "advanced",
           "objective": "Run a consistent post-publish review at fixed checkpoints, starting from a prediction written before the video went live.",
-          "baseline": "Derral Eves in The YouTube Formula: treat every upload as a source of data and use what it shows about viewer behavior to adjust the next video.",
+          "baseline": "Derral Eves — The YouTube Formula: treat each upload as data about viewer behavior and adjust the next video · Established practice in science and forecasting: state the hypothesis before seeing the result",
           "upgrade": "Fixes the weakness of after-the-fact analysis, where any result can be explained with a convincing story. Before publishing you record what you changed and what you expect to happen; you then review at three fixed checkpoints, roughly two days, one week and four weeks, against that prediction. Adds a rule of one deliberate change per video so the cause of a result can be identified, and a running list of lessons confirmed more than once."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Measure Satisfaction, Not Just Watch Time: A Proxy Scorecard",
           "level": "advanced",
           "objective": "Assess whether viewers valued a video using the signals available to a creator, and avoid chasing watch time in ways that damage trust.",
-          "baseline": "YouTube's published account of its recommendation system (Christos Goodrow, On YouTube's Recommendation System): the system moved from optimizing clicks to watch time and then to valued watch time, informed by viewer satisfaction surveys.",
+          "baseline": "Cristos Goodrow, YouTube — On YouTube's Recommendation System: from clicks to watch time to valued watch time informed by satisfaction surveys",
           "upgrade": "Creators cannot see survey results, so the lesson builds a proxy scorecard from what they can see: returning viewers, likes and shares relative to the channel's norm, what comments actually say when coded into a few categories, clicks to a next video, and subscribers gained per view. Includes a rule against padding videos to lengthen them, and an action for each weak signal."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "From Viewer to Subscriber You Own: One Call to Action Per Video",
           "level": "advanced",
           "objective": "Design a single, well-placed call to action for a video that moves viewers to an email list or other owned channel, and track it honestly.",
-          "baseline": "Russell Brunson in DotCom Secrets and Traffic Secrets: the goal of traffic you earn or control is to turn it into traffic you own, such as an email list.",
+          "baseline": "Russell Brunson — DotCom Secrets and Traffic Secrets: turn traffic you earn or control into traffic you own",
           "upgrade": "Makes the handoff native to YouTube. Each video gets one call to action, offered as the next step of that specific video, spoken at a high point of value rather than only at the end where few viewers remain, and repeated in the description's opening lines and a pinned comment. Adds measurement that admits its limits: tagged links plus asking new subscribers and buyers how they found you, because many viewers convert later by another route."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Build a Sales Library: Low-View Videos That Shorten the Sale",
           "level": "advanced",
           "objective": "Plan a set of videos that answer buyers' pre-purchase questions and put them to work in sales conversations and follow-up.",
-          "baseline": "Marcus Sheridan in They Ask, You Answer and The Visual Sale: the Selling 7, a set of video types such as cost, fit and frequently asked question videos that answer what buyers need to know before they buy.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer and The Visual Sale: the Selling 7 video types and assignment selling",
           "upgrade": "Fixes the mismatch between these videos and channel-growth advice: they will rarely earn many views and should not be judged that way. The lesson organizes them as a separate sales library in playlists, with a rule for what stays out of the main upload feed, a system for sending the right video before and after sales conversations, and a measure based on use in deals and effect on sales questions rather than view counts."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Revenue Per Thousand Views: Choose the Monetization Path That Fits",
           "level": "advanced",
           "objective": "Calculate what a thousand views is worth to you by revenue stream and choose where to focus based on audience size and buyer intent.",
-          "baseline": "Kevin Kelly's 1,000 True Fans: a creator does not need a mass audience, only a modest number of people who value the work enough to pay for it directly.",
+          "baseline": "Kevin Kelly — 1,000 True Fans: a modest number of direct supporters can sustain a creator",
           "upgrade": "Adds the arithmetic that turns the essay into a decision. You estimate revenue per thousand views separately for platform ads, sponsorships, affiliate links and your own products or services, which shows why a small channel with high buyer intent can out-earn a large entertainment channel. Includes rules for sponsorships: only products you would recommend unpaid, priced from your typical views rather than subscriber count, and always clearly disclosed."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Audit the Back Catalog: Remake Winners and Repackage Sleepers",
           "level": "advanced",
           "objective": "Run a quarterly audit that sorts existing videos into groups and assigns each group a specific action to increase the library's value.",
-          "baseline": "Perry Marshall in 80/20 Sales and Marketing: a small share of inputs produces most of the results, and the same pattern repeats inside the top group.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: a few inputs produce most results, and the pattern repeats inside the top group",
           "upgrade": "Applies 80/20 to a video library as a recurring audit. Videos are sorted into compounding, decaying, sleeper (strong retention but weak clicks) and dead. Winners earn sequels and updated remakes, sleepers get a new title and thumbnail, and high-traffic older videos have their descriptions, pinned comments and end screens pointed at current offers. Tracks the share of views and leads coming from older videos over time."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Use AI in Your Video Workflow Without Making the Same Video as Everyone",
           "level": "advanced",
           "objective": "Decide which parts of the video workflow to hand to AI tools, which to keep human, and how to check the result before it is published.",
-          "baseline": "Ethan Mollick in Co-Intelligence: bring AI into your work as a collaborator and stay the human in the loop who checks and directs it.",
+          "baseline": "Ethan Mollick — Co-Intelligence: invite AI into your work and remain the human in the loop",
           "upgrade": "Makes the advice specific to long-form video with a task map. AI is assigned to research gathering, critiquing a script for weak sections, captions, translation and rough cuts; idea choice, point of view, on-camera delivery and final packaging stay human, because those are where channels using the same tools converge on the same video. Adds a fact-check step, a sameness test against competing videos, and a reminder to follow the platform's current rules on disclosing realistic synthetic media."
         }
       ]

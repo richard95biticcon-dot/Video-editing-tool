@@ -19,7 +19,7 @@
           "title": "Hopkins's Salesmanship Standard: Audit Any Ad the Way You Would Judge a Salesperson",
           "level": "beginner",
           "objective": "Score any ad, email or post against the standard you would hold a paid salesperson to, and decide whether to keep, fix or cut it.",
-          "baseline": "Claude Hopkins — Scientific Advertising: advertising is salesmanship multiplied, so it should be judged the way a salesperson is judged, by its cost and the sales it produces, not by how clever or admired it is.",
+          "baseline": "Claude Hopkins — Scientific Advertising: advertising is salesmanship multiplied and should be judged like a salesperson",
           "upgrade": "Turns the principle into a five-question salesperson audit (who is it talking to, what does it promise, what proves it, what should the reader do next, what does a response cost) with a keep / fix / cut rule, and adds a separate rule for assets such as organic content that cannot be tied to a single sale, so the standard is applied without pretending everything is trackable."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Hopkins Test Campaign: Settle Marketing Arguments Cheaply Before You Scale",
           "level": "beginner",
           "objective": "Design a small, keyed test that answers one marketing question, with scale and stop thresholds agreed before real budget is committed.",
-          "baseline": "Claude Hopkins — Scientific Advertising and My Life in Advertising: keyed coupons traced every reply to the ad that produced it, and small test campaigns in a few towns answered questions cheaply before a wider rollout.",
+          "baseline": "Claude Hopkins — Scientific Advertising: test campaigns and keyed returns · Claude Hopkins — My Life in Advertising: small local tests before wider rollout",
           "upgrade": "Adds a one-page test sheet (one question, one key per variant, a minimum response count before anyone reads the result, scale and kill thresholds written in advance) and rebuilds keying for privacy-limited tracking with unique codes, dedicated pages and a how-did-you-hear-about-us question, plus a rule for what to trust when those keys disagree with the ad platform's report."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Reason-Why Copy: Turn the Ordinary Way You Work Into Proof Nobody Else Is Telling",
           "level": "beginner",
           "objective": "Mine your own process for specific, checkable facts and turn them into reason-why claims a skeptical buyer can verify.",
-          "baseline": "Claude Hopkins — My Life in Advertising and Scientific Advertising: his Schlitz campaign described purification steps every brewer used but none had explained, an approach later writers call the preemptive claim, and he argued that specific facts persuade where generalities are ignored.",
+          "baseline": "Claude Hopkins — My Life in Advertising: the Schlitz campaign built on describing standard brewing steps · Claude Hopkins — Scientific Advertising: specific facts persuade where generalities are ignored",
           "upgrade": "Fixes where the preemptive claim now fails: rivals can copy a claim within days and buyers can check it in seconds. Adds a process-inventory template and a three-part test (true, specific, checkable by the buyer), and shows the process as evidence, such as footage, numbers and documents, instead of only asserting it."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Offer Service First: Hopkins's Sampling Logic and the Math That Makes a Free Trial Pay",
           "level": "beginner",
           "objective": "Decide whether a sample, trial or free first step will pay for itself, and set it up so that only interested people take it.",
-          "baseline": "Claude Hopkins — Scientific Advertising (the chapters on offering service and on the use of samples): the best ads offer something the reader wants rather than asking for a sale, and samples should go only to interested people who ask for them, because the product itself is the best salesperson.",
+          "baseline": "Claude Hopkins — Scientific Advertising: the chapters on offering service and on the use of samples",
           "upgrade": "Adds the trial-economics formula Hopkins applied by instinct (cost per requested sample, sample-to-buyer rate and first-order margin compared with what you can afford to pay for a customer) and a friction rule for digital trials, where a free sample costs almost nothing to request: when to add a small ask to qualify, and which activation metric shows the sample is doing the selling."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Where Hopkins Runs Out: Keep His Discipline Without Starving What Coupons Cannot Count",
           "level": "intermediate",
           "objective": "Hold response marketing to Hopkins's standard while protecting the slower work that makes future buyers easier to win.",
-          "baseline": "Claude Hopkins — Scientific Advertising: only traced results count, and advertising that cannot be measured by direct returns is guesswork to be avoided.",
+          "baseline": "Claude Hopkins — Scientific Advertising: only traced results count · Les Binet and Peter Field — The Long and the Short of It: short-term activation and long-term brand building work differently",
           "upgrade": "Names the blind spot (traced response captures people ready to buy now and misses the memory that makes future buyers easier to win) and combines Hopkins with Les Binet and Peter Field's The Long and the Short of It: a two-ledger rule that holds response spending to Hopkins's standard, judges memory-building work on longer-window signals, and sets the split by business stage instead of by ideology."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Caples's First Law: Find the Winning Appeal Before You Polish a Single Sentence",
           "level": "beginner",
           "objective": "List the candidate appeals for an offer and run a cheap first-round test that finds the strongest before investing in full creative.",
-          "baseline": "John Caples — Tested Advertising Methods: the appeal an ad is built on matters far more than its wording, and the only reliable way to find the right appeal is to test several against each other.",
+          "baseline": "John Caples — Tested Advertising Methods: the appeal matters more than the wording, and only testing finds the right one",
           "upgrade": "Adds an appeal inventory (every reason someone might buy, written in buyer language) and a two-round protocol that tests four to six appeals cheaply as headline-level variants before any long copy is written, with a rule for keeping appeal tests separate from wording tests so you know what actually caused the win."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Self-Interest, News, Curiosity: Caples's Headline Hierarchy as a Scorecard You Can Use Today",
           "level": "beginner",
           "objective": "Score a headline on Caples's three qualities plus believability, and rewrite any headline that falls below the shipping score.",
-          "baseline": "John Caples — Tested Advertising Methods: the most effective headlines appeal to the reader's self-interest, the next best give news, and curiosity works reliably only when combined with one of the other two.",
+          "baseline": "John Caples — Tested Advertising Methods: self-interest headlines work best, news next, and curiosity only when joined to one of the other two",
           "upgrade": "Turns the hierarchy into a scorecard (zero to two points each for self-interest, news and curiosity) and adds a fourth line Caples's readers needed less than yours do: believability. Includes a minimum shipping score and a rewrite rule for curiosity-only headlines, which clickbait-weary audiences now punish."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Inside 'They Laughed When I Sat Down at the Piano': The Story Ad and Its Honest Modern Form",
           "level": "beginner",
           "objective": "Break a story-led ad into its beats and write an honest version for a short video, creator post or email.",
-          "baseline": "John Caples — his 1926 advertisement for the U.S. School of Music, 'They Laughed When I Sat Down at the Piano': a first-person story of doubt, surprise and social vindication that carries the reader into the offer.",
+          "baseline": "John Caples — the mid-1920s U.S. School of Music advertisement, They Laughed When I Sat Down at the Piano",
           "upgrade": "Extracts the four beats (doubt, reveal, how it happened, offer) as a template for short video, creator and email formats, adds the proof beat that today's skeptical viewer requires more than the original's readers did, and draws the honesty line: the story must be a real customer's, used with permission, or be clearly labelled as an illustration."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Build a Tested-Learnings Log: Caples's Habit of Making Every Ad Teach the Next One",
           "level": "beginner",
           "objective": "Set up a simple log that turns each campaign into a recorded, reusable lesson and stops old results hardening into superstition.",
-          "baseline": "John Caples — Tested Advertising Methods: treat every advertisement as a test, key the responses, compare one version against another, and accumulate what the results teach instead of relying on opinion.",
+          "baseline": "John Caples — Tested Advertising Methods: treat every advertisement as a test and accumulate what the results teach",
           "upgrade": "Adds the record as a template: hypothesis, variable changed, audience, result, confidence and context. Includes a replicate-before-it-becomes-a-rule requirement and triggers that retire a learning when the offer, audience or platform changes, so the log stays evidence and does not become folklore."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Where Caples Needs an Update: When the Headline That Wins the Click Loses the Sale",
           "level": "intermediate",
           "objective": "Judge headline tests on the outcome Caples cared about, sales, when your tools report clicks and engagement.",
-          "baseline": "John Caples — Tested Advertising Methods: judge a headline by the coupons and orders it brings in, counted through keyed and split-run tests, never by how much people say they like it.",
+          "baseline": "John Caples — Tested Advertising Methods: judge a headline by the orders it brings in through keyed and split-run tests",
           "upgrade": "Fixes a gap that opened after Caples: platforms now report and optimize for clicks and engagement, which are not the orders he counted. Adds a downstream scoring rule (judge each headline on qualified leads or revenue per thousand impressions) and a promise-match check between headline and landing content that catches click-winners before they waste budget."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Ogilvy's Chain: Homework, Positioning, Promise, Big Idea and Brand Image on One Brief",
           "level": "intermediate",
           "objective": "Write a one-page campaign brief that forces each of Ogilvy's decisions in order and shows which one is weakest.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising and Confessions of an Advertising Man: campaigns that sell come from a sequence of decisions (study the product and buyer, decide the positioning, choose the promise, find a big idea, protect the brand image) made before execution, with direct response as the discipline that keeps it honest.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: do your homework, positioning, brand image and the big idea as decisions made before execution · David Ogilvy — Confessions of an Advertising Man: the promise as the core of an advertisement, and direct response as the test of what sells",
           "upgrade": "Turns Ogilvy's scattered advice into a one-page campaign brief with a gate at each link, plus a weakest-link diagnostic that tells you which decision to revisit when a campaign underperforms, instead of rewriting the execution yet again."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Do Your Homework: Ogilvy's Research Habit Rebuilt as a Five-Day Sprint and a Fact Bank",
           "level": "intermediate",
           "objective": "Run a time-boxed research sprint and build a fact bank of sourced, usable material before writing any campaign.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: study the product, the consumer and competitors' advertising before writing a word; his best-known Rolls-Royce advertisement came out of weeks of reading about the car.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: study the product, the consumer and competitors' advertising before writing · David Ogilvy — his Rolls-Royce advertisement, built on a factual detail found during weeks of reading about the car",
           "upgrade": "Compresses the habit into a five-day sprint across five sources (product, customers, competitors' ads, reviews, sales conversations) that fills a reusable fact bank. Adds a rule for AI-assisted research (AI may summarize, but every fact that reaches an ad must trace to a primary source) and a stop rule so homework does not become procrastination."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Is It a Big Idea? Ogilvy's Five Questions Turned Into a Go / No-Go Filter",
           "level": "intermediate",
           "objective": "Score a campaign concept against a big-idea filter and decide whether to build on it, improve it or drop it.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: five questions for recognizing a big idea, including whether it is unique, whether it fits the strategy perfectly and whether it could run for thirty years.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: five questions for recognizing a big idea",
           "upgrade": "Converts the questions into a scored filter and fixes the two that break for small brands in fast feeds: the thirty-year test becomes a stretch test (can the idea produce twenty executions across formats and still be recognizably itself?), and gut reaction is backed by a cheap pre-test with a pass threshold set in advance."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Every Ad Builds the Brand Image: Ogilvy's Consistency Rule as a Personality Brief",
           "level": "intermediate",
           "objective": "Define a brand personality and a recurring device, then audit recent ads for whether they are building one image or several.",
-          "baseline": "David Ogilvy — Confessions of an Advertising Man and his 1955 speech on the image and the brand: each advertisement is a contribution to the long-term personality of the brand, built by a consistent image and recurring devices with story appeal, such as the eyepatch in his Hathaway shirt campaign.",
+          "baseline": "David Ogilvy — Confessions of an Advertising Man and his 1955 speech on the image and the brand: every advertisement contributes to the long-term personality of the brand · David Ogilvy — the Hathaway shirt campaign: a recurring device (the eyepatch) with story appeal · Jenni Romaniuk — Building Distinctive Brand Assets: non-name brand elements judged on fame and uniqueness",
           "upgrade": "Combines Ogilvy's brand image with Jenni Romaniuk's work on distinctive brand assets: a personality brief (three traits, one recurring device, a short list of things the brand never does) and a quarterly consistency audit of recent ads, because a recognizable recurring device is one of the few things AI-generated sameness cannot supply for you."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Which of Ogilvy's Rules Still Hold? Sort Principles From Period Pieces Before You Obey Them",
           "level": "intermediate",
           "objective": "Classify any inherited marketing rule as a durable principle, a practice to re-test or a period piece, and design a quick re-test.",
-          "baseline": "David Ogilvy — Confessions of an Advertising Man and Ogilvy on Advertising: dozens of firm rules on headlines, layout, copy length and television drawn from research and direct-response results, some of which he revised himself when new evidence arrived, for example on humor.",
+          "baseline": "David Ogilvy — Confessions of an Advertising Man: firm rules for headlines, copy and layout drawn from research and mail-order results · David Ogilvy — Ogilvy on Advertising: the same rules restated, with some revised in light of later evidence, including his view of humor",
           "upgrade": "Adds a three-bin sort for any inherited rule (durable principle about people, practice tied to a medium that must be re-tested, period piece to drop) with a quick re-test protocol, so you copy Ogilvy's method of following evidence instead of freezing his print-era conclusions."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Channel, Don't Create: Choose the Dominant Desire With Schwartz's Three Dimensions",
           "level": "intermediate",
           "objective": "Score the desires your product could serve and choose the one to build a campaign on, using evidence instead of preference.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: copy cannot create desire, it can only channel an existing mass desire onto a product, and the desire to build on is chosen by its urgency, staying power and scope.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: copy channels an existing mass desire onto a product, and the desire is chosen by its urgency, staying power and scope",
           "upgrade": "Turns the three dimensions into a scoring sheet with an evidence source for each (what people already search for, spend on and complain about), adds a tie-break Schwartz left implicit (prefer the desire you hold the strongest proof for), and a rule for what to change when every candidate scores low: the market or the product, not the copy."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Schwartz's Three Questions: Desire, Awareness and Sophistication on One Strategy Sheet",
           "level": "intermediate",
           "objective": "Fill in a one-page strategy sheet per audience segment that tells you how a campaign for that segment should open.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the opening of any ad is determined by three questions: what mass desire drives the market, how aware the prospect is of the product and the problem, and how many similar claims the market has already heard.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the mass desire, the prospect's state of awareness and the market's sophistication decide how an ad should open",
           "upgrade": "Combines the three answers on a one-page sheet that outputs a recommended opening, and fixes the assumption of one uniform market: fill in a sheet per traffic source or segment, because a search visitor, a cold feed viewer and a newsletter reader sit at different awareness levels for the same product."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Inside the Body Copy: Schwartz's Seven Techniques as a Revision Checklist",
           "level": "advanced",
           "objective": "Revise a draft with seven diagnostic questions that find which of Schwartz's techniques is missing and where a line is crossed.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising, part two: seven techniques for strengthening desire and belief once the headline has done its job: intensification, identification, gradualization, redefinition, mechanization, concentration and camouflage.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising, part two: intensification, identification, gradualization, redefinition, mechanization, concentration and camouflage",
           "upgrade": "Turns seven dense chapters into a revision pass with one diagnostic question per technique and a symptom that tells you which is missing, and marks the line on the two that can cross it: concentration must compare fairly and accurately, and camouflage must never hide that the piece is an advertisement."
         },
         {
@@ -184,7 +184,7 @@
           "title": "When the Market Has Heard It All: Run a Claim-Saturation Audit Before You Write",
           "level": "intermediate",
           "objective": "Place a market on Schwartz's sophistication stages using a tally of real competitor claims, and choose the message type that fits.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: as a market hears more claims, effective advertising moves from the direct claim to the enlarged claim, then to a new mechanism, then to an elaborated mechanism, and finally to identification with the prospect.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the stages of market sophistication, from the direct claim to the enlarged claim, new mechanism, elaborated mechanism and identification",
           "upgrade": "Updates the stages for a market where claims and mechanisms are copied in weeks, not years: a claim-saturation audit (collect twenty competitor ads, tally each claim and mechanism) that places the market by evidence instead of guesswork, and a rule to lead with hard-to-copy proof and identification once mechanisms themselves have become noise."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Assemble, Don't Write: Schwartz's Working Method for Copy Built From the Market's Own Words",
           "level": "intermediate",
           "objective": "Build a tagged research file and assemble a first draft from it, then check how much of the draft traces back to real sources.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising and his talks on his own working method: copy is assembled from research into the product and the market's own language, not invented at the desk, and produced in short, timed, single-task work sessions.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising and his talks on his working method: copy is assembled from research into the product and the market's language, in short timed work sessions",
           "upgrade": "Adds an assembly workflow (a research file tagged by desire, objection and proof, then arranged into a draft), a rule that uses AI to sort and cluster the research but never to supply it, and a source-ratio check: the share of lines in a draft that trace back to something a real buyer said or a documented product fact."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Halbert's Order of Operations: Market and List First, Offer Second, Copy Last",
           "level": "intermediate",
           "objective": "Audit where campaign effort goes and pass a market-and-offer check before spending time on copy.",
-          "baseline": "Gary Halbert — The Boron Letters and his seminars: a starving crowd beats clever copy, so the first job is to find people who are already hungry and can be reached, before deciding what to say to them.",
+          "baseline": "Gary Halbert — The Boron Letters, his newsletter and his seminars: find a starving crowd before deciding what to say · Ed Mayer — the 40-40-20 rule of direct marketing: list, offer, creative",
           "upgrade": "Combines Halbert's starving crowd with Ed Mayer's 40-40-20 rule (list, offer, creative) into an effort audit: log where the hours on your last campaign went, compare that with what drives results, and pass a pre-flight check on market and offer before any copy is written. Adds the caveat Halbert skipped: obviously hungry crowds attract the most competitors, so the check includes how crowded the feeding ground already is."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Buyers Beat Browsers: Halbert's List Logic Rebuilt for CRMs and Custom Audiences",
           "level": "intermediate",
           "objective": "Rank your audiences by buying behavior and decide the order of spend and the message for each rung.",
-          "baseline": "Gary Halbert — The Boron Letters: the best prospects are people who have recently and repeatedly bought something similar, through the same channel you are using, so choosing a list by buying behavior outweighs demographics.",
+          "baseline": "Gary Halbert — The Boron Letters: choose lists by recent, repeated buying behavior, not demographics · Established direct-marketing practice: recency and frequency segmentation",
           "upgrade": "Translates mailing-list logic into a first-party audience ladder (recent repeat buyers, recent buyers, past buyers, engaged non-buyers, lookalikes, cold interest) that sets the order of spend and the message for each rung, with revenue per recipient by rung as the metric and a note on why owned buyer data matters more as third-party tracking weakens."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Get Into the A-Pile: Halbert's Open-First Principle for Inboxes, DMs and Feeds",
           "level": "intermediate",
           "objective": "Make a message read as personal and worth opening in any channel without misleading the person who receives it.",
-          "baseline": "Gary Halbert — The Boron Letters: people sort their mail into an A-pile of personal items that get opened and a B-pile of obvious advertising that gets thrown out, so the first job of any mailing is to land in the A-pile.",
+          "baseline": "Gary Halbert — The Boron Letters: mail is sorted into an A-pile and a B-pile, and the first job is to reach the A-pile",
           "upgrade": "Carries the principle to email, direct messages and feeds with a channel-by-channel checklist of what reads as personal, and draws the line Halbert's era left blurry: looking personal is fair, pretending to be something you are not (fake reply threads, false senders, disguised ads) is not. Adds complaint and unsubscribe rate as the guardrail metric beside opens and replies."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Halbert's Training Regimen: Turn Hand-Copying Great Ads Into Deliberate Practice",
           "level": "intermediate",
           "objective": "Set up a weekly practice loop that builds copy judgment faster than copying or reading alone.",
-          "baseline": "Gary Halbert — The Boron Letters and The Gary Halbert Letter: become a strong copywriter by copying proven ads out by hand, reading the classics, writing daily and keeping yourself physically and mentally fit for the work.",
+          "baseline": "Gary Halbert — The Boron Letters and The Gary Halbert Letter: copy proven ads by hand, read the classics, write daily, stay fit · Anders Ericsson and Robert Pool — Peak: deliberate practice needs specific goals and feedback · Benjamin Franklin — Autobiography: rebuilding essays from notes and comparing with the original",
           "upgrade": "Combines Halbert's regimen with Anders Ericsson's deliberate practice (Peak): copying alone plateaus because it has no feedback, so the lesson adds a four-step loop (copy, outline from memory, rewrite for your own product, compare against the original) and a weekly review, and points the practice at the skill AI drafting makes scarce: judging which draft is good."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Keep Halbert's Punch, Drop the Hype: An Edit Pass for Skeptical Readers",
           "level": "intermediate",
           "objective": "Edit a piece so it keeps a direct, one-to-one voice while every strong claim and urgency line survives a truth check.",
-          "baseline": "Gary Halbert — The Boron Letters and his sales letters: write as one person talking to another, in short plain sentences, with a dramatic attention-getter and strong urgency to act now.",
+          "baseline": "Gary Halbert — The Boron Letters and his sales letters: write as one person to another, in short plain sentences, with a strong opening and urgency",
           "upgrade": "Separates what still works (one-reader voice, plain words, momentum) from what now backfires (superlatives, manufactured urgency and exaggerated promises that skeptical buyers discount and regulators can challenge). Adds a three-step edit pass: replace each superlative with a checkable fact, apply a true-deadline test to every urgency line, and read the result aloud to one real person."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "The Kennedy Triangle as a Diagnosis: Find the Broken Corner Before You Fix Anything",
           "level": "intermediate",
           "objective": "Trace an underperforming campaign to message, market or media and change one corner at a time.",
-          "baseline": "Dan Kennedy — Magnetic Marketing: results come from the right message, delivered to the right market, through the right media, and a mismatch in any one of the three wastes the other two.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: the right message to the right market through the right media",
           "upgrade": "Turns the triangle from a slogan into a diagnostic: a symptom table that maps what you observe (no reach, attention without response, response from the wrong people) to the corner at fault, a fixed order for checking them (market, then message, then media), and a one-variable-at-a-time rule so the effect of a fix can be read."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Kennedy's No B.S. Rules as a Pre-Publish Checklist for Everything You Send",
           "level": "intermediate",
           "objective": "Check any piece of marketing against Kennedy's direct-marketing rules before it goes out, and fix what is missing.",
-          "baseline": "Dan Kennedy — No B.S. Direct Marketing: his rules for bringing direct-marketing discipline to any business, among them that there is always an offer, a reason to respond now, clear instructions, tracking and follow-up, and that results are the only judge.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: rules for bringing direct-marketing discipline to any business",
           "upgrade": "Converts the rules into a scored pre-publish checklist and fixes two places they misfire today: an honest-urgency test (a reason to respond now must be true and stay true) and a menu of soft offers for content where a hard pitch would cost trust, so the discipline survives in channels the rules were not written for."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Attract, Don't Chase: Kennedy's Magnetic Marketing When Free Information Is Everywhere",
           "level": "intermediate",
           "objective": "Design an attraction asset that makes the right prospects identify themselves and arrive already trusting your expertise.",
-          "baseline": "Dan Kennedy — Magnetic Marketing: instead of pursuing prospects, advertise an offer of useful information so the right people identify themselves and arrive already seeing you as the expert.",
+          "baseline": "Dan Kennedy — Magnetic Marketing: advertise an offer of useful information so the right prospects identify themselves",
           "upgrade": "Fixes what has eroded: when free reports are abundant and AI can produce one in minutes, information alone no longer signals expertise. Replaces the generic free report with proof-bearing assets (a diagnostic, original data, a teardown of the prospect's own situation), adds a would-they-pay-for-this test, and measures lead-to-conversation rate instead of opt-in count."
         },
         {
@@ -278,7 +278,7 @@
           "title": "The Most Dangerous Number Is One: Score Your Dependence Before It Hurts You",
           "level": "intermediate",
           "objective": "Measure how concentrated your leads and revenue are and decide whether to stay focused or build a second source.",
-          "baseline": "Dan Kennedy — the No B.S. series: one is the worst number in business, because depending on a single lead source, medium, client or product leaves you one change away from a crisis.",
+          "baseline": "Dan Kennedy — the No B.S. series: one is the most dangerous number in a business · Gabriel Weinberg and Justin Mares — Traction: the Bullseye approach of finding and focusing on one channel that works",
           "upgrade": "Adds a concentration scorecard (share of leads and revenue by source, platform, client and offer, with trigger thresholds) and resolves the tension with focus advice such as the Bullseye approach in Gabriel Weinberg and Justin Mares's Traction: a stage rule for when to stay concentrated on one working channel and when to build the second, so diversifying does not dilute a channel that is not yet working."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Where Kennedy's System Leaks: What to Offer the Buyers Who Are Not Ready to Respond Now",
           "level": "advanced",
           "objective": "Add a second track to a respond-now campaign so future buyers remember you, and measure it without misreading it as failure.",
-          "baseline": "Dan Kennedy — No B.S. Direct Marketing: every piece of marketing asks for a direct response now, and whatever brand-building happens is a welcome by-product, never something to pay for separately.",
+          "baseline": "Dan Kennedy — No B.S. Direct Marketing: every piece asks for a response now, and brand-building is a by-product · John Dawes — Ehrenberg-Bass Institute: the 95-5 rule, that most business buyers are out of market at any given time",
           "upgrade": "Names where this breaks: in categories people buy rarely, most future customers are not in the market at any given moment, the pattern John Dawes describes as the 95-5 rule. Adds a dual-track design (a respond-now offer for the in-market few and a low-commitment, memorable hand-raise for everyone else) and tracks time-lagged conversions so later buyers are not written off as non-responders."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Abraham's Three Ways to Grow: Find the Cheapest Ten Percent in Your Business",
           "level": "intermediate",
           "objective": "Model your business on Abraham's three growth levers and rank them by the cost and speed of a ten percent gain.",
-          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: a business grows in only three ways (more customers, a larger average transaction, more frequent purchases), and modest gains in all three multiply into a much larger total.",
+          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: the three ways to grow a business",
           "upgrade": "Turns the model into a sensitivity worksheet that estimates the cost, time to impact and risk of a ten percent gain on each lever and ranks them, and adds the check the simple multiplication hides: retention and contribution margin, so the plan does not multiply revenue that loses money."
         },
         {
@@ -309,7 +309,7 @@
           "title": "The Strategy of Preeminence: Audit Whether You Actually Act Like a Trusted Advisor",
           "level": "advanced",
           "objective": "Translate the trusted-advisor stance into specific behaviors, audit your business against them and track whether buyers notice.",
-          "baseline": "Jay Abraham — the Strategy of Preeminence: treat buyers as clients under your care rather than as customers, and advise them toward their best outcome even when that means a smaller sale or none.",
+          "baseline": "Jay Abraham — the Strategy of Preeminence: treat buyers as clients under your care and advise them toward their best outcome",
           "upgrade": "Moves preeminence from a posture to observable behavior with an audit of eight actions (for example, whether you tell people when not to buy and whether you recommend alternatives), and adds the measures that show whether it is real: repeat purchase rate, referral share and refund reasons. Also names how the idea gets abused as a sales script, and why buyers detect it."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Marginal Net Worth: Decide What You Can Truly Afford to Pay for a Customer",
           "level": "advanced",
           "objective": "Set an allowable acquisition cost that reflects customer value without betting cash you do not have on a forecast.",
-          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: work out what a customer is worth over the whole relationship, which he calls marginal net worth, then be willing to spend up to that, even breaking even on the first sale, to acquire them.",
+          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: the lifetime value, or marginal net worth, of a customer",
           "upgrade": "Fixes the way this idea sinks cash-poor businesses: lifetime value is a forecast, and bills are due now. Adds a rule to set allowable cost from realized contribution margin over a fixed window until cohorts mature, a payback-period ceiling tied to your cash runway, and a schedule for raising the limit as real data arrives."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Optimize Before You Acquire: Abraham's Hidden-Asset Audit for Growth Without More Ad Spend",
           "level": "advanced",
           "objective": "Inventory the underused assets in a business, score them and sequence the top three into a thirty-day plan.",
-          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: most businesses sit on underused assets such as dormant customers, unconverted leads, relationships and other firms' customer bases reachable through host-beneficiary arrangements, and should optimize and leverage these before buying new traffic.",
+          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: optimizing overlooked assets and host-beneficiary relationships",
           "upgrade": "Adds a hidden-asset inventory with a scoring rule (size of the asset, ease of activation, speed to cash) and a thirty-day sequencing plan that works the top three, plus the consent and relationship checks that Abraham's deal-making examples predate: who you are allowed to contact, and what a partner's audience was promised."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Funnel Vision: Borrow Proven Plays From Other Industries Without Cargo-Culting Them",
           "level": "advanced",
           "objective": "Find a practice that is standard in another industry, test whether it transfers to yours and pilot it safely.",
-          "baseline": "Jay Abraham — his teaching on replacing industry tunnel vision with what he calls funnel vision: the biggest breakthroughs often come from adapting a practice that is standard in one industry to another where nobody uses it.",
+          "baseline": "Jay Abraham — his teaching on replacing industry tunnel vision with funnel vision",
           "upgrade": "Adds the filter that borrowing needs: a transfer test with three questions (same buyer psychology, compatible unit economics, same constraint being solved) and a small pilot design with a success threshold, so you import the mechanism that made the play work and not just its surface."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Sugarman's Slippery Slide: Find and Fix the Exact Point Where People Stop Reading",
           "level": "intermediate",
           "objective": "Use retention data to locate where a page, video or email loses people and repair that point first.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: every element of an ad exists to get the first sentence read, the first sentence exists to get the second read, and seeds of curiosity keep the reader moving down a slippery slide to the offer.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the slippery slide and seeds of curiosity",
           "upgrade": "Adds the measurement Sugarman could only infer: a slide audit that uses scroll depth, video retention graphs and email click position to find the first steep drop, a diagnosis table for what usually causes a drop at each point, and a fix-one-drop-at-a-time routine that applies equally to pages, videos and emails."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Set the Stage: Sugarman's Buying Environment Across the Whole Path to Purchase",
           "level": "advanced",
           "objective": "Audit every step from ad to confirmation for whether its tone, proof and price signals fit the product being sold.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: before selling, create a buying environment suited to the product and bring the reader into agreement with you, so that the offer arrives in a setting where saying yes feels natural.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the buying environment and harmony with the reader",
           "upgrade": "Extends the idea from a single print ad to the full path a buyer now travels (ad, page, checkout, confirmation) with an environment-match audit that flags where tone, proof level and price expectation break, and adapts it to creator-led buying, where the environment belongs to someone else's feed and must be matched, not overwritten."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Admit the Flaw First: Sugarman's Honesty Principle and an Objection Ledger",
           "level": "advanced",
           "objective": "Choose which weaknesses and objections to raise yourself, where to raise them and how to resolve each one truthfully.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook and Triggers: raise the objection the reader is already thinking and resolve it, and treat candor about a product's drawbacks as one of the strongest ways to earn belief in everything else you say.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook and Triggers: raising and resolving objections, and honesty as a source of belief · Elliot Aronson — the pratfall effect: a blunder helps a competent person and hurts a mediocre one",
           "upgrade": "Combines Sugarman's practice with Elliot Aronson's pratfall effect to explain when admitting a weakness helps and when it hurts, then adds an objection ledger (objection, where it is raised, how it is resolved) and a selection rule: admit flaws the buyer will discover anyway and that do not defeat the product's core job, and never invent a harmless flaw as a tactic."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Bencivenga's Persuasion Equation: Audit Problem, Promise, Proof and Proposition for the Weak Link",
           "level": "advanced",
           "objective": "Score a campaign on Bencivenga's four terms, identify the weakest and match it to the metric that confirms the diagnosis.",
-          "baseline": "Gary Bencivenga — his Marketing Bullets: persuasion requires four things working together: an urgent problem, a unique promise, unquestionable proof and a user-friendly proposition.",
+          "baseline": "Gary Bencivenga — his persuasion equation: urgent problem, unique promise, unquestionable proof and user-friendly proposition",
           "upgrade": "Turns the equation into a weakest-link audit: score each term from one to five with evidence, treat the lowest as the bottleneck, and use a symptom map that ties each weak term to a metric (low engagement, clicks without sign-ups, checkout abandonment) so the diagnosis rests on data and not on taste."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Proof Is the Scarce Resource: Bencivenga's Belief-First Method When Claims Cost Nothing",
           "level": "advanced",
           "objective": "Rank the proof you hold by how hard it is to fake, pair every claim with proof and shrink any claim you cannot support.",
-          "baseline": "Gary Bencivenga — his Marketing Bullets and the Bencivenga 100 seminar: the buyer's lack of belief is the main obstacle in advertising, so proof deserves more effort than promise, and the bigger the claim, the stronger the proof it needs.",
+          "baseline": "Gary Bencivenga — Marketing Bullets and the Bencivenga 100 seminar: belief is the main obstacle, so proof deserves more effort than promise",
           "upgrade": "Updates the method for a market where AI makes bold claims and polished testimonials free to produce: a proof hierarchy ranked by how hard each type is to fake (live demonstration, third-party verification, named specifics, guarantees with a real cost to you), a claim-to-proof audit that pairs every claim with nearby proof, and a rule to shrink any claim you cannot prove."
         }
       ]

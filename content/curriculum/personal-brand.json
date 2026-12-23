@@ -19,7 +19,7 @@
           "title": "Your Brand Already Exists: Audit What People Actually Say About You",
           "level": "beginner",
           "objective": "Run a perception-gap audit that compares the reputation you intend with the one you have, and pick the first gap to close.",
-          "baseline": "Tom Peters — \"The Brand Called You\" (Fast Company, 1997): every professional is the head of their own brand and is responsible for managing it, whether they choose to or not.",
+          "baseline": "Tom Peters — The Brand Called You (Fast Company, 1997): every professional runs a brand and is responsible for managing it",
           "upgrade": "Peters says to manage the brand but not how to find out what it currently is. Adds a perception-gap audit: write your three intended words, collect three words from ten people who know your work, review what a stranger finds when they search your name, then tag each gap as missing, blurry or wrong and choose one to fix first."
         },
         {
@@ -27,7 +27,7 @@
           "title": "1,000 True Fans or 100? Calculate the Audience Your Business Really Needs",
           "level": "beginner",
           "objective": "Calculate the number of true fans your income goal requires and define a true fan by behavior you can count.",
-          "baseline": "Kevin Kelly — \"1,000 True Fans\" (2008): a creator can make a living from a modest number of fans who buy directly and buy nearly everything, without needing mass fame.",
+          "baseline": "Kevin Kelly — 1,000 True Fans (2008): a living from a modest number of direct, devoted buyers · Li Jin — 1,000 True Fans? Try 100 (2020): fewer fans paying more for a deeper result",
           "upgrade": "Combines Kelly with Li Jin's \"1,000 True Fans? Try 100\" (2020) into a calculator: income target divided by realistic yearly spend per fan gives your number, and the spend level dictates the kind of product you must sell. Fixes the common misreading that followers equal fans by defining a true fan through counted behavior such as a repeat purchase or a reply."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Beat the Fear of Being Seen with a Five-Rung Visibility Ladder",
           "level": "beginner",
           "objective": "Name the specific fear that stops you from publishing and climb a graded series of visibility steps instead of waiting for confidence.",
-          "baseline": "Steven Pressfield — The War of Art: Resistance is the internal force that shows up whenever you try to do work that matters, and it grows stronger the more important the work is to you.",
+          "baseline": "Steven Pressfield — The War of Art: Resistance, the inner force that opposes meaningful work · Established behavioral practice: graded exposure, approaching a feared situation in small ordered steps",
           "upgrade": "Pressfield names the enemy but mostly prescribes willpower. Adds a tool borrowed from graded exposure: a five-rung visibility ladder from private drafts to public opinions, with one small task per rung, plus a scoping rule that answers the \"who am I to say this\" fear by limiting every claim to what you have personally done or seen."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Document, Don't Create: Turn Your Learning into a Public Quest People Follow",
           "level": "beginner",
           "objective": "Start publishing before you are an expert by documenting a specific public quest and extracting one lesson from each update.",
-          "baseline": "Gary Vaynerchuk — Crushing It!: document your journey instead of waiting until you can create polished expert content; echoed by Austin Kleon — Show Your Work!, which argues for sharing process, not only finished products.",
+          "baseline": "Gary Vaynerchuk — Crushing It!: document your journey instead of waiting to create expert content · Austin Kleon — Show Your Work!: share your process, not only the finished product",
           "upgrade": "Fixes the blind spot that documentation without a through-line reads as a diary and builds no reputation. Adds a quest statement (a specific goal, a deadline and a reason a stranger should care), a rule that every update ends with a lesson the reader can use, and an honest proof label that separates what you tried from what you have proven."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Build a Personal Brand at Work Without Putting Your Job at Risk",
           "level": "beginner",
           "objective": "Design a personal brand that benefits you, your employer and your audience, and agree its boundaries before you publish.",
-          "baseline": "Seth Godin — Linchpin: the people who become indispensable bring judgment, generosity and emotional labor to their work rather than following instructions, and they ship.",
+          "baseline": "Seth Godin — Linchpin: becoming indispensable through judgment, generosity, emotional labor and shipping",
           "upgrade": "Linchpin explains why to become indispensable inside an organization but not how to be visible outside it safely. Adds a three-way-win test for every topic (useful to the audience, good for the employer, builds your name), a confidentiality and conflict checklist, and a short script for agreeing the ground rules with your manager."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Find Your Specific Knowledge: The Inventory That Reveals What Only You Can Teach",
           "level": "beginner",
           "objective": "Identify your specific knowledge from evidence in your own history and check that someone pays to solve the problem it applies to.",
-          "baseline": "Naval Ravikant — \"How to Get Rich (without getting lucky)\" (2018): specific knowledge is found by following genuine curiosity, feels like play to you while looking like work to others, and lets you escape competition through authenticity.",
+          "baseline": "Naval Ravikant — How to Get Rich (without getting lucky), 2018: specific knowledge",
           "upgrade": "Naval describes specific knowledge but gives no method for finding it. Adds a three-list inventory built from evidence rather than introspection (what people already ask you for, what you do unprompted, what you kept doing longer than made sense) and a demand check that the overlap maps to a problem people already spend money on."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Stack Your Skills into a Personal Monopoly Nobody Else Can Claim",
           "level": "beginner",
           "objective": "Combine two or three of your skills into a named intersection that is both rare and wanted.",
-          "baseline": "Scott Adams — How to Fail at Almost Everything and Still Win Big: the talent stack, where being good at several complementary skills beats being the best at one; and David Perell's idea of a personal monopoly built from an unusual combination of skills and interests.",
+          "baseline": "Scott Adams — How to Fail at Almost Everything and Still Win Big: the talent stack · David Perell — the personal monopoly",
           "upgrade": "Fixes the blind spot that a rare combination nobody needs is a hobby. Adds a stack grid that scores each pair of skills on rarity and on whether a real buyer wants the combination, plus a plain-language naming step so the intersection can be said in under ten words."
         },
         {
@@ -82,7 +82,7 @@
           "title": "You Are the Niche: Serve Your Past Self Without Building a Brand About Everything",
           "level": "beginner",
           "objective": "Define the past version of yourself you serve, the one transformation you lead them through, and how your other interests fit around it.",
-          "baseline": "Dan Koe — the one-person business and \"you are the niche\": build around your own interests and solve problems you have solved for yourself; and Rory Vaden's principle that you are best positioned to serve the person you once were.",
+          "baseline": "Dan Koe — the one-person business: you are the niche · Rory Vaden — you are best positioned to serve the person you once were",
           "upgrade": "Fixes two failure modes: a past self with no budget, and \"you are the niche\" turning into a brand about everything. Adds a past-self buyer test (a specific stage a few years behind you, a problem they already pay to solve, proof you crossed it) and a spine-and-flavor rule: one transformation is the spine, every other interest is flavor."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Write Five Spiky Points of View That Set You Apart from Consensus Content",
           "level": "intermediate",
           "objective": "Write and test five defensible beliefs about your field that a reasonable peer could disagree with.",
-          "baseline": "Wes Kao — the spiky point of view: a perspective others can disagree with, rooted in your experience and conviction, that teaches your audience something rather than restating the consensus.",
+          "baseline": "Wes Kao — the spiky point of view · Seth Godin — Tribes: people gather around a shared idea and someone willing to lead it",
           "upgrade": "Turns the idea into a five-test rubric (debatable, earned from experience, teaches, not contrarian for sport, defensible in a room of peers) and a belief ledger. Updates it for AI-generated sameness, where consensus summaries are free, and adds a line: oppose a practice or belief, never a person, so the stance attracts a tribe in Seth Godin's sense without outrage farming."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Write the One-Line Onliness Statement That Makes You Easy to Remember and Refer",
           "level": "intermediate",
           "objective": "Write a one-sentence statement of what you are the only one doing, and test it for proof and repeatability.",
-          "baseline": "Marty Neumeier — Zag: the onliness statement, which forces a brand to complete the sentence that it is the only one in its category that does a particular thing.",
+          "baseline": "Marty Neumeier — Zag: the onliness statement",
           "upgrade": "Applies a company tool to a person and adds what it lacks: a proof clause that makes the \"only\" checkable, a swap test (does it still read true with a competitor's name in it?) and a repeat test (can a stranger say it back after hearing it once?), so the line works in bios, introductions and referrals."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Build Your Attractive Character Sheet from True Material Only",
           "level": "intermediate",
           "objective": "Draft a one-page character sheet covering backstory, parables, flaws and polarity using only material that is true and relevant to your buyer.",
-          "baseline": "Russell Brunson — DotCom Secrets: the Attractive Character, built from four elements: a backstory, parables, character flaws and polarity.",
+          "baseline": "Russell Brunson — DotCom Secrets: the Attractive Character and its four elements",
           "upgrade": "Fixes the risk that an engineered character feels manufactured to skeptical audiences. Adds a filter every element must pass (true, relevant to the buyer's problem, repeatable without embellishment) and a one-page character sheet template, with a clear line against inventing flaws or dramatizing a backstory."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Leader, Adventurer, Reporter or Reluctant Hero: Pick the Identity Your Proof Supports",
           "level": "intermediate",
           "objective": "Choose the public identity that matches your current level of proof and set the trigger for moving to the next one.",
-          "baseline": "Russell Brunson — DotCom Secrets: the Attractive Character takes one of four identities: the leader, the adventurer or crusader, the reporter or evangelist, or the reluctant hero.",
+          "baseline": "Russell Brunson — DotCom Secrets: the four identities of the Attractive Character",
           "upgrade": "Brunson presents the identities as a choice of style. Adds a decision rule based on evidence: no results yet points to reporter or adventurer, your own results to reluctant hero, repeatable results for others to leader. Includes a written migration trigger so the identity is upgraded when the proof arrives, not before, which prevents overclaiming."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Share Flaws That Build Trust: A Three-Question Filter for Vulnerability",
           "level": "intermediate",
           "objective": "Decide which personal struggles to share publicly, and which to keep private, using a repeatable filter.",
-          "baseline": "Brené Brown — Daring Greatly: vulnerability builds connection, but it depends on boundaries and trust, and oversharing is not the same thing as vulnerability.",
+          "baseline": "Brené Brown — Daring Greatly: vulnerability depends on boundaries and trust, and oversharing is not vulnerability",
           "upgrade": "Turns Brown's distinction into a three-question disclosure filter for public content: is it processed enough that the audience's reaction cannot hurt you, does it serve the reader's problem rather than your need for support, and are you and everyone else in the story fine with it being searchable forever?"
         },
         {
@@ -137,7 +137,7 @@
           "title": "Design a Public Persona You Can Sustain for Five Years",
           "level": "intermediate",
           "objective": "Choose which true traits to amplify in public and which to keep backstage, so the persona is both distinctive and sustainable.",
-          "baseline": "Erving Goffman — The Presentation of Self in Everyday Life: people perform a front-stage self for an audience and keep a back-stage self where the performance is dropped.",
+          "baseline": "Erving Goffman — The Presentation of Self in Everyday Life: front-stage and back-stage selves",
           "upgrade": "Uses Goffman to resolve the \"be authentic\" versus \"be a character\" argument with a persona dial: list five true traits, amplify two or three, keep one private. Adds two tests, whether a close friend would recognize the public version and whether you could keep it up on a bad day for five years, to catch personas that lead to burnout or a credibility gap."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Create a Signature Kit So People Recognize Your Work Before They See Your Name",
           "level": "intermediate",
           "objective": "Select and score a small set of personal signature assets and commit to using them consistently for a year.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: non-name brand elements earn their value through fame (people link them to you) and uniqueness (people link them only to you).",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: fame and uniqueness as the two measures of an asset",
           "upgrade": "Adapts a company-brand method to an individual with five asset types (visual, phrase, format, named idea, ritual) scored on fame and uniqueness. Updates it for AI-assisted writing with a voice sheet of sentence habits, favored words and banned words so drafts stay recognizably yours."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Score Your Trust Equation and Fix the Term That Is Dragging It Down",
           "level": "intermediate",
           "objective": "Score your public presence on the four terms of the trust equation and change one behavior that raises the weakest.",
-          "baseline": "David Maister, Charles Green and Robert Galford — The Trusted Advisor: the trust equation, in which credibility, reliability and intimacy build trust and self-orientation divides it.",
+          "baseline": "David Maister, Charles Green and Robert Galford — The Trusted Advisor: the trust equation",
           "upgrade": "Maps each term to observable public behavior (specific evidence for credibility, a kept cadence for reliability, naming the reader's real fears for intimacy, the ratio of asks to gives for self-orientation) and adds a decision rule: fix the denominator first, because heavy self-promotion cancels gains everywhere else."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Diagnose Your Authority Bottleneck: Content, Social Proof or Network",
           "level": "intermediate",
           "objective": "Identify which of the three pillars of recognized expertise is limiting you and build a ninety-day plan for that pillar only.",
-          "baseline": "Dorie Clark — the Recognized Expert framework (building on her book Stand Out): being known for your ideas rests on content creation, social proof and network.",
+          "baseline": "Dorie Clark — the Recognized Expert framework (building on her book Stand Out): content creation, social proof and network",
           "upgrade": "Turns three pillars into a bottleneck diagnostic with three recognizable profiles: the invisible expert (proof, no content), the hollow influencer (content, no proof) and the well-connected unknown (network, no public ideas). Adds a rule to spend ninety days on the weakest pillar instead of producing more of what is already strong."
         },
         {
@@ -176,7 +176,7 @@
           "title": "The Five Assets of a Key Person of Influence, Built in the Right Order",
           "level": "intermediate",
           "objective": "Plan a minimum credible version of each of the five influence assets and sequence them so each one supports the next.",
-          "baseline": "Daniel Priestley — Key Person of Influence: the five Ps a recognized person in an industry develops: Pitch, Publish, Product, Profile and Partnership.",
+          "baseline": "Daniel Priestley — Key Person of Influence: the five Ps of Pitch, Publish, Product, Profile and Partnership",
           "upgrade": "Fixes the overwhelm of five simultaneous projects for a solo operator. Adds a minimum credible version of each P, a dependency order, and a gate rule: do not start the next asset until the current one has been tested with real buyers. Ends with a decision rule for the single asset worth going deep on this year."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Turn Your Method into a Named Framework That Earns Its Name",
           "level": "intermediate",
           "objective": "Codify how you get results into a named framework that passes a four-part quality test and credits its sources.",
-          "baseline": "Established practice: experts and consulting firms codify their method into a named framework or model so that it can be taught, remembered and associated with them.",
+          "baseline": "Established practice in consulting and expert businesses: codifying a method into a named framework or model",
           "upgrade": "Adds a quality test that separates real intellectual property from relabelled common sense: it is derived from actual cases, it tells the user what to do differently, it states where it does not apply, and it has a plain name. Includes a credit rule for the ideas you built on, so the framework raises your credibility under scrutiny."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Climb the Proof Ladder: Replace Claims with Evidence Buyers Can Check",
           "level": "intermediate",
           "objective": "Inventory your existing proof, rank it by how hard it is to fake, and plan the next piece of evidence to earn.",
-          "baseline": "Robert Cialdini — Influence: people defer to signals of authority and look to social proof when deciding whom to trust.",
+          "baseline": "Robert Cialdini — Influence: the principles of authority and social proof",
           "upgrade": "Updates Cialdini for buyers who have learned to discount easy signals. Adds a five-rung proof ladder for individuals (self-claims, credentials, demonstrated process, third-party validation, documented results for others), a thirty-day plan to earn the next rung, and honesty lines: no implied endorsements, no borrowed logos, no unlabelled best-case results."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Audience First, but Sell Early: The Signals That Say You Are Ready to Charge",
           "level": "intermediate",
           "objective": "Recognize the demand signals that justify a first paid offer and run a small paid pilot before the audience is large.",
-          "baseline": "Joe Pulizzi — Content Inc.: build a loyal audience around a content niche first, then develop products for it; and Arvid Kahl — The Embedded Entrepreneur: choose an audience, find its problems, then build.",
+          "baseline": "Joe Pulizzi — Content Inc.: build a loyal audience around a content niche, then develop products for it · Arvid Kahl — The Embedded Entrepreneur: choose an audience, find its problems, then build",
           "upgrade": "Fixes the blind spot that \"audience first\" becomes years of unpaid publishing. Adds three demand signals (repeated requests for help, the same question from different people, readers describing a problem that costs them money) and a rule to run a paid pilot with a handful of people as soon as two signals appear."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Find Your Rung on the Ladders of Wealth Creation and Plan the Next Climb",
           "level": "intermediate",
           "objective": "Locate your current income model on the ladders, list the skills the next rung requires, and set an overlap rule for moving up.",
-          "baseline": "Nathan Barry — \"The Ladders of Wealth Creation\": income models progress from trading time for money, to a service business, to productized services, to selling products, and each rung teaches skills needed for the next.",
+          "baseline": "Nathan Barry — The Ladders of Wealth Creation: income models progress from time for money to services, productized services and products",
           "upgrade": "Adds a rung-readiness checklist of the skills each step assumes, and an overlap rule: keep the lower rung's income until the higher rung reliably covers a share of your expenses that you set in advance. Explains why creators who skip straight to products with no audience or sales skill stall."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Choose Your First Monetization Path with the Audience-Trust-Problem Matrix",
           "level": "intermediate",
           "objective": "Select one primary monetization path for the next twelve months based on audience size, trust depth and the value of the problem you solve.",
-          "baseline": "Li Jin — \"The Passion Economy and the Future of Work\" (2019): individuals can now earn directly from distinctive skills; and established practice: the main creator revenue streams are sponsorship, affiliates, subscriptions, digital products, services and events.",
+          "baseline": "Li Jin — The Passion Economy and the Future of Work: individuals can earn directly from distinctive skills · Established creator-economy practice: the standard revenue streams of sponsorship, affiliates, subscriptions, digital products, services and events",
           "upgrade": "Replaces the usual list of income streams with a decision matrix: small audience with deep trust and a costly problem points to services or coaching, larger audience with shallow trust to sponsorship and affiliates, and so on. Adds revenue-per-fan arithmetic for each path and a one-path-for-twelve-months rule."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Define Enough: Choose the Size and Shape of Your Creator Business on Purpose",
           "level": "intermediate",
           "objective": "Set a personal enough number and choose the business shape that reaches it with the least complexity.",
-          "baseline": "Paul Jarvis — Company of One: growth is a choice rather than an obligation, and staying small can be the goal instead of a stepping stone.",
+          "baseline": "Paul Jarvis — Company of One: growth is a choice, and staying small can be the goal rather than a stepping stone",
           "upgrade": "Turns the philosophy into a worksheet: target income, hours you are willing to work and the margin you need produce an enough number, which points to one of three shapes (solo, solo with contractors, small media company). Adds pre-committed rules for which growth opportunities you will decline and a yearly review."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Audit Your Platform Risk Before an Algorithm Change Audits It for You",
           "level": "intermediate",
           "objective": "Measure how much of your revenue and reach depends on a single platform and set thresholds that trigger action.",
-          "baseline": "Jack Conte — \"Death of the Follower\" (SXSW keynote, 2024): algorithmic feeds have weakened the link between following a creator and actually seeing their work, so follower counts no longer guarantee reach.",
+          "baseline": "Jack Conte — Death of the Follower (SXSW keynote, 2024): algorithmic feeds have weakened the link between following a creator and seeing their work",
           "upgrade": "Adds the measurement Conte's argument implies: a platform-risk audit with two numbers, the share of revenue traceable to one platform and a direct-reach ratio (people you can contact without an algorithm, divided by total followers). You set personal thresholds and a quarterly review; the tactics for moving followers live in the organic social track."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Build Once, Sell Twice: Find Your First Product in the Work You Keep Repeating",
           "level": "intermediate",
           "objective": "Keep a repeat-request log and use it to pick the first piece of expertise worth turning into a product.",
-          "baseline": "Jack Butcher — Visualize Value: \"build once, sell twice\", the principle of turning work you would otherwise do repeatedly for individual clients into an asset that can be sold many times.",
+          "baseline": "Jack Butcher — Visualize Value: build once, sell twice",
           "upgrade": "Adds the selection method the principle leaves out: a repeat-request log where anything you explain or deliver three times becomes a candidate, scored on frequency, value to the buyer and how teachable it is without you. Ends with a smallest-sellable-version brief for the top-scoring candidate."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Done-for-You, Done-with-You or Do-It-Yourself: Pick the Right Format for Your Expertise",
           "level": "intermediate",
           "objective": "Map one problem to three delivery formats and choose which to launch first given the buyer's needs and your capacity.",
-          "baseline": "Established practice: expertise is sold along a spectrum from done-for-you services, through done-with-you coaching and cohorts, to do-it-yourself courses and templates.",
+          "baseline": "Established practice: the delivery spectrum from done-for-you services through done-with-you coaching and cohorts to do-it-yourself courses and templates",
           "upgrade": "Adds a decision rule: the buyer's need for customization, accountability and speed sets the format, and your hours cap sets how many you can sell. Includes a one-problem-three-formats worksheet and a sequencing guide for starting high-touch to learn the problem before lowering the touch."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Presell to Your Audience Before You Build Anything",
           "level": "intermediate",
           "objective": "Run an honest presale with a go or no-go threshold set in advance, and know what to do with either result.",
-          "baseline": "Pat Flynn — Will It Fly?: validate an idea by asking a small group of your audience to pay before the product exists; and Rob Fitzpatrick — The Mom Test: compliments and opinions are not evidence, commitments are.",
+          "baseline": "Pat Flynn — Will It Fly?: validate an idea by asking a small part of your audience to pay before the product exists · Rob Fitzpatrick — The Mom Test: compliments and opinions are not evidence, commitments are",
           "upgrade": "Combines the two into a presale protocol for creators: a threshold and deadline written down before you announce, a plain statement that the product is not built yet, a refund promise if you do not proceed, and a debrief script for buyers and non-buyers. Keeps the presale honest so a failed test costs no trust."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Design Your Course or Program Backward from the Result the Buyer Wants",
           "level": "intermediate",
           "objective": "Outline an expertise product starting from the buyer's result and the evidence of achieving it, and cut everything that does not serve it.",
-          "baseline": "Grant Wiggins and Jay McTighe — Understanding by Design: backward design, where you define the desired result first, then the evidence that shows it was achieved, and only then plan the teaching.",
+          "baseline": "Grant Wiggins and Jay McTighe — Understanding by Design: backward design, which plans the desired result first, then the evidence of it, then the teaching",
           "upgrade": "Applies an education method to creator products, which usually start from everything the expert knows. Adds a transformation statement, a cut test for each lesson (does the buyer fail without it?), and the metrics that replace hours of content as the quality signal: completion rate and time to first result."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Teach Everything You Know and Still Get Paid: Where to Draw the Free-Paid Line",
           "level": "intermediate",
           "objective": "Sort your knowledge into what you publish free and what you charge for, using a rule you can apply to any new idea.",
-          "baseline": "Nathan Barry — Authority: \"teach everything you know\", the argument that generously teaching in public builds the audience and trust that later sales depend on.",
+          "baseline": "Nathan Barry — Authority: teach everything you know",
           "upgrade": "Answers the question the mantra leaves open: what is left to sell. Adds a sorting rule (free covers diagnosis, principles and proof that the approach works; paid covers sequence, tools, feedback, accountability and speed) and a check on whether the free material is producing buying conversations."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Price and Pick Sponsors Without Spending Your Audience's Trust",
           "level": "intermediate",
           "objective": "Evaluate a sponsorship with a fit test, price it on more than reach, and set a limit on how much of your income sponsors provide.",
-          "baseline": "Established practice: creator sponsorships and brand deals are priced mainly on reach, typically as a cost per thousand impressions or a flat fee tied to follower count.",
+          "baseline": "Established practice: creator sponsorships priced on reach, as a cost per thousand impressions or a flat fee tied to follower count",
           "upgrade": "Reach-based pricing undervalues small trusted audiences and ignores what a bad fit costs. Adds a sponsor fit test (would you recommend it unpaid, does it solve your audience's problem, have you used it), pricing inputs beyond reach, a one-page rate card, a sponsor-share cap and a clear-disclosure rule. Notes that disclosure rules vary by country."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Build an Income Portfolio with a Stable Floor and a Few Asymmetric Bets",
           "level": "advanced",
           "objective": "Map your income sources, set a concentration limit, and decide the order in which to add new streams.",
-          "baseline": "Dorie Clark — Entrepreneurial You: experts should develop multiple income streams around their expertise rather than rely on one.",
+          "baseline": "Dorie Clark — Entrepreneurial You: develop multiple income streams around your expertise · Nassim Nicholas Taleb — Antifragile: the barbell strategy",
           "upgrade": "Fixes the way \"multiple streams\" turns into seven half-built ones. Combines Clark with Nassim Taleb's barbell strategy from Antifragile: a stable floor that covers your costs plus a small number of high-upside bets, a personal limit on any one client, platform or product, and a sequence rule that a new stream starts only when the last one runs on a repeatable system."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Measure Audience Depth, Not Size: A Superfan Dashboard You Can Run Monthly",
           "level": "advanced",
           "objective": "Define each level of audience depth by behavior, count people at each level monthly, and choose one action per transition.",
-          "baseline": "Pat Flynn — Superfans: the pyramid that moves people from casual audience, to active audience, to connected community, to superfans.",
+          "baseline": "Pat Flynn — Superfans: the pyramid from casual audience to active audience to connected community to superfans",
           "upgrade": "Adds the measurement the pyramid lacks: a behavioral definition for each level (for example opened, replied, attended, bought twice, referred), a monthly count, and the conversion rate between levels as the number to manage. Links the top level back to your true-fan target so audience growth is judged by depth."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Measure Pull: The Inbound Scorecard That Shows Your Brand Is Working",
           "level": "advanced",
           "objective": "Build a one-page scorecard that tracks inbound demand for you by name, and use it to decide what to stop and continue.",
-          "baseline": "Eric Ries — The Lean Startup: vanity metrics make you feel good but do not inform decisions, while actionable metrics tie to cause and effect.",
+          "baseline": "Eric Ries — The Lean Startup: vanity metrics versus actionable metrics",
           "upgrade": "Applies the distinction to personal brands, where follower and view counts are the vanity metrics and most influence happens in private conversations that tracking cannot see. Adds a pull scorecard: inbound opportunities and their quality, people seeking you by name, self-reported \"how did you hear about me\" on every enquiry, and revenue per subscriber."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Scale Beyond Yourself: Cut Person-Dependence Without Losing Your Voice",
           "level": "advanced",
           "objective": "Audit which revenue-producing activities truly require you, delegate the rest with a voice-safe brief, and choose a brand structure.",
-          "baseline": "John Warrillow — Built to Sell: a business that depends on its owner is hard to grow or sell; and Dan Sullivan with Benjamin Hardy — Who Not How: ask who can do a task rather than how you will do it yourself.",
+          "baseline": "John Warrillow — Built to Sell: a business that depends on its owner is hard to grow or sell · Dan Sullivan with Benjamin Hardy — Who Not How: ask who can do a task instead of how you will do it",
           "upgrade": "Both books treat owner-dependence as a flaw to remove, but in a personal brand the person is the product. Adds a person-dependence audit that separates what must stay you (point of view, final say on voice, key relationships) from what a system or hire can own, a voice-safe delegation brief, and a rule for choosing between a personal brand, a person-fronted company and a standalone brand."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Criticism, Mistakes and Pile-Ons: A Triage Rule for Responding in Public",
           "level": "advanced",
           "objective": "Classify public criticism in minutes and respond with the right action: correct, clarify once, or stay silent.",
-          "baseline": "Jon Ronson — So You've Been Publicly Shamed: online pile-ons can escalate far beyond the original offense; and established crisis-communication practice: acknowledge quickly, be specific, and say what you will change.",
+          "baseline": "Jon Ronson — So You've Been Publicly Shamed: online pile-ons can grow far beyond the original offense · Established crisis-communication practice: acknowledge quickly, be specific, say what you will change",
           "upgrade": "Corporate crisis playbooks assume a team; an individual needs a rule they can run alone under stress. Adds a two-question triage (is the criticism valid, is the critic acting in good faith) leading to four responses, a waiting period before replying, a correction template, and a list of moves that make it worse, such as silent deletion and mocking replies."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Set an Access Policy: Stay Close to Your Audience Without Being Owned by It",
           "level": "advanced",
           "objective": "Write a personal access policy covering what you share, how reachable you are, and which safety lines are never crossed.",
-          "baseline": "Donald Horton and Richard Wohl — \"Mass Communication and Para-Social Interaction\" (1956): audiences form one-sided relationships with media figures that feel mutual to the audience member.",
+          "baseline": "Donald Horton and Richard Wohl — Mass Communication and Para-Social Interaction (1956): one-sided relationships with media figures feel mutual to the audience",
           "upgrade": "Applies parasocial theory to creators whose audiences can message them directly. Adds a written access policy: three circles of privacy (public, selective, never), response rules for messages and comments, paid access as a legitimate boundary, and safety basics such as delaying location details and getting consent from people who appear in your content."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Spot Creator Burnout Early and Design a Cadence You Can Keep for Years",
           "level": "advanced",
           "objective": "Check yourself against early signs of burnout and redesign your publishing cadence around a minimum you can always meet.",
-          "baseline": "Christina Maslach — the Maslach Burnout Inventory: burnout shows up as emotional exhaustion, cynicism or depersonalization, and a reduced sense of accomplishment.",
+          "baseline": "Christina Maslach — Maslach Burnout Inventory: burnout as emotional exhaustion, depersonalization or cynicism, and reduced personal accomplishment · Greg McKeown — Essentialism: do less but better, and build buffers for the unexpected",
           "upgrade": "Translates the three dimensions into creator-specific warning signs (dread before publishing, contempt for your audience, feeling that nothing lands) and pairs them with a structural fix drawn from Greg McKeown's Essentialism: a minimum viable cadence, a content buffer and planned off-seasons. Educational only, not medical advice."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Pivot Your Brand Without Starting Over: Test the New Direction Before You Leap",
           "level": "advanced",
           "objective": "Plan a change of topic or audience through small public experiments, a bridge narrative, and pre-set signals for committing.",
-          "baseline": "Herminia Ibarra — Working Identity: people change direction successfully by testing possible selves through small experiments, not by planning the whole move and then leaping.",
+          "baseline": "Herminia Ibarra — Working Identity: people change direction by testing possible selves through small experiments, not by planning and then leaping",
           "upgrade": "Applies Ibarra's career research to an audience-facing brand. Adds a pivot protocol: identify the through-line that stays constant, give a fixed share of output to the new direction, commit only when three signals agree (audience response, buyer demand, your own energy), then announce with a bridge narrative and accept that some audience loss is the cost."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Stay Valuable When AI Gives Your Knowledge Away for Free",
           "level": "advanced",
           "objective": "Audit your content and products for what a model could reproduce, and shift your value toward what cannot be copied.",
-          "baseline": "Kevin Kelly — \"Better Than Free\" (2008): when copies are free, value moves to qualities that cannot be copied, which he calls generatives, such as immediacy, personalization, interpretation, authenticity and embodiment.",
+          "baseline": "Kevin Kelly — Better Than Free (2008): when copies are free, value moves to uncopyable qualities he calls generatives",
           "upgrade": "Updates Kelly for a market where the expertise itself, not just the copy, can be generated. Adds a substitution audit (could a model produce this from public information?), a plan to rebuild each exposed item around lived experience, original data, public judgment, relationships or accountability, and a personal AI-use policy that says what stays human."
         }
       ]

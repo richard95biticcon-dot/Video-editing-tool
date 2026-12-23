@@ -19,7 +19,7 @@
           "title": "Start With the Decision: The One-Page Research Brief That Prevents Wasted Studies",
           "level": "beginner",
           "objective": "Write a one-page research brief that names the decision at stake, the current belief, and what evidence would change the plan.",
-          "baseline": "Erika Hall — Just Enough Research: research is not a ritual; it starts from a clear question about what you need to know and exists to inform a real decision.",
+          "baseline": "Erika Hall — Just Enough Research: research starts from a clear question and exists to inform a real decision",
           "upgrade": "Turns the principle into a five-line brief (decision, current bet, what would change our mind, cheapest method, deadline) plus a kill test: if no possible answer would change what you do, skip the study. Adds the metric that proves research is working: decisions changed per study, not interviews completed."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Say-Do Gap: Rank Every Customer Claim on an Evidence Ladder",
           "level": "beginner",
           "objective": "Grade any piece of customer input by how much it should be trusted before it influences a marketing decision.",
-          "baseline": "Richard Nisbett and Timothy Wilson — Telling More Than We Can Know (1977): people often cannot accurately report the real causes of their own behavior, and confidently offer plausible explanations instead.",
+          "baseline": "Richard Nisbett and Timothy Wilson — Telling More Than We Can Know (1977): people often cannot accurately report the causes of their own behavior",
           "upgrade": "Turns the warning into a five-rung evidence ladder (prediction about the future, stated opinion, recalled specific past event, observed behavior, money or commitment already spent) with a tagging rule: every finding carries its rung, and nothing below rung three may justify a headline, an offer change or a budget move on its own."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Interview, Survey, Mining or Observation? Pick the Method That Fits the Question",
           "level": "beginner",
           "objective": "Match a research question to the method that can actually answer it and sequence methods in the right order.",
-          "baseline": "Christian Rohrer — When to Use Which User-Experience Research Methods (Nielsen Norman Group): methods differ on two axes, attitudinal versus behavioral and qualitative versus quantitative, and each suits different questions.",
+          "baseline": "Christian Rohrer — When to Use Which User-Experience Research Methods (Nielsen Norman Group): attitudinal versus behavioral and qualitative versus quantitative methods",
           "upgrade": "Rebuilds the map for marketers as a decision table keyed to four question types (why did they buy, how many feel this way, what words do they use, what do they actually do), each with a method, a typical cost in hours and a failure mode. Adds a sequencing rule: qualitative work discovers the answer options, quantitative work counts them, never the reverse."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Who to Research: Five Customer Groups and the Question Each One Answers",
           "level": "beginner",
           "objective": "Choose which people to study for a given question so the findings are not skewed by talking only to happy customers.",
-          "baseline": "Abraham Wald — the survivorship bias insight from his wartime aircraft analysis: conclusions drawn only from the cases that made it back ignore the ones that explain failure.",
+          "baseline": "Abraham Wald — survivorship bias, from his wartime analysis of aircraft damage: studying only the cases that returned hides what explains the losses",
           "upgrade": "Applies the bias to marketing research with a five-group recruiting map (recent buyers, long-term best customers, people who evaluated and did not buy, customers who left, people still doing nothing) showing which question each group can answer, a recency rule for purchase-decision questions, and a minimum mix so no study rests on fans alone."
         },
         {
@@ -51,7 +51,7 @@
           "title": "How Many Interviews Are Enough? A Stop Rule Based on Saturation",
           "level": "beginner",
           "objective": "Decide when to stop interviewing using a simple tracker instead of a guessed number.",
-          "baseline": "Barney Glaser and Anselm Strauss — theoretical saturation (The Discovery of Grounded Theory), tested by Greg Guest, Arwen Bunce and Laura Johnson in How Many Interviews Are Enough? (2006): new themes arrive quickly at first and then taper off.",
+          "baseline": "Barney Glaser and Anselm Strauss — The Discovery of Grounded Theory: theoretical saturation · Greg Guest, Arwen Bunce and Laura Johnson — How Many Interviews Are Enough? (2006): new themes appear early and then taper off",
           "upgrade": "Replaces fixed numbers with a running saturation tracker: log new themes after each interview and stop a segment once two interviews in a row add none, restarting the count whenever the segment changes. Fixes a common misuse by separating this from the five-user rule for usability testing, which was never about buying motives."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "The Mom Test: Rewrite Flattery-Bait Questions Into Questions About Real Behavior",
           "level": "beginner",
           "objective": "Convert opinion-seeking and hypothetical questions into questions about specific past behavior that even a biased person would answer truthfully.",
-          "baseline": "Rob Fitzpatrick — The Mom Test: talk about the customer's life instead of your idea, ask about specifics in the past rather than opinions about the future, and listen more than you talk.",
+          "baseline": "Rob Fitzpatrick — The Mom Test: ask about the customer's life and specific past behavior, not your idea",
           "upgrade": "Turns the three rules into a rewrite table for the questions marketers ask most (would you buy this, what do you think of our page, which feature matters most) and adds a bad-data audit: after each call, mark every answer as compliment, fluff, idea or fact, and track the share of facts as your interview quality score."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Fill Your Interview Calendar: Screeners, Outreach Scripts and Fair Incentives",
           "level": "beginner",
           "objective": "Recruit the right ten people for a study using a behavior-based screener, a short outreach message and an appropriate thank-you.",
-          "baseline": "Steve Blank — The Four Steps to the Epiphany: customer development depends on founders leaving the office and talking to real customers directly rather than reasoning from inside the company.",
+          "baseline": "Steve Blank — The Four Steps to the Epiphany: customer development means leaving the office to talk to real customers · Established user-research practice: screening participants and offering incentives",
           "upgrade": "Supplies the execution detail the principle leaves out: a screener that filters on what people did rather than who they say they are, three outreach scripts (customer list, post-purchase page, community), incentive guidance that avoids attracting professional respondents, and a recruiting funnel to track (invited, replied, scheduled, showed) so you know which step to fix."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Stop Leading the Witness: Neutral Wording That Keeps Answers Honest",
           "level": "beginner",
           "objective": "Spot and remove leading wording from interview questions so the answers reflect the customer rather than the interviewer.",
-          "baseline": "Elizabeth Loftus and John Palmer — their 1974 study of eyewitness memory: changing a single word in a question changed what people reported remembering.",
+          "baseline": "Elizabeth Loftus and John Palmer — 1974 study of eyewitness memory: the verb in a question changed what people reported",
           "upgrade": "Carries the finding from the courtroom to the customer call with a neutral-wording checklist (no adjectives, no offered options, no assumed problem, one question at a time) and a transcript audit in which you label each of your own questions leading or neutral and rewrite the leading ones before the next interview."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Six Follow-Up Probes and the Power of Silence: Get Past the First Answer",
           "level": "intermediate",
           "objective": "Use deliberate follow-up probes and pauses to move a customer from a rehearsed summary to the specific story underneath it.",
-          "baseline": "Steve Portigal — Interviewing Users: the best material comes after the first answer, so the interviewer's job is to follow up, tolerate silence and let the participant keep going.",
+          "baseline": "Steve Portigal — Interviewing Users: follow up, tolerate silence and let the participant keep talking",
           "upgrade": "Organizes follow-ups into six named probes with a cue for when to use each (echo, example, timeline, contrast, feeling, magnitude) and adds a measurable habit: review the recording for your share of talk time and for how often you spoke first after a pause, then set one target for the next call."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Capture Every Interview in One Page: Snapshots, Verbatim Quotes and Consent",
           "level": "beginner",
           "objective": "Record an interview with clear consent and turn it into a one-page summary with tagged verbatim quotes within the hour.",
-          "baseline": "Teresa Torres — Continuous Discovery Habits: the interview snapshot, a one-page summary made right after each conversation so learning is shared and comparable across interviews.",
+          "baseline": "Teresa Torres — Continuous Discovery Habits: the interview snapshot, a one-page summary made after each conversation",
           "upgrade": "Adapts the snapshot for marketing use by adding a verbatim quote bank with five fixed tags (trigger, struggle, alternatives tried, anxieties, outcome wanted), a plain-language consent script covering recording and whether words may be quoted, and a same-day rule, because paraphrased notes written later lose the exact phrasing that messaging depends on."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "What Customers Really Hire You For: Write a Job Statement That Passes Three Tests",
           "level": "beginner",
           "objective": "Write a job statement for a product that describes the progress a customer wants in a specific circumstance, including its functional, emotional and social sides.",
-          "baseline": "Clayton Christensen with Taddy Hall, Karen Dillon and David Duncan — Competing Against Luck: customers hire products to make progress in a particular circumstance, and a job has functional, emotional and social dimensions.",
+          "baseline": "Clayton Christensen, Taddy Hall, Karen Dillon and David Duncan — Competing Against Luck: customers hire products to make progress in a particular circumstance · Alan Klement and the Intercom team — the job story: a situation, motivation and outcome sentence, adapted here as when, want, so-that",
           "upgrade": "Turns the theory into a writable artifact using the when, want, so-that job format popularized by Intercom and Alan Klement, then adds a three-test quality check: no solution or feature is named, the circumstance is specific enough to picture, and the statement would still be true if your product did not exist."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Push, Pull, Anxiety, Habit: Code the Four Forces Behind Every Switch",
           "level": "intermediate",
           "objective": "Sort interview quotes into the four forces of progress and identify which force is blocking or driving purchases.",
-          "baseline": "Bob Moesta — Demand-Side Sales 101, building on his work with Chris Spiek: a switch happens when the push of the situation and the pull of a new solution outweigh the anxiety about the new and the habit of the present.",
+          "baseline": "Bob Moesta with Greg Engle — Demand-Side Sales 101: the four forces of progress, developed in Moesta's work with Chris Spiek",
           "upgrade": "Adds a coding sheet and a count: tag every quote across interviews with one force, tally by number of customers, and read the imbalance. Each force then maps to a different messaging job (sharpen the problem, show the outcome, supply proof and risk reduction, make leaving the old way easy), so the weakest side decides what you write next."
         },
         {
@@ -129,7 +129,7 @@
           "title": "The Switch Interview: Reconstruct the Buying Timeline From First Thought to First Use",
           "level": "intermediate",
           "objective": "Run a switch interview that rebuilds a real purchase step by step and dates each stage of the decision.",
-          "baseline": "Bob Moesta and Chris Spiek — the switch interview and purchase timeline: first thought, passive looking, active looking, deciding, then first use, reconstructed by working backward from the purchase.",
+          "baseline": "Bob Moesta and Chris Spiek — the switch interview and purchase timeline: first thought, passive looking, active looking, deciding, first use, ongoing use",
           "upgrade": "Provides a stage-by-stage interview guide with memory anchors (where were you, who else was involved, what else was happening that week) and adds two columns the original timeline lacks for marketers: what the buyer looked at or asked at each stage, and how long the stage lasted, turning one story into a channel, content and follow-up timing map."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Struggling Moments: Build a Trigger Inventory That Tells You When Buyers Start Looking",
           "level": "intermediate",
           "objective": "Catalog the events that move customers from complaining to searching and identify which ones can be seen or targeted from outside.",
-          "baseline": "Bob Moesta — Demand-Side Sales 101: demand begins with a struggling moment, and complaining about a problem is not the same as being ready to switch.",
+          "baseline": "Bob Moesta with Greg Engle — Demand-Side Sales 101: demand begins with a struggling moment",
           "upgrade": "Turns the idea into a trigger inventory: classify each first-thought event from your interviews into five types (failure, deadline, growth threshold, role or life change, outside change), mark whether it is observable in data, search or conversation, and track the share of new buyers whose trigger is on your list as a measure of how well you understand timing."
         },
         {
@@ -145,7 +145,7 @@
           "title": "What They Fired and Almost Hired: Find Your Real Competition in Switch Data",
           "level": "intermediate",
           "objective": "Build a competition table from what customers actually used before, considered and rejected, including doing nothing.",
-          "baseline": "Clayton Christensen — Competing Against Luck: products compete with anything hired for the same job, including items from other categories and non-consumption, as in his milkshake example.",
+          "baseline": "Clayton Christensen, Taddy Hall, Karen Dillon and David Duncan — Competing Against Luck: products compete with anything hired for the same job, including other categories and non-consumption",
           "upgrade": "Replaces guessed competitor lists with a fired, considered, rejected table built from real switch histories and counted by customer, with a row for workarounds and for doing nothing. Adds a decision rule: when a non-product alternative such as a spreadsheet or a freelancer leads the table, your comparison content and proof should be aimed at it rather than at rival brands."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "The Deep Dive Survey: Turn One Open Question Into Buyer-Weighted Buckets",
           "level": "intermediate",
           "objective": "Run an open-ended discovery survey and code the answers into a few customer buckets that are weighted toward people who actually buy.",
-          "baseline": "Ryan Levesque — Ask: the Deep Dive Survey, built around a single most important open-ended question about the respondent's biggest challenge, with answers grouped into a handful of buckets and extra weight given to detailed responses.",
+          "baseline": "Ryan Levesque — Ask: the Deep Dive Survey and its single most important open-ended question · Established qualitative research practice: a written codebook checked by a second coder",
           "upgrade": "Fixes the blind spot that a list is not a customer base: split responses by buyers versus non-buyers before bucketing, add a follow-up asking what they have already tried, and code with a written codebook that a second person applies to a sample, so buckets reflect paying demand rather than the loudest subscribers or one coder's hunch."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Write Survey Questions People Can Answer: The Seven-Flaw Wording Audit",
           "level": "intermediate",
           "objective": "Audit a draft survey for the wording flaws that corrupt answers and rewrite each flawed question.",
-          "baseline": "Don Dillman — the Tailored Design Method: response quality depends on reducing the burden on respondents through clear wording, sensible order and careful visual design.",
+          "baseline": "Don Dillman — the Tailored Design Method: reduce respondent burden through clear wording, order and layout",
           "upgrade": "Condenses the method into a seven-flaw audit with a rewrite for each (double-barreled, leading, hypothetical, vague frequency words, insider jargon, unbalanced scale, no option for does not apply) and a cut rule: delete any question whose answer is not tied to a line in your research brief, since shorter surveys protect completion and attention."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Pretest Before You Send: A Five-Person Think-Aloud That Catches Broken Questions",
           "level": "intermediate",
           "objective": "Pretest a survey with a small think-aloud session and a soft launch so misunderstood questions are fixed before the full send.",
-          "baseline": "Gordon Willis — Cognitive Interviewing: have respondents think aloud and explain how they interpret each question, because people often answer a different question from the one the author meant.",
+          "baseline": "Gordon Willis — Cognitive Interviewing: think-aloud and probing to find out how respondents interpret survey questions",
           "upgrade": "Shrinks the academic method into a protocol a small team can run in an afternoon: five think-aloud sessions, a problem log with four codes (misread, cannot answer, missing option, order effect), then a soft launch to a small slice with a check on drop-off by question and completion time, and a go or revise rule before the main send."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Who Actually Answered? Check Response Bias Before You Trust a Survey",
           "level": "intermediate",
           "objective": "Compare survey respondents with the real customer base and report results with honest caveats about who they represent.",
-          "baseline": "Erika Hall — Just Enough Research and her essay On Surveys: surveys are the easiest research method to do badly, because tidy numbers create confidence the data has not earned.",
+          "baseline": "Erika Hall — Just Enough Research and the essay On Surveys: surveys are easy to do badly and their tidy numbers invite unearned confidence · Established survey practice: weighting responses to match known population shares",
           "upgrade": "Adds a representativeness check to make the warning actionable: compare respondents with your customer records on three variables you already hold (tenure, plan or spend, acquisition source), caveat or reweight where they differ, set a minimum group size before comparing segments, and attach a who-and-how-many line to every chart you share."
         },
         {
@@ -192,7 +192,7 @@
           "title": "One Question at the Right Moment: Always-On Micro-Surveys That Keep Teaching You",
           "level": "intermediate",
           "objective": "Place single-question surveys at three key moments in the customer lifecycle and route the answers into a reviewed log.",
-          "baseline": "Established practice in conversion research: the one-question post-purchase or on-site survey, asked while the decision is still fresh in the buyer's mind.",
+          "baseline": "Established practice in conversion research: the one-question post-purchase or on-site survey asked while the decision is fresh",
           "upgrade": "Extends the single survey into a small system: one open question matched to each of three moments (just bought, first result reached, just cancelled or declined), a tagging scheme shared with your interview quote bank, and a monthly review ritual. Adds the health metrics to watch: response rate per moment and the share of answers that introduce a theme you had not already recorded."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Review Mining: Pull Pains, Triggers and Phrases From Reviews Into a Counted Sheet",
           "level": "intermediate",
           "objective": "Mine your own and competitors' reviews into a structured sheet of categorized, countable customer language.",
-          "baseline": "Joanna Wiebe — Copyhackers: review mining, the practice of collecting messages from customer reviews so that copy is found in what buyers have already written rather than invented.",
+          "baseline": "Joanna Wiebe — Copyhackers: review mining, finding copy in what customers have already written",
           "upgrade": "Adds structure and sampling discipline: a sheet with fixed columns (quote, category, source, rating, product), a rule to read mid-rating and competitor reviews where trade-offs are described most honestly, frequency counts by category, and a filter for reviews that look incentivized or generated, which now dilute many review pages."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Community Research Without Fooling Yourself: A Disciplined, Ethical Sales Safari",
           "level": "intermediate",
           "objective": "Observe the online communities where your buyers gather and log their pains, vocabulary, beliefs and recommendations without misreading or misusing what you find.",
-          "baseline": "Amy Hoy and Alex Hillman — Sales Safari (30x500): study an audience by observing what they discuss in their online gathering places, recording pains, jargon and worldview before building anything.",
+          "baseline": "Amy Hoy and Alex Hillman — 30x500: Sales Safari, observing an audience in its online gathering places · Robert Kozinets — Netnography: adapting ethnographic rigor and ethics to online communities",
           "upgrade": "Combines it with Robert Kozinets's netnography to cover two gaps. Sampling: frequent posters are not the silent majority, so log by thread and by distinct person and cross-check against interviews. Ethics: follow community rules, do not pose as a member to extract information, and never publish an identifiable person's words without permission."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Mine Your Sales Calls: Build a Question and Objection Log in the Buyer's Words",
           "level": "intermediate",
           "objective": "Extract problem statements, questions and objections from recorded sales calls into a log that shows what differs between won and lost deals.",
-          "baseline": "Established practice: sales teams review recorded calls to coach reps, in the way athletes review game footage.",
+          "baseline": "Established sales practice: reviewing recorded calls to coach reps, as athletes review game footage",
           "upgrade": "Repurposes the recordings for marketing: capture how each prospect states the problem in the opening minutes, every question asked and every objection, verbatim and with consent in place, then compare frequency between won and lost calls. Questions that recur before lost deals become the list of gaps your pages and emails have to close before the call."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Support Tickets as Research: Find the Gaps Between What You Promised and What Buyers Got",
           "level": "intermediate",
           "objective": "Classify support conversations to separate pre-sale confusion from post-sale friction and identify expectations that marketing set and delivery did not meet.",
-          "baseline": "Established practice: analyzing support tickets and chat logs as an ongoing source of voice-of-customer data.",
+          "baseline": "Established practice: analyzing support tickets and chat logs as ongoing voice-of-customer data",
           "upgrade": "Adds an expectation-gap lens most ticket analysis skips: tag conversations where the customer expected something the product does not do or does differently, trace each back to the page, ad or email that set the expectation, and track the share of such tickets each month as a check on whether your messaging is over-promising."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Where Your Buyers Pay Attention: Map the Sources That Actually Influence Them",
           "level": "intermediate",
           "objective": "Build a table of the publications, people, communities and search behavior that shape your buyers' decisions, checked against what buyers report.",
-          "baseline": "Rand Fishkin — audience research as practiced at SparkToro: study what an audience reads, watches, listens to and follows to learn where their attention and trust already sit.",
+          "baseline": "Rand Fishkin — SparkToro: audience research into what a group reads, watches, listens to and follows · Bob Moesta and Chris Spiek — the switch interview: reconstructing what a buyer did before purchasing",
           "upgrade": "Cross-checks tool data against stated behavior by adding two switch-interview questions (where did you first look, whom did you ask) and building a two-column table of observed versus reported sources. Sources that appear in both columns get priority, and sources buyers name that no tool can see, such as private groups and colleagues, get their own row instead of being ignored."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Affinity Mapping With Evidence Counts: Turn a Pile of Notes Into Themes You Can Defend",
           "level": "intermediate",
           "objective": "Cluster raw research notes into themes and attach an evidence count to each so that loud voices do not pass for patterns.",
-          "baseline": "Jiro Kawakita — the KJ method, the origin of the affinity diagram: group individual observations bottom-up by natural relationship and let the categories emerge from the data.",
+          "baseline": "Jiro Kawakita — the KJ method: grouping observations bottom-up so categories emerge from the data",
           "upgrade": "Adds three rules that keep the method honest in marketing work: cluster by meaning rather than by topic or interview question, title each cluster as a full-sentence claim instead of a label, and record how many distinct customers support it rather than how many notes, so one talkative interviewee cannot create a theme alone."
         },
         {
@@ -262,7 +262,7 @@
           "title": "From Finding to Insight: Write Statements That Pass the So-What Test",
           "level": "intermediate",
           "objective": "Convert research themes into insight statements that state what was observed, why it happens and what marketing should change.",
-          "baseline": "Stanford d.school — the point-of-view statement from design thinking practice: combine a specific user, a need and a surprising insight into one actionable sentence.",
+          "baseline": "Stanford d.school — the point-of-view statement: a specific user, a need and an insight in one actionable sentence",
           "upgrade": "Extends the format to four parts for marketers (observation, evidence count, underlying reason, implied change to target, message, offer or channel) and adds two gates: a so-what test that rejects any statement that implies no change, and a confidence grade taken from the evidence ladder so readers can see which insights rest on behavior and which on opinion."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Segment by Job, Find by Demographics: Build Segments From Your Interview Data",
           "level": "intermediate",
           "objective": "Group customers into segments by trigger, desired outcome and alternative replaced, then describe how each segment can be reached.",
-          "baseline": "Clayton Christensen — Competing Against Luck: demographic attributes correlate with purchases but do not cause them; the circumstance and the job do.",
+          "baseline": "Clayton Christensen — Competing Against Luck: demographics correlate with buying, but circumstance and job cause it",
           "upgrade": "Gives a working procedure the argument lacks: cluster interviewees on three variables (trigger, outcome wanted, what they fired), name each cluster by its job, then add demographics and firmographics back only as finder variables for targeting. Includes a merge test: if two segments would receive the same message and offer, they are one segment."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Personas People Actually Use: The One-Page Decision Persona With a Delete Test",
           "level": "intermediate",
           "objective": "Build a one-page persona in which every line is traceable to evidence and changes a marketing decision.",
-          "baseline": "Alan Cooper — The Inmates Are Running the Asylum: personas, specific fictional archetypes built from research into real users' goals, used so that teams design for someone in particular rather than for everyone.",
+          "baseline": "Alan Cooper — The Inmates Are Running the Asylum: personas as specific archetypes built from research into users' goals",
           "upgrade": "Fixes the way personas decay into stock photos and hobbies when used for marketing: each field must cite its source and pass a delete test (remove it unless it changes targeting, message, offer or channel), assumptions are marked as assumptions, and the page carries a review date so it is retired or refreshed when new evidence contradicts it."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Map How the Purchase Really Gets Decided With the Five Rings of Buying Insight",
           "level": "intermediate",
           "objective": "Document what sets off a considered purchase, what success means to the buyer, what blocks it, how the evaluation unfolds and which criteria decide it.",
-          "baseline": "Adele Revella — Buyer Personas: the Five Rings of Buying Insight (priority initiative, success factors, perceived barriers, buyer's journey, decision criteria), gathered by interviewing recent evaluators.",
+          "baseline": "Adele Revella — Buyer Personas: the Five Rings of Buying Insight",
           "upgrade": "Strengthens the sourcing and the output: fill each ring from both buyers who chose you and buyers who did not, record who triggered, who evaluated and who could veto, and convert the result into a coverage grid that checks whether an existing page, email or sales asset answers each barrier and each decision criterion."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Close the Language Gap: Replace Your Jargon With the Words Customers Already Use",
           "level": "intermediate",
           "objective": "Compare the terms on your key pages with the terms in your quote bank and rewrite the mismatches in customer language.",
-          "baseline": "David Ogilvy — his long-standing advice to do the research before writing and to write in the everyday language your customers themselves use.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising and Confessions of an Advertising Man: research before writing, and write in the everyday language of the customer",
           "upgrade": "Turns the advice into a language-gap audit: a side-by-side table of the terms on your homepage and ads against the terms customers used for the same things, a replace-or-define rule for each mismatch, and a living glossary. Adds a limit: a customer's phrasing can be borrowed, but any result it implies still needs evidence and permission before it becomes a claim."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Ladder From Feature to Feeling: Find the Payoff Worth Leading With",
           "level": "advanced",
           "objective": "Use laddering questions to connect product attributes to practical consequences and personal values, and choose which level to lead with.",
-          "baseline": "Thomas Reynolds and Jonathan Gutman — the laddering interview technique and means-end chain theory: repeated why-is-that-important questions link attributes to consequences to personal values.",
+          "baseline": "Thomas Reynolds and Jonathan Gutman — Laddering Theory, Method, Analysis, and Interpretation (1988): the laddering interview · Jonathan Gutman — means-end chain theory: attributes lead to consequences, which serve personal values",
           "upgrade": "Adds a softer question set, since repeated why questions make people defensive and invite invented reasons, plus a ladder map that counts how many customers reach each rung. Supplies a decision rule tied to awareness: lead with the consequence most customers reached unprompted, and keep value-level language for buyers who already trust you."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Diagnose Awareness From Evidence: Know Which Stage Each Audience Is In Before You Write",
           "level": "advanced",
           "objective": "Classify research participants by awareness stage using observable signals and estimate the mix of stages in each audience or channel.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness, from unaware to most aware, which determine where a message has to begin.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness",
           "upgrade": "Adds the diagnostic the model assumes you already have: a signal checklist for each stage (can they name the problem, a solution type, your product, your offer) applied to interview transcripts, survey answers and search terms, producing a stage mix per audience so each channel's message matches where most of its people are instead of where you wish they were."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Build a Message Hierarchy on Evidence: Score Claims by Frequency, Intensity and Uniqueness",
           "level": "advanced",
           "objective": "Score candidate messages against research evidence and arrange them into a lead claim with supporting points.",
-          "baseline": "Alexander Osterwalder and co-authors — Value Proposition Design: the customer profile of jobs, pains and gains, ranked by importance, and the fit between those and what the product relieves or creates.",
+          "baseline": "Alexander Osterwalder, Yves Pigneur, Greg Bernarda and Alan Smith — Value Proposition Design: the customer profile and fit",
           "upgrade": "Replaces workshop opinion with a three-factor score for each candidate message: frequency (distinct customers who raised it), intensity (time, money or workarounds already spent on it) and uniqueness (whether the real alternative can say the same). The top score becomes the lead claim, the next three its support, and each is linked to the quotes behind it."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Pressure-Test Messaging in Five Conversations Before You Spend on It",
           "level": "advanced",
           "objective": "Run short readback sessions with target buyers to check whether a message is understood, relevant, believed and distinct.",
-          "baseline": "Jake Knapp with John Zeratsky and Braden Kowitz — Sprint: test a realistic prototype with five target customers in one day and watch for patterns across the sessions.",
+          "baseline": "Jake Knapp with John Zeratsky and Braden Kowitz — Sprint: testing a realistic prototype with five target customers in a day",
           "upgrade": "Adapts the five-customer test to messaging with a readback protocol: the participant reads the page, then explains in their own words what it is, who it is for, what they doubt and what they expect next. Each session is scored on comprehension, relevance, belief and distinctness, with a fix rule: rewrite anything two or more people misread."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Find Underserved Outcomes: Opportunity Scoring Without the Everything-Is-Important Trap",
           "level": "advanced",
           "objective": "Write desired outcome statements from interviews, survey them for importance and satisfaction, and rank which outcomes are underserved.",
-          "baseline": "Tony Ulwick — outcome-driven innovation (What Customers Want): capture customers' desired outcomes in a standard format, rate each for importance and satisfaction, and rank opportunities where importance is high and satisfaction is low.",
+          "baseline": "Tony Ulwick — What Customers Want: outcome-driven innovation and the opportunity score · Jordan Louviere — best-worst scaling: measuring importance through forced choices",
           "upgrade": "Scales the method down to a short list of outcomes for a small team and fixes its weak point: on rating scales people mark nearly everything important. Measuring importance with forced trade-offs, using Jordan Louviere's best-worst scaling, separates the outcomes. Adds guidance on reading the ranking as direction for message emphasis, not as precise measurement."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Win-Loss Interviews: Learn Why Deals Were Really Won, Lost or Stalled",
           "level": "advanced",
           "objective": "Run win-loss interviews with recent evaluators and compare their account with the reasons recorded internally.",
-          "baseline": "Established practice in B2B marketing and sales: win-loss analysis, interviewing recent buyers and non-buyers about how the decision was made.",
+          "baseline": "Established practice in B2B marketing and sales: win-loss analysis through interviews with recent evaluators",
           "upgrade": "Fixes three common failures: the reason logged in the sales system stands in for the buyer's account, the salesperson conducts the interview, and deals that ended in no decision are left out. Provides a neutral-interviewer guide, a third no-decision category, and a comparison of internal versus buyer-stated reasons whose mismatch rate shows how far the team's beliefs have drifted."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Watch the Workaround: Observe Customers in Context to See What Interviews Miss",
           "level": "advanced",
           "objective": "Plan and run a short observation session in the customer's own setting and record the workarounds, tools and interruptions that people do not think to mention.",
-          "baseline": "Hugh Beyer and Karen Holtzblatt — Contextual Design: contextual inquiry, in which the researcher watches people do real work in their own environment and asks about it as it happens, like an apprentice learning from a master.",
+          "baseline": "Hugh Beyer and Karen Holtzblatt — Contextual Design: contextual inquiry and the master-apprentice model",
           "upgrade": "Adapts a product-design method to marketing questions and remote reality: a short screen-share or on-site session focused on how people currently solve the problem and how they shop for a fix, with a log of workarounds, artifacts and hand-offs. Each workaround is treated as proof of demand and becomes a candidate before-picture for your messaging."
         },
         {
@@ -372,7 +372,7 @@
           "title": "AI in Customer Research: Faster Synthesis, With Checks That Catch Invented Insight",
           "level": "advanced",
           "objective": "Use AI to speed up transcription, coding and summarizing of research while verifying that every output traces back to real customer words.",
-          "baseline": "Ethan Mollick — Co-Intelligence: bring AI into the work to learn where it helps and where it fails, and stay the human in the loop who checks the result.",
+          "baseline": "Ethan Mollick — Co-Intelligence: invite AI into the work and stay the human in the loop",
           "upgrade": "Applies the principle to research validity with three controls: every AI-produced theme must cite verbatim quotes that you check against the transcript, a sample of AI coding is compared with your own coding before you trust the rest, and simulated customer responses are used only to rehearse questions, never recorded as evidence about what buyers want."
         },
         {
@@ -380,7 +380,7 @@
           "title": "A Research Habit That Lasts: Weekly Conversations, a Living Repository and a Decisions Log",
           "level": "advanced",
           "objective": "Set up a recurring research rhythm with automated recruiting, a searchable insight repository and a record of decisions the research changed.",
-          "baseline": "Teresa Torres — Continuous Discovery Habits: customer contact works best as a small weekly habit carried out by the team that makes the decisions, not as an occasional large project.",
+          "baseline": "Teresa Torres — Continuous Discovery Habits: weekly customer contact by the team that makes the decisions · Jared Spool — exposure hours: time each team member spends observing or hearing users directly",
           "upgrade": "Translates a product-team habit into a marketing operating rhythm: recruiting triggered automatically from purchase and cancellation events, a tagged repository in which each insight links to its evidence and has a review date, and two measures of health: hours each team member spends hearing customers directly, an idea from Jared Spool, and a log of decisions changed by research."
         }
       ]

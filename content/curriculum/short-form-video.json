@@ -19,7 +19,7 @@
           "title": "The Interest Graph: Make Every Video Work for a Stranger Who Has Never Heard of You",
           "level": "beginner",
           "objective": "Explain why short-form feeds distribute by viewer interest rather than follower count, and rework a video so a first-time viewer understands and values it with no context.",
-          "baseline": "Gary Vaynerchuk — Day Trading Attention: the 'TikTokification' of social media, where feeds rank each piece of content on how viewers respond to it rather than on who follows the account.",
+          "baseline": "Gary Vaynerchuk — Day Trading Attention: the TikTokification of social media, where content is ranked on viewer response instead of on who follows the account",
           "upgrade": "Turns the principle into a five-question cold-viewer test run before publishing (who is this, what is this, why should I care, does it depend on an earlier video, what do I get by the end), and fixes the blind spot that follower-first habits such as inside jokes, a 'part 2' with no recap and slow introductions quietly cap reach."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Hook, Retain, Reward, Route: The Four Jobs Every Short Video Has to Do",
           "level": "beginner",
           "objective": "Plan a short video on a four-line card so that it earns attention, holds it, delivers what it promised and gives the viewer one clear next step.",
-          "baseline": "Alex Hormozi — $100M Leads: a unit of content has to hook attention, retain it and reward the audience for staying.",
+          "baseline": "Alex Hormozi — $100M Leads: a unit of content hooks attention, retains it and rewards the audience for staying",
           "upgrade": "Adds a fourth job the original leaves implicit for business accounts: route, the single next step a satisfied viewer can take (follow, save, comment or visit the profile). Supplies a one-line-per-job planning card and the rule that a video with a blank line is not ready to film."
         },
         {
@@ -35,7 +35,7 @@
           "title": "One Viewer, One Promise: Give Your Account a Reason to Be Followed",
           "level": "beginner",
           "objective": "Write an account promise that names who the videos are for and what they get, and use it to decide which video ideas belong on the account.",
-          "baseline": "Seth Godin — This Is Marketing: the smallest viable audience, serving a specific group well instead of everyone vaguely.",
+          "baseline": "Seth Godin — This Is Marketing: the smallest viable audience · Gary Vaynerchuk — Day Trading Attention: defining specific audience cohorts and making content for each one",
           "upgrade": "Combines Godin's idea with Gary Vaynerchuk's cohort thinking from Day Trading Attention to produce an account promise sentence (who it is for, what they get, in what style). Adds a nine-video test (could a stranger who saw your last nine videos state the promise?) and a decision rule for ideas that fall outside it."
         },
         {
@@ -43,7 +43,7 @@
           "title": "One Video, One Idea: Find the Core Before You Press Record",
           "level": "beginner",
           "objective": "Reduce a topic to one takeaway a viewer could repeat to a friend, and cut or split everything that does not serve it.",
-          "baseline": "Chip and Dan Heath — Made to Stick: 'Simple' means finding the core of an idea, and the curse of knowledge makes experts bury that core under everything else they know.",
+          "baseline": "Chip and Dan Heath — Made to Stick: Simple means finding the core of an idea, and the curse of knowledge makes experts bury it",
           "upgrade": "Turns 'find the core' into a pre-script tool: a single takeaway sentence, a cut list for whatever does not serve it, and a split rule that turns every cut tangent into its own future video instead of a longer one. One strong topic becomes several videos rather than one crowded one."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Your First 100 Videos: Improve One Thing Per Video Instead of Chasing a Hit",
           "level": "beginner",
           "objective": "Set up an improvement log that names the one skill each new video will practise, so early volume produces measurable progress in craft.",
-          "baseline": "MrBeast (Jimmy Donaldson) — his widely repeated advice to new creators: make 100 videos and improve one thing each time before judging your results.",
+          "baseline": "MrBeast (Jimmy Donaldson) — his widely repeated advice to new creators: make 100 videos and improve one thing each time · K. Anders Ericsson — research on deliberate practice: skill grows from focused work on a specific weakness with feedback",
           "upgrade": "Adds the order the advice lacks: a skill ladder (clear audio, a hook in the first line, one idea, tighter cuts, a real payoff, a next step) and a one-line log entry per video, so volume becomes deliberate practice rather than repetition of the same mistakes. Sets a minimum pace you can sustain instead of a daily-posting rule."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "The Three-Layer Hook: Make the Picture, the Text and the First Line Say One Thing",
           "level": "beginner",
           "objective": "Audit a video opening so the first frame, the on-screen text and the spoken first line each tell a stranger what the video is and why to stay.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: far more people read the headline than the body copy, so the headline carries most of the weight of an advertisement.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: the headline is read by far more people than the body copy, so it carries most of the advertisement",
           "upgrade": "Updates the headline for a feed where it is three simultaneous signals: first frame, on-screen text and spoken first line. Adds a mute test and an eyes-closed test to check that each layer works alone, and a rule against layers that compete by saying different things at once."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Open a Curiosity Gap You Can Honestly Close",
           "level": "beginner",
           "objective": "Write a hook that gives enough context for the viewer to feel a specific gap in their knowledge, and confirm the video closes that gap in full.",
-          "baseline": "George Loewenstein — the information-gap theory of curiosity, applied to communication by Chip and Dan Heath in Made to Stick: curiosity arises from a gap between what people know and what they want to know.",
+          "baseline": "George Loewenstein — the information-gap theory of curiosity · Chip and Dan Heath — Made to Stick: opening gaps in an audience's knowledge to hold attention",
           "upgrade": "Adds the two conditions the popular version skips: the viewer must first know enough to feel the gap, and the video must close it. Provides a context-plus-missing-piece hook template and a payoff-match test that separates curiosity from clickbait, with the retention and comment signals that reveal a hook that over-promised."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Benefit, News or Curiosity: Choose the Hook Type That Fits the Video",
           "level": "beginner",
           "objective": "Draft ten hooks across three proven types for one video idea and select the one that suits the audience and the content.",
-          "baseline": "John Caples — Tested Advertising Methods: the strongest headlines appeal to self-interest, give news or arouse curiosity, and curiosity on its own is the weakest of the three.",
+          "baseline": "John Caples — Tested Advertising Methods: headlines that appeal to self-interest, give news or arouse curiosity",
           "upgrade": "Turns Caples's ranking into a hook menu for short-form, with fill-in patterns for each type and a decision rule: lead with self-interest for cold viewers, news when something has really changed, and curiosity only when it is attached to a benefit. Adds a write-ten-pick-one drill so the first hook that comes to mind is never the one filmed."
         },
         {
@@ -90,7 +90,7 @@
           "title": "First-Frame Story Appeal: Stop the Scroll Before You Say a Word",
           "level": "beginner",
           "objective": "Choose an opening image that makes a viewer wonder what is happening, and replace first frames that waste the moment.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: pictures with 'story appeal' make the reader wonder what is going on and draw them into the advertisement.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: photographs with story appeal, a term he credited to the researcher Harold Rudolph",
           "upgrade": "Translates a print principle into moving-image choices: open on an action already in progress, an unusual object or setting, or a visible before-state. Adds a screenshot test (does a still of your first frame raise a question?) and a list of openings that fail it, such as a static face about to speak or a logo card."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Call Out the Right Viewer: Hooks That Select Your Audience Without Shrinking Your Reach",
           "level": "intermediate",
           "objective": "Write call-out hooks that attract likely buyers, and adjust how narrow they are based on who actually responds.",
-          "baseline": "Claude Hopkins — Scientific Advertising: the purpose of a headline is to pick out the people you can interest and to address them alone.",
+          "baseline": "Claude Hopkins — Scientific Advertising: a headline exists to pick out the people you can interest",
           "upgrade": "Fixes where the advice breaks in an interest-ranked feed: a call-out that is too narrow starves a video of early viewers, and one that is too broad attracts people who will never buy. Adds a breadth dial (call out a situation or problem rather than a job title) and the check that says which way to turn it: who is commenting and following, not how many."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "The Slippery Slide Script: Make Every Line Earn the Next One",
           "level": "intermediate",
           "objective": "Audit a script line by line and remove every sentence that does not add information, raise a question or pay one off.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the 'slippery slide', in which the job of each sentence is to get the next sentence read.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: the slippery slide, where each sentence exists to get the next one read",
           "upgrade": "Converts the slide into a line audit for spoken scripts: each line must add new information, raise a question or pay one off, or it goes. Covers the problems print never had (throat-clearing openers, repeated points, explanation before stakes) and adds a read-aloud timing pass that flags any stretch where nothing changes."
         },
         {
@@ -121,7 +121,7 @@
           "title": "But and Therefore: Give Tips, Tutorials and Stories a Reason to Keep Watching",
           "level": "intermediate",
           "objective": "Rebuild a flat sequence of points into beats linked by complication and consequence, and recognise when a plain list is the better choice.",
-          "baseline": "Trey Parker and Matt Stone — the 'but / therefore' rule: story beats should connect with 'but' or 'therefore', never with 'and then'.",
+          "baseline": "Trey Parker and Matt Stone — the but / therefore rule for connecting story beats",
           "upgrade": "Extends a rule made for narrative comedy to the non-story videos most marketers post. Shows how to rebuild a list of tips as claim, complication and consequence, gives a connector count to run on any script, and sets a decision rule for when a simple list wins (reference content people save and return to)."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Show the Stakes First: Use Suspense, Not Surprise, to Hold Attention",
           "level": "intermediate",
           "objective": "State what is at risk or what the end result will be early in a video, and make progress toward it visible throughout.",
-          "baseline": "Alfred Hitchcock — suspense versus surprise, explained in his interviews with François Truffaut: an audience that knows about the bomb under the table stays tense for minutes, while an unannounced explosion gives only a moment of shock.",
+          "baseline": "Alfred Hitchcock — suspense versus surprise, as explained in his interviews with François Truffaut",
           "upgrade": "Applies the distinction to short-form: tell the viewer early what is at risk or what the finished result will be, then show progress with counts, timers or checkpoints. Adds a stakes statement template and the honesty line: a payoff you delay must arrive in this video, in full."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Cold Opens: Start at the Most Interesting Moment, Then Explain",
           "level": "intermediate",
           "objective": "Find the most interesting moment in your footage, reorder the video to open on it, and decide when chronological order serves the viewer better.",
-          "baseline": "Classical storytelling practice, named 'in medias res' after Horace's Ars Poetica: begin in the middle of the action rather than at the beginning.",
+          "baseline": "Classical storytelling practice: in medias res, the term taken from Horace and his Ars Poetica, for beginning in the middle of the action",
           "upgrade": "Supplies a reorder template for short videos (peak moment, one line of context, the process, the result) and a method for finding the peak in your own rough cut. Fixes the blind spot that cold opens confuse viewers of step-by-step content, with a rule for when to keep chronological order."
         },
         {
@@ -145,7 +145,7 @@
           "title": "End on the Peak: Payoffs, Clean Exits and Loops That Earn a Rewatch",
           "level": "intermediate",
           "objective": "Restructure a video's final seconds so the strongest moment comes last and nothing signals the ending before the payoff lands.",
-          "baseline": "Daniel Kahneman — the peak-end rule, from his research with Barbara Fredrickson and colleagues: people judge an experience largely by its most intense moment and by how it ends.",
+          "baseline": "Daniel Kahneman — the peak-end rule, from his research with Barbara Fredrickson and colleagues",
           "upgrade": "Applies the rule to the last seconds of a video: deliver the strongest moment last, stop the instant it lands, and remove sign-offs that announce the end before it arrives. Adds a loop technique that links the final line back to the opening, and a late-video drop-off check to confirm the ending works."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Format Spec Cards: Turn a Video That Worked into a Repeatable Show",
           "level": "intermediate",
           "objective": "Document a video format on one page and score candidate formats so you commit to the few worth repeating.",
-          "baseline": "Established practice from television and creator channels: a repeatable format, with a fixed premise and structure and fresh content each episode, lowers production effort and builds audience expectation.",
+          "baseline": "Established practice from television and creator channels: the repeatable format with a fixed premise and structure and fresh content each episode",
           "upgrade": "Turns the idea into a tool: a one-page format spec (premise, hook pattern, beat structure, length range, production cost) and a three-factor score for repeatability, cost per episode and difference from competitors. Includes a rule for how many formats a solo creator or small team should run at once."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Design a Series That Builds a Viewing Habit and Still Works Out of Order",
           "level": "intermediate",
           "objective": "Design a numbered series whose episodes each stand alone for a new viewer while giving returning viewers a reason to come back.",
-          "baseline": "Nir Eyal — Hooked: the Hook Model of trigger, action, variable reward and investment as the loop behind habit-forming products.",
+          "baseline": "Nir Eyal — Hooked: the Hook Model of trigger, action, variable reward and investment",
           "upgrade": "Applies the Hook Model to a content series (a recognisable opening as the trigger, a fresh payoff as the variable reward, comments and follows as investment) and fixes its conflict with interest-ranked feeds, which serve episodes out of order: every episode must stand alone. Adds a renew-or-retire rule after a fixed run of episodes."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Be Recognised in One Second: Distinctive Assets for Short-Form Accounts",
           "level": "intermediate",
           "objective": "Choose two or three recurring elements that make your videos recognisable without the username, and apply them consistently.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: non-name brand elements earn their value through fame and uniqueness, both built by consistent use.",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: fame and uniqueness as the two measures of a non-name brand element",
           "upgrade": "Narrows the theory to what a short-form account controls: an opening line, a setting, a caption style, a sound or a recurring gesture. Adds a hide-the-username test for recognition and a rule that resolves the tension with hooks: keep the assets constant while the content of the hook changes in every video."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Design for the Send: Make Videos People Forward to One Specific Person",
           "level": "intermediate",
           "objective": "Build a specific reason to share into a video and measure whether viewers act on it.",
-          "baseline": "Jonah Berger — Contagious: the STEPPS drivers of sharing, in particular social currency, practical value and high-arousal emotion.",
+          "baseline": "Jonah Berger — Contagious: the STEPPS drivers of sharing",
           "upgrade": "Updates STEPPS for private sharing, since much forwarding now happens in direct messages rather than public reposts. Adds a send test (name the person a viewer would forward this to and the words they would add), share-trigger patterns for each driver, and shares and saves per thousand views as the measure."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Choose Formats You Can Sustain: Match the Format to Your Skills, Time and Product",
           "level": "intermediate",
           "objective": "Select the short-form formats that fit your comfort on camera, available time and product, and give documented footage a clear point.",
-          "baseline": "Gary Vaynerchuk — 'document, don't create': show the work you are already doing instead of inventing content from scratch.",
+          "baseline": "Gary Vaynerchuk — document, don't create: show the work you are already doing instead of inventing content from scratch",
           "upgrade": "Fixes the weak spot of documenting, which is footage with no point, by requiring one takeaway per documented clip. Adds a decision matrix across the main formats (talking head, demonstration, voiceover over footage, reaction, skit, day-in-the-work) scored on camera comfort, minutes per video and how well the product can be shown."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Concrete Beats Clever: Script So Every Claim Can Be Seen",
           "level": "intermediate",
           "objective": "Rewrite a script so each abstract claim is paired with something the viewer can see, and cut the claims that cannot be shown.",
-          "baseline": "Chip and Dan Heath — Made to Stick: concrete ideas, expressed through things people can see and sense, are understood and remembered better than abstractions.",
+          "baseline": "Chip and Dan Heath — Made to Stick: concrete ideas are understood and remembered better than abstractions",
           "upgrade": "Adds a concreteness pass built for video: underline each abstract claim and attach something visible to it (an object, a screen, a number, a before and after, a person). Includes a two-column script layout pairing what is said with what is shown, and a rule for claims that cannot be shown."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Cut for a Reason: An Editing Priority List for the Phone Feed",
           "level": "intermediate",
           "objective": "Justify each edit by what the viewer gains from it, and recognise when effects are covering for a weak idea.",
-          "baseline": "Walter Murch — In the Blink of an Eye: the Rule of Six, which ranks the reasons for making a cut and puts emotion first, ahead of story and rhythm.",
+          "baseline": "Walter Murch — In the Blink of an Eye: the Rule of Six, a ranked list of reasons to cut with emotion first",
           "upgrade": "Adapts a feature-film hierarchy to vertical short-form: emotion and clarity first, then pace, with effects last. Adds a per-cut question (what does the viewer gain from this change?), the over-editing failure mode where constant zooms and sound effects hide a thin idea, and a retention comparison between a plain cut and a busy one."
         },
         {
@@ -223,7 +223,7 @@
           "title": "On-Screen Text That Carries the Video: Titles, Captions and Safe Zones",
           "level": "intermediate",
           "objective": "Set up a text hierarchy that keeps a video understandable with the sound off and readable on any of the three platforms.",
-          "baseline": "Established practice: burned-in captions and on-screen titles, so a video works with the sound off and for viewers who are deaf or hard of hearing.",
+          "baseline": "Established practice: burned-in captions and on-screen titles so video works without sound and for deaf and hard-of-hearing viewers",
           "upgrade": "Adds a text hierarchy: one persistent title that tells late arrivals what the video is, captions sized and timed for reading, and emphasis reserved for the few words that matter. Includes a safe-zone check against each platform's interface overlays and a read-it-once speed test, described so both hold when layouts change."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Sound Decisions: Clear Voice First, Then Music, Trending Audio and Usage Rights",
           "level": "intermediate",
           "objective": "Prioritise audio choices in the right order and decide when trending audio helps a business account and when it creates risk.",
-          "baseline": "Established production maxim: viewers tolerate imperfect pictures far more readily than poor audio, so clean sound comes first.",
+          "baseline": "Established production maxim: audiences forgive imperfect pictures far more readily than poor audio",
           "upgrade": "Adds an audio priority ladder (intelligible voice, consistent level, music under the voice, effects last) and a decision rule for trending audio versus your own voice. Covers the blind spot that catches businesses: music available to personal accounts is often not cleared for commercial use, so check the platform's commercial library. Educational, not legal advice."
         },
         {
@@ -239,7 +239,7 @@
           "title": "On-Camera Delivery: A Three-Take Protocol for Energy, Pace and Eye Contact",
           "level": "intermediate",
           "objective": "Record and review takes against a simple rubric so delivery improves on purpose, or choose a format that does not need your face.",
-          "baseline": "Established practice among presenters and video coaches: delivery on camera depends on energy, pace and a steady eye line to the lens.",
+          "baseline": "Established practice among presenters and video coaches: on-camera delivery rests on energy, pace and a steady eye line to the lens",
           "upgrade": "Replaces 'be more energetic' with a protocol: a warm-up take, a take at deliberately higher energy and a tightened take, each reviewed twice (picture only, then sound only) against a four-point rubric. Adds options for people who do not want to appear on camera, so delivery never becomes the reason nothing is posted."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Familiar but New: A Fit Filter for Deciding Which Trends to Join",
           "level": "intermediate",
           "objective": "Decide in minutes whether a trend deserves a video from your account, and limit how much of your output trends take up.",
-          "baseline": "Raymond Loewy — the MAYA principle (most advanced yet acceptable), brought to a wide audience by Derek Thompson in Hit Makers: people favour the familiar with a twist of the new.",
+          "baseline": "Raymond Loewy — the MAYA principle: most advanced yet acceptable · Derek Thompson — Hit Makers: people favour the familiar with a twist of the new",
           "upgrade": "Turns MAYA into a three-question trend filter (does it fit the account promise, can you add a twist only you can add, is it still early) and a budget for the share of a month's output trends may take. Names the failure mode of late, twistless copies that bring viewers who never return."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Model the Structure, Not the Video: Learn from Outliers Without Copying",
           "level": "intermediate",
           "objective": "Break down a high-performing video into reusable structural choices and apply them to your own subject without imitating the original.",
-          "baseline": "Austin Kleon — Steal Like an Artist: good theft studies many sources, transforms them and gives credit, while bad theft imitates one source and hides it.",
+          "baseline": "Austin Kleon — Steal Like an Artist: good theft studies many sources, transforms and credits; bad theft imitates one source and hides it",
           "upgrade": "Adds a deconstruction sheet for outlier videos (hook type, first frame, beat structure, payoff, format) and the practice of sourcing structures from outside your niche, where they are still fresh to your audience. Draws the line plainly: re-uploading or re-voicing someone's video is not modelling, and stitched or duetted content needs credit."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Never Run Out: Build an Idea Bank from New Combinations",
           "level": "intermediate",
           "objective": "Run a weekly session that turns four sources of raw material into a ranked list of video ideas ready to script.",
-          "baseline": "James Webb Young — A Technique for Producing Ideas: an idea is a new combination of old elements, produced by gathering material, digesting it and letting it incubate.",
+          "baseline": "James Webb Young — A Technique for Producing Ideas: an idea is a new combination of old elements, reached by gathering, digesting and incubating material",
           "upgrade": "Makes the technique a weekly system for short-form: four feeder lists (customer questions, comments, your own best performers, outliers from other niches) and a combining session that crosses topics with formats. Adds a gate before filming: an idea enters production only when its hook fits in one line."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Turn Comments into Your Next Videos: A Triage System for Replies",
           "level": "intermediate",
           "objective": "Sort comments into types, answer each type with the right kind of follow-up video, and check whether the audience is steering you well.",
-          "baseline": "Gary Vaynerchuk — Day Trading Attention: post-creative strategy, using the comments and data on published content to shape what you make next.",
+          "baseline": "Gary Vaynerchuk — Day Trading Attention: post-creative strategy, using comments and data on published content to shape what you make next",
           "upgrade": "Adds a triage that sorts comments into questions, objections, disagreements and requests, with the reply-video pattern that suits each. Includes a rule for handling criticism without amplifying bad-faith comments, and a comparison of reply videos against your account median to show whether following comments is paying off."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Double Down on Your Outliers: The Variation Ladder for Repeating a Win",
           "level": "intermediate",
           "objective": "Identify your true outlier videos, produce a planned sequence of variations on each, and stop when the returns fade.",
-          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the Pareto principle applied to marketing, where a small share of efforts produces most of the results.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the Pareto principle applied to marketing · Vilfredo Pareto — the observation that wealth was concentrated in a small share of the population, later generalised by others as the 80/20 principle",
           "upgrade": "Defines an outlier precisely (a multiple of your own median, not a feeling) and adds a variation ladder: the same topic with a new hook, the same format with a new topic, a sequel, then a deeper cut. Includes a stop rule for format fatigue, when variations fall back to the median, so doubling down does not become repetition."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "A Posting System You Can Keep: Find the Bottleneck in Your Production Pipeline",
           "level": "intermediate",
           "objective": "Map your production stages, find the one that limits output, and set a posting cadence you can sustain for twelve weeks.",
-          "baseline": "Eliyahu Goldratt — The Goal: the theory of constraints, in which a system's output is set by its tightest bottleneck.",
+          "baseline": "Eliyahu Goldratt — The Goal: the theory of constraints, in which a system's output is set by its tightest bottleneck",
           "upgrade": "Maps short-form production as five stages (idea, script, shoot, edit, publish), shows how to find the stage where work piles up, and batches around it. Replaces 'post every day' with a minimum sustainable cadence, the pace you can hold for twelve weeks, backed by a buffer of finished videos."
         },
         {
@@ -309,7 +309,7 @@
           "title": "One Core Video, Three Platforms: What to Adapt for TikTok, Reels and Shorts",
           "level": "intermediate",
           "objective": "Publish one video across three platforms by changing only the elements that matter on each, and decide where extra effort is worth it.",
-          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: content should be native to the platform it appears on, respecting that platform's context and culture.",
+          "baseline": "Gary Vaynerchuk — Jab, Jab, Jab, Right Hook: content should be native to the platform it appears on",
           "upgrade": "Resolves the conflict between going native everywhere and having limited time: a decision rule for what stays the same (the core video) and what is adapted per platform (cover, caption, title text, audio choice, call to action, a clean export without another platform's watermark). Adds a per-platform comparison to decide where to invest more."
         },
         {
@@ -317,7 +317,7 @@
           "title": "The Short-Form Scorecard: Five Ratios That Tell You What to Fix Next",
           "level": "advanced",
           "objective": "Score each video on five ratios against your own median and name the one part of the next video to change.",
-          "baseline": "Eric Ries — The Lean Startup: vanity metrics versus actionable metrics, numbers that feel good versus numbers that change what you do.",
+          "baseline": "Eric Ries — The Lean Startup: vanity metrics versus actionable metrics",
           "upgrade": "Replaces view counts with five ratios measured against your own median: the share of viewers who stay past the opening, average percentage viewed, shares per thousand views, follows per thousand views and profile actions per thousand views. Pairs each ratio with the one part of the video to change when it is low."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Read the Retention Curve: Diagnose Exactly Where and Why Viewers Leave",
           "level": "advanced",
           "objective": "Interpret the shape of a retention graph, link each drop to a cause in the video, and decide whether a format should be longer or shorter.",
-          "baseline": "MrBeast — retention-first video principles: study the audience retention graph and remove or rework the moments where viewers leave.",
+          "baseline": "MrBeast (Jimmy Donaldson) — retention-first video principles: study the retention graph and rework the moments where viewers leave",
           "upgrade": "Adds a shape-based diagnostic: an opening cliff points to a hook or expectation mismatch, a steady slope to pacing, a mid-video step to one specific moment, and a drop before the end to a signalled ending. Includes a decision rule for length: extend only the formats that hold viewers to the end."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Judge Batches, Not Videos: Avoid Learning the Wrong Lesson from One Viral Hit",
           "level": "advanced",
           "objective": "Review performance in batches using median and hit rate, and act on a pattern only after it has repeated.",
-          "baseline": "Annie Duke — Thinking in Bets: 'resulting', the error of judging a decision by how a single outcome turned out.",
+          "baseline": "Annie Duke — Thinking in Bets: resulting, the error of judging a decision by how one outcome turned out",
           "upgrade": "Applies the idea to a channel where views are highly uneven: review in batches, track median and hit rate rather than the best video, and score decision quality before publishing so it can be compared with the outcome. Adds a rule for hook tests under noisy distribution: change your approach only when a result repeats."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Turn Viewers into Followers: Give Them a Reason to Expect the Next Video",
           "level": "intermediate",
           "objective": "Audit your profile and recent videos for a clear reason to follow, and track how many viewers take it.",
-          "baseline": "Seth Godin — Permission Marketing: the privilege of delivering anticipated, personal and relevant messages to people who want to receive them.",
+          "baseline": "Seth Godin — Permission Marketing: anticipated, personal and relevant messages sent to people who asked for them",
           "upgrade": "Treats the follow as a permission decision made on the profile within seconds. Adds a follow-reason audit: a promise line in the bio, pinned videos sequenced as who this is for, proof and best work, and series that signal future value. Measures follows per thousand views and the rate at which profile visits become follows."
         },
         {
@@ -356,7 +356,7 @@
           "title": "From View to Lead: Calls to Action That Convert Without Killing Reach",
           "level": "advanced",
           "objective": "Design one small, trackable call to action for a video and place it where viewer motivation is highest.",
-          "baseline": "Alex Hormozi — $100M Leads: give far more than you ask, and make asks either inside your content or in occasional dedicated ask posts.",
+          "baseline": "Alex Hormozi — $100M Leads: give more than you ask, with asks integrated into content or made in occasional dedicated posts · BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together",
           "upgrade": "Combines Hormozi's give-to-ask discipline with BJ Fogg's Behavior Model to design the ask itself: prompt at the moment of highest motivation and make the action tiny (a comment keyword, a profile link to one specific resource). Adds a one-call-to-action-per-video rule, per-video tracking and honest disclosure of automated replies."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Viral but Broke: Fix an Account That Gets Views but No Customers",
           "level": "advanced",
           "objective": "Classify your videos by the awareness stage they serve, rebalance the mix, and qualify viewers in the hook.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the stages of awareness, from unaware through problem-aware and solution-aware to product-aware and most aware.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five stages of awareness",
           "upgrade": "Maps each stage to a short-form job (reach videos for the unaware and problem-aware, trust videos for the solution-aware and product-aware) and sets a portfolio mix. Diagnoses the common failure of broad viral topics attracting non-buyers, and fixes it by qualifying in the hook and judging videos by qualified enquiries rather than views."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Get Found Weeks Later: Answer Videos Built for In-App Search",
           "level": "advanced",
           "objective": "Plan and produce a cluster of answer videos that can be found by people searching inside short-form apps, and identify which ones search is driving.",
-          "baseline": "Marcus Sheridan — They Ask, You Answer: earn trust by answering the exact questions buyers ask, plainly and honestly.",
+          "baseline": "Marcus Sheridan — They Ask, You Answer: answer buyers' real questions plainly, including cost, problems, comparisons, reviews and best-of lists",
           "upgrade": "Updates the approach for people who search inside short-form apps: say the question aloud, show it on screen and write it in the caption, so every signal a platform can read agrees. Adds a question cluster plan and a way to spot search-driven videos, which keep earning views long after the feed has moved on."
         },
         {
@@ -380,7 +380,7 @@
           "title": "AI in Your Short-Form Workflow: Speed Up Production Without Sounding Like Everyone Else",
           "level": "advanced",
           "objective": "Assign AI the production tasks it does well, keep the judgment calls human, and test finished videos for sameness before posting.",
-          "baseline": "Ethan Mollick — Co-Intelligence: invite AI to the table for everyday work, and stay the human in the loop.",
+          "baseline": "Ethan Mollick — Co-Intelligence: invite AI to the table for everyday work and remain the human in the loop",
           "upgrade": "Draws the line for short-form specifically: AI for mining transcripts and comments, generating hook variants, cut lists and captions; a human for the point of view, lived proof, on-camera presence and the final hook choice. Adds a sameness check (could a competitor post this unchanged?) and a note on labelling synthetic media where platforms require it."
         }
       ]

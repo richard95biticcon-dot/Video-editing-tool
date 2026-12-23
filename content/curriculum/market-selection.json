@@ -19,7 +19,7 @@
           "title": "The Starving Crowd: Prove a Market Is Hungry Before You Polish the Offer",
           "level": "beginner",
           "objective": "Explain why market choice outweighs offer and copy, and check a candidate market against three observable signs of hunger.",
-          "baseline": "Gary Halbert — the starving crowd: his hamburger-stand question, which he answered by saying the one advantage he would want is a hungry crowd. Alex Hormozi — $100M Offers: the same priority order of market first, offer strength second, persuasion skill third.",
+          "baseline": "Gary Halbert — the starving crowd: the hamburger-stand question · Alex Hormozi — $100M Offers: market first, offer strength second, persuasion skill third",
           "upgrade": "Turns 'starving' from a metaphor into a three-part evidence test: people are already spending on the problem, they buy repeatedly, and they are actively looking for something better. It also marks the ethical line between serving urgent demand and exploiting desperate buyers who cannot afford to be wrong."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Pain, Money, Reach, Growth: Score Any Market on Hormozi's Four Indicators",
           "level": "beginner",
           "objective": "Score three candidate markets on pain, purchasing power, ease of targeting and growth, and reject any market that fails a single indicator.",
-          "baseline": "Alex Hormozi — $100M Offers: the four indicators of a market worth entering (massive pain, purchasing power, easy to target, growing).",
+          "baseline": "Alex Hormozi — $100M Offers: the four indicators of a market worth entering",
           "upgrade": "Converts the four indicators into a 1-5 scorecard in which every score must cite a piece of evidence you can point to, adds a gate rule (any indicator below 3 disqualifies the market however high the total), and lays three candidate markets side by side on one page so the choice is a comparison rather than a feeling."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Your Unfair Access: Choose a Market Where You Start Ahead",
           "level": "beginner",
           "objective": "List the advantages you already hold in each candidate market and use them to break ties between markets that score equally well.",
-          "baseline": "Chris Dixon — founder/market fit: founders tend to do best in markets they understand deeply. Jim Collins — Good to Great: the hedgehog concept's three circles (what you care deeply about, what you can be best at, what drives your economics).",
+          "baseline": "Chris Dixon — founder/market fit: founders do best in markets they understand deeply · Jim Collins — Good to Great: the hedgehog concept and its three circles",
           "upgrade": "Replaces 'follow your passion' with an advantage inventory scored per market: insider knowledge, existing relationships, proof you can already show, and an audience that already listens. Interest becomes a tie-breaker instead of a criterion, and a five-year tolerance check screens out markets you would come to resent serving."
         },
         {
@@ -43,7 +43,7 @@
           "title": "You Cannot Create Desire: Rate the Demand That Already Exists",
           "level": "beginner",
           "objective": "Rate the existing desire in a market on urgency, staying power and scope, and recognise when you are trying to manufacture demand instead of channelling it.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: marketing cannot create desire, it can only direct desire that already exists in the market, and that desire varies in urgency, staying power and scope.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: mass desire cannot be created, only channelled, and varies in urgency, staying power and scope",
           "upgrade": "Builds a desire ledger that rates a market on Schwartz's three dimensions using sources he never had (search queries, community threads, marketplace reviews, creator comment sections). Adds a decision rule for the classic founder trap: if you must first convince people the problem matters, pick a different market or a different entry problem."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Health, Wealth, Relationships: Drill From a Core Market Down to One You Can Win",
           "level": "beginner",
           "objective": "Move from a broad core market down to a specific sub-market using a ladder with a clear stopping rule.",
-          "baseline": "Alex Hormozi — $100M Offers: the three core markets of health, wealth and relationships, where pain is permanent and demand never disappears.",
+          "baseline": "Alex Hormozi — $100M Offers: the three core markets of health, wealth and relationships · Russell Brunson — Expert Secrets: core market, sub-market, niche",
           "upgrade": "Fixes the blind spot that the three core markets are also the most crowded. A sub-market ladder template takes you from core market to sub-market to situation, with a stopping rule: stop at the level where you can still name paying competitors but the buyers share one specific problem. It also maps the three desires to their business-buyer equivalents of more revenue, lower cost and less risk."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "The Pain Ladder: Tell a Real Problem From a Polite Complaint",
           "level": "beginner",
           "objective": "Place a segment's problem on a five-rung pain ladder using observable behaviour, and decide whether the pain is strong enough to build a business on.",
-          "baseline": "Steve Blank — The Four Steps to the Epiphany: the traits of an earlyvangelist (has the problem, knows it, is actively looking for a solution, has cobbled one together, and has or can get budget).",
+          "baseline": "Steve Blank — The Four Steps to the Epiphany: the traits of an earlyvangelist",
           "upgrade": "Turns Blank's traits for individual early customers into a five-rung ladder for judging pain across a whole segment. Each rung lists the public behaviour that proves it (complaints, searches, homemade spreadsheets and workarounds, paid stopgaps), and a go rule depends on how many people you can find on the top two rungs."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Follow the Money: Audit What a Market Already Buys",
           "level": "beginner",
           "objective": "Run a spend-trail audit that shows where money is already moving in a market and what each signal does and does not prove.",
-          "baseline": "Gary Halbert — The Boron Letters: trust what people actually buy over what they say they want, and begin with lists of proven buyers of similar things.",
+          "baseline": "Gary Halbert — The Boron Letters: trust what people buy over what they say, and start with lists of proven buyers",
           "upgrade": "Updates Halbert's mailing-list research into a spend-trail audit across five current sources: ads that have kept running, marketplace bestsellers and reviews, paid communities and courses, freelancer and agency listings, and job postings for the problem. Each source comes with a note on its limits, so a long-running ad is treated as a clue, not as proof of profit."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Read the Competition: Proof of Demand or a Wall You Cannot Climb",
           "level": "intermediate",
           "objective": "Judge how hard a market will be to enter by auditing competitors' promises, and choose an entry approach that matches what you find.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the stages of market sophistication, from the first simple claim to markets that have heard every claim and mechanism.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the stages of market sophistication",
           "upgrade": "Uses sophistication as a market-selection signal rather than a copywriting one. A quick audit of the top ten competing promises places the market at a stage, and a decision table states what entry will cost at each: no competitors means unproven demand, early stages reward speed, and late stages require a genuinely new mechanism or a narrower segment."
         },
         {
@@ -90,7 +90,7 @@
           "title": "The In-Market Slice: Estimate How Many Buyers Are Ready Right Now",
           "level": "beginner",
           "objective": "Estimate how many buyers in a market are ready to purchase in a given month and decide whether that number can support your business.",
-          "baseline": "Chet Holmes — The Ultimate Sales Machine: the buyer pyramid, in which only a small slice of any market is buying now and most are not yet looking.",
+          "baseline": "Chet Holmes — The Ultimate Sales Machine: the buyer pyramid · John Dawes — the 95-5 rule for business-to-business buyers",
           "upgrade": "Replaces Holmes's fixed rule-of-thumb percentages with an estimate for your own market: buyers in market per month equals market size divided by the typical number of months between purchases. It shows how purchase frequency changes which markets can feed a small business, and cross-checks the logic against John Dawes's 95-5 argument for business buyers."
         },
         {
@@ -98,7 +98,7 @@
           "title": "The Three-Signal Rule: Triangulate Demand Before You Believe It",
           "level": "beginner",
           "objective": "Confirm demand for a market by collecting three independent signals and resolving the cases where they disagree.",
-          "baseline": "Established practice: using search volume and trend data as a proxy for how much demand a market has.",
+          "baseline": "Established practice: using search volume and trend data as a proxy for market demand",
           "upgrade": "Fixes two blind spots of search data: it undercounts problems people do not yet have words for, and more discovery now happens in communities, short video and AI assistants. The rule requires three independent signals (search, conversation and spend) to agree before a market passes, with a worksheet for recording each and guidance on what to do when they conflict."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "The Wallet Test: Check Ability, Authority and Habit to Pay",
           "level": "beginner",
           "objective": "Test a market's purchasing power on three separate checks and identify which one is failing when buyers want the result but do not buy.",
-          "baseline": "Alex Hormozi — $100M Offers: purchasing power as a market indicator. Dan Kennedy — No B.S. Marketing to the Affluent: aim at buyers who have money and spend it readily.",
+          "baseline": "Alex Hormozi — $100M Offers: purchasing power as one of four market indicators · Dan Kennedy — No B.S. Marketing to the Affluent: aim at buyers who have money and spend it readily · Robert Miller and Stephen Heiman — Strategic Selling: the economic buyer",
           "upgrade": "Splits 'purchasing power' into three checks that fail for different reasons: ability (the money exists), authority (the person with the pain controls the budget, borrowing Miller and Heiman's economic-buyer distinction from Strategic Selling) and habit (they already pay for things in this category). Each check has an observable test and a remedy when it is the only one failing."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Elephants, Deer or Rabbits: Match Your Price Point to a Market That Can Feed It",
           "level": "intermediate",
           "objective": "Calculate how many customers your income goal requires at a given price and check that the market and the channel can supply them.",
-          "baseline": "Christoph Janz — Five Ways to Build a $100 Million Business: the trade-off between the number of customers and revenue per customer, pictured as hunting elephants, deer, rabbits, mice or flies.",
+          "baseline": "Christoph Janz — Five Ways to Build a $100 Million Business: the trade-off between customer count and revenue per customer · Brian Balfour — Why Product Market Fit Isn't Enough: model-market fit and channel-model fit",
           "upgrade": "Scales Janz's venture-sized chart down to any income goal with one formula: customers needed equals revenue goal divided by annual value per customer. The answer is then tested twice: are there enough such buyers in the market, and can the channel that reaches them be afforded at that price (Brian Balfour's model-market fit). A table shows which acquisition methods each customer size can support."
         },
         {
@@ -129,7 +129,7 @@
           "title": "The Watering Hole Inventory: Prove You Can Reach a Market Before You Choose It",
           "level": "beginner",
           "objective": "Build a reachability inventory for a candidate market and decide whether you can get in front of its buyers at a cost you can bear.",
-          "baseline": "Alex Hormozi — $100M Offers: a good market is easy to target. Gary Halbert — The Boron Letters: start from mailing lists of people you can actually reach.",
+          "baseline": "Alex Hormozi — $100M Offers: a good market is easy to target · Gary Halbert — The Boron Letters: begin with lists of people you can actually reach",
           "upgrade": "Updates 'is there a list?' for a world of weaker interest targeting and privacy-limited tracking. A reachability inventory counts the places a market gathers and identifies itself (communities, newsletters, podcasts, creators, events, job titles, search terms), scores each for size and access, and applies a rule: if you cannot name ten watering holes, the market is not reachable for you yet."
         },
         {
@@ -137,7 +137,7 @@
           "title": "The Reference Test: Why 'Small Business Owners' Is Not a Market",
           "level": "intermediate",
           "objective": "Test whether a group of buyers behaves as one market and split a too-broad audience into segments that do.",
-          "baseline": "Geoffrey Moore — Crossing the Chasm: a market is a set of customers with common needs who reference each other when deciding what to buy.",
+          "baseline": "Geoffrey Moore — Crossing the Chasm: a market is customers with common needs who reference each other when buying · Bill Aulet — Disciplined Entrepreneurship: three conditions that define a market",
           "upgrade": "Combines Moore's definition with Bill Aulet's three conditions for a market in Disciplined Entrepreneurship (similar product, similar buying process, word of mouth between customers) into a three-question reference test. It then shows how to split a broad audience until every piece passes, so that proof from one customer actually persuades the next."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Tailwinds and 'Why Now': Separate a Growing Market From a Passing Fad",
           "level": "intermediate",
           "objective": "Classify the forces behind a market's growth and decide whether the momentum is durable enough to build on.",
-          "baseline": "Alex Hormozi — $100M Offers: choose a growing market so the tailwind works for you. Sequoia Capital — the 'why now?' question in its business plan guidance.",
+          "baseline": "Alex Hormozi — $100M Offers: choose a growing market so the tailwind works for you · Sequoia Capital — business plan guidance: the why-now question",
           "upgrade": "Adds the driver classification the baseline lacks. Each sign of growth is tagged as structural (regulation, demographics, a lasting cost or technology shift) or attention-driven (a trend or viral moment), and a market needs at least one structural driver to pass. A second rule covers flat or shrinking markets that are still worth serving because competitors are leaving."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Smallest Viable Audience: Name Who It Is Not For",
           "level": "intermediate",
           "objective": "Define a smallest viable audience that passes three tests of specificity while staying above the size your income goal needs.",
-          "baseline": "Seth Godin — This Is Marketing: the smallest viable audience, choosing the minimum group you could delight rather than chasing everyone.",
+          "baseline": "Seth Godin — This Is Marketing: the smallest viable audience",
           "upgrade": "Makes the idea testable with three filters: an exclusion list (if nobody is clearly left out, it is not yet a niche), a one-offer check (could a single offer delight everyone inside it) and a would-they-miss-you check. A viability floor ensures that 'smallest' never falls below the number of buyers your income goal requires."
         },
         {
@@ -168,7 +168,7 @@
           "title": "1,000 True Fans or 100: Do the Fan Math Before You Commit to a Niche",
           "level": "intermediate",
           "objective": "Work backward from an income goal to the number of true fans, the audience size and the niche size it implies.",
-          "baseline": "Kevin Kelly — 1,000 True Fans: a creator can make a living from a modest number of fans who buy everything. Li Jin — 100 True Fans: fewer fans paying far more each.",
+          "baseline": "Kevin Kelly — 1,000 True Fans: a creator can earn a living from a modest number of fans who buy everything · Li Jin — 1,000 True Fans? Try 100: fewer fans, each paying far more",
           "upgrade": "Adds the step both essays leave to the reader: working backward from true fans to the total audience and niche size required, since only a small fraction of any audience becomes a true fan. A fan-math table links price per fan, fans needed and the reach that implies, and flags the risk of holding those relationships on a platform you do not control."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Niche Dimensions: Narrow by the Variable That Changes the Problem",
           "level": "intermediate",
           "objective": "Choose which dimensions to niche on by testing whether each one changes the buyer's problem, language or budget.",
-          "baseline": "Alex Hormozi — $100M Offers: the niche pricing example, in which the same training commands a far higher price as the audience it is built for becomes more specific.",
+          "baseline": "Alex Hormozi — $100M Offers: the niche pricing example (which he credits to Dan Kennedy), where the same training is worth more as its audience becomes more specific",
           "upgrade": "Fixes the blind spot that specificity only raises value when it changes something real. The lesson gives a menu of six niching dimensions (industry, role, stage, situation, trigger, worldview) and a keep-or-drop rule: add a dimension only if it changes the buyer's problem, language or budget. That prevents niches that are narrower on paper but identical in practice."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Dig a Well, Not a Puddle: Choose Deep Demand Over Wide Indifference",
           "level": "intermediate",
           "objective": "Place candidate niches on a depth-versus-breadth grid and pick one with intense demand and a route to widen later.",
-          "baseline": "Paul Graham — How to Get Startup Ideas: it is better to make something a small number of people want a great deal than something many people want a little, like a narrow, deep well.",
+          "baseline": "Paul Graham — How to Get Startup Ideas: make something a few people want a great deal, like a narrow, deep well",
           "upgrade": "Turns the well metaphor into a depth-versus-breadth grid with a measurable depth test: would they use an unfinished, inconvenient version today, and what are they doing instead? It also adds the check Graham's essay assumes, a path by which the well can later widen into neighbouring groups, so a deep niche does not become a dead end."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Niche by Worldview: Define a Tribe You Can Actually Find",
           "level": "intermediate",
           "objective": "Define a niche by shared beliefs and attach an observable proxy to each belief so the niche can be targeted.",
-          "baseline": "Seth Godin — This Is Marketing: group people by worldview and what they believe rather than by demographics, summed up in his line about people like us doing things like this.",
+          "baseline": "Seth Godin — This Is Marketing: group people by worldview and shared belief rather than demographics",
           "upgrade": "Solves the practical problem that beliefs cannot be typed into an ad platform or a prospect list. Every worldview in the niche definition is paired with an observable proxy (what they read, follow, buy, attend or say publicly), and content that only believers would finish becomes a self-selection filter now that third-party interest targeting is less reliable."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Write an ICP a Stranger Could Build a List From",
           "level": "intermediate",
           "objective": "Write a one-page ideal customer profile made only of verifiable traits and test it by having someone else build a prospect list from it.",
-          "baseline": "Lincoln Murphy — the ideal customer profile framework: describe customers who are ready, willing and able to buy and who have the potential to succeed, expand and advocate.",
+          "baseline": "Lincoln Murphy — the ideal customer profile framework: customers who are ready, willing and able to buy and have the potential to succeed, expand and advocate",
           "upgrade": "Turns the framework into a one-page ICP template that allows only verifiable fields, each tagged with where you would look it up. A list test follows: hand the page to someone outside the business and see whether they can name twenty matching prospects in an hour. Traits that fail the test are rewritten as something observable or deleted."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Reverse-Engineer Your ICP From Your Best 20 Percent of Customers",
           "level": "intermediate",
           "objective": "Rank existing customers on four measures and extract the shared traits of the top group into an ICP.",
-          "baseline": "Perry Marshall — 80/20 Sales and Marketing: a small share of customers produces most of the results, and the pattern repeats inside the top group. Chet Holmes — The Ultimate Sales Machine: concentrate effort on best buyers.",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: a small share of customers produces most of the results, and the pattern repeats inside the top group · Chet Holmes — The Ultimate Sales Machine: concentrate effort on your best buyers",
           "upgrade": "Ranks customers on four measures instead of revenue alone (profit, how long they stay, how easy they are to serve, whether they refer), then looks for traits the top group shares and the bottom group lacks. It adds guards against small-sample and survivor bias, and a substitute method using competitors' public case studies when you have no customers yet."
         },
         {
@@ -223,7 +223,7 @@
           "title": "The Anti-ICP: Decide Who You Will Not Serve and What It Saves You",
           "level": "intermediate",
           "objective": "Write an anti-ICP from your own bad-fit customers, estimate what each type costs, and turn them away respectfully.",
-          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the five power disqualifiers (money, an urgent problem, agreement with your selling proposition, the ability to say yes, and fit with their plans).",
+          "baseline": "Perry Marshall — 80/20 Sales and Marketing: the five power disqualifiers",
           "upgrade": "Extends disqualifying from a sales-call habit into a written anti-ICP built from your own refunds, cancellations and heaviest support cases. It puts a cost on each bad-fit type (hours and refunds per dollar of revenue) and supplies respectful wording for declining people and pointing them to a better option."
         },
         {
@@ -231,7 +231,7 @@
           "title": "Fit Tells You Who, Triggers Tell You When: Add Timing to Your ICP",
           "level": "intermediate",
           "objective": "Add observable buying triggers to an ICP and sort prospects by fit and timing into pursue, nurture and ignore.",
-          "baseline": "Established sales practice: trigger events — a change in a buyer's situation that opens a window in which they are far more likely to buy.",
+          "baseline": "Established sales practice: trigger events, a change in a buyer's situation that opens a window in which they are far more likely to buy",
           "upgrade": "Adds a timing layer to the static ICP: a list of observable triggers for your market (a new hire, a move, a funding round, a rule change, a life event), each with where it can be seen. A fit-by-timing grid then sorts prospects into pursue now, nurture and ignore, so limited effort goes to people most likely to be in a buying window."
         },
         {
@@ -239,7 +239,7 @@
           "title": "The Segment Scorecard: Measure Whether You Picked the Right Customers",
           "level": "intermediate",
           "objective": "Track five numbers per customer segment each quarter and use them to confirm, re-rank or correct your ICP.",
-          "baseline": "Established practice: segment and cohort comparison — measuring acquisition cost, conversion and retention separately for each customer group rather than as one average.",
+          "baseline": "Established practice: segment and cohort comparison, measuring acquisition cost, conversion and retention separately for each customer group",
           "upgrade": "Supplies the measurement most ICP exercises skip: a quarterly scorecard of five numbers per segment (win rate, time to close, acquisition cost, retention, referral share), a rule for how large a gap must be before you re-rank segments, and an ICP-drift check that compares who you said you serve with who actually bought last quarter."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Skin in the Game: Rank Validation Evidence So Compliments Stop Fooling You",
           "level": "intermediate",
           "objective": "Score validation evidence by how much the prospect committed, and set a pass mark before running any test.",
-          "baseline": "Alberto Savoia — The Right It: collect your own data from real behaviour, and weight evidence by how much skin in the game the person put up, because opinions cost nothing.",
+          "baseline": "Alberto Savoia — The Right It: your own data, skin in the game and the XYZ hypothesis",
           "upgrade": "Turns Savoia's principle into a working scoring sheet: an evidence ladder with point values from opinions (zero) through email sign-ups, booked time and deposits to full prepayment. The pass mark is written before the test starts in his 'at least X percent of Y will do Z' form, with a rule against moving it once results arrive."
         },
         {
@@ -262,7 +262,7 @@
           "title": "The Side-by-Side Smoke Test: Compare Markets With Small, Honest Ad Tests",
           "level": "intermediate",
           "objective": "Run the same small test in two or three candidate markets and compare them on cost per committed signal.",
-          "baseline": "Tim Ferriss — The 4-Hour Workweek: micro-test demand with inexpensive ads and a simple page before producing the product.",
+          "baseline": "Tim Ferriss — The 4-Hour Workweek: micro-testing demand with inexpensive ads and a simple page",
           "upgrade": "Updates the method for higher ad costs and noisier tracking: test two or three candidate markets against each other with the same offer skeleton and budget, and compare cost per committed signal instead of trusting any absolute number. The pretend checkout is replaced with an honest waitlist or refundable deposit that tells people the product is not ready."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Pre-Sell Without Fooling Yourself: Count Strangers, Not Friends",
           "level": "intermediate",
           "objective": "Run an honest pre-sale and judge the result by the number of cold buyers inside the target niche.",
-          "baseline": "Noah Kagan — Million Dollar Weekend: validate an idea by getting a few people to pay for it within 48 hours, before building anything.",
+          "baseline": "Noah Kagan — Million Dollar Weekend: get a few paying customers within 48 hours before building",
           "upgrade": "Fixes the false positive in fast pre-selling: sales to people who like you prove goodwill, not a market. Buyers are separated into warm and cold, a minimum number of cold buyers inside the target niche is set before the market counts as validated, and the pre-sale carries honest terms: a delivery date, a refund promise and a cap on places."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Concierge Tests: Serve Five Customers by Hand to See Which Segment Pulls Hardest",
           "level": "intermediate",
           "objective": "Deliver a result manually to a few customers in two segments and use a decision log to choose between them.",
-          "baseline": "Eric Ries — The Lean Startup: the concierge minimum viable product, delivering the service by hand to a few customers to learn before automating anything.",
+          "baseline": "Eric Ries — The Lean Startup: the concierge minimum viable product",
           "upgrade": "Repurposes the concierge MVP from a product test into a market-comparison test. You deliver the result manually to a handful of customers in each of two candidate segments and log the same four measures: time to yes, price accepted, effort to deliver, and unprompted repeat or referral. A simple decision log turns those into a segment choice."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Embed Before You Build: A 30-Day Audience-First Validation Sprint",
           "level": "intermediate",
           "objective": "Spend thirty days inside a candidate audience and leave with a ranked list of problems and evidence that the audience pays.",
-          "baseline": "Arvid Kahl — The Embedded Entrepreneur: choose an audience first, take part in its communities, and let the problems you observe there decide what you build.",
+          "baseline": "Arvid Kahl — The Embedded Entrepreneur: choose an audience first and let observed problems decide what you build",
           "upgrade": "Adds the limits the audience-first approach needs: a 30-day timebox, a problem-frequency log that counts how often each problem appears unprompted, a spend check so you do not choose a friendly audience that never pays, and disclosure rules for taking part in communities honestly rather than lurking and harvesting."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Bottom-Up Market Sizing: Count Real Buyers Instead of Quoting a Giant TAM",
           "level": "intermediate",
           "objective": "Build a bottom-up market size as a low, likely and high range and name the assumption that moves it most.",
-          "baseline": "Established practice: total addressable, serviceable and obtainable market (TAM, SAM, SOM), estimated either top-down from industry totals or bottom-up from counts of buyers.",
+          "baseline": "Established practice: TAM, SAM and SOM market sizing, estimated top-down from industry totals or bottom-up from buyer counts",
           "upgrade": "Replaces the 'one percent of a huge market' argument with a bottom-up count built from lists you could actually obtain, multiplied by price and a share you can defend. The output is a low, likely and high range with the single assumption that moves it most, cross-checked against what visible competitors appear to earn."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Five Forces for Small Markets: Check Whether a Niche Lets You Keep the Profit",
           "level": "advanced",
           "objective": "Score a specific niche on five competitive forces and decide whether demand there can turn into margin for a small business.",
-          "baseline": "Michael Porter — Competitive Strategy: the five forces that shape an industry's profitability (rivalry, new entrants, substitutes, buyer power, supplier power).",
+          "baseline": "Michael Porter — Competitive Strategy: the five forces that shape an industry's profitability",
           "upgrade": "Applies the forces to a niche rather than an industry, where Porter's averages can mislead a small firm: five plain questions scored for your specific segment, plus an updated reading of the substitute threat now that buyers can attempt many services themselves with AI tools. A low total points you to a neighbouring niche with similar demand and better margins."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Pick Your Beachhead: Score Candidate Segments and Commit to One",
           "level": "advanced",
           "objective": "Compare three to five candidate segments in a weighted matrix and commit to a single beachhead with a review date.",
-          "baseline": "Bill Aulet — Disciplined Entrepreneurship: criteria for selecting a beachhead market. Geoffrey Moore — Crossing the Chasm: concentrate all force on one target segment, as in the D-Day analogy.",
+          "baseline": "Bill Aulet — Disciplined Entrepreneurship: criteria for selecting a beachhead market · Geoffrey Moore — Crossing the Chasm: concentrating all effort on one target segment",
           "upgrade": "Turns Aulet's criteria into a weighted matrix for three to five candidates with a confidence column (is each score backed by evidence or a guess), a tie-breaker of fastest path to a first referenceable customer, and a commitment device: a written review date before which you do not chase the segments you ranked lower."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Dominate a Small Pond: Size Your Niche to the Reach You Can Afford",
           "level": "advanced",
           "objective": "Calculate the largest niche you can reach repeatedly with your current budget and track whether you are becoming its default choice.",
-          "baseline": "Peter Thiel — Zero to One: start by dominating a small market, then expand into adjacent ones, rather than taking a sliver of a large market.",
+          "baseline": "Peter Thiel — Zero to One: dominate a small market first, then expand into adjacent ones",
           "upgrade": "Gives small businesses the working definition of dominance that Thiel's monopoly language lacks: the share of buyers in the niche who have encountered you several times this year. A reach-capacity formula (budget and hours divided by the cost of repeated contact per buyer) sets the largest niche you can dominate now, and shortlist rate is the metric that shows it is working."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Mind the Chasm: Your First Customers May Not Be Your Market",
           "level": "advanced",
           "objective": "Sort existing customers into early-type and mainstream-type buyers and base market selection on the group that can scale.",
-          "baseline": "Geoffrey Moore — Crossing the Chasm: early adopters (visionaries) buy for different reasons than the pragmatist majority, and success with the first group does not carry over automatically. Moore builds on Everett Rogers's adopter categories.",
+          "baseline": "Geoffrey Moore — Crossing the Chasm: the gap between visionary early adopters and the pragmatist majority · Everett Rogers — Diffusion of Innovations: the adopter categories Moore builds on",
           "upgrade": "Extends the chasm beyond technology firms to any business whose first sales came from a warm network or risk-tolerant early buyers. A five-question diagnostic sorts existing customers into early-type and mainstream-type by how they bought, and a rule says to size and select your market from what mainstream-type buyers need: references, complete solutions and proof."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "The Bowling Alley: Choose the Next Segment Your Current Wins Will Knock Over",
           "level": "advanced",
           "objective": "Score adjacent segments for how much of your proof and product carries over, and set the conditions that must be met before expanding.",
-          "baseline": "Geoffrey Moore — Inside the Tornado: the bowling alley, in which winning one niche helps you win adjacent niches through shared references and a shared product.",
+          "baseline": "Geoffrey Moore — Inside the Tornado: the bowling alley, where winning one niche helps you win adjacent niches · Geoffrey Moore — Crossing the Chasm: buyers in a segment reference each other before they buy",
           "upgrade": "Adds two things the model leaves open: an adjacency score for each candidate segment (do your current customers talk to them, and how much of your product and proof carries over) and an expansion gate. The gate sets thresholds for referral share, win rate and delivery consistency in the first segment that must be met before effort moves to the second."
         },
         {
@@ -356,7 +356,7 @@
           "title": "One Step From the Core: Expand Into New Markets Without Betting the Business",
           "level": "advanced",
           "objective": "Count how many variables an expansion move changes and structure it as a capped test that changes one at a time.",
-          "baseline": "Igor Ansoff — the product-market growth matrix (market penetration, market development, product development, diversification). Chris Zook — Beyond the Core: expansions tend to succeed more often the closer they stay to the core business.",
+          "baseline": "Igor Ansoff — the product-market growth matrix: penetration, market development, product development, diversification · Chris Zook — Beyond the Core: growth moves measured by their distance from the core business",
           "upgrade": "Combines Ansoff's grid with Zook's distance-from-the-core idea into a step counter for any expansion: a new customer type, geography, product or channel, or a move upmarket or downmarket. It adds a rule to change one variable at a time, a capped test budget for each move, and a checklist of what must be rebuilt when the buyer changes."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Stay or Switch: Set Kill Criteria Before You Abandon a Market",
           "level": "advanced",
           "objective": "Write kill criteria for your current market and choose the right kind of pivot if they are met.",
-          "baseline": "Seth Godin — The Dip: push through a temporary dip that leads somewhere, quit a dead end, and decide in advance which one you are in. Alex Hormozi — $100M Offers: commit to a niche instead of hopping between them.",
+          "baseline": "Seth Godin — The Dip: push through a dip that leads somewhere, quit a dead end, decide in advance · Alex Hormozi — $100M Offers: commit to a niche instead of hopping between niches · Annie Duke — Quit: kill criteria that pair a state with a date · Eric Ries — The Lean Startup: pivot types that change one part of a strategy",
           "upgrade": "Pairs Godin's dip-versus-dead-end distinction with Annie Duke's kill criteria from Quit: you write in advance the result and the date that will trigger a switch, which counters both niche-hopping after one hard month and staying years too long. When the criteria are met, Eric Ries's pivot types offer a menu for changing the segment while keeping what you learned."
         },
         {
@@ -372,7 +372,7 @@
           "title": "When Niching Stops Working: Read the Signals That It Is Time to Go Broad",
           "level": "advanced",
           "objective": "Recognise the signs that a niche is saturated and plan a move to broader reach without abandoning tight targeting where it still pays.",
-          "baseline": "Byron Sharp — How Brands Grow: brands grow mainly by reaching more buyers across the whole category, including many light buyers, and the customer bases of competing brands look much alike.",
+          "baseline": "Byron Sharp — How Brands Grow: growth comes mainly from reaching more category buyers, including light buyers · Mark Ritson — the argument for doing both: mass reach for brand building and tight targeting for near-term sales · Seth Godin — This Is Marketing: the smallest viable audience",
           "upgrade": "Reconciles Sharp's evidence for broad reach with niche-first advice through a stage rule: niche to win a foothold when budget and proof are scarce, then broaden when saturation signals appear (rising acquisition cost inside the niche, high awareness among its buyers, slowing new-customer growth). It draws on Mark Ritson's case for doing both: broad reach for brand building and tight targeting for near-term sales."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Micro-Niches in the AI Era: Serve Smaller Markets Without Drowning in Sameness",
           "level": "advanced",
           "objective": "Decide which micro-niches are worth entering when AI makes tailored products cheap, and plan to serve several from one shared core.",
-          "baseline": "Chris Anderson — The Long Tail: when distribution costs fall, many small niches become viable markets alongside the few big hits.",
+          "baseline": "Chris Anderson — The Long Tail: falling distribution costs make many small niches viable alongside the hits · Established practice in product strategy: a shared platform with thin variants for each segment",
           "upgrade": "Updates the long tail for a period when AI lowers the cost of producing a tailored product, page or service, not only of distributing it. Micro-niches become affordable to serve but fill quickly with look-alike entrants, so the lesson adds a selection rule (enter only where you hold a reach, trust or data advantage), a shared-core plan for serving several micro-niches, and a ban on treating AI-generated personas or market summaries as demand evidence."
         }
       ]

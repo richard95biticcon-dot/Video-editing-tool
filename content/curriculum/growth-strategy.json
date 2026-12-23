@@ -19,7 +19,7 @@
           "title": "Stop Hunting Hacks: Audit the Five Parts of a Growth System",
           "level": "beginner",
           "objective": "Score your current growth effort on five system components and identify the one missing part to build first.",
-          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: growth comes from a repeatable cycle of analyzing, generating ideas, prioritizing and testing, run by a cross-functional team, rather than from one-off hacks.",
+          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the analyze, ideate, prioritize, test cycle run by a cross-functional team",
           "upgrade": "Turns the process into a five-part audit (growth model, focus metric, idea backlog, test cadence, learning log) scored 0-2 each, with a rule to build the lowest-scoring part first. Adds a solo-operator version, because the book assumes a staffed team with engineers and analysts."
         },
         {
@@ -27,7 +27,7 @@
           "title": "The Pirate Funnel: See Your Whole Business in Five Numbers",
           "level": "beginner",
           "objective": "Define one measurable event and time window for each AARRR stage of your own business and record a baseline for all five.",
-          "baseline": "Dave McClure — Startup Metrics for Pirates: the AARRR funnel of acquisition, activation, retention, referral and revenue.",
+          "baseline": "Dave McClure — Startup Metrics for Pirates: the AARRR funnel of acquisition, activation, retention, referral and revenue",
           "upgrade": "McClure's stages were written for web startups. This lesson supplies stage definitions for services, online stores, newsletters and memberships, a one-metric-per-stage worksheet that forces an explicit event and time window, and a rule to compare each stage with its own prior period rather than with other stages."
         },
         {
@@ -35,7 +35,7 @@
           "title": "The 50 Percent Rule: Give Growth Half Your Week Before You Feel Ready",
           "level": "beginner",
           "objective": "Audit a week of your time, separate building from traction work, and block a recurring traction schedule you can keep.",
-          "baseline": "Gabriel Weinberg and Justin Mares — Traction: the 50 percent rule, which says to spend half your time on product and half on getting traction, in parallel from the start.",
+          "baseline": "Gabriel Weinberg and Justin Mares — Traction: the 50 percent rule",
           "upgrade": "Fixes the rule's vagueness about what counts. Gives a classification test for traction work (it puts the product in front of a new person or measures their response), a one-week time audit, and a calendar-block template with a weekly traction scorecard so the split is visible instead of intended."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Do Things That Don't Scale - Then Know Exactly When to Systemize",
           "level": "beginner",
           "objective": "Run manual, unscalable growth work on purpose and decide with a clear rule when each activity should be automated, delegated or dropped.",
-          "baseline": "Paul Graham — 'Do Things That Don't Scale': early growth comes from recruiting and delighting customers by hand, long before automated channels work.",
+          "baseline": "Paul Graham — Do Things That Don't Scale: recruiting and delighting early customers by hand",
           "upgrade": "Adds the missing exit rule. A manual-work ledger logs each unscalable activity, the hours it takes, what it taught you and how many times it has repeated unchanged. An activity graduates to a system only when it has repeated the same way several times and stopped producing new learning, which prevents both premature automation and staying manual forever."
         },
         {
@@ -51,7 +51,7 @@
           "title": "Fix the Leaky Bucket First: The Right Order to Work on Growth",
           "level": "beginner",
           "objective": "Decide which stage of your funnel to work on next using a sequencing rule instead of defaulting to more traffic.",
-          "baseline": "Sean Ellis — the Startup Pyramid: prove the product is a must-have first, then optimize the path to that value, and only then scale acquisition.",
+          "baseline": "Sean Ellis — the Startup Pyramid: product-market fit first, then prepare for growth, then scale · Dave McClure — Startup Metrics for Pirates: the AARRR funnel",
           "upgrade": "Converts the pyramid into a working order across the pirate funnel (retention, activation, revenue, then acquisition and referral) and names the exception: with too few customers to read retention, acquire small manual batches first. Adds retention proxies for businesses without usage data, such as repeat purchase, rebooking and renewal."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Is the Market Pulling? Score Product-Market Fit Instead of Guessing",
           "level": "beginner",
           "objective": "Rate your product-market fit on a set of observable signals and separate real pull from polite interest.",
-          "baseline": "Marc Andreessen — 'The Only Thing That Matters': product-market fit means being in a good market with a product that can satisfy it, and you can feel it when customers pull the product out of you.",
+          "baseline": "Marc Andreessen — The Only Thing That Matters: product-market fit as a good market with a product that can satisfy it",
           "upgrade": "Andreessen describes a feeling that is obvious mostly in hindsight. This lesson replaces it with a scorecard of leading and lagging signals (repeat use or purchase, unprompted referrals, shortening sales cycles, demand that outruns your effort, willingness to pay full price), each rated only with written evidence."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Run the Must-Have Survey: The 40 Percent Test Done Properly",
           "level": "beginner",
           "objective": "Run the must-have survey with the right respondents and interpret the result without over-reading a small sample.",
-          "baseline": "Sean Ellis — the must-have survey: ask users how they would feel if they could no longer use the product, with roughly 40 percent answering 'very disappointed' as his rule of thumb for fit (Hacking Growth).",
+          "baseline": "Sean Ellis — the must-have survey and its 40 percent rule of thumb, described in Hacking Growth with Morgan Brown",
           "upgrade": "Fixes three blind spots: who to ask (recent, active customers only), what to do with a small base (treat under a few dozen responses as directional and run the question in conversations), and how to reword it for services and one-time purchases where 'no longer use' makes no sense. Treats 40 percent as a guide, not a law."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Turn a Weak Fit Score into a Plan: Find Who Loves You and Double Down",
           "level": "intermediate",
           "objective": "Segment must-have survey responses to find your strongest-fit customers and turn their answers into product, targeting and messaging decisions.",
-          "baseline": "Rahul Vohra — 'How Superhuman Built an Engine to Find Product/Market Fit' (First Round Review): segment the Sean Ellis survey, profile the customers who would be very disappointed, and split effort between what they love and what holds back the nearly convinced.",
+          "baseline": "Rahul Vohra — How Superhuman Built an Engine to Find Product/Market Fit (First Round Review): segmenting the must-have survey · Sean Ellis — the must-have survey question",
           "upgrade": "Extends Vohra's engine from the product roadmap to go-to-market: the very-disappointed segment becomes the target profile and the main benefit they name becomes the lead message. Adds a small-sample version that works with counts instead of percentages and a quarterly re-survey tracker."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Read Your Retention Curve: The Clearest Evidence That You Have Something",
           "level": "beginner",
           "objective": "Sketch a cohort retention curve for your business and judge whether it flattens, keeps falling, or cannot yet be read.",
-          "baseline": "Alex Schultz — the 'Growth' lecture in Y Combinator's How to Start a Startup course: retention matters most for growth, and a product worth scaling shows a cohort retention curve that flattens rather than falling to zero.",
+          "baseline": "Alex Schultz — the Growth lecture in the Y Combinator course How to Start a Startup: retention curves that flatten",
           "upgrade": "Schultz's examples come from daily-use consumer apps. This lesson sets the measurement interval by natural buying or usage frequency (weekly, monthly, yearly), gives a three-shape reading guide with an action for each shape, and shows how to build a rough curve by hand from invoices or order exports when no analytics tool exists."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Search Mode or Scale Mode? Avoid Scaling Before You Are Ready",
           "level": "beginner",
           "objective": "Decide whether your business should be searching or scaling right now and set spending limits that match the mode.",
-          "baseline": "Steve Blank — The Four Steps to the Epiphany: a young business is searching for a repeatable, scalable model through customer discovery and validation, and scaling before that search is finished is a leading way to fail.",
+          "baseline": "Steve Blank — The Four Steps to the Epiphany: the four-step customer development process, and his later framing of a startup as a search for a repeatable, scalable model",
           "upgrade": "Makes the handover testable with a four-gate readiness check (retention holds, one channel repeats, each sale is profitable at small scale, delivery can absorb more customers). Defines what spending is allowed in search mode: capped, time-boxed tests whose purpose is learning, never volume."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Choose a North Star Metric That Tracks Customer Value, Not Just Revenue",
           "level": "intermediate",
           "objective": "Generate candidate north star metrics for your business and select one using a scoring rubric.",
-          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the North Star metric, the single measure that best captures the core value your product delivers to customers.",
+          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the North Star metric",
           "upgrade": "Adds a five-question rubric for comparing candidates (reflects value received, leads revenue, moves within weeks, measurable weekly, hard to inflate without real value) and worked candidate lists for services, stores, newsletters and memberships, where the usual software examples do not transfer."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Break Your North Star into Inputs You Can Move This Week",
           "level": "intermediate",
           "objective": "Build a metric tree from your north star down to input metrics and tie every planned experiment to exactly one input.",
-          "baseline": "John Cutler and the Amplitude team — The North Star Playbook: a north star is only useful with a small set of input metrics that the team can influence directly and that together drive it.",
+          "baseline": "John Cutler and Jason Scherschligt (Amplitude) — The North Star Playbook: input metrics that drive the north star",
           "upgrade": "Adds a stopping rule for the tree (keep breaking a metric down until one person can name an action that moves it) and an input test: can you run an experiment on it and see movement within two weeks? Inputs that fail are relabeled as outcomes, and every backlog idea must name the single input it targets."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Pair Every Growth Metric with a Counter-Metric So You Cannot Fool Yourself",
           "level": "intermediate",
           "objective": "Assign a counter-metric and a tripwire threshold to each growth metric you are trying to raise.",
-          "baseline": "Andy Grove — High Output Management: pair indicators so that a quantity measure is always watched alongside a quality measure. Related: Goodhart's law, that a measure used as a target stops being a good measure.",
+          "baseline": "Andy Grove — High Output Management: pairing indicators so quantity is watched alongside quality · Charles Goodhart — Goodhart's law: a measure used as a target stops being a good measure",
           "upgrade": "Turns the principle into a lookup table of common growth targets, the way each gets gamed, and its counter-metric (signups with activation rate, trials with refund rate, list growth with complaints and unsubscribes, revenue with discount share). Adds a tripwire: a pre-agreed counter-metric drop that cancels a declared win."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Build a One-Page Growth Model That Shows Where the Next Customer Comes From",
           "level": "intermediate",
           "objective": "Write your business as a simple growth equation in a spreadsheet and rank its inputs by how much each one moves the result.",
-          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the fundamental growth equation, which expresses a company's growth as the product of a few key levers specific to that business.",
+          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the fundamental growth equation",
           "upgrade": "Adds a spreadsheet layout (inputs, rates, monthly outputs) and a sensitivity check: raise each input by ten percent in turn and rank the effect on the outcome, so the model points to where experiments pay most. Uses ranges rather than single guesses to avoid false precision."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Growth Accounting: Find Out If You Are Growing or Just Replacing Churn",
           "level": "intermediate",
           "objective": "Break a period's net growth into new, churned and resurrected customers and decide where the next quarter's effort should go.",
-          "baseline": "Jonathan Hsu — 'Diligence at Social Capital, Part 1: Accounting for User Growth': net growth equals new plus resurrected minus churned users, summarized by a quick ratio of gains to losses.",
+          "baseline": "Jonathan Hsu — Diligence at Social Capital, Part 1: Accounting for User Growth",
           "upgrade": "Adapts the method from app users to customers, subscribers or revenue on a monthly clock, and adds a decision rule: a falling quick ratio alongside rising new customers means you are on a treadmill, so shift experiments to retention and resurrection. Treats resurrection as a deliberate lever with its own backlog."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "From Funnels to Loops: Find Where Your Output Becomes Your Next Input",
           "level": "intermediate",
           "objective": "Map one growth loop in your business on a four-box canvas and locate the link where it currently breaks.",
-          "baseline": "Brian Balfour, Casey Winters, Kevin Kwok and Andrew Chen — 'Growth Loops are the New Funnels' (Reforge): the fastest-growing products run on closed loops in which the output of one cycle is reinvested as the input of the next.",
+          "baseline": "Brian Balfour, Casey Winters, Kevin Kwok and Andrew Chen — Growth Loops are the New Funnels (Reforge): closed loops in which the output of one cycle becomes the input of the next",
           "upgrade": "Adds a four-box loop canvas (input, action, output, reinvestment) and a closing test that asks what physically carries the output back to the start. Works it through non-software cases, such as reviews feeding local visibility, where the original essay's examples are large technology platforms."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Viral, Content, Paid or Sales: Choose the Loop Your Business Can Actually Run",
           "level": "intermediate",
           "objective": "Select the primary loop type for your business from its price, purchase frequency and visibility of use.",
-          "baseline": "Eric Ries — The Lean Startup: the sticky, viral and paid engines of growth, with the advice to focus on one at a time. Reforge's loop types extend the list to viral, content, paid and sales loops.",
+          "baseline": "Eric Ries — The Lean Startup: the sticky, viral and paid engines of growth, and the advice to focus on one · Reforge growth loops material (Brian Balfour and colleagues): viral, content, paid and sales loop types",
           "upgrade": "Adds a decision table that maps price point, purchase frequency, whether use is naturally seen by others, and whether customers create shareable material to the loop types that are feasible. Names the single metric that governs each type so the choice comes with a number to watch."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Engines or Turbo Boosts? Stop Mistaking a Spike for a Growth System",
           "level": "intermediate",
           "objective": "Classify your recent marketing activity into engines, boosts, lubricants and fuel, and rebalance effort toward a self-sustaining engine.",
-          "baseline": "Lenny Rachitsky and Dan Hockenmaier — the Racecar Growth Framework: separate self-sustaining growth engines from one-off turbo boosts, friction-reducing lubricants and the fuel that feeds the engine.",
+          "baseline": "Lenny Rachitsky and Dan Hockenmaier — the Racecar Growth Framework: growth engines, turbo boosts, lubricants and fuel",
           "upgrade": "Turns the framework into a ninety-day activity audit with hours and spend per bucket, a diagnosis for the common all-boosts-no-engine pattern, and a rule: schedule a launch, stunt or promotion only when an engine exists to capture and keep the people it brings."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Does Your Loop Compound? Measure Amplification and Cycle Time",
           "level": "intermediate",
           "objective": "Calculate the amplification factor and cycle time of a loop and decide whether to treat it as an engine or as a multiplier on other channels.",
-          "baseline": "David Skok — 'Lessons Learned: Viral Marketing' (For Entrepreneurs): the viral coefficient and viral cycle time, with the point that shortening cycle time has an outsized effect on growth.",
+          "baseline": "David Skok — Lessons Learned: Viral Marketing (For Entrepreneurs): the viral coefficient and viral cycle time",
           "upgrade": "Generalizes Skok's two measures beyond virality to content, paid and sales loops as new inputs generated per input per cycle. Adds the decision rule most teams skip: below a factor of one the loop is an amplifier, worth a multiplier of one divided by one minus the factor, and should be planned as a boost to other channels, not as the engine."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Map Your Flywheel: Put a Number on Every Arrow",
           "level": "intermediate",
           "objective": "Draw your business flywheel, attach a measurable rate to each link, and pick the weakest link as your next experiment target.",
-          "baseline": "Jim Collins — Good to Great and Turning the Flywheel: lasting growth comes from a loop of components in which each one drives the next, building momentum with every turn.",
+          "baseline": "Jim Collins — Good to Great and Turning the Flywheel: momentum built by a loop of components in which each drives the next",
           "upgrade": "Collins's flywheel is qualitative and easy to draw wishfully. This lesson requires evidence that each arrow is causal, attaches a conversion rate or time lag to every link, and applies a weakest-arrow rule so the diagram produces a specific experiment instead of a poster."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "The Bullseye Framework: Test Your Way to One Core Channel",
           "level": "intermediate",
           "objective": "Rank candidate channels, run cheap tests on the top three with pre-set pass and fail lines, and commit to one core channel.",
-          "baseline": "Gabriel Weinberg and Justin Mares — Traction: the nineteen traction channels and the Bullseye Framework of brainstorming every channel, ranking them into rings, testing the most promising, and focusing on the one that works.",
+          "baseline": "Gabriel Weinberg and Justin Mares — Traction: the nineteen traction channels and the Bullseye Framework",
           "upgrade": "Fixes the step where Bullseye usually stalls: every test comes back 'sort of promising'. Adds a ranking sheet (audience presence, cost to test, time to a signal, fit with your strengths) and a test card that fixes budget, time box and the pass and fail numbers before any money is spent."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Product-Channel Fit: Shape What You Sell to the Channel's Rules",
           "level": "intermediate",
           "objective": "Check your product against the requirements of a target channel and adjust the offer's entry point to fit it.",
-          "baseline": "Brian Balfour — the Four Fits ('Why Product Market Fit Isn't Enough'): product-channel fit, the idea that products are built to fit channels because the channel sets the rules and you do not control them.",
+          "baseline": "Brian Balfour — Why Product Market Fit Isn't Enough (the Four Fits): product-channel fit",
           "upgrade": "Adds a rules-of-the-channel checklist (search needs existing demand, virality needs fast time to value and broad appeal, paid needs quick payback, sales needs high contract value) and a mismatch diagnostic. Shows how a small business can fit a channel by changing packaging or the entry offer rather than rebuilding the product."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Channel-Model Fit: Let Your Price Decide Which Channels You Can Afford",
           "level": "intermediate",
           "objective": "Work out the acquisition cost your pricing can support and eliminate channels that cannot work at that level.",
-          "baseline": "Brian Balfour — the Four Fits: channel-model fit, where revenue per customer determines which channels are affordable. Christoph Janz — 'Five Ways to Build a $100 Million Business': the customer-size spectrum from flies to elephants.",
+          "baseline": "Brian Balfour — Why Product Market Fit Isn't Enough (the Four Fits): channel-model fit · Christoph Janz — Five Ways to Build a $100 Million Business: the customer-size spectrum from flies to elephants",
           "upgrade": "Adds an affordable-channel worksheet: from margin and first-year customer value, set a ceiling on acquisition cost and cross off channels whose realistic cost sits above it. Flags the stuck middle, where price is too high for self-serve and too low for sales, with three exits: raise price, lower the touch, or extend customer value."
         },
         {
@@ -231,7 +231,7 @@
           "title": "The Power Law of Channels: Go Deep on One Before You Add a Second",
           "level": "intermediate",
           "objective": "Decide whether to deepen your main channel or open a second one using saturation signals and a concentration-risk check.",
-          "baseline": "Peter Thiel — Zero to One: distribution follows a power law, so one channel usually outperforms all the others combined, and getting a single channel to work is enough to build a business.",
+          "baseline": "Peter Thiel — Zero to One: distribution follows a power law",
           "upgrade": "Thiel explains why to focus but not when to diversify. Adds three signals that justify a second channel (rising marginal cost per customer, falling response at constant quality, reachable audience largely covered) and a dependency check on platforms you do not control, resolved with a one core, one hedge, one experiment split."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Every Channel Decays: Spot the Slide Before It Hits Your Numbers",
           "level": "intermediate",
           "objective": "Track the health of each active channel monthly, label its lifecycle stage, and act on the stage rather than on last month's result.",
-          "baseline": "Andrew Chen — 'The Law of Shitty Clickthroughs': the performance of every marketing channel declines over time as novelty wears off and competitors crowd in.",
+          "baseline": "Andrew Chen — The Law of Shitty Clickthroughs: every marketing channel's performance declines over time",
           "upgrade": "Converts the law into a monthly channel health tracker that follows response rate and marginal cost trends, labels each channel emerging, working or saturating, and prescribes an action per stage. Adds a capped exploration budget for testing new formats and platforms early, while they are still uncrowded."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Build an Idea Backlog That Never Runs Dry - and Never Fills with Guesses",
           "level": "intermediate",
           "objective": "Fill a growth backlog from four evidence sources using a standard idea format that names the metric each idea targets.",
-          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the idea pipeline, where anyone can submit growth ideas in a standard format with a name, a description, a hypothesis and the metric to be measured.",
+          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the idea pipeline and its standard submission format",
           "upgrade": "Adds four sourcing lenses so ideas come from evidence rather than brainstorming: drop-offs in your growth model, customer language from objections and support, teardowns of adjacent businesses, and prior test results. Every idea must cite its evidence and its target input, with a minimum share of the backlog from each lens."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Prioritize with ICE - Then Fix Its Biggest Flaw, Made-Up Confidence",
           "level": "intermediate",
           "objective": "Score and rank a backlog with ICE using an evidence scale for confidence and a reach adjustment where audiences differ in size.",
-          "baseline": "Sean Ellis — the ICE score: rate each idea on impact, confidence and ease, then test the highest scorers first (Hacking Growth).",
+          "baseline": "Sean Ellis — Hacking Growth: the ICE score for ranking growth ideas · Itamar Gilad — the Confidence Meter: confidence scored by strength of evidence · Intercom — the RICE framework: adding reach to prioritization",
           "upgrade": "Combines ICE with Itamar Gilad's Confidence Meter, so confidence is scored by the type of evidence behind an idea (opinion, anecdote, data, test result) instead of by enthusiasm, and borrows reach from Intercom's RICE when ideas touch audiences of very different sizes. Scores sort the discussion; they do not replace it."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Write a Hypothesis You Can Lose: The One-Page Experiment Brief",
           "level": "intermediate",
           "objective": "Write an experiment brief with a falsifiable hypothesis, a success threshold, a kill threshold and a pre-committed decision for each outcome.",
-          "baseline": "Eric Ries — The Lean Startup: the build-measure-learn loop and the practice of stating leap-of-faith assumptions as hypotheses that an experiment can prove wrong.",
+          "baseline": "Eric Ries — The Lean Startup: build-measure-learn and leap-of-faith assumptions stated as testable hypotheses",
           "upgrade": "Adds a one-page brief template: because we saw, we believe, for whom, measured by, success line, kill line, counter-metric, and what we will do if it wins, loses or lands flat. Writing the decision before launch removes the after-the-fact storytelling that turns every test into a win."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Design the Minimum Viable Test: Learn in Days, Not Quarters",
           "level": "intermediate",
           "objective": "Choose the cheapest form of test that could still change your decision, and run it without misleading anyone.",
-          "baseline": "Eric Ries — The Lean Startup: the minimum viable product and the concierge version, the smallest effort that produces validated learning; growth teams apply the same logic to each experiment as a minimum viable test.",
+          "baseline": "Eric Ries — The Lean Startup: the minimum viable product and the concierge version as the smallest effort that produces validated learning",
           "upgrade": "Adds a five-rung test ladder by cost (customer conversation, manual concierge run, waitlist or pre-order page, small paid test, full build) with a rule to climb only when the cheaper rung cannot settle the question. Sets the honesty line: a demand test must disclose that the thing is not yet available."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Judge the Decision, Not the Outcome: Learn the Right Lesson from Every Test",
           "level": "intermediate",
           "objective": "Review a finished experiment so you separate decision quality from luck and choose to retire, rerun or reframe the idea.",
-          "baseline": "Annie Duke — Thinking in Bets: 'resulting', the error of judging a decision by how it turned out instead of by the quality of the reasoning and information behind it.",
+          "baseline": "Annie Duke — Thinking in Bets: resulting, the habit of judging a decision by its outcome",
           "upgrade": "Adds a post-test review with three diagnostic questions for a loss or flat result (was the hypothesis wrong, was the execution weak, or was the test too small to see the effect?) mapped to retire, rerun stronger, or reframe. Tracks learning rate, the share of tests that changed a decision, as the health metric of the program."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Who Owns Growth? Write a Growth Charter for a Team of Any Size",
           "level": "intermediate",
           "objective": "Write a one-page growth charter that assigns roles, a metric, a scope and decision rights, whether you have a team or work alone.",
-          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the cross-functional growth team of a growth lead, product, engineering, marketing, design and analysis, set up to work across the silos that normally separate those functions.",
+          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the cross-functional growth team",
           "upgrade": "Maps the book's roles to hats one or two people can wear, and to an agency-client pairing. Adds a charter template covering the metric owned, the surfaces the team may change, and what it can ship without approval, which fixes the common failure of a growth owner with responsibility but no authority over product or pricing."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Run the Weekly Growth Meeting: Thirty Minutes That Only Makes Decisions",
           "level": "intermediate",
           "objective": "Run a short weekly growth meeting with a fixed agenda, a pre-read and a decision log, and measure whether it is working.",
-          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the weekly growth meeting, which reviews metrics, the tests just completed and their lessons, selects the next tests, and checks the idea pipeline.",
+          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the weekly growth meeting",
           "upgrade": "Shrinks the hour-long, full-team format to a thirty-minute version for one to three people: updates move to a written pre-read, idea debate is banned from the room and handled in the backlog, and every item ends in a logged decision. Adds a meeting health metric, tests launched against tests committed."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Set an Honest Testing Tempo: How Many Experiments You Can Really Run",
           "level": "advanced",
           "objective": "Calculate how many measured tests your volume supports, and sort changes into those that need a test and those you should simply ship.",
-          "baseline": "Sean Ellis — high-tempo testing: the more experiments you run, the more you learn and the faster you grow. Jeff Bezos — Amazon shareholder letters: reversible two-way-door decisions should be made quickly.",
+          "baseline": "Sean Ellis — high-tempo testing: more experiments produce more learning and faster growth · Jeff Bezos — Amazon shareholder letters: reversible two-way-door decisions should be made quickly · Common statistical practice: the rule-of-thumb sample size for comparing two groups",
           "upgrade": "Fixes the blind spot that tempo targets push low-volume teams into trivial or unreadable tests. Adds a capacity calculation from weekly conversions to the number of measured tests you can run at once, fills the remaining tempo with qualitative tests, and uses the two-way-door rule to ship reversible changes without testing."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Set a Quarterly Growth Focus: One Metric That Matters, Written as an OKR",
           "level": "advanced",
           "objective": "Choose the one metric your growth work will concentrate on next quarter and express it as an objective with input-based key results.",
-          "baseline": "Alistair Croll and Benjamin Yoskovitz — Lean Analytics: the One Metric That Matters for your current stage. John Doerr — Measure What Matters: objectives and key results, the goal system he learned from Andy Grove.",
+          "baseline": "Alistair Croll and Benjamin Yoskovitz — Lean Analytics: the One Metric That Matters · John Doerr — Measure What Matters: objectives and key results, which he learned from Andy Grove",
           "upgrade": "Separates the stable north star from a focus metric that changes as the constraint moves, picks the focus from the growth model's most sensitive input, and writes key results on inputs rather than outcomes. Adds a pre-agreed switch condition so the team changes focus by rule, not by boredom."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Build a Learning Library So You Never Pay for the Same Lesson Twice",
           "level": "advanced",
           "objective": "Set up a searchable record of experiments and run a quarterly review that turns individual results into reusable principles.",
-          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: keep a knowledge base of every experiment and its result so the whole team can learn from past tests.",
+          "baseline": "Sean Ellis and Morgan Brown — Hacking Growth: the knowledge base of experiments",
           "upgrade": "Adds an entry template (hypothesis, evidence, result, confidence in the result, implication, tags by funnel stage and audience) and a quarterly meta-review that extracts principles about what your customers respond to. Measures reuse by the share of new ideas that cite a past learning, and makes the library usable as context for AI tools."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Bullets, Then Cannonballs: Scale a Winning Test Without Betting the Business",
           "level": "advanced",
           "objective": "Take a winning experiment through a staged scale-up with checkpoints on marginal return and a pre-set stop rule.",
-          "baseline": "Jim Collins and Morten Hansen — Great by Choice: fire bullets, then cannonballs. Make small, low-cost bets to find what works, then concentrate resources once you have empirical validation.",
+          "baseline": "Jim Collins and Morten Hansen — Great by Choice: fire bullets, then cannonballs · Established statistics: regression to the mean, the tendency of an unusually good result to be less extreme when measured again",
           "upgrade": "Adds the step between bullet and cannonball: replicate the win once in a different period or audience, because small-test results tend to shrink on repetition. Then scale in fixed steps, checking marginal rather than average return and the counter-metric at each step, with a stop rule written before the first increase."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Layer Your S-Curves: Start the Next Growth Engine Before This One Flattens",
           "level": "advanced",
           "objective": "Recognize when your current growth engine is maturing and choose the nearest adjacent move to fund next.",
-          "baseline": "Mehrdad Baghai, Stephen Coley and David White — The Alchemy of Growth: the three horizons, which require managing today's core, emerging opportunities and future options at the same time. Igor Ansoff — the product-market growth matrix.",
+          "baseline": "Mehrdad Baghai, Stephen Coley and David White — The Alchemy of Growth: the three horizons of growth · Igor Ansoff — the product-market growth matrix · Established practice: the S-curve pattern of slow start, rapid growth and saturation",
           "upgrade": "Combines the two into a nearest-adjacency ranking: a new channel for the same product is the shortest step, a new product for the same customers is next, and new on both is the longest. Ties the timing of the next curve to leading signs of flattening rather than to a revenue decline, when funding it is already hard."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Explore or Exploit? Split Your Growth Budget Between Sure Things and Long Shots",
           "level": "advanced",
           "objective": "Allocate growth time and budget across exploit, expand and explore buckets and judge each bucket by a metric suited to it.",
-          "baseline": "James March — 'Exploration and Exploitation in Organizational Learning': organizations must balance refining what already works against searching for new possibilities. Established practice: the 70/20/10 allocation popularized at Google.",
+          "baseline": "James March — Exploration and Exploitation in Organizational Learning: the trade-off between refining what works and searching for new possibilities · Established practice: the 70/20/10 allocation popularized at Google · Eric Ries — The Lean Startup: validated learning",
           "upgrade": "Fixes the reason exploration gets cut: long shots are judged by the return standards of proven work. Assigns each bucket its own measure (marginal return for exploit, repeatability for expand, cost per validated learning for explore), adds a quarterly rebalancing rule, and a check for being stuck on a local maximum."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Beat the Cold Start: Build One Small Network That Works Before Going Wide",
           "level": "advanced",
           "objective": "Define the smallest self-sustaining network for a product, community or marketplace and plan how to build it before expanding.",
-          "baseline": "Andrew Chen — The Cold Start Problem: products with network effects must first build an atomic network, the smallest stable group that can sustain itself, and must win the hard side of that network.",
+          "baseline": "Andrew Chen — The Cold Start Problem: the atomic network and the hard side of a network",
           "upgrade": "Applies Chen's theory to what marketers actually launch: communities, referral programs, events, marketplaces and creator collaborations. Adds an atomic-network worksheet (who, how many, how connected, which side is hard and what it gets) and a measurable self-sustaining test to pass before copying the network to the next group."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Your Fits Will Break: Re-Check Market, Product, Channel and Model Every Quarter",
           "level": "advanced",
           "objective": "Run a quarterly review of your four fits, detect which one is weakening, and decide which element to change in response.",
-          "baseline": "Brian Balfour — 'Why Product Market Fit Isn't Enough': growth depends on four fits (market-product, product-channel, channel-model, model-market) that depend on one another, so changing one forces the others to be revisited.",
+          "baseline": "Brian Balfour — Why Product Market Fit Isn't Enough: the four fits framework",
           "upgrade": "Turns the essays into a quarterly review with a tripwire signal for each fit and a decision tree for what to change when one trips. Updates the watch list for current shifts: AI-generated answers reducing search clicks, privacy limits weakening paid targeting and measurement, and platform changes that rewrite a channel's rules."
         }
       ]

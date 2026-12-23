@@ -19,7 +19,7 @@
           "title": "The AI Task Audit: Sort Your Week Into Just Me, Delegated and Automated Work",
           "level": "beginner",
           "objective": "Inventory a week of marketing tasks, place each one in a collaboration bin, and pick one first experiment per bin.",
-          "baseline": "Ethan Mollick — Co-Intelligence: the rule to always invite AI to the table, and his sorting of work into Just Me, Delegated and Automated tasks.",
+          "baseline": "Ethan Mollick — Co-Intelligence: always invite AI to the table, and the split of work into Just Me, Delegated and Automated tasks",
           "upgrade": "Turns the rule into a one-page audit. Every recurring task is scored on two questions — how costly is an error, and how quickly can you verify the output — and the scores decide the bin, so the choice is not made by enthusiasm or fear. Adds a quarterly re-audit because capability keeps moving, and a measure to track: hours shifted from producing to judging."
         },
         {
@@ -27,7 +27,7 @@
           "title": "Why AI Output Sounds Like Everyone Else — and Where Average Is Good Enough",
           "level": "beginner",
           "objective": "Explain why a language model defaults to the category average and decide, task by task, where that is acceptable and where it is fatal.",
-          "baseline": "Seth Godin — Purple Cow: in a crowded market the safe, average option is invisible, and only the remarkable gets noticed and talked about.",
+          "baseline": "Seth Godin — Purple Cow: in a crowded market the safe, average option goes unnoticed · Anil Doshi and Oliver Hauser — research on AI-assisted creative writing: individual pieces improved while the set became more alike",
           "upgrade": "Adds the mechanism: a language model produces the most probable continuation, which is the average of what has already been written in your category, and research on AI-assisted creative writing (Doshi and Hauser) found individual pieces improved while the pieces as a group became more alike. Gives a decision rule, the swap test — if a competitor could publish it unchanged it is raw material, not output — and a two-column list of where average is fine (formatting, summaries, internal documents) and where it costs you (positioning, hooks, point of view)."
         },
         {
@@ -35,7 +35,7 @@
           "title": "Stop AI From Inventing Facts: Supply the Evidence, Then Check Every Claim",
           "level": "beginner",
           "objective": "Produce an AI-assisted draft in which every number, name, quote and date is either supplied by you, verified, or removed.",
-          "baseline": "Ethan Mollick — Co-Intelligence: be the human in the loop, because models write fluent, plausible text that can be wrong and a person has to stay responsible for it.",
+          "baseline": "Ethan Mollick — Co-Intelligence: be the human in the loop, because fluent AI text can be wrong and a person stays responsible for it",
           "upgrade": "Makes 'stay in the loop' operational with three rules: a sourcing rule (give the model the facts instead of asking it for them), a claim ledger that tags every checkable statement in a draft as supplied, verified or cut, and a hard line that an unverifiable statistic or quotation is deleted rather than softened with vague wording."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Centaur or Cyborg: Choose How You Split the Work Before You Start",
           "level": "beginner",
           "objective": "Choose a handoff or back-and-forth working mode for a given task and protect your own judgment while using it.",
-          "baseline": "Fabrizio Dell'Acqua, Ethan Mollick and colleagues — the 'jagged frontier' study of consultants: AI capability is uneven across similar-looking tasks, and effective users worked as centaurs (dividing tasks between human and AI) or cyborgs (interleaving the work).",
+          "baseline": "Fabrizio Dell'Acqua, Ethan Mollick and colleagues — the jagged frontier study of consultants: uneven AI capability, and centaur and cyborg ways of working · Fabrizio Dell'Acqua — research on recruiters using AI: people put in less effort and attention when the AI is good",
           "upgrade": "Adds a decision rule per task: centaur when there is a clean handoff and you can check the result, cyborg when quality emerges through iteration, and neither when you cannot judge the output at all. Fixes the over-reliance problem Dell'Acqua's separate research on recruiters describes — people coast when the AI is good — with a 'judge before you see' habit: write your own answer or acceptance criteria first."
         },
         {
@@ -51,7 +51,7 @@
           "title": "What Never Goes in a Prompt: A Red-Amber-Green Rule for Client and Customer Data",
           "level": "beginner",
           "objective": "Classify the information you handle and apply a consistent rule for what may be pasted into which AI tool.",
-          "baseline": "Established information-security practice: data classification — sorting information into tiers such as public, internal, confidential and restricted, each with its own handling rules.",
+          "baseline": "Established information-security practice: data classification into tiers such as public, internal, confidential and restricted, each with handling rules",
           "upgrade": "Translates classification into a marketer's paste rule: green (published material), amber (internal plans and performance data, only in company-approved tools) and red (customer personal data, client secrets, credentials, never). Adds a tool checklist stated so it survives product changes — is input used for training, how long is it kept, who else in the workspace can see it, is the account company-managed — and a redaction routine that swaps names for roles and exact figures for ranges. Educational, not legal advice."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "Write a Prompt Like a Creative Brief: Six Parts That Remove the Guesswork",
           "level": "beginner",
           "objective": "Write a six-part prompt for a real marketing task and diagnose a weak output by the part of the brief that was missing.",
-          "baseline": "Established agency practice: the creative brief — a short document that gives a creative team the audience, the single thing to communicate, the support for it and the constraints before work begins.",
+          "baseline": "Established agency practice: the creative brief that sets audience, single message, support and constraints before work begins",
           "upgrade": "Turns the brief into a prompt template with six parts — goal, reader, context, constraints, examples, output format — plus the freelancer test (could a capable freelancer who knows nothing about your business do the job from this alone?) and a diagnostic table that maps common bad outputs, such as generic, too long or wrong tone, to the missing part."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Beyond 'Act As an Expert': Give AI a Role, a Reader and a Standard",
           "level": "beginner",
           "objective": "Replace one-line persona prompts with a three-line instruction that states who is writing, for whom, and what counts as good.",
-          "baseline": "Ethan Mollick — Co-Intelligence: treat AI like a person, but tell it what kind of person it is.",
+          "baseline": "Ethan Mollick — Co-Intelligence: treat AI like a person, but tell it what kind of person it is",
           "upgrade": "Fixes the common misuse where a job title is the entire instruction. The role only helps when it carries information, so the formula adds what the role knows, the specific reader and their situation, and the bar the work must clear and who will judge it. Also extends roles beyond the author: assigning the model the reader or the reviewer is often more useful than assigning it the writer."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Show, Don't Describe: Turn Your Best Work Into Examples AI Can Follow",
           "level": "intermediate",
           "objective": "Assemble a labelled example set from your own proven work and use it to steer structure, length and tone in a prompt.",
-          "baseline": "Established direct-response practice: the swipe file, a collection of proven ads and letters kept as models — combined with the established prompting practice of giving a model a few examples (few-shot prompting).",
+          "baseline": "Established direct-response practice: the swipe file of proven ads and letters kept as models · Established prompting practice: few-shot prompting, giving a model a few examples of the desired output",
           "upgrade": "Builds the example set from your own top performers instead of competitors' work, which avoids both imitation and copying: three to five deliberately varied examples, each annotated with why it worked, plus one anti-example of what to avoid. Adds the rule that examples must differ from each other so the model copies the pattern rather than the sentences, and a refresh trigger tied to new performance data."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Build a Marketing Context Pack: Five Reusable Files That Make Every Prompt Smarter",
           "level": "beginner",
           "objective": "Create five one-page context files for your business and attach the right ones to a task instead of retyping background.",
-          "baseline": "Tiago Forte — Building a Second Brain: capture, organize, distill and express knowledge so it is reused instead of recreated each time.",
+          "baseline": "Tiago Forte — Building a Second Brain: capture, organize, distill and express knowledge so it is reused",
           "upgrade": "Applies the method to what practitioners now call context engineering: five distilled files — customer, offer, proof, voice, and rules (claims and words you may not use) — each one page, dated and owned by a named person. Adds the dividing rule (durable facts live in files, the task lives in the prompt) and a staleness check with triggers such as a price change, a new case study or a new product."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Let AI Interview You First: Close the Gaps in Your Brief Before It Writes",
           "level": "beginner",
           "objective": "Run a structured AI-led intake interview that produces a complete brief you approve before any drafting starts.",
-          "baseline": "Established consulting and agency practice: the discovery or intake interview, where the person doing the work asks questions before starting rather than guessing.",
+          "baseline": "Established consulting and agency practice: the discovery or intake interview held before work begins",
           "upgrade": "Provides a reusable 'interview me' prompt with rules that keep it short and useful: one question at a time, a cap of eight, ordered by what would most change the output, ending in a restated brief you correct and approve. Answers are saved into the context pack, so each interview is shorter than the last and the model stops filling gaps with assumptions."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Ogilvy's Homework at AI Speed: Build a Research Dossier Where Every Fact Has a Source",
           "level": "intermediate",
           "objective": "Assemble a four-part research dossier with AI in which each line is traceable to a graded source.",
-          "baseline": "David Ogilvy — Ogilvy on Advertising: do your homework — study the product, the consumer and the competing advertising thoroughly before you write.",
+          "baseline": "David Ogilvy — Ogilvy on Advertising: study the product, the competing advertising and the consumer before you write",
           "upgrade": "Gives the homework a structure AI can fill and a human can audit: a dossier in four parts (product, customer, competitors, category), built from supplied documents and cited web research, where every line carries its source and a tier — primary, reputable secondary or unverified. Adds a spot-check rule (open five citations; if one fails, audit them all) and keeps one job human: reading the primary material the main idea will rest on."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Mine Reviews and Transcripts With AI: Themes, Counts and Verbatim Quotes You Can Trust",
           "level": "intermediate",
           "objective": "Code a large set of customer comments into themes with counts and exact quotes, and verify the coding before using it.",
-          "baseline": "Joanna Wiebe — Copyhackers: review mining — take your messaging from customers' own words in reviews, surveys and interviews instead of inventing it.",
+          "baseline": "Joanna Wiebe — Copyhackers: review mining, taking messaging from customers' own words",
           "upgrade": "Scales the method from dozens of comments to thousands with a coding workflow: a fixed codebook, one row per comment, theme counts and exact quotes. Adds the two controls that make AI coding trustworthy — a check that every quote exists word for word in the source, and a hand audit of a 30-row sample with a pass threshold set before you look at the results."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Synthetic Customers Are Not Customers: Use AI Personas for Rehearsal, Not Evidence",
           "level": "intermediate",
           "objective": "Use AI-simulated customers to generate objections and practice conversations without mistaking their answers for market evidence.",
-          "baseline": "Rob Fitzpatrick — The Mom Test: compliments, opinions and hypotheticals are bad data; only specifics about what people have actually done tell you the truth.",
+          "baseline": "Rob Fitzpatrick — The Mom Test: opinions, compliments and hypotheticals are bad data; past behavior is good data",
           "upgrade": "Applies the test to AI personas, which are agreeable by design and have no past behavior at all. Sets a clear line: synthetic personas may produce objection lists, interview questions and rehearsal partners; they may not validate demand, price or message. Adds a grounding template built from real transcripts, a 'hypothesis' label on every output, and a five-real-conversations check before anything is acted on."
         },
         {
@@ -137,7 +137,7 @@
           "title": "From Pile of Notes to Decision: Write an Answer-First Insight Memo With AI",
           "level": "intermediate",
           "objective": "Turn raw research into a one-page memo that states a conclusion, its evidence, the strongest counter-evidence and the open questions.",
-          "baseline": "Barbara Minto — The Pyramid Principle: lead with the answer, then group and order the supporting arguments beneath it.",
+          "baseline": "Barbara Minto — The Pyramid Principle: lead with the answer, then group and order the supporting arguments beneath it",
           "upgrade": "Fixes how AI summaries flatten research into tidy, agreeable themes. The memo template requires the answer, three findings with evidence counts, the strongest contradicting evidence and what is still unknown; the prompts ask for outliers and tensions before themes; and one rule stays fixed — you write the top-line answer yourself, then use the model to attack it."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Analyze Campaign Data With AI — and Recompute One Number by Hand Before You Believe It",
           "level": "intermediate",
           "objective": "Run an AI-assisted analysis of a marketing data export and verify it well enough to put a finding in front of a decision-maker.",
-          "baseline": "John Tukey — Exploratory Data Analysis: explore data openly to find patterns and questions, and keep exploration separate from confirmation.",
+          "baseline": "John Tukey — Exploratory Data Analysis: explore data openly to find patterns, and keep exploration separate from confirmation",
           "upgrade": "Turns the principle into a workflow for AI analysis: state the decision before the analysis, make the model show its steps or code, recompute one figure manually, label every finding exploratory or confirmed, and run a short integrity list (row counts, date ranges, duplicates, how blanks were treated) before any chart reaches a report."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Think Before You Generate: Write a Five-Line Point of View So the Draft Is Yours",
           "level": "intermediate",
           "objective": "Write a five-line point-of-view note unaided and use it to direct and judge an AI draft.",
-          "baseline": "Anne Lamott — Bird by Bird: the messy first draft is how a writer finds out what they actually think.",
+          "baseline": "Anne Lamott — Bird by Bird: the messy first draft as the way a writer discovers what they think · Amos Tversky and Daniel Kahneman — Judgment under Uncertainty: the anchoring effect",
           "upgrade": "Updates the idea for instant drafts: when a machine writes first you skip the thinking and then anchor on its framing (the anchoring effect described by Tversky and Kahneman). The tool is a five-line note — claim, reader, evidence, what you disagree with, the ask — written before any generation, with the rule that the draft is judged against the note and never the other way round."
         },
         {
@@ -168,7 +168,7 @@
           "title": "The Specificity Pass: Replace Every Generality in an AI Draft or Cut It",
           "level": "intermediate",
           "objective": "Supply a specifics inventory before drafting and run an edit pass that removes or replaces unsupported general statements.",
-          "baseline": "Claude Hopkins — Scientific Advertising: specific, definite claims are believed, while generalities and superlatives are discounted.",
+          "baseline": "Claude Hopkins — Scientific Advertising: specific, definite claims are believed while generalities and superlatives are discounted",
           "upgrade": "Explains why AI drafts default to generality — the model does not have your specifics — and adds two tools: a specifics inventory (numbers, names, moments, objections, mechanisms) handed over before drafting, and an edit pass that marks each general sentence for a true specific or deletion. The measure is unsupported generalities per hundred words, with one firm rule: no specific is ever invented to fill a gap."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Teach AI Your Voice: Build a Voice File and Prove It With a Blind Test",
           "level": "intermediate",
           "objective": "Document a brand or personal voice as evidence a model can follow and measure whether AI-assisted copy passes as yours.",
-          "baseline": "Established brand practice: voice and tone guidelines, such as Mailchimp's public Content Style Guide, which separate a constant voice from a tone that shifts with the situation.",
+          "baseline": "Established brand practice: voice and tone guidelines, such as the public Mailchimp Content Style Guide, which separate a constant voice from a tone that shifts with the situation",
           "upgrade": "Adjective guidelines such as 'friendly and bold' give a model nothing to work with. The voice file replaces them with evidence: five annotated passages, sentence-level rules for length, rhythm and person, words you use and never use, and 'this, not that' contrasts. Adds the metric — a blind test where a colleague or customer tries to sort AI-assisted pieces from human-written ones — and a quarterly drift check."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Edit Out the Machine: A Five-Pass Checklist for Drafts That Read Like AI",
           "level": "intermediate",
           "objective": "Edit an AI-assisted draft in a fixed order of passes and remove the recurring patterns that mark text as machine-written.",
-          "baseline": "George Orwell — Politics and the English Language: ready-made phrases let a writer avoid thinking, and his rules for cutting them.",
+          "baseline": "George Orwell — Politics and the English Language: ready-made phrases let a writer avoid thinking, and his rules for cutting them",
           "upgrade": "Updates Orwell's list for machine-made prose with a pattern checklist — reflexive groups of three, 'not this but that' contrasts, hedged openers, tidy summary endings, uniform sentence rhythm — and fixes the order of work into five passes: truth, structure, specificity, voice, cut. The order matters because it stops you polishing sentences that should be deleted."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Make AI Your Toughest Reader: Run a Braintrust Critique Before You Publish",
           "level": "intermediate",
           "objective": "Get candid, usable criticism of a draft from an AI model and decide which notes to act on.",
-          "baseline": "Ed Catmull — Creativity, Inc.: Pixar's Braintrust — candid notes that identify problems while the decision about fixes stays with the director.",
+          "baseline": "Ed Catmull — Creativity, Inc.: the Pixar Braintrust, where candid notes identify problems and the director keeps the decision about fixes",
           "upgrade": "Counters a model's habit of praising whatever it is shown. The critique prompt assigns named skeptical readers (the distracted buyer, the informed competitor, the compliance reviewer), demands the three weakest points with the exact line that causes each, forbids rewriting, and runs in a fresh session that did not write the draft. A decision log records which notes you accepted and why, so your judgment stays in charge."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "Generate 50 Ideas That Are Actually Different: Force Diversity Into AI Brainstorms",
           "level": "intermediate",
           "objective": "Run an AI idea session that yields many distinct concepts and select from them against criteria set in advance.",
-          "baseline": "Alex Osborn — Applied Imagination: brainstorming — defer judgment and go for quantity, because more ideas raise the odds of a good one.",
+          "baseline": "Alex Osborn — Applied Imagination: brainstorming, with deferred judgment and a push for quantity · Lennart Meincke, Ethan Mollick and Christian Terwiesch — research on increasing the variance of AI-generated ideas · Eugene Schwartz — Breakthrough Advertising: stages of awareness",
           "upgrade": "Fixes the blind spot AI exposes: quantity is now free, but a model's ideas cluster around a few concepts (a problem studied by Meincke, Mollick and Terwiesch in their work on idea variance). The technique forces different starting points — awareness stage, emotion, enemy, format, an analogy from another category — then groups the output into concepts. The measure becomes distinct concepts, not total ideas, and selection criteria are written before generating."
         },
         {
@@ -215,7 +215,7 @@
           "title": "Build a Variation Matrix: Produce Ad and Page Variants Worth Testing",
           "level": "intermediate",
           "objective": "Plan and generate a set of creative variants that differ in ways a buyer would notice and that your traffic can actually test.",
-          "baseline": "John Caples — Tested Advertising Methods: the appeal and the headline can change response dramatically, so test them against each other instead of arguing about them.",
+          "baseline": "John Caples — Tested Advertising Methods: test appeals and headlines against each other instead of debating them",
           "upgrade": "AI makes near-duplicate variants free, which fills tests with differences too small to teach anything. The matrix varies one meaningful element per row — angle, proof type, offer framing, format — and every variant must pass a 'would a buyer notice?' filter. Adds a cap that ties the number of variants to the budget or traffic each one can receive, so production never outruns learning."
         },
         {
@@ -223,7 +223,7 @@
           "title": "On-Brand AI Images: Lock Your Distinctive Assets and Generate Only the Rest",
           "level": "intermediate",
           "objective": "Write a visual prompt sheet that keeps AI-generated images consistent with your brand and reject outputs that fail it.",
-          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: brands are recognized through consistent non-name cues such as colors, characters, shapes and styles, built by repetition.",
+          "baseline": "Jenni Romaniuk — Building Distinctive Brand Assets: recognition through consistent non-name cues built by repetition",
           "upgrade": "Image models reinterpret a brand on every run and drift toward a recognizable generic look. The prompt sheet separates a locked layer (logo, palette, typography, mascot — applied in design tools, never generated) from a variable layer (scene, subject, composition) guided by reference images. Adds a rejection checklist — generic AI look, distorted details, a misleading depiction of the product — and a usage-rights check before anything is published."
         },
         {
@@ -231,7 +231,7 @@
           "title": "AI Video and Voice: Prototype Concepts Cheaply and Know When a Real Human Is Required",
           "level": "intermediate",
           "objective": "Use generative video and voice to test concepts before production and apply a clear rule for where synthetic media is off limits.",
-          "baseline": "Established production practice: pre-production — script, storyboard and shot list are settled before filming because changes are cheapest on paper.",
+          "baseline": "Established production practice: pre-production, where script, storyboard and shot list are settled before filming",
           "upgrade": "Uses generative video, voice and avatars to build rough animatics that kill weak concepts before a shoot. Adds a decision rule for finished work: synthetic media is acceptable for explainers, b-roll and consented localization, while testimonials, results and personal promises need the real person. Any voice or likeness requires written consent, and the lesson gives a disclosure rule of thumb. Educational, not legal advice; rules differ by country."
         },
         {
@@ -239,7 +239,7 @@
           "title": "Repurpose With AI Without Diluting It: One Human Original, Many Faithful Cuts",
           "level": "intermediate",
           "objective": "Turn one original piece into platform-native derivatives with AI while keeping every claim traceable to the source.",
-          "baseline": "Gary Vaynerchuk — the GaryVee Content Model: record one piece of pillar content and cut it into many pieces of micro-content for each platform.",
+          "baseline": "Gary Vaynerchuk — the GaryVee Content Model: one piece of pillar content cut into many pieces of micro-content",
           "upgrade": "AI repurposing tends to paraphrase the source into generic posts and to add claims the original never made. The fix is a fidelity rule — every derivative traces to a timestamp or paragraph in the source — and a division of labor: you choose the moments, the model cuts and reformats them to each platform's native conventions. A derivative check table (source line, platform, any changed claim) makes the review fast."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "The Personalization Ladder: Segment, Trigger or Individual — Pick the Lowest Rung That Works",
           "level": "intermediate",
           "objective": "Decide for a given campaign whether to personalize by segment, behavior or individual, and justify the choice.",
-          "baseline": "Don Peppers and Martha Rogers — The One to One Future: treat different customers differently, based on what you learn about each of them.",
+          "baseline": "Don Peppers and Martha Rogers — The One to One Future: treat different customers differently, based on what you learn about each of them",
           "upgrade": "When the book appeared, individual treatment was expensive; AI now makes it cheap, so the limit is relevance and data rather than production. The decision rule: personalize only where a difference between customers changes what they should hear and you hold reliable data on that difference, then choose the lowest rung — segment, behavioral trigger, individual — that captures it."
         },
         {
@@ -262,7 +262,7 @@
           "title": "One Claims Sheet, Five Versions: Adapt a Message to Each Awareness Level Without Changing the Facts",
           "level": "intermediate",
           "objective": "Produce five awareness-level versions of one message with AI and confirm that the claims are identical in all of them.",
-          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five levels of awareness, from unaware to most aware, each needing a different way into the message.",
+          "baseline": "Eugene Schwartz — Breakthrough Advertising: the five levels of awareness",
           "upgrade": "Adds the control that AI versioning needs. A single locked claims sheet holds the promise, proof, price and terms; the versioning prompt may change only the entry point, the vocabulary and how much education each level gets. A consistency check compares every version against the sheet so no variant quietly strengthens a promise or invents proof."
         },
         {
@@ -270,7 +270,7 @@
           "title": "The Expectation Test: Personalize With Data People Knowingly Gave You",
           "level": "intermediate",
           "objective": "Screen each data point used in a personalized message and remove the ones that would feel intrusive to the recipient.",
-          "baseline": "Seth Godin — Permission Marketing: messages earn attention when they are anticipated, personal and relevant.",
+          "baseline": "Seth Godin — Permission Marketing: messages earn attention when they are anticipated, personal and relevant · Helen Nissenbaum — Privacy in Context: information carries the norms of the setting it was shared in",
           "upgrade": "AI can infer and assemble far more about a person than they ever told you, which turns 'personal' into 'intrusive'. The test asks three questions of every data point: did they give it to us, would they expect this use, and would we be comfortable telling them how we knew? Data is sorted into volunteered, observed and inferred, with stricter rules at each step and inferred sensitive traits excluded entirely. Educational, not legal advice; privacy rules differ by country."
         },
         {
@@ -278,7 +278,7 @@
           "title": "QA for AI-Personalized Messages: Sample, Fallback and Kill Switch Before You Send",
           "level": "intermediate",
           "objective": "Run a pre-send quality check on AI-personalized messages and define what blocks the send.",
-          "baseline": "Established email practice: merge fields with default fallback values, and test sends to a seed list before a campaign goes out.",
+          "baseline": "Established email practice: merge fields with default fallback values, and test sends to a seed list before a campaign goes out",
           "upgrade": "Generated sentences fail in ways merge fields do not: invented details about the recipient, a tone that misfires, awkward handling of missing data. The protocol renders a sample across segments and edge cases (missing fields, unusual names, very long values), scores it against a short defect list, sets a threshold that blocks the send, and defines a generic fallback message and a kill switch in advance."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Prove Personalization Pays: Test It Against Your Best Generic Message",
           "level": "advanced",
           "objective": "Design a test that shows whether a personalization program beats a strong generic message by enough to justify its cost.",
-          "baseline": "Established direct-marketing practice: the control — a new version must beat the current best performer in a split test before it is rolled out.",
+          "baseline": "Established direct-marketing practice: the control — a new version must beat the current best performer in a split test before it is rolled out · Claude Hopkins — Scientific Advertising: judge advertising by measured results from tested comparisons",
           "upgrade": "Most personalization is never compared with a strong generic alternative. The lesson adds a standing generic control group, measurement on the decision metric (revenue or qualified replies rather than opens), a cost line for the added complexity — data upkeep, QA time, error risk — and a stop rule for when the lift does not cover it."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "From One-Off Prompt to System: Run It Three Times, Then Write the Workflow Card",
           "level": "intermediate",
           "objective": "Document a repeated AI task as a workflow card that someone else on the team could run and get the same standard of result.",
-          "baseline": "Michael Gerber — The E-Myth Revisited: build the business as a documented system so results do not depend on one person's memory or mood.",
+          "baseline": "Michael Gerber — The E-Myth Revisited: build the business as a documented system instead of depending on one person",
           "upgrade": "Gives the documented system a form that fits AI work: a workflow card with trigger, inputs, context files, prompt, checks, output destination, owner and version. Adds the three-manual-runs rule, so you standardize what has worked rather than what you imagine will, and a change log so prompt edits are deliberate and reversible."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Automate the Bottleneck, Not the Easy Part: Choose Your First AI Workflow",
           "level": "advanced",
           "objective": "Rank candidate AI workflows by their effect on total throughput and pick the one to build first.",
-          "baseline": "Eliyahu Goldratt — The Goal: a system's output is set by its constraint, and improving any other step does not improve the whole.",
+          "baseline": "Eliyahu Goldratt — The Goal (written with Jeff Cox): the theory of constraints, in which a system's output is limited by its slowest step",
           "upgrade": "Applies the theory to a marketing team: AI usually speeds up drafting, which moves the constraint to review and approval and leaves a pile of unreviewed work. The scoring formula weighs frequency, minutes saved and ease of verification against added review load, and the metrics shift from volume generated to cycle time from brief to shipped and the size of the review queue."
         },
         {
@@ -317,7 +317,7 @@
           "title": "Chain Small Prompts With Gates: Build a Workflow You Can Debug",
           "level": "advanced",
           "objective": "Break a marketing job into a chain of single-purpose steps with a pass or fail check between each one.",
-          "baseline": "Anthropic — Building Effective Agents (Erik Schluntz and Barry Zhang): use the simplest design that works; fixed workflows such as prompt chaining, with checks between steps, come before autonomous agents.",
+          "baseline": "Anthropic — Building Effective Agents (Erik Schluntz and Barry Zhang): prefer the simplest design that works, with prompt chaining and checks between steps before autonomous agents",
           "upgrade": "Translates the engineering guidance for marketers: a four-step content chain (research, outline, draft, critique) where each step has one job, a defined input and output, and a gate that can fail. Adds a decision table for single prompt versus chain versus agent, and places human checkpoints at the decisions that are expensive to reverse, such as the choice of angle and the final publish."
         },
         {
@@ -325,7 +325,7 @@
           "title": "The Autonomy Ladder: Decide How Much an AI Agent May Do Without You",
           "level": "advanced",
           "objective": "Assign an autonomy level to each agent task and define the evidence required to raise or lower it.",
-          "baseline": "Andy Grove — High Output Management: task-relevant maturity — match how closely you supervise to a person's demonstrated experience with that specific task.",
+          "baseline": "Andy Grove — High Output Management: task-relevant maturity, matching supervision to demonstrated experience with a specific task",
           "upgrade": "Turns the principle into a four-rung ladder for agents: drafts only; acts after approval; acts while you spot-check; acts alone on reversible, low-stakes tasks. Promotion requires a logged run of consecutive passes on that task, a failure triggers automatic demotion, and a short list of irreversible actions — spending money, messaging customers, publishing under the brand name — stays approval-only whatever the track record."
         },
         {
@@ -333,7 +333,7 @@
           "title": "Keep Your Agent From Being Hijacked: Permissions for Agents That Read the Open Web and Your Inbox",
           "level": "advanced",
           "objective": "Audit an AI agent's access and remove the combination of permissions that lets hidden instructions cause real damage.",
-          "baseline": "Simon Willison — prompt injection and the 'lethal trifecta': an AI system that has access to private data, is exposed to untrusted content and can send information out can be manipulated by instructions hidden in that content.",
+          "baseline": "Simon Willison — prompt injection and the lethal trifecta: private data, untrusted content and outbound communication combined in one AI system",
           "upgrade": "Applies the idea to marketing agents that read reviews, inboxes and web pages while holding CRM or ad-account access. The checklist maps the three legs for each agent and removes at least one, then adds least-privilege accounts, caps on spend and sends, approval for anything outbound, and a weekly log review. Includes a safe test: plant a harmless instruction in a document and see whether the agent obeys it."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Test the Prompt Before the Market Does: Build a Golden Set of 20 Real Cases",
           "level": "advanced",
           "objective": "Build a set of real test cases with pass criteria and use it to approve or reject any change to a prompt, workflow or model.",
-          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions with test results instead of opinion.",
+          "baseline": "Claude Hopkins — Scientific Advertising: settle advertising questions by test results, not opinion · Common software and AI engineering practice: regression testing against a fixed evaluation set",
           "upgrade": "Hopkins tested ads in the market; an AI workflow needs a test before anything reaches a customer. The golden set is 20 real inputs, including hard and edge cases, each with pass or fail criteria, rerun on every change with the pass rate recorded. A two-stage rule keeps the roles clear: the golden set decides what is safe to ship, and the market test decides what wins."
         },
         {
@@ -356,7 +356,7 @@
           "title": "Score AI Output With a Rubric: Cut the Noise Out of 'Looks Good to Me'",
           "level": "advanced",
           "objective": "Write a scoring rubric for a marketing asset type, calibrate reviewers on it, and validate an AI judge against human scores.",
-          "baseline": "Daniel Kahneman, Olivier Sibony and Cass Sunstein — Noise: judgments of the same case vary widely between people and occasions, and structured, independent assessments on defined dimensions reduce that variation.",
+          "baseline": "Daniel Kahneman, Olivier Sibony and Cass Sunstein — Noise: unwanted variability in judgment and decision hygiene",
           "upgrade": "Applies decision hygiene to content review: a rubric of five criteria (accurate, specific, on voice, on brief, compliant) scored separately, and a calibration session in which two reviewers score the same ten outputs and reconcile differences. Only then is first-pass scoring delegated to an AI judge, which is validated against human scores on a sample and tracked by agreement rate."
         },
         {
@@ -364,7 +364,7 @@
           "title": "Fix the Process, Not the Draft: Keep a Failure Log That Improves Every Prompt",
           "level": "advanced",
           "objective": "Log recurring defects in AI output, trace each to a root cause, and change the prompt or context so it does not recur.",
-          "baseline": "W. Edwards Deming — Out of the Crisis: quality comes from improving the process, not from inspecting defects out at the end.",
+          "baseline": "W. Edwards Deming — Out of the Crisis: build quality into the process instead of relying on inspection",
           "upgrade": "Adds the tool: a failure log with the defect, its category (missing context, unclear instruction, wrong example, bad input, model limit), the root cause and the fix made to the prompt or context file. The rule is that the same manual edit made three times becomes a system change. A monthly review of the top defect categories is paired with two metrics: edit time per asset and first-pass acceptance rate."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Bring AI Use Into the Open: A One-Page Team Policy and a Shared Workflow Library",
           "level": "intermediate",
           "objective": "Draft a one-page AI policy for a marketing team and set up the habit that spreads working methods between people.",
-          "baseline": "Ethan Mollick — Co-Intelligence: 'secret cyborgs' — employees use AI quietly and hide it when the organization gives them reasons to, so the learning never spreads.",
+          "baseline": "Ethan Mollick — Co-Intelligence: secret cyborgs, employees who use AI but hide it from their organization",
           "upgrade": "Turns the observation into two artifacts. The one-page policy covers approved tools, data rules, the review each asset type requires, when AI use is disclosed to clients or audiences, and who is accountable for what ships. The shared library holds workflow cards, fed by a recurring show-your-workflow session. The metric is how many workflows are reused by someone other than their author."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Write Your Human-Only List: Taste, Accountability and Relationships in an AI-Heavy Team",
           "level": "advanced",
           "objective": "Define which marketing work stays human by principle, assign owners, and set a schedule for revisiting the list.",
-          "baseline": "Seth Godin — Linchpin: the indispensable contributor does the work that cannot be reduced to instructions — judgment, emotional labor and what he calls art.",
+          "baseline": "Seth Godin — Linchpin: indispensable work is judgment, emotional labor and art that cannot be written as instructions · Ethan Mollick — Co-Intelligence: assume this is the worst AI you will ever use",
           "upgrade": "Combines Godin with Ethan Mollick's rule to assume today's AI is the worst you will ever use: a list based on what AI cannot do goes stale, so the lesson defines human work by reason instead of difficulty. Three tests — accountability (someone must answer for it), presence (the value is that a person did it, as with relationships, apologies and a point of view) and taste (choosing among options) — plus a named owner for every published asset and a twice-yearly review."
         }
       ]

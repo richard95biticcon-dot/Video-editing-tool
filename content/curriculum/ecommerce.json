@@ -19,7 +19,7 @@
           "title": "The Store Growth Equation: Find the Lever That Is Holding Your Revenue Back",
           "level": "beginner",
           "objective": "Break store revenue into visitors, conversion rate, order value and orders per customer, and identify which one deserves the next 90 days of work.",
-          "baseline": "Jay Abraham — three ways to grow a business: get more customers, raise the average transaction, and get customers to buy more often.",
+          "baseline": "Jay Abraham — three ways to grow a business: more customers, a larger average transaction, more frequent purchases",
           "upgrade": "Turns the three ways into a four-term store equation and a diagnostic: model the same percentage lift on each term in contribution margin (not revenue), score each by cost and time to move, and pick one constraint. Adds the blind spot Abraham's version skips: the levers interact, so an order-value tactic that lowers conversion can shrink profit, and each change needs a guard metric."
         },
         {
@@ -27,7 +27,7 @@
           "title": "New Customers or Repeat Buyers? Set the Right Mix for Your Kind of Store",
           "level": "beginner",
           "objective": "Decide how much effort to put into acquisition versus repeat purchase based on how often your category is naturally bought.",
-          "baseline": "Byron Sharp — How Brands Grow: brands grow mainly by gaining more buyers (penetration), most of them light buyers, and loyalty differs little between competing brands (the double jeopardy law).",
+          "baseline": "Byron Sharp — How Brands Grow: growth comes mainly from penetration, and the double jeopardy law",
           "upgrade": "Fixes a blind spot on both sides: Sharp's evidence comes largely from big packaged-goods brands sold through retail, while a small store paying for each first order often needs the second order to make acquisition pay. Gives a decision rule based on the natural repurchase interval (consumable, occasional, one-off) that sets a target new-versus-returning revenue mix and names the warning sign when returning revenue is masking a shrinking flow of new buyers."
         },
         {
@@ -35,7 +35,7 @@
           "title": "The One-Order P&L: Know What You Actually Keep From Every Sale",
           "level": "beginner",
           "objective": "Calculate contribution margin for a typical order and the most you can afford to pay to win a first-time customer.",
-          "baseline": "Established practice: contribution margin from managerial accounting — revenue minus the variable costs of making and delivering a sale.",
+          "baseline": "Established managerial accounting practice: contribution margin, revenue minus the variable costs of making and delivering a sale",
           "upgrade": "Turns the principle into a line-by-line order template that includes the costs stores routinely leave out (discounts, payment fees, outbound shipping you absorb, packaging, pick and pack, and an allowance for returns), then outputs two decision numbers: break-even acquisition cost on the first order and the margin left at your current acquisition cost."
         },
         {
@@ -43,7 +43,7 @@
           "title": "Choose a Hero Product: Stop Marketing the Whole Catalog Equally",
           "level": "beginner",
           "objective": "Select the one or two products that should lead your ads, homepage and emails, using evidence instead of preference.",
-          "baseline": "Richard Koch — The 80/20 Principle (building on Vilfredo Pareto): a small share of inputs, here products, produces most of the results.",
+          "baseline": "Richard Koch — The 80/20 Principle: a small share of inputs produces most of the results · Vilfredo Pareto — the unequal distribution that Koch's principle builds on",
           "upgrade": "Replaces 'best seller by revenue' with a five-factor hero scorecard: contribution margin per order, what buyers of this product purchase next, strength of proof (reviews and returns), how easily the benefit can be shown in a few seconds, and inventory depth. Ranks products by what happens after the first order, which revenue rankings hide."
         },
         {
@@ -51,7 +51,7 @@
           "title": "The Weekly Store Scorecard: Nine Numbers That Tell You What to Fix Next",
           "level": "beginner",
           "objective": "Build a one-page weekly scorecard and use it to choose one action instead of reacting to every dashboard.",
-          "baseline": "Avinash Kaushik — Web Analytics 2.0: track a few critical metrics tied to business outcomes and act on them, instead of reporting everything a tool can count.",
+          "baseline": "Avinash Kaushik — Web Analytics 2.0: focus on a few critical metrics tied to business outcomes and act on them",
           "upgrade": "Supplies the specific scorecard for a store (sessions, conversion rate, average order value, new-customer orders, returning-customer orders, contribution margin, subscriber growth, refund and return rate, in-stock rate on hero products), each compared with its own trailing average and paired with an 'if this moves, check that' rule so the review ends in one decision."
         }
       ]
@@ -66,7 +66,7 @@
           "title": "The Product Page First Screen: Answer Five Buyer Questions Before the Scroll",
           "level": "beginner",
           "objective": "Audit and rebuild the top of a product page so a first-time visitor on a phone can decide without hunting for information.",
-          "baseline": "Steve Krug — Don't Make Me Think: people scan pages instead of reading them, so a page must be self-evident at a glance.",
+          "baseline": "Steve Krug — Don't Make Me Think: people scan rather than read, so pages must be self-evident",
           "upgrade": "Converts Krug's principle into a product-page checklist of five questions the first screen must answer (what is it, is it for someone like me, what does it cost delivered, when does it arrive, what if it is wrong) and a five-second phone test you run with someone who has never seen the store, with add-to-cart rate as the proof metric."
         },
         {
@@ -74,7 +74,7 @@
           "title": "Product Descriptions That Sell the Use, Not the Spec Sheet",
           "level": "beginner",
           "objective": "Write a product description that leads with the outcome, backs it with specifics, and still serves the buyer who wants every detail.",
-          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: sell the concept behind a product rather than the object itself, a method he applied in long-copy catalog ads for his company JS&A.",
+          "baseline": "Joseph Sugarman — The Adweek Copywriting Handbook: sell the concept behind the product, not the object",
           "upgrade": "Adds a three-layer template for a format Sugarman never wrote for, the scanned mobile product page: one outcome line, benefit bullets each tied to a spec that proves it, and expandable full details. Counters AI-generated sameness with a rule that every description contains one detail only someone who has handled the product would know."
         },
         {
@@ -82,7 +82,7 @@
           "title": "Product Photos That Replace the Fitting Room: The Six-Shot Gallery",
           "level": "beginner",
           "objective": "Plan a product image gallery that answers the questions a shopper would settle by touching and trying the product in a shop.",
-          "baseline": "Paco Underhill — Why We Buy: shoppers want to touch, try and examine products before they buy, and stores that make this easy sell more.",
+          "baseline": "Paco Underhill — Why We Buy: shoppers want to touch, try and examine products before buying",
           "upgrade": "Translates touch and trial into a six-shot list for a screen (clean hero, scale against a familiar object or person, texture or detail, in use, what is in the box, comparison or variant) plus a short demonstration video, and adds the measurement: tag return and refund reasons, and treat every 'not what I expected' as a missing image."
         },
         {
@@ -90,7 +90,7 @@
           "title": "Reviews on the Product Page: Collect and Display Them to Answer Doubts",
           "level": "beginner",
           "objective": "Set up review collection and display so reviews answer the specific doubts that stop people buying each product.",
-          "baseline": "Robert Cialdini — Influence: social proof, which is strongest when it comes from people the buyer sees as similar to themselves.",
+          "baseline": "Robert Cialdini — Influence: social proof, strongest when it comes from people similar to the observer",
           "upgrade": "Makes social proof operational for a store: time the request to when the product has been used, ask attribute questions (size, skin type, use case) so shoppers can find reviewers like them, place specific reviews beside the objection they answer, and reply to critical reviews instead of hiding them. Tracks review coverage across top products, and states the line: no gating, no incentives for positive ratings, no invented reviews."
         },
         {
@@ -98,7 +98,7 @@
           "title": "Shipping, Returns and Guarantees: Remove the Last Reasons Not to Buy",
           "level": "beginner",
           "objective": "Choose shipping and returns terms your margin can carry and present them where they remove hesitation.",
-          "baseline": "Tony Hsieh — Delivering Happiness: Zappos treated free shipping in both directions and a long return window as marketing spend that earned trust and repeat business.",
+          "baseline": "Tony Hsieh — Delivering Happiness: Zappos treated free two-way shipping and a long return window as marketing",
           "upgrade": "Fixes the blind spot for stores without Zappos-scale economics: price each policy option through the one-order P&L using your real return rate, pick terms from a decision table by margin and product type, and state them plainly in the buy area and cart. Adds the metrics to watch together: conversion rate, return rate and contribution margin per order."
         }
       ]
@@ -113,7 +113,7 @@
           "title": "Collection Pages That Guide the Choice: Sort, Filter and Feature on Purpose",
           "level": "intermediate",
           "objective": "Restructure a collection page so shoppers can narrow down quickly and the products you most want to sell are seen first.",
-          "baseline": "Sheena Iyengar and Mark Lepper — the jam study on choice overload, popularized by Barry Schwartz in The Paradox of Choice: more options can reduce the likelihood of choosing.",
+          "baseline": "Sheena Iyengar and Mark Lepper — the jam study on choice overload · Barry Schwartz — The Paradox of Choice: more options can make choosing harder · Benjamin Scheibehenne, Rainer Greifeneder and Peter Todd — meta-analysis of choice overload studies",
           "upgrade": "Corrects the common over-reading: later research, including a meta-analysis led by Benjamin Scheibehenne, found the effect is inconsistent, so the fix is structure, not fewer products. Gives merchandising rules (a deliberate default sort, a curated top row, filters built from how buyers actually decide, sparing use of badges) and the metric to judge them: revenue per collection visit."
         },
         {
@@ -121,7 +121,7 @@
           "title": "Merchandise Your Homepage and Menu Like a Shop Floor, Not a Brand Poster",
           "level": "intermediate",
           "objective": "Lay out a homepage and navigation that route different kinds of visitors to the right product in as few steps as possible.",
-          "baseline": "Paco Underhill — Why We Buy: store layout shapes what people buy, including the transition zone at the entrance where shoppers are still orienting and miss what is placed there.",
+          "baseline": "Paco Underhill — Why We Buy: store layout shapes purchases, and shoppers miss what is placed in the entrance transition zone",
           "upgrade": "Applies layout thinking to a store where most visitors never enter through the front door: design the homepage for returning and brand-search visitors, give ad and search visitors orientation on the product page instead, and organize the menu by how buyers shop (need, use, recipient) rather than internal categories. Includes a three-route test: new visitor, returning buyer, gift buyer."
         },
         {
@@ -129,7 +129,7 @@
           "title": "Prune the Catalog: Decide Which Products to Feature, Keep, Fix or Cut",
           "level": "intermediate",
           "objective": "Sort every product into one of four actions using margin and sell-through, and free the cash tied up in slow stock.",
-          "baseline": "Chris Anderson — The Long Tail: online sellers have unlimited shelf space, so many niche products can add up to as much demand as the hits.",
+          "baseline": "Chris Anderson — The Long Tail: with unlimited shelf space, niche products can add up to demand that rivals the hits · Anita Elberse — research on sales concentration: hits continue to dominate even as assortments grow",
           "upgrade": "Fixes where the long tail breaks for a small inventory-holding store: every product ties up cash, attention and page space, and Anita Elberse's research found hits keep dominating sales. Provides a four-quadrant grid (contribution margin against sell-through) with a rule for each quadrant, and a check that a 'cut' product is not the entry point for valuable customers before it goes."
         },
         {
@@ -137,7 +137,7 @@
           "title": "Launch New Products to Your Customers First: The Returning-Revenue Engine",
           "level": "intermediate",
           "objective": "Plan and run a new-product launch that sells first to existing customers and tells you early whether the product deserves ad spend.",
-          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: existing customers are the most overlooked asset, and offering them more to buy (the back end) is the cheapest growth available.",
+          "baseline": "Jay Abraham — Getting Everything You Can Out of All You've Got: existing customers are an overlooked asset, and the back end is the cheapest growth available",
           "upgrade": "Turns the principle into a launch system for physical products: a cadence set by your repurchase interval, a waitlist then early-access then public sequence, and scarcity that is only ever the real stock count. Adds the measurement that decides the product's future: the share of past customers who buy it and whether it brings lapsed buyers back."
         },
         {
@@ -145,7 +145,7 @@
           "title": "Build a Promotion Calendar That Does Not Train Customers to Wait for Sales",
           "level": "intermediate",
           "objective": "Plan a year of promotions with a discount budget and measure whether each one added profit or only moved sales forward.",
-          "baseline": "Byron Sharp — How Brands Grow, drawing on Andrew Ehrenberg's promotion research: price promotions are bought mostly by people who already buy the brand and leave little lasting lift once they end.",
+          "baseline": "Byron Sharp — How Brands Grow (promotions chapter by John Dawes and John Scriven): price promotions mostly reach existing buyers and leave little lasting effect · Andrew Ehrenberg — research on the after-effects of price promotions",
           "upgrade": "Adds the planning tool and the measurement Sharp's finding implies: an annual calendar with a cap on the share of revenue sold at a discount, a menu of non-discount mechanics (gift with purchase, bundles, early access, limited editions), and a post-promotion review that compares contribution margin with a baseline period and checks the weeks after for pulled-forward demand."
         }
       ]
@@ -160,7 +160,7 @@
           "title": "Build Bundles People Want: Starter Kits, Complete Sets and Multipacks",
           "level": "intermediate",
           "objective": "Design, price and name a bundle that raises contribution margin per order rather than discounting products people would have bought anyway.",
-          "baseline": "William Adams and Janet Yellen — the economics of mixed bundling: selling items both separately and together as a discounted set lets a seller serve buyers who value the items differently.",
+          "baseline": "William Adams and Janet Yellen — Commodity Bundling and the Burden of Monopoly: mixed bundling · Established practice: contribution margin from managerial accounting",
           "upgrade": "Makes the theory usable: three bundle types matched to buyer situations (starter kit for the unsure, complete set for the committed, multipack for the repeat user), a margin check run through the one-order P&L, and naming by outcome instead of contents. Judges success by bundle take rate and contribution margin per order, because order value alone can rise while profit falls."
         },
         {
@@ -168,7 +168,7 @@
           "title": "Set a Free-Shipping Threshold That Raises Order Value Without Eating Margin",
           "level": "intermediate",
           "objective": "Choose a free-shipping threshold from your own order data and support it with the right add-on prompts.",
-          "baseline": "Dan Ariely — Predictably Irrational: a price of zero has a pull far beyond the money saved, which he illustrates with shoppers adding items to qualify for free shipping.",
+          "baseline": "Dan Ariely — Predictably Irrational: the pull of a zero price",
           "upgrade": "Adds the method Ariely's observation lacks: plot your order values, set the threshold just above the most common order size by roughly the price of a natural add-on, confirm the extra margin covers the shipping you absorb, and show a cart progress message with suggested items. Flags the failure mode of a threshold set too high, and tracks conversion rate alongside the share of orders that cross the line."
         },
         {
@@ -176,7 +176,7 @@
           "title": "Cross-Sells That Fit: Use Basket Data to Recommend the Right Add-On",
           "level": "intermediate",
           "objective": "Find which products are genuinely bought together in your store and place each pairing where it is most likely to be accepted.",
-          "baseline": "Established practice: market basket analysis and 'frequently bought together' recommendations, made familiar to shoppers by Amazon.",
+          "baseline": "Established practice: market basket analysis and frequently-bought-together recommendations",
           "upgrade": "Gives small stores a version that works without large data: a hand-built attach-rate table from recent orders, a three-part test for a good add-on (costs a fraction of the main item, needs no explanation, completes the use), and a placement rule for product page, cart and after checkout. Measures attach rate per pairing and retires pairings that lower conversion on the main product."
         },
         {
@@ -184,7 +184,7 @@
           "title": "Quantity Breaks: Sell the Second and Third Unit at a Profit",
           "level": "intermediate",
           "objective": "Structure a buy-more-save-more offer from the real economics of the extra unit and judge its effect on repeat purchase.",
-          "baseline": "Alex Hormozi — $100M Money Models: the Buy X Get Y Free offer, which raises the cash collected from a new customer by increasing units per order.",
+          "baseline": "Alex Hormozi — $100M Money Models: the Buy X Get Y Free offer · Established practice: marginal analysis from managerial accounting",
           "upgrade": "Adapts the offer to physical products with real unit costs: calculate the marginal contribution of each extra unit (added product cost, little or no added shipping and acquisition cost), choose between free units and tiered percentages on that basis, and size the quantity to a sensible usage period. Adds the check the baseline leaves open: whether larger orders merely delay the next purchase."
         },
         {
@@ -192,7 +192,7 @@
           "title": "Gift With Purchase: Raise Order Value Without Discounting Your Core Product",
           "level": "intermediate",
           "objective": "Run a gift-with-purchase offer that costs less than the equivalent discount and introduces buyers to their next product.",
-          "baseline": "Estée Lauder — widely credited with popularizing the gift with purchase in cosmetics retail, rewarding a purchase with a free product rather than a lower price.",
+          "baseline": "Estée Lauder — widely credited with popularizing the gift with purchase in cosmetics retail · Richard Thaler — Mental Accounting and Consumer Choice: gains are valued more when kept separate",
           "upgrade": "Combines the tactic with Richard Thaler's mental accounting point that a separate gain is felt more than a smaller loss, then adds the math: a gift costs you its product cost while a discount costs full retail margin. Provides a gift-versus-discount comparison, a rule for choosing gifts that sample the product you want bought next, honest stated values, and one follow-up metric: later purchases of the gifted item."
         }
       ]
@@ -207,7 +207,7 @@
           "title": "The Store Flow Map: Which Automations to Build and in What Order",
           "level": "intermediate",
           "objective": "Map the core automated flows for a store, set their triggers and exits, and sequence the build by expected return.",
-          "baseline": "Ezra Firestone — DTC lifecycle marketing practice: automated email flows matched to where the customer is, before and after the first purchase.",
+          "baseline": "Ezra Firestone — DTC lifecycle marketing practice: automated email flows matched to the customer's stage before and after the first purchase · Established practice: holdout (control group) testing from direct marketing",
           "upgrade": "Adds a build order and plumbing most flow lists skip: rank each flow by how many people enter it and how close they are to buying, define entry, exit and suppression rules so one person is never in three flows at once, and judge the result with a holdout group, because platform-reported flow revenue credits sales that would have happened anyway."
         },
         {
@@ -215,7 +215,7 @@
           "title": "From Subscriber to First Order: The Sign-Up Offer and Store Welcome Flow",
           "level": "intermediate",
           "objective": "Choose a sign-up incentive your margin supports and write a welcome flow built to earn the first purchase.",
-          "baseline": "Seth Godin — Permission Marketing: earn the privilege of sending messages people find anticipated, personal and relevant, and turn strangers into customers step by step.",
+          "baseline": "Seth Godin — Permission Marketing: messages that are anticipated, personal and relevant, turning strangers into customers step by step",
           "upgrade": "Applies permission to the store's most common decision: a decision table for the sign-up offer (discount, free shipping, gift, product-finder quiz, early access) checked against the one-order P&L, and a four-message flow where each email has one job (deliver, prove, answer the main objection, close on a deadline that is real). Branches on purchase and measures subscriber-to-first-order rate, not open rate."
         },
         {
@@ -223,7 +223,7 @@
           "title": "Recover Abandoned Carts and Browsers Without Bribing Everyone",
           "level": "intermediate",
           "objective": "Build cart and browse recovery messages that address why people left and reserve incentives for the cases that need them.",
-          "baseline": "Baymard Institute — checkout usability research cataloguing why shoppers abandon carts, such as unexpected extra costs, forced account creation and doubts about delivery or returns.",
+          "baseline": "Baymard Institute — checkout usability research: documented reasons shoppers abandon carts, including extra costs such as shipping, tax and fees, forced account creation and doubts about delivery or returns",
           "upgrade": "Turns the reasons into a recovery sequence: first message answers the likely reason (total cost, delivery date, returns), second adds proof, and a discount appears only for first-time buyers with high-value carts who did not respond. Adds a holdout group to measure truly recovered orders, a lighter single-message version for browsers, and the rule that prevents customers learning to abandon for a coupon."
         },
         {
@@ -231,7 +231,7 @@
           "title": "The Post-Purchase Flow: Turn a First Order Into a Second One",
           "level": "intermediate",
           "objective": "Design the messages between checkout and the second order around delivery and product use rather than a fixed schedule.",
-          "baseline": "Joey Coleman — Never Lose a Customer Again: the first 100 days decide whether a customer stays, starting with affirming the purchase to counter buyer's remorse.",
+          "baseline": "Joey Coleman — Never Lose a Customer Again: the first 100 days and the phases a new customer moves through, including affirming the purchase to counter buyer's remorse",
           "upgrade": "Maps Coleman's phases onto a store timeline driven by events instead of days: order confirmed, shipped, delivered, first use, results expected. Sets one rule (no selling until the product has arrived and had time to work), places the review request and the next-product suggestion accordingly, and measures the second-order rate within a fixed window, split by first product bought."
         },
         {
@@ -239,7 +239,7 @@
           "title": "SMS for Stores: Decide What Deserves a Text and What Belongs in Email",
           "level": "intermediate",
           "objective": "Set an SMS policy for a store covering consent, message types, frequency and how texts and emails avoid colliding.",
-          "baseline": "Established practice: SMS as an opt-in channel with its own consent rules, used by stores for order updates and time-sensitive offers.",
+          "baseline": "Established practice: SMS as an opt-in channel with its own consent rules, used by stores for order updates and time-sensitive offers",
           "upgrade": "Adds a decision rule for the channel: text only what is both time-sensitive and personally relevant (delivery updates, back in stock, a reorder window closing, early access) and send the rest by email. Includes a frequency cap, suppression logic between channels, and paired metrics, revenue per message and opt-outs per send, so short-term sales cannot hide list damage. Consent rules vary by country and are covered as education, not legal advice."
         }
       ]
@@ -254,7 +254,7 @@
           "title": "Should You Offer a Subscription? Test the Fit Before You Add Subscribe-and-Save",
           "level": "intermediate",
           "objective": "Judge whether a product suits a subscription and choose the right recurring model, or a better alternative.",
-          "baseline": "John Warrillow — The Automatic Customer: nine subscription models, including the consumables model and the surprise box model that product businesses use.",
+          "baseline": "John Warrillow — The Automatic Customer: nine subscription models, including consumables and surprise box",
           "upgrade": "Adds the fit test Warrillow's catalog of models does not provide: score the product on predictable consumption, hassle of reordering and the buyer's appetite for variety, then follow a decision path to subscribe-and-save, a curated box, a membership with perks, or no subscription at all with replenishment reminders instead. Names the signal of a forced fit: early cancellations clustered after the first renewal."
         },
         {
@@ -262,7 +262,7 @@
           "title": "Design a Subscription Customers Control: Skip, Swap and Pause Before Cancel",
           "level": "intermediate",
           "objective": "Set up subscription terms, notifications and a cancellation path that reduce churn by giving subscribers control.",
-          "baseline": "Robbie Kellman Baxter — The Membership Economy and The Forever Transaction: build an ongoing relationship around a lasting promise to the customer, and remove friction from staying.",
+          "baseline": "Robbie Kellman Baxter — The Membership Economy and The Forever Transaction: a lasting promise to the customer and less friction in staying",
           "upgrade": "Applies the idea to product subscriptions where stockpiling, not dissatisfaction, drives many cancellations: a pre-charge reminder, skip, swap and frequency controls, and a cancellation flow that offers a pause but never hides the exit. Separates voluntary churn from failed-payment churn with a recovery routine for each, and tracks retention by renewal number. States the line on dark patterns: cancelling must be as easy as joining."
         },
         {
@@ -270,7 +270,7 @@
           "title": "Replenishment Reminders: Time the Reorder to When the Product Runs Out",
           "level": "intermediate",
           "objective": "Calculate reorder timing for each consumable product from your own order history and build a reminder that makes reordering effortless.",
-          "baseline": "Established practice: replenishment emails sent a set number of days after purchase, based on how long the product is expected to last.",
+          "baseline": "Established practice: replenishment emails sent a set number of days after purchase, based on how long the product should last",
           "upgrade": "Replaces the label-based guess with data: measure the typical gap between repeat orders per product and size, send the reminder shortly before that point, and link to a pre-filled cart. Adds a rule to invite customers who have reordered several times to subscribe, and the metric that shows the timing is right: reorder rate within the window, compared across earlier and later send dates."
         },
         {
@@ -278,7 +278,7 @@
           "title": "Loyalty Programs That Earn Their Cost: Reward What Would Not Happen Anyway",
           "level": "intermediate",
           "objective": "Decide whether a loyalty program is worth running and design its rewards around behavior that adds profit.",
-          "baseline": "Byron Sharp — How Brands Grow: loyalty programs have only a weak effect on growth because they mostly enroll and reward customers who were already buying.",
+          "baseline": "Byron Sharp — How Brands Grow: loyalty programs have a weak effect on growth because they mostly reward existing buyers · Joseph Nunes and Xavier Drèze — the endowed progress effect · Ran Kivetz and colleagues — goal-gradient research on reward programs",
           "upgrade": "Combines Sharp's skepticism with the endowed progress effect (Joseph Nunes and Xavier Drèze) and goal-gradient research (Ran Kivetz and colleagues): people speed up as they near a goal, and a head start helps. Design rule: reward incremental actions (second order, a new category, a review, a referral) instead of spend that would occur anyway, test against a holdout group, and account for unredeemed points as a real liability."
         },
         {
@@ -286,7 +286,7 @@
           "title": "Segment Customers by Recency, Frequency and Value to Decide Who Gets What",
           "level": "intermediate",
           "objective": "Sort a customer list into a handful of behavior-based segments and assign each a different message, offer and budget.",
-          "baseline": "Established practice from catalog and direct-mail marketing: RFM segmentation, which ranks customers by how recently, how often and how much they have bought.",
+          "baseline": "Established practice from catalog and direct-mail marketing: RFM segmentation by recency, frequency and monetary value · Peter Fader — Customer Centricity: customers differ widely in value, so they should not all be treated alike",
           "upgrade": "Simplifies RFM to five segments a small store can maintain (new, promising, loyal, at risk, lapsed), defined relative to the store's own repurchase interval rather than fixed day counts. Combines it with Peter Fader's customer-centricity argument that customers differ widely in value, giving a rule for where discounts are allowed, when a win-back attempt starts, and when to stop mailing a lapsed buyer."
         }
       ]
@@ -301,7 +301,7 @@
           "title": "Marketplace or Own Store? Decide What Each Channel Is For",
           "level": "intermediate",
           "objective": "Assign a clear role, assortment and success measure to your own store and to each marketplace you sell on.",
-          "baseline": "Byron Sharp — How Brands Grow: physical availability, meaning a brand grows by being easy to find and buy wherever and whenever people shop.",
+          "baseline": "Byron Sharp — How Brands Grow: physical availability, being easy to find and buy wherever people shop",
           "upgrade": "Adds the trade-off availability alone ignores: a marketplace brings reach and ready demand but takes fees and keeps the customer relationship, while your own store keeps margin, data and the ability to bundle and launch. Provides a channel-role matrix and an assortment rule (which products are listed where) based on fee-adjusted contribution margin and how much repeat purchase the product drives."
         },
         {
@@ -309,7 +309,7 @@
           "title": "Marketplace Listings That Win the Side-by-Side Comparison",
           "level": "intermediate",
           "objective": "Audit and rewrite a marketplace listing so it earns the click in search results and converts once opened.",
-          "baseline": "Established practice: marketplace listing optimization — keyword-led titles, benefit bullet points, a full image set and enhanced brand content.",
+          "baseline": "Established practice: marketplace listing optimization with keyword-led titles, benefit bullets, a full image set and enhanced brand content",
           "upgrade": "Reframes the listing around how marketplace shoppers actually choose: in a grid of near-identical rivals. Supplies a two-stage audit rubric, first the thumbnail, title, price and rating that must win the click against the neighbors shown for your main search terms, then the images and bullets that must answer comparison questions. Tracks click rate from search and conversion per listing visit as separate problems."
         },
         {
@@ -317,7 +317,7 @@
           "title": "The Marketplace Flywheel: How Sales Velocity, Rank and Reviews Feed Each Other",
           "level": "advanced",
           "objective": "Plan a product's first months on a marketplace so paid visibility builds organic rank instead of permanent ad dependence.",
-          "baseline": "Jeff Bezos — the Amazon flywheel, the self-reinforcing growth loop described by Brad Stone in The Everything Store, building on Jim Collins's flywheel concept in Good to Great.",
+          "baseline": "Jeff Bezos — the Amazon flywheel, as described by Brad Stone in The Everything Store · Jim Collins — Good to Great: the flywheel effect",
           "upgrade": "Scales the flywheel down to a single listing: sales velocity improves rank, rank brings visibility, visibility brings reviews, reviews lift conversion. Adds a launch plan that stays inside platform rules (sanctioned review programs only, never paid or incentivized reviews), an inventory rule because a stock-out resets the loop, and the health metric: the organic share of sales rising as ad spend per unit falls."
         },
         {
@@ -325,7 +325,7 @@
           "title": "Protect Price and Margin Across Channels: Fees, Resellers and Parity",
           "level": "advanced",
           "objective": "Build a profit view for each channel and put policies in place that stop channels undercutting one another.",
-          "baseline": "Established practice: channel pricing policies, such as minimum advertised price policies brands use with resellers, and channel-level profit reporting.",
+          "baseline": "Established practice: channel pricing policies such as minimum advertised price policies, and channel-level profit reporting",
           "upgrade": "Provides a per-channel P&L with the full fee stack (commission, fulfillment, storage, advertising, returns) so each channel is judged on contribution margin, plus a practical alternative to policing prices: channel-specific pack sizes and bundles that cannot be compared directly. Adds a monitoring and escalation routine for unauthorized sellers. Rules on resale pricing differ by country; this is education, not legal advice."
         },
         {
@@ -333,7 +333,7 @@
           "title": "When to Add Wholesale, Retail or a Social Shop: The Channel Readiness Test",
           "level": "advanced",
           "objective": "Decide whether the business is ready for a new sales channel and judge whether the new channel added sales or moved them.",
-          "baseline": "Established practice: omnichannel expansion, where online-first brands add wholesale accounts, physical retail and in-app social shops to reach more buyers.",
+          "baseline": "Established practice: omnichannel expansion, where online-first brands add wholesale accounts, physical retail and in-app social shops",
           "upgrade": "Adds a readiness scorecard that must be passed before expanding: a hero product with proven conversion, margin that survives the channel's cut, inventory depth, and operational capacity for its service standards. Includes a pacing rule of one new channel at a time, and an incrementality check that compares regions or periods with and without the channel to separate new demand from cannibalized store sales."
         }
       ]
@@ -348,7 +348,7 @@
           "title": "Split Revenue Into New and Returning Customers to Forecast and Set Spend",
           "level": "advanced",
           "objective": "Build a monthly forecast that predicts returning-customer revenue from past cohorts and shows how much new-customer revenue you must buy.",
-          "baseline": "Peter Fader, Bruce Hardie and Michael Ross — The Customer-Base Audit: understand a business by examining its customers as acquisition cohorts and tracking how each cohort buys over time.",
+          "baseline": "Peter Fader, Bruce Hardie and Michael Ross — The Customer-Base Audit: viewing a business as acquisition cohorts tracked over time",
           "upgrade": "Turns the audit into a planning tool: project returning revenue from how earlier cohorts have behaved, subtract it from the target, and the gap is the new-customer revenue required, which sets the acquisition budget at your allowable cost. Exposes the trap that blended return on ad spend hides: a store can look efficient while its new-customer count shrinks and future returning revenue erodes."
         },
         {
@@ -356,7 +356,7 @@
           "title": "First-Order Profit or Payback Window? Set the Acquisition Cost You Can Afford",
           "level": "advanced",
           "objective": "Set a maximum cost to acquire a customer from cohort contribution margin and the length of time your cash can wait.",
-          "baseline": "Alex Hormozi — client-financed acquisition ($100M Leads and $100M Money Models): gross profit from a new customer in the first 30 days should more than cover the cost of acquiring them.",
+          "baseline": "Alex Hormozi — $100M Leads and $100M Money Models: client-financed acquisition, where early gross profit from a customer funds the cost of acquiring them",
           "upgrade": "Adapts the rule for stores that must also fund inventory: calculate contribution margin per customer at 30, 60 and 90 days by first product purchased, then choose the payback window your cash cycle can carry instead of a universal 30 days. Produces an acquisition-cost ceiling per entry product and a rule for when to accept a loss on the first order and when that is a bet on repeat purchases you have not yet seen."
         },
         {
@@ -364,7 +364,7 @@
           "title": "The Cash Conversion Cycle: Grow the Store Without Running Out of Money",
           "level": "advanced",
           "objective": "Measure how long cash is tied up between paying suppliers and being paid by customers, and shorten it.",
-          "baseline": "Established finance practice: the cash conversion cycle — days inventory is held, plus days to collect from customers, minus days taken to pay suppliers.",
+          "baseline": "Established finance practice: the cash conversion cycle (days inventory held plus days to collect minus days to pay suppliers) · Established finance practice: the rolling 13-week cash flow forecast",
           "upgrade": "Adds the tool that makes the cycle actionable: a 13-week cash forecast linking purchase orders, ad spend, platform payouts and tax. Ranks the levers a small store can pull (supplier terms, smaller and more frequent orders, pre-orders with honest ship dates, faster payouts) and derives a growth-speed limit: how fast revenue can rise before stock purchases outrun cash, even while the store is profitable."
         },
         {
@@ -372,7 +372,7 @@
           "title": "Inventory Planning as Marketing: Never Promote What You Cannot Ship",
           "level": "advanced",
           "objective": "Connect the marketing calendar to stock levels so that spend follows availability and excess stock is cleared without damaging price.",
-          "baseline": "Established retail practice: reorder points, safety stock and weeks-of-cover planning to balance the risk of stock-outs against the cost of holding inventory.",
+          "baseline": "Established retail practice: reorder points, safety stock and weeks-of-cover planning",
           "upgrade": "Links the two plans retailers usually keep apart: weeks of cover on hero products gates ad spend and launch dates, and the true cost of a stock-out includes lost marketplace rank, broken subscriptions and wasted demand. Adds a back-in-stock waitlist as a demand signal for reorder size, and a liquidation ladder for overstock (bundle, gift with purchase, private offer to segments, then clearance) that protects full price."
         },
         {
@@ -380,7 +380,7 @@
           "title": "Make Your Catalog Readable by AI Shopping Assistants",
           "level": "advanced",
           "objective": "Audit product data so that AI assistants and shopping engines can accurately describe, compare and recommend your products.",
-          "baseline": "Established practice: structured product data and product feeds — complete titles, attributes and identifiers that shopping search engines rely on to list and match products.",
+          "baseline": "Established practice: structured product data and product feeds with complete titles, attributes and identifiers",
           "upgrade": "Updates feed hygiene for buyers who ask an assistant instead of browsing: a product-data completeness audit covering attributes, plain-language use cases, who the product is and is not for, comparisons, and shipping and returns terms stated as facts a machine can read. Adds a monthly check of how assistants describe your products for your main buying questions, and tracking of visits referred by them, taught as durable principles because the tools keep changing."
         }
       ]
