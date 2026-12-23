@@ -658,3 +658,346 @@ it('reacts to domain events from other modules and reports stats', async () => {
   `startServer({ port: 0, standalone: true, dataDir, contentDir, webDist })`, which resolves to
   `{ app, ctx, close, server, port, url, stop }`; `standalone` keeps the generated secret in `dataDir`, listens on
   `127.0.0.1` and leaves cookies without `Secure`.
+
+## Web conventions (as built)
+
+Everything below describes code that exists in `apps/web` and is covered by `npm test -w @guild/web`.
+Read this before writing a page. Open `/dev/ui` on the dev server to see every component in both themes.
+
+### Where things are, and what you may edit
+
+```
+apps/web/
+  index.html, vite.config.ts      foundation. Manifest, theme colour and <title> are generated from BRAND.
+  public/                         favicon, app icons, theme-init.js. A service worker goes here as /sw.js.
+  src/main.tsx                    calls initPlatform() once, then renders <App />
+  src/app/                        FOUNDATION - do not edit: App (providers), router, registry, feature contract,
+                                  shell (sidebar, top bar, bottom tabs, /me hub), auth screens, /home, settings
+                                  frame, error boundary, not-found page, dev/UiGallery
+  src/lib/                        FOUNDATION - do not edit: api, auth, realtime, config, query, platform,
+                                  storage, theme, title, cn
+  src/ui/                         FOUNDATION - do not edit: the design system (import from '@/ui')
+  src/styles/                     tokens.css (design tokens) and index.css (Tailwind theme, type scale, prose)
+  src/test/                       setup.ts and utils.tsx (mockApi, renderApp, makeUser ...)
+  src/features/<name>/            YOURS: index.tsx (routes / publicRoutes / nav), pages/, widgets/, slot files
+  src/platform/                   the platform team's: initPlatform() and InstallPrompt
+```
+
+Features are `onboarding`, `learning`, `community`, `messaging`, `gamification`, `ai`, `billing`, `admin`.
+Every route and slot already exists as a stub: replace the file's contents, keep its path and default export.
+Imports use the `@/` alias and always carry the file extension: `import { api } from '@/lib/api.ts'`.
+
+### The feature contract (`src/app/feature.tsx`)
+
+`src/features/<name>/index.tsx` exports `routes`, and optionally `publicRoutes` and `nav`.
+`src/app/registry.ts` lists the eight features and `src/app/router.tsx` composes them; neither needs editing to
+add a page, a nav item or a settings tab.
+
+```tsx
+// src/features/learning/index.tsx (abridged)
+import { Bookmark, LibraryBig, Route } from 'lucide-react';
+import { lazyPage, type FeatureRoute, type NavItem } from '@/app/feature.tsx';
+
+export const routes: FeatureRoute[] = [
+  { path: '/learn', element: lazyPage(() => import('./pages/LibraryPage.tsx')), handle: { title: 'Library' } },
+  { path: '/learn/:trackId', element: lazyPage(() => import('./pages/TrackPage.tsx')) },
+  { path: '/search', element: lazyPage(() => import('./pages/SearchPage.tsx')), handle: { title: 'Search' } },
+];
+
+export const nav: NavItem[] = [
+  { to: '/learn', label: 'Library', icon: LibraryBig, group: 'learn', order: 10, end: true },
+  { to: '/saved', label: 'Saved', icon: Bookmark, group: 'learn', order: 30 },
+];
+```
+
+- `FeatureRoute` is a React Router `RouteObject` with a typed `handle`. Paths are absolute. Pages are default
+  exports loaded with `lazyPage(() => import(...))` (route-level code splitting; the shell owns the Suspense
+  fallback and an error boundary that resets on navigation).
+- `handle` (`RouteHandle`):
+  - `title?: string` - document title ("<title> · <BRAND.name>") and the screen-reader route announcement.
+    Pages whose title depends on data call `useDocumentTitle(lesson?.title)` from `@/lib/title.ts`.
+  - `layout?: 'default' | 'wide' | 'full'` - `default` is a centred column (max 72rem, gutters, vertical
+    padding); `wide` is full width with gutters; `full` gives the page the whole area between the bars with no
+    padding (chat, lesson reader). A full page can size itself with `h-(--shell-content-h)`.
+  - `hideTabBar?: boolean` - hides the bottom tab bar on small screens (a conversation, a quiz).
+  - `chrome?: 'none'` - no shell at all (the `/welcome` wizard) or no public header and footer.
+- Where a route lands, decided by its list and path:
+  - `publicRoutes` render inside `PublicLayout` (header, footer with the independence notice), signed in or not.
+    Wrap a page in `<RedirectIfAuthenticated>` to send members to `/home` (the landing page does).
+  - `routes` render inside `<RequireAuth><AppShell>`: `useMe()` is always safe there.
+  - `routes` under `/settings` additionally render inside `SettingsLayout`, which draws the "Settings" header and
+    the tab row. A settings page renders only its own section (no `PageHeader`).
+  - `routes` under `/admin` are additionally wrapped in `<RequireRole role="moderator">`.
+- `NavItem`: `{ to, label, icon, group, order?, end?, minRole?, minTier?, badge? }`.
+  - `group` is one of `'learn' | 'community' | 'coach' | 'progress' | 'manage' | 'settings'` (`NAV_GROUPS`).
+    Items appear in the sidebar (large screens) and on the `/me` hub (phones), grouped and sorted by `order`
+    (default 100). Items in the `settings` group become the tabs of `/settings` instead.
+  - `end` highlights only on an exact match (use it for a section index such as `/learn`).
+  - `minRole` hides the item below that role; `minTier` shows it with a lock below that tier.
+  - `badge` is a props-less component rendered at the end of the row (an unread count). It is isolated in an
+    error boundary, like every slot.
+- The bottom tab bar is fixed: Home, Learn, Community, Coach, Me. A tab stays highlighted for the path prefixes
+  listed in `src/app/shell/BottomTabs.tsx`. `/me` is the foundation's hub page for everything else.
+- Slot components (table above) are rendered by the shell, `/home` and other features inside an error boundary
+  and a Suspense boundary. A dashboard widget renders its own `<Card>` with a `<CardHeader title>` and handles
+  its own loading, empty and error states.
+
+### Calling the API (`src/lib/api.ts`)
+
+`api` is the only fetch layer. Paths are relative to `/api`. Helpers return the envelope's `data` or throw
+`ApiError`.
+
+```ts
+import { api, errorMessage, fieldErrors, isApiError, type ApiError } from '@/lib/api.ts';
+
+const posts = await api.get<Page<Post>>('/community/posts', { query: { space: 'wins', cursor }, signal });
+const post = await api.post<Post>('/community/posts', { title, body });
+await api.patch<Post>(`/community/posts/${id}`, { title });   // also api.put, api.delete, api.request
+const href = api.url('/learn/tracks', { category: 'offers' });  // absolute URL, honours the API origin
+```
+
+- Every request sends `X-Guild-Client: web`, `Accept: application/json` and `credentials: 'include'`. Plain
+  bodies are sent as JSON; `FormData` / `Blob` / strings pass through. Query values that are `undefined`, `null`
+  or `''` are skipped and arrays repeat the key.
+- `ApiError` has `code` (the server's `ErrorCode`, or `'network'` / `'invalid_response'`), `message` (safe to
+  show), `status` (0 when there was no response), `details` and `transient` (network and 5xx).
+  `isApiError(error, 'conflict')` narrows; `errorMessage(error, fallback?)` gives a safe string for anything.
+- `fieldErrors(error)` turns `bad_request` zod issues and `conflict` field maps into `{ field: message }`
+  (nested paths joined with dots). The register screen (`src/app/auth/RegisterPage.tsx`) does this:
+
+  ```tsx
+  } catch (error) {
+    // Validation issues and field conflicts (an email already in use) name their field: show them next to it.
+    const reported = fieldErrors(error);
+    const fields: Errors = {};
+    for (const name of FIELD_NAMES) {
+      if (reported[name]) fields[name] = reported[name];
+    }
+    if (Object.keys(fields).length > 0) {
+      setErrors(fields);
+    } else if (isApiError(error) && /invite/i.test(error.message)) {
+      setErrors({ inviteCode: error.message });
+    } else {
+      setFormError(errorMessage(error));
+    }
+    setSubmitting(false);
+  }
+  // ...
+  <Field label="Email" error={errors.email}><Input type="email" value={values.email} onChange={set('email')} /></Field>
+  ```
+
+- Streaming endpoints (server-sent events over `fetch`, so POST bodies and headers work):
+
+  ```ts
+  const controller = new AbortController();
+  for await (const { event, data } of api.stream<{ text: string }>('/ai/chat', { body: { message }, signal: controller.signal })) {
+    if (event === 'delta') append(data.text);
+  }
+  ```
+
+  A refused request throws `ApiError` before the first event; an `event: error` frame whose data is
+  `{ code, message }` throws mid-stream. `data` is parsed as JSON when it is JSON. Lower level:
+  `openStream(path, options)` and `readServerSentEvents(response)`.
+- Auth transport: browsers use the httpOnly session cookie. In a native shell (Electron, Capacitor) or when the
+  API is on another origin, the token from `AuthResult` is kept in storage and sent as `Authorization: Bearer`.
+  The API origin is `VITE_API_URL` at build time; a shell can override it at runtime with
+  `window.guildDesktop.apiUrl`, `window.__GUILD_API_URL__` or `setApiBase(url)`.
+- A 401 on any path outside `/auth/*` signs the member out locally (`onUnauthorized`); guards then redirect.
+- Data fetching is TanStack Query with the defaults in `src/lib/query.ts`: `staleTime` 30 s, retry twice for
+  network and 5xx only, never for 4xx, mutations never. Namespace query keys by feature:
+  `['learning', 'track', trackId]`. Foundation keys: `queryKeys.me`, `queryKeys.config`, `queryKeys.catalog`.
+
+  ```ts
+  // src/lib/config.ts (as shipped)
+  export function useCatalog(): UseQueryResult<Catalog, ApiError> {
+    return useQuery<Catalog, ApiError>({
+      queryKey: queryKeys.catalog,
+      queryFn: ({ signal }) => api.get<Catalog>('/catalog', { signal }),
+      staleTime: 10 * 60_000,
+    });
+  }
+  ```
+
+- `useConfig()` (`GET /api/config`) and `useCatalog()` (`GET /api/catalog`) are in `@/lib/config.ts`.
+
+### Auth (`src/lib/auth.tsx`)
+
+```tsx
+const { status, user, login, register, logout, refresh, updateMe, patchUser } = useAuth();
+const me = useMe();                       // inside the shell: never null
+const { hasTier, hasRole } = useAccess(); // non-rendering checks for locks and hidden actions
+
+await updateMe({ onboarded: true });      // PATCH /api/me, then the cached member is replaced
+patchUser({ xp: me.xp + 10 });            // merge into the cached member without a request
+
+<RequireRole role="moderator">...</RequireRole>
+<RequireTier tier="pro" feature="Live events">...</RequireTier>   // otherwise <UpgradePrompt> linking to /upgrade?plan=pro
+```
+
+- `status` is `'loading' | 'authenticated' | 'anonymous'`. `refresh()` refetches the member after something
+  changed their tier, credits or XP on the server.
+- After sign-in or sign-up the screens go to `postAuthPath(user, next)`: `/welcome` while `user.onboarded` is
+  false, otherwise the validated `?next=` path or `/home`. The onboarding wizard ends with
+  `updateMe({ onboarded: true })` and `navigate('/home', { replace: true })`.
+- `<ErrorState error={query.error} />` renders the upgrade prompt by itself for an `upgrade_required` error, so
+  a page that simply forwards its query error handles locked content correctly.
+- `/register` shows the invite field when `config.inviteOnly` is true and accepts `?invite=CODE`.
+- Theme: `useTheme()` from `@/lib/theme.tsx` gives `{ preference, resolved, setPreference }`
+  (`'system' | 'light' | 'dark'`). Calling `setPreference` is all a settings screen does: the choice is stored
+  locally for the first paint and synced to `settings.theme` on the account by the shell.
+
+### Realtime (`src/lib/realtime.ts`)
+
+One shared `fetch` stream to `GET /api/stream`, opened by the `AuthProvider` while a member is signed in. It
+reconnects with backoff (1 s doubling to 30 s, with jitter), immediately when the browser comes back online, and
+treats 90 s of silence as a dead connection.
+
+```tsx
+import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
+
+useRealtime<{ id: string }>('notification.new', (data) => { /* exact type */ });
+useRealtime('message.*', () => void queryClient.invalidateQueries({ queryKey: ['messaging'] }));  // a namespace
+useRealtimeReconnect(() => void queryClient.invalidateQueries({ queryKey: ['messaging'] }));        // missed events
+```
+
+The handler may change every render without resubscribing. `'*'` matches everything. Realtime is a hint to
+refetch, never the only copy of the data. `useRealtimeStatus()` returns `'idle' | 'connecting' | 'open' |
+'reconnecting'`; `realtime.dispatch({ type, data })` injects a message (tests, optimistic UI).
+
+### Other helpers in `src/lib`
+
+- `storage.get(key, fallback)`, `storage.set`, `storage.remove`, and
+  `const [value, setValue] = useStoredState('learning.lastTrack', null)` (shared across tabs). Keys are prefixed
+  with `guild.`; namespace yours by feature. A write that fails is kept in memory for the page load.
+- `getPlatformInfo()` returns `{ platform: 'web' | 'pwa' | 'electron' | 'capacitor', os, isNativeShell,
+  isStandalone, isTouch }`. `<html>` carries `data-platform` and `data-os` for CSS.
+- `useDocumentTitle(title)` and `cn(...)`. `cn` merges Tailwind conflicts so the last class wins, which is what
+  makes `className` overrides on `@/ui` components reliable: `<PageHeader className="mb-4" />`.
+
+### The UI kit (`import { ... } from '@/ui'`)
+
+Build screens from these and do not restyle them per feature; pass `className` for layout tweaks.
+
+| Group | Exports |
+| --- | --- |
+| Actions | `Button` (`variant`: primary, secondary, ghost, accent, danger, inverse, link; `size`: sm, md, lg; `loading`, `icon`, `iconRight`, `fullWidth`; a `<button>`, a router link with `to`, an anchor with `href`), `IconButton` (`label` required, `icon`, `variant`, `size`, `loading`, `badge`) |
+| Forms | `Field` (`label`, `hint`, `error`, `required`, `optional`, `labelAction`, `hideLabel`), `Input` (`leading`, `trailing`), `PasswordInput`, `Textarea`, `Select` (`options`, `placeholder`), `Checkbox`, `Switch` (`trailing`), `RadioGroup` (`variant`: list or cards, `columns`), `SegmentedControl`, `useFieldControl`, `CONTROL_CLASSES` |
+| Surfaces | `Card` (`variant`: surface, raised, outline, sunken, brand, inverse; `padding`: none, sm, md, lg; `to`, `interactive`, `as`), `CardHeader` (`title`, `description`, `eyebrow`, `action`), `CardTitle`, `CardDescription`, `CardFooter`, `PageHeader` (`title`, `eyebrow`, `description`, `actions`, `back`), `Section` (`title`, `description`, `action`), `Divider`, `Kbd`, `VisuallyHidden`, `Logo`, `LogoMark`, `ThemeScope`, `Portal` |
+| Data display | `Badge` (`tone`: neutral, brand, accent, success, warning, danger, info, gold; `variant`: soft, solid, outline; `dot`, `icon`), `CountBadge`, `Tag` (static, `selected` + `onSelectedChange`, `onClick`, `onRemove`), `Avatar` (`name`, `src`, `seed`, `size` xs to 2xl, `square`, `badge`), `AvatarGroup`, `avatarColor`, `ProgressBar`, `ProgressRing`, `RelativeTime`, `Markdown` (`compact`), `preloadMarkdown`, `Prose`, `CopyButton` |
+| Navigation | `Tabs` + `TabList` + `Tab` + `TabPanel`, `NavTabs` (tabs that are routes), `Pagination`, `pageRange`, `LoadMore` |
+| Overlays | `Dialog` (`size`), `Sheet` (`side`: bottom, right, left), `ConfirmDialog`, `DropdownMenu` + `DropdownMenuItem` / `Label` / `Separator` / `RadioGroup` / `RadioItem`, `Tooltip`, `ToastProvider`, `useToast` |
+| States | `Alert` (`tone`, `title`, `actions`, `onDismiss`), `Spinner`, `PageLoader`, `Skeleton`, `SkeletonText`, `SkeletonGroup`, `EmptyState`, `ErrorState`, `UpgradePrompt` |
+| Formatting | `formatNumber`, `formatCompactNumber`, `formatPercent`, `formatMoney`, `formatDuration`, `formatDate`, `formatTime`, `formatDateTime`, `formatRelativeTime`, `formatShortRelativeTime`, `pluralize`, `initialsOf`, `cn` |
+
+The shape of a data view (loading, error, empty, content):
+
+```tsx
+const query = useInfiniteQuery({ /* ... Page<T> from the API ... */ });
+if (query.isPending) return <SkeletonGroup label="Loading posts"><SkeletonText lines={4} /></SkeletonGroup>;
+if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
+if (items.length === 0) return <EmptyState icon={Inbox} title="No posts yet" description="Be the first to share a win." action={{ label: 'Write a post', onClick: compose }} />;
+return (
+  <>
+    {items.map(/* ... */)}
+    <LoadMore hasMore={query.hasNextPage} loading={query.isFetchingNextPage} onLoadMore={() => void query.fetchNextPage()} />
+  </>
+);
+```
+
+Overlays and feedback:
+
+```tsx
+const toast = useToast();
+toast.success('Lesson saved');
+toast.error('Could not publish', errorMessage(error));
+toast({ title: 'Post deleted', action: { label: 'Undo', onClick: restore } });
+
+<Dialog open={open} onClose={() => setOpen(false)} title="New post"
+        footer={<><Button variant="ghost" onClick={close}>Cancel</Button><Button onClick={save}>Publish</Button></>}>
+  <Field label="Title"><Input data-autofocus="" /></Field>
+</Dialog>
+
+<DropdownMenu trigger={<IconButton icon={Ellipsis} label="Post actions" />} align="end">
+  <DropdownMenuItem icon={Pencil} onSelect={edit}>Edit</DropdownMenuItem>
+  <DropdownMenuSeparator />
+  <DropdownMenuItem icon={Trash2} danger onSelect={remove}>Delete</DropdownMenuItem>
+</DropdownMenu>
+```
+
+- `Dialog` is a centred modal on large screens and a bottom sheet on phones; use `Sheet` for filters and pickers.
+  Both trap focus, close on Escape and an overlay click (unless `dismissable={false}`), lock page scroll and
+  return focus to the trigger. Initial focus: `initialFocusRef`, else `[data-autofocus]`, else the first control.
+- `Markdown` never renders raw HTML, opens external links in a new tab with `rel="noopener noreferrer nofollow"`,
+  routes in-app links (`/learn/...`) through the router, and gives code blocks a copy button. Its parser is a
+  separate chunk: call `preloadMarkdown()` from a page that is about to show Markdown to avoid the placeholder.
+- Controls are 44px tall below the `sm` breakpoint. Small interactive elements get the `touch-target` utility,
+  which extends the hit area to 44px without changing the visual size.
+- Icons come from `lucide-react`; pass the component (`icon={Plus}`), not an element.
+
+### Design tokens (`src/styles/tokens.css`, `src/styles/index.css`)
+
+The identity: warm paper neutrals and deep ink, the brand indigo (`BRAND.themeColor`, `#4f46e5`) for action, an
+ember accent for energy (streaks, highlights), gold for paid plans and XP. Display type is Fraunces (serif),
+text is Instrument Sans, code is JetBrains Mono; all three are bundled, nothing loads from a CDN.
+
+- Themes switch with `data-theme="light" | "dark"` on `<html>` (set before first paint by `/theme-init.js`).
+  Components never branch on the theme: use the semantic colour utilities. The default Tailwind palette is
+  removed on purpose, so `bg-blue-500` does not exist. `dark:` follows the app theme, not the OS.
+- Colour utilities (`bg-*`, `text-*`, `border-*`, `ring-*`, with opacity as `bg-fg/7`):
+  - surfaces `canvas` (page), `wash` (sidebar, footers), `surface` (cards), `raised` (menus, dialogs), `sunken`,
+    `inverse` with `on-inverse`
+  - text `fg`, `muted`, `faint`; lines `line`, `line-strong`
+  - `brand`, `brand-hover`, `brand-active`, `on-brand`, `brand-soft`, `brand-text`
+  - `accent`, `accent-hover`, `on-accent`, `accent-soft`, `accent-text`
+  - `success`, `warning`, `danger`, `info`, `gold`, each with `-soft` and `-text` (and `on-success`, `on-warning`,
+    `on-danger`); pair `bg-*-soft` with `text-*-text` for tinted blocks
+  - `viz-1` to `viz-6` for charts, `ring`, `overlay`
+- Type scale utilities: `text-display` (hero), `text-title` (page h1), `text-heading` (cards, sections),
+  `text-subheading`, `text-body`, `text-caption`, `text-eyebrow` (small caps label, usually with
+  `text-accent-text`). `font-display`, `font-sans`, `font-mono` select a family. `mark-ember` puts an ember
+  marker stroke under one emphasised word of a display heading.
+- Radii `rounded-xs` 4px, `sm` 6px, `md` 10px, `lg` 14px (controls), `xl` 20px (cards), `2xl` 28px (dialogs),
+  `full` (buttons, chips). Elevation `shadow-xs`, `shadow-md`, `shadow-lg`, `shadow-xl`.
+- Motion: `duration-(--duration-fast)` 120ms, `--duration-base` 200ms, `--duration-slow` 320ms, easings
+  `ease-standard` and `ease-emphasis`, animations `animate-fade-in`, `animate-pop-in`, `animate-rise-in`,
+  `animate-sheet-up`, `animate-shimmer`. All animation collapses under `prefers-reduced-motion`.
+- Spacing is the Tailwind scale. Layout variables: `--page-gutter`, `--page-max` (72rem), `--shell-sidebar-w`,
+  `--shell-topbar-h`, `--shell-tabbar-h`, `--shell-bottom` (room taken by the tab bar), `--shell-content-h`
+  (height between the bars) and the safe-area insets `--safe-top|right|bottom|left`. Utilities:
+  `page-container`, `touch-target`, `scrollbar-none`.
+- Breakpoints are Tailwind's; the shell switches from bottom tabs to the sidebar at `lg` (64rem). Design for
+  360px first.
+
+### Tests
+
+`vitest` + Testing Library + jsdom; files are `src/**/*.test.ts(x)`. Helpers in `@/test/utils.tsx`:
+
+```tsx
+import { fail, makeConfig, makeUser, mockApi, ok, renderApp, requestsTo } from '@/test/utils.tsx';
+
+const fetchMock = mockApi({
+  'GET /api/auth/me': ok(makeUser({ tier: 'pro' })),          // the AuthProvider asks for this on mount
+  'GET /api/config': ok(makeConfig({ inviteOnly: true })),
+  'POST /api/auth/login': fail(401, 'unauthorized', 'Incorrect email or password'),
+  'POST /api/community/posts': ({ body }) => ok({ id: 'p1', ...(body as object) }),
+});
+const { router } = renderApp(<LoginPage />, { path: '/login', routes: [{ path: '/home', element: <p>home page</p> }] });
+await userEvent.type(await screen.findByLabelText('Email'), 'ada@example.com');
+expect(requestsTo(fetchMock, 'POST /api/auth/login')[0]?.body).toEqual({ /* ... */ });
+```
+
+- `mockApi` keys are `"METHOD /path"` without the query string; anything unmatched answers 404 `not_found`.
+- `renderApp(ui, { path, route, routes })` mounts the element in the real providers (query client, theme,
+  toasts, auth without realtime) and a memory router; pass `route: '/learn/:trackId'` when the page reads params.
+- `eventStream(chunks)` builds a `text/event-stream` response for streaming endpoints.
+- Never depend on the real lesson library or a running server in unit tests.
+
+### Build and run
+
+- `npm run dev -w @guild/web` serves on 5173 and proxies `/api` to `http://localhost:8787` (override with
+  `GUILD_API_TARGET`); event streams pass through unbuffered.
+- `npx vite build` (in `apps/web`) writes `dist/`, which the server hosts. Vendor code is split into long-lived
+  `react` and `data` chunks; every page is its own chunk.
+- `/dev/ui` exists in development, or in a build made with `VITE_ENABLE_UI_GALLERY=true`. It is not in normal
+  production builds.
+- `VITE_API_URL` sets the API origin for native shells and split deployments.

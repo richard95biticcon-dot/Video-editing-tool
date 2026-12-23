@@ -71,7 +71,7 @@ Test: if the phrase contains an adjective praising the product, it is a benefit.
 ID | Entry point (buyer's moment) | W type | Sources it appeared in | Snippet count | Example verbatim
 ```
 
-Snippet count is a rough signal of how common a situation is, not a measurement. Aim for 20 to 40 rows.
+A verbatim is a buyer's exact words. Snippet count is a rough signal of how common a situation is, not a measurement. Aim for 20 to 40 rows.
 
 ## How to Apply It
 
@@ -85,9 +85,9 @@ Snippet count is a rough signal of how common a situation is, not a measurement.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Second Shelf sells chef-made frozen meals delivered in boxes of twelve.
+*Hypothetical business; numbers are illustrative.* Second Shelf sells chef-made chilled meals delivered in weekly boxes.
 
-She gathers 240 snippets: 70 search terms from her ad account and autocomplete, 60 review excerpts including two competitors', 50 lines from customer-service chats and 60 posts from parenting and new-graduate forums. An AI tool proposes 19 clusters. On audit she splits one ("busy evenings") into two that buyers clearly treat differently: arriving home late from work, and children's activities that end at dinner time. She deletes a cluster labelled "seeking premium quality" because every row inside was a product compliment, not a situation.
+The founder gathers 240 snippets: 70 search terms from her ad account and autocomplete, 60 review excerpts including two competitors', 50 lines from customer-service chats and 60 posts from parenting and new-graduate forums. An AI tool proposes 19 clusters. On audit she splits one ("busy evenings") into two that buyers clearly treat differently: arriving home late from work, and children's activities that end at dinner time. She deletes a cluster labelled "seeking premium quality" because every row inside was a product compliment, not a situation.
 
 Part of her finished long-list of 27:
 
@@ -116,14 +116,14 @@ Take the 15 most recent reviews in your category, from any brand, and highlight 
 
 ### Q1. A member's first long-list for a project-management app reads: "easy collaboration", "powerful reporting", "saves time". What is wrong with it?
 - [ ] It is too short to be useful
-- [x] The entries are product benefits, not situations a buyer is in before thinking of any brand
+- [x] They are product benefits, not buyer situations
 - [ ] It should include the competitor names linked to each entry
 - [ ] It lacks a snippet count column
 
 **Why:** Entry points are buyer moments that act as retrieval cues. Benefits describe the product and cannot be thought of before a brand comes to mind.
 
 ### Q2. Your AI tool returns a neat cluster labelled "Wants peace of mind", but when you open it only two snippets fit and both are compliments about customer service. What should you do?
-- [ ] Keep it, since the tool found a pattern you missed
+- [ ] Keep it, since the tool found a pattern that you missed by hand
 - [ ] Rename it with a more emotional label
 - [ ] Add it to the long-list with a low count
 - [x] Delete it, because no real situation snippets support it

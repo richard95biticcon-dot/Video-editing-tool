@@ -60,11 +60,11 @@ Three honest caveats. The cycle is an estimate; get it from customer interviews,
 | Audience size | Your in-market number | Everyone else in the category |
 | Message | Why us, proof, price, how to start | What we are, when you would need us, who we are |
 | Buyer's attention | High, actively comparing | Low, passing by |
-| Where | Search, comparison sites, sales follow-up, retargeting | Broad, cheap, repeated reach where the category spends time |
-| Metric | Win rate, share of enquiries, cost per qualified lead | Name searches, direct visits, share of new leads who already knew you |
+| Where | Search, comparison sites, sales follow-up, retargeting (ads shown to people who already visited your site) | Broad, cheap, repeated reach where the category spends time |
+| Metric | Win rate (the share of quotes or trials you win), share of enquiries, cost per qualified lead (an enquiry from someone who could really buy) | Name searches, direct visits, share of new leads who already knew you |
 | Judged over | Weeks | Quarters and years |
 
-The rule that keeps the plan honest: **never judge the out-of-market job with the in-market metric.** A message built to be remembered will lose on cost per lead every month, and a team that only watches cost per lead will cut it and feel clever until the pipeline thins a year or two later.
+The rule that keeps the plan honest: **never judge the out-of-market job with the in-market metric.** A message built to be remembered will lose on cost per lead every month, and a team that only watches cost per lead will cut it and feel clever until new enquiries thin a year or two later.
 
 ## How to Apply It
 
@@ -107,7 +107,7 @@ Write down your best estimate of the purchase cycle and the number of category b
 ## Quiz
 
 ### Q1. You sell commercial ovens, which bakeries replace about every ten years. Roughly what share of bakeries are in the market in a given year, and what does that imply?
-- [ ] About half, so most advertising should push for an immediate enquiry
+- [ ] About half, so most of your advertising should push for an immediate enquiry
 - [x] About a tenth, so most of your audience needs to remember you for later
 - [ ] Exactly five percent, as the rule states
 - [ ] Almost none, so advertising is pointless

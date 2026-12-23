@@ -81,24 +81,24 @@ first. If your setup changes to [condition], I would be glad to talk again.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rota Robin is a staff-scheduling app for cafes at $49 a month. Support is stretched and the founder suspects "difficult customers". The records give something more precise. Support time is costed at $35 an hour.
+*Hypothetical business; numbers are illustrative.* Duesday is a membership-billing app for dance schools at $49 a month. Support is stretched and the founder suspects "difficult customers". The records give something more precise. Support time is costed at $35 an hour.
 
 | Type | Accounts | Revenue | Support hours | Refunds | Cost per $1 |
 | --- | --- | --- | --- | --- | --- |
-| Single-site cafes (baseline) | 300 | $160,000 | 350 | $900 | $0.08 |
+| Single-site schools (baseline) | 300 | $160,000 | 350 | $900 | $0.08 |
 | Groups with six or more sites | 11 | $4,300 | 95 | $540 | $0.90 |
-| Seasonal pop-ups and event caterers | 14 | $1,400 | 20 | $290 | $0.71 |
+| Summer schools and holiday workshops | 14 | $1,400 | 20 | $290 | $0.71 |
 
-The multi-site sum: 95 hours at $35 is $3,325, plus $540 in refunds, divided by $4,300. Those groups cost about eleven times the baseline. Their tickets are almost all requests to connect the app to payroll software and to move staff between sites, which the product does not do.
+The multi-site sum: 95 hours at $35 is $3,325, plus $540 in refunds, divided by $4,300. Those groups cost about eleven times the baseline. Their tickets are almost all requests to connect the app to payroll software and to let pupils attend classes at any site, which the product does not do.
 
-Pop-ups are cheap to support but cancel after about two months and often ask for money back, so little revenue arrives to cover them.
+Holiday programmes are cheap to support but cancel after about two months and often ask for money back, so little revenue arrives to cover them.
 
 The anti-ICP that results:
 
-- **Six or more sites.** Early sign: the "number of locations" field at sign-up. Response: redirect. The founder names two scheduling tools built for multi-site operators and uses the wording above.
-- **Seasonal operators.** Early sign: business type on the form, or an events-only website. Response: accept with conditions. A pay-as-you-go plan with no refund period replaces the monthly subscription for this group.
+- **Six or more sites.** Early sign: the "number of locations" field at sign-up. Response: redirect. The founder names two billing tools built for multi-site operators and uses the wording above.
+- **Seasonal operators.** Early sign: business type on the form, or a website that lists only holiday dates. Response: accept with conditions. A pay-as-you-go plan with no refund period replaces the monthly subscription for this group.
 
-Marketing changes follow. The homepage line becomes "for cafes with one to five sites", and a hospitality-group newsletter sponsorship that was sending multi-site leads is not renewed.
+Marketing changes follow. The homepage line becomes "for dance schools with one to five sites", and a franchise-operators newsletter sponsorship that was sending multi-site leads is not renewed.
 
 ## Common Mistakes
 
@@ -125,7 +125,7 @@ Open your last ten refunds or early cancellations. Next to each, write the custo
 ### Q2. A prospect clearly matches an anti-ICP type you have marked "redirect". Which reply fits this lesson?
 - [ ] Tell them you have a waiting list and will be in touch
 - [x] Explain the specific mismatch, name an alternative built for their situation, and say what would change your answer
-- [ ] Quote a very high price so they go away on their own
+- [ ] Quote a price so high that they go away on their own, which avoids an awkward conversation and keeps things friendly should they ever return
 - [ ] Sign them up and manage expectations later
 
 **Why:** An honest decline names the real reason and helps the person find a better option. A fake waiting list is deceptive, and accepting them repeats the cost you measured.

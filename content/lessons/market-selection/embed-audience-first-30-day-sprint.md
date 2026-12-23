@@ -125,12 +125,12 @@ Choose one candidate audience. Write its name, an end date 30 days from today an
 - [ ] Go, because 14 mentions is well above 8
 - [ ] Go, because the spend check passed
 - [x] No-go on this problem, because it fails the distinct-people threshold
-- [ ] Extend the sprint by two weeks until more people mention it
+- [ ] Extend the sprint by two weeks, because a problem with this many mentions deserves time for more people to raise it
 
 **Why:** Fourteen mentions from two people is two people's problem. The rule needs both thresholds, and extending the timebox defeats its purpose.
 
 ### Q2. You post "Does anyone else find invoicing painful?" and 22 members agree. How should those replies be logged?
-- [ ] As 22 unprompted mentions, since each member chose to reply
+- [ ] As 22 unprompted mentions from 22 distinct people, since each member chose to reply without being asked directly
 - [ ] As one unprompted mention, since it was one thread
 - [ ] They should not be logged at all
 - [x] As prompted entries, kept in the log and excluded from the unprompted count

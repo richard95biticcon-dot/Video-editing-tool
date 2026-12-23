@@ -66,7 +66,7 @@ Attendance means something different on demand, so compare **sales per registran
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerwise sells a $900 financial-modelling course to junior finance analysts. The founder has run her webinar six times and wants her Thursday evenings back.
+*Hypothetical business; numbers are illustrative.* Fundable Draft sells a $900 grant-writing course to staff at small nonprofits. The founder has run her webinar six times and wants her Thursday evenings back.
 
 Runs one and two used an older offer, so they are crossed out. The four counted runs:
 
@@ -81,7 +81,7 @@ The average is 4.6 percent, so the band runs from roughly 3.5 to 5.8 percent. Al
 
 Across those runs, 2,400 people registered and 36 bought: 1.5 percent sales per registrant. She sets a floor of 0.9 percent.
 
-The on-demand page says "Recorded class, filmed in October. Questions are answered by Dana within one working day." There is no chat panel. A live Q&A runs on the first Tuesday of each month.
+The on-demand page says "Recorded class, filmed in October. Questions are answered by Noor within one working day." There is no chat panel. A live Q&A runs on the first Tuesday of each month.
 
 After 600 on-demand registrants she has 6 sales, or 1.0 percent. That is above the floor, so the automated version stays, and her question inbox becomes the list of what to tighten in the next recording.
 

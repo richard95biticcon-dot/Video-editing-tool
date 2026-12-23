@@ -73,7 +73,7 @@ Give every launch three blocks: runway, the event with its open-cart period, and
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lumen & Vow Education sells a $1,200 pricing and booking program to wedding photographers. The founder launched three times last year and plans four this year.
+*Hypothetical business; numbers are illustrative.* Inkpot Education sells a $1,200 pricing and client-booking program to freelance illustrators. The founder launched three times last year and plans four this year.
 
 | Launch | Starting list | Revenue | EPS | Unsubscribes (normal: 0.9%) | New-subscriber share |
 | --- | --- | --- | --- | --- | --- |
@@ -85,9 +85,9 @@ EPS fell by a quarter, then by a third: condition one is met. October unsubscrib
 
 The rule replaces the planned January launch. Her revised year:
 
-- **January to March:** growth period. Two guest workshops for photography communities and a free pricing calculator, aiming for 8,250 subscribers.
+- **January to March:** growth period. Two guest workshops for illustration communities and a free pricing calculator, aiming for 8,250 subscribers.
 - **April:** confirmed launch, with a short three-email version for subscribers who ignored the last two.
-- **July:** buyers-only offer of an album-sales add-on.
+- **July:** buyers-only offer of a licensing-contracts add-on.
 - **October:** conditional launch, decided by April's scorecard.
 
 Two full launches instead of four, each to an audience with more people who have not yet decided.
@@ -110,7 +110,7 @@ Create a table with one row per past launch and the columns from the worked exam
 - [ ] It improved, because revenue is up
 - [ ] It stayed the same
 - [x] It fell: EPS dropped from $6.00 to about $4.13
-- [ ] It cannot be judged without open rates
+- [ ] It cannot be judged without open and click rates for both launches
 
 **Why:** Revenue grew far less than the list, so each subscriber earned about a third less. Total revenue hid the decline.
 

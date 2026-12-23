@@ -56,7 +56,7 @@ This is also what earns the next post. A reader who just got a complete, useful 
 
 ### 3. The drop-off audit
 
-Where the platform shows a view count on each post, a finished thread tells you where readers left. Ignore the first post, which is seen in feeds by people who never opened the thread. From the second post onward:
+Where the platform shows a view count on each post, a finished thread tells you where readers left. Ignore the first post, which is seen in feeds by people who never opened the thread, and start the calculation at the third post:
 
 ```text
 step retention = views of post N / views of post N-1
@@ -125,7 +125,7 @@ Open your most recent thread, or a draft. For each middle post, cover the posts 
 - [ ] Post five, because that is where the number fell
 - [ ] The hook, because it sets expectations for everything after it
 - [ ] The closing post, because it may have been too long
-- [x] Post four, because it was the last post those readers saw before leaving
+- [x] Post four, the last post those readers saw
 
 **Why:** Readers who dropped out never reached post five, so they could not have judged it. The post before the fall is what failed to earn the next one.
 

@@ -66,9 +66,9 @@ Revenue
 
 ## Worked Example
 
-*Hypothetical business; all numbers are illustrative.* Tallyfield plans booking and reminder software for independent driving schools at $80 a month, $960 a year. Its two founders need the product to reach $150,000 a year within three years.
+*Hypothetical business; all numbers are illustrative.* Clutchline plans a phone-answering service for independent driving schools, whose instructors cannot pick up while teaching, at $80 a month, $960 a year. Its two founders need the service to reach $150,000 a year within three years.
 
-The regional licensing register lists 2,400 schools. A hand sample of 50 suggests 55 percent are independents with two to fifteen instructors, the profile Tallyfield suits.
+The regional licensing register lists 2,400 schools. A hand sample of 50 suggests 55 percent are independents with two to fifteen instructors, the profile Clutchline suits.
 
 | | Low | Likely | High |
 | --- | --- | --- | --- |
@@ -79,9 +79,9 @@ The regional licensing register lists 2,400 schools. A hand sample of 50 suggest
 
 Swing test, holding the other two at likely: fit moves revenue by about $34,600, price by about $38,000, and share by about $88,700. Share is the swing assumption, and it is also the weakest: the 6 percent came from a guess about outreach conversion.
 
-Cross-check: the best-known competitor advertises "over 300 schools" nationally. Tallyfield's high case, 156 schools in one region, would equal half of that base. The founders discard the high case.
+Cross-check: the best-known competitor advertises "over 300 schools" nationally. Clutchline's high case, 156 schools in one region, would equal half of that base. The founders discard the high case.
 
-The likely case covers about half of what they need. The decision is not to abandon the market but to change the plan: test outreach conversion on 100 schools before building, and size two neighbouring regions the same way.
+The likely case covers about half of what they need. The decision is not to abandon the market but to change the plan: test outreach conversion on 100 schools before hiring anyone, and size two neighbouring regions the same way.
 
 ## Common Mistakes
 
@@ -99,7 +99,7 @@ Pick the market you are considering. Find one obtainable list and write down its
 
 ### Q1. A founder says the pet-care industry is worth billions, so capturing half a percent would make a strong business. What is the most useful response?
 - [ ] Ask for a more recent industry report so the total is accurate
-- [ ] Suggest lowering the share to a tenth of a percent to be conservative
+- [ ] Suggest lowering the share to a tenth of a percent, which is conservative enough that nobody could call the plan optimistic
 - [x] Ask which list of buyers the count comes from and where the customers for that share would come from
 - [ ] Accept the figure, since half a percent is clearly achievable
 
@@ -114,7 +114,7 @@ Pick the market you are considering. Find one obtainable list and write down its
 **Why:** Share is the swing assumption, so reducing uncertainty there narrows the range far more than refining fit or price.
 
 ### Q3. Your likely case implies more customers in three years than the long-established market leader appears to have today. How should you read that?
-- [ ] As proof the market is larger than the leader realises
+- [ ] As proof the market is larger than the leader realises, and a reason to raise the high case as well as the likely one
 - [ ] As a reason to raise your price assumption instead
 - [ ] As irrelevant, because competitor numbers are unaudited
 - [x] As a signal that your share assumption is probably too high and needs a defence or a cut

@@ -78,19 +78,19 @@ Each threshold guards something specific. Referral share shows the pin is actual
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroot sells stock-tracking software to independent plant nurseries: 140 customers at $180 a month. The founders want to grow and are debating three segments.
+*Hypothetical business; numbers are illustrative.* Caskline sells stock-tracking software to independent craft breweries: 140 customers at $180 a month. The founders want to grow and are debating three segments.
 
 | Segment | Talk | Product | Proof | Total |
 | --- | --- | --- | --- | --- |
-| Cut-flower farms | 3 | 2 | 2 | 7 |
-| Landscaping contractors | 2 | 1 | 1 | 4 |
+| Cider makers | 3 | 2 | 2 | 7 |
+| Bottle shops | 2 | 1 | 1 | 4 |
 | Pet supply shops | 0 | 2 | 0 | 2 |
 
-Flower farms buy from the same wholesalers and attend the same trade days; six nursery customers offer a named introduction. The product needs a harvest-date field and little else. Landscapers know the nurseries but need job costing, a different workflow. Pet shops look large on paper, but no customer knows one, so the veto applies.
+Cider makers buy from the same packaging suppliers and attend the same trade days; six brewery customers offer a named introduction. The product needs a pressing-date field and little else. Bottle shops know the breweries but need shelf-level retail stock and a till link, a different workflow. Pet shops look large on paper, but no customer knows one, so the veto applies.
 
-Then the gate. Over the last two quarters, 34 percent of new nursery customers came by referral and Tallyroot won 55 percent of compared deals. But only 62 percent of new accounts were fully live within the standard 21 days, because larger nurseries needed hand-built catalogue imports.
+Then the gate. Over the last two quarters, 34 percent of new brewery customers came by referral and Caskline won 55 percent of compared deals. But only 62 percent of new accounts were fully live within the standard 21 days, because larger breweries needed hand-built recipe imports.
 
-The gate is closed on delivery. Tallyroot spends the quarter building a self-serve catalogue import. Two quarters later delivery reaches 85 percent, the gate opens, and the first flower-farm conversations start through the six introductions.
+The gate is closed on delivery. Caskline spends the quarter building a self-serve recipe import. Delivery then holds at 85 percent for two quarters running, the gate opens, and the first cider-maker conversations start through the six introductions.
 
 ## Common Mistakes
 
@@ -108,7 +108,7 @@ Write your first segment at the top of a page and three candidate segments below
 
 ### Q1. A candidate segment scores Talk 0, Product 3, Proof 2. How should you treat it?
 - [ ] As a next pin, because the total is above 4
-- [ ] As the top priority, because the product needs no changes
+- [ ] As the top priority, because the product needs no changes and most of the proof already carries over
 - [x] As a new beachhead with a cold start, because no current customers connect you to it
 - [ ] As a segment to reject permanently
 

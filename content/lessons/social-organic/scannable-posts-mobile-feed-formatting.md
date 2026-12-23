@@ -77,7 +77,7 @@ Some people read your posts with a screen reader, software that speaks the text 
 
 *Hypothetical business; details are illustrative.* Kettle Yard Roasters supplies wholesale coffee to independent cafes. The owner, Dariusz, drafts a LinkedIn post for cafe owners about why espresso tastes different on Monday mornings. His first version is a single block of eleven sentences. His second version puts each of the eleven sentences on its own line, with a tick emoji in front of three of them.
 
-Applying the rule, he marks four changes: after the opening claim, where the explanation starts, where the fix starts, and where he asks a question. The result:
+Applying the rule, he marks three changes: where the explanation starts, where the fix starts, and where he asks a question. The fix is a real sequence, so its steps become a list. The result:
 
 ```
 Your Monday espresso tastes flat for a reason, and it is not the beans.
@@ -118,16 +118,16 @@ Open your most recent post of 100 words or more. Paste it into a note as one unb
 
 ### Q2. You want to emphasise a key phrase in a LinkedIn post and are considering a generator that produces bold-looking Unicode letters. What is the better choice?
 - [ ] Use the generator, because bold text stops the scroll
-- [ ] Put the phrase in all capitals with arrows on both sides
+- [ ] Put the phrase in all capitals, with an arrow symbol on each side to frame it
 - [ ] Repeat the phrase three times in the post
-- [x] Keep plain text and give the phrase its own short line where the meaning turns
+- [x] Keep plain text and give the phrase its own short line
 
 **Why:** Special Unicode lettering can be skipped or read out character by character by screen readers and may not be searchable. Position and white space give emphasis without excluding anyone.
 
 ### Q3. On your phone, the middle of your post shows a full screen of text with no line that tells a scanner what the section is about. Which thumb-test check has it failed, and what is the fix?
-- [ ] The ladder check; add more single-line paragraphs everywhere
+- [ ] The ladder check; break the section into single-line paragraphs
 - [ ] Skim survival; delete the section
-- [x] The anchor check; start that block with a line that states its point, and split it if it runs past about five lines
-- [ ] None; long posts are expected to have dense sections
+- [x] The anchor check; open the block with a line that states its point
+- [ ] None of them; a long post is expected to have a dense section in the middle
 
 **Why:** Each thumb-scroll should contain at least one line that orients a scanning reader. Leading the block with its point, and splitting a wall, restores the anchor.

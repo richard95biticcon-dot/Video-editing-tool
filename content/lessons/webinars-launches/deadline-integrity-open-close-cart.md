@@ -64,7 +64,7 @@ The reason is cumulative. People who watched one deadline slide learn to wait ou
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plane & Mallet runs a ten-week online hand-tool woodworking course for $540. The owner, Ines, gives every student written feedback on photos of their weekly joint, and she can review 40 students' work properly.
+*Hypothetical business; numbers are illustrative.* Plane & Mallet runs a ten-week online hand-tool woodworking course for $540. The owner, Catarina, gives every student written feedback on photos of their weekly joint, and she can review 40 students' work properly.
 
 Her earlier launch said "doors close Sunday." Sales were slow, so she kept the page open another week. Several students noticed and said so.
 
@@ -74,7 +74,7 @@ For the next launch she runs the test:
 - **Reopening policy:** "The next cohort is planned for September. The price will be the same or higher. There is no way to join the March group late."
 - **Exceptions rule:** failed payments attempted before the deadline get 24 hours to retry. Nothing else.
 
-On Friday evening, 34 places are sold and the page switches to a September waitlist. Eleven people email over the weekend. Each gets the same reply: the cohort has started, here is the waitlist, and waitlist members hear first. Six empty seats are the cost of the policy. In September, Ines can write "last time we closed on time with seats unfilled," and it is true.
+On Friday evening, 34 places are sold and the page switches to a September waitlist. Eleven people email over the weekend. Each gets the same reply: the cohort has started, here is the waitlist, and waitlist members hear first. Six empty seats are the cost of the policy. In September, Catarina can write "last time we closed on time with seats unfilled," and it is true.
 
 ## Common Mistakes
 
@@ -90,7 +90,7 @@ For your next offer, write three things on one page: the "After the deadline, a 
 ## Quiz
 
 ### Q1. Your self-paced video course has no live component and no delivery limit. You want a closing date for the launch. What is the honest structure?
-- [ ] Announce that enrollment closes Friday and reopen it quietly a month later
+- [ ] Announce that enrollment closes Friday, switch the page off, and reopen it quietly a month later for a second round
 - [ ] Say only 50 copies are available
 - [x] Keep the course available and attach a specific bonus or launch price that genuinely ends on the date
 - [ ] Close the cart but keep the checkout link working for people who email

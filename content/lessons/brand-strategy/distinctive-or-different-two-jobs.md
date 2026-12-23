@@ -70,19 +70,19 @@ One rule keeps the jobs from sabotaging each other: **do not demand that an iden
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Plumbline sells project-tracking software to small architecture practices at 39 dollars per seat per month. The marketing lead sorts the homepage.
+*Hypothetical business; details are illustrative.* Plumbline runs a shared studio for small architecture practices, renting desks at 390 dollars a month. The marketing lead sorts the homepage.
 
 | Element | Cover test | Swap test | Mark |
 | --- | --- | --- | --- |
 | Wordmark | Name itself, excluded | n/a | n/a |
-| Headline: "Projects, perfectly managed" | No | No, anyone could say it | N |
-| Subhead: "Fee tracking by work stage, built for practices under 30 people" | No | Yes, generalist tools cannot claim it | A |
+| Headline: "Workspace, perfectly managed" | No | No, anyone could say it | N |
+| Subhead: "Large-format plotter, model workshop and materials library on site, for practices under 30 people" | No | Yes, general coworking spaces cannot claim it | A |
 | Blue gradient background | No, half the category uses it | No | N |
 | Stock photo of a team at a whiteboard | No | No | N |
 | Hand-drawn section-line illustrations | Yes, used since launch | No | I |
-| Proof strip: "Used on 4,200 live projects" | No | Partly, specific to them | A |
+| Proof strip: "Home to 42 practices" | No | Yes, a rival could not honestly quote it | A |
 | Rounded sans typeface | No | No | N |
-| "Start free" button | No | No | N |
+| "Book a tour" button | No | No | N |
 
 Tally: **1 I, 2 A, 5 N.**
 
@@ -111,7 +111,7 @@ Screenshot your homepage above the fold. In a spreadsheet, list every element, a
 **Why:** Identification is well served and the argument job is empty. More or more meaningful identifiers do not supply a reason to choose.
 
 ### Q2. A founder says the brand's orange should change because "orange does not communicate reliability." What is the best response?
-- [x] An identifier is judged on whether buyers link it to the brand, not on what it means
+- [x] An identifier is judged on recognition, not meaning
 - [ ] Agree, because every element should support the positioning
 - [ ] Keep orange only if competitors also use it
 - [ ] Replace it with a color that tests as more trustworthy

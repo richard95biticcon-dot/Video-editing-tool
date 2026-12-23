@@ -67,7 +67,7 @@ Use medians so one odd customer does not swing the result.
 
 1. A segment with **zero** unprompted repeats or referrals cannot win outright, however good its other numbers. Nobody acted on the result.
 2. Otherwise, the segment that wins **three or four** of the measures is the choice.
-3. On a **two-two split**, the tie-breaker is earned per hour of delivery.
+3. If neither segment wins three, because of a **two-two split** or a level measure, the tie-breaker is earned per hour of delivery.
 4. If both segments have zero on the fourth measure, neither is validated. Change the result you deliver, not just the audience.
 
 With five customers a side, this is a directional read, not proof. The rule exists to stop you choosing the segment you liked serving.
@@ -84,7 +84,7 @@ With five customers a side, this is a directional read, not proof. The rule exis
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fieldgate Grants is one person, Imre, who writes grant applications. He is choosing between small local museums and community sports clubs. Both have funding needs and little staff time. He offers each the same thing: one complete grant application, written by him from a single interview and their documents, for $900, delivered in three weeks. Over two months he serves five museums and five clubs.
+*Hypothetical business; numbers are illustrative.* Fieldgate Reports is one person, Imre, who writes annual reports for small organisations. He is choosing between small local museums and community sports clubs. Both must report to funders and members, and both have little staff time. He offers each the same thing: one complete annual report, written by him from a single interview and their documents, for $900, delivered in three weeks. Over two months he serves five museums and five clubs.
 
 | Measure (median) | Museums | Sports clubs |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ With five customers a side, this is a directional read, not proof. The rule exis
 | Hours to deliver | 11 | 19 |
 | Unprompted repeat or referral | 3 of 5 | 1 of 5 |
 
-Museums took longer because a board or trustee group had to approve the spend. Clubs said yes quickly, usually through one treasurer, but arrived with scattered records, so each application took far longer to assemble.
+Museums took longer because a board or trustee group had to approve the spend. Clubs said yes quickly, usually through one treasurer, but arrived with scattered records, so each report took far longer to assemble.
 
 Scoring the wins: time to yes goes to clubs. Price is level and awarded to neither. Effort goes to museums. Repeat or referral goes to museums. That is two to one, with one tie, so the three-win rule is not met and the tie-breaker applies. Earned per hour: museums about $82 ($900 over 11 hours), clubs about $47 ($900 over 19).
 
@@ -114,7 +114,7 @@ Copy the decision log into a document. Fill in the two segment names, the single
 ## Quiz
 
 ### Q1. Segment A said yes faster, paid more and took fewer hours than Segment B, but none of A's five customers came back or referred anyone. Two of B's did. What does the decision rule say?
-- [ ] Choose A, because it wins three of the four measures
+- [ ] Choose A, because it wins three of the four measures and the rule gives the choice to any segment with three or more wins
 - [ ] Choose B, because referrals are the only measure that matters
 - [ ] Average the two segments and serve both
 - [x] A cannot win outright with zero unprompted repeats or referrals, so do not commit to A on this evidence
@@ -122,7 +122,7 @@ Copy the decision log into a document. Fill in the two segment names, the single
 **Why:** The first rule blocks a segment where nobody acted on the result. A's other numbers are attractive, but they show easy sales, not lasting pull.
 
 ### Q2. During your test, you are tempted to charge Segment B less because they seem to have smaller budgets. What should you do?
-- [ ] Lower the price for B so that you get enough customers to compare
+- [ ] Lower the price for B so that you get enough customers to compare, and note the discount in the log beside each sale
 - [x] Keep the same starting price and record any pushback, since price accepted is one of the things being measured
 - [ ] Remove price from the log and compare on the other three measures
 - [ ] Raise the price for A instead, to balance the two segments

@@ -70,20 +70,20 @@ Setting the thresholds first stops you from talking yourself into a launch after
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fluent Table teaches conversational Italian to adults planning a trip. The owner, Marta, wants to launch a six-week group program at $290 and has 2,400 email subscribers. Her minimum viable number is 25 sales.
+*Hypothetical business; numbers are illustrative.* First Loaf teaches sourdough baking to home cooks. The owner, Marta, wants to launch a six-week group program at $290 and has 2,400 email subscribers. Her minimum viable number is 25 sales.
 
-Her message says she is thinking about a small-group program for travellers and asks anyone interested to join a waitlist. After ten days, 312 people have joined (a 13 percent join rate) and 141 have answered the question (45 percent), with 88 answers of two sentences or more.
+Her message says she is thinking about a small-group program for home bakers and asks anyone interested to join a waitlist. After ten days, 312 people have joined (a 13 percent join rate) and 141 have answered the question (45 percent), with 88 answers of two sentences or more.
 
 The answers fall into four buckets:
 
-- **Freezing when a real person replies** — 52
-- **No time for regular study** — 41
-- **Tried an app and forgot everything** — 33
+- **Starter keeps dying or going flat** — 52
+- **No time for a day-long bake** — 41
+- **Followed a video recipe and got a dense loaf** — 33
 - **Other** — 15
 
 Marta's one previous promotion, a paid workshop, converted about 6 percent of the people who had asked to hear about it. Her cautious forecast uses only the 88 detailed answers at that rate, which gives 5 sales. The hopeful one applies it to all 312, which gives 19. Neither reaches 25, and the cautious figure is well under half.
 
-By her own rule this is a postpone, but the buckets show something useful: the largest one is about speaking nerves, not grammar. She shelves the big launch, offers a seed cohort of eight places focused on speaking practice to the 52 people in that bucket, and spends the next two months growing the list with content on that single obstacle. Her next waitlist will be measured against the same thresholds.
+By her own rule this is a postpone, but the buckets show something useful: the largest one is about keeping a starter alive, not about shaping or scoring. She shelves the big launch, offers a seed cohort of eight places focused on starter care to the 52 people in that bucket, and spends the next two months growing the list with content on that single obstacle. Her next waitlist will be measured against the same thresholds.
 
 ## Common Mistakes
 
@@ -101,7 +101,7 @@ Write your shot-across-the-bow message in four sentences or fewer and your confi
 
 ### Q1. Your waitlist has 600 members, but only 30 answered the obstacle question, most with two or three words. What is the soundest reading?
 - [ ] Demand is strong because 600 people joined
-- [ ] The question should be removed because it lowers completion
+- [ ] The question is putting people off and should be removed so more of the 600 stay engaged
 - [x] Interest is wide but shallow, so plan around the small group who engaged
 - [ ] The launch target should be raised to match the list size
 

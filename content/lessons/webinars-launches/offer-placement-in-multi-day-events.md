@@ -74,9 +74,9 @@ Read them together. Good sales with collapsing final-day attendance and low non-
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Loose Lead Lab is a dog-training business that sells an eight-week online program for $350. She runs a five-day "Calm Walk" challenge. In the first run the offer appeared without warning in the last half hour of day five. Attendance had held at around 140 through day four; on day five the room fell from 131 to 58 within ten minutes of the pitch starting. Eleven people bought. Her survey of non-buyers averaged 3.1, and several comments used the word "bait."
+*Hypothetical business; numbers are illustrative.* Loose Lead Lab is a dog-training business that sells an eight-week online program for $350. Its owner runs a five-day "Calm Walk" challenge. In the first run the offer appeared without warning in the last half hour of day five. Attendance had held at around 140 through day four; on day five the room fell from 131 to 58 within ten minutes of the pitch starting. Eleven people bought. Her survey of non-buyers averaged 3.1, and several comments used the word "bait."
 
-For the second run the owner changes the placement and nothing else. On day one she uses the foreshadow script, naming Thursday as the day she will explain the program. On Thursday she teaches the loose-lead turn, then presents the full offer with a Sunday 20:00 deadline. Friday becomes "walk day": participants post a short clip of their dog's best ten seconds on the lead, she plays a dozen of them, shows what to practice over the next month without her, and takes decision questions for the final twenty minutes.
+For the second run she changes the placement and nothing else. On day one she uses the foreshadow script, naming Thursday as the day she will explain the program. On Thursday she teaches the loose-lead turn, then presents the full offer with a Sunday 20:00 deadline. Friday becomes "walk day": participants post a short clip of their dog's best ten seconds on the lead, she plays a dozen of them, shows what to practice over the next month without her, and takes decision questions for the final twenty minutes.
 
 Thursday attendance is 136 and Friday is 124, a final-day retention of 91%. Nine people buy on Thursday night, five more after Friday's questions and two on Sunday, for sixteen. The non-buyer survey averages 4.3. She notes that a single comparison between two runs cannot prove the placement caused the difference, since the audiences were not identical, but all three measures moved the same way and she keeps the structure.
 
@@ -112,7 +112,7 @@ Draw a row of boxes, one per day of your event. In each, write the single senten
 
 ### Q3. After moving the pitch earlier, sales stayed flat, final-day retention rose sharply and non-buyer satisfaction improved. How should you read that?
 - [x] The change protected goodwill at no cost to sales, which is a gain worth keeping
-- [ ] The change failed, because sales are the only measure that counts
+- [ ] The change failed, because sales did not rise and sales are the only measure that counts for an event
 - [ ] The survey should be dropped, as it did not predict revenue
 - [ ] The final day should return to a full pitch to lift sales
 

@@ -124,7 +124,7 @@ List the separate units of work inside your paid offer. Circle the one a newcome
 ### Q3. You are running ten minutes behind. What do you cut?
 - [x] Part of the teaching segment, keeping the full build time
 - [ ] The build time, since people can finish at home
-- [ ] The check, moving straight from the build to the offer
+- [ ] The check, moving straight from the build to the offer so the pitch is not rushed
 - [ ] The template walkthrough
 
 **Why:** The implementation block is what produces the artifact and the completion data. Shortening it lowers the rate that sales depend on, while a trimmed lecture costs little.

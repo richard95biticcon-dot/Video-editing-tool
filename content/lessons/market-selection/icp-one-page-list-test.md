@@ -50,8 +50,11 @@ The fix is a rule and a test.
 | Result | What it means | What to do |
 | --- | --- | --- |
 | Fewer than 10 found | Traits are unobservable, or the niche is too small to find | Ask which line slowed them down; rewrite or drop it |
-| 20 found, you would reject 6 or more | A trait you rely on is missing from the page | Name why you rejected them; add that as a field |
-| 20 found, you would reject 5 or fewer | The profile works | Use it to brief ads, outreach and content |
+| 10 to 19 found | One line is slow to check | Ask which one; find a quicker source or make it a nice-to-have |
+| You would reject more than a quarter of those found | A trait you rely on is missing from the page | Name why you rejected them; add that as a field |
+| 20 found, you would reject a quarter or fewer | The profile works | Use it to brief ads, outreach and content |
+
+Two rows can apply at once, as they do in the example below.
 
 A stand-in is never perfect. The page is for building the list; anything you can only learn by talking moves onto a short list of qualifying questions for the first conversation.
 
@@ -84,9 +87,9 @@ ICP: Tallow & Pine wholesale stockists
 Exclude: shops with their own-label candle line
 ```
 
-A friend who works in dentistry runs the test. In an hour she finds 14 shops. The slow line was number 6, because guides were hard to locate, so it stays a nice-to-have.
+A friend who works in dentistry runs the test. In an hour she finds 14 shops, short of twenty. The slow line was number 4, because she had to scroll back through each shop's feed to judge how often it posts. The founder changes it to "has posted new stock in the last seven days", which takes one glance.
 
-The founder rejects 6 of the 14. All six sell makers' goods on consignment, paying only when an item sells, which does not suit a small producer's cash flow. That reason was nowhere on the page. A new must-have goes in: buys stock outright, shown by a wholesale enquiries page or trade fair attendance.
+The founder also rejects 6 of the 14, well over a quarter. All six sell makers' goods on consignment, paying only when an item sells, which does not suit a small producer's cash flow. That reason was nowhere on the page. A new must-have goes in: buys stock outright, shown by a wholesale enquiries page or trade fair attendance.
 
 The second run produces 21 shops and the founder rejects 2. The page now briefs her outreach list.
 
@@ -105,7 +108,7 @@ Open your current profile and underline every trait a stranger could not confirm
 
 ### Q1. Your tester returns twenty prospects in forty minutes, and you would turn away nine of them. What does that tell you?
 - [ ] The niche is too small to support the business
-- [ ] The tester did not understand the industry
+- [ ] The tester worked too quickly to check each must-have properly, so the test should be rerun with more time
 - [x] The page is missing a trait you use to judge fit, and it needs to be added as a field
 - [ ] The profile is working and ready to use
 
@@ -120,7 +123,7 @@ Open your current profile and underline every trait a stranger could not confirm
 **Why:** Only the first can be answered yes or no by an outsider from a named source. The others describe inner states.
 
 ### Q3. A trait matters a great deal to fit, but you cannot find any outside sign of it. What should you do?
-- [ ] Keep it on the page as a must-have anyway
+- [ ] Keep it on the page as a must-have anyway, since leaving it off would let poor-fit prospects through
 - [ ] Delete it and stop considering it
 - [ ] Ask an AI assistant to estimate it for each prospect
 - [x] Move it to your qualifying questions for the first conversation

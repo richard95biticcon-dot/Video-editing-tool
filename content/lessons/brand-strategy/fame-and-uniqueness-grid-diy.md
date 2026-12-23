@@ -116,7 +116,7 @@ Choose your five most-used assets. For each, create the debranded version and sa
 - [ ] Use it alone, because fame is above 50
 - [ ] Invest heavily to raise fame further
 - [ ] Ignore the result because the sample is small
-- [x] Stop using it alone and consider retiring it, because it is working for the competitor
+- [x] Stop using it alone and consider retiring it
 
 **Why:** High fame with low uniqueness concentrated in one rival means exposure sends attention to that rival. More investment would make the problem larger.
 
@@ -130,7 +130,7 @@ Choose your five most-used assets. For each, create the debranded version and sa
 
 ### Q3. Which sample gives the most trustworthy fame score?
 - [x] 90 people from a panel, screened as recent buyers in your category
-- [ ] 400 subscribers to your newsletter
+- [ ] 400 subscribers to your newsletter, the largest sample available to you
 - [ ] 150 of your social followers
 - [ ] 30 friends in the industry
 

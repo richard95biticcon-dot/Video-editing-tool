@@ -75,16 +75,16 @@ The inventory records *candidates*. Whether buyers truly link each one to you is
 
 ## Worked Example
 
-*Hypothetical business; figures are illustrative.* Hinge Physio runs four physiotherapy clinics in one city. It advertises on local radio and a running podcast, posts short exercise videos, and appears in map and booking-app listings.
+*Hypothetical business; figures are illustrative.* Hinge Opticians runs four optician shops in one city. It advertises on local radio and a local-news podcast, posts short frame-fitting videos, and appears in map and booking-app listings.
 
-The practice manager pulls 20 pieces and finds four recurring elements.
+The marketing manager pulls 20 pieces and finds four recurring elements.
 
 | Asset | Type | No sound | No screen | 2 seconds | Thumbnail | Dark or one color |
 | --- | --- | --- | --- | --- | --- | --- |
 | Coral and charcoal color pair | Color | Y | N | Y | Y | N |
-| Door-hinge symbol | Symbol | Y | N | N (appears on the end card) | Y | Y |
-| Tagline "Move like you mean it" | Words | Y | Y, if spoken | N (said at the end) | N | Y |
-| Therapists filmed against a coral wall | Style | Y | N | Y | N | N |
+| Frame-hinge symbol | Symbol | Y | N | N (appears on the end card) | Y | Y |
+| Tagline "Look closer" | Words | Y | Y, if spoken | N (said at the end) | N | Y |
+| Staff filmed against a coral wall | Style | Y | N | Y | N | N |
 | **Total Y** | | **4** | **1** | **2** | **2** | **2** |
 
 Reach estimate: radio and podcast together carry roughly 40 percent of paid impressions.
@@ -97,7 +97,7 @@ Decision: develop a short sonic cue paired with the spoken tagline, and place it
 
 - **Listing what the guidelines say instead of what ran.** Inventory the published work. Assets that exist only in a PDF are not in use.
 - **Counting the name or wordmark as coverage.** The test is whether you can be identified when the name is missing or unreadable.
-- **Counting category codes.** If every clinic uses a blue cross, it identifies the category. Mark it shared.
+- **Counting category codes.** If every optician uses a pair-of-glasses icon, it identifies the category. Mark it shared.
 - **Closing a gap in a format you do not use.** Weight gaps by reach before acting.
 - **Adding three assets at once.** Each new asset needs sustained repetition to be learned. Pick one.
 
@@ -107,8 +107,8 @@ Open a spreadsheet, paste in the six-column template, and fill it from your last
 
 ## Quiz
 
-### Q1. A meal-kit brand's inventory shows Y totals of 5 for no sound, 0 for no screen, 3 for two seconds, 4 for thumbnail and 2 for dark mode. It buys no audio media and has no plans to. What should it develop next?
-- [ ] A sonic logo, because zero is always the first gap to close
+### Q1. A meal-kit brand's inventory shows Y totals of 5 for no sound, 0 for no screen, 3 for two seconds, 4 for thumbnail and 1 for dark mode. It buys no audio media and has no plans to. What should it develop next?
+- [ ] A sonic logo, because a condition scoring zero is always the first gap to close, whatever the media plan
 - [x] An asset for dark or one-color use, the weakest condition it has real reach in
 - [ ] Another color, because color already performs well
 - [ ] Nothing, because four of five conditions are covered
@@ -116,7 +116,7 @@ Open a spreadsheet, paste in the six-column template, and fill it from your last
 **Why:** Gaps are ranked by reach. A zero in a format the brand never appears in can wait; the fragile condition it does appear in comes first.
 
 ### Q2. Which of these earns a Y for the thumbnail condition?
-- [ ] A detailed illustrated scene used in every campaign
+- [ ] A detailed illustrated scene that has been used in every campaign since launch
 - [ ] A five-word tagline in a light typeface
 - [ ] The category's standard green leaf icon
 - [x] A solid magenta square with a white notch that no competitor uses

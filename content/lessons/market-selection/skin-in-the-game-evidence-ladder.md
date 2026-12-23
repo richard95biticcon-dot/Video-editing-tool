@@ -89,7 +89,7 @@ She writes the block instead:
 Market:        Solo mobile groomers running one van
 Test:          Direct message with a 90-second screen recording and a booking link
 Sample (Y):    150 groomers found through their public business pages
-Pass mark:     At least 8 percent of 150 (12 people) will attend a 20-minute call
+Pass mark:     At least 8 percent of 150 (12 people) will attend a 20-minute call or go higher
 Points floor:  At least 90 points, with at least 5 refundable $39 deposits
 Void if:       Fewer than 120 messages are delivered
 ```
@@ -112,7 +112,7 @@ Open your notes from the last validation you ran, or the feedback you have colle
 ## Quiz
 
 ### Q1. You showed a landing page to 200 people in your target market. 46 joined the waitlist, 30 replied with enthusiastic comments, and 2 paid a refundable deposit. Using the ladder, what is the strongest reading?
-- [ ] Demand is strong, because 76 of 200 people responded positively
+- [ ] Demand is strong, because 76 of the 200 people responded positively and two of them went as far as paying a deposit
 - [ ] Demand is proven, because a 23 percent sign-up rate is high
 - [x] Two people showed paying intent; the rest is weak evidence that should not carry the decision
 - [ ] The test is void, because comments and sign-ups cancel each other out
@@ -128,9 +128,9 @@ Open your notes from the last validation you ran, or the feedback you have colle
 **Why:** A near miss is a fail. Extending, lowering the bar or substituting an easier action all let hope overwrite the evidence; a fresh test with a fresh written target does not.
 
 ### Q3. Which pass mark is written correctly?
-- [ ] "People in the fitness space will be excited about this"
-- [ ] "We will get as many sign-ups as possible in two weeks"
-- [ ] "Most studio owners I talk to will say they would pay"
-- [x] "At least 6 percent of 250 independent yoga studio owners emailed will book and attend a 20-minute call"
+- [ ] "At least 10 percent of the 250 independent opticians I email will say they would pay $40 a month"
+- [ ] "At least 15 independent opticians will book and attend a 20-minute call, however many I need to email"
+- [ ] "At least 6 percent of 250 independent opticians emailed will join the waitlist or like the announcement"
+- [x] "At least 6 percent of 250 independent opticians emailed will book and attend a 20-minute call"
 
-**Why:** It names a percentage, a countable group and an observable action that costs the prospect something, so the result can clearly pass or fail.
+**Why:** It names a percentage, a fixed group and an action on rung 2. The others rest on an opinion, leave the sample open so the target can always be reached, or accept actions too cheap to count.

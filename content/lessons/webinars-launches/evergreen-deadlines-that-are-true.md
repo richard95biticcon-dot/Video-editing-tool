@@ -72,18 +72,18 @@ Rules on misleading urgency claims and price promotions differ by country. This 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Puente Clinical Spanish sells a $380 self-paced course for nurses, promoted through an on-demand class. Its funnel shows a three-day timer. The owner tests it on her phone after her laptop timer has expired and gets a fresh three days. It fails questions two and three.
+*Hypothetical business; numbers are illustrative.* Low End Lessons sells a $380 self-paced bass guitar course for adult beginners, promoted through an on-demand class. Its funnel shows a three-day timer. The owner tests it on her phone after her laptop timer has expired and gets a fresh three days. It fails questions two and three.
 
-She weighs the routes. The course is self-paced, but she already runs a monthly live conversation practice. That gives her a real group start, so she combines both:
+She weighs the routes. The course is self-paced, but she already runs a monthly live play-along session. That gives her a real group start, so she combines both:
 
 - **Core course:** always available at $380. No timer.
-- **Cohort element:** a four-week practice circle of up to 20 nurses, starting the first Monday of every month. Joining requires enrolling by the Friday before.
-- **Per-person element:** new subscribers get five days to claim a pronunciation review of one recorded patient handover. The expiry is stored against their email address, and the checkout drops the review afterwards.
+- **Cohort element:** a four-week practice circle of up to 20 players, starting the first Monday of every month. Joining requires enrolling by the Friday before.
+- **Per-person element:** new subscribers get five days to claim a written review of one recorded practice piece. The expiry is stored against their email address, and the checkout drops the review afterwards.
 
 Her late-request reply reads:
 
 ```text
-Thanks for writing. The handover review closed for your account on the 14th
+Thanks for writing. The practice-piece review closed for your account on the 14th
 and I do not reopen it, so that it stays fair to everyone who decided in time.
 The course is open, and the next practice circle starts Monday the 3rd.
 Enrollment for it closes Friday the 31st.
@@ -116,7 +116,7 @@ Sign up to your own funnel with a fresh address. Note the deadline, wait until i
 ### Q2. You sell a self-paced template library with no live component and a checkout that cannot check dates per customer. What does the decision rule say?
 - [ ] Use rolling cohorts with a monthly enrollment date
 - [ ] Use a cookie-based timer as a stopgap
-- [ ] Announce that the library is closing and reopen it later
+- [ ] Announce that the library is closing for good and reopen it a few weeks later
 - [x] Run without a deadline and rely on true reasons to act now
 
 **Why:** There is no real group start and no way to enforce a per-person expiry, so any deadline would be a prop. The honest choice is none.

@@ -75,7 +75,7 @@ Do not abandon the demand. Look sideways. Keep the skill and the problem, and ch
 
 ## Worked Example
 
-*Hypothetical business; scores and prices are illustrative.* Harbor & Pine is a two-person product photography studio. Its current niche is small online homeware brands, which pay about $45 per image for white-background shots.
+*Hypothetical business; scores and prices are illustrative.* Greywell Studio is a two-person product photography business. Its current niche is small online kitchenware brands, which pay about $45 per image for white-background shots.
 
 | Force | Score | Evidence |
 | --- | --- | --- |
@@ -109,12 +109,12 @@ Write your niche in one line. Score the five questions from 1 to 5, each with on
 - [ ] The niche is ideal, because demand is the main thing
 - [x] Demand is present but rivalry and buyer power are likely to take the margin
 - [ ] Supplier power is the main problem
-- [ ] You should lower your price to win share first
+- [ ] You should lower your price to win share first, then raise it once buyers in the niche know your name
 
 **Why:** Demand shows money will be spent; the forces show who keeps it. Many interchangeable quotes and price-led buyers mean little surplus is left for the seller.
 
 ### Q2. A freelance translator serves two segments: marketing blog posts and certified translations of legal documents. How does the substitute force differ between them?
-- [ ] It is equally strong in both, because AI can translate text
+- [ ] It is equally strong in both, because a buyer in either segment can run the text through an AI translation tool in minutes
 - [ ] It is stronger for legal documents, because they are longer
 - [ ] It is irrelevant, because translators compete only with each other
 - [x] It is weaker for certified legal work, where errors are costly and a qualified person must be accountable

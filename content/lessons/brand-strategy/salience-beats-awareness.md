@@ -73,7 +73,7 @@ Rows two and three are what a standard awareness question hides: the name is rec
 
 *Hypothetical business; numbers are illustrative.* Northgate Physio is a two-clinic physiotherapy practice in a mid-sized town.
 
-She runs the check with 25 adults from a neighbourhood social group who have used any physio, osteopath or chiropractor in the past three years. The five cues:
+The owner runs the check with 25 adults from a neighbourhood social group who have used any physio, osteopath or chiropractor in the past three years. The five cues:
 
 1. "You have hurt yourself running or playing sport."
 2. "Your back or neck has been aching for weeks from desk work."

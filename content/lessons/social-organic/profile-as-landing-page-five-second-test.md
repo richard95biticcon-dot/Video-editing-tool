@@ -106,7 +106,7 @@ Take a logged-out phone screenshot of your primary-platform profile. Score the s
 ## Quiz
 
 ### Q1. Three of five testers say your account is "for marketers, I think" when you meant "for driving instructors". Your photo, banner and link all score 2. What do you change first?
-- [ ] Post more often so visitors see more examples
+- [ ] Post more often so visitors see more examples of who it is for
 - [x] Rewrite the bio or headline so it names that audience
 - [ ] Redesign the banner with brighter colours
 - [ ] Add more links so visitors can explore
@@ -116,8 +116,8 @@ Take a logged-out phone screenshot of your primary-platform profile. Score the s
 ### Q2. After a profile rewrite, your new followers fall from 60 to 50 in a fortnight, while profile visits fall from 2,000 to 1,000. What happened?
 - [ ] The rewrite hurt, because followers dropped
 - [ ] Nothing can be concluded from two periods
-- [ ] The rewrite had no effect, because both numbers fell
-- [x] The profile converts better: follows per visit rose from 3 to 5 per 100
+- [ ] The rewrite had no effect, because follows and visits fell together
+- [x] The profile converts better: 3 follows per 100 visits became 5
 
 **Why:** Raw follows depend on how many people reached the profile. The ratio isolates the profile's own performance, and it improved.
 

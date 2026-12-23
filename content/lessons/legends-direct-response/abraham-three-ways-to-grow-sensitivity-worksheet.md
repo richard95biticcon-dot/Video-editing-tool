@@ -74,11 +74,11 @@ The owner planned to get there with local ads. The worksheet says otherwise. Dir
 | New customers | Local ads at about $70 per customer | 40 customers × 1.5 jobs | $3,240 | $2,800 | $440 | 8 weeks | High |
 | Retained customers | Call and text anyone silent for 120 days | 40 kept × 2.5 jobs | $5,400 | $200 | $5,200 | 3 weeks | Medium |
 | Transaction size | $40 interior-protection add-on, 30% take it | 1,000 jobs × $9 | $9,000 | $300 | $8,700 | 2 weeks | Low |
-| Frequency | Book the next visit before leaving, plus reminders | 250 extra jobs | $13,500 | $600 | $12,900 | 12 weeks | Low |
+| Frequency | Book the next visit before leaving, plus reminders | 100 extra jobs | $5,400 | $600 | $4,800 | 12 weeks | Low |
 
-Two lines need explaining. New customers get 1.5 jobs, not 2.5, because only about half of first-timers return in their first year. The add-on costs $10 to deliver, so it contributes $30; at a 30 percent take rate that averages $9 across all 1,000 jobs, and lifts the average ticket by $12, which is the ten percent.
+Three lines need explaining. Moving 400 customers from 2.5 to 2.75 jobs a year is 100 extra jobs. New customers get 1.5 jobs, not 2.5, because only about half of first-timers return in their first year. The add-on costs $10 to deliver, so it contributes $30; at a 30 percent take rate that averages $9 across all 1,000 jobs, and lifts the average ticket by $12, which is the ten percent.
 
-Halving the High-risk row leaves acquisition at $220. The ranking is frequency, add-on, retention, then ads. Because the add-on pays within two weeks and frequency takes a quarter to show, Gleamworks launches the add-on immediately and the rebooking habit alongside it. Ads wait.
+Halving the High-risk row leaves acquisition at $220. The ranking is add-on, retention, frequency, then ads. Retention and frequency are close, and retention pays nine weeks sooner, so it keeps second place. Gleamworks launches the add-on this month, starts the lapsed-customer calls next, and builds the rebooking habit after that. Ads wait.
 
 ## Common Mistakes
 

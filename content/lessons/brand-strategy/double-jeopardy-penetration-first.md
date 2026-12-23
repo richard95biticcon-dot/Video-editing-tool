@@ -35,7 +35,7 @@ So market share is explained mainly by buyer numbers. Sharp's conclusion is that
 
 ## The Upgrade
 
-The law is easy to misuse in two directions. Teams that have not heard of it pour money into loyalty schemes to fix a gap that size explains. Teams that have heard of it wave away every churn complaint, including the ones caused by a product that disappoints. A check on your own numbers prevents both.
+The law is easy to misuse in two directions. Teams that have not heard of it pour money into loyalty schemes to fix a gap that size explains. Teams that have heard of it wave away every complaint about churn (customers who stop buying), including the ones caused by a product that disappoints. A check on your own numbers prevents both.
 
 ### The two-ratio check
 
@@ -62,7 +62,7 @@ Whatever the ratios say, make retention the priority when any one of these is tr
 
 1. **You trail brands your own size.** Repeat rate is clearly below competitors with a similar customer count.
 2. **Leavers name a fault you control.** Late, broken, wrong, hard to use, poor service, rather than "I forgot" or "I did not need it again".
-3. **Disappointment shows up in the record.** Refunds, complaints or low ratings are rising, or each new cohort of customers returns less than the one before.
+3. **Disappointment shows up in the record.** Refunds, complaints or low ratings are rising, or each new intake of customers returns less than the one before.
 
 If none is true, set the objective in buyers. Winning more customers for a product that disappoints only spreads bad memories faster, which is why the rule comes before the reach.
 
@@ -86,7 +86,7 @@ Through a roasters' peer group she gets comparison figures: a national brand wit
 
 Tiny on size, slightly behind on loyalty: the textbook shape. The retention-first questions come back clean. She is level with the same-size roaster, 30 recent lapsed-customer replies are mostly "still had beans left" or "forgot", with four mentioning slow delivery, and refunds are flat.
 
-A 60 percent target would mean beating a brand sixteen times her size on loyalty. The objective becomes: add 900 new customers in the next 12 months, hold repeat between 38 and 41 percent, and fix dispatch time for the four delivery complaints. The points programme budget moves to reaching people who have never ordered.
+A 60 percent target would mean beating a brand nearly seventeen times her size on loyalty. The objective becomes: add 900 new customers in the next 12 months, hold repeat between 38 and 41 percent, and fix dispatch time for the four delivery complaints. The points programme budget moves to reaching people who have never ordered.
 
 ## Common Mistakes
 
@@ -106,12 +106,12 @@ Write your repeat definition in one sentence. Pull your customer count and repea
 - [ ] A loyalty programme to close the repeat gap
 - [ ] A price cut for existing customers
 - [x] Winning more buyers, while holding repeat roughly steady
-- [ ] Pausing acquisition until repeat matches the leader
+- [ ] Pausing acquisition until your repeat rate matches the leader's 35 percent
 
 **Why:** A large gap in customers with a small gap in loyalty is the normal double jeopardy pattern, and nothing in the leaver reasons points to a fault.
 
 ### Q2. Which finding should override the "it is only a size problem" conclusion?
-- [x] Your repeat rate is well below competitors with about the same number of customers
+- [x] Your repeat rate is well below that of same-size competitors
 - [ ] Your repeat rate is a little below the market leader's
 - [ ] Your heaviest customers buy less often than the leader's heaviest customers
 - [ ] Your customer count is growing faster than your repeat rate

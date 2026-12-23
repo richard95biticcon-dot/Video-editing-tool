@@ -75,7 +75,7 @@ Fan-facing material still has a place in channels fans opted into. It just is no
 ## How to Apply It
 
 1. **Export orders** with customer identifier, date and value for the chosen period.
-2. **Build the chart.** A pivot table of order count per customer takes a few minutes.
+2. **Build the chart.** A spreadsheet pivot table, which counts the orders for each customer, takes a few minutes.
 3. **Name your light buyer.** One sentence: who they are and how often they think about your category.
 4. **Pull your last ten public pieces** of communication: ads, posts, homepage, packaging.
 5. **Run the test on each.** Mark pass or fail on what, who and prior knowledge.
@@ -83,7 +83,7 @@ Fan-facing material still has a place in channels fans opted into. It just is no
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor and Pine sells outdoor furniture online. Its marketing lead writes mostly for the Deck Club, 300 enthusiasts who comment on everything. A 36-month export of 2,400 customers shows:
+*Hypothetical business; numbers are illustrative.* Cairnfold sells tents and camping gear online. Its marketing lead writes mostly for the Trail Club, 300 enthusiasts who comment on everything. A 36-month export of 2,400 customers shows:
 
 | Orders in 36 months | Share of customers | Share of revenue |
 | --- | --- | --- |
@@ -91,11 +91,11 @@ Fan-facing material still has a place in channels fans opted into. It just is no
 | 2 | 13% | 19% |
 | 3 or more | 6% | 17% |
 
-Four in five customers bought once in three years, and they supplied about two thirds of revenue. The light buyer, in a sentence: a homeowner who thinks about garden furniture for a fortnight each spring, about every five years.
+Four in five customers bought once in three years, and they supplied about two thirds of revenue. The light buyer, in a sentence: a parent who thinks about camping gear for a fortnight before a summer trip, about every five years.
 
-Ten recent pieces go through the test with a neighbour who last bought a garden chair years ago. Seven fail. The typical failure is a paid social ad headed "The Alder is back", showing a close-up of wood grain with the logo in the last frame. The neighbour cannot say what is sold or by whom, and Alder is a collection name only club members know.
+Ten recent pieces go through the test with a neighbour who last bought a sleeping bag years ago. Seven fail. The typical failure is a paid social ad headed "The Alder is back", showing a close-up of stitched canvas with the logo in the last frame. The neighbour cannot say what is sold or by whom, and Alder is a tent model only club members know.
 
-The rewrite opens on a full table and chairs on a patio, the brand name and its rope-knot symbol visible from the first second, and the line "Outdoor tables built to stay outside all year". The Alder announcement still goes out, by email, to the people who know what it means.
+The rewrite opens on a pitched tent beside a lake, the brand name and its rope-knot symbol visible from the first second, and the line "Tents for families who camp once a year". The Alder announcement still goes out, by email, to the people who know what it means.
 
 ## Common Mistakes
 
@@ -112,8 +112,8 @@ Export your orders for the longest sensible period and fill in the four-row char
 ## Quiz
 
 ### Q1. You sell conservatories, and nearly every customer has bought exactly once. Who is the light buyer your brand communication should work for?
-- [x] People who will need one in future, past customers with fading memories, and those occasionally asked for a recommendation
-- [ ] Nobody, because the idea only applies to frequently bought goods
+- [x] Future buyers, lapsed customers and people occasionally asked for a recommendation
+- [ ] Nobody, because the light-buyer idea only applies to frequently bought goods such as groceries
 - [ ] Your most recent customers, since their purchase is freshest
 - [ ] The few customers who bought a second conservatory
 
@@ -129,7 +129,7 @@ Export your orders for the longest sensible period and fill in the four-row char
 
 ### Q3. Your chart shows 70 percent of customers ordered once last year and supplied 45 percent of revenue. What is the soundest conclusion?
 - [ ] Single-order customers are unprofitable and should be discouraged
-- [x] A large share of revenue depends on people who rarely think about you, so messages must work without context
+- [x] Much of your revenue comes from people who rarely think about you
 - [ ] Marketing should focus on turning every single-order customer into a heavy buyer
 - [ ] The data is wrong, because most revenue always comes from the top fifth
 

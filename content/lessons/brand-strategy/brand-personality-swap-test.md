@@ -112,7 +112,7 @@ Take the adjective from your brand document that you like most. Rewrite it as on
 ## Quiz
 
 ### Q1. Which of these is a usable contrast pair?
-- [ ] "Trustworthy rather than dishonest, because our customers matter"
+- [ ] "Trustworthy rather than dishonest, because our customers matter more to us than anything else"
 - [ ] "Innovative, bold and human"
 - [x] "Brief rather than thorough, even though some buyers want more detail before a call"
 - [ ] "Premium rather than cheap, which lets us charge more"

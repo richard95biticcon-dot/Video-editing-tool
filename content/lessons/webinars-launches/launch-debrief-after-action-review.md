@@ -43,7 +43,7 @@ No pack, no meeting. One person assembles these four items and circulates them a
 
 | Input | What it contains | What it answers |
 | --- | --- | --- |
-| **Five-number scorecard** | Registration rate, show-up rate, stay-to-offer rate, offer conversion and earnings per registrant, each shown as target versus actual (see *The Five Numbers Behind Every Selling Event*) | Where did the chain fall short of plan? |
+| **Five-number scorecard** | Registration rate, show-up rate, stay-to-offer rate, offer conversion and earnings per registrant, each shown as target versus actual (see *The Five Numbers Behind Every Selling Event: Plan Backward From the Sales You Need*) | Where did the chain fall short of plan? |
 | **Objection log** | The tallied categories and segments from open cart | Why did interested people hesitate? |
 | **Non-buyer survey** | Two or three questions to people who engaged but did not buy: what they wanted, what stopped them, what would have changed the decision | What did we fail to see? |
 | **Early delivery data** | Refund requests with reasons and support tickets from the first weeks | Did we sell the right thing to the right people? |
@@ -80,7 +80,7 @@ Why three? Change more than a few things at once and you cannot tell which one m
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hartwell & Reyes is a small architecture practice that runs a paid online workshop, "Plan Your Extension Before You Call a Builder," and offers attendees a $1,200 feasibility study. Eleven days after the March workshop, the four people involved meet.
+*Hypothetical business; numbers are illustrative.* Hartwell & Reyes is a small architecture practice that runs an online workshop, "Plan Your Extension Before You Call a Builder," and offers attendees a $1,200 feasibility study. Eleven days after the March workshop, the four people involved meet.
 
 The scorecard: 220 registrants against a target of 200; show-up 61 percent against 60; stay-to-offer 48 percent against a target of 75; offer conversion 12 percent of those present against 15; earnings per registrant of about $42 against a target of $80.
 
@@ -112,7 +112,7 @@ For your most recent event, fill in a two-column table of target and actual for 
 - [ ] Debrief now; the sales figure says everything needed
 - [ ] Skip the debrief, since the launch succeeded
 - [x] Schedule it for one to two weeks out so refund and support data are in the input pack
-- [ ] Wait three months until the next launch is being planned
+- [ ] Wait three months, until planning for the next launch begins and the refund picture is fully settled
 
 **Why:** Early delivery data shows whether the launch sold the right thing to the right people. A morning-after review misses it, and three months later the details are gone.
 

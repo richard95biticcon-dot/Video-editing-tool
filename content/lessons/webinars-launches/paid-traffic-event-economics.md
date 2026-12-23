@@ -80,7 +80,7 @@ Some buyers will register with one address and pay with another. Match what you 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow sells a $450 kitchen-garden planning program through a monthly live workshop. The owner uses a 14-day cash window and a 30 percent safety margin. Each sale costs $20 to deliver in printed materials.
+*Hypothetical business; numbers are illustrative.* Fernhollow sells a $450 beginner beekeeping program through a monthly live workshop. The owner uses a 14-day cash window and a 30 percent safety margin. Each sale costs $20 to deliver in printed materials.
 
 | | Warm (list and retargeting) | Cold (prospecting ads) |
 | --- | --- | --- |

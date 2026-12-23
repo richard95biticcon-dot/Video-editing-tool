@@ -71,13 +71,13 @@ Next step offered:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Calm Lead is a dog trainer's online program for owners of dogs that lunge and bark at other dogs on walks. The eight-week program costs $240. The trainer, Dev, has 1,900 subscribers and plans a ten-day prelaunch.
+*Hypothetical business; numbers are illustrative.* Roll True is a bike mechanic's online program for commuters who take every small repair to a shop. The eight-week program costs $240. The mechanic, Dev, has 1,900 subscribers and plans a ten-day prelaunch.
 
 His three most common objections become three pieces:
 
-- **Piece 1, day 1, video, 9 minutes.** Objection: "I have tried training and it did not work." Dev films a real walk and shows the distance at which a dog can still take food, explaining why practising closer than that fails.
-- **Piece 2, day 4, email.** Objection: "My dog is worse than most." A written case of a typical client, including the weeks where progress stalled.
-- **Piece 3, day 7, live session, 40 minutes.** Objection: "I do not have an hour a day." Dev demonstrates the ten-minute daily routine and takes questions.
+- **Piece 1, day 1, video, 9 minutes.** Objection: "I have tried fixing it myself and made it worse." Dev films a real gear adjustment and shows the quarter-turn he makes before testing again, explaining why bigger corrections overshoot.
+- **Piece 2, day 4, email.** Objection: "My bike is too old and cheap for this." A written case of a typical client, including the weeks where progress stalled.
+- **Piece 3, day 7, live session, 40 minutes.** Objection: "I do not have a free afternoon every week." Dev demonstrates the ten-minute weekly check and takes questions.
 
 Each piece opens with the same two-sentence recap. After release the numbers read:
 
@@ -87,7 +87,7 @@ Each piece opens with the same two-sentence recap. After release the numbers rea
 | 2 email | 760 | 505 | 61 |
 | 3 live | 290 attended | 240 stayed to the end | 85 chat questions |
 
-Piece 1 loses most viewers. The video report shows the drop comes during a three-minute introduction about Dev's background. He cuts a five-minute version that starts on the walk and re-sends it on day 8 to everyone who did not finish. The repair is to the one broken link, and the other two pieces are left alone.
+Piece 1 loses most viewers. The video report shows the drop comes during a three-minute introduction about Dev's background. He cuts a five-minute version that starts at the bike stand and re-sends it on day 8 to everyone who did not finish. The repair is to the one broken link, and the other two pieces are left alone.
 
 ## Common Mistakes
 

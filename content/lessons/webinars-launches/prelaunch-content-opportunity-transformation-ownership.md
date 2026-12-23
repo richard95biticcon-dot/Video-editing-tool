@@ -84,7 +84,7 @@ Write your three belief statements, one line each. Then design your ownership ta
 ## Quiz
 
 ### Q1. After your opportunity piece you receive plenty of replies, but almost all say things like "great content, thanks." What is the best interpretation?
-- [ ] The belief landed because reply volume is high
+- [ ] The belief landed, because a high volume of replies is the signal the piece was built to produce
 - [ ] The piece was too long
 - [x] People enjoyed it but have not yet connected it to their own situation
 - [ ] The audience is ready for the offer immediately

@@ -129,9 +129,9 @@ Take your current brand values or "about us" copy and pick the three statements 
 **Why:** Dropping same-morning baking would change what the bakery is; changing the bag would make it less familiar but still the same business. Recognizable assets matter a great deal, yet they can sit in the extended identity.
 
 ### Q3. What is the main job of the "breaks if" line under a core statement?
-- [ ] To warn customers about what the brand will not do
+- [ ] To warn customers in advance about the things the brand will never agree to do for them
 - [ ] To give the legal team a list of risks
 - [ ] To make the document longer and more thorough
-- [x] To let someone outside the founding team recognize a decision that would violate the core without asking
+- [x] To let someone outside the founding team spot a violation without asking
 
 **Why:** Naming the specific action that would break a statement turns a value into a decision rule, which is what lets the identity survive growth and new people.

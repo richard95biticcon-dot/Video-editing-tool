@@ -124,7 +124,7 @@ Build the log now: a sheet with columns for date, source, objection in their wor
 - [x] Send a message that states the existing terms clearly and update the FAQ
 - [ ] Extend the refund period for new buyers only
 - [ ] Ignore it, because terms cannot be discussed mid-launch
-- [ ] Remove the refund policy from the sales page to avoid confusion
+- [ ] Remove the refund policy from the sales page until the cart closes, to avoid further confusion
 
 **Why:** Clarifying a term is new information and changes only the explanation. Changing the term for some buyers would break the freeze list.
 

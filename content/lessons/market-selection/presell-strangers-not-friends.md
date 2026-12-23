@@ -80,13 +80,13 @@ The cap must be true. If you would happily take a hundredth buyer, do not say th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dara is a former studio manager who wants to run Margin Notes, a four-week live pricing workshop for wedding photographers in their first three years of business, at $240 a seat.
+*Hypothetical business; numbers are illustrative.* Dara is a former bakery manager who wants to run Margin Notes, a four-week live pricing workshop for wedding cake makers in their first three years of business, at $240 a seat.
 
 Her block reads: 20 places, cold in-niche floor of 7 (a third of 20, rounded up), deadline in ten days. Her terms promise a start date five weeks out and a full refund on request before the first session.
 
-She messages photographers she knows on the Friday. By Sunday, six have paid. Under the classic reading she is comfortably validated. Under her own block she has six warm buyers and zero toward the floor.
+She messages cake makers she knows on the Friday. By Sunday, six have paid. Under the classic reading she is comfortably validated. Under her own block she has six warm buyers and zero toward the floor.
 
-For the next week she posts the offer in two photography communities, with moderator approval, and sends 60 direct messages to photographers whose sites show they started recently. Results at the deadline:
+For the next week she posts the offer in two cake-business communities, with moderator approval, and sends 60 direct messages to cake makers whose pages show they started recently. Results at the deadline:
 
 | Temperature | Buyers | In niche | Counts toward floor |
 | --- | --- | --- | --- |
@@ -94,9 +94,9 @@ For the next week she posts the offer in two photography communities, with moder
 | Audience | 2 | 2 | 0 |
 | Cold | 6 | 4 | 4 |
 
-Fourteen sales and $3,360 collected, but four cold in-niche buyers against a floor of seven. Two of the cold buyers were established photographers outside her definition. The verdict is not validated for this niche.
+Fourteen sales and $3,360 collected, but four cold in-niche buyers against a floor of seven. Two of the cold buyers were established cake makers outside her definition. The verdict is not validated for this niche.
 
-The declines are the valuable part. Several newer photographers wrote back that $240 was too much before they had booked a full season, while the two established buyers said they wanted help raising prices they had held for years. Dara runs the workshop for the fourteen as promised, and writes a new block aimed at photographers in years four to eight.
+The declines are the valuable part. Several newer cake makers wrote back that $240 was too much before they had booked a full season, while the two established buyers said they wanted help raising prices they had held for years. Dara runs the workshop for the fourteen as promised, and writes a new block aimed at cake makers in years four to eight.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Take your current or next pre-sale idea and fill in both blocks: the cold-floor 
 ## Quiz
 
 ### Q1. Your pre-sale sold 11 places: 8 to former colleagues and 3 to strangers from a niche forum, all inside your target niche. Your written cold floor was 5. What is the verdict?
-- [ ] Validated, because 11 sales is more than double the floor
+- [ ] Validated, because 11 paid sales is more than double the floor of 5 that was written down in advance
 - [ ] Validated, because all 11 buyers are inside the niche
 - [x] Not validated yet, because only 3 cold in-niche buyers count toward the floor
 - [ ] Void, because warm and cold buyers should never be in the same pre-sale

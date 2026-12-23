@@ -102,16 +102,16 @@ Pick a recent text post that did well. Write its idea as one sentence, choose a 
 ## Quiz
 
 ### Q1. Your draft image shows a framework diagram, your logo, a background texture and a paragraph of explanation. A tester cannot say what it means after three seconds. What is the best next move?
-- [ ] Make the image larger so more detail fits
+- [ ] Make the image larger, so the diagram and the paragraph each have room to be read
 - [ ] Add a second accent color to guide the eye
 - [ ] Replace the diagram with a photo
-- [x] Remove elements one at a time, keeping only those the idea needs, and move the paragraph to the caption
+- [x] Run the erase pass and move the paragraph to the caption
 
 **Why:** The erase pass applies the data-ink principle: anything that does not carry the idea competes with it. The context belongs in the caption.
 
 ### Q2. You want to show that a client's checkout page converted better after a redesign, using real analytics. Which visual type fits best?
-- [ ] A framework diagram with five labeled parts
-- [x] An annotated screenshot or a before and after, with the changed number marked
+- [ ] A framework diagram with five labeled parts of the redesigned checkout page
+- [x] An annotated screenshot or a before and after
 - [ ] A comparison of two unrelated industries
 - [ ] A text-only quote card
 
@@ -119,8 +119,8 @@ Pick a recent text post that did well. Write its idea as one sentence, choose a 
 
 ### Q3. Why put a short title line and your handle inside the image itself?
 - [ ] Because captions are never read by anyone
-- [ ] Because it increases the data-ink ratio
-- [x] Because images are often shared without their caption and need to explain and credit themselves
+- [ ] Because adding a title and a handle raises the data-ink ratio of the image
+- [x] Because images get passed on without their captions
 - [ ] Because platforms require it
 
 **Why:** A screenshot or reshare can separate the image from the post. A title keeps the idea intact and the handle keeps the source attached.

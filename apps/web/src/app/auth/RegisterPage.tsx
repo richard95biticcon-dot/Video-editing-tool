@@ -9,7 +9,8 @@ import { Alert, Button, EmptyState, ErrorState, Field, Input, PageLoader, Passwo
 import { AuthLayout } from './AuthLayout.tsx';
 import { EMAIL_RE, PASSWORD_MIN_LENGTH } from './validation.ts';
 
-type FieldName = 'name' | 'email' | 'password' | 'inviteCode';
+const FIELD_NAMES = ['name', 'email', 'password', 'inviteCode'] as const;
+type FieldName = (typeof FIELD_NAMES)[number];
 type Errors = Partial<Record<FieldName, string>>;
 
 function validate(values: Record<FieldName, string>, inviteOnly: boolean): Errors {
@@ -56,13 +57,16 @@ export default function RegisterPage() {
       const user = await register(input);
       navigate(postAuthPath(user, next), { replace: true });
     } catch (error) {
-      const fields = fieldErrors(error) as Errors;
-      if (isApiError(error, 'bad_request') && Object.keys(fields).length > 0) {
+      // Validation issues and field conflicts (an email already in use) name their field: show them next to it.
+      const reported = fieldErrors(error);
+      const fields: Errors = {};
+      for (const name of FIELD_NAMES) {
+        if (reported[name]) fields[name] = reported[name];
+      }
+      if (Object.keys(fields).length > 0) {
         setErrors(fields);
       } else if (isApiError(error) && /invite/i.test(error.message)) {
         setErrors({ inviteCode: error.message });
-      } else if (isApiError(error, 'conflict') && /email/i.test(error.message)) {
-        setErrors({ email: error.message });
       } else {
         setFormError(errorMessage(error));
       }

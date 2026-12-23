@@ -87,9 +87,9 @@ Rule: **nothing generated counts toward a go decision.** Only behaviour from rea
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Odalys runs Fernhollow Grants, selling a $290 grant-application kit to small community groups: a method for building a case, budget templates and an AI-assisted drafting workflow. She has sold it mainly to community choirs, where she sits on a regional choir association committee.
+*Hypothetical business; numbers are illustrative.* Odalys runs Larkrise Grants, selling a $290 grant-application kit to small community groups: a method for building a case, budget templates and an AI-assisted drafting workflow. She has sold it mainly to community choirs, where she sits on a regional choir association committee.
 
-She lists eight further micro-niches and applies the entry rule.
+She lists eight further micro-niches and applies the entry rule to each, and to the choirs. Four of the results:
 
 - **Community choirs:** reach (association list of 410 groups) and data (31 past applications with outcomes). Keep.
 - **Amateur theatre groups:** trust and reach. Four choir clients also run theatre societies and offer introductions; the regional drama federation has invited her to speak. Enter.
@@ -114,18 +114,18 @@ Write down three micro-niches you have been tempted to serve. Under each, try to
 
 ## Quiz
 
-### Q1. You ask an AI assistant to simulate ten interviews with mobile dog groomers, and all ten "say" they would pay for your scheduling template. What is this worth?
+### Q1. You ask an AI assistant to simulate ten interviews with mobile car valeters, and all ten "say" they would pay for your pricing template. What is this worth?
 - [ ] Strong demand evidence, since ten of ten agreed
-- [ ] Weak demand evidence that still counts toward a go decision
+- [ ] Weak demand evidence that still counts a little toward a go decision if real evidence later agrees
 - [ ] Proof the niche is saturated
-- [x] A set of hypotheses to test with real groomers, and nothing more
+- [x] A set of hypotheses to test with real valeters, and nothing more
 
 **Why:** Generated answers are patterns from general text, not behaviour from buyers. They can suggest questions, but only real people's actions count as evidence.
 
 ### Q2. A micro-niche looks attractive, but serving it would require rebuilding half of your core method. What does the shared-core plan say?
 - [ ] Enter, because AI makes the rebuild cheap
 - [x] Treat it as a separate business: decline it or price it as custom work
-- [ ] Enter and let the core change for all niches
+- [ ] Enter, and let the core change for all niches so that every customer benefits from the rebuild
 - [ ] Enter with a relabelled version of the existing product
 
 **Why:** The economics depend on the core being built once. A niche that changes the core breaks that and should be judged as its own venture.

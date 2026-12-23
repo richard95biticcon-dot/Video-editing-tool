@@ -120,19 +120,19 @@ Write your four parts on four lines: audience, result, proof token, follow reaso
 
 ### Q1. A nutritionist for night-shift nurses writes the X bio: "Helping you live your healthiest life. Wellness enthusiast. Dog mum." What is the most important fix?
 - [ ] Add emojis to make it scannable
-- [ ] Add her full list of qualifications
-- [x] Name night-shift nurses and what she posts for them
+- [ ] Add her full list of qualifications so visitors trust her advice
+- [x] Name night-shift nurses and what she posts
 - [ ] Make it longer to use the full limit
 
 **Why:** The bio never says who it is for or what a follower gets. Naming the audience and the content does both, and puts searchable words in the bio.
 
 ### Q2. Which of these is a follow reason rather than a purchase result?
-- [ ] "Clients cut cancellations by a third"
+- [ ] "Clients cut cancellations by a third in one quarter"
 - [x] "One pricing-page teardown every Monday"
 - [ ] "Book a strategy call"
 - [ ] "Trusted by 40 software teams"
 
-**Why:** A follow reason describes what appears in the follower's feed and how often. The others are a client outcome, a call to action and a proof token.
+**Why:** A follow reason describes what appears in the follower's feed and how often. The others are a client outcome, a call to action (a request to do something) and a proof token.
 
 ### Q3. Your draft headline reads "I help busy, overwhelmed first-time landlords stay compliant using my proven 5-step system | 9 yrs in lettings". It runs over your budget. What do you cut first?
 - [x] "busy, overwhelmed" and "proven", then the 5-step system

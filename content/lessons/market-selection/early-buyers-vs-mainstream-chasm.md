@@ -109,7 +109,7 @@ Write down your last ten paying customers. Answer the five questions for each, l
 
 ### Q3. Your early-type customers bring in 60 percent of revenue across many industries. Your mainstream-type customers are fewer but four of them sit in one segment. Which group should set your target market?
 - [x] The mainstream-type cluster, because its buying pattern can repeat with strangers and its references carry
-- [ ] The early-type group, because it generates more revenue today
+- [ ] The early-type group, because it generates more revenue today and spans many industries, which spreads the risk of relying on one segment
 - [ ] Both equally, to avoid losing any revenue
 - [ ] Neither, until total revenue has doubled
 

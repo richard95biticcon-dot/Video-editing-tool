@@ -45,6 +45,8 @@
   --on-accent: #ffffff;
   --accent-soft: #fdece5;
   --accent-text: #ad330f;
+  /* Ink of the marker stroke under an emphasised display word (the mark-ember utility) */
+  --mark-ink: rgb(213 64 26 / 0.4);
 
   /* Status */
   --success: #137a55;
@@ -119,6 +121,7 @@
   --on-accent: #1d0c05;
   --accent-soft: #3a1c12;
   --accent-text: #ff9372;
+  --mark-ink: rgb(255 106 61 / 0.66);
 
   --success: #2fb884;
   --on-success: #04170f;

@@ -69,22 +69,22 @@ Ten conversations are a direction-finder, not a measurement. Treat a count of se
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Physio is a three-therapist clinic in a commuter town. The owner predicts buyers remember: sports injury expertise, the green fern logo, the line about moving without fear, same-week appointments, and the sponsored running club.
+*Hypothetical business; numbers are illustrative.* Fernbank Accounts is a three-partner accounting firm in a commuter town. The owner predicts buyers remember: start-up expertise, the green fern logo, the line about numbers without nerves, same-week appointments, and the sponsored business awards.
 
 After ten conversations:
 
 | Memory | Recalled by | Verdict |
 | --- | --- | --- |
-| "Back went after lifting something" as the trigger | 6 named the situation, 1 named Fernhollow | Build |
+| "A letter from the tax office arrived" as the trigger | 6 named the situation, 1 named Fernbank | Build |
 | "The place by the station" | 7 | Keep |
 | Same-week appointments | 3, all customers | Refresh |
 | Green fern logo | 4, but 2 thought it belonged to the garden centre | Refresh, fix confusion |
-| Running club sponsorship | 0 | Stop or rework |
-| The line about moving without fear | 0 | Stop |
+| Business awards sponsorship | 0 | Stop or rework |
+| The line about numbers without nerves | 0 | Stop |
 
-The owner assumed the clinic was known for sport. Buyers enter the category through sudden back pain, and for that situation they name a rival or a search engine. The strongest memory the clinic owns is its location, which appears nowhere in its marketing.
+The owner assumed the firm was known for start-ups. Buyers enter the category through an unexpected tax letter, and for that situation they name a rival or a search engine. The strongest memory the firm owns is its location, which appears nowhere in its marketing.
 
-The agenda writes itself: tie the name to sudden back pain in every ad and sign, put "by the station" in the listing and the header, pair the fern with the name until the garden centre confusion fades, and move the sponsorship budget unless the kit can carry the clinic's name and location clearly.
+The agenda writes itself: tie the name to the tax-letter moment in every ad and sign, put "by the station" in the listing and the header, pair the fern with the name until the garden centre confusion fades, and move the sponsorship budget unless the awards can carry the firm's name and location clearly.
 
 ## Common Mistakes
 
@@ -101,8 +101,8 @@ Write your five predicted memories on one page. Then message three people who bu
 ## Quiz
 
 ### Q1. Seven of ten buyers describe "needing a last-minute gift" as the reason they entered your category, and none mention your brand for it. How should you label that memory?
-- [ ] Stop, because nobody links it to you
-- [x] Build, because it is a common route into the category with no link to you yet
+- [ ] Stop, because nobody links the situation to you and funding it would be wasted
+- [x] Build: a common route in, with no link to you yet
 - [ ] Keep, because the situation is clearly strong
 - [ ] Refresh, because the memory exists but is fading
 
@@ -119,7 +119,7 @@ Write your five predicted memories on one page. Then message three people who bu
 ### Q3. Why does the audit ask about the buying situation before mentioning your brand?
 - [x] Hearing the brand name prompts answers that would not surface in a real buying moment
 - [ ] It makes the interview shorter
-- [ ] Buyers find situation questions easier to answer than brand questions
+- [ ] Buyers find questions about situations much easier to answer than questions about brands, so the interview flows
 - [ ] It hides the fact that you work for the company
 
 **Why:** In real life buyers start from a need, not from your name. Asking situation first shows whether the need retrieves you unaided.

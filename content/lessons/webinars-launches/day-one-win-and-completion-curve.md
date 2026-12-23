@@ -51,7 +51,7 @@ After the challenge, fill in this table:
 | 2 | | | |
 | ... | | | |
 
-"Starters" means everyone who registered. The largest single drop is your **cliff day**. Rework that day before touching anything else.
+"Starters" means everyone who registered. The gap between registrants and day-one submissions is people who never began: a show-up problem, handled by your confirmation and reminders. Among the days after that, the largest single drop is your **cliff day**. Rework that day before touching anything else.
 
 ### Build a catch-up route
 
@@ -88,7 +88,7 @@ With 400 registrants, the curve looks like this:
 | 5 | 112 | 28% | 3 points |
 | 6 | 104 | 26% | 2 points |
 
-Day three is the cliff. It asked people to empty and sort the whole pantry, and the comments are full of "I'll do this at the weekend." She splits it into one shelf for the next run.
+A third of registrants never started, which she notes as a reminder problem. Among the challenge days, day three is the cliff. It asked people to empty and sort the whole pantry, and the comments are full of "I'll do this at the weekend." She splits it into one shelf for the next run.
 
 Purchases by days completed: of the 104 who finished all six, 21 bought. Of the 164 who submitted one to five days, 9 bought. Of the 132 who never submitted, 1 bought. She does not conclude that finishing caused the sales. She does conclude that a personal follow-up to the 104 finishers is the best use of her time, and that fixing day three is worth a full run to test.
 
@@ -112,7 +112,7 @@ Write your day-one task in one sentence that includes a time limit and the visib
 - [ ] The registration page, to attract more committed people
 - [x] Day three, because it has the largest single drop
 
-**Why:** The cliff day is where the biggest share of starters is lost in one step. Fixing it recovers more participants than polishing days that already hold.
+**Why:** The cliff day is the largest drop from one challenge day to the next, here 26 points. The 30 percent who never submitted on day one are a show-up problem, and redesigning a day does not reach them.
 
 ### Q2. Which use of a head start stays on the right side of the line?
 - [ ] Showing every participant as 40% complete on arrival to make them feel invested

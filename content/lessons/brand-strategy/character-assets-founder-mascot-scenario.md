@@ -125,7 +125,7 @@ Tally who or what appears in your last 30 posts or ads. Copy the rubric, score t
 - [ ] Choose the employee, since the total is highest
 - [ ] Reject the employee automatically
 - [ ] Average the score with the mascot's
-- [x] A written succession plan before investing further in that option
+- [x] A written succession plan first
 
 **Why:** The first override does not forbid a low-safety option. It makes a plan a condition of choosing it.
 

@@ -86,12 +86,12 @@ Email laws and provider rules differ by country and change over time. A working 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Query Desk teaches SQL to accountants through a six-week live course at $780. Its list is 9,000; the cart closes Thursday at 9:00 p.m. Eastern because the first session is the following Monday.
+*Hypothetical business; numbers are illustrative.* Plainform teaches accessibility auditing to web designers through a six-week live course at $780. Its list is 9,000; the cart closes Thursday at 9:00 p.m. Eastern because the first session is the following Monday.
 
 Normal broadcasts see about 0.2 percent unsubscribes, so the limit is set at 0.4 percent, with any complaint warning from the provider as the hard stop.
 
-- **Send 1 (Tuesday evening, whole list minus buyers):** the four facts and a "not for you if you already write joins comfortably" line. Unsubscribes: 0.25 percent. 310 people use the launch opt-out and stay on the list.
-- **Send 2 (Wednesday evening):** answers "Do I need to install anything on a locked-down work laptop?" Unsubscribes: 0.3 percent.
+- **Send 1 (Tuesday evening, whole list minus buyers):** the four facts and a "not for you if you already run screen-reader tests comfortably" line. Unsubscribes: 0.25 percent. 310 people use the launch opt-out and stay on the list.
+- **Send 2 (Wednesday evening):** answers "Do I need to buy any testing software?" Unsubscribes: 0.3 percent.
 - **Send 3 (Thursday morning, engaged segment of 2,400):** week one, session by session. Unsubscribes: 0.45 percent, over the limit.
 - **Send 4:** narrowed to the 180 people who started checkout or viewed the page that day. Four sentences.
 
@@ -120,7 +120,7 @@ Write the four-fact block for your next close, with the exact time, zone and one
 **Why:** Complaints are the hard stop because they threaten deliverability for every future email. Only the people who have shown clear buying intent get the final notice.
 
 ### Q2. A subscriber enjoys your weekly newsletter but has no interest in this course. Which setup serves them and you best?
-- [ ] Keep sending; they can use the unsubscribe link if it bothers them
+- [ ] Keep sending every launch email; they can use the main unsubscribe link if it bothers them
 - [x] A one-click launch opt-out that stops these emails and keeps them on the main list
 - [ ] Remove everyone who has not clicked from the list entirely
 - [ ] Ask them to reply by email if they want fewer messages

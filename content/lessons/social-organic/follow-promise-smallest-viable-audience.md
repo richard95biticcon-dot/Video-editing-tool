@@ -116,9 +116,9 @@ Write your follow promise with the formula. Then send screenshots of your three 
 ## Quiz
 
 ### Q1. A stranger looks at your three latest posts and says, "It's for freelance designers, but I have no idea what you would post next." What should you change?
-- [ ] Post more often to increase reach
+- [ ] Post more often, so that more strangers come across the account
 - [ ] Rewrite the audience in your promise
-- [x] Tighten what you post so the next post is predictable
+- [x] Tighten what you post until the next one is predictable
 - [ ] Add more hashtags aimed at designers
 
 **Why:** The audience came through clearly; the content wandered. The fix is in the "what" slot, not in reach or in the "who".
@@ -127,14 +127,14 @@ Write your follow promise with the formula. Then send screenshots of your three 
 - [ ] A review of the television drama everyone is discussing this month
 - [ ] Fundraising advice for founders of software startups
 - [ ] A list of productivity apps for corporate project managers
-- [x] How you plan your own bookings after burning out one peak wedding season
+- [x] How you plan your bookings since burning out one wedding season
 
 **Why:** It keeps the promised audience and moves the topic one step, to an adjacent subject told from your own experience. Each of the others changes both the audience and the topic.
 
 ### Q3. You tag your last ten posts and find eight are consistent with one another but describe a different audience from the promise you wrote, and those eight get your best responses. What is the sensible move?
-- [x] Rewrite the promise to match what the posts and the response are telling you
+- [x] Rewrite the promise to match those eight posts
 - [ ] Delete the eight posts
-- [ ] Keep the promise and post only content that matches it from now on
+- [ ] Keep the promise and post only content that matches it from now on, whatever the response
 - [ ] Run two promises on the same account
 
 **Why:** The promise is a working tool. When consistent posts and real response point to a different audience, changing the sentence deliberately is better than forcing the account back to a guess.

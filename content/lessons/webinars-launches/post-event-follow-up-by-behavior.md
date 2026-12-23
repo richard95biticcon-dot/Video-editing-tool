@@ -82,7 +82,7 @@ You could not make it, so here is the most useful point in three sentences:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Second Shutter teaches wedding photographers to price and package their work. Its workshop sells a $900 pricing program. Of 600 registrants, 210 attended, 130 were present when the offer began at minute 52, and 80 had left earlier. That leaves 390 no-shows.
+*Hypothetical business; numbers are illustrative.* Aperture & Invoice teaches wedding photographers to price and package their work. Its workshop sells a $900 pricing program. Of 600 registrants, 210 attended, 130 were present when the offer began at minute 52, and 80 had left earlier. That leaves 390 no-shows.
 
 Previously, everyone got "Replay inside!" three times. This time:
 

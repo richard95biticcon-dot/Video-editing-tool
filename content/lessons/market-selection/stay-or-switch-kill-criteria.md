@@ -79,7 +79,7 @@ Choose the type that fixes the assumption that failed and nothing else. If buyer
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imre runs Lumen Path, a one-person service ghostwriting LinkedIn posts for architecture firm principals at $1,400 a month. After five months he has two clients and wants to switch to dentists, because a friend says dentists spend more on marketing.
+*Hypothetical business; numbers are illustrative.* Tomasz runs Lumen Path, a one-person service ghostwriting LinkedIn posts for architecture firm principals at $1,400 a month. After five months he has two clients and wants to switch to dentists, because a friend says dentists spend more on marketing.
 
 He writes the card instead:
 
@@ -112,7 +112,7 @@ Copy the five-line card and fill it in for the market you serve now. Make the fa
 ## Quiz
 
 ### Q1. Four months into a niche, a freelancer has sent a quarter of the outreach her card required and has one client. What does the card tell her to do?
-- [ ] Switch niches, since the state was not reached
+- [ ] Switch niches, since four months have passed and the target state on the card has not been reached
 - [x] Extend once and complete the fair-test volume before judging the market
 - [ ] Lower the target state to one client
 - [ ] Abandon kill criteria because they are not working

@@ -112,16 +112,16 @@ Choose the topic you post about most. Write one-line premises for all four angle
 ## Quiz
 
 ### Q1. Your audience is mostly experienced practitioners who already know the standard methods in your field. Which angle does the selection rule point to first?
-- [ ] Actionable, because how-to posts always perform
+- [ ] Actionable, because a how-to post is the safest choice for any audience
 - [ ] Aspirational, to show them what is possible
 - [ ] Analytical, because experts only read data
-- [x] Anthropological, an observation about behaviour that peers will recognise
+- [x] Anthropological, an observation peers will recognise
 
 **Why:** The rule matches the angle to what the reader needs next. Peers who already know the how respond to a sharp observation more than to steps or encouragement.
 
 ### Q2. After the four-week test, the analytical angle averages highest, but only because one analytical post on a single topic did very well; on the other three topics it is level with the rest. What should you conclude?
-- [ ] Analytical is your lane; shift half your posts to it
-- [x] There is no clear lane yet; the topic may be the driver, so keep rotating and look at topics
+- [ ] Analytical is your lane, because it has the highest average; shift half your posts to it
+- [x] No clear lane yet; keep rotating and look at topics
 - [ ] The test is invalid and should be discarded
 - [ ] Drop the other three angles
 
@@ -129,8 +129,8 @@ Choose the topic you post about most. Write one-line premises for all four angle
 
 ### Q3. Why does the angle test use saves and sends per impression instead of total likes?
 - [ ] Likes are no longer counted by platforms
-- [ ] Saves and sends are easier to get than likes
-- [x] They show the post was worth keeping or passing on, and dividing by impressions stops reach differences distorting the comparison
+- [ ] Saves and sends are easier to earn than likes, so small accounts collect enough of them to compare
+- [x] They show a post was worth keeping, and the rate allows for reach
 - [ ] Total likes always favour the analytical angle
 
 **Why:** Saves and sends take more intent than a reaction, and normalising by impressions lets you compare posts that were shown to different numbers of people.

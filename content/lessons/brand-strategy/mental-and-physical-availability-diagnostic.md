@@ -112,17 +112,17 @@ Copy the ten symptoms into a note and answer each yes, no or unknown, writing th
 
 ## Quiz
 
-### Q1. A physiotherapy app sees steady growth in searches for its name, but only a small fraction of those visitors finish the sign-up, which requires a long form and a card before any trial. Which cell and first move fit best?
-- [ ] Present but unasked for; run a brand campaign
+### Q1. A meditation app sees steady growth in searches for its name, but only a small fraction of those visitors finish the sign-up, which requires a long form and a card before any trial. Which cell and first move fit best?
+- [ ] Present but unasked for; run a brand campaign to build memory
 - [ ] Balanced; widen both evenly
 - [ ] Unknown and unavailable; pick a narrow niche
-- [x] Wanted but hard to buy; reduce the friction in sign-up before building more demand
+- [x] Wanted but hard to buy; simplify sign-up first
 
 **Why:** People are thinking of the brand and trying to buy, then failing. That is weak physical availability, and more memory would feed the same leak.
 
 ### Q2. A snack brand is listed in a national chain, sells mainly during price promotions, and is rarely searched for by name. The owner wants a second national chain. What does the sequencing rule say?
 - [ ] Add the chain, because distribution always drives growth
-- [x] Build mental availability in the existing footprint first, since more shelves will mean more slow sellers
+- [x] Build mental availability in the existing stores first
 - [ ] Cut the price permanently to hold the sales rate
 - [ ] Withdraw from the first chain and sell only online
 

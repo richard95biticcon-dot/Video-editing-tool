@@ -75,18 +75,20 @@ The most common failure is an account that posts only guides. It earns saves and
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Groomdesk is a two-person company selling booking software to independent dog groomers. Co-founder Tobias posts on LinkedIn and X. He classifies his last ten posts: eight guides, two lists. No opinions, no stories, no proof. Saves are healthy. Demo requests mentioning his posts over the same period: none.
+*Hypothetical business; numbers are illustrative.* Inkslot is a two-person company selling booking software to independent tattoo studios. Co-founder Rafael posts on LinkedIn and X. He classifies his last ten posts: eight guides, two lists. No opinions, no stories, no proof. Saves are healthy. Demo requests mentioning his posts over the same period: none.
 
-The check says the next four posts are two opinions and two proof posts. He takes one idea, no-show appointments, and plans it across forms:
+The check says the next four posts are two opinions and two proof posts. He takes one idea, no-show appointments, and plans those four first:
 
 | Day | Form | Job | Post |
 | --- | --- | --- | --- |
 | Mon | Opinion | Reach, trust | Why he thinks reminder texts alone do not fix no-shows, and deposits do |
-| Tue | Proof | Movement | One salon's no-shows before and after adding a deposit step, shared with the owner's permission, with the context of salon size and season |
-| Thu | Story | Trust | The week he ran the front desk at a customer's salon and what he got wrong about how groomers take bookings |
-| Fri | Guide | Reach | Five-step wording for introducing a deposit policy to existing clients |
+| Tue | Proof | Movement | One studio's no-shows before and after adding a deposit step, shared with the owner's permission, with the context of studio size and season |
+| Thu | Opinion | Reach, trust | Why he thinks a deposit should be stated before the booking form, not sprung on the client afterwards |
+| Fri | Proof | Movement, trust | A behind-the-scenes look at how he and a studio owner, who agreed to be shown, rebuilt her booking flow in an afternoon |
 
-Two weeks later he reviews. The opinion post drew more comments than any earlier guide, several from groomers who disagreed, which gave him three new post ideas. The proof post had modest reach and two demo requests that mentioned it. Each form did its own job, and he judges each on that job.
+The week after, he returns to the rotation rule: a story about the week he ran the front desk at a customer's studio and what he got wrong about how artists take bookings, a guide with five-step wording for introducing a deposit policy to existing clients, and a list.
+
+Then he reviews. The first opinion post drew more comments than any earlier guide, several from studio owners who disagreed, which gave him three new post ideas. The no-show proof post had modest reach and two demo requests that mentioned it. Each form did its own job, and he judges each on that job.
 
 ## Common Mistakes
 
@@ -111,8 +113,8 @@ List your last ten posts and write the form beside each. Run the guide-only chec
 **Why:** The doubt is about results, which is the movement job. Proof posts with context are the form that addresses it; more guides or lists would add saves without evidence.
 
 ### Q2. Next week's plan is guide, guide, list, guide, opinion. Which part of the rotation rule does it break?
-- [x] A form appears more than twice, and there is no proof post
-- [ ] It has too many different forms
+- [x] One form appears three times, and no proof post
+- [ ] It uses three different forms in a week, which is one more than the rule allows
 - [ ] Opinions should never share a week with guides
 - [ ] It has no curated list
 
@@ -120,8 +122,8 @@ List your last ten posts and write the form beside each. Run the guide-only chec
 
 ### Q3. A story post earned a third of the impressions of your usual guide, but drew long replies from existing followers about their own experience. How should you read that?
 - [ ] The story failed and the form should be dropped
-- [ ] Stories should be rewritten as guides to recover the reach
+- [ ] Stories should be rewritten as guides from now on, to recover the lost reach
 - [ ] The result means nothing without more impressions
-- [x] The story did its trust job, so judge it on follower response, not on reach
+- [x] The story did its trust job; judge it on follower replies
 
 **Why:** Stories are mapped to trust with followers. Thoughtful replies from followers are the signal for that job, even when reach is lower than a guide's.

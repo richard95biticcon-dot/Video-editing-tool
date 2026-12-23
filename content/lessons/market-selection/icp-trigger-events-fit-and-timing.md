@@ -111,7 +111,7 @@ Write down your last ten customers and, beside each, the change that came before
 ## Quiz
 
 ### Q1. A prospect only loosely matches your ICP but has just had a textbook trigger event. What does the grid say?
-- [ ] Pursue now, because timing beats fit
+- [ ] Pursue now, because a buying window is rare and timing matters more than fit while it is open
 - [ ] Add them to the nurture sequence
 - [x] Do not spend outreach effort, but respond well if they approach you
 - [ ] Rewrite the ICP so they qualify
@@ -120,7 +120,7 @@ Write down your last ten customers and, beside each, the change that came before
 
 ### Q2. Which of these is a trigger and not a fit trait?
 - [ ] The company employs between fifty and two hundred people
-- [ ] The household owns a detached home
+- [ ] The household has owned a detached home on a large plot for several years
 - [ ] The buyer holds the title of operations director
 - [x] The company advertised for its first operations director last month
 

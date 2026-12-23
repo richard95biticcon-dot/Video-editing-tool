@@ -217,8 +217,8 @@
 @utility mark-ember {
   background-image: linear-gradient(
     transparent 68%,
-    var(--mark-color, color-mix(in srgb, var(--accent) 42%, transparent)) 68%,
-    var(--mark-color, color-mix(in srgb, var(--accent) 42%, transparent)) 90%,
+    var(--mark-color, var(--mark-ink)) 68%,
+    var(--mark-color, var(--mark-ink)) 90%,
     transparent 90%
   );
   padding-inline: 0.08em;

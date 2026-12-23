@@ -82,7 +82,7 @@ The one-third threshold is a working rule of thumb, not a research finding. Wher
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Clearway is a mobile windscreen repair service covering one metropolitan area, with four vans. Its three priority entry points:
+*Hypothetical business; numbers are illustrative.* Clearway repairs windscreens at customers' homes and workplaces around one city, with four technicians on the road. Its three priority entry points:
 
 - **EP1:** "A stone just cracked against my windscreen on the motorway."
 - **EP2:** "My annual vehicle inspection is coming up and there is a chip in my line of sight."
@@ -92,7 +92,7 @@ The marketing lead tags the last 30 pieces: 4 are EP1, 0 are EP2, 1 is EP3, and 
 
 She reviews a draft 15-second video. It opens on the van, lists three service promises, then ends on a cracked screen and a phone number. It fails moment-first and brand-at-the-cue. The reshoot opens on a sharp crack sound and a driver's flinch, filmed from inside the car, with Clearway's yellow frame device around the picture and the name in the first caption: "That sound. Clearway comes to you." The claim about same-week appointments follows.
 
-Her calendar gives EP1 a slot every month, since it happens all year. EP2 gets local radio and search-led posts each quarter. EP3 is concentrated in the six weeks before the main school holidays, with one lighter burst before winter travel.
+Her calendar gives EP1 a slot every month, since it happens all year. EP2 gets local radio and search-led posts each quarter. EP3 is concentrated in the six weeks before the main school holidays, with a lighter burst in each of the other quarters so the no-gap rule holds.
 
 At the next quarter count, weighted by impressions, EP1 has 46 percent, EP2 has 21 percent, EP3 has 15 percent and NONE has fallen to 18 percent.
 

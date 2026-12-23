@@ -81,16 +81,16 @@ Earnings per click lets a partner compare your launch with anything else they co
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northlight is a twelve-week program helping hospital nurses move into non-clinical roles. It costs $900 and converted well in two internal launches. The founder, Abena, scores four possible partners.
+*Hypothetical business; numbers are illustrative.* Crossover is a twelve-week program helping school teachers move into instructional-design roles. It costs $900 and converted well in two internal launches. The founder, Abena, scores four possible partners.
 
 | Candidate | Overlap | Trust | Response | Total | Decision |
 | --- | --- | --- | --- | --- | --- |
-| Nursing podcast host | 5 | 4 | 4 | 13 | Invite |
-| Healthcare resume writer | 5 | 5 | 3 | 13 | Invite |
-| Nurse wellness newsletter | 3 | 4 | 2 | 9 | Test mailing |
+| Teaching podcast host | 5 | 4 | 4 | 13 | Invite |
+| Education resume writer | 5 | 5 | 3 | 13 | Invite |
+| Teacher wellbeing newsletter | 3 | 4 | 2 | 9 | Test mailing |
 | General career-advice influencer | 1 | 2 | 3 | 6 | Decline |
 
-The influencer has the largest audience by far, but few of them are nurses and promotions go out almost weekly. Abena declines.
+The influencer has the largest audience by far, but few of them are teachers and promotions go out almost weekly. Abena declines.
 
 Each invited partner gets a 30 percent commission, a link credited for 60 days, and a cap of four emails. The podcast host sends on Monday and Thursday; the resume writer on Tuesday and Friday.
 
@@ -135,7 +135,7 @@ Write down five people whose audience might suit your offer. Score each on overl
 
 ### Q3. Three partners with overlapping audiences all want to email on the morning the cart opens. What should you do?
 - [x] Assign them different send days and keep each within the agreed email cap
-- [ ] Let them all send, since more emails mean more sales
+- [ ] Let them all send that morning, since more emails on opening day mean more sales
 - [ ] Ask them to remove the disclosure to make the emails shorter
 - [ ] Cancel two of the partners
 

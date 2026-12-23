@@ -95,7 +95,7 @@ Documenting real work means real details are in frame. Before posting, check for
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Oat and Ember is a one-person ceramics studio that sells mugs and bowls in small batches. The owner used to post scattered clips of the wheel, seen by about 300 followers each time, with almost no replies.
+*Hypothetical business; numbers are illustrative.* Tidemark Clay is a one-person ceramics studio that sells mugs and bowls in small batches. The owner used to post scattered clips of the wheel, seen by about 300 followers each time, with almost no replies.
 
 **Tuesday's sequence:**
 
@@ -125,9 +125,9 @@ Choose one task you are doing today. Write the text for three frames in your not
 
 ### Q1. Your Stories get steady views but almost no replies or sticker taps. Which change addresses the problem most directly?
 - [ ] Post twice as many Stories each day
-- [x] End each sequence with a prompt whose answer you will use, and open it with context
+- [x] Open with context and end with a prompt you will use
 - [ ] Add music to every frame
-- [ ] Move the same footage to the main feed
+- [ ] Move the same footage to the main feed, where more people will see it
 
 **Why:** Views without interaction mean viewers have nothing to respond to. Context makes the frame meaningful and a real prompt gives them an easy way to answer.
 

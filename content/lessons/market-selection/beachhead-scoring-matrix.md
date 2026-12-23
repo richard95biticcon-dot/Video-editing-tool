@@ -45,9 +45,9 @@ Used as a checklist, the seven questions produce a familiar result: every segmen
 
 **2. Add a confidence column.** Beside each 1 to 5 score, write **E** if you can point to evidence (interviews, a list, a paid pilot, a competitor's price page) or **G** if it is a guess. A matrix full of confident-looking numbers that are all guesses is a mood board.
 
-**3. Stress-test the leader.** Take the top-scoring segment and lower each of its G scores by one point. If it still leads, the decision holds. If it loses the lead, spend a week turning its heaviest-weighted guess into evidence before committing.
+**3. Stress-test the leader.** Take the top-scoring segment and lower each of its G scores by one point. If it still leads or draws level, carry on to the tie-breaker check below. If it falls behind another segment, spend a week turning its heaviest-weighted guess into evidence before committing.
 
-**4. Break ties with speed to a reference.** If the top two finish within 10 percent of each other, choose the one with the shortest path to a first **referenceable customer**: a real buyer in that segment who has received the result and will say so to peers. A reference is what lets the second sale happen without you in the room.
+**4. Break ties with speed to a reference.** If the top two finish within 10 percent of each other after the stress test, choose the one with the shortest path to a first **referenceable customer**: a real buyer in that segment who has received the result and will say so to peers. A reference is what lets the second sale happen without you in the room.
 
 **5. Commit in writing.**
 
@@ -68,8 +68,8 @@ The parking list is what makes the commitment bearable. Nothing is rejected fore
 3. **Score each segment 1 to 5** per criterion and mark E or G. For the competition criterion, 5 means nobody entrenched can block you.
 4. **Multiply score by weight** and total each column. The maximum is 500.
 5. **Stress-test the leader** by dropping its G scores one point.
-6. **Apply the tie-breaker** if the top two are within 10 percent.
-7. **Write the commitment statement** and share it with someone who will hold you to it.
+6. **Apply the tie-breaker** if the top two are then within 10 percent.
+7. **Write the commitment statement** and put the review date in your calendar.
 
 ## Worked Example
 
@@ -102,12 +102,12 @@ The commitment: holiday-let managers with 20 or more properties, review in five 
 
 ## Action Step
 
-Draw the matrix with your three most likely segments. Assign weights totalling 100, score each cell with an E or G, and total the columns. Then fill in the commitment statement with a review date and send it to one person who will ask you about it on that date.
+Draw the matrix with your three most likely segments. Assign weights totalling 100, score each cell with an E or G, and total the columns. Then fill in the commitment statement and add the review date to your calendar, with the parked segments listed in the entry.
 
 ## Quiz
 
 ### Q1. Your leading segment scores 410 and the runner-up 395. Lowering the leader's guessed scores by one point drops it to 380. What should you do?
-- [ ] Commit to the leader anyway, since it scored highest originally
+- [ ] Commit to the leader anyway, since it scored highest originally and the stress test is only a precaution against guesses
 - [ ] Switch immediately to the runner-up
 - [ ] Add more segments to the matrix
 - [x] Spend a short, fixed time turning the leader's heaviest-weighted guess into evidence, then decide
@@ -123,7 +123,7 @@ Draw the matrix with your three most likely segments. Assign weights totalling 1
 **Why:** The tie-breaker is speed to a first referenceable customer, since references are what make later sales in the segment easier.
 
 ### Q3. Two months into your commitment, a large enquiry arrives from a parked segment and asks for a tailored proposal. What does the commitment statement call for?
-- [ ] Drop the beachhead, since real demand has appeared elsewhere
+- [ ] Drop the beachhead, since a large enquiry is real demand and the matrix was partly built on guesses
 - [ ] Ignore the enquiry completely
 - [x] Reply politely, log it on the parking list, and weigh it at the review date
 - [ ] Write the tailored proposal but tell nobody

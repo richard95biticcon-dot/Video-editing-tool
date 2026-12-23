@@ -112,7 +112,7 @@ Write a one-year contact plan for a single buyer, cost it in cash and hours, and
 **Why:** Budget supports 100 buyers but hours support only 75. Capacity is the smaller figure, since you need both money and time for every buyer.
 
 ### Q2. Your niche has 600 buyers and your reach capacity is 180. What does the lesson recommend?
-- [ ] Reduce the plan to two encounters a year so everyone is covered
+- [ ] Reduce the plan to two encounters a year so that all 600 buyers are covered at least a little
 - [ ] Keep the niche and rely on paid impressions to fill the gap
 - [ ] Wait until your budget triples before starting
 - [x] Narrow the niche with an observable filter until it holds about 180 buyers
@@ -123,6 +123,6 @@ Write a one-year contact plan for a single buyer, cost it in cash and hours, and
 - [x] Shrink the niche or strengthen the encounters before spending more
 - [ ] Expand into an adjacent niche to find easier buyers
 - [ ] Stop measuring, since the number is only approximate
-- [ ] Double the budget across the same plan and list
+- [ ] Double the budget across the same plan and list, since two quarters is too short to judge
 
 **Why:** A flat shortlist rate says the reach is not turning into consideration, so the pond is too large or the encounters too weak. Expanding or spending more on the same plan would repeat the problem.

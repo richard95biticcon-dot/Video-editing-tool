@@ -52,7 +52,7 @@ Adding a door costs repetition that existing doors would otherwise receive. Deci
 
 | Coverage of current set | Depth on current set | Decision |
 | --- | --- | --- |
-| Low (well under half of occasions) | Any | **Add**, if a candidate passes the delivery gate |
+| Low (well under half of occasions) | Solid, or weak with budget for both | **Add**, if a candidate passes the delivery gate |
 | High | Weak (clearly behind a similar-sized rival) | **Deepen**: more reach and repetition on the same doors |
 | High | Solid | **Add one** if a candidate passes the gate; otherwise keep refreshing |
 | Low | Weak, and budget is small | **Deepen one common door first**, then add |
@@ -83,9 +83,9 @@ Add one at a time, and give it a year before judging.
 
 **Fixed layer:** the name, a coral-orange cap, a rising-sun mark, a dry and matter-of-fact voice, and the product itself, a broad-spectrum lotion.
 
-**Coverage.** From her long-list, the beach holiday accounts for roughly a quarter of sunscreen-buying occasions. Larger shares together sit in everyday situations: children's outdoor sport, daily commuting and walking, gardening and outdoor work. Coverage is low.
+**Coverage.** From the founder's long-list, the beach holiday accounts for roughly a quarter of sunscreen-buying occasions. Larger shares together sit in everyday situations: children's outdoor sport, daily commuting and walking, gardening and outdoor work. Coverage is low.
 
-**Depth.** In a check with 28 category buyers, 9 name Halden for the beach holiday, similar to another brand its size. Depth is acceptable.
+**Depth.** In a check with 28 category buyers, 9 name Halden for the beach holiday, similar to another brand its size. Depth is solid.
 
 The table says add. Two candidates go through the gate:
 
@@ -111,7 +111,7 @@ Draw two columns headed Fixed and Variable. Sort everything in your last five ex
 
 ### Q1. A bakery chain runs one campaign in pastel illustration with a playful voice for "weekend breakfast" and another in black-and-white photography with a formal voice for "office meeting catering." What is the problem?
 - [ ] It is using two entry points, which always blurs a brand
-- [x] It varied the fixed layer, so the two campaigns will not be recognised as one brand
+- [x] It varied the fixed layer between the campaigns
 - [ ] Office catering is too rare a situation to advertise
 - [ ] Nothing; each audience should get its own style
 
@@ -121,7 +121,7 @@ Draw two columns headed Fixed and Variable. Sort everything in your last five ex
 - [ ] Add two new entry points to find less contested ground
 - [ ] Rebrand, since the identity is clearly not working
 - [ ] Add one entry point and reassess in a year
-- [x] Deepen: put more reach and repetition behind the existing entry points
+- [x] Deepen the existing entry points
 
 **Why:** High coverage with weak depth means the doors are the right ones but the links are faint. More doors would spread repetition even thinner.
 

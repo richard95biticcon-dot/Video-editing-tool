@@ -74,15 +74,15 @@ By the last week the log is a draft table of contents ordered by what buyers act
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rahel is a former café manager who wants to teach independent café owners to control food cost. She has 340 newsletter subscribers and 60 contacts from her old job. She plans a five-week program called Margin Kitchen.
+*Hypothetical business; numbers are illustrative.* Rahel is a former flower-shop manager who wants to teach independent florists to control stem cost. She has 340 newsletter subscribers and 60 contacts from her old job. She plans a five-week program called Stem Margin.
 
-Each week will take her about six hours, so 30 hours in total. At a founding price of $350, the economic test gives a minimum of six buyers. The learning test gives five. Her minimum is six, her maximum twelve, and enrollment closes in seven days.
+Each week will take her about six hours, so 30 hours in total. She will accept $70 an hour, which means $2,100. At a founding price of $350, the economic test gives a minimum of six buyers. The learning test gives five. Her minimum is six, her maximum twelve, and enrollment closes in seven days.
 
 Her offer states that only the five session topics exist, that worksheets will be made during the program, that founders get the finished course free, and that under six buyers means a full refund within three days.
 
-On day seven she has eight buyers and proceeds. In week two the ask step shows that six of the eight cannot cost a recipe because supplier invoices arrive in inconsistent units. That was not in her outline. She spends the session building a unit-conversion sheet with them, and it becomes a full module in the final plan.
+On day seven she has eight buyers and proceeds. In week two the ask step shows that six of the eight cannot cost an arrangement because wholesalers sell stems in bunches of different sizes. That was not in her outline. She spends the session building a bunch-to-stem conversion sheet with them, and it becomes a full module in the final plan.
 
-At the end, her log holds 41 distinct questions, five worksheets and results from the six owners who finished costing their menus. Two gave permission to share their before-and-after numbers. Had only four people bought, she would have refunded them and learned, at no build cost, that the offer needed rethinking.
+At the end, her log holds 41 distinct questions, five worksheets and results from the six owners who finished costing their best-selling arrangements. Two gave permission to share their before-and-after numbers. Had only four people bought, she would have refunded them and learned, at no build cost, that the offer needed rethinking.
 
 ## Common Mistakes
 
@@ -115,7 +115,7 @@ Open a blank page and complete the four-statement template for an offer you have
 **Why:** Buyers must know what exists at purchase. Saying the product is built live sets accurate expectations and explains the founding terms.
 
 ### Q3. In week three, most of your cohort asks about a problem that is not in your outline. What is the best response?
-- [ ] Hold the outline and cover the problem in a later paid product
+- [ ] Hold the outline as planned and cover the new problem in a later paid product
 - [ ] Answer briefly by email and move on
 - [x] Teach to it in the session and add it to the log as a likely module
 - [ ] Survey the wider list before changing anything

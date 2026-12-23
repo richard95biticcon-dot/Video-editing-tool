@@ -120,13 +120,13 @@ Write down three candidate assets for your biggest coverage gap. Run each throug
 ### Q1. Eight months after launching a new sonic cue, your social team wants to open videos with the cue alone "to build intrigue." No recognition check has been run. What should you decide?
 - [ ] Approve it, since eight months is long enough
 - [ ] Approve it for half the videos as a test
-- [x] Decline: the cue stays paired with the name until a recognition check meets the graduation rule
-- [ ] Replace the cue with something more intriguing
+- [x] Decline: the cue stays paired with the name until it graduates
+- [ ] Replace the cue with something more intriguing that needs no name beside it
 
 **Why:** Time elapsed is not evidence of learning. An untrained asset shown alone teaches nothing and leaves the video unbranded for most viewers.
 
 ### Q2. A bakery is choosing between a wheat-sheaf icon and an unusual scalloped box edge in two set colors. Which gate most clearly separates them?
-- [x] Not a category cliche: wheat is used across bakeries, the scalloped edge is not
+- [x] Not a category cliche: wheat is everywhere in bakery
 - [ ] Cheap to repeat: icons cost more than boxes
 - [ ] Works across formats: icons cannot be used on packaging
 - [ ] None, they are equally suitable

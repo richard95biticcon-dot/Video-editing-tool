@@ -55,7 +55,7 @@ Any "no" means the opener is bait. Fix the opener downward or the body upward. B
 
 ### 3. Learn without see-more data
 
-Platforms generally do not report how many people expanded a post. You can still learn. Tag each post with its opener type and compare **engagement per impression** (reactions, comments, saves and sends divided by impressions) across types over a month. People are less likely to engage with a post they did not open, so a type that keeps scoring above your average is probably earning the expand.
+Platforms generally do not report how many people expanded a post. You can still learn. Tag each post with its opener type and compare **engagement per impression** (reactions, comments, saves and sends divided by impressions, the number of times the post was shown) across types over a month. People are less likely to engage with a post they did not open, so a type that keeps scoring above your average is probably earning the expand.
 
 ## How to Apply It
 
@@ -99,24 +99,24 @@ Take a post you plan to publish this week, or your most recent one. Write six op
 ## Quiz
 
 ### Q1. Your opener reads: "The email that won back 40 lapsed patients." The body gives five general tips on patient retention and never shows the email. What should you do?
-- [ ] Publish it, because the opener will earn more expands
+- [ ] Publish it as written, because a specific number in the opener will earn more expands than the tips would
 - [ ] Move the opener to the end of the post as a closing line
-- [x] Either add the email to the body or rewrite the opener to promise the five tips
+- [x] Add the email to the body, or rewrite the opener to promise the tips
 - [ ] Add a link to the email in the comments
 
 **Why:** The opener promises a specific thing the body does not contain, which fails the payoff test. The fix is to make the promise and the delivery match inside the post.
 
 ### Q2. After a month you have nine posts with question openers and one post with a scene opener. The scene post has the highest engagement per impression. What is the sound conclusion?
-- [ ] Scene openers work best, so use them for every post
-- [x] One post is not enough to judge; write several more scene openers before deciding
+- [ ] Scene openers work best for your audience, so use them for most posts next month
+- [x] One post is too few to judge; write more scene openers first
 - [ ] Question openers have failed and should be dropped
-- [ ] Engagement per impression cannot tell you anything about openers
+- [ ] Engagement per impression cannot tell you anything useful about opener types
 
 **Why:** A single post reflects its topic and timing as much as its opener type. You need several posts per type before the comparison means anything.
 
 ### Q3. Why write the body of the post before the opener?
 - [x] So the opener can only promise what the post already delivers
-- [ ] Because feeds rank posts by how long the body is
+- [ ] Because feeds rank a post by the length of its body, not by its opener
 - [ ] Because openers matter less than the body
 - [ ] So the opener can be as long as you like
 

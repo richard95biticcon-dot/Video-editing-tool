@@ -110,15 +110,15 @@ Take your next scheduled post, or your last published one. Number its sentences,
 
 ### Q2. You want to illustrate a point with a client result, and the story includes the client's company name and revenue. You have not asked their permission. What is the right move?
 - [ ] Publish it, since specific details make the post stronger
-- [x] Remove or neutralise the identifying details, or ask permission before posting
+- [x] Neutralise the identifying details, or ask permission first
 - [ ] Change the numbers slightly so it is not technically their data
 - [ ] Attribute the result to a different, well-known company
 
 **Why:** Specifics must be true and must not expose client details. Neutralising the identifiers or getting permission keeps the example usable; altering numbers or attributions makes it false.
 
 ### Q3. The swap test marks 9 of your 11 sentences, and you cannot find a true specific for most of them. What is the most likely problem?
-- [x] You do not yet have enough first-hand material on this topic and need to gather it before writing
-- [ ] The post is too short
+- [x] You lack first-hand material on the topic
+- [ ] The post is too short to leave room for specifics
 - [ ] Your audience prefers general advice
 - [ ] The swap test is too strict for social posts
 

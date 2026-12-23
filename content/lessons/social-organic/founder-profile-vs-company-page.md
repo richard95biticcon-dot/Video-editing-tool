@@ -114,24 +114,24 @@ Draw the posting matrix with your own content types down the side and your real 
 
 ### Q1. Your company closes a strong customer result. According to the matrix, how should it be shared?
 - [ ] Only on the founder's profile, since people follow people
-- [ ] As the same text on the page, the founder's profile and every employee's profile
-- [x] Full case story on the company page, with a shorter personal take from the founder and from the teammate who did the work
+- [ ] As the same approved text on the page, the founder's profile and every employee's profile, for consistency
+- [x] Full story on the page, with shorter personal takes from the founder and the teammate involved
 - [ ] Not at all until the company page has more followers
 
 **Why:** Facts live on the page and perspective lives on people. Each version adds a different angle instead of repeating the same words.
 
 ### Q2. The combined view shows that 95 percent of total reach has come from the founder for three months. What is the most useful response?
-- [ ] Have the founder post more often to raise the total
+- [ ] Have the founder post more often, to raise total reach across all the profiles
 - [ ] Close the company page to concentrate attention
 - [ ] Require every employee to reshare founder posts
-- [x] Establish a second voice with a subject of their own and a weekly slot
+- [x] Establish a second voice with their own subject
 
 **Why:** The problem is dependence on one person, not total volume. A second expert voice spreads the reach without forcing anyone to copy the founder.
 
 ### Q3. You want teammates to help announce a new feature. Which message to them fits the source-note approach?
 - [x] "Here is what shipped, the figures we can share and what is confidential. If you want to post, here are some angles. It is optional."
 - [ ] "Please reshare the company post by noon with this caption."
-- [ ] "Everyone must post about the release today; leadership is tracking it."
+- [ ] "Everyone must post about the release today, using the attached wording and hashtags. Leadership is tracking who takes part, and we will follow up with anyone who has not posted by Friday."
 - [ ] "Copy the founder's post to your own profile and change the first line."
 
 **Why:** A source note supplies facts and boundaries and leaves the wording and the choice to the person. Scripts and pressure produce identical posts that readers ignore.

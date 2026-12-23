@@ -67,7 +67,7 @@ If the rate falls below about six in ten, look at how the non-matching customers
 | Worse than the ICP segment | Your targeting has wandered | Fix the channels and messages bringing them in |
 | As well or better | The market is telling you something | Treat them as a challenger segment under the gap rule |
 
-Tracking is patchier than it used to be, and ad platforms often cannot tell you which segment a buyer belongs to. Do not rely on them for this. Record the segment yourself at the moment of sale, in your CRM or a spreadsheet, and ask every new customer how they heard of you.
+Tracking is patchier than it used to be, and ad platforms often cannot tell you which segment a buyer belongs to. Do not rely on them for this. Record the segment yourself at the moment of sale, in your customer database or a spreadsheet, and ask every new customer how they heard of you.
 
 ## How to Apply It
 
@@ -92,7 +92,7 @@ Third-quarter scorecard:
 | Time to close | 41 days | 12 days | 25 days |
 | Acquisition cost | $420 | $180 | $300 |
 | Retention | 62% | 68% | 40% |
-| Referral share | 10% | 35% | 0% |
+| Referral share | 11% | 40% | 0% |
 
 Construction has only eight decided deals, so it is set aside and will be combined with next quarter.
 
@@ -120,12 +120,12 @@ Take every deal you won or lost last quarter and add one column: segment. Count 
 - [ ] Re-rank immediately; the difference is large
 - [x] Combine it with further quarters until there are at least ten decided deals, then compare again
 - [ ] Ignore the segment permanently because it is small
-- [ ] Rewrite the ICP to include both segments equally
+- [ ] Rewrite the ICP to include both segments equally, since the new one has shown it can win deals at a far higher rate
 
 **Why:** Six deals fails the sample condition. The rule says to lengthen the period, not to act on a jumpy number or dismiss it.
 
 ### Q2. Your ICP match rate drops to 40 percent, and the off-ICP customers close slower, cost more to win and rarely refer. What is the right reading?
-- [ ] The ICP is out of date and should be rewritten around the new customers
+- [ ] The ICP is out of date and should be rewritten around the new customers, since they are now the majority
 - [ ] The scorecard is unreliable and should be abandoned
 - [ ] Nothing needs to change while revenue is growing
 - [x] Targeting has wandered, so fix the channels and messages attracting them

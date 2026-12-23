@@ -100,14 +100,14 @@ Take the challenge you are planning or have run. Write the promise in this form:
 - [ ] Add a prize draw for everyone who completes all seven days
 - [ ] Promote anyway, since a larger group will include more finishers
 - [x] Shrink or remove the tasks on the two overrunning days and re-test them
-- [ ] Extend the challenge to ten days so there is more room
+- [ ] Extend the challenge to ten days so each task has more room and nobody feels rushed
 
 **Why:** The pilot shows the scope exceeds the time budget. Cutting work fixes the cause; incentives and a larger audience leave the same oversized plan in place.
 
 ### Q2. Which of these is a rung on an outcome ladder rather than a topic?
 - [x] By the end of today you have a one-page budget with your five largest expenses filled in
 - [ ] Today we cover the principles of budgeting
-- [ ] Day 2: understanding where your money goes
+- [ ] Day 2: understanding where your money goes each month, and why most budgets fail by the third week
 - [ ] A deep look at expense categories
 
 **Why:** A rung names a finished thing the participant can point to. The other options describe subjects, which give no signal of being done.

@@ -117,7 +117,7 @@ Open your records and write down, for each of the last four quarters, new custom
 ## Quiz
 
 ### Q1. Acquisition cost in your niche has risen for two quarters. New-customer numbers are still growing and most niche buyers you ask have never heard of you. What is the best reading?
-- [ ] The niche is saturated; move to Ring 1
+- [ ] The niche is saturated, because cost has risen for two consecutive quarters; move to Ring 1
 - [ ] The product is failing; stop marketing
 - [x] Only one signal fired; refresh creative and offer, then recheck
 - [ ] Shift the whole budget to broad reach
@@ -128,7 +128,7 @@ Open your records and write down, for each of the last four quarters, new custom
 - [x] It is working by the measure it was set, so continue and consider raising its share
 - [ ] It is failing, because attributed sales are low
 - [ ] It should be merged into the targeted budget
-- [ ] It should be paused until tracking improves
+- [ ] It should be paused until tracking improves enough to attribute its sales directly to the campaign
 
 **Why:** Reach spend is judged by outside-niche share and brand signals, not direct attribution. Growth in outside-niche buyers is the result it exists to produce.
 

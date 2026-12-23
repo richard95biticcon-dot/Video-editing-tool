@@ -83,12 +83,12 @@ The contrast table:
 | --- | --- | --- | --- |
 | 15-40 staff | 6 | 5 | No |
 | One named office manager as contact | 6 | 1 | Yes |
-| Regulated profession (accounting, legal, dental) | 5 | 2 | Maybe |
+| Regulated profession (accounting, legal, dental) | 5 | 2 | Yes, narrowly |
 | Signed a 12-month agreement at the start | 6 | 2 | Yes |
 
 Headcount, the trait the owner believed in, appears in both groups and is dropped. A single empowered contact is the strongest separator.
 
-The survivor check catches something. Four of the five regulated firms were referred by the same accountant, so that trait may describe the referrer's network more than the market. It goes in as a hypothesis. Northgate will approach ten dental practices cold and see whether they behave like the top group before building a campaign around the sector.
+Regulated profession scrapes past the keep rule: five of seven is just over seven in ten, and two of seven is just under three in ten. The survivor check then catches something. Four of the five regulated firms were referred by the same accountant, so that trait may describe the referrer's network more than the market. It goes in as a hypothesis. Northgate will approach ten dental practices cold and see whether they behave like the top group before building a campaign around the sector.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ List your ten most recent customers in a spreadsheet and score each 1-5 on profi
 ## Quiz
 
 ### Q1. Six of your seven top customers are in the same city, and so are six of your seven bottom customers. What should you do with "city" as an ICP trait?
-- [ ] Make it a must-have because the top group shares it
+- [ ] Make it a must-have, because six of the seven best customers share it and that is well above the keep threshold
 - [x] Drop it, because it does not separate good customers from poor ones
 - [ ] Keep it as a hypothesis and test it with ads
 - [ ] Use it to exclude customers outside the city
@@ -113,7 +113,7 @@ List your ten most recent customers in a spreadsheet and score each 1-5 on profi
 **Why:** A trait present in both groups describes your whole customer base, not what makes a customer good. Only traits that differ between groups are useful.
 
 ### Q2. Your highest-revenue client scores 1 for ease and 2 for profit. How should that affect your ICP?
-- [ ] Not at all; revenue is what pays the bills
+- [ ] Not at all; revenue is what pays the bills, so the largest account should still anchor the profile
 - [ ] Raise prices for everyone to compensate
 - [ ] Remove the client from the analysis as an outlier
 - [x] Let the combined score place them, and do not model the profile on them

@@ -102,7 +102,7 @@ The skeleton headline becomes three versions, for example: "A complete camping k
 
 Festival-goers were cheapest to bring to the page, which would have won if the founder had judged on clicks. Families were the most expensive visitors and the cheapest deposits. Checking the rule: families have 14 signals, above the minimum of 10. Half of the runner-up's $33.33 is $16.67, and $21.43 is higher than that, so this is **too close to call** between families and festival-goers. Solo hikers are out.
 
-She reruns the top two at $600 each. Families come in at $19 per deposit, festival-goers at $44. That clears the rule. She refunds the hiker and festival deposits with a short note and emails the families a launch date.
+She reruns the top two at $600 each. Families produce 32 deposits, $18.75 each; festival-goers produce 14, $42.86 each. Half of $42.86 is $21.43, so families clear the rule. She refunds the hiker and festival deposits with a short note and emails the families a launch date.
 
 ## Common Mistakes
 
@@ -119,9 +119,9 @@ Write your offer skeleton using the template above, then write the headline and 
 ## Quiz
 
 ### Q1. Market A produced 300 visitors and 6 deposits for $250. Market B produced 120 visitors and 12 deposits for $250. Which conclusion fits the method?
-- [x] B leads on cost per committed signal and has enough signals, and its cost is half of A's, so B is a clear winner
+- [x] B is a clear winner: 12 signals, at half of A's cost per committed signal
 - [ ] A wins, because it attracted more than twice as many visitors for the same money
-- [ ] It is too close to call, because both markets spent the same budget
+- [ ] It is too close to call, because B's lead rests on only six more deposits from far fewer visitors
 - [ ] Neither result counts, because the visitor numbers were not equal
 
 **Why:** B costs about $20.83 per deposit against about $41.67 for A, with 12 signals. Both conditions of the clear-winner rule are met; visitor volume is not the metric.
@@ -129,7 +129,7 @@ Write your offer skeleton using the template above, then write the headline and 
 ### Q2. You want to raise response in your weakest market by offering it a lower price than the other two. What is the problem?
 - [ ] Lower prices always attract worse customers
 - [ ] Ad platforms penalise pages that show different prices
-- [ ] It makes the test more expensive to run
+- [ ] It makes the test more expensive to run, because the cheaper version needs more buyers to cover its ad spend
 - [x] You would no longer know whether any difference came from the market or from the price
 
 **Why:** The design works only because one thing varies. Change the price in one arm and the comparison between markets is lost.

@@ -108,14 +108,14 @@ Take ten entries from your long-list and score C for each using whatever evidenc
 ### Q1. A small accounting-software brand finds an entry point no competitor is linked to: "I have inherited a family trust and must file for it." It scores C 1, D 5, O 5. What should the brand do?
 - [ ] Make it the lead priority, because it is uncontested and the fit is perfect
 - [ ] Add it as the foothold entry point
-- [x] Leave it out of the priority set, because too few buyers are ever in that situation
+- [x] Leave it out: too few buyers are ever in that situation
 - [ ] Raise its commonness score to reflect how valuable those buyers are
 
 **Why:** The empty-room rule excludes any entry point with commonness below 3. Being unclaimed does not make a rare situation worth scarce repetition.
 
 ### Q2. Why does the rubric multiply the three factors rather than add them?
 - [ ] Multiplying produces bigger numbers that are easier to rank
-- [x] A very low score on any one factor should sink the entry point instead of being offset by the others
+- [x] A very low score on any one factor should sink the entry point
 - [ ] Addition would make every entry point score the same
 - [ ] Commonness needs to count three times as much as the other factors
 

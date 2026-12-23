@@ -130,7 +130,7 @@ Open your last five posts. For each, answer the four questions as if you had not
 ### Q3. You are choosing between two drafts on the same topic. Draft A is a relatable one-line observation. Draft B is a five-step checklist readers could use next week. Under the response ladder, why might B have the higher ceiling?
 - [x] It invites saves and sends, which take more effort than a reaction
 - [ ] Longer posts are always shown to more people
-- [ ] Checklists are a format the platforms have promised to favor
+- [ ] Checklists are a format the platforms have publicly promised to show to more people
 - [ ] One-line posts are never shown beyond followers
 
 **Why:** A usable reference gives people a reason to save or pass it on, which are higher rungs than the quick reaction a relatable line tends to earn.

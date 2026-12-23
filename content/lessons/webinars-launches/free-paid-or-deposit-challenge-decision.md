@@ -32,7 +32,7 @@ Two things are missing for a small operator: a way to decide whether this model 
 
 ### The three-question decision rule
 
-Answer in order and stop at the first match.
+Answer in order. A yes to question 1 ends it. A yes to question 2 means you charge; go on to question 3, which decides whether the charge is a flat fee or a deposit.
 
 | Question | If yes | Why |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ Deposits, refunds and promotional terms are regulated differently from country t
 1. **Describe your audience's warmth** in one line: share of expected registrants who already follow or have bought from you.
 2. **Write down your cost per registrant**, including zero if all traffic is your own.
 3. **State the show-up or completion rate the event needs** to work, both for participants and for sales.
-4. **Run the three questions** and note the first match.
+4. **Run the three questions** in order and note where you land.
 5. **If paid, set the fee** from what a registrant costs you to acquire and what feels trivial to a serious buyer.
 6. **If earn-it-back, fill in the template** and ask someone outside the business to explain when they would be refunded. Rewrite until they can.
 7. **Rehearse the refund.** Process one test payment and refund to confirm timing and the tracking method.
@@ -84,11 +84,11 @@ Deposits, refunds and promotional terms are regulated differently from country t
 
 Her facts: about 70% of likely registrants come from her newsletter, the rest from ads costing roughly $9 per registration. Her last free workshop had 310 registrants and 71 attendees, and most of those 71 watched rather than built. The session only helps people who do the build.
 
-Question 1: the audience is not mostly cold, and she is paying for part of it. No. Question 2: she is buying registrations. Yes, so paid is justified. She reads on, since question 3 also applies: the event depends on completion and the audience is warm. She chooses a $40 earn-it-back deposit.
+Question 1: the audience is not mostly cold, and she is paying for part of it. No. Question 2: she is buying registrations. Yes, so she will charge. Question 3: the event depends on completion and the audience is warm. Yes, so the charge is a $40 earn-it-back deposit.
 
 Her terms: refund in full for attending both sessions live for at least 45 minutes each and submitting a dashboard link through the form by Sunday at 20:00 Eastern. Checked by checkout email. Paid automatically within five working days, or $60 credit toward the cohort if the participant prefers.
 
-Ninety-two people register. Sixty-eight meet the criteria and are refunded or credited without asking. She keeps $960 from the 24 who did not, which roughly covers ads. More useful to her: 68 people now own a working dashboard, compared with a handful last time. She will compare earnings per registrant against the free run before deciding which model to keep.
+Ninety-two people register. Sixty-eight meet the criteria and are refunded or credited without asking. She keeps $960 from the 24 who did not. Her ad spend was about $250 (roughly 28 paid registrants at $9), and she had budgeted for it as if every deposit would be refunded, so the plan never relied on that money. More useful to her: 68 people now own a working dashboard, compared with a handful last time. She will compare earnings per registrant against the free run before deciding which model to keep.
 
 ## Common Mistakes
 

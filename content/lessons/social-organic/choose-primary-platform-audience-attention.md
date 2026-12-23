@@ -112,14 +112,14 @@ Send the two questions to five customers or prospects right now by text or email
 
 ### Q1. Your rubric totals are LinkedIn 23 and X 22. LinkedIn scored 3 on audience presence; X scored 5. Which do you commit to?
 - [ ] LinkedIn, because it has the higher total
-- [x] X, because the totals are within 2 points and it has the higher audience presence
+- [x] X, because the tie rule sends it to audience presence
 - [ ] Both, splitting the week evenly between them
-- [ ] Neither, until you can run a larger survey
+- [ ] Neither, until a larger customer survey separates the two totals more clearly
 
 **Why:** The tie rule sends a near-tie to the platform where buyers are more present, because that is the factor you cannot change through effort.
 
 ### Q2. Six weeks into your 90 days, a post gets almost no response and a peer's video does well on another platform. What does the commitment tell you to do?
-- [ ] Switch now, before more time is wasted
+- [ ] Switch now, before more of the 90 days is spent on the wrong platform
 - [ ] Add the other platform alongside the first
 - [ ] Pause posting until the review date
 - [x] Keep the cadence; neither event is a written switch criterion

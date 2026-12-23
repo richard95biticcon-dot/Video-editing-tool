@@ -79,7 +79,7 @@ Compare each against the median of your own last ten carousels, then read the pa
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Sill and Stem is a houseplant shop that posts care advice on Instagram. Its earlier carousel was titled "Repotting tips" and opened with two slides about the shop's love of plants. It reached 4,000 accounts and drew 28 saves and 9 sends: a save rate of 0.7 percent.
+*Hypothetical business; numbers are illustrative.* Potbound is a houseplant shop that posts care advice on Instagram. Its earlier carousel was titled "Repotting tips" and opened with two slides about the shop's love of plants. It reached 4,000 accounts and drew 28 saves and 9 sends: a save rate of 0.7 percent.
 
 The owner rebuilds it with the template.
 
@@ -90,7 +90,7 @@ The owner rebuilds it with the template.
 - **Recap:** a three-row checklist with a tick box beside each sign and the two-of-three rule beneath. Label: "Save this for spring."
 - **Action:** "Send this to the friend whose plant is outgrowing its pot."
 
-The new version reaches 4,300 accounts, with 120 saves and 41 sends: a save rate of 2.8 percent and a send rate close to 1 percent, against 0.2 percent before. Swipe depth shows most viewers reaching the recap. The next experiment is the cover alone, since reach barely moved.
+The new version reaches 4,300 accounts, with 120 saves and 41 sends: a save rate of 2.8 percent and a send rate close to 1 percent, against 0.2 percent before. Swipe depth shows most viewers reaching the recap. No row of the pattern table applies now. One carousel is not a median, so the owner keeps the template for the next few and compares each one against the running figure.
 
 ## Common Mistakes
 
@@ -115,17 +115,17 @@ Take a carousel you have published or a post you plan to turn into one. Write th
 **Why:** Viewers finishing shows the cover and support slides work. A low save rate at that point means the end gives them nothing to come back for.
 
 ### Q2. A colleague says that revealing the conclusion on slide two will stop people from swiping. What is the best response?
-- [x] A stated answer makes a relevant viewer want the reasons, so it gives them a motive to continue
+- [x] A stated answer makes a relevant viewer want the reasons
 - [ ] Agree, and move the conclusion to the final slide
 - [ ] Hide the conclusion in the caption instead
-- [ ] Put the conclusion on the cover and delete the support slides
+- [ ] Put the conclusion on the cover and delete the support slides, since the answer is what matters
 
 **Why:** In the pyramid structure, the answer raises a why or how that the following points resolve. Withholding it asks for patience the viewer has not agreed to give.
 
 ### Q3. Which cover best follows the template?
 - [ ] "Some thoughts on plant care"
 - [ ] "You have been doing this wrong the whole time"
-- [ ] "Our favorite tips, part four"
+- [ ] "Our favorite plant care tips for the season, part four"
 - [x] "Repot or wait? Three checks that take one minute"
 
 **Why:** It states the payoff and signals who it is for. The others are vague, or tease without saying what the viewer will get.

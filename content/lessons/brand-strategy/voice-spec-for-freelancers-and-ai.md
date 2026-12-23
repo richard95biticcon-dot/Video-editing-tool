@@ -129,11 +129,11 @@ Open your most recent published piece and one competitor's piece on the same sub
 
 ### Q1. Which of these belongs in the sentence-level rules of a voice spec?
 - [ ] "Sound approachable and human"
-- [x] "State the price before the benefits whenever a price exists"
+- [x] "No sentence over 20 words"
 - [ ] "Be engaging"
 - [ ] "Write like our founder would"
 
-**Why:** A rule must be checkable by reading the text. Whether the price comes before the benefits can be verified; the others require interpretation, which is where voices drift.
+**Why:** A rule must be checkable by reading the text. A word count can be verified; the others require interpretation, which is where voices drift.
 
 ### Q2. Your blind line-up result is two of six correct. What should you change?
 - [ ] The paragraph, by editing it until it sounds more like you

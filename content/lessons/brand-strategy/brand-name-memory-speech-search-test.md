@@ -84,7 +84,7 @@ SMILE qualities present (0-5):        __   (need 3 or more)
 SCRATCH flaws present (0-7):          __   (need 0)
 Say-aloud: typed correctly (of 5):    __   (need 4 or more)
 Search collision verdict:             ____ (same-category = out)
-One handle string everywhere? (Y/N):  __
+One handle string everywhere? (Y/N):  __   (need Y)
 Asset ideas in 5 minutes (0-3):       __   (need 3)
 ```
 
@@ -105,11 +105,11 @@ A name that fails a "need" line is out, however much the team likes it. Among th
 
 *Hypothetical business; details are illustrative and no claim is made about real availability.* Two founders are launching a non-alcoholic aperitif for people who want an evening drink without alcohol. Their shortlist has three names.
 
-**Dusk.** Suggestive, strong imagery, emotional. SCRATCH is clean. Say-aloud: five of five. Search collision: the first page is a dictionary definition and several large brands in other categories. Handles: taken everywhere, so each platform would need a different workaround. Out on two lines.
+**Dusk.** Suggestive, strong imagery, emotional. SCRATCH is clean. Say-aloud: five of five. Search collision: the first page is a dictionary definition and several large brands in other categories, which is risky but not a knockout. Handles: taken everywhere, so each platform would need a different workaround. Out on the handle line.
 
 **Sipp'd.** The team's favorite in the room. SCRATCH flags it at once as spelling-challenged. They test it anyway: one of five people types it correctly, and dictation writes "sipped" every time. Out.
 
-**Lantern Hour.** Suggestive of early evening, clear imagery, and it has legs: "light the hour" as a line, a lantern mark, cocktail names by the hour. Four SMILE qualities, no SCRATCH flaws. Say-aloud: five of five. Search: the two words together return nothing strong in their checks. Handles: the same string appears open on the platforms they plan to use. Asset ideas: a lantern silhouette on the cap, the sound of a match being struck at the start of videos, an amber glow as the brand color.
+**Lantern Hour.** Suggestive of early evening, clear imagery, a warm feeling, and it has legs: "light the hour" as a line, a lantern mark, cocktail names by the hour. Four SMILE qualities, no SCRATCH flaws. Say-aloud: five of five. Search: the two words together return nothing strong in their checks. Handles: the same string appears open on the platforms they plan to use. Asset ideas: a lantern silhouette on the cap, the sound of a match being struck at the start of videos, an amber glow as the brand color.
 
 Lantern Hour goes to a trademark attorney. The founders hold off on packaging until the answer comes back.
 
@@ -128,15 +128,15 @@ Take your current brand or product name, or your leading candidate. Call or voic
 ## Quiz
 
 ### Q1. A founder wants to call her accounting app "Ledger." It scores well on SMILE and everyone can spell it. What is the most important check before going further?
-- [ ] Whether the logo will look good in one color
+- [ ] Whether a logo built on the word will still look good in one color at small sizes
 - [ ] Whether the team likes it more than the alternatives
 - [ ] Whether it is short enough for an app icon
-- [x] Search collision, since an ordinary category word is likely to be owned by dictionary results and existing businesses
+- [x] Search collision, because it is an ordinary word in its own category
 
 **Why:** Common words pass the memory and speech tests easily and fail findability. A same-category collision is a knockout, and a dictionary collision means carrying a modifier everywhere.
 
 ### Q2. In the say-aloud test, two of five listeners type the name correctly. The team argues the spelling will be learned once people see the logo. What is the sound decision?
-- [ ] Keep the name and add a pronunciation guide to the website
+- [ ] Keep the name and add a pronunciation and spelling guide to the website
 - [x] Drop the name, because many first encounters are heard, not seen
 - [ ] Rerun the test with listeners who have already seen it written
 - [ ] Keep the name but buy the misspelled domains
