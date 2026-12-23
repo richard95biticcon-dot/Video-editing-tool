@@ -37,8 +37,12 @@ function profile() {
   return dir;
 }
 
-/** Root cannot use Chromium's sandbox (containers, CI images): the app's own hardening is what is under test. */
-const sandboxFlags = process.platform === 'linux' && process.getuid?.() === 0 ? ['--no-sandbox'] : [];
+/**
+ * Chromium's OS sandbox cannot start as root (containers) and is blocked on some CI images; pass --no-sandbox
+ * there, or set GUILD_DESKTOP_NO_SANDBOX=1. The app's own hardening is what is under test either way.
+ */
+const noSandbox = process.env.GUILD_DESKTOP_NO_SANDBOX === '1' || (process.platform === 'linux' && process.getuid?.() === 0);
+const sandboxFlags = noSandbox ? ['--no-sandbox'] : [];
 
 function launch(userData, ...flags) {
   return electron.launch({

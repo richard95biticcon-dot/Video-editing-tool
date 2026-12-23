@@ -80,10 +80,23 @@ jobs:
       - name: Build the product the app embeds
         run: npm run build
 
+      # Ubuntu runners restrict unprivileged user namespaces, which Chromium's sandbox needs.
+      - name: Allow the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       # Launches the real app: first run, the embedded server on a random loopback port, the sign-in screen,
       # window hardening, a second launch, and the hosted mode.
       - name: Smoke test
         run: xvfb-run -a npm run smoke -w @guild/desktop
+
+      - name: Keep the app's logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-smoke-logs
+          path: /tmp/guild-desktop-smoke-*/logs/
+          if-no-files-found: ignore
+          retention-days: 7
 
   image:
     name: Container image
