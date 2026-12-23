@@ -1,13 +1,13 @@
-import { changesIn, exactFps, hasResults, holdsWork, sequenceDuration, timelinesOf, whyNotBuilt, type AdVariant, type AdWorkspace, type Change, type Sequence } from '@cutroom/core';
+import { beatTimes, changesIn, exactFps, hasResults, holdsWork, sequenceDuration, timelinesOf, totalSeconds, whyNotBuilt, type AdVariant, type AdWorkspace, type Change, type Sequence } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
-import { Check, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Square, Trash2, TriangleAlert } from 'lucide-react';
+import { Check, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { openDub } from '../../../editor/dub/work';
 import { openShorter } from '../../../editor/shorter/ShorterDialog';
 import { openTable } from '../../../editor/table/TableDialog';
 import { expected, updateLabel } from '../../../editor/versions/update';
 import { openVersions } from '../../../editor/versions/VersionsDialog';
-import { useTableDrop } from '../../../kit';
+import { useTableDrop, Working } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { inOrder, shortNames } from '../../../lib/names';
 import { go, projectPath } from '../../../lib/router';
@@ -16,7 +16,7 @@ import { ReviewButton, useReviews } from '../../../review';
 import { toast, useApp } from '../../../state/app';
 import { getProject, run, runTogether, undo, useProject } from '../../../state/project';
 import { openExport } from '../../../state/view';
-import { Button, Dialog, Empty, IconButton, Menu, Segmented, Spinner, Tag, Tip, type MenuEntry } from '../../../ui';
+import { Button, Dialog, Empty, IconButton, Menu, Segmented, Tag, Tip, type MenuEntry } from '../../../ui';
 import { dueFor } from '../craft/due';
 import { judgePlan, LESSONS, familyName, familyOf, shapesFor } from '../craft/plan';
 import { buildAds, type Work } from '../flow';
@@ -127,7 +127,7 @@ function Planner({ ad, built }: { ad: AdWorkspace; built: AdVariant[] }) {
         <div>
           <fieldset>
             <legend>Scripts</legend>
-            {ad.scripts.map((s) => <Pick key={s.id} on={scriptIds.includes(s.id)} onChange={() => setScriptIds(toggled(scriptIds, s.id))} label={s.title}><span>{s.title}</span><small>{Math.round(s.seconds)} s</small></Pick>)}
+            {ad.scripts.map((s) => <Pick key={s.id} on={scriptIds.includes(s.id)} onChange={() => setScriptIds(toggled(scriptIds, s.id))} label={s.title}><span>{s.title}</span><small>{Math.round(totalSeconds(beatTimes(ad, project.assets, s, front[0] ?? null)))} s</small></Pick>)}
             {!ad.scripts.length && <p>There is no script yet. <button type="button" onClick={() => goTo('script')}>Write one</button></p>}
           </fieldset>
           <fieldset>
@@ -143,7 +143,7 @@ function Planner({ ad, built }: { ad: AdWorkspace; built: AdVariant[] }) {
       <div className={css.advice} data-tone={advice.tone}>
         {advice.tone === 'good' ? <Check size={15} /> : <Info size={15} />}
         <p><b>{advice.title}</b> {advice.text}{due.kept.length > 0 && <small>{keptLine(due.kept.length, due.kept.every((k) => k.known), beside)}</small>}</p>
-        {building && <span className={css.working}><Spinner size={12} />{building.label}<button type="button" onClick={building.stop}><Square size={9} fill="currentColor" />Stop</button></span>}
+        {building && <Working label={building.label} signal={building.signal} onStop={building.stop} />}
         <Tip label={reason ?? (old ? 'Those that are there get what is new, in their place. New ones become timelines of their own.' : 'Each one becomes a timeline that you can edit')}><span><Button variant="primary" disabled={!!reason} busy={!!building} onClick={() => void buildAds(work)}>{label}</Button></span></Tip>
       </div>
     </div>

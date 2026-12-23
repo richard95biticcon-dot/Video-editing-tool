@@ -1,21 +1,21 @@
-import type { AdScript, AdWorkspace } from '@cutroom/core';
+import { totalSeconds, type AdScript, type AdWorkspace } from '@cutroom/core';
 import { Clock, Copy, MoreHorizontal, Plus, RefreshCw, Sparkles, Trash2, Wand2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ClaudeButton, useClaudePrice } from '../../../kit';
+import { plural } from '../../../lib/format';
 import { openSettings } from '../../../state/app';
-import { run, useProject } from '../../../state/project';
+import { run } from '../../../state/project';
 import { Button, IconButton, Menu, Tip } from '../../../ui';
 import { concernsIn } from '../craft/check';
-import { fitStructures, lengthsOf, paceOf, structureOf, wordBudget } from '../craft/script';
-import { beatTimes, totalSeconds } from '../craft/timing';
-import { countWords } from '../craft/wording';
+import { fitStructures, lengthsOf, paceOf, planOf, structureOf } from '../craft/script';
+import { fitTo, wordFit } from '../craft/timing';
 import { fitTimes, scriptAngle, scriptPrice, versionsPrice, writeNewScript } from '../flow';
 import { BeatBar } from '../parts/BeatBar';
 import { EditText, typing } from '../parts/EditText';
 import { contextFor, goTo, oneStep, openMaker, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { BeatRow } from './BeatRow';
 import { ScriptMaker, Working } from './ScriptMaker';
-import { frontHook, ScriptPanel, useFront } from './ScriptPanel';
+import { ScriptPanel, useTimes } from './ScriptPanel';
 import css from './script.module.css';
 
 export function ScriptStep() {
@@ -77,9 +77,7 @@ export function ScriptTabs({ script, onAdd }: { script: AdScript; onAdd?: () => 
 }
 
 function Editor({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
-  const assets = useProject((p) => p.assets);
   const cardId = useOpen((s) => s.cardId);
-  const { hookId } = useFront();
   const writing = useDoing((s) => s.script);
   const claude = useClaude();
   const beat = script.beats.find((b) => b.id === cardId) ?? script.beats[0]!;
@@ -87,17 +85,17 @@ function Editor({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const pace = paceOf(ad.voice.speed);
   const hooks = pickedHooks(ad).length;
   const concerns = useMemo(() => concernsIn(script, ad.product, ad.platforms, pace), [script, ad.product, ad.platforms, pace]);
-  const times = useMemo(() => beatTimes(ad, assets, script, frontHook(ad.hooks, hookId)), [ad, assets, script, hookId]);
+  const times = useTimes(script);
   const [playing, setPlaying] = useState<string | null>(null);
   const onTime = useCallback((seconds: number) => setPlaying(times.find((t) => seconds >= t.start && seconds < t.start + t.seconds)?.id ?? null), [times]);
   useEffect(() => void document.querySelector(`[data-beat="${cardId}"]`)?.scrollIntoView({ block: 'nearest' }), [cardId]);
-  const words = script.beats.reduce((n, b) => n + countWords(b.vo), 0);
+  const { words, room, over } = wordFit(times, pace);
   const total = totalSeconds(times);
   const structure = structureOf(script.structureId, ad.structures);
   const target = lengthsOf(structure).reduce((best, l) => (Math.abs(l - total) < Math.abs(best - total) ? l : best), 30);
+  const fitted = Math.abs(total - target) > 0.4 ? fitTo(script.beats, times, target, pace) : [];
   const copy = () => {
-    const beats = script.beats.map(({ role, name, vo, overlay, visual, shotId, seconds, source }) => ({ role, name, vo, overlay, visual, shotId, seconds, source }));
-    const made = run('add_script', { title: `${script.title}, copy`, structureId: script.structureId, angleId: script.angleId, beats }, oneStep('Copy a script'));
+    const made = run('add_script', { title: `${script.title}, copy`, structureId: script.structureId, angleId: script.angleId, beats: script.beats.map(planOf) }, oneStep('Copy a script'));
     if (made) setOpen({ scriptId: made.output.scriptId, cardId: null });
   };
   return (
@@ -112,15 +110,17 @@ function Editor({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
           <EditText bare single label="Name of the script" value={script.title} {...typing(`title ${script.id}`, (title) => [{ name: 'set_script', input: { scriptId: script.id, title } }])} />
           <p>
             <b>{total.toFixed(1)} s</b>
-            <Tip label={`At ${pace.toFixed(1)} words a second, with some of the time left to the picture`}><span data-over={words > wordBudget(total, pace) * 1.12 || undefined}>{words} of {wordBudget(total, pace)} words</span></Tip>
+            {room === null
+              ? <Tip label="Every line is recorded, and takes as long as its recording"><span>{plural(words, 'word')}</span></Tip>
+              : <Tip label={`At ${pace.toFixed(1)} words a second, with some of the time left to the picture${times.some((t) => t.recorded) ? '. Lines that are recorded fit as they are' : ''}`}><span data-over={over || undefined}>{words} of {room} words</span></Tip>}
             {structure && <Tip label={structure.summary}><span>{structure.name}</span></Tip>}
-            {Math.abs(total - target) > 0.4 && <button type="button" onClick={() => fitTimes(script, target)}><Clock size={11} />Fit to {target} s</button>}
+            {fitted.length > 0 && <button type="button" onClick={() => fitTimes(script, fitted)}><Clock size={11} />Fit to {target} s</button>}
           </p>
           <BeatBar beats={script.beats.map((b, i) => ({ id: b.id, role: b.role, name: b.name, seconds: times[i]!.seconds }))} openId={beat.id} playingId={playing} onOpen={(id) => setOpen({ cardId: id })} />
         </div>
         <div className={css.columns} aria-hidden><span>Beat</span><span>Voice</span><span>Text on screen</span><span>What we see</span></div>
         <ol className={css.beats}>
-          {script.beats.map((b, i) => <BeatRow key={b.id} script={script} beat={b} index={i} pace={pace} open={b === beat} playing={playing === b.id} hooks={i === 0 ? hooks : 0} concerns={concerns.filter((c) => c.beatId === b.id)} price={price} />)}
+          {script.beats.map((b, i) => <BeatRow key={b.id} script={script} beat={b} time={times[i]!} index={i} pace={pace} open={b === beat} playing={playing === b.id} hooks={i === 0 ? hooks : 0} concerns={concerns.filter((c) => c.beatId === b.id)} price={price} />)}
         </ol>
       </section>
       <ScriptPanel script={script} beat={beat} concerns={concerns} times={times} onTime={onTime} />

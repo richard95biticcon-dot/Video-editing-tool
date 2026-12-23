@@ -240,6 +240,6 @@
   font-weight: 500;
 }
 .wait {
+  min-width: 0;
   margin-right: auto;
-  color: var(--text-3);
 }

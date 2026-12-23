@@ -3,11 +3,11 @@ import { numbered, type Asset, type AssetRole, type Feed } from '@cutroom/core';
 import { create } from 'zustand';
 import { openTimelines, timelineIn } from '../foreign/store';
 import { api, ApiFailure } from '../lib/api';
-import { plural } from '../lib/format';
+import { list, plural } from '../lib/format';
 import { notesIn, openArrivals } from '../notes/store';
 import { isPack } from '../pack/open';
 import { showError, toast, useApp } from './app';
-import { getProject, importAssets, useProjectStore } from './project';
+import { fetchTranscript, getProject, importAssets, oldWords, useProjectStore } from './project';
 
 export interface Upload {
   id: number;
@@ -42,6 +42,8 @@ export interface PickedFile {
 interface ImportOptions {
   role?: AssetRole;
   binId?: string | null;
+  /** The recording that a transcript belongs to when it comes alone and none has the name of its file. */
+  wordsFor?: string | undefined;
 }
 
 /** Files every operating system scatters into folders. */
@@ -63,13 +65,40 @@ function pump(): void {
 
 const bare = (name: string): string => name.replace(/\.[^.]+$/, '');
 /** "bottle cutout" for the first try, "bottle cutout 2" for the next: side by side, files of one name cannot be told apart. */
-export const cutoutName = ({ name }: Pick<Asset, 'name'>): string => numbered(`${bare(name)} cutout`, Object.values(getProject().assets).map((a) => ({ name: bare(a.name) })));
+export const cutoutName = ({ name }: Pick<Asset, 'name'>): string => numbered(`${bare(name)} cutout`, Object.values(getProject().assets).filter((a) => a.status !== 'error').map((a) => ({ name: bare(a.name) })));
+
+const isTranscript = (name: string): boolean => /\.(srt|vtt)$/i.test(name);
+
+/** Says to which recording a transcript went. The file itself is not in the library, so it would seem to have disappeared. `then` is what there was before. */
+async function tellWords(given: { file: string; asset: Asset }[], then: Parameters<typeof oldWords>[1]): Promise<void> {
+  const [first, ...more] = given;
+  if (!first) return;
+  const back = oldWords(given.map((g) => g.asset.id), then);
+  const options = { tone: 'ok', ...(back ? { action: back, life: 12_000 } : {}) } as const;
+  if (more.length) {
+    toast(`${given.length} transcripts belong to their recordings now.`, options);
+    return;
+  }
+  const { words } = await fetchTranscript(first.asset.id);
+  const speakers = [...new Set(words.flatMap((w) => w.speaker ?? []))];
+  toast(`"${first.file}" is the transcript of "${first.asset.name}" now.`, { ...options, detail: `${plural(words.length, 'word')}${speakers.length ? `, said by ${list(speakers)}` : ''}.` });
+}
+
+/** Takes a transcript that somebody has already, for this recording. */
+export async function giveTranscript(assetId: string, file: File): Promise<void> {
+  const { id } = getProject();
+  const then = useProjectStore.getState();
+  const { asset } = await api.giveTranscript(id, assetId, file);
+  if (useProjectStore.getState().project?.id === id) await tellWords([{ file: file.name, asset }], then);
+}
 
 /** Uploads files and resolves with the new media, in the order given. Files that could not be read are reported, not thrown. */
-export async function importFiles(files: PickedFile[], options: ImportOptions = {}): Promise<Asset[]> {
+export async function importFiles(files: PickedFile[], { wordsFor, ...options }: ImportOptions = {}): Promise<Asset[]> {
   const projectId = getProject().id;
+  const then = useProjectStore.getState();
   const wanted = files.filter(({ file, path }) => !JUNK.test(file.name) && !path?.split('/').some((part) => JUNK.test(part)));
   const skipped: { name: string; reason: string }[] = [];
+  const given: { file: string; asset: Asset }[] = [];
   const results = await Promise.all(
     wanted.map(({ file, path }) => new Promise<Asset[]>((resolve) => {
       const id = nextId++;
@@ -103,10 +132,13 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
             resolve([]);
             return;
           }
-          const result = await api.upload(projectId, file, file.name, {
+          const words = isTranscript(file.name);
+          let result = await api.upload(projectId, file, file.name, {
             ...options, ...(path ? { path } : {}), signal: abort.signal,
             onProgress: (progress) => patch(id, { progress }),
           });
+          if (words && wordsFor && wanted.length === 1 && !result.assets.length) result = { assets: [(await api.giveTranscript(projectId, wordsFor, file)).asset], bins: [], skipped: [] };
+          if (words) given.push(...result.assets.map((asset) => ({ file: file.name, asset })));
           if (useProjectStore.getState().project?.id === projectId) importAssets(result.assets, result.bins);
           skipped.push(...result.skipped);
           drop(id);
@@ -144,6 +176,7 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
     const [first] = skipped;
     toast(skipped.length === 1 ? `"${first!.name}" was left out.` : `${plural(skipped.length, 'file')} left out.`, { detail: skipped.every((s) => s.reason === first!.reason) ? first!.reason : skipped.slice(0, 4).map((s) => s.name).join(', '), life: 9000 });
   }
+  if (useProjectStore.getState().project?.id === projectId) void tellWords(given, then).catch(showError);
   return results.flat();
 }
 
@@ -246,7 +279,10 @@ export async function pickAndImport(options: ImportOptions & { folder?: boolean;
 
 /** Timelines of other programs. */
 export const TIMELINE_TYPES = '.xml,.fcpxml,.otio,.edl';
-export const MEDIA_TYPES = `video/*,audio/*,image/*,.mkv,.mov,.mxf,.avi,.webm,.cube,.srt,.vtt,.ttf,.otf,.woff2,${TIMELINE_TYPES}`;
+/** Transcripts with a time for every line. */
+export const TRANSCRIPT_TYPES = '.srt,.vtt';
+export const RECORDING_TYPES = `video/*,audio/*,.mkv,.mov,.mxf,.avi,.webm,${TRANSCRIPT_TYPES}`;
+export const MEDIA_TYPES = `${RECORDING_TYPES},image/*,.cube,.ttf,.otf,.woff2,${TIMELINE_TYPES}`;
 
 export function reportImport(error: unknown): void {
   showError(error, 'The import did not finish.');

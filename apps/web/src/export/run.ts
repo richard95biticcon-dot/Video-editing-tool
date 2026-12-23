@@ -4,7 +4,7 @@ import { api, mediaUrl } from '../lib/api';
 import { FrameLine } from '../lib/frameLine';
 import { HAND } from '../lib/hand';
 import { fontsBeside } from '../state/fonts';
-import type { Work } from '../state/tasks';
+import { shortWork, waitsFor, type Work } from '../state/tasks';
 import { onlyFor, readOrder, type KeptOrder } from './order';
 import { cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Format, type Quality } from './settings';
 
@@ -96,17 +96,25 @@ export async function draw({ job: { id }, request, kept, ...there }: ExportLeft,
     if (!noPicture) return progress(null, WRITING);
     const [before, all] = [kept * every, stretch.to - stretch.from];
     const started = performance.now();
-    let index = 0;
-    let shown = 0;
-    progress((before / all) * FRAMES_SHARE, kept ? `Carrying on at frame ${before + 1} of ${all}` : 'Drawing the first frame');
+    let [index, shown, share, rested] = [0, 0, (before / all) * FRAMES_SHARE, 0];
+    const letPass = async (): Promise<void> => {
+      const since = performance.now();
+      for (let first; (first = shortWork()) && !signal.aborted; await first.done) progress(share, waitsFor([first.title]));
+      rested += performance.now() - since;
+    };
+    progress(share, kept ? `Carrying on at frame ${before + 1} of ${all}` : 'Drawing the first frame');
     await engine.exportFrames({ ...base, from: stretch.from + before, width: request.width, height: request.height, transport: request.transport, bitrate: Math.round(request.width * request.height * exactFps(project.sequences[sequenceId]!.fps) ** 0.75 * BROWSER_BITS[settings.quality]), onProgress: (done, total) => {
       const now = performance.now();
       if (now - shown < SHOW_MS && done < total) return;
       shown = now;
-      progress(((before + done) / all) * FRAMES_SHARE, done < total ? `${left(started, done, total)}Frame ${before + done} of ${all}` : WRITING);
-    } }, { write: (chunk) => (index++ % every ? Promise.resolve() : line.write(chunk)) });
+      share = ((before + done) / all) * FRAMES_SHARE;
+      progress(share, done < total ? `${left(started + rested, done, total)}Frame ${before + done} of ${all}` : WRITING);
+    } }, { write: async (chunk) => {
+      if (index++ % every === 0) await line.write(chunk);
+      await letPass();
+    } });
     await line.end();
-    if (!kept) tell({ took: (performance.now() - started) / 1000 });
+    if (!kept) tell({ took: (performance.now() - started - rested) / 1000 });
   } catch (error) {
     if (!signal.aborted) await new Promise((resolve) => setTimeout(resolve, NOTICED_MS));
     signal.throwIfAborted();

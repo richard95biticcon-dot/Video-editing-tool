@@ -126,7 +126,7 @@ export function Making({ job, children }: { job: Job; children?: ReactNode }) {
   const queued = job.status === 'queued';
   return (
     <div className={css.making}>
-      <p><span>{queued ? 'Waiting for its turn' : (job.message ?? 'Being made')}</span>{!queued && job.progress !== null && <b>{Math.round(job.progress * 100)}%</b>}</p>
+      <p><span>{job.message ?? (queued ? 'Waiting for its turn' : 'Being made')}</span>{!queued && job.progress !== null && <b>{Math.round(job.progress * 100)}%</b>}</p>
       <Progress value={queued ? 0 : job.progress} tone="ai" />
       <div>
         <Button size="sm" onClick={() => void cancelJob(job.id).catch(showError)}>Cancel</Button>

@@ -138,11 +138,11 @@ export function asRival(typed: string): string | null {
 }
 export const isPlural = (thing: string): boolean => PAIRS.test(thing);
 
-/** "Home cooks" as the templates want them: several people, in lowercase. Null when it does not name people. */
+/** "Home cooks" as the templates want them: several people, in lowercase. Null when it does not name people. "People who sit at a desk all day" may take longer to say. */
 export function asPeople(typed: string): string | null {
   const text = tidy(typed).replace(/^(?:the|for|all|our)\s+/i, '').split(/\s[–—-]\s|[,(:;]/)[0]!.trim();
-  if (!text || text.split(' ').length > 6) return null;
   const people = lower(text);
+  if (!text || text.split(' ').length > (/^(?:anyone|everyone|people|those)\s(?:who|with|that)\b/.test(people) ? 10 : 6)) return null;
   if (/^(?:anyone|everyone|people)\b/.test(people)) return people.replace(/^(?:anyone|everyone)/, 'people').replace(/\bwho (\w+)/, (_, verb: string) => `who ${{ is: 'are', has: 'have', does: 'do' }[verb] ?? verbOf(verb) ?? verb}`);
   return /[^s]s\b|\b(?:people|parents|men|women|children|folks)\b/.test(people) ? people : null;
 }

@@ -116,7 +116,7 @@ function WhoDialog({ assetId, first }: { assetId: string; first: string | null }
         </>
       ) : looking ? (
         <div className={css.waiting} role="status">
-          <p>{job?.status === 'queued' ? 'Waiting for its turn' : (job?.message ?? 'Looking at the recording')}</p>
+          <p>{job?.message ?? (job?.status === 'queued' ? 'Waiting for its turn' : 'Looking at the recording')}</p>
           <Progress value={job?.status === 'running' ? job.progress : null} tone="ai" />
           <small>Only the parts that say the most are looked at, in this browser and for free. You can close this: it goes on.</small>
         </div>

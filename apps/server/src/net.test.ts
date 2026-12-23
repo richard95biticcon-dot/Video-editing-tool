@@ -133,7 +133,7 @@ describe('limits', () => {
     });
     const fetcher = open({ 'a.example': '127.0.0.1' }, 'a.example');
     await expect((await fetcher(`http://a.example:${port}/`)).bytes()).rejects.toMatchObject({ code: 'unreachable' });
-    await expect(fetcher('http://nowhere.example/')).rejects.toMatchObject({ code: 'unreachable', message: 'nowhere.example does not exist.' });
+    await expect(fetcher('http://nowhere.example/')).rejects.toMatchObject({ code: 'unreachable', message: 'nowhere.example was not found.' });
     const stop = new AbortController();
     stop.abort();
     await expect(fetcher(`http://a.example:${port}/`, { signal: stop.signal })).rejects.toMatchObject({ name: 'AbortError' });

@@ -212,6 +212,7 @@ export interface ShelfUse {
 // PUT    /api/projects/:id/assets/:assetId/faces   FaceTrack -> { asset }     located in the browser
 // GET    /api/projects/:id/assets/:assetId/transcript -> Transcript
 // PUT    /api/projects/:id/assets/:assetId/transcript   Transcript -> { asset }
+// POST   /api/projects/:id/assets/:assetId/transcript   raw .srt or .vtt -> { asset }   for this recording, whatever the file is called
 // POST   /api/projects/:id/assets/:assetId/retry -> { asset }            runs the import steps again
 // POST   /api/projects/:id/assets/:assetId/relink { path } -> { asset }  a linked file lies somewhere else now. What is known about it stays
 // POST   /api/projects/:id/assets/:assetId/cutout?name=   raw mp4 body   a grayscale H.264 matte made in the browser, same
@@ -472,6 +473,8 @@ export interface ModelInfo {
   needsPrompt: boolean;
   /** The prompt is what will be said, word for word. True for every voiceover model and for presenters that read a text. */
   script?: boolean;
+  /** Tells the voices of several people in a recording apart. */
+  voicesApart?: boolean;
   inputs: { required: ModelInput[]; optional: ModelInput[]; maxReferences?: number };
   limits?: {
     /** Characters. */
@@ -643,6 +646,8 @@ export interface ProviderStatus {
   /** Where the key came from. Keys themselves never leave the server. */
   source: 'saved' | 'environment' | 'login' | null;
   last4: string | null;
+  /** The company turned this key down when it was last used. */
+  refused?: boolean;
 }
 
 export interface Settings {

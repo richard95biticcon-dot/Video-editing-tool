@@ -36,6 +36,14 @@ it('writes every structure without leaving a slot open, whatever is known', () =
   }
 });
 
+it('shows a customer where one is quoted, and the product behind the terms of the shop', () => {
+  const proof = (product: Product) => write('problem-demo-proof-cta', product).find((b) => b.role === 'proof')!;
+  expect(proof(pan)).toMatchObject({ shotId: 'customer-testimonial', source: 'footage' });
+  expect(proof({ ...pan, proof: pan.proof.slice(1) })).toMatchObject({ vo: 'Free returns for 100 days. It says so on the page.', shotId: 'product-hero', source: 'product', visual: expect.stringContaining('label facing the lens') as string });
+  // This one is a customer's story from the first word to the last.
+  expect(write('testimonial', { ...pan, proof: [] }).some((b) => b.shotId === 'customer-testimonial')).toBe(true);
+});
+
 it('uses the facts it has, and claims nothing when it has none', () => {
   expect(spoken(write('problem-demo-proof-cta', pan))).toBe('Hook. Most people have the nonstick pan and just put up with eggs sticking to the pan. This is the Halden pan. It\'s half the weight of cast iron. It heats evenly. "My eggs slide right off after a week." That\'s a real review, word for word. Try it at home. Free returns for 100 days.');
   expect(spoken(write('problem-demo-proof-cta', { ...emptyProduct(), name: 'Halden pan' }))).not.toMatch(/review|return|\$|%/);

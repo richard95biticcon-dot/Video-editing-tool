@@ -4,20 +4,13 @@ import { useMemo, useState } from 'react';
 import { Button, Dialog, Input, Tip } from '../../../ui';
 import { STAGES } from '../craft/angles';
 import { missingSlots } from '../craft/facts';
+import { FACTS } from '../craft/fields';
 import { fillLine, valuesFor } from '../craft/hooks';
 import { conditionOf, FAMILY_NAMES, PATTERNS, ruleOfPattern, suits } from '../craft/patterns';
 import { sameLine } from '../craft/wording';
 import { addHooks } from '../flow';
 import { contextFor, goToField, oneStep, pickedAngles, setOpen, useAd, useOpen } from '../state';
 import css from './hooks.module.css';
-
-/** What each fact is called, and where on the product page it is kept. */
-const FACTS: Record<string, { name: string; field: string }> = {
-  pain: { name: 'a problem they have', field: 'audiences' }, outcome: { name: 'what they want', field: 'audiences' }, audience: { name: 'who it is for', field: 'audiences' }, language: { name: 'their own words', field: 'audiences' },
-  competitor: { name: 'what they use instead', field: 'competitors' }, objection: { name: 'a doubt', field: 'objections' }, price: { name: 'the price', field: 'price' }, offer: { name: 'an offer', field: 'offer' },
-  ingredient: { name: 'what it is made of', field: 'features' }, benefit: { name: 'a benefit', field: 'benefits' }, guarantee: { name: 'a guarantee', field: 'proof' }, quote: { name: 'a review', field: 'proof' },
-  rating: { name: 'a rating', field: 'proof' }, reviews: { name: 'the number of reviews', field: 'proof' }, number: { name: 'a real number', field: 'proof' }, time: { name: 'how long it takes', field: 'features' }, product: { name: 'the name', field: 'name' },
-};
 
 /** The whole craft behind the hooks: every pattern, why it works, when it does not, and what it would say about this product. */
 export function PatternLibrary({ onClose }: { onClose: () => void }) {

@@ -1,29 +1,28 @@
 import type { Asset, Feed } from '@cutroom/core';
-import { Film as FilmIcon, Link, Pause, Play, Upload, Video } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { Link, Pause, Play, Upload, Video } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { addLines, isLink } from '../../editor/panels/media/actions';
 import { Episodes } from '../../editor/panels/media/Episodes';
-import { placeText } from '../../editor/panels/transcript/text';
+import { isRunning, useLastTry } from '../../editor/panels/transcript/Listening';
 import { Thumb, useDrop } from '../../kit';
 import { bytes, cx, plural } from '../../lib/format';
-import { dragPointer } from '../../lib/pointer';
 import { openRecorder } from '../../record';
 import { showError, toast } from '../../state/app';
 import { getProject, run, useProject } from '../../state/project';
-import { pickAndImport, reportImport } from '../../state/uploads';
+import { pickAndImport, RECORDING_TYPES, reportImport } from '../../state/uploads';
 import { Button, Empty, IconButton, Input, Popover } from '../../ui';
-import { Film, Needle, useWidth } from './Film';
-import { rangesOf } from './moments';
+import { Overview } from './Overview';
 import { seekStage, toggleStage, useStage } from './playback';
 import { RunningWords, SourcePlayer, StageTime } from './SourcePlayer';
 import { AboutCard, WordsCard } from './SourceWords';
 import css from './source.module.css';
-import { canClip, setClips, useLines, useSource, useSpoken } from './state';
+import { canClip, goTo, setClips, sourceOf, useLines, useSource, useSpoken } from './state';
 import { SpeakersCard } from './WhoSpeaks';
 
 /** Seconds. */
 const LONG = 60;
-const ACCEPT = 'video/*,audio/*,.mkv,.mov,.mxf,.avi,.webm';
+/** The recording that a transcript with a name of its own is meant for: the one that is open, as long as it has no words. */
+const wordless = (source: Asset | undefined): string | undefined => (source && !source.hasTranscript ? source.id : undefined);
 
 function use(assetId: string): void {
   if (getProject().clip.sourceAssetId === assetId) return;
@@ -32,7 +31,7 @@ function use(assetId: string): void {
   setClips({ chosen: null });
 }
 const recordOne = (): void => void openRecorder({ title: 'Record', kept: ({ files }) => use((files.camera ?? files.screen)!.id) });
-const upload = (): void => void pickAndImport({ accept: ACCEPT, multiple: true }).then((made) => made[0] && use(made[0].id)).catch(reportImport);
+const upload = (): void => void pickAndImport({ accept: RECORDING_TYPES, multiple: true, wordsFor: wordless(sourceOf(getProject())) }).then((made) => made[0] && use(made[0].id)).catch(reportImport);
 
 export function SourceStep() {
   const [feed, setFeed] = useState<Feed | null>(null);
@@ -52,7 +51,7 @@ function Recordings({ onFeed }: { onFeed: (feed: Feed) => void }) {
   // Everything too short to hold several clips: b-roll, music, voiceovers.
   const long = files.filter((a) => a.id === source?.id || a.duration >= LONG || (a.duration === 0 && a.status !== 'error'));
   const shown = showAll ? files : long;
-  const { over, target } = useDrop({ kinds: ['video', 'audio'], onAssets: ([id]) => id && use(id) });
+  const { over, target } = useDrop({ kinds: ['video', 'audio'], onAssets: ([id]) => id && use(id), wordsFor: wordless(source) });
   if (!files.length) {
     return (
       <div className={cx(css.drop, over && css.over)} {...target}>
@@ -61,7 +60,7 @@ function Recordings({ onFeed }: { onFeed: (feed: Feed) => void }) {
           title="Start with a long video"
           actions={<><Button variant="primary" size="lg" icon={<Upload size={15} />} onClick={upload}>Choose a file</Button><LinkButton large onFeed={onFeed} /><Button size="lg" icon={<Video size={15} />} onClick={recordOne}>Record</Button></>}
         >
-          Drop a podcast, talk, stream, interview or webinar here. Sound-only recordings work too. Very long files are best linked: they stay where they are and nothing is copied. An episode of a podcast can come from the web page of the show.
+          Drop a podcast, talk, stream, interview or webinar here. Sound-only recordings work too. Very long files are best linked: they stay where they are and nothing is copied. An episode of a podcast can come from the web page of the show. A transcript you have (.srt, .vtt) can come along.
         </Empty>
       </div>
     );
@@ -83,7 +82,8 @@ function Recordings({ onFeed }: { onFeed: (feed: Feed) => void }) {
 
 function File({ asset, on }: { asset: Asset; on: boolean }) {
   const found = useProject((p) => p.clip.candidates.reduce((n, c) => n + +(c.assetId === asset.id && c.status !== 'rejected'), 0));
-  const state = asset.status === 'error' ? 'Could not be read' : asset.status === 'offline' ? 'File missing' : asset.duration === 0 ? 'Being read' : found ? plural(found, 'moment') : asset.hasTranscript ? 'Words are ready' : 'No words yet';
+  const listening = isRunning(useLastTry([asset]));
+  const state = asset.status === 'error' ? 'Could not be read' : asset.status === 'offline' ? 'File missing' : asset.duration === 0 ? 'Being read' : listening ? 'Getting the words' : found ? plural(found, 'moment') : asset.hasTranscript ? 'Words are ready' : 'No words yet';
   return (
     <button type="button" className={css.file} aria-current={on || undefined} onClick={() => use(asset.id)}>
       <Thumb asset={asset} scrub={false} className={css.thumb} />
@@ -151,7 +151,10 @@ function Recording({ asset }: { asset: Asset }) {
           <h2 title={asset.linkedPath ?? asset.name}>{facts}</h2>
         </div>
         <Overview asset={asset} />
-        <div className={css.now}>{lines && words && <RunningWords lines={lines} words={words} />}</div>
+        <div className={css.now}>
+          {lines && words ? <RunningWords lines={lines} words={words} />
+            : !asset.hasTranscript && asset.duration > 0 && <p className={css.hand}>Moments can also be <button type="button" onClick={() => goTo('moments')}>marked by hand</button>, without any words.</p>}
+        </div>
       </section>
       <aside className={css.side}>
         <WordsCard asset={asset} words={words} />
@@ -159,42 +162,5 @@ function Recording({ asset }: { asset: Asset }) {
         <AboutCard />
       </aside>
     </>
-  );
-}
-
-/** The whole recording at a glance, with the moments that were found in it. */
-function Overview({ asset }: { asset: Asset }) {
-  const candidates = useProject((p) => p.clip.candidates);
-  const time = useStage((s) => Math.round(s.time));
-  const box = useRef<HTMLDivElement>(null);
-  const width = useWidth(box);
-  if (!asset.duration) return <div ref={box} className={css.overview} style={{ height: 78 }}><Empty icon={<FilmIcon size={18} />} title="The file is still being read." /></div>;
-  const seek = (clientX: number) => seekStage(Math.min(1, Math.max(0, (clientX - box.current!.getBoundingClientRect().left) / width)) * asset.duration);
-  return (
-    <div
-      ref={box}
-      className={css.overview}
-      role="slider"
-      tabIndex={0}
-      aria-label="Place in the recording"
-      aria-valuemin={0}
-      aria-valuemax={Math.round(asset.duration)}
-      aria-valuenow={time}
-      onPointerDown={(e) => {
-        if (e.button !== 0) return;
-        seek(e.clientX);
-        dragPointer(e, { move: ({ x }) => seek(x) });
-      }}
-      onKeyDown={(e) => {
-        const by = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
-        if (!by) return;
-        e.preventDefault();
-        seekStage(Math.min(asset.duration, useStage.getState().time + by));
-      }}
-    >
-      <Film asset={asset} from={0} to={asset.duration} width={width} film={48} wave={30} />
-      {candidates.filter((c) => c.assetId === asset.id && c.status !== 'rejected').flatMap((c) => rangesOf(c).slice(-1)).map((r) => <b key={r.start} style={{ left: `${(r.start / asset.duration) * 100}%`, width: `${((r.end - r.start) / asset.duration) * 100}%` }} title={`${placeText(r.start)} to ${placeText(r.end)}`} />)}
-      {width > 0 && <Needle from={0} to={asset.duration} width={width} />}
-    </div>
   );
 }

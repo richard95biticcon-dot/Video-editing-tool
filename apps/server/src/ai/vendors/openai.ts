@@ -109,7 +109,7 @@ export const openai: Vendor = {
       id: 'openai/whisper-1', provider: 'openai', capability: 'transcribe', name: 'Whisper', tier: 'fast', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] },
       about: 'Works, but does not tell speakers apart, and OpenAI switches it off on 26 February 2027. ElevenLabs and Google are better choices.',
       params: [LANGUAGE], vocabulary: true,
-      price: { unit: 'minute', usd: 0.006, note: 'reported by users; OpenAI no longer lists it' }, pieceSeconds: 1500,
+      price: { unit: 'minute', usd: 0.006, note: 'as reported by users; OpenAI no longer lists it' }, pieceSeconds: 1500,
       async listen(task, file) {
         const fields: FormField[] = [['model', 'whisper-1'], ['response_format', 'verbose_json'], ['timestamp_granularities[]', 'word'], ['file', { path: file.path, type: file.mime }]];
         const language = languageOf(task.params);

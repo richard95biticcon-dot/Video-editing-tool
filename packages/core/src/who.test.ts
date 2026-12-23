@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { FaceBox } from './types';
-import { tellingParts, whoIsWho, type Pointed } from './who';
+import { listenerFirst, tellingParts, whoIsWho, type Pointed } from './who';
 
 const EVERY = 0.2;
 type Place = [x: number, y: number, w: number, h: number];
@@ -129,6 +129,38 @@ describe('whose face it is', () => {
     expect(who.faceAt({ t: 58, x: 0.1, y: 0.5 })).toBeNull();
     // The picture that shows everybody.
     expect(who.angles[0]!.at).toBeLessThan(50);
+  });
+});
+
+describe('who is seen when a clip begins', () => {
+  const opens = (start: number, end: number, shots = TALK, pointed: Pointed[] = []) => {
+    const { asset, words } = film(shots);
+    return listenerFirst(whoIsWho(asset, words, pointed), words, { start, end });
+  };
+
+  it('is told when that is somebody who only listens, until the camera changes or they begin to speak', () => {
+    // Tom has the last word of a shot of Maya, and goes on in the next one.
+    expect(opens(25, 38)).toEqual({ seen: ['Maya'], speaks: 'Tom', until: 26 });
+    // Maya asks while Tom is seen, and he answers in the same shot.
+    const asked: Shot[] = [...TALK, { to: 70, faces: HIM, says: [['Maya', 4], ['Tom', 10]] }];
+    expect(opens(56, 70, asked)).toEqual({ seen: ['Tom'], speaks: 'Maya', until: 60 });
+    expect(opens(56, 59, asked)).toEqual({ seen: ['Tom'], speaks: 'Maya', until: 59 });
+  });
+
+  it('is nothing to talk about when whoever speaks is there, or comes at once', () => {
+    expect(opens(10, 30)).toBeNull();
+    expect(opens(3, 12)).toBeNull();
+    expect(opens(25.5, 38)).toBeNull();
+    // A clip that begins a frame before the camera changes begins with the shot after it.
+    expect(opens(25.98, 38)).toBeNull();
+  });
+
+  it('is not claimed where the faces are only likely, or not known', () => {
+    const three = TALK.map((s) => (s.faces === WIDE ? { ...s, faces: [...WIDE, [0.9, 0.6, 0.06, 0.11] as Place] } : s));
+    expect(opens(0, 9, [{ to: 60, faces: HIM, says: [['Maya', 30], ['Tom', 30]] }])).toBeNull();
+    expect(opens(1, 9, three)).toBeNull();
+    const { asset, words } = film(TALK);
+    expect(listenerFirst(whoIsWho({ ...asset, faces: { interval: EVERY, samples: [] } }, words), words, { start: 25, end: 38 })).toBeNull();
   });
 });
 

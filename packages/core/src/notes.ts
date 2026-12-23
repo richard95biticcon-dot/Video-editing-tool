@@ -161,14 +161,16 @@ export function stretchIn(place: (frame: number) => Place, at: number, duration:
   return { at: first.at, duration: stop > first.at ? stop - first.at : duration };
 }
 
-const looks = ({ id, start, duration, of, sourceIn = 0, speed = 1, reversed = false }: Trace): string => [id, start, duration, of, sourceIn, speed, reversed].join();
+/** What a clip shows up to a frame. How long it goes on after that makes no difference, unless its speed is spread over all of it. */
+const looks = ({ id, start, duration, of, sourceIn = 0, speed = 1, reversed = false, ramp }: Trace, to: number): string =>
+  [id, start, ramp ? duration : Math.min(duration, to - start), of, sourceIn, speed, reversed].join();
 
 /** Whether the clips somebody watched are still the same ones at the same times. Colours, texts and sound are not looked at. */
 export function sameCut(then: Footprint, now: Pick<Sequence, 'tracks' | 'fps'>): boolean {
   const { clips } = footprintOf(now, then.from, then.to);
-  const known = new Set(then.clips.map(looks));
+  const known = new Set(then.clips.map((t) => looks(t, then.to)));
   const longer = sequenceDuration(now) > then.to && then.clips.every((t) => end(t) <= then.to);
-  return then.fps === now.fps && !longer && clips.length === then.clips.length && clips.every((t) => known.has(looks(t)));
+  return then.fps === now.fps && !longer && clips.length === then.clips.length && clips.every((t) => known.has(looks(t, then.to)));
 }
 
 export const remarksOf = (seq: Pick<Sequence, 'markers'>): Marker[] => seq.markers.filter((m) => m.feedback);

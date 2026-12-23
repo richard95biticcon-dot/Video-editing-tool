@@ -59,9 +59,16 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
   say('Getting ready');
   try {
     const { recipe } = getProject().clip;
+    let unheard = '';
     if (recipe.captions || recipe.removeFillers) {
       say('Listening to the recording');
-      if (!(await ensureTranscripts(assetIds, { signal: control.signal }))) return;
+      try {
+        if (!(await ensureTranscripts(assetIds, { signal: control.signal, quiet: 'also failures' }))) return;
+      } catch (error) {
+        control.signal.throwIfAborted();
+        // The clips are worth having without words, too. They can be made again once there are some.
+        if ((error as Error).name !== 'AbortError') unheard = (error as Error).message;
+      }
     }
     if (assetIds.some((id) => getProject().assets[id]?.hasVideo && !getProject().assets[id]!.scenes)) {
       say('Finding where the camera changes');
@@ -83,7 +90,7 @@ export async function makeClips(candidateIds: string[]): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, 30));
     const { output, notes } = run('build_clips', { candidateIds: chosen.map((c) => c.id) }, { strict: true });
     goTo('review');
-    const missing = shortfalls(notes);
+    const missing = [unheard, ...shortfalls(notes)].filter(Boolean);
     toast(`${plural(output.sequences.length, 'clip')} made.`, { tone: missing.length ? 'info' : 'ok', ...(missing.length ? { detail: missing.join(' ') } : {}) });
   } catch (error) {
     showError(error);

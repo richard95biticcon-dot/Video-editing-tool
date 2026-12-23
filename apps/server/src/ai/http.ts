@@ -164,6 +164,8 @@ export interface HttpOptions {
   /** Added to every address, for a vendor that wants its key there. */
   query?: Query;
   redact(text: string): string;
+  /** Told when the vendor turned the key down, or took it for something that costs money. Free questions prove little: some are answered without a key. */
+  judged?(good: boolean): void;
   signal?: AbortSignal;
 }
 
@@ -250,7 +252,10 @@ export class VendorHttp {
       let wait = 1000 * 3 ** (attempt - 1);
       try {
         const reply = await exchange(out);
-        if (reply.ok) return reply;
+        if (reply.ok) {
+          this.options.judged?.(true);
+          return reply;
+        }
         if (reply.status >= 500) throw outcomeUnknown(this.site, `${this.site.name} broke off with an error (${reply.status}) while taking the request`, replays);
         if (reply.status === 409 && replays) throw outcomeUnknown(this.site, `${this.site.name} is still busy with the first attempt`, replays);
         const problem = this.problem(reply);
@@ -283,8 +288,8 @@ export class VendorHttp {
   /** The error to show for something the vendor reported in its answer rather than through the HTTP status. */
   failure(body: unknown, fallback: Trouble = 'other'): VendorError {
     const { code, text } = readProblem(body);
-    const trouble = troubleOf(0, code, text);
-    return vendorError(this.site, trouble === 'other' ? fallback : trouble, this.options.redact(text || code));
+    const found = troubleOf(0, code, text);
+    return this.refusal(found === 'other' ? fallback : found, text || code);
   }
 
   /** For an answer that looks fine and has nothing in it, which is how some vendors turn a request down. */
@@ -310,7 +315,12 @@ export class VendorHttp {
       // Some answer in plain text, and a proxy in between answers with a web page.
     }
     const { code, text } = readProblem(body);
-    return vendorError(this.site, troubleOf(reply.status, code, text), this.options.redact(text), reply.status);
+    return this.refusal(troubleOf(reply.status, code, text), text, reply.status);
+  }
+
+  private refusal(trouble: Trouble, said: string, status?: number): VendorError {
+    if (trouble === 'key') this.options.judged?.(false);
+    return vendorError(this.site, trouble, this.options.redact(said), status);
   }
 
   private outgoing(path: string, { query, headers, method = 'GET', ...rest }: Call): Outgoing {

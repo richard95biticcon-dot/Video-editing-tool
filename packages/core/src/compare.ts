@@ -87,6 +87,8 @@ export interface Comparison {
   became: Map<string, string[]>;
   /** The clips over and under the story that stand where they belong now, by their earlier id. */
   inPlace: ReadonlySet<string>;
+  /** By their earlier id, from which frame to which the clips over and under the story would run had nothing changed but the story. */
+  pushed: ReadonlyMap<string, readonly [number, number]>;
   /** Music of today that ends when the video does. */
   tails: string[];
 }
@@ -375,7 +377,7 @@ class Comparer {
   /** The clips of the story that are in both, by family, and those of them that kept their order. */
   private readonly shown = new Map<Family, Shown[]>();
   private kept = new Set<Shown>();
-  private readonly pushed: ReadonlyMap<string, number>;
+  private readonly pushed: ReadonlyMap<string, Range>;
   private readonly inPlace = new Set<string>();
   private readonly tails: string[] = [];
   /** Scenes that were compared already. */
@@ -396,15 +398,15 @@ class Comparer {
     this.pushed = this.makingRoom();
   }
 
-  /** Where everything would be had only the story changed. Over a track that is kept closed, things push one another aside. */
-  private makingRoom(): Map<string, number> {
-    if (!this.now.closedUp || !this.thenMain || !this.nowMain) return new Map();
+  /** From where to where everything would be had only the story changed. Things get longer and shorter with their shots, and push one another aside. */
+  private makingRoom(): Map<string, Range> {
+    if (!this.thenMain || !this.nowMain) return new Map();
     const both = this.families.filter(({ was, is }) => was.length && is.length);
     const [left, earlier] = [new Set(both.flatMap(({ was }) => idsOf(was))), new Map(both.map(({ was, is }) => [is[0]!.clip.id, was[0]!.clip.id]))];
     const story = this.nowMain.clips.map((c) => ({ ...c, id: earlier.get(c.id) ?? c.id }));
-    const seq = { ...this.then, tracks: this.then.tracks.map((t) => ({ ...t, clips: t === this.thenMain ? story : t.clips.filter((c) => left.has(c.id)).map((c) => ({ ...c })) })) };
-    goAlong(seq, this.then, () => true, { captions: true });
-    return new Map(allClips(seq).map(({ clip }) => [clip.id, clip.start]));
+    const seq = { ...this.then, tracks: this.then.tracks.map((t) => ({ ...t, clips: t === this.thenMain ? story : t.clips.filter((c) => left.has(c.id)).map((c) => (c.caption ? { ...c } : clone(c))) })) };
+    goAlong(seq, this.then, () => true, { assets: this.project.assets, gaps: !this.now.closedUp, captions: true });
+    return new Map(allClips(seq).map(({ clip }) => [clip.id, spanOf(clip)]));
   }
 
   run(): Comparison {
@@ -419,7 +421,7 @@ class Comparer {
     const rank = (d: Difference) => [d.now.at, d.then.at] as const;
     const differences = this.out.map(({ difference }) => difference).sort((a, b) => rank(a)[0] - rank(b)[0] || rank(a)[1] - rank(b)[1]);
     const seconds = (seq: Sequence) => sequenceDuration(seq) / exactFps(seq.fps);
-    return { differences: [...whole, ...differences], carried: this.carried, length: { then: seconds(this.then), now: seconds(this.now) }, became: this.became, inPlace: this.inPlace, tails: this.tails };
+    return { differences: [...whole, ...differences], carried: this.carried, length: { then: seconds(this.then), now: seconds(this.now) }, became: this.became, inPlace: this.inPlace, pushed: this.pushed, tails: this.tails };
   }
 
   private seconds(frames: number): string {
@@ -643,8 +645,9 @@ class Comparer {
     const at = this.place(then.at).at;
     const last = this.place(then.at + then.duration - 1);
     // It stayed where it was, it went along with the story as it is, or the story was cut below it and it was cut as well.
-    const room = this.pushed.get(was[0]!.clip.id) ?? at;
-    const wanted: Range[] = [spanIn(then), [at, at + then.duration], [at, last.at + (last.gone ? 0 : 1)], [room, room + then.duration]];
+    const room = this.pushed.get(was[0]!.clip.id) ?? [at, at + then.duration];
+    const wanted: Range[] = [spanIn(then), [at, at + then.duration], [at, last.at + (last.gone ? 0 : 1)], room];
+    const fits = is.length === 1 && now.at === room[0] && now.at + now.duration === room[1];
     const off = ([from, to]: Range) => Math.abs(now.at - from) + Math.abs(now.at + now.duration - to);
     const [start, end] = wanted.reduce((best, next) => (off(next) < off(best) ? next : best));
     const near = was[0]!.clip.caption ? exactFps(this.fps) / 4 : 1;
@@ -657,13 +660,13 @@ class Comparer {
       if (tails && from.at + from.duration === then.at + then.duration) return false;
       const hole = this.holeAround(this.lost, from);
       if (hole) this.wentWith(hole, family);
-      return !hole;
+      return !hole && !fits;
     });
     if (!film) for (const hole of this.lost) {
       const shared = common(hole.span, spanIn(then));
       if (shared && durationOf(was) - durationOf(is) >= shared) this.wentWith(hole, family);
     }
-    const more = (film ? this.parts(is, was, MORE) : []).filter(({ from }) => !tails || from.at + from.duration !== now.at + now.duration);
+    const more = (film && !fits ? this.parts(is, was, MORE) : []).filter(({ from }) => !tails || from.at + from.duration !== now.at + now.duration);
     const said: string[] = [];
     // An insert into the story opens the clips over it as well.
     const holes = is.slice(1).map(({ clip }, i): Range => [clipEnd(is[i]!.clip), clip.start]).filter((hole) => hole[1] > hole[0] && !this.gained.some(({ span }) => common(span, hole) >= Math.max(hole[1] - hole[0], span[1] - span[0]) * 0.9));

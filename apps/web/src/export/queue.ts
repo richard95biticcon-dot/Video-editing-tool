@@ -80,7 +80,7 @@ function learn(request: ExportLeft['request'], settings: ExportSettings, { sizeB
 // ---------------------------------------------------------------------------------------------------------------------
 // Making files
 
-/** Puts files in the queue. One is made after the other. */
+/** Puts files in the queue. Films are made one after the other, and what takes a moment goes beside them. */
 export function startExports(wishes: Wish[]): void {
   const project = getProject();
   for (const wish of wishes) {
@@ -109,9 +109,9 @@ function openProject(projectId: string): Project {
   return project;
 }
 
-/** Puts one file in the line of this window. */
+/** Puts one file in the line of this window. What it writes alone takes a moment. */
 function begin(wish: Wish, fileName: string, make: (id: string, work: Work) => Promise<Made>, more: Partial<Entry> = {}): string {
-  const { jobId: id, done } = runTask({ title: fileName, kind: 'export' }, async (work): Promise<void> => {
+  const { jobId: id, done } = runTask({ title: fileName, kind: 'export', long: byServer({ settings: wish.settings, ...tools() }) }, async (work): Promise<void> => {
     change(id, { made: await make(id, work) });
   });
   // The reason is shown in the list.

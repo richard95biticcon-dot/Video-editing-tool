@@ -12,7 +12,7 @@ import { getProject, getSequence, run, select, useProject, useProjectStore, useS
 import { currentFrame } from '../../state/transport';
 import { setView, useView, type Tool } from '../../state/view';
 import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
-import { addMarker, addTransition, remove, split, toggleClosedUp, zoomToFit } from '../actions';
+import { addMarker, addTransition, deleteTimeline, remove, split, toggleClosedUp, zoomToFit } from '../actions';
 import { findOnTimeline } from '../goTo';
 import { dubLabel, openDub } from '../dub/work';
 import { openShorter } from '../shorter/ShorterDialog';
@@ -101,7 +101,8 @@ export function sequenceEntries(): MenuEntry[] {
     inside.length > 0 && { label: 'Put another one in here', items: inside.slice(0, 30).map((s) => ({ label: s.name, run: () => putIn(s.id) })) },
     all.length > 1 && { label: updateLabel(others), run: () => openVersions(seq.id) },
     { label: 'What changed', run: () => openCompare() },
-    { label: `Delete "${seq.name}"`, tone: 'danger', disabled: all.length === 1, why: 'A project needs one timeline at least.', run: () => void run('delete_sequence', { sequenceId: seq.id }) },
+    'line',
+    { label: `Delete "${seq.name}"`, tone: 'danger', disabled: all.length === 1, why: 'A project needs one timeline at least.', run: () => deleteTimeline(seq.id) },
   ];
 }
 

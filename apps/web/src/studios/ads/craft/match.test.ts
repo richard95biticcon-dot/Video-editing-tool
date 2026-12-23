@@ -1,7 +1,7 @@
-import type { Asset, Transcripts } from '@cutroom/core';
+import type { Asset, Project, Transcripts } from '@cutroom/core';
 import { SHOTS } from '@cutroom/core/marketing';
 import { expect, it } from 'vitest';
-import { fillPictures, matchFootage, sourceOf, type Library, type Wanted } from './match';
+import { backdropsAtTheEnd, fillPictures, matchFootage, sourceOf, type Library, type Wanted } from './match';
 
 const asset = (id: string, over: Partial<Asset>): Asset => ({ id, kind: 'video', name: id, status: 'ready', duration: 20, tags: [], description: '', role: null, hasTranscript: false, ...over }) as Asset;
 const library = (...assets: Asset[]): Library => ({ assets: Object.fromEntries(assets.map((a) => [a.id, a])), ad: { product: { name: 'Halden bottle', imageAssetIds: [] } } });
@@ -76,6 +76,18 @@ it('goes by what the AI was asked to show, not by the light and the lens', () =>
   const project = library(asset('made', { name: 'The usual way', kind: 'image', role: 'broll', ai } as Partial<Asset>));
   expect(matchFootage(wanted({ visual: 'A phone in a kitchen, natural light' }), project, {})).toEqual([]);
   expect(matchFootage(wanted({ visual: 'A cup on a desk' }), project, {})[0]!.reason).toBe('Shows: cup, desk');
+  // The server keeps the whole wish as the description. What somebody saw in it counts.
+  const about = (description: string) => matchFootage(wanted({ visual: 'A phone in a kitchen, natural light' }), library({ ...project.assets.made!, description }), {}).length;
+  expect([about(ai.prompt), about('A cup on a sunny desk. One frame filmed on a…'), about('A cup next to a phone in the kitchen')]).toEqual([0, 0, 1]);
+});
+
+it('keeps the product out of the problem, unless the card asks for it', () => {
+  const ai = { capability: 'edit-image', prompt: 'The Halden bottle in a warm kitchen', sourceAssetIds: ['front'] };
+  const project: Library = { ...bottle(), assets: { ...bottle().assets, ...library(asset('scene', { name: 'Scene', kind: 'image', role: 'broll', ai } as Partial<Asset>), asset('film', { name: 'kitchen b-roll', role: 'broll' })).assets } };
+  const found = (role: 'problem' | 'demo', visual: string) => matchFootage(wanted({ role, visual }), project, {}).map((m) => m.asset.id);
+  expect(found('problem', 'A plastic bottle in a warm kitchen')).toEqual(['film']);
+  expect(found('problem', 'The Halden bottle next to a plastic one in a warm kitchen')).toContain('scene');
+  expect(found('demo', 'A plastic bottle in a warm kitchen')).toContain('scene');
 });
 
 it('offers somebody who speaks to the camera only for the line that is spoken', () => {
@@ -94,4 +106,11 @@ it('knows the shots it names', async () => {
   const { SHOT_WORDS } = await import('./match');
   const ids = new Set(SHOTS.map((s) => s.id));
   expect(Object.keys(SHOT_WORDS).filter((id) => !ids.has(id))).toEqual([]);
+});
+
+it('finds the closing cards that still show what stood behind the product', () => {
+  const { assets, ad } = bottle();
+  const beats = (...cards: [role: string, assetId: string | null][]) => cards.map(([role, assetId], i) => ({ id: `${role}${i}`, role, assetId }));
+  const scripts = [{ id: 'a', beats: beats(['demo', 'front'], ['offer', 'good'], ['cta', 'front']) }, { id: 'b', beats: beats(['offer', 'tilted'], ['cta', null]) }];
+  expect(backdropsAtTheEnd({ assets, ad: { ...ad, scripts } } as unknown as Project)).toEqual([{ scriptId: 'a', beatId: 'cta2' }, { scriptId: 'b', beatId: 'offer0' }]);
 });

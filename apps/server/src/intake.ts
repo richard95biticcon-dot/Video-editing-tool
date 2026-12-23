@@ -1,5 +1,5 @@
 /** The ways media gets into a project: uploads, folders, links to files on this computer, addresses on the web and cut-outs. */
-import { fileStem, isId, makeAsset, makeId, TIMELINE_FILES, timelineFormat, timelineName, type Asset, type AssetRole, type Bin, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
+import { clockTime, fileStem, isId, makeAsset, makeId, TIMELINE_FILES, timelineFormat, timelineName, type Asset, type AssetRole, type Bin, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
 import { mkdir, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join } from 'node:path';
@@ -19,7 +19,7 @@ import type { Paths } from './paths';
 import { measure, probe } from './probe';
 import type { Projects } from './projects';
 import { openLink } from './sharing';
-import { decodeText, sniff } from './sniff';
+import { decodeText, readTranscript, sniff } from './sniff';
 
 export interface Arrival {
   name: string;
@@ -317,7 +317,7 @@ export class Intake {
       const coming = [...this.arriving].find((a) => a.projectId === projectId && names.includes(a.stem));
       await (coming ? coming.done : wait(50));
     }
-    if (media) return only([await this.media.setTranscript(projectId, media.asset.id, { assetId: media.asset.id, language: 'und', provider: 'file', words: toWords(cues) })]);
+    if (media) return only([await this.keepWords(projectId, media.asset.id, cues)]);
     const waiting = { projectId, stem: names.at(-1)!, cues };
     this.subtitles.add(waiting);
     setTimeout(() => this.subtitles.delete(waiting), SUBTITLES_KEEP_MS).unref();
@@ -328,7 +328,28 @@ export class Intake {
     const found = asset.hasAudio && [...this.subtitles].find((s) => s.projectId === projectId && s.stem === stem(asset.name));
     if (!found) return null;
     this.subtitles.delete(found);
-    return this.media.setTranscript(projectId, asset.id, { assetId: asset.id, language: 'und', provider: 'file', words: toWords(found.cues) });
+    return this.keepWords(projectId, asset.id, found.cues);
+  }
+
+  /** A transcript that somebody has already, for this recording, whatever the file is called. */
+  async transcript(projectId: string, assetId: string, body: Readable): Promise<Asset> {
+    const { asset: { name, duration } } = await this.library.find(projectId, assetId);
+    const temp = await this.incoming(projectId);
+    try {
+      await receive(body, temp);
+      const cues = await readTranscript(temp);
+      const last = cues.at(-1)!.start;
+      if (duration && last > duration + 1) throw new ServerError('unsupported', `This transcript goes on until ${clockTime(last, 0)}, but "${name}" ends at ${clockTime(duration, 0)}.`, 'It seems to belong to another recording, or to a longer version of this one.', 422);
+      return await this.keepWords(projectId, assetId, cues);
+    } finally {
+      await rm(temp, { force: true });
+    }
+  }
+
+  private keepWords(projectId: string, assetId: string, cues: Cue[]): Promise<Asset> {
+    const words = cues.flatMap(({ text, start, end, speaker }): TranscriptWord[] =>
+      estimateWords(text, end - start).map((w) => ({ ...w, start: start + w.start, end: start + w.end, ...(speaker ? { speaker } : {}) })));
+    return this.media.setTranscript(projectId, assetId, { assetId, language: 'und', provider: 'file', words });
   }
 
   // -------------------------------------------------------------------------------------------------------------------
@@ -356,8 +377,6 @@ export class Intake {
 }
 
 const isSubtitleName = (name: string): boolean => /\.(srt|vtt)$/i.test(name);
-
-const toWords = (cues: Cue[]): TranscriptWord[] => cues.flatMap((cue) => estimateWords(cue.text, cue.end - cue.start).map((w) => ({ ...w, start: cue.start + w.start, end: cue.start + w.end })));
 
 /** Paths are pasted in every form: with quotes, with escaped spaces, as file:// address, or with ~ for the home folder. */
 async function findPath(typed: string): Promise<string> {

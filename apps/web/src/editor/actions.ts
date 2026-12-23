@@ -1,9 +1,9 @@
 /** What the keyboard, the toolbar and the menus do. Each action works out what the user means from the selection and playhead. */
 import {
-  allClips, clipEnd, exactFps, findClip, framesToSeconds, nestedIn, sequenceDuration, withPartners, type Clip, type CommandInput, type Sequence,
+  allClips, clipEnd, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, withPartners, type Clip, type CommandInput, type Project, type Sequence,
 } from '@cutroom/core';
 import { toast } from '../state/app';
-import { getProject, getSequence, run, runTogether, select, useProjectStore } from '../state/project';
+import { getProject, getSequence, run, runTogether, select, undo, useProjectStore } from '../state/project';
 import { clipUnderPlayhead, currentFrame, currentSeconds, seek } from '../state/transport';
 import { useView } from '../state/view';
 import { HEADER, MAX_ZOOM, MIN_ZOOM } from './timeline/geometry';
@@ -31,11 +31,14 @@ export function split(everything = false): void {
   else run('split_clip', { at: seconds(at) });
 }
 
-/** Cuts away everything before or after the playhead on the clip under it, and closes the hole. */
+/**
+ * Cuts away everything before or after the playhead on the clip under it, and closes the hole. With nothing selected that is the footage: a title or
+ * a label lies on top of it, but nobody who watches and cuts means those.
+ */
 export function trimToPlayhead(side: 'start' | 'end'): void {
   const at = currentFrame();
   const seq = getSequence();
-  const clip = [...selectedIds().map((id) => findClip(seq, id)!.clip), clipUnderPlayhead()].find((c) => c && at > c.start && at < clipEnd(c));
+  const clip = [...selectedIds().map((id) => findClip(seq, id)!.clip), ...(mainTrack(seq)?.clips ?? []), clipUnderPlayhead()].find((c) => c && at > c.start && at < clipEnd(c));
   if (!clip) {
     toast('Put the playhead inside a clip first.');
     return;
@@ -94,18 +97,24 @@ let clipboard: { from: Sequence; sequences: Record<string, Sequence> } | null = 
 export const canPaste = (): boolean => clipboard !== null;
 export const copiedClips = (): Clip[] => clipboard?.from.tracks.flatMap((t) => t.clips) ?? [];
 
-export function copy(quiet = false): boolean {
+function keep(project: Project, seq: Sequence, which: (clip: Clip) => boolean): void {
+  const from = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter(which) })) };
+  clipboard = { from, sequences: nestedIn(project, from) };
+}
+
+export function copy(): void {
   const ids = withPartners(getSequence(), selectedIds());
-  if (!ids.size) return false;
-  const seq = getSequence();
-  const from = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => ids.has(c.id)) })) };
-  clipboard = { from, sequences: nestedIn(getProject(), from) };
-  if (!quiet) toast(ids.size === 1 ? 'Clip copied.' : `${ids.size} clips copied.`, { life: 1500 });
-  return true;
+  if (!ids.size) return;
+  keep(getProject(), getSequence(), (c) => ids.has(c.id));
+  toast(ids.size === 1 ? 'Clip copied.' : `${ids.size} clips copied.`, { life: 1500 });
 }
 
 export function cut(): void {
-  if (copy(true)) run('delete_clips', { clipIds: selectedIds() });
+  const [project, seq, clipIds] = [getProject(), getSequence(), selectedIds()];
+  if (!clipIds.length || !run('delete_clips', { clipIds })) return;
+  // What belonged to a shot went with it. It comes back with it where that is pasted.
+  const left = new Set(allClips(getSequence()).map(({ clip }) => clip.id));
+  keep(project, seq, (c) => !left.has(c.id));
 }
 
 export function paste(mode: 'place' | 'insert' | 'overwrite' = 'place'): void {
@@ -222,6 +231,13 @@ export function addTransition(type = 'dissolve'): void {
 export function freeze(): void {
   const clip = clipUnderPlayhead();
   if (clip) run('freeze_frame', { clipId: clip.id, at: currentSeconds() });
+}
+
+/** Another one is open right after, which can look much the same. So it says what went, and offers it back. */
+export function deleteTimeline(sequenceId: string): void {
+  const { name } = getProject().sequences[sequenceId]!;
+  if (!run('delete_sequence', { sequenceId })) return;
+  toast(`"${name}" is deleted.`, { tone: 'ok', life: 12_000, detail: `"${getSequence().name}" is open now.`, action: { label: 'Undo', run: undo } });
 }
 
 /** Adds media at the playhead: into free space, or by pushing or replacing what is there. */

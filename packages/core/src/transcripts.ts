@@ -177,7 +177,7 @@ export function subtractRanges(from: Range[], remove: Range[]): Range[] {
 }
 
 /** Seconds of the source during which someone is speaking. Uses the transcript when there is one, else the measured silence. */
-function speechInSource(asset: Asset, transcripts: Transcripts): Range[] | null {
+export function speechInSource(asset: Asset, transcripts: Transcripts): Range[] | null {
   const words = transcripts[asset.id]?.words;
   if (words?.length) return mergeRanges(words.map((w) => ({ start: w.start, end: w.end })), 0.05);
   if (asset.silences) return subtractRanges([{ start: 0, end: asset.duration }], asset.silences.map(([start, end]) => ({ start, end })));

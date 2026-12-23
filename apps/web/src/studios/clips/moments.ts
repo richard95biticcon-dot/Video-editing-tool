@@ -196,6 +196,21 @@ export function stepEdge(places: readonly Range[], edge: Edge, seconds: number, 
   return (direction > 0 ? at.find((t) => t > seconds + 0.01) : at.findLast((t) => t < seconds - 0.01)) ?? seconds;
 }
 
+/** Where a moment falls into two: before the line that is being said. Without a transcript it is cut exactly here. Null where there is no room for two. */
+export function halvesAt(moment: Times, seconds: number, lines: readonly Line[], least = 1): { end: number; start: number; text: string } | null {
+  if (!lines.length) return seconds > moment.start + least && seconds < moment.end - least ? { end: seconds, start: seconds, text: '' } : null;
+  const inside = lines.filter((l) => l.start > moment.start + least && l.start < moment.end - least);
+  const second = inside.reduce<Line | null>((best, l) => (!best || Math.abs(l.start - seconds) < Math.abs(best.start - seconds) ? l : best), null);
+  const before = second && lines[lines.indexOf(second) - 1];
+  return before && before.end > moment.start ? { end: lineEnd(before), start: second.start, text: second.text } : null;
+}
+
+/** A moment of the usual length that begins here, or what is left of the recording. */
+export function fromHere(seconds: number, { minSeconds, maxSeconds }: Limits, duration: number): Range {
+  const start = Math.max(0, Math.min(seconds, duration - 1));
+  return { start, end: Math.min(duration, start + (minSeconds + maxSeconds) / 2) };
+}
+
 /** What a moment plays, in order: the teaser, then the moment. */
 export const rangesOf = ({ start, end, opening }: Pick<ClipCandidate, 'start' | 'end' | 'opening'>): { start: number; end: number }[] => [...(opening ? [{ ...opening }] : []), { start, end }];
 

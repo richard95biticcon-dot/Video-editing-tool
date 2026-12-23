@@ -245,16 +245,24 @@ export const makingTools = [
   tool({
     name: 'transcribe',
     description: 'Writes down what is said, word by word with times. Everything that works on speech needs it first: captions, cutting by words, removing pauses and filler words, finding moments. Files that already have a transcript are skipped.',
-    input: z.object({ assetIds: z.array(id).max(40).optional().describe('Leave out for everything heard on the open sequence.'), language: z.string().max(10).optional().describe('Two-letter code; found out by itself when left out.') }),
+    input: z.object({
+      assetIds: z.array(id).max(40).optional().describe('Leave out for everything heard on the open sequence.'), language: z.string().max(10).optional().describe('Two-letter code; found out by itself when left out.'),
+      modelId: id.optional().describe('From get_models. Left out: the usual one. Only some tell voices apart.'),
+      again: z.boolean().default(false).describe('Listens once more to files that have a transcript and replaces it, for example with a model that tells voices apart when the words do not say who speaks.'),
+    }),
     title: ({ assetIds }) => (assetIds?.length === 1 ? `Transcribing "${short(getProject().assets[assetIds[0]!]?.name ?? 'a file', 32)}"` : 'Transcribing'),
-    async run({ assetIds = spokenAssets(), language }, { signal, approve }) {
+    async run({ assetIds = spokenAssets(), language, modelId, again }, { signal, approve }) {
       const { assets } = getProject();
       const unknown = assetIds.find((a) => !assets[a]);
       if (unknown) throw new ApiFailure('not_found', `There is no media "${unknown}".`, undefined, 404);
       if (!assetIds.length) return 'Nothing on the open sequence can be heard.';
-      if (!(await ensureTranscripts(assetIds, { signal, approve, ...(language ? { language } : {}) }))) return REFUSED;
+      if (!(await ensureTranscripts(assetIds, { signal, approve, again, ...(language ? { language } : {}), ...(modelId ? { modelId } : {}) }))) return REFUSED;
       const { transcripts } = useProjectStore.getState();
-      return assetIds.map((a) => `${a} "${assets[a]!.name}": ${transcripts[a] ? plural(transcripts[a].words.length, 'word') : 'has no sound'}`).join('\n');
+      return assetIds.map((a) => {
+        const words = transcripts[a]?.words;
+        const voices = new Set(words?.flatMap((w) => w.speaker ?? [])).size;
+        return `${a} "${assets[a]!.name}": ${words ? `${plural(words.length, 'word')}, ${voices ? `${plural(voices, 'voice')} told apart` : 'without who says them'}` : 'has no sound'}`;
+      }).join('\n');
     },
   }),
 

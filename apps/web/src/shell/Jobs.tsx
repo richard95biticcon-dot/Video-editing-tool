@@ -5,7 +5,7 @@ import { othersOf } from '../export/claims';
 import { useQueue } from '../export/queue';
 import { ago, bytes, money } from '../lib/format';
 import { useAssistantNews, useSystemNews } from '../notify';
-import { isMaking, isReady } from '../notify/news';
+import { isMaking, isReady, resultOf } from '../notify/news';
 import { alreadyTold, showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { cancelJob, dismissJob, numbered, ownFailures, quietJobs, retryJob } from '../state/tasks';
@@ -16,6 +16,9 @@ import css from './shell.module.css';
 
 const active = (job: Job): boolean => job.status === 'queued' || job.status === 'running';
 const act = (work: Promise<unknown>) => void work.catch(showError);
+/** What is at work stands on top, then what waits in its order, then what went wrong. */
+const RANK: Record<Job['status'], number> = { running: 0, queued: 1, failed: 2, unknown: 2, done: 3, cancelled: 3 };
+const inOrder = (a: Job, b: Job): number => RANK[a.status] - RANK[b.status] || (a.status === 'queued' ? a.createdAt - b.createdAt : b.createdAt - a.createdAt);
 
 export function JobsButton() {
   const projectId = useProject((p) => p.id);
@@ -25,7 +28,7 @@ export function JobsButton() {
   const elsewhere = othersOf(all, useQueue((s) => s.entries), projectId).filter((j) => !j.idle || j.status === 'failed');
   const jobs = Object.values(all)
     .filter((j) => j.projectId === projectId && (j.kind !== 'export' || j.id.startsWith('here_') || j.status === 'done' || elsewhere.includes(j)))
-    .sort((a, b) => b.createdAt - a.createdAt);
+    .sort(inOrder);
   // Import steps are only worth a line while they run or when they fail; the media itself shows the result.
   const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'page' || j.kind === 'transcribe' || isMaking(j)).slice(0, 60);
   const running = jobs.filter(active).length + uploads.filter((u) => !u.error).length;
@@ -57,8 +60,28 @@ export function JobsButton() {
           </article>
         ))}
         {listed.map((job) => <JobLine key={job.id} job={job} />)}
+        <Earlier />
       </div>
     </Popover>
+  );
+}
+
+/** What messages said that are gone by now. */
+function Earlier() {
+  const said = useApp((s) => s.said);
+  if (!said.length) return null;
+  return (
+    <details className={css.earlier}>
+      <summary>Earlier messages</summary>
+      <ul>
+        {said.map(({ id, tone, title, detail, at }) => (
+          <li key={id} data-tone={tone}>
+            <div><b>{title}</b><small>{ago(at)}</small></div>
+            {detail && <p>{detail}</p>}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -70,7 +93,7 @@ function JobLine({ job }: { job: Job }) {
   return (
     <article>
       <div>
-        <strong title={job.title}>{job.title}</strong>
+        <strong title={job.title}>{job.status === 'done' ? resultOf(job.title) : job.title}</strong>
         {byAi && <Tag tone="ai">AI</Tag>}
         {active(job) && <IconButton size="sm" label="Cancel" icon={<X size={13} />} onClick={() => act(cancelJob(job.id))} />}
         {(bad || job.status === 'cancelled') && <IconButton size="sm" label={job.status === 'unknown' ? 'Send it again. This may be charged twice' : 'Try again'} icon={<RotateCw size={12} />} onClick={() => act(retryJob(job.id))} />}

@@ -261,12 +261,16 @@ describe('a main track without gaps', () => {
     expect(startOf(e, title)).toBe(75);
   });
 
-  it('leaves a title where it is when its footage is gone', () => {
+  it('takes a title out with the footage it was over, says so, and leaves one that also lies over another shot', () => {
     const { e, ids } = closed();
-    const title = overlay(e, 'Two', 2.5);
+    const [title, long] = [overlay(e, 'Two', 2.5), overlay(e, 'Long', 1, 2)];
     e.run('delete_clips', { clipIds: [ids[1]] });
     expect(e.layout('main')).toEqual([[0, 60], [60, 120]]);
-    expect(startOf(e, title)).toBe(75);
+    expect([e.clip(title), startOf(e, long)]).toEqual([undefined, 30]);
+    expect(e.lastNotes).toEqual(['Went with the footage it was over: "Two".']);
+    // Whoever empties the main track wants to fill it again.
+    e.run('delete_clips', { clipIds: [ids[0], ids[2]] });
+    expect(startOf(e, long)).toBe(30);
   });
 
   it('moves nothing for a cut that only rolls', () => {

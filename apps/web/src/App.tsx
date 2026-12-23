@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { Copilot } from './ai/Copilot';
 import { Outside } from './ai/Outside';
 import { PriceDialog } from './ai/PriceDialog';
@@ -75,6 +75,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
   const name = useProjectStore((s) => s.project?.name);
   const open = useProjectStore((s) => s.project?.id === id);
 
+  useLayoutEffect(() => useProjectStore.setState({ inEditor: mode === 'edit' }), [mode]);
   useEffect(() => {
     void openProject(id);
     return () => void closeProject();

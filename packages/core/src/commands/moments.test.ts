@@ -55,6 +55,18 @@ describe('a suggested moment', () => {
     expect(moment()).toMatchObject({ why: 'You marked this one yourself.', score: 0, warnings: [] });
   });
 
+  it('is where it was marked when nobody has listened to the recording, and becomes a clip without captions', () => {
+    const e = new Editor();
+    const { duration } = e.project.assets.ast_wide!;
+    e.run('add_candidates', { assetId: 'ast_wide', candidates: [{ start: 4.2, end: 12.9, title: 'By hand' }] });
+    const moment = () => e.project.clip.candidates[0]!;
+    expect(moment()).toMatchObject({ start: 4.2, end: 12.9, hookLine: '' });
+    e.run('set_candidate', { candidateId: moment().id, start: duration - 20, end: duration + 5 });
+    expect(moment()).toMatchObject({ start: duration - 20, end: duration });
+    expect(e.run('build_clips', { candidateIds: [moment().id] })).toMatchObject({ sequences: [{ name: 'By hand', seconds: expect.closeTo(20, 0) }] });
+    expect(e.lastNotes).toContain('"By hand": no transcript, so no captions.');
+  });
+
   it('gives its clip a name without the dots of a title that goes on', () => {
     const { e, moment } = suggest({ title: 'I had eleven pounds…' });
     e.run('build_clips', { candidateIds: [moment().id] });

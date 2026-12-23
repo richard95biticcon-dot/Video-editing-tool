@@ -1,6 +1,5 @@
 /** The open sequence, for when nothing is selected: its frame and sound, its markers and versions, and jobs for all of it. */
-import { ASPECTS, clipEnd, exactFps, placementsFor, platformsFor, runsAsAd, sequenceDuration, tempoOf, versionsOf, type CommandInput, type Marker, type Sequence } from '@cutroom/core';
-import { PLATFORMS } from '@cutroom/core/marketing';
+import { ASPECTS, clipEnd, exactFps, placeName, placementsFor, platformsFor, runsAsAd, sequenceDuration, tempoOf, versionsOf, type CommandInput, type Marker, type Sequence } from '@cutroom/core';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { followPeople } from '../../ai/actions';
@@ -13,9 +12,10 @@ import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '.
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
 import { Button, IconButton, Menu, type MenuEntry } from '../../ui';
-import { addMarker, markRange } from '../actions';
+import { addMarker, deleteTimeline, markRange } from '../actions';
 import { LiveCameras } from '../cameras/CamerasSection';
 import { CoverSection } from '../cover/CoverSection';
+import { lookAsSet } from '../preview/lookAt';
 import { openTable } from '../table/TableDialog';
 import { updateLabel } from '../versions/update';
 import { openVersions } from '../versions/VersionsDialog';
@@ -59,7 +59,7 @@ export function SequenceHead(finding: Finding) {
     { label: 'Open every section', run: () => foldAll(true) },
     { label: 'Fold every section', run: () => foldAll(false) },
     'line',
-    { label: only ? 'Delete (this is the only sequence)' : 'Delete', icon: <Trash2 size={14} />, tone: 'danger', disabled: only, run: () => void run('delete_sequence', { sequenceId: seq.id }) },
+    { label: only ? 'Delete (this is the only sequence)' : 'Delete', icon: <Trash2 size={14} />, tone: 'danger', disabled: only, run: () => deleteTimeline(seq.id) },
   ];
   return (
     <HeadBar
@@ -88,13 +88,18 @@ function reshape(aspect: string): void {
   if (filmed) toast(`The frame is ${aspect} now.`, { life: 9000, detail: 'Footage that fills it is cut off at other sides than before, so people may be out of the picture.', action: { label: 'Follow people', run: () => void followPeople().catch(showError) } });
 }
 
+/** Where a video runs. Somebody may have looked at another app before. */
+function setPlace(where: Pick<CommandInput<'set_sequence'>, 'placement' | 'runsAs'>): void {
+  if (run('set_sequence', where)) lookAsSet();
+}
+
 function FrameSection({ seq }: { seq: Sequence }) {
   const safeZones = useView((s) => s.safeZones);
   const ad = useProject((p) => runsAsAd(p, seq));
   const wanted = useProject((p) => platformsFor(p, seq).join());
   const places = useMemo(() => {
     const fitting = placementsFor(seq, wanted.split(','));
-    return fitting.map((p) => ({ value: p.id, label: `${PLATFORMS.find((x) => x.placements.includes(p))!.name}, ${p.name}`, about: p.maxSeconds ? `Up to ${clock(p.maxSeconds)}` : undefined }));
+    return fitting.map((p) => ({ value: p.id, label: placeName(p), about: p.maxSeconds ? `Up to ${clock(p.maxSeconds)}` : undefined }));
   }, [seq.width, seq.height, wanted]);
   const range = { min: 16, max: 8192, step: 2, unit: 'px' };
   return (
@@ -111,11 +116,14 @@ function FrameSection({ seq }: { seq: Sequence }) {
       <ColorRow label="Background" words="colour behind everything" neutral="#000000" property={plain<string>(seq.background, (background) => live('background', { background }))} />
       <SelectRow
         label="Safe zone" words="placement platform margins buttons" title="The place whose buttons and texts must not cover anything" options={[{ value: 'all', label: 'Every platform', about: 'The widest margins of all places it may run' }, ...places]}
-        property={plain<string>(seq.placement ?? 'all', (id) => run('set_sequence', { placement: id === 'all' ? null : id }), settled)}
+        property={plain<string>(seq.placement ?? 'all', (id) => setPlace({ placement: id === 'all' ? null : id }), settled)}
       >
-        <IconButton size="sm" label={safeZones ? 'Hide the safe zone in the picture' : 'Show the safe zone in the picture'} icon={<Grid2x2Check size={14} />} on={safeZones} onClick={() => setView({ safeZones: !safeZones })} />
+        <IconButton size="sm" label={safeZones ? 'Hide the safe zone in the picture' : 'Show the safe zone in the picture'} icon={<Grid2x2Check size={14} />} on={safeZones} onClick={() => {
+          lookAsSet();
+          setView({ safeZones: !safeZones });
+        }} />
       </SelectRow>
-      <ChoiceRow label="Runs as" words="ad post organic boosted safe zone" title="Apps cover more of an ad: a longer text and a button" options={USES} property={plain<string>(ad ? 'ad' : 'post', (use) => run('set_sequence', { runsAs: use as 'ad' | 'post' }), settled)} />
+      <ChoiceRow label="Runs as" words="ad post organic boosted safe zone" title="Apps cover more of an ad: a longer text and a button" options={USES} property={plain<string>(ad ? 'ad' : 'post', (use) => setPlace({ runsAs: use as 'ad' | 'post' }), settled)} />
       <Part words="shape size"><p className={css.note}>Everything keeps its place in the frame when the shape changes. Footage that fills the frame is cropped again.</p></Part>
     </Section>
   );

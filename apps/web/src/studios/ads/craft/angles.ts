@@ -2,6 +2,7 @@
 import type { Product } from '@cutroom/core';
 import { ANGLES, type Angle, type Awareness } from '@cutroom/core/marketing';
 import { fill, mechanismIn, type Facts } from './facts';
+import type { ProductField } from './fields';
 import { countWords, lower, upper } from './wording';
 
 export const STAGES: { id: Awareness; name: string; about: string; seconds: string }[] = [
@@ -24,24 +25,32 @@ interface Need {
   /** Where on the product page. */
   field: ProductField;
 }
-export type ProductField = 'price' | 'offer' | 'description' | 'benefits' | 'features' | 'objections' | 'competitors' | 'proof' | 'audiences';
 
 const first = (list: string[]): string | null => list[0] ?? null;
 const matching = (list: string[], test: RegExp): string | null => list.find((text) => test.test(text)) ?? null;
 const everything = (p: Product): string[] => [...p.features, ...p.benefits, ...p.proof.map((x) => x.text), p.offer].filter(Boolean);
+
+/** Time that somebody gets back: "done in 10 minutes". How long a thing lasts, works or stays cold is a number too, and says nothing about that. */
+const SAVES_TIME = /\b(?:sav(?:es?|ing)|free(?:s|ing)? up|gives? (?:you |them )?back)\b[^.]*\b(?:time|seconds?|minutes?|hours?|days?|evenings?|weekends?)\b|\b(?:in|under|within|takes?|only|just)\s(?:about |under |only |just )?(?:\d+|an|half an|one|two|three|five|ten)\s?(?:seconds?|minutes?|mins?|hour)\b|\b(?:half the time|in no time|faster|quick(?:er|ly)?)\b/i;
+/** A nuisance that eats time, one that has to be paid for again and again, and an effect that nobody sees in the first ten seconds. */
+const TAKES_TIME = /\b(?:minutes?|hours?|time|evenings?|weekends?|every (?:day|morning|evening|night)|wait\w*|queu\w*|scrub\w*|clean\w*|again|slow\w*|forever|ages)\b/i;
+const COSTS = /\b(?:buy(?:ing|s)?|bought|replac\w+|throw\w*|bin(?:ned|ning)?|wast\w+|spend\w*|spent|costs?|pay(?:ing|s)?|paid|money|bills?|every (?:week|month|year|season))\b|[$€£]\s?\d/i;
+const LATER = /\b(?:\d+ ?(?:h|hours?|days?|weeks?|months?|years?)|next (?:day|morning|week)|overnight|all (?:day|night|week)|for (?:hours|days|weeks|months|years|life)|lasts?|by (?:lunch|noon|evening|tonight))\b/i;
 
 const NEEDS = {
   rival: { has: (f) => first(f.slots.competitor), so: (x) => `they use ${x} today`, ask: 'what people use today', field: 'competitors' },
   price: { has: (f) => first(f.slots.price), so: (x) => `${x} is a price you can do sums with`, ask: 'the price', field: 'price' },
   how: { has: (_, p) => mechanismIn(p.features), so: (x) => `you can show why: ${lower(x)}`, ask: 'what makes it work differently', field: 'features' },
   material: { has: (f, p) => first(f.slots.ingredient) ?? matching(p.features, /\b(?:made|steel|cotton|wool|leather|wood|glass|organic|%|mg|ingredient)\b/i), so: (x) => `what it is made of is worth saying: ${lower(x)}`, ask: 'what it is made of', field: 'features' },
-  minutes: { has: (f, p) => f.quick ?? matching(everything(p), /\b(?:minutes?|seconds?|hours?|faster|quick(?:er|ly)?|half the time)\b/i), so: (x) => `the time is known: ${lower(x)}`, ask: 'how much time it saves', field: 'benefits' },
-  pain: { has: (f) => first(f.slots.pain), so: (x) => `people complain about ${x}`, ask: 'what bothers these people', field: 'audiences' },
-  crowd: { has: (f) => (f.reviews ? `${f.reviews} reviews` : f.quotes.length >= 3 ? `${f.quotes.length} customer quotes` : null), so: (x) => `${x} stand behind it`, ask: 'a number of reviews or buyers', field: 'proof' },
-  expert: { has: (f) => first(f.badges.map((b) => b.text)), so: (x) => `somebody who knows says so: "${x}"`, ask: 'a professional, an award or a test', field: 'proof' },
-  group: { has: (f) => first(f.slots.audience), so: (x) => `it is for ${x}`, ask: 'one specific group of people', field: 'audiences' },
+  minutes: { has: (f, p) => matching([...p.benefits, ...p.features, ...p.proof.map((x) => x.text)], SAVES_TIME) ?? f.quick, so: (x) => `it saves time: ${lower(x)}`, ask: 'how much time it saves', field: 'benefits' },
+  cost: { has: (f) => matching([...f.slots.pain, ...f.slots.objection], COSTS), so: (x) => `it keeps costing them: ${lower(x)}`, ask: 'what it keeps costing them', field: 'pains' },
+  pain: { has: (f) => first(f.slots.pain), so: (x) => `people complain about ${x}`, ask: 'what bothers these people', field: 'pains' },
+  crowd: { has: (f) => (f.reviews ? `${f.reviews} reviews` : f.quotes.length >= 3 ? `${f.quotes.length} customer quotes` : null), so: (x) => `${x} stand behind it`, ask: 'a number of reviews or buyers', field: 'stat' },
+  expert: { has: (f) => first(f.badges.map((b) => b.text)), so: (x) => `somebody who knows says so: "${x}"`, ask: 'a professional, an award or a test', field: 'award' },
+  group: { has: (f) => first(f.slots.audience), so: (x) => `it is for ${x}`, ask: 'one specific group of people', field: 'people' },
+  sight: { has: (f) => first([...f.slots.outcome, ...f.benefits.filter((b) => countWords(b) <= 8)].filter((x) => !LATER.test(x))), so: (x) => `there is something to see at once: ${lower(x)}`, ask: 'the first thing people notice', field: 'benefits' },
   effect: { has: (f) => first(f.slots.outcome) ?? first(f.benefits.filter((b) => countWords(b) <= 8)), so: (x) => `there is something to see: ${lower(x)}`, ask: 'the first thing people notice', field: 'benefits' },
-  guarantee: { has: (f) => f.guarantee?.text ?? null, so: (x) => `the risk is yours: ${lower(x)}`, ask: 'a guarantee or return terms', field: 'proof' },
+  guarantee: { has: (f) => f.guarantee?.text ?? null, so: (x) => `the risk is yours: ${lower(x)}`, ask: 'a guarantee or return terms', field: 'guarantee' },
   news: { has: (_, p) => matching([p.offer, ...p.features, p.description], /\b(?:new|launch(?:ed|ing)?|version|redesigned|improved|just added)\b/i), so: (x) => `there is news: ${lower(x)}`, ask: 'what is new', field: 'offer' },
   limit: { has: (_, p) => (/\b(?:until|ends?|only|limited|last|while|through|batch|today|week|sunday|\d+ left)\b/i.test(p.offer) ? p.offer : null), so: (x) => `there is a true limit: ${lower(x)}`, ask: 'a true limit or end date', field: 'offer' },
   occasion: { has: (_, p) => matching([p.offer, p.description, p.category], /\b(?:gift|christmas|holiday|birthday|mother'?s|father'?s|valentine|easter|summer|winter|spring|autumn|fall|season|back to school|black friday)\b/i), so: (x) => `the calendar helps: ${lower(x)}`, ask: 'a date or season', field: 'offer' },
@@ -49,14 +58,14 @@ const NEEDS = {
   care: { has: (_, p) => matching(everything(p), /\b(?:hand|craft|made in|tested|warranty|lifetime|\d+ years?|seasoned|stitched|inspected|small batch)\b/i), so: (x) => `there is care to show: ${lower(x)}`, ask: 'the step others skip', field: 'features' },
   match: { has: (_, p) => matching(everything(p), /\b(?:same (?:as|spec|material|factory|mill|grade)|identical|equivalent|matches)\b/i), so: (x) => `it can be checked: ${lower(x)}`, ask: 'what exactly matches the expensive one', field: 'features' },
   founder: { has: (_, p) => /[^.]*\b(?:found(?:er|ed)|family|started (?:in|with|when|because)|my (?:daughter|son|wife|husband|father|mother|kitchen|garage))\b[^.]*/i.exec(p.description)?.[0]?.trim() ?? null, so: () => 'there is a person behind it', ask: 'who made it, and the day it started', field: 'description' },
-  quote: { has: (f) => first(f.quotes.map((q) => q.text)), so: (x) => `a customer said "${x}"`, ask: 'a real customer quote', field: 'proof' },
+  quote: { has: (f) => first(f.quotes.map((q) => q.text)), so: (x) => `a customer said "${x}"`, ask: 'a real customer quote', field: 'testimonial' },
 } satisfies Record<string, Need>;
 type NeedId = keyof typeof NEEDS;
 
 /** What each angle cannot do without, what makes it stronger, and how often it is a sensible first test, 0..10. */
 export const STANDS_ON: Record<string, [must: NeedId[], helps: NeedId[], first: number]> = {
-  'us-vs-them': [['rival'], ['how'], 10], 'first-use-moment': [['effect'], ['quote'], 9], 'failed-alternatives': [['rival', 'pain'], ['guarantee'], 9], 'social-proof-scale': [['crowd'], ['quote'], 8],
-  'hidden-cost': [['pain'], ['rival', 'price'], 7], 'unnamed-problem': [['pain'], ['group'], 7], 'time-back': [['minutes'], ['pain'], 8], 'doubter-convinced': [['doubt'], ['quote', 'guarantee'], 7],
+  'us-vs-them': [['rival'], ['how'], 10], 'first-use-moment': [['sight'], ['quote'], 9], 'failed-alternatives': [['rival', 'pain'], ['guarantee'], 9], 'social-proof-scale': [['crowd'], ['quote'], 8],
+  'hidden-cost': [['pain'], ['rival', 'cost'], 7], 'unnamed-problem': [['pain'], ['group'], 7], 'time-back': [['minutes'], ['pain'], 8], 'doubter-convinced': [['doubt'], ['quote', 'guarantee'], 7],
   'new-mechanism': [['how'], ['rival'], 6], 'cost-math': [['price', 'rival'], [], 6], 'safe-to-try': [['guarantee'], ['crowd'], 7], 'identity-fit': [['group'], ['how'], 5], 'myth-bust': [['pain'], ['expert', 'how'], 5],
   'expert-pick': [['expert'], [], 6], 'ingredient-truth': [['material'], ['how'], 5], 'craft-and-care': [['care'], ['material'], 5], 'easy-switch': [['rival'], ['guarantee', 'minutes'], 4], 'founder-mission': [['founder'], ['pain'], 6],
   newness: [['news'], ['price'], 6], 'real-scarcity': [['limit'], ['price'], 7], 'season-moment': [['occasion'], ['pain'], 5], 'gift-worthy': [['occasion'], ['price', 'quote'], 3], 'ritual-upgrade': [['effect'], ['quote'], 2], 'same-spec-less-money': [['match', 'price'], ['rival'], 5],
@@ -162,9 +171,15 @@ const PREMISES: Record<string, string[]> = {
   'doubter-convinced': ['"{objection}." Someone who said exactly that tries {product}, and we watch them change their mind.', 'Someone who does not believe a word of it tries {product}, and we watch them change their mind.'],
 };
 
+/** Facts that carry this argument. "Warm by lunch" is a nuisance and takes nobody's evening. */
+const CARRIES: Record<string, { slot: 'pain' | 'outcome'; when: (text: string) => boolean }> = {
+  'time-back': { slot: 'pain', when: (x) => TAKES_TIME.test(x) }, 'hidden-cost': { slot: 'pain', when: (x) => COSTS.test(x) }, 'first-use-moment': { slot: 'outcome', when: (x) => !LATER.test(x) },
+};
+
 export function premiseFor(patternId: string, facts: Facts): string {
   const bare = (text: string | null | undefined) => (text ? [text.replace(/[.\s]+$/, '')] : []);
-  const values = { ...facts.slots, product: [facts.product], reviews: bare(facts.reviews), offer: bare(facts.offer), guarantee: bare(facts.guarantee?.text) };
+  const only = CARRIES[patternId];
+  const values = { ...facts.slots, ...(only && { [only.slot]: facts.slots[only.slot].filter(only.when) }), product: [facts.product], reviews: bare(facts.reviews), offer: bare(facts.offer), guarantee: bare(facts.guarantee?.text) };
   for (const premise of PREMISES[patternId] ?? []) {
     const filled = fill(premise, values);
     if (filled) return filled;

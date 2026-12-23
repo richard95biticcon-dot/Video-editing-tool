@@ -1,4 +1,4 @@
-import { makeAsset, makeProject } from '@cutroom/core';
+import { makeAsset, makeProject, type Transcript } from '@cutroom/core';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {
@@ -10,7 +10,7 @@ vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect()
 const { api, ApiFailure, offline } = await import('../lib/api');
 const { useApp } = await import('./app');
 const { useProjectStore } = await import('./project');
-const { dismissUpload, importFiles, useUploads } = await import('./uploads');
+const { dismissUpload, giveTranscript, importFiles, useUploads } = await import('./uploads');
 
 const file = (name: string) => ({ file: new File(['sound and picture'], name) });
 const arrived = (name: string) => ({ assets: [makeAsset({ id: `ast_${name}`, kind: 'video', name })], bins: [], skipped: [] });
@@ -47,6 +47,36 @@ it('says once that files could not be added, and tries all of them again from th
   expect(toasts.map((t) => [t.title, t.detail])).toEqual([['"one.mp4" could not be added.', 'The disk is full. Free some space, then try again.']]);
   toasts[0]!.action!.run();
   expect((await made).map((a) => a.name)).toEqual(['one.mp4', 'two.mp4']);
+});
+
+it('gives a transcript that comes alone to the recording that is open, when none has its name, and says so', async () => {
+  const nobody = { assets: [], bins: [], skipped: [{ name: 'final v2.srt', reason: 'There is no recording with this name.' }] };
+  vi.spyOn(api, 'upload').mockImplementation((_, __, name) => Promise.resolve(name.endsWith('.srt') ? structuredClone(nobody) : arrived(name)));
+  vi.spyOn(api, 'transcript').mockResolvedValue({ assetId: 'ast_talk', language: 'und', provider: 'file', words: [{ text: 'Hello.', start: 0, end: 1, speaker: 'Maya' }, { text: 'Hi.', start: 1, end: 2, speaker: 'Tom' }] });
+  const give = vi.spyOn(api, 'giveTranscript').mockResolvedValue({ asset: makeAsset({ id: 'ast_talk', kind: 'video', name: 'talk.mp4', hasTranscript: true }) });
+  expect((await importFiles([file('final v2.srt')], { wordsFor: 'ast_talk' })).map((a) => a.id)).toEqual(['ast_talk']);
+  await vi.waitFor(() => expect(useApp.getState().toasts.map((t) => [t.title, t.detail])).toEqual([['"final v2.srt" is the transcript of "talk.mp4" now.', '2 words, said by Maya and Tom.']]));
+  // Beside other files it may belong to one of those.
+  await importFiles([file('final v2.srt'), file('new.mp4')], { wordsFor: 'ast_talk' });
+  expect(give).toHaveBeenCalledTimes(1);
+  expect(useApp.getState().toasts.at(-1)).toMatchObject({ title: '"final v2.srt" was left out.', detail: 'There is no recording with this name.' });
+});
+
+it('leaves a way back to the words a recording had, and to what was corrected in them', async () => {
+  const say = (...words: string[]): Transcript => ({ assetId: 'ast_talk', language: 'en', provider: 'x', words: words.map((text, i) => ({ text, start: i, end: i + 0.8 })) });
+  const asset = makeAsset({ id: 'ast_talk', kind: 'video', name: 'talk.mp4', hasTranscript: true });
+  const fixes = { 'ast_talk:2': 'Okafor', 'ast_talk:4': 'Maja' };
+  let kept = say('Hello', 'Tom', 'O\'Caffer', 'and', 'Maya');
+  useProjectStore.setState({ project: { ...makeProject('Test', 'edit'), assets: { ast_talk: asset }, fixes }, transcripts: { ast_talk: kept } });
+  vi.spyOn(api, 'transcript').mockImplementation(() => Promise.resolve(kept));
+  vi.spyOn(api, 'giveTranscript').mockImplementation(() => (kept = say('Tom', 'and', 'Maya'), Promise.resolve({ asset })));
+  vi.spyOn(api, 'saveTranscript').mockImplementation((_, __, transcript) => (kept = transcript, Promise.resolve({ asset })));
+  await giveTranscript('ast_talk', file('descript.srt').file);
+  expect(useProjectStore.getState().project!.fixes).toEqual({ 'ast_talk:2': 'Maja' });
+  useApp.getState().toasts.at(-1)!.action!.run();
+  await vi.waitFor(() => expect(useApp.getState().toasts.at(-1)!.title).toBe('The old words are back.'));
+  expect(useProjectStore.getState().transcripts.ast_talk!.words).toHaveLength(5);
+  expect(useProjectStore.getState().project!.fixes).toEqual(fixes);
 });
 
 it('lets nobody wait for a file that was given up', async () => {

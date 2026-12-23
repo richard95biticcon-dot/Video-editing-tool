@@ -1,35 +1,28 @@
-/** How long every beat lasts once an ad is built, so that lengths can be shown before building. */
-import { speakingSeconds, spokenSeconds, spokenShot, voicePart, type AdHook, type AdScript, type AdWorkspace, type Asset } from '@cutroom/core';
+/** Whether the words of a script fit their time, and how to make them fit. */
+import { totalSeconds, type BeatTime, type ScriptBeat } from '@cutroom/core';
+import { timeBeats, wordBudget } from './script';
+import { countWords } from './wording';
 
-export interface BeatTime {
-  id: string;
-  start: number;
-  seconds: number;
-  /** What is said in this beat, with the hook's words in the first one. */
-  vo: string;
-  /** The recording that is heard, once it is usable. */
-  voAssetId: string | null;
+export interface WordFit {
+  words: number;
+  /** How many there is time for. Null when all of them are recorded, so that nothing is left to fit. */
+  room: number | null;
+  over: boolean;
 }
 
-const usable = (asset: Asset | undefined): asset is Asset => !!asset && (asset.status === 'ready' || asset.status === 'processing') && asset.duration > 0;
-
-/** Follows the builder: a recording decides, a hook without one gets the time it takes to say, everything else is as planned. */
-export function beatTimes(ad: Pick<AdWorkspace, 'voice'>, assets: Record<string, Asset>, script: Pick<AdScript, 'beats'>, hook: Pick<AdHook, 'verbal' | 'assetId' | 'sourceIn' | 'sourceOut' | 'sourceNext' | 'voAssetId' | 'voPart'> | null): BeatTime[] {
-  let at = 0;
-  return script.beats.map((beat, i) => {
-    const swap = i === 0 && hook;
-    const vo = swap ? hook.verbal : beat.vo;
-    const voice = assets[(swap ? hook.voAssetId : beat.voAssetId) ?? ''];
-    const heard = usable(voice);
-    const planned = swap ? Math.max(beat.seconds, speakingSeconds(vo, ad.voice.speed) + 0.3) : beat.seconds;
-    const [tail, least] = [i === script.beats.length - 1 ? 0.6 : 0.1, beat.role === 'cta' ? 1.8 : 0.5];
-    const shot = spokenShot(swap || beat, assets);
-    const part = heard ? voicePart(swap || beat, voice) : null;
-    const seconds = shot ? spokenSeconds(swap || beat, shot, tail, least) : Math.max(part ? part.end - part.start + tail : planned, least);
-    const start = at;
-    at += seconds;
-    return { id: beat.id, start, seconds, vo, voAssetId: heard ? voice.id : null };
-  });
+/** Lines that are recorded take the time they take. Only the others have to fit the plan. */
+export function wordFit(times: readonly BeatTime[], pace: number): WordFit {
+  const count = (list: readonly BeatTime[]) => list.reduce((n, t) => n + countWords(t.vo), 0);
+  const open = times.filter((t) => !t.recorded);
+  const [words, left, room] = [count(times), count(open), wordBudget(totalSeconds(open), pace)];
+  return { words, room: left ? words - left + room : null, over: left > room * 1.12 };
 }
 
-export const totalSeconds = (times: BeatTime[]): number => times.reduce((sum, t) => sum + t.seconds, 0);
+/** The lengths that bring a script to `total` seconds, for the beats that can still be planned. Empty when that changes nothing. */
+export function fitTo(beats: readonly ScriptBeat[], times: readonly BeatTime[], total: number, pace: number): Pick<ScriptBeat, 'id' | 'seconds'>[] {
+  const open = beats.filter((_, i) => !times[i]!.recorded);
+  const recorded = totalSeconds(times.filter((t) => t.recorded));
+  const fitted = timeBeats(open, Math.max(0, total - recorded), pace);
+  const nearer = Math.abs(recorded + totalSeconds(fitted) - total) < Math.abs(totalSeconds(times) - total) - 0.2;
+  return nearer ? fitted.filter((b, i) => Math.abs(b.seconds - open[i]!.seconds) > 0.04).map(({ id, seconds }) => ({ id, seconds })) : [];
+}

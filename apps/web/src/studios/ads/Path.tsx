@@ -1,4 +1,4 @@
-import type { AdWorkspace } from '@cutroom/core';
+import { totalSeconds, type AdWorkspace, type ScriptBeat } from '@cutroom/core';
 import { Check, ChevronRight } from 'lucide-react';
 import { useMemo } from 'react';
 import { ClaudeButton } from '../../kit';
@@ -6,14 +6,14 @@ import { plural } from '../../lib/format';
 import { Button, Segmented, Tip } from '../../ui';
 import { fitAngles } from './craft/angles';
 import { findPictures, hooksPrice, scriptPrice, writeMoreHooks, writeNewScript } from './flow';
-import { factsFor, goTo, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Step } from './state';
+import { factsFor, goTo, openScript, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Step } from './state';
+import { useTimes } from './steps/ScriptPanel';
 import css from './studio.module.css';
 
 /** The six steps with where each stands. All of them can be opened at any time. */
-function stepsOf(ad: AdWorkspace): { id: Step; label: string; state: string; done: boolean }[] {
+function stepsOf(ad: AdWorkspace, beats: ScriptBeat[], seconds: number): { id: Step; label: string; state: string; done: boolean }[] {
   const { product, angles, hooks, scripts, variants } = ad;
   const [picked, test] = [pickedAngles(ad), pickedHooks(ad)];
-  const beats = scripts[0]?.beats ?? [];
   // The hooks of the test take the place of the first beat.
   const cards = [...test, ...beats.slice(test.length ? 1 : 0)];
   const pictured = cards.filter((c) => c.assetId || ('source' in c && c.source === 'text')).length;
@@ -21,7 +21,7 @@ function stepsOf(ad: AdWorkspace): { id: Step; label: string; state: string; don
     { id: 'product', label: 'Product', state: product.name || 'What you sell', done: !!product.name },
     { id: 'angles', label: 'Angles', state: picked.length ? (picked.length === 1 ? picked[0]!.title : plural(picked.length, 'angle')) : angles.length ? `${angles.length} to choose from` : 'The argument', done: picked.length > 0 },
     { id: 'hooks', label: 'Hooks', state: hooks.length ? `${test.length} of ${hooks.length} for the test` : 'The first seconds', done: test.length > 0 },
-    { id: 'script', label: 'Script', state: scripts.length ? `${Math.round(beats.reduce((n, b) => n + b.seconds, 0))} s, ${plural(beats.length, 'beat')}` : 'What is said', done: scripts.length > 0 },
+    { id: 'script', label: 'Script', state: scripts.length ? `${Math.round(seconds)} s, ${plural(beats.length, 'beat')}` : 'What is said', done: scripts.length > 0 },
     { id: 'storyboard', label: 'Storyboard', state: beats.length ? `${pictured} of ${cards.length} pictured` : 'Picture and voice', done: beats.length > 0 && pictured === cards.length },
     { id: 'variants', label: 'Ads', state: variants.length ? `${variants.length} built` : 'Build and test', done: variants.length > 0 },
   ];
@@ -29,10 +29,12 @@ function stepsOf(ad: AdWorkspace): { id: Step; label: string; state: string; don
 
 export function Path() {
   const ad = useAd();
+  const script = openScript(ad, useOpen((s) => s.scriptId));
+  const seconds = totalSeconds(useTimes(script));
   return (
     <nav className={css.path} aria-label="Steps">
       <ol>
-        {stepsOf(ad).map((s, i) => (
+        {stepsOf(ad, script?.beats ?? [], seconds).map((s, i) => (
           <li key={s.id}>
             {i > 0 && <ChevronRight size={14} className={css.arrow} />}
             <button type="button" aria-current={s.id === ad.step ? 'step' : undefined} data-done={s.done || undefined} aria-label={s.label} onClick={() => goTo(s.id)}>

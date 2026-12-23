@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import { hasKey, showError, useApp } from '../../state/app';
 import { getProject, run, useProject, useProjectStore, type RunOptions } from '../../state/project';
 import { factsOf, type Facts } from './craft/facts';
+import type { ProductField } from './craft/fields';
 import { scoreOf, type HookScore, type ScoreContext } from './craft/score';
 
 export type Step = AdWorkspace['step'];
@@ -71,7 +72,7 @@ interface Open {
   /** Hook step: only this angle, "none" for hooks without one. */
   angleId: string | null;
   /** The product field to put the cursor in. */
-  field: string | null;
+  field: ProductField | null;
   /** Script step: the window with the structures, for another script or for this one again. `choose`: an ad is chosen there first. */
   maker: { again: string | null; choose: boolean } | null;
   /** The structure that is open in it. */
@@ -103,7 +104,7 @@ export const openScript = (ad: AdWorkspace, scriptId: string | null): AdScript |
 export const writeLike = (assetId?: string): void => void import('./borrow').then((m) => m.borrowFrom(assetId), showError);
 
 /** To a field of the product page, with the cursor in it. */
-export function goToField(field: string): void {
+export function goToField(field: ProductField): void {
   setOpen({ field });
   goTo('product');
 }
@@ -119,6 +120,8 @@ export interface Doing {
   count: number;
   /** What it is about, when only one of several is being worked on. */
   about: string | null;
+  /** What it starts in this window is stopped by this as well. */
+  signal: AbortSignal;
   stop: () => void;
 }
 export const useDoing = create<Partial<Record<Task, Doing>>>(() => ({}));
@@ -126,6 +129,8 @@ export const useDoing = create<Partial<Record<Task, Doing>>>(() => ({}));
 export interface Tools {
   signal: AbortSignal;
   count: (n: number) => void;
+  /** What it is doing now, when that changes on the way. */
+  say: (label: string) => void;
 }
 
 /** Runs one kind of work at a time, shows failures, and stops when the project is closed. False when it failed or was stopped. */
@@ -134,13 +139,14 @@ export async function doing(task: Task, label: string, work: (tools: Tools) => P
   const control = new AbortController();
   const { id } = getProject();
   const unwatch = useProjectStore.subscribe((s) => s.project?.id !== id && control.abort());
-  const stop = () => control.abort();
-  useDoing.setState({ [task]: { label, count: 0, about, stop } });
+  const { signal } = control;
+  const change = (fields: Partial<Doing>) => useDoing.setState((s) => (s[task] ? { [task]: { ...s[task], ...fields } } : s));
+  useDoing.setState({ [task]: { label, count: 0, about, signal, stop: () => control.abort() } });
   try {
-    await work({ signal: control.signal, count: (count) => useDoing.setState((s) => (s[task] ? { [task]: { ...s[task], count } } : s)) });
-    return !control.signal.aborted;
+    await work({ signal, count: (count) => change({ count }), say: (now) => change({ label: now }) });
+    return !signal.aborted;
   } catch (error) {
-    if (!control.signal.aborted) showError(error);
+    if (!signal.aborted) showError(error);
     return false;
   } finally {
     unwatch();

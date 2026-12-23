@@ -4,10 +4,11 @@ import { EDITABLE_ASSET_FIELDS } from '../api';
 import { CAPTION_PRESETS } from '../captions';
 import { emptyBrand } from '../defaults';
 import { fontsOf, ownFonts } from '../fonts';
+import { recountWords } from '../heardAgain';
 import { markInset } from '../pieces';
 import { carryWords } from '../sameSound';
 import { allClips, removeClip } from '../timeline';
-import { LABEL_COLORS, type Asset, type Bin, type MediaRights } from '../types';
+import { LABEL_COLORS, type Asset, type Bin, type MediaRights, type TranscriptWord } from '../types';
 import { command, CommandError } from './define';
 import { inset } from './pieces';
 import { font, hex } from './schemas';
@@ -42,6 +43,16 @@ export const libraryCommands = [
       const before = ctx.project.assets[asset?.ai?.sourceAssetIds?.[0] ?? ''];
       if (asset && before && input.fields.status === 'ready') carryWords(ctx.project, ctx.transcripts, before, asset);
       return { found: Boolean(asset) };
+    },
+  }),
+
+  command({
+    name: 'recount_words', title: 'Listened to again', group: 'library', ai: false, undoable: false,
+    description: 'After a recording got another transcript, corrections and captions find their words in it, which are counted differently.',
+    input: z.object({ assetId: z.string(), before: z.array(z.custom<TranscriptWord>((v) => typeof v === 'object' && v !== null && 'text' in v)) }),
+    run(ctx, { assetId, before }) {
+      recountWords(ctx.project, assetId, before, ctx.transcripts[assetId]?.words ?? []);
+      return {};
     },
   }),
 

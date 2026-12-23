@@ -14,6 +14,7 @@ import { openCameras } from '../../cameras/CamerasDialog';
 import { openLike } from '../../inspector/Like';
 import { mayTalk } from '../../paper/lines';
 import { openPaper } from '../../paper/PaperDialog';
+import { replaceWith } from '../../replace';
 import { showSubclip } from '../../sourceLink';
 import * as act from './actions';
 import { hasLayers, placeLayers } from './layers/work';
@@ -102,7 +103,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     heard.some(mayTalk) && { label: `First cut from ${single ? 'this' : 'these'}…`, icon: <ListChecks size={14} />, run: () => openPaper(files.filter((a) => a.status === 'ready').map((a) => a.id)) },
     heard.filter((a) => a.kind === 'video').length > 1 && { label: 'Cut between these cameras…', icon: <SwitchCamera size={14} />, run: () => openCameras(heard.map((a) => a.id)) },
     single?.scenes && single.scenes.length > 0 && { label: `Add shot by shot (${single.scenes.length + 1})`, icon: <Scissors size={14} />, run: () => act.addShots(single) },
-    single && act.canPlace(single) && { label: selected ? 'Replace the selected clip' : 'Replace the selected clip (select one first)', icon: <Film size={14} />, disabled: !selected, run: () => act.replaceSelected(single.id) },
+    single && act.canPlace(single) && { label: selected ? 'Replace the selected clip' : 'Replace the selected clip (select one first)', icon: <Film size={14} />, disabled: !selected, run: () => void replaceWith(useProjectStore.getState().selection, single.id) },
     single?.kind === 'lut' && { label: 'Use on the selected clips', icon: <Plus size={14} />, run: () => act.add(ids) },
     single && single.status === 'ready' && single.kind !== 'lut' && single.kind !== 'font' && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
     fileTakes(files),

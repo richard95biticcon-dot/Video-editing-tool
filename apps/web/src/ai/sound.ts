@@ -3,7 +3,7 @@ import { clipEnd, exactFps, heardTracks, loudestMoment, makeTrack, soundGroup, t
 import { create } from 'zustand';
 import { ApiFailure, mediaUrl } from '../lib/api';
 import { loadPeaks } from '../lib/media';
-import { getProject, getSequence, run, useProjectStore, type RunOptions, type RunResult } from '../state/project';
+import { activeSequence, getProject, getSequence, openedOn, run, useProjectStore, type RunOptions, type RunResult } from '../state/project';
 import { runTask, type Work } from '../state/tasks';
 import { whenUsable } from '../state/uploads';
 import { makeAndWait, modelsFor } from './generate';
@@ -63,9 +63,9 @@ function alone(project: Project, seq: Sequence, clips: Clip[]): { project: Proje
   return { project: { ...project, sequences: { ...project.sequences, [id]: { ...plain, id, masterVolume: 0, tracks: [makeTrack('audio', { clips: laid })] } }, activeSequenceId: id }, end };
 }
 
-/** How loud clips of the open sequence are together, before anybody turned them up or down. LUFS, -Infinity when they are silent. */
-export async function levelOf(clips: Clip[], signal?: AbortSignal): Promise<{ integrated: number; loudest: number }> {
-  const [project, seq] = [getProject(), getSequence()];
+/** How loud clips of a sequence are together, before anybody turned them up or down. LUFS, -Infinity when they are silent. */
+export async function levelOf(clips: Clip[], signal?: AbortSignal, seq = getSequence()): Promise<{ integrated: number; loudest: number }> {
+  const project = getProject();
   const { renderMix, measureLoudness } = await loadEngine();
   const { project: single, end } = alone(project, seq, clips);
   return measureLoudness(await renderMix({ project: single, sequenceId: single.activeSequenceId, mediaUrl, from: 0, to: end + Math.ceil(TAIL * exactFps(seq.fps)), master: false, ...(signal ? { signal } : {}) }));
@@ -73,26 +73,25 @@ export async function levelOf(clips: Clip[], signal?: AbortSignal): Promise<{ in
 
 type Levels = CommandInput<'balance_mix'>['levels'];
 
-/** How loud everything on the open sequence is, before anybody turned it up or down. */
-async function listen({ signal, progress }: Work): Promise<Levels> {
-  const [project, seq] = [getProject(), getSequence()];
+/** How loud everything on a sequence is, before anybody turned it up or down. */
+async function listen(seq: Sequence, { signal, progress }: Work): Promise<Levels> {
+  const project = getProject();
   const groups = alike(project, seq, useProjectStore.getState().transcripts);
   const levels: Levels = [];
   for (const [i, clips] of groups.entries()) {
     progress(i / groups.length, `Listening to ${project.assets[clips[0]!.assetId ?? '']?.name ?? clips[0]!.name}`);
-    const { integrated, loudest } = await levelOf(clips, signal);
+    const { integrated, loudest } = await levelOf(clips, signal, seq);
     if (Number.isFinite(integrated)) levels.push({ clipIds: clips.map((c) => c.id), loudness: integrated, loudest });
   }
   return levels;
 }
 
-/** Sets every volume on the open sequence so that the mix is right, from what each sound measures. Null when that was not possible. */
+/** Sets every volume on the open sequence so that the mix is right, from what each sound measures. Null when it was not possible. */
 export async function balanceSound({ run: how, signal }: How = {}): Promise<RunResult<'balance_mix'> | null> {
-  const sequenceId = getSequence().id;
-  const levels = await runTask({ title: 'Listening to every sound', kind: 'analyze', ...(signal ? { signal } : {}) }, listen).done;
-  if (getSequence().id !== sequenceId) throw new ApiFailure('invalid', 'Another sequence was opened while the sound was measured.', 'Open the one you want to balance and try again.', 0);
-  if (!levels.length) throw new ApiFailure('invalid', 'Nothing on this sequence can be heard.', 'Add a voice or music, or switch muted clips on.', 0);
-  return run('balance_mix', { levels }, how);
+  const { id: on, name } = getSequence();
+  const levels = await runTask({ title: `Listening to every sound in ${name}`, kind: 'analyze', ...(signal ? { signal } : {}) }, (work) => listen(activeSequence(openedOn(on)), work)).done;
+  if (!levels.length) throw new ApiFailure('invalid', `Nothing in "${name}" can be heard.`, 'Add a voice or music, or switch muted clips on.', 0);
+  return run('balance_mix', { levels }, { ...how, on });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

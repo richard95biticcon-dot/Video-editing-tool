@@ -2,13 +2,13 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Range } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
 import { jobDone, setJobs, toast, useApp } from '../state/app';
-import { fetchTranscript, getProject, getSequence, mergeAsset, run, useProjectStore, type RunOptions } from '../state/project';
-import { runTask } from '../state/tasks';
+import { fetchTranscript, getProject, getSequence, mergeAsset, oldWords, run, useProjectStore, type RunOptions } from '../state/project';
+import { isLong, runTask } from '../state/tasks';
 import { cutoutName } from '../state/uploads';
 import { giveVersion } from '../takes/clip';
 import { CAPABILITY_NAMES, make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
@@ -25,26 +25,34 @@ export interface TranscribeOptions extends MakeOptions {
   modelId?: string;
   /** Two-letter code. Left out: detected. */
   language?: string;
+  /** Also those that have a transcript. The new one takes its place. */
+  again?: boolean;
 }
 
-/** Waits for the transcripts that are being made at the moment. Starts none, and does not mind when one fails. */
-export async function awaitTranscripts(assetIds: string[], signal?: AbortSignal): Promise<void> {
+/** The transcripts of these files that are being made at the moment. */
+export function comingTranscripts(assetIds: string[]): { id: string; job: Job }[] {
   const { transcripts } = useProjectStore.getState();
   const jobs = Object.values(useApp.getState().jobs).filter((j) => j.kind === 'transcribe' && (j.status === 'queued' || j.status === 'running'));
-  await Promise.allSettled([...new Set(assetIds)].map(async (id) => {
+  return [...new Set(assetIds)].flatMap((id) => {
     const job = !transcripts[id] && jobs.find((j) => j.assetId === id || j.request?.inputs?.audio === id || j.title === `Transcript of ${assetOf(id).name}`);
-    if (!job) return;
+    return job ? [{ id, job }] : [];
+  });
+}
+
+/** Waits for them. Starts none, and does not mind when one fails. */
+export async function awaitTranscripts(assetIds: string[], signal?: AbortSignal): Promise<void> {
+  await Promise.allSettled(comingTranscripts(assetIds).map(async ({ id, job }) => {
     await jobDone(job.id, signal);
     await fetchTranscript(id);
   }));
 }
 
 /** Makes sure these have transcripts, asking about the price once for all of them. False when the person said no. */
-export async function ensureTranscripts(assetIds: string[], { modelId, language, ...options }: TranscribeOptions = {}): Promise<boolean> {
+export async function ensureTranscripts(assetIds: string[], { modelId, language, again, ...options }: TranscribeOptions = {}): Promise<boolean> {
   // Nobody should pay twice for the same words.
   await awaitTranscripts(assetIds);
-  const { transcripts } = useProjectStore.getState();
-  const missing = [...new Set(assetIds)].map(assetOf).filter((a) => !transcripts[a.id] && a.hasAudio);
+  const then = useProjectStore.getState();
+  const missing = [...new Set(assetIds)].map(assetOf).filter((a) => (again || !then.transcripts[a.id]) && a.hasAudio);
   if (!missing.length) return true;
   const requests = missing.map((a): MakeRequest => ({
     capability: 'transcribe', name: `Transcript of ${a.name}`, inputs: { audio: a.id }, ...(modelId ? { modelId } : {}), ...(language ? { params: { language } } : {}),
@@ -54,6 +62,12 @@ export async function ensureTranscripts(assetIds: string[], { modelId, language,
   const ended = await Promise.allSettled(started.map((s) => (s.status === 'fulfilled' ? s.value.done : Promise.reject(s.reason as Error))));
   const failed = ended.find((e) => e.status === 'rejected');
   if (failed) throw failed.reason;
+  const ids = missing.map((a) => a.id);
+  const back = oldWords(ids, then);
+  if (back) {
+    await Promise.all(ids.map(fetchTranscript));
+    toast(`${missing.length === 1 ? `"${missing[0]!.name}" was` : `${plural(missing.length, 'recording')} were`} listened to again.`, { tone: 'ok', life: 12_000, action: back });
+  }
   return true;
 }
 
@@ -74,7 +88,8 @@ export async function ensureFaces(assetIds: string[], signal?: AbortSignal, need
     const missing = unseen(asset, asset.duration < SHORT || !wanted.length ? all : wanted);
     if (asset.faces && !missing.length) return;
     const parts = unseen(asset, missing.map(({ start, end }) => ({ start: start - around, end: end + around })));
-    await runTask({ title: `Finding people in ${asset.name}`, kind: 'analyze', assetId: id, ...(signal ? { signal } : {}) }, async (work) => {
+    const seconds = parts.reduce((sum, { start, end }) => sum + end - start, 0);
+    await runTask({ title: `Finding people in ${asset.name}`, kind: 'analyze', assetId: id, long: isLong(seconds), ...(signal ? { signal } : {}) }, async (work) => {
       const found = await findFaces(asset, work, parts);
       mergeAsset((await api.saveFaces(getProject().id, id, addFaces(assetOf(id).faces, found, asset.duration))).asset);
     }).done;
@@ -115,19 +130,21 @@ export const spokenAssets = (trackIds?: string[]): string[] => [...new Set(audib
 export type Extra = MakeOptions & { run?: RunOptions };
 
 export async function captionTimeline(input: CommandInput<'add_captions'> = {}, { run: how, ...options }: Extra = {}): Promise<boolean> {
-  return (await ensureTranscripts(spokenAssets(input.trackIds), options)) && run('add_captions', input, how) !== null;
+  const { id: on } = getSequence();
+  return (await ensureTranscripts(spokenAssets(input.trackIds), options)) && run('add_captions', input, { ...how, on }) !== null;
 }
 
 export async function tightenSpeech(input: CommandInput<'tighten_speech'> = {}, { run: how, ...options }: Extra = {}): Promise<boolean> {
-  return (await ensureTranscripts(spokenAssets(), options)) && run('tighten_speech', input, how) !== null;
+  const { id: on } = getSequence();
+  return (await ensureTranscripts(spokenAssets(), options)) && run('tighten_speech', input, { ...how, on }) !== null;
 }
 
 /** Keeps people in the picture by panning with them. Without clip ids: every video on the open sequence. */
 export async function followPeople(input: CommandInput<'auto_reframe'> = {}, { run: how, signal }: Extra = {}): Promise<boolean> {
-  const clips = getSequence().tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'video' && c.assetId && (!input.clipIds || input.clipIds.includes(c.id)));
-  const { fps } = getSequence();
+  const { id: on, fps, tracks } = getSequence();
+  const clips = tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'video' && c.assetId && (!input.clipIds || input.clipIds.includes(c.id)));
   await ensureFaces(clips.map((c) => c.assetId!), signal, (id) => clips.filter((c) => c.assetId === id).map((c) => clipSource(c, fps)));
-  return run('auto_reframe', input, how) !== null;
+  return run('auto_reframe', input, { ...how, on }) !== null;
 }
 
 /** The see-through version of a picture or video. Null when the person said no to the price. */

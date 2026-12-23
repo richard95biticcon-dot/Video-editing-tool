@@ -12,8 +12,9 @@ export interface DragMove {
   event: PointerEvent;
 }
 
-interface Handlers {
-  start?: () => void;
+export interface Handlers {
+  /** Once it is clear in which direction it goes, another drag can take over. */
+  start?: (m: DragMove) => Handlers | void;
   move: (m: DragMove) => void;
   /** Released after moving. */
   end?: (m: DragMove) => void;
@@ -25,7 +26,8 @@ interface Handlers {
   threshold?: number;
 }
 
-export function dragPointer(down: { clientX: number; clientY: number; pointerId: number; currentTarget: EventTarget | null }, handlers: Handlers): void {
+export function dragPointer(down: { clientX: number; clientY: number; pointerId: number; currentTarget: EventTarget | null }, first: Handlers): void {
+  let handlers = first;
   const target = down.currentTarget as HTMLElement;
   const { clientX, clientY, pointerId } = down;
   const threshold = handlers.threshold ?? 3;
@@ -62,7 +64,11 @@ export function dragPointer(down: { clientX: number; clientY: number; pointerId:
     if (!moving) {
       if (Math.hypot(event.clientX - clientX, event.clientY - clientY) < threshold) return;
       moving = true;
-      handlers.start?.();
+      const other = handlers.start?.(info(event));
+      if (other) {
+        handlers = other;
+        handlers.start?.(info(event));
+      }
     }
     update(event);
   };

@@ -551,9 +551,9 @@ const SOUND: Model[] = [
     run: make('google/gemini-3.8-flash-tts', ({ prompt, params }) => ({ prompt: geminiScript(prompt), voice: params.voiceId, ...SAFE, ...(params.style && { style_instructions: params.style }) })),
   },
   {
-    id: 'fal/scribe-v2', provider: 'fal', capability: 'transcribe', name: 'ElevenLabs Scribe v2', tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] }, vocabulary: true,
+    id: 'fal/scribe-v2', provider: 'fal', capability: 'transcribe', name: 'ElevenLabs Scribe v2', tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] }, vocabulary: true, voicesApart: true,
     about: 'Exact word times and tells speakers apart. The language is found by itself.',
-    params: [], price: { unit: 'minute', usd: 0.008, note: '30% more when your brand kit has spellings' }, rate: ({ vocabulary }) => (vocabulary.length ? 0.0104 : 0.008), pieceSeconds: 2 * 3600,
+    params: [], price: { unit: 'minute', usd: 0.008, note: 'plus 30% when your brand kit has spellings' }, rate: ({ vocabulary }) => (vocabulary.length ? 0.0104 : 0.008), pieceSeconds: 2 * 3600,
     listen: async (task, file) => readScribe(await run(task, 'fal-ai/elevenlabs/speech-to-text/scribe-v2', async () => ({ audio_url: await upload(task.http, file), diarize: true, tag_audio_events: false, ...(task.vocabulary.length && { keyterms: task.vocabulary }) }))),
   },
   {

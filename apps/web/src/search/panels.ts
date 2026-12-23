@@ -29,7 +29,7 @@ import { on, under, type Entry, type Row } from './entries';
 import { filmRows } from './films';
 
 const PANEL_WORDS: Record<LeftTab, string> = {
-  media: 'library files footage import bin project browser stock', generate: 'ai make create video image voice music', transcript: 'transcript text based editing words script find search', captions: 'subtitles import srt vtt', text: 'titles headline type font',
+  media: 'library files footage import bin project browser stock', generate: 'ai make create video image voice music', transcript: 'transcript text based editing words script find search transcribe srt vtt', captions: 'subtitles import srt vtt', text: 'titles headline type font',
   elements: 'shapes graphics stickers logo overlay adjustment', audio: 'music sound effects sfx voiceover record', effects: 'filters looks colour color motion animation presets', transitions: 'transitions dissolve wipe beat cut on',
 };
 

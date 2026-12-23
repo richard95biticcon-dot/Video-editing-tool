@@ -2,7 +2,6 @@ import { enablePatches, produceWithPatches, type Patch } from 'immer';
 import { z } from 'zod';
 import { behindNews, keepBehind } from '../behind';
 import { markWork } from '../built';
-import { closeUp, goAlong } from '../closed';
 import { carryCovers } from '../covers';
 import { makeId, type IdPrefix } from '../ids';
 import { carryRemarks } from '../notes';
@@ -18,7 +17,7 @@ import { libraryCommands } from './library';
 import { lookCommands } from './look';
 import { recordCommands } from './record';
 import { repairCommands } from './repair';
-import { keepOnWords, wentWith } from './onWords';
+import { keepOnWords } from './onWords';
 import { onwardCommands } from './onward';
 import { ambienceCommands } from './ambience';
 import { paceCommands } from './pace';
@@ -42,6 +41,7 @@ import { cameraCommands } from './cameras';
 import { pieceCommands } from './pieces';
 import { nestingCommands } from './nesting';
 import { noteCommands } from './notes';
+import { settleMain } from './settle';
 import { compareCommands } from './compare';
 import { alternateCommands } from './alternates';
 import { partCommands } from './parts';
@@ -134,20 +134,15 @@ export function runCommand(project: Project, name: string, input: unknown, optio
   const { actor = 'human', transcripts = {}, newId = makeId, now = Date.now() } = options;
   let output: unknown;
   let notes: string[] = [];
-  let went: Pick<CommandContext, 'along' | 'places'> = { along: new Set(), places: new Map() };
+  let went: Pick<CommandContext, 'along' | 'places' | 'copied'> = { along: new Set(), places: new Map(), copied: new Set() };
   const [edited, patches, inverse] = produceWithPatches(project, (draft) => {
     const ctx = new CommandContext(draft as Project, actor, newId, now, transcripts);
     output = def.run(ctx, parsed.data);
-    for (const seq of Object.values(ctx.project.sequences)) {
-      const before = project.sequences[seq.id];
-      const canEdit = (track: Track) => ctx.canEdit(track);
-      const gone = seq.closedUp ? closeUp(seq, before, canEdit, ctx.places) : before && ctx.along.has(seq.id) ? goAlong(seq, before, canEdit, { places: ctx.places, gaps: true }) : [];
-      if (gone.length) ctx.note(wentWith(gone.map((c) => c.name)));
-    }
+    for (const seq of Object.values(ctx.project.sequences)) settleMain(ctx, seq, project.sequences[seq.id]);
     // Closing up can move the clip that was just described.
     if (ctx.seq.closedUp && isPlace(output) && findClip(ctx.seq, output.clipId)) Object.assign(output, ctx.describe(output.clipId));
     notes = [...new Set(ctx.notes)];
-    went = { along: ctx.along, places: ctx.places };
+    went = { along: ctx.along, places: ctx.places, copied: ctx.copied };
     draft.updatedAt = now;
   });
   const canEdit = (track: Track) => !track.locked && !(actor === 'ai' && track.aiLocked);

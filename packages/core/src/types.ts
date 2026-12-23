@@ -1585,6 +1585,8 @@ export interface LogLine {
   by?: string;
   /** How many changes it was, when it was more than one. */
   count?: number;
+  /** The timeline that changed, where the project had several. */
+  where?: string;
 }
 
 export interface ProjectSummary {

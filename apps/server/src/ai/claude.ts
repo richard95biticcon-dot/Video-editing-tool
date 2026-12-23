@@ -163,7 +163,7 @@ export class Claude {
   constructor(private readonly options: ClaudeOptions) {}
 
   /** The saved key, then the environment, then a sign-in, which is the order the SDK follows as well. */
-  async status(): Promise<Pick<ProviderStatus, 'hasKey' | 'source' | 'last4'>> {
+  async status(): Promise<Pick<ProviderStatus, 'hasKey' | 'source' | 'last4' | 'refused'>> {
     const own = this.options.keys.status('anthropic');
     if (own.hasKey) return own;
     const source = process.env.ANTHROPIC_AUTH_TOKEN ? 'environment' : await signedIn();
@@ -189,6 +189,7 @@ export class Claude {
     const { stream, lines, bill } = await this.start(params, c.req.raw.signal).catch((error: unknown) => {
       throw this.explain(error, false);
     });
+    this.options.keys.judged('anthropic', this.connection?.key ?? null, true);
     const projectId = c.req.header('x-cutroom-project') ?? null;
     const purpose = c.req.header('x-cutroom-purpose')?.replace(/[^\w -]/g, '').trim().slice(0, 40) || 'claude';
     stream.on('end', () => {
@@ -249,6 +250,7 @@ export class Claude {
       if (error.status === 413 || /prompt is too long|context (window|limit)/i.test(said)) return new ServerError('invalid', 'This is more than Claude can read at once.', 'Start a new conversation, or give it less to work with.', 413);
       const trouble = troubleOf(error.status ?? 0, error.type ?? '', said);
       if (trouble === 'key' && !this.connection?.key) return this.signInAgain();
+      if (trouble === 'key') this.options.keys.judged('anthropic', this.connection!.key, false);
       const problem = vendorError(anthropic, trouble, said, error.status);
       const wait = Number(error.headers?.get('retry-after'));
       return trouble === 'busy' && wait > 0 ? new ServerError('busy', problem.message, `Try again in ${Math.ceil(wait)} seconds, or pick another model in Settings.`, 503) : problem;

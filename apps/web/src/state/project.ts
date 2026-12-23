@@ -5,6 +5,7 @@ import {
   emptyHistory,
   findClip,
   logOf,
+  nextOn,
   reactionsIn,
   readLog,
   record,
@@ -24,6 +25,7 @@ import {
   type CommandOutput,
   type CommandResult,
   type History,
+  type HistoryEntry,
   type Job,
   type Made,
   type Project,
@@ -53,10 +55,12 @@ interface ProjectState {
   transcripts: Record<string, Transcript>;
   selection: string[];
   focus: Focus;
+  /** Whether the editor is open, with one timeline in it. The studios go through them by themselves. */
+  inEditor: boolean;
 }
 
 export const useProjectStore = create<ProjectState>(() => ({
-  status: 'idle', error: null, project: null, client: null, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null,
+  status: 'idle', error: null, project: null, client: null, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null, inEditor: false,
 }));
 
 const get = useProjectStore.getState;
@@ -102,6 +106,8 @@ export interface RunOptions {
   groupTitle?: string;
   /** Throw instead of showing a message. */
   strict?: boolean;
+  /** The timeline it was asked for, when something had to be listened to or looked at first. Another one may be open by now, and stays open. */
+  on?: string;
 }
 
 export type RunResult<N extends CommandName> = { output: CommandOutput<N>; notes: string[] };
@@ -110,12 +116,20 @@ function apply(result: Pick<CommandResult, 'project' | 'patches' | 'inverse' | '
   set((s) => ({
     project: result.project,
     history: record(s.history, result, {
-      actor: options.actor ?? 'human', now: Date.now(), made, ...(options.by ? { by: options.by } : {}),
+      actor: options.actor ?? 'human', now: Date.now(), made, around: [made[0]?.before ?? s.project!, result.project], inEditor: s.inEditor, ...(options.by ? { by: options.by } : {}),
       ...(options.coalesce ? { coalesce: options.coalesce } : {}), ...(options.group ? { group: options.group } : {}), ...(options.groupTitle ? { groupTitle: options.groupTitle } : {}),
     }),
   }));
   tidySelection();
   scheduleSave();
+}
+
+/** The project the way an edit has to see it that is for this timeline. */
+export function openedOn(on: string | undefined): Project {
+  const project = getProject();
+  if (!on || on === project.activeSequenceId) return project;
+  if (!project.sequences[on]) throw new CommandError('The timeline this was for has been deleted, so nothing was changed.');
+  return { ...project, activeSequenceId: on };
 }
 
 /** Makes an edit. Returns null, after telling the user why, when it could not be done. */
@@ -124,10 +138,12 @@ export function run<N extends CommandName>(name: N, input: CommandInput<N>, opti
 export function run<N extends CommandName>(name: N, input: CommandInput<N>, options: RunOptions = {}): RunResult<N> | null {
   finishGesture();
   try {
-    const before = getProject();
+    const { activeSequenceId } = getProject();
+    const before = openedOn(options.on);
+    const elsewhere = before.activeSequenceId !== activeSequenceId;
     const result = runCommand(before, name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
-    apply(result, options, [{ name, input, output: result.output, before }]);
-    if (!options.strict && result.notes.length) toast(result.notes[0]!, result.notes[1] ? { detail: result.notes.slice(1, 3).join(' ') } : {});
+    apply(elsewhere ? { ...result, project: { ...result.project, activeSequenceId } } : result, options, [{ name, input, output: result.output, before }]);
+    if (!options.strict && result.notes.length) toast(`${elsewhere ? `In "${activeSequence(before).name}": ` : ''}${result.notes[0]!}`, result.notes[1] ? { detail: result.notes.slice(1, 3).join(' ') } : {});
     return { output: result.output as CommandOutput<N>, notes: result.notes };
   } catch (error) {
     if (options.strict || !(error instanceof CommandError)) throw error;
@@ -269,10 +285,10 @@ export function finishGesture(): void {
   liveKey = '';
   clearTimeout(liveTimer);
   if (!gesture) return;
-  const { last, history, made } = gesture;
+  const { base, last, history, made } = gesture;
   gesture = null;
   if (last) {
-    set({ history: record(history, last, { actor: 'human', now: Date.now(), made }) });
+    set((s) => ({ history: record(history, last, { actor: 'human', now: Date.now(), made, around: [base, last.project], inEditor: s.inEditor }) }));
     tidySelection();
     scheduleSave();
     // What a drag does is plain to see, what it did to another clip may not be.
@@ -310,34 +326,78 @@ function system<N extends CommandName>(name: N, input: CommandInput<N>): void {
   }
 }
 
+type Way = 'undo' | 'redo';
+const WAYS = {
+  undo: { move: undoHistory, newest: ({ past }: History) => past.at(-1), did: 'undone', that: 'Undo that' },
+  redo: { move: redoHistory, newest: ({ future }: History) => future[0], did: 'done again', that: 'Redo that' },
+};
+const called = ({ title }: HistoryEntry): string => `"${title.length > 60 ? `${title.slice(0, 59).trimEnd()}…` : title}"`;
+const placed = ({ where }: HistoryEntry): string => (where ? ` on ${where}` : '');
+
+/** Takes back the newest step, wherever it was made. It is for messages that have just told of that step: the keys and the buttons use undoHere. */
 export function undo(): void {
   finishGesture();
-  step(undoHistory, 'Nothing to undo.');
+  step('undo');
 }
 
 export function redo(): void {
   finishGesture();
-  step(redoHistory, 'Nothing to redo.');
+  step('redo');
 }
 
-function step(move: typeof undoHistory, empty: string): void {
+/** What the keys and the buttons take back, or do again. In the editor it is the newest step on the open timeline, in a studio the newest of all. */
+export const nextStep = (way: Way, project: Project, history: History, inEditor: boolean): HistoryEntry | undefined =>
+  inEditor ? nextOn(way, project, history).entry : WAYS[way].newest(history);
+
+export const undoHere = (): void => here('undo');
+export const redoHere = (): void => here('redo');
+
+function here(way: Way): void {
+  finishGesture();
+  const { project, history, inEditor } = get();
+  const { newest, did, that } = WAYS[way];
+  const last = newest(history);
+  if (!project || !last) return void step(way);
+  const { entry, held } = inEditor ? nextOn(way, project, history) : { entry: last };
+  // What happens on another timeline cannot be seen here, and in a studio none of them can.
+  const say = (done: HistoryEntry | null) => {
+    if (done?.where && !(inEditor && done.parts.includes(`sequences/${project.activeSequenceId}`))) toast(`${called(done)} is ${did}${placed(done)}.`);
+  };
+  if (entry) return say(step(way, entry));
+  const told = `The last step was ${called(last)}${placed(last)}.`;
+  toast(held ? `${called(held)} cannot be ${did} yet.` : `Nothing to ${way} on this timeline.`, {
+    detail: held ? `Something that was done elsewhere since builds on it. ${told}` : told, life: 8000, action: { label: that, run: () => say(step(way)) },
+  });
+}
+
+function step(way: Way, entry?: HistoryEntry): HistoryEntry | null {
   const { project, history } = get();
-  const result = project && move(project, history);
+  const result = project && WAYS[way].move(project, history, entry);
   if (!result) {
-    toast(empty);
-    return;
+    toast(`Nothing to ${way}.`);
+    return null;
   }
   set({ project: result.project, history: result.history });
   // The step may have brought back a clip that was still waiting for media that has since arrived.
   for (const job of Object.values(useApp.getState().jobs)) settleJob(job);
   tidySelection();
   scheduleSave();
+  return result.entry;
 }
 
-/** Undoes steps until this entry is the newest one left. */
+// The button in a message takes back the newest step. When that is another one than the message tells of, the offer ends.
+useProjectStore.subscribe((now, before) => {
+  if (now.history.past.at(-1)?.id === before.history.past.at(-1)?.id) return;
+  if (useApp.getState().toasts.some((t) => t.action?.run === undo)) useApp.setState((s) => ({ toasts: s.toasts.filter((t) => t.action?.run !== undo) }));
+});
+
+/** Undoes steps, on whatever timeline they were made, until this entry is the newest one left. Without one, all of them. */
 export function undoTo(entryId: number): void {
   finishGesture();
-  while (get().history.past.length && get().history.past[get().history.past.length - 1]!.id > entryId) undo();
+  const { past } = get().history;
+  const at = past.findIndex((entry) => entry.id === entryId);
+  if (at < 0 && entryId) return;
+  for (let i = past.length - 1; i > at; i--) step('undo');
 }
 
 /** Takes back everything that was done under this name. False when something else was edited since. */
@@ -345,7 +405,7 @@ export function undoGroup(group: string): boolean {
   finishGesture();
   const newest = () => get().history.past.at(-1)?.group === group;
   if (!newest()) return false;
-  while (newest()) undo();
+  while (newest()) step('undo');
   return true;
 }
 
@@ -388,6 +448,7 @@ let saving: Promise<void> | null = null;
 
 export async function openProject(id: string): Promise<void> {
   await closeProject();
+  useApp.setState({ said: [] });
   set({ status: 'loading', error: null, project: null });
   try {
     const opened = await api.openProject(id);
@@ -524,13 +585,36 @@ async function listened(transcript: Transcript, waveform: string | undefined): P
   return peaks ? { ...transcript, reactions: reactionsIn(transcript.words, peaks) } : transcript;
 }
 
+const wordsOf = ({ words }: Transcript): string => words.map((w) => w.text).join(' ');
+
 export async function fetchTranscript(assetId: string): Promise<Transcript> {
   const { id } = getProject();
   const transcript = await listened(await api.transcript(id, assetId), get().project?.assets[assetId]?.files.peaks);
   if (get().project?.id !== id) return transcript;
+  const before = get().transcripts[assetId];
   set((s) => ({ transcripts: { ...s.transcripts, [assetId]: transcript } }));
+  if (before && wordsOf(before) !== wordsOf(transcript)) system('recount_words', { assetId, before: before.words });
   if (!get().project?.assets[assetId]?.hasTranscript) system('patch_asset', { assetId, fields: { hasTranscript: true } });
   return transcript;
+}
+
+const FIXES_AT_ONCE = 200;
+
+/** The way back to the words that these recordings had `then`, for a message that says they got others. That is no edit, so undo does not reach it. */
+export function oldWords(assetIds: string[], { project, transcripts }: Pick<ProjectState, 'project' | 'transcripts'>): { label: string; run: () => void } | undefined {
+  const old = assetIds.flatMap((id) => transcripts[id] ?? []);
+  if (!project || !old.length) return undefined;
+  const { id, fixes } = project;
+  const putBack = async (transcript: Transcript) => {
+    const { assetId } = transcript;
+    await api.saveTranscript(id, assetId, transcript);
+    if (get().project?.id !== id) return;
+    await fetchTranscript(assetId);
+    // Corrections that did not find their word among the others are missing now.
+    const lost = Object.entries(fixes).filter(([ref, text]) => ref.startsWith(`${assetId}:`) && get().project?.fixes[ref] !== text);
+    for (let i = 0; i < lost.length; i += FIXES_AT_ONCE) system('fix_words', { words: lost.slice(i, i + FIXES_AT_ONCE).map(([ref, text]) => ({ assetId, index: Number(ref.slice(assetId.length + 1)), text })) });
+  };
+  return { label: 'Put the old words back', run: () => void Promise.all(old.map(putBack)).then(() => toast('The old words are back.', { tone: 'ok' }), showError) };
 }
 
 async function loadTranscripts(project: Project): Promise<void> {

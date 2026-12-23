@@ -2,6 +2,7 @@
 import { clipEnd, exactFps, findClip, isEmptyPlace, isKeptClosed, motionPreset, nearestCut, transitionDef, type Clip, type Track } from '@cutroom/core';
 import type { DragEvent } from 'react';
 import { dragged, type DragPayload } from '../../lib/drag';
+import { plural } from '../../lib/format';
 import { printCombo } from '../../lib/shortcuts';
 import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, select } from '../../state/project';
@@ -10,6 +11,7 @@ import { importFiles, whenUsable, type PickedFile } from '../../state/uploads';
 import { useView } from '../../state/view';
 import { addToTimeline } from '../actions';
 import { fillPlaces, placeAt, shotsFrom } from '../places';
+import { isReplaceable, replaceWith } from '../replace';
 import { fitInto, type Part } from '../sourceLink';
 import { fitWords, receiving, slotOn, type Slot } from '../where';
 import { snap, snapPoints } from './geometry';
@@ -25,9 +27,11 @@ export interface DropPlace {
   fill?: Slot | null;
   /** The empty place that takes it. */
   into?: Clip;
+  /** The clip it takes the place of. */
+  instead?: Clip;
 }
 
-const KEYS = `${printCombo('mod')} insert, ${printCombo('alt')} overwrite, both fit to fill`;
+const KEYS = `${printCombo('mod')} insert, ${printCombo('alt')} replace a clip or overwrite, both fit to fill`;
 
 /** The one file in the air, for modes that need its length. */
 function partOf(payload: DragPayload | null): Part | null {
@@ -81,6 +85,14 @@ export function ghostFor(e: DragEvent): DropPlace {
     });
     return { frame: raw, mode: 'place', fill };
   }
+  const instead = (part || !payload) && e.altKey && !e.shiftKey && fits ? clipUnder(e) : null;
+  if (instead && isReplaceable(instead)) {
+    useDragUi.setState({
+      guide: null, hint: { x: e.clientX, y: e.clientY, text: `Instead of "${instead.name}"`, keys: `${printCombo('shift')} overwrites from here on` },
+      ghost: { trackId: (under as Track).id, start: instead.start, duration: instead.duration },
+    });
+    return { frame: instead.start, mode: 'place', trackId: (under as Track).id, instead };
+  }
   const into = fits && (!payload || payload.type === 'assets' || (payload.type === 'part' && payload.use === 'both')) && !(e.ctrlKey || e.metaKey || e.altKey) ? placeAt(under, raw) : undefined;
   if (into) {
     const places = shotsFrom(seq, into).slice(0, payload?.type === 'assets' ? payload.ids.length : 1).flat().length;
@@ -116,6 +128,10 @@ export function dropPayload(payload: DragPayload, e: DragEvent, place: DropPlace
   if (part && place.fill !== undefined) {
     if (place.fill) fitInto(place.fill, part);
     else toast('There is nothing to fill here.', { detail: 'Let it go over a gap between two clips, or over the clip it should replace.' });
+    return;
+  }
+  if (place.instead && part) {
+    void replaceWith([place.instead.id], part.assetId, part.from);
     return;
   }
   if (place.into) {
@@ -201,7 +217,11 @@ export async function dropFiles(files: PickedFile[], place: DropPlace): Promise<
     const suits = track && (track.kind === 'audio') === sound;
     // Reading a long file takes a while. Somebody may have filled the place in the meantime.
     const into = place.into && findClip(getSequence(), place.into.id)?.clip;
-    if (into && suits && isEmptyPlace(into)) fillPlaces(into, ready.map((a) => a.id));
+    const instead = place.instead && findClip(getSequence(), place.instead.id)?.clip;
+    if (instead && suits) {
+      await replaceWith([instead.id], ready[0]!.id);
+      if (ready.length > 1) toast(`${plural(ready.length - 1, 'more file')} found no place.`, { detail: 'You find them in the media library.' });
+    } else if (into && suits && isEmptyPlace(into)) fillPlaces(into, ready.map((a) => a.id));
     else addToTimeline(ready.map((a) => a.id), place.mode, suits ? track.id : undefined, place.frame);
   } catch (error) {
     showError(error);

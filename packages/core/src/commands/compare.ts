@@ -144,10 +144,39 @@ class Back {
     const before = plain(ctx.seq);
     work(main);
     const places = this.places(before);
-    goAlong(ctx.seq, before, (track) => ctx.canEdit(track), { places, captions: true });
+    const lengths = this.lengths(before);
+    // What gets shorter makes room first.
+    for (const [id, [from, to]] of lengths) {
+      const { clip } = findClip(ctx.seq, id)!;
+      const own = places.get(id) ?? from;
+      const at = clip.duration === to - from || own <= from - clip.duration || own >= to ? from : own;
+      places.set(id, Math.max(at, from));
+      trimTail(clip, Math.min(0, to - at - clip.duration), ctx.fps);
+      trimHead(clip, Math.max(0, from - at), ctx.fps);
+    }
+    goAlong(ctx.seq, before, (track) => ctx.canEdit(track), { assets: ctx.project.assets, places, captions: true });
+    for (const [id, [from, to]] of lengths) {
+      const { clip, track } = findClip(ctx.seq, id)!;
+      const i = track.clips.findIndex((c) => c.id === id);
+      trimHead(clip, Math.min(0, Math.max(from, i ? clipEnd(track.clips[i - 1]!) : 0) - clip.start), ctx.fps);
+      trimTail(clip, Math.max(0, Math.min(to, track.clips[i + 1]?.start ?? to) - clipEnd(clip)), ctx.fps);
+    }
     for (const id of places.keys()) this.placed.add(id);
     this.tails(before);
     this.heal(before);
+  }
+
+  /** What only went along with the story and got shorter or longer with it does so again: from where to where, by its id. */
+  private lengths(before: Sequence): [string, readonly [number, number]][] {
+    const { became, pushed } = this.found;
+    const along = [...pushed].filter(([id, [from, to]]) => {
+      const [now, ...others] = became.get(id) ?? [];
+      const place = now === undefined || others.length ? null : findClip(before, now);
+      return place && this.ctx.canEdit(place.track) && place.clip.start === from && clipEnd(place.clip) === to;
+    });
+    if (!along.some(([id, [from, to]]) => to - from !== this.old(id).clip.duration)) return [];
+    const next = this.look().pushed;
+    return along.flatMap(([id]) => (next.has(id) ? [[became.get(id)![0]!, next.get(id)!]] : []));
   }
 
   /** Music that lasted as long as the video still does, and gets no more of its file than it had. */

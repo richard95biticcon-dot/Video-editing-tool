@@ -131,7 +131,7 @@ function PaperDialog({ ids }: { ids: string[] }) {
     stopHearing();
   }, []);
   const back = aboutPaper(history.past.at(-1)?.patches);
-  const forth = aboutPaper(history.future.at(-1)?.patches);
+  const forth = aboutPaper(history.future[0]?.patches);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       // Text fields undo their own typing, and a window on top of this one has nothing to do with the list.

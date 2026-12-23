@@ -1,9 +1,9 @@
 /** Reading a product page, or text pasted from one, and showing what it says before anything is used. */
 import type { ProductPage } from '@cutroom/core';
 import { create } from 'zustand';
-import { api, ApiFailure } from '../../lib/api';
+import { api, type ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
-import { showError, toast } from '../../state/app';
+import { toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
 import { getProject, importAssets, run, runTogether, undo } from '../../state/project';
 import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
@@ -24,8 +24,10 @@ interface Reading {
   facts: FoundFact[];
   people: FoundPeople[];
   pictures: Picture[];
+  /** Why the page could not be read. */
+  failed: string | null;
 }
-const nothing: Reading = { open: false, page: null, facts: [], people: [], pictures: [] };
+const nothing: Reading = { open: false, page: null, facts: [], people: [], pictures: [], failed: null };
 export const useReading = create<Reading>(() => nothing);
 export const closeReading = (): void => useReading.setState(nothing);
 perProject(useReading);
@@ -37,19 +39,26 @@ function show(page: ProductPage): void {
   const { product } = getAd();
   const facts = factsFrom(readPage(page)).filter((f) => !alreadyThere(product, f).same);
   useReading.setState({
-    open: true, page, people: [],
+    open: true, page, people: [], failed: null,
     // What the person has typed stands until they say otherwise.
     facts: facts.map((f) => ({ ...f, on: !alreadyThere(product, f).replaces })),
     pictures: page.images.slice(0, 40).map((url, i) => ({ url, on: i < PICKED_FIRST })),
   });
 }
 
+/** What goes wrong is said at the field. */
 export async function readLink(typed: string): Promise<void> {
   const url = asLink(typed);
-  if (!url) return showError(new ApiFailure('invalid', 'That is not a link to a page.', 'It should look like shop.com/product.', 422));
+  useReading.setState({ failed: url ? null : 'That is not a link to a page. It should look like shop.com/product.' });
+  if (!url) return;
   await doing('page', 'Reading the page', async ({ signal }) => {
-    const page = await api.productPage(url);
-    if (!signal.aborted) show(page);
+    try {
+      const page = await api.productPage(url);
+      if (!signal.aborted) show(page);
+    } catch (error) {
+      const { message, hint } = error as ApiFailure;
+      if (!signal.aborted) useReading.setState({ failed: [message, hint].filter(Boolean).join(' ') });
+    }
   });
 }
 
@@ -128,15 +137,15 @@ export function sortIn(assetIds: readonly string[]): void {
   if (done && said.length) toast(assetIds.length === 1 ? 'Added.' : `${plural(assetIds.length, 'file')} added and sorted.`, { tone: 'ok', detail: said.join(' '), life: 9000, ...(edits.length ? { action: { label: 'Undo', run: undo } } : {}) });
 }
 
-/** Adds pictures of the product, `first` for a new main picture. */
-export function addPictures(assetIds: string[], first = false): void {
+/** Adds pictures of the product. The main one stays what it is. */
+export function addPictures(assetIds: string[]): void {
   const { imageAssetIds } = getAd().product;
   const fresh = assetIds.filter((id) => !imageAssetIds.includes(id));
   const { assets } = getProject();
   const unnamed = assetIds.filter((id) => assets[id] && !assets[id].role);
   if (!fresh.length && !unnamed.length) return;
   runTogether('Add product pictures', (o) => {
-    if (fresh.length) run('set_product', { imageAssetIds: first ? [...fresh, ...imageAssetIds] : [...imageAssetIds, ...fresh] }, o);
+    if (fresh.length) run('set_product', { imageAssetIds: [...imageAssetIds, ...fresh] }, o);
     if (unnamed.length) run('set_asset', { assetIds: unnamed, role: 'product' }, o);
   });
 }

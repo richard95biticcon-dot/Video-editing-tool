@@ -17,6 +17,8 @@ export interface Work {
 interface Running {
   stop: AbortController;
   again: () => void;
+  /** Whoever asked for it can stop it with this. */
+  by: AbortSignal | undefined;
 }
 
 const here = new Map<string, Running>();
@@ -42,36 +44,74 @@ export async function numbered(): Promise<void> {
 
 let nextId = 1;
 
-/** One after the other: each of these wants the whole graphics card. */
-let line: Promise<unknown> = Promise.resolve();
-function inTurn<T>(signal: AbortSignal, work: () => Promise<T>): Promise<T> {
-  const turn = line.then(() => {
-    signal.throwIfAborted();
-    return work();
-  });
-  line = turn.catch(() => {});
-  // Cancelling answers at once, even if the work needs a moment to wind down.
-  return Promise.race([turn, new Promise<never>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason as Error), { once: true }))]);
+interface Place {
+  title: string;
+  /** Hears what is ahead, whenever that changes. */
+  behind: (titles: string[]) => void;
 }
+
+/** One after the other: each of these wants the whole graphics card. */
+class Line {
+  private places: Place[] = [];
+  private last: Promise<unknown> = Promise.resolve();
+
+  /** What is at work, and when everything that is in the line now has had its turn. */
+  get now(): { title: string; done: Promise<unknown> } | null {
+    const [first] = this.places;
+    return first ? { title: first.title, done: this.last } : null;
+  }
+
+  take<T>(place: Place, signal: AbortSignal, work: () => Promise<T>): Promise<T> {
+    const leave = () => {
+      this.places = this.places.filter((p) => p !== place);
+      this.tell();
+    };
+    this.places.push(place);
+    this.tell();
+    const turn = this.last.then(() => {
+      signal.throwIfAborted();
+      return work();
+    }).finally(leave);
+    this.last = turn.catch(() => {});
+    return Promise.race([turn, new Promise<never>((_, reject) => signal.addEventListener('abort', () => {
+      // Cancelling answers at once. What is at work keeps its place until it has wound down.
+      if (this.places[0] !== place) leave();
+      reject(signal.reason as Error);
+    }, { once: true }))]);
+  }
+
+  private tell(): void {
+    this.places.forEach((p, i) => i && p.behind(this.places.slice(0, i).map(({ title }) => title)));
+  }
+}
+
+/** What goes on for minutes has a line of its own, so that nobody waits for a whole film with something that takes a moment. */
+const lines = { long: new Line(), short: new Line() };
+/** What takes a moment and is at work now. An export rests between two frames for as long as there is some, so that it has the graphics card for itself. */
+export const shortWork = (): Line['now'] => lines.short.now;
+/** Whether so many seconds of film or sound belong into the line for long work. */
+export const isLong = (seconds: number): boolean => seconds > 120;
+
+export const waitsFor = ([next, ...more]: string[]): string => `Waits for: ${next}${more.length ? `, then ${more.length} more` : ''}`;
 
 const put = (job: Job): void => useApp.setState((s) => ({ jobs: { ...s.jobs, [job.id]: job } }));
 
 /** Starts the work and returns at once. `done` rejects with a reason a person can read. */
-export function runTask<T>(fields: { title: string; kind: JobKind; assetId?: string; modelId?: string; signal?: AbortSignal }, work: (tools: Work) => Promise<T>, assetOf?: (result: T) => string): { jobId: string; done: Promise<T> } {
-  const { signal, ...rest } = fields;
+export function runTask<T>(fields: { title: string; kind: JobKind; assetId?: string; modelId?: string; signal?: AbortSignal; long?: boolean }, work: (tools: Work) => Promise<T>, assetOf?: (result: T) => string): { jobId: string; done: Promise<T> } {
+  const { signal, long = false, ...rest } = fields;
   const jobId = `here_${nextId++}`;
   const projectId = getProject().id;
   const attempt = async (): Promise<T> => {
     const stop = new AbortController();
     signal?.addEventListener('abort', () => stop.abort(signal.reason), { once: true, signal: stop.signal });
     if (signal?.aborted) stop.abort(signal.reason);
-    here.set(jobId, { stop, again: () => void attempt().catch(() => {}) });
+    here.set(jobId, { stop, again: () => void attempt().catch(() => {}), by: signal });
     let job: Job = { ...rest, id: jobId, projectId, status: 'queued', progress: null, provider: 'local', createdAt: Date.now(), updatedAt: Date.now(), costUsd: 0 };
     const change = (next: Partial<Job>) => put((job = { ...job, ...next, updatedAt: Date.now() }));
     put(job);
     try {
-      const result = await inTurn(stop.signal, () => {
-        change({ status: 'running' });
+      const result = await lines[long ? 'long' : 'short'].take({ title: job.title, behind: (titles) => change({ message: waitsFor(titles) }) }, stop.signal, () => {
+        change({ status: 'running', message: undefined });
         return work({ signal: stop.signal, progress: (progress, message) => !stop.signal.aborted && change({ progress, ...(message ? { message } : {}) }) });
       });
       stop.signal.throwIfAborted();
@@ -90,6 +130,14 @@ export function runTask<T>(fields: { title: string; kind: JobKind; assetId?: str
   };
   return { jobId, done: attempt() };
 }
+
+const isActive = (job: Job | undefined): job is Job => job?.status === 'queued' || job?.status === 'running';
+/** What this window does at the moment for whoever holds the signal. What is at work comes before what waits. */
+export function workFor(signal: AbortSignal | undefined, { jobs } = useApp.getState()): Job | undefined {
+  const mine = signal ? [...here].flatMap(([id, { by }]) => (by === signal && isActive(jobs[id]) ? jobs[id] : [])) : [];
+  return mine.find((job) => job.status === 'running') ?? mine[0];
+}
+export const useWorkFor = (signal: AbortSignal | undefined): Job | undefined => useApp((s) => workFor(signal, s));
 
 export async function cancelJob(id: string): Promise<void> {
   const local = here.get(id);
@@ -126,5 +174,5 @@ export async function dismissJob(id: string): Promise<void> {
 
 /** Closing the window would lose what is running in it. */
 window.addEventListener('beforeunload', (event) => {
-  if ([...here.keys()].some((id) => ['queued', 'running'].includes(useApp.getState().jobs[id]?.status ?? ''))) event.preventDefault();
+  if ([...here.keys()].some((id) => isActive(useApp.getState().jobs[id]))) event.preventDefault();
 });

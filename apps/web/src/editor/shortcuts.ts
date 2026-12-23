@@ -6,7 +6,7 @@ import { doAgain, runNumber } from '../macros';
 import { startNote } from '../notes/store';
 import { toggleSearch } from '../search/store';
 import { openSettings, showError, useApp } from '../state/app';
-import { getSequence, redo, saveNow, select, undo } from '../state/project';
+import { getSequence, redoHere, saveNow, select, undoHere } from '../state/project';
 import { currentFrame, jumpToEdit, pause, seek, setLoop, shuttle, step, togglePlay, useTransport } from '../state/transport';
 import { openExport, setView, useView } from '../state/view';
 import { switchTake } from '../takes/clip';
@@ -145,8 +145,8 @@ export const APP_SHORTCUTS: Shortcut[] = [
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-copilot-input]')?.focus());
   } },
   { id: 'app.speak', run: speakToCopilot },
-  { id: 'app.undo', run: undo },
-  { id: 'app.redo', run: redo },
+  { id: 'app.undo', run: undoHere },
+  { id: 'app.redo', run: redoHere },
   { id: 'app.save', run: () => void saveNow() },
   { id: 'app.export', run: () => openExport() },
   { id: 'app.settings', run: () => openSettings('general') },

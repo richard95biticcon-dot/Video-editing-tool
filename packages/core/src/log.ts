@@ -19,9 +19,9 @@ const titleFrom = (text: string): string => short(text, 160).replace(/^./, (c) =
 const nameFrom = (text: string): string => short(text, 60);
 
 /** In the undo the name of another assistant stands in front of what it did. Here it has a place of its own. */
-export function asLine({ at, title, actor, by, count }: HistoryEntry): LogLine {
+export function asLine({ at, title, actor, by, count, where }: Pick<HistoryEntry, keyof LogLine>): LogLine {
   const plain = by && title.startsWith(`${by}: `) ? title.slice(by.length + 2) : title;
-  return { at, title: titleFrom(plain), actor, ...(by ? { by: nameFrom(by) } : {}), ...(count > 1 ? { count } : {}) };
+  return { at, title: titleFrom(plain), actor, ...(by ? { by: nameFrom(by) } : {}), ...(count && count > 1 ? { count } : {}), ...(where ? { where: nameFrom(where) } : {}) };
 }
 
 /** Moving something ten times in a row is one thing that was done, not ten. */
@@ -29,7 +29,7 @@ function joined(lines: readonly LogLine[]): LogLine[] {
   const all: LogLine[] = [];
   for (const line of lines) {
     const last = all.at(-1);
-    if (last && last.title === line.title && last.actor === line.actor && last.by === line.by && line.at - last.at < SOON) all[all.length - 1] = { ...line, count: (last.count ?? 1) + (line.count ?? 1) };
+    if (last && last.title === line.title && last.actor === line.actor && last.by === line.by && last.where === line.where && line.at - last.at < SOON) all[all.length - 1] = { ...line, count: (last.count ?? 1) + (line.count ?? 1) };
     else all.push(line);
   }
   return all;
@@ -42,9 +42,9 @@ export const logOf = ({ before = [], past }: Pick<History, 'before' | 'past'>): 
 export function readLog(log: unknown): LogLine[] {
   if (!Array.isArray(log)) return [];
   return log.slice(-LOG_LIMIT).flatMap((line: Partial<LogLine> | null) => {
-    const { at, title, actor, by, count } = line ?? {};
+    const { at, title, actor, by, count, where } = line ?? {};
     if (typeof at !== 'number' || Number.isNaN(new Date(at).getTime()) || typeof title !== 'string' || (actor !== 'human' && actor !== 'ai')) return [];
-    return [{ at, title: titleFrom(title), actor, ...(typeof by === 'string' && by.trim() ? { by: nameFrom(by) } : {}), ...(Number.isInteger(count) && count! > 1 ? { count: count! } : {}) }];
+    return [{ at, title: titleFrom(title), actor, ...(typeof by === 'string' && by.trim() ? { by: nameFrom(by) } : {}), ...(Number.isInteger(count) && count! > 1 ? { count: count! } : {}), ...(typeof where === 'string' && where.trim() ? { where: nameFrom(where) } : {}) }];
   });
 }
 
@@ -58,7 +58,7 @@ export function printLog(name: string, lines: readonly LogLine[]): string {
     const when = new Date(line.at);
     const day = when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     const time = when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    days.set(day, [...(days.get(day) ?? []), `${time}  ${whoDid(line)}: ${line.title}${line.count ? ` (${line.count} changes)` : ''}`]);
+    days.set(day, [...(days.get(day) ?? []), `${time}  ${whoDid(line)}: ${line.title}${line.where ? `, on ${line.where}` : ''}${line.count ? ` (${line.count} changes)` : ''}`]);
   }
   return `${[`${name}: who did what`, ...[...days].map(([day, rows]) => `${day}\n${rows.join('\n')}`)].join('\n\n')}\n`;
 }

@@ -131,7 +131,7 @@ const longest = ({ length, inputs }: Ask) => Math.max(length, inputs.audio?.dura
 export const elevenlabs: Vendor = {
   id: 'elevenlabs',
   name: 'ElevenLabs',
-  unlocks: 'Natural voiceovers with exact caption timing, transcription, sound effects, music, voice cleaning, voice changing and voice cloning',
+  unlocks: 'Natural voiceovers with exact caption timing, transcripts that know who speaks, sound effects, music, voice cleaning, voice changing and voice cloning',
   keyUrl: 'https://elevenlabs.io/app/settings/api-keys',
   keyHint: 'sk_…',
   dashboard: 'https://elevenlabs.io/app/usage',
@@ -170,8 +170,8 @@ export const elevenlabs: Vendor = {
     {
       id: 'elevenlabs/scribe_v3', provider: 'elevenlabs', capability: 'transcribe', name: 'Scribe v3', tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] },
       about: 'The most dependable transcription here: exact word times, tells speakers apart, 90 languages, hours-long recordings.',
-      params: [LANGUAGE], vocabulary: true,
-      price: { unit: 'hour', usd: 0.2, note: '20% more when your brand kit has spellings' }, rate: ({ vocabulary }) => (vocabulary.length ? 0.24 : 0.2), pieceSeconds: 4 * 3600,
+      params: [LANGUAGE], vocabulary: true, voicesApart: true,
+      price: { unit: 'hour', usd: 0.2, note: 'plus 20% when your brand kit has spellings' }, rate: ({ vocabulary }) => (vocabulary.length ? 0.24 : 0.2), pieceSeconds: 4 * 3600,
       async listen(task, file) {
         const fields: FormField[] = [['model_id', 'scribe_v3'], ['timestamps_granularity', 'word'], ['diarize', 'true'], ['tag_audio_events', 'false'], ['file', { path: file.path, type: file.mime }]];
         const language = languageOf(task.params);

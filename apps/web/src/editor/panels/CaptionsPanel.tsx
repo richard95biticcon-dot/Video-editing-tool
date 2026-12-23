@@ -130,7 +130,7 @@ function Begin() {
     <Panel>
       <PanelBody>
         <Section title="Captions" about="What is said, word by word on the picture. Most people watch without sound.">
-          {missing.length ? <GetTimelineWords assets={missing} action="Write captions" onReady={write} />
+          {missing.length ? <GetTimelineWords assets={missing} action="Write captions" files={false} onReady={write} />
             : <Button variant="primary" block icon={<Captions size={14} />} disabled={!assets.length || loading} title={assets.length ? undefined : 'Put a video with speech on the timeline first'} onClick={write}>Write captions</Button>}
           {!assets.length && <p className={css.note}>Nobody speaks on the timeline yet. Put a video with speech on it, or import a subtitle file.</p>}
           <Button block variant="ghost" icon={<FileUp size={14} />} onClick={files.open}>Import .srt or .vtt</Button>

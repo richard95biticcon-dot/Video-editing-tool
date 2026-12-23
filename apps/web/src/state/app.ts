@@ -13,6 +13,9 @@ export interface Toast {
   life: number | null;
 }
 
+/** A message as it can be read again later. */
+export type Said = Pick<Toast, 'id' | 'tone' | 'title' | 'detail'> & { at: number };
+
 export type SettingsPage = 'keys' | 'models' | 'spend' | 'shortcuts' | 'assistants' | 'general';
 
 interface AppState {
@@ -22,32 +25,76 @@ interface AppState {
   spend: SpendSummary | null;
   jobs: Record<string, Job>;
   toasts: Toast[];
+  /** The last messages of this project, the newest first, for whoever looked elsewhere. */
+  said: Said[];
   settingsOpen: false | SettingsPage;
   shortcutsOpen: boolean;
 }
 
 export const useApp = create<AppState>(() => ({
-  connected: false, settings: null, models: null, spend: null, jobs: {}, toasts: [], settingsOpen: false, shortcutsOpen: false,
+  connected: false, settings: null, models: null, spend: null, jobs: {}, toasts: [], said: [], settingsOpen: false, shortcutsOpen: false,
 }));
 
 const set = useApp.setState;
+
+const REMEMBERED = 30;
+/** Anything shorter is only a nod, such as "Clip copied." */
+const SHORTEST = 4500;
+
+/** Long enough to be read at leisure, and longer where there is something to decide. */
+export const timeToRead = (text: string, decides: boolean): number => Math.min(20_000, 2500 + text.length * 55 + (decides ? 2500 : 0));
 
 let nextToast = 1;
 export function toast(title: string, options: Partial<Omit<Toast, 'id' | 'title'>> = {}): number {
   const id = nextToast++;
   const tone = options.tone ?? 'info';
-  const entry: Toast = { tone, life: tone === 'error' ? 9000 : 4500, ...options, id, title };
+  const given = options.life === undefined ? (tone === 'error' ? 9000 : SHORTEST) : options.life;
+  const life = given === null || given < SHORTEST ? given : Math.max(given, timeToRead(`${title} ${options.detail ?? ''}`, Boolean(options.action)));
+  const entry: Toast = { tone, ...options, id, title, life };
   // The same message twice in a row is noise.
-  set((s) => ({ toasts: [...s.toasts.filter((t) => t.title !== title || t.detail !== options.detail).slice(-3), entry] }));
-  if (entry.life !== null) setTimeout(() => closeToast(id), entry.life);
+  const same = (t: Said | Toast) => t.title === title && t.detail === options.detail;
+  set((s) => ({
+    toasts: [...s.toasts.filter((t) => !same(t)).slice(-3), entry],
+    said: [{ id, tone, title, at: Date.now(), ...(options.detail && { detail: options.detail }) }, ...s.said.filter((t) => !same(t))].slice(0, REMEMBERED),
+  }));
+  if (life !== null) {
+    clocks.set(id, { left: life, since: Date.now() });
+    if (!held) start(id);
+  }
   return id;
+}
+
+// Messages wait while somebody points at them, and while the window is out of sight.
+const clocks = new Map<number, { left: number; since: number; timer?: ReturnType<typeof setTimeout> }>();
+let held = false;
+
+function start(id: number): void {
+  const clock = clocks.get(id)!;
+  clock.since = Date.now();
+  clock.timer = setTimeout(() => closeToast(id), clock.left);
+}
+
+export function holdToasts(hold: boolean): void {
+  if (hold === held) return;
+  held = hold;
+  for (const [id, clock] of clocks) {
+    if (!hold) start(id);
+    else {
+      clearTimeout(clock.timer);
+      clock.left -= Date.now() - clock.since;
+    }
+  }
 }
 
 /** A failed job is reported by whoever waited for it or by the task list, whichever is first. Not by both. */
 export const alreadyTold = (message: string | undefined): boolean =>
   Boolean(message) && useApp.getState().toasts.some((t) => t.tone === 'error' && `${t.title} ${t.detail ?? ''}`.includes(message!));
 
-export const closeToast = (id: number): void => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
+export function closeToast(id: number): void {
+  clearTimeout(clocks.get(id)?.timer);
+  clocks.delete(id);
+  set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
+}
 
 /** Shows any thrown thing in a form a person can act on. Cancelled work is not an error. */
 export function showError(error: unknown, title?: string): void {
@@ -57,7 +104,7 @@ export function showError(error: unknown, title?: string): void {
   toast(title ?? message ?? 'Something went wrong.', {
     tone: 'error',
     detail: [title ? message : undefined, hint].filter(Boolean).join(' '),
-    ...(code === 'no_key' ? { action: { label: 'Add key', run: () => openSettings('keys') } } : {}),
+    ...(code === 'no_key' ? { action: { label: 'Open API keys', run: () => openSettings('keys') } } : {}),
     ...(code === 'budget' ? { action: { label: 'Change limit', run: () => openSettings('spend') } } : {}),
   });
 }

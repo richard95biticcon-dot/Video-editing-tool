@@ -234,12 +234,15 @@ span.premise {
 }
 .waiting li {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr) minmax(150px, auto) auto auto;
+  grid-template-columns: 170px minmax(0, 1fr) auto auto 80px;
   align-items: center;
   gap: 14px;
   min-height: 38px;
   padding: 5px 0;
   border-bottom: 1px solid var(--line);
+}
+.waiting li > :last-child {
+  justify-self: end;
 }
 .waiting li strong {
   font-weight: 600;
@@ -257,7 +260,7 @@ span.premise {
 }
 @container ads (max-width: 860px) {
   .waiting li {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto 80px;
   }
   .waiting li > span {
     display: none;

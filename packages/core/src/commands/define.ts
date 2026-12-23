@@ -77,6 +77,8 @@ export class CommandContext {
   readonly places = new Map<string, number>();
   /** Sequences of which the edit changed the main track in length. Everything else in them goes along with its footage after the edit. */
   readonly along = new Set<string>();
+  /** Sequences that were given what another one has, exactly as it is there. */
+  readonly copied = new Set<string>();
 
   constructor(
     readonly project: Project,

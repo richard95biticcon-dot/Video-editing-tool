@@ -2,7 +2,6 @@
 import { exactFps, momentIn, roundOf, sourceSpan, type Asset, type Clip, type MediaRights } from '@cutroom/core';
 import { Columns2, ExternalLink, FolderSearch, Plus, Replace } from 'lucide-react';
 import { useState } from 'react';
-import { pickAsset } from '../../kit';
 import { bytes, clock } from '../../lib/format';
 import { endLive, liveEdit, run, useProject, useSequence } from '../../state/project';
 import { showInLibrary } from '../../state/view';
@@ -11,6 +10,7 @@ import { takesKnown } from '../../takes/entries';
 import { openTakesOf } from '../../takes/store';
 import { canStand } from '../../takes/which';
 import { Button, IconButton, Input } from '../../ui';
+import { askReplacement } from '../replace';
 import { assetOf } from './clips';
 import { Actions, Line, SliderRow, ToggleRow, plain } from './fields';
 import css from './inspector.module.css';
@@ -39,11 +39,6 @@ export function SourceSection({ clip }: { clip: Clip }) {
 
 function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string }) {
   const takes = clip.kind === 'audio' ? 0 : takesKnown(asset, clip);
-  const replace = async () => {
-    const sound = clip.kind === 'audio';
-    const assetId = await pickAsset({ title: `Replace "${clip.name}"`, about: 'Timing, position, effects and animation stay as they are.', kinds: sound ? ['audio'] : ['video', 'image'], fits: (a) => a.id !== asset.id });
-    if (assetId) run('replace_media', { clipIds: [clip.id], assetId });
-  };
   return (
     <>
       <Line label="File" words="name size fps resolution">
@@ -53,7 +48,7 @@ function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string 
       <Line label="Format" words="size fps resolution length"><span className={css.fact} title={facts}>{facts}</span></Line>
       <Part words="replace swap media relink compare takes versions side by side">
         <Actions>
-          <Button size="sm" icon={<Replace size={13} />} title="Puts other media in this place and keeps everything else" onClick={() => void replace()}>Replace…</Button>
+          <Button size="sm" icon={<Replace size={13} />} title="Puts other media in this place and keeps everything else" onClick={() => void askReplacement([clip.id])}>Replace…</Button>
           {clip.kind !== 'audio' && canStand(asset) && <Button size="sm" icon={<Columns2 size={13} />} title="Side by side, playing together. The one you keep goes into this clip." onClick={() => openTakesOf(asset, clip.id)}>{takes > 1 ? `Compare ${takes} takes` : 'Compare with…'}</Button>}
           {!clip.takes && <Button size="sm" icon={<Plus size={13} />} title="Other versions of this shot that stay with the clip. One key goes from one to the next." onClick={() => void addTakes(clip.id)}>Add a take…</Button>}
         </Actions>

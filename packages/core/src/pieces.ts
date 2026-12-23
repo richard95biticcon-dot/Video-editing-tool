@@ -202,10 +202,13 @@ export function halfShown(clip: Clip, inset: Area | undefined): 'camera' | 'scre
   return within(middleOf(piece), inset) ? 'camera' : 'screen';
 }
 
-/** How a clip shows a recording with a camera picture now. Null when it was framed in some other way. */
+const lies = (piece: Area, area: Area): boolean =>
+  piece.x > area.x - 0.01 && piece.y > area.y - 0.01 && piece.x + piece.width < area.x + area.width + 0.01 && piece.y + piece.height < area.y + area.height + 0.01;
+
+/** How a clip shows a recording with a camera picture now. Null when it was framed in some other way, such as two people above each other. */
 export function cameraScreenOf(seq: Sequence, at: ClipLocation, asset: Asset): CameraScreen | null {
   const { base, over } = bothParts(seq, at);
-  if (!asset.inset || base.clip.fit !== 'contain' || base.clip.transform.rotation) return null;
+  if (!asset.inset || base.clip.fit !== 'contain' || base.clip.transform.rotation || (over && !lies(pieceShown(over.clip), asset.inset))) return null;
   const half = halfShown(base.clip, asset.inset);
   const look = { screen: half ? 'fill' : 'whole', ...(half === 'screen' ? { focus: middleOf(pieceShown(base.clip)) } : {}) } as const;
   if (over) {

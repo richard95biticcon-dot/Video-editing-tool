@@ -19,8 +19,8 @@ const SHOTS: { to: number; faces: FaceBox[]; voices: [name: string, until: numbe
 const at = <T>(second: number, of: (shot: (typeof SHOTS)[number]) => T): T => of(SHOTS.find((s) => second < s.to)!);
 const WORDS: TranscriptWord[] = Array.from({ length: 120 }, (_, i) => ({ text: `word${i}`, start: i / 2, end: i / 2 + 0.4, speaker: at(i / 2, (s) => s.voices.find(([, until]) => i / 2 < until)![0]) }));
 
-function session(): Editor {
-  const e = new Editor({ transcripts: { ast_talk: { assetId: 'ast_talk', language: 'en', provider: 'test', words: WORDS } } });
+function session(words = WORDS): Editor {
+  const e = new Editor({ transcripts: { ast_talk: { assetId: 'ast_talk', language: 'en', provider: 'test', words } } });
   const faces = { interval: EVERY, samples: Array.from({ length: 300 }, (_, i) => at(i * EVERY, (s) => s.faces)) };
   e.project = { ...e.project, assets: { ...e.project.assets, ast_talk: makeAsset({ id: 'ast_talk', kind: 'video', name: 'Talk', duration: 60, fps: 30, hasAudio: true, width: 1920, height: 1080, faces, scenes: SHOTS.slice(0, -1).map((s) => s.to) }) } };
   return e;
@@ -203,5 +203,22 @@ describe('name labels', () => {
     add(e, 20, 30);
     expect(labelled(e)).toEqual([['Tom', 0.4]]);
     expect(e.lastNotes).toEqual(['Maya got no label: they are never in the picture for long enough while they speak.']);
+  });
+});
+
+describe('a moment that opens on somebody who only listens', () => {
+  it('is told to the AI, which chooses by the words, when it suggests it and when it moves the start there', () => {
+    const e = session(WORDS.map((w) => (w.start >= 38 && w.start < 40 ? { ...w, speaker: 'Speaker 2' } : w)));
+    const suggest = (start: number, actor: 'ai' | 'human') => e.run<{ candidates: { id: string }[] }>('add_candidates', { assetId: 'ast_talk', candidates: [{ start, end: start + 15, title: 'Late' }] }, { actor }).candidates[0]!;
+    const opensOn = 'Speaker 1, who only listens. Until second 40.0 Speaker 2 is heard and not seen. Choose another start if the line allows it, or mention it.';
+    expect(suggest(38, 'ai')).toMatchObject({ opensOn });
+    // A person finds it beside the moment, also when the AI looked for moments on their behalf, and nothing pops up.
+    expect(e.lastNotes).toEqual([]);
+    expect(suggest(38, 'human')).not.toHaveProperty('opensOn');
+    const other = suggest(20, 'ai');
+    expect(other).not.toHaveProperty('opensOn');
+    const move = (to: object) => e.run('set_candidate', { candidateId: other.id, ...to }, { actor: 'ai' });
+    expect(move({ start: 38, end: 50 })).toEqual({ candidateId: other.id, opensOn });
+    expect(move({ title: 'Later' })).toEqual({ candidateId: other.id });
   });
 });

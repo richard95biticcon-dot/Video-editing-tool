@@ -14,7 +14,8 @@ import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
 import { playInto } from './buses';
 import { command, CommandError, type CommandContext } from './define';
-import { putClip } from './edit';
+import { goesInRow, putClip, putInRow } from './edit';
+import { receiveCaptions } from './graphics';
 import { bringScenes } from './readyScenes';
 import { refit } from './reshape';
 import { at, hex, trackRole } from './schemas';
@@ -370,13 +371,19 @@ export const structureCommands = [
       const target = ctx.frames(input.at);
       const receiving = ctx.seq.tracks.filter((t) => found.some((f) => f.originalTrackId === t.id || (f.track.role && f.track.role === t.role)));
       if (input.mode === 'insert') openGap(openedBy(ctx.seq, receiving, ctx.editableTracks()), target, length, ctx.fps, ctx.clipId);
-      for (const { clip, track, originalTrackId, joined } of found) {
-        const home = ctx.seq.tracks.find((t) => t.id === originalTrackId && ctx.canEdit(t));
+      const main = ctx.editableTracks().find((t) => t.role === 'main');
+      const look = found.find(({ track }) => track.captionStyle)?.track.captionStyle;
+      const captions = look && receiveCaptions(ctx, look);
+      const homes = found.map(({ track, originalTrackId }) => ctx.seq.tracks.find((t) => t.id === originalTrackId && ctx.canEdit(t)) ?? (track.role === 'main' ? main : track.role === 'captions' ? captions : undefined));
+      const inRow = goesInRow(ctx, homes, input.mode);
+      found.forEach(({ clip, track, joined }, i) => {
+        const home = homes[i];
         clip.start += target - start;
         clip.origin = ctx.actor;
         if (!joined) delete clip.transitionIn;
-        putClip(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode === 'insert' ? 'overwrite' : input.mode });
-      }
+        if (!inRow) putClip(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode === 'insert' ? 'overwrite' : input.mode });
+      });
+      if (inRow) putInRow(ctx, found.map(({ clip, track }, i) => ({ clip, track: homes[i], role: track.role })), target);
       bringScenes(ctx, ctx.seq, found.map(({ clip }) => clip), input.from);
       return { newClipIds: found.map(({ clip }) => clip.id) };
     },

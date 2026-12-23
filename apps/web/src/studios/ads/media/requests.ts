@@ -6,7 +6,7 @@ import type { MakeRequest } from '../../../ai/generate';
 import { KEEP_PRODUCT } from '../../../casting/request';
 import type { Facts } from '../craft/facts';
 import type { Speaking } from '../craft/voices';
-import { lower } from '../craft/wording';
+import { lower, upper } from '../craft/wording';
 
 const KEEP = `The product is the one in the reference picture. ${KEEP_PRODUCT}`;
 const PHONE = 'One frame of a vertical video filmed on a phone in a real home or workplace: natural light, true colours, small imperfections, nothing staged. No text, captions, logos or watermarks in the picture. Keep the upper third calm, because text goes there.';
@@ -21,7 +21,7 @@ export function productPictures(ad: AdWorkspace, assets: Record<string, Asset>):
 }
 
 export interface Wish {
-  /** For the library and the price question. */
+  /** The card. With what is seen it names the file, in the library and in the price question. */
   name: string;
   /** What we see, as written on the card. */
   visual: string;
@@ -29,6 +29,14 @@ export interface Wish {
   aspect: string;
   seconds?: number;
 }
+
+const placeOf = ({ kind }: Facts): string => (kind === 'consumable' ? 'on a bathroom shelf or kitchen counter, wherever it is really used' : kind === 'software' ? 'on a desk with a laptop and a half-finished coffee' : 'in the room it is really used in');
+
+/** A customer who speaks for the product is filmed, never made up. */
+export const staysReal = ({ visual, shotId }: Pick<Wish, 'visual' | 'shotId'>): boolean => shotId === 'customer-testimonial' && /\bcustomer/i.test(visual);
+
+/** What to ask for: the words on the card, or the quiet shot that can lie under what a customer says. */
+const seenIn = (wish: Wish, facts: Facts): string => (staysReal(wish) ? `${upper(facts.product)} ${placeOf(facts)}. A mug and keys beside it, nobody in frame` : bare(wish.visual));
 
 /** Whether the product has to be in this picture. A scene from before the product must not show it. */
 const showsProduct = (visual: string, facts: Facts): boolean => {
@@ -43,9 +51,10 @@ const light = (shotId: string | null): string => {
 };
 
 export function pictureRequest(wish: Wish, ad: AdWorkspace, facts: Facts, assets: Record<string, Asset>): MakeRequest {
-  const seen = showsProduct(wish.visual, facts) ? productPictures(ad, assets) : [];
-  const prompt = [`${bare(wish.visual)}.`, light(wish.shotId), PHONE, ...(seen.length ? [KEEP] : [])].filter(Boolean).join(' ');
-  const base = { name: short(wish.name), prompt, role: 'broll' as const, tags: ['ad'], params: { aspect: wish.aspect } };
+  const visual = seenIn(wish, facts);
+  const seen = showsProduct(visual, facts) ? productPictures(ad, assets) : [];
+  const prompt = [`${visual}.`, light(wish.shotId), PHONE, ...(seen.length ? [KEEP] : [])].filter(Boolean).join(' ');
+  const base = { name: short(`${wish.name}: ${visual}`), prompt, role: 'broll' as const, tags: ['ad'], params: { aspect: wish.aspect } };
   return seen.length ? { ...base, capability: 'edit-image', inputs: { image: seen[0]!, ...(seen.length > 1 ? { references: seen.slice(1) } : {}) } } : { ...base, capability: 'text-to-image' };
 }
 
@@ -53,10 +62,11 @@ export function pictureRequest(wish: Wish, ad: AdWorkspace, facts: Facts, assets
 export function videoRequest(wish: Wish, ad: AdWorkspace, facts: Facts, assets: Record<string, Asset>, stillId: string | null): MakeRequest {
   const still = stillId && assets[stillId]?.kind === 'image' ? stillId : null;
   const camera = getShot(wish.shotId ?? '')?.camera ?? 'handheld, almost still';
-  const prompt = `${bare(wish.visual)}. Camera: ${camera}. Real movement at normal speed, one continuous take, natural light. ${still ? 'Start exactly on the given picture and keep everything in it looking the same.' : PHONE}`;
-  const base = { name: short(wish.name), prompt, role: 'broll' as const, tags: ['ad'], params: { aspect: wish.aspect, seconds: Math.max(3, Math.min(10, Math.ceil(wish.seconds ?? 4))) } };
+  const visual = seenIn(wish, facts);
+  const prompt = `${visual}. Camera: ${camera}. Real movement at normal speed, one continuous take, natural light. ${still ? 'Start exactly on the given picture and keep everything in it looking the same.' : PHONE}`;
+  const base = { name: short(`${wish.name}: ${visual}`), prompt, role: 'broll' as const, tags: ['ad'], params: { aspect: wish.aspect, seconds: Math.max(3, Math.min(10, Math.ceil(wish.seconds ?? 4))) } };
   if (still) return { ...base, capability: 'image-to-video', inputs: { image: still } };
-  const seen = showsProduct(wish.visual, facts) ? productPictures(ad, assets) : [];
+  const seen = showsProduct(visual, facts) ? productPictures(ad, assets) : [];
   return { ...base, capability: 'text-to-video', ...(seen.length ? { inputs: { references: seen } } : {}) };
 }
 
@@ -81,9 +91,8 @@ export interface SceneIdea {
 /** Places an ad needs a product in, whatever it is. The details come from the product. */
 export function sceneIdeas(facts: Facts, brand: BrandKit): SceneIdea[] {
   const [, , accent] = brand.colors;
-  const place = facts.kind === 'consumable' ? 'a bathroom shelf or kitchen counter, wherever it is really used' : facts.kind === 'software' ? 'a desk with a laptop and a half-finished coffee' : 'the room it is really used in';
   return [
-    { name: 'Where it is used', prompt: `Standing in ${place}, in soft morning light from a window, everyday things around it slightly out of focus.` },
+    { name: 'Where it is used', prompt: `Standing ${placeOf(facts)}, in soft morning light from a window, everyday things around it slightly out of focus.` },
     { name: 'In use', prompt: 'Held or used by a pair of hands in the middle of the job it is made for, seen from the shoulder of the person using it.' },
     { name: 'Plain colour', prompt: `On a seamless backdrop in ${accent && accent !== '#ffffff' ? `the colour ${accent}` : 'one warm, light colour'}, one soft shadow, plenty of empty space above it.` },
     { name: 'Hard sunlight', prompt: 'On pale stone in hard afternoon sun, with a crisp long shadow and the shadow of a plant across it.' },

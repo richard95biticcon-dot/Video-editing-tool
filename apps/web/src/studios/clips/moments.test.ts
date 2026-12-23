@@ -1,6 +1,6 @@
 import type { ClipCandidate } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { endAt, fromPicked, lengthOf, lineEnd, linesIn, linesOf, overlap, partsOf, placesOf, rangesOf, replaces, snapTo, stepEdge, stretchOf, wholeLines, type Found, type Line, type Picked } from './moments';
+import { endAt, fromHere, fromPicked, halvesAt, lengthOf, lineEnd, linesIn, linesOf, overlap, partsOf, placesOf, rangesOf, replaces, snapTo, stepEdge, stretchOf, wholeLines, type Found, type Line, type Picked } from './moments';
 
 const line = (start: number, end: number, more: Partial<Line> = {}): Line => ({ text: `Line at ${start}.`, start, end, speaker: undefined, words: 8, gap: 0.2, level: null, reaction: null, ...more });
 const row = (count: number, each = 5): Line[] => Array.from({ length: count }, (_, i) => line(i * each, i * each + each - 0.3));
@@ -131,6 +131,25 @@ describe('edges', () => {
     expect(stepEdge(words, 'end', 2, -1)).toBe(1.4);
     expect(stepEdge(words, 'end', 4.6, 1)).toBe(4.6);
   });
+});
+
+describe('without a transcript', () => {
+  it('marks a moment of the usual length from here on, and never past the end', () => {
+    expect(fromHere(12.4, limits, 500)).toEqual({ start: 12.4, end: 52.4 });
+    expect(fromHere(490, limits, 500)).toEqual({ start: 490, end: 500 });
+    expect(fromHere(500, limits, 500)).toEqual({ start: 499, end: 500 });
+    expect(fromHere(3, limits, 0.5)).toEqual({ start: 0, end: 0.5 });
+  });
+  it('splits a moment exactly at the voice, when that leaves two', () => {
+    expect(halvesAt({ start: 10, end: 40 }, 22.2, [])).toEqual({ end: 22.2, start: 22.2, text: '' });
+    for (const outside of [5, 10.5, 39.5, 60]) expect(halvesAt({ start: 10, end: 40 }, outside, [])).toBeNull();
+  });
+});
+
+it('splits a moment with words before the line that is being said, and leaves the laugh to the line before', () => {
+  const lines = row(4).map((l, i) => (i === 1 ? { ...l, reaction: { start: 9.8, end: 10 } } : l));
+  expect(halvesAt({ start: 0, end: 19.7 }, 11, lines)).toEqual({ end: 10, start: 10, text: 'Line at 10.' });
+  expect(halvesAt({ start: 0, end: 4.7 }, 3, lines)).toBeNull();
 });
 
 it('plays the teaser before the moment', () => {

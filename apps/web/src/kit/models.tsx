@@ -13,7 +13,7 @@ import css from './kit.module.css';
 
 export type Settings = Record<string, string | number | boolean>;
 
-const providerName = (id: ProviderId): string => useApp.getState().settings?.providers.find((p) => p.id === id)?.name ?? id;
+export const providerName = (id: ProviderId): string => useApp.getState().settings?.providers.find((p) => p.id === id)?.name ?? id;
 
 /** "23¢ per second", "Free". */
 export function priceTag(model: ModelInfo): string {
@@ -37,17 +37,23 @@ export function NeedsKey({ capability, children }: { capability: Capability; chi
   );
 }
 
-/** `fits` leaves out models that cannot do the job at hand. */
+/** `fits` leaves out models that cannot do the job at hand. Those without a key stand below the others and lead to the place for it. */
 export function ModelSelect({ capability, value, onChange, id, fits = () => true }: { capability: Capability; value: string | null; onChange: (modelId: string) => void; id?: string; fits?: ((model: ModelInfo) => boolean) | undefined }) {
   const models = useModels(capability).filter(fits);
+  const ready = models.filter((m) => m.available);
+  const locked = models.filter((m) => !m.available);
+  const about = (m: ModelInfo) => `${m.about.replace(/\.$/, '')}. ${wholePrice(m)}.`;
   return (
     <Select
       label="Model"
       {...(id ? { id } : {})}
-      value={value ?? models.find((m) => m.available)?.id ?? null}
+      value={value ?? ready[0]?.id ?? null}
       placeholder="Needs a key"
-      onChange={onChange}
-      options={models.map((m) => ({ value: m.id, label: m.name, about: `${m.about.replace(/\.$/, '')}. ${m.available ? wholePrice(m) : `Needs a ${providerName(m.provider)} key`}.`, disabled: !m.available }))}
+      onChange={(modelId) => (locked.some((m) => m.id === modelId) ? openSettings('keys') : onChange(modelId))}
+      options={[
+        ...ready.map((m) => ({ value: m.id, label: m.name, about: about(m) })),
+        ...locked.map((m) => ({ value: m.id, label: m.name, about: `${about(m)} Needs a key for ${providerName(m.provider)}.`, group: 'Choose one to add its key', icon: <KeyRound size={13} /> })),
+      ]}
     />
   );
 }

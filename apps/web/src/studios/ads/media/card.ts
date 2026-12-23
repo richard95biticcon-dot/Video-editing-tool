@@ -1,5 +1,5 @@
 /** A place in an ad that needs a picture and a voice: a beat of the script, or a hook that goes in front of it. */
-import { bringsVoice, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type Job, type Project, type ScriptBeat, type VoicePart } from '@cutroom/core';
+import { bringsVoice, lineTime, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type Job, type Project, type ScriptBeat, type VoicePart } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import type { Made } from '../../../ai/generate';
@@ -19,6 +19,7 @@ export interface Card {
   overlay: string;
   visual: string;
   shotId: string | null;
+  /** How long it is in the ad: as long as its recording, or else as planned. */
   seconds: number;
   source: BeatSource | null;
   assetId: string | null;
@@ -31,11 +32,14 @@ export interface Card {
   jobId: string | null;
 }
 
+/** What a hook is planned to last, before anybody says it. */
+const OPENING = { role: 'hook', seconds: 3, vo: '', voAssetId: null, assetId: null, sourceIn: 0 } as const;
+
 export const cardOfHook = (ad: AdWorkspace, h: AdHook): Card => ({
-  id: h.id, scriptId: null, role: 'hook', name: hookNumber(ad, h.id), vo: h.verbal, overlay: h.onScreen, visual: h.visual, shotId: h.shotId, seconds: 3, source: null, assetId: h.assetId, sourceIn: h.sourceIn, sourceOut: h.sourceOut ?? null, voAssetId: h.voAssetId, voPart: h.voPart ?? null, jobId: h.jobId,
+  id: h.id, scriptId: null, role: 'hook', name: hookNumber(ad, h.id), vo: h.verbal, overlay: h.onScreen, visual: h.visual, shotId: h.shotId, seconds: lineTime(ad, getProject().assets, OPENING, h).seconds, source: null, assetId: h.assetId, sourceIn: h.sourceIn, sourceOut: h.sourceOut ?? null, voAssetId: h.voAssetId, voPart: h.voPart ?? null, jobId: h.jobId,
 });
 export const cardOfBeat = (script: AdScript, b: ScriptBeat): Card => ({
-  id: b.id, scriptId: script.id, role: b.role, name: b.name || ROLE_NAMES[b.role], vo: b.vo, overlay: b.overlay, visual: b.visual, shotId: b.shotId, seconds: b.seconds, source: b.source, assetId: b.assetId, sourceIn: b.sourceIn, sourceOut: b.sourceOut ?? null, voAssetId: b.voAssetId, voPart: b.voPart ?? null, jobId: b.jobId,
+  id: b.id, scriptId: script.id, role: b.role, name: b.name || ROLE_NAMES[b.role], vo: b.vo, overlay: b.overlay, visual: b.visual, shotId: b.shotId, seconds: lineTime(getAd(), getProject().assets, b, null, b === script.beats.at(-1)).seconds, source: b.source, assetId: b.assetId, sourceIn: b.sourceIn, sourceOut: b.sourceOut ?? null, voAssetId: b.voAssetId, voPart: b.voPart ?? null, jobId: b.jobId,
 });
 
 /** The card as it is now. Null once it has been deleted. */

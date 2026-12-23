@@ -19,40 +19,59 @@ import css from './angles.module.css';
 /** More than this and every one of them gets too few ads to be judged. */
 const MOST = 5;
 
+/**
+ * Which group each angle stands in while this step is open. It is settled when the angle is first seen, so that cards stay where they are
+ * when one is chosen or taken out: `here` is the place of the suggestion it was picked from. The next time they are sorted again.
+ */
+function usePlaces(angles: AdAngle[], suggested: (patternId: string) => boolean): Map<string, 'picked' | 'aside' | 'here'> {
+  const [places] = useState(() => new Map<string, 'picked' | 'aside' | 'here'>(angles.map((a) => [a.id, a.picked ? 'picked' : 'aside'])));
+  for (const a of angles) {
+    if (places.has(a.id)) continue;
+    const taken = angles.some((b) => b !== a && b.patternId === a.patternId);
+    places.set(a.id, !a.picked ? 'aside' : suggested(a.patternId) && !taken ? 'here' : 'picked');
+  }
+  return places;
+}
+
 export function AnglesStep() {
   const ad = useAd();
   const { product, angles } = ad;
   const facts = factsFor(ad);
   const fits = useMemo(() => fitAngles(facts, product), [facts, product]);
-  const own = new Set(angles.map((a) => a.patternId));
-  const picked = angles.filter((a) => a.picked);
-  const ideas = angles.filter((a) => !a.picked);
+  const places = usePlaces(angles, (id) => fits.some((f) => f.pattern.id === id));
+  const [top, aside, here] = (['picked', 'aside', 'here'] as const).map((place) => angles.filter((a) => places.get(a.id) === place)) as [AdAngle[], AdAngle[], AdAngle[]];
+  const chosen = new Map(here.map((a) => [a.patternId, a]));
+  const own = new Set([...top, ...aside].map((a) => a.patternId));
   const open = fits.filter((f) => !own.has(f.pattern.id));
   const ready = open.filter((f) => f.ready);
   const waiting = open.filter((f) => !f.ready);
-  const full = picked.length >= MOST;
+  const picked = angles.filter((a) => a.picked).length;
+  const full = picked >= MOST;
   return (
     <div className={css.page}>
       <Audience />
-      {picked.length > 0 && (
+      {top.length > 0 && (
         <Group title="Picked" about={full ? 'Five is plenty. Each one needs its own hooks, and its own share of the budget.' : 'Each angle gets its own hooks. One or two make a better first test than five.'}>
-          {picked.map((a) => <OwnCard key={a.id} angle={a} />)}
+          {top.map((a) => <OwnCard key={a.id} angle={a} full={full} />)}
         </Group>
       )}
-      {ideas.length > 0 && (
+      {aside.length > 0 && (
         <Group title="Set aside" about="Ideas from Claude, and angles you had picked before.">
-          {ideas.map((a) => <OwnCard key={a.id} angle={a} full={full} />)}
+          {aside.map((a) => <OwnCard key={a.id} angle={a} full={full} />)}
         </Group>
       )}
       {ready.length > 0 && (
         <Group title={product.name ? 'What you can argue today' : 'Ways to argue'} about="Sorted by how well they suit these people, the proof you have, and how often they win a first test.">
-          {ready.map((f, i) => <FitCard key={f.pattern.id} fit={f} best={i === 0 && !picked.length} full={full} />)}
+          {ready.map((f, i) => {
+            const angle = chosen.get(f.pattern.id);
+            return angle ? <OwnCard key={f.pattern.id} angle={angle} full={full} /> : <FitCard key={f.pattern.id} fit={f} best={i === 0 && !picked} full={full} />;
+          })}
         </Group>
       )}
       {waiting.length > 0 && (
         <section className={css.waiting}>
           <header><h2>Not yet</h2><p>These would be empty claims with what is known today. Add what is missing, and they move up.</p></header>
-          <ul>{waiting.map((f) => <WaitingRow key={f.pattern.id} fit={f} />)}</ul>
+          <ul>{waiting.map((f) => <WaitingRow key={f.pattern.id} fit={f} angle={chosen.get(f.pattern.id)} full={full} />)}</ul>
         </section>
       )}
     </div>
@@ -71,8 +90,6 @@ function Group({ title, about, children }: { title: string; about: string; child
 // ---------------------------------------------------------------------------------------------------------------------
 // Who the ads talk to
 
-const EVERYONE = { name: 'Everyone who needs one', pains: [], desires: [], language: [] };
-
 function Audience() {
   const { product } = useAd();
   const [person] = product.audiences;
@@ -89,9 +106,9 @@ function Audience() {
         <h2>Who are you talking to?</h2>
         {product.audiences.length > 1
           ? <Select label="Who the ads are for" value={person!.id} options={product.audiences.map((a) => ({ value: a.id, label: a.name || 'Unnamed group' }))} onChange={choose} />
-          : <p>{person?.name ? upper(person.name) : 'Everyone who needs one.'} <button type="button" onClick={() => goToField('audiences')}>{person ? 'Change' : 'Describe them'}</button></p>}
+          : <p>{person?.name ? upper(person.name) : 'Everyone who needs one.'} <button type="button" onClick={() => goToField('people')}>{person ? 'Change' : 'Describe them'}</button></p>}
       </div>
-      <StageScale value={stage} onChange={(awareness) => run('set_product', { audiences: person ? product.audiences.map((a, i) => (i ? a : { ...a, awareness })) : [{ ...EVERYONE, awareness }] })} />
+      <StageScale value={stage} onChange={(awareness) => run('set_product', { audiences: person ? product.audiences.map((a, i) => (i ? a : { ...a, awareness })) : [{ name: '', pains: [], desires: [], language: [], awareness }] })} />
       <div className={css.think}>
         <h2>Looking for something else?</h2>
         {claude ? (
@@ -108,7 +125,7 @@ function Audience() {
 // ---------------------------------------------------------------------------------------------------------------------
 // Cards
 
-function OwnCard({ angle, full = false }: { angle: AdAngle; full?: boolean }) {
+function OwnCard({ angle, full }: { angle: AdAngle; full: boolean }) {
   const ad = useAd();
   const claude = useClaude();
   const pattern = getAngle(angle.patternId);
@@ -123,7 +140,7 @@ function OwnCard({ angle, full = false }: { angle: AdAngle; full?: boolean }) {
       <header>
         <EditText bare single label="Name of the angle" className={css.title} value={angle.title} {...edit('title')} />
         {angle.origin === 'ai' && <Tag tone="ai">AI</Tag>}
-        <PickButton on={angle.picked} disabled={full && !angle.picked} name={angle.title} onClick={() => run('set_angle', { angleId: angle.id, picked: !angle.picked })} />
+        <Picked angle={angle} full={full} />
       </header>
       <EditText bare label="The argument" className={css.premise} value={angle.premise} placeholder="What a buyer would tell a friend" {...edit('premise')} />
       {fit && <Needs fit={fit} />}
@@ -162,6 +179,8 @@ function FitCard({ fit, best, full }: { fit: AngleFit; best: boolean; full: bool
   );
 }
 
+const Picked = ({ angle, full }: { angle: AdAngle; full: boolean }) => <PickButton on={angle.picked} disabled={full && !angle.picked} name={angle.title} onClick={() => run('set_angle', { angleId: angle.id, picked: !angle.picked })} />;
+
 function PickButton({ on, disabled, name, onClick }: { on: boolean; disabled: boolean; name: string; onClick: () => void }) {
   return (
     <Tip label={disabled ? 'Five are picked. Take one out first.' : on ? 'Take it out' : 'Use this angle'}>
@@ -184,7 +203,7 @@ const Missing = ({ need, must }: { need: CheckedNeed; must: boolean }) => (
   <button type="button" className={css.missing} onClick={() => goToField(need.field)}><CircleDashed size={12} /><span>{must ? 'Needs' : 'Stronger with'} {need.ask}</span></button>
 );
 
-function WaitingRow({ fit }: { fit: AngleFit }) {
+function WaitingRow({ fit, angle, full }: { fit: AngleFit; angle?: AdAngle; full: boolean }) {
   const missing = fit.must.filter((n) => !n.has);
   return (
     <li>
@@ -192,7 +211,9 @@ function WaitingRow({ fit }: { fit: AngleFit }) {
       <span>{fit.pattern.idea}</span>
       <div>{missing.map((n) => <Missing key={n.id} need={n} must />)}</div>
       <About pattern={fit.pattern} />
-      <Tip label="Use it anyway. The hooks will have gaps to fill in."><button type="button" className={css.anyway} onClick={() => pickFit(fit, oneStep('Pick an angle'))}>Use anyway</button></Tip>
+      {angle
+        ? <Picked angle={angle} full={full} />
+        : <Tip label={full ? 'Five are picked. Take one out first.' : 'Use it anyway. The hooks will have gaps to fill in.'}><button type="button" className={css.anyway} aria-disabled={full || undefined} onClick={() => !full && pickFit(fit, oneStep('Pick an angle'))}>Use anyway</button></Tip>}
     </li>
   );
 }

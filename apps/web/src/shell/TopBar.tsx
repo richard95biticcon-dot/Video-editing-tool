@@ -1,6 +1,6 @@
 import { asLine } from '@cutroom/core';
 import { ChevronDown, History, Keyboard, ListRestart, Redo2, Repeat2, Search, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BrandKitDialog, closeBrandKit, useBrandKit } from '../brandkit';
 import { ClientTag } from '../clients';
 import { ExportDialog } from '../export/ExportDialog';
@@ -14,7 +14,7 @@ import { CommandSearch } from '../search/CommandSearch';
 import { openSearch } from '../search/store';
 import { ProjectMenu } from '../shelf';
 import { openSettings, useApp } from '../state/app';
-import { redo, run, undo, undoTo, useProject, useProjectStore, type SaveState } from '../state/project';
+import { getProject, nextStep, redoHere, run, undoHere, undoTo, useProject, useProjectStore, type SaveState } from '../state/project';
 import { closeExport, openExport, setView, useExport, useView } from '../state/view';
 import { Button, IconButton, Popover, Segmented, Tip } from '../ui';
 import { JobsButton } from './Jobs';
@@ -119,24 +119,27 @@ function SaveStatus() {
 
 function UndoButtons({ mode }: { mode: Mode }) {
   const history = useProjectStore((s) => s.history);
+  const openId = useProject((p) => p.activeSequenceId);
+  const several = useProject((p) => Object.values(p.sequences).filter((s) => !s.scene).length > 1);
   const { open } = useSteps();
-  const last = history.past[history.past.length - 1];
-  const next = history.future[0];
+  const { past, future } = history;
+  const [last, next] = useMemo(() => (['undo', 'redo'] as const).map((way) => nextStep(way, getProject(), history, mode === 'edit')), [history, openId, mode]);
+  const none = (way: string, elsewhere: boolean) => `Nothing to ${way}${elsewhere ? ' on this timeline' : ''}`;
   return (
     <div className={css.undo}>
-      <IconButton label={last ? `Undo: ${last.title}` : 'Nothing to undo'} shortcut="app.undo" icon={<Undo2 size={16} />} disabled={!last} onClick={undo} />
-      <IconButton label={next ? `Redo: ${next.title}` : 'Nothing to redo'} shortcut="app.redo" icon={<Redo2 size={16} />} disabled={!next} onClick={redo} />
+      <IconButton label={last ? `Undo: ${last.title}` : none('undo', !!past.length)} shortcut="app.undo" icon={<Undo2 size={16} />} disabled={!past.length} onClick={undoHere} />
+      <IconButton label={next ? `Redo: ${next.title}` : none('redo', !!future.length)} shortcut="app.redo" icon={<Redo2 size={16} />} disabled={!future.length} onClick={redoHere} />
       <Popover
         open={open}
         onOpenChange={showSteps}
         align="end"
         width={320}
-        trigger={<button type="button" className={css.caret} aria-label="History" disabled={!last && !history.before}><ChevronDown size={13} /></button>}
+        trigger={<button type="button" className={css.caret} aria-label="History" disabled={!past.length && !history.before}><ChevronDown size={13} /></button>}
       >
         <div className={css.history}>
           <h3><History size={13} /> History <SaveSteps /></h3>
           <ol>
-            {[...history.past].reverse().map((entry, i) => (
+            {[...past].reverse().map((entry, i) => (
               <li key={entry.id}>
                 <button type="button" autoFocus={i === 0} aria-current={i === 0} onClick={() => undoTo(entry.id)}>
                   <Step {...asLine(entry)} />
@@ -144,11 +147,11 @@ function UndoButtons({ mode }: { mode: Mode }) {
               </li>
             ))}
             <li>
-              <button type="button" autoFocus={!last} onClick={() => undoTo(0)}><i /><span>{history.past[0] && history.past[0].id > 1 ? 'As far back as undo goes' : 'As it was when you opened it'}</span></button>
+              <button type="button" autoFocus={!past.length} onClick={() => undoTo(0)}><i /><span>{history.forgot ? 'As far back as undo goes' : 'As it was when you opened it'}</span></button>
             </li>
             <OlderSteps lines={history.before} />
           </ol>
-          <p>Click a line to go back to just after it. AI changes have a star and undo as one step.</p>
+          <p>Click a line to go back to just after it{several ? ', on every timeline' : ''}. AI changes have a star and undo as one step.</p>
           {mode === 'edit' && <Again onDone={() => showSteps(false)} />}
         </div>
       </Popover>

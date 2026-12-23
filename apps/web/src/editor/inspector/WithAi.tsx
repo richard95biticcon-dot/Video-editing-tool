@@ -286,7 +286,7 @@ export function Follow({ clips, why }: { clips?: Clip[]; why?: string | undefine
     <QuickJob
       id={clips ? 'ai.follow' : 'jobs.follow'} title="Follow people" words="auto reframe track face pan crop speaker split" summary="Free" why={why} action="Follow people"
       about={`Pans with whoever is in the picture, so that they stay in the frame. The one who is talking comes first${talk ? BOTH[both].about : ''}.`}
-      work={() => followPeople({ zoom, subject: Number(person), both: talk && BOTH[both].both, ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) })}
+      work={(signal) => followPeople({ zoom, subject: Number(person), both: talk && BOTH[both].both, ...(clips ? { clipIds: clips.map((c) => c.id) } : {}) }, { signal })}
     >
       <SliderRow label="Closer" words="zoom" min={1} max={2.5} limits={[1, 3]} scale={100} unit="%" neutral={1} property={plain<number>(zoom, setZoom, () => {})} />
       <ChoiceRow label="Person" words="subject face" options={PEOPLE} property={plain<string>(person, setPerson, () => {})} />

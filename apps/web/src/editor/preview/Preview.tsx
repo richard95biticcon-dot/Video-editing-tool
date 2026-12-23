@@ -1,4 +1,4 @@
-import { aspectOf, findClip, neutralGrade, parseTimecode, placementsFor, platformsFor, runsAsAd, sequenceDuration, timecode, wordsText, type Project } from '@cutroom/core';
+import { aspectOf, findClip, neutralGrade, parseTimecode, placeName, placementsFor, platformsFor, runsAsAd, sequenceDuration, timecode, wordsText, type Project } from '@cutroom/core';
 import { renderPixels, type Player } from '@cutroom/engine';
 import {
   Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, SquareSplitHorizontal, StepBack, StepForward, Volume2, VolumeX,
@@ -13,11 +13,12 @@ import { NotesButton } from '../../notes/NotesButton';
 import { Pins } from '../../notes/Pins';
 import { Button, IconButton, Menu, Slider, Spinner } from '../../ui';
 import { showError, toast } from '../../state/app';
-import { endLive, getProject, getSequence, liveEdit, run, useProjectStore, useSequence } from '../../state/project';
+import { endLive, getProject, liveEdit, run, select, useProject, useProjectStore, useSequence } from '../../state/project';
 import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { finishPick, pickedAsFilmed, setView, useView } from '../../state/view';
 import { addToTimeline } from '../actions';
+import { openSection } from '../inspector/section';
 import { StillBar } from '../stills/StillBar';
 import { closeStills, openStills, useStills } from '../stills/store';
 import { StillView } from '../stills/StillView';
@@ -25,6 +26,7 @@ import { dropFiles } from '../timeline/drop';
 import { TrimBar } from '../trim/TrimBar';
 import { TrimView } from '../trim/TrimView';
 import { Handles } from './handles';
+import { lookAt, seenAs, useLookAt } from './lookAt';
 import { Marker } from './Marker';
 import { OutlinePen } from './Outline';
 import { makePlayer } from './player';
@@ -247,8 +249,11 @@ function TransportBar({ player }: { player: Player | null }) {
   const drawAhead = useView((s) => s.drawAhead);
   const stills = useStills((s) => s.open);
   const length = sequenceDuration(seq);
-  const placements = () => placementsFor(getSequence(), platformsFor(getProject(), getSequence()));
-  const placement = seq.placement ? placements().find((p) => p.id === seq.placement) : undefined;
+  const seen = seenAs(seq, useLookAt());
+  const asAd = useProject((p) => runsAsAd(p, seen));
+  // Some places only take ads.
+  const placements = () => placementsFor(seen, platformsFor(getProject(), seen)).filter((p) => asAd || p.posts || p.id === seen.placement);
+  const placement = seen.placement ? placements().find((p) => p.id === seen.placement) : undefined;
 
   useEffect(() => {
     const ids = selection.length ? selection : seq.tracks.flatMap((t) => t.clips.map((c) => c.id));
@@ -292,20 +297,17 @@ function TransportBar({ player }: { player: Player | null }) {
           side="top"
           entries={() => [
             { label: 'Show what the app covers', shortcut: 'edit.safe-zones', checked: safeZones, run: () => setView({ safeZones: !safeZones }) },
-            { label: `Covered by: ${placement?.name ?? 'everywhere it will run'}`, items: [
-              { label: 'Everywhere it will run', checked: !seq.placement, run: () => {
-                if (seq.placement) run('set_sequence', { placement: null });
-                setView({ safeZones: true });
+            { label: `Look at: ${placement ? placeName(placement) : 'everywhere it will run'}`, items: [
+              { label: 'Everywhere it will run', checked: !placement, run: () => lookAt({ placement: 'all' }) },
+              ...placements().map((p) => ({ label: placeName(p), checked: placement === p, run: () => lookAt({ placement: p.id }) })),
+              { heading: 'Shown as' },
+              ...(['post', 'ad'] as const).map((runsAs) => ({ label: { post: 'A normal post', ad: 'An ad' }[runsAs], checked: asAd === (runsAs === 'ad'), run: () => lookAt({ runsAs }) })),
+              'line',
+              { label: 'Set where this video runs', run: () => {
+                select([]);
+                setView({ rightTab: 'inspector' });
+                openSection('seq.frame', true);
               } },
-              ...placements().map((p) => ({ label: p.name, checked: seq.placement === p.id, run: () => {
-                run('set_sequence', { placement: p.id });
-                setView({ safeZones: true });
-              } })),
-              { heading: 'It runs as' },
-              ...(['post', 'ad'] as const).map((runsAs) => ({ label: { post: 'A normal post', ad: 'An ad' }[runsAs], checked: runsAsAd(getProject(), seq) === (runsAs === 'ad'), run: () => {
-                run('set_sequence', { runsAs });
-                setView({ safeZones: true });
-              } })),
             ] },
             { label: 'Guides', shortcut: 'edit.guides', checked: guides, run: () => setView({ guides: !guides }) },
             { label: 'Without colour and effects', checked: bypass, run: () => setView({ bypass: !bypass }) },

@@ -50,19 +50,19 @@ function useUnheard(): string {
 }
 
 /** Makes sure that everything spoken is written down. False when the person said no to the price. */
-const listen = (): Promise<boolean> => ensureTranscripts(spokenAssets());
+const listen = (signal: AbortSignal): Promise<boolean> => ensureTranscripts(spokenAssets(), { signal });
 
 function Pauses({ why }: { why: string | undefined }) {
   const [maxPause, longer] = useSetting<number>(0.5);
   const [fillers, words] = useSetting<boolean>(true);
   const [reactions, laughs] = useSetting<boolean>(false);
   const [smooth, glide] = useSetting<boolean>(false);
-  const work = async () => {
-    if (!(await listen())) return;
-    const group = { group: `pauses ${Date.now()}`, groupTitle: 'Cut out the pauses' };
-    const done = run('tighten_speech', { maxPause, fillers, reactions }, group);
-    if (!done?.output.removedSeconds) return;
-    if (smooth && jumpsNow().length) run('smooth_jumps', {}, group);
+  const work = async (signal: AbortSignal, on: string) => {
+    if (!(await listen(signal))) return false;
+    const how = { on, group: `pauses ${Date.now()}`, groupTitle: 'Cut out the pauses' };
+    const done = run('tighten_speech', { maxPause, fillers, reactions }, how);
+    if (!done?.output.removedSeconds) return false;
+    if (smooth && jumpsNow(getProject().sequences[on]).length) run('smooth_jumps', {}, how);
     toast(`${done.output.removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `${plural(done.output.pauses, 'pause')} and ${plural(done.output.fillers, 'filler word')} are gone.`, action: { label: 'Undo', run: undo } });
   };
   return (
@@ -84,9 +84,8 @@ function Captions({ why }: { why: string | undefined }) {
   const [style, setStyle] = useState<string | null>(null);
   const [most, setMost] = useState<number | null>(null);
   const look = useMemo(() => (style ? brandedCaptions(style, brand) : (current ?? captionsFor(brand, brand))), [style, current, brand]);
-  const work = async () => {
-    if (await listen()) run('add_captions', { ...(style ? { preset: style } : {}), ...(most ? { maxWords: most } : {}) } as CommandInput<'add_captions'>);
-  };
+  const work = async (signal: AbortSignal, on: string) =>
+    (await listen(signal)) && run('add_captions', { ...(style ? { preset: style } : {}), ...(most ? { maxWords: most } : {}) } as CommandInput<'add_captions'>, { on }) !== null;
   return (
     <QuickJob id="jobs.captions" title={written ? 'Write the captions again' : 'Add captions'} words="subtitles" why={why} action={written ? 'Write them again' : 'Add captions'} work={work} about={`Writes down everything that is said, in time with each word.${useUnheard()}`}>
       <SelectRow label="Style" words="caption preset" options={STYLES} property={plain<string>(look.preset, setStyle, still)} />
@@ -98,9 +97,7 @@ function Captions({ why }: { why: string | undefined }) {
 function PunchIns({ why }: { why: string | undefined }) {
   const [strength, zoom] = useSetting<number>(1);
   const [splitSentences, split] = useSetting<boolean>(true);
-  const work = async () => {
-    if (!splitSentences || (await listen())) run('punch_ins', { strength, splitSentences });
-  };
+  const work = async (signal: AbortSignal, on: string) => (!splitSentences || (await listen(signal))) && run('punch_ins', { strength, splitSentences }, { on }) !== null;
   return (
     <QuickJob id="jobs.punch" title="Punch in" words="zoom jump cuts talking head" why={why} action="Punch in" work={work} about="Goes a little closer at every other cut. It hides jump cuts and keeps a still shot alive.">
       <SliderRow label="Strength" words="zoom amount" min={0.2} max={2} scale={100} unit="%" neutral={1} property={zoom} />
@@ -134,10 +131,10 @@ function Beat({ why }: { why: string | undefined }) {
   const music = useSequence((s) => musicOf(s).length > 0);
   const [every, beats] = useSetting<string>('2');
   const [within, reach] = useSetting<number>(0.4);
-  const work = async () => {
-    await ensureBeats();
-    const done = run('snap_cuts_to_beat', { every: Number(every), within });
-    if (!done) return;
+  const work = async (signal: AbortSignal, on: string) => {
+    await ensureBeats(signal);
+    const done = run('snap_cuts_to_beat', { every: Number(every), within }, { on });
+    if (!done) return false;
     const { moved } = done.output;
     if (moved) toast(`${plural(moved, 'cut')} moved onto the beat.`, { tone: 'ai', action: { label: 'Undo', run: undo } });
     else toast('No cut had to move.', { detail: `Only places where two clips touch can move, and at most ${within} seconds.` });

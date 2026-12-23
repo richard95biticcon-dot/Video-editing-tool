@@ -46,7 +46,9 @@ it('names what they use today, one of it, and refuses brands', () => {
 it('names people and prices', () => {
   expect(asPeople('Home cooks (30-45)')).toBe('home cooks');
   expect(asPeople('Everyone who cooks on gas')).toBe('people who cook on gas');
+  expect(asPeople('People who sit at a desk all day')).toBe('people who sit at a desk all day');
   expect(asPeople('Premium segment')).toBeNull();
+  expect(asPeople('Busy parents of small children who never get to sit down')).toBeNull();
   expect(asPrice('$79.00')).toBe('$79');
   expect(asPrice('From €29/mo')).toBe('€29 a month');
   expect(asPrice('$1,299.50')).toBe('$1,299.50');

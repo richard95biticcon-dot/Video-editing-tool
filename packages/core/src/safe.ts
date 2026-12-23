@@ -27,6 +27,10 @@ export function placementsFor(seq: Shape, platforms: readonly string[] = []): Pl
   return [...all.filter((x) => x.wanted), ...all.filter((x) => !x.wanted)].map((x) => x.placement);
 }
 
+/** "TikTok In-Feed ads": what a place is called where its platform is not named beside it. */
+export const placeName = (placement: Placement): string =>
+  `${PLATFORMS.find((p) => p.placements.some((x) => x.id === placement.id))!.name.replace(/ (ads|organic)$/, '')} ${placement.name}`;
+
 /** Where normal posts go: to all three short-video feeds. */
 const FEEDS = ['instagram', 'tiktok', 'youtube'];
 

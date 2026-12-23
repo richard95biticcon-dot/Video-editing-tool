@@ -181,6 +181,8 @@ export const api = {
   saveFaces: (projectId: string, assetId: string, faces: FaceTrack) => call<{ asset: Asset }>('PUT', `${p(projectId)}/assets/${assetId}/faces`, faces),
   transcript: (projectId: string, assetId: string) => call<Transcript>('GET', `${p(projectId)}/assets/${assetId}/transcript`),
   saveTranscript: (projectId: string, assetId: string, transcript: Transcript) => call<{ asset: Asset }>('PUT', `${p(projectId)}/assets/${assetId}/transcript`, transcript),
+  /** An .srt or .vtt file for this recording, whatever it is called. */
+  giveTranscript: (projectId: string, assetId: string, file: File) => upload<{ asset: Asset }>(`${p(projectId)}/assets/${assetId}/transcript`, file, {}),
   retryAsset: (projectId: string, assetId: string) => call<{ asset: Asset }>('POST', `${p(projectId)}/assets/${assetId}/retry`, {}),
   /** `from` and `to`: the only seconds of the video in which something is cut out. `points`: what was clicked on. */
   cutout: (projectId: string, assetId: string, matte: Blob, name: string, made: { model: string; from?: number; to?: number; points?: string }, options: UploadOptions = {}) => upload(`${p(projectId)}/assets/${assetId}/cutout${query({ name, ...made })}`, matte, options),

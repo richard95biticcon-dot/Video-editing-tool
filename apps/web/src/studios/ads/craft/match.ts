@@ -53,8 +53,10 @@ const read = new WeakMap<Asset, readonly string[]>();
 /** The words that are known about a file, taken apart once for as long as nothing about it changes. */
 function wordsOf(asset: Asset): readonly string[] {
   // What the AI was asked for begins with what is seen. Light, lens and rules follow, and would make it fit everything.
-  const wish = bringsVoice(asset) ? '' : (asset.ai?.prompt ?? '').split(/[.\n]/)[0];
-  const known = read.get(asset) ?? apart([asset.name.replace(/\.[^.]+$/, ''), ...asset.tags, asset.description, wish].join(' '));
+  const wish = bringsVoice(asset) ? '' : (asset.ai?.prompt ?? '');
+  // The description of a file that was just made is the whole wish once more. Somebody who looked at it writes another one.
+  const about = wish.startsWith((asset.description ?? '').replace(/…$/, '')) ? '' : asset.description;
+  const known = read.get(asset) ?? apart([asset.name.replace(/\.[^.]+$/, ''), ...asset.tags, about, wish.split(/[.\n]/)[0]].join(' '));
   read.set(asset, known);
   return known;
 }
@@ -62,10 +64,18 @@ function wordsOf(asset: Asset): readonly string[] {
 /** Somebody made up says a line in it, and not this one. */
 const saysAnother = (asset: Asset, vo: string, assets: Project['assets']): boolean => bringsVoice(asset) && !asset.ai?.sourceAssetIds?.some((id) => sameLine(assets[id]?.ai?.prompt ?? '') === sameLine(vo));
 
+/** The product has not turned up yet in these, so it is not seen in them either. */
+const BEFORE: ReadonlySet<BeatRole> = new Set(['problem', 'agitate']);
 /** Shots that a plain picture of the product already is. */
 const PACKSHOTS: ReadonlySet<string> = new Set(['product-hero', 'offer-end-card']);
 /** Here the product stands on the brand colour, so a picture without a background goes first. */
 const CLOSING: ReadonlySet<BeatRole> = new Set(['offer', 'cta']);
+/** Cards at the end of a script that show the product together with what stood behind it. */
+export const backdropsAtTheEnd = ({ ad, assets }: Pick<Project, 'ad' | 'assets'>): { scriptId: string; beatId: string }[] => ad.scripts.flatMap(({ id: scriptId, beats }) => beats.flatMap(({ id: beatId, role, assetId }) => {
+  const asset = assets[assetId ?? ''];
+  return CLOSING.has(role) && asset?.kind === 'image' && !asset.hasAlpha && (asset.role === 'product' || ad.product.imageAssetIds.includes(asset.id)) ? [{ scriptId, beatId }] : [];
+}));
+
 /** Where in a recording the words of a beat are said best, as the start of the sentence around it. */
 function heard(words: TranscriptWord[], wanted: string[], seconds: number): { at: number; hits: string[] } | null {
   const targets = new Set(wanted);
@@ -87,6 +97,9 @@ export function matchFootage(wanted: Wanted, { assets, ad: { product } }: Librar
   const asked = apart(wanted.card ? wanted.visual : `${wanted.visual} ${wanted.vo}`);
   const shotWords = wanted.shotId === 'text-card' ? [] : apart(`${SHOT_WORDS[wanted.shotId ?? ''] ?? ''} ${shot?.name ?? ''}`);
   const pictures = product.imageAssetIds.filter((id) => assets[id]);
+  const called = apart(product.name);
+  const named = (words: readonly string[]) => called.length > 0 && called.every((k) => words.includes(k));
+  const without = BEFORE.has(wanted.role) && !named(asked);
   return Object.values(assets).flatMap((asset): Match[] => {
     if ((asset.kind !== 'video' && asset.kind !== 'image') || asset.status === 'error' || asset.role === 'export' || asset.role === 'reference' || asset.role === 'logo' || saysAnother(asset, wanted.vo, assets)) return [];
     const listed = pictures.includes(asset.id);
@@ -100,6 +113,7 @@ export function matchFootage(wanted: Wanted, { assets, ad: { product } }: Librar
     const kind = shotWords.filter((k) => known.has(k));
     const speech = asset.hasTranscript ? heard(transcripts[asset.id]?.words ?? [], asked, wanted.seconds) : null;
     const said = speech && speech.hits.length >= 2 ? speech : null;
+    if (without && !said && (named([...known]) || asset.ai?.sourceAssetIds?.some((id) => pictures.includes(id)))) return [];
     const place = passedOver || !role ? -1 : (FITTING[role] ?? []).indexOf(wanted.role);
     const fits = Math.max(place >= 0 ? 12 - place * 2 : 0, ofProduct && !passedOver && PACKSHOTS.has(wanted.shotId ?? '') ? 12 : 0);
     // After the cut-out comes the main picture.

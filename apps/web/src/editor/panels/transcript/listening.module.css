@@ -1,0 +1,39 @@
+.wrong,
+.apart {
+  display: flex;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--radius);
+  text-wrap: pretty;
+}
+.wrong {
+  background: var(--danger-soft);
+}
+.wrong svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--danger);
+}
+.wrong b {
+  color: var(--text);
+  font-weight: 600;
+}
+.apart {
+  align-items: center;
+  background: var(--bg-2);
+}
+.apart svg {
+  flex: none;
+  color: var(--text-3);
+}
+.apart p {
+  flex: 1;
+}
+.apart button {
+  flex: none;
+}
+.kinds {
+  padding-left: 6px;
+  font-weight: 400;
+  color: var(--text-3);
+}

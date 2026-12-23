@@ -246,8 +246,8 @@ const time = (offset = ''): number => Number.parseFloat(offset) || 0;
 
 const transcriber: Model = {
   id: 'google/gemini-transcribe-1', provider: 'google', capability: 'transcribe', name: 'Gemini Transcribe', tier: 'standard', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] },
-  about: 'About the same price as the cheapest, with word times and up to eight speakers. Recordings longer than 15 minutes are sent in pieces.',
-  params: [LANGUAGE], vocabulary: true, price: { unit: 'minute', usd: 0.0032 }, pieceSeconds: 900,
+  about: 'Tells up to eight speakers apart, with word times, for about the price of Scribe v3. Recordings longer than 15 minutes are sent in pieces.',
+  params: [LANGUAGE], vocabulary: true, voicesApart: true, price: { unit: 'minute', usd: 0.0032 }, pieceSeconds: 900,
   listen: (task, file) =>
     ask(
       task,

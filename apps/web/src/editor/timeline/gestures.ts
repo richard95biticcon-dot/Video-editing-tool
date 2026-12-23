@@ -1,7 +1,8 @@
 /** Everything the mouse can do on the timeline. Each drag previews by running the real command, so letting go never surprises. */
 import { allClips, clipEnd, findClip, isKeptClosed, sourceSpan, withPartners, type Clip, type Track } from '@cutroom/core';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { dragPointer } from '../../lib/pointer';
+import { dragPointer, type Handlers } from '../../lib/pointer';
+import { printCombo } from '../../lib/shortcuts';
 import { toast } from '../../state/app';
 import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, resetGesture, run, runTogether, select, setFocus, updateGesture, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
@@ -52,7 +53,9 @@ export function pressClip(e: Down, clip: Clip, track: Track): void {
   moveClips(e, clip, track, true);
 }
 
-function moveClips(e: Down, clip: Clip, track: Track, choose: boolean): void {
+const moveClips = (e: Down, clip: Clip, track: Track, choose: boolean): void => dragPointer(e, movingClips(e, clip, track, choose));
+
+function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handlers {
   const seq = getSequence();
   const { selection } = useProjectStore.getState();
   const partners = [...withPartners(seq, [clip.id])];
@@ -72,7 +75,7 @@ function moveClips(e: Down, clip: Clip, track: Track, choose: boolean): void {
   let zone: 'video' | 'audio' | null = null;
   let landing = earliest;
 
-  dragPointer(e, {
+  return {
     start: () => {
       if (!refuseLocked(track)) beginGesture();
     },
@@ -94,6 +97,10 @@ function moveClips(e: Down, clip: Clip, track: Track, choose: boolean): void {
       const where = onto.id === track.id ? {} : { trackId: onto.id };
       if (copying) updateGesture('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
       else updateGesture('move_clips', { clipIds: ids, to: secondsOf(landing), mode: command(event) ? 'insert' : 'overwrite', ...where });
+      const by = landing - earliest;
+      const laid = track.clips.filter((c) => moving.has(c.id));
+      const covered = command(event) ? [] : onto.clips.filter((c) => (copying || !moving.has(c.id)) && laid.some((l) => l.start + by <= c.start && clipEnd(l) + by >= clipEnd(c)));
+      if (covered.length) ui({ hint: { x, y, text: signed(landing - earliest), keys: `${covered.length > 1 ? `${covered.length} clips go` : `"${covered[0]!.name}" goes`}. ${printCombo('mod')} makes room instead.` } });
       // On a track without gaps it goes between two others, which is not where the pointer is.
       if (isKeptClosed(seq, onto)) ui({ guide: null, hint: { x, y, text: copying ? 'copy' : signed(findClip(getSequence(), clip.id)!.clip.start - clip.start) } });
     },
@@ -124,7 +131,7 @@ function moveClips(e: Down, clip: Clip, track: Track, choose: boolean): void {
       clearDragUi();
       cancelGesture();
     },
-  });
+  };
 }
 
 /** Pressing on the left or right edge of a clip. */
@@ -152,9 +159,11 @@ export function pressEdge(e: Down, clip: Clip, track: Track, side: 'start' | 'en
   }, undefined, track.kind === 'video' ? { kind: 'cut', clipId: clip.id, where: side, side: side === 'start' ? 'after' : 'before' } : undefined);
 }
 
+const gesture = (e: Down, move: Handlers['move'], click?: () => void, trims?: Subject): void => dragPointer(e, replaying(move, click, trims));
+
 /** The common shape of a drag that replays one command. What it trims is shown in the preview meanwhile. */
-function gesture(e: Down, move: Parameters<typeof dragPointer>[1]['move'], click?: () => void, trims?: Subject): void {
-  dragPointer(e, {
+function replaying(move: Handlers['move'], click?: () => void, trims?: Subject): Handlers {
+  return {
     start: () => {
       beginGesture();
       if (trims) showPassing(trims);
@@ -172,7 +181,7 @@ function gesture(e: Down, move: Parameters<typeof dragPointer>[1]['move'], click
       if (trims) endPassing();
     },
     ...(click ? { click } : {}),
-  });
+  };
 }
 
 function roll(e: Down, clip: Clip, side: 'start' | 'end'): void {
@@ -246,23 +255,26 @@ function blade(e: Down, clip: Clip, track: Track): void {
 
 export function dragLevel(e: Down, clip: Clip, height: number): void {
   if (e.button !== 0) return;
-  // With a key held the press means "this one too", not the volume.
-  if (e.shiftKey || command(e)) return pressClip(e, clip, findClip(getSequence(), clip.id)!.track);
+  const { track } = findClip(getSequence(), clip.id)!;
+  // With a key held the press means "this one too", not the volume. With another tool it means what the tool does.
+  if (e.shiftKey || command(e) || useView.getState().tool !== 'select') return pressClip(e, clip, track);
   e.stopPropagation();
-  if (refuseLocked(findClip(getSequence(), clip.id)!.track)) return;
+  if (refuseLocked(track)) return;
   if (!useProjectStore.getState().selection.includes(clip.id)) select([clip.id]);
   const top = (e.currentTarget.closest('[data-clip]') as HTMLElement).getBoundingClientRect().top;
   const ids = useProjectStore.getState().selection.filter((id) => {
     const c = findClip(getSequence(), id)?.clip;
     return c?.assetId && getProject().assets[c.assetId]?.hasAudio;
   });
-  gesture(e, ({ x, y }) => {
+  const level = replaying(({ x, y }) => {
     const db = Math.round(yToLevel(y - top, height) * 2) / 2;
     // Zero is where most clips belong, so it is a little sticky.
     const volume = Math.abs(db) < 0.8 ? 0 : db;
     updateGesture('set_audio', { clipIds: ids.length ? ids : [clip.id], volume });
     ui({ hint: { x, y, text: volume <= -60 ? 'Silent' : `${volume > 0 ? '+' : ''}${volume.toFixed(1)} dB` } });
   });
+  // The line lies where one takes hold of a clip. Up and down is the volume, sideways is the clip.
+  dragPointer(e, { ...level, start: (m) => (Math.abs(m.dx) > Math.abs(m.dy) ? movingClips(e, clip, track, false) : level.start?.(m)) });
 }
 
 export function dragFade(e: Down, clip: Clip, side: 'in' | 'out'): void {

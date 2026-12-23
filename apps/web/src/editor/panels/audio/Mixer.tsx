@@ -2,13 +2,13 @@
 import { soundTracks, type CommandInput } from '@cutroom/core';
 import { Scale } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { create } from 'zustand';
 import { balanceSound } from '../../../ai/sound';
-import { showError } from '../../../state/app';
-import { liveEdit, run, useProject, useSequence } from '../../../state/project';
+import { Working } from '../../../kit';
+import { getSequence, liveEdit, run, useProject, useSequence } from '../../../state/project';
 import { getPlayer, useTransport } from '../../../state/transport';
 import { Button } from '../../../ui';
 import { ChoiceRow, SliderRow, plain } from '../../inspector/fields';
+import { startWork, useWorkNow } from '../../inspector/work';
 import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
 import { Channels } from './Channels';
@@ -38,21 +38,15 @@ export function Mixer() {
   );
 }
 
-/** Listening takes a while, and the panel may be closed meanwhile. */
-const useListening = create(() => ({ busy: false }));
-
-export function balanceNow(): void {
-  if (useListening.getState().busy) return;
-  useListening.setState({ busy: true });
-  balanceSound().catch(showError).finally(() => useListening.setState({ busy: false }));
-}
+export const balanceNow = (): void => startWork(`balance ${getSequence().id}`, (signal) => balanceSound({ signal }));
 
 function Balance({ able }: { able: boolean }) {
-  const { busy } = useListening();
+  const now = useWorkNow(`balance ${useSequence((s) => s.id)}`);
   return (
     <div className={css.balance}>
-      <Button block icon={<Scale size={14} />} busy={busy} disabled={!able} onClick={balanceNow}>Balance everything</Button>
-      <p>Listens to every sound, then makes voices equally loud, puts music under speech and keeps effects from covering the voice.</p>
+      <Button block icon={<Scale size={14} />} busy={!!now} disabled={!able} onClick={balanceNow}>Balance everything</Button>
+      {now ? <Working label="Listening to every sound" signal={now.signal} onStop={now.stop} />
+        : <p>Listens to every sound, then makes voices equally loud, puts music under speech and keeps effects from covering the voice.</p>}
     </div>
   );
 }

@@ -8,8 +8,10 @@ import { getProject, useProjectStore } from '../state/project';
 export const useSteps = create<{ open: boolean }>(() => ({ open: false }));
 export const showSteps = (open = true): void => useSteps.setState({ open });
 
-/** "Copilot, 4 changes, 2 min ago" */
-export const said = (line: Omit<LogLine, 'title'>): string => [whoDid(line), line.count && plural(line.count, 'change'), ago(line.at)].filter(Boolean).join(', ');
+const on = ({ where }: Pick<LogLine, 'where'>): string => (where ? ` on ${where.length > 32 ? `${where.slice(0, 30).trimEnd()}…"` : where}` : '');
+/** Copilot on "Clip 5", 4 changes, 2 min ago */
+export const said = (line: Omit<LogLine, 'title'>): string =>
+  [`${whoDid(line)}${on(line)}`, line.count && plural(line.count, 'change'), ago(line.at)].filter(Boolean).join(', ');
 
 export const stepsSoFar = (): LogLine[] => logOf(useProjectStore.getState().history);
 

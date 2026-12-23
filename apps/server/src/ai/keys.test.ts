@@ -62,6 +62,26 @@ describe('the key store', () => {
     expect(store.status('fal').last4).toBeNull();
   });
 
+  it('knows which key its company turned down, until another one is there or it is taken after all', async () => {
+    const store = await KeyStore.open(tempDir('keys'), NAMES, {});
+    let told = 0;
+    store.onVerdict = () => void told++;
+    await store.set('fal', 'the-first-key-1111');
+    store.judged('fal', 'the-first-key-1111', false);
+    store.judged('fal', 'the-first-key-1111', false);
+    expect(store.status('fal')).toMatchObject({ hasKey: true, refused: true });
+    expect(told).toBe(1);
+    await store.set('fal', 'the-second-key-2222');
+    expect(store.status('fal')).not.toHaveProperty('refused');
+    // Work that began with the old key comes back late.
+    store.judged('fal', 'the-first-key-1111', false);
+    expect(store.status('fal')).not.toHaveProperty('refused');
+    store.judged('fal', 'the-second-key-2222', false);
+    store.judged('fal', 'the-second-key-2222', true);
+    expect(store.status('fal')).not.toHaveProperty('refused');
+    expect(told).toBe(3);
+  });
+
   it('removes every known key from a text, in halves and escaped too', async () => {
     const store = await KeyStore.open(tempDir('keys'), NAMES, { OPENAI_API_KEY: 'sk-environment-1' });
     await store.set('fal', 'first+half/1:second-half-2');

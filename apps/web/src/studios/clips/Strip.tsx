@@ -58,7 +58,9 @@ export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: C
     if (!direction) return;
     event.preventDefault();
     event.stopPropagation();
-    setEdge(id, edge, stepEdge(event.shiftKey ? wholeLines(lines) : places, edge, moment[edge], direction), lines);
+    // Without words to step to, a tenth of a second or a whole one.
+    const next = places.length ? stepEdge(event.shiftKey ? wholeLines(lines) : places, edge, moment[edge], direction) : moment[edge] + direction * (event.shiftKey ? 1 : 0.1);
+    setEdge(id, edge, next, lines);
   };
   const handle = (edge: 'start' | 'end') => (
     <button
@@ -72,7 +74,7 @@ export function Strip({ asset, moment, words, lines }: { asset: Asset; moment: C
       aria-valuemax={Math.round(asset.duration)}
       aria-valuenow={Math.round(moment[edge])}
       aria-valuetext={placeText(moment[edge])}
-      title="Drag to trim. Hold Alt to ignore words. Arrow keys move by word, with Shift by sentence."
+      title={places.length ? 'Drag to trim. Hold Alt to ignore words. Arrow keys move by word, with Shift by sentence.' : 'Drag to trim. Arrow keys move by a tenth of a second, with Shift by a second.'}
       onPointerDown={press(edge)}
       onKeyDown={step(edge)}
     />

@@ -9,3 +9,4 @@ export * from './Still';
 export * from './TakeTable';
 export * from './TextSample';
 export * from './Thumb';
+export * from './Working';

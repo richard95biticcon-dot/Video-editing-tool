@@ -127,7 +127,7 @@ const MODELS: core.ModelInfo[] = [
   m('fal/kling-v4-image', 'image-to-video', 'Kling 4 from a picture', 'Brings a product photo to life', { unit: 'second', usd: 0.235 }, { isDefault: true, inputs: { required: ['image'], optional: ['endImage'] }, params: [seconds(5)] }),
   m('elevenlabs/eleven_v4', 'voiceover', 'Eleven v4', 'Most natural delivery', { unit: 'thousand characters', usd: 0.1 }, { isDefault: true, params: [{ key: 'voiceId', label: 'Voice', type: 'text', default: 'v1' }, { key: 'speed', label: 'Speed', type: 'number', default: 1, min: 0.7, max: 1.2, step: 0.05 }] }),
   m('local/computer-voice', 'voiceover', 'Computer voice', 'A placeholder to time the edit. Not for publishing', null, { free: true, params: [] }),
-  m('elevenlabs/scribe_v3', 'transcribe', 'Scribe v3', 'Accurate words, timings and speakers', { unit: 'hour', usd: 0.4 }, { isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] } }),
+  m('elevenlabs/scribe_v3', 'transcribe', 'Scribe v3', 'Accurate words, timings and speakers', { unit: 'hour', usd: 0.4 }, { isDefault: true, voicesApart: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] } }),
   m('local/whisper', 'transcribe', 'Whisper in your browser', 'Free and private, slower', null, { ...inBrowser, isDefault: false, inputs: { required: ['audio'], optional: [] } }),
   m('elevenlabs/isolator', 'clean-voice', 'Voice Isolator', 'Leaves only the voice', { unit: 'minute', usd: 0.12 }, { ...listens, isDefault: true }),
   m('elevenlabs/voice-changer-v2', 'change-voice', 'Eleven Voice Changer v2', 'Says the same thing in another voice, with the pauses, the emphasis and the mood of the recording', { unit: 'minute', usd: 0.12 }, { ...listens, tier: 'best', isDefault: true, limits: { length: [0, 300] }, params: [
@@ -383,6 +383,14 @@ const server = createServer((req, res) => {
       return json({ name: `${whole.name}${core.PACK_ENDING}`, sizeBytes, smallBytes: sizeBytes * 0.6, files: ready.length, versions: 1, lost: [], unfinished: Object.values(whole.assets).filter((a) => a.status === 'processing').map((a) => a.name) } satisfies core.PackFacts);
     }
     if (parts[5] === 'transcript') {
+      if (req.method === 'POST') {
+        const words = core.parseTranscript(body).flatMap(({ text, start, end, speaker }) => text.split(/\s+/).map((word, i, all) => ({ text: word, start: start + ((end - start) * i) / all.length, end: start + ((end - start) * (i + 0.85)) / all.length, ...(speaker ? { speaker } : {}) })));
+        if (!words.length) return json({ error: { code: 'unsupported', message: 'There are no lines with times in this file.', hint: 'A transcript with times is an .srt or .vtt file.' } }, 415);
+        saved.set(parts[4]!, { assetId: parts[4]!, language: 'und', provider: 'file', words });
+        const asset = change(entry, parts[4]!, { hasTranscript: true });
+        publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id });
+        return json({ asset });
+      }
       if (req.method === 'PUT') { saved.set(parts[4]!, JSON.parse(body)); const asset = change(entry, parts[4]!, { hasTranscript: true }); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); return json({ asset }); }
       const mine = saved.get(parts[4]!);
       if (mine) return json(mine);

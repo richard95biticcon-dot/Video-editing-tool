@@ -330,6 +330,15 @@ describe('two people above each other', () => {
     expect(pair().map((c) => seen(e, c.id))).toEqual([[0, 0, 1080, 960], [0, 960, 1080, 1920]]);
   });
 
+  it('are not taken for a camera and its screen in a recording that has a camera picture', () => {
+    const { e, clips } = build({ ...people({}, {}), inset: { x: 0.45, y: 0.2, width: 0.4, height: 0.6 } });
+    expect(clips.map((c) => cameraScreenOf(e.seq, findClip(e.seq, c.id)!, e.project.assets.ast_talk!))).toEqual([null, null]);
+    e.run('duplicate_sequence', { aspect: '1:1' });
+    const pair = ['main', 'broll'].map((role) => e.seq.tracks.find((t) => t.role === role)!.clips[0]!);
+    expect(pair.map((c) => seen(e, c.id))).toEqual([[0, 0, 1080, 540], [0, 540, 1080, 1080]]);
+    expect(e.run('auto_reframe', { both: false })).toMatchObject({ reframed: 1 });
+  });
+
   it('does not cut into faces that are very close to the camera', () => {
     const { e, clips } = build(people({ h: 0.5, w: 0.25 }, { h: 0.45, w: 0.24 }));
     for (const clip of clips) expect(shows(clip).height).toBeCloseTo(1, 4);

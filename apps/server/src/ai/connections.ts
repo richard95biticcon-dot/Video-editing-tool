@@ -13,6 +13,7 @@ export class Connections {
   /** Throws "no_key" when this vendor cannot be used yet. */
   open(vendor: Vendor, signal?: AbortSignal): VendorHttp {
     if (!this.has(vendor.id)) throw new ServerError('no_key', `${vendor.name} is not connected.`, `Add a key for ${vendor.name} in Settings. You get one at ${vendor.keyUrl}.`, 401);
-    return new VendorHttp({ site: vendor, ...vendor.connect(this.keys.get(vendor.id) ?? ''), redact: (text) => this.keys.redact(text), signal });
+    const key = this.keys.get(vendor.id);
+    return new VendorHttp({ site: vendor, ...vendor.connect(key ?? ''), redact: (text) => this.keys.redact(text), judged: (good) => this.keys.judged(vendor.id, key, good), signal });
   }
 }

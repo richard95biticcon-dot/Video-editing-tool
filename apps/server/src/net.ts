@@ -69,7 +69,7 @@ function parse(url: string, base?: URL): URL {
 }
 
 const NETWORK_ERRORS: Record<string, string> = {
-  ENOTFOUND: 'does not exist', EAI_AGAIN: 'could not be looked up', ECONNREFUSED: 'refused the connection', ECONNRESET: 'closed the connection', ETIMEDOUT: 'did not answer in time',
+  ENOTFOUND: 'was not found', EAI_AGAIN: 'could not be looked up', ECONNREFUSED: 'refused the connection', ECONNRESET: 'closed the connection', ETIMEDOUT: 'did not answer in time',
   ENETUNREACH: 'cannot be reached', EHOSTUNREACH: 'cannot be reached', CERT_HAS_EXPIRED: 'has an expired security certificate', DEPTH_ZERO_SELF_SIGNED_CERT: 'has a security certificate that cannot be trusted',
 };
 

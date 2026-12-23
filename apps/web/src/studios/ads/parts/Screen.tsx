@@ -1,7 +1,7 @@
 import { ASPECTS, exactFps, safeArea, sequenceDuration, type Project } from '@cutroom/core';
 import type { Player } from '@cutroom/engine';
 import { Pause, Play } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { makePlayer } from '../../../editor/preview/player';
 import { clock } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
@@ -21,15 +21,13 @@ export interface ScreenProps {
   onPlaying?: (playing: boolean) => void;
   /** Called with the seconds on every new frame. */
   onTime?: (seconds: number) => void;
-  /** Drawn over the picture, which is `--k` screen pixels wide for every pixel of a 1080 pixel wide frame. */
-  children?: ReactNode;
 }
 
 /** How far into a beat to rest: the words are up, and nothing is animating any more. */
 const REST = 0.9;
 
 /** Plays a sequence that may only exist on paper, at the size there is room for. */
-export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime, children }: ScreenProps) {
+export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime }: ScreenProps) {
   const area = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [room, setRoom] = useState({ width: 0, height: 0 });
@@ -125,10 +123,9 @@ export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime
   return (
     <div className={css.whole}>
       <div ref={area} className={css.area}>
-        <div className={css.screen} style={{ ...shown, ['--k' as string]: `${shown.width / 1080}px` }}>
+        <div className={css.screen} style={shown}>
           <canvas ref={canvas} aria-label="Preview" />
           {zones && seq && <Zones project={draft.project} width={size.width} height={size.height} />}
-          {children}
           {problem ? <div className={css.problem}><Empty title="The picture cannot be shown.">{problem}</Empty></div> : seq && (
             <button type="button" className={css.surface} aria-label={state.playing ? 'Pause' : 'Play'} data-playing={state.playing || undefined} onClick={toggle}>
               <span>{state.waiting ? <Spinner size={16} /> : state.playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}</span>

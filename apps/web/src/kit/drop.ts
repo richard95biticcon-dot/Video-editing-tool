@@ -11,11 +11,13 @@ export interface DropOptions {
   /** For files that come from outside the app. */
   role?: AssetRole;
   binId?: string | null;
+  /** The recording that a transcript belongs to when it comes alone. */
+  wordsFor?: string | undefined;
   disabled?: boolean;
 }
 
 /** Makes an element take media dragged from the library and files or folders dragged from the computer. */
-export function useDrop({ kinds, onAssets, role, binId, disabled }: DropOptions) {
+export function useDrop({ kinds, onAssets, role, binId, wordsFor, disabled }: DropOptions) {
   const [over, setOver] = useState(false);
   const welcome = (event: DragEvent): boolean => {
     if (disabled) return false;
@@ -46,7 +48,7 @@ export function useDrop({ kinds, onAssets, role, binId, disabled }: DropOptions)
         return;
       }
       filesFromDrop(event.dataTransfer)
-        .then((files) => importFiles(files, { ...(role ? { role } : {}), ...(binId === undefined ? {} : { binId }) }))
+        .then((files) => importFiles(files, { ...(role ? { role } : {}), ...(binId === undefined ? {} : { binId }), wordsFor }))
         .then((assets) => {
           const ids = fitting(assets.map((a) => a.id));
           if (ids.length) onAssets(ids);

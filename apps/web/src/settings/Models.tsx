@@ -1,5 +1,6 @@
 /** Which model does what when nobody picks one. */
 import { CLAUDE_MODELS, type Capability, type ModelInfo } from '@cutroom/core';
+import { KeyRound } from 'lucide-react';
 import { CAPABILITY_NAMES, needsClick, useModels } from '../ai/generate';
 import { priceTag } from '../kit';
 import { useApp } from '../state/app';
@@ -51,7 +52,7 @@ export function Models({ go }: PageProps) {
         {JOBS.map(([title, capabilities]) => (
           <div key={title} className={css.jobs}>
             <h5>{title}</h5>
-            {capabilities.map((capability) => <Job key={capability} capability={capability} />)}
+            {capabilities.map((capability) => <Job key={capability} capability={capability} addKey={() => go('keys')} />)}
           </div>
         ))}
       </section>
@@ -61,16 +62,18 @@ export function Models({ go }: PageProps) {
 
 const AUTOMATIC = 'automatic';
 
-function Job({ capability }: { capability: Capability }) {
+function Job({ capability, addKey }: { capability: Capability; addKey: () => void }) {
   const models = useModels(capability).filter((m) => !needsClick(m));
   const providers = useApp((s) => s.settings!.providers);
   const chosen = useApp((s) => s.settings!.defaults[capability]);
-  const favourite = models.find((m) => m.id === chosen && m.available);
-  const current = favourite ?? models.find((m) => m.available);
+  const ready = models.filter((m) => m.available);
+  const locked = models.filter((m) => !m.available);
+  const favourite = ready.find((m) => m.id === chosen);
+  const current = favourite ?? ready[0];
   if (!models.length) return null;
   const name = CAPABILITY_NAMES[capability];
   const needs = [...new Set(models.map((m) => companyName(m.provider, providers)))].join(' or ');
-  const about = (m: ModelInfo) => `${m.about}. ${m.available ? `${companyName(m.provider, providers)}, ${priceTag(m).toLowerCase()}` : `Needs a key for ${companyName(m.provider, providers)}`}.`;
+  const about = (m: ModelInfo) => `${m.about.replace(/\.$/, '')}. ${companyName(m.provider, providers)}, ${priceTag(m).toLowerCase()}.`;
   return (
     <div className={css.job}>
       <span title={name}>{name}</span>
@@ -79,10 +82,11 @@ function Job({ capability }: { capability: Capability }) {
         placeholder={`Needs a key for ${needs}`}
         value={current ? (favourite?.id ?? AUTOMATIC) : null}
         // An empty one takes the favourite back.
-        onChange={(id) => void change({ defaults: { [capability]: id === AUTOMATIC ? '' : id } })}
+        onChange={(id) => (locked.some((m) => m.id === id) ? addKey() : void change({ defaults: { [capability]: id === AUTOMATIC ? '' : id } }))}
         options={[
           ...(current ? [{ value: AUTOMATIC, label: favourite ? 'Automatic' : `Automatic: ${current.name}`, about: 'The best one you have a key for, also when better ones come out.' }] : []),
-          ...models.map((m) => ({ value: m.id, label: m.name, about: about(m), disabled: !m.available })),
+          ...ready.map((m) => ({ value: m.id, label: m.name, about: about(m) })),
+          ...locked.map((m) => ({ value: m.id, label: m.name, about: about(m), group: 'Choose one to add its key', icon: <KeyRound size={13} /> })),
         ]}
       />
       <small>{current && priceTag(current)}</small>

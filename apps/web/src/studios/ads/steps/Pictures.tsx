@@ -19,7 +19,7 @@ import css from './product.module.css';
 /** What may be brought to the product. Everything finds its place, see `sortIn`. */
 export const EVERYTHING: AssetKind[] = ['image', 'video', 'audio'];
 
-const remove = (id: string): void => void run('set_product', { imageAssetIds: getAd().product.imageAssetIds.filter((x) => x !== id) });
+export const remove = (id: string): void => void run('set_product', { imageAssetIds: getAd().product.imageAssetIds.filter((x) => x !== id) });
 export const makeMain = (id: string): void => void run('set_product', { imageAssetIds: [id, ...getAd().product.imageAssetIds.filter((x) => x !== id)] });
 
 /** Somebody with this picture of the product, and the others that show it. Whoever it is speaks on the storyboard from then on. */
@@ -41,7 +41,7 @@ export function Pictures() {
   const pictures = product.imageAssetIds.flatMap((id) => (assets[id]?.kind === 'image' ? [assets[id]] : []));
   const footage = Object.values(assets).filter((a) => a.kind === 'video' && a.role !== 'export' && a.status !== 'error');
   const upload = (folder: boolean) => void pickAndImport({ folder, multiple: true, accept: MEDIA_TYPES }).then((made) => made.length && sortIn(made.map((a) => a.id)), reportImport);
-  const choose = () => void pickAssets({ title: 'Pictures of the product', about: 'The first one is used on offer and closing shots.', kinds: ['image'], multiple: true, role: 'product' }).then((ids) => ids.length && addPictures(ids));
+  const choose = () => void pickAssets({ title: 'Pictures of the product', about: 'Offer and closing shots take one without a background, or else the first.', kinds: ['image'], multiple: true, role: 'product' }).then((ids) => ids.length && addPictures(ids));
   const entries = (asset: Asset, at: number): MenuEntry[] => [
     { label: 'Clear the background', run: () => setOpen({ id: asset.id, tab: 'cut' }) },
     { label: 'Put it in a new scene', tone: 'ai', run: () => setOpen({ id: asset.id, tab: 'scene' }) },
@@ -107,7 +107,7 @@ export function Pictures() {
           </>
         ) : <p>Nothing yet. Phone clips of someone using it do more for an ad than anything else.</p>}
       </section>
-      {open && <PictureDialog key={open.id} assetId={open.id} tab={open.tab} onChange={(id) => setOpen((o) => o && { ...o, id })} onClose={() => setOpen(null)} />}
+      {open && <PictureDialog key={open.id} assetId={open.id} tab={open.tab} onChange={(id, from) => setOpen((o) => (o?.id === from ? { ...o, id } : o))} onClose={() => setOpen(null)} />}
     </>
   );
 }

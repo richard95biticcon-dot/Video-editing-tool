@@ -63,6 +63,9 @@ describe('who did what, in the app', () => {
 
   it('says who and how much', () => {
     expect(older.map((line) => said({ ...line, at: Date.now() - 120_000 }))).toEqual(['By hand, 2 min ago', 'Copilot, 4 changes, 2 min ago']);
+    const now = { at: Date.now(), actor: 'human' as const };
+    expect(said({ ...now, where: '"Clip 5"' })).toBe('By hand on "Clip 5", just now');
+    expect(said({ ...now, where: '"I would rather sleep three hours a night"' })).toBe('By hand on "I would rather sleep three ho…", just now');
   });
 
   it('is saved as a text under a name that every computer takes', async () => {

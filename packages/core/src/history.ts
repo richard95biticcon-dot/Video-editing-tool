@@ -16,12 +16,24 @@ export interface Made {
   before: Project;
 }
 
-export interface HistoryEntry {
+/** What a step changed, and where somebody was who made it. */
+interface Reach {
+  /** The parts of the project that changed, each file and each timeline for itself: "sequences/seq_1", "ad/hooks". */
+  parts: string[];
+  /** Timelines that came or went as a whole. */
+  whole: string[];
+  /** The timelines that were open in the editor, before it and after it. None for a studio, which goes through them by itself. */
+  on: string[];
+}
+
+export interface HistoryEntry extends Reach {
   id: number;
   title: string;
   actor: Actor;
   /** Which AI: the copilot, or the name of another assistant. */
   by?: string;
+  /** The timeline that changed, in a project with several of them. */
+  where?: string;
   at: number;
   /** Set for AI turns; entries sharing one were made by the same request. */
   group?: string;
@@ -40,6 +52,8 @@ export interface History {
   nextId: number;
   /** What was done and cannot be undone any more: before the project was opened, or too many steps ago. */
   before?: LogLine[];
+  /** Steps were forgotten because there were too many, so undo no longer reaches back to how the project was opened. */
+  forgot?: boolean;
 }
 
 export const emptyHistory = (before: LogLine[] = []): History => ({ past: [], future: [], nextId: 1, ...(before.length ? { before } : {}) });
@@ -54,6 +68,10 @@ export interface RecordOptions {
   /** Folds rapid repeats of the same gesture, such as dragging one slider, into one entry. */
   coalesce?: string;
   made?: readonly Made[];
+  /** The project before it and after it, to remember which timeline it was for. */
+  around?: readonly [Project, Project];
+  /** Whether it was made in the editor, where somebody has a timeline open. */
+  inEditor?: boolean;
 }
 
 /** Going to another step of a studio is navigation: undo takes back edits, it does not walk through pages. */
@@ -70,6 +88,63 @@ function together(before: readonly Made[] = [], next: readonly Made[] = []): Mad
   return [...before.slice(0, -1), { ...one, input, before: last.before }];
 }
 
+const TIMELINE = 'sequences/';
+const partOf = ({ path: [first, second] }: Patch): string => (typeof second === 'string' ? `${first}/${second}` : String(first));
+const timelinesIn = ({ parts }: Pick<Reach, 'parts'>): string[] => parts.filter((part) => part.startsWith(TIMELINE)).map((part) => part.slice(TIMELINE.length));
+
+function reachOf(patches: readonly Patch[], { around, inEditor }: Pick<RecordOptions, 'around' | 'inEditor'>): Reach {
+  // Which timeline is open is no part of the project that somebody works on.
+  const changes = patches.filter((p) => isEdit(p) && p.path[0] !== 'activeSequenceId');
+  return {
+    parts: [...new Set(changes.map(partOf))],
+    whole: [...new Set(changes.filter(({ path }) => path[0] === 'sequences' && path.length === 2).map(({ path }) => String(path[1])))],
+    on: around && inEditor ? [...new Set(around.map((p) => p.activeSequenceId))] : [],
+  };
+}
+
+const union = (a: Reach, b: Reach): Reach => ({ parts: [...new Set([...a.parts, ...b.parts])], whole: [...new Set([...a.whole, ...b.whole])], on: [...new Set([...a.on, ...b.on])] });
+
+/** The timeline that a step changed, for the list: its name, or how many it were. Not where there is only one. */
+function placeOf(reach: Reach, around: RecordOptions['around']): { where?: string } {
+  const all = { ...around?.[0].sequences, ...around?.[1].sequences };
+  const changed = timelinesIn(reach).flatMap((id) => all[id] ?? []);
+  const own = changed.filter((s) => !s.scene);
+  if (own.length && Object.values(all).filter((s) => !s.scene).length < 2) return {};
+  const names = (own.length ? own : changed).map((s) => s.name);
+  return names.length ? { where: names.length > 1 ? `${names.length} timelines` : `"${names[0]!}"` } : {};
+}
+
+const clash = (a: string, b: string): boolean => a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+
+/** Clips whose file or inner timeline is not there. */
+const orphans = ({ sequences, assets }: Project): number =>
+  Object.values(sequences).flatMap(allClips).filter(({ clip }) => (clip.assetId && !assets[clip.assetId]) || (clip.sequenceId && !sequences[clip.sequenceId])).length;
+
+export interface NextStep {
+  entry?: HistoryEntry;
+  /** The step that belongs here, when it cannot go by itself: something that was done elsewhere since builds on it. */
+  held?: HistoryEntry;
+}
+
+/** What undo takes back on the timeline that is open, or redo does again: the next step that belongs there. What was done elsewhere since stays. */
+export function nextOn(way: 'undo' | 'redo', project: Project, { past, future }: History): NextStep {
+  const here = withInner(project, [project.activeSequenceId]);
+  const stays = new Set<string>();
+  const free = ({ parts, inverse, patches }: HistoryEntry): boolean =>
+    !stays.size || (!parts.some((part) => [...stays].some((other) => clash(part, other))) && orphans(applyPatches(project, way === 'undo' ? inverse : patches)) <= orphans(project));
+  for (const step of way === 'undo' ? [...past].reverse() : future) {
+    const changed = timelinesIn(step);
+    // What a studio has made as a whole is not taken away again by somebody who has just opened it.
+    const own = changed.some((id) => here.has(id) && !step.whole.includes(id));
+    const near = own || step.on.some((id) => here.has(id)) || (!changed.length && step.parts.some((part) => !/^(ad|clip)(\/|$)/.test(part)));
+    if (near && free(step)) return { entry: step };
+    // What came before it on this timeline has to wait for it. A step that changed something else does not stand in the way.
+    if (own) return { held: step };
+    for (const part of step.parts) stays.add(part);
+  }
+  return {};
+}
+
 const LIMIT = 300;
 const COALESCE_MS = 900;
 
@@ -78,9 +153,11 @@ export function record(history: History, result: Pick<CommandResult, 'patches' |
   const last = history.past[history.past.length - 1];
   const sameGroup = options.group !== undefined && last?.group === options.group;
   const sameGesture = options.coalesce !== undefined && last?.coalesce === options.coalesce && options.now - last.at < COALESCE_MS;
+  const reach = reachOf(result.patches, options);
   if (last && (sameGroup || sameGesture)) {
+    const all = union(last, reach);
     const merged: HistoryEntry = {
-      ...last, at: options.now, count: last.count + 1,
+      ...last, ...all, ...placeOf(all, options.around), at: options.now, count: last.count + 1,
       patches: [...last.patches, ...result.patches],
       // The newest change has to be undone first.
       inverse: [...result.inverse, ...last.inverse],
@@ -89,12 +166,12 @@ export function record(history: History, result: Pick<CommandResult, 'patches' |
     return { ...history, past: [...history.past.slice(0, -1), merged], future: [] };
   }
   const entry: HistoryEntry = {
-    id: history.nextId, title: options.groupTitle ?? result.title, actor: options.actor, at: options.now, count: 1, patches: result.patches, inverse: result.inverse,
+    ...reach, ...placeOf(reach, options.around), id: history.nextId, title: options.groupTitle ?? result.title, actor: options.actor, at: options.now, count: 1, patches: result.patches, inverse: result.inverse,
     ...(options.by ? { by: options.by } : {}), ...(options.group ? { group: options.group } : {}), ...(options.coalesce ? { coalesce: options.coalesce } : {}), ...(options.made ? { made: [...options.made] } : {}),
   };
   const past = [...history.past, entry];
   const gone = past.slice(0, -LIMIT);
-  return { ...history, past: past.slice(-LIMIT), future: [], nextId: history.nextId + 1, ...(gone.length ? { before: logOf({ ...history, past: gone }) } : {}) };
+  return { ...history, past: past.slice(-LIMIT), future: [], nextId: history.nextId + 1, ...(gone.length ? { before: logOf({ ...history, past: gone }), forgot: true } : {}) };
 }
 
 /** Ends the current gesture, so the next edit starts a new entry even if it follows at once. */
@@ -118,28 +195,40 @@ export function withOpen(project: Project, before = project): Project {
   return next ? { ...project, activeSequenceId: next.id } : project;
 }
 
+/** These timelines with everything that lies in them. */
+function withInner({ sequences }: Project, ids: readonly string[]): Set<string> {
+  const found = new Set<string>();
+  const visit = (seq: Sequence | undefined): void => {
+    if (!seq || found.has(seq.id)) return;
+    found.add(seq.id);
+    for (const { clip } of allClips(seq)) if (clip.sequenceId) visit(sequences[clip.sequenceId]);
+  };
+  for (const id of ids) visit(sequences[id]);
+  return found;
+}
+
 /** A scene stays when its clip is deleted, for undo and for pasting. Neither is there any more when the project is opened the next time. */
 export function withoutLeftovers(project: Project): Project {
   const { sequences, activeSequenceId } = project;
-  const used = new Set<string>();
-  const visit = (seq: Sequence | undefined): void => {
-    if (!seq || used.has(seq.id)) return;
-    used.add(seq.id);
-    for (const { clip } of allClips(seq)) visit(sequences[clip.sequenceId ?? '']);
-  };
-  timelinesOf(project, activeSequenceId).forEach(visit);
+  const used = withInner(project, timelinesOf(project, activeSequenceId).map((s) => s.id));
   const all = Object.values(sequences);
   return used.size === all.length ? project : { ...project, sequences: Object.fromEntries(all.filter((s) => used.has(s.id)).map((s) => [s.id, s])) };
 }
 
-export function undo(project: Project, history: History): { project: Project; history: History; entry: HistoryEntry } | null {
-  const entry = history.past[history.past.length - 1];
-  if (!entry) return null;
-  return { project: withOpen(applyPatches(project, entry.inverse), project), history: { ...history, past: history.past.slice(0, -1), future: [entry, ...history.future] }, entry };
+/** Nobody is carried to another timeline, unless the open one is gone, or one has come back that was open when it went. */
+function arrived(after: Project, before: Project): Project {
+  const [open, next] = [before.activeSequenceId, after.activeSequenceId];
+  const back = after.sequences[next] && !before.sequences[next];
+  return withOpen(back || !after.sequences[open] || next === open ? after : { ...after, activeSequenceId: open }, before);
 }
 
-export function redo(project: Project, history: History): { project: Project; history: History; entry: HistoryEntry } | null {
-  const entry = history.future[0];
+/** Takes back the newest step, or the one that `nextOn` found. */
+export function undo(project: Project, history: History, entry = history.past.at(-1)): { project: Project; history: History; entry: HistoryEntry } | null {
   if (!entry) return null;
-  return { project: withOpen(applyPatches(project, entry.patches), project), history: { ...history, past: [...history.past, entry], future: history.future.slice(1) }, entry };
+  return { project: arrived(applyPatches(project, entry.inverse), project), history: { ...history, past: history.past.filter((step) => step !== entry), future: [entry, ...history.future] }, entry };
+}
+
+export function redo(project: Project, history: History, entry = history.future[0]): { project: Project; history: History; entry: HistoryEntry } | null {
+  if (!entry) return null;
+  return { project: arrived(applyPatches(project, entry.patches), project), history: { ...history, past: [...history.past, entry], future: history.future.filter((step) => step !== entry) }, entry };
 }

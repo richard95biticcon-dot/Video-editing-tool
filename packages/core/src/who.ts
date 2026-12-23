@@ -7,6 +7,7 @@ import { hides, roughBox, upright } from './boxes';
 import type { Transcripts } from './commands/define';
 import { clipAtFrame } from './evaluate';
 import { APART, lookNear, seated } from './floor';
+import { SLIP } from './glimpses';
 import type { Box } from './layout';
 import { STILL } from './motion';
 import { pictureOnCanvas, spotOnCanvas } from './picture';
@@ -374,6 +375,33 @@ export const castOf = ({ angles }: Who) => angles.map(({ shots, people, at }) =>
   at: Math.round(at * 10) / 10, shots: shots.length,
   faces: people.map(({ x, y, name, by }) => ({ x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100, name: name ?? (by ? 'somebody who never speaks' : 'not known'), ...(by ? { by } : {}) })),
 }));
+
+/** Seconds for which nobody minds another face at the start of a clip. */
+const UNNOTICED = 0.7;
+
+export interface ListenerFirst {
+  seen: string[];
+  /** Somebody who is not in the picture. */
+  speaks: string;
+  /** The second of the file at which the camera goes somewhere else, or somebody in the picture begins to speak. */
+  until: number;
+}
+
+/** Who only listens in the picture with which a stretch of a recording begins. Null when whoever speaks is there, and when that is not known for sure. */
+export function listenerFirst({ angles }: Who, words: readonly Spoken[], { start, end }: Range): ListenerFirst | null {
+  const at = start + SLIP;
+  for (const { shots, people } of angles) {
+    const shot = shots.find((s) => s.start <= at && s.end > at);
+    if (!shot) continue;
+    const seen = people.flatMap((p) => p.name ?? []);
+    if (!seen.length || people.some(({ by }) => by !== 'told' && by !== 'heard')) return null;
+    const said = words.filter((w) => w.end > at && w.start < Math.min(shot.end, end));
+    const speaks = said[0]?.speaker;
+    const until = Math.min(shot.end, end, said.find((w) => w.speaker && seen.includes(w.speaker))?.start ?? Infinity);
+    return speaks && until - start >= UNNOTICED ? { seen, speaks, until } : null;
+  }
+  return null;
+}
 
 type Known = Pick<Project, 'assets' | 'brand' | 'fixes' | 'people' | 'voices' | 'knownFaces'>;
 

@@ -182,6 +182,17 @@ describe('subtitles', () => {
     expect(video!.hasTranscript).toBe(true);
     expect(await words(video!.id)).toContain('Again');
   });
+
+  it('go to the recording they were chosen for whatever they are called, with who speaks, unless they cannot belong to it', async () => {
+    const { assets: [video] } = await upload(film, { name: 'episode.mp4' });
+    const give = (text: string) => services.intake.transcript(projectId, video!.id, Readable.from([Buffer.from(text)]));
+    expect(await give(srt.replace('Hello', 'Maya: Hello').replace('Again', 'Tom: Again'))).toMatchObject({ id: video!.id, hasTranscript: true });
+    expect((await services.media.transcript(projectId, video!.id))?.words.map((w) => `${w.speaker} ${w.text}`)).toEqual(['Maya Hello', 'Maya there', 'Maya world', 'Tom Again']);
+    await expect(give('Only my notes.')).rejects.toMatchObject({ message: expect.stringMatching(/no lines with times/), hint: expect.stringMatching(/\.srt or \.vtt/) });
+    await expect(give(srt.replaceAll('00:00:01', '00:41:01'))).rejects.toMatchObject({ message: expect.stringMatching(/until 41:01, but "episode\.mp4" ends at 0:0\d/) });
+    // What was there before is still there after a file that does not fit.
+    expect(await words(video!.id)).toContain('Again');
+  });
 });
 
 describe('linking', () => {

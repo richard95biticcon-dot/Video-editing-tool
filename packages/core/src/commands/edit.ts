@@ -1,8 +1,9 @@
 /** Cutting: placing, splitting, trimming, moving, removing and retiming clips. */
+import { original } from 'immer';
 import { z } from 'zod';
 import { canReplace, soundsOf, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
-import { follow, isKeptClosed, mainTrack, openedBy, reorder } from '../closed';
+import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, openedBy, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { clipAtFrame } from '../evaluate';
 import { bringsVoice } from '../filmed';
@@ -18,7 +19,7 @@ import {
 } from '../timeline';
 import { soundRole } from '../sounds';
 import { exactFps } from '../time';
-import type { Asset, Clip, SpeedPoint, Track, TrackRole } from '../types';
+import type { Asset, Clip, Sequence, SpeedPoint, Track, TrackRole } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { at, beat, clipIds, fit, motionLoop, ripple, trackRole } from './schemas';
@@ -66,6 +67,35 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
   insertClip(track!, clip);
 }
 
+/** Whether copies go into the row of a main track without gaps. Otherwise they lie over it, where there is room. */
+export const goesInRow = (ctx: CommandContext, tracks: readonly (Track | undefined)[], mode: string): boolean =>
+  mode === 'place' && tracks.some((t) => t && isKeptClosed(ctx.seq, t) && ctx.canEdit(t));
+
+/**
+ * Puts copies into the row, at the cut nearest to where they are wanted. Everything behind it makes room first, so that what lay over them finds its
+ * place over them again.
+ */
+export function putInRow(ctx: CommandContext, copies: readonly { clip: Clip; track?: Track | undefined; role?: TrackRole | undefined }[], target: number): void {
+  const main = mainTrack(ctx.seq)!;
+  const before = original(ctx.seq) as Sequence;
+  const row = copies.filter((c) => c.track?.id === main.id).map(({ clip }) => ({ clip, was: clip.start })).sort((a, b) => a.was - b.was);
+  let cut = nearestCut(main, target);
+  const length = row.reduce((sum, { clip }) => sum + clip.duration, 0);
+  for (const clip of main.clips) if (clip.start >= cut) clip.start += length;
+  for (const { clip } of row) {
+    clip.start = cut;
+    cut += clip.duration;
+    insertClip(main, clip);
+  }
+  goAlong(ctx.seq, before, (track) => ctx.canEdit(track), { assets: ctx.project.assets, captions: true });
+  for (const { clip, track, role } of copies) {
+    if (track?.id === main.id) continue;
+    const home = row.findLast(({ was }) => was <= clip.start) ?? row[0]!;
+    clip.start = Math.max(0, clip.start + home.clip.start - home.was);
+    putClip(ctx, clip, { ...(track ? { track } : {}), ...(role ? { role } : {}), mode: 'place' });
+  }
+}
+
 /**
  * Where each clip goes when the first one is sent to another track: the rest keep their distance from it. The whole set
  * stops at the outermost track together, because letting clips stop one by one would pile them onto the same track.
@@ -89,10 +119,17 @@ const isSticker = (asset: Asset): boolean => Boolean(asset.loops && asset.hasAlp
 /** What a moving picture is given when nobody says how long: as many whole rounds as fill about the time of a still. */
 const rounds = ({ duration }: Asset): number => duration * Math.max(1, Math.ceil(3 / duration - 0.1));
 
+function refuseUnread(asset: Asset): void {
+  if (!asset.duration) throw new CommandError(`"${asset.name}" has no known length yet.`, asset.status === 'processing' ? 'It is still importing; try again in a moment.' : 'The file may be damaged. Try importing it again.');
+}
+function refuseBroken(asset: Asset): void {
+  if (asset.status === 'error' || asset.status === 'offline') throw new CommandError(`"${asset.name}" cannot be used: ${asset.error ?? asset.status}.`, 'Import the file again or pick other media.');
+}
+
 /** Seconds of source for a new clip, held inside the media that exists. */
 export function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number | undefined; to?: number | undefined; duration?: number | undefined }): { from: number; seconds: number } {
   if (asset.kind === 'image') return { from: 0, seconds: input.duration ?? 3 };
-  if (!asset.duration) throw new CommandError(`"${asset.name}" has no known length yet.`, asset.status === 'processing' ? 'It is still importing; try again in a moment.' : 'The file may be damaged. Try importing it again.');
+  refuseUnread(asset);
   const part = filledPart(asset);
   const from = Math.min(input.from ?? part.start, Math.max(0, asset.duration - 1 / exactFps(ctx.fps)));
   const wanted = input.to !== undefined ? input.to - from : (input.duration ?? (asset.loops ? rounds(asset) : (from < part.end ? part.end : asset.duration) - from));
@@ -104,7 +141,7 @@ export function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: n
 
 export function clipFromAsset(ctx: CommandContext, asset: Asset, start: number, range: { from: number; seconds: number }, part: 'both' | 'picture' | 'sound' = 'both'): Clip {
   if (asset.kind === 'lut' || asset.kind === 'font') throw new CommandError(`"${asset.name}" is a ${asset.kind} file, not footage.`, asset.kind === 'lut' ? 'Apply it with set_color { lut: assetId }.' : '');
-  if (asset.status === 'error' || asset.status === 'offline') throw new CommandError(`"${asset.name}" cannot be used: ${asset.error ?? asset.status}.`, 'Import the file again or pick other media.');
+  refuseBroken(asset);
   if (part === 'sound' && !asset.hasAudio) throw new CommandError(`"${asset.name}" has no sound.`);
   const kind = part === 'sound' ? 'audio' : asset.kind;
   const clip = makeClip(kind, {
@@ -280,7 +317,7 @@ export const editCommands = [
         if (!clip || (ids && !ids.has(clip.id))) continue;
         created.push(splitClip(track, clip, frame, ctx.fps, ctx.clipId)!.id);
       }
-      if (!created.length) throw new CommandError(`Nothing to cut at ${input.at}s.`, 'The time must fall inside a clip, not on its edge.');
+      if (!created.length) throw new CommandError(`There is nothing to cut at ${ctx.seconds(frame)} s.`, ctx.actor === 'ai' ? 'The time must fall inside a clip, not on its edge.' : 'Put the playhead inside a clip, not on its edge.');
       return { newClipIds: created };
     },
   }),
@@ -540,6 +577,7 @@ export const editCommands = [
       const copies = sources.map(({ clip, track }) => ({ track: destination(track), clip: clone(clip) }));
       if (input.mode === 'insert') openGap(openedBy(ctx.seq, copies.map((c) => c.track), ctx.editableTracks()), target, end - start, ctx.fps, ctx.clipId);
       const links = new Map<string, string>();
+      const inRow = goesInRow(ctx, copies.map((c) => c.track), input.mode);
       for (const { clip, track } of copies) {
         clip.id = ctx.clipId();
         clip.start = target + (clip.start - start);
@@ -551,8 +589,9 @@ export const editCommands = [
           if (!links.has(old)) links.set(old, ctx.newId(key === 'linkId' ? 'lnk' : 'grp'));
           clip[key] = links.get(old)!;
         }
-        putClip(ctx, clip, { track, mode: input.mode === 'insert' ? 'overwrite' : input.mode, ...(track.role ? { role: track.role } : {}) });
+        if (!inRow) putClip(ctx, clip, { track, mode: input.mode === 'insert' ? 'overwrite' : input.mode, ...(track.role ? { role: track.role } : {}) });
       }
+      if (inRow) putInRow(ctx, copies.map(({ clip, track }) => ({ clip, track, role: track.role })), target);
       return { newClipIds: copies.map((c) => c.clip.id) };
     },
   }),
@@ -563,6 +602,8 @@ export const editCommands = [
     input: z.object({ clipIds, assetId: z.string(), from: z.number().min(0).default(0).describe('Where to start in the new source, seconds.') }),
     run(ctx, input) {
       const asset = ctx.asset(input.assetId);
+      refuseBroken(asset);
+      if (asset.kind !== 'image') refuseUnread(asset);
       for (const id of input.clipIds) {
         const { clip, track } = ctx.clip(id);
         const before = ctx.project.assets[clip.assetId ?? ''];
@@ -574,6 +615,7 @@ export const editCommands = [
         clip.kind = kind;
         clip.assetId = asset.id;
         clip.name = asset.name;
+        delete clip.sequenceId;
         delete clip.pendingJobId;
         // It was timed for something else that never came.
         if (clip.timed) clip.speed = 1;
@@ -607,7 +649,7 @@ export const editCommands = [
       const { clip, track } = ctx.clip(input.clipId);
       const frame = ctx.frames(input.at);
       if (clip.kind !== 'video') throw new CommandError('Only video clips can be frozen.');
-      if (frame < clip.start || frame >= clipEnd(clip)) throw new CommandError(`${input.at}s is not inside that clip.`, `It runs ${ctx.seconds(clip.start)}s to ${ctx.seconds(clipEnd(clip))}s.`);
+      if (frame < clip.start || frame >= clipEnd(clip)) throw new CommandError(`${ctx.seconds(frame)} s is not inside that clip.`, `It runs from ${ctx.seconds(clip.start)} to ${ctx.seconds(clipEnd(clip))} s.`);
       const time = sourceTimeAt(clip, frame - clip.start, ctx.fps);
       const length = Math.max(1, ctx.frames(input.seconds));
       // Everything that was moving stops where it is.

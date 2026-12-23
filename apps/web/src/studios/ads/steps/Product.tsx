@@ -1,7 +1,7 @@
 import type { Audience, Product, ProofPoint } from '@cutroom/core';
 import type { Awareness } from '@cutroom/core/marketing';
 import { ClipboardPaste, ExternalLink, FolderOpen, Link2, PenLine, Plus, Trash2, Upload, UserPlus } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { BrandButton } from '../../../brandkit';
 import { useDrop } from '../../../kit';
 import { cx } from '../../../lib/format';
@@ -9,29 +9,25 @@ import { YourProducts } from '../../../shelf';
 import { endLive, liveEdit, run } from '../../../state/project';
 import { MEDIA_TYPES, pickAndImport, reportImport } from '../../../state/uploads';
 import { Button, Dialog, IconButton, Menu, Select, TextArea, Tip } from '../../../ui';
-import type { ProductField } from '../craft/angles';
+import { gapsIn, isProof, textsIn, type ListField, type TextField } from '../craft/fields';
 import { unlocks } from '../craft/hooks';
-import { spokenName } from '../craft/wording';
+import { asPeople, spokenName } from '../craft/wording';
 import { EditText, useCursor } from '../parts/EditText';
 import { Lines } from '../parts/Lines';
 import { StageScale } from '../parts/Stage';
-import { readLink, readText, sortIn } from '../reading';
+import { readLink, readText, sortIn, useReading } from '../reading';
 import { factsFor, setOpen, useAd, useDoing, useOpen } from '../state';
 import { EVERYTHING, Pictures } from './Pictures';
 import css from './product.module.css';
-
-type TextField = 'name' | 'callIt' | 'url' | 'category' | 'description' | 'price' | 'offer';
-type ListField = 'benefits' | 'features' | 'objections' | 'competitors';
 
 const edit = (field: string, value: Partial<Product>) => liveEdit(`product.${field}`, [{ name: 'set_product', input: value }]);
 
 export function ProductStep() {
   const ad = useAd();
   const { product } = ad;
-  const manual = useOpen((s) => s.field !== null);
-  const [typed, setTyped] = useState(false);
-  const known = product.name || product.description || product.benefits.length || product.imageAssetIds.length;
-  if (!known && !typed && !manual) return <Start onType={() => setTyped(true)} />;
+  const [typed, setTyped] = useState(() => useOpen.getState().field !== null);
+  const known = product.imageAssetIds.length || (['name', 'description', 'benefits', 'people', 'pains'] as const).some((field) => textsIn(product, field).length);
+  if (!known && !typed) return <Start onType={() => setTyped(true)} />;
   return (
     <div className={css.page}>
       <div className={css.form}>
@@ -96,6 +92,7 @@ function Start({ onType }: { onType: () => void }) {
 function LinkField({ large = false, value = '' }: { large?: boolean; value?: string }) {
   const [link, setLink] = useState(value);
   const reading = useDoing((s) => s.page);
+  const failed = useReading((s) => s.failed);
   const [paste, setPaste] = useState(false);
   return (
     <>
@@ -107,10 +104,11 @@ function LinkField({ large = false, value = '' }: { large?: boolean; value?: str
         }}
       >
         <Link2 size={large ? 18 : 14} />
-        <input value={link} autoFocus={large} onChange={(e) => setLink(e.target.value)} placeholder="shop.com/product" aria-label="Link of the product page" onKeyDown={(e) => e.stopPropagation()} />
+        <input value={link} autoFocus={large} onChange={(e) => { setLink(e.target.value); useReading.setState({ failed: null }); }} placeholder="shop.com/product" aria-label="Link of the product page" onKeyDown={(e) => e.stopPropagation()} />
         <Tip label="Paste the text of the page instead"><button type="button" className={css.paste} aria-label="Paste the text of the page instead" onClick={() => setPaste(true)}><ClipboardPaste size={large ? 16 : 14} /></button></Tip>
         <Button type="submit" variant={large ? 'primary' : 'secondary'} size={large ? 'lg' : 'md'} busy={!!reading} disabled={!link.trim()}>{reading ? 'Reading' : 'Read the page'}</Button>
       </form>
+      {failed && <p className={css.failed} role="alert">{failed} <button type="button" onClick={() => setPaste(true)}>Paste the text of the page instead</button></p>}
       {paste && <PasteDialog onClose={() => setPaste(false)} />}
     </>
   );
@@ -173,6 +171,14 @@ function Slot({ label, about, worth = 0, children }: { label: string; about?: Re
   );
 }
 
+const found = () => setOpen({ field: null });
+
+/** One line of text. `focus`: somebody was sent here. */
+function Line({ focus = false, className, ...rest }: ComponentProps<'input'> & { focus?: boolean }) {
+  const cursor = useCursor<HTMLInputElement>(focus, found);
+  return <input ref={cursor} className={cx(css.input, className)} onBlur={endLive} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); e.stopPropagation(); }} {...rest} />;
+}
+
 function Section({ title, about, children }: { title: string; about: string; children: ReactNode }) {
   return (
     <section className={css.section}>
@@ -188,16 +194,15 @@ function Section({ title, about, children }: { title: string; about: string; chi
 function Facts({ product }: { product: Product }) {
   const worth = useWorth();
   const wanted = useOpen((s) => s.field);
-  const found = () => setOpen({ field: null });
-  const name = useCursor<HTMLInputElement>(wanted === 'name' || (!product.name && wanted === null && !product.imageAssetIds.length), found);
+  const [blank] = useState(!product.name && !product.imageAssetIds.length && !wanted);
   const text = (field: TextField, label: string, placeholder: string, about?: ReactNode, slot?: string) => (
     <Slot label={label} about={about} worth={slot && !product[field] ? worth(slot) : 0}>
-      <input ref={field === 'name' ? name : undefined} className={css.input} value={product[field]} placeholder={placeholder} aria-label={label} onChange={(e) => edit(field, { [field]: e.target.value })} onBlur={endLive} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); e.stopPropagation(); }} />
+      <Line focus={wanted === field} autoFocus={blank && field === 'name'} value={product[field]} placeholder={placeholder} aria-label={label} onChange={(e) => edit(field, { [field]: e.target.value })} />
     </Slot>
   );
   const lines = (field: ListField, label: string, examples: string[], about: string, slot?: string) => (
     <Slot label={label} about={about} worth={slot && !product[field].length ? worth(slot) : 0}>
-      <Lines values={product[field]} label={label} examples={examples} onChange={(v) => edit(field, { [field]: v })} onDone={endLive} focus={wanted === (field satisfies ProductField)} onFocused={found} />
+      <Lines values={product[field]} label={label} examples={examples} onChange={(v) => edit(field, { [field]: v })} onDone={endLive} focus={wanted === field} onFocused={found} />
     </Slot>
   );
   return (
@@ -212,7 +217,7 @@ function Facts({ product }: { product: Product }) {
           {text('category', 'Kind of product', 'Cookware')}
         </div>
         <Slot label="What it is and does">
-          <EditText label="What it is and does" value={product.description} placeholder="One or two sentences, the way you would explain it to a neighbour." onChange={(description) => edit('description', { description })} onDone={endLive} />
+          <EditText label="What it is and does" value={product.description} placeholder="One or two sentences, the way you would explain it to a neighbour." onChange={(description) => edit('description', { description })} onDone={endLive} focus={wanted === 'description'} onFocused={found} />
         </Slot>
       </Section>
 
@@ -230,7 +235,7 @@ function Facts({ product }: { product: Product }) {
         </div>
       </Section>
 
-      <People product={product} worth={worth('pain')} />
+      <People product={product} worth={worth} />
       <Proof product={product} worth={worth} />
 
       <Section title="The offer" about="Only what is on the page today. An offer that has ended can cost you the ad account.">
@@ -245,8 +250,8 @@ function Facts({ product }: { product: Product }) {
 
 const NEW_PEOPLE: Omit<Audience, 'id'> = { name: '', pains: [], desires: [], language: [], awareness: 'problem' };
 
-function People({ product, worth }: { product: Product; worth: number }) {
-  const wanted = useOpen((s) => s.field) === ('audiences' satisfies ProductField);
+function People({ product, worth }: { product: Product; worth: (slot: string) => number }) {
+  const wanted = useOpen((s) => s.field);
   const list: Omit<Audience, 'id'>[] = product.audiences.length ? product.audiences : [NEW_PEOPLE];
   const set = (at: number, patch: Partial<Audience>) => edit('audiences', { audiences: list.map((a, i) => (i === at ? { ...a, ...patch } : a)) as Audience[] });
   return (
@@ -254,22 +259,23 @@ function People({ product, worth }: { product: Product; worth: number }) {
       {list.map((person, i) => (
         <div key={i} className={css.person}>
           <header>
-            <input className={css.input} value={person.name} aria-label="Who they are" placeholder="People who cook every evening" onChange={(e) => set(i, { name: e.target.value })} onBlur={endLive} onKeyDown={(e) => e.stopPropagation()} />
+            <Line focus={wanted === 'people' && !i} value={person.name} aria-label="Who they are" placeholder="People who cook every evening" onChange={(e) => set(i, { name: e.target.value })} />
             {product.audiences.length > 0 && <IconButton size="sm" label="Remove this group" icon={<Trash2 size={13} />} onClick={() => run('set_product', { audiences: product.audiences.filter((_, j) => j !== i) })} />}
           </header>
+          {person.name.trim() && !asPeople(person.name) && <p className={css.reword}>No hook can say this yet. Name them as people: "home cooks", "people who sit at a desk all day".</p>}
           <Slot label="How much do they know already?">
             <StageScale value={person.awareness} onChange={(awareness: Awareness) => { set(i, { awareness }); endLive(); }} />
           </Slot>
           <div className={css.two}>
-            <Slot label="What bothers them today" worth={person.pains.length ? 0 : worth} about="The moment it goes wrong, not the feature they lack.">
-              <Lines values={person.pains} label="What bothers them today" examples={['Eggs stick to the pan', 'Scrubbing for ten minutes', 'A new pan every two years']} onChange={(pains) => set(i, { pains })} onDone={endLive} focus={wanted && i === 0} onFocused={() => setOpen({ field: null })} />
+            <Slot label="What bothers them today" worth={person.pains.length ? 0 : worth('pain')} about="The moment it goes wrong, not the feature they lack.">
+              <Lines values={person.pains} label="What bothers them today" examples={['Eggs stick to the pan', 'Scrubbing for ten minutes', 'A new pan every two years']} onChange={(pains) => set(i, { pains })} onDone={endLive} focus={wanted === 'pains' && !i} onFocused={found} />
             </Slot>
             <Slot label="What they want instead">
-              <Lines values={person.desires} label="What they want instead" examples={['Breakfast without scrubbing', 'One pan for life']} onChange={(desires) => set(i, { desires })} onDone={endLive} />
+              <Lines values={person.desires} label="What they want instead" examples={['Breakfast without scrubbing', 'One pan for life']} onChange={(desires) => set(i, { desires })} onDone={endLive} focus={wanted === 'desires' && !i} onFocused={found} />
             </Slot>
           </div>
-          <Slot label="In their own words" about="Sentences from reviews, comments and emails, word for word. They make the best hooks, because nobody has to invent them.">
-            <Lines values={person.language} label="In their own words" examples={["I just want one pan that doesn't hate me."]} onChange={(language) => set(i, { language })} onDone={endLive} />
+          <Slot label="In their own words" worth={person.language.length ? 0 : worth('language')} about="Sentences from reviews, comments and emails, word for word. They make the best hooks, because nobody has to invent them.">
+            <Lines values={person.language} label="In their own words" examples={["I just want one pan that doesn't hate me."]} onChange={(language) => set(i, { language })} onDone={endLive} focus={wanted === 'language' && !i} onFocused={found} />
           </Slot>
         </div>
       ))}
@@ -292,11 +298,19 @@ const PROOF: { value: ProofPoint['kind']; label: string; example: string; where:
 
 function Proof({ product, worth }: { product: Product; worth: (slot: string) => number }) {
   const { proof } = product;
+  const wanted = useOpen((s) => s.field);
   const set = (at: number, patch: Partial<ProofPoint>) => edit('proof', { proof: proof.map((p, i) => (i === at ? { ...p, ...patch } : p)) });
+  /** An empty line of this kind with the cursor in it: the one that is there, or a new one. */
   const add = (kind: ProofPoint['kind']) => {
-    run('set_product', { proof: [...proof, { kind, text: '', source: '' }] });
-    requestAnimationFrame(() => (document.querySelector(`[data-proof="${proof.length}"] textarea`) as HTMLElement | null)?.focus());
+    const empty = proof.findIndex((p) => p.kind === kind && !p.text.trim());
+    if (empty < 0) run('set_product', { proof: [...proof, { kind, text: '', source: '' }] });
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-proof="${empty < 0 ? proof.length : empty}"] textarea`)?.focus());
   };
+  useEffect(() => {
+    if (!isProof(wanted) || useOpen.getState().field !== wanted) return;
+    found();
+    add(wanted);
+  });
   const missing = PROOF.filter((k) => !proof.some((p) => p.kind === k.value));
   return (
     <Section title="Proof" about="An ad can only claim what is here. Say where each one comes from, so you can show it when a platform asks.">
@@ -308,7 +322,7 @@ function Proof({ product, worth }: { product: Product; worth: (slot: string) => 
               <li key={i} data-proof={i}>
                 <Select className={css.kind!} label="Kind of proof" value={p.kind} options={PROOF} onChange={(v) => run('set_product', { proof: proof.map((x, j) => (j === i ? { ...x, kind: v as ProofPoint['kind'] } : x)) })} />
                 <EditText label={kind.label} value={p.text} placeholder={kind.example} onChange={(text) => set(i, { text })} onDone={endLive} />
-                <input className={cx(css.input, !p.source && p.text && css.unsure)} value={p.source} placeholder={kind.where} aria-label="Where it comes from" onChange={(e) => set(i, { source: e.target.value })} onBlur={endLive} onKeyDown={(e) => e.stopPropagation()} />
+                <Line className={!p.source && p.text ? css.unsure : undefined} value={p.source} placeholder={kind.where} aria-label="Where it comes from" onChange={(e) => set(i, { source: e.target.value })} />
                 <IconButton size="sm" label="Remove" icon={<Trash2 size={13} />} onClick={() => run('set_product', { proof: proof.filter((_, j) => j !== i) })} />
               </li>
             );
@@ -326,15 +340,10 @@ function Proof({ product, worth }: { product: Product; worth: (slot: string) => 
 // ---------------------------------------------------------------------------------------------------------------------
 // How far this gets
 
-const WANTED: Record<string, { name: string; field: ProductField }> = {
-  competitor: { name: 'What they use today', field: 'competitors' }, pain: { name: 'What bothers them', field: 'audiences' }, audience: { name: 'Who it is for', field: 'audiences' }, objection: { name: 'What makes them hesitate', field: 'objections' }, price: { name: 'The price', field: 'price' },
-  benefit: { name: 'What it does for them', field: 'benefits' }, quote: { name: 'A real review', field: 'proof' }, guarantee: { name: 'A guarantee', field: 'proof' }, offer: { name: 'An offer', field: 'offer' }, language: { name: 'Their own words', field: 'audiences' },
-};
-
 function Material() {
   const ad = useAd();
   const facts = factsFor(ad);
-  const missing = useMemo(() => unlocks(facts).filter(({ slot }) => WANTED[slot]), [facts]);
+  const missing = useMemo(() => gapsIn(ad.product, facts), [ad.product, facts]);
   const open = missing.reduce((n, m) => n + m.lines, 0);
   const share = Math.round((1 - Math.min(1, open / 120)) * 100);
   return (
@@ -345,8 +354,8 @@ function Material() {
         <>
           <p>Each of these opens up more hooks that are true for your product:</p>
           <ul className={css.missing}>
-            {missing.slice(0, 4).map(({ slot, lines }) => (
-              <li key={slot}><button type="button" onClick={() => setOpen({ field: WANTED[slot]!.field })}><Plus size={12} /><span>{WANTED[slot]!.name}</span><em>+{lines}</em></button></li>
+            {missing.slice(0, 4).map(({ title, field, lines, say }) => (
+              <li key={field}><button type="button" onClick={() => setOpen({ field })}>{say ? <PenLine size={12} /> : <Plus size={12} />}<span>{title}{say && <small>No hook can take it as it is. {say}</small>}</span><em>+{lines}</em></button></li>
             ))}
           </ul>
         </>

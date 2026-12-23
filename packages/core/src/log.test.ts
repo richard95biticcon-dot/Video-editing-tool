@@ -58,6 +58,8 @@ describe('who did what', () => {
     expect(new Set(lines.map((l) => l.title)).size).toBe(LOG_LIMIT);
     // Its size does not grow with the length of a day.
     expect(history.past.length + history.before!.length).toBe(LOG_LIMIT + 50);
+    // Undo no longer goes back to the beginning.
+    expect([history.forgot, did(emptyHistory(lines), 'Step 1').forgot]).toEqual([true, undefined]);
     expect(JSON.stringify(lines).length).toBeLessThan(40_000);
   });
 

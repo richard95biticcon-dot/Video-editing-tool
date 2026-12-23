@@ -8,7 +8,7 @@ const written = (...files: string[]): string => files.map((file) => readFileSync
 it('names only what the menu of a clip really has', () => {
   const menu = written('timeline/menus.ts', 'cameras/actions.ts', 'cameraScreen.ts', 'titleStyles.ts', 'behind.ts', 'inside.ts', 'tidy.ts', 'musicFit.ts', 'studioVoice.ts', 'inspector/doors.tsx');
   // The speeds are written there as numbers.
-  const missing = Object.keys(CLIP_MENU).map((label) => label.split(': ').at(-1)!).filter((label) => !/^\d+%$/.test(label) && !menu.includes(`'${label}'`));
+  const missing = Object.keys(CLIP_MENU).map((label) => label.split(': ').at(-1)!).filter((label) => !/^\d+%$/.test(label) && !menu.includes(`'${label}'`) && !menu.includes(`'${label}…'`));
   expect(missing).toEqual([]);
 });
 

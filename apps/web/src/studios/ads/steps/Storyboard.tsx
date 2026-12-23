@@ -1,4 +1,4 @@
-import type { AdScript, AdWorkspace, ModelInfo } from '@cutroom/core';
+import { beatTimes, totalSeconds, type AdScript, type AdWorkspace, type ModelInfo } from '@cutroom/core';
 import { Clapperboard, Film, ImagePlus, LibraryBig, Mic, Music, Sparkles, Square, Type, Video, X } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { make, type MakeOptions } from '../../../ai/generate';
@@ -9,7 +9,6 @@ import { openSettings, showError, toast, useApp } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
 import { Button, Empty, IconButton, Popover, Segmented, Spinner, Tip } from '../../../ui';
 import { SOURCE_NAMES } from '../craft/script';
-import { beatTimes, totalSeconds } from '../craft/timing';
 import { findPictures, makeForCards, openCards, pictureOrders, shotsPrice, speakAgain, voiceOrders, writeNewScript, type Revoice } from '../flow';
 import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
 import { filmCards } from '../media/film';

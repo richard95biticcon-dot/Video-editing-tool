@@ -1,8 +1,8 @@
 /** What the main button of each step does, with the library of this app or with Claude. */
-import { ASPECTS, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type Asset, type BeatSource, type ModelInfo, type Project, type Range, type ScriptBeat } from '@cutroom/core';
+import { ASPECTS, beatTimes, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type Asset, type BeatSource, type ModelInfo, type Project, type Range, type ScriptBeat } from '@cutroom/core';
 import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
-import { awaitTranscripts, ensureFaces } from '../../ai/actions';
+import { awaitTranscripts, comingTranscripts, ensureFaces } from '../../ai/actions';
 import { spokenBefore } from '../../ai/dub';
 import { makeMany, modelsFor, type MakeOptions, type MakeRequest } from '../../ai/generate';
 import { plural } from '../../lib/format';
@@ -10,6 +10,7 @@ import { currentRoute } from '../../lib/router';
 import { showError, toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
 import { fetchTranscript, getProject, run, runTogether, useProjectStore, type RunOptions } from '../../state/project';
+import { waitsFor } from '../../state/tasks';
 import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import type { Combination } from './craft/due';
 import type { Facts } from './craft/facts';
@@ -17,13 +18,13 @@ import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraf
 import { EFFORT, framesFrom, needOf, type Frame, type Need } from './craft/makeable';
 import { fillPictures } from './craft/match';
 import { angleOfMost } from './craft/plan';
-import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, timeBeats, writeScript } from './craft/script';
-import { beatTimes } from './craft/timing';
+import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, writeScript } from './craft/script';
+import type { fitTo } from './craft/timing';
 import { isEarlierVoice } from './craft/voices';
 import { cardOfBeat, cardOfHook, follow, isBeingSpoken, isMaking, setCard, type Card as StoryCard } from './media/card';
 import { pictureRequest, voiceNow, voiceRequest } from './media/requests';
 import { asChosen } from './media/shotModels';
-import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By } from './state';
+import { angleOf, bestWriter, contextFor, doing, factsFor, getAd, oneStep, openScript, pickedAngles, pickedHooks, scoreIn, setOpen, useOpen, type By, type Tools } from './state';
 import { anglesCost, askForAngles, type AngleWish } from './writer/angles';
 import { askForHooks, askForVariations, askForVerdicts, DIRECTIONS, hooksCost, variationsCost, verdictsCost, type HookWish } from './writer/hooks';
 import { askForScript, askForVersions, scriptCost, versionsCost, type ScriptWish, type Version, type VersionWish } from './writer/script';
@@ -373,12 +374,9 @@ export function takeVersion(script: AdScript, beat: ScriptBeat, { vo, overlay, v
   run('set_beat', { scriptId: script.id, beatId: beat.id, vo, overlay, ...(visual ? { visual, ...(shotId ? { shotId } : {}) } : {}), ...(needs > beat.seconds ? { seconds: needs } : {}) }, oneStep('Use another version'));
 }
 
-/** Gives every beat the time its words need, inside the length the script was written for. */
-export function fitTimes(script: AdScript, total: number): void {
-  const step = oneStep('Fit the timing');
-  timeBeats(script.beats, total, paceOf(getAd().voice.speed)).forEach((b, i) => {
-    if (Math.abs(b.seconds - script.beats[i]!.seconds) > 0.04) run('set_beat', { scriptId: script.id, beatId: b.id, seconds: b.seconds }, step);
-  });
+/** Gives the beats the times that bring the script to a length, see `fitTo`. */
+export function fitTimes({ id }: AdScript, times: ReturnType<typeof fitTo>): void {
+  runTogether('Fit the timing', (options) => times.forEach((b) => run('set_beat', { scriptId: id, beatId: b.id, seconds: b.seconds }, options)));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -499,7 +497,7 @@ export async function speakAgain(lines: readonly Revoice[], options: MakeOptions
 /** AI pictures for whatever is still without one and says what should be seen. */
 export const pictureOrders = (ad: AdWorkspace, script: AdScript | null, assets: Project['assets']): CardOrder[] =>
   openCards(ad, script).filter((c) => c.visual.trim())
-    .map((card) => ({ card, request: asChosen(pictureRequest({ name: `${card.name}: ${card.visual}`, visual: card.visual, shotId: card.shotId, aspect: '9:16' }, ad, factsFor(ad), assets)), as: 'ai-image' }));
+    .map((card) => ({ card, request: asChosen(pictureRequest({ name: card.name, visual: card.visual, shotId: card.shotId, aspect: '9:16' }, ad, factsFor(ad), assets)), as: 'ai-image' }));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Ads
@@ -524,11 +522,13 @@ async function locatePeople(wanted: readonly Combination[], signal: AbortSignal)
 }
 
 /** Captions come from the words in the recordings. Those that are just being written down are worth the wait. */
-function awaitWords(wanted: readonly Combination[], signal: AbortSignal): Promise<void> {
+async function awaitWords(wanted: readonly Combination[], { signal, say }: Tools): Promise<void> {
   const { ad } = getProject();
   const ids = new Set(wanted.flatMap((w) => [w.scriptId, w.hookId]));
-  const lines = [...ad.hooks.filter((h) => ids.has(h.id)), ...ad.scripts.filter((s) => ids.has(s.id)).flatMap((s) => s.beats)];
-  return awaitTranscripts(lines.flatMap((l) => l.voAssetId ?? []), signal);
+  const voices = [...ad.hooks.filter((h) => ids.has(h.id)), ...ad.scripts.filter((s) => ids.has(s.id)).flatMap((s) => s.beats)].flatMap((l) => l.voAssetId ?? []);
+  const coming = comingTranscripts(voices);
+  if (coming.length) say(waitsFor(coming.map(({ job }) => job.title)));
+  await awaitTranscripts(voices, signal);
 }
 
 export interface Work {
@@ -543,10 +543,12 @@ export interface Work {
 /** Builds ads from the plan as it is now, as one undo step. Gives back the new ones first, then those that were brought up to date. */
 export async function buildAds({ make = [], renew = [], anyway = false }: Work): Promise<string[]> {
   let done: string[] = [];
-  await doing('build', 'Finding people in your footage', async ({ signal }) => {
+  await doing('build', 'Finding people in your footage', async (tools) => {
+    const { signal } = tools;
     const { ad, activeSequenceId } = getProject();
     const wanted = [...make, ...ad.variants.filter((v) => renew.includes(v.sequenceId))];
-    await Promise.all([locatePeople(wanted, signal), awaitWords(wanted, signal)]);
+    await locatePeople(wanted, signal);
+    await awaitWords(wanted, tools);
     if (signal.aborted) return;
     const [made, notes]: [{ sequenceId: string; shotsNeeded: number }[], string[]] = [[], []];
     let left: { reason: string }[] = [];

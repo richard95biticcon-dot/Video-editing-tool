@@ -20,7 +20,7 @@ export function Keys() {
       <p className={css.lead}>Keys stay on this computer, in a file that only you can read. Each one is sent to its own company and to nobody else, and that company bills you directly.</p>
       <Free />
       <Group title="Start with these two" about="Claude writes, plans and edits. fal.ai makes videos, pictures, voices and music, all with one key.">{pick(FIRST)}</Group>
-      <Group title="Good to have" about="More natural voices, and free stock footage.">{pick(USEFUL)}</Group>
+      <Group title="Good to have" about="More natural voices, transcripts that know who speaks, and free stock footage.">{pick(USEFUL)}</Group>
       <Group title="If you already have an account">{rest}</Group>
     </div>
   );
@@ -58,7 +58,7 @@ function Free() {
 
 type Answer = { ok: boolean; message: string };
 
-function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source, last4 } }: { provider: ProviderStatus }) {
+function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source, last4, refused = false } }: { provider: ProviderStatus }) {
   const [step, setStep] = useState<'typing' | 'removing' | null>(null);
   const [busy, setBusy] = useState<'save' | 'test' | 'remove' | null>(null);
   const [key, setKey] = useState('');
@@ -82,11 +82,11 @@ function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source
     if (key.trim()) void during('save', async () => (await store(key), api.testKey(id)));
   };
   return (
-    <li data-connected={hasKey || undefined}>
+    <li data-connected={(hasKey && !refused) || undefined}>
       <div className={css.vendor}>
         <div>
           <b>{name}</b>
-          <State source={source} last4={last4} />
+          <State source={source} last4={last4} refused={refused} name={name} />
         </div>
         <p>{unlocks}</p>
       </div>
@@ -94,7 +94,7 @@ function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source
         {hasKey ? (
           <>
             <Button size="sm" busy={busy === 'test'} disabled={busy !== null} onClick={() => void test()}>Test</Button>
-            {step !== 'typing' && <Button size="sm" onClick={() => setStep('typing')}>{source === 'saved' ? 'Change' : 'Use another key'}</Button>}
+            {step !== 'typing' && <Button size="sm" variant={refused ? 'primary' : 'secondary'} onClick={() => setStep('typing')}>{source === 'saved' ? 'Change' : 'Use another key'}</Button>}
             {source === 'saved' && step !== 'removing' && <Button size="sm" variant="ghost" onClick={() => setStep('removing')}>Remove</Button>}
           </>
         ) : step !== 'typing' && (
@@ -126,8 +126,8 @@ function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source
 
 const KeyLink = ({ url }: { url: string }) => <a className={css.link} href={url} target="_blank" rel="noreferrer">Get a key <ExternalLink size={12} /></a>;
 
-function State({ source, last4 }: Pick<ProviderStatus, 'source' | 'last4'>): ReactNode {
+function State({ source, last4, refused, name }: Pick<ProviderStatus, 'source' | 'last4' | 'name'> & { refused: boolean }): ReactNode {
   if (!source) return null;
   const said = { saved: 'Connected', environment: 'Set in the environment', login: 'Signed in on this computer' }[source];
-  return <><Tag tone="accent">{said}</Tag>{last4 && <small title="The last four characters of the key">ends in {last4}</small>}</>;
+  return <>{refused ? <Tag tone="danger" title={`${name} did not accept this key when it was last used`}>Key not accepted</Tag> : <Tag tone="accent">{said}</Tag>}{last4 && <small title="The last four characters of the key">ends in {last4}</small>}</>;
 }

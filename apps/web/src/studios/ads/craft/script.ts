@@ -7,7 +7,9 @@ import { BY_ROLE, BY_STRUCTURE, NEEDS_REAL, OWN_ENDINGS, type Version } from './
 import type { HookDraft } from './hooks';
 import { countWords, lower, sameLine, secondsToSay, upper } from './wording';
 
-export type BeatDraft = Pick<ScriptBeat, 'role' | 'name' | 'vo' | 'overlay' | 'visual' | 'shotId' | 'seconds' | 'source'>;
+export type BeatDraft = Pick<ScriptBeat, 'role' | 'name' | 'vo' | 'overlay' | 'button' | 'visual' | 'shotId' | 'seconds' | 'source'>;
+/** What a copy of a beat takes along: the plan, without picture and voice. */
+export const planOf = ({ role, name, vo, overlay, button, visual, shotId, seconds, source }: ScriptBeat): BeatDraft => ({ role, name, vo, overlay, button, visual, shotId, seconds, source });
 
 export const LENGTHS = [15, 20, 30, 45, 60] as const;
 export const ROLE_NAMES = Object.fromEntries(Object.entries(ROLE_CRAFT).map(([role, { name }]) => [role, name])) as Record<BeatRole, string>;
@@ -251,7 +253,9 @@ export function writeScript(structure: AdStructure, facts: Facts, { awareness, s
     // Another ad may have three demos. What the library cannot say in a new way is left for the person.
     const { vo, overlay } = choose(lines?.[i]?.length ? lines[i]! : BY_ROLE[beat.role], values, said, !!structure.from);
     said.push(...sentences(vo));
-    return { ...base, vo: quiet ? '' : vo, overlay };
+    // A customer is shown where one is quoted. Behind the shop's own terms and numbers stands the product.
+    const nobody = shotId === 'customer-testimonial' && !structure.from && !NEEDS_REAL[structure.id] && !facts.quotes.some(({ text }) => vo.includes(text));
+    return { ...base, ...(nobody && { shotId: 'product-hero', source: 'product', visual: visualFor('product-hero', beat.role, facts) }), vo: quiet ? '' : vo, overlay };
   });
   return timeBeats(beats, seconds, pace);
 }

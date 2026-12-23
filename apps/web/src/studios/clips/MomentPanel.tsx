@@ -1,9 +1,10 @@
-import type { Asset, ClipCandidate, TranscriptWord } from '@cutroom/core';
+import { listenerFirst, type Asset, type ClipCandidate, type TranscriptWord } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
-import { Check, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, ScanFace, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useWho } from '../../ai/who';
 import { placeText } from '../../editor/panels/transcript/text';
-import { cx, plural } from '../../lib/format';
+import { cx, list, plural } from '../../lib/format';
 import { endCoalescing, getProject, run, useProject } from '../../state/project';
 import { Button, IconButton, Input, Menu, Segmented, Spinner, Tip } from '../../ui';
 import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
@@ -28,22 +29,23 @@ interface Props {
 
 export function MomentPanel({ asset, moment, words, lines }: Props) {
   const ranges = useMemo(() => rangesOf(moment), [moment]);
+  const listener = useListener(asset, moment, words);
   useEffect(() => seekStage(rangesOf(moment)[0]!.start), [moment.id]);
   return (
     <section className={css.moment} aria-label={moment.title}>
       <Head key={`name ${moment.id}`} moment={moment} lines={lines} />
       {moment.status === 'made' && <AlreadyMade moment={moment} />}
       <div className={css.screen}><SourcePlayer asset={asset} ranges={ranges} /></div>
-      <RunningWords lines={lines} words={words} />
+      {lines.length > 0 && <RunningWords lines={lines} words={words} />}
       <Strip key={`strip ${moment.id}`} asset={asset} moment={moment} words={words} lines={lines} />
       <Transport moment={moment} />
-      <Ends moment={moment} words={words} lines={lines} />
+      {lines.length > 0 ? <Ends moment={moment} words={words} lines={lines} listener={listener} /> : <Here moment={moment} />}
       <div className={css.details}>
         <div>
           <HeadlineEditor moment={moment} lines={lines} />
-          <OpeningEditor moment={moment} lines={lines} />
+          {(lines.length > 0 || moment.opening) && <OpeningEditor moment={moment} lines={lines} />}
         </div>
-        <Judgement moment={moment} />
+        <Judgement moment={moment} heard={lines.length > 0} listener={listener} />
       </div>
     </section>
   );
@@ -122,8 +124,37 @@ function Transport({ moment }: { moment: ClipCandidate }) {
   );
 }
 
+/** Sets the ends by ear, where there are no lines to go by. */
+function Here({ moment: { id } }: { moment: ClipCandidate }) {
+  const set = (edge: 'start' | 'end') => () => setEdge(id, edge, useStage.getState().time, []);
+  return (
+    <div className={css.here}>
+      <p>Play it, and set both ends where you hear them.</p>
+      <Tip label="Starts at the place that is playing" shortcut="moments.start"><Button size="sm" onClick={set('start')}>Start here</Button></Tip>
+      <Tip label="Ends at the place that is playing" shortcut="moments.end"><Button size="sm" onClick={set('end')}>End here</Button></Tip>
+    </div>
+  );
+}
+
+interface Listener {
+  short: string;
+  all: string;
+}
+
+/** Whose face goes with the first words when it is not that of whoever says them. The marks go by the words alone. */
+function useListener(asset: Asset, moment: ClipCandidate, words: TranscriptWord[]): Listener | null {
+  const who = useWho(asset.id);
+  const { start, end } = rangesOf(moment)[0]!;
+  return useMemo(() => {
+    const first = listenerFirst(who, words, { start, end });
+    if (!first) return null;
+    const seen = `${list(first.seen)} ${first.seen.length > 1 ? 'are' : 'is'}`;
+    return { short: `${seen} seen`, all: `${seen} in the picture for the first ${(first.until - start).toFixed(1)} s, while ${first.speaks} speaks. Start later, or lay another picture over it in the timeline.` };
+  }, [who, words, start, end]);
+}
+
 /** The first and last line, as far as they are in the clip, and buttons to take in or give up one more. */
-function Ends({ moment, words, lines }: { moment: ClipCandidate; words: TranscriptWord[]; lines: Line[] }) {
+function Ends({ moment, words, lines, listener }: { moment: ClipCandidate; words: TranscriptWord[]; lines: Line[]; listener: Listener | null }) {
   const inside = linesIn(lines, moment);
   if (!inside) return null;
   const row = (edge: 'start' | 'end') => {
@@ -142,6 +173,7 @@ function Ends({ moment, words, lines }: { moment: ClipCandidate; words: Transcri
           {edge === 'end' && outer && <span title="Said just after. Not in the clip."> {outer}</span>}
         </p>
         <span>
+          {edge === 'start' && listener && !moment.opening && <Tip label={listener.all}><em className={css.listener}><ScanFace size={13} /> {listener.short}</em></Tip>}
           <IconButton size="sm" label={edge === 'start' ? 'Start one sentence earlier' : 'End one sentence earlier'} icon={<ChevronLeft size={14} />} onClick={() => move(-1)} />
           <IconButton size="sm" label={edge === 'start' ? 'Start one sentence later' : 'End one sentence later'} icon={<ChevronRight size={14} />} onClick={() => move(1)} />
         </span>
@@ -171,7 +203,7 @@ function HeadlineEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[
   const count = headline.trim().split(/\s+/).filter(Boolean).length;
   const set = (text: string, coalesce?: string) => run('set_candidate', { candidateId: id, headline: text.slice(0, 120) }, coalesce ? { coalesce } : {});
   return (
-    <Section title="Headline on screen" action={<IdeasButton busy={busy} onClick={() => void otherHeadlines(moment, lines)}>{ideas?.length ? 'Five more' : 'Five others'}</IdeasButton>}>
+    <Section title="Headline on screen" action={lines.length > 0 && <IdeasButton busy={busy} onClick={() => void otherHeadlines(moment, lines)}>{ideas?.length ? 'Five more' : 'Five others'}</IdeasButton>}>
       <Input value={headline} placeholder="Who is talking, or what is at stake" aria-label="Headline on screen" onChange={(e) => set(e.target.value, `headline ${id}`)} onBlur={endCoalescing} />
       <small className={css.note} data-odd={count > 9 || undefined}>{count > 9 ? `${count} words. Nine or fewer can be read in two seconds.` : 'Shown for the first seconds. It tells a stranger what this is about.'}</small>
       {ideas && (
@@ -226,15 +258,16 @@ function OpeningEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[]
   );
 }
 
-function Judgement({ moment }: { moment: ClipCandidate }) {
-  const { score, scores, why, warnings, origin, assetId } = moment;
+function Judgement({ moment, heard, listener }: { moment: ClipCandidate; heard: boolean; listener: Listener | null }) {
+  const { score, scores, why, origin, assetId } = moment;
+  const warnings = [...moment.warnings, ...(listener ? [listener.all] : [])];
   const claude = useClaude();
   const searching = useSearch((s) => s.now !== null);
   const parts = CLIP_CRITERIA.filter((c) => scores[c.id] !== undefined);
   return (
     <Section
       title={origin === 'ai' ? 'What Claude thinks' : parts.length ? 'How it scores' : 'About it'}
-      action={<Button size="sm" variant="ghost" disabled={searching} icon={searching ? <Spinner size={11} /> : claude ? <Sparkles size={12} /> : <WandSparkles size={12} />} onClick={() => void findMoments(assetId, { by: claude ? 'claude' : 'local', like: moment, count: 4 })}>More like this</Button>}
+      action={heard && <Button size="sm" variant="ghost" disabled={searching} icon={searching ? <Spinner size={11} /> : claude ? <Sparkles size={12} /> : <WandSparkles size={12} />} onClick={() => void findMoments(assetId, { by: claude ? 'claude' : 'local', like: moment, count: 4 })}>More like this</Button>}
     >
       <div className={css.verdict} data-ai={origin === 'ai' || undefined}>
         {score > 0 && <b>{score}</b>}

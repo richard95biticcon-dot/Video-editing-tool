@@ -1,11 +1,13 @@
 import type { Asset } from '@cutroom/core';
 import { Cpu, KeyRound, ScanText, Sparkles } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { clock, money, plural } from '../../lib/format';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { SpokenWord } from '../../editor/panels/transcript/text';
+import { clock, cx, money, plural } from '../../lib/format';
 import { listen, type Shortcut } from '../../lib/shortcuts';
 import { openSettings } from '../../state/app';
 import { run, useProject } from '../../state/project';
 import { Button, Empty, NumberField, Row, Segmented } from '../../ui';
+import { ByHand } from './ByHand';
 import { decide, setEdge } from './edits';
 import { findMoments, searchCost, useSearch, type Finder } from './find';
 import { usualCount } from './finder';
@@ -14,7 +16,9 @@ import { MomentPanel } from './MomentPanel';
 import { placesOf, rangesOf, snapTo, type Line } from './moments';
 import { MomentWords } from './MomentWords';
 import { playStage, seekStage, toggleStage, useStage } from './playback';
-import { GetWords } from './SourceWords';
+import source from './source.module.css';
+import { SourcePlayer } from './SourcePlayer';
+import { WordsCard } from './SourceWords';
 import { goTo, listed, setClips, useClips, useLines, useSource, useSpoken } from './state';
 import css from './studio.module.css';
 
@@ -23,21 +27,15 @@ export function MomentsStep() {
   const words = useSpoken(asset);
   const lines = useLines(asset);
   if (!asset) return <Empty icon={<ScanText size={24} strokeWidth={1.6} />} title="Pick a recording first." actions={<Button variant="primary" onClick={() => goTo('source')}>To the source</Button>}>Moments are found by what is said in it.</Empty>;
-  if (!words || !lines) {
-    return (
-      <div className={css.gate}>
-        <section>
-          <h2>First, the words</h2>
-          <p>"{asset.name}" has not been transcribed yet.</p>
-          <GetWords asset={asset} />
-        </section>
-      </div>
-    );
-  }
-  return <Moments key={asset.id} asset={asset} words={words} lines={lines} />;
+  if (asset.hasTranscript && !words) return <Empty title="Loading the words…" />;
+  return <Moments key={asset.id} asset={asset} words={words ?? NOTHING} lines={lines ?? NOTHING} />;
 }
 
-function Moments({ asset, words, lines }: { asset: Asset; words: NonNullable<ReturnType<typeof useSpoken>>; lines: Line[] }) {
+const NOTHING: never[] = [];
+
+/** With words, moments are found and marked in what is said. Without any, they are marked on the recording itself. */
+function Moments({ asset, words, lines }: { asset: Asset; words: SpokenWord[]; lines: Line[] }) {
+  const heard = lines.length > 0;
   const candidates = useProject((p) => p.clip.candidates);
   const { chosen, show, sort } = useClips();
   const searching = useSearch((s) => s.now?.assetId === asset.id);
@@ -76,16 +74,28 @@ function Moments({ asset, words, lines }: { asset: Asset; words: NonNullable<Ret
   const none = !all.length && !searching;
   return (
     <div className={css.moments} data-none={none || undefined}>
-      {none ? <Start asset={asset} lines={lines} /> : (
+      {none ? (heard ? <Start asset={asset} lines={lines} /> : <Watching asset={asset}><ByHand asset={asset} /></Watching>) : (
         <>
-          <MomentList asset={asset} all={all} shown={shown} />
-          {moment ? <MomentPanel asset={asset} moment={moment} words={words} lines={lines} /> : <div className={css.blank}>{searching && !shown.length && <Empty icon={<ScanText size={22} />} title="Reading what was said">The first moments appear as soon as they are found. You can start going through them while the rest is read.</Empty>}</div>}
+          <MomentList asset={asset} all={all} shown={shown} heard={heard} />
+          {moment ? <MomentPanel asset={asset} moment={moment} words={words} lines={lines} />
+            : heard ? <div className={css.blank}>{searching && !shown.length && <Empty icon={<ScanText size={22} />} title="Reading what was said">The first moments appear as soon as they are found. You can start going through them while the rest is read.</Empty>}</div>
+              : <Watching asset={asset} />}
         </>
       )}
-      <MomentWords asset={asset} moment={moment} words={words} lines={lines} className={css.column} />
+      {heard ? <MomentWords asset={asset} moment={moment} words={words} lines={lines} className={css.column} /> : (
+        <aside className={cx(source.side, css.column)}>
+          {!none && <section className={source.card}><h3>The whole recording</h3><ByHand asset={asset} /></section>}
+          <WordsCard asset={asset} words={asset.hasTranscript ? words : null} />
+        </aside>
+      )}
     </div>
   );
 }
+
+/** The recording to look at while there is no moment to show. */
+const Watching = ({ asset, children }: { asset: Asset; children?: ReactNode }) => (
+  <section className={source.main} aria-label={asset.name}><div className={source.screen}><SourcePlayer asset={asset} /></div>{children}</section>
+);
 
 const LENGTHS = [{ value: '15-35', label: '15–35 s', title: 'Quick: one strong point' }, { value: '20-60', label: '20–60 s', title: 'Usual: a point and how it came about' }, { value: '45-90', label: '45–90 s', title: 'Story: needs a strong opening' }] as const;
 

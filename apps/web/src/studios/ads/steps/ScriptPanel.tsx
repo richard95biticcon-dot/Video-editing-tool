@@ -1,4 +1,4 @@
-import type { AdHook, AdScript, ScriptBeat } from '@cutroom/core';
+import { beatTimes, totalSeconds, type AdHook, type AdScript, type BeatTime, type ScriptBeat } from '@cutroom/core';
 import { Check, Frame, OctagonAlert, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -8,7 +8,6 @@ import { useProject, useProjectStore } from '../../../state/project';
 import { Button, IconButton, Segmented, Select, Spinner, Tag } from '../../../ui';
 import { nameOf, type Concern } from '../craft/check';
 import { endings, paceOf, secondsFor } from '../craft/script';
-import { totalSeconds, type BeatTime } from '../craft/timing';
 import { rewriteBeat, takeVersion, useVersions, versionsPrice } from '../flow';
 import { adDraft } from '../media/draft';
 import { speak } from '../media/speech';
@@ -17,9 +16,17 @@ import { angleOf, contextFor, goTo, hookNumber, pickedHooks, setOpen, useAd, use
 import { measured, useDirection } from './BeatRow';
 import css from './script.module.css';
 
-/** Which hook stands in front in the previews. Null: the script's own opening. */
-export const useFront = create<{ hookId: string | null; zones: boolean }>(() => ({ hookId: null, zones: false }));
-export const frontHook = (hooks: AdHook[], hookId: string | null): AdHook | null => hooks.find((h) => h.id === hookId && h.picked) ?? null;
+/** Which hook stands in front in the previews: the first of the test until somebody chooses. Null: the script's own opening. */
+export const useFront = create<{ hookId?: string | null; zones: boolean }>(() => ({ zones: false }));
+export const frontHook = (hooks: AdHook[], hookId: string | null | undefined): AdHook | null => (hookId === null ? null : (hooks.find((h) => h.id === hookId && h.picked) ?? hooks.find((h) => h.picked) ?? null));
+
+/** How long each line of a script is in the ad, with the hook that stands in front. */
+export function useTimes(script: AdScript | null): BeatTime[] {
+  const ad = useAd();
+  const assets = useProject((p) => p.assets);
+  const hookId = useFront((s) => s.hookId);
+  return useMemo(() => (script ? beatTimes(ad, assets, script, frontHook(ad.hooks, hookId)) : []), [ad, assets, script, hookId]);
+}
 
 /** The whole ad on a phone, with one of the hooks in front. Lines without a recording are read by the computer as their beat begins. */
 export function AdPhone({ script, hook, from, times, onTime }: { script: AdScript; hook: AdHook | null; from: number; times: BeatTime[]; onTime?: (seconds: number) => void }) {

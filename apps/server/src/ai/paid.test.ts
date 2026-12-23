@@ -1,4 +1,4 @@
-import type { Asset, GenerateRequest, Job } from '@cutroom/core';
+import type { Asset, GenerateRequest, Job, Settings } from '@cutroom/core';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -141,6 +141,7 @@ describe('trouble while it is being made', () => {
     await lab.api('PUT', '/settings/keys/fal', { key: KEYS.fal });
     await lab.services.jobs.retry(job.id);
     expect((await lab.ended(job.id)).status).toBe('done');
+    expect((await lab.api<Settings>('GET', '/settings')).providers.find((p) => p.id === 'fal')).not.toHaveProperty('refused');
     await lab.ready(asset.id);
     expect(lab.sent(FAL)).toBe(1);
   });

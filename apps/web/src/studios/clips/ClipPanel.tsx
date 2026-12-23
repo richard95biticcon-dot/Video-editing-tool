@@ -5,6 +5,8 @@ import { Captions, Copy, MoreHorizontal, RefreshCw, ScanFace, SquarePen, TextSea
 import { useState, type ReactNode } from 'react';
 import { captionTimeline } from '../../ai/actions';
 import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
+import { GetTimelineWords } from '../../editor/panels/transcript/GetTimelineWords';
+import { useHeard } from '../../editor/panels/transcript/heard';
 import { placeText } from '../../editor/panels/transcript/text';
 import { openWho } from '../../editor/who/WhoDialog';
 import { CaptionSample } from '../../kit';
@@ -100,6 +102,7 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
   const source = useProject((p) => p.assets[moment.assetId]);
   const onlySound = source?.kind === 'audio';
   const several = useMainVoices(source).length > 1 && !onlySound;
+  const { missing } = useHeard();
   const add = (text: string, beat: 'hook' | 'cta') => run('add_text', { text, beat, preset: 'native', style: { size: beat === 'hook' ? 62 : 54 }, ...(beat === 'hook' ? { at: 0, duration: onlySound ? seconds : Math.min(4, seconds) } : { at: Math.max(0, seconds - 2.6), duration: Math.min(2.6, seconds), ...likeHeadline(seq, headline) }) });
   const write = () => {
     setBusy(true);
@@ -115,7 +118,8 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
           <Popover width={420} align="end" trigger={<button type="button" className={css.sample} aria-label="Change the caption style"><CaptionSample style={style} words={words} scale={0.2} /></button>}>
             <PresetGrid value={style.preset} words={words} onChange={(preset) => run('set_caption_style', { preset })} />
           </Popover>
-        ) : <Button size="sm" busy={busy} icon={<Captions size={13} />} onClick={write}>Write captions</Button>}
+        ) : missing.length ? <GetTimelineWords assets={missing} action="Write captions" onReady={write} />
+          : <Button size="sm" busy={busy} icon={<Captions size={13} />} onClick={write}>Write captions</Button>}
       </Part>
       {several && (
         <Part title="Who is on screen">

@@ -2,6 +2,7 @@ import { exactFps, holdsWork, openingEnd, sequenceDuration, versionsOf, type Pro
 import { Check, ChevronRight, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { create } from 'zustand';
+import { Working } from '../../kit';
 import { shortNames } from '../../lib/names';
 import { useProject } from '../../state/project';
 import { usePoster } from '../../studios/ads/media/posters';
@@ -72,7 +73,7 @@ function VersionsDialog({ from }: { from: Sequence }) {
   return (
     <Dialog
       open onClose={cancel} width={860} title="Update the others" about="What is in the one on the left goes into the ones marked on the right."
-      footer={<>{work && <span className={css.wait}>Finding people in the shots, so that they stay in the picture.</span>}<Button onClick={cancel}>Cancel</Button><Button variant="primary" busy={!!work} disabled={!chosen.length} onClick={() => void go()}>{chosen.length ? `Update ${countOf(chosen.map((v) => v.seq))}` : 'Mark at least one'}</Button></>}
+      footer={<>{work && <div className={css.wait}><Working label="Finding people in the shots, so that they stay in the picture" signal={work.signal} onStop={() => work.abort()} /></div>}<Button onClick={cancel}>Cancel</Button><Button variant="primary" busy={!!work} disabled={!chosen.length} onClick={() => void go()}>{chosen.length ? `Update ${countOf(chosen.map((v) => v.seq))}` : 'Mark at least one'}</Button></>}
     >
       <div className={css.window}>
         <figure className={css.from}>

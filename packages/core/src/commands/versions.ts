@@ -173,6 +173,7 @@ function bodyOf(ctx: CommandContext, part: Sequence, cut: number): { lying: { tr
 function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { opening: number; replaced: number } {
   const cut = openingEnd(target);
   assertOpen(ctx, target, cut);
+  ctx.copied.add(target.id);
   const { fps } = target;
   const rate = exactFps(fps);
   const before = sequenceDuration(target);
@@ -254,6 +255,7 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
     ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}), ...(cover ? { cover } : {}),
   };
   ctx.project.sequences[id] = next;
+  ctx.copied.add(id);
   if (row && source.row) next.row = row;
   // Its texts for the post are filled in already, and may have been changed since.
   else if (row) {

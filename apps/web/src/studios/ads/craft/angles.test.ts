@@ -23,6 +23,26 @@ it('puts angles the product can back up first, for the people it is for', () => 
   expect(proofFor(first!)).toContain('nonstick pan');
 });
 
+it('takes a duration for time saved only when somebody gets that time back', () => {
+  const has = (benefit: string) => fitAngles(factsOf({ ...nothing, benefits: [benefit] }), { ...nothing, benefits: [benefit] }).find((f) => f.pattern.id === 'time-back')!.must[0]!.has !== null;
+  expect(['Keeps drinks cold for 24 hours', 'The battery lasts 12 hours', 'Holds 750 ml', 'A guarantee of 30 days'].filter(has)).toEqual([]);
+  expect(['Saves two hours a week', 'Dinner is done in 10 minutes', 'Dries twice as fast, or faster', 'Boils in half the time', 'Charged in under an hour'].filter((b) => !has(b))).toEqual([]);
+  const saves = (pain: string) => premiseFor('time-back', factsOf({ ...pan, audiences: [{ ...pan.audiences[0]!, pains: [pain] }] }));
+  expect(saves('Scrubbing for ten minutes')).toContain('the time that scrubbing for ten minutes takes from them');
+  expect(saves('Water is warm by lunch')).toContain('the evening they get back');
+});
+
+it('does not start with time or money that nobody loses', () => {
+  const bottle: Product = {
+    ...emptyProduct(), name: 'Halden bottle', price: '$34', competitors: ['plastic bottles'], features: ['Double-wall insulated steel'], benefits: ['Water is still cold the next morning'],
+    proof: [{ id: 'p', kind: 'stat', source: '', text: 'Keeps drinks cold for 24 hours' }], audiences: [{ id: 'a', name: 'Desk workers', pains: ['Water is warm by lunch'], desires: [], language: [], awareness: 'problem' }],
+  };
+  const first = (product: Product) => fitAngles(factsOf(product), product).slice(0, 2).map((f) => f.pattern.id);
+  expect(first(bottle)).toEqual(['unnamed-problem', 'new-mechanism']);
+  const costly = { ...bottle, audiences: [{ ...bottle.audiences[0]!, pains: ['A new bottle every month'] }] };
+  expect(first(costly)[0]).toBe('hidden-cost');
+});
+
 it('says what is missing instead of pretending', () => {
   const fits = fitAngles(factsOf(nothing), nothing);
   expect(fits.every((f) => !f.ready && /^Needs .+ first\.$/.test(f.reason))).toBe(true);

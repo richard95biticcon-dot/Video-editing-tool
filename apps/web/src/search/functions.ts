@@ -1,6 +1,6 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
 import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { severalSpeak } from '../ai/who';
 import { openBrandKit } from '../brandkit';
@@ -45,12 +45,13 @@ import { openWindow, saveThis } from '../shelf/windows';
 import { openSettings, type SettingsPage } from '../state/app';
 import { getProject, getSequence, run, select, useProjectStore } from '../state/project';
 import { useTransport } from '../state/transport';
-import { pickAndImport, reportImport, TIMELINE_TYPES } from '../state/uploads';
+import { pickAndImport, reportImport, TIMELINE_TYPES, TRANSCRIPT_TYPES } from '../state/uploads';
 import { askCopilot, openExport, openGenerate, openLeft, setView, useView } from '../state/view';
 import { outOfDate } from '../studios/ads/craft/due';
 import { buildAds, framesNow, openWithFiles } from '../studios/ads/flow';
 import { lacksTakes, putTakes } from '../studios/ads/media/recorded';
 import { goTo, useOpen, writeLike } from '../studios/ads/state';
+import { sourceOf } from '../studios/clips/state';
 import { openTakesOfSelection } from '../takes/store';
 import type { MenuEntry } from '../ui';
 import { CLIP_MENU, TRACK_MENU, type Known } from './clipMenu';
@@ -200,6 +201,16 @@ function talkOf(mode: Mode): string | undefined {
   return [...new Set([...order, ...Object.keys(assets)])].find((id): id is string => !!id && assets[id]?.kind === 'video' && !!assets[id].hasTranscript && severalSpeak(id));
 }
 
+/** The recording that a transcript with another name is meant for: the source in the Clips studio, else the only one that is heard here, or that has no words yet. */
+function recordingHere(mode: Mode): string | undefined {
+  const project = getProject();
+  if (mode === 'clips') return sourceOf(project)?.id;
+  const heard = [...new Set(audibleClips(project, getSequence()).map((c) => c.asset))];
+  const silent = heard.filter((a) => !a.hasTranscript);
+  const [one, ...more] = silent.length ? silent : heard;
+  return more.length ? undefined : one?.id;
+}
+
 const ai = (mode: Mode): Entry[] => [
   ...inEditor(mode, under('With AI', Sparkles, JOBS.map(([id, label, words]) => ({ id, label, words: `automatic ${words}`, ai: true, run: () => {
     select([]);
@@ -236,7 +247,11 @@ const PAGES: [SettingsPage, string, string, LucideIcon][] = [
 const ADS = [
   ['product', 'Product', 'offer page brief url'], ['angles', 'Angles', 'ideas'], ['hooks', 'Hooks', 'ideas variations openings first seconds'], ['script', 'Script', 'write words'], ['storyboard', 'Storyboard', 'shots plan scenes'], ['variants', 'Ads', 'versions variations test results posts'],
 ] as const;
-const CLIPS = [['source', 'Recording', ''], ['moments', 'Moments', 'find best'], ['style', 'Style', 'captions look'], ['review', 'Finished clips', 'posts hashtags description publish']] as const;
+const CLIPS = [
+  ['source', 'Recording', 'words transcribe'], ['moments', 'Moments', 'find best mark by hand yourself in out points'],
+  ['style', 'Style', 'captions look shape vertical framing follow speaker both people split screen pauses laughs filler words pace headline progress bar'],
+  ['review', 'Finished clips', 'posts hashtags description publish'],
+] as const;
 
 function places(mode: Mode): Entry[] {
   const { id, name, kind } = getProject();
@@ -264,6 +279,7 @@ function places(mode: Mode): Entry[] {
       { id: 'project.import', label: 'Import files', words: 'upload add media footage open gif', icon: Import, run: bring(false) },
       { id: 'project.folder', label: 'Import a folder', words: 'upload add media footage directory', icon: FolderInput, run: bring(true) },
       { id: 'project.link', label: 'Import from a link or a path', detail: 'Also a sharing link of Google Drive or Dropbox.', words: 'url web address download add media onedrive cloud shared', icon: Link, run: byLink },
+      { id: 'project.transcript', label: 'Use a transcript you have', detail: 'An .srt or .vtt file from Descript, Riverside, Zoom and others. Names in it become the speakers.', words: 'import upload words text subtitles captions transcribe transcription speech teams otter', icon: FileText, blocked: !Object.values(getProject().assets).some((a) => a.hasAudio) && 'Import the recording first.', run: () => void pickAndImport({ accept: TRANSCRIPT_TYPES, wordsFor: recordingHere(mode) }).catch(reportImport) },
       { id: 'project.podcast', label: 'Bring in an episode of a podcast', detail: 'From its web page, its page on Apple Podcasts, or its feed.', words: 'rss feed itunes import link show recording download', icon: Podcast, run: byLink },
       { id: 'project.foreign', label: 'Open a timeline from another program', detail: 'Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'import avid fcp otio project sequence conform interchange exchange', icon: FileInput, run: () => void pickAndImport({ accept: TIMELINE_TYPES }).catch(reportImport) },
       { id: 'project.missing', label: 'Find missing files', detail: 'Show the folder they are in now. Cuts and effects stay.', words: 'offline lost relink reconnect moved media red disk drive footage', icon: FileSearch, blocked: !missingFiles().length && 'No file is missing.', run: findMissing },

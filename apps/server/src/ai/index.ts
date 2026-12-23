@@ -16,6 +16,7 @@ import { CAPABILITIES, VENDORS } from './catalog';
 import { Claude, anthropic } from './claude';
 import { Connections } from './connections';
 import { Generator, Question, Request } from './generate';
+import { VendorError } from './http';
 import { KeyStore } from './keys';
 import type { Provider, Vendor } from './model';
 import { readProductPage } from './productPage';
@@ -46,6 +47,7 @@ export const createAi: CreateAi = async ({ config, events, jobs, media, clients 
     changed: (summary) => events.publish({ type: 'spend', spend: summary }),
   });
 
+  keys.onVerdict = () => events.publish({ type: 'settings' });
   const connections = new Connections(keys);
   const services = { config, events, jobs, media };
   const generator = new Generator({ services, connections, spend, settings });
@@ -82,12 +84,17 @@ export const createAi: CreateAi = async ({ config, events, jobs, media, clients 
     return c.json(await current());
   });
   app.post('/settings/keys/:provider/test', async (c) => {
-    const { id } = card(c.req.param('provider'));
+    const { id, name } = card(c.req.param('provider'));
+    const key = keys.get(id);
     try {
       const vendor = vendors.find((v): v is Vendor => v.id === id);
-      return c.json({ ok: true, message: await (vendor ? vendor.test(connections.open(vendor)) : claude.test()) });
+      const message = await (vendor ? vendor.test(connections.open(vendor)) : claude.test());
+      keys.judged(id, key, true);
+      return c.json({ ok: true, message });
     } catch (error) {
       const { message, hint } = toServerError(error);
+      // Whoever reads this is in the settings already.
+      if (error instanceof VendorError && error.trouble === 'key') return c.json({ ok: false, message: `${message} Copy it from ${name} once more, or make a new one there.` });
       return c.json({ ok: false, message: [message, hint].filter(Boolean).join(' ') });
     }
   });

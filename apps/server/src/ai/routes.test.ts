@@ -13,6 +13,8 @@ beforeAll(async () => {
 });
 afterAll(() => lab.close());
 
+const stateOf = async (id: ProviderId) => (await lab.api<Settings>('GET', '/settings')).providers.find((p) => p.id === id)!;
+
 describe('keys', () => {
   it('are shown by their last characters only', async () => {
     const { providers, ffmpeg } = await lab.api<Settings>('GET', '/settings');
@@ -28,9 +30,12 @@ describe('keys', () => {
     expect(ok).toBe(false);
     expect(message).toContain('did not accept the key');
     expect(message.replace(HIDDEN, '')).not.toContain('bad-key-of-mine');
+    expect(message).not.toContain('Open Settings');
+    expect(await stateOf(id)).toMatchObject({ hasKey: true, refused: true });
     await lab.api('PUT', `/settings/keys/${id}`, { key: null });
     expect(await lab.api('POST', `/settings/keys/${id}/test`)).toMatchObject({ ok: false, message: expect.stringContaining('Settings') });
     await lab.api('PUT', `/settings/keys/${id}`, { key: KEYS[id] });
+    expect(await stateOf(id)).not.toHaveProperty('refused');
     expect((await lab.spend()).month).toBe(0);
   });
 

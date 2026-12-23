@@ -32,8 +32,10 @@ export const isMaking = ({ kind }: Pick<Job, 'kind'>): boolean => kind === 'gene
 
 /** A task is called after what is being done, as in Making "Pan" or Taking "Pan" apart. Once that is over, "Pan" is left. */
 const thingOf = (title: string): string => title.replace(/^(Making|Transcribing) (?=")/, '').replace(/^Taking (".*") apart$/, '$1');
-export const isReady = ({ title }: Pick<Job, 'title'>): string =>
-  /^Taking ".*" apart$/.test(title) ? `The parts of ${thingOf(title)} are ready.` : `${/^Transcribing "/.test(title) ? 'The transcript of ' : ''}${thingOf(title)} is ready.`;
+/** What a finished task is called in a list. */
+export const resultOf = (title: string): string =>
+  /^Taking ".*" apart$/.test(title) ? `The parts of ${thingOf(title)}` : `${/^Transcribing "/.test(title) ? 'The transcript of ' : ''}${thingOf(title)}`;
+export const isReady = ({ title }: Pick<Job, 'title'>): string => `${resultOf(title)} ${title.startsWith('Taking "') ? 'are' : 'is'} ready.`;
 
 function success(jobs: Job[], project: string): News {
   const [first] = jobs;

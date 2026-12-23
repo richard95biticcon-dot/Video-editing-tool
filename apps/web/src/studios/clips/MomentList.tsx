@@ -17,7 +17,8 @@ const SORTS: { id: Sort; label: string }[] = [{ id: 'score', label: 'Best first'
 export const useClaude = (): boolean => useApp((s) => s.settings?.providers.find((p) => p.id === 'anthropic')?.hasKey ?? false);
 const best = (): Finder => (hasKey('anthropic') ? 'claude' : 'local');
 
-export function MomentList({ asset, all, shown }: { asset: Asset; all: ClipCandidate[]; shown: ClipCandidate[] }) {
+/** `heard`: the recording has words to search. */
+export function MomentList({ asset, all, shown, heard }: { asset: Asset; all: ClipCandidate[]; shown: ClipCandidate[]; heard: boolean }) {
   const { show, sort, chosen } = useClips();
   const now = useSearch((s) => (s.now?.assetId === asset.id ? s.now : null));
   const claude = useClaude();
@@ -28,22 +29,26 @@ export function MomentList({ asset, all, shown }: { asset: Asset; all: ClipCandi
   return (
     <section className={css.list} aria-label="Moments">
       <header>
-        <form
-          className={css.about}
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!subject.trim()) return;
-            look({ subject: subject.trim() });
-            setSubject('');
-          }}
-        >
-          <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Find more about…" aria-label="Find more about a subject" disabled={!!now} />
-        </form>
-        <Menu
-          align="end"
-          trigger={<Button variant={claude ? 'aiSoft' : 'secondary'} disabled={!!now} icon={claude ? <Sparkles size={13} /> : <ScanText size={13} />}>Find more <ChevronDown size={12} /></Button>}
-          entries={() => finderEntries(claude, look, all.length > 0)}
-        />
+        {heard && (
+          <>
+            <form
+              className={css.about}
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!subject.trim()) return;
+                look({ subject: subject.trim() });
+                setSubject('');
+              }}
+            >
+              <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Find more about…" aria-label="Find more about a subject" disabled={!!now} />
+            </form>
+            <Menu
+              align="end"
+              trigger={<Button variant={claude ? 'aiSoft' : 'secondary'} disabled={!!now} icon={claude ? <Sparkles size={13} /> : <ScanText size={13} />}>Find more <ChevronDown size={12} /></Button>}
+              entries={() => finderEntries(claude, look, all.length > 0)}
+            />
+          </>
+        )}
         <Segmented<Show>
           label="Which moments"
           className={css.show}
@@ -67,11 +72,11 @@ export function MomentList({ asset, all, shown }: { asset: Asset; all: ClipCandi
           <li className={css.none}>
             {show === 'kept' ? <Empty icon={<Check size={20} />} title="Nothing kept yet.">Keep the moments you like{withKeys('moments.keep')}. Only they become clips.</Empty>
               : show === 'rejected' ? <Empty title="Nothing rejected.">Moments you reject{withKeys('moments.reject')} land here, so you can get them back.</Empty>
-                : <Empty icon={<ScanText size={20} />} title="No moments yet.">Search for them, or select words in the transcript to mark one yourself.</Empty>}
+                : <Empty icon={<ScanText size={20} />} title="No moments yet.">{heard ? 'Search for them, or select words in the transcript to mark one yourself.' : 'Drag over the recording to mark one.'}</Empty>}
           </li>
         )}
       </ul>
-      {!claude && all.length > 0 && !now && (
+      {!claude && heard && all.length > 0 && !now && (
         <button type="button" className={css.hint} onClick={() => openSettings('keys')}>
           <Sparkles size={12} /> These were found by wording and loudness. With a Claude key they are judged by meaning.
         </button>

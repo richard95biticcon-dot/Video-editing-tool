@@ -111,6 +111,7 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
     return c.json(found);
   });
   app.put(`${one}/transcript`, async (c) => c.json({ asset: await media.setTranscript(...ids(c), await read(c, transcriptShape)) }));
+  app.post(`${one}/transcript`, async (c) => c.json({ asset: await heard(c.env.incoming, intake.transcript(...ids(c), c.env.incoming)) }));
   app.post(`${one}/retry`, async (c) => c.json({ asset: await importer.retry(...ids(c)) }));
   app.post(`${one}/cutout`, async (c) => {
     const { name, from, to, ...made } = c.req.query();

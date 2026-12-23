@@ -196,6 +196,18 @@
 .what > span:last-child {
   width: 68px;
 }
+.recorded {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding-left: 2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.recorded svg {
+  color: var(--text-3);
+}
 .said {
   min-width: 0;
   font-size: 13px;
@@ -238,7 +250,7 @@
 .concern[data-tone='block'] b {
   color: var(--danger);
 }
-.shownText,
+.shown,
 .seen {
   min-width: 0;
   line-height: 1.45;
@@ -246,6 +258,32 @@
 }
 .seen > * {
   width: 100%;
+}
+.closing {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 3px 0 2px 8px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.closing input {
+  flex: 1;
+  min-width: 0;
+  max-width: 180px;
+  height: 24px;
+  padding: 0 11px;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+}
+.closing input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.closing input::placeholder {
+  color: var(--text-3);
 }
 .shot {
   height: 24px;
@@ -690,11 +728,11 @@
   .beat {
     grid-template-columns: 104px minmax(0, 1fr) 54px;
   }
-  .shownText,
+  .shown,
   .seen {
     grid-column: 2;
   }
-  .shownText {
+  .shown {
     margin-left: -8px;
   }
   .seen > :first-child {

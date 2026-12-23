@@ -12,10 +12,14 @@ interface EditTextProps extends Omit<ComponentProps<'textarea'>, 'value' | 'onCh
   single?: boolean;
   /** Looks like plain text until it is touched. */
   bare?: boolean;
+  /** Somebody was sent here: the cursor goes in. */
+  focus?: boolean;
+  onFocused?: () => void;
 }
 
 /** A text field that is as tall as its text. */
-export function EditText({ value, onChange, onDone, label, single, bare, className, onKeyDown, ...rest }: EditTextProps) {
+export function EditText({ value, onChange, onDone, label, single, bare, focus = false, onFocused = () => {}, className, onKeyDown, ...rest }: EditTextProps) {
+  const cursor = useCursor<HTMLTextAreaElement>(focus, onFocused);
   const keys = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
@@ -27,7 +31,7 @@ export function EditText({ value, onChange, onDone, label, single, bare, classNa
   };
   return (
     <span className={cx(css.grow, bare && css.bare, className)} data-value={value || rest.placeholder}>
-      <textarea rows={1} aria-label={label} value={value} onChange={(e) => onChange(single ? e.target.value.replace(/\n+/g, ' ') : e.target.value)} onBlur={onDone} onKeyDown={keys} {...rest} />
+      <textarea ref={cursor} rows={1} aria-label={label} value={value} onChange={(e) => onChange(single ? e.target.value.replace(/\n+/g, ' ') : e.target.value)} onBlur={onDone} onKeyDown={keys} {...rest} />
     </span>
   );
 }

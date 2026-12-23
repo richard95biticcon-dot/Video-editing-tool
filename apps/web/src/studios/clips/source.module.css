@@ -136,9 +136,60 @@
   border-radius: 2px;
   background: var(--accent);
 }
+.overview[data-mark] {
+  cursor: crosshair;
+}
+.marked {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  pointer-events: none;
+}
+/* Beside the end that has room: the strip cuts off what sticks out of it. */
+.marked small {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.marked[data-late] small {
+  left: auto;
+  right: 6px;
+}
+.byHand .controls > :last-child {
+  margin-left: auto;
+}
+.byHand > p {
+  margin-top: 10px;
+  color: var(--text-3);
+  text-wrap: pretty;
+}
+.card > .byHand .controls {
+  margin-top: 0;
+}
 .now {
   min-height: 42px;
   margin-top: 12px;
+}
+.hand {
+  color: var(--text-3);
+}
+.hand button {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hand button:hover {
+  color: var(--text);
 }
 
 .side {
@@ -208,6 +259,11 @@
 }
 .heard svg {
   color: var(--ok);
+}
+.rough {
+  margin-top: -6px;
+  color: var(--text-3);
+  text-wrap: pretty;
 }
 .doubts {
   display: grid;

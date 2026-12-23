@@ -19,7 +19,7 @@ import { dismissFailure, follow, givePicture, setCard, useWaiting, type Card } f
 import { chooseTake, filmCards, isFilmed, setSpoken } from './film';
 import { PresenterShot } from './PresenterShot';
 import { useRecorded } from './recorded';
-import { pictureRequest, videoRequest, type Wish } from './requests';
+import { pictureRequest, staysReal, videoRequest, type Wish } from './requests';
 import { chooseModel, useShotModel } from './shotModels';
 import { TakeList } from './TakeList';
 import css from './media.module.css';
@@ -207,7 +207,7 @@ function Generate({ card, aspect, kind }: { card: Card; aspect: string; kind: 'i
   const assets = useProject((p) => p.assets);
   const [seconds, setSeconds] = useState<number | null>(null);
   const facts = factsFor(ad);
-  const wish: Wish = { name: `${card.name}: ${card.visual}`, visual: card.visual, shotId: card.shotId, aspect, seconds: seconds ?? card.seconds };
+  const wish: Wish = { name: card.name, visual: card.visual, shotId: card.shotId, aspect, seconds: seconds ?? card.seconds };
   const plain = card.visual.trim() ? (kind === 'image' ? pictureRequest(wish, ad, facts, assets) : videoRequest(wish, ad, facts, assets, card.assetId)) : null;
   const capability = plain?.capability ?? (kind === 'image' ? 'text-to-image' : 'text-to-video');
   const model = useShotModel(capability);
@@ -216,7 +216,7 @@ function Generate({ card, aspect, kind }: { card: Card; aspect: string; kind: 'i
   if (!model) return <NeedsKey capability={capability}>{kind === 'image' ? 'AI pictures need a key.' : 'AI video needs a key.'}</NeedsKey>;
   const fits = (value: number) => Math.min(length?.max ?? value, Math.max(length?.min ?? value, Math.ceil(value)));
   const request = plain && { ...plain, modelId: model.id, params: { ...plain.params, ...(kind === 'video' && length ? { seconds: fits(seconds ?? card.seconds) } : {}) } };
-  const from = capability === 'image-to-video' ? 'Moves the picture that is on the card now.' : capability === 'edit-image' ? 'Uses your product pictures, so it is really your product.' : 'Made from the words above alone.';
+  const from = capability === 'image-to-video' ? 'Moves the picture that is on the card now.' : staysReal(card) ? `Customers are filmed, never made up. This shows ${facts.product} where it is used, to lay under the words.` : capability === 'edit-image' ? 'Uses your product pictures, so it is really your product.' : 'Made from the words above alone.';
   return (
     <>
       <p className={css.quiet}>{from}</p>

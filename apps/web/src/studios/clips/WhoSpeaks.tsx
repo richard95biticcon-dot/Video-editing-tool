@@ -100,7 +100,7 @@ function Nobody({ assetId }: { assetId: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div className={css.form}>
-      <p>Whoever listened did not tell voices apart. If one person speaks, give them a name.</p>
+      <p>The words do not say who speaks. If it is one person, give them a name. If there are several, choose "Listen again" above: some models tell their voices apart.</p>
       <Popover open={open} onOpenChange={setOpen} width={270} trigger={<Button block>One person speaks</Button>}>
         <SpeakerForm assetId={assetId} others={[]} onDone={() => setOpen(false)} />
       </Popover>

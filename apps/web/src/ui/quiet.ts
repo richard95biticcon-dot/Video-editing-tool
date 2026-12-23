@@ -1,0 +1,53 @@
+/** Finds a place for messages where they cover nothing that somebody may want to press. */
+
+const STEP = 24;
+const EDGE = 16;
+const PRESSED = 'button, a[href], input, textarea, select, label, summary, [role="button"], [role="slider"], [role="checkbox"], [role="radio"], [role="tab"], [role="option"], [role="menuitem"], [contenteditable="true"]';
+/** Larger than this, in square pixels, there is enough left to press beside a message: a tile, a card. */
+const LARGE = 12_000;
+/** Less than this is no reason to move a message that is there already. */
+const WORTH_IT = 20;
+
+/** The start of the `width` neighbours that cost the least together. Of equal ones the last, which is the one furthest to the right. */
+export function cheapest(costs: readonly number[], width: number): { at: number; cost: number } {
+  let sum = costs.slice(0, width).reduce((a, b) => a + b, 0);
+  let best = { at: 0, cost: sum };
+  for (let at = 1; at + width <= costs.length; at++) {
+    sum += costs[at + width - 1]! - costs[at - 1]!;
+    if (sum <= best.cost) best = { at, cost: sum };
+  }
+  return best;
+}
+
+/** What it costs to cover this point. */
+function costAt(x: number, y: number, own: Element, known: Map<Element, number>): number {
+  const under = document.elementsFromPoint(x, y).find((e) => !own.contains(e));
+  if (!under) return 0;
+  const before = known.get(under);
+  if (before !== undefined) return before;
+  const pressed = under.closest(PRESSED);
+  const { width, height } = (pressed ?? under).getBoundingClientRect();
+  const cost = pressed ? (width * height > LARGE ? 2 : 10) : under.closest('[data-clip]') || under instanceof HTMLCanvasElement || under instanceof HTMLVideoElement ? 1 : 0;
+  known.set(under, cost);
+  return cost;
+}
+
+/** The left edge for a stack of messages at the bottom of the window: as far to the right as there is room. `now` is kept unless another place is clearly better. */
+export function quietPlace(stack: HTMLElement, now: number | null): number {
+  const { width, height } = stack.getBoundingClientRect();
+  const known = new Map<Element, number>();
+  const furthest = Math.max(EDGE, window.innerWidth - EDGE - width);
+  // Counted from the right, so that the first place is exactly in the corner.
+  const start = furthest % STEP;
+  const costs = Array.from({ length: Math.floor((furthest - start) / STEP) + Math.ceil(width / STEP) + 1 }, (_, i) => {
+    let sum = 0;
+    for (let y = window.innerHeight - EDGE - 6; y > window.innerHeight - EDGE - height; y -= 14) sum += costAt(Math.min(start + i * STEP, window.innerWidth - 2), y, stack, known);
+    return sum;
+  });
+  const wide = Math.ceil(width / STEP) + 1;
+  const best = cheapest(costs, wide);
+  const left = Math.max(EDGE, start + best.at * STEP);
+  if (now === null) return left;
+  const from = Math.round((now - start) / STEP);
+  return costs.slice(from, from + wide).reduce((a, b) => a + b, 0) - best.cost < WORTH_IT ? now : left;
+}

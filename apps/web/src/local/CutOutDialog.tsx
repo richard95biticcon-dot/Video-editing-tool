@@ -196,7 +196,7 @@ export default function CutOutDialog({ assetId, onDone, onClose }: { assetId: st
           <div className={cx(css.picture, css[ground])} style={{ aspectRatio: `${wide} / ${high}`, '--shape': wide / high } as React.CSSProperties}>
             {url && <img src={url} alt="" className={cx(css.ghost, !shown && css.untouched)} draggable={false} />}
             <canvas ref={canvas} width={Math.round(wide * scale)} height={Math.round(high * scale)} aria-label="The picture. Click to choose what stays." data-tool={tool} onPointerDown={press} />
-            {tool === 'click' && edit.points.map((p, i) => <i key={i} className={css.point} data-keep={p.keep || undefined} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }} />)}
+            {tool === 'click' && edit.points.map((p, i) => <i key={i} className={css.point} data-keep={p.keep || undefined} data-busy={(doing && i === edit.points.length - 1) || undefined} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }} />)}
           </div>
         </div>
         <div className={css.side}>

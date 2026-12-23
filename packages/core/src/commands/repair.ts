@@ -45,17 +45,18 @@ const spread = (from: number, to: number, by: number) => (frame: number): number
 /** Where the story ends, without the music under it. */
 export const storyEnd = ({ tracks }: Pick<Sequence, 'tracks'>): number => Math.max(0, ...tracks.filter((t) => t.role !== 'music').flatMap((t) => t.clips.map(clipEnd)));
 
+/** Lets the music of a track end at a frame, or as near to it as the file reaches. */
+export function endMusicAt(ctx: CommandContext, track: Track, end: number): void {
+  const last = track.clips.at(-1);
+  const more = last ? end - clipEnd(last) : 0;
+  if (more < 0) clearRange(track, end, Number.MAX_SAFE_INTEGER, ctx.fps, ctx.clipId);
+  else if (last && more) trimTail(last, Math.min(more, handles(last, ctx.project.assets[last.assetId ?? ''], ctx.fps).tail), ctx.fps);
+}
+
 /** Music that ended with the story before that got longer or shorter still does. */
 export function endMusic(ctx: CommandContext, before: number): void {
-  const { fps, seq } = ctx;
-  const end = storyEnd(seq);
-  for (const track of seq.tracks) {
-    const last = track.clips.at(-1);
-    if (track.role !== 'music' || !last || !ctx.canEdit(track) || clipEnd(last) < before - 2) continue;
-    const more = end - clipEnd(last);
-    if (more < 0) clearRange(track, end, Number.MAX_SAFE_INTEGER, fps, ctx.clipId);
-    else trimTail(last, Math.min(more, handles(last, ctx.project.assets[last.assetId ?? ''], fps).tail), fps);
-  }
+  const end = storyEnd(ctx.seq);
+  for (const track of ctx.seq.tracks) if (track.role === 'music' && track.clips.length && ctx.canEdit(track) && clipEnd(track.clips.at(-1)!) >= before - 2) endMusicAt(ctx, track, end);
 }
 
 /**

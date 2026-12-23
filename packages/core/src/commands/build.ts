@@ -7,6 +7,7 @@ import { closingWords } from '../ask';
 import { musicBeside } from '../balance';
 import { ingredients, packshotOf, takesPackshot, usable, withHook } from '../built';
 import { captionsFor } from '../captionLook';
+import { startClosed } from '../closed';
 import { apart, givenBy, readable } from '../cards';
 import { readableOn } from '../contrast';
 import { ASPECTS, makeSequence } from '../defaults';
@@ -267,6 +268,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   for (const card of cards) arrange(ctx, card);
   inkTitles(ctx);
   inkCaptions(ctx, captionsTrack(seq));
+  startClosed(seq);
   seq.built = { from: ingredients(ctx.project, seq.variant, opts)! };
   ad.variants.push({ id: ctx.newId('var'), name: seq.name, scriptId: script.id, hookId: hook?.id ?? null, aspect, sequenceId: seq.id });
   return { sequenceId: seq.id, name: seq.name, seconds: Math.round(at * 100) / 100, shotsNeeded };
@@ -399,6 +401,7 @@ export const buildCommands = [
           run(ctx, 'set_pace', { by: recipe.pace });
           seconds = sequenceDuration(seq) / exactFps(seq.fps);
         }
+        startClosed(seq);
         candidate.status = 'made';
         built.push({ candidateId: id, sequenceId: seq.id, name: seq.name, seconds: Math.round(seconds * 100) / 100 });
       }

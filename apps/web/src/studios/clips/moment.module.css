@@ -99,6 +99,17 @@
   color: var(--warn);
 }
 
+.here {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  border-block: 1px solid var(--line);
+}
+.here p {
+  flex: 1;
+  color: var(--text-2);
+}
 .ends {
   display: grid;
   border-block: 1px solid var(--line);
@@ -148,6 +159,15 @@
 }
 .end > span {
   display: flex;
+  align-items: center;
+}
+.listener {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 6px;
+  font-style: normal;
+  color: var(--warn);
 }
 
 .details {

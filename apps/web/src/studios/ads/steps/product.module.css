@@ -103,6 +103,7 @@
 
 .linkBar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-bottom: 14px;
@@ -176,6 +177,21 @@
 .paste:hover {
   color: var(--text);
   background: var(--bg-3);
+}
+p.failed {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+.failed button {
+  color: var(--text);
+  text-decoration: underline;
+}
+/* Below what stands beside the field, too. */
+.linkBar .failed {
+  flex-basis: 100%;
+  order: 1;
 }
 
 /* The facts */
@@ -268,6 +284,12 @@
 }
 .unsure {
   border-color: var(--warn);
+}
+.person p.reword {
+  margin: -8px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-3);
 }
 
 .person {
@@ -363,9 +385,9 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  height: 27px;
+  min-height: 27px;
   margin: 0 -6px;
-  padding: 0 6px;
+  padding: 3px 6px;
   border-radius: var(--radius-s);
   color: var(--text-2);
 }
@@ -374,11 +396,18 @@
   background: var(--bg-3);
 }
 .missing svg {
+  flex: none;
   color: var(--text-3);
 }
 .missing span {
   flex: 1;
   text-align: left;
+}
+.missing small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-3);
 }
 
 .gallery {
@@ -488,21 +517,6 @@
 .checker {
   background: repeating-conic-gradient(var(--bg-3) 0 25%, var(--bg-2) 0 50%) 0 0 / 18px 18px;
 }
-.clicking {
-  cursor: crosshair;
-}
-.sheet > i {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: var(--danger);
-  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.7);
-}
-.sheet > i[data-keep] {
-  background: var(--accent);
-}
 .strip {
   display: flex;
   gap: 6px;
@@ -572,9 +586,6 @@
   margin: 0;
   color: var(--text-2);
   line-height: 1.5;
-}
-.note p {
-  margin: 0 0 6px;
 }
 
 /* What was found */

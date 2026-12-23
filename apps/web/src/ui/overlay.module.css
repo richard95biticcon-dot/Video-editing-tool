@@ -117,6 +117,7 @@
 .popover {
   padding: 12px;
   max-width: calc(100vw - 24px);
+  outline: none;
 }
 .menu {
   padding: 5px;
@@ -252,17 +253,13 @@
 
 .toasts {
   position: fixed;
-  right: 16px;
+  /* The left edge comes from quiet.ts: wherever a message covers the least. */
   bottom: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   z-index: 90;
   width: 340px;
-}
-/* The buttons of a window are at its lower right, so messages keep out of their way. */
-body:has(.dialog:not([data-bare])) .toasts {
-  inset: 12px auto auto calc(50% - 170px);
 }
 .toast {
   display: flex;

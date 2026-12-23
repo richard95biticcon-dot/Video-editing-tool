@@ -2,74 +2,63 @@ import { languageName, type Asset, type Job } from '@cutroom/core';
 import { Captions, Check, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ensureTranscripts } from '../../ai/actions';
-import { make, type MakeRequest } from '../../ai/generate';
+import type { MakeRequest } from '../../ai/generate';
 import { inPlaceOf, saveFix } from '../../editor/panels/transcript/fixes';
+import { isRunning, OwnTranscript, transcriptName, useLastTry, useListening, VoicesApart, WentWrong } from '../../editor/panels/transcript/Listening';
 import { doubtsIn, sameElsewhere, textOf, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
 import { ModelSelect, useEstimate, useModel } from '../../kit';
 import { money, plural } from '../../lib/format';
-import { showError, toast, useApp } from '../../state/app';
-import { endCoalescing, fetchTranscript, run, useProject, useProjectStore } from '../../state/project';
+import { showError, toast } from '../../state/app';
+import { endCoalescing, run, useProject, useProjectStore } from '../../state/project';
 import { cancelJob } from '../../state/tasks';
 import { Button, Chips, Field, Input, Popover, Progress, Row, Select, Spinner, Tag, TextArea } from '../../ui';
 import { LANGUAGES } from './languages';
 import { pauseStage, playStage } from './playback';
 import css from './source.module.css';
 
-const nameOf = (asset: Asset): string => `Transcript of ${asset.name}`;
+/** While somebody listens. */
+function Getting({ job }: { job: Job }) {
+  return (
+    <div className={css.getting} role="status">
+      <span><Spinner size={13} /> {job.message ?? (job.status === 'queued' ? 'Waiting for its turn' : 'Listening to the recording')}</span>
+      <Button size="sm" variant="ghost" onClick={() => void cancelJob(job.id).catch(showError)}>Stop</Button>
+      <Progress value={job.progress} tone="ai" />
+      <small>You can go on with something else. It keeps running while this window is open.</small>
+    </div>
+  );
+}
 
-/** The transcription of this recording, while it runs. A model in the browser names its task but not the file. */
-const useWordsJob = (asset: Asset): Job | undefined =>
-  useApp((s) => Object.values(s.jobs).find((j) => (j.status === 'running' || j.status === 'queued') && j.kind === 'transcribe' && (j.assetId === asset.id || j.request?.inputs?.audio === asset.id || j.title === nameOf(asset))));
-
-/** Gets the transcript: where nobody has listened to the recording yet, or once more with another model. */
+/** Gets the transcript: where nobody has listened to the recording yet, or once more with another model. `onStarted` also comes when a file was taken instead. */
 export function GetWords({ asset, again, onStarted }: { asset: Asset; again?: boolean; onStarted?: () => void }) {
-  const job = useWordsJob(asset);
   const [modelId, setModelId] = useState<string | null>(null);
   const [language, setLanguage] = useState('auto');
-  const [busy, setBusy] = useState(false);
   const model = useModel('transcribe', modelId);
+  const { job, busy, start } = useListening([asset]);
   const ready = asset.hasAudio && asset.duration > 0;
-  const request = useMemo((): MakeRequest | null => (model && ready ? { capability: 'transcribe', name: nameOf(asset), modelId: model.id, inputs: { audio: asset.id }, ...(language === 'auto' ? {} : { params: { language } }) } : null), [model?.id, ready, asset.id, asset.name, language]);
+  const request = useMemo((): MakeRequest | null => (model && ready ? { capability: 'transcribe', name: transcriptName(asset), modelId: model.id, inputs: { audio: asset.id }, ...(language === 'auto' ? {} : { params: { language } }) } : null), [model?.id, ready, asset.id, asset.name, language]);
   const { usd, error } = useEstimate(request);
-  const start = async () => {
-    if (!model || !request) return;
-    setBusy(true);
+  const listen = () => start(async () => {
+    if (!model) return;
     onStarted?.();
-    const approved = typeof usd === 'number' ? { approvedUsd: usd } : {};
-    try {
-      if (again) {
-        const made = await make(request, approved);
-        await made?.done;
-        if (made) await fetchTranscript(asset.id);
-      } else await ensureTranscripts([asset.id], { modelId: model.id, ...(language === 'auto' ? {} : { language }), ...approved });
-    } catch (e) {
-      showError(e);
-    } finally {
-      setBusy(false);
-    }
-  };
-  if (job) {
-    return (
-      <div className={css.getting} role="status">
-        <span><Spinner size={13} /> {job.status === 'queued' ? 'Waiting for its turn' : job.message ?? 'Listening to the recording'}</span>
-        <Button size="sm" variant="ghost" onClick={() => void cancelJob(job.id).catch(showError)}>Stop</Button>
-        <Progress value={job.progress} tone="ai" />
-        <small>You can go on with something else. It keeps running while this window is open.</small>
-      </div>
-    );
-  }
+    await ensureTranscripts([asset.id], { modelId: model.id, quiet: 'also failures', ...(again ? { again } : {}), ...(language === 'auto' ? {} : { language }), ...(typeof usd === 'number' ? { approvedUsd: usd } : {}) });
+  });
+  if (isRunning(job)) return <Getting job={job} />;
   return (
     <div className={css.form}>
-      {!again && <p>Moments are found by what is said, so the recording needs a transcript first.</p>}
+      {!again && <p>With the words of the recording, moments are found for you and clips get captions.</p>}
+      <WentWrong job={job} model={model} />
       <Row label="Listen with"><ModelSelect capability="transcribe" value={model?.id ?? null} onChange={setModelId} /></Row>
       <Row label="Language"><Select label="Language" value={language} onChange={setLanguage} options={[{ value: 'auto', label: 'Find out by itself' }, ...LANGUAGES]} /></Row>
-      <Button variant="ai" block busy={busy} disabled={!request || !!error} icon={<Sparkles size={14} />} onClick={() => void start()}>
+      <Button variant="ai" block busy={busy} disabled={!request || !!error} icon={<Sparkles size={14} />} onClick={listen}>
         {again ? 'Listen again' : 'Get the words'}{usd !== undefined && usd !== null && <span className={css.price}>{usd === 0 ? 'free' : money(usd)}</span>}
       </Button>
+      {asset.hasAudio && <OwnTranscript asset={asset} {...(onStarted ? { onDone: onStarted } : {})} />}
       <small>
         {error ? error.message : !asset.hasAudio ? 'This recording has no sound.' : !ready ? 'You can start as soon as the file is ready.'
-          : model?.inBrowser ? 'Runs on this computer: nothing is uploaded and it costs nothing. It is slower, and does not tell speakers apart.' : 'Tells speakers apart. Names you enter below are passed along, so they are spelled right.'}
+          : model?.inBrowser ? 'Runs on this computer: nothing is uploaded and it costs nothing. It is slower, and does not tell speakers apart.'
+            : `${model?.voicesApart ? 'Tells speakers apart.' : 'Does not tell speakers apart.'} Names to spell right are passed along.`}
       </small>
+      <VoicesApart model={model} onPick={setModelId} />
     </div>
   );
 }
@@ -78,6 +67,7 @@ export function GetWords({ asset, again, onStarted }: { asset: Asset; again?: bo
 export function WordsCard({ asset, words }: { asset: Asset; words: SpokenWord[] | null }) {
   const transcript = useProjectStore((s) => s.transcripts[asset.id]);
   const [again, setAgain] = useState(false);
+  const job = useLastTry([asset]);
   const people = useMemo(() => new Set(words?.map((w) => w.speaker).filter(Boolean)).size, [words]);
   // The same name is usually misheard the same way each time: one entry for all of them.
   const doubts = useMemo(() => {
@@ -93,11 +83,14 @@ export function WordsCard({ asset, words }: { asset: Asset; words: SpokenWord[] 
     <section className={css.card}>
       <header>
         <h3><Captions size={14} /> Words</h3>
-        {words && <Popover open={again} onOpenChange={setAgain} align="end" width={320} trigger={<Button size="sm" variant="ghost" icon={<RotateCcw size={12} />}>Listen again</Button>}><GetWords asset={asset} again onStarted={() => setAgain(false)} /></Popover>}
+        {words && !isRunning(job) && <Popover open={again} onOpenChange={setAgain} align="end" width={320} trigger={<Button size="sm" variant="ghost" icon={<RotateCcw size={12} />}>Listen again</Button>}><GetWords asset={asset} again onStarted={() => setAgain(false)} /></Popover>}
       </header>
       {!words || !transcript ? <GetWords asset={asset} /> : (
         <>
-          <p className={css.heard}><Check size={13} /> {words.length.toLocaleString('en')} words{people > 1 ? `, ${people} speakers` : ''}{languageName(transcript.language) && `, ${languageName(transcript.language)}`}</p>
+          {isRunning(job) ? <Getting job={job} /> : (
+            <p className={css.heard}><Check size={13} /> {words.length.toLocaleString('en')} words{people > 1 ? `, ${people} speakers` : ''}{languageName(transcript.language) && `, ${languageName(transcript.language)}`}{transcript.provider === 'file' && ', from a file'}</p>
+          )}
+          {transcript.provider === 'file' && !isRunning(job) && <small className={css.rough}>When each word is said was worked out from the times of the lines. Cuts are a little more exact after listening to the recording itself.</small>}
           {doubts.length > 0 && (
             <div className={css.doubts}>
               <p>Not sure about {plural(doubts.length, 'word')}. Click one to hear it and correct it.</p>

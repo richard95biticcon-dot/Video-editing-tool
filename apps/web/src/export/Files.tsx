@@ -182,7 +182,7 @@ function Making({ name, job, ways, onCancel = () => cancelJob(job.id), onForget 
       <p>
         {failed ? <><CircleAlert size={13} />{[kept && `Stopped at ${kept}%.`, job.error?.message, job.error?.hint].filter(Boolean).join(' ')}</>
           : job.status === 'cancelled' ? 'Cancelled'
-          : job.status === 'queued' ? 'Waiting for its turn' : (job.message ?? 'Starting')}
+          : (job.message ?? (job.status === 'queued' ? 'Waiting for its turn' : 'Starting'))}
       </p>
     </article>
   );

@@ -1,6 +1,6 @@
 import type { AdHook } from '@cutroom/core';
 import { getAngle } from '@cutroom/core/marketing';
-import { Eye, Frame, Lightbulb, OctagonAlert, Plus, Replace, TriangleAlert, Video, Volume2, VolumeX, X } from 'lucide-react';
+import { Eye, Frame, Lightbulb, OctagonAlert, Plus, Replace, TriangleAlert, Volume2, VolumeX, X } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { ClaudeButton, Thumb, useClaudePrice } from '../../../kit';
@@ -77,9 +77,7 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
   return (
     <div className={css.top}>
       <div className={css.phone}>
-        <Screen draft={draft} subject={hook.id} zones={zones} onPlaying={playing}>
-          {!picture && !stand && hook.visual && <p className={css.scene}><Video size={12} />{hook.visual}</p>}
-        </Screen>
+        <Screen draft={draft} subject={hook.id} zones={zones} onPlaying={playing} />
       </div>
       <div className={css.facts}>
         <div className={css.headline}>
@@ -91,6 +89,7 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
           <dt>Said in</dt><dd data-long={words > 14 || undefined}>{secondsToSay(hook.verbal, pace).toFixed(1)} s, {words} words</dd>
           <dt>Opens as</dt><dd>{familyName(hook)}</dd>
           {angle && <><dt>Argues</dt><dd title={angle.title}>{angle.title}</dd></>}
+          {!picture && !stand && hook.visual && <><dt>Shows</dt><dd className={css.shows} title={hook.visual}>{hook.visual}</dd></>}
         </dl>
         <Trouble card={card} small />
         {stand && (

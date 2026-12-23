@@ -27,6 +27,7 @@ import { askNext } from '../inspector/NextShot';
 import { musicEntries } from '../musicFit';
 import { studioEntries } from '../studioVoice';
 import { addMarker, canPaste, copiedClips, copy, cut, duplicate, extendToPlayhead, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
+import { askReplacement, isReplaceable } from '../replace';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
 import { tidyEntries } from '../tidy';
 import { titleEntry } from '../titleStyles';
@@ -85,6 +86,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     { label: 'Copy', shortcut: 'edit.copy', run: () => void copy() },
     { label: 'Cut', shortcut: 'edit.cut', run: cut },
     { label: 'Duplicate', shortcut: 'edit.duplicate', run: duplicate },
+    isReplaceable(clip) && { label: 'Replace…', run: () => void askReplacement([clip.id, ...ids.filter((id) => id !== clip.id)]) },
     { label: 'Paste look', shortcut: 'edit.paste-look', disabled: !copied || ids.includes(copied.id), why: 'Copy another clip first.', run: () => pasteAttributes() },
     ...againEntries(),
     'line',

@@ -1,5 +1,5 @@
 /** Tells what a file is from its first bytes. Names lie and extensions get lost, so they are never trusted. */
-import { parseSubtitles, type Cue } from '@cutroom/core';
+import { parseTranscript, type Cue } from '@cutroom/core';
 import { open, readFile, stat, type FileHandle } from 'node:fs/promises';
 import { ServerError } from './contracts';
 import type { Still } from './still';
@@ -146,9 +146,16 @@ async function text(path: string, head: Buffer): Promise<Sniffed> {
     checkCube(whole);
     return { type: 'lut' };
   }
-  const cues = whole.includes('-->') ? parseSubtitles(whole) : [];
+  const cues = parseTranscript(whole);
   if (cues.length) return { type: 'subtitles', cues };
   throw refuse('This is a text file, not media.');
+}
+
+/** What is said in an .srt or .vtt file. Refuses anything that has no lines with times. */
+export async function readTranscript(path: string): Promise<Cue[]> {
+  const cues = (await stat(path)).size > MAX_TEXT ? [] : parseTranscript(decodeText(await readFile(path)));
+  if (cues.length) return cues;
+  throw refuse('There are no lines with times in this file.', 'A transcript with times is an .srt or .vtt file. Most programs that write down what is said can save one.');
 }
 
 /** A broken look would show up much later as wrong colours, so it is checked completely on the way in. */

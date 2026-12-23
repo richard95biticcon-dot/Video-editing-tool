@@ -177,7 +177,7 @@ export function drawNow(): void {
   hurried = true;
   const { projectId } = useFilms.getState();
   let drawn = 0;
-  const { done } = runTask({ title: 'Drawing heavy sections ahead', kind: 'analyze' }, async ({ signal, progress }) => {
+  const { done } = runTask({ title: 'Drawing heavy sections ahead', kind: 'analyze', long: true }, async ({ signal, progress }) => {
     hurried = true;
     const rooms = new Rooms();
     try {

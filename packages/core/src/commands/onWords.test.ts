@@ -55,6 +55,13 @@ describe('captions', () => {
     ['a shot is stretched', (e, ids) => e.run('stretch_clip', { clipId: ids[1], seconds: 5, ripple: 'all' })],
     ['everything is faster', (e) => e.run('set_pace', { by: 1.2 })],
     ['a picture is put in', (e) => e.run('add_clip', { assetId: 'ast_still', at: 7, duration: 2, role: 'main', mode: 'insert' })],
+    ['a shot is heard a second time', (e, ids) => e.run('duplicate_clips', { clipIds: [ids[1]], at: 24 })],
+    ['another part of the talk is put in', (e) => e.run('add_clip', { assetId: 'ast_wide', from: 40, to: 44, mode: 'append' })],
+    ['a shot goes to the clipboard and comes back elsewhere', (e, ids) => {
+      const from = { ...e.seq, markers: [], tracks: e.seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => c.id === ids[1]) })) };
+      e.run('delete_clips', { clipIds: [ids[1]], ripple: 'all' });
+      e.run('paste_clips', { from, at: 18 });
+    }],
     ['a frame is held', (e, ids) => e.run('freeze_frame', { clipId: ids[1], at: 7, seconds: 1.5 })],
     ['a shot is cut in two and the halves change places', (e, ids) => { e.run('split_clip', { at: 8, clipIds: [ids[1]] }); e.run('move_clips', { clipIds: [ids[1]], to: 14, mode: 'insert' }); }],
   ];
@@ -209,5 +216,36 @@ describe('captions', () => {
     expect(Date.now() - from).toBeLessThan(2500);
     expect(clips.length).toBeGreaterThan(2000);
     expect(captions(e)[1000]!.start).toBe(clips.find((c) => c.id === captions(e)[1000]!.id)!.start - 30);
+  });
+});
+
+describe('a shot that goes into another video', () => {
+  /** The second of four parts, cut out with the captions that belong to it alone. */
+  function second() {
+    const { e, ids } = speech(true);
+    const before = e.seq;
+    e.run('set_caption_style', { preset: 'slab' });
+    const styled = e.seq;
+    e.run('delete_clips', { clipIds: [ids[1]] });
+    const left = new Set(e.seq.tracks.flatMap((t) => t.clips.map((c) => c.id)));
+    e.run('create_sequence', { name: 'Other', aspect: '1:1' });
+    return { e, from: { ...styled, markers: [], tracks: before.tracks.map((t, i) => ({ ...styled.tracks[i]!, clips: t.clips.filter((c) => !left.has(c.id)) })) } };
+  }
+
+  it('brings its captions and their look where there are none', () => {
+    const { e, from } = second();
+    e.run('paste_clips', { from, at: 0 });
+    expect(e.seq.tracks.find((t) => t.role === 'captions')!.captionStyle!.preset).toBe('slab');
+    expect(wrong(e)).toEqual([]);
+  });
+
+  it('has captions like the others where there are some', () => {
+    const { e, from } = second();
+    e.run('add_clip', { assetId: 'ast_wide', from: 40, to: 44, mode: 'append' });
+    e.run('add_captions', { preset: 'clean', maxWords: 2 });
+    e.run('paste_clips', { from, at: 4 });
+    expect(e.seq.tracks.filter((t) => t.role === 'captions')).toHaveLength(1);
+    expect(e.seq.tracks.find((t) => t.role === 'captions')!.captionStyle!.preset).toBe('clean');
+    expect(wrong(e)).toEqual([]);
   });
 });

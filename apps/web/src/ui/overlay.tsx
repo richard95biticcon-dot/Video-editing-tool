@@ -1,10 +1,11 @@
 import { Check, ChevronDown, CircleAlert, CircleCheck, Info, Sparkles, X } from 'lucide-react';
 import { ContextMenu, Dialog as RDialog, DropdownMenu, Popover as RPopover, Select as RSelect, Tooltip } from 'radix-ui';
-import { Fragment, useState, type ReactElement, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { useShownKey } from '../keys/store';
 import { printCombo } from '../lib/shortcuts';
-import { closeToast, useApp } from '../state/app';
+import { closeToast, holdToasts, useApp } from '../state/app';
 import css from './overlay.module.css';
+import { quietPlace } from './quiet';
 
 function Key({ of }: { of: string }) {
   const key = useShownKey(of);
@@ -63,7 +64,8 @@ export function Popover({ trigger, children, side = 'bottom', align = 'start', w
     <RPopover.Root {...(open === undefined ? {} : { open })} {...(onOpenChange ? { onOpenChange } : {})}>
       <RPopover.Trigger asChild>{trigger}</RPopover.Trigger>
       <RPopover.Portal>
-        <RPopover.Content className={css.popover} side={side} align={align} sideOffset={6} collisionPadding={8} style={width ? { width } : undefined}>
+        {/* The list itself takes the focus, not its first button, whose hint would cover what is beside it. */}
+        <RPopover.Content className={css.popover} side={side} align={align} sideOffset={6} collisionPadding={8} style={width ? { width } : undefined} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }}>
           {children}
         </RPopover.Content>
       </RPopover.Portal>
@@ -200,8 +202,26 @@ const TOAST_ICONS = { info: Info, ok: CircleCheck, error: CircleAlert, ai: Spark
 
 export function Toasts() {
   const toasts = useApp((s) => s.toasts);
+  const stack = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    if (!toasts.length) return setLeft(null);
+    const settle = () => stack.current && !stack.current.matches(':hover') && setLeft((now) => quietPlace(stack.current!, now));
+    settle();
+    // A window or a list that opens meanwhile may have its buttons right there.
+    const again = setInterval(settle, 600);
+    return () => clearInterval(again);
+  }, [toasts]);
+  useEffect(() => {
+    if (!toasts.length) holdToasts(document.hidden);
+  }, [toasts]);
+  useEffect(() => {
+    const seen = () => holdToasts(document.hidden);
+    document.addEventListener('visibilitychange', seen);
+    return () => document.removeEventListener('visibilitychange', seen);
+  }, []);
   return (
-    <div className={css.toasts} role="status" aria-live="polite">
+    <div ref={stack} className={css.toasts} style={left === null ? undefined : { left }} role="status" aria-live="polite" onPointerEnter={() => holdToasts(true)} onPointerLeave={() => holdToasts(document.hidden)}>
       {toasts.map((t) => {
         const Icon = TOAST_ICONS[t.tone];
         return (

@@ -137,8 +137,9 @@
 .advice[data-tone='warn'] > svg {
   color: var(--warn);
 }
+/* What the button waits for can be long, and is cut off before this gets narrow. */
 .advice p {
-  flex: 1;
+  flex: 1 0 50%;
   margin: 0;
   line-height: 1.45;
   color: var(--text-2);
@@ -151,21 +152,6 @@
   display: block;
   font-size: inherit;
   color: var(--text-3);
-}
-.working {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-2);
-}
-.working button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--text-3);
-}
-.working button:hover {
-  color: var(--text);
 }
 
 /* The ads */
@@ -181,7 +167,7 @@
   align-items: center;
   gap: 12px;
   margin: 0 -16px;
-  padding: 10px 16px;
+  padding: 10px 16px 8px;
   background: var(--bg-0);
 }
 .built h2 {
@@ -197,7 +183,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
   gap: 18px 14px;
-  margin: 0;
+  /* Room for the frame of the chosen ad, which the line above would cover. */
+  margin: 2px 0 0;
   padding: 0;
   list-style: none;
 }

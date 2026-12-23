@@ -11,6 +11,8 @@
 .picture .untouched { opacity: 1 !important; }
 .point { position: absolute; width: 11px; height: 11px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; background: var(--danger); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6); pointer-events: none; }
 .point[data-keep] { background: var(--accent); }
+/* The model takes seconds for a click, and people look at where they clicked. */
+.point[data-busy]::after { content: ''; position: absolute; inset: -11px; border: 3px solid rgb(0 0 0 / 0.45); border-top-color: #fff; border-radius: 50%; animation: var(--spin); }
 .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .tools { display: flex; gap: 4px; }
 .hint { margin: 0; color: var(--text-2); line-height: 1.45; }

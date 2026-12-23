@@ -108,6 +108,16 @@ function setTrackPreset(ctx: CommandContext, track: Track, id: string): void {
   if (old?.speakerColors) track.captionStyle.speakerColors = true;
 }
 
+/** The track for captions that come with clips from another timeline. Where there were none yet, they bring their look. */
+export function receiveCaptions(ctx: CommandContext, style: CaptionStyle): Track {
+  const track = captionTrack(ctx);
+  if (!track.captionStyle) {
+    track.captionStyle = style;
+    placeCaptions(ctx, track);
+  }
+  return track;
+}
+
 /** The look new captions get: the wanted one, or what the track has, or the brand's. */
 export function styleCaptions(ctx: CommandContext, track: Track, look?: string | CaptionChoice): CaptionStyle {
   if (typeof look === 'string') setTrackPreset(ctx, track, look);
@@ -124,11 +134,11 @@ const UNSURE = 0.55;
 const LEAST_WORD = 0.04;
 const TOUCHING = 0.06;
 
-/** Puts words on pages, a caption clip each, replacing what was there in the same time span. `caption` makes the page that starts at so many seconds. */
 /** Seconds at which the whole picture changes. A sticker or a logo that comes is no new picture. */
 export const cutsIn = ({ project, seq, fps }: CommandContext): number[] =>
   shotStarts(project, seq, ({ kind }, { role }) => role !== 'overlay' && role !== 'captions' && ['video', 'image', 'sequence', 'solid'].includes(kind)).map((frame) => frame / fps);
 
+/** Puts words on pages, a caption clip each, replacing what was there in the same time span. `caption` makes the page that starts at so many seconds. */
 function layPages<W extends TranscriptWord>(ctx: CommandContext, track: Track, words: W[], maxWords: number, { until, cuts = cutsIn(ctx) }: { until: number; cuts?: readonly number[] }, caption: (page: W[], origin: number) => CaptionContent): string[] {
   const style = track.captionStyle!;
   const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;

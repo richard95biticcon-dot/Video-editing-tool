@@ -1,9 +1,9 @@
 /** What people do to a moment, as undoable edits. */
-import { lineFrom, type ClipCandidate } from '@cutroom/core';
+import { lineFrom, numbered, type ClipCandidate } from '@cutroom/core';
 import { toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runTogether, useProjectStore, type RunOptions } from '../../state/project';
 import { headlinesFrom, judge, titleFrom, type Judgement } from './finder';
-import { endAt, lineEnd, stretchOf, type Line } from './moments';
+import { endAt, halvesAt, stretchOf, type Line } from './moments';
 import { listed, setClips, useClips } from './state';
 
 type Times = Pick<ClipCandidate, 'start' | 'end'>;
@@ -77,12 +77,15 @@ const headlineOf = (lines: Line[], times: Times): string => {
   return (inside && headlinesFrom(lines, inside, 1)[0]) ?? '';
 };
 
+/** Where no words give a moment its name, a number tells it from the others. */
+const freshName = (name = 'My moment'): string => numbered(name, getProject().clip.candidates.map(({ title }) => ({ name: title })));
+
 /** A moment marked by hand counts as kept: nobody marks one to throw it away. */
 export function mark(assetId: string, start: number, last: number, text: string, lines: Line[]): void {
   let id = '';
   const end = endAt(lines, last);
   const ok = runTogether('Mark a moment', (o) => {
-    id = add(o, { assetId, start, end, title: titleFrom(text) || 'My moment', headline: headlineOf(lines, { start, end }), why: 'You marked this one yourself.' });
+    id = add(o, { assetId, start, end, title: titleFrom(text) || freshName(), headline: headlineOf(lines, { start, end }), why: 'You marked this one yourself.' });
     run('set_candidate', { candidateId: id, status: 'kept' }, o);
   });
   if (ok) setClips({ chosen: id, show: 'open' });
@@ -99,24 +102,23 @@ export function duplicate(id: string): void {
   })) setClips({ chosen: copy });
 }
 
-/** Cuts a moment in two before the line that is being said. */
+/** Cuts a moment in two before the line that is being said, or without a transcript exactly at the voice. */
 export function split(id: string, at: number, lines: Line[]): void {
   const moment = find(id);
   if (!moment) return;
-  const inside = lines.filter((l) => l.start > moment.start + LEAST && l.start < moment.end - LEAST);
-  const second = inside.reduce<Line | null>((best, l) => (!best || Math.abs(l.start - at) < Math.abs(best.start - at) ? l : best), null);
-  const before = second && lines[lines.indexOf(second) - 1];
-  if (!second || !before || before.end <= moment.start) {
-    toast('This moment has only one sentence.', { detail: 'There is no place to split it.' });
+  const halves = halvesAt(moment, at, lines, LEAST);
+  if (!halves) {
+    if (lines.length) toast('This moment has only one sentence.', { detail: 'There is no place to split it.' });
+    else toast('First go to the place where it should be split.', { detail: 'It has to be inside the moment, a second or more from both ends.' });
     return;
   }
-  const first = { start: moment.start, end: lineEnd(before) };
-  const rest = { start: second.start, end: moment.end };
+  const first = { start: moment.start, end: halves.end };
+  const rest = { start: halves.start, end: moment.end };
   // Nobody has judged the second half yet, so the rules do, unless there never was an opinion.
   const { why = '', ...marks } = { scores: {}, score: 0, warnings: [], ...judged({ ...moment, origin: 'human' }, rest, lines) };
   runTogether('Split the moment', (o) => {
     run('set_candidate', { candidateId: id, end: first.end, ...judged(moment, first, lines), ...(moment.opening && moment.opening.start >= first.end ? { opening: null } : {}) }, o);
-    const other = add(o, { ...moment, ...rest, ...marks, title: titleFrom(second.text), headline: headlineOf(lines, rest), hookLine: second.text, why: `The second half of "${moment.title}". ${why}`.trim(), opening: null });
+    const other = add(o, { ...moment, ...rest, ...marks, title: titleFrom(halves.text) || freshName(moment.title), headline: headlineOf(lines, rest), hookLine: halves.text, why: `The second half of "${moment.title}". ${why}`.trim(), opening: null });
     if (moment.status === 'kept') run('set_candidate', { candidateId: other, status: 'kept' }, o);
   });
 }

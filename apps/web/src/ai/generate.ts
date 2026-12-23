@@ -10,7 +10,7 @@ import { api, ApiFailure } from '../lib/api';
 import { cutOutFlat, cutOutObject, mattePerson, matteThing, transcribeHere, type CutPoint, type WhisperSize } from '../local';
 import { jobDone, setJobs, useApp } from '../state/app';
 import { fetchTranscript, getProject, importAssets, run } from '../state/project';
-import { expectNumber, ownFailures, quietJobs, runTask, type Work } from '../state/tasks';
+import { expectNumber, isLong, ownFailures, quietJobs, runTask, type Work } from '../state/tasks';
 import { cutoutName, importFiles, whenUsable } from '../state/uploads';
 
 export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
@@ -215,6 +215,7 @@ async function start(planned: MakeRequest, quote: Estimate, { signal, quiet, pre
   if (model.inBrowser) {
     const task = makeHere(model.id, full, titleOf(request), signal);
     if (quiet) quietJobs.add(task.jobId);
+    if (quiet === 'also failures') ownFailures.add(task.jobId);
     return { ...task, all: task.done.then((made) => [made]), asset: null, estimate: quote };
   }
 
@@ -288,7 +289,8 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
         throw new ApiFailure('unsupported', `"${modelId}" cannot run in this browser.`, undefined, 0);
     }
   };
-  const task = runTask({ title, kind: request.capability === 'transcribe' ? 'transcribe' : 'generate', modelId, ...(signal ? { signal } : {}) }, work, (made) => made.id);
+  const listens = request.capability === 'transcribe';
+  const task = runTask({ title, kind: listens ? 'transcribe' : 'generate', modelId, long: listens ? isLong(asset.duration) : asset.kind === 'video', ...(signal ? { signal } : {}) }, work, (made) => made.id);
   const done = task.done.then((made) => {
     if (request.tags?.length) run('set_asset', { assetIds: [made.id], tags: [...new Set([...made.tags, ...request.tags])] });
     return made;

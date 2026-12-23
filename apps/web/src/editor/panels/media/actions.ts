@@ -72,17 +72,6 @@ export function addShots(asset: Asset): void {
   if (made.length) select(made);
 }
 
-/** Puts the first of these into the selected clips, keeping their timing, effects and position. */
-export function replaceSelected(assetId: string): void {
-  const clipIds = useProjectStore.getState().selection;
-  const asset = getProject().assets[assetId];
-  if (!asset || !clipIds.length) return;
-  const sound = asset.kind === 'audio';
-  const fitting = clipIds.filter((id) => (findClip(getSequence(), id)!.track.kind === 'audio') === sound);
-  if (fitting.length) run('replace_media', { clipIds: fitting, assetId });
-  else toast(sound ? 'Select a sound clip to replace its sound.' : 'Select a picture clip to replace what it shows.');
-}
-
 export function moveTo(ids: readonly string[], binId: string | null): void {
   const { assets, bins } = getProject();
   const files = ids.filter((id) => assets[id] && (assets[id].binId ?? null) !== binId);

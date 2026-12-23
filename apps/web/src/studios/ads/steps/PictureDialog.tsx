@@ -1,51 +1,46 @@
 import type { Asset } from '@cutroom/core';
-import { Star, Trash2, X } from 'lucide-react';
-import { useMemo, useState, type MouseEvent } from 'react';
-import { parsePoints, useModels, type Made, type MakeRequest } from '../../../ai/generate';
+import { Star, Trash2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useModels, type Made } from '../../../ai/generate';
 import { MakeButton, ModelSelect, NeedsKey, Thumb, useModel } from '../../../kit';
-import { cx } from '../../../lib/format';
-import { showError } from '../../../state/app';
-import { run, useProject } from '../../../state/project';
+import { cx, plural } from '../../../lib/format';
+import { openCutOut } from '../../../local';
+import { showError, toast } from '../../../state/app';
+import { run, undo, useProject } from '../../../state/project';
 import { cutoutName } from '../../../state/uploads';
-import { Button, Dialog, Row, Segmented, SliderNumber, TextArea } from '../../../ui';
+import { Button, Dialog, Row, Segmented, TextArea } from '../../../ui';
+import { backdropsAtTheEnd } from '../craft/match';
 import { ANGLES_OF_VIEW, sceneIdeas, sceneRequest, type SceneIdea } from '../media/requests';
 import { addPictures } from '../reading';
-import { factsFor, getAd, useAd } from '../state';
-import { makeMain } from './Pictures';
+import { factsFor, oneStep, useAd } from '../state';
+import { makeMain, remove } from './Pictures';
 import css from './product.module.css';
 
 export type PictureTab = 'cut' | 'scene' | 'side';
 
 /** One product picture, large, with everything that can be done to it. What gets made joins the product's pictures. */
-export function PictureDialog({ assetId, tab: first, onChange, onClose }: { assetId: string; tab: PictureTab; onChange: (assetId: string) => void; onClose: () => void }) {
+export function PictureDialog({ assetId, tab: first, onChange, onClose }: { assetId: string; tab: PictureTab; onChange: (assetId: string, from: string) => void; onClose: () => void }) {
   const [tab, setTab] = useState(first);
-  const [points, setPoints] = useState('');
   const asset = useProject((p) => p.assets[assetId]);
   const { product } = useAd();
   const assets = useProject((p) => p.assets);
-  const [clicking, setClicking] = useState(false);
   if (!asset) return null;
   const pictures = product.imageAssetIds.flatMap((id) => assets[id] ?? []);
   const isMain = product.imageAssetIds[0] === assetId;
 
-  /** What comes back belongs to the product. A cut-out becomes the main picture, because closing shots need one. */
-  const keep = (made: Made) => {
-    if (made.asset) {
-      addPictures([made.asset.id]);
-      onChange(made.asset.id);
-      return;
-    }
-    made.done.then((done) => {
-      addPictures([done.id], true);
-      onChange(done.id);
-    }).catch(showError);
+  /** What comes back belongs to the product. */
+  const keep = ({ id }: Asset) => {
+    addPictures([id]);
+    onChange(id, assetId);
   };
-  const click = (e: MouseEvent<HTMLDivElement>) => {
-    if (!clicking) return;
-    e.preventDefault();
-    const box = e.currentTarget.getBoundingClientRect();
-    const at = `${((e.clientX - box.left) / box.width).toFixed(3)},${((e.clientY - box.top) / box.height).toFixed(3)}`;
-    setPoints((p) => [p, `${e.altKey || e.type === 'contextmenu' ? '-' : ''}${at}`].filter(Boolean).join('; '));
+  const onMade = ({ asset: made, done }: Made) => {
+    if (!made) return void done.then(keep, showError);
+    keep(made);
+    // A failed attempt is no picture of the product. The message says why.
+    done.catch(() => {
+      remove(made.id);
+      onChange(assetId, made.id);
+    });
   };
   return (
     <Dialog
@@ -56,7 +51,7 @@ export function PictureDialog({ assetId, tab: first, onChange, onClose }: { asse
       footer={
         <>
           {!isMain && <Button icon={<Star size={14} />} onClick={() => makeMain(assetId)}>Make it the main picture</Button>}
-          <Button variant="ghost" icon={<Trash2 size={14} />} onClick={() => { run('set_product', { imageAssetIds: getAd().product.imageAssetIds.filter((x) => x !== assetId) }); onClose(); }}>Take it out</Button>
+          <Button variant="ghost" icon={<Trash2 size={14} />} onClick={() => { remove(assetId); onClose(); }}>Take it out</Button>
           <span className={css.push} />
           <Button variant="primary" onClick={onClose}>Done</Button>
         </>
@@ -65,63 +60,73 @@ export function PictureDialog({ assetId, tab: first, onChange, onClose }: { asse
       <div className={css.studio}>
         <div>
           <div className={css.canvas}>
-            <div className={cx(css.sheet, asset.hasAlpha && css.checker, clicking && css.clicking)} style={{ aspectRatio: `${asset.width || 1} / ${asset.height || 1}` }} onClick={click} onContextMenu={click}>
+            <div className={cx(css.sheet, asset.hasAlpha && css.checker)} style={{ aspectRatio: `${asset.width || 1} / ${asset.height || 1}` }}>
               <Thumb asset={asset} fit="contain" badge={false} scrub={false} className={css.big} />
-              {clicking && parsePoints(points).map((p, i) => <i key={i} data-keep={p.keep || undefined} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }} />)}
             </div>
           </div>
           <div className={css.strip}>
-            {pictures.map((a) => <button key={a.id} type="button" aria-current={a.id === assetId || undefined} aria-label={a.name} title={a.name} onClick={() => onChange(a.id)}><Thumb asset={a} fit="contain" badge={false} className={css.picture} /></button>)}
+            {pictures.map((a) => <button key={a.id} type="button" aria-current={a.id === assetId || undefined} aria-label={a.name} title={a.name} onClick={() => onChange(a.id, assetId)}><Thumb asset={a} fit="contain" badge={false} className={css.picture} /></button>)}
           </div>
         </div>
         <div className={css.tools}>
-          <Segmented label="What to do with it" value={tab} onChange={(t) => { setTab(t); setClicking(false); }} options={[{ value: 'cut', label: 'Background' }, { value: 'scene', label: 'New scene' }, { value: 'side', label: 'Other side' }]} />
-          {tab === 'cut' && <CutOut asset={asset} points={points} onPoints={setPoints} onClicking={setClicking} onMade={keep} />}
-          {tab === 'scene' && <Scene asset={asset} onMade={keep} />}
-          {tab === 'side' && <OtherSide asset={asset} onMade={keep} />}
+          <Segmented label="What to do with it" value={tab} onChange={setTab} options={[{ value: 'cut', label: 'Background' }, { value: 'scene', label: 'New scene' }, { value: 'side', label: 'Other side' }]} />
+          {!asset.width ? <p className={css.note}>This picture is still being made. It goes on when you close this window.</p>
+            : tab === 'scene' ? <Scene asset={asset} onMade={onMade} />
+            : tab === 'side' ? <OtherSide asset={asset} onMade={onMade} />
+            : asset.hasAlpha ? <Cleared asset={asset} /> : <CutOut asset={asset} onMade={onMade} onCut={keep} />}
         </div>
       </div>
     </Dialog>
   );
 }
 
-type Way = 'plain' | 'click' | 'ai';
+type Way = 'here' | 'ai';
+const WAYS: { id: Way; name: string; about: string }[] = [
+  { id: 'here', name: 'On this computer', about: 'A plain backdrop goes by itself. In front of anything else, click on the product. Free.' },
+  { id: 'ai', name: 'By an AI service', about: 'Hair, glass and messy backgrounds. One press.' },
+];
 
-function CutOut({ asset, points, onPoints, onClicking, onMade }: { asset: Asset; points: string; onPoints: (points: string) => void; onClicking: (on: boolean) => void; onMade: (made: Made) => void }) {
-  const models = useModels('remove-background');
-  const paid = models.filter((m) => !m.inBrowser);
-  const ready = paid.some((m) => m.available);
-  const [way, setWay] = useState<Way>(ready ? 'ai' : 'plain');
+function CutOut({ asset, onMade, onCut }: { asset: Asset; onMade: (made: Made) => void; onCut: (made: Asset) => void }) {
+  const paid = useModels('remove-background').filter((m) => !m.inBrowser);
   const [modelId, setModel] = useState<string | null>(null);
-  const [tolerance, setTolerance] = useState(0.5);
   const model = paid.find((m) => m.id === modelId) ?? paid.find((m) => m.available);
-  const flat = models.find((m) => m.id === 'local/flat-background')?.params.find((p) => p.key === 'tolerance');
-  const change = (next: Way) => {
-    setWay(next);
-    onClicking(next === 'click');
-  };
-  const base = { capability: 'remove-background' as const, name: cutoutName(asset), role: 'cutout' as const, inputs: { image: asset.id } };
-  const request: MakeRequest | null = way === 'plain' ? { ...base, modelId: 'local/flat-background', params: { tolerance } } : way === 'click' ? (points ? { ...base, modelId: 'local/magic-cut', params: { points } } : null) : model ? { ...base, modelId: model.id } : null;
-  if (asset.hasAlpha) return <p className={css.note}>The background is already gone. This version is used on offer and closing shots, on your brand colour.</p>;
-  const ways: { id: Way; name: string; about: string }[] = [
-    { id: 'plain', name: 'Plain backdrop', about: 'For pictures on white or one colour. Free, works here.' },
-    { id: 'click', name: 'Click what to keep', about: 'For everything else. Free, works here.' },
-    { id: 'ai', name: 'By an AI service', about: 'Hair, glass and messy backgrounds. One press.' },
-  ];
+  const [way, setWay] = useState<Way>(model ? 'ai' : 'here');
   return (
     <>
       <div className={css.choices} role="radiogroup" aria-label="How to clear the background">
-        {ways.map((w) => <button key={w.id} type="button" role="radio" aria-checked={way === w.id} onClick={() => change(w.id)}><strong>{w.name}</strong><span>{w.about}</span></button>)}
+        {WAYS.map((w) => <button key={w.id} type="button" role="radio" aria-checked={way === w.id} onClick={() => setWay(w.id)}><strong>{w.name}</strong><span>{w.about}</span></button>)}
       </div>
-      {way === 'plain' && <Row label="How much to take" title="Higher takes more of the backdrop, and may take light parts of the product with it"><SliderNumber label="How much to take" min={flat?.min ?? 0} max={flat?.max ?? 1} step={flat?.step ?? 0.05} digits={2} value={tolerance} onChange={setTolerance} /></Row>}
-      {way === 'click' && (
-        <div className={css.note}>
-          <p>Click on the product in the picture. Hold Alt, or use the right button, to click on what should go.</p>
-          {points && <Button size="sm" variant="ghost" icon={<X size={13} />} onClick={() => onPoints('')}>Start again</Button>}
-        </div>
+      {way === 'here' ? <Button block variant="primary" onClick={() => void openCutOut(asset.id).then((made) => made && onCut(made))}>Clear the background</Button>
+        : !model ? <NeedsKey capability="remove-background">The way above is free.</NeedsKey>
+        : (
+          <>
+            <Row label="Model"><ModelSelect capability="remove-background" value={model.id} onChange={setModel} /></Row>
+            <MakeButton block request={{ capability: 'remove-background', name: cutoutName(asset), role: 'cutout', inputs: { image: asset.id }, modelId: model.id }} onMade={onMade}>Clear the background</MakeButton>
+          </>
+        )}
+    </>
+  );
+}
+
+/** What a picture without a background is good for, and where it could stand already. */
+function Cleared({ asset }: { asset: Asset }) {
+  const ad = useAd();
+  const assets = useProject((p) => p.assets);
+  const cards = backdropsAtTheEnd({ ad, assets });
+  const use = () => {
+    const step = oneStep('Close with the cut-out');
+    for (const card of cards) run('set_beat', { ...card, assetId: asset.id, sourceIn: 0, source: 'product', jobId: null }, step);
+    toast(cards.length > 1 ? `${cards.length} closing cards show it now.` : 'The closing card shows it now.', { tone: 'ok', action: { label: 'Undo', run: undo } });
+  };
+  return (
+    <>
+      <p className={css.note}>The background is gone. Offer and closing shots take a picture like this first, and put it on your brand colour.</p>
+      {cards.length > 0 && (
+        <>
+          <p className={css.note}>{plural(cards.length, 'closing card')} still {cards.length > 1 ? 'show' : 'shows'} the product with a background.</p>
+          <Button block onClick={use}>Put this picture there</Button>
+        </>
       )}
-      {way === 'ai' && (ready ? <Row label="Model"><ModelSelect capability="remove-background" value={model?.id ?? null} onChange={setModel} /></Row> : <NeedsKey capability="remove-background">The two ways above are free.</NeedsKey>)}
-      <MakeButton block request={request} why={way === 'click' && !points ? 'Click on the product first' : undefined} onMade={onMade}>Clear the background</MakeButton>
     </>
   );
 }

@@ -27,6 +27,8 @@ export interface Keeping {
   along: ReadonlySet<string>;
   /** Clips the edit has put at a place it knows. */
   places: ReadonlyMap<string, number>;
+  /** Sequences whose clips were taken from another one together with their captions. */
+  copied: ReadonlySet<string>;
 }
 
 /** A clip that can be heard, or could be. */
@@ -104,7 +106,7 @@ class Keeper {
 
   /** Whether anything happened that captions could mind. */
   get needed(): boolean {
-    return this.film !== null || this.changed.length > 0 || this.voices.some((v) => !this.now.has(v.clip.id));
+    return this.film !== null || this.changed.length > 0 || this.voices.some((v) => !this.now.has(v.clip.id)) || this.nowVoices.some((v) => !this.known.has(v.clip.id));
   }
 
   private originOf(assetId: string): string {
@@ -124,6 +126,11 @@ class Keeper {
   private says({ clip, at }: Voice, second: number, fps: number): boolean {
     const from = clip.sourceIn + at;
     return second > from - NEAR && second < from + sourceSpan(clip, fps) - NEAR;
+  }
+
+  private stillSays(voice: Voice): boolean {
+    const now = this.now.get(voice.clip.id);
+    return Boolean(now && sameTiming({ ...voice.clip, start: now.clip.start }, now.clip));
   }
 
   private fateAt(voice: Voice, frame: number): Fate {
@@ -233,8 +240,8 @@ class Keeper {
     return { pieces: [fit < 1 - 1e-6 ? { ...piece, words: piece.words.map((w) => ({ ...w, start: Math.max(0, w.start) * fit, end: Math.max(0, w.end) * fit })) } : piece] };
   }
 
-  /** Words that are heard since a clip shows more of its recording, by the track their captions belong on. */
-  brought(transcripts: Transcripts): Map<string, TimelineWord[]> {
+  /** Words that are heard since a clip shows more of its recording, or since it was put here, by the track their captions belong on. */
+  brought(transcripts: Transcripts, added: boolean): Map<string, TimelineWord[]> {
     const out = new Map<string, TimelineWord[]>();
     const [readOld, readNew] = [clipReader(this.before, this.old.fps, transcripts), clipReader(this.after, this.seq.fps, transcripts)];
     for (const { was, now } of this.changed) {
@@ -245,6 +252,25 @@ class Keeper {
       const on = this.shownOn.get(was.clip.id) ?? (was.heard && readOld(was.clip).length ? undefined : this.shownOn.get(was.of));
       const words = on && now.heard ? readNew(now.clip).filter(({ index }) => !this.says(was, (heard[index]!.start + heard[index]!.end) / 2 + now.at, this.old.fps)) : [];
       if (words.length) out.set(on!, [...(out.get(on!) ?? []), ...words]);
+    }
+    // Captions that came with a clip from another timeline show which track its other words belong on.
+    for (const track of added ? this.seq.tracks : []) {
+      for (const clip of track.captionStyle ? track.clips : []) {
+        if (this.known.has(clip.id)) continue;
+        for (const { ref } of clip.caption?.words ?? []) if (ref && !this.shownOn.has(this.originOf(heardIn(ref)))) this.shownOn.set(this.originOf(heardIn(ref)), track.id);
+      }
+    }
+    for (const now of added ? this.nowVoices : []) {
+      const [heard, on] = [transcripts[now.clip.assetId ?? '']?.words, this.shownOn.get(now.of)];
+      if (!heard || !on || !now.heard || this.known.has(now.clip.id)) continue;
+      // The second half of a clip that was cut in two says what the whole one said before, and that has its captions.
+      const lost = this.voices.filter((v) => v.of === now.of && !this.stillSays(v));
+      const words = readNew(now.clip).filter(({ index }) => !lost.some((v) => {
+        const second = (heard[index]!.start + heard[index]!.end) / 2 + now.at;
+        const is = this.now.get(v.clip.id);
+        return this.says(v, second, this.old.fps) && !(is && this.says(is, second, this.seq.fps));
+      }));
+      if (words.length) out.set(on, [...(out.get(on) ?? []), ...words]);
     }
     return out;
   }
@@ -272,7 +298,9 @@ function bringBack(ctx: CommandContext, track: Track, words: readonly TimelineWo
   const ref = (word: SpokenWord, by = 0) => `${word.assetId}:${word.index! + by}`;
   const frame = (seconds: number) => Math.round(seconds * exactFps(fps));
   const nextTo = (at: number) => track.clips.find((c) => c.start > at);
-  const shown = (word: SpokenWord) => track.clips.some((c) => c.caption?.words.some((w) => w.ref === ref(word) && Math.abs(c.start - frame(word.start) + w.start * exactFps(fps)) < TOGETHER * exactFps(fps)));
+  const seen = new Map<string, number[]>();
+  for (const { start, caption } of track.clips) for (const w of caption?.words ?? []) if (w.ref) seen.set(w.ref, [...(seen.get(w.ref) ?? []), start + w.start * exactFps(fps)]);
+  const shown = (word: SpokenWord) => seen.get(ref(word))?.some((at) => Math.abs(at - frame(word.start)) < TOGETHER * exactFps(fps)) ?? false;
   const left = words.filter((word) => !shown(word));
   while (left.length) {
     const run = [left.shift()!];
@@ -309,7 +337,7 @@ export function keepOnWords(before: Project, after: Project, means: Keeping): { 
   const same = { project: after, patches: [], inverse: [], notes: [] };
   const jobs = Object.values(after.sequences).flatMap((seq) => {
     const old = before.sequences[seq.id];
-    if (!old || old.tracks === seq.tracks || old.fps !== seq.fps || !old.tracks.some((t) => t.role === 'captions' && t.clips.length)) return [];
+    if (!old || old.tracks === seq.tracks || old.fps !== seq.fps || ![old, seq].some(({ tracks }) => tracks.some((t) => t.role === 'captions' && t.clips.length))) return [];
     const keeper = new Keeper(before, old, after, seq, Boolean(seq.closedUp) || means.along.has(seq.id));
     const known = new Map(old.tracks.filter((t) => t.role === 'captions').flatMap((t) => t.clips.map((c, i) => [c.id, { was: c, next: t.clips[i + 1]?.start }])));
     const plans = new Map<string, Plan>();
@@ -327,7 +355,7 @@ export function keepOnWords(before: Project, after: Project, means: Keeping): { 
         }
       }
     }
-    const brought = seq.id === after.activeSequenceId ? keeper.brought(means.transcripts) : new Map<string, TimelineWord[]>();
+    const brought = seq.id === after.activeSequenceId ? keeper.brought(means.transcripts, !means.copied.has(seq.id)) : new Map<string, TimelineWord[]>();
     return plans.size || brought.size ? [{ id: seq.id, plans, brought }] : [];
   });
   if (!jobs.length) return same;

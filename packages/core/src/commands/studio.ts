@@ -1,11 +1,13 @@
 /** The two studios' working documents: what is being sold, the angles, hooks and scripts, and the clip candidates. */
 import { z } from 'zod';
+import { beatTimes, totalSeconds } from '../beatTimes';
 import { CAPTION_PRESETS } from '../captions';
 import { ASPECTS } from '../defaults';
 import { isSpokenInShot } from '../filmed';
 import { totalScore } from '../marketing/clips';
-import { lineFrom, snapToSentences } from '../transcripts';
+import { correctedWords, lineFrom, snapToSentences } from '../transcripts';
 import type { AdHook, AdScript, ClipCandidate, Project, ScriptBeat, Transcript } from '../types';
+import { listenerFirst, whoIsIn } from '../who';
 import { command, CommandError, type CommandContext } from './define';
 import { cameraLook } from './pieces';
 import { beat as beatRole, hex } from './schemas';
@@ -27,7 +29,7 @@ const beatFields = {
   button: text(40).optional().describe('Only for the last beat: the words on its button, such as "Shop now". Left out, they are chosen from the offer and the language. Empty for no button.'),
   visual: text(1500).describe('What we see, concrete enough to film or generate.'),
   shotId: z.string().nullable(),
-  seconds: z.number().min(0.3).max(120),
+  seconds: z.number().min(0.3).max(120).describe('How long it is planned to last. Once the line is recorded or filmed, the recording decides instead.'),
   source: beatSource,
   assetId: z.string().nullable(),
   sourceIn: z.number().min(0),
@@ -75,7 +77,9 @@ const makeBeat = (ctx: CommandContext, input: z.output<typeof beatInput>): Scrip
   return { ...input, id: ctx.newId('bea'), voAssetId: null, jobId: null };
 };
 
-const total = (s: AdScript) => Math.round(s.beats.reduce((n, b) => n + b.seconds, 0) * 10) / 10;
+const tenth = (seconds: number) => Math.round(seconds * 10) / 10;
+const timesOf = ({ project }: CommandContext, s: AdScript) => beatTimes(project.ad, project.assets, s, null);
+const total = (ctx: CommandContext, s: AdScript) => tenth(totalSeconds(timesOf(ctx, s)));
 
 /**
  * What was recorded for a hook or beat before a change. New words need a new voice, unless the line was filmed: then the shot
@@ -123,6 +127,22 @@ function follow(project: Project, c: ClipCandidate, to: Partial<Pick<ClipCandida
   for (const edge of moved) for (const id of ABOUT[edge]) delete c.scores[id];
   c.score = totalScore(c.scores);
   c.warnings = [...new Set([...moved.map((edge) => `Its ${edge} was moved after this was written.`), ...c.warnings])].slice(0, 8);
+}
+
+/**
+ * The AI chooses by the words and does not see whose face goes with the first ones, so the answer to it says so. It is no note, because a note pops up
+ * when the studio lets the AI look for moments, and people have it beside the moment.
+ */
+function firstFace(ctx: CommandContext, assetId: string): (moment: ClipCandidate) => { opensOn?: string } {
+  const said = ctx.transcripts[assetId];
+  if (ctx.actor !== 'ai' || !said) return () => ({});
+  const [who, words] = [whoIsIn(ctx.project, assetId, ctx.transcripts), correctedWords(ctx.project, assetId, said.words)];
+  return ({ start, end, opening }) => {
+    const first = listenerFirst(who, words, opening ?? { start, end });
+    if (!first) return {};
+    const [seen, listens] = [first.seen.join(' and '), first.seen.length > 1 ? 'only listen' : 'only listens'];
+    return { opensOn: `${seen}, who ${listens}. Until second ${first.until.toFixed(1)} ${first.speaks} is heard and not seen. Choose another start if the line allows it, or mention it.` };
+  };
 }
 
 export const studioCommands = [
@@ -226,7 +246,7 @@ export const studioCommands = [
     input: z.object({ title: text(200), structureId: z.string().default('custom'), angleId: z.string().nullable().default(null), beats: z.array(beatInput).min(1).max(40) }),
     run(ctx, input) {
       const s: AdScript = { id: ctx.newId('scr'), title: input.title, structureId: input.structureId, angleId: input.angleId, seconds: 0, beats: input.beats.map((b) => makeBeat(ctx, b)), origin: ctx.actor };
-      s.seconds = total(s);
+      s.seconds = total(ctx, s);
       ctx.project.ad.scripts.push(s);
       return { scriptId: s.id, seconds: s.seconds, beats: s.beats.map((b) => ({ id: b.id, role: b.role })) };
     },
@@ -240,7 +260,7 @@ export const studioCommands = [
       const s = script(ctx, scriptId);
       merge(s, v);
       if (beats) s.beats = beats.map((b) => makeBeat(ctx, b));
-      s.seconds = total(s);
+      s.seconds = total(ctx, s);
       return { scriptId, seconds: s.seconds };
     },
   }),
@@ -256,8 +276,9 @@ export const studioCommands = [
       if (v.voAssetId) ctx.asset(v.voAssetId);
       keepRecording(b, v, v.vo !== undefined && v.vo !== b.vo);
       merge(b, v);
-      s.seconds = total(s);
-      return { beatId, seconds: s.seconds };
+      const time = timesOf(ctx, s).find((t) => t.id === beatId)!;
+      s.seconds = total(ctx, s);
+      return { beatId, seconds: s.seconds, ...(v.seconds !== undefined && time.recorded ? { note: `Its recording decides how long it lasts: ${tenth(time.seconds)} s.` } : {}) };
     },
   }),
 
@@ -278,7 +299,7 @@ export const studioCommands = [
         s.beats.sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
       }
       if (!s.beats.length) throw new CommandError('A script needs at least one beat.', 'Use remove_ideas to delete the script.');
-      s.seconds = total(s);
+      s.seconds = total(ctx, s);
       return { beats: s.beats.map((b) => ({ id: b.id, role: b.role })), seconds: s.seconds };
     },
   }),
@@ -359,7 +380,8 @@ export const studioCommands = [
       });
       clip.candidates.push(...added);
       clip.candidates.sort((a, b) => b.score - a.score);
-      return { candidates: added.map((c) => ({ id: c.id, title: c.title })) };
+      const face = firstFace(ctx, asset.id);
+      return { candidates: added.map((c) => ({ id: c.id, title: c.title, ...face(c) })) };
     },
   }),
 
@@ -374,11 +396,13 @@ export const studioCommands = [
     run(ctx, { candidateId, ...v }) {
       const c = ctx.project.clip.candidates.find((x) => x.id === candidateId);
       if (!c) throw new CommandError(`No clip suggestion "${candidateId}".`);
+      const { duration = 0 } = ctx.project.assets[c.assetId] ?? {};
+      if (v.end && duration) v.end = Math.min(v.end, duration);
       if ((v.end ?? c.end) <= (v.start ?? c.start)) throw new CommandError('The end must be after the start.');
       const said = ctx.transcripts[c.assetId];
       if (said) follow(ctx.project, c, v, said);
       merge(c, v);
-      return { candidateId };
+      return { candidateId, ...(v.start !== undefined || v.opening !== undefined ? firstFace(ctx, c.assetId)(c) : {}) };
     },
   }),
 ];

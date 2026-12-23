@@ -30,7 +30,7 @@ export function Looking({ assetIds, ai }: { assetIds: readonly (string | null | 
   const job = useApp((s) => Object.values(s.jobs).find((j) => looksAt(j, assetIds)));
   return (
     <Going
-      message={job?.status === 'queued' ? 'Waiting for its turn' : (job?.message ?? 'Looking at the film')} share={job?.status === 'running' ? job.progress : 0} ai={ai}
+      message={job?.message ?? (job?.status === 'queued' ? 'Waiting for its turn' : 'Looking at the film')} share={job?.status === 'running' ? job.progress : 0} ai={ai}
       onCancel={job && (() => void cancelJob(job.id).catch(showError))}
     />
   );

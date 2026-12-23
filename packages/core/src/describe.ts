@@ -1,5 +1,7 @@
 /** Plain-text views of the project for the AI. Short on purpose: these are sent on most turns, and defaults carry no information. */
 import { isMadeByAi, takesOf } from './alternates';
+import { closingWords } from './ask';
+import { beatTimes, totalSeconds } from './beatTimes';
 import { standing } from './behind';
 import { busesOf, busOf, isStanding, makeBus, soundTracks } from './buses';
 import { cardTexts } from './cards';
@@ -15,7 +17,7 @@ import { allClips, clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import { differsIn, followedBy, followersOf, settingNames, titleStyles } from './titleStyles';
 import type { Transcripts } from './commands';
 import { sentences, timelineReactions, timelineWords, type Range } from './transcripts';
-import type { Asset, Clip, Feedback, Project, Sequence, TranscriptWord } from './types';
+import type { AdScript, Asset, Clip, Feedback, Project, ScriptBeat, Sequence, TranscriptWord } from './types';
 
 const num = (n: number, digits = 2) => String(Math.round(n * 10 ** digits) / 10 ** digits);
 /**
@@ -298,6 +300,10 @@ export function describeLibrary(project: Project, filter: { role?: string; kind?
 export function describeProduct(project: Project): string {
   const { product, angles, hooks, scripts } = project.ad;
   const { brand } = project;
+  const buttonOn = (beat: ScriptBeat, script: AdScript) => {
+    const { button } = closingWords(beat, script, { product, brand });
+    return `${button ? `button ${quote(button)}` : 'no button'}${beat.button === undefined ? ' (chosen for it)' : ''}`;
+  };
   const lines: string[] = [];
   const add = (label: string, value: string | string[]) => { const v = Array.isArray(value) ? value.join('; ') : value; if (v.trim()) lines.push(`${label}: ${v}`); };
   add('Product', product.name); add('Called in speech', product.callIt); add('Website', product.url); add('Category', product.category); add('Description', product.description); add('Price', product.price); add('Offer', product.offer);
@@ -309,8 +315,9 @@ export function describeProduct(project: Project): string {
   for (const a of angles) lines.push(`Angle ${a.id}${a.picked ? ' PICKED' : ''}: ${a.title} - ${a.premise}`);
   for (const h of hooks) lines.push(`Hook ${h.id}${h.picked ? ' PICKED' : ''}${h.score === null ? '' : ` ${h.score}/100`}: says ${quote(h.verbal, 160)} shows ${quote(h.onScreen)} frame one: ${quote(h.visual, 120)}${h.assetId ? ` media ${h.assetId}` : ''}${h.voAssetId ? ' voiced' : ''}`);
   for (const s of scripts) {
-    lines.push(`Script ${s.id} ${quote(s.title)} ${num(s.seconds, 1)}s`);
-    for (const b of s.beats) lines.push(`  ${b.id} ${b.role} ${num(b.seconds, 1)}s vo ${quote(b.vo, 200)}${b.overlay ? ` text ${quote(b.overlay)}` : ''} picture (${b.source}) ${quote(b.visual, 120)}${b.assetId ? ` media ${b.assetId}` : ' NO MEDIA'}${b.voAssetId ? ' voiced' : b.vo ? ' not voiced' : ''}`);
+    const times = beatTimes(project.ad, project.assets, s, null);
+    lines.push(`Script ${s.id} ${quote(s.title)} ${num(totalSeconds(times), 1)}s`);
+    for (const [i, b] of s.beats.entries()) lines.push(`  ${b.id} ${b.role} ${num(times[i]!.seconds, 1)}s${times[i]!.recorded ? ' as recorded' : ''} vo ${quote(b.vo, 200)}${b.overlay ? ` text ${quote(b.overlay)}` : ''}${b.role === 'cta' ? ` ${buttonOn(b, s)}` : ''} picture (${b.source}) ${quote(b.visual, 120)}${b.assetId ? ` media ${b.assetId}` : ' NO MEDIA'}${b.voAssetId ? ' voiced' : b.vo ? ' not voiced' : ''}`);
   }
   return lines.length ? lines.join('\n') : 'No product details yet.';
 }
