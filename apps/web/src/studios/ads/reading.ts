@@ -1,11 +1,16 @@
-/** Reading a product page, or text pasted from one, and showing what it says before anything is used. */
-import type { ProductPage } from '@cutroom/core';
+/** Reading a product page, a brief, or text pasted from one, and showing what it says before anything is used. */
+import type { Asset, ProductPage } from '@cutroom/core';
 import { create } from 'zustand';
+import { refuses, teach } from '../../brandkit/lessons';
+import { giveToCopilot, picturesOf, wordsOf } from '../../documents/store';
 import { api, type ApiFailure } from '../../lib/api';
+import type { Written } from '../../lib/docs';
 import { plural } from '../../lib/format';
-import { toast } from '../../state/app';
+import { showError, toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
 import { getProject, importAssets, run, runTogether, undo } from '../../state/project';
+import { importFiles } from '../../state/uploads';
+import { readBrief, type FoundRule } from './craft/brief';
 import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
 import { asLink, readPage } from './craft/page';
 import { sortFiles } from './craft/sort';
@@ -16,33 +21,42 @@ import { askForFacts, factsCost } from './writer/product';
 export interface Picture {
   url: string;
   on: boolean;
+  /** One that lay in a document. On a page there is only its address. */
+  file?: File;
 }
 
 interface Reading {
   open: boolean;
   page: ProductPage | null;
+  /** The name of the document, when it is not a page. */
+  called: string;
   facts: FoundFact[];
   people: FoundPeople[];
+  rules: FoundRule[];
   pictures: Picture[];
   /** Why the page could not be read. */
   failed: string | null;
 }
-const nothing: Reading = { open: false, page: null, facts: [], people: [], pictures: [], failed: null };
+const nothing: Reading = { open: false, page: null, called: '', facts: [], people: [], rules: [], pictures: [], failed: null };
 export const useReading = create<Reading>(() => nothing);
-export const closeReading = (): void => useReading.setState(nothing);
+export function closeReading(): void {
+  for (const { file, url } of useReading.getState().pictures) if (file) URL.revokeObjectURL(url);
+  useReading.setState(nothing);
+}
 perProject(useReading);
 
 /** More pictures than this in an ad's library are other products and banners. */
 const PICKED_FIRST = 4;
 
-function show(page: ProductPage): void {
+function show(page: ProductPage, over: Partial<Reading> = {}): void {
   const { product } = getAd();
-  const facts = factsFrom(readPage(page)).filter((f) => !alreadyThere(product, f).same);
+  const facts = (over.facts ?? factsFrom(readPage(page))).filter((f) => !alreadyThere(product, f).same);
   useReading.setState({
-    open: true, page, people: [], failed: null,
+    ...nothing, open: true, page,
+    pictures: page.images.slice(0, 40).map((url, i) => ({ url, on: i < PICKED_FIRST })),
+    ...over,
     // What the person has typed stands until they say otherwise.
     facts: facts.map((f) => ({ ...f, on: !alreadyThere(product, f).replaces })),
-    pictures: page.images.slice(0, 40).map((url, i) => ({ url, on: i < PICKED_FIRST })),
   });
 }
 
@@ -63,10 +77,37 @@ export async function readLink(typed: string): Promise<void> {
 }
 
 /** For shops that do not let themselves be read: the person copies the text of the page. */
-export function readText(text: string): void {
+export function readText(text: string, over: Partial<Reading> = {}): void {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const { product } = getAd();
-  show({ url: product.url, title: product.name || (lines[0] ?? ''), description: lines.find((l) => l.split(' ').length > 8) ?? '', brand: '', price: /[$€£]\s?\d[\d.,]*/.exec(text)?.[0] ?? '', images: [], rating: /\d[.,]\d\s*(?:\/|out of|stars?|★)?.{0,20}?\(?[\d.,]+\s*(?:reviews|ratings)\)?/i.exec(text)?.[0] ?? '', reviews: lines.filter((l) => /^["“]/.test(l)), text: lines.join('\n').slice(0, 20_000) });
+  show({ url: product.url, title: product.name || (lines[0] ?? ''), description: lines.find((l) => l.split(' ').length > 8) ?? '', brand: '', price: /[$€£]\s?\d[\d.,]*/.exec(text)?.[0] ?? '', images: [], rating: /\d[.,]\d\s*(?:\/|out of|stars?|★)?.{0,20}?\(?[\d.,]+\s*(?:reviews|ratings)\)?/i.exec(text)?.[0] ?? '', reviews: lines.filter((l) => /^["“]/.test(l)), text: lines.join('\n').slice(0, 20_000) }, over);
+}
+
+/** Rules that hold already are not asked about again, and a tone that somebody wrote stands until they say otherwise. */
+function newRules(rules: FoundRule[]): FoundRule[] {
+  const { tone, avoid } = getProject().brand;
+  const known = (r: FoundRule) => (r.about === 'rule' ? refuses(r.text) !== null : r.about === 'tone' ? sameLine(tone) === sameLine(r.text) : avoid.some((a) => sameLine(a) === sameLine(r.text)));
+  return rules.filter((r) => !known(r)).map((r) => ({ ...r, on: r.about !== 'tone' || !tone.trim() }));
+}
+
+/** Briefs, saved pages and lists of reviews say what a shop page says. They are shown the same way, for a yes to each fact. */
+async function readPapers(papers: Asset[]): Promise<void> {
+  const read: { asset: Asset; written: Written }[] = [];
+  for (const asset of papers) {
+    const written = await wordsOf(asset).catch((error: unknown) => void showError(error));
+    if (written?.text) read.push({ asset, written });
+    else if (written) toast(`"${asset.name}" has no words, only pictures.`, { detail: 'The copilot can look at its pages.', life: 12_000, action: { label: 'Give it to the copilot', run: () => giveToCopilot([asset.id]) } });
+  }
+  if (!read.length) return;
+  const called = read.length === 1 ? read[0]!.asset.name : `${read.length} documents`;
+  const files = (await Promise.all(read.map(({ asset }) => picturesOf(asset).catch(() => [])))).flat();
+  const brief = readBrief(read.flatMap(({ written }) => written.blocks), called);
+  const text = read.map(({ written }) => written.text).join('\n\n');
+  readText(text, {
+    called,
+    pictures: files.slice(0, 40).map((file, i) => ({ url: URL.createObjectURL(file), on: i < PICKED_FIRST, file })),
+    ...(brief ? { facts: brief.facts, people: brief.people, rules: newRules(brief.rules) } : {}),
+  });
 }
 
 /** What that costs, roughly, in dollars. */
@@ -96,23 +137,39 @@ export const readWithClaude = (): Promise<boolean> => doing('product', 'Claude i
 });
 
 export const setFact = (id: string, patch: Partial<FoundFact>): void => useReading.setState((s) => ({ facts: s.facts.map((f) => (f.id === id ? { ...f, ...patch } : f)) }));
+export const setRule = (id: string, patch: Partial<FoundRule>): void => useReading.setState((s) => ({ rules: s.rules.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
 export const setPeople = (at: number, on: boolean): void => useReading.setState((s) => ({ people: s.people.map((p, i) => (i === at ? { ...p, on } : p)) }));
 export const togglePicture = (url: string): void => useReading.setState((s) => ({ pictures: s.pictures.map((p) => (p.url === url ? { ...p, on: !p.on } : p)) }));
 
 /** Puts everything that was agreed to into the product, then fetches the pictures. */
 export async function takeFound(answers: Answers): Promise<void> {
-  const { page, facts, people, pictures } = useReading.getState();
+  const { page, facts, people, pictures, rules } = useReading.getState();
   const next = { ...withFacts(getAd().product, facts, people, answers), ...(page?.url ? { url: page.url } : {}) };
-  const used = facts.filter((f) => f.on).length + people.filter((p) => p.on).length;
-  if (Object.keys(next).length) run('set_product', next);
-  closeReading();
+  const agreed = (about: FoundRule['about']) => rules.filter((r) => r.on && r.about === about && r.text.trim()).map((r) => r.text.trim());
+  const used = facts.filter((f) => f.on).length + people.filter((p) => p.on).length + rules.filter((r) => r.on).length;
+  const [tone] = agreed('tone');
+  const avoid = agreed('avoid');
+  runTogether('Take over what was read', (o) => {
+    if (Object.keys(next).length) run('set_product', next, o);
+    if (tone || avoid.length) run('set_brand', { ...(tone ? { tone } : {}), ...(avoid.length ? { avoid: [...getProject().brand.avoid, ...avoid] } : {}) }, o);
+  });
+  for (const rule of agreed('rule')) if (!refuses(rule)) await teach(rule).catch(showError);
   const wanted = pictures.filter((p) => p.on);
+  closeReading();
   if (!wanted.length) {
     toast(`${plural(used, 'fact')} added.`, { tone: 'ok', detail: 'Read them once: an ad can only say what is true.' });
     return;
   }
   await doing('pictures', `Fetching ${plural(wanted.length, 'picture')}`, async ({ signal, count }) => {
     const { id } = getProject();
+    const inside = wanted.flatMap(({ file }) => (file ? [{ file }] : []));
+    if (inside.length) {
+      const assets = await importFiles(inside, { role: 'product' });
+      if (signal.aborted) return;
+      addPictures(assets.map((a) => a.id));
+      if (assets.length) toast(`${plural(used, 'fact')} and ${plural(assets.length, 'picture')} added.`, { tone: 'ok', detail: 'Read the facts once: an ad can only say what is true.' });
+      return;
+    }
     const got = await Promise.allSettled(wanted.map(async ({ url }, i) => {
       const result = await api.importUrl(id, { url, role: 'product' });
       count(i + 1);
@@ -131,7 +188,12 @@ export async function takeFound(answers: Answers): Promise<void> {
 }
 
 /** Puts files where they belong and says so: pictures to the product, films to the storyboard, a logo into the brand kit, music under the ads. */
-export function sortIn(assetIds: readonly string[]): void {
+export function sortIn(all: readonly string[]): void {
+  const { assets } = getProject();
+  const papers = all.flatMap((id) => (assets[id]?.kind === 'document' ? [assets[id]] : []));
+  if (papers.length) void readPapers(papers);
+  const assetIds = all.filter((id) => assets[id]?.kind !== 'document');
+  if (!assetIds.length) return;
   const { edits, said } = sortFiles(getProject(), assetIds);
   const done = !edits.length || runTogether('Sort the files', (o) => { for (const { name, input } of edits) run(name, input as never, o); });
   if (done && said.length) toast(assetIds.length === 1 ? 'Added.' : `${plural(assetIds.length, 'file')} added and sorted.`, { tone: 'ok', detail: said.join(' '), life: 9000, ...(edits.length ? { action: { label: 'Undo', run: undo } } : {}) });

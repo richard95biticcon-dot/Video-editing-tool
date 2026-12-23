@@ -11,6 +11,14 @@ export function coverOverflow(asset: Pick<Asset, 'width' | 'height'>, frame: Pic
   return source > target ? { x: (source / target) * zoom, y: zoom } : { x: zoom, y: (target / source) * zoom };
 }
 
+/** How much of a picture is in sight when it fills the frame. */
+export function shareInSight(asset: Pick<Asset, 'width' | 'height'>, frame: Pick<Sequence, 'width' | 'height'>): number {
+  const { x, y } = coverOverflow(asset, frame);
+  return 1 / (x * y);
+}
+/** Less than this share of a picture left is a hard cut: of an upright film in a wide frame it is a third. */
+export const cutsHard = (asset: Pick<Asset, 'width' | 'height'>, frame: Pick<Sequence, 'width' | 'height'>): boolean => shareInSight(asset, frame) < 0.6;
+
 /** Offset that brings a point of the source to the centre of the frame without uncovering an edge. */
 export function centreOn(point: number, overflow: number): number {
   const limit = Math.max(0, (overflow - 1) / 2);

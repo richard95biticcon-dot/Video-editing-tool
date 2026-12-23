@@ -1,6 +1,7 @@
 import { SILENCE_DB, sampleKeyframes, takesOf, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
 import { CornerRightUp, Diamond, Gauge, Layers2, Link2, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
 import { memo, type CSSProperties } from 'react';
+import { speedText } from '../../lib/format';
 import { withKeys } from '../../lib/shortcuts';
 import { useApp } from '../../state/app';
 import { select, useProject, useProjectStore, useSequence } from '../../state/project';
@@ -33,7 +34,7 @@ interface Props {
 function speedLabel(clip: Clip): string | null {
   if (clip.ramp?.length) return 'ramp';
   if (clip.speed === 1 || clip.speed === 0) return clip.reversed ? 'reversed' : null;
-  return `${clip.reversed ? '−' : ''}${Math.round(clip.speed * 100)}%`;
+  return `${clip.reversed ? '−' : ''}${speedText(clip.speed)}`;
 }
 
 /** Pixels. Below this there is nothing to see in a clip and no edge to take hold of, and an hour has thousands of such clips in view. */

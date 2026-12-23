@@ -73,6 +73,7 @@ function around(project: Media, { backdrop, assetId }: Clip): Omit<Seen, 'share'
   if (backdrop.type === 'color') return { shares: only(backdrop.color), calm: true };
   const tones = project.assets[assetId ?? '']?.tones;
   if (!tones) return UNKNOWN;
+  if (backdrop.type === 'edges' && tones.ground) return { shares: only(tones.ground), calm: true };
   const dimmed = (color: string) => `#${[1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * (1 - backdrop.dim)).toString(16).padStart(2, '0')).join('')}`;
   return { shares: sumOf(Object.entries(tonesIn(tones, { x: 0, y: 0, width: 1, height: 1 }).shares).map(([color, share]) => [dimmed(color), share])), calm: true };
 }

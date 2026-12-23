@@ -1,6 +1,7 @@
 import { TRANSITIONS, clipEnd, findClip, soundWithin, touching, type Asset, type Clip, type CommandInput, type Track, type Transition } from '@cutroom/core';
 import { canMake } from '../../ai/generate';
 import { findMissing } from '../../foreign/store';
+import { speedText } from '../../lib/format';
 import { againEntries } from '../../macros';
 import { noteEntries } from '../../notes/entries';
 import { showNotes, startNote } from '../../notes/store';
@@ -21,7 +22,7 @@ import { partEntries } from '../cameraScreen';
 import { openDub } from '../dub/work';
 import { askBackground } from '../inspector/Background';
 import { markFlaw } from '../inspector/BadSeconds';
-import { isMedia } from '../inspector/clips';
+import { SPEEDS, isMedia, slowestOf } from '../inspector/clips';
 import { changeEntries, voiceEntries } from '../inspector/doors';
 import { askNext } from '../inspector/NextShot';
 import { typeSpeed } from '../inspector/typeInto';
@@ -43,7 +44,13 @@ import { frameAt, secondsOf } from './view';
 const LOOK: [label: string, what: CommandInput<'paste_attributes'>['what']][] = [
   ['Colour', ['color']], ['Place and size', ['frame', 'crop']], ['Effects', ['effects']], ['Motion', ['motion']], ['Keyframes', ['keyframes']], ['Mask', ['mask']], ['Border, shadow and letters', ['style']], ['Sound', ['audio']],
 ];
-const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
+function speedEntries(clip: Clip): MenuEntry[] {
+  const slowest = slowestOf(clip, getProject(), getSequence().fps);
+  const all = [...new Set([...(slowest === null ? [] : [slowest]), ...SPEEDS])].sort((a, b) => a - b);
+  return all.map((speed) => ({
+    label: `${speedText(speed)}${speed === slowest ? ', as slow as it stays smooth' : ''}`, checked: !clip.ramp && clip.speed === speed, run: () => void run('set_speed', { clipId: clip.id, speed }),
+  }));
+}
 
 export const transitionEntries = (choose: (id: string) => void, current?: string): MenuEntry[] =>
   (['Soft', 'Wipe', 'Move', 'Energy'] as const).map((group) => ({
@@ -109,7 +116,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     'line',
     { label: 'With AI', tone: 'ai', clear: true, items: [...(many ? [] : aiEntries(clip, track, asset)), isMedia(clip) && { label: 'Background sound', tone: 'ai', run: () => askBackground(own) }, { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') }] },
     timed && !many && { label: 'Speed', items: [
-      ...SPEEDS.map((s): MenuEntry => ({ label: `${s * 100}%`, checked: !clip.ramp && clip.speed === s, run: () => void run('set_speed', { clipId: clip.id, speed: s }) })),
+      ...speedEntries(clip),
       'line',
       { label: 'Reverse', checked: clip.reversed, run: () => void run('set_speed', { clipId: clip.id, reversed: !clip.reversed }) },
       { label: 'Type it in', shortcut: 'edit.speed', run: typeSpeed },

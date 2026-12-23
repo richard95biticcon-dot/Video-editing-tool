@@ -1,29 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readTextFile } from './table';
+import { zip } from './testing';
 import { readBook } from './xlsx';
-
-/** An archive as other programs write it: its parts packed, and a remark at the end. */
-async function zip(parts: Record<string, string>): Promise<Uint8Array<ArrayBuffer>> {
-  const pieces: Uint8Array<ArrayBuffer>[] = [];
-  const list: Uint8Array<ArrayBuffer>[] = [];
-  const numbers = (...of: [size: 2 | 4, value: number][]) => {
-    const view = new DataView(new ArrayBuffer(of.reduce((sum, [size]) => sum + size, 0)));
-    of.reduce((at, [size, value]) => (size === 2 ? view.setUint16(at, value, true) : view.setUint32(at, value, true), at + size), 0);
-    return new Uint8Array(view.buffer);
-  };
-  let at = 0;
-  for (const [name, text] of Object.entries(parts)) {
-    const letters = new TextEncoder().encode(name);
-    const packed = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
-    // The sizes in front are left open, as programs do that write in one go. The list at the end has them.
-    pieces.push(numbers([4, 0x04034b50], [2, 20], [2, 8], [2, 8], [4, 0], [4, 0], [4, 0], [4, 0], [2, letters.length], [2, 0]), letters, packed);
-    list.push(numbers([4, 0x02014b50], [2, 20], [2, 20], [2, 8], [2, 8], [4, 0], [4, 0], [4, packed.length], [4, text.length], [2, letters.length], [2, 0], [2, 0], [2, 0], [2, 0], [4, 0], [4, at]), letters);
-    at += 30 + letters.length + packed.length;
-  }
-  const length = list.reduce((sum, piece) => sum + piece.length, 0);
-  const end = [numbers([4, 0x06054b50], [2, 0], [2, 0], [2, Object.keys(parts).length], [2, Object.keys(parts).length], [4, length], [4, at], [2, 6]), new TextEncoder().encode('remark')];
-  return new Uint8Array(await new Blob([...pieces, ...list, ...end]).arrayBuffer());
-}
 
 const workbook = (sheets: string, more = '') => ({
   '[Content_Types].xml': '<Types><Override PartName="/xl/workbook.xml" ContentType="a"/><Override PartName="/xl/calcChain.xml" ContentType="b"/></Types>',

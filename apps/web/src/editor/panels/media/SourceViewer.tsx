@@ -1,10 +1,10 @@
 /** Watching a file before it goes on the timeline, and choosing which part of it to use. */
 import { exactFps, timecode, type Asset } from '@cutroom/core';
-import { ArrowRightToLine, BookmarkPlus, Film, Layers, ListEnd, LocateFixed, Maximize2, MoreHorizontal, Pause, Play, Replace, StretchHorizontal, Volume2, X } from 'lucide-react';
+import { ArrowRightToLine, BookmarkPlus, Film, GripVertical, Layers, ListEnd, LocateFixed, Maximize2, MoreHorizontal, Pause, Play, Replace, StretchHorizontal, Volume2, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { actionAt } from '../../../keys/store';
 import { endDrag, startDrag } from '../../../lib/drag';
-import { cx } from '../../../lib/format';
+import { clock, cx } from '../../../lib/format';
 import { comboOf, withKeys } from '../../../lib/shortcuts';
 import { toast } from '../../../state/app';
 import { getSequence, run, runTogether, select, useProjectStore, useSequence } from '../../../state/project';
@@ -343,11 +343,19 @@ function Stage({ asset, deck, onDrag }: { asset: Asset; deck: ReturnType<typeof 
   const drag = onDrag && { draggable: true, onDragStart: onDrag, onDragEnd: endDrag, title: 'Drag it to the timeline' };
   if (asset.kind === 'image') return <div className={css.stage} {...drag}><img src={asset.files.original} alt={asset.name} draggable={false} /></div>;
   const waiting = !picture || (failed && asset.status !== 'ready');
+  // There is nothing to see in a sound but its wave, so that gets the room.
+  if (asset.kind === 'audio') return (
+    <div className={css.soundBar} onClick={toggle} {...drag}>
+      {picture && !failed && <audio src={asset.files.audio ?? picture} preload="auto" {...element} />}
+      <Volume2 size={14} />
+      <span>{waiting ? 'Still being prepared…' : failed ? 'It cannot be played here. It can still go on the timeline.' : [clock(asset.duration), asset.bpm && `${Math.round(asset.bpm)} beats a minute`].filter(Boolean).join(' · ')}</span>
+      {onDrag && <GripVertical size={14} />}
+    </div>
+  );
   return (
-    <div className={css.stage} data-sound={asset.kind === 'audio' || undefined} onClick={toggle} {...drag}>
-      {picture && !failed && (asset.kind === 'audio' ? <audio src={asset.files.audio ?? picture} preload="auto" {...element} /> : <video src={picture} preload="auto" playsInline muted={Boolean(sound)} {...element} />)}
-      {sound && asset.kind === 'video' && <audio ref={deck.sound} src={sound} preload="auto" />}
-      {asset.kind === 'audio' && <Volume2 size={26} />}
+    <div className={css.stage} onClick={toggle} {...drag}>
+      {picture && !failed && <video src={picture} preload="auto" playsInline muted={Boolean(sound)} {...element} />}
+      {sound && <audio ref={deck.sound} src={sound} preload="auto" />}
       {waiting ? <p><Spinner /> Still being prepared…</p> : failed && <p>This file cannot be played here. It can still go on the timeline.</p>}
       {!speed && !waiting && !failed && <i aria-hidden><Play size={18} fill="currentColor" /></i>}
     </div>

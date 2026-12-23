@@ -3,7 +3,7 @@
  * ones, and where the music changes there is always a cut. The edit makes exactly what is planned here, so it can be shown before.
  */
 import { beatsOn } from './beats';
-import { exactFps, secondsToFrames } from './time';
+import { exactFps, secondsToFrames, slowestTrue } from './time';
 import { clipEnd, filledPart } from './timeline';
 import type { Asset, Project, Track } from './types';
 
@@ -235,8 +235,7 @@ function fitOf(asset: Asset, shot: MontageShot, frames: number, rate: number, sl
   if (asset.kind === 'image' || asset.loops) return { from: 0, speed: 1, frames, again: taken.length ? 1 : 0 };
   const seconds = frames / rate;
   const room = Math.max(...partsOf(asset, shot).parts.map(({ from, to }) => to - from));
-  // Slower than this, pictures of the film would have to be shown twice.
-  const slowest = asset.fps > rate * 1.05 ? rate / asset.fps : 1;
+  const slowest = slowestTrue(asset.fps, rate);
   const wanted = slow && slowest <= SLOW ? Math.max(slowest, seconds >= LONG ? 0.25 : 0.5) : 1;
   const speed = room < seconds * wanted ? Math.max(slowest, Math.floor((room / seconds) * 100) / 100) : wanted;
   const able = Math.min(frames, Math.floor((room / speed) * rate + 1e-6));

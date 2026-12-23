@@ -1,5 +1,5 @@
 /** What the playback suites share: the test clips as assets, and reading the frame number painted into a picture. */
-import { makeAsset, makeClip, makeProject, makeSequence, makeTrack, type Asset, type Clip, type MediaFile, type Project, type Sequence, type Track } from '@cutroom/core';
+import { isFootage, makeAsset, makeClip, makeProject, makeSequence, makeTrack, type Asset, type Clip, type MediaFile, type Project, type Sequence, type Track } from '@cutroom/core';
 import type { Picture } from '../src/contract';
 
 export interface VideoFacts {
@@ -41,7 +41,7 @@ export const imageAsset = (name: string, width: number, height: number): Asset =
 
 let clips = 0;
 export function clip(asset: Asset, start: number, duration: number, fields: Partial<Clip> = {}): Clip {
-  return makeClip(asset.kind === 'lut' || asset.kind === 'font' ? 'video' : asset.kind, { id: `clp${++clips}`, start, duration, assetId: asset.id, ...fields });
+  return makeClip(isFootage(asset) ? asset.kind : 'video', { id: `clp${++clips}`, start, duration, assetId: asset.id, ...fields });
 }
 
 export const videoTrack = (list: Clip[], fields: Partial<Track> = {}): Track => makeTrack('video', { clips: list, ...fields });

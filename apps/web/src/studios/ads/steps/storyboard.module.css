@@ -116,7 +116,7 @@
 }
 .shelf ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
   gap: 14px 12px;
   margin: 0;
   padding: 0;
@@ -125,12 +125,6 @@
 /* Wide ads have wide pictures. */
 .board[data-shape='16:9'] ul {
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-}
-.board[data-shape='16:9'] .picture {
-  aspect-ratio: 16 / 9;
-}
-.board[data-shape='1:1'] .picture {
-  aspect-ratio: 1;
 }
 .card {
   min-width: 0;
@@ -146,7 +140,7 @@
 .picture {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--shape);
   overflow: hidden;
   border-radius: 8px;
   background: var(--bg-2);
@@ -161,7 +155,9 @@
 .card[data-playing] .picture {
   box-shadow: 0 0 0 2px var(--text);
 }
-.thumb {
+.thumb,
+.picture > img {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -183,19 +179,6 @@
   display: -webkit-box;
   -webkit-line-clamp: 6;
   -webkit-box-orient: vertical;
-}
-.picture em {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 14%;
-  text-align: center;
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0 / 0.9);
 }
 .picture i {
   position: absolute;

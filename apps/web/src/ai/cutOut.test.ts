@@ -55,6 +55,17 @@ it('the seconds to cut out are a little more than the clip shows when that costs
   expect(partFor(mug, { from: 2, to: 11 }, '3: 0.5,0.5', true, { from: 1.5, to: 9.5 })).toEqual({ from: 1.5, to: 11 });
 });
 
+it('a frozen picture is cut out by itself here, and a service gets a moment it can work with', () => {
+  const at = 5 + 0.5 / 30;
+  expect(partFor(mug, { from: at, to: at }, '', true)).toEqual({ from: 5, to: expect.closeTo(5 + 1.5 / 30) });
+  expect(partFor(mug, { from: at, to: at }, '', false)).toEqual({ from: 5, to: 5.5 });
+  expect(partFor(mug, { from: 19.9, to: 19.9 }, '', false)).toEqual({ from: 19.5, to: 20 });
+});
+
+it('a service gets the first picture of the clip whole, also when the clip starts in the middle of it', () => {
+  expect(partFor(mug, { from: 2 + 0.6 / 30, to: 4 }, '', false)).toEqual({ from: 2, to: 4 });
+});
+
 it('a cut-out can be corrected as long as it says where somebody clicked and the recording is there', () => {
   const made = cut('made', { from: 1.5, to: 9.5, points: '2.5: 0.5,0.4 | 7: 0.6,0.5' });
   expect(clickedOut(made, { mug })).toEqual({ source: mug, points: '2.5: 0.5,0.4 | 7: 0.6,0.5', part: { from: 1.5, to: 9.5 } });

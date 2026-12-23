@@ -24,7 +24,7 @@ export interface ScreenProps {
 }
 
 /** How far into a beat to rest: the words are up, and nothing is animating any more. */
-const REST = 0.9;
+export const REST = 0.9;
 
 /** Plays a sequence that may only exist on paper, at the size there is room for. */
 export function Screen({ draft, subject, from = 0, zones, bar, onPlaying, onTime }: ScreenProps) {

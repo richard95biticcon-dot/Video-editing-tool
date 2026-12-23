@@ -14,6 +14,7 @@ import { SILENCE_DB, type Clip, type Ease, type Keyframe, type MotionRef } from 
 import { clone } from '../util';
 import { closest, command, CommandError, type CommandContext } from './define';
 import { beat, blend, clipIds, ease, fit, grade, hex, motionIn, motionLoop, shadow, stroke } from './schemas';
+import { redressOn } from './stage';
 
 /** Copies the fields that were given onto a nested object and leaves the rest alone. */
 function patch(target: object, values: object | undefined): void {
@@ -93,7 +94,7 @@ export const lookCommands = [
       shadow: shadow.optional(),
       mask: z.object({ shape: z.enum(['none', 'rect', 'ellipse', 'linear']), x: z.number().min(-1).max(2), y: z.number().min(-1).max(2), width: z.number().min(0).max(3), height: z.number().min(0).max(3), rotation: z.number().min(-360).max(360), feather: fraction, radius: fraction, invert: z.boolean() }).partial().optional(),
       key: z.object({ enabled: z.boolean(), color: hex, similarity: fraction, smoothness: fraction, spill: fraction }).partial().optional().describe('Removes a solid backdrop such as a green screen.'),
-      backdrop: z.object({ type: z.enum(['none', 'blur', 'color']), color: hex, blur: z.number().min(0).max(200), dim: fraction }).partial().optional().describe('Fills the frame behind a clip that does not cover it; "blur" uses a blurred copy of the clip.'),
+      backdrop: z.object({ type: z.enum(['none', 'blur', 'color', 'edges']), color: hex, blur: z.number().min(0).max(200), dim: fraction }).partial().optional().describe('Fills the frame behind a clip that does not cover it; "blur" uses a blurred copy of the clip, "edges" lets the border of the picture go on, for a photo on a plain ground.'),
       fill: hex.optional().describe('Colour of a solid clip.'),
       beat: beat.nullable().optional(),
       note: z.string().max(2000).optional(),
@@ -113,6 +114,7 @@ export const lookCommands = [
         if (clip.crop.top + clip.crop.bottom > 0.98) clip.crop.bottom = Math.max(0, 0.98 - clip.crop.top);
         if (v.beat === null) delete clip.beat;
         else if (v.beat) clip.beat = v.beat;
+        if (v.fill && clip.kind === 'solid') redressOn(ctx.project, ctx.seq, clip);
         dropAnimation(ctx, clip, [
           ...TRANSFORM_KEYS.filter((k) => v[k] !== undefined).map((k) => `transform.${k}`),
           ...(v.opacity !== undefined ? ['opacity'] : []), ...(v.radius !== undefined ? ['radius'] : []),

@@ -76,7 +76,7 @@ function Start({ onType }: { onType: () => void }) {
             <button type="button">
               <Upload size={16} />
               <strong>Start with what you have</strong>
-              <span>Photos, films, your logo, music. Drop them anywhere here, a whole folder too, and they are sorted.</span>
+              <span>Photos, films, your logo, music, a brief. Drop them anywhere here, a whole folder too, and they are sorted.</span>
             </button>
           )} entries={[
             { label: 'Choose files', icon: <Upload size={14} />, run: () => choose(false) },

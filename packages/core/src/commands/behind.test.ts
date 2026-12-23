@@ -490,6 +490,8 @@ describe('a film that is empty beyond the part that was cut out of it', () => {
     const wide = { fps: 30, duration: 60 };
     expect(withSpare({ start: 22, end: 26 }, wide)).toEqual({ start: 21.5, end: 26.5 });
     expect(withSpare({ start: 0.2, end: 59.8 }, wide)).toEqual({ start: 0, end: 60 });
+    // Not a frozen picture, which looks the same wherever its clip goes.
+    expect(withSpare({ start: 22, end: 22 }, wide)).toEqual({ start: 22, end: expect.closeTo(22 + 1 / 30) });
   });
 
   it('is what a browser made, while a service sends a film of the part alone', () => {

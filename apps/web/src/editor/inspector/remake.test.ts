@@ -2,15 +2,15 @@ import type { Asset, Clip } from '@cutroom/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {
-  Object.assign(globalThis, { window: globalThis, addEventListener() {}, FontFace: class {}, document: { hidden: false, addEventListener() {}, querySelector: () => null, fonts: { add() {}, delete() {} } }, location: { pathname: '/p/x/edit', search: '' }, history: { pushState() {}, replaceState() {} }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
+  Object.assign(globalThis, { window: globalThis, requestAnimationFrame: () => 0, addEventListener() {}, FontFace: class {}, document: { hidden: false, addEventListener() {}, querySelector: () => null, fonts: { add() {}, delete() {} } }, location: { pathname: '/p/x/edit', search: '' }, history: { pushState() {}, replaceState() {} }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
 });
 vi.mock('../../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect() {} }));
 
 const { emptyHistory, findClip, makeAsset, makeProject } = await import('@cutroom/core');
 const { useApp } = await import('../../state/app');
-const { getProject, getSequence, run, undo, useProjectStore } = await import('../../state/project');
+const { getProject, getSequence, importAssets, run, undo, useProjectStore } = await import('../../state/project');
 const { voiceClip } = await import('../../ai/newSound');
-const { layParts, swapSound } = await import('./remake');
+const { layParts, lineAround, swapSound } = await import('./remake');
 
 const talk = makeAsset({ id: 'talk', kind: 'video', name: 'talk.mp4', duration: 20, width: 1080, height: 1920, status: 'ready', hasAudio: true });
 /** Seconds 2 to 5 of it are what the clip plays, and what was sent. */
@@ -114,6 +114,39 @@ describe('a recording that is cut into several clips', () => {
     run('detach_audio', { clipId: first! });
     layParts(sent(), talk, parts.slice(0, 2));
     expect(sounds()).toEqual([['voice', 'Voice', 0], ['voice', 'Voice', 2], ['music', 'Music 2', 0], ['music', 'Music 2', 2]]);
+  });
+});
+
+describe('a line around what was cut out', () => {
+  const person = makeAsset({ id: 'person', kind: 'video', name: 'person.webm', duration: 20, width: 1080, height: 1920, hasAlpha: true, status: 'ready', ai: { provider: 'local', model: 'local/person-matte', capability: 'remove-video-background', params: { from: 1, to: 6 }, sourceAssetIds: ['talk'] } });
+  const films = (id = getSequence().id) => getProject().sequences[id]!.tracks.flatMap((t) => t.clips.flatMap((c) => (c.kind === 'video' ? [c.assetId] : [])));
+  beforeEach(() => importAssets([person], []));
+
+  it('lies over the clip and is what its settings are for now, until one press takes it off', () => {
+    const id = place();
+    lineAround(id, person);
+    expect(films()).toEqual(['talk', 'person']);
+    const [line] = useProjectStore.getState().selection;
+    expect([clip(line!).assetId, clip(line!).stroke.width]).toEqual(['person', 14]);
+    run('set_clip', { clipIds: [id], name: 'Opening' });
+    said()!.action!.run();
+    expect(films()).toEqual(['talk']);
+  });
+
+  it('goes where its clip is, also when another timeline is open by then', () => {
+    const id = place();
+    const there = getSequence();
+    run('create_sequence', { name: 'Other', aspect: '1:1', activate: true });
+    lineAround(id, person);
+    expect([films(there.id), films(), useProjectStore.getState().selection]).toEqual([['talk', 'person'], [], []]);
+    expect(said()?.detail).toContain(`The clip is on "${there.name}".`);
+  });
+
+  it('leaves the cut-out in the library when its clip is gone', () => {
+    const id = place();
+    run('delete_clips', { clipIds: [id] });
+    lineAround(id, person);
+    expect([films(), said()?.title]).toEqual([[], '"person.webm" is in your library.']);
   });
 });
 

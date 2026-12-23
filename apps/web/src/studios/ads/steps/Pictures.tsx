@@ -17,7 +17,7 @@ import { PictureDialog, type PictureTab } from './PictureDialog';
 import css from './product.module.css';
 
 /** What may be brought to the product. Everything finds its place, see `sortIn`. */
-export const EVERYTHING: AssetKind[] = ['image', 'video', 'audio'];
+export const EVERYTHING: AssetKind[] = ['image', 'video', 'audio', 'document'];
 
 export const remove = (id: string): void => void run('set_product', { imageAssetIds: getAd().product.imageAssetIds.filter((x) => x !== id) });
 export const makeMain = (id: string): void => void run('set_product', { imageAssetIds: [id, ...getAd().product.imageAssetIds.filter((x) => x !== id)] });

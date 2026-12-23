@@ -1,4 +1,5 @@
 /** Finds the files of a timeline from another program in the library, by name first and then by what else is known about them. */
+import { isFootage } from '../alternates';
 import type { Asset } from '../types';
 import { fileNameOf, type ForeignMedia } from './foreign';
 
@@ -43,7 +44,7 @@ const near = (a: number | undefined, b: number | undefined, by: number): boolean
 
 /** Whether a file can be what a timeline shows or lets one hear. */
 export function suits(media: ForeignMedia, asset: Asset): boolean {
-  if (asset.kind === 'lut' || asset.kind === 'font' || asset.status === 'error') return false;
+  if (!isFootage(asset) || asset.status === 'error') return false;
   return media.hasVideo ? asset.kind !== 'audio' : asset.kind !== 'image' && (asset.hasAudio || asset.status !== 'ready');
 }
 

@@ -8,7 +8,8 @@ import { examplesOf } from '../craft/examples';
 import { alreadyThere, type FactField, type FoundFact } from '../craft/found';
 import { hostOf } from '../craft/page';
 import { StageScale } from '../parts/Stage';
-import { closeReading, factsPrice, readWithClaude, setFact, setPeople, takeFound, togglePicture, useReading } from '../reading';
+import type { FoundRule } from '../craft/brief';
+import { closeReading, factsPrice, readWithClaude, setFact, setPeople, setRule, takeFound, togglePicture, useReading } from '../reading';
 import { useAd, useClaude, useDoing } from '../state';
 import css from './product.module.css';
 
@@ -23,11 +24,12 @@ const GROUPS: { title: string; fields: FactField[] }[] = [
   { title: 'About the people', fields: ['pains', 'desires', 'language'] },
 ];
 const LABELS: Partial<Record<FactField, string>> = { name: 'Name', callIt: 'Said out loud', price: 'Price', category: 'Kind', description: 'Description', pains: 'Bothers them', desires: 'They want', language: 'In their words' };
+const RULES = { tone: 'Tone', avoid: 'Never say', rule: 'Rule' };
 const KINDS = { testimonial: 'Review', stat: 'Number', guarantee: 'Guarantee', award: 'Award', study: 'Study', press: 'Press' };
 
 /** What was found on the page, for the person to say yes to. Nothing gets into the ads without passing here. */
 export function ReadDialog() {
-  const { open, page, facts, people, pictures } = useReading();
+  const { open, page, called, facts, people, rules, pictures } = useReading();
   const ad = useAd();
   const claude = useDoing((s) => s.product);
   const hasClaude = useClaude();
@@ -38,14 +40,14 @@ export function ReadDialog() {
   if (!open || !page) return null;
   const read = Object.fromEntries((['name', 'category', 'description', 'price'] as const).flatMap((field) => { const found = facts.find((f) => f.field === field); return found ? [[field, found.text]] : []; }));
   const like = examplesOf({ ...ad.product, ...read });
-  const chosen = facts.filter((f) => f.on).length + people.filter((p) => p.on).length;
+  const chosen = facts.filter((f) => f.on).length + people.filter((p) => p.on).length + rules.filter((r) => r.on).length;
   const shots = pictures.filter((p) => p.on).length;
   const asks = !ad.product.audiences.length && !people.length;
   return (
     <Dialog
       open
       onClose={closeReading}
-      title={page.url ? `What ${hostOf(page.url)} says` : 'What the text says'}
+      title={page.url ? `What ${hostOf(page.url)} says` : called ? `What ${/^\d+ documents$/.test(called) ? `the ${called} say` : `"${called}" says`}` : 'What the text says'}
       about="Untick what is wrong or old. An ad may only say what is ticked here, so it is worth a minute."
       width={1040}
       footer={
@@ -81,7 +83,13 @@ export function ReadDialog() {
               </button>
             </section>
           ))}
-          {!facts.length && !people.length && !claude && <p className={css.note}>Nothing new was found in the text. {pictures.length ? 'The pictures can still be used.' : 'Type the facts in, or paste the text of the page.'}</p>}
+          {rules.length > 0 && (
+            <section>
+              <h3>For the brand kit</h3>
+              <ul>{rules.map((rule) => <RuleRow key={rule.id} rule={rule} />)}</ul>
+            </section>
+          )}
+          {!facts.length && !people.length && !rules.length && !claude && <p className={css.note}>Nothing new was found in the text. {pictures.length ? 'The pictures can still be used.' : 'Type the facts in, or paste the text of the page.'}</p>}
         </div>
         <div className={css.more}>
           {asks && (
@@ -103,11 +111,23 @@ export function ReadDialog() {
                   </button>
                 ))}
               </div>
-            ) : <p className={css.note}>The page gave no pictures. Save one from it and drop it on the product page.</p>}
+            ) : <p className={css.note}>{page.url ? 'The page gave no pictures. Save one from it and drop it on the product page.' : 'There are none in it. Drop some on the product page afterwards.'}</p>}
           </section>
         </div>
       </div>
     </Dialog>
+  );
+}
+
+function RuleRow({ rule }: { rule: FoundRule }) {
+  return (
+    <li>
+      <div className={css.fact} data-off={!rule.on || undefined}>
+        <button type="button" role="checkbox" aria-checked={rule.on} aria-label={rule.text} onClick={() => setRule(rule.id, { on: !rule.on })}>{rule.on && <Check size={11} strokeWidth={3} />}</button>
+        <span><input value={rule.text} aria-label={RULES[rule.about]} onChange={(e) => setRule(rule.id, { text: e.target.value })} onKeyDown={(e) => e.stopPropagation()} /></span>
+        <em>{RULES[rule.about]}</em>
+      </div>
+    </li>
   );
 }
 

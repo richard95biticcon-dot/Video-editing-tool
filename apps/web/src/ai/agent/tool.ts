@@ -8,12 +8,17 @@ import type { Approve } from '../generate';
 export interface Answer {
   text: string;
   pictures?: Blob[];
+  /** A PDF, whose pages Claude then sees. */
+  pages?: Blob;
   clipIds?: string[];
   /** Seconds on the timeline. */
   at?: number;
   /** The timeline these are on, when it is not the open one. */
   sequenceId?: string;
 }
+
+/** All pictures of a chat travel with every request, which may be 32 MB in all, and base64 makes them a third bigger. */
+export const PICTURE_LIMIT = 17e6;
 
 export interface Plan {
   title: string;

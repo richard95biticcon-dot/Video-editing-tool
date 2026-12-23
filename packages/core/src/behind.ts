@@ -21,6 +21,8 @@ export const SPARE = 0.5;
 const JOIN = 1.5;
 /** Less than a frame of any film. */
 const NEAR = 0.012;
+/** Seconds that may be missing at the end of a cut-out before anybody sees it. */
+const LEFT_OUT = 0.1;
 /** What a track is called that was made for this. */
 const OWN_TRACK = 'In front';
 
@@ -109,8 +111,20 @@ function frontOf(below: Below, cut: CutOut, asset: Asset, fps: number): Clip {
   };
 }
 
+/**
+ * What was cut out of a clip, to lie over all of it in step with it. Null when something else was cut out, or only a part of what the clip shows.
+ * Services often give back a picture or two less than they got: then its last one stands for the rest.
+ */
+export function copyInFront(clip: Clip, cut: CutOut, asset: Asset, fps: number): Clip | null {
+  const all = { clip, start: clip.start, end: clipEnd(clip) };
+  const has = covered(partOf(all, fps), { ...cut, end: cut.end + LEFT_OUT }, fps);
+  if (has?.start !== all.start || has.end !== all.end) return null;
+  const { front: _front, takes: _takes, ...piece } = frontOf(all, cut, asset, fps);
+  return piece;
+}
+
 /** Its length is known, so it can lie on the timeline, also while its preview copy is still being made. */
-const usable = (asset: Asset | undefined): boolean => !!asset && (asset.status === 'ready' || asset.status === 'processing') && (asset.kind === 'image' || asset.duration > 0);
+const usable =(asset: Asset | undefined): boolean => !!asset && (asset.status === 'ready' || asset.status === 'processing') && (asset.kind === 'image' || asset.duration > 0);
 
 interface Plan {
   pieces: Wanted[];
@@ -263,9 +277,11 @@ export function stillToCut(project: Project, seq: Sequence, title: Title, cuts: 
 /** Where cutting a part out of a film should start: on a frame, or the see-through copy would be one beside its picture. */
 export const onFrame = (seconds: number, { fps }: Pick<Asset, 'fps'>): number => Math.floor((Math.floor(seconds * exactFps(fps || 30) + 1e-3) / exactFps(fps || 30)) * 1000) / 1000;
 
-/** A part of a film with a little more on both sides, so that a clip of what is cut out of it can still be moved and faded. */
-export const withSpare = ({ start, end }: Range, asset: Pick<Asset, 'fps' | 'duration'>): Range =>
-  ({ start: onFrame(Math.max(0, start - SPARE), asset), end: Math.min(asset.duration || Infinity, Math.max(end, start + 1 / exactFps(asset.fps || 30)) + SPARE) });
+/** A part of a film with a little more on both sides, so that a clip of what is cut out of it can still be moved and faded. A frozen picture has no more than that one. */
+export function withSpare({ start, end }: Range, asset: Pick<Asset, 'fps' | 'duration'>): Range {
+  const spare = end > start ? SPARE : 0;
+  return { start: onFrame(Math.max(0, start - spare), asset), end: Math.min(asset.duration || Infinity, Math.max(end, start + 1 / exactFps(asset.fps || 30)) + spare) };
+}
 
 /** What a see-through file shows of the file it was cut out of. A film is cut out as a whole, or from one second to another. */
 export function cutOut(asset: Asset, source: Asset, { from = 0, to = source.duration }: { from?: number; to?: number } = {}): CutOut {

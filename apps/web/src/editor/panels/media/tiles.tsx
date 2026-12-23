@@ -1,7 +1,8 @@
 /** One file and one folder of the library, as a picture or as a line. */
-import { isMadeByAi, type Asset, type Bin, type SavedSearch } from '@cutroom/core';
-import { Clock3, Folder, FolderSearch, Play, Plus, Sparkles, Star } from 'lucide-react';
+import { isFootage, isMadeByAi, type Asset, type Bin, type SavedSearch } from '@cutroom/core';
+import { BookOpenText, Clock3, Folder, FolderSearch, Play, Plus, Sparkles, Star } from 'lucide-react';
 import { memo, type DragEvent, type MouseEvent, type PointerEvent } from 'react';
+import { openDocument } from '../../../documents/store';
 import { Thumb } from '../../../kit';
 import { endDrag, startDrag } from '../../../lib/drag';
 import { ago, bytes, clock, moment, plural } from '../../../lib/format';
@@ -33,11 +34,12 @@ function dragStart(event: DragEvent, id: string): void {
   const ids = picked.includes(id) ? picked : [id];
   const { assets, bins } = getProject();
   const files = act.allFiles(ids).map((file) => assets[file]!);
+  const footage = files.filter(act.canPlace);
   const label = ids.length === 1 ? (assets[id] ?? bins[id])!.name : `${ids.length} items`;
   setMoving(ids);
   // A colour table is dropped onto a clip like any other look.
   if (files.length === 1 && files[0]!.kind === 'lut') startDrag(event, { type: 'look', id: files[0]!.id }, label);
-  else startDrag(event, { type: 'assets', ids: files.filter(act.canPlace).map((a) => a.id) }, label);
+  else startDrag(event, { type: 'assets', ids: (footage.length ? footage : files).map((a) => a.id) }, label);
 }
 const setMoving = (ids: string[]): void => act.useMoving.setState({ ids });
 
@@ -87,9 +89,12 @@ export function NameField({ id, name }: { id: string; name: string }) {
 
 export const FileTile = memo(function FileTile({ asset, used, list, dated, folder, domId, box, picked, lead, renaming, onPick }: TileProps & { asset: Asset; used: boolean; list: boolean; /** The library is in the order of filming, so it says when that was. */ dated: boolean; /** Named when the list shows files from several folders. */ folder: string | undefined }) {
   const rights = rightsState(asset);
-  const viewable = asset.status === 'ready' && asset.kind !== 'lut' && asset.kind !== 'font';
+  const viewable = asset.status === 'ready' && isFootage(asset);
+  const readable = asset.status === 'ready' && asset.kind === 'document';
   const filmed = dated && asset.filmedAt ? moment(asset.filmedAt) : null;
-  const about = [filmed, folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], asset.loops && 'loops', used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
+  // Whoever filmed with many pictures a second wants to find that for slow motion.
+  const fast = asset.kind === 'video' && asset.fps > 45 && `${Math.round(asset.fps)} fps`;
+  const about = [filmed, folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], fast, asset.loops && 'loops', used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
   return (
     <div
       id={domId}
@@ -113,6 +118,7 @@ export const FileTile = memo(function FileTile({ asset, used, list, dated, folde
         )}
         <span className={css.quick}>
           {viewable && <Tip label="Open in the source viewer"><button type="button" tabIndex={-1} aria-label={`Open ${asset.name} in the source viewer`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); openSource(asset.id); }} onDoubleClick={(e) => e.stopPropagation()}><Play size={12} /></button></Tip>}
+          {readable && <Tip label="Read it"><button type="button" tabIndex={-1} aria-label={`Read ${asset.name}`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); openDocument(asset.id); }} onDoubleClick={(e) => e.stopPropagation()}><BookOpenText size={13} /></button></Tip>}
           {(asset.kind === 'lut' || act.canPlace(asset)) && <Tip label={asset.kind === 'lut' ? 'Use on the selected clips' : 'Add at the playhead'}><button type="button" tabIndex={-1} aria-label={`Add ${asset.name} at the playhead`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); act.add([asset.id]); }} onDoubleClick={(e) => e.stopPropagation()}><Plus size={13} /></button></Tip>}
         </span>
       </Thumb>

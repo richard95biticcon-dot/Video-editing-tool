@@ -1,27 +1,31 @@
-import { beatTimes, totalSeconds, type AdScript, type AdWorkspace, type ModelInfo } from '@cutroom/core';
+import { beatTimes, totalSeconds, type AdHook, type AdScript, type AdWorkspace, type ModelInfo } from '@cutroom/core';
 import { Clapperboard, Film, ImagePlus, Mic, Sparkles, Square, Type, Video } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { UsualCaptionsSelect } from '../../../editor/panels/captions/UsualCaptions';
 import { ClaudeButton, pickAsset, PricedButton, Thumb, useModel } from '../../../kit';
 import { plural } from '../../../lib/format';
 import { openSettings, showError, toast, useApp } from '../../../state/app';
-import { getProject, run, useProject } from '../../../state/project';
+import { getProject, run, useProject, useProjectStore } from '../../../state/project';
 import { Button, Empty, IconButton, Popover, Segmented, Spinner, Tip } from '../../../ui';
 import { MusicChoice } from '../../MusicChoice';
+import { onlyStills } from '../craft/match';
 import { leadingShape } from '../craft/plan';
 import { SOURCE_NAMES } from '../craft/script';
 import { findPictures, makeForCards, openCards, pictureOrders, shotsPrice, speakAgain, voiceOrders, writeNewScript, type Revoice } from '../flow';
 import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
+import { openingDraft } from '../media/draft';
 import { filmCards } from '../media/film';
+import { useFrames, type Moment, type Shown } from '../media/frames';
 import { useRecorded } from '../media/recorded';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
 import { FindTakes } from '../media/TakeList';
 import { AdVoice, useVoiceName, VoiceTake } from '../media/VoiceTake';
 import { TONES } from '../parts/BeatBar';
 import { PlacesMenu } from '../parts/Places';
+import { REST } from '../parts/Screen';
 import { goTo, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
 import { ScriptTabs } from './Script';
-import { AdPhone, frontHook, PhoneTools, useFront } from './ScriptPanel';
+import { AdPhone, frontHook, PhoneTools, useAdDraft, useFront } from './ScriptPanel';
 import css from './storyboard.module.css';
 
 export function StoryboardStep() {
@@ -55,6 +59,8 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const card = cards.find((c) => c.id === cardId) ?? hookCards[0] ?? beatCards[0]!;
   const front = frontHook(ad.hooks, card.scriptId ? hookId : card.id) ?? hooks[0] ?? null;
   const times = useMemo(() => beatTimes(ad, assets, script, front), [ad, assets, script, front]);
+  const draft = useAdDraft(script, front);
+  const frames = useFrames(draft, useMemo(() => times.map(({ id, start, seconds }) => ({ id, seconds: start + Math.min(REST, seconds / 2) })), [times]));
   const [playing, setPlaying] = useState<string | null>(null);
   const onTime = useCallback((seconds: number) => setPlaying(times.find((t) => seconds >= t.start && seconds < t.start + t.seconds)?.id ?? null), [times]);
   const [tab, setTab] = useState<'picture' | 'voice'>('picture');
@@ -67,6 +73,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
     setOpen({ cardId: c.id });
     if (!c.scriptId) useFront.setState({ hookId: c.id });
   };
+  const about = (c: Card) => ({ card: c, open: c.id === card.id, takes: takes.get(c.id)?.length ?? 0, onOpen: () => show(c) });
   const look = (by: 'claude' | 'library') => void findPictures({ by }).then((n) => toast(n ? `${plural(n, 'card')} got a picture from your library.` : 'Nothing in the library fits the open cards.', n ? { tone: by === 'claude' ? 'ai' : 'ok', detail: 'Check each one, and swap what does not fit.' } : { detail: 'Add footage, or make pictures with AI.' }));
   return (
     <div className={css.page}>
@@ -76,18 +83,24 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
           {finding && <span className={css.finding}><Spinner size={12} />{finding.label}<button type="button" onClick={finding.stop}><Square size={9} fill="currentColor" />Stop</button></span>}
           <Tip label="Shows you the lines one by one and records you, or your screen. Every take you keep goes onto its card"><Button size="sm" disabled={!toFilm.length} icon={<Video size={13} />} onClick={() => void filmCards(toFilm)}>Film the script</Button></Tip>
           <FindTakes />
-          <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture, or one is on its way'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>From my footage</Button></Tip>
+          <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture, or one is on its way'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>{onlyStills(project) ? 'From my photos' : 'From my footage'}</Button></Tip>
           {claude && <Tip label="Claude reads the names, tags and words of your footage and chooses"><ClaudeButton size="sm" variant="aiSoft" title={undefined} cost={shotsPrice} disabled={!missing || !!finding} onClick={() => look('claude')}>Let Claude choose</ClaudeButton></Tip>}
           {painter && <PricedButton size="sm" variant="aiSoft" requests={toPaint.length ? toPaint.map((o) => o.request) : null} why={toPaint.length ? undefined : missing ? 'Say on the open cards what should be seen first' : 'Every card has a picture, or one is on its way'} start={(agreed) => makeForCards('Pictures', toPaint, agreed)}>{toPaint.length ? `Make ${plural(toPaint.length, 'picture')}` : 'Make pictures'}</PricedButton>}
         </header>
         <Sound ad={ad} script={script} seconds={totalSeconds(times)} />
-        <div className={css.board} data-shape={aspect}>
-          {hookCards.length > 0 && <Shelf title="Hooks in the test" about="Each opens one of the ads." cards={hookCards} open={card} playing={front && playing === script.beats[0]?.id ? front.id : null} takes={takes} onOpen={show} />}
-          <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'} cards={inEvery} open={card} playing={playing} takes={takes} onOpen={show} />
+        <div className={css.board} data-shape={aspect} style={{ '--shape': aspect.replace(':', ' / ') } as CSSProperties}>
+          {hookCards.length > 0 && (
+            <Shelf title="Hooks in the test" about="Each opens one of the ads.">
+              {hooks.map((h, i) => <HookCard key={h.id} hook={h} script={script} {...about(hookCards[i]!)} playing={h === front && playing === script.beats[0]?.id} />)}
+            </Shelf>
+          )}
+          <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'}>
+            {inEvery.map((c) => <StoryCard key={c.id} {...about(c)} shown={frames.get(c.id)} playing={c.id === playing} />)}
+          </Shelf>
         </div>
       </section>
       <aside className={css.panel}>
-        <div className={css.phone}><AdPhone script={script} hook={front} from={times.find((t) => t.id === card.id)?.start ?? 0} times={times} onTime={onTime} /></div>
+        <div className={css.phone}><AdPhone draft={draft} script={script} hook={front} from={times.find((t) => t.id === card.id)?.start ?? 0} times={times} onTime={onTime} /></div>
         <PhoneTools seconds={totalSeconds(times)} hook={front} onHook={(hookId) => { useFront.setState({ hookId }); if (!card.scriptId) setOpen({ cardId: hookId }); }} />
         <div className={css.line}><b>{card.name}</b>{card.vo ? <p>{card.vo}</p> : <p>No spoken line</p>}</div>
         <Segmented label="Picture or voice" className={css.tabs} value={tab} onChange={setTab} options={[{ value: 'picture', label: 'Picture' }, { value: 'voice', label: 'Voice' }]} />
@@ -97,29 +110,54 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   );
 }
 
-type Takes = ReturnType<typeof useRecorded>;
-
-function Shelf({ title, about, cards, open, playing, takes, onOpen }: { title: string; about: string; cards: Card[]; open: Card; playing: string | null; takes: Takes; onOpen: (card: Card) => void }) {
+function Shelf({ title, about, children }: { title: string; about: string; children: ReactNode }) {
   return (
     <section className={css.shelf}>
       <h2>{title}<small>{about}</small></h2>
-      <ul>{cards.map((c) => <StoryCard key={c.id} card={c} open={c.id === open.id} playing={c.id === playing} takes={takes.get(c.id)?.length ?? 0} onOpen={() => onOpen(c)} />)}</ul>
+      <ul>{children}</ul>
     </section>
   );
 }
 
-function StoryCard({ card, open, playing, takes, onOpen }: { card: Card; open: boolean; playing: boolean; takes: number; onOpen: () => void }) {
+interface StoryCardProps {
+  card: Card;
+  open: boolean;
+  playing: boolean;
+  takes: number;
+  /** Its picture in the ad. */
+  shown?: Shown | undefined;
+  /** What takes its place in the ad while it has no picture of its own. */
+  stand?: string;
+  onOpen: () => void;
+}
+
+const OPENING: Moment[] = [{ id: 'opening', seconds: REST }];
+
+/** Every hook opens an ad of its own. */
+function HookCard({ hook, script, ...card }: { hook: AdHook; script: AdScript } & Omit<StoryCardProps, 'shown' | 'stand'>) {
+  const project = useProject((p) => p);
+  const transcripts = useProjectStore((s) => s.transcripts);
+  const { ad, assets, brand } = project;
+  const [opening, aspect] = [script.beats[0], leadingShape(project)];
+  const draft = useMemo(() => openingDraft(project, transcripts, script, hook, aspect), [hook, opening, aspect, assets, brand, ad.product, ad.voice, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
+  return <StoryCard {...card} shown={useFrames(draft, OPENING).get('opening')} stand={opening?.assetId ? "The script's shot" : 'Product photo'} />;
+}
+
+function StoryCard({ card, open, playing, takes, shown, stand = 'Product photo', onOpen }: StoryCardProps) {
   const asset = useProject((p) => (card.assetId ? p.assets[card.assetId] : undefined));
   const waiting = useWaiting(card);
+  const words = card.source === 'text';
   const filmed = (card.source ?? 'footage') === 'footage';
+  const filled = shown && !shown.empty;
   const state = asset ? (takes > 1 && filmed ? plural(takes, 'take') : card.source ? SOURCE_NAMES[card.source] : '')
-    : card.source === 'text' ? 'Text card' : takes && !card.voAssetId ? `${plural(takes, 'take')} found` : 'Shot needed';
+    : words ? 'Text card' : takes && !card.voAssetId ? `${plural(takes, 'take')} found` : filled ? stand : 'Shot needed';
   return (
     <li className={css.card} data-open={open || undefined} data-playing={playing || undefined} data-tone={TONES[card.role]}>
       <button type="button" onClick={onOpen} aria-label={`${card.name}: ${card.vo || card.visual}`}>
         <span className={css.picture}>
-          {asset ? <Thumb asset={asset} at={card.sourceIn} badge={false} className={css.thumb} /> : <span className={css.open}>{card.source === 'text' ? <Type size={16} /> : <Clapperboard size={16} />}<span>{card.source === 'text' ? card.overlay || 'Text card' : card.visual || 'No picture yet'}</span></span>}
-          {card.overlay && asset && <em>{card.overlay}</em>}
+          {filled && shown.url ? <img src={shown.url} alt="" />
+            : asset ? <Thumb asset={asset} at={card.sourceIn} badge={false} className={css.thumb} />
+            : <span className={css.open}>{words ? <Type size={16} /> : <Clapperboard size={16} />}<span>{words ? card.overlay || 'Text card' : card.visual || 'No picture yet'}</span></span>}
           {card.voAssetId && <i aria-label="Has a voice"><Mic size={11} /></i>}
         </span>
         <span className={css.name}><b>{card.name}</b><small>{state}</small></span>

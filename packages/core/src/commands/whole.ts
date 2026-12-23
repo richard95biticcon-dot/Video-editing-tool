@@ -1,17 +1,8 @@
 /** Films shown whole in a frame of another shape, on a blurred copy of themselves: upright ones in a wide video, wide ones in an upright one. */
 import { z } from 'zod';
-import { coverOverflow } from '../reframe';
+import { cutsHard } from '../reframe';
 import type { Asset, Clip, Project, Sequence } from '../types';
 import { command, CommandError } from './define';
-
-/** Less than this share of a picture left is a hard cut: of an upright film in a wide frame it is a third. */
-const ENOUGH = 0.6;
-
-/** How much of a picture is in sight when it fills the frame. */
-export function shareInSight(asset: Pick<Asset, 'width' | 'height'>, frame: Pick<Sequence, 'width' | 'height'>): number {
-  const { x, y } = coverOverflow(asset, frame);
-  return 1 / (x * y);
-}
 
 const pictureOf = ({ assets }: Project, clip: Clip): Asset | undefined => {
   const asset = clip.assetId ? assets[clip.assetId] : undefined;
@@ -24,7 +15,7 @@ const plain = ({ crop, transform, front, surface, inside }: Clip): boolean => tr
 /** What has quite another shape than the frame and is meant to take up all of it. */
 const offShape = (project: Project, frame: Sequence, clip: Clip): Asset | undefined => {
   const asset = plain(clip) ? pictureOf(project, clip) : undefined;
-  return asset && shareInSight(asset, frame) < ENOUGH ? asset : undefined;
+  return asset && cutsHard(asset, frame) ? asset : undefined;
 };
 
 const cutHard = (project: Project, frame: Sequence, clips: readonly Clip[]): Clip[] => clips.filter((c) => c.fit === 'cover' && offShape(project, frame, c));

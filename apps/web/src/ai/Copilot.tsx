@@ -22,7 +22,7 @@ export function Copilot() {
   const topic = useChat((s) => s.items.find((item) => item.type === 'person')?.text);
   const cost = useChat((s) => s.cost);
   const ready = useApp((s) => s.settings?.providers.some((p) => p.id === 'anthropic' && p.hasKey));
-  const { over, target } = useDrop({ kinds: ['video', 'image', 'audio'], onAssets: attach });
+  const { over, target } = useDrop({ kinds: ['video', 'image', 'audio', 'document'], onAssets: attach });
   return (
     <div className={cx(css.copilot, over && css.over)} {...target}>
       {(alone || started) && (

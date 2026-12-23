@@ -2,13 +2,11 @@
 import { ASPECTS, clipEnd, exactFps, placeName, placementsFor, platformsFor, runsAsAd, sequenceDuration, tempoOf, versionsOf, type CommandInput, type Marker, type Sequence } from '@cutroom/core';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
-import { followPeople } from '../../ai/actions';
 import { openCompare } from '../../compare/store';
 import { copyChaptersOf } from '../../export/posts';
 import { clock, plural } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
-import { showError } from '../../state/app';
 import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
@@ -17,7 +15,7 @@ import { addChapter, addMarker, deleteTimeline, markRange } from '../actions';
 import { LiveCameras } from '../cameras/CamerasSection';
 import { CoverSection } from '../cover/CoverSection';
 import { lookAsSet } from '../preview/lookAt';
-import { copyInShape, cutOffIn, cutOffWords, reshape, showWhole } from '../shape';
+import { copyInShape, cutOffIn, cutOffWords, keepInShot, reshape, showWhole } from '../shape';
 import { openTable } from '../table/TableDialog';
 import { updateLabel } from '../versions/update';
 import { openVersions } from '../versions/VersionsDialog';
@@ -29,6 +27,7 @@ import { LikeSection } from './Like';
 import { MARKER_KINDS } from './marks';
 import { NotesSection } from './Notes';
 import { Part, Section, foldAll } from './section';
+import { useWork } from './work';
 
 const live = (key: string, input: CommandInput<'set_sequence'>): void => liveEdit(`sequence ${key}`, [{ name: 'set_sequence', input }]);
 const settled = (): void => {};
@@ -130,13 +129,14 @@ function FrameSection({ seq }: { seq: Sequence }) {
 function CutOffPart({ seq }: { seq: Sequence }) {
   const project = useProject((p) => p);
   const cut = useMemo(() => cutOffIn(project, seq), [project, seq]);
+  const [busy, start] = useWork('jobs.follow');
   if (!cut) return null;
   return (
     <Part words="cut off cropped whole blur blurred background bars sides upright vertical follow people">
       <p className={css.note}>{cutOffWords(cut)}</p>
       <div className={css.actions}>
         <Button size="sm" title="A blurred copy of each shot fills the rest of the frame" onClick={() => showWhole()}>Show them whole</Button>
-        <Button size="sm" title="Moves the picture with whoever is in it" onClick={() => void followPeople().catch(showError)}>Follow people</Button>
+        <Button size="sm" title="Moves the picture with whoever is in it, and with what moves where no face is seen" busy={busy} onClick={() => start(keepInShot)}>Follow people</Button>
       </div>
     </Part>
   );

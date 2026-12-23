@@ -58,6 +58,8 @@ export const CLIP_MENU: Known = {
   'Make the bad seconds again': ['regenerate only part of a clip fix repair glitch artifact morph hand face wrong redo inpaint patch', 'Select one video that is not a still picture first.'],
   'Film a shot up to the next clip': ['generate between two clips in between first and last frame morph bridge connect ai transition match generative', 'Select one video or picture with a clip right behind it first.'],
   'Film on from its last picture': ['longer extend lengthen generative extend continue more footage handles too short last frame', 'Select one video or picture first.'],
+  'Cut out the background': ['remove background transparent see-through cutout matte rotoscope roto magic mask isolate person subject product pet object select', 'Select one video or picture first.'],
+  'Line around a person or thing': ['outline stroke contour border edge sticker cutout silhouette glow neon subject person freeze frame', 'Select one video or picture first.'],
   'Paint beyond the edges': ['outpaint extend expand uncrop widen wider fill the frame black bars reframe vertical landscape generative more of the scene', 'Select one video or picture first.'],
   'Take something out': ['remove object erase eraser inpaint person logo watermark sign cable microphone clean plate content aware fill', 'Select one video or picture first.'],
   'Background sound': ['ambience ambient atmosphere room tone soundscape noise foley nature rain wind street traffic sea crowd cafe loop audio for this picture', 'Select a video, a picture or a nested sequence first.'],
@@ -79,6 +81,7 @@ export const TRACK_MENU: Known = {
   Lock: ['unlock protect', NONE],
   Solo: ['only hear alone', SOUND],
   'Lower under speech': ['duck ducking sidechain music voice', SOUND],
+  'Select all of its clips': ['everything on this track lane row every clip', NONE],
   'Move up': ['order layer above front', NONE],
   'Move down': ['order layer below behind', NONE],
 };

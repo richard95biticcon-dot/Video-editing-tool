@@ -1,5 +1,6 @@
 /** Every clip of a timeline in words, for finding one: the list beside the timeline and the command search. */
 import { allClips, cardTexts, effectDef, look, transitionDef, wordsText, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { speedText } from '../lib/format';
 import { KIND_NAMES } from './inspector/clips';
 import { matches } from './panels/match';
 import { clipLook, displayTracks, type ClipLook } from './timeline/geometry';
@@ -34,7 +35,7 @@ function wordsFor(clip: Clip, track: string, file: string | undefined, nested: S
     KIND_NAMES[clip.kind], track, file, clip.note, ...(clip.card ? cardTexts(clip.card) : []), ...(nested?.scene ? ['scene', ...allClips(nested).map(({ clip: piece }) => piece.text?.text)] : []),
     look(clip.color.lut)?.name, ...clip.effects.map((e) => effectDef(e.type)?.name), clip.transitionIn && `${transitionDef(clip.transitionIn.type)?.name} transition`,
     clip.origin === 'ai' && 'made by AI', !clip.enabled && 'off disabled', clip.assetId && clip.audio.muted && 'muted', clip.reversed && 'reversed', clip.speed === 0 && 'frozen freeze',
-    clip.ramp ? 'speed ramp' : clip.speed !== 0 && clip.speed !== 1 && `speed ${Math.round(clip.speed * 100)}%`,
+    clip.ramp ? 'speed ramp' : clip.speed !== 0 && clip.speed !== 1 && `speed ${speedText(clip.speed)}`,
   ].filter(Boolean).join(' ');
 }
 

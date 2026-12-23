@@ -1,7 +1,8 @@
 /** Files and folders of the project: a list that can hold thousands, chosen from like in any file manager. */
-import { LABEL_COLORS, type Asset, type AssetKind, type SavedSearch } from '@cutroom/core';
+import { isFootage, LABEL_COLORS, type Asset, type AssetKind, type SavedSearch } from '@cutroom/core';
 import { Bookmark, ChevronRight, Columns2, Copy, FileInput, FilePlus2, FileSearch, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Tags, Trash2, Upload, Video, X } from 'lucide-react';
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from 'react';
+import { openDocument } from '../../../documents/store';
 import { findMissing, missingFiles } from '../../../foreign/store';
 import { bytes, clock, cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
@@ -62,8 +63,22 @@ function useShown() {
   return { ...shown, ids, used, binId, allBins: bins, searches: kept, open: open ? searches?.[open] : undefined, counts, total: Object.keys(assets).length, missing: missingFiles(assets).length };
 }
 
+/** Folders that were on screen before. Whoever goes back up from one, or puts files into a new one, stays where they are. */
+const seen = new Set<string>();
+
+/** A whole folder that is brought in would be one small tile in an empty panel. What somebody wants to see lies inside of it. */
+function useArrivals({ bins, searches, assets, deep, counts }: Shown): void {
+  useEffect(() => {
+    const [bin, ...more] = bins;
+    const isNew = bin && !seen.has(bin.id);
+    for (const { id } of bins) seen.add(id);
+    if (isNew && !deep && !more.length && !searches.length && !assets.length && counts.has(bin.id)) openFolder(bin.id);
+  }, [bins, searches, assets, deep, counts]);
+}
+
 export function Library() {
   const shown = useShown();
+  useArrivals(shown);
   return (
     <>
       <Tools shown={shown} />
@@ -87,7 +102,7 @@ function Tools({ shown }: { shown: Shown }) {
     <div className={css.tools}>
       <div className={css.toolRow}>
         <SearchBox label="Search your media" value={query} onChange={(text) => setMedia({ query: text })} />
-        <Popover width={264} align="end" trigger={<Button size="sm" variant="ghost" className={cx(css.square, active > 0 && css.lit)} icon={<ListFilter size={15} />} aria-label={active ? `Filters, ${active} on` : 'Filters'} title="Show only some of it">{active || null}</Button>}>
+        <Popover width={300} align="end" trigger={<Button size="sm" variant="ghost" className={cx(css.square, active > 0 && css.lit)} icon={<ListFilter size={15} />} aria-label={active ? `Filters, ${active} on` : 'Filters'} title="Show only some of it">{active || null}</Button>}>
           <FilterForm filters={filters} />
         </Popover>
         <Keep shown={shown} />
@@ -121,9 +136,10 @@ function Keep({ shown: { deep, open, allBins } }: { shown: Shown }) {
 
 function FilterForm({ filters }: { filters: Filters }) {
   const set = (fields: Partial<Filters>) => setMedia((s) => ({ filters: { ...s.filters, ...fields }, picked: [] }));
+  const papers = filters.kind === 'document' || Object.values(getProject().assets).some((a) => a.kind === 'document');
   return (
     <div className={css.filterForm}>
-      <Segmented label="Kind of file" value={filters.kind ?? 'all'} onChange={(kind) => set({ kind: kind === 'all' ? null : (kind as AssetKind) })} options={[{ value: 'all', label: 'All' }, { value: 'video', label: 'Video' }, { value: 'image', label: 'Pictures' }, { value: 'audio', label: 'Sound' }]} />
+      <Segmented label="Kind of file" value={filters.kind ?? 'all'} onChange={(kind) => set({ kind: kind === 'all' ? null : (kind as AssetKind) })} options={[{ value: 'all', label: 'All' }, { value: 'video', label: 'Video' }, { value: 'image', label: 'Pictures' }, { value: 'audio', label: 'Sound' }, ...(papers ? [{ value: 'document', label: 'Papers' }] : [])]} />
       <Segmented label="Used or not" value={filters.use ?? 'any'} onChange={(use) => set({ use: use === 'any' ? null : (use as 'used') })} options={[{ value: 'any', label: 'Any' }, { value: 'used', label: 'Used' }, { value: 'unused', label: 'Not used yet' }]} />
       <div className={css.chips} role="group" aria-label="What it is">
         {(Object.entries(ROLES) as [keyof typeof ROLES, string][]).map(([role, label]) => <button key={role} type="button" aria-pressed={filters.role === role} onClick={() => set({ role: filters.role === role ? null : role })}>{label}</button>)}
@@ -328,7 +344,7 @@ function usePicking(ids: string[]) {
       setMedia({ picked: [id], lead: id, anchor: id });
       // With the viewer open, clicking through files looks at one after the other.
       const asset = getProject().assets[id];
-      if (source && source !== id && asset?.status === 'ready' && asset.kind !== 'lut' && asset.kind !== 'font') openSource(id);
+      if (source && source !== id && asset?.status === 'ready' && isFootage(asset)) openSource(id);
     }
   }, []);
 }
@@ -359,7 +375,8 @@ function takeKey(combo: string, ids: string[], grid: Grid, page: number, follow:
       else if (picked.length) act.add(picked);
       return true;
     case 'space':
-      if (one && assets[one] && source !== one) openSource(one);
+      if (one && assets[one]?.kind === 'document') openDocument(one);
+      else if (one && assets[one] && source !== one) openSource(one);
       else return controls.key(combo);
       return true;
     case 'mod+up': {
@@ -401,7 +418,7 @@ function Nothing({ total, deep, query, folder }: { total: number; deep: boolean;
       title={folder && total ? `"${folder}" is empty.` : 'Add your footage'}
       actions={<><Button variant="primary" icon={<Upload size={14} />} onClick={() => upload(false)}>Choose files</Button><Button icon={<FolderOpen size={14} />} onClick={() => upload(true)}>A folder</Button><Button icon={<Video size={14} />} onClick={record}>Record</Button></>}
     >
-      {folder && total ? 'Drop files here, or drag media from another folder onto its name.' : 'Drop videos, pictures, sound or whole folders anywhere here. Subtitles, .cube looks and fonts work too.'}
+      {folder && total ? 'Drop files here, or drag media from another folder onto its name.' : 'Drop videos, pictures, sound or whole folders anywhere here. Briefs and scripts, subtitles, .cube looks and fonts work too.'}
     </Empty>
   );
 }

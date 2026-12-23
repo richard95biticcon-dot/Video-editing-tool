@@ -15,6 +15,19 @@ describe('the words on a closing card', () => {
     expect(words(beat(''))).toEqual({ line: '', button: 'Shop now' });
   });
 
+  it('says what there is to buy when the script leaves the line empty', () => {
+    const bottle = { name: 'Halden bottle', price: '$34' };
+    const line = 'Halden bottle\n*$34*';
+    expect(words(beat('get yours'), english, bottle)).toEqual({ line, button: 'Get yours' });
+    expect(words(beat(''), english, bottle)).toEqual({ line, button: 'Shop now' });
+    expect(words(beat('Shop now', { button: 'shop now' }), english, bottle)).toEqual({ line, button: 'shop now' });
+    expect(words(beat('Jetzt kaufen'), german, bottle)).toEqual({ line, button: 'Jetzt kaufen' });
+    expect(words(beat('get yours'), english, { price: '$34' }).line).toBe('*$34*');
+    // What somebody wrote is not added to, and an empty card is one that was wanted so.
+    expect(words(beat('Free returns'), english, bottle).line).toBe('Free returns');
+    expect(words(beat('', { button: '' }), english, bottle)).toEqual({ line: '', button: '' });
+  });
+
   it('asks for nothing twice', () => {
     expect(words(beat('comment GUIDE, check your messages'))).toEqual({ line: 'comment GUIDE, check your messages', button: '' });
   });

@@ -47,8 +47,10 @@ export const SHOT_WORDS: Record<string, string> = {
 
 /** Words that stand in every description and are seen in no picture. */
 const UNSEEN: ReadonlySet<string> = new Set(['next', 'same', 'real', 'really', 'thing', 'something', 'someone', 'somebody', 'nobody', 'way', 'into', 'because']);
+/** What is wrapped up is a gift, whatever a line or a file calls it. */
+const GIFT = /^(?:present|wrapped|wrapping|ribbon|giftbox|giftwrap\w*)$/;
 /** People write "close-up", files are called close_up. */
-const apart = (text: string): string[] => keywords(text.replace(/[_-]+/g, ' ')).filter((word) => !UNSEEN.has(word));
+const apart = (text: string): string[] => [...new Set(keywords(text.replace(/[_-]+/g, ' ')).filter((word) => !UNSEEN.has(word)).map((word) => (GIFT.test(word) ? 'gift' : word)))];
 const read = new WeakMap<Asset, readonly string[]>();
 /** The words that are known about a file, taken apart once for as long as nothing about it changes. */
 function wordsOf(asset: Asset): readonly string[] {
@@ -79,7 +81,7 @@ export const backdropsAtTheEnd = ({ ad, assets }: Pick<Project, 'ad' | 'assets'>
 /** Where in a recording the words of a beat are said best, as the start of the sentence around it. */
 function heard(words: TranscriptWord[], wanted: string[], seconds: number): { at: number; hits: string[] } | null {
   const targets = new Set(wanted);
-  const found = words.flatMap((w, i) => keywords(w.text).filter((k) => targets.has(k)).map((k) => ({ k, i })));
+  const found = words.flatMap((w, i) => apart(w.text).filter((k) => targets.has(k)).map((k) => ({ k, i })));
   let best: { at: number; hits: string[] } | null = null;
   for (const { i } of found) {
     const from = words[i]!.start;
@@ -120,8 +122,10 @@ export function matchFootage(wanted: Wanted, { assets, ad: { product } }: Librar
     const closing = fits && ofProduct && CLOSING.has(wanted.role) ? (role === 'cutout' ? 4 : 0) + (asset.id === pictures[0] ? 1 : 0) : 0;
     // A still in a video ad is fine for the product, and weak everywhere else.
     const still = asset.kind === 'image' && !ofProduct ? 4 : 0;
+    // One word is enough to tell one photo of it from the others, such as the one with the gift box. What it is called is no such word.
+    const told = ofProduct && same.some((k) => !called.includes(k)) ? 1 : 0;
     const short = asset.kind === 'video' && asset.duration < wanted.seconds * 0.7 ? 6 : 0;
-    const score = same.length * 9 + kind.length * 6 + (said ? said.hits.length * 6 : 0) + fits + closing + (asset.kind === 'video' ? 3 : 0) - still - short - (passedOver ? 9 : 0);
+    const score = same.length * 9 + kind.length * 6 + (said ? said.hits.length * 6 : 0) + fits + closing + told + (asset.kind === 'video' ? 3 : 0) - still - short - (passedOver ? 9 : 0);
     if (score < 10) return [];
     const reason = same.length ? `Shows: ${same.slice(0, 3).join(', ')}` : said ? `Says: ${said.hits.slice(0, 3).join(', ')}` : kind.length ? `Looks like: ${shot?.name.toLowerCase() ?? kind[0]}` : { product: ofProduct ? 'Your product' : 'Your product, filmed', cutout: 'Your product, cut out', 'talking-head': 'Someone talking to camera', testimonial: 'A customer talking', broll: 'B-roll', 'screen-recording': 'Screen recording' }[role as string] ?? 'From your library';
     return [{ asset, sourceIn: said ? Math.round(Math.min(said.at, Math.max(0, asset.duration - wanted.seconds)) * 100) / 100 : 0, score, strong: kind.length > 0 || same.length > 1, said: !!said, reason }];
@@ -143,28 +147,67 @@ export function sourceOf({ ai, kind, rights, role }: Pick<Asset, 'ai' | 'kind' |
   return /^(?:pexels|pixabay)\b/i.test(rights?.source ?? '') ? 'stock' : 'footage';
 }
 
+/** The pictures of the product, in the order of its list. */
+export const picturesOf =({ assets, ad: { product } }: Library): Asset[] => product.imageAssetIds.flatMap((id) => (assets[id]?.kind === 'image' && assets[id].status !== 'error' ? [assets[id]] : []));
+
+/** There are pictures of the product, and nothing that moves. */
+export const onlyStills = (library: Library): boolean =>
+  picturesOf(library).length > 0 && !Object.values(library.assets).some((a) => a.kind === 'video' && a.status !== 'error' && a.role !== 'export' && a.role !== 'reference');
+
+/** What there is to choose from for one place: what fits it, then the other pictures of the product, because no shop should have to look for those. */
+export function choicesFor(wanted: Wanted, library: Library, transcripts: Transcripts): Match[] {
+  const found = matchFootage(wanted, library, transcripts);
+  const known = new Set(found.map((m) => m.asset.id));
+  return [...found, ...picturesOf(library).filter((asset) => !known.has(asset.id)).map((asset): Match => ({ asset, sourceIn: 0, score: 0, strong: false, said: false, reason: 'Your product' }))];
+}
+
+/** A place in an ad, with what is seen right before and after it. */
+export interface Place extends Wanted {
+  id: string;
+  /** The picture it has. */
+  assetId?: string | null;
+  /** It has none and wants none, because one is on its way or it is a card with words. */
+  settled?: boolean;
+  beside?: readonly string[];
+}
+
+/** Twice in a row, the same photo looks like a mistake. */
+const IN_A_ROW = 30;
+
 /**
- * One picture for each of these, best matches first over all of them together, so the only close-up goes to the beat that
- * needs it most. A video may be used twice at different moments, a still only where it is the product.
+ * One picture for each place that has none, best matches first over all of them together, so the only close-up goes to the beat that needs it most. A
+ * video may be used twice at different moments, a still only where it is the product. Where there are photos and no film, whatever is left gets
+ * one of the photos, each as seldom as can be.
  */
-export function fillPictures(wanted: (Wanted & { id: string })[], project: Library, transcripts: Transcripts): Filled[] {
-  const open = new Map(wanted.map((w) => [w.id, w]));
-  const used = new Map<string, number>();
+export function fillPictures(places: readonly Place[], project: Library, transcripts: Transcripts): Filled[] {
+  const open = new Map(places.flatMap((p) => (p.assetId || p.settled ? [] : [[p.id, p] as const])));
+  const shown = new Map(places.flatMap((p) => (p.assetId ? [[p.id, p.assetId] as const] : [])));
   const chosen: Filled[] = [];
-  const all = wanted.flatMap((w) => matchFootage(w, project, transcripts).filter((match) => !w.card || match.strong).map((match) => ({ w, match })));
-  const worth = ({ w, match }: { w: Wanted; match: Match }) => match.score - (used.get(match.asset.id) ?? 0) * (match.asset.kind === 'video' && match.asset.duration > w.seconds * 2 ? 6 : 14);
-  while (open.size) {
-    const next = all.filter(({ w }) => open.has(w.id)).sort((a, b) => worth(b) - worth(a))[0];
-    if (!next || worth(next) < 10) break;
-    const { w, match } = next;
-    const source = sourceOf(match.asset);
-    const times = used.get(match.asset.id) ?? 0;
-    used.set(match.asset.id, times + 1);
-    open.delete(w.id);
+  const timesOf = (id: string) => [...shown.values()].filter((other) => other === id).length;
+  const worth = (w: Place, { score, asset: { id, kind, duration, hasAlpha } }: Match) =>
+    score - timesOf(id) * (kind === 'video' && duration > w.seconds * 2 ? 6 : 14) - (kind === 'image' && w.beside?.some((other) => shown.get(other) === id) ? IN_A_ROW : 0) - (hasAlpha && !score ? 1 : 0);
+  const give = (w: Place, match: Match) => {
+    const { asset } = match;
+    const times = timesOf(asset.id);
+    shown.set(w.id, asset.id);
     // The second time, start somewhere else in the same recording.
-    const sourceIn = times && !match.sourceIn && match.asset.kind === 'video' ? Math.round(Math.min(times * w.seconds * 1.2, Math.max(0, match.asset.duration - w.seconds)) * 100) / 100 : match.sourceIn;
-    if (source === 'product' && !PICTURED.has(w.role) && times > 1) continue;
-    chosen.push({ id: w.id, match: { ...match, sourceIn }, source });
+    const sourceIn = times && !match.sourceIn && asset.kind === 'video' ? Math.round(Math.min(times * w.seconds * 1.2, Math.max(0, asset.duration - w.seconds)) * 100) / 100 : match.sourceIn;
+    chosen.push({ id: w.id, match: { ...match, sourceIn }, source: sourceOf(asset) });
+  };
+  const best = (all: readonly { w: Place; match: Match }[]) => all.reduce<{ w: Place; match: Match; worth: number } | null>((so, { w, match }) => {
+    const now = worth(w, match);
+    return so && now <= so.worth ? so : { w, match, worth: now };
+  }, null);
+
+  const stills = onlyStills(project);
+  const all = [...open.values()].flatMap((w) => matchFootage(w, project, transcripts).filter((match) => !w.card || match.strong).map((match) => ({ w, match })));
+  for (;;) {
+    const next = best(all.filter(({ w }) => open.has(w.id)));
+    if (!next || next.worth < 10) break;
+    const { w, match } = next;
+    open.delete(w.id);
+    if (stills || sourceOf(match.asset) !== 'product' || PICTURED.has(w.role) || timesOf(match.asset.id) < 2) give(w, match);
   }
+  if (stills) for (const w of places) if (open.has(w.id) && !w.card && !BEFORE.has(w.role)) give(w, best(choicesFor(w, project, transcripts).map((match) => ({ w, match })))!.match);
   return chosen;
 }

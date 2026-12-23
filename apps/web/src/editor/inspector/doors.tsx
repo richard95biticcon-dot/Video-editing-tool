@@ -1,7 +1,8 @@
 /** The way from where the free means end to what the AI can do with a clip. */
-import type { Capability, Clip } from '@cutroom/core';
+import { cutOutOf, type Asset, type Capability, type Clip } from '@cutroom/core';
 import { Sparkles } from 'lucide-react';
 import { CHANGES, emptyAround, type Change } from '../../ai/beyond';
+import { clickedOut } from '../../ai/cutOut';
 import { canMake, modelsFor } from '../../ai/generate';
 import { isInSound } from '../../ai/outcome';
 import { useApp } from '../../state/app';
@@ -9,8 +10,10 @@ import { getProject, getSequence, select, useProject, useSequence } from '../../
 import { setView } from '../../state/view';
 import { Button, type MenuEntry } from '../../ui';
 import { assetOf } from './clips';
+import { aimFor } from './CutOut';
 import { Actions } from './fields';
 import css from './making.module.css';
+import { lineAround } from './remake';
 import { openSection, Part } from './section';
 
 /** Shows a recording or a picture, and so can be changed like this. */
@@ -29,6 +32,23 @@ function goToForm(clip: Clip, form: string, able: boolean): void {
 }
 export const askChange = (clip: Clip, change: Change): void => goToForm(clip, change, canChange(clip, change));
 
+/** Cutting somebody out, and the line around them that all of the picture keeps. What shows only the cut-out has nothing left to cut, but can have the line at once. */
+function cutOutEntries(clip: Clip, asset: Asset, waits: string | false): MenuEntry[] {
+  const { assets } = getProject();
+  const able = canMake(clip.kind === 'image' ? 'remove-background' : 'remove-video-background');
+  const ask = (goal: 'alone' | 'line') => () => {
+    aimFor(goal);
+    goToForm(clip, 'cutout', able);
+  };
+  const [is, from] = [asset.hasAlpha, cutOutOf(asset, assets)];
+  const not = waits || (!able && NO_KEY);
+  const [alone, line] = [not || (is && !clickedOut(asset, assets) && 'Its background is see-through already.'), is && from ? false : not || (is && 'Nobody knows what it was cut out of.')];
+  return [
+    { label: 'Cut out the background', tone: 'ai', disabled: !!alone, why: alone || undefined, run: ask('alone') },
+    { label: 'Line around a person or thing', tone: 'ai', disabled: !!line, why: line || undefined, run: is ? () => lineAround(clip.id) : ask('line') },
+  ];
+}
+
 /** What the menu of a clip offers. */
 export function changeEntries(clip: Clip): MenuEntry[] {
   const asset = getProject().assets[clip.assetId ?? ''];
@@ -37,7 +57,9 @@ export function changeEntries(clip: Clip): MenuEntry[] {
     label, tone: 'ai', disabled: !!not || !canChange(clip, change), why: not || NO_KEY, run: () => askChange(clip, change),
   });
   const waits = asset.status !== 'ready' && NOT_READY;
-  return [entry('Paint beyond the edges', 'wider', waits || (!emptyAround(clip, asset, getSequence()) && 'It has the shape of its frame already.')), entry('Take something out', 'erase', waits)];
+  return [
+    ...cutOutEntries(clip, asset, waits), entry('Paint beyond the edges', 'wider', waits || (!emptyAround(clip, asset, getSequence()) && 'It has the shape of its frame already.')), entry('Take something out', 'erase', waits),
+  ];
 }
 
 function Door({ clip, change, words, about, children }: { clip: Clip; change: Change; words: string; about: string; children: string }) {

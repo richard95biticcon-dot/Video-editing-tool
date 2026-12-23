@@ -7,7 +7,7 @@ import { role } from './library';
 const MOST = 100;
 
 const filter = z.object({
-  kind: z.enum(['video', 'image', 'audio', 'lut', 'font']).optional(),
+  kind: z.enum(['video', 'image', 'audio', 'lut', 'font', 'document']).optional(),
   role: role.optional(),
   label: z.enum(LABEL_COLORS).optional().describe('The colour a person gave to it.'),
   use: z.enum(['used', 'unused']).optional().describe('On any timeline, or on none.'),

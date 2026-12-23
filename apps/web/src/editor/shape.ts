@@ -1,9 +1,10 @@
 /** Another shape for a timeline, or a copy in one, and the way out for footage that is cut off at its edges then. */
-import { cutOffShots, shareInSight, type CommandInput, type Project, type Sequence } from '@cutroom/core';
+import { allClips, cutOffShots, shareInSight, type CommandInput, type Project, type Sequence } from '@cutroom/core';
 import { followPeople } from '../ai/actions';
 import { plural } from '../lib/format';
-import { showError, toast } from '../state/app';
-import { getProject, getSequence, run } from '../state/project';
+import { toast } from '../state/app';
+import { getProject, getSequence, run, undo } from '../state/project';
+import { startWork } from './inspector/work';
 
 type Aspect = NonNullable<CommandInput<'duplicate_sequence'>['aspect']>;
 
@@ -32,10 +33,24 @@ export function showWhole(on = getSequence().id): void {
   if (done) toast(`${done.output.clipIds.length === 1 ? 'One shot is' : `${done.output.clipIds.length} shots are`} shown whole.`, { tone: 'ok', detail: 'A blurred copy fills the rest of the frame. "Fill" under Position and size takes one back.' });
 }
 
+/** How the pictures of the films lie in the frame. */
+const lying = (seq: Sequence): string[] => allClips(seq).flatMap(({ clip }) => (clip.kind === 'video' ? JSON.stringify([clip.id, clip.transform, clip.keyframes]) : []));
+
+/** Those shots with their people in the frame, or with what moves where no face is seen. To look for them takes a while, so it says when it is done. */
+export async function keepInShot(signal?: AbortSignal): Promise<void> {
+  const before = getSequence();
+  const was = new Set(lying(before));
+  if (!(await followPeople({}, signal ? { signal } : {}))) return;
+  const moved = lying(getProject().sequences[before.id] ?? before).filter((way) => !was.has(way)).length;
+  const detail = 'The frame goes with faces, and where none is seen with what moves.';
+  if (!moved) toast('No shot had to move.', { tone: 'ok', detail });
+  else toast(moved === 1 ? 'One shot shows another part of its picture now.' : `${moved} shots show another part of their picture now.`, { tone: 'ok', detail, action: { label: 'Undo', run: undo } });
+}
+
 function tell(title: string, otherwise: string): void {
   const seq = getSequence();
   const cut = cutOffIn(getProject(), seq);
-  const action = cut?.tall ? { label: 'Show them whole', run: () => showWhole(seq.id) } : { label: 'Follow people', run: () => void followPeople().catch(showError) };
+  const action = cut?.tall ? { label: 'Show them whole', run: () => showWhole(seq.id) } : { label: 'Follow people', run: () => startWork('jobs.follow', keepInShot) };
   toast(title, { tone: 'ok', detail: cut ? `${cutOffWords(cut)} ${otherwise}` : otherwise, life: 14_000, ...(filmed(seq) ? { action } : {}) });
 }
 const filmed = (seq: Sequence): boolean => seq.tracks.some((t) => t.clips.some((c) => c.kind === 'video' && c.assetId));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultTransform, makeAsset } from '../defaults';
-import { cutOffShots, shareInSight } from './whole';
+import { shareInSight } from '../reframe';
+import { cutOffShots } from './whole';
 import { Editor } from './testing';
 
 /** An upright film, a wide one, another stretch of the first and a square picture, in an upright video. */

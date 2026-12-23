@@ -7,7 +7,7 @@ import { creditOf, creditText, wantsCredit } from './credits';
 import { listed, quote } from './say';
 import { disclosure, usedMedia } from './rules/rights';
 
-const KIND: Record<Asset['kind'], string> = { video: 'video', image: 'picture', audio: 'sound', lut: 'look', font: 'font' };
+const KIND: Record<Asset['kind'], string> = { video: 'video', image: 'picture', audio: 'sound', lut: 'look', font: 'font', document: 'document' };
 
 const times = (c: Context, uses: Use[]): string => listed([...uses].sort((a, b) => a.at - b.at).map((u) => `${clock(c.seconds(u.at))} to ${clock(c.seconds(Math.min(c.end, u.at + u.outer.duration)))}`), 6);
 

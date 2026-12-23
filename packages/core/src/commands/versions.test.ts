@@ -266,12 +266,12 @@ describe('the same ad in another shape', () => {
     e.run('update_versions', { to: [square1], part: 'all' });
     const after = seq(square1);
     expect(after).toMatchObject({ id: square1, name: 'Square for the feed', width: 1080, height: 1080, variant: before.variant, posts: before.posts, createdAt: before.createdAt });
-    expect(on(square1, 'overlay').map((c) => c.text!.text)).toEqual(['First', 'Three drops', 'Shop now']);
+    expect(after.tracks.flatMap((t) => t.clips.flatMap((c) => c.text?.text ?? []))).toEqual(['First', 'Three drops', 'Serum', 'Shop now']);
     expect(e.project.ad.variants.filter((v) => v.sequenceId === square1)).toHaveLength(1);
     expect(undo(e.project, e.history)!.project.sequences[square1]).toEqual(before);
   });
 
-  it('does not put a title back on a face that somebody has moved it off in this shape', () => {
+  it('keeps a title off a face that it would lie on in this shape, and where somebody has put it instead', () => {
     const e = new Editor();
     const samples = Array.from({ length: 51 }, () => [{ x: 0.5, y: 0.5, w: 0.5, h: 0.3 }]);
     e.project = { ...e.project, assets: { ...e.project.assets, ast_me: makeAsset({ id: 'ast_me', kind: 'video', name: 'Me', duration: 10, width: 1080, height: 1920, fps: 30, faces: { interval: 0.2, samples } }) } };
@@ -282,7 +282,7 @@ describe('the same ad in another shape', () => {
     const { sequenceId: square } = e.run<{ sequenceId: string }>('duplicate_sequence', { aspect: '1:1' });
     const title = () => e.project.sequences[square]!.tracks.flatMap((t) => t.clips).find((c) => c.text)!;
     const hides = () => coveredBy(e.project, e.project.sequences[square]!, title(), ['face']).share;
-    expect(hides()).toBeGreaterThan(0.3);
+    expect(hides()).toBe(0);
     e.run('set_clip', { clipIds: [title().id], y: -0.4 });
     e.run('activate_sequence', { sequenceId: tall });
     const again = () => e.run('update_versions', { to: [square], part: 'all' });

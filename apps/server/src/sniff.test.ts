@@ -7,19 +7,19 @@ import { tempDir } from './testing';
 
 const dir = tempDir('sniff');
 let count = 0;
-/** What is said about a file with these bytes. */
-const said = async (bytes: Buffer | string): Promise<string> => {
+/** What is said about a file with these bytes, for somebody who calls it that. */
+const said = async (bytes: Buffer | string, name = ''): Promise<string> => {
   const path = join(dir, `${count++}`);
   writeFileSync(path, bytes);
-  return sniff(path).then(({ type }) => type, (error) => `${error.message} ${error.hint}`);
+  return sniff(path, name).then((found) => (found.type === 'document' ? `${found.type} ${found.ext}` : found.type), (error) => `${error.message} ${error.hint}`);
 };
 
 /** A ZIP archive that is not packed, as Figma writes them. */
-function zip(names: string[]): Buffer {
+function zip(names: string[], bodies: Record<string, string> = {}): Buffer {
   const [files, list]: [Buffer[], Buffer[]] = [[], []];
   let at = 0;
   for (const name of names) {
-    const body = Buffer.from(`Content of ${name}`);
+    const body = Buffer.from(bodies[name] ?? `Content of ${name}`);
     const facts = Buffer.alloc(26);
     facts.writeUInt16LE(20, 0);
     facts.writeUInt32LE(crc32(body), 10);
@@ -67,6 +67,38 @@ describe('the own file of a drawing program', () => {
     lying.writeUInt32LE(0xffffffff, lying.length - 10);
     lying.writeUInt32LE(0xffffffff, lying.length - 6);
     expect(await said(lying)).toContain('ZIP archive');
+  });
+});
+
+describe('a document', () => {
+  it('is known by what is in it, whatever it is called', async () => {
+    expect(await said('%PDF-1.7\n1 0 obj', 'Brief')).toBe('document pdf');
+    expect(await said(zip(['[Content_Types].xml', 'word/document.xml']), 'brief.docx')).toBe('document docx');
+    expect(await said(zip(['ppt/slides/slide1.xml', 'ppt/presentation.xml']), 'guide')).toBe('document pptx');
+    expect(await said(zip(['xl/workbook.xml']), 'table.zip')).toBe('document xlsx');
+    expect(await said(zip(['mimetype', 'content.xml'], { mimetype: 'application/vnd.oasis.opendocument.text' }), 'brief.odt')).toBe('document odt');
+    expect(await said('{\\rtf1\\ansi Hello}', 'notes.rtf')).toBe('document rtf');
+    // Laid out in Illustrator, and saved to be read.
+    expect(await said('%PDF-1.6\n<xmp:CreatorTool>Adobe Illustrator 29.1</xmp:CreatorTool>', 'guide.pdf')).toBe('document pdf');
+  });
+
+  it('that is plain text is one only when it is called so', async () => {
+    expect(await said('Remember the milk', 'notes.TXT')).toBe('document txt');
+    expect(await said('Name,Text\nMia,Hot', 'reviews.csv')).toBe('document csv');
+    expect(await said('Remember the milk', 'CLIPINF.BIM')).toMatch(/^This is a text file/);
+    expect(await said('1\n00:00:00,000 --> 00:00:01,000\nHi\n', 'talk.txt')).toBe('subtitles');
+  });
+
+  it('is not taken from a service that was asked for something else', async () => {
+    expect(await said(zip(['word/document.xml']))).toMatch(/^This is a ZIP archive or an office document/);
+    expect(await said('Name,Text')).toMatch(/^This is a text file/);
+  });
+
+  it('that cannot be read here says what to save it as', async () => {
+    expect(await said(Buffer.from('\xd0\xcf\x11\xe0\xa1\xb1', 'latin1'), 'plan.docx')).toMatch(/protected with a password.+take the password off/);
+    expect(await said(Buffer.from('\xd0\xcf\x11\xe0\xa1\xb1', 'latin1'), 'plan.doc')).toMatch(/of the old kind.+\.docx/);
+    expect(await said(zip(['Index/Document.iwa', 'preview.jpg']), 'plan.pages')).toMatch(/Pages, Keynote or Numbers.+Export To/);
+    expect(await said('{"url":"https://docs.google.com/open?id=1"}', 'plan.gdoc')).toMatch(/only a link.+Download/);
   });
 });
 

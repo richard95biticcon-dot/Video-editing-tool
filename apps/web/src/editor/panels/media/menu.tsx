@@ -1,9 +1,10 @@
 /** The menu of whatever is selected in the library. */
-import { LABEL_COLORS, soundRole, type Asset, type AssetRole, type Bin } from '@cutroom/core';
+import { isFootage, LABEL_COLORS, soundRole, type Asset, type AssetRole, type Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Music, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, BookOpenText, Clapperboard, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Music, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
+import { giveToCopilot, openDocument } from '../../../documents/store';
 import { findMissing } from '../../../foreign/store';
 import { placeBoth } from '../../../record';
 import { getProject, useProjectStore } from '../../../state/project';
@@ -81,6 +82,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
   const visual = files.filter((a) => (a.kind === 'video' || a.kind === 'image') && a.status === 'ready');
   const heard = files.filter((a) => a.hasAudio && a.status === 'ready');
   const pictures = files.filter((a) => a.kind === 'image' && a.status === 'ready');
+  const papers = files.filter((a) => a.kind === 'document' && a.status === 'ready');
   const selected = useProjectStore.getState().selection.length > 0;
   const hasModel = (kind: string) => modelsFor(kind === 'image' ? 'upscale-image' : 'upscale-video').length > 0;
   const place = files.some(act.canPlace);
@@ -94,6 +96,8 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     lost.some((a) => a.status === 'error') && { label: 'Try again', icon: <RefreshCw size={14} />, run: () => act.retry(lost.filter((a) => a.status === 'error').map((a) => a.id)) },
     single && lost.length > 0 && { label: 'Use another file instead…', icon: <Unplug size={14} />, run: () => act.relink(single) },
     lost.length > 0 && 'line',
+    single?.kind === 'document' && single.status === 'ready' && { label: 'Read it', icon: <BookOpenText size={14} />, shortcut: 'enter', run: () => openDocument(single.id) },
+    papers.length > 0 && { label: papers.length > 1 ? `Give ${papers.length} documents to the copilot` : 'Give it to the copilot', icon: <Sparkles size={14} />, tone: 'ai', run: () => giveToCopilot(papers.map((a) => a.id)) },
     place && { label: 'Add at the playhead', icon: <Plus size={14} />, ...(folders.length ? {} : { shortcut: 'enter' }), run: () => act.add(ids) },
     place && { label: 'Insert and push later clips', icon: <ArrowRightToLine size={14} />, run: () => act.add(ids, 'insert') },
     place && { label: 'Overwrite what is there', icon: <Replace size={14} />, run: () => act.add(ids, 'overwrite') },
@@ -108,7 +112,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     single?.scenes && single.scenes.length > 0 && { label: `Add shot by shot (${single.scenes.length + 1})`, icon: <Scissors size={14} />, run: () => act.addShots(single) },
     single && act.canPlace(single) && { label: selected ? 'Replace the selected clip' : 'Replace the selected clip (select one first)', icon: <Film size={14} />, disabled: !selected, run: () => void replaceWith(useProjectStore.getState().selection, single.id) },
     single?.kind === 'lut' && { label: 'Use on the selected clips', icon: <Plus size={14} />, run: () => act.add(ids) },
-    single && single.status === 'ready' && single.kind !== 'lut' && single.kind !== 'font' && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
+    single && single.status === 'ready' && isFootage(single) && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
     fileTakes(files),
     single?.kind === 'video' && single.status === 'ready' && { label: 'Make this timeline like it…', icon: <GitCompareArrows size={14} />, run: () => openLike(single.id) },
     single?.kind === 'video' && single.status === 'ready' && getProject().kind === 'ad' && { label: 'Write a script built like it…', icon: <FileText size={14} />, run: () => writeLike(single.id) },

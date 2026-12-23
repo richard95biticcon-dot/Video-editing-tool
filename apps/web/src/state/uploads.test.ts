@@ -79,6 +79,28 @@ it('leaves a way back to the words a recording had, and to what was corrected in
   expect(useProjectStore.getState().project!.fixes).toEqual(fixes);
 });
 
+const TEXT = 'This is a text file, not media.';
+const CUT_OFF = 'This recording is incomplete: its index is missing. Copy the file again.';
+/** The server leaves these out and takes everything else. */
+const leaves = (reasons: Record<string, string>) => vi.spyOn(api, 'upload').mockImplementation((_, __, name) => Promise.resolve(reasons[name] ? { assets: [], bins: [], skipped: [{ name, reason: reasons[name] }] } : arrived(name)));
+const said = () => useApp.getState().toasts.map((t) => [t.tone, t.title, t.detail]);
+
+it('says why a film could not be used, apart from the notes that lay beside it', async () => {
+  leaves({ 'IMG_2044.MOV': CUT_OFF, 'notes.txt': TEXT, 'plan.md': TEXT });
+  expect(await importFiles(['IMG_2041.MOV', 'IMG_2044.MOV', 'notes.txt', 'plan.md'].map(file))).toHaveLength(1);
+  expect(said()).toEqual([['info', '2 files left out.', `notes.txt and plan.md. ${TEXT}`], ['error', '"IMG_2044.MOV" was left out.', CUT_OFF]]);
+});
+
+it('does not say the same thing for every file, nor more than a person can read', async () => {
+  const names = Array.from({ length: 7 }, (_, i) => `IMG_${i + 1}.MOV`);
+  leaves({ ...Object.fromEntries(names.map((name) => [name, CUT_OFF])), 'a.pdf': 'A PDF.', 'b.zip': 'An archive.', 'c.fig': 'A Figma file.', 'd.txt': TEXT });
+  await importFiles([...names, 'a.pdf', 'b.zip', 'c.fig', 'd.txt'].map(file));
+  expect(said()).toEqual([
+    ['info', '2 files left out.', 'c.fig and d.txt.'], ['info', '"a.pdf" was left out.', 'A PDF.'], ['info', '"b.zip" was left out.', 'An archive.'],
+    ['error', '7 files left out.', `IMG_1.MOV, IMG_2.MOV, IMG_3.MOV, IMG_4.MOV and 3 more. ${CUT_OFF}`],
+  ]);
+});
+
 it('lets nobody wait for a file that was given up', async () => {
   vi.spyOn(api, 'upload').mockRejectedValue(offline());
   const made = importFiles([file('take.webm')]);

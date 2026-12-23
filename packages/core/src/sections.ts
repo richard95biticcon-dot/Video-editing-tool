@@ -123,7 +123,7 @@ const rowsBetween = (seq: Sequence, from: number, to: number): Row[] => visibleT
 const showsSound = (clip: Clip): boolean => clip.card?.template === 'wave';
 /** Takes more than one go to draw. */
 const isRich = (clip: Clip): boolean =>
-  clip.kind === 'sequence' || clip.kind === 'adjustment' || !!clip.card || clip.effects.some((e) => e.enabled) || clip.key.enabled || clip.backdrop.type === 'blur' || !!clip.inside || !!clip.surface || clip.blend !== 'normal';
+  clip.kind === 'sequence' || clip.kind === 'adjustment' || !!clip.card || clip.effects.some((e) => e.enabled) || clip.key.enabled || clip.backdrop.type === 'blur' || clip.backdrop.type === 'edges' || !!clip.inside || !!clip.surface || clip.blend !== 'normal';
 
 /** Everything that a sound wave between two frames is drawn from. */
 function heardAround(project: Project, seq: Sequence, from: number, to: number): unknown[] {
@@ -174,6 +174,9 @@ function pictureOf(project: Project, seq: Sequence, from: number, to: number, ou
     rows.some((row) => row.clips.some(showsSound)) ? heardAround(project, seq, from, to) : '',
   ];
 }
+
+/** Of what the picture at one frame is drawn. The same key, the same picture, also at another time and in another timeline. */
+export const frameKey = (project: Project, seq: Sequence, frame: number): string => digest(JSON.stringify(pictureOf(project, seq, frame, frame + 1)));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Where it is cut

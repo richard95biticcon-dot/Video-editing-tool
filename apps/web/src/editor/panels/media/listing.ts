@@ -2,7 +2,7 @@
 import { LABEL_COLORS, byFilming, cardPictures, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type LabelColor, type MediaFilter, type Project, type SavedSearch } from '@cutroom/core';
 import { matches } from '../match';
 
-export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font' };
+export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font', document: 'Document' };
 export const ROLES: Record<AssetRole, string> = {
   'talking-head': 'Talking to camera', broll: 'B-roll', product: 'Product', testimonial: 'Testimonial', 'screen-recording': 'Screen recording', voiceover: 'Voiceover',
   music: 'Music', sfx: 'Sound effect', logo: 'Logo', cutout: 'Cutout', reference: 'Reference', export: 'Export',

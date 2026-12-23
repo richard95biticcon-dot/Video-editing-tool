@@ -5,7 +5,7 @@ import { describeLibrary, describeSequence, describeSpoken } from './describe';
 import { decodePeaks, encodePeaks } from './peaks';
 import { subtitleCues } from './subtitleLines';
 import { parseSubtitles, toSrt, toVtt } from './subtitles';
-import { parseTimecode, secondsToFrames, timecode, framesToSeconds, floorFrame } from './time';
+import { parseTimecode, secondsToFrames, slowestTrue, timecode, framesToSeconds, floorFrame } from './time';
 import { writeTimeline } from './timelines/write';
 import type { Project, Transcripts } from './index';
 
@@ -38,6 +38,10 @@ describe('time', () => {
     expect(parseTimecode('soon', 30)).toBeNull();
     expect(timecode(108_004, 30)).toBe('01:00:00:04');
   });
+  it('knows how slow a film can go before a picture has to stand still', () => {
+    expect([[240, 30], [120, 24], [60, 30], [59.94, 29.97]].map(([film, fps]) => slowestTrue(film!, fps!))).toEqual([0.125, 0.2, 0.5, expect.closeTo(0.5)]);
+    expect([[30, 30], [30, 29.97], [24, 30], [0, 30]].map(([film, fps]) => slowestTrue(film!, fps!))).toEqual([1, 1, 1, 1]);
+  });
 });
 
 describe('what the AI reads', () => {
@@ -49,6 +53,7 @@ describe('what the AI reads', () => {
     expect(text).toContain('"Big *claim*"');
     expect(text).toContain('style punch');
     expect(describeLibrary(project, { query: 'founder' })).toContain('ast_talk');
+    expect(describeLibrary({ ...project, assets: { ast_surf: makeAsset({ id: 'ast_surf', kind: 'video', name: 'surf.mov', duration: 4, fps: 240 }) } })).toContain('4s, 240fps, so it can be slowed down');
     const trip = { ...project, assets: { ...project.assets, ast_late: makeAsset({ id: 'ast_late', name: 'dinner.mp4', kind: 'video', createdAt: 1, filmedAt: '2026-12-12T20:40:10' }), ast_early: makeAsset({ id: 'ast_early', name: 'harbour.mp4', kind: 'video', createdAt: 2, filmedAt: '2026-12-12T08:05:00' }) } };
     expect(describeLibrary(trip, { order: 'filmed' }).match(/ast_\w+/g)!.slice(0, 2)).toEqual(['ast_early', 'ast_late']);
     expect(describeLibrary(trip, { query: 'dinner' })).toContain('filmed 2026-12-12 20:40');

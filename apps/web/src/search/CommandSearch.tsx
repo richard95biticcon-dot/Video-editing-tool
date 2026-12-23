@@ -55,7 +55,7 @@ export function CommandSearch({ mode }: { mode: Mode }) {
 }
 
 function Finder({ mode, onPick }: { mode: Mode; onPick: (entry: Entry) => void }) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => useCommandSearch.getState().query);
   const [at, setAt] = useState(0);
   const list = useRef<HTMLDivElement>(null);
   const id = useId();

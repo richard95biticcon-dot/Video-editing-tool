@@ -7,7 +7,7 @@ import { pictureOnCanvas, spotOnCanvas } from './picture';
 import { captionBand } from './safe';
 import { exactFps } from './time';
 import { clipEnd, sourceTimeAt } from './timeline';
-import type { Area, Clip, FaceTrack, Project, Sequence, Track } from './types';
+import type { Area, Asset, Clip, FaceTrack, Project, Sequence, Track } from './types';
 
 type Media = Pick<Project, 'assets' | 'sequences'>;
 
@@ -105,6 +105,17 @@ export function shownPart(project: Media, seq: Sequence, clip: Clip): Box | null
   return common(upright(spotOnCanvas(map, { x: part.x + part.width / 2, y: part.y + part.height / 2, width: part.width, height: part.height, turn: 0 })), upright(box));
 }
 
+/** The photo that fills the frame behind everything else then, if there is one. */
+export function photoBehind(project: Media, seq: Sequence, frame: number): { clip: Clip; asset: Asset } | null {
+  const all: Box = { cx: seq.width / 2, cy: seq.height / 2, width: seq.width, height: seq.height, rotation: 0 };
+  const back = layersAt(seq, frame).find(({ clip }) => {
+    const box = hides(clip, project.assets) ? roughBox(project, seq, clip) : null;
+    return !!box && box.width * box.height > 0.97 * all.width * all.height && overlap(box, all) > 0.97;
+  })?.clip;
+  const asset = back?.kind === 'image' ? project.assets[back.assetId ?? ''] : undefined;
+  return back && asset ? { clip: clipAtFrame(back, frame - back.start), asset } : null;
+}
+
 export type Kind = 'face' | 'hair' | 'product' | 'logo' | 'words' | 'captions';
 /** What nothing should lie on. Hair is no fault, there are only better places. */
 export const SEEN: readonly Kind[] = ['face', 'product', 'logo', 'words', 'captions'];
@@ -154,10 +165,12 @@ export interface Moment {
   size: Size;
   /** For how long. */
   weight: number;
+  /** How much a box hides of what the picture behind everything shows, from 0. */
+  hides?: ((box: Box) => number) | undefined;
 }
 
 /** How much a step away from the wish has to be worth: moved by the whole height of the frame, it is as bad as covering a face for this much of the time. */
-const AWAY = 0.3;
+export const AWAY = 0.3;
 /** What is placed keeps at least this far from everything else, as a part of the frame's height. */
 export const AIR = 0.008;
 /** The frame is tried in this many steps from top to bottom. */
@@ -166,13 +179,16 @@ const STEPS = 200;
 /** Of all the time there is, how much is spent on top of something, 0 to 1. */
 export function covering(moments: readonly Moment[], cx: number, cy: number): number {
   const all = moments.reduce((sum, m) => sum + m.weight, 0);
-  const bad = ({ things, size }: Moment) => Math.min(1, things.reduce((sum, { what, box }) => sum + WORTH[what] * overlap(box, { cx, cy, ...size, rotation: 0 }), 0));
+  const bad = ({ things, size, hides: hidden }: Moment) => {
+    const box: Box = { cx, cy, ...size, rotation: 0 };
+    return Math.min(1, things.reduce((sum, thing) => sum + WORTH[thing.what] * overlap(thing.box, box), hidden?.(box) ?? 0));
+  };
   return all ? moments.reduce((sum, m) => sum + m.weight * bad(m), 0) / all : 0;
 }
 
 /** The height at which something covers as little as possible for as short as possible. The wish wins where nothing is in the way. Pixels of the frame. */
 export function freeHeight(moments: readonly Moment[], { wish, from, to, cx }: { wish: number; from: number; to: number; cx: number }, frame: Size): number {
-  if (!moments.some((m) => m.things.length)) return wish;
+  if (!moments.some((m) => m.things.length || m.hides)) return wish;
   const step = frame.height / STEPS;
   const tried = [wish, ...Array.from({ length: Math.max(1, Math.floor((to - from) / step) + 1) }, (_, i) => from + i * step), to];
   const cost = (cy: number) => covering(moments, cx, cy) + (AWAY * Math.abs(cy - wish)) / frame.height;

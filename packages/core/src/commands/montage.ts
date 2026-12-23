@@ -2,16 +2,21 @@
 import { z } from 'zod';
 import { backgroundLevel } from '../ambience';
 import { isKeptClosed, mainTrack } from '../closed';
+import { scenesOf } from '../floor';
 import { MONTAGE_PACES, planMontage, pulsesOn } from '../montage';
+import { cutsHard } from '../reframe';
 import { clearRange, clipEnd, handles, insertClip, isFree, removeClip, trimTail, withPartners } from '../timeline';
-import type { Asset, Track } from '../types';
+import type { Asset, Clip, Track } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { clipFromAsset, putClip, sourceRange } from './edit';
+import { follow } from './framing';
 import { endMusicAt, storyEnd } from './repair';
 import { at } from './schemas';
 
 /** Seconds between the end of the picture and the music in which the first shot simply begins earlier. After longer, somebody left that gap on purpose. */
 const HOLE = 1;
+/** Seconds that a photo needs to be crossed. In less a pan shows hardly more than its middle. */
+const CROSS = 1.5;
 
 export const montageCommands = [
   command({
@@ -61,8 +66,8 @@ export const montageCommands = [
         const frames = cut.end - cut.start;
         const clip = clipFromAsset(ctx, asset, cut.start, { from: cut.from, seconds: ctx.seconds(frames) });
         Object.assign(clip, { duration: frames, speed: cut.speed });
-        if (asset.kind === 'image') clip.motionLoop = { id: i % 2 ? 'pull-out' : 'push-in', duration: frames, strength: 1 };
-        else if (input.sound === 'off') clip.audio.muted = true;
+        frameShot(ctx, clip, asset, i % 2 === 1);
+        if (input.sound === 'off') clip.audio.muted = asset.kind === 'video';
         else if (asset.hasAudio) {
           clip.audio.volume = backgroundLevel(ctx.project, ctx.seq, asset, clip);
           // Sounds of two places would click where they meet.
@@ -81,6 +86,17 @@ export const montageCommands = [
     },
   }),
 ];
+
+/** What a shot shows of a picture that is wider or taller than the frame: people or what moves in a film, and a photo from one side to the other. */
+function frameShot(ctx: CommandContext, clip: Clip, asset: Asset, other: boolean): void {
+  if (asset.kind === 'video') {
+    if (clip.fit === 'cover' && !asset.loops) follow(clip, asset, ctx.seq, scenesOf([clip], asset, ctx.fps), 1);
+    return;
+  }
+  const crosses = clip.fit === 'cover' && clip.duration >= ctx.frames(CROSS) && cutsHard(asset, ctx.seq);
+  const [one, two] = !crosses ? ['push-in', 'pull-out'] : asset.width > asset.height ? ['pan-right', 'pan-left'] : ['tilt-up', 'tilt-down'];
+  clip.motionLoop = { id: (other ? two : one)!, duration: clip.duration, strength: 1 };
+}
 
 function seenIn(ctx: CommandContext, assetId: string): Asset {
   const asset = ctx.asset(assetId);

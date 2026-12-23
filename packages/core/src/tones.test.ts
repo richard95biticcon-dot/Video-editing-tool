@@ -48,4 +48,27 @@ describe('the look of a picture', () => {
     const cut = tonesOf(paint(160, 200, (x, y) => (bottle(x, y) ? BLACK : NONE)));
     expect(tonesIn(cut, { x: 0, y: 0, width: 1, height: 0.1 })).toEqual({ shares: {}, busy: 0, open: 1 });
   });
+
+  it('knows where one looks first', () => {
+    const within = (x: number, y: number, [left, top, right, bottom]: readonly [number, number, number, number]) => x >= left && x < right && y >= top && y < bottom;
+    // A burning candle with a label on a table in a dark room, and lights far behind it.
+    const { subject, main } = tonesOf(paint(240, 160, (x, y): Rgba => {
+      if (within(x, y, [138, 90, 182, 130])) return (y >> 2) % 3 && x % 4 < 3 ? [240, 232, 214, 255] : [190, 180, 160, 255];
+      if (within(x, y, [130, 70, 190, 140])) return [150, 75, 30, 255];
+      if (within(x, y, [156, 52, 164, 66])) return [250, 190, 80, 255];
+      if (y > 120) return [80, 48, 32, 255];
+      const light = 60 * Math.exp(-((x - 40) ** 2 + (y - 40) ** 2) / 500);
+      return [34 + light, 26 + light * 0.8, 24 + light * 0.4, 255];
+    }));
+    expect(subject).toBeUndefined();
+    // The label is what is sharpest. The jar and the flame belong to it, the lights do not.
+    expect(main!.x).toBeCloseTo(130 / 240, 1);
+    expect(main!.x + main!.width).toBeCloseTo(190 / 240, 1);
+    expect(main!.y).toBeCloseTo(52 / 160, 1);
+    expect(main!.y + main!.height).toBeCloseTo(140 / 160, 1);
+    // Where nothing is sharp, or everything, there is no such part.
+    expect(tonesOf(paint(160, 200, (_, y) => [y, y, y, 255])).main!.width).toBeGreaterThan(0.7);
+    expect(tonesOf(paint(160, 160, () => CREAM)).main).toEqual({ x: 0, y: 0, width: 1, height: 1 });
+    expect(tonesOf(paint(160, 200, (x, y) => (bottle(x, y) ? BLACK : CREAM))).main).toBeUndefined();
+  });
 });

@@ -1,6 +1,8 @@
 import type { AssetKind, AssetRole } from '@cutroom/core';
 import { useState, type DragEvent } from 'react';
 import { dragged, hasFiles } from '../lib/drag';
+import { list } from '../lib/format';
+import { toast } from '../state/app';
 import { getProject } from '../state/project';
 import { filesFromDrop, importFiles, reportImport } from '../state/uploads';
 
@@ -15,6 +17,8 @@ export interface DropOptions {
   wordsFor?: string | undefined;
   disabled?: boolean;
 }
+
+const NAMES: Record<AssetKind, string> = { video: 'videos', image: 'pictures', audio: 'sound', lut: 'colour tables', font: 'fonts', document: 'documents' };
 
 /** Makes an element take media dragged from the library and files or folders dragged from the computer. */
 export function useDrop({ kinds, onAssets, role, binId, wordsFor, disabled }: DropOptions) {
@@ -52,6 +56,7 @@ export function useDrop({ kinds, onAssets, role, binId, wordsFor, disabled }: Dr
         .then((assets) => {
           const ids = fitting(assets.map((a) => a.id));
           if (ids.length) onAssets(ids);
+          else if (assets.length) toast(assets.length > 1 ? 'None of these files can be used here.' : `"${assets[0]!.name}" cannot be used here.`, { detail: `${assets.length > 1 ? 'They are' : 'It is'} in your library now. This place takes ${list(kinds.map((kind) => NAMES[kind]))}.` });
         })
         .catch(reportImport);
     },

@@ -35,6 +35,15 @@ it('nor a finished file into one that is still being read', async () => {
   await expect(whenUsable('ast_1')).resolves.toMatchObject({ duration: 4 });
 });
 
+it('waits for a font and a document only until they are there: they have no length', async () => {
+  const early = makeAsset({ id: 'ast_1', kind: 'document', name: 'brief.docx', status: 'processing' });
+  useProjectStore.setState({ status: 'ready', project: makeProject('Test', 'ad', { assets: { ast_1: early, ast_2: { ...early, id: 'ast_2', kind: 'font', status: 'ready' } } }), history: emptyHistory() });
+  await expect(whenUsable('ast_2')).resolves.toMatchObject({ kind: 'font' });
+  const waited = whenUsable('ast_1');
+  mergeAsset({ ...early, status: 'ready' });
+  await expect(waited).resolves.toMatchObject({ name: 'brief.docx' });
+});
+
 it('leaves nothing behind of work that was called off, unless it had come to something', async () => {
   const early = makeAsset({ id: 'ast_1', kind: 'video', name: 'Less noise', status: 'processing', duration: 0 });
   const begin = () => {

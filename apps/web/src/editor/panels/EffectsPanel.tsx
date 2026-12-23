@@ -1,5 +1,6 @@
-import { Sparkles } from 'lucide-react';
+import { Search, Sparkles } from 'lucide-react';
 import { useDeferredValue } from 'react';
+import { searchFor } from '../../search/store';
 import { useFindsYours, YourEffects, YourLooks } from '../../shelf';
 import { askCopilot } from '../../state/view';
 import { Button, Empty } from '../../ui';
@@ -43,8 +44,11 @@ function Found(shown: ShownProps) {
   if (findsAnything(shown.query, useOwnLooks()) || yours) return <><YourLooks {...shown} /><YourEffects {...shown} /><Looks {...shown} /><EffectCards {...shown} /><Moves {...shown} /></>;
   const ask = () => askCopilot(`Give the selected clip this look or effect: ${shown.query}`);
   return (
-    <Empty title={`Nothing called "${shown.query}"`} actions={<Button size="sm" variant="aiSoft" icon={<Sparkles size={13} />} onClick={ask}>Ask the copilot for it</Button>}>
-      Try what it does, such as blur, light or shake.
+    <Empty
+      title={`Nothing called "${shown.query}"`}
+      actions={<><Button size="sm" icon={<Search size={13} />} onClick={() => searchFor(shown.query)}>Find it elsewhere</Button><Button size="sm" variant="aiSoft" icon={<Sparkles size={13} />} onClick={ask}>Ask the copilot for it</Button></>}
+    >
+      Try what it does, such as blur, light or shake. Outlines, cut-outs, speed and crops belong to the clip itself.
     </Empty>
   );
 }

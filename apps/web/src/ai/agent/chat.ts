@@ -4,7 +4,7 @@
  *
  * What was sent to Claude is only ever added to. Changing earlier messages would void its thinking and the prompt cache.
  */
-import type { BetaContentBlockParam, BetaImageBlockParam, BetaMessage, BetaMessageParam, BetaTextBlockParam, BetaToolResultBlockParam, BetaToolUnion, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages';
+import type { BetaContentBlockParam, BetaImageBlockParam, BetaMessage, BetaMessageParam, BetaRequestDocumentBlock, BetaTextBlockParam, BetaToolResultBlockParam, BetaToolUnion, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import { commandDef, InputError, unmarked } from '@cutroom/core';
 import { create } from 'zustand';
 import { forgetWords, teach } from '../../brandkit/lessons';
@@ -18,7 +18,7 @@ import { streamClaude } from '../claude';
 import type { Approve, PriceLine } from '../generate';
 import { abilityNews, clientBlock, editorBlock, NOTHING_SEEN, rulesNews, seenAfter, systemPrompt, timelineNews, type Seen } from './prompt';
 import { describeFile } from './reading';
-import { inSentences, planFirst, short, type Hands, type Plan, type Suggestion } from './tool';
+import { inSentences, PICTURE_LIMIT, planFirst, short, type Hands, type Plan, type Suggestion } from './tool';
 import { call, titleOf, toolbox } from './toolbox';
 import { telling } from './waiting';
 
@@ -179,8 +179,6 @@ function tell(messages: Message[], before: Item[], since: Item[] = []): void {
 
 /** Requests in a row before asking whether to go on. */
 const MANY = 40;
-/** All pictures of a chat travel with every request, which may be 32 MB in all, and base64 makes them a third bigger. */
-const PICTURE_LIMIT = 17e6;
 
 let stop: AbortController | null = null;
 let queue: (Message & { itemId: number })[] = [];
@@ -491,10 +489,10 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
     // When the page is loaded again in the middle of this, Claude has to know what was done before it.
     keep();
     try {
-      const { text, pictures = [], clipIds, at, sequenceId = getSequence().id } = await telling(say, () => call(name, input, { ...hands, say }));
-      const images = await Promise.all(pictures.map(picture));
+      const { text, pictures = [], pages, clipIds, at, sequenceId = getSequence().id } = await telling(say, () => call(name, input, { ...hands, say }));
+      const shown = await Promise.all([...pictures, ...(pages ? [pages] : [])].map(asBlock));
       mind!.seen = seenAfter(mind!.seen, name, input);
-      results.push({ type: 'tool_result', tool_use_id, content: [{ type: 'text', text }, ...images] });
+      results.push({ type: 'tool_result', tool_use_id, content: [{ type: 'text', text }, ...shown] });
       change(step, {
         state: 'ok', sequenceId,
         ...(clipIds?.length ? { clipIds } : {}), ...(at === undefined ? {} : { at }), ...(pictures.length ? { pictures: pictures.map((p) => URL.createObjectURL(p)) } : {}),
@@ -523,10 +521,12 @@ async function act(calls: BetaToolUseBlock[], steps: Map<string, number>, hands:
   return results;
 }
 
-async function picture(blob: Blob): Promise<BetaImageBlockParam | BetaTextBlockParam> {
+/** A picture, or the pages of a PDF. */
+async function asBlock(blob: Blob): Promise<BetaImageBlockParam | BetaRequestDocumentBlock | BetaTextBlockParam> {
   if (mind!.bytes + blob.size > PICTURE_LIMIT) return { type: 'text', text: 'This chat already holds as many pictures as fit. Work with what you have seen, or ask the person to start a new chat.' };
   mind!.bytes += blob.size;
-  return { type: 'image', source: { type: 'base64', media_type: blob.type as 'image/jpeg', data: await toBase64(blob) } };
+  const data = await toBase64(blob);
+  return blob.type === 'application/pdf' ? { type: 'document', source: { type: 'base64', media_type: blob.type, data } } : { type: 'image', source: { type: 'base64', media_type: blob.type as 'image/jpeg', data } };
 }
 
 /** The server keeps the books. */

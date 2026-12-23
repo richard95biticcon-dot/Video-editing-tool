@@ -8,6 +8,7 @@ import { showError, toast, useApp } from '../../state/app';
 import { getSequence, run, runTogether, select, settleJob, timelineWith, undo, useProjectStore, type RunOptions } from '../../state/project';
 import { quietJobs } from '../../state/tasks';
 import { chooseTake, chooseWhole, giveVersion } from '../../takes/clip';
+import { openSection } from './section';
 
 export const active = (job: Job): boolean => job.status === 'queued' || job.status === 'running';
 
@@ -67,6 +68,23 @@ export function swapEverywhere(where: For, before: Asset, result: Asset): void {
   });
   if (!given.length) return inLibrary(result);
   toast(`"${result.name}" is in ${given.length === 1 ? 'the clip' : `${given.length} clips`} now.`, { tone: 'ai', life: 9000, detail: `${elsewhere(given)}What was there before stays with each of them as another take.`, action: putBack(given, before, result) });
+}
+
+/** Lays what was cut out over its clip with a line around it. The clip keeps its picture. Without a result the clip shows its cut-out already. */
+export function lineAround(clipId: string, result?: Asset): void {
+  const seq = timelineWith(clipId);
+  if (!seq) return void (result && inLibrary(result));
+  const line = run('line_around', { clipId, ...(result ? { assetId: result.id } : {}) }, { on: seq.id })?.output.clipId;
+  if (!line) return;
+  if (seq.id === getSequence().id) {
+    select([line], 'replace', true);
+    openSection('frame');
+    openSection('frame.edges', true);
+  }
+  toast('A line goes around it now.', {
+    tone: 'ai', life: 9000, detail: `${elsewhere([clipId])}It lies over the clip and moves with it. "Border" on the right makes it wider or gives it another colour.`,
+    action: { label: 'Take it off', run: () => run('delete_clips', { clipIds: [line], alone: true }, { on: seq.id }) },
+  });
 }
 
 const VOICES = { 'clean-voice': ['Clean up the voice', 'The clean voice is in.'], 'change-voice': ['Say it in another voice', 'The other voice is in.'] } as const;

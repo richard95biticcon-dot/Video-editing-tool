@@ -697,8 +697,26 @@
   color: var(--text-2);
   overflow: hidden;
 }
-.stage[data-sound] {
-  color: var(--ok);
+.soundBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+.soundBar[draggable] {
+  cursor: grab;
+}
+.soundBar > svg {
+  flex: none;
+}
+.soundBar > span {
+  flex: 1;
+  min-width: 0;
 }
 .stage > video,
 .stage > img {
@@ -751,6 +769,14 @@
 }
 .strip[data-large] {
   height: 64px;
+}
+.strip[data-sound] {
+  flex: 1;
+  min-height: 40px;
+}
+.strip[data-sound][data-large] {
+  flex: none;
+  height: min(40vh, 300px);
 }
 .strip > canvas {
   position: absolute;

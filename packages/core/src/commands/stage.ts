@@ -2,10 +2,11 @@
 import { produceWithPatches, type Patch } from 'immer';
 import { z } from 'zod';
 import { givenBy } from '../cards';
+import { coveredBy, COVERS_MORE } from '../clearPlace';
 import { contrast } from '../contrast';
 import { behindWords, groundFor, inkFor, ownGround, showsOn, type Ink } from '../legible';
-import { fitSize } from '../layout';
-import { needs, shotParts, sameTone, seatedShots, seatsFor, shotAt, type Seat, type Shot } from '../stage';
+import { arrangedShots, needs, shotParts, sameTone, seatedShots, seatsFor, shotAt, sizeChosen, type Seat, type Shot } from '../stage';
+import { SEEN } from '../standing';
 import { mergeStyle } from '../textStyles';
 import { clipEnd, findClip } from '../timeline';
 import type { Asset, Clip, Project, Sequence, TextStyle, Tones, Track } from '../types';
@@ -31,17 +32,26 @@ export function groundUnderAll(project: Project, logo: Asset | undefined, produc
   return (all.find((c) => c.good) ?? all.toSorted((a, b) => b.share - a.share)[0]!).color;
 }
 
-/** Fades the edge of a photo into the card of the same colour, so that no line shows where the two are not quite alike. */
-function softEdge(clip: Clip, asset: Asset, seq: Sequence): void {
-  const part = asset.tones!.subject!;
-  const { width, height } = fitSize('contain', asset, seq);
-  const half = Math.min(width, height) / 2;
-  const free = Math.min(part.x * width, (1 - part.x - part.width) * width, part.y * height, (1 - part.y - part.height) * height);
-  const soft = Math.min(free, half * 0.25);
-  Object.assign(clip.mask, { shape: soft > 1 ? 'rect' : 'none', x: 0.5, y: 0.5, width: 1 - soft / width, height: 1 - soft / height, rotation: 0, feather: soft / half, radius: 0, invert: false });
+const FRAMED = { radius: 36, shadow: { enabled: true, color: '#00000059', blur: 50, x: 0, y: 22 } };
+/** How soft the border of a photo is where it goes on: enough for the grain of a picture, and too little to lose the light on its wall. */
+const BORDER = 24;
+
+/** The ground of a photo goes on to the edge of the frame, so that the product stands in one room with the words. On another colour than its own it is a picture on a card. */
+export function dressPhoto(photo: Clip, { tones }: Pick<Asset, 'tones'>, color: string): void {
+  const stands = !!tones?.subject && sameTone(tones.ground, color);
+  photo.radius = stands ? 0 : FRAMED.radius;
+  photo.shadow = { ...FRAMED.shadow, enabled: !stands };
+  photo.backdrop = stands ? { type: 'edges', color, blur: BORDER, dim: 0 } : { ...photo.backdrop, type: 'none' };
+  photo.mask.shape = 'none';
 }
 
-const FRAMED = { radius: 36, shadow: { enabled: true, color: '#00000059', blur: 50, x: 0, y: 22 } };
+/** After somebody chose another colour for a card. A photo on it would go on hiding that colour with its own ground. One that somebody dressed in another way stays so. */
+export function redressOn(project: Project, seq: Sequence, card: Clip): void {
+  const { ground, product } = shotAt(project, seq, card.start) ?? {};
+  const asset = assetOf(project, product ?? null);
+  if (ground?.id !== card.id || !product || !asset || asset.hasAlpha) return;
+  if (product.backdrop.type === 'edges' || (product.radius === FRAMED.radius && product.shadow.enabled)) dressPhoto(product, asset, card.fill ?? '#000000');
+}
 
 const near = (a: string, b: string): boolean => [1, 3, 5].reduce((sum, i) => sum + Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)), 0) <= 90;
 /** Paints a whole picture in one colour. */
@@ -77,7 +87,7 @@ export function applyInk(clip: Clip, ink: Ink | null): boolean {
 
 /** Colours first, because the words on a card go by it, then the places. */
 export function arrange(ctx: CommandContext, shot: Shot, seq = ctx.seq): void {
-  paint(ctx, shot, seq);
+  paint(ctx, shot);
   seat(ctx.project, seq, shot);
 }
 
@@ -97,20 +107,31 @@ function seat(project: Project, seq: Sequence, shot: Shot): void {
   for (const place of seatsFor(project, seq, shot)) {
     const { clipId, x, y, scale, width, size } = place;
     const { clip } = findClip(seq, clipId)!;
+    const given = sizeChosen(clip) ? clip.seat!.size : undefined;
     bringAlong(clip, place);
     Object.assign(clip.transform, { x, y, ...(scale === undefined ? {} : { scale }) });
     if (clip.text && width !== undefined) clip.text.width = width;
     if (clip.text && size !== undefined) clip.text.style.size = size;
-    clip.seat = { x, y, scale: clip.transform.scale, ...(clip.text ? { width: clip.text.width, size: clip.text.style.size } : {}) };
+    clip.seat = { x, y, scale: clip.transform.scale, ...(clip.text ? { width: clip.text.width, size: given ?? clip.text.style.size } : {}) };
   }
 }
 
-/** For changes that fit a timeline into another frame: call it before, and what comes back after. Says which clips it takes care of. */
-export function holdSeats(project: Project, seq: Sequence): { held: ReadonlySet<string>; settle: () => void } {
-  const shots = seatedShots(project, seq);
+/**
+ * For changes that fit a timeline into another frame than it `was` made for: call it before, and what comes back after. Says which clips it takes care
+ * of. A shot in which somebody has moved something is only arranged again when things lie on each other then that did not before.
+ */
+export function holdSeats(project: Project, seq: Sequence, was: Pick<Sequence, 'width' | 'height'> = seq): { held: ReadonlySet<string>; settle: () => void } {
+  const shots = arrangedShots(project, seq);
+  const covered = (shot: Shot, frame: Sequence) => Math.max(0, ...shotParts(shot).map((c) => coveredBy(project, frame, c, SEEN).share));
+  const [mine, moved] = [shots.filter((s) => s.asPut), shots.filter((s) => !s.asPut)];
+  const before = moved.map(({ shot }) => ({ at: shot.ground.start, on: covered(shot, { ...seq, width: was.width, height: was.height }) }));
   return {
-    held: new Set(shots.flatMap(shotParts).map((c) => c.id)),
-    settle: () => { for (const { ground } of shots) { const shot = shotAt(project, seq, ground.start); if (shot) seat(project, seq, shot); } },
+    held: new Set(mine.flatMap(({ shot }) => shotParts(shot)).map((c) => c.id)),
+    settle: () => {
+      const again = (at: number, worse: (shot: Shot) => boolean = () => true) => { const shot = shotAt(project, seq, at); if (shot && worse(shot)) seat(project, seq, shot); };
+      for (const { shot } of mine) again(shot.ground.start);
+      for (const { at, on } of before) again(at, (shot) => covered(shot, seq) > on + COVERS_MORE);
+    },
   };
 }
 
@@ -141,20 +162,14 @@ export function keepSeated(before: Project, after: Project, means: Pick<CommandC
   });
 }
 
-function paint(ctx: CommandContext, shot: Shot, seq: Sequence): void {
+function paint(ctx: CommandContext, shot: Shot): void {
   const { project } = ctx;
   const given = givenBy(project);
   const [product, logo] = [assetOf(project, shot.product), assetOf(project, shot.logo)];
   if (shot.ground.kind === 'solid') {
     const color = groundUnderAll(project, logo, product, shot.ground.fill ?? '#111111');
     if (shot.ground.fill !== color) Object.assign(shot.ground, { fill: color, name: `Colour ${color}` });
-    if (shot.product && product && !product.hasAlpha) {
-      // On another colour than its own a photo is a picture on the card, not a thing that stands on it.
-      const stands = !!product.tones?.subject && sameTone(product.tones.ground, color);
-      Object.assign(shot.product, { radius: stands ? 0 : FRAMED.radius, shadow: { ...FRAMED.shadow, enabled: !stands } });
-      if (stands) softEdge(shot.product, product, seq);
-      else shot.product.mask.shape = 'none';
-    }
+    if (shot.product && product && !product.hasAlpha) dressPhoto(shot.product, product, color);
     if (shot.logo) logoOnCard(shot.logo);
     const button = shot.button?.text?.style;
     if (button && contrast(button.box.color, color) < BUTTON) button.box.color = [given.accent, given.light, given.dark, '#ffffff', '#101010'].find((c) => contrast(c, color) >= BUTTON)!;

@@ -42,19 +42,20 @@ export interface BeatDot {
   one: boolean;
 }
 
-/** Where the beats of a song lie on its clip. Without room for all of them, only the beginnings of bars, then of every second bar and so on. */
-export function beatDots(clip: Clip, asset: Asset, fps: number, ppf: number): BeatDot[] {
-  const bar = asset.repeats?.bar;
-  const all = beatsOn(clip, asset, fps).flatMap(({ at, nth }) => {
-    const frame = frameOfSourceTime(clip, at, fps);
-    return frame === null ? [] : [{ x: (frame - clip.start) * ppf, nth }];
-  });
+/** Beats as they can be drawn. Without room for all of them, only the beginnings of bars, then of every second bar and so on. */
+export function thinOut(all: { x: number; nth: number }[], bar?: number): BeatDot[] {
   const gap = all.length > 1 ? Math.abs(all.at(-1)!.x - all[0]!.x) / (all.length - 1) : Infinity;
   if (!gap) return [];
   let every = 1;
   while (every * gap < APART) every = every === 1 ? (bar ?? 4) : every * 2;
   return all.filter(({ nth }) => nth % every === 0).map(({ x, nth }) => ({ x, one: bar !== undefined && nth % (every === 1 ? bar : every * 4) === 0 }));
 }
+
+/** Where the beats of a song lie on its clip. */
+export const beatDots = (clip: Clip, asset: Asset, fps: number, ppf: number): BeatDot[] => thinOut(beatsOn(clip, asset, fps).flatMap(({ at, nth }) => {
+  const frame = frameOfSourceTime(clip, at, fps);
+  return frame === null ? [] : [{ x: (frame - clip.start) * ppf, nth }];
+}), asset.repeats?.bar);
 
 /** Adjusts a move so that whichever edge comes closest to a snap point lands on it. */
 export function snap(edges: number[], delta: number, points: number[], reach: number): { delta: number; at: number | null } {

@@ -242,9 +242,9 @@ export class Intake {
   async take(projectId: string, file: string, arrival: Arrival, linked = false): Promise<ImportResult> {
     const { name } = arrival;
     try {
-      const found = await sniff(file);
+      const found = await sniff(file, name);
       if (found.type === 'subtitles') return await this.takeSubtitles(projectId, name, found.cues);
-      const facts = await this.media.identify(file);
+      const facts = await this.media.identify(file, name);
       const bins = await this.binsFor(projectId, arrival);
       const info = await stat(file);
       const id = makeId('ast');
@@ -369,7 +369,7 @@ export class Intake {
     try {
       await this.media.download(response, temp, (bytes) => progress(total ? bytes / total : null, `${(bytes / 1e6).toFixed(1)}${total ? ` of ${(total / 1e6).toFixed(1)}` : ''} MB`));
       signal.throwIfAborted();
-      await this.media.store(projectId, assetId, temp);
+      await this.media.store(projectId, assetId, temp, {}, (await this.library.find(projectId, assetId)).asset.name);
     } finally {
       await rm(temp, { force: true });
     }

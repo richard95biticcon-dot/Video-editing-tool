@@ -38,7 +38,7 @@ export function Composer() {
   }, [draft]);
 
   const upload = (folder: boolean) => pickAndImport({ folder }).then((made) => attach(made.map((a) => a.id))).catch(reportImport);
-  const choose = () => pickAssets({ title: 'Show the copilot a file', kinds: ['video', 'image', 'audio'], multiple: true }).then((ids) => ids.length && attach(ids));
+  const choose = () => pickAssets({ title: 'Show the copilot a file', kinds: ['video', 'image', 'audio', 'document'], multiple: true }).then((ids) => ids.length && attach(ids));
   const paste = (event: ClipboardEvent) => {
     const files = [...event.clipboardData.files];
     if (!files.length) return;

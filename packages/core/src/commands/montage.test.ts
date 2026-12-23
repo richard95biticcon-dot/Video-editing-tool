@@ -178,6 +178,18 @@ describe('shots onto the beat of a song', () => {
     expect(bestStretches(film, 20)).toEqual([{ from: 0, to: 6, score: 49 }]);
   });
 
+  it('keeps in an upright frame what moves in a wide film, and crosses a wide photo that is seen for long', () => {
+    const e = editor();
+    const { a } = e.project.assets;
+    const photo = makeAsset({ id: 'photo', kind: 'image', name: 'photo.jpg', width: 4000, height: 2250 });
+    e.project = { ...e.project, assets: { ...e.project.assets, a: { ...a!, worth: { step: 0.25, scores: Array(32).fill(50), along: Array(32).fill(20) } }, photo } };
+    e.run('add_clip', { assetId: 'song', at: 0 });
+    e.run('cut_to_music', { shots: shots('a', 'photo', 'b', 'photo') });
+    const { clips } = e.track('main');
+    expect(clips.map((c) => Math.round(c.transform.x * 100))).toEqual([95, 0, 0, 0]);
+    expect(clips.map((c) => [c.duration, c.motionLoop?.id])).toEqual([[120, undefined], [120, 'pan-left'], [30, undefined], [30, 'pull-out']]);
+  });
+
   it('is one step back', () => {
     const e = editor();
     e.run('add_clip', { assetId: 'song', at: 0 });

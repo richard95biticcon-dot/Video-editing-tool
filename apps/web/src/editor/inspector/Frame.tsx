@@ -67,7 +67,7 @@ function QuickPlace({ clips }: { clips: Clip[] }) {
       <Actions>
         {media && <Button size="sm" title="Fills the frame and cuts off what does not fit" onClick={() => fitTo(clips, 'cover')}>Fill</Button>}
         {media && <Button size="sm" title="Shows all of it, as large as it goes" onClick={() => fitTo(clips, 'contain')}>Fit</Button>}
-        {clips.every((c) => (c.kind === 'video' || c.kind === 'image') && c.assetId) && <Button size="sm" title="Shows all of it, and a blurred copy of it fills the rest of the frame" onClick={() => run('show_whole', { clipIds: ids })}>Fit on blur</Button>}
+        {clips.every((c) => (c.kind === 'video' || c.kind === 'image') && c.assetId) && <Button size="sm" title="Shows all of it, and a blurred copy of it fills the rest of the frame" onClick={() => run('show_whole', { clipIds: ids })}>On blur</Button>}
         <IconButton size="sm" variant="secondary" label="Flip sideways" icon={<CaretsToAxisDashedVertical size={13} />} on={clips.every((c) => c.transform.flipX)} onClick={() => flip('flipX')} />
         <IconButton size="sm" variant="secondary" label="Flip upside down" icon={<CaretsToAxisDashedHorizontal size={13} />} on={clips.every((c) => c.transform.flipY)} onClick={() => flip('flipY')} />
         <IconButton size="sm" variant="secondary" label="Turn by 90°" icon={<RotateCw size={13} />} onClick={() => runEdits('Turn', clips.flatMap((c) => propertyEdits([c.id], 'transform.rotation', turned(Number(valueNow(c, 'transform.rotation'))))))} />
@@ -182,6 +182,7 @@ export function ShadowRows({ bind }: { bind: Bind }) {
 
 const KEY = ['enabled', 'color', 'similarity', 'smoothness', 'spill'].map((key) => `key.${key}`);
 const BACKDROP = ['type', 'color', 'blur', 'dim'].map((key) => `backdrop.${key}`);
+const BEHIND = { none: false, blur: 'Blur behind', edges: 'Edges carried on', color: 'Colour behind' } as const;
 
 export function CutoutSection({ clips }: { clips: Clip[] }) {
   const pictures = clips.every((c) => c.kind === 'video' || c.kind === 'image');
@@ -189,7 +190,7 @@ export function CutoutSection({ clips }: { clips: Clip[] }) {
   const name = media ? 'Mask and background' : 'Mask and window';
   const [first] = clips;
   const { mask, key, backdrop } = first!;
-  const inUse = [mask.shape !== 'none' && MASK_NAMES[mask.shape], first!.inside && 'Inside a layer', media && backdrop.type !== 'none' && (backdrop.type === 'blur' ? 'Blur behind' : 'Colour behind'), pictures && key.enabled && 'Green screen'].filter(Boolean);
+  const inUse = [mask.shape !== 'none' && MASK_NAMES[mask.shape], first!.inside && 'Inside a layer', media && BEHIND[backdrop.type], pictures && key.enabled && 'Green screen'].filter(Boolean);
   return (
     <Section
       id="cutout" title={name} words="green screen key chroma backdrop" summary={inUse.join(', ')}
@@ -209,9 +210,14 @@ function BackdropGroup({ clips }: { clips: Clip[] }) {
     <Group id="cutout.backdrop" title="Behind it" open words="background backdrop fill bars" {...resettable('Background', clips, BACKDROP)}>
       <ChoiceRow
         clips={clips} path="backdrop.type" label="Fill with" words="background backdrop"
-        options={[{ value: 'none', label: 'Nothing' }, { value: 'blur', label: 'Blur', title: 'A blurred copy of the picture' }, { value: 'color', label: 'Colour' }]}
+        options={[
+          { value: 'none', label: 'Nothing' },
+          { value: 'blur', label: 'Blur', title: 'A blurred copy of the picture' },
+          { value: 'edges', label: 'Edges', title: 'The border of the picture goes on to the border of the frame. For a photo on a plain ground: nobody sees where it ends.' },
+          { value: 'color', label: 'Colour' },
+        ]}
       />
-      {type === 'blur' && <SliderRow clips={clips} path="backdrop.blur" label="Blur" min={0} max={200} step={1} unit="px" />}
+      {(type === 'blur' || type === 'edges') && <SliderRow clips={clips} path="backdrop.blur" label="Blur" min={0} max={200} step={1} unit="px" />}
       {type === 'blur' && <SliderRow clips={clips} path="backdrop.dim" label="Darken" words="dim" min={0} max={1} {...percent} />}
       {type === 'color' && <ColorRow clips={clips} path="backdrop.color" label="Colour" />}
       <WiderDoor clips={clips} />

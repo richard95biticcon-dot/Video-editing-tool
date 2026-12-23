@@ -2,6 +2,7 @@
 import { allClips, clipEnd, findClip, isKeptClosed, sampleKeyframes, sourceSpan, withPartners, type Clip, type Keyframe, type Track } from '@cutroom/core';
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { useKeyChoice } from '../../keys/store';
+import { speedText } from '../../lib/format';
 import { dragPointer, type Handlers } from '../../lib/pointer';
 import { printCombo } from '../../lib/shortcuts';
 import { toast } from '../../state/app';
@@ -98,10 +99,14 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
   let landing = earliest;
   let lost: Clip[] = [];
   let where: { trackId?: string; alone?: true } = {};
+  /** Whoever drags a copy away goes on with that. */
+  let copies: string[] = [];
   const put = (go: typeof run, to: number, mode: 'overwrite' | 'insert'): void => {
-    if (copying) go('duplicate_clips', { clipIds: ids, at: secondsOf(to), mode, ...where });
-    else go('move_clips', { clipIds: ids, to: secondsOf(to), mode, ...where });
+    const input = { clipIds: ids, mode, ...where };
+    const made = copying ? go('duplicate_clips', { ...input, at: secondsOf(to) }) : go('move_clips', { ...input, to: secondsOf(to) });
+    if (made) copies = 'newClipIds' in made.output ? made.output.newClipIds : [];
   };
+  const takeCopies = () => copies.length && select(copies);
 
   return {
     start: () => {
@@ -145,8 +150,12 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
       if (track.locked) return;
       if (!zone) {
         finishGesture();
+        takeCopies();
         const [first] = lost;
-        if (first) tellLost(lost, clip, () => put(run, first.start - block.start + earliest, 'insert'));
+        if (first) tellLost(lost, clip, () => {
+          put(run, first.start - block.start + earliest, 'insert');
+          takeCopies();
+        });
         return;
       }
       cancelGesture();
@@ -155,9 +164,10 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
         const videos = getSequence().tracks.filter((t) => t.kind === 'video');
         const index = kind === 'video' && videos.at(-1)?.role === 'captions' ? { index: videos.length - 1 } : {};
         const { trackId } = run('add_track', { kind, ...index }, options).output;
-        if (copying) run('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: 'overwrite', trackId, ...(alone ? { alone } : {}) }, options);
+        if (copying) copies = run('duplicate_clips', { clipIds: ids, at: secondsOf(landing), mode: 'overwrite', trackId, ...(alone ? { alone } : {}) }, options).output.newClipIds;
         else run('move_clips', { clipIds: ids, to: secondsOf(landing), trackId, ...(alone ? { alone } : {}) }, options);
       });
+      takeCopies();
     },
     click: (event) => {
       if (!choose) return;
@@ -308,7 +318,7 @@ function stretch(e: Down, clip: Clip, side: 'start' | 'end'): void {
     updateGesture('stretch_clip', { clipId: clip.id, [side]: secondsOf(wanted), ripple: ripple ? 'all' : 'none' });
     const now = findClip(getSequence(), clip.id)!.clip;
     const length = secondsOf(now.duration);
-    ui({ guide: at, hint: { x, y, text: `${timed ? `${Math.round((sourceSpan(now, seq.fps) / length) * 100)}%   ` : ''}${length.toFixed(2)}s${ripple ? '  ripple' : ''}` } });
+    ui({ guide: at, hint: { x, y, text: `${timed ? `${speedText(sourceSpan(now, seq.fps) / length)}   ` : ''}${length.toFixed(2)}s${ripple ? '  ripple' : ''}` } });
   });
 }
 

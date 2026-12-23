@@ -29,7 +29,7 @@ const mark = z.object({ app: z.literal('cutroom'), format: z.number() });
 const document = z.looseObject({}) as unknown as z.ZodType<Project>;
 const version = z.object({ id: z.string().regex(/^\d{10,16}-\d{1,9}$/), name: z.string().min(1).max(120), note: z.string().max(2000).optional(), project: document });
 const notes = z.object({
-  asset: z.looseObject({ id: z.string(), kind: z.enum(['video', 'audio', 'image', 'lut', 'font']), name: z.string(), createdAt: z.number() }),
+  asset: z.looseObject({ id: z.string(), kind: z.enum(['video', 'audio', 'image', 'lut', 'font', 'document']), name: z.string(), createdAt: z.number() }),
   files: z.partialRecord(z.enum(MEDIA_FILES), z.string()).refine((files) => Object.entries(files).every(([file, name]) => new RegExp(`^${file}\\.[a-z0-9]{1,8}$`).test(name!))),
   clear: z.boolean().optional(),
 });

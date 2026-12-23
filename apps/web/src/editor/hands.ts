@@ -1,4 +1,5 @@
 /** What the editor says to hands that come from another editor, or that type beside a field. */
+import { isFootage } from '@cutroom/core';
 import { actionOf } from '../keys/catalog';
 import { knownElsewhere } from '../keys/habits';
 import { currentKeys } from '../keys/store';
@@ -24,7 +25,7 @@ const told = new Set<string>();
 export function fromViewer(id: string): void {
   if (controls.act(id)) return;
   const { source, picked } = useMedia.getState();
-  const file = [source, ...(picked.length === 1 ? picked : [])].map((one) => getProject().assets[one ?? '']).find((a) => a?.status === 'ready' && a.kind !== 'lut' && a.kind !== 'font');
+  const file = [source, ...(picked.length === 1 ? picked : [])].map((one) => getProject().assets[one ?? '']).find((a) => a?.status === 'ready' && isFootage(a));
   toast('Open a file in the source viewer first.', {
     detail: `"${actionOf(id)!.label}" takes the part that is marked there. A double-click on a file in the library opens it.`,
     ...(file && { action: { label: source ? 'Show the viewer' : 'Open the selected file', run: () => showSource(file.id) } }),

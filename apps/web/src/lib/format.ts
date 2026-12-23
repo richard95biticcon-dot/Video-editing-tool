@@ -43,6 +43,9 @@ export function moment(at: string, now = new Date()): string {
   return time ? `${on}, ${time.slice(0, 5)}` : on;
 }
 
+/** How fast something plays: 50%, or 12.5% where a round number would be another speed. */
+export const speedText = (speed: number): string => `${Number((speed * 100).toFixed(1))}%`;
+
 export const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 
 /** Pan, lid and handle */

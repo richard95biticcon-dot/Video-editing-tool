@@ -17,6 +17,15 @@ const MOST_SCORES = 1200;
 const REACH = 0.08;
 /** The same share, by which a hand changes its pace without anybody noticing. */
 const CALM = 0.012;
+/** Strips across the longer side of the picture, in which is measured what moves there by itself. */
+const STRIPS = 40;
+/** What a pixel, and what a strip on average, may change without anything moving, out of 255. */
+const NOISE = 8;
+const FAINT = 0.15;
+/** By how much a strip has to change more than most others before the frame goes there. Clouds and somebody far away do not. */
+const PLAIN = 1.2;
+/** How far apart, as a share of the longer side, things may move and still be one. */
+const SPREAD = 0.16;
 
 /** One picture, next to the one before it. */
 export interface Glimpse {
@@ -27,9 +36,11 @@ export interface Glimpse {
   /** How far the camera moved, shares of the width and height. */
   x: number;
   y: number;
+  /** How much moves in every strip, whatever the camera does. */
+  moves?: readonly number[];
 }
 
-export async function findWorth(ffmpeg: Ffmpeg, proxy: string, duration: number, options: RunOptions = {}): Promise<NonNullable<Asset['worth']> | null> {
+export async function findWorth(ffmpeg: Ffmpeg, proxy: string, { duration, width, height }: Pick<Asset, 'duration' | 'width' | 'height'>, options: RunOptions = {}): Promise<NonNullable<Asset['worth']> | null> {
   const rate = Math.min(RATE, MOST_PICTURES / Math.max(1, duration));
   const seen: Glimpse[] = [];
   const picture = Buffer.alloc(FRAME);
@@ -43,7 +54,7 @@ export async function findWorth(ffmpeg: Ffmpeg, proxy: string, duration: number,
       if (filled < FRAME) break;
       filled = 0;
       const now = lookAt(picture);
-      seen.push(glimpse(now, before));
+      seen.push(glimpse(now, before, height > width));
       before = now;
     }
   }
@@ -88,11 +99,58 @@ function shift(a: Float32Array, b: Float32Array): number {
   return best;
 }
 
-function glimpse(now: Picture, before: Picture | null): Glimpse {
+function glimpse(now: Picture, before: Picture | null, tall: boolean): Glimpse {
   if (!before) return { sharp: now.sharp, change: 0, x: 0, y: 0 };
   let change = 0;
   for (let i = 0; i < FRAME; i++) change += Math.abs(now.data[i]! - before.data[i]!);
-  return { sharp: now.sharp, change: change / FRAME, x: shift(before.columns, now.columns) / WIDTH, y: shift(before.rows, now.rows) / HEIGHT };
+  const [x, y] = [shift(before.columns, now.columns), shift(before.rows, now.rows)];
+  return { sharp: now.sharp, change: change / FRAME, x: x / WIDTH, y: y / HEIGHT, moves: movesIn(now.data, before.data, x, y, tall) };
+}
+
+/**
+ * How much changes in every strip that the camera did not do. It is followed by whole pixels only. What that leaves of its movement is seen at every
+ * edge in the picture alike, so it is taken off by how strong the edges are.
+ */
+function movesIn(now: Buffer, before: Buffer, dx: number, dy: number, tall: boolean): number[] {
+  const [changes, edges] = [new Uint8Array(FRAME), new Uint8Array(FRAME)];
+  const [inAll, atEdges, size] = [new Float64Array(STRIPS), new Float64Array(STRIPS), new Float64Array(STRIPS)];
+  const strip = (x: number, y: number) => Math.floor(((tall ? y / HEIGHT : x / WIDTH)) * STRIPS);
+  const [left, right, top, bottom] = [1 + Math.max(0, -dx), WIDTH - 1 - Math.max(0, dx), 1 + Math.max(0, -dy), HEIGHT - 1 - Math.max(0, dy)];
+  for (let y = top; y < bottom; y++) {
+    for (let x = left; x < right; x++) {
+      const i = y * WIDTH + x;
+      const v = before[i]!;
+      const s = strip(x + dx, y + dy);
+      changes[i] = Math.max(0, Math.abs(now[i + dy * WIDTH + dx]! - v) - NOISE);
+      edges[i] = Math.max(Math.abs(before[i - 1]! - v), Math.abs(before[i + 1]! - v), Math.abs(before[i - WIDTH]! - v), Math.abs(before[i + WIDTH]! - v));
+      inAll[s]! += changes[i]!;
+      atEdges[s]! += edges[i]!;
+      size[s]!++;
+    }
+  }
+  const camera = 1.5 * Math.min(1, middle(Array.from(inAll, (sum, s) => sum / (atEdges[s]! + size[s]! + 1))));
+  const own = new Array<number>(STRIPS).fill(0);
+  for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) {
+    const i = y * WIDTH + x;
+    if (changes[i]) own[strip(x + dx, y + dy)]! += Math.max(0, changes[i]! - camera * edges[i]!);
+  }
+  return own.map((sum, s) => sum / Math.max(1, size[s]!));
+}
+
+const middle = (values: readonly number[]): number => [...values].sort((a, b) => a - b)[values.length >> 1] ?? 0;
+
+/** Where along the strips something moves, in percent. Null when that is nowhere, everywhere, or in places far apart. */
+function placeOf(strips: readonly number[]): number | null {
+  // Waves and leaves move everywhere, one strip a little more than the next. Somebody who walks past them stands out from that.
+  const usual = middle(strips);
+  if (Math.max(...strips) < usual + PLAIN) return null;
+  const most = usual + 4 * middle(strips.map((v) => Math.abs(v - usual))) + FAINT;
+  const more = strips.map((v) => Math.max(0, v - most));
+  const all = more.reduce((sum, v) => sum + v, 0);
+  if (!all) return null;
+  const at = more.reduce((sum, v, i) => sum + v * (i + 0.5), 0) / all / STRIPS;
+  const apart = Math.sqrt(more.reduce((sum, v, i) => sum + v * ((i + 0.5) / STRIPS - at) ** 2, 0) / all);
+  return apart > SPREAD ? null : Math.round(100 * at);
 }
 
 const within = (value: number): number => Math.min(1, Math.max(0, value));
@@ -110,9 +168,15 @@ export function worthOf(seen: readonly Glimpse[], rate: number, step: number): N
     return a && b ? Math.hypot(b.x - a.x, b.y - a.y) : 0;
   };
   const all = seen.map((s, i) => 0.45 * within(s.sharp / sharpest) ** 2 + 0.35 * Math.exp(-((jolt(Math.max(2, i)) / CALM) ** 2) / 2) + 0.2 * within(seen[Math.max(1, i)]!.change / liveliest));
-  const scores = Array.from({ length: Math.ceil(seen.length / (rate * step)) }, (_, i) => {
-    const part = all.slice(Math.floor(i * rate * step), Math.max(Math.floor(i * rate * step) + 1, Math.floor((i + 1) * rate * step)));
-    return Math.round((100 * part.reduce((sum, v) => sum + v, 0)) / Math.max(1, part.length));
+  const steps = Array.from({ length: Math.ceil(seen.length / (rate * step)) }, (_, i): [number, number] => [Math.floor(i * rate * step), Math.max(Math.floor(i * rate * step) + 1, Math.floor((i + 1) * rate * step))]);
+  const scores = steps.map((part) => {
+    const values = all.slice(...part);
+    return Math.round((100 * values.reduce((sum, v) => sum + v, 0)) / Math.max(1, values.length));
   });
-  return { step: Math.round(step * 1000) / 1000, scores };
+  // With the moments beside it, because whoever walks stands still between two steps.
+  const along = steps.map(([from, to]) => {
+    const near = seen.slice(Math.max(0, from - (to - from)), to + (to - from)).flatMap(({ moves }) => (moves ? [moves] : []));
+    return near.length ? placeOf(near[0]!.map((_, s) => near.reduce((sum, moves) => sum + moves[s]!, 0) / near.length)) : null;
+  });
+  return { step: Math.round(step * 1000) / 1000, scores, along };
 }

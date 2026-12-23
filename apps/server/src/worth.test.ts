@@ -36,6 +36,19 @@ describe('the best seconds of a film', () => {
     expect(part(3.5, 5.75)).toBeGreaterThan(part(6.5, 8.75) + 15);
   });
 
+  it('come with where something moves by itself, however the camera moves', async () => {
+    // A light box that crosses the picture, in front of a landscape past which the camera pans.
+    const film = make(join(dir, 'walk.mp4'), '-f', 'lavfi', '-i', 'mandelbrot=s=1600x450:r=30:end_pts=1:start_scale=2:end_scale=2', '-f', 'lavfi', '-i', 'color=0xfff0d0:s=36x120:r=30', '-t', '4',
+      '-filter_complex', "[0]loop=-1:1,crop=640:360:x='20+t*60':y=45[land];[land][1]overlay=x='64+t*64':y=160:shortest=1", '-c:v', 'libx264', '-pix_fmt', 'yuv420p');
+    const { id } = await upload(film);
+    const job = await services.analyzer.start(projectId, id, ['worth']);
+    await until(() => isFinished(services.jobs.get(job.id)!.status), 'worth');
+    const { along } = (await services.media.asset(projectId, id)).worth!;
+    const seen = along!.flatMap((at, i) => (at === null ? [] : [Math.abs(at - (100 * (82 + (i + 0.5) * 16)) / 640)]));
+    expect(seen.length).toBeGreaterThan(12);
+    expect(Math.max(...seen)).toBeLessThan(6);
+  });
+
   it('are not looked for in a sound', async () => {
     const sound = await upload(make(join(dir, 'song.mp3'), ...beep(0, 1)));
     await expect(services.analyzer.start(projectId, sound.id, ['worth'])).rejects.toMatchObject({ code: 'invalid', message: '"song.mp3" is not a video, so it has no seconds to compare.' });
@@ -52,6 +65,16 @@ describe('scores', () => {
     expect(lengths(41, 0.25)).toBe(21);
     expect(lengths(40, 0.6)).toBe(9);
     expect(worthOf([still], 8, 0.25)).toBeNull();
+  });
+
+  it('come with a place only where one thing stands out from the rest of the picture', () => {
+    const place = (moves: number[]) => worthOf(Array.from({ length: 16 }, () => ({ ...still, moves })), 8, 0.25)!.along![2];
+    const strips = (at: Record<number, number>, usual = 0.2) => Array.from({ length: 40 }, (_, i) => at[i] ?? usual + 0.1 * (i % 2));
+    expect(place(strips({ 9: 4, 10: 6, 11: 4 }))).toBe(26);
+    // Waves all over the picture, and somebody in front of them.
+    expect(place(strips({ 9: 6, 10: 8, 11: 6 }, 3))).toBe(26);
+    // Nothing, a cloud, two people at two sides.
+    expect([strips({}), strips({ 30: 1 }), strips({ 3: 6, 36: 6 })].map(place)).toEqual([null, null, null]);
   });
 
   it('do not mind a camera that moves evenly', () => {

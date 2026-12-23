@@ -268,6 +268,31 @@ test('a full-frame picture keeps its edges under blur, shake and shadow: nothing
   }
 });
 
+test('the ground of a photo goes on to the border of the frame, and nobody sees where the photo ends', async () => {
+  // Darker towards the bottom right, as light from a window is.
+  library.add('packshot', drawing(400, 500, (ctx) => {
+    const light = ctx.createLinearGradient(0, 0, 400, 500);
+    light.addColorStop(0, '#efece6');
+    light.addColorStop(1, '#d0c8ba');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, 400, 500);
+    ctx.fillStyle = '#8a4a1c';
+    ctx.fillRect(140, 160, 120, 200);
+  }));
+  for (const rotation of [0, 20]) {
+    const photo = shown('packshot', { fit: 'contain', transform: { ...defaultTransform(), scale: 0.5, y: 0.1, rotation }, backdrop: { type: 'edges', color: '#ff0000', blur: 24, dim: 0 } });
+    const out = await draw(scene([photo], library.assets), library, 270, 480, 0, { transparent: true });
+    [[2, 2, [239, 236, 230]], [267, 477, [208, 200, 186]]].forEach(([x, y, color]) => (color as number[]).forEach((v, c) => near(out.at(x as number, y as number)[c]!, v, 4, `corner ${x},${y} at ${rotation} degrees`)));
+    // All around the photo, from pixel to pixel, there is no step.
+    for (let y = 4; y < 476; y++) {
+      for (const x of [20, 40, 60, 80, 200, 220, 240]) {
+        const [here, below] = [out.at(x, y), out.at(x, y + 1)];
+        for (let c = 0; c < 4; c++) if (Math.abs(here[c]! - below[c]!) > 2) throw new Error(`a step from ${here} to ${below} at ${x},${y}, turned by ${rotation} degrees`);
+      }
+    }
+  }
+});
+
 // ---------------------------------------------------------------------------------------------------------------------
 // See-through pictures
 

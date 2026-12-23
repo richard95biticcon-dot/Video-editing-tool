@@ -204,7 +204,8 @@ describe('linking', () => {
     }
     const before = readdirSync(root, { recursive: true }).sort().map((name) => `${name} ${statSync(join(root, String(name))).mtimeMs}`);
     const result = await services.intake.link(projectId, ` "${root}" `);
-    expect(result.skipped.map((s) => s.name).sort()).toEqual(['.DS_Store', 'readme.txt']);
+    expect(result.skipped.map((s) => s.name).sort()).toEqual(['.DS_Store']);
+    expect(result.assets.find((a) => a.name === 'readme.txt')).toMatchObject({ kind: 'document', status: 'ready' });
     expect(result.bins.map((b) => b.name).sort()).toEqual(['shoot', 'sub']);
     const video = result.assets.find((a) => a.name === 'a.mp4')!;
     expect(video).toMatchObject({ linkedPath: join(root, 'a.mp4'), files: { original: expect.any(String) } });
@@ -241,6 +242,18 @@ describe('linking', () => {
     expect(levels(services.paths.asset(projectId, linked!.id, 'proxy.mp4'))).toHaveLength(90);
   });
 
+  it('gives what is written on in a linked document as it is now', async () => {
+    const path = at('mine', 'script.md');
+    writeFileSync(path, '# Hook 1');
+    const { assets: [linked] } = await services.intake.link(projectId, path);
+    writeFileSync(path, '# Hook 1\nYour tea is cold.');
+    await services.projects.open(projectId);
+    expect(await until(async () => { const now = await asset(linked!.id); return now.sizeBytes === 26 && now; }, 'the new size')).toMatchObject({ status: 'ready', kind: 'document' });
+    writeFileSync(at('mine', 'other.pdf'), '%PDF-1.7');
+    await expect(services.importer.relink(projectId, linked!.id, film)).rejects.toMatchObject({ code: 'unsupported', message: 'This file is something else than "script.md".' });
+    expect(await services.importer.relink(projectId, linked!.id, at('mine', 'other.pdf'))).toMatchObject({ status: 'ready', sizeBytes: 8 });
+  });
+
   it('explains what is wrong with a path', async () => {
     await expect(services.intake.link(projectId, 'Movies/shoot')).rejects.toMatchObject({ code: 'invalid', message: expect.stringMatching(/full path/) });
     await expect(services.intake.link(projectId, '/nowhere/at/all')).rejects.toMatchObject({ code: 'not_found', status: 404 });
@@ -268,6 +281,15 @@ describe('a file from the web', () => {
     answer = listener;
     await expect(services.intake.url(projectId, { url: `${site}/x.mp4` })).rejects.toThrow(reason);
     expect((await services.projects.open(projectId)).project.assets).toEqual({});
+  });
+
+  it('may be a document', async () => {
+    const paper = at('brief.pdf');
+    writeFileSync(paper, '%PDF-1.7\n');
+    answer = serve(paper, { 'content-type': 'application/pdf' });
+    const { assets: [first] } = await services.intake.url(projectId, { url: `${site}/brief.pdf` });
+    await settled();
+    expect(await asset(first!.id)).toMatchObject({ kind: 'document', status: 'ready', name: 'brief.pdf', mime: 'application/pdf', files: { original: expect.stringMatching(/original\.pdf$/) } });
   });
 
   it('that turns out to be something else says so on the media itself', async () => {

@@ -2,9 +2,9 @@
  * Everything that happens to a file after it was stored: waveform, poster, small copy, thumbnails and, where a browser
  * needs one, a full-size copy. Each part appears in the editor as soon as it is done, and one that fails leaves the rest usable.
  */
-import type { Asset, Job, MediaFile } from '@cutroom/core';
+import { isFootage, type Asset, type Job, type MediaFile } from '@cutroom/core';
 import { rm, stat, writeFile } from 'node:fs/promises';
-import { isAbsolute, join } from 'node:path';
+import { basename, isAbsolute, join } from 'node:path';
 import { ServerError } from './contracts';
 import { longSide, type Converter, type Size, type Source } from './convert';
 import type { EventHub } from './events';
@@ -41,6 +41,11 @@ const LINK_CHECK_MS = 3_000;
 
 const busyStatus = (asset: Asset): boolean => asset.status === 'processing' || asset.status === 'uploading';
 const sentence = (text: string): string => (/[.!?]$/.test(text) ? text : `${text}.`);
+
+/** Another file can take the place of a look, a font or a document when it is one as well. */
+async function sameKind(asset: Asset, path: string): Promise<void> {
+  if ((await sniff(path, basename(path))).type !== asset.kind) throw new ServerError('unsupported', `This file is something else than "${asset.name}".`, 'Choose the same file, or a newer version of it.', 415);
+}
 
 /** Small pictures that hold the place of the right ones until the small copy is done. */
 const ROUGH = 'thumbs-rough.jpg';
@@ -129,7 +134,7 @@ export class Importer implements MediaCare {
       await this.redownload(projectId, record);
       return this.library.asset(projectId, record);
     }
-    if (['lut', 'font'].includes(record.asset.kind)) return this.library.change(projectId, assetId, settle);
+    if (!isFootage(record.asset)) return this.library.change(projectId, assetId, settle);
     await this.identify(projectId, assetId);
     if (!missing(record).length) await this.library.change(projectId, assetId, startOver);
     return this.start(projectId, assetId);
@@ -141,7 +146,7 @@ export class Importer implements MediaCare {
     if (!linked) throw new ServerError('conflict', `"${asset.name}" is a copy in the project, not a link to a file.`, 'Import the file again, and put that in its place.', 409);
     const found = isAbsolute(path) ? await stat(path).catch(() => null) : null;
     if (!found?.isFile()) throw new ServerError('not_found', `There is no file at ${path}.`, 'Check the path.', 404);
-    await this.look(path);
+    await (isFootage(asset) ? this.look(path) : sameKind(asset, path));
     const same = found.size === linked.sizeBytes;
     await this.library.change(projectId, assetId, (r) => {
       r.linked = { path, sizeBytes: found.size, mtimeMs: Math.round(found.mtimeMs) };
@@ -149,8 +154,13 @@ export class Importer implements MediaCare {
       if (same) settle(r);
       else startOver(r);
     });
-    if (!same) await this.identify(projectId, assetId);
+    if (!same) await this.measureAgain(projectId, asset, found.size);
     return this.start(projectId, assetId);
+  }
+
+  /** A document that somebody goes on writing in has nothing to be measured but its size. */
+  private measureAgain(projectId: string, asset: Asset, sizeBytes: number): Promise<Asset> {
+    return isFootage(asset) ? this.identify(projectId, asset.id) : this.library.change(projectId, asset.id, (r) => void (r.asset.sizeBytes = sizeBytes));
   }
 
   // -------------------------------------------------------------------------------------------------------------------
@@ -189,7 +199,7 @@ export class Importer implements MediaCare {
 
   /** Finds out what a file from another computer is, and makes what did not come with it. */
   private async meet(projectId: string, { asset }: AssetRecord): Promise<void> {
-    const look = async () => ['lut', 'font'].includes(asset.kind) || this.identify(projectId, asset.id);
+    const look = async () => !isFootage(asset) || this.identify(projectId, asset.id);
     const problem = await this.pool.run(look, { priority: PRIORITY.poster }).then(() => null, (error: unknown) => error);
     await this.library.change(projectId, asset.id, (r) => void delete r.unseen);
     if (problem) await this.giveUp(projectId, asset.id, problem);
@@ -210,7 +220,7 @@ export class Importer implements MediaCare {
         r.linked = { path: linked!.path, sizeBytes: found.size, mtimeMs: Math.round(found.mtimeMs) };
         startOver(r);
       });
-      await this.identify(projectId, asset.id).then(() => this.start(projectId, asset.id), (error) => this.giveUp(projectId, asset.id, error));
+      await this.measureAgain(projectId, asset, found.size).then(() => this.start(projectId, asset.id), (error) => this.giveUp(projectId, asset.id, error));
     } else if (asset.status === 'offline') {
       await this.library.change(projectId, asset.id, settle);
       await this.start(projectId, asset.id);
@@ -380,7 +390,8 @@ export class Importer implements MediaCare {
   /** Pictures that came here before anybody looked at them, one after the other and with everything else going first. */
   private async lookAgain(projectId: string, records: AssetRecord[]): Promise<void> {
     for (const { asset, facts, files } of records) {
-      if (asset.kind !== 'image' || asset.tones || !facts?.video || !files.poster || this.liveJob(projectId, asset.id)) continue;
+      // The first version of this did not find out what a photo mainly shows.
+      if (asset.kind !== 'image' || asset.tones?.subject || asset.tones?.main || !facts?.video || !files.poster || this.liveJob(projectId, asset.id)) continue;
       const path = join(this.library.folder(projectId, asset.id), files.poster);
       const seen = await this.pool.run(() => readTones(this.convert.ffmpeg, path, facts.video!), { priority: PRIORITY.analysis }).catch(() => null);
       if (seen) await this.library.change(projectId, asset.id, (r) => void (r.asset.tones = seen));
@@ -484,7 +495,7 @@ function begin(record: AssetRecord): void {
 /** Decides whether an asset can be used the way it is now. */
 export function settle(record: AssetRecord): void {
   const { asset, files, facts, problems } = record;
-  const usable = asset.kind === 'lut' || asset.kind === 'font' || (asset.kind === 'audio' ? files.audio : facts?.playable || files.mezzanine || files.proxy);
+  const usable = !isFootage(asset) || (asset.kind === 'audio' ? files.audio : facts?.playable || files.mezzanine || files.proxy);
   asset.status = usable ? 'ready' : 'error';
   const [first] = Object.values(problems ?? {});
   if (first) asset.error = first;

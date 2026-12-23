@@ -75,7 +75,7 @@ export class Analyzer {
           else notes.push('It is silent from start to end.');
         } else if (kind === 'worth') {
           const path = await this.need(projectId, assetId, 'proxy', signal);
-          const worth = await findWorth(this.ffmpeg, path, (await this.library.find(projectId, assetId)).asset.duration, { signal });
+          const worth = await findWorth(this.ffmpeg, path, (await this.library.find(projectId, assetId)).asset, { signal });
           if (worth) found.worth = worth;
           else notes.push('It is too short to compare its seconds.');
         } else found.scenes = await findScenes(this.ffmpeg, await this.need(projectId, assetId, 'proxy', signal), { signal });

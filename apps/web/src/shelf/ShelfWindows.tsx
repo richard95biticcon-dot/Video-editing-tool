@@ -1,5 +1,5 @@
 /** The windows that name, rename and delete what is on the shelf and the versions of a project. */
-import { mediaIn, sameName, saysWho, type Client, type ProjectBackup, type ShelfItem, type ShelfKind } from '@cutroom/core';
+import { isFootage, mediaIn, sameName, saysWho, type Client, type ProjectBackup, type ShelfItem, type ShelfKind } from '@cutroom/core';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { person } from '../editor/panels/samples';
 import { SavePack } from '../pack/SavePack';
@@ -177,7 +177,7 @@ function Files({ draft }: { draft: Exclude<Draft, { kind: 'template' }> }) {
 }
 
 function Media({ draft, on, onChange }: { draft: Extract<Draft, { kind: 'template' }>; on: boolean; onChange: (on: boolean) => void }) {
-  const files = Object.values(draft.project.assets).filter((a) => a.status === 'ready' && a.kind !== 'font' && a.kind !== 'lut' && a.id !== draft.project.brand.logoAssetId);
+  const files = Object.values(draft.project.assets).filter((a) => a.status === 'ready' && (isFootage(a) || a.kind === 'document') && a.id !== draft.project.brand.logoAssetId);
   if (!files.length) return null;
   return <Toggle checked={on} onChange={onChange} label="Keep its media" about={on ? `Copies ${plural(files.length, 'file')}, ${bytes(files.reduce((sum, a) => sum + a.sizeBytes, 0))}, into the template.` : 'Without it, videos and pictures become empty places to fill. Sounds and the captions of what was said are left out.'} />;
 }

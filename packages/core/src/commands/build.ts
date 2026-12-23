@@ -15,8 +15,10 @@ import { clipSource, facesKnown, momentRanges, momentsToMake, MOST_CLIPS } from 
 import { spokenSeconds, spokenShot, voicePart } from '../filmed';
 import { jumpsOn } from '../jumps';
 import { CAMERA_SCREEN, turned } from '../pieces';
+import { photoFit, wordsOver } from '../photos';
+import { cutsHard, shareInSight } from '../reframe';
 import { areaFor, captionHeight, keepSafe } from '../safe';
-import { seatCaptions } from '../captionSeat';
+import { clearHeight, seatCaptions } from '../captionSeat';
 import { shotAt, shotParts } from '../stage';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
@@ -72,21 +74,22 @@ function openSequence(ctx: CommandContext, name: string, aspect: string): Sequen
 
 const paperOf = (ctx: CommandContext): string => (ctx.project.brand.colors[1] ?? '#111111').slice(0, 7);
 
-const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 /** Of the line about the offer on the closing card. The button is what people should press. */
 const OFFER_SIZE = 68;
-/** Steps are written small, because many are a sentence. A few words alone would be lost in the picture at that size. */
-const [FEW_WORDS, SHORT_STEP_SIZE] = [5, 84];
+/** A few words may be large. The more there are, the smaller they get, so that a sentence still leaves room for the picture. */
+const sizeFor = (text: string, most: number): number => Math.max(56, Math.round(most - text.trim().length * 0.6));
 
-function overlayPreset(beat: ScriptBeat): { preset: string; y: number; seconds?: number; size?: number } {
-  const quote = /^["“']/.test(beat.overlay.trim());
-  switch (beat.role) {
-    case 'hook': return { preset: words(beat.overlay) > 7 ? 'native' : 'headline', y: -0.25, seconds: 3.2 };
+/**
+ * How the words on the screen are set. One ad has one hand: every title is in the type of the headings, the opening a little larger than the others.
+ * Only what is a thing of its own stands on a label: the price, what a customer says, and the button.
+ */
+function overlayLook({ role, overlay }: ScriptBeat): { preset: string; y: number; seconds?: number; size?: number } {
+  switch (role) {
+    case 'hook': return { preset: 'headline', y: -0.25, seconds: 3.2, size: sizeFor(overlay, 112) };
     case 'offer': return { preset: 'price', y: -0.24 };
     case 'cta': return { preset: 'headline', y: -0.05, size: OFFER_SIZE };
-    case 'proof': return quote ? { preset: 'quote', y: -0.2 } : /^[\d*$€£]/.test(beat.overlay.trim()) ? { preset: 'stat', y: -0.24 } : { preset: 'native', y: -0.26 };
-    case 'mechanism': case 'demo': case 'benefit': return { preset: 'step', y: -0.32, ...(words(beat.overlay) <= FEW_WORDS ? { size: SHORT_STEP_SIZE } : {}) };
-    default: return { preset: 'native', y: -0.26 };
+    case 'proof': return /^["“']/.test(overlay.trim()) ? { preset: 'quote', y: -0.2 } : { preset: 'headline', y: -0.24, size: sizeFor(overlay, 104) };
+    default: return { preset: 'headline', y: -0.3, size: sizeFor(overlay, 96) };
   }
 }
 
@@ -118,29 +121,33 @@ function placeVideo(ctx: CommandContext, asset: Asset, beat: ScriptBeat, at: num
   return made;
 }
 
-const CAMERA = ['push-in', 'pan-right', 'pull-out', 'pan-left'];
+/** With less than this share of a photo in sight something may be missing that belongs to it. */
+const NEARLY_ALL = 0.78;
 
 /**
- * A cut-out and a photo of the product on a plain ground stand on a colour card, where words have a place of their own. `arrange` puts them there. The
- * last beat always is such a card, unless its picture was made for this shape.
+ * A cut-out and a photo of the product on a plain ground stand on a colour card, where words have a place of their own, and so does an upright photo
+ * in a wide frame, with the words beside it. `arrange` puts them there. The last beat always is such a card, unless its picture was made for this shape.
+ * Returns the photo when it fills the frame itself, so that words lie on it.
  */
-function placeImage(ctx: CommandContext, asset: Asset, beat: ScriptBeat, at: number, seconds: number, index: number): void {
+function placeImage(ctx: CommandContext, asset: Asset, beat: ScriptBeat, at: number, seconds: number, index: number): Clip | null {
   const paper = paperOf(ctx);
-  const mismatch = Math.abs(Math.log((asset.width / asset.height || 1) / (ctx.seq.width / ctx.seq.height)));
   const free = asset.hasAlpha || asset.role === 'cutout' || asset.role === 'logo';
-  if (free || asset.tones?.subject || (beat.role === 'cta' && mismatch > 0.25)) {
+  const upright = asset.width / asset.height < ctx.seq.width / ctx.seq.height;
+  if (free || asset.tones?.subject || (beat.role === 'cta' && shareInSight(asset, ctx.seq) < NEARLY_ALL) || (upright && cutsHard(asset, ctx.seq) && beat.overlay.trim())) {
     run(ctx, 'add_solid', { color: paper, at, duration: seconds, role: 'main', mode: 'overwrite', beat: beat.role });
     const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at, duration: seconds, role: 'broll', fit: 'contain' }));
     clip.beat = beat.role;
     if (free) clip.shadow = { enabled: true, color: '#00000066', blur: 60, x: 0, y: 30 };
     // The first frame is the one people see before anything plays, so nothing is on its way there.
     run(ctx, 'set_motion', { clipIds: [clip.id], ...(free && at > 0 ? { in: { id: 'fly-in' } } : {}), loop: free ? { id: 'float' } : { id: 'push-in', strength: 0.5 } });
-    return;
+    return null;
   }
-  const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at, duration: seconds, role: 'main', mode: 'overwrite', fit: mismatch > 0.6 ? 'contain' : 'cover', motion: { id: CAMERA[index % CAMERA.length] } }));
+  const fills = photoFit(asset, ctx.seq, index);
+  const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, at, duration: seconds, role: 'main', mode: 'overwrite', fit: fills ? 'cover' : 'contain', motion: { id: fills?.motion ?? 'push-in' } }));
   clip.beat = beat.role;
-  // Cropping a landscape packshot to portrait would cut the product in half, so show all of it over its own blur.
-  if (mismatch > 0.6) clip.backdrop = { type: 'blur', color: paper, blur: 70, dim: 0.25 };
+  if (fills) Object.assign(clip.transform, { x: fills.x, y: fills.y });
+  else clip.backdrop = { type: 'blur', color: paper, blur: 70, dim: 0.25 };
+  return fills ? clip : null;
 }
 
 /** A stand-in for a shot that does not exist yet. It says what to film, so the draft doubles as a shot list. */
@@ -180,7 +187,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   const packshot = packshotOf(ctx.project);
   // Text on screen stays above the place where the captions will be.
   const look = captionsFor(ad, brand);
-  const floor = opts.captions ? keepSafe(look.y, captionHeight(look, seq), area) - captionHeight(look, seq) / 2 - 0.015 : 0.5;
+  const floor = opts.captions ? clearHeight(ctx.project, seq, look) - captionHeight(look, seq) / 2 - 0.015 : 0.5;
   let at = 0;
   let shotsNeeded = 0;
   const shots: { start: number; role: ScriptBeat['role'] }[] = [];
@@ -205,12 +212,13 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
     const start = Math.round(at * exactFps(seq.fps)) / exactFps(seq.fps);
     const length = Math.round(seconds * exactFps(seq.fps)) / exactFps(seq.fps);
 
-    const picture = beat.assetId ? assets[beat.assetId] : undefined;
+    const chosen = beat.assetId ? assets[beat.assetId] : undefined;
+    const picture = usable(chosen) ? chosen : packshot && takesPackshot(beat) ? packshot : undefined;
     let bare = false;
+    let photo: Clip | null = null;
     if (shot) for (const clip of placeVideo(ctx, shot, beat, start, length, false)) clip.audio.compress = 0.3;
-    else if (usable(picture) && picture.kind === 'video') placeVideo(ctx, picture, beat, start, length, hasVoice || otherLine);
-    else if (usable(picture) && picture.kind === 'image') placeImage(ctx, picture, beat, start, length, index);
-    else if (packshot && takesPackshot(beat)) placeImage(ctx, packshot, beat, start, length, index);
+    else if (picture?.kind === 'video') placeVideo(ctx, picture, beat, start, length, hasVoice || otherLine);
+    else if (picture?.kind === 'image') photo = placeImage(ctx, picture, beat, start, length, index);
     else {
       placeCard(ctx, beat, start, length);
       bare = true;
@@ -223,19 +231,24 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
       clip.audio.compress = 0.3;
       spoken.add(voice.id);
     } else if (beat.vo.trim()) unspoken.push({ text: beat.vo, start, end: start + Math.min(length, speakingSeconds(beat.vo, ad.voice.speed)) });
-    const say = (line: string, { preset, y, seconds: hold, size }: ReturnType<typeof overlayPreset>) => {
+    const say = (line: string, { preset, y, seconds: hold, size }: ReturnType<typeof overlayLook>) => {
       const style = { ...brandStyle(preset, brand, true), ...(size ? { size } : {}) };
       const text = clipOf(ctx, run(ctx, 'add_text', { text: line, at: start, duration: Math.min(length, hold ?? length), preset, y: keepSafe(y, preset === 'button' ? 0.06 : 0.12, area), beat: beat.role, style, readable: false, ...(start ? {} : { in: null }) }));
       text.beat = beat.role;
       text.transform.y = Math.min(text.transform.y, floor - textHeight(text, seq) / 2);
+      if (photo) {
+        const { x, y: height, width } = wordsOver(photo, assets[photo.assetId!]!, text.text!, seq, { left: area?.left ?? 0, right: 1 - (area?.right ?? 0), top: area?.top ?? 0, bottom: 0.5 + floor, wish: text.transform.y });
+        Object.assign(text.transform, { x, y: height });
+        text.text!.width = width;
+      }
       // An opening of nothing but words is there from the first frame, and still moves.
       if (bare && !start) run(ctx, 'set_motion', { clipIds: [text.id], loop: { id: 'push-in', strength: 0.6 } });
     };
     if (beat.role !== 'cta') {
-      if (beat.overlay.trim()) say(beat.overlay, overlayPreset(beat));
+      if (beat.overlay.trim()) say(beat.overlay, overlayLook(beat));
     } else {
       const { line, button } = closingWords(beat, script, { product: ad.product, brand });
-      if (line) say(line, overlayPreset(beat));
+      if (line) say(line, overlayLook(beat));
       if (button) say(button, { preset: 'button', y: 0.08 });
       if (brand.logoAssetId && usable(assets[brand.logoAssetId])) {
         const logo = clipOf(ctx, run(ctx, 'add_clip', { assetId: brand.logoAssetId, at: start, duration: length, role: 'overlay', fit: 'contain' }));

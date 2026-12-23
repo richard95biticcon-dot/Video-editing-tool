@@ -132,11 +132,17 @@ export interface Planned extends Pick<Ask<unknown>, 'system' | 'effort'> {
   pictures?: number;
 }
 
+const chosenModel = () => CLAUDE_MODELS.find((m) => m.id === useApp.getState().settings?.claudeModel) ?? CLAUDE_MODELS[0];
+
+/** A page of a PDF is sent as its words, 1,500 to 3,000 tokens, and as a picture. */
+const TOKENS_PER_PAGE = 2200 + TOKENS_PER_PICTURE;
+/** What it costs to show it this many pages, roughly, in dollars. */
+export const pagesCost = (pages: number): number => (pages * TOKENS_PER_PAGE * chosenModel().input) / 1e6;
+
 /** What it costs to ask this, roughly, in dollars. Shown with "about", in front of whoever is going to pay for it. */
 export function askCost({ system, prompts, more = 0, answer, pictures = 0, effort = 'medium' }: Planned): number {
   if (!prompts.length) return 0;
-  const chosen = useApp.getState().settings?.claudeModel;
-  const { input, output } = CLAUDE_MODELS.find((m) => m.id === chosen) ?? CLAUDE_MODELS[0];
+  const { input, output } = chosenModel();
   const letters = (WRITING_RULES.length + system.length) * KEPT + prompts.reduce((n, prompt) => n + prompt.length, more);
   return ((letters / LETTERS_PER_TOKEN + pictures * TOKENS_PER_PICTURE) * input + prompts.length * (answer / LETTERS_PER_TOKEN + THOUGHT[effort]) * output) / 1e6;
 }

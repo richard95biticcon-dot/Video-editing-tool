@@ -2,7 +2,7 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, shareInSight, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range, type Sequence } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
@@ -148,12 +148,24 @@ export async function tightenSpeech(input: CommandInput<'tighten_speech'> = {}, 
   return (await ensureTranscripts(spokenAssets(), options)) && run('tighten_speech', input, { ...how, on }) !== null;
 }
 
-/** Keeps people in the picture by panning with them. Without clip ids: every video on the open sequence. */
+/** Seconds. To look through a longer film for what moves would take minutes. */
+const WATCHED = 1200;
+
+/** What the frame can go with in these clips: faces, and in films without any whatever moves. Without clip ids: in every video on the sequence. Free. */
+export async function ensureSubjects(seq: Sequence, clipIds?: readonly string[], signal?: AbortSignal): Promise<void> {
+  const clips = allClips(seq).map(({ clip }) => clip).filter((c) => c.kind === 'video' && c.assetId && (!clipIds || clipIds.includes(c.id)));
+  const ids = [...new Set(clips.map((c) => c.assetId!))];
+  await ensureFaces(ids, signal, (id) => clips.filter((c) => c.assetId === id).map((c) => clipSource(c, seq.fps)));
+  const faceless = ids.map(assetOf).filter((a) => a.status === 'ready' && a.duration <= WATCHED && !a.worth?.along && !a.faces?.samples.some((found) => found.length) && shareInSight(a, seq) < 0.98);
+  // Without it, such a shot only shows its middle.
+  await Promise.all(faceless.map(({ id }) => measure(id, ['worth'], signal).catch(() => signal?.throwIfAborted())));
+}
+
+/** Keeps people in the picture by panning with them, and where nobody is seen what moves. Without clip ids: every video on the open sequence. */
 export async function followPeople(input: CommandInput<'auto_reframe'> = {}, { run: how, signal }: Extra = {}): Promise<boolean> {
-  const { id: on, fps, tracks } = getSequence();
-  const clips = tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'video' && c.assetId && (!input.clipIds || input.clipIds.includes(c.id)));
-  await ensureFaces(clips.map((c) => c.assetId!), signal, (id) => clips.filter((c) => c.assetId === id).map((c) => clipSource(c, fps)));
-  return run('auto_reframe', input, { ...how, on }) !== null;
+  const seq = getSequence();
+  await ensureSubjects(seq, input.clipIds, signal);
+  return run('auto_reframe', input, { ...how, on: seq.id }) !== null;
 }
 
 /** The see-through version of a picture or video. Null when the person said no to the price. */

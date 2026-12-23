@@ -79,7 +79,10 @@ function roomOf({ width, height }: Pixels, counts: (i: number) => boolean): Area
     return [line.findIndex((n) => n >= least), line.findLastIndex((n) => n >= least) + 1];
   };
   const [[left, right], [top, bottom]] = [ends(across, height), ends(down, width)];
-  if (left < 0 || top < 0) return null;
+  return left < 0 || top < 0 ? null : areaOf(left, right, top, bottom, { width, height });
+}
+
+function areaOf(left: number, right: number, top: number, bottom: number, { width, height }: Pick<Pixels, 'width' | 'height'>): Area {
   const share = (v: number, of: number) => Math.round((v / of) * 1000) / 1000;
   return { x: share(left, width), y: share(top, height), width: share(right - left, width), height: share(bottom - top, height) };
 }
@@ -111,6 +114,51 @@ function rimOf({ data, width, height }: Pixels): NonNullable<Tones['rim']> {
     .slice(0, 12);
 }
 
+type Span = readonly [from: number, to: number];
+/** So much of everything that is sharp in a picture lies in its main part. */
+const MOST = 0.75;
+/** What is no farther away from that than it is long belongs to it as well, if it has at least this much of the sharpest line: the flame above a candle with a label. */
+const FAINT = 0.03;
+
+/** The shortest stretch of a line that holds most of it, and of two such stretches the one with more, with what belongs to it at both ends. */
+function mainStretch(line: readonly number[]): Span {
+  const sums = [0];
+  for (const v of line) sums.push(sums.at(-1)! + v);
+  const holds = ([from, to]: Span) => sums[to]! - sums[from]!;
+  const wanted = sums.at(-1)! * MOST;
+  for (let length = 1; wanted && length < line.length; length++) {
+    let best: Span = [0, length];
+    for (let from = 1; from + length <= line.length; from++) if (holds([from, from + length]) > holds(best)) best = [from, from + length];
+    if (holds(best) >= wanted) return best;
+  }
+  return [0, line.length];
+}
+
+function withEnds(line: readonly number[], [from, to]: Span): Span {
+  const [least, long] = [Math.max(...line) * FAINT, to - from];
+  return [Math.min(from, line.findIndex((v, i) => i >= from - long && v >= least)), Math.max(to, line.findLastIndex((v, i) => i < to + long && v >= least) + 1)];
+}
+
+/** Where one looks first in a picture without a ground of its own: most of its sharp edges are there, while what is out of focus has none. */
+function mainOf({ data, width, height }: Pixels): Area {
+  const step = (i: number, j: number) => Math.abs(data[i]! - data[j]!) + Math.abs(data[i + 1]! - data[j + 1]!) + Math.abs(data[i + 2]! - data[j + 2]!);
+  const sharp = (x: number, y: number) => {
+    const i = (y * width + x) * 4;
+    return x && y ? (step(i, i - 4) + step(i, i - width * 4)) ** 2 : 0;
+  };
+  const sums = (length: number, [from, to]: Span, at: (along: number, beside: number) => number) => Array.from({ length }, (_, along) => {
+    let sum = 0;
+    for (let beside = from; beside < to; beside++) sum += at(along, beside);
+    return sum;
+  });
+  const columns = (rows: Span) => sums(width, rows, sharp);
+  const rows = (cols: Span) => sums(height, cols, (y, x) => sharp(x, y));
+  const across = mainStretch(columns([0, height]));
+  const [top, bottom] = withEnds(rows(across), mainStretch(rows([0, width])));
+  const [left, right] = withEnds(columns([top, bottom]), across);
+  return areaOf(left, right, top, bottom, { width, height });
+}
+
 export function tonesOf(pixels: Pixels): Tones {
   const { data, width, height } = pixels;
   let through = 0;
@@ -121,9 +169,15 @@ export function tonesOf(pixels: Pixels): Tones {
   return {
     ...partsOf(pixels),
     ...(ground ? { ground: `#${hex(ground)}` } : {}),
-    ...(subject ? { subject } : {}),
+    ...(subject ? { subject } : { main: mainOf(pixels) }),
     ...(clear ? { rim: rimOf(pixels) } : {}),
   };
+}
+
+/** How much there is to see in a rectangle of a picture, 0 to 1. Squared, because one printed label counts for more than soft light all around it. */
+export function detailIn({ busy }: Pick<Tones, 'busy'>, { x, y, width, height }: Area): number {
+  const share = (part: number, from: number, length: number) => Math.max(0, Math.min(part + 1, (from + length) * PARTS) - Math.max(part, from * PARTS)) / (length * PARTS);
+  return [...busy].reduce((sum, level, i) => sum + (Number(level) / 9) ** 2 * share(i % PARTS, x, width) * share(Math.floor(i / PARTS), y, height), 0);
 }
 
 const apart = (a: Area, b: Area): boolean => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;

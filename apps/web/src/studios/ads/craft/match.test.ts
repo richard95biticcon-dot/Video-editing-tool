@@ -1,7 +1,7 @@
 import type { Asset, Project, Transcripts } from '@cutroom/core';
 import { SHOTS } from '@cutroom/core/marketing';
 import { expect, it } from 'vitest';
-import { backdropsAtTheEnd, fillPictures, matchFootage, sourceOf, type Library, type Wanted } from './match';
+import { backdropsAtTheEnd, choicesFor, fillPictures, matchFootage, sourceOf, type Library, type Wanted } from './match';
 
 const asset = (id: string, over: Partial<Asset>): Asset => ({ id, kind: 'video', name: id, status: 'ready', duration: 20, tags: [], description: '', role: null, hasTranscript: false, ...over }) as Asset;
 const library = (...assets: Asset[]): Library => ({ assets: Object.fromEntries(assets.map((a) => [a.id, a])), ad: { product: { name: 'Halden bottle', imageAssetIds: [] } } });
@@ -69,6 +69,36 @@ it('takes a picture instead of a card with words when the card asks for one', ()
   const card = (visual: string) => ({ id: 'score', ...wanted({ role: 'comparison', visual, vo: 'The Halden bottle holds 750 millilitres.', shotId: 'results-graph', card: true }) });
   expect(fillPictures([card('The Halden bottle, tilted')], bottle(), {}).map((f) => [f.match.asset.id, f.source])).toEqual([['tilted', 'product']]);
   expect(fillPictures([card('One line or two bars showing one real figure, drawn by hand.')], bottle(), {})).toEqual([]);
+});
+
+/** A shop that has never filmed anything. */
+const candle = (...names: string[]): Library => {
+  const shop = library(...names.map((name) => asset(name, { kind: 'image', role: 'product', duration: 0 })));
+  return { ...shop, ad: { product: { name: 'Fig & Cedar candle', imageAssetIds: names } } };
+};
+
+it('knows what is wrapped up for a gift', () => {
+  const shop = candle('IMG_1.jpg', 'gift box.jpg');
+  expect(matchFootage(wanted({ role: 'hook', visual: 'The candle wrapped, with a name tag on it' }), shop, {}).map((m) => m.asset.id)).toEqual(['gift box.jpg']);
+  expect(matchFootage(wanted({ role: 'hook', vo: 'Still looking for a present?' }), shop, {}).map((m) => m.asset.id)).toEqual(['gift box.jpg']);
+});
+
+it('puts a photo on every card of a shop that has no film, and none twice in a row', () => {
+  const row = (['benefit', 'story', 'proof', 'objection', 'benefit'] as const).map((role, i) => ({ id: `b${i}`, ...wanted({ role, visual: 'Something nobody has a photo of' }), beside: [`b${i - 1}`, `b${i + 1}`] }));
+  const shown = (photos: string[], places: Parameters<typeof fillPictures>[0] = row) => fillPictures(places, candle(...photos), {}).map((f) => f.match.asset.id);
+  expect(shown(['a.jpg', 'b.jpg', 'c.jpg'])).toEqual(['a.jpg', 'b.jpg', 'c.jpg', 'a.jpg', 'b.jpg']);
+  expect(shown(['a.jpg', 'b.jpg'])).toEqual(['a.jpg', 'b.jpg', 'a.jpg', 'b.jpg', 'a.jpg']);
+  expect(shown(['a.jpg'])).toHaveLength(5);
+  // What somebody has chosen counts, and what they want to be a card with words stays one.
+  expect(shown(['a.jpg', 'b.jpg'], [{ ...row[0]!, assetId: 'b.jpg' }, row[1]!, { ...row[2]!, settled: true }])).toEqual(['a.jpg']);
+  // The product is not to be seen yet in what goes wrong without it.
+  expect(shown(['a.jpg'], [{ ...row[0]!, role: 'problem' }])).toEqual([]);
+});
+
+it('offers every picture of the product, what fits first', () => {
+  const shop = candle('a.jpg', 'gift box.jpg', 'b.jpg');
+  expect(choicesFor(wanted({ visual: 'A present under the tree' }), shop, {}).map((m) => [m.asset.id, m.reason])).toEqual([['gift box.jpg', 'Shows: gift'], ['a.jpg', 'Your product'], ['b.jpg', 'Your product']]);
+  expect(choicesFor(wanted({ visual: 'A present' }), library(asset('IMG_1', {})), {})).toEqual([]);
 });
 
 it('goes by what the AI was asked to show, not by the light and the lens', () => {

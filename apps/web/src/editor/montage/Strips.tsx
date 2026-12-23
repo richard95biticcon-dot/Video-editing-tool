@@ -1,7 +1,7 @@
 /** The two pictures in the window for cutting to music: the song with the part of it that is heard, and what would be on the timeline. */
 import { clipEnd, makeClip, type Asset, type Project, type Track } from '@cutroom/core';
 import { useMemo, useRef, type PointerEvent } from 'react';
-import { clock } from '../../lib/format';
+import { clock, speedText } from '../../lib/format';
 import { dragPointer } from '../../lib/pointer';
 import { useSize } from '../panels/parts';
 import { ClipPicture } from '../timeline/ClipPicture';
@@ -55,7 +55,7 @@ export function PlanStrip({ plan: { cuts, start, end, fps, main, music }, assets
     const [from, to] = [Math.max(0, -x), Math.min(w, width - x)];
     const asset = assets[clip.assetId ?? ''];
     const cut = cutOf.get(clip.id);
-    const slow = cut && asset?.kind === 'video' && cut.speed < 1 ? `, slow motion at ${Math.round(cut.speed * 100)}%` : '';
+    const slow = cut && asset?.kind === 'video' && cut.speed < 1 ? `, slow motion at ${speedText(cut.speed)}` : '';
     return (
       <span key={clip.id} style={{ left: x, width: w }} title={cut && `${asset?.name}: ${cut.seconds.toFixed(1)} s${asset?.kind === 'video' ? ` from ${clock(cut.from)} on` : ''}${slow}`}>
         {asset && to > from && <ClipPicture clip={clip} asset={asset} fps={fps} ppf={ppf} height={height} from={from} to={to} />}

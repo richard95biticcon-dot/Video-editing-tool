@@ -12,10 +12,13 @@ export interface Beat {
   nth: number;
 }
 
+/** Which beat of a song begins its first bar. */
+export const firstOne = ({ beats = [], repeats }: Pick<Asset, 'beats' | 'repeats'>): number => (repeats ? Math.max(0, beats.findIndex((at) => at >= repeats.one - 0.05)) : 0);
+
 /** The beats of a song as a clip comes past them. */
 export function beatsOn(clip: Clip, asset: Asset, fps: number): Beat[] {
-  const { beats = [], repeats } = asset;
-  const first = repeats ? Math.max(0, beats.findIndex((at) => at >= repeats.one - 0.05)) : 0;
+  const { beats = [] } = asset;
+  const first = firstOne(asset);
   const { round = Infinity } = roundOf(asset, clip) ?? {};
   const count = beats.filter((at) => at < round).length;
   return everyRound(clip, asset, beats, fps).map((at, i) => ({ at, index: i % count, nth: (i % count) - first }));

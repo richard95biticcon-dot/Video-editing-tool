@@ -1,7 +1,7 @@
-import { busesOf, busOf, mainTrack, soundTracks, type Track, type TrackRole } from '@cutroom/core';
+import { busesOf, busOf, mainTrack, soundTracks, withPartners, type Track, type TrackRole } from '@cutroom/core';
 import { Eye, EyeOff, Inbox, Lock, LockOpen, MoreHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { memo, useState, type CSSProperties } from 'react';
-import { getProject, getSequence, run } from '../../state/project';
+import { getProject, getSequence, run, select } from '../../state/project';
 import { IconButton, Menu, Tip, type MenuEntry } from '../../ui';
 import { toggleClosedUp } from '../actions';
 import { newSoundGroup } from '../panels/audio/store';
@@ -51,6 +51,7 @@ export function trackMenu(track: Track): MenuEntry[] {
       { label: 'New group…', run: () => newSoundGroup(track.name, [track.id]) },
     ] },
     'line',
+    { label: 'Select all of its clips', disabled: !track.clips.length, why: 'This track is empty.', run: () => select([...withPartners(seq, track.clips.map((c) => c.id))]) },
     { label: 'Close gaps', disabled: !track.clips.length || track.locked, why: track.locked ? LOCKED : 'This track is empty.', run: () => void run('close_gaps', { trackId: track.id }) },
     { label: 'Move up', disabled: !same[index + up], why: 'It is the top one already.', run: () => void run('move_track', { trackId: track.id, index: index + up }) },
     { label: 'Move down', disabled: !same[index - up], why: 'It is the bottom one already.', run: () => void run('move_track', { trackId: track.id, index: index - up }) },

@@ -63,6 +63,22 @@ void main() {
 }`,
 };
 
+/** Outside of a picture, what is at the nearest point of its border. */
+const EDGES: Shader = {
+  name: 'edges carried on',
+  source: `
+uniform sampler2D uTex;
+uniform vec2 uSize, uMiddle, uTurn;
+uniform vec4 uContent;
+uniform float uShrink;
+${SMOOTH_GLSL}
+void main() {
+  vec2 p = vPos - uMiddle;
+  p = vec2(p.x * uTurn.x + p.y * uTurn.y, p.y * uTurn.x - p.x * uTurn.y) - uContent.xy;
+  outColor = dithered(smoothRead(uTex, clamp(p, vec2(0.0), uContent.zw) / uShrink, uSize));
+}`,
+};
+
 /** One picture through the shape or the light of another. */
 const THROUGH: Shader = {
   name: 'seen through',
@@ -153,7 +169,7 @@ export class Painter {
     const opacity = clamp01(clip.opacity * motion.opacity);
     if (!opacity) return;
     const mixes = needsBelow(clip.blend);
-    const backed = clip.backdrop.type === 'color' || (clip.backdrop.type === 'blur' && isPicture(layer));
+    const backed = clip.backdrop.type === 'color' || (clip.backdrop.type !== 'none' && isPicture(layer));
     if (!mixes && !(backed && opacity < 1)) {
       if (backed) this.backdrop(placed, stage, job);
       this.draw(placed, stage, opacity, job);
@@ -429,15 +445,21 @@ export class Painter {
   }
 
   /** Fills the canvas behind a clip that does not cover it. */
-  private backdrop({ layer, subject }: Placed, stage: Stage, job: Job): void {
+  private backdrop({ layer, subject, box }: Placed, stage: Stage, job: Job): void {
     const { backdrop } = layer.clip;
     const { gpu } = this;
     const { canvas } = stage;
     if (backdrop.type === 'color') return gpu.draw(FILL, stage.target, { uColor: premultiplied(parseColor(backdrop.color)) }, { blend: 'over' });
     const { content } = subject;
     const spread = Math.max(0.3, (backdrop.blur * refScale(canvas)) / 2);
-    const steps = halvings(spread, canvas.width, canvas.height);
-    const shrink = 2 ** steps;
+    if (backdrop.type === 'edges') {
+      const shrink = 2 ** halvings(spread, content.width, content.height);
+      const soft = this.softCopy(layer, subject, { x: content.x, y: content.y, width: Math.ceil(content.width / shrink) * shrink, height: Math.ceil(content.height / shrink) * shrink }, { shrink, spread }, job);
+      const angle = (box.rotation * Math.PI) / 180;
+      gpu.draw(EDGES, stage.target, { uTex: soft.texture, uSize: [soft.width, soft.height], uMiddle: [box.cx, box.cy], uTurn: [Math.cos(angle), Math.sin(angle)], uContent: [content.x, content.y, content.width, content.height], uShrink: shrink }, { blend: 'over' });
+      return gpu.release(soft);
+    }
+    const shrink = 2 ** halvings(spread, canvas.width, canvas.height);
     const zoom = Math.max(canvas.width / content.width, canvas.height / content.height);
     const larger: Subject = {
       ...subject,
@@ -450,12 +472,19 @@ export class Painter {
       x: larger.content.x + (larger.content.width - canvas.width) / 2, y: larger.content.y + (larger.content.height - canvas.height) / 2,
       width: Math.ceil(canvas.width / shrink) * shrink, height: Math.ceil(canvas.height / shrink) * shrink,
     };
-    const small = gpu.acquire(rect.width / shrink, rect.height / shrink);
-    drawLayer(gpu, small, larger, { ...NO_FRAME, box: larger.content }, { ...this.lookOf(layer, job), key: null }, { rect, pixel: shrink, blend: 'replace' }, this.shrink);
-    const soft = blurSmall(gpu, small.texture, Math.sqrt(Math.max(0.1, (spread / shrink) ** 2 - 0.4)), 0);
+    const soft = this.softCopy(layer, larger, rect, { shrink, spread }, job);
     gpu.draw(BACKDROP, stage.target, { uTex: soft.texture, uSize: [soft.width, soft.height], uShrink: shrink, uLight: 1 - clamp01(backdrop.dim) }, { blend: 'over' });
-    gpu.release(small);
     gpu.release(soft);
+  }
+
+  /** A part of a picture out of focus, in one pixel for every `shrink` of the canvas. */
+  private softCopy(layer: Layer, subject: Subject, rect: Rect, { shrink, spread }: { shrink: number; spread: number }, job: Job): Layer2D {
+    const { gpu } = this;
+    const small = gpu.acquire(rect.width / shrink, rect.height / shrink);
+    drawLayer(gpu, small, subject, { ...NO_FRAME, box: subject.content }, { ...this.lookOf(layer, job), key: null }, { rect, pixel: shrink, blend: 'replace' }, this.shrink);
+    const soft = blurSmall(gpu, small.texture, Math.sqrt(Math.max(0.1, (spread / shrink) ** 2 - 0.4)), 0);
+    gpu.release(small);
+    return soft;
   }
 
   // -------------------------------------------------------------------------------------------------------------------

@@ -195,7 +195,7 @@ export const readingTools = [
     description: 'Lists media files with id, kind, role, length, size, when they were filmed, tags and description, newest first or best match first.',
     input: z.object({
       query: z.string().max(200).optional().describe('Words from the name, tags, description or the prompt it was made with.'),
-      kind: z.enum(['video', 'audio', 'image', 'lut', 'font']).optional(),
+      kind: z.enum(['video', 'audio', 'image', 'lut', 'font', 'document']).optional(),
       role: z.string().optional().describe('product, cutout, logo, talking-head, broll, testimonial, screen-recording, voiceover, music, sfx, reference.'),
       label: z.enum(LABEL_COLORS).optional().describe('The colour somebody marked files with.'),
       order: z.enum(['newest', 'filmed']).optional().describe('filmed: first filmed first, for a day or a trip that is told as it went.'),

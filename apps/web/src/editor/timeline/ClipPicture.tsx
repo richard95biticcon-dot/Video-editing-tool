@@ -36,19 +36,7 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
     const waveHeight = picture ? Math.min(18, height * 0.34) : height;
     if (picture && sheet) drawFilm(ctx, sheet, height);
     if (sound) drawWave(ctx, height - waveHeight, waveHeight, picture);
-    if (!picture && asset.beats?.length) drawBeats(ctx, beatDots(clip, asset, fps, ppf), height);
-
-    function drawBeats(c: CanvasRenderingContext2D, dots: readonly BeatDot[], h: number): void {
-      c.fillStyle = 'rgb(8 10 14 / 0.4)';
-      c.fillRect(0, h - 2 * BEAT, width, 2 * BEAT);
-      c.fillStyle = 'rgb(255 255 255 / 0.95)';
-      for (const { x, one } of dots) {
-        if (x < from - BEAT || x > to + BEAT) continue;
-        c.beginPath();
-        c.arc(x - from, h - BEAT, one ? 2.4 : 1.2, 0, 2 * Math.PI);
-        c.fill();
-      }
-    }
+    if (!picture && asset.beats?.length) drawBeats(ctx, beatDots(clip, asset, fps, ppf).map(({ x, one }) => ({ x: x - from, one })), width, height);
 
     function drawFilm(c: CanvasRenderingContext2D, image: ImageBitmap, h: number): void {
       const cell = asset.thumbs ?? { cols: 1, rows: 1, count: 1, interval: Infinity, width: image.width, height: image.height };
@@ -106,6 +94,19 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
 
 /** Pixels from the lower edge of a song to its beats. */
 const BEAT = 4;
+
+/** The beats of a song as dots along its lower edge, larger ones where a bar begins. */
+export function drawBeats(c: CanvasRenderingContext2D, dots: readonly BeatDot[], width: number, height: number): void {
+  c.fillStyle = 'rgb(8 10 14 / 0.4)';
+  c.fillRect(0, height - 2 * BEAT, width, 2 * BEAT);
+  c.fillStyle = 'rgb(255 255 255 / 0.95)';
+  for (const { x, one } of dots) {
+    if (x < -BEAT || x > width + BEAT) continue;
+    c.beginPath();
+    c.arc(x, height - BEAT, one ? 2.4 : 1.2, 0, 2 * Math.PI);
+    c.fill();
+  }
+}
 
 /** The track of a timeline that shows best what it is about: its story, else the lowest one with footage. */
 export const storyOf = ({ tracks }: Sequence): Track | undefined => {

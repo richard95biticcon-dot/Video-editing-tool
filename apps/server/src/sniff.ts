@@ -10,6 +10,8 @@ export type Sniffed =
   | { type: 'font'; ext: string; mime: string }
   | { type: 'lut' }
   | { type: 'subtitles'; cues: Cue[] }
+  /** Something to read. Only looked for in files that somebody brings, whose name is known: a vendor that sends words instead of a picture has failed. */
+  | { type: 'document'; ext: string; mime: string }
   /** Sound, video or something unknown: ffprobe decides. */
   | { type: 'media' };
 
@@ -37,7 +39,7 @@ const DRAWINGS: [magic: string, inside: string, what: string, hint: string][] = 
   ['%!PS', '', 'an Illustrator or EPS file', ILLUSTRATOR],
   ['\xc5\xd0\xd3\xc6', '', 'an EPS file', ILLUSTRATOR],
 ];
-const DOCUMENTS: [magic: string, what: string, hint: string][] = [
+const OTHERS: [magic: string, what: string, hint: string][] = [
   ['%PDF', 'a PDF', 'Export the page you need as PNG or JPEG.'],
   ['PK\x03\x04', 'a ZIP archive or an office document', 'Unpack it and import the files inside. If it is a project of DaVinci Resolve, export its timeline there instead: File, Export, Timeline.'],
   ['\xd0\xcf\x11\xe0', 'an AAF or an old office document', 'A timeline opens here as XML, FCPXML, OpenTimelineIO or an EDL, so export it as one of these.'],
@@ -51,6 +53,34 @@ const DOCUMENTS: [magic: string, what: string, hint: string][] = [
   ['IIU\0', 'a camera RAW photo', 'Export it as JPEG, PNG or TIFF first.'],
 ];
 
+const OFFICE = 'application/vnd.openxmlformats-officedocument.';
+/** Documents that are archives, by what lies inside. */
+const DOCUMENTS: [inside: string, ext: string, mime: string][] = [
+  ['word/document.xml', 'docx', `${OFFICE}wordprocessingml.document`],
+  ['ppt/presentation.xml', 'pptx', `${OFFICE}presentationml.presentation`],
+  ['xl/workbook.xml', 'xlsx', `${OFFICE}spreadsheetml.sheet`],
+];
+/** Those of LibreOffice say so in their first bytes. */
+const OPEN = 'application/vnd.oasis.opendocument.';
+const OPEN_KINDS: Record<string, string> = { text: 'odt', presentation: 'odp', spreadsheet: 'ods' };
+/** Text says nothing about itself. A folder from a camera is full of it, and nobody wants to read that. */
+const PLAIN = /\.(txt|text|md|markdown|csv|tsv)$/i;
+
+function document(bytes: Buffer, inside: Buffer, name: string): Sniffed | null {
+  if (ascii(bytes, 0, 4) === '%PDF') return { type: 'document', ext: 'pdf', mime: 'application/pdf' };
+  if (ascii(bytes, 0, 5) === '{\\rtf') return { type: 'document', ext: 'rtf', mime: 'application/rtf' };
+  if (ascii(bytes, 0, 4) === '\xd0\xcf\x11\xe0') {
+    if (/\.(docx|pptx|xlsx)$/i.test(name)) throw refuse('This document is protected with a password.', 'Open it, take the password off, and save it again.');
+    if (/\.(doc|ppt|xls)$/i.test(name)) throw refuse('This is a document of the old kind.', 'Open it and save it as .docx, .pptx or .xlsx.');
+  }
+  if (ascii(bytes, 0, 4) !== 'PK\x03\x04') return null;
+  if (inside.includes('Index/Document.iwa')) throw refuse('This is a file of Pages, Keynote or Numbers.', 'Open it on your Mac, choose File, then Export To, and take Word, PowerPoint or PDF.');
+  const [, ext, mime] = DOCUMENTS.find(([part]) => inside.includes(part)) ?? [];
+  if (ext && mime) return { type: 'document', ext, mime };
+  const open = ascii(bytes, 30, 8 + OPEN.length) === `mimetype${OPEN}` && /^[a-z]+/.exec(ascii(bytes, 38 + OPEN.length, 20))?.[0];
+  return open && OPEN_KINDS[open] ? { type: 'document', ext: OPEN_KINDS[open], mime: OPEN + open } : null;
+}
+
 async function read(file: FileHandle, from: number, length: number): Promise<Buffer> {
   const { buffer, bytesRead } = await file.read(Buffer.alloc(length), 0, length, from);
   return buffer.subarray(0, bytesRead);
@@ -63,19 +93,25 @@ async function contents(file: FileHandle): Promise<Buffer> {
   return end < 0 || end + 20 > tail.length ? tail : read(file, tail.readUInt32LE(end + 16), Math.min(tail.readUInt32LE(end + 12), MAX_LIST));
 }
 
-export async function sniff(path: string): Promise<Sniffed> {
+/** `name`: what the file is called for whoever brings it. With it, documents are taken too. */
+export async function sniff(path: string, name = ''): Promise<Sniffed> {
   const file = await open(path, 'r');
   let bytes: Buffer;
+  let paper: Sniffed | null;
   try {
     bytes = await read(file, 0, HEAD);
     const inside = ascii(bytes, 0, 4) === 'PK\x03\x04' ? await contents(file) : bytes;
-    for (const [magic, name, what, hint] of DRAWINGS) if (ascii(bytes, 0, magic.length) === magic && inside.includes(name)) throw refuse(`This is ${what}, not a finished picture.`, hint);
+    // A brand guide that was laid out in Illustrator and saved as a PDF is one.
+    const ready = /\.pdf$/i.test(name) && ascii(bytes, 0, 4) === '%PDF';
+    if (!ready) for (const [magic, mark, what, hint] of DRAWINGS) if (ascii(bytes, 0, magic.length) === magic && inside.includes(mark)) throw refuse(`This is ${what}, not a finished picture.`, hint);
+    paper = name ? document(bytes, inside, name) : null;
   } finally {
     await file.close();
   }
   if (!bytes.length) throw refuse('The file is empty.', 'It may not have finished copying or downloading.');
-  for (const [magic, what, hint] of DOCUMENTS) if (ascii(bytes, 0, magic.length) === magic) throw refuse(`This is ${what}, not media.`, hint);
-  return font(bytes) ?? still(bytes) ?? (isText(bytes) ? text(path, bytes) : { type: 'media' });
+  if (paper) return paper;
+  for (const [magic, what, hint] of OTHERS) if (ascii(bytes, 0, magic.length) === magic) throw refuse(`This is ${what}, not media.`, hint);
+  return font(bytes) ?? still(bytes) ?? (isText(bytes) ? text(path, bytes, name) : { type: 'media' });
 }
 
 function font(b: Buffer): Sniffed | null {
@@ -135,8 +171,9 @@ export function decodeText(bytes: Buffer): string {
   }
 }
 
-async function text(path: string, head: Buffer): Promise<Sniffed> {
+async function text(path: string, head: Buffer, name: string): Promise<Sniffed> {
   const start = decodeText(head).trimStart();
+  if (/\.g(doc|slides|sheet)$/i.test(name)) throw refuse('This is only a link to a document of Google.', 'Open it there, choose File, then Download, and take Word or PDF.');
   if (/^ffconcat|^#EXTM3U|^\[playlist\]|^<\?xml[^>]*>\s*<(MPD|playlist)|^<(MPD|smil)|^v=0\s+o=/i.test(start)) throw refuse('This is a playlist that only points at other files.', 'Import those files themselves.');
   if (/<svg[\s>]/i.test(start)) return { type: 'still', format: 'svg', demuxer: 'svg_pipe' };
   if (/^\s*<(!doctype html|html|head|body)/i.test(start)) throw refuse('This is a web page, not media.', 'Open it in a browser, and download the picture or video itself.');
@@ -148,6 +185,8 @@ async function text(path: string, head: Buffer): Promise<Sniffed> {
   }
   const cues = parseTranscript(whole);
   if (cues.length) return { type: 'subtitles', cues };
+  const ending = PLAIN.exec(name)?.[1]!.toLowerCase();
+  if (ending) return { type: 'document', ext: ending, mime: 'text/plain; charset=utf-8' };
   throw refuse('This is a text file, not media.');
 }
 

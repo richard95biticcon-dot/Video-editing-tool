@@ -19,7 +19,8 @@ export const SILENCE_DB = -60;
 // ---------------------------------------------------------------------------------------------------------------------
 // Assets
 
-export type AssetKind = 'video' | 'audio' | 'image' | 'lut' | 'font';
+/** A document is something to read: a brief, a script, a brand guide, a table. */
+export type AssetKind = 'video' | 'audio' | 'image' | 'lut' | 'font' | 'document';
 export type AssetStatus = 'uploading' | 'processing' | 'ready' | 'error' | 'offline';
 
 /** What a piece of media is for. Set by the user or by AI tagging; the ad assembler uses it to pick footage. */
@@ -135,7 +136,12 @@ export interface Asset {
   /** How much goes on in the music at each of these beats, 0 to 100. */
   drive?: number[];
   /** How much its seconds are worth seeing, 0 to 100 for every `step` seconds: sharp, held calmly, and something moves. */
-  worth?: { step: number; scores: number[] };
+  worth?: {
+    step: number;
+    scores: number[];
+    /** Where along its longer side something moves by itself, in percent. Null where that is nowhere, or in several places at once. */
+    along?: (number | null)[];
+  };
   /** What sounds alike in a piece of music, and where it really ends. */
   repeats?: Repeats;
   /** How a voice was recorded, for Studio voice. */
@@ -174,6 +180,8 @@ export interface Tones {
   ground?: string;
   /** What stands on that ground, or what there is to see in a see-through picture. */
   subject?: Area;
+  /** Where one looks first in any other picture. */
+  main?: Area;
   /** The colours in which a see-through picture ends, most used first, and which share of its outline each has. */
   rim?: { color: string; share: number }[];
 }
@@ -609,7 +617,8 @@ export interface Transition {
 
 /** What fills the canvas behind a clip that does not cover it. */
 export interface Backdrop {
-  type: 'none' | 'blur' | 'color';
+  /** `edges`: the border of the picture goes on to the border of the canvas. On a photo with a plain ground nobody sees where it ends. */
+  type: 'none' | 'blur' | 'color' | 'edges';
   color: string;
   /** Blur radius in reference pixels. */
   blur: number;

@@ -6,6 +6,7 @@ import { APP_NAME } from './brand';
 import { CastingHost } from './casting/open';
 import { ClientWindows } from './clients';
 import { CompareHost } from './compare/WhatChanged';
+import { DocumentHost } from './documents/DocumentWindow';
 import { Home } from './home/Home';
 import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
@@ -106,6 +107,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       </ErrorBoundary>
       <Conflict />
       <AssetPicker />
+      <DocumentHost />
       <ShorterHost />
       <MontageHost />
       <GoOverHost />

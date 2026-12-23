@@ -17,6 +17,9 @@ export function exactFps(fps: number): number {
   return n / d;
 }
 
+/** The slowest speed at which a film still has a picture of its own for every one of the video. 1 when it has none to spare. */
+export const slowestTrue = (film: number, fps: number): number => (film > exactFps(fps) * 1.05 ? exactFps(fps) / exactFps(film) : 1);
+
 export function framesToSeconds(frames: number, fps: number): number {
   const [n, d] = fpsRational(fps);
   return (frames * d) / n;

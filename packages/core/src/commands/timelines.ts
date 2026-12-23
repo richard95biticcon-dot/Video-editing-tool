@@ -10,6 +10,7 @@ import { soundRole } from '../sounds';
 import { exactFps } from '../time';
 import { clipEnd, removeClip, sourceSpan } from '../timeline';
 import { Losses, type ForeignMedia, type ForeignTimelines, type Lost } from '../timelines/foreign';
+import { isFootage } from '../alternates';
 import { isMissing, isStandIn, lengthDoubt, matchMedia, suits, wantedFor } from '../timelines/match';
 import { readTimelines, timelineFolder } from '../timelines/read';
 import type { Asset, Clip, Project, Sequence, Track, TrackRole } from '../types';
@@ -332,7 +333,7 @@ export const timelineCommands = [
         const [lost, fresh] = [ctx.asset(missing), ctx.asset(assetId)];
         if (!isMissing(lost)) throw new CommandError(`"${lost.name}" is not missing.`, 'replace_media shows another file in a clip.');
         if (isMissing(fresh)) throw new CommandError(`"${fresh.name}" cannot be used: ${fresh.error ?? fresh.status}`, 'Import the file again or pick another one.');
-        if (lost.kind === 'lut' || lost.kind === 'font' ? fresh.kind !== lost.kind : !suits(wantedFor(lost), fresh)) throw new CommandError(`"${fresh.name}" cannot take the place of "${lost.name}".`, 'What is seen needs a video or a picture, and what is only heard a file with sound.');
+        if (isFootage(lost) ? !suits(wantedFor(lost), fresh) : fresh.kind !== lost.kind) throw new CommandError(`"${fresh.name}" cannot take the place of "${lost.name}".`, 'What is seen needs a video or a picture, and what is only heard a file with sound.');
         if (!fresh.duration && (fresh.kind === 'video' || fresh.kind === 'audio')) throw new CommandError(`"${fresh.name}" is still being read.`, 'Try again in a moment.');
         return [missing, assetId];
       }));

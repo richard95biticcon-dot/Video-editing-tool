@@ -1,5 +1,9 @@
 import { expect, it } from 'vitest';
-import { moment } from './format';
+import { moment, speedText } from './format';
+
+it('rounds a speed only as far as nobody misses it', () => {
+  expect([1, 0.5, 0.125, 1 / 3, 1.0004].map(speedText)).toEqual(['100%', '50%', '12.5%', '33.3%', '100%']);
+});
 
 it('writes when something was filmed, with the year only when it is another one', () => {
   const now = new Date(2026, 11, 23);

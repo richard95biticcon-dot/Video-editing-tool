@@ -11,7 +11,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Group | Built | Partly | Not yet | Left out |
 | - | -: | -: | -: | -: |
-| [Media and ingest](#media-and-ingest) | 25 | 1 | 2 | 3 |
+| [Media and ingest](#media-and-ingest) | 26 | 1 | 2 | 3 |
 | [Timeline editing](#timeline-editing) | 38 | 0 | 0 | 0 |
 | [Trimming](#trimming) | 17 | 0 | 0 | 0 |
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
@@ -28,19 +28,20 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Export and delivery](#export-and-delivery) | 17 | 2 | 2 | 1 |
 | [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
 | [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
-| **All 351** | **320** | **9** | **9** | **13** |
+| **All 352** | **321** | **9** | **9** | **13** |
 
 ## Media and ingest
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| File import | Bring in video, audio and images by picker or drag and drop | Drop files anywhere, or Import | Attach files to a message, or name a path on this computer | must | Built |
+| File import | Bring in video, audio, images and documents by picker or drag and drop | Drop files anywhere, or Import | Attach files to a message, or name a path on this computer | must | Built |
 | Folder import | Whole folders arrive with their structure kept as bins | Drop or choose a folder; its folders are kept |  | must | Built |
 | Wide codec support, including variable-frame-rate phone video | Accepts what phones, screen recorders and cameras produce | Automatic: awkward files get a smooth copy on arrival |  | must | Built |
 | Camera RAW and log | Decodes BRAW, ProRes RAW, ARRI and similar | iPhone and other HDR video is handled; camera RAW is not |  | could | Not yet |
 | Stills with transparency, SVG, layered files | Logos, cut-outs, packaging art | PNG, WebP, SVG, photos from an iPhone (HEIC). A Photoshop file gives its layers and groups as pictures that lie where they lay: right-click it, "Take the layers apart". Its effects and smart filters are named, not drawn | `get_layers`, `take_layers`, `place_layers` | must | Built |
 | Import from a link | Paste a YouTube, Drive or podcast link | A file, a shared file on Drive, Dropbox or OneDrive, the episodes of a podcast, or a path on this computer. YouTube and the like say what to do instead. No real sharing link was tried | `import_from_web` | should | Partly |
 | Product page import | Reads name, price, images, claims and reviews from a store page | Ads studio: paste the address of the page | Claude fills in name, price, claims, reviews and pictures; you say yes to each | must | Built |
+| Documents to work from | Briefs, scripts, brand guides, reviews and tables: Word, PowerPoint, Excel, OpenDocument, PDF, RTF and text | Drop them into the library and open them in a window. On the product step of an ad a brief is read without a key: product, people, tone and words to avoid, with a yes to each, and its pictures. Tried with files made here, never with a real client's brief | `read_document`; the pages of a PDF can be looked at for a price that is asked about | should | Built |
 | Brand and product library across projects | Reuse logos, packshots, music | Brand kits, products, logos, titles, caption styles and other pieces are kept for every project ("Yours") | `use_from_shelf`, `save_to_shelf` | should | Built |
 | Proxy media | Light copies for smooth scrubbing | Automatic |  | must | Built |
 | Export from originals | Swaps proxies for full quality at render | Automatic |  | must | Built |

@@ -124,7 +124,8 @@ describe('a closing card', () => {
       const { keyframes, seat } = closing(e).product!;
       expect(keyframes['transform.x']!.at(-1)!.v).toBeCloseTo(seat!.x, 3);
       expect(keyframes['transform.scale']!.at(-1)!.v).toBeCloseTo(seat!.scale, 3);
-      expect([seat!.x, seat!.y, seat!.scale]).not.toEqual([x, y, scale]);
+      // Beside the words it can stay where it is.
+      if (Math.abs(x) < 0.05) expect([seat!.x, seat!.y, seat!.scale]).not.toEqual([x, y, scale]);
       // One that somebody lets go somewhere else stays as that person made it.
       e.run('set_keyframes', { clipId: product!.id, path: 'transform.x', keys: [{ t: 0, v: 0 }, { t: 1, v: 0.3 }] });
       const keys = JSON.stringify(closing(e).product!.keyframes);
@@ -151,10 +152,23 @@ describe('a closing card', () => {
     const e = ad();
     const { ground, product } = closing(e);
     expect(ground.fill).toBe(CREAM);
-    expect(product!.radius).toBe(0);
-    // A soft edge that ends well before the bottle begins.
-    expect(product!.mask.shape).toBe('rect');
-    expect(product!.mask.width).toBeGreaterThan(0.6);
+    expect(product).toMatchObject({ radius: 0, shadow: { enabled: false }, mask: { shape: 'none' }, backdrop: { type: 'edges' } });
+  });
+
+  it('shows the photo in a frame on a colour that somebody chose for the card, and as part of the card on its own again', () => {
+    const e = ad();
+    const { ground, product } = closing(e);
+    const stood = seen(e, product!);
+    e.run('set_clip', { clipIds: [ground.id], fill: GREEN });
+    const framed = closing(e).product!;
+    expect(framed).toMatchObject({ radius: 36, shadow: { enabled: true }, backdrop: { type: 'none' } });
+    // All of the photo has to fit now, not only the bottle.
+    const box = roughBox(e.project, e.seq, framed)!;
+    const { bottom } = clearOf(e.project, e.seq, ground);
+    expect((box.cy + box.height / 2 - e.seq.height / 2) / refScale(e.seq) - box.height * 0.27).toBeLessThan(bottom + 3);
+    e.run('set_clip', { clipIds: [ground.id], fill: CREAM });
+    expect(closing(e).product).toMatchObject({ radius: 0, backdrop: { type: 'edges' } });
+    expect(seen(e, closing(e).product!).height).toBeCloseTo(stood.height, 0);
   });
 
   it('makes the product as large as it can without the words', () => {
@@ -224,6 +238,37 @@ describe('an arranged card', () => {
         expect((box.cy - box.height / 2 - e.seq.height / 2) / refScale(e.seq), aspect).toBeGreaterThan(clearOf(e.project, e.seq, ground).top - 3);
       }
     }
+  });
+
+  it('makes room for a button that somebody makes larger, and still does so in a copy of another shape', () => {
+    for (const aspect of ['4:5', '1:1', '16:9']) {
+      const e = ad();
+      const { button, product } = closing(e);
+      const [size, before] = [button!.text!.style.size + 30, seen(e, product!).height];
+      e.run('set_text', { clipIds: [button!.id], style: { size } });
+      expect(seen(e, closing(e).product!).height).toBeLessThan(before);
+      apart(e);
+      e.run('duplicate_sequence', { aspect });
+      expect(closing(e).button!.text!.style.size, aspect).toBe(size);
+      apart(e);
+    }
+  });
+
+  it('in which something was moved is only arranged again in a shape where things would lie on each other', () => {
+    const moved = (by: { x?: number; y?: number }, aspect: string) => {
+      const e = ad();
+      const { transform, id } = closing(e).logo!;
+      e.run('set_clip', { clipIds: [id], x: transform.x + (by.x ?? 0), y: transform.y + (by.y ?? 0) });
+      const { x } = closing(e).logo!.transform;
+      e.run('duplicate_sequence', { aspect });
+      return { e, stayed: closing(e).logo!.transform.x === x };
+    };
+    const aside = moved({ x: 0.08 }, '2:3');
+    expect(aside.stayed).toBe(true);
+    // Close above the words, which take up more of a lower frame.
+    const close = moved({ x: 0.08, y: 0.012 }, '1:1');
+    expect(close.stayed).toBe(false);
+    apart(close.e);
   });
 
   it('gets out of the way of captions that move', () => {

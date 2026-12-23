@@ -29,7 +29,13 @@ export function adDraft(project: Project, transcripts: Transcripts, script: AdSc
   });
 }
 
-/** Only the opening. `stand` is shown while the hook has no picture of its own. */
+/** Only the beginning of that ad. */
+export function openingDraft(project: Project, transcripts: Transcripts, script: AdScript, hook: AdHook, aspect?: string): Draft | null {
+  const first: AdScript = { ...script, beats: script.beats.slice(0, 1) };
+  return adDraft({ ...project, ad: { ...project.ad, musicAssetId: null, scripts: [first] } }, transcripts, first, hook, aspect);
+}
+
+/** An opening without a script. `stand` is shown while the hook has no picture of its own. */
 export function hookDraft(project: Project, transcripts: Transcripts, hook: AdHook, stand: { assetId: string; sourceIn: number } | null, aspect = '9:16'): Draft | null {
   const seconds = Math.max(2.5, speakingSeconds(hook.verbal, project.ad.voice.speed) + 0.4);
   const only: AdScript = {

@@ -1,5 +1,5 @@
 /** Looks for the files that a timeline needs: where another program had them, and in a folder that somebody names or chooses. */
-import { isMissing, isStandIn, pickMissing, suits, wantedFor, type Asset, type ForeignMedia, type ImportResult } from '@cutroom/core';
+import { isFootage, isMissing, isStandIn, pickMissing, suits, wantedFor, type Asset, type ForeignMedia, type ImportResult } from '@cutroom/core';
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiFailure } from '../lib/api';
 import { showError } from '../state/app';
@@ -85,7 +85,7 @@ async function copyFrom(media: readonly ForeignMedia[], files: readonly PickedFi
 }
 
 /** What of the library can take the place of a missing file: it is known what is in it. */
-export const usable = (assets = getProject().assets): Asset[] => Object.values(assets).filter((a) => !isMissing(a) && (a.duration > 0 || a.width > 0 || a.kind === 'lut' || a.kind === 'font'));
+export const usable = (assets = getProject().assets): Asset[] => Object.values(assets).filter((a) => !isMissing(a) && (a.duration > 0 || a.width > 0 || !isFootage(a)));
 
 /** Files by what they are looked for as: paths on this computer, ids in the library, or reasons. */
 type Places = Readonly<Record<string, string>>;
@@ -116,7 +116,7 @@ export async function putInPlace({ here, there }: { here: Places; there: Places 
   const files = Object.entries({ ...here, ...brought.here }).flatMap(([missing, assetId]) => {
     const [lost, fresh] = [getProject().assets[missing], getProject().assets[assetId]];
     if (!lost || !fresh) return [];
-    const fits = lost.kind === 'lut' || lost.kind === 'font' ? fresh.kind === lost.kind : suits(wantedFor(lost), fresh);
+    const fits = isFootage(lost) ? suits(wantedFor(lost), fresh) : fresh.kind === lost.kind;
     if (!fits) failed[missing] = `"${fresh.name}" is ${lost.hasVideo || lost.kind === 'image' ? 'no picture' : 'without sound'}, so it cannot be it.`;
     return fits ? [{ missing, assetId }] : [];
   });

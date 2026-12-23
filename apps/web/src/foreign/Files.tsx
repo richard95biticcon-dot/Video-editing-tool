@@ -1,6 +1,6 @@
 /** The files that a timeline needs, or that are missing, each with where it is. Those that somebody has to look at come first. */
-import { suits, type AssetKind, type ForeignMedia } from '@cutroom/core';
-import { AudioLines, Check, CircleAlert, Film, HardDrive, Image, MoreHorizontal, TriangleAlert, Type } from 'lucide-react';
+import { isFootage, suits, type AssetKind, type ForeignMedia } from '@cutroom/core';
+import { AudioLines, Check, CircleAlert, FileText, Film, HardDrive, Image, MoreHorizontal, TriangleAlert, Type } from 'lucide-react';
 import { useState } from 'react';
 import { pickAsset } from '../kit';
 import { cx } from '../lib/format';
@@ -20,7 +20,7 @@ export interface FileRow {
   fresh?: boolean | undefined;
 }
 
-const KINDS = { video: Film, audio: AudioLines, image: Image, lut: Image, font: Type } as const;
+const KINDS = { video: Film, audio: AudioLines, image: Image, lut: Image, font: Type, document: FileText } as const;
 const MARKS = { here: Check, there: HardDrive, nowhere: CircleAlert } as const;
 const FEW = 6;
 
@@ -41,7 +41,7 @@ export function Files({ rows, onChoose }: { rows: FileRow[]; onChoose: (key: str
 function Row({ row: { media, kind, where, line, doubt, fresh }, onChoose }: { row: FileRow; onChoose: (key: string, assetId: string | null) => void }) {
   const [Kind, Mark] = [KINDS[kind], doubt ? TriangleAlert : MARKS[where]];
   const choose = async () => {
-    const id = await pickAsset({ title: `Which file is "${media.name}"?`, kinds: kind === 'lut' || kind === 'font' ? [kind] : media.hasVideo ? ['video', 'image'] : ['audio', 'video'], fits: (asset) => kind === 'lut' || kind === 'font' || suits(media, asset) });
+    const id = await pickAsset({ title: `Which file is "${media.name}"?`, kinds: !isFootage({ kind }) ? [kind] : media.hasVideo ? ['video', 'image'] : ['audio', 'video'], fits: (asset) => !isFootage(asset) || suits(media, asset) });
     if (id) onChoose(media.key, id);
   };
   return (

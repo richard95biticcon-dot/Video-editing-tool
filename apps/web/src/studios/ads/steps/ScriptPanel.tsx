@@ -10,7 +10,7 @@ import { nameOf, type Concern } from '../craft/check';
 import { leadingShape } from '../craft/plan';
 import { endings, paceOf, secondsFor } from '../craft/script';
 import { rewriteBeat, takeVersion, useVersions, versionsPrice } from '../flow';
-import { adDraft } from '../media/draft';
+import { adDraft, type Draft } from '../media/draft';
 import { speak } from '../media/speech';
 import { Screen } from '../parts/Screen';
 import { angleOf, contextFor, goTo, hookNumber, pickedHooks, setOpen, useAd, useClaude, useDoing } from '../state';
@@ -29,16 +29,21 @@ export function useTimes(script: AdScript | null): BeatTime[] {
   return useMemo(() => (script ? beatTimes(ad, assets, script, frontHook(ad.hooks, hookId)) : []), [ad, assets, script, hookId]);
 }
 
-/** The whole ad on a phone, with one of the hooks in front. Lines without a recording are read by the computer as their beat begins. */
-export function AdPhone({ script, hook, from, times, onTime }: { script: AdScript; hook: AdHook | null; from: number; times: BeatTime[]; onTime?: (seconds: number) => void }) {
+/** The whole ad as it would be built now, with one of the hooks in front. */
+export function useAdDraft(script: AdScript, hook: AdHook | null): Draft | null {
   const project = useProject((p) => p);
   const transcripts = useProjectStore((s) => s.transcripts);
-  const { zones } = useFront();
   const { ad, assets, brand } = project;
   const shownScript = useDeferredValue(script);
   const shownHook = useDeferredValue(hook);
   const aspect = leadingShape(project);
-  const draft = useMemo(() => adDraft(project, transcripts, shownScript, shownHook, aspect), [shownScript, shownHook, aspect, assets, brand, ad.product, ad.voice, ad.musicAssetId, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
+  return useMemo(() => adDraft(project, transcripts, shownScript, shownHook, aspect), [shownScript, shownHook, aspect, assets, brand, ad.product, ad.voice, ad.musicAssetId, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
+}
+
+/** That ad on a phone. Lines without a recording are read by the computer as their beat begins. */
+export function AdPhone({ draft, script, hook, from, times, onTime }: { draft: Draft | null; script: AdScript; hook: AdHook | null; from: number; times: BeatTime[]; onTime?: (seconds: number) => void }) {
+  const ad = useAd();
+  const { zones } = useFront();
   const reading = useRef({ on: false, last: '', hush: () => {} });
   const quiet = () => {
     reading.current.hush();
@@ -78,10 +83,11 @@ export function PhoneTools({ seconds, hook, own, onHook }: { seconds: number; ho
 export function ScriptPanel({ script, beat, concerns, times, onTime }: { script: AdScript; beat: ScriptBeat; concerns: Concern[]; times: BeatTime[]; onTime: (seconds: number) => void }) {
   const ad = useAd();
   const hook = frontHook(ad.hooks, useFront((s) => s.hookId));
+  const draft = useAdDraft(script, hook);
   const [tab, setTab] = useState<'beat' | 'check'>('beat');
   return (
     <aside className={css.panel}>
-      <div className={css.phone}><AdPhone script={script} hook={hook} from={times.find((t) => t.id === beat.id)?.start ?? 0} times={times} onTime={onTime} /></div>
+      <div className={css.phone}><AdPhone draft={draft} script={script} hook={hook} from={times.find((t) => t.id === beat.id)?.start ?? 0} times={times} onTime={onTime} /></div>
       <PhoneTools own seconds={totalSeconds(times)} hook={hook} onHook={(hookId) => useFront.setState({ hookId })} />
       <Segmented label="Beat or check" className={css.tabs} value={tab} onChange={setTab} options={[{ value: 'beat', label: nameOf(beat) }, { value: 'check', label: concerns.length ? `Check ${concerns.length}` : 'Check' }]} />
       <div className={css.tabBody}>

@@ -59,6 +59,11 @@ describe('first frames out of the files', () => {
     const words = { 'vlog.mov': { words: 'So today I want to show you what I found'.split(' ').map((text) => ({ text })) } } as never;
     expect(undersOf(files, words).map((a) => a.id)).toEqual(['desk.mov', 'front.jpg', 'cutout.png']);
   });
+  it('gives a file to the hook that asks for what it shows, whichever comes first', () => {
+    const files = library(photo('gift box.jpg'), photo('IMG_1.jpg'));
+    const hooks = [hook({ id: 'any', verbal: 'Anything at all' }), hook({ id: 'gift', verbal: 'That is a present sorted' })];
+    expect(framesFrom(hooks, hooks, files, {}).map((f) => [f.hookId, f.assetId])).toEqual([['any', 'IMG_1.jpg'], ['gift', 'gift box.jpg']]);
+  });
   it('spreads them over the hooks, and starts a film elsewhere the second time', () => {
     const hooks = Array.from({ length: 7 }, (_, i) => hook({ id: `h${i}`, verbal: i ? 'Anything at all' : 'Put the phone down' }));
     const frames = framesFrom(hooks, hooks, mine, {});

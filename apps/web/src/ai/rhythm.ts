@@ -1,6 +1,6 @@
 /**
- * What cutting to music goes by: where a song has its beats and bars and how full it is there, and which seconds of a film are its best. It is found out
- * once for each file, is free and takes some seconds.
+ * What cutting to music goes by: where a song has its beats and bars and how full it is there, which seconds of a film are its best, and where in its
+ * picture something moves. It is found out once for each file, is free and takes some seconds.
  */
 import { musicOn, soundGroup, type AnalysisKind, type Asset, type Project } from '@cutroom/core';
 import { getProject, useProjectStore } from '../state/project';
@@ -17,7 +17,7 @@ const isUsable = ({ status, duration }: Asset): boolean => status === 'ready' &&
 /** What nobody knows yet about a file and could find out. */
 export function unknownIn(asset: Asset): AnalysisKind[] {
   if (!isUsable(asset)) return [];
-  if (asset.kind === 'video') return [...(asset.worth ? [] : ['worth' as const]), ...(asset.scenes ? [] : ['scenes' as const])];
+  if (asset.kind === 'video') return [...(asset.worth?.along ? [] : ['worth' as const]), ...(asset.scenes ? [] : ['scenes' as const])];
   if (asset.kind !== 'audio' || asset.beats?.length === 0) return [];
   return [...(asset.beats && asset.drive ? [] : ['beats' as const]), ...(asset.repeats ? [] : ['repeats' as const])];
 }

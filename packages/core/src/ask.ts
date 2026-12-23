@@ -17,17 +17,24 @@ const soundsEnglish = (text: string): boolean => {
 
 const siteOf = (url: string): string => /^(?:https?:\/\/)?(?:www\.)?([^/?#\s]+\.[^/?#\s]+)/i.exec(url.trim())?.[1] ?? '';
 
+/** What it is and what it costs, which nobody should have to remember from the shots before. */
+const nameAndPrice = ({ name, price }: Product): string => [name.trim(), price.trim() && `*${price.trim()}*`].filter(Boolean).join('\n');
+
 /**
- * The line and the button of a closing card. What the script puts on the screen becomes the button when it asks for something in a few words. Otherwise
- * it stays a line, and the button says what people know from everywhere, in English, or names the shop's own address.
+ * The line and the button of a closing card. What the script puts on the screen becomes the button when it asks for something in a few words, and the
+ * line says what there is to buy. Otherwise it stays a line, and the button says what people know from everywhere, in English, or names the shop's own address.
  */
 export function closingWords(beat: Pick<ScriptBeat, 'overlay' | 'button'>, script: Pick<AdScript, 'beats'>, { product, brand }: { product: Product; brand: BrandKit }): { line: string; button: string } {
   const said = beat.overlay.trim();
-  if (beat.button !== undefined) return { line: said.toLowerCase() === beat.button.trim().toLowerCase() ? '' : said, button: beat.button.trim() };
+  const own = beat.button?.trim();
+  // Neither words nor a button is what somebody wanted to have there.
+  if (own === '') return { line: said, button: '' };
+  const goods = nameAndPrice(product);
+  if (own) return { line: said && said.toLowerCase() !== own.toLowerCase() ? said : goods, button: own };
   const asks = ASKS.test(said);
-  if (asks && said.length <= BUTTON) return { line: '', button: said[0]!.toUpperCase() + said.slice(1) };
+  if (asks && said.length <= BUTTON) return { line: goods, button: said[0]!.toUpperCase() + said.slice(1) };
   if (asks) return { line: said, button: '' };
-  if (soundsEnglish(script.beats.map((b) => `${b.vo} ${b.overlay}`).join(' '))) return { line: said, button: NOT_GOODS.test(product.category) ? 'Learn more' : 'Shop now' };
+  if (soundsEnglish(script.beats.map((b) => `${b.vo} ${b.overlay}`).join(' '))) return { line: said || goods, button: NOT_GOODS.test(product.category) ? 'Learn more' : 'Shop now' };
   const site = siteOf(product.url || brand.website);
-  return site ? { line: said, button: site } : said.length <= BUTTON && !/\d/.test(said) ? { line: '', button: said } : { line: said, button: '' };
+  return site ? { line: said || goods, button: site } : said.length <= BUTTON && !/\d/.test(said) ? { line: goods, button: said } : { line: said, button: '' };
 }

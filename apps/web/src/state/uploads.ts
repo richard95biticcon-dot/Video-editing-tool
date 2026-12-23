@@ -1,8 +1,9 @@
 /** Getting files and whole folders into the project. */
-import { numbered, type Asset, type AssetRole, type Feed } from '@cutroom/core';
+import { isFootage, numbered, type Asset, type AssetRole, type Feed } from '@cutroom/core';
 import { create } from 'zustand';
 import { openTimelines, timelineIn } from '../foreign/store';
 import { api, ApiFailure } from '../lib/api';
+import { DOCS } from '../lib/docs';
 import { list, plural } from '../lib/format';
 import { notesIn, openArrivals } from '../notes/store';
 import { isPack } from '../pack/open';
@@ -82,6 +83,30 @@ async function tellWords(given: { file: string; asset: Asset }[], then: Paramete
   const { words } = await fetchTranscript(first.asset.id);
   const speakers = [...new Set(words.flatMap((w) => w.speaker ?? []))];
   toast(`"${first.file}" is the transcript of "${first.asset.name}" now.`, { ...options, detail: `${plural(words.length, 'word')}${speakers.length ? `, said by ${list(speakers)}` : ''}.` });
+}
+
+/** Endings of films, photos and timelines that browsers do not know. */
+const FOOTAGE = /\.(mkv|mov|mxf|avi|m2?ts|braw|r3d|insv|psd|hei[cf]|dng|cr[23]|nef|arw|srt|vtt|cube|fcpxml|otio|edl)$/i;
+/** More messages than this at once would push each other away. */
+const MOST_REASONS = 3;
+const someOf = (names: string[]): string => list(names.length > 5 ? [...names.slice(0, 4), `${names.length - 4} more`] : names);
+
+/**
+ * Says why files were left out, in one message for all with the same reason. A film that broke off while it was copied is not the same as the notes beside
+ * it: somebody will miss it, so it comes last, where it is seen first, and in red.
+ */
+function tellLeftOut(files: { name: string; reason: string }[], given: File[]): void {
+  const missed = new Set(given.filter(({ name, type }) => /^(video|audio|image)\//.test(type) || FOOTAGE.test(name)).map(({ name }) => name));
+  const [plain, bad] = [files.filter(({ name }) => !missed.has(name)), files.filter(({ name }) => missed.has(name))];
+  const tell = (left: typeof files, tone: 'info' | 'error') => {
+    const byReason = new Map<string, string[]>();
+    for (const { name, reason } of left) byReason.set(reason, [...(byReason.get(reason) ?? []), name]);
+    const groups = [...byReason];
+    const told = groups.length > MOST_REASONS ? [['', groups.slice(MOST_REASONS - 1).flatMap(([, names]) => names)] as const, ...groups.slice(0, MOST_REASONS - 1)] : groups;
+    for (const [reason, names] of told) toast(names.length === 1 ? `"${names[0]!}" was left out.` : `${plural(names.length, 'file')} left out.`, { tone, detail: [names.length > 1 && `${someOf(names)}.`, reason].filter(Boolean).join(' '), life: 9000 });
+  };
+  tell(plain, 'info');
+  tell(bad, 'error');
 }
 
 /** Takes a transcript that somebody has already, for this recording. */
@@ -172,10 +197,7 @@ export async function importFiles(files: PickedFile[], { wordsFor, ...options }:
       pump();
     })),
   );
-  if (skipped.length) {
-    const [first] = skipped;
-    toast(skipped.length === 1 ? `"${first!.name}" was left out.` : `${plural(skipped.length, 'file')} left out.`, { detail: skipped.every((s) => s.reason === first!.reason) ? first!.reason : skipped.slice(0, 4).map((s) => s.name).join(', '), life: 9000 });
-  }
+  tellLeftOut(skipped, wanted.map(({ file }) => file));
   if (useProjectStore.getState().project?.id === projectId) void tellWords(given, then).catch(showError);
   return results.flat();
 }
@@ -198,10 +220,11 @@ export async function importFromWeb({ url, name }: { url: string; name?: string 
   return whenUsable(asset.id, signal);
 }
 
-const hasLength = ({ kind, duration, width }: Asset): boolean => duration > 0 || (kind === 'image' && width > 0);
+/** Fonts, colour tables and documents have no length to wait for. */
+const canStart = (asset: Asset): boolean => (isFootage(asset) ? asset.duration > 0 || (asset.kind === 'image' && asset.width > 0) : asset.status === 'ready');
 
 /** Resolves once media can go on the timeline: its length is known. Rejects when the file turns out to be unusable. */
-export function whenUsable(assetId: string, signal?: AbortSignal, ready = hasLength): Promise<Asset> {
+export function whenUsable(assetId: string, signal?: AbortSignal, ready = canStart): Promise<Asset> {
   return new Promise((resolve, reject) => {
     const check = (): boolean => {
       const asset = useProjectStore.getState().project?.assets[assetId];
@@ -282,7 +305,7 @@ export const TIMELINE_TYPES = '.xml,.fcpxml,.otio,.edl';
 /** Transcripts with a time for every line. */
 export const TRANSCRIPT_TYPES = '.srt,.vtt';
 export const RECORDING_TYPES = `video/*,audio/*,.mkv,.mov,.mxf,.avi,.webm,${TRANSCRIPT_TYPES}`;
-export const MEDIA_TYPES = `${RECORDING_TYPES},image/*,.cube,.ttf,.otf,.woff2,${TIMELINE_TYPES}`;
+export const MEDIA_TYPES = `${RECORDING_TYPES},image/*,.cube,.ttf,.otf,.woff2,${DOCS},${TIMELINE_TYPES}`;
 
 export function reportImport(error: unknown): void {
   showError(error, 'The import did not finish.');

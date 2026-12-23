@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { handedOn, holdsWork } from '../built';
 import { takeBuses } from '../buses';
-import { coveredBy } from '../clearPlace';
+import { coveredBy, COVERS_MORE } from '../clearPlace';
 import { numbered } from '../defaults';
 import { SEEN } from '../standing';
 import { exactFps } from '../time';
@@ -195,6 +195,7 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   const taken = new Set<string>();
   const below: Partial<Record<Track['kind'], Track>> = {};
   const fresh = new Set<Clip>();
+  const captionsThere = target.tracks.some((t) => t.captionStyle);
   for (const track of part.tracks) {
     if (!track.clips.length) continue;
     const home = homeFor(ctx, target, track, taken, below[track.kind], { cut, stays });
@@ -239,7 +240,7 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   if (target.outPoint !== null && target.outPoint > end) target.outPoint = null;
   Object.assign(target, { background: source.background, loudness: source.loudness, masterVolume: source.masterVolume, built: handedOn(source, target) });
   takeBuses(target, source);
-  refit(ctx, target, [...fresh], source);
+  refit(ctx, target, [...fresh], source, captionsThere);
   if (!sameShape(source, target)) keepWhole(ctx.project, target, [...fresh], whole);
   const script = source.variant?.scriptId;
   if (script && target.variant) {
@@ -249,23 +250,22 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   return { opening: cut / rate, replaced: (before - cut) / rate };
 }
 
-/** A difference in what a text covers that can be seen. */
-const COVERS_MORE = 0.05;
+type Place = Pick<Clip['transform'], 'x' | 'y'>;
 
 /**
- * Titles that somebody has moved off a face or the product in this shape. The original has its own frame, where they were in nobody's way, so a copy of it
- * would put them back on there.
+ * Titles that would lie on a face or the product in this shape where the original has them, as it has its own frame. Where somebody has put one here goes
+ * before the place that was found for it. `wished` are the places in the original.
  */
-function keepClear(ctx: CommandContext, old: Sequence, next: Sequence): void {
+function keepClear(ctx: CommandContext, old: Sequence, next: Sequence, wished: ReadonlyMap<string, Place>): void {
   const titles = (seq: Sequence) => allClips(seq).flatMap(({ clip }) => (clip.text && !clip.seat && !clip.keyframes['transform.x'] && !clip.keyframes['transform.y'] ? [clip] : []));
   const placed = titles(old);
-  const covers = (clip: Clip) => coveredBy(ctx.project, next, clip, SEEN).share;
+  const covers = (clip: Clip, { x, y }: Place) => coveredBy(ctx.project, next, { ...clip, transform: { ...clip.transform, x, y } }, SEEN).share;
   for (const clip of titles(next)) {
     const was = placed.filter((c) => c.text!.text === clip.text!.text).sort((a, b) => Math.abs(a.start - clip.start) - Math.abs(b.start - clip.start))[0];
     if (!was || (was.transform.x === clip.transform.x && was.transform.y === clip.transform.y)) continue;
     const { x, y } = was.transform;
-    const now = covers(clip);
-    if (now > COVERS_MORE && covers({ ...clip, transform: { ...clip.transform, x, y } }) < now - COVERS_MORE) Object.assign(clip.transform, { x, y });
+    const [there, wish] = [covers(clip, { x, y }), covers(clip, wished.get(clip.id)!)];
+    if (wish > COVERS_MORE && there < wish - COVERS_MORE && there <= covers(clip, clip.transform)) Object.assign(clip.transform, { x, y });
   }
 }
 
@@ -291,9 +291,10 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
     if (posts) next.posts = posts;
   }
   const all = next.tracks.flatMap((t) => t.clips);
+  const wished = new Map(all.map(({ id: clipId, transform: { x, y } }) => [clipId, { x, y }]));
   refit(ctx, next, all, source);
   if (!sameShape(source, next)) keepWhole(ctx.project, next, all, shownWhole(ctx.project, old));
-  keepClear(ctx, old, next);
+  keepClear(ctx, old, next, wished);
   return { opening: 0, replaced };
 }
 

@@ -4,6 +4,7 @@ import { defaultTransform } from '../defaults';
 import { clipSource, facesKnown } from '../faces';
 import { scenesOf, type Scene } from '../floor';
 import { bothParts, cameraScreenOf, eachTheirHalf, sideFilled } from '../pieces';
+import { goWithIt, wayOfWhatMoves } from '../moving';
 import { coverOverflow, reframe } from '../reframe';
 import { freeCaptions, seatCaptions } from '../captionSeat';
 import { clipEnd, splitClip, withPartners, type ClipLocation } from '../timeline';
@@ -97,8 +98,8 @@ function inOnePart(ctx: CommandContext, base: ClipLocation, over: ClipLocation |
   Object.assign(base.clip, { crop: { left: 0, right: 0, top: 0, bottom: 0 }, transform: { ...defaultTransform(), flipX, flipY } });
 }
 
-/** Moves the picture of a clip with whoever its scenes show. */
-export function follow(clip: Clip, asset: Asset, seq: Sequence, scenes: readonly Scene[], zoom: number): void {
+/** Moves the picture of a clip with whoever its scenes show, or with what moves where nobody is seen. False when neither is there, and it shows its middle. */
+export function follow(clip: Clip, asset: Asset, seq: Sequence, scenes: readonly Scene[], zoom: number): boolean {
   const keys = reframe(clip, asset, seq, scenes, zoom);
   clip.fit = 'cover';
   clip.transform.scale = zoom;
@@ -107,12 +108,16 @@ export function follow(clip: Clip, asset: Asset, seq: Sequence, scenes: readonly
     clip.transform[axis] = keys[axis][0]!.v;
     if (keys[axis].length > 1) clip.keyframes[`transform.${axis}`] = keys[axis];
   }
+  if (scenes.some((s) => s.seen.some(({ frame, faces }) => faces.length && frame >= clip.start && frame < clipEnd(clip)))) return true;
+  const way = wayOfWhatMoves(clip, asset, seq, zoom);
+  if (way) goWithIt(clip, way);
+  return way !== null;
 }
 
 export const framingCommands = [
   command({
     name: 'auto_reframe', title: 'Auto reframe', group: 'clip',
-    description: 'Keeps people in shot when footage is wider or taller than the frame, by moving the picture with their faces, which it looks for when that was not done yet. With several people in one shot it shows whoever speaks and cuts to the next one in a pause.',
+    description: 'Keeps people in shot when footage is wider or taller than the frame, by moving the picture with their faces, which it looks for when that was not done yet. With several people in one shot it shows whoever speaks and cuts to the next one in a pause. Where no face is seen it goes with what moves, such as a tram or somebody seen from behind.',
     input: z.object({
       clipIds: z.array(z.string()).optional().describe('Omit for every video clip on the sequence.'),
       subject: z.number().int().min(0).max(5).default(0).describe('0 = whoever speaks, or the most prominent face. 1 = always the next most prominent, and so on.'),
@@ -162,6 +167,7 @@ export const framingCommands = [
       const words = timelineWords(ctx.project, seq, ctx.transcripts);
       const [rests, heard, alone] = [restsBetween(ctx, words), voicesAt(ctx, words), titlesAt(ctx)];
       let [reframed, together] = [0, 0];
+      const middle: Clip[] = [];
       for (const { track, asset, clips } of rows.values()) {
         clips.sort((a, b) => a.start - b.start);
         const [room, plain] = [coverOverflow(asset, seq, zoom), coverOverflow(asset, seq)];
@@ -177,13 +183,18 @@ export const framingCommands = [
           const scene = twos.find((s) => clip.start >= s.start && clip.start < s.end);
           const halves = scene && (always || !fitTogether(scene, plain)) ? eachTheirHalf(scene.seen.map((s) => s.faces), asset, seq) : null;
           if (halves) inTwoParts(ctx, { clip, track }, asset, halves);
-          else follow(clip, asset, seq, scenes, scene ? 1 : zoom);
+          else if (!follow(clip, asset, seq, scenes, scene ? 1 : zoom) && loose) middle.push(clip);
         }
         reframed += clips.length;
         together += twos.length;
       }
       headlines.settle();
       seatCaptions(ctx.project, seq);
+      if (middle.length) {
+        const one = middle.length === 1;
+        const which = ctx.actor === 'ai' ? `${middle.slice(0, 12).map((c) => c.id).join(', ')}${middle.length > 12 ? ` and ${middle.length - 12} more` : ''}` : one ? `"${middle[0]!.name}"` : `${middle.length} shots`;
+        ctx.note(`${which} ${one ? 'shows its middle, because no face is seen in it' : 'show their middle, because no face is seen in them'} and nothing stands out by moving. ${ctx.actor === 'ai' ? 'Look at them, and choose the part with set_clip x and y.' : `Select ${one ? 'it' : 'one'} and drag the picture to choose another part.`}`);
+      }
       if (unseen.length) ctx.note(`Not framed, because nobody has looked for faces there yet: ${unseen.slice(0, 8).join('; ')}${unseen.length > 8 ? `, and ${unseen.length - 8} more` : ''}.${ctx.actor === 'ai' ? ' analyze_media with "people" looks for them.' : ''}`);
       return { reframed, ...(both ? { together } : {}), ...(stayed ? { leftAsTheyAre: stayed } : {}) };
     },

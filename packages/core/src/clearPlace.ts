@@ -2,8 +2,9 @@
 import { overlap, roughBox, upright } from './boxes';
 import { clipAtFrame, halfway } from './evaluate';
 import type { Box } from './layout';
+import { lookedAt } from './photos';
 import { areaFor } from './safe';
-import { AIR, covering, freeHeight, SEEN, shownPart, thingsAt, type InFrame, type Kind, type Moment } from './standing';
+import { AIR, AWAY, covering, freeHeight, photoBehind, SEEN, shownPart, thingsAt, type InFrame, type Kind, type Moment } from './standing';
 import { exactFps } from './time';
 import type { Clip, Project, Sequence } from './types';
 
@@ -32,13 +33,47 @@ function momentsOf(project: Where, seq: Sequence, wanted: Wanted, except: Readon
   return looksAt(seq, wanted).map((frame) => ({ things: thingsAt(project, seq, frame, { except, kinds }), size: { width, height: height + 2 * AIR * seq.height }, weight: 1 }));
 }
 
+/** The same, and what a photo behind it shows then. That is no fault either, there are only better places, and nobody can say so of a film. */
+const allMoments = (project: Where, seq: Sequence, wanted: Wanted, except: ReadonlySet<string>): Moment[] => {
+  const frames = looksAt(seq, wanted);
+  return momentsOf(project, seq, wanted, except, [...SEEN, 'hair']).map((moment, i) => {
+    const photo = photoBehind(project, seq, frames[i]!);
+    return { ...moment, hides: photo ? lookedAt(photo.clip, photo.asset, seq).hides : undefined };
+  });
+};
+
+const tidy = (v: number): number => Math.round(v * 1000) / 1000;
+
 /** The height nearest to `wish` at which it covers as little as possible. Heights are fractions of the frame from its middle, like those of a clip. */
-export function clearPlace(project: Where, seq: Sequence, wanted: Wanted, wish: number, except: ReadonlySet<string> = new Set()): number {
+export const clearPlace = (project: Where, seq: Sequence, wanted: Wanted, wish: number, except: ReadonlySet<string> = new Set()): number =>
+  spotFor(project, seq, wanted, wish, [wanted.cx], except).y;
+
+/** The same, and in a wide frame also at its sides, when it covers less there. */
+export const clearSpot = (project: Where, seq: Sequence, wanted: Wanted, wish: number, except: ReadonlySet<string> = new Set()): { x: number; y: number } => {
+  const area = areaFor(project, seq);
+  const half = wanted.width / 2 + SIDE * seq.width;
+  const sides = seq.width > seq.height * 1.2 ? [(area?.left ?? 0) * seq.width + half, (1 - (area?.right ?? 0)) * seq.width - half] : [];
+  return spotFor(project, seq, wanted, wish, [wanted.cx, ...sides], except);
+};
+
+/** The first of these columns is where one expects it. Another has to be this much better. */
+const BESIDE = 0.02;
+/** Between something at the side of the frame and its edge, as a part of the width. */
+const SIDE = 0.04;
+
+function spotFor(project: Where, seq: Sequence, wanted: Wanted, wish: number, columns: readonly number[], except: ReadonlySet<string>): { x: number; y: number } {
   const [area, half] = [areaFor(project, seq), wanted.height / 2];
   const [from, to] = [(area?.top ?? 0) * seq.height + half, (1 - (area?.bottom ?? 0)) * seq.height - half];
-  if (from >= to) return Math.round(((from + to) / 2 / seq.height - 0.5) * 1000) / 1000;
+  const placed = (cx: number, cy: number) => ({ x: tidy(cx / seq.width - 0.5), y: tidy(cy / seq.height - 0.5) });
+  if (from >= to) return placed(columns[0]!, (from + to) / 2);
   const inside = Math.min(to, Math.max(from, (0.5 + wish) * seq.height));
-  return Math.round((freeHeight(momentsOf(project, seq, wanted, except, [...SEEN, 'hair']), { wish: inside, from, to, cx: wanted.cx }, seq) / seq.height - 0.5) * 1000) / 1000;
+  const moments = allMoments(project, seq, wanted, except);
+  const tried = columns.map((cx, i) => {
+    const cy = freeHeight(moments, { wish: inside, from, to, cx }, seq);
+    return { cx, cy, cost: covering(moments, cx, cy) + (AWAY * Math.abs(cy - inside)) / seq.height + (i ? BESIDE : 0) };
+  });
+  const { cx, cy } = tried.reduce((best, one) => (one.cost < best.cost - 1e-6 ? one : best));
+  return placed(cx, cy);
 }
 
 /** Two things whose edges only touch are not in each other's way. */
@@ -54,6 +89,15 @@ export function clearestOf<P extends { x: number; y: number }>(project: Where, s
 /** How much of the time something spends on top of what should be seen, 0 to 1, when it stands at this height. */
 export const inTheWay = (project: Where, seq: Sequence, wanted: Wanted, y: number, except: ReadonlySet<string> = new Set()): number =>
   covering(momentsOf(project, seq, wanted, except), wanted.cx, (0.5 + y) * seq.height);
+
+/** A difference in how much of something is covered that can be seen. */
+export const COVERS_MORE = 0.05;
+
+/** How badly a clip stands where it is now, 0 to 1: on what should be seen, and on what a photo behind it shows. */
+export function standsBadly(project: Where, seq: Sequence, clip: Clip): number {
+  const taken = takenBy(project, seq, clip);
+  return taken ? covering(allMoments(project, seq, taken, new Set([clip.id])), taken.cx, (0.5 + taken.y) * seq.height) : 0;
+}
 
 /** Where a clip is seen, without the empty edges of a cut-out. */
 function seenAs(project: Where, seq: Sequence, clip: Clip): Box | null {

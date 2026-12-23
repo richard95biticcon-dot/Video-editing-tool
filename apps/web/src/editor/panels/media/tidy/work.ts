@@ -1,5 +1,5 @@
 /** Finding doubles and saying what files are for. The windows of the library and the copilot use the same. */
-import type { Asset, AssetRole } from '@cutroom/core';
+import { isFootage, type Asset, type AssetRole } from '@cutroom/core';
 import { plural } from '../../../../lib/format';
 import { getProject, run, runTogether, useProjectStore, type RunOptions } from '../../../../state/project';
 import { usedKey } from '../listing';
@@ -10,8 +10,8 @@ import { each, faceShare, lookAt, moments, stillOf } from './pictures';
 
 const FOLDER = 'Doubles';
 
-/** Colour tables and fonts show nothing, and what did not arrive cannot be looked at. A finished video knows what it is. */
-export const canTidy = ({ kind, status, role }: Asset): boolean => status === 'ready' && kind !== 'lut' && kind !== 'font' && role !== 'export';
+/** Colour tables, fonts and documents show nothing, and what did not arrive cannot be looked at. A finished video knows what it is. */
+export const canTidy = (asset: Asset): boolean => asset.status === 'ready' && isFootage(asset) && asset.role !== 'export';
 
 export const usedNow = (): Set<string> => new Set(usedKey(getProject()).split(' '));
 

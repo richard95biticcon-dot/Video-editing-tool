@@ -1,5 +1,5 @@
-import type { Asset } from '@cutroom/core';
-import { CircleAlert, FileType, Palette, Unplug, Volume2 } from 'lucide-react';
+import { endingOf, type Asset } from '@cutroom/core';
+import { CircleAlert, FileText, FileType, Palette, Unplug, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { clock, cx } from '../lib/format';
 import { usePeaks, useSheet } from '../lib/media';
@@ -33,7 +33,7 @@ export function Thumb({ asset, className, scrub = true, at, badge = true, fit = 
   const poster = asset && (asset.files.poster ?? (asset.kind === 'image' ? asset.files.original : undefined));
   return (
     <span className={cx(css.thumb, asset?.hasAlpha && css.checker, className)} data-fit={fit} onPointerMove={move} onPointerLeave={() => setTime(null)}>
-      {!asset ? null : asset.kind === 'audio' ? <Wave asset={asset} /> : asset.kind === 'lut' ? <Palette /> : asset.kind === 'font' ? <FileType /> : poster ? <img src={poster} alt="" draggable={false} loading="lazy" /> : null}
+      {!asset ? null : asset.kind === 'audio' ? <Wave asset={asset} /> : asset.kind === 'lut' ? <Palette /> : asset.kind === 'font' ? <FileType /> : asset.kind === 'document' ? <Paper asset={asset} named={badge} /> : poster ? <img src={poster} alt="" draggable={false} loading="lazy" /> : null}
       {asset && isVideo && shown !== null && <Frame asset={asset} time={shown} fit={fit} />}
       {asset && !(poster && at !== undefined && isBusy(asset)) && <State asset={asset} />}
       {badge && asset && asset.duration > 0 && asset.status === 'ready' && <small className={css.length}>{time === null ? clock(asset.duration) : clock(time)}</small>}
@@ -42,6 +42,9 @@ export function Thumb({ asset, className, scrub = true, at, badge = true, fit = 
     </span>
   );
 }
+
+/** What kind of document it is says more than a picture of its first page, which is as grey as every other. */
+const Paper = ({ asset, named }: { asset: Asset; named: boolean }) => <span className={css.document}><FileText />{named && <small>{endingOf(asset).toUpperCase()}</small>}</span>;
 
 const isBusy = (asset: Asset): boolean => asset.status === 'processing' || asset.status === 'uploading';
 

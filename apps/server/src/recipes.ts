@@ -24,6 +24,11 @@ const H264: Record<Quality, [preset: string, crf: number, cap: number]> = { draf
 /** Looks like the H.264 of the same name in a file about a quarter smaller, at a third of the speed. */
 const H265: Record<Quality, [preset: string, crf: number, cap: number]> = { draft: ['ultrafast', 28, 0.25], standard: ['veryfast', 22, 0.55], high: ['faster', 19, 1.2] };
 const VP9: Record<Quality, [deadline: string, speed: number, crf: number]> = { draft: ['realtime', 8, 36], standard: ['realtime', 6, 30], high: ['good', 5, 24] };
+/**
+ * Bits a second and bits held ready that the levels 4.1, 5.0 and 5.1 of H.264 allow for frames of so many blocks of 16 x 16. x264 names the level a file
+ * asks for: with more than this, 4K would claim one that phones and television sets refuse to play.
+ */
+const HELD: readonly [blocks: number, rate: number, ready: number][] = [[8704, 62_500_000, 78_125_000], [22_080, 168_750_000, 168_750_000], [Infinity, 300_000_000, 300_000_000]];
 /** LT, 422 and HQ. With transparency it is always 4444. */
 const PRORES: Record<Quality, number> = { draft: 1, standard: 2, high: 3 };
 const SOUND: Record<Quality, string> = { draft: '128k', standard: '192k', high: '256k' };
@@ -77,9 +82,9 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
   const keyEvery = Math.max(1, Math.round(frameRate(request) * KEY_SECONDS));
   const gop = String(keyEvery);
   const step = keyEvery * KEYS_PER_STRETCH;
-  const capped = (cap: number) => {
-    const rate = Math.round(Math.max(500_000, width * height * frameRate(request) ** 0.75 * cap));
-    return ['-maxrate', String(rate), '-bufsize', String(rate * 2)];
+  const capped = (cap: number, most = Infinity, ready = Infinity) => {
+    const rate = Math.min(most, Math.round(Math.max(500_000, width * height * frameRate(request) ** 0.75 * cap)));
+    return ['-maxrate', String(rate), '-bufsize', String(Math.min(ready, rate * 2))];
   };
 
   switch (format) {
@@ -103,10 +108,11 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
         };
       }
       const [preset, crf, cap] = H264[quality];
+      const [, most, ready] = HELD.find(([blocks]) => Math.ceil(width / 16) * Math.ceil(height / 16) <= blocks)!;
       // NV12 is what x264 uses inside, so it is passed on as it is.
       return {
         needs: { libx264: 'H.264' },
-        picture: { ending: 'mp4', step, args: [...video(alpha ? 'yuv420p' : 'nv12', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), ...capped(cap), '-g', gop), '-f', 'mp4'] },
+        picture: { ending: 'mp4', step, args: [...video(alpha ? 'yuv420p' : 'nv12', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), ...capped(cap, most, ready), '-g', gop), '-f', 'mp4'] },
         finish: join(aac, ...container),
       };
     }

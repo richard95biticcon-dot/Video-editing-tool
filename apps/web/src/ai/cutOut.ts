@@ -1,5 +1,5 @@
 /** Cutting out what a clip shows: which seconds of its recording that takes, what somebody clicked on, and what a correction starts from. */
-import { applyMap, clicksIn, clicksText, exactFps, invertMap, makeLayer, pictureOnCanvas, picturesClicked, secondsToFrames, withSpare, type Asset, type ClickedPicture, type Project, type Range } from '@cutroom/core';
+import { applyMap, clicksIn, clicksText, exactFps, invertMap, makeLayer, onFrame, pictureOnCanvas, picturesClicked, secondsToFrames, withSpare, type Asset, type ClickedPicture, type Project, type Range } from '@cutroom/core';
 import { getProject, getSequence, type RunOptions } from '../state/project';
 import { giveVersion } from '../takes/clip';
 import { removeBackground } from './actions';
@@ -19,6 +19,9 @@ export const nextName = (name: string): string => name.replace(/(?: (\d+))?$/, (
 
 const join = (...some: Stretch[]): Stretch => ({ from: Math.min(...some.map((s) => s.from)), to: Math.max(...some.map((s) => s.to)) });
 
+/** Seconds. A frozen picture takes none of its film, and no service works on nothing. */
+const MOMENT = 0.5;
+
 /**
  * The seconds of a recording to cut out for clips that show these. What was clicked on belongs to them, also when a clip was trimmed since.
  * A service is paid by the second. In the browser a little more costs nothing, and the clips can still be moved and faded. `before`: a cut-out that
@@ -27,7 +30,11 @@ const join = (...some: Stretch[]): Stretch => ({ from: Math.min(...some.map((s) 
 export function partFor(source: Asset, shown: Stretch, points: string, free: boolean, before?: Stretch): Stretch {
   const all = join(shown, ...picturesClicked(points).flatMap(({ at }) => (at === null ? [] : { from: at, to: at })));
   if (before) return join(before, all);
-  if (!free) return all;
+  if (!free) {
+    // From the beginning of the first picture that is shown. A service would leave that one out when its part starts in the middle of it.
+    const from = onFrame(all.to > all.from ? all.from : Math.max(0, Math.min(all.from, source.duration - MOMENT)), source);
+    return { from, to: all.to > all.from ? all.to : Math.min(source.duration, from + MOMENT) };
+  }
   const { start, end } = withSpare({ start: all.from, end: all.to }, source);
   return { from: start, to: end };
 }

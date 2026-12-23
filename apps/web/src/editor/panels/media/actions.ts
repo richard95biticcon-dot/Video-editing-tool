@@ -1,8 +1,9 @@
 /** What the menus, buttons and keys of the library do. Ids can be files and folders mixed. */
-import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole, type Episode, type Feed, type ImportResult, type LabelColor, type MediaRights, type SavedSearch } from '@cutroom/core';
+import { exactFps, findClip, isFootage, type AnalysisKind, type Asset, type AssetRole, type Episode, type Feed, type ImportResult, type LabelColor, type MediaRights, type SavedSearch } from '@cutroom/core';
 import { create } from 'zustand';
 import { ensureTranscripts, measure, removeBackground } from '../../../ai/actions';
 import { makeAndWait } from '../../../ai/generate';
+import { openDocument } from '../../../documents/store';
 import { openTimelines } from '../../../foreign/store';
 import { api, ApiFailure } from '../../../lib/api';
 import { plural } from '../../../lib/format';
@@ -37,9 +38,9 @@ export function currentFolder(): string | null {
   return binId && getProject().bins[binId] ? binId : null;
 }
 
-export const canPlace = (asset: Asset): boolean => asset.kind !== 'lut' && asset.kind !== 'font' && asset.status !== 'error' && asset.status !== 'offline';
+export const canPlace = (asset: Asset): boolean => isFootage(asset) && asset.status !== 'error' && asset.status !== 'offline';
 
-/** Adds files to the timeline. A colour table goes onto the selected clips instead. */
+/** Adds files to the timeline. A colour table goes onto the selected clips instead, and a document is opened. */
 export function add(ids: readonly string[], mode: 'place' | 'insert' | 'overwrite' | 'append' = 'place'): void {
   const files = filesOf(allFiles(ids));
   const footage = files.filter(canPlace);
@@ -49,7 +50,8 @@ export function add(ids: readonly string[], mode: 'place' | 'insert' | 'overwrit
     const clipIds = targets().filter((id) => findClip(getSequence(), id)?.clip.kind !== 'audio');
     if (clipIds.length) run('set_color', { clipIds, lut: lut.id });
     else toast('Select a clip first.', { detail: `"${lut.name}" is a colour table: it changes the look of clips.` });
-  } else if (files[0]?.kind === 'font') toast(`"${files[0].name}" is a font.`, { detail: 'It cannot go on the timeline by itself.' });
+  } else if (files[0]?.kind === 'document' && files[0].status === 'ready') openDocument(files[0].id);
+  else if (files[0]?.kind === 'font') toast(`"${files[0].name}" is a font.`, { detail: 'It cannot go on the timeline by itself.' });
   else if (files.length) toast(files.length === 1 ? `"${files[0]!.name}" cannot be used yet.` : 'None of these files can be used.', { detail: files[0]!.error ?? 'Try importing again.' });
   else toast('This folder is empty.');
 }

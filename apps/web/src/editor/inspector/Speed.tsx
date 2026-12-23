@@ -2,11 +2,12 @@
 import { RAMPS, clipEnd, exactFps, findClip, namedRamp, positionOfSourceTime, rampMoment, sourceSpan, sourceTimeAt, type Clip, type CommandInput, type SpeedPoint } from '@cutroom/core';
 import { ArrowRightToLine, Crosshair, Snowflake } from 'lucide-react';
 import { useState } from 'react';
-import { endLive, getSequence, liveEdit, run, runEdits, useSequence, type Edit } from '../../state/project';
+import { speedText } from '../../lib/format';
+import { endLive, getSequence, liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
 import { currentFrame, seek, useTransport } from '../../state/transport';
 import { Button, IconButton, NumberField, Segmented, Slider } from '../../ui';
 import { Playhead } from './Animation';
-import { hasSpeed } from './clips';
+import { assetOf, hasSpeed, slowestOf } from './clips';
 import { Actions, Amount, Line, SelectRow, plain } from './fields';
 import css from './graphs.module.css';
 import { clamp, curvePath, rampAt, speedToY, yToSpeed, type Point } from './maths';
@@ -25,29 +26,36 @@ function speedEdits(clips: Clip[], change: Change): Edit[] {
   return clips.filter((clip) => hasSpeed(clip) && !(clip.linkId && (done.has(clip.linkId) || !done.add(clip.linkId)))).map((clip) => ({ name: 'set_speed', input: { clipId: clip.id, ...change } }));
 }
 
-const percent = (speed: number): string => `${Math.round(speed * 100)}%`;
-
 export function SpeedSection({ clips, open }: { clips: Clip[]; open?: boolean }) {
   const [ripple, setRipple] = useState<'all' | 'none'>('all');
   const [first] = clips;
   const clip = first!;
   const same = <T,>(read: (c: Clip) => T): T | null => (clips.every((c) => read(c) === read(clip)) ? read(clip) : null);
+  const fps = useSequence((s) => s.fps);
+  const slowest = useProject((p) => same((c) => slowestOf(c, p, fps)));
+  const filmed = useProject((p) => assetOf(p, clip)?.fps ?? 0);
   const ramped = clips.some((c) => c.ramp?.length);
   const speed = ramped ? null : same((c) => c.speed);
   const held = clips.every((c) => c.speed === 0 && !c.ramp);
   const set = (value: number) => liveEdit(`speed ${clips.map((c) => c.id).join()}`, speedEdits(clips, { speed: clamp(value, 0.05, 20), ripple }));
   const now = (title: string, change: Change) => runEdits(title, speedEdits(clips, { ripple, ...change }));
   const changed = clips.some((c) => c.speed !== 1 || c.ramp?.length || c.reversed || !c.preservePitch);
-  const summary = [held ? 'Held frame' : ramped ? 'Ramp' : speed !== null && speed !== 1 && percent(speed), clips.some((c) => c.reversed) && 'reversed'].filter(Boolean).join(', ');
+  const summary = [held ? 'Held frame' : ramped ? 'Ramp' : speed !== null && speed !== 1 && speedText(speed), clips.some((c) => c.reversed) && 'reversed'].filter(Boolean).join(', ');
   return (
     <Section id="speed" title="Speed" words="slow motion fast time ramp" open={open} changed={changed} summary={summary} onReset={() => now('Reset speed', { speed: 1, reversed: false, preservePitch: true })}>
       <Line label="Speed" words="rate slow fast" changed={speed !== 1} onReset={() => now('Normal speed', { speed: 1 })}>
         <Slider value={Math.log2(speed || 1)} min={-3} max={3} step={0.02} label="Speed" onChange={(v) => set(Math.abs(v) < 0.07 ? 1 : Math.round(2 ** v * 100) / 100)} onDone={endLive} />
-        <Amount><NumberField value={speed} min={0.05} max={20} step={0.01} scale={100} unit={ramped ? undefined : '%'} label="Speed" placeholder={ramped ? 'Ramp' : undefined} onChange={set} onDone={endLive} /></Amount>
+        <Amount><NumberField value={speed} min={0.05} max={20} step={0.01} digits={1} scale={100} unit={ramped ? undefined : '%'} label="Speed" placeholder={ramped ? 'Ramp' : undefined} onChange={set} onDone={endLive} /></Amount>
       </Line>
       <Part words="speed presets slow motion fast">
         <Segmented className={css.wide} label="Speed" value={speed === null ? null : String(speed)} options={PRESETS.map((s) => ({ value: String(s), label: `${s}×`.replace('0.', '.') }))} onChange={(value) => now('Change speed', { speed: Number(value) })} />
       </Part>
+      {slowest !== null && (
+        <Line label="Smooth to" words="slow motion slowest real pictures high frame rate 60 120 240 fps" title="So slow, there is still a new picture of the film for every one of the video. Slower than that, pictures have to stand still or be worked out">
+          <Button size="sm" aria-pressed={speed === slowest} disabled={speed === slowest} title={speed === slowest ? 'It plays at this speed' : 'Play it at this speed'} onClick={() => now('Slow motion', { speed: slowest })}>{speedText(slowest)}</Button>
+          <span className={css.filmed}>filmed at {Math.round(filmed)} fps</span>
+        </Line>
+      )}
       {clips.length === 1 && <Length clip={clip} ripple={ripple} />}
       <SmoothRow clips={clips} />
       <Line label="Play" words="reverse backwards direction">
@@ -119,7 +127,7 @@ function Ramp({ clips, ripple }: { clips: Clip[]; ripple: 'all' | 'none' }) {
         <Part words="speed ramp curve" className={css.graph}>
           <Plot
             label="Speed over the clip. Click to add a point, drag it out to remove it" points={points.map((p) => ({ x: p.t, y: speedToY(p.speed) }))} fixed={(i) => i === 0 || i === points.length - 1} move={move} add={add}
-            name={(i) => `${percent(points[i]!.speed)} at ${((points[i]!.t * duration) / fps).toFixed(2)} s`} className={css.gutter} over={<>{LEVELS.map((s) => <span key={s} style={{ top: `${(1 - speedToY(s)) * 100}%` }}>{s}×</span>)}<Playhead clip={clips[0]!} /></>}
+            name={(i) => `${speedText(points[i]!.speed)} at ${((points[i]!.t * duration) / fps).toFixed(2)} s`} className={css.gutter} over={<>{LEVELS.map((s) => <span key={s} style={{ top: `${(1 - speedToY(s)) * 100}%` }}>{s}×</span>)}<Playhead clip={clips[0]!} /></>}
           >
             <path className={css.grid} d={LEVELS.map((s) => `M0 ${(1 - speedToY(s)) * 100}H100`).join('')} />
             <path className={css.axis} d="M0 50H100" />

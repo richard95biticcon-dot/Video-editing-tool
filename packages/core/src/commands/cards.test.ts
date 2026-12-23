@@ -255,7 +255,9 @@ describe('a clip of a recording that is only sound', () => {
       const [cover, wave, title] = [(c: Clip) => c.kind === 'image', (c: Clip) => Boolean(c.card), (c: Clip) => Boolean(c.text)].map((is) => seq.tracks.flatMap((t) => t.clips).find(is)!);
       const captions = seq.tracks.find((t) => t.captionStyle)!.captionStyle!;
       const half = cardSize(wave!.card!, seq).height / seq.height / 2;
-      expect(cover, aspect).toMatchObject({ transform: { scale: 1, y: 0 }, radius: 0, color: { exposure: DIMMED } });
+      // A feed post has room for the cover above the wave, because its captions stand at the bottom.
+      if (aspect === '4:5') expect(cover!.transform.scale).toBeGreaterThan(0.4);
+      else expect(cover, aspect).toMatchObject({ transform: { scale: 1, y: 0 }, radius: 0, color: { exposure: DIMMED } });
       expect(wave!.transform.y - half, aspect).toBeGreaterThan(title!.transform.y + textHeight(title!, seq) / 2);
       expect(wave!.transform.y + half, aspect).toBeLessThan(captions.y - captionHeight(captions, seq) / 2);
     }

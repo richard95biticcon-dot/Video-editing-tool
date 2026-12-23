@@ -1,9 +1,11 @@
 /** The whole file in one line: its pictures, its sound, where shots change and pauses are, and the marked part. */
-import type { Asset, Peaks, ThumbSheet } from '@cutroom/core';
+import { firstOne, type Asset, type Peaks, type ThumbSheet } from '@cutroom/core';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { clock } from '../../../lib/format';
 import { usePeaks, useSheet } from '../../../lib/media';
 import { dragPointer } from '../../../lib/pointer';
+import { drawBeats } from '../../timeline/ClipPicture';
+import { thinOut } from '../../timeline/geometry';
 import { useSize } from '../parts';
 import css from './media.module.css';
 import { mark, panWindow, zoomWindow, type Marks, type Window } from './source';
@@ -53,8 +55,11 @@ export function Strip({ asset, time, marks, large, onSeek, onMarks }: { asset: A
       drawWave(g, peaks, view, width, asset.kind === 'video' && !wave ? 0 : height - wave, wave || height);
     }
     const x = (t: number) => ((t - view.from) / (view.to - view.from)) * width;
+    const beats = asset.kind === 'audio' ? (asset.beats ?? []) : [];
+    if (beats.length) drawBeats(g, thinOut(beats.map((at, i) => ({ x: x(at), nth: i - firstOne(asset) })), asset.repeats?.bar), width, height);
     g.fillStyle = 'rgb(0 0 0 / 0.55)';
-    for (const [from, to] of asset.silences ?? []) if (to > view.from && from < view.to) g.fillRect(x(from), height - (wave || height), Math.max(1, x(to) - x(from)), wave || height);
+    // Between the drums of a song nobody stops talking.
+    for (const [from, to] of beats.length ? [] : (asset.silences ?? [])) if (to > view.from && from < view.to) g.fillRect(x(from), height - (wave || height), Math.max(1, x(to) - x(from)), wave || height);
     g.fillStyle = style.getPropertyValue('--text');
     for (const cut of asset.scenes ?? []) if (cut > view.from && cut < view.to) g.fillRect(Math.round(x(cut)), 0, 1, height);
   }, [asset, sheet, peaks, view, width, height]);
@@ -77,7 +82,7 @@ export function Strip({ asset, time, marks, large, onSeek, onMarks }: { asset: A
   const marked = marks.in !== null || marks.out !== null;
   const [from, to] = [marks.in ?? 0, marks.out ?? duration];
   return (
-    <div ref={root} className={css.strip} data-large={large || undefined} title="Drag to look through it. Scroll to zoom in." onPointerDown={scrub} onDoubleClick={() => setView({ from: 0, to: duration })}>
+    <div ref={root} className={css.strip} data-large={large || undefined} data-sound={asset.kind === 'audio' || undefined} title="Drag to look through it. Scroll to zoom in." onPointerDown={scrub} onDoubleClick={() => setView({ from: 0, to: duration })}>
       <canvas ref={canvas} aria-hidden />
       {marked && (
         <>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Editor, seeded } from './commands/testing';
 import { makeAsset, makeClip } from './defaults';
 import { evaluateScene, mediaNeeds, type Layer } from './evaluate';
-import { sectionsOf, type Section } from './sections';
+import { frameKey, sectionsOf, type Section } from './sections';
 import { clipEnd } from './timeline';
 import { makeTransition } from './transitions';
 import type { Clip, Project } from './types';
@@ -64,6 +64,16 @@ describe('sections', () => {
     const early = after(e, () => e.run('trim_clip', { clipId: e.shots[0], startBy: 0.5, ripple: 'all' }));
     expect(early).toEqual(['30-75']);
     expect(spans(now(e))).toEqual(['30-75', '75-120', '120-150']);
+  });
+
+  it('also tell the picture at one frame from others', () => {
+    const e = film();
+    const at = (frame: number) => frameKey(e.project, e.seq, frame);
+    const [shot, words] = [at(110), at(70)];
+    e.run('move_clips', { clipIds: [...e.shots, e.title], by: 1 });
+    expect([at(140), at(100)]).toEqual([shot, words]);
+    e.run('set_text', { clipIds: [e.title], text: 'All of the heat' });
+    expect([at(140) === shot, at(100) === words]).toEqual([true, false]);
   });
 
   it('of a long shot stay as well, where it still looks the same', () => {

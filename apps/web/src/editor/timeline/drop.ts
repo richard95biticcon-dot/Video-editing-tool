@@ -1,5 +1,5 @@
 /** What happens when something is let go over the timeline. */
-import { clipEnd, exactFps, findClip, isEmptyPlace, isFree, isKeptClosed, motionPreset, nearestCut, soundRole, transitionDef, type Clip, type Track } from '@cutroom/core';
+import { clipEnd, exactFps, findClip, isEmptyPlace, isFootage, isFree, isKeptClosed, motionPreset, nearestCut, soundRole, transitionDef, type Clip, type Track } from '@cutroom/core';
 import type { DragEvent } from 'react';
 import { dragged, type DragPayload } from '../../lib/drag';
 import { plural } from '../../lib/format';
@@ -10,6 +10,7 @@ import { currentFrame } from '../../state/transport';
 import { importFiles, whenUsable, type PickedFile } from '../../state/uploads';
 import { useView } from '../../state/view';
 import { addToTimeline } from '../actions';
+import { add, canPlace } from '../panels/media/actions';
 import { fillPlaces, placeAt, shotsFrom } from '../places';
 import { isReplaceable, replaceWith } from '../replace';
 import { fitInto, type Part } from '../sourceLink';
@@ -40,6 +41,12 @@ function partOf(payload: DragPayload | null): Part | null {
   return asset ? { assetId: asset.id, name: asset.name } : null;
 }
 
+/** Files that have no place on a timeline, such as documents and fonts. Null when there are others with them. */
+function strangers(payload: DragPayload | null): string[] | null {
+  const { assets } = getProject();
+  return payload?.type === 'assets' && !payload.ids.some((id) => assets[id] && canPlace(assets[id])) ? payload.ids : null;
+}
+
 const clipUnder = (e: DragEvent): Clip | null => {
   const at = (e.target as HTMLElement).closest<HTMLElement>('[data-clip], [data-transition]')?.dataset;
   const id = at?.clip ?? at?.transition;
@@ -65,7 +72,7 @@ function measure(payload: DragPayload | null): { frames: number; kind: 'video' |
 /** Shows where a drop would land and returns it. */
 export function ghostFor(e: DragEvent): DropPlace {
   const payload = dragged();
-  if (payload && (payload.type === 'effect' || payload.type === 'look' || payload.type === 'motion' || payload.type === 'dress' || payload.type === 'transition')) {
+  if (payload && (strangers(payload) || payload.type === 'effect' || payload.type === 'look' || payload.type === 'motion' || payload.type === 'dress' || payload.type === 'transition')) {
     useDragUi.setState({ hint: { x: e.clientX, y: e.clientY, text: dropLabel(payload, e) }, ghost: null, guide: null });
     return { frame: frameAt(e.clientX), mode: 'place' };
   }
@@ -114,6 +121,8 @@ export function ghostFor(e: DragEvent): DropPlace {
 }
 
 function dropLabel(payload: DragPayload, e: DragEvent): string {
+  const others = strangers(payload);
+  if (others) return others.length === 1 && getProject().assets[others[0]!]?.kind === 'document' ? 'Read it' : 'Not for the timeline';
   const clip = clipUnder(e);
   if (payload.type === 'transition') return clip ? `${transitionDef(payload.id)?.name ?? 'Transition'} ${nearStart(e, clip) ? 'at the start' : 'at the end'}` : 'Drop on a clip';
   return clip && clip.kind !== 'audio' ? `Use on "${clip.name}"` : 'Drop on a clip';
@@ -122,6 +131,8 @@ function dropLabel(payload: DragPayload, e: DragEvent): string {
 const nearStart = (e: DragEvent, clip: Clip): boolean => frameAt(e.clientX) - clip.start < clip.duration / 2;
 
 export function dropPayload(payload: DragPayload, e: DragEvent, place: DropPlace): void {
+  const others = strangers(payload);
+  if (others) return add(others);
   const at = place.frame / exactFps(getSequence().fps);
   const on = place.trackId ? { trackId: place.trackId } : {};
   const part = partOf(payload);
@@ -233,8 +244,12 @@ export async function dropFiles(files: PickedFile[], place: DropPlace): Promise<
   if (!assets.length) return;
   const sequenceId = getSequence().id;
   try {
-    const ready = [];
-    for (const asset of assets) if (asset.kind === 'video' || asset.kind === 'audio' || asset.kind === 'image') ready.push(await whenUsable(asset.id));
+    const media = assets.filter(isFootage);
+    if (!media.length) return add(assets.map(({ id }) => id));
+    // One file that turns out to be broken does not keep the others from their place.
+    const looked = await Promise.allSettled(media.map(({ id }) => whenUsable(id)));
+    const ready = looked.flatMap((found) => (found.status === 'fulfilled' ? [found.value] : []));
+    looked.forEach((found, i) => { if (found.status === 'rejected') showError(found.reason, `"${media[i]!.name}" cannot go on the timeline.`); });
     if (!ready.length || getProject().id !== projectId || getSequence().id !== sequenceId) return;
     const sound = ready.every((a) => a.kind === 'audio');
     const track = place.trackId ? getSequence().tracks.find((t) => t.id === place.trackId) : undefined;

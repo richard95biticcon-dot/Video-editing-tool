@@ -113,8 +113,8 @@ export class MediaService implements Media {
   // For the import side
 
   /** Works out what a file is, gives it its final place and starts the import. The file is left alone when it cannot be used. */
-  async store(projectId: string, assetId: string, temp: string, patch: Partial<Asset> = {}): Promise<Asset> {
-    const facts = await this.identify(temp);
+  async store(projectId: string, assetId: string, temp: string, patch: Partial<Asset> = {}, called = ''): Promise<Asset> {
+    const facts = await this.identify(temp, called);
     const { size } = await stat(temp);
     const name = `original.${facts.ext}`;
     await moveInto(temp, join(this.library.folder(projectId, assetId), name));
@@ -131,9 +131,10 @@ export class MediaService implements Media {
     return this.importer.start(projectId, assetId);
   }
 
-  /** Facts of a playable file, or the ready-made description of a look or a font. Anything else is refused with the reason. */
-  async identify(path: string): Promise<Facts | { ext: string; asset: Partial<Asset> }> {
-    const found = await sniff(path);
+  /** Facts of a playable file, or the ready-made description of a look, a font or, if it comes with a name, a document. Anything else is refused with the reason. */
+  async identify(path: string, name = ''): Promise<Facts | { ext: string; asset: Partial<Asset> }> {
+    const found = await sniff(path, name);
+    if (found.type === 'document') return { ext: found.ext, asset: { kind: 'document', mime: found.mime } };
     if (found.type === 'lut') return { ext: 'cube', asset: { kind: 'lut', mime: 'text/plain' } };
     if (found.type === 'font') return { ext: found.ext, asset: { kind: 'font', mime: found.mime, font: await readFontFile(path) } };
     if (found.type === 'subtitles') throw new ServerError('unsupported', 'This is a subtitle file, not media.', undefined, 415);

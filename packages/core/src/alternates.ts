@@ -10,6 +10,10 @@ type Files = Readonly<Record<string, Asset>>;
 
 /** Only what can be seen is put next to each other. */
 export const isPictured = ({ kind }: Pick<Asset, 'kind'>): boolean => kind === 'image' || kind === 'video';
+/** What can go on a timeline. A look, a font and a document cannot. */
+export const isFootage = <T extends Pick<Asset, 'kind'>>(file: T): file is T & { kind: 'video' | 'audio' | 'image' } => isPictured(file) || file.kind === 'audio';
+/** "pdf": what a file was when it came, whatever somebody calls it now. */
+export const endingOf = ({ files }: Pick<Asset, 'files'>): string => /\.(\w+)$/.exec(files.original ?? '')?.[1] ?? '';
 
 /** Whether a file can take the place of a sound, or else of a picture. What is heard in a video is a sound as well. */
 export const canReplace = (file: Pick<Asset, 'kind' | 'hasAudio'>, sound: boolean): boolean => (sound ? file.kind === 'audio' || file.hasAudio : isPictured(file));

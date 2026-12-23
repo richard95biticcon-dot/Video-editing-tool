@@ -1,6 +1,7 @@
 /** What a project holds: timelines, files and their parts, folders, markers, and the clips on the timeline. */
-import { exactFps, remarksOf, sequenceDuration } from '@cutroom/core';
-import { Bookmark, Film, Flag, Folder, FolderSearch, Image, ListVideo, MessageSquareText, Music, Palette, Type, type LucideIcon } from 'lucide-react';
+import { exactFps, isFootage, remarksOf, sequenceDuration, type Asset } from '@cutroom/core';
+import { Bookmark, FileText, Film, Flag, Folder, FolderSearch, Image, ListVideo, MessageSquareText, Music, Palette, Type, type LucideIcon } from 'lucide-react';
+import { openDocument } from '../documents/store';
 import { clipRows } from '../editor/clipRows';
 import { goToClip } from '../editor/goTo';
 import { KIND_NAMES } from '../editor/inspector/clips';
@@ -17,7 +18,14 @@ import { seek } from '../state/transport';
 import { openLeft, showInLibrary } from '../state/view';
 import { on, under, type Entry } from './entries';
 
-const FILE_ICONS: Record<keyof typeof KINDS, LucideIcon> = { video: Film, image: Image, audio: Music, lut: Palette, font: Type };
+const FILE_ICONS: Record<keyof typeof KINDS, LucideIcon> = { video: Film, image: Image, audio: Music, lut: Palette, font: Type, document: FileText };
+
+/** Colour tables and fonts have nothing to watch, and neither has a file that did not arrive. */
+function openFile(a: Asset): void {
+  if (a.status !== 'ready' || !(isFootage(a) || a.kind === 'document')) showInLibrary(a.id);
+  else if (a.kind === 'document') openDocument(a.id);
+  else showSource(a.id);
+}
 
 export function things(mode: Mode): Entry[] {
   const { sequences, activeSequenceId, assets, bins, searches = {} } = getProject();
@@ -36,8 +44,7 @@ export function things(mode: Mode): Entry[] {
     }))),
     ...under('Files', Film, files.map((a) => ({
       id: `file.${a.id}`, label: a.name, detail: `${KINDS[a.kind]}${a.duration ? `, ${clock(a.duration)}` : ''}`, words: `file open source viewer ${a.role ? ROLES[a.role] : ''}`, icon: FILE_ICONS[a.kind],
-      // Colour tables and fonts have nothing to watch, and neither has a file that did not arrive.
-      run: () => on('edit', () => (a.kind in { video: 1, image: 1, audio: 1 } && a.status === 'ready' ? showSource(a.id) : showInLibrary(a.id))),
+      run: () => on('edit', () => openFile(a)),
     }))),
     ...under('Subclips', Bookmark, files.flatMap((a) => (a.subclips ?? []).map((part) => ({
       id: `part.${a.id}.${part.id}`, label: part.name, detail: `Part of ${a.name}, ${clock(part.out - part.in)}`, words: 'subclip part marked', run: () => on('edit', () => showSubclip(a.id, part)),

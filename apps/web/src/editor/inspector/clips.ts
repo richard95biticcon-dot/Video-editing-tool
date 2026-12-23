@@ -1,5 +1,5 @@
 /** Facts about clips that several sections need. */
-import { STILL, allClips, clipAtFrame, croppedBox, exactFps, layerBox, roughBox, type Asset, type Box, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { STILL, allClips, clipAtFrame, croppedBox, exactFps, layerBox, roughBox, slowestTrue, type Asset, type Box, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { useTransport } from '../../state/transport';
 import { localFrame } from '../properties';
 
@@ -14,6 +14,17 @@ export const isMedia = (clip: Clip): boolean => clip.kind === 'video' || clip.ki
 
 /** Can play faster and slower. */
 export const hasSpeed = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence';
+
+/** Speeds to choose from in menus. */
+export const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 4];
+
+/** The slowest speed at which a film that was shot with many pictures a second still has a new one for every picture of the video. Null for any other. */
+export function slowestOf(clip: Clip, project: Project, fps: number): number | null {
+  const film = clip.kind === 'video' ? assetOf(project, clip)?.fps : undefined;
+  const speed = film ? slowestTrue(film, fps) : 1;
+  // 59.94 pictures a second are twice 30 to everybody.
+  return speed < 1 ? (SPEEDS.find((s) => Math.abs(s / speed - 1) < 0.02) ?? Math.ceil(speed * 1000) / 1000) : null;
+}
 
 /** What a clip is laid out in: the frame, or the surface it lies on, as if that were a frame of its own. */
 export const groundFor = (seq: Sequence, { surface }: Clip): Sequence => (surface ? { ...seq, width: Math.round(1080 * surface.aspect), height: 1080 } : seq);

@@ -15,8 +15,8 @@ import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import type { Combination } from './craft/due';
 import type { Facts } from './craft/facts';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
-import { EFFORT, framesFrom, needOf, onlyStills, type Frame, type Need } from './craft/makeable';
-import { fillPictures } from './craft/match';
+import { EFFORT, framesFrom, needOf, type Frame, type Need } from './craft/makeable';
+import { fillPictures, onlyStills } from './craft/match';
 import { angleOfMost, leadingShape } from './craft/plan';
 import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, secondsFor, sourceForShot, writeScript, type StructureFit } from './craft/script';
 import type { fitTo } from './craft/timing';
@@ -325,6 +325,8 @@ export async function writeNewScript({ empty = false, by = empty ? 'library' : b
   const keep = (title: string, beats: Parameters<typeof run<'add_script'>>[1]['beats']) => {
     if (scriptId) run('set_script', { scriptId, title, structureId: shape.id, angleId: angle?.id ?? null, beats }, step);
     else setOpen({ scriptId: run('add_script', { title, structureId: shape.id, angleId: angle?.id ?? null, beats }, step)?.output.scriptId ?? null });
+    // Somebody who has photos and no film gets a script that they can carry, so each line has its picture right away.
+    if (onlyStills(getProject())) choosePictures(openScript(getAd(), scriptId ?? useOpen.getState().scriptId), step);
   };
   const naming = (name: string) => (ad.scripts.length && !scriptId ? `${name} ${letter(ad.scripts.length)}` : name);
   if (by === 'library') {
@@ -391,11 +393,32 @@ export function fitTimes({ id }: AdScript, times: ReturnType<typeof fitTo>): voi
 /** A script asks for words on a plain card by the shot it names. Where somebody chose the card, the shot is still the one from before. */
 const isScriptCard = ({ source, shotId }: Pick<StoryCard, 'source' | 'shotId'>): boolean => source === 'text' && sourceForShot(shotId) === 'text';
 
-/** The cards that have no picture yet: the hooks of the test and the beats of a script. `withWords`: also where the script has words on a plain card. */
+/** The cards of a test: its hooks, and the beats of the script that follow behind each of them. */
+function cardsOf(ad: AdWorkspace, script: AdScript | null): { hooks: StoryCard[]; beats: StoryCard[] } {
+  const hooks = pickedHooks(ad).map((h) => cardOfHook(ad, h));
+  return { hooks, beats: script ? script.beats.slice(hooks.length ? 1 : 0).map((b) => cardOfBeat(script, b)) : [] };
+}
+
+/** Those that have no picture yet. `withWords`: also where the script has words on a plain card. */
 export function openCards(ad: AdWorkspace, script: AdScript | null, withWords = false): StoryCard[] {
-  const hooks = pickedHooks(ad);
-  const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0).filter((b) => b.source !== 'text' || (withWords && isScriptCard(b)));
-  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => !c.assetId && !isMaking(c));
+  const { hooks, beats } = cardsOf(ad, script);
+  return [...hooks, ...beats.filter((c) => c.source !== 'text' || (withWords && isScriptCard(c)))].filter((c) => !c.assetId && !isMaking(c));
+}
+
+/** Puts pictures out of the library on the open cards of a test. Returns how many got one. */
+function choosePictures(script: AdScript | null, options: RunOptions): number {
+  const { ad } = getProject();
+  const { hooks, beats } = cardsOf(ad, script);
+  const [first] = beats;
+  const beside = (card: StoryCard, i: number) => (card.scriptId ? [...(i ? [beats[i - 1]!] : hooks), ...beats.slice(i + 1, i + 2)] : first ? [first] : []).map((c) => c.id);
+  const open = new Set(openCards(ad, script, true).map((c) => c.id));
+  const places = [...hooks, ...beats].map((c) => ({ ...c, card: isScriptCard(c), settled: !open.has(c.id), beside: beside(c, beats.indexOf(c)) }));
+  const found = fillPictures(places, getProject(), useProjectStore.getState().transcripts);
+  for (const { id, match: { asset, sourceIn }, source } of found) {
+    if (hooks.some((h) => h.id === id)) run('set_hook', { hookId: id, assetId: asset.id, sourceIn }, options);
+    else run('set_beat', { scriptId: script!.id, beatId: id, assetId: asset.id, sourceIn, source }, options);
+  }
+  return found.length;
 }
 
 /** Words said in the footage are half of what is known about it. */
@@ -419,16 +442,9 @@ export async function findPictures({ by = 'library' }: { by?: By } = {}): Promis
   const cards = openCards(ad, script, true);
   if (!cards.length) return 0;
   const step = oneStep('Choose pictures', by);
+  if (by === 'library') return choosePictures(script, step);
   const isHook = (id: string) => ad.hooks.some((h) => h.id === id);
   let n = 0;
-  if (by === 'library') {
-    for (const { id, match, source } of fillPictures(cards.map((c) => ({ ...c, card: isScriptCard(c) })), getProject(), useProjectStore.getState().transcripts)) {
-      if (isHook(id)) run('set_hook', { hookId: id, assetId: match.asset.id, sourceIn: match.sourceIn }, step);
-      else if (script) run('set_beat', { scriptId: script.id, beatId: id, assetId: match.asset.id, sourceIn: match.sourceIn, source }, step);
-      n++;
-    }
-    return n;
-  }
   await doing('storyboard', 'Claude is going through your footage', async ({ signal, count }) => {
     const shots = await askForShots(getProject(), useProjectStore.getState().transcripts, cards.map(shotFor), { signal, count });
     for (const { id, assetId, start, source, visual } of shots) {
@@ -447,9 +463,8 @@ export async function findPictures({ by = 'library' }: { by?: By } = {}): Promis
 
 /** Every line that is spoken in the test: the hooks, then the body once. */
 function spokenCards(ad: AdWorkspace, script: AdScript | null): StoryCard[] {
-  const hooks = pickedHooks(ad);
-  const beats = (script?.beats ?? []).slice(hooks.length ? 1 : 0);
-  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script ? beats.map((b) => cardOfBeat(script, b)) : [])].filter((c) => c.vo.trim());
+  const { hooks, beats } = cardsOf(ad, script);
+  return [...hooks, ...beats].filter((c) => c.vo.trim());
 }
 
 /** What is made for one card, and what it is there. */

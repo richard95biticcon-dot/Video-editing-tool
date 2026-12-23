@@ -8,7 +8,7 @@ export function creditOf({ name, rights }: Pick<Asset, 'name' | 'rights'>): stri
   return [name, rights?.author && `by ${rights.author}`, rights?.source && `(${rights.source}${rights.license ? `, ${rights.license}` : ''})`, rights?.url].filter(Boolean).join(' ');
 }
 
-const KIND: Record<Asset['kind'], string> = { audio: 'Sound', video: 'Video', image: 'Picture', lut: 'Colours', font: 'Font' };
+const KIND: Record<Asset['kind'], string> = { audio: 'Sound', video: 'Video', image: 'Picture', lut: 'Colours', font: 'Font', document: 'Document' };
 const kindOf = ({ kind, role }: Asset): string => (role === 'music' ? 'Music' : KIND[kind]);
 const titleOf = ({ name }: Asset): string => name.replace(/\.[a-z0-9]{2,4}$/i, '');
 

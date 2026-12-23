@@ -1,7 +1,7 @@
 /** Cutting: placing, splitting, trimming, moving, removing and retiming clips. */
 import { original } from 'immer';
 import { z } from 'zod';
-import { canReplace, soundsOf, soundWithin, spareTake } from '../alternates';
+import { canReplace, isFootage, soundsOf, soundWithin, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
 import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
@@ -284,9 +284,13 @@ function replaceFile(ctx: CommandContext, old: Asset, asset: Asset, only: readon
   return able.map(({ place }) => place.clip.id);
 }
 
+const NOT_FOOTAGE: Partial<Record<Asset['kind'], string>> = { lut: 'a colour table', font: 'a font', document: 'a document' };
+const notFootage = ({ name, kind }: Asset): CommandError => new CommandError(`"${name}" is ${NOT_FOOTAGE[kind]}, not footage.`, kind === 'lut' ? 'Apply it with set_color { lut: assetId }.' : '');
+
 /** Seconds of source for a new clip, held inside the media that exists. */
 export function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: number | undefined; to?: number | undefined; duration?: number | undefined }): { from: number; seconds: number } {
   if (asset.kind === 'image') return { from: 0, seconds: input.duration ?? 3 };
+  if (!isFootage(asset)) throw notFootage(asset);
   refuseUnread(asset);
   const part = filledPart(asset);
   const from = Math.min(input.from ?? part.start, Math.max(0, asset.duration - 1 / exactFps(ctx.fps)));
@@ -298,7 +302,7 @@ export function sourceRange(ctx: CommandContext, asset: Asset, input: { from?: n
 }
 
 export function clipFromAsset(ctx: CommandContext, asset: Asset, start: number, range: { from: number; seconds: number }, part: 'both' | 'picture' | 'sound' = 'both'): Clip {
-  if (asset.kind === 'lut' || asset.kind === 'font') throw new CommandError(`"${asset.name}" is a ${asset.kind} file, not footage.`, asset.kind === 'lut' ? 'Apply it with set_color { lut: assetId }.' : '');
+  if (!isFootage(asset)) throw notFootage(asset);
   refuseBroken(asset);
   if (part === 'sound' && !asset.hasAudio) throw new CommandError(`"${asset.name}" has no sound.`);
   const kind = part === 'sound' ? 'audio' : asset.kind;
