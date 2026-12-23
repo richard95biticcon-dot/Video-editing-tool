@@ -1,0 +1,330 @@
+import type { Page } from '@guild/shared';
+import type { Notification, NotificationNewPayload, NotificationPreferences, NotificationReadPayload, UnreadCounts } from '@guild/shared/messaging';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { type TestApp, type TestMember, FIXTURE, createTestApp } from '../../testing.ts';
+import messaging from './index.ts';
+import { createNotifier } from './notifications.ts';
+
+let t: TestApp;
+beforeEach(() => {
+  t = createTestApp({ modules: [messaging] });
+});
+afterEach(async () => {
+  await t.close();
+});
+
+const list = async (member: TestMember, query: Record<string, string | number> = {}): Promise<Notification[]> =>
+  (await member.get<Page<Notification>>('/api/messaging/notifications', { query })).data.items;
+
+const comment = (author: TestMember, post: { id: string; author: TestMember }, extra: { parent?: TestMember; mentions?: TestMember[]; id?: string } = {}): void => {
+  t.ctx.bus.emit('comment.created', {
+    userId: author.id,
+    commentId: extra.id ?? `c_${Math.random().toString(36).slice(2)}`,
+    postId: post.id,
+    postAuthorId: post.author.id,
+    parentCommentAuthorId: extra.parent?.id ?? null,
+    mentionedUserIds: (extra.mentions ?? []).map((member) => member.id),
+  });
+};
+
+describe('notifications from community activity', () => {
+  it('tells the post author and the parent comment author about a comment, once each', async () => {
+    const author = await t.signUp({ name: 'Ada Author' });
+    const parent = await t.signUp({ name: 'Pat Parent' });
+    const commenter = await t.signUp({ name: 'Cory Commenter' });
+
+    comment(commenter, { id: 'post1', author }, { parent });
+    await t.settled();
+
+    expect(await list(author)).toEqual([
+      expect.objectContaining({
+        type: 'comment',
+        title: 'Cory Commenter commented on your post',
+        link: '/community/post/post1',
+        read: false,
+        actorCount: 1,
+        actor: expect.objectContaining({ id: commenter.id, handle: commenter.handle }),
+      }),
+    ]);
+    expect(await list(parent)).toEqual([expect.objectContaining({ type: 'reply', title: 'Cory Commenter replied to your comment' })]);
+    // Nobody is told about their own comment.
+    expect(await list(commenter)).toEqual([]);
+  });
+
+  it('never notifies people about their own actions', async () => {
+    const ada = await t.signUp();
+    comment(ada, { id: 'post1', author: ada }, { parent: ada, mentions: [ada] });
+    t.ctx.bus.emit('reaction.added', { userId: ada.id, targetType: 'post', targetId: 'post1', targetAuthorId: ada.id, postId: 'post1' });
+    t.ctx.bus.emit('user.followed', { followerId: ada.id, followeeId: ada.id });
+    t.ctx.bus.emit('post.created', { userId: ada.id, postId: 'post2', spaceId: 's1', lessonId: null, mentionedUserIds: [ada.id] });
+    await t.settled();
+    expect(await list(ada)).toEqual([]);
+  });
+
+  it('sends one notification per person when someone is the author, the parent and mentioned at once', async () => {
+    const author = await t.signUp();
+    const commenter = await t.signUp({ name: 'Cory' });
+    const bystander = await t.signUp();
+
+    comment(commenter, { id: 'post1', author }, { parent: author, mentions: [author, bystander] });
+    await t.settled();
+
+    expect((await list(author)).map((n) => n.title)).toEqual(['Cory replied to your comment']);
+    expect((await list(bystander)).map((n) => n.title)).toEqual(['Cory mentioned you in a comment']);
+  });
+
+  it('collapses several comments on the same post into one unread notification', async () => {
+    const author = await t.signUp();
+    const cory = await t.signUp({ name: 'Cory' });
+    const dana = await t.signUp({ name: 'Dana' });
+    const eli = await t.signUp({ name: 'Eli' });
+    const post = { id: 'post1', author };
+
+    comment(cory, post);
+    comment(dana, post);
+    comment(cory, post);
+    comment(eli, post);
+    await t.settled();
+
+    const items = await list(author);
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({ title: 'Eli and 2 others commented on your post', actorCount: 3, actor: { id: eli.id } });
+    expect((await author.get<UnreadCounts>('/api/messaging/unread')).data.notifications).toBe(1);
+
+    // Once it has been read, the next comment is news again.
+    await author.post(`/api/messaging/notifications/${items[0]?.id}/read`);
+    comment(dana, post);
+    await t.settled();
+    expect((await list(author)).map((n) => [n.title, n.read])).toEqual([
+      ['Dana commented on your post', false],
+      ['Eli and 2 others commented on your post', true],
+    ]);
+  });
+
+  it('collapses reactions and ignores a repeat by the same member', async () => {
+    const author = await t.signUp();
+    const cory = await t.signUp({ name: 'Cory' });
+    const dana = await t.signUp({ name: 'Dana' });
+    const react = (member: TestMember, targetType: 'post' | 'comment' = 'post', targetId = 'post1'): void =>
+      t.ctx.bus.emit('reaction.added', { userId: member.id, targetType, targetId, targetAuthorId: author.id, postId: 'post1' });
+
+    react(cory);
+    react(cory); // like, unlike, like again
+    react(dana);
+    react(cory, 'comment', 'comment9');
+    await t.settled();
+
+    const titles = (await list(author)).map((n) => n.title);
+    expect(titles).toEqual(['Cory reacted to your comment', 'Dana and 1 other reacted to your post']);
+
+    // Even after the notification was read, the same member reacting again the same day is not news.
+    await author.post('/api/messaging/notifications/read-all');
+    react(cory);
+    await t.settled();
+    expect(await list(author, { filter: 'unread' })).toEqual([]);
+  });
+
+  it('notifies about new followers and links to their profile', async () => {
+    const ada = await t.signUp();
+    const fan = await t.signUp({ name: 'Fran Fan', handle: 'fran' });
+    const other = await t.signUp({ name: 'Otto' });
+
+    t.ctx.bus.emit('user.followed', { followerId: fan.id, followeeId: ada.id });
+    t.ctx.bus.emit('user.followed', { followerId: fan.id, followeeId: ada.id });
+    await t.settled();
+    expect(await list(ada)).toEqual([expect.objectContaining({ type: 'follow', title: 'Fran Fan started following you', link: '/u/fran' })]);
+
+    t.ctx.bus.emit('user.followed', { followerId: other.id, followeeId: ada.id });
+    await t.settled();
+    expect((await list(ada)).map((n) => n.title)).toEqual(['Otto and 1 other started following you']);
+  });
+
+  it('notifies members who are mentioned in a post', async () => {
+    const poster = await t.signUp({ name: 'Paula' });
+    const ada = await t.signUp();
+    t.ctx.bus.emit('post.created', { userId: poster.id, postId: 'post7', spaceId: 's1', lessonId: null, mentionedUserIds: [ada.id, ada.id, poster.id] });
+    t.ctx.bus.emit('post.created', { userId: poster.id, postId: 'post7', spaceId: 's1', lessonId: null, mentionedUserIds: [ada.id] });
+    await t.settled();
+    expect(await list(ada)).toEqual([expect.objectContaining({ type: 'mention', title: 'Paula mentioned you in a post', link: '/community/post/post7' })]);
+    expect(await list(poster)).toEqual([]);
+  });
+
+  it('keeps blocked members out of the notifications of whoever blocked them', async () => {
+    const ada = await t.signUp({ handle: 'ada' });
+    const troll = await t.signUp({ handle: 'troll' });
+    await ada.post('/api/messaging/blocks', { handle: 'troll' });
+
+    comment(troll, { id: 'post1', author: ada }, { mentions: [ada] });
+    t.ctx.bus.emit('user.followed', { followerId: troll.id, followeeId: ada.id });
+    await t.settled();
+    expect(await list(ada)).toEqual([]);
+  });
+});
+
+describe('notifications from progress, plans and announcements', () => {
+  it('announces badges, level ups, completed tracks and plan changes', async () => {
+    const ada = await t.signUp();
+
+    t.ctx.bus.emit('badge.earned', { userId: ada.id, badgeId: 'first-lesson', badgeName: 'First Lesson' });
+    t.ctx.bus.emit('badge.earned', { userId: ada.id, badgeId: 'first-lesson', badgeName: 'First Lesson' });
+    t.ctx.bus.emit('xp.awarded', { userId: ada.id, amount: 10, reason: 'lesson', newXp: 90, newLevel: 1, leveledUp: false });
+    t.ctx.bus.emit('xp.awarded', { userId: ada.id, amount: 50, reason: 'quiz', newXp: 140, newLevel: 2, leveledUp: true });
+    t.ctx.bus.emit('track.completed', { userId: ada.id, trackId: FIXTURE.tracks[0] });
+    ada.update({ tier: 'pro' }); // the core emits tier.changed
+    await t.settled();
+
+    const items = await list(ada);
+    const trackTitle = t.ctx.content.getTrack(FIXTURE.tracks[0])?.title;
+    expect(items.map((n) => [n.type, n.title, n.link])).toEqual([
+      ['tier', 'Welcome to Pro', '/settings/billing'],
+      ['track', `You completed ${trackTitle}`, `/learn/${FIXTURE.tracks[0]}`],
+      ['level', 'You reached level 2', '/achievements'],
+      ['badge', 'You earned the First Lesson badge', '/achievements'],
+    ]);
+    expect(items.every((n) => n.actor === null && n.actorCount === 0)).toBe(true);
+
+    ada.update({ tier: 'free' });
+    await t.settled();
+    expect((await list(ada))[0]).toMatchObject({ type: 'tier', title: 'Your membership is now Explorer' });
+  });
+
+  it('delivers an announcement to every member at or above the tier, once', async () => {
+    const free = await t.signUp();
+    const pro = await t.signUp({ tier: 'pro' });
+    const elite = await t.signUp({ tier: 'elite' });
+    const suspended = await t.signUp({ tier: 'elite' });
+    suspended.update({ status: 'suspended' });
+    const proStream = await pro.listen();
+
+    const announcement = { title: 'New track: Pricing', body: 'Twelve lessons on pricing are live.', link: '/learn', minTier: 'pro' as const };
+    t.ctx.bus.emit('announcement.created', announcement);
+    t.ctx.bus.emit('announcement.created', announcement); // a double submit
+    await t.settled();
+
+    expect(await list(free)).toEqual([]);
+    for (const member of [pro, elite]) {
+      expect(await list(member)).toEqual([
+        expect.objectContaining({ type: 'announcement', title: 'New track: Pricing', body: 'Twelve lessons on pricing are live.', link: '/learn', actor: null }),
+      ]);
+    }
+    expect(t.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM messaging_notifications WHERE user_id = ?', suspended.id)?.n).toBe(0);
+
+    const pushed = await proStream.next<NotificationNewPayload>('notification.new');
+    expect(pushed.data).toMatchObject({ unreadCount: 1, notification: { title: 'New track: Pricing' } });
+
+    t.ctx.bus.emit('announcement.created', { title: 'For everyone', body: '', link: null, minTier: 'free' });
+    await t.settled();
+    expect((await list(free)).map((n) => n.title)).toEqual(['For everyone']);
+  });
+});
+
+describe('the notification endpoints', () => {
+  it('lists with cursor pagination and filters unread', async () => {
+    const ada = await t.signUp();
+    for (const badge of ['one', 'two', 'three']) t.ctx.bus.emit('badge.earned', { userId: ada.id, badgeId: badge, badgeName: badge });
+    await t.settled();
+
+    const first = await ada.get<Page<Notification>>('/api/messaging/notifications', { query: { limit: 2 } });
+    expect(first.data.items.map((n) => n.title)).toEqual(['You earned the three badge', 'You earned the two badge']);
+    expect(first.data.nextCursor).not.toBeNull();
+    const second = await ada.get<Page<Notification>>('/api/messaging/notifications', { query: { limit: 2, cursor: first.data.nextCursor ?? undefined } });
+    expect(second.data.items.map((n) => n.title)).toEqual(['You earned the one badge']);
+    expect(second.data.nextCursor).toBeNull();
+
+    await ada.post(`/api/messaging/notifications/${first.data.items[0]?.id}/read`);
+    expect((await list(ada, { filter: 'unread' })).map((n) => n.title)).toEqual(['You earned the two badge', 'You earned the one badge']);
+    expect((await ada.get('/api/messaging/notifications', { query: { filter: 'nonsense' } })).status).toBe(400);
+  });
+
+  it('marks one and all as read, and tells the other tabs', async () => {
+    const ada = await t.signUp();
+    const grace = await t.signUp();
+    for (const badge of ['one', 'two', 'three']) t.ctx.bus.emit('badge.earned', { userId: ada.id, badgeId: badge, badgeName: badge });
+    t.ctx.bus.emit('badge.earned', { userId: grace.id, badgeId: 'one', badgeName: 'one' });
+    await t.settled();
+    const [latest] = await list(ada);
+    const stream = await ada.listen();
+
+    const read = await ada.post<Notification>(`/api/messaging/notifications/${latest?.id}/read`);
+    expect(read.data).toMatchObject({ id: latest?.id, read: true });
+    expect((await stream.next<NotificationReadPayload>('notification.read')).data).toEqual({ unreadCount: 2 });
+    expect((await ada.get<UnreadCounts>('/api/messaging/unread')).data.notifications).toBe(2);
+
+    // Another member's notification is "not found".
+    expect((await grace.post(`/api/messaging/notifications/${latest?.id}/read`)).status).toBe(404);
+
+    const all = await ada.post<{ updated: number; unreadCount: number }>('/api/messaging/notifications/read-all');
+    expect(all.data).toEqual({ updated: 2, unreadCount: 0 });
+    expect((await list(ada)).every((n) => n.read)).toBe(true);
+    // Marking everything read only touches the caller's notifications.
+    expect((await grace.get<UnreadCounts>('/api/messaging/unread')).data.notifications).toBe(1);
+  });
+
+  it('pushes notification.new with the unread count', async () => {
+    const ada = await t.signUp();
+    const fan = await t.signUp({ name: 'Fran' });
+    const stream = await ada.listen();
+
+    t.ctx.bus.emit('user.followed', { followerId: fan.id, followeeId: ada.id });
+    const pushed = await stream.next<NotificationNewPayload>('notification.new');
+    expect(pushed.data).toMatchObject({ unreadCount: 1, notification: { type: 'follow', title: 'Fran started following you', read: false } });
+  });
+
+  it('mutes notification types per member, except the ones that are always on', async () => {
+    const ada = await t.signUp();
+    const fan = await t.signUp();
+
+    expect((await ada.get<NotificationPreferences>('/api/messaging/notifications/preferences')).data).toEqual({ muted: [] });
+    const saved = await ada.put<NotificationPreferences>('/api/messaging/notifications/preferences', { muted: ['follow', 'comment', 'follow'] });
+    expect(saved.data).toEqual({ muted: ['comment', 'follow'] });
+
+    const refused = await ada.put('/api/messaging/notifications/preferences', { muted: ['announcement'] });
+    expect(refused.status).toBe(400);
+    expect((await ada.put('/api/messaging/notifications/preferences', { muted: ['nonsense'] })).status).toBe(400);
+
+    t.ctx.bus.emit('user.followed', { followerId: fan.id, followeeId: ada.id });
+    t.ctx.bus.emit('user.followed', { followerId: ada.id, followeeId: fan.id });
+    // "comment" is muted but "mention" is not: the mention still arrives.
+    comment(fan, { id: 'post1', author: ada }, { mentions: [ada] });
+    t.ctx.bus.emit('announcement.created', { title: 'Maintenance tonight', body: '', link: null, minTier: 'free' });
+    await t.settled();
+
+    expect((await list(ada)).map((n) => n.type)).toEqual(['announcement', 'mention']);
+    // The preference is per member.
+    expect((await list(fan)).map((n) => n.type)).toEqual(['announcement', 'follow']);
+
+    await ada.put('/api/messaging/notifications/preferences', { muted: [] });
+    t.ctx.bus.emit('user.followed', { followerId: fan.id, followeeId: ada.id });
+    await t.settled();
+    expect((await list(ada))[0]?.type).toBe('follow');
+  });
+
+  it('rejects visitors', async () => {
+    for (const [method, path] of [
+      ['GET', '/api/messaging/notifications'],
+      ['GET', '/api/messaging/notifications/preferences'],
+      ['PUT', '/api/messaging/notifications/preferences'],
+      ['POST', '/api/messaging/notifications/read-all'],
+      ['POST', '/api/messaging/notifications/abc/read'],
+    ] as const) {
+      const res = await t.anon.request(method, path, method === 'GET' ? undefined : { body: {} });
+      expect(res.status, `${method} ${path}`).toBe(401);
+    }
+  });
+
+  it('clears read notifications after the retention period and counts unread ones for the admin overview', async () => {
+    const ada = await t.signUp();
+    for (const badge of ['one', 'two', 'three']) t.ctx.bus.emit('badge.earned', { userId: ada.id, badgeId: badge, badgeName: badge });
+    await t.settled();
+    const items = await list(ada);
+    await ada.post(`/api/messaging/notifications/${items[0]?.id}/read`);
+    await ada.post(`/api/messaging/notifications/${items[1]?.id}/read`);
+    expect(t.ctx.stats.collect().messaging?.unreadNotifications).toBe(1);
+
+    const old = new Date(Date.now() - 91 * 24 * 60 * 60 * 1000).toISOString();
+    t.ctx.db.run('UPDATE messaging_notifications SET created_at = ? WHERE id IN (?, ?)', old, items[0]?.id, items[2]?.id);
+    // Only the old notification that was read goes; the old unread one stays.
+    expect(createNotifier(t.ctx).prune()).toBe(1);
+    expect((await list(ada)).map((n) => n.id)).toEqual([items[1]?.id, items[2]?.id]);
+  });
+});

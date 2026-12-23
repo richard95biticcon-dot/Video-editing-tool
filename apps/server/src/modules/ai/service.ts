@@ -1,0 +1,443 @@
+import { type Tier, planFor, tierAtLeast } from '@guild/shared';
+import {
+  type AiAdminConnection,
+  type AiConnectionKind,
+  type AiErrorDetails,
+  type AiKeyTestResult,
+  type AiModelId,
+  type AiStatus,
+  type AiTokenUsage,
+  type CreditLedgerKind,
+  AI_TOOLS_TIER,
+  AiModelIdSchema,
+  DEFAULT_AI_MODEL,
+  affordableOutputTokens,
+  aiModel,
+  creditsForCost,
+  isAiModelId,
+  worstCaseNanoUsd,
+} from '@guild/shared/ai';
+import { z } from 'zod';
+import { type Ctx, type User, AppError, newId, nowIso } from '../../core/index.ts';
+import { type AiClient, type AiClientFactory, type ModelResult, runModel } from './anthropic.ts';
+
+/** A cheap model for checking that a key works before it is saved. */
+const KEY_CHECK_MODEL: AiModelId = 'claude-haiku-5-5';
+
+export interface OwnKeyRow {
+  user_id: string;
+  sealed_key: string;
+  masked_key: string;
+  status: 'active' | 'invalid';
+  model: string | null;
+  created_at: string;
+  updated_at: string;
+  last_used_at: string | null;
+}
+
+/** The credentials one request will use. */
+export interface Connection {
+  kind: AiConnectionKind;
+  model: AiModelId;
+  client: AiClient;
+}
+
+export interface Budget {
+  maxTokens: number;
+  /** true when the reply limit was lowered to fit the member's balance */
+  capped: boolean;
+}
+
+export interface Settlement {
+  usageId: string;
+  charged: number;
+  balance: number;
+}
+
+const SavedKeySchema = z.object({ sealed: z.string().min(1), masked: z.string(), savedAt: z.string() }).nullable();
+
+/** "2026-12" for any moment in December 2026 (UTC). */
+export const periodOf = (date: Date): string => date.toISOString().slice(0, 7);
+
+/** The first instant of the month after `date` (UTC): when the next monthly top-up is due. */
+export const nextPeriodStart = (date: Date): string => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)).toISOString();
+
+const notConnected = (): AppError =>
+  new AppError(
+    'ai_not_configured',
+    'The AI coach is not set up yet. Connect your own API key in AI settings, or ask an admin to connect one for the community.',
+    { reason: 'not_connected', connection: null } satisfies AiErrorDetails,
+  );
+
+const ownKeyRejected = (): AppError =>
+  new AppError('ai_not_configured', 'Anthropic rejected your API key. Replace it or remove it in your AI settings.', {
+    reason: 'invalid_key',
+    connection: 'own',
+  } satisfies AiErrorDetails);
+
+export const isInvalidKeyError = (error: unknown): boolean =>
+  error instanceof AppError && error.code === 'ai_not_configured' && (error.details as AiErrorDetails | undefined)?.reason === 'invalid_key';
+
+/** Connections, credits and usage accounting: everything the coach and the tools share. */
+export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
+  const { db, users, secrets, settings } = ctx;
+  const log = ctx.log.child('ai');
+
+  const savedKey = settings.define('ai.platformKey', SavedKeySchema, null);
+  const modelSetting = settings.define('ai.model', AiModelIdSchema, DEFAULT_AI_MODEL);
+  let warnedUnreadableKey = false;
+
+  // --- platform connection ---------------------------------------------------------------------------------
+
+  /** The platform key: one saved by an admin wins over ANTHROPIC_API_KEY. The key itself never leaves this module. */
+  function platformKey(): { key: string; source: 'saved' | 'environment' } | null {
+    const saved = savedKey.get();
+    if (saved) {
+      const key = secrets.tryDecrypt(saved.sealed);
+      if (key) return { key, source: 'saved' };
+      if (!warnedUnreadableKey) {
+        warnedUnreadableKey = true;
+        log.warn('The saved platform AI key cannot be decrypted (APP_SECRET changed?). Save the key again in AI settings.');
+      }
+    }
+    const fromEnvironment = ctx.config.anthropicApiKey;
+    return fromEnvironment ? { key: fromEnvironment, source: 'environment' } : null;
+  }
+
+  const platformModel = (): AiModelId => modelSetting.get();
+
+  function adminConnection(): AiAdminConnection {
+    const active = platformKey();
+    const saved = savedKey.get();
+    return {
+      connected: active !== null,
+      source: active?.source ?? null,
+      maskedKey: active ? (active.source === 'saved' && saved ? saved.masked : secrets.mask(active.key)) : null,
+      savedKey: saved ? { maskedKey: saved.masked, savedAt: saved.savedAt } : null,
+      environmentKey: ctx.config.anthropicApiKey !== null,
+      model: platformModel(),
+      ownKeys: db.get<{ n: number }>('SELECT COUNT(*) AS n FROM ai_user_keys')?.n ?? 0,
+    };
+  }
+
+  // --- a member's own key ----------------------------------------------------------------------------------
+
+  const ownKeyRow = (userId: string): OwnKeyRow | undefined =>
+    db.get<OwnKeyRow>('SELECT user_id, sealed_key, masked_key, status, model, created_at, updated_at, last_used_at FROM ai_user_keys WHERE user_id = ?', userId);
+
+  const setOwnKeyStatus = (userId: string, status: OwnKeyRow['status']): void => {
+    db.run('UPDATE ai_user_keys SET status = ?, updated_at = ? WHERE user_id = ? AND status <> ?', status, nowIso(), userId, status);
+  };
+
+  const hasToolsAccess = (tier: Tier, own: OwnKeyRow | undefined): boolean => tierAtLeast(tier, AI_TOOLS_TIER) || own?.status === 'active';
+
+  /**
+   * Which credentials the member's next request uses: their own key when they have one, otherwise the
+   * platform connection. A rejected own key is never silently replaced by the platform connection, because
+   * that would start spending credits the member did not expect to spend.
+   */
+  function resolveConnection(user: User): Connection {
+    const own = ownKeyRow(user.id);
+    if (own) {
+      if (own.status === 'invalid') throw ownKeyRejected();
+      const key = secrets.tryDecrypt(own.sealed_key);
+      if (!key) {
+        setOwnKeyStatus(user.id, 'invalid');
+        throw ownKeyRejected();
+      }
+      return { kind: 'own', model: isAiModelId(own.model) ? own.model : platformModel(), client: clientFactory(key) };
+    }
+    const platform = platformKey();
+    if (!platform) throw notConnected();
+    return { kind: 'platform', model: platformModel(), client: clientFactory(platform.key) };
+  }
+
+  function statusOf(user: User): AiStatus {
+    const own = ownKeyRow(user.id);
+    const platformConnected = platformKey() !== null;
+    return {
+      connection: own ? 'own' : platformConnected ? 'platform' : null,
+      platformConnected,
+      model: own && isAiModelId(own.model) ? own.model : platformModel(),
+      ownKey: own
+        ? { maskedKey: own.masked_key, status: own.status, model: isAiModelId(own.model) ? own.model : null, savedAt: own.created_at, lastUsedAt: own.last_used_at }
+        : null,
+      credits: { balance: user.aiCredits, monthlyAllowance: planFor(user.tier).monthlyAiCredits, nextTopUpAt: nextPeriodStart(new Date()) },
+      toolsAccess: hasToolsAccess(user.tier, own),
+      tier: user.tier,
+    };
+  }
+
+  /** One tiny request that proves a key works. Throws the mapped AppError when it does not. */
+  async function probe(apiKey: string, model: AiModelId, connection: AiConnectionKind): Promise<number> {
+    const started = performance.now();
+    await runModel({
+      client: clientFactory(apiKey),
+      model,
+      maxTokens: 256,
+      effort: 'low',
+      system: [{ type: 'text', text: 'This is a connection test. Reply with the single word OK.' }],
+      messages: [{ role: 'user', content: 'Connection test.' }],
+      connection,
+    });
+    return Math.round(performance.now() - started);
+  }
+
+  /** Checks a key before it is stored; a key that cannot be used becomes a field error on `apiKey`. */
+  async function verifyNewKey(apiKey: string, connection: AiConnectionKind): Promise<void> {
+    try {
+      await probe(apiKey, KEY_CHECK_MODEL, connection);
+    } catch (error) {
+      if (!(error instanceof AppError) || error.code === 'rate_limited') throw error;
+      const message = isInvalidKeyError(error)
+        ? 'Anthropic rejected this key. Check that you copied all of it and that it has not been revoked.'
+        : `The key could not be verified: ${error.message}`;
+      throw AppError.badRequest(message, [{ path: ['apiKey'], message, code: 'custom' }]);
+    }
+  }
+
+  async function testKey(apiKey: string, model: AiModelId, connection: AiConnectionKind): Promise<AiKeyTestResult & { invalidKey: boolean }> {
+    try {
+      const latencyMs = await probe(apiKey, model, connection);
+      return { ok: true, message: `Connected. ${aiModel(model).name} answered in ${(latencyMs / 1000).toFixed(1)} s.`, model, latencyMs, invalidKey: false };
+    } catch (error) {
+      if (!(error instanceof AppError)) throw error;
+      return { ok: false, message: error.message, model, latencyMs: 0, invalidKey: isInvalidKeyError(error) };
+    }
+  }
+
+  async function saveOwnKey(user: User, apiKey: string): Promise<void> {
+    await verifyNewKey(apiKey, 'own');
+    const now = nowIso();
+    db.run(
+      `INSERT INTO ai_user_keys (user_id, sealed_key, masked_key, status, model, created_at, updated_at, last_used_at)
+       VALUES (:user_id, :sealed, :masked, 'active', NULL, :now, :now, NULL)
+       ON CONFLICT (user_id) DO UPDATE SET sealed_key = excluded.sealed_key, masked_key = excluded.masked_key, status = 'active',
+                                           created_at = excluded.created_at, updated_at = excluded.updated_at, last_used_at = NULL`,
+      { user_id: user.id, sealed: secrets.encrypt(apiKey), masked: secrets.mask(apiKey), now },
+    );
+    log.info('member connected their own AI key', { userId: user.id });
+  }
+
+  async function testOwnKey(user: User): Promise<AiKeyTestResult> {
+    const own = ownKeyRow(user.id);
+    if (!own) throw AppError.notFound('You have not connected an API key');
+    const key = secrets.tryDecrypt(own.sealed_key);
+    if (!key) {
+      setOwnKeyStatus(user.id, 'invalid');
+      return { ok: false, message: 'The stored key can no longer be read. Paste it again to reconnect.', model: platformModel(), latencyMs: 0 };
+    }
+    const { invalidKey, ...result } = await testKey(key, isAiModelId(own.model) ? own.model : platformModel(), 'own');
+    if (result.ok) setOwnKeyStatus(user.id, 'active');
+    else if (invalidKey) setOwnKeyStatus(user.id, 'invalid');
+    return result;
+  }
+
+  function removeOwnKey(userId: string): void {
+    db.run('DELETE FROM ai_user_keys WHERE user_id = ?', userId);
+  }
+
+  function setOwnModel(userId: string, model: AiModelId | null): void {
+    const changed = db.run('UPDATE ai_user_keys SET model = ?, updated_at = ? WHERE user_id = ?', model, nowIso(), userId);
+    if (changed.changes === 0) throw AppError.notFound('Connect your own API key first');
+  }
+
+  async function savePlatformKey(apiKey: string): Promise<void> {
+    await verifyNewKey(apiKey, 'platform');
+    savedKey.set({ sealed: secrets.encrypt(apiKey), masked: secrets.mask(apiKey), savedAt: nowIso() });
+    warnedUnreadableKey = false;
+    log.info('platform AI key saved');
+  }
+
+  async function testPlatformKey(): Promise<AiKeyTestResult> {
+    const platform = platformKey();
+    if (!platform) return { ok: false, message: 'No API key is connected yet.', model: platformModel(), latencyMs: 0 };
+    const { invalidKey: _invalidKey, ...result } = await testKey(platform.key, platformModel(), 'platform');
+    return result;
+  }
+
+  // --- credits ---------------------------------------------------------------------------------------------
+
+  function addLedger(userId: string, kind: CreditLedgerKind, delta: number, balanceAfter: number, note: string, usageId: string | null = null): void {
+    db.run(
+      'INSERT INTO ai_credit_ledger (id, user_id, kind, delta, balance_after, note, usage_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      newId(),
+      userId,
+      kind,
+      delta,
+      balanceAfter,
+      note,
+      usageId,
+      nowIso(),
+    );
+  }
+
+  const setPeriod = (userId: string, period: string): void => {
+    db.run(
+      'INSERT INTO ai_credit_periods (user_id, period, updated_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET period = excluded.period, updated_at = excluded.updated_at',
+      userId,
+      period,
+      nowIso(),
+    );
+  };
+
+  /** Raises the balance to the plan's allowance if it is below it. Returns the new balance, or null if nothing changed. */
+  function topUpTo(user: User, kind: 'monthly_topup' | 'plan_change', note: string): number | null {
+    const allowance = planFor(user.tier).monthlyAiCredits;
+    if (user.aiCredits >= allowance) return null;
+    const balance = users.setCredits(user.id, allowance);
+    addLedger(user.id, kind, allowance - user.aiCredits, balance, note);
+    return balance;
+  }
+
+  /**
+   * The monthly top-up, applied lazily: the first time a member touches anything AI in a new calendar month
+   * (UTC) their balance is raised to their plan's allowance. Unused credits above the allowance (an admin
+   * grant) are kept. Returns the member with the balance that applies now.
+   */
+  function withCurrentCredits(userId: string, now: Date = new Date()): User {
+    const user = users.getById(userId);
+    if (!user) throw AppError.unauthorized();
+    const period = periodOf(now);
+    const row = db.get<{ period: string }>('SELECT period FROM ai_credit_periods WHERE user_id = ?', userId);
+    if (!row) {
+      // First contact: the member already holds the credits their plan gave them at sign-up.
+      setPeriod(userId, period);
+      return user;
+    }
+    if (row.period >= period) return user;
+    const plan = planFor(user.tier);
+    const balance = db.transaction(() => {
+      setPeriod(userId, period);
+      return topUpTo(user, 'monthly_topup', `Monthly top-up to ${plan.monthlyAiCredits.toLocaleString('en-US')} (${plan.name})`);
+    });
+    return balance === null ? user : { ...user, aiCredits: balance };
+  }
+
+  /** A plan change tops the balance up to the new plan's allowance at once, and starts a fresh period. */
+  function onTierChanged(userId: string): void {
+    const user = users.getById(userId);
+    if (!user) return;
+    const plan = planFor(user.tier);
+    db.transaction(() => {
+      setPeriod(userId, periodOf(new Date()));
+      topUpTo(user, 'plan_change', `Plan changed to ${plan.name}: topped up to ${plan.monthlyAiCredits.toLocaleString('en-US')}`);
+    });
+  }
+
+  function grant(user: User, amount: number, note: string): number {
+    return db.transaction(() => {
+      const balance = users.adjustCredits(user.id, amount);
+      addLedger(user.id, 'admin_grant', amount, balance, note ? `Granted by an admin: ${note}` : 'Granted by an admin');
+      return balance;
+    });
+  }
+
+  /**
+   * Decides how long a reply may be. On the platform connection the member pays, so `max_tokens` is capped at
+   * what the balance can cover after the prompt (priced at the worst case), and the request is refused before
+   * any API call when even a short reply would not fit. A member's own key is never limited by credits.
+   */
+  function budget(user: User, connection: Connection, promptTokens: number, wanted: number, minimum: number): Budget {
+    if (connection.kind === 'own') return { maxTokens: wanted, capped: false };
+    const price = aiModel(connection.model);
+    const affordable = affordableOutputTokens(user.aiCredits, promptTokens, price);
+    if (affordable < minimum) {
+      const required = creditsForCost(worstCaseNanoUsd(promptTokens, minimum, price));
+      throw AppError.insufficientCredits(
+        user.aiCredits === 0
+          ? 'You are out of AI credits. They top up at the start of next month, or you can connect your own API key.'
+          : `This needs about ${required} AI credits and you have ${user.aiCredits}. Credits top up at the start of next month, or you can connect your own API key.`,
+        { balance: user.aiCredits, required },
+      );
+    }
+    return { maxTokens: Math.min(wanted, affordable), capped: affordable < wanted };
+  }
+
+  /**
+   * Records one finished model request: the usage row, the credit charge (platform connection only) with its
+   * ledger entry, and the `ai.used` event. The charge is the real list-price cost of the tokens the API
+   * reported, rounded up to whole credits; it can never push a balance below zero.
+   */
+  function settle(args: { user: User; feature: string; label: string; connection: Connection; result: ModelResult; durationMs: number }): Settlement {
+    const { user, feature, connection, result } = args;
+    const usageId = newId();
+    const usage: AiTokenUsage = result.usage;
+    const outcome = db.transaction(() => {
+      const current = users.getById(user.id)?.aiCredits ?? 0;
+      const cost = connection.kind === 'platform' ? creditsForCost(result.costNanoUsd) : 0;
+      const charged = Math.min(cost, current);
+      let balance = current;
+      if (charged > 0) {
+        balance = users.adjustCredits(user.id, -charged);
+        addLedger(user.id, 'usage', -charged, balance, args.label, usageId);
+      }
+      db.run(
+        `INSERT INTO ai_usage (id, user_id, feature, model, connection, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
+                               credits, duration_ms, stop_reason, created_at)
+         VALUES (:id, :user_id, :feature, :model, :connection, :input, :output, :cache_read, :cache_write, :credits, :duration, :stop_reason, :created_at)`,
+        {
+          id: usageId,
+          user_id: user.id,
+          feature,
+          model: result.model,
+          connection: connection.kind,
+          input: usage.inputTokens,
+          output: usage.outputTokens,
+          cache_read: usage.cacheReadTokens,
+          cache_write: usage.cacheWriteTokens,
+          credits: charged,
+          duration: Math.round(args.durationMs),
+          stop_reason: result.stopReason,
+          created_at: nowIso(),
+        },
+      );
+      if (connection.kind === 'own') db.run('UPDATE ai_user_keys SET last_used_at = ? WHERE user_id = ?', nowIso(), user.id);
+      return { charged, balance };
+    });
+    ctx.bus.emit('ai.used', {
+      userId: user.id,
+      feature,
+      model: result.model,
+      inputTokens: usage.inputTokens + usage.cacheReadTokens + usage.cacheWriteTokens,
+      outputTokens: usage.outputTokens,
+      credits: outcome.charged,
+    });
+    return { usageId, ...outcome };
+  }
+
+  /** A failed request tells us something about the connection: a rejected own key is remembered as invalid. */
+  function noteFailure(user: User, connection: Connection, error: unknown): void {
+    if (connection.kind === 'own' && isInvalidKeyError(error)) setOwnKeyStatus(user.id, 'invalid');
+    if (error instanceof AppError) {
+      log.warn('AI request failed', { userId: user.id, connection: connection.kind, model: connection.model, code: error.code, reason: (error.details as AiErrorDetails | undefined)?.reason });
+    }
+  }
+
+  return {
+    log,
+    platformKey,
+    platformModel,
+    setPlatformModel: (model: AiModelId) => modelSetting.set(model),
+    adminConnection,
+    savePlatformKey,
+    removePlatformKey: () => savedKey.reset(),
+    testPlatformKey,
+    ownKeyRow,
+    hasToolsAccess,
+    resolveConnection,
+    statusOf,
+    saveOwnKey,
+    testOwnKey,
+    removeOwnKey,
+    setOwnModel,
+    withCurrentCredits,
+    onTierChanged,
+    grant,
+    budget,
+    settle,
+    noteFailure,
+  };
+}
+
+export type AiService = ReturnType<typeof createAiService>;

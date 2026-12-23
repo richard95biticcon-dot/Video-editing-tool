@@ -1,0 +1,72 @@
+/*
+ * Motion that belongs to the gamification feature only. Everything here is decorative: the global
+ * prefers-reduced-motion rule collapses it, and the components do not render the confetti at all
+ * when the member asked for reduced motion.
+ */
+
+@keyframes gm-confetti {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--gm-x), var(--gm-y)) rotate(var(--gm-r)) scale(1);
+  }
+}
+
+.gm-confetti-piece {
+  position: absolute;
+  top: 2.25rem;
+  left: 50%;
+  width: 0.4rem;
+  height: 0.7rem;
+  border-radius: 1px;
+  opacity: 0;
+  animation: gm-confetti 1.4s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+  pointer-events: none;
+}
+
+@keyframes gm-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.gm-bump {
+  animation: gm-bump 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes gm-float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.1rem);
+  }
+}
+
+.gm-float-up {
+  animation: gm-float-up 1.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-confetti-piece,
+  .gm-float-up {
+    display: none;
+  }
+}

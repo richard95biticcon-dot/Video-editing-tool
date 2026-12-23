@@ -166,6 +166,21 @@ export function creditsForCost(nanoUsd: number): number {
 
 export const creditsForUsage = (usage: AiTokenUsage, price: AiModelPrice): number => creditsForCost(aiCostNanoUsd(usage, price));
 
+/** The most a call can cost: the whole prompt written to the cache, plus `outputTokens` of reply. */
+export function worstCaseNanoUsd(promptTokens: number, outputTokens: number, price: AiModelPrice): number {
+  return aiCostNanoUsd({ inputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: promptTokens, outputTokens }, price);
+}
+
+/**
+ * How many reply tokens a credit balance can pay for after a prompt of `promptTokens`, priced at the worst
+ * case. Used to cap `max_tokens`, so that one reply cannot cost more than the member has.
+ */
+export function affordableOutputTokens(balance: number, promptTokens: number, price: AiModelPrice): number {
+  const card = price.longPrompt && promptTokens > price.longPrompt.aboveTokens ? price.longPrompt : price;
+  const left = balance * NANO_USD_PER_CREDIT - worstCaseNanoUsd(promptTokens, 0, price);
+  return Math.max(0, Math.floor(left / nanoPerToken(card.outputPerMTok)));
+}
+
 // ---------------------------------------------------------------------------
 // Connections
 // ---------------------------------------------------------------------------

@@ -991,7 +991,10 @@ export function createCommunity(ctx: Ctx) {
     const pattern = likePattern(text);
 
     for (const space of db.all<SpaceRow>(
-      `SELECT ${SPACE_COLUMNS} FROM community_spaces WHERE name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' ORDER BY position LIMIT ?`,
+      `SELECT ${SPACE_COLUMNS} FROM community_spaces
+        WHERE name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\'
+        ORDER BY (name LIKE ? ESCAPE '\\') DESC, position LIMIT ?`,
+      pattern,
       pattern,
       pattern,
       limit,

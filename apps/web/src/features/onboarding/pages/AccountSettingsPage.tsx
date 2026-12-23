@@ -97,7 +97,7 @@ export default function AccountSettingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsCard title="Email" description="The address you sign in with. Only you can see it.">
+      <SettingsCard title="Email" description="The address you sign in with. Other members never see it.">
         <div className="flex max-w-md flex-col gap-4">
           <Field
             label="Email address"

@@ -1,5 +1,5 @@
 import { canAccessLesson } from '@guild/shared';
-import { type ContinueLearning, LESSON_LEVEL_LABELS, type LessonCard, type LessonLevel, type Recommendation } from '@guild/shared/learning';
+import { type ContinueLearning, LESSON_LEVELS, LESSON_LEVEL_LABELS, type LessonCard, type Recommendation } from '@guild/shared/learning';
 import type { ContentService, LoadedLesson, LoadedTrack, User } from '../../core/index.ts';
 import type { ProgressMap, Store } from './store.ts';
 import { firstOpenLesson, isTrackComplete, toLessonCard, trackProgress } from './views.ts';
@@ -10,13 +10,6 @@ export function weekStartIso(now: Date = new Date()): string {
   start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
   return start.toISOString();
 }
-
-/** Levels worth suggesting to a member of each experience, best first. */
-const LEVELS_FOR: Record<string, LessonLevel[]> = {
-  beginner: ['beginner'],
-  intermediate: ['intermediate', 'beginner'],
-  advanced: ['advanced', 'intermediate'],
-};
 
 /** Tracks reordered so consecutive ones come from different categories: the first of each, then the second of each... */
 function spreadByCategory(tracks: LoadedTrack[]): LoadedTrack[] {
@@ -40,7 +33,7 @@ const MAX_RELATED = 2;
  *   1. tracks the member is in the middle of
  *   2. tracks they picked as interests (settings)
  *   3. other tracks in the categories they have been learning in
- *   4. lessons at the level of their experience (settings)
+ *   4. lessons at the level of their experience (settings), wherever in a track they sit
  *   5. starting points across the library
  * Only lessons the member's plan opens are suggested, one per track.
  */
@@ -93,11 +86,12 @@ export function recommend(content: ContentService, user: User, rows: ProgressMap
   // The rest of the library, one category at a time, so suggestions show its breadth instead of its first shelf.
   const spread = spreadByCategory(content.tracks);
 
-  // 4. A lesson at the member's level.
-  for (const level of LEVELS_FOR[user.settings.experience] ?? []) {
+  // 4. A lesson at the member's level: the first one of that level they can open in each remaining track.
+  const level = LESSON_LEVELS.find((entry) => entry === user.settings.experience);
+  if (level) {
     for (const track of spread) {
-      const lesson = candidateOf(track);
-      if (lesson?.level === level) add(track, 'level', `${LESSON_LEVEL_LABELS[level]} level, matched to your experience`, lesson);
+      const lesson = track.lessons.find((entry) => entry.level === level && canAccessLesson(user.tier, entry) && !rows.get(entry.id)?.completed_at);
+      if (lesson) add(track, 'level', `${LESSON_LEVEL_LABELS[level]} level, to match your experience`, lesson);
     }
   }
 

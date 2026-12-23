@@ -19,6 +19,8 @@ export function plainText(markdown: string): string {
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    // Every lesson has the same H2 sections ("The Core Idea", "The Baseline", ...): as search text they are noise.
+    .replace(/^\s{0,3}##\s+.*$/gm, ' ')
     .replace(/^\s{0,3}#{1,6}\s+/gm, '')
     .replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*\|?\s*$/gm, ' ')
     .replace(/^\s{0,3}>\s?/gm, '')

@@ -22,7 +22,7 @@ import { type SystemBlock, estimateTokens } from './prompts.ts';
 
 type BetaMessage = Anthropic.Beta.BetaMessage;
 type BetaStreamEvent = Anthropic.Beta.BetaRawMessageStreamEvent;
-type BetaStreamParams = Anthropic.Beta.Messages.BetaMessageStreamParams;
+type BetaStreamParams = Parameters<Anthropic['beta']['messages']['stream']>[0];
 
 /** The part of the SDK's message stream this module uses. */
 export interface AiMessageStream extends AsyncIterable<BetaStreamEvent> {
@@ -85,6 +85,9 @@ interface RawUsage {
   cache_creation_input_tokens: number | null;
 }
 
+/** Usage as a response reports it: top-level counters, plus one entry per attempt when there were several. */
+type ReportedUsage = RawUsage & { iterations?: ReadonlyArray<RawUsage & { model?: string | null }> | null };
+
 const toUsage = (raw: RawUsage): AiTokenUsage => ({
   inputTokens: raw.input_tokens ?? 0,
   outputTokens: raw.output_tokens ?? 0,
@@ -105,7 +108,7 @@ const addUsage = (a: AiTokenUsage, b: AiTokenUsage): AiTokenUsage => ({
  * only the attempt that produced the message. So the iterations are the source of truth when present.
  */
 export function accountUsage(
-  usage: RawUsage & { iterations?: ReadonlyArray<RawUsage & { model?: string | null }> | null },
+  usage: ReportedUsage,
   servingModel: string | null,
   requested: AiModelId,
 ): { usage: AiTokenUsage; costNanoUsd: number } {
@@ -139,39 +142,39 @@ export async function runModel(request: ModelRequest): Promise<ModelResult> {
     ...(aiModel(model).refusalFallback ? { betas: [FALLBACK_BETA], fallbacks: 'default' as const } : {}),
   };
 
-  let streamed = '';
-  let servingModel: string | null = null;
-  let seen: (RawUsage & { iterations?: ReadonlyArray<RawUsage & { model?: string | null }> | null }) | null = null;
+  // What the stream has told us so far; it is what a cancelled request is settled with.
+  const seen: { text: string; model: string | null; usage: ReportedUsage | null } = { text: '', model: null, usage: null };
 
   /** What is known when the request is cut short: real prompt tokens, and reply tokens estimated from the text. */
   const cancelled = (): ModelResult => {
-    if (!seen) return { text: streamed, stopReason: 'cancelled', model: servingModel ?? model, usage: EMPTY_AI_USAGE, costNanoUsd: 0, cancelled: true };
-    const known = toUsage(seen);
-    const usage = { ...known, outputTokens: Math.max(known.outputTokens, estimateTokens(streamed)) };
-    return { text: streamed, stopReason: 'cancelled', model: servingModel ?? model, usage, costNanoUsd: aiCostNanoUsd(usage, aiPriceFor(servingModel, model)), cancelled: true };
+    const base = { text: seen.text, stopReason: 'cancelled', model: seen.model ?? model, cancelled: true };
+    if (!seen.usage) return { ...base, usage: EMPTY_AI_USAGE, costNanoUsd: 0 };
+    const known = toUsage(seen.usage);
+    const usage = { ...known, outputTokens: Math.max(known.outputTokens, estimateTokens(seen.text)) };
+    return { ...base, usage, costNanoUsd: aiCostNanoUsd(usage, aiPriceFor(seen.model, model)) };
   };
 
   if (signal?.aborted) return cancelled();
 
-  let stream: AiMessageStream;
   let final: BetaMessage;
   try {
-    stream = client.beta.messages.stream(body, { signal });
+    const stream = client.beta.messages.stream(body, { signal });
     for await (const event of stream) {
       if (event.type === 'message_start') {
-        servingModel = event.message.model;
-        seen = event.message.usage;
+        seen.model = event.message.model;
+        seen.usage = event.message.usage;
       } else if (event.type === 'message_delta') {
-        // Cumulative counters; null fields mean "unchanged since message_start".
-        seen = {
-          input_tokens: event.usage.input_tokens ?? seen?.input_tokens ?? 0,
+        // Cumulative counters; a null field means "unchanged since message_start".
+        const before: ReportedUsage | null = seen.usage;
+        seen.usage = {
+          input_tokens: event.usage.input_tokens ?? before?.input_tokens ?? 0,
           output_tokens: event.usage.output_tokens,
-          cache_read_input_tokens: event.usage.cache_read_input_tokens ?? seen?.cache_read_input_tokens ?? 0,
-          cache_creation_input_tokens: event.usage.cache_creation_input_tokens ?? seen?.cache_creation_input_tokens ?? 0,
+          cache_read_input_tokens: event.usage.cache_read_input_tokens ?? before?.cache_read_input_tokens ?? 0,
+          cache_creation_input_tokens: event.usage.cache_creation_input_tokens ?? before?.cache_creation_input_tokens ?? 0,
           iterations: event.usage.iterations,
         };
       } else if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
-        streamed += event.delta.text;
+        seen.text += event.delta.text;
         await request.onText?.(event.delta.text);
       }
       if (signal?.aborted) {
