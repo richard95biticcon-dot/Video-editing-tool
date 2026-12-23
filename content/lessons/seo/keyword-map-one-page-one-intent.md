@@ -124,7 +124,7 @@ Choose one topic where you have, or plan, more than one page. Write down its fou
 **Why:** Heavy overlap shows the search engine treats them as one intent, so two pages would compete with each other for the same results.
 
 ### Q2. In Search Console, a query shows two of your URLs: one steady at position 2 and one steady at position 5. What should you do?
-- [ ] Merge them immediately to avoid cannibalization
+- [ ] Merge them into one page immediately to avoid cannibalization
 - [ ] Add a noindex tag to the lower page
 - [ ] Rewrite both pages to target different keywords
 - [x] Leave them alone, since both rank well and are stable
@@ -132,9 +132,9 @@ Choose one topic where you have, or plan, more than one page. Write down its fou
 **Why:** Cannibalization means pages undermining each other, shown by instability and weak positions; two stable, strong listings for one query are an advantage.
 
 ### Q3. Two older posts trade places around positions 12 to 18 for one query, and an overlap check confirms they serve the same intent. Which fix fits?
-- [x] Choose the stronger page as owner, move useful content into it, redirect the other and point internal links at the owner
+- [x] Make the stronger page the owner, move useful content into it and redirect the other
 - [ ] Publish a third, longer page on the same keyword
-- [ ] Delete the weaker post and leave its URL returning an error
+- [ ] Delete the weaker post, leave its URL returning an error and wait for the other page to settle
 - [ ] Keep both and repeat the keyword more often on each
 
 **Why:** With one intent and two unstable pages, consolidating onto a single owner with a redirect combines their signals instead of dividing them.

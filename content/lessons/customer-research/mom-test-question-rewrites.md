@@ -77,17 +77,17 @@ There is no industry benchmark for this number. Compare it with your own previou
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallow and Rye sells a monthly sourdough baking kit for home bakers at $32. Mina, who runs marketing, interviews six lapsed subscribers.
+*Hypothetical business; numbers are illustrative.* Loom and Larch sells a monthly knitting kit for hobby knitters at $32. Mina, who runs marketing, interviews six lapsed subscribers.
 
-Her first call asks whether they would resubscribe with more recipes, what they think of the new box, and which add-on they would want. Of 18 substantive answers, 5 are compliments ("the box is gorgeous"), 7 are fluff ("I would probably bake more in winter"), 3 are ideas ("do a gluten-free kit") and 3 are facts. Fact share: 3 of 18, about 17 percent.
+Her first call asks whether they would resubscribe with more patterns, what they think of the new box, and which add-on they would want. Of 18 substantive answers, 5 are compliments ("the box is gorgeous"), 7 are fluff ("I would probably knit more in winter"), 3 are ideas ("do a crochet kit") and 3 are facts. Fact share: 3 of 18, about 17 percent.
 
 She rewrites before call two:
 
-- "Would you resubscribe if we added recipes?" becomes "Tell me about the last kit you received. What happened to it?"
-- "What do you think of the box?" becomes "When did you last bake bread, with or without our kit? Walk me through that day."
-- "Which add-on would you want?" becomes "What did you buy elsewhere for baking in the last three months?"
+- "Would you resubscribe if we added patterns?" becomes "Tell me about the last kit you received. What happened to it?"
+- "What do you think of the box?" becomes "When did you last knit something, with or without our kit? Walk me through that day."
+- "Which add-on would you want?" becomes "What did you buy elsewhere for knitting in the last three months?"
 
-Call two yields 20 tagged answers, 13 of them facts: 65 percent. The facts tell a different story from the compliments. Two unopened kits were sitting in a cupboard. The last bake happened on a Sunday because the starter needs feeding the day before and weekday evenings never worked. The customer had since bought a bag of bread flour and a supermarket yeast packet. The cancellation was about the schedule the kit demanded, not recipes.
+Call two yields 20 tagged answers, 13 of them facts: 65 percent. The facts tell a different story from the compliments. Two unopened kits were sitting in a cupboard. The last knitting happened on a long train journey, because each kit's pattern needs an uninterrupted hour of counting to get started and weekday evenings never allowed it. The customer had since bought two balls of chunky yarn and a pattern for a plain scarf. The cancellation was about the unbroken time the kit demanded, not the range of patterns.
 
 ## Common Mistakes
 
@@ -103,7 +103,7 @@ Open the question list from your last or next customer conversation. Mark every 
 ## Quiz
 
 ### Q1. A customer says "I would definitely use a mobile version of this." What is the best next move?
-- [ ] Record it as demand for a mobile version
+- [ ] Record it as demand for a mobile version and add it to the list of findings for the product team
 - [ ] Ask how much they would pay for it
 - [x] Ask about the last time they needed to do the task away from their desk and what they did
 - [ ] Thank them and move to the next question
@@ -111,8 +111,8 @@ Open the question list from your last or next customer conversation. Mark every 
 **Why:** The statement is a prediction, which is fluff. Anchoring it to a recent real occasion turns it into a fact or shows there was no such occasion.
 
 ### Q2. After a friendly 30-minute call you tag 16 answers: 6 compliments, 6 fluff, 2 ideas and 2 facts. What should you conclude?
-- [x] The questions invited opinions, so rewrite the ones that produced compliments and fluff before the next call
-- [ ] The customer loves the product, so the research is going well
+- [x] Rewrite the questions that produced compliments and fluff before the next call
+- [ ] The customer clearly loves the product, so the research is going well and should continue unchanged
 - [ ] The customer was the wrong person to interview
 - [ ] You need a longer call to collect more answers
 

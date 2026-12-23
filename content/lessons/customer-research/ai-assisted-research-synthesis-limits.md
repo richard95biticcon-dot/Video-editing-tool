@@ -78,7 +78,7 @@ So: simulated output is labelled SIM, lives in a separate file, and never enters
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northpaw sells fresh-frozen dog food by subscription. Its marketer has 14 interview transcripts and one afternoon.
+*Hypothetical business; numbers are illustrative.* Emberline Coffee sells freshly roasted coffee beans by subscription. Its marketer has 14 interview transcripts and one afternoon.
 
 **Agreement sample.** She codes 30 quotes with the five tags from her quote bank. The model matches her on 22, or 73 percent. Seven of the eight disagreements are between trigger and struggle. She rewrites the definitions — a trigger is a dated event that started the search; a struggle is an ongoing difficulty — and reruns: 26 of 30, or 87 percent. She proceeds.
 
@@ -86,9 +86,9 @@ So: simulated output is labelled SIM, lives in a separate file, and never enters
 
 **Quote trace.** Eleven quotes are exact. Four are altered; she swaps in the real wording, and one of them turns out much more hesitant than the model's version. Two are not found. One is the interviewer's own question about packaging.
 
-The theme about owners wanting sustainable packaging rested on exactly those last three quotes. It disappears. A second theme, about vets recommending a change of diet, holds up with exact quotes from six owners and becomes the strongest finding.
+The theme about subscribers wanting sustainable packaging rested on exactly those last three quotes. It disappears. A second theme, about receiving a grinder or brewer as a gift just before the first order, holds up with exact quotes from six subscribers and becomes the strongest finding.
 
-**Simulation.** Before her next round, she has the model play a sceptical owner so she can practice her opening questions. The transcript is saved in a file marked SIM and nothing from it reaches the repository.
+**Simulation.** Before her next round, she has the model play a sceptical subscriber so she can practice her opening questions. The transcript is saved in a file marked SIM and nothing from it reaches the repository.
 
 The afternoon produced five verified themes instead of six unverified ones, and the one that was removed would have shaped a campaign.
 
@@ -109,8 +109,8 @@ Take the most recent AI summary of customer material you have used or shared. Pi
 ### Q1. An AI summary lists a theme supported by two quotes. You find one word for word; the other does not appear in any transcript. What is the right call?
 - [ ] Keep the theme, since one real quote proves it
 - [ ] Ask the model for a replacement quote and accept it
-- [ ] Discard the entire summary
-- [x] Treat it as a single mention unless you can find a second exact quote from another participant yourself
+- [ ] Discard the entire summary, since one invented quote means none of it can be trusted
+- [x] Mark it a single mention and search for a second exact quote yourself
 
 **Why:** One customer is a mention, not a pattern, and a replacement quote from the model needs the same check. Search the transcripts yourself before calling it a theme.
 

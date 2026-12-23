@@ -22,7 +22,7 @@ A referral program with few results is rarely failing everywhere. It is usually 
 
 ## The Baseline
 
-Most teams that run a referral program track a handful of numbers: how many customers take part, how many invites or shares go out, and how many referred people buy. Referral software reports these by default. There is no single originator; it is standard practice borrowed from ordinary funnel analysis.
+Most teams that run a referral program track a handful of numbers: how many customers take part, how many invites or shares go out, and how many referred people buy. Referral software typically reports them. There is no single originator; it is standard practice borrowed from ordinary funnel analysis.
 
 The practice is sound but stops short. Three numbers on a dashboard do not say which one is the problem, what usually causes it, or what to fix first.
 
@@ -68,7 +68,7 @@ Headroom shows where the largest gain is. The order shows what must be sound bef
 
 ## How to Apply It
 
-1. **Choose a period** of at least one buying cycle and pull six counts: active customers, saw the offer, shared, friend visits, qualifying purchases, and rewards earned and delivered on time.
+1. **Choose a period** of at least one buying cycle and pull seven counts: active customers, saw the offer, shared, friend visits, qualifying purchases, rewards earned, and rewards delivered on time.
 2. **Calculate the five rates.**
 3. **Find your four internal references** and note 100 percent for rewarded.
 4. **Calculate headroom** for each stage.

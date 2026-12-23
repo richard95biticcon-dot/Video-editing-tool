@@ -81,7 +81,7 @@ Then four operating rules:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Payroll runs outsourced payroll for small healthcare practices in one region. The founder is tempted to launch a campaign aimed at opticians.
+*Hypothetical business; numbers are illustrative.* Tallyfield Payroll runs outsourced payroll for small healthcare practices in one region. The founder is tempted to launch a campaign aimed at opticians.
 
 | Niche | Target accounts | Customers | Referenceable | Density | Peer circle | Expected known |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Veterinary practices have passed the threshold, and the sales notes agree: six o
 
 The decision is to drop the opticians campaign and concentrate on dental. Eight dental customers are not yet referenceable, so the first job is to document results and ask permission from those eight before chasing new logos.
 
-The bench then exposes a second problem. Six dental references at two calls a quarter is 12 calls. The pipeline expects 20 late-stage dental deals next quarter, a shortfall of eight. Northgate reserves live calls for practices with more than ten staff and records two short customer conversations to send to the smaller ones.
+The bench then exposes a second problem. Six dental references at two calls a quarter is 12 calls. The pipeline expects 20 late-stage dental deals next quarter, a shortfall of eight. Tallyfield reserves live calls for practices with more than ten staff and records two short customer conversations to send to the smaller ones.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Pick your strongest niche. Write down the number of target accounts, the number 
 ## Quiz
 
 ### Q1. You have 8 referenceable customers among 400 target accounts in a niche, and buyers there typically know about 25 peers well. What does the stay-or-expand rule say?
-- [ ] Expand, because eight references is plenty
+- [ ] Expand, because eight referenceable customers is more than enough proof for any prospect in the niche
 - [x] Stay, because the expected number of known references is only 0.5
 - [ ] Expand, because the niche is too large to finish
 - [ ] Stay, because density must reach 25% first

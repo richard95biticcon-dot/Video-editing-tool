@@ -160,8 +160,8 @@ exit step that fails the protective-friction test.
 **Why:** Entry works online at any time while exit is limited to one channel and restricted hours. The time cost is also higher, but the channel mismatch is the root.
 
 ### Q3. The retention lead says the long cancellation flow saves 60 subscriptions a month. What is the strongest response?
-- [x] Set that figure beside chargebacks, cancellation-related support contacts, review mentions and win-back rate, then test a simpler flow on net revenue
-- [ ] Insist the flow is unethical and must be removed immediately
+- [x] Set it beside chargebacks, support contacts, review mentions and win-back rate, then test a simpler flow on net revenue
+- [ ] Insist the flow is unethical and must be removed immediately, whatever the revenue figures show
 - [ ] Accept the number, since retention is the goal
 - [ ] Add a fourth discount screen to save more
 

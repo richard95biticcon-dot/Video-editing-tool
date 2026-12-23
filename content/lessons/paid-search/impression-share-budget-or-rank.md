@@ -31,7 +31,7 @@ Roughly, the three add up to the whole eligible market for your current keywords
 
 ## The Upgrade
 
-The documentation explains what the columns mean. It does not say what to do, and the loss columns alone cannot tell you, because the right move depends on whether the traffic you are already buying is profitable. Add cost per acquisition (CPA) against target and you get a decision rule.
+Definitions of the columns are not instructions, and the loss columns alone cannot give you any, because the right move depends on whether the traffic you are already buying is profitable. Add cost per acquisition (CPA) against target and you get a decision rule.
 
 ### The four-quadrant rule
 
@@ -73,7 +73,7 @@ The logic: a campaign that cannot afford even a couple of conversions a day at t
 
 *Hypothetical business; numbers are illustrative.* Brightwell Commercial Cleaning sells office cleaning contracts in one metro area. It spends $150 a day across five campaigns with a target cost per quote request of $60.
 
-Budget check first: $150 ÷ (2 × $60) = 1.25. The account can properly support one campaign, perhaps two, and it has five. The two smallest, at $10 a day each, have produced 3 quote requests between them in a month and merge into related campaigns. Three remain.
+Budget check first: $150 ÷ (2 × $60) = 1.25, which rounds down to one. The rule supports a single properly funded campaign, and the account has five. The two smallest, at $10 a day each, have produced 3 quote requests between them in a month. They merge into related campaigns and their budgets go with them. Three remain.
 
 | Campaign | Daily budget | Lost to budget | Lost to rank | CPA | Quadrant |
 | --- | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Moves:
 - **Medical cleaning** does not get more money. Its bid target is tightened, and two keywords with no quote requests in 90 days are paused. Its budget drops to $30.
 - **Post-construction** has money it cannot spend. The ad group's ads mention general office cleaning and land on the home page. A dedicated ad and page come first, bids second.
 
-The account still exceeds the two-campaign guideline, so the owner notes it: if post-construction has not improved in a month, it folds into office cleaning.
+The account still runs three campaigns where the rule supports one, so the owner notes the next consolidation: if post-construction has not improved in a month, it folds into office cleaning.
 
 ## Common Mistakes
 
@@ -104,16 +104,16 @@ Add the three impression share columns to your campaign view for the last 30 day
 ## Quiz
 
 ### Q1. A campaign loses 40% of impressions to budget and its cost per acquisition is 50% above target. What is the right move?
-- [ ] Raise the budget so the ads run all day
+- [ ] Raise the budget in steps until the ads run all day without stopping
 - [ ] Rewrite the ads to lift Ad Rank
-- [x] Lower bids or tighten the target and cut the weakest segments, without adding budget
+- [x] Lower bids and cut the weakest segments, adding no budget
 - [ ] Add new keyword themes to expand reach
 
 **Why:** The campaign is running out of money on clicks that cost too much. Cheaper clicks stretch the same budget, while more budget would scale an unprofitable result.
 
 ### Q2. A campaign loses 4% to budget and 55% to rank, with cost per acquisition right at target. A colleague suggests doubling the budget. Why is that unlikely to help?
-- [ ] Budgets can only be raised in small steps
-- [x] The campaign is not constrained by budget, so extra money would largely go unspent
+- [ ] Budgets can only be raised in small steps, so doubling is not allowed
+- [x] Budget is not the constraint, so extra money would go unspent
 - [ ] Rank loss always means the keywords are wrong
 - [ ] Doubling budget lowers Quality Score
 

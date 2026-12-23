@@ -26,7 +26,7 @@ Michael Masterson and American Writers and Artists Institute (AWAI) teach a revi
 
 ## The Upgrade
 
-CUB tells you where the draft fails. It does not say who should read it, how to keep them from rewriting it, or what to do with a margin full of letters. The following additions are my own extension of the method.
+CUB tells you where the draft fails. As a marking scheme, it leaves you to settle who should read it, how to keep them from rewriting it, and what to do with a margin full of letters. The following additions are my own extension of the method.
 
 ### A reviewer protocol
 

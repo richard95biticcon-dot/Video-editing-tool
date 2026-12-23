@@ -22,11 +22,11 @@ The size of the difference a test can find depends on the size of the thing you 
 
 ## The Baseline
 
-John Caples spent a career in mail-order and direct-response advertising, where each advertisement carried a coded coupon or reply address and response could be counted. In *Tested Advertising Methods* he argues that opinion, including expert opinion, is a poor judge of which advertisement will pull best, and that the measured response of real prospects should decide. He also ranked what was worth testing. The appeal, meaning the basic desire or interest an advertisement speaks to, made the largest difference of all, far more than refinements of style. Get the appeal right first.
+John Caples spent a career in mail-order and direct-response advertising, where each advertisement carried a coded coupon or reply address and response could be counted. In *Tested Advertising Methods* he argues that opinion, including expert opinion, is a poor judge of which advertisement will pull best, and that the measured response of real prospects should decide. He was also clear about what mattered most. The appeal, meaning the basic desire or interest an advertisement speaks to, made the largest difference of all, far more than refinements of style. Get the appeal right first.
 
 ## The Upgrade
 
-Caples worked with large circulations and countable replies. Many members have a page with modest traffic, attribution that is partly blind, and a testing tool that will happily run any experiment and declare a winner. The common result is weeks spent testing button wording on a few hundred visitors and "learning" things that are only noise. Three additions, which are my own extension of Caples's ranking, fix that.
+Caples worked with large circulations and countable replies. Many members have a page with modest traffic, attribution that is partly blind, and a testing tool that will happily run any experiment and declare a winner. The common result is weeks spent testing button wording on a few hundred visitors and "learning" things that are only noise. Three additions, which are my own extension of Caples's priority, fix that.
 
 ### 1. A four-level hierarchy
 

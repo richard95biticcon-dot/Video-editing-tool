@@ -38,7 +38,7 @@ The fix is to change what starts the mailing. Keep the persistence; replace the 
 
 | Trigger | Send | Piece | The one next step |
 | --- | --- | --- | --- |
-| First purchase | Within 7 days | Handwritten-style thank-you card | Save our number; here is who to call |
+| First purchase | Within 7 days | Hand-signed thank-you card | Save our number; here is who to call |
 | Service or replenishment due | 3-4 weeks before the due date | Reminder postcard with the date stated | Book the service |
 | Purchase anniversary | The week of the date | Short note with a check-up question | Reply or call if anything is not right |
 | Warranty or plan ending | 6-8 weeks before expiry | Letter explaining what ends and the options | Extend, or book a final inspection |
@@ -110,11 +110,11 @@ Open your customer file and write down every dated field it contains. Beside eac
 
 ## Quiz
 
-### Q1. A bicycle shop records purchase date and model but nothing else. Which first trigger makes most sense?
+### Q1. A sewing-machine shop records purchase date and model but nothing else. Which first trigger makes most sense?
 - [ ] A monthly newsletter card to every customer
 - [ ] A birthday card, once birthdays have been collected
 - [x] A first-service reminder timed from the purchase date
-- [ ] A warranty-expiry letter for every bike sold in the past ten years
+- [ ] A warranty-expiry letter for every machine sold in the past ten years
 
 **Why:** It uses data the shop already holds, is tied to the customer's own date, and carries one obvious next step.
 

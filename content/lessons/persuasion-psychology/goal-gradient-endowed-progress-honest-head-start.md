@@ -131,9 +131,9 @@ Take one customer journey and list everything a customer has done before they fi
 **Why:** Effort resets once a goal is reached. Having the next goal already started when the first ends gives the customer a new finish line to move toward.
 
 ### Q3. Your five-step onboarding path has median gaps of 2, 3, 19 and 2 days between steps. What is the best reading?
-- [x] The third step is too large, unclear or badly scheduled and should be redesigned
+- [x] Step four is too large, unclear or badly scheduled and should be redesigned
 - [ ] Customers lose motivation in the middle of every path, so nothing can be done
 - [ ] The path needs more steps overall
 - [ ] The head start at step one is too generous
 
-**Why:** One gap far longer than the rest isolates a problem with that particular step. Time between steps is what makes it visible.
+**Why:** The 19-day gap is the wait before step four. One gap far longer than the rest isolates a problem with the step it leads to. Time between steps is what makes it visible.

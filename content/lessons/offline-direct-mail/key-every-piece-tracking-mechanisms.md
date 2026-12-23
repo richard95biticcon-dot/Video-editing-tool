@@ -127,9 +127,9 @@ Write down your next three offline placements. Give each an internal key in the 
 **Why:** One mechanism only sees one route. You cannot credit the unkeyed calls to the ad, but you can fix the measurement before judging it.
 
 ### Q3. A colleague wants to reuse last autumn's public code for a different placement this spring because customers remember it. What is the problem?
-- [x] Responses to the two placements can no longer be told apart in the log
+- [x] The log can no longer separate the two placements
 - [ ] Customers dislike seeing the same word twice
 - [ ] Codes expire after a season
-- [ ] Nothing, as long as the discount is the same
+- [ ] Nothing, as long as both placements carry the same discount figure
 
 **Why:** A public code maps to exactly one internal key. Reusing it merges two placements into one count and destroys the comparison keying exists to make.

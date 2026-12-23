@@ -118,9 +118,9 @@ Write down the five questions prospects most often ask before buying from you. N
 ## Quiz
 
 ### Q1. A dental practice has callouts reading "Quality Care", "Caring Team" and "Trusted Dentists". What is the best revision?
-- [ ] Add more callouts in the same style to take up more space
+- [ ] Add more callouts in the same style, so the ad takes up more space on the page
 - [ ] Delete all callouts, because they never show
-- [x] Replace them with checkable answers to real questions, such as evening appointment hours or payment plan terms
+- [x] Replace them with checkable facts, such as evening opening hours
 - [ ] Move the same phrases into sitelinks
 
 **Why:** Each asset should answer a question the searcher has before clicking. Adjectives answer none, and moving them elsewhere does not change that.

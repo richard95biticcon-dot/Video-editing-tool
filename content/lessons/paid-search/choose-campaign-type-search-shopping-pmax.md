@@ -30,11 +30,13 @@ Google Ads offers several campaign types. Three matter most for people who sell 
 | **Shopping** (standard) | Product feed, product groupings, exclusions | Which searches match each product, from the feed data | Product listings with image and price |
 | **Performance Max** | Goals, assets, feed, signals, a limited set of exclusions | Searches, placements, formats and bids across Google's inventory | Search, Shopping, video, display and more from one campaign |
 
+Two terms first. A **product feed** is the data file a store sends the platform, listing each product with its title, price, image and stock. A **conversion** is the action you count as a result, such as an order or an enquiry.
+
 Search needs no product feed and suits any business. Shopping exists only for stores with a product feed. Performance Max can serve both, but for a store it leans heavily on the feed, and for a lead business it leans on whatever you count as a conversion.
 
 ## The Upgrade
 
-The baseline lists the options. It does not say which to launch, and the platform's own setup flow tends to steer newcomers toward the most automated choice. The fix is a matrix built on three facts you already know.
+A list of options is not a launch decision, and the platform's own setup flow tends to steer newcomers toward the most automated choice. The fix is a matrix built on three facts you already know.
 
 **Fact 1: lead generation or e-commerce?** A store has order values and a feed. A lead business has form fills and calls whose true value is only known later.
 
@@ -51,6 +53,8 @@ The baseline lists the options. It does not say which to launch, and the platfor
 | Lead generation | Trusted | About 30 or more | Search with conversion-based bidding | Add Performance Max as a test only once lead quality is sent back to the platform |
 | E-commerce | Trusted | Under about 30 | Standard Shopping plus Search on your best non-brand terms | Volume passes the threshold with order values recorded |
 | E-commerce | Trusted | About 30 or more | Shopping and Search, then a Performance Max test on part of the catalog | Keep the test only if total orders rise, not just the test campaign's |
+
+Click-based bidding means you pay for clicks up to a cap you set. Conversion-based bidding lets the system set each bid to win the conversions you count.
 
 Two reasons sit behind the rows. First, automation amplifies whatever you measure: with broken tracking, a goal-driven campaign efficiently buys the wrong thing. Second, a lead form is easy to fill and hard to value, so an automated campaign told to find leads will find the cheapest ones unless it also learns which leads became customers.
 
@@ -103,13 +107,13 @@ Write your three facts on one line, then pull last month's conversions from the 
 - [ ] Launch Performance Max, since the volume is high enough
 - [ ] Halve its reported conversions in a spreadsheet and carry on
 - [ ] Switch every campaign to target a return on ad spend
-- [x] Fix the tracking and run a controlled Search campaign until the numbers reconcile
+- [x] Fix the tracking before trusting any automated campaign
 
 **Why:** Untrusted tracking overrides volume. Automated campaigns optimize toward whatever is recorded, so the data must be right first.
 
 ### Q3. You add Performance Max as a test. After six weeks its own reported return is excellent, but total orders across the account are flat and Search orders have fallen. What does that suggest?
-- [x] The new campaign is mostly taking credit for sales the account was already winning
-- [ ] The test succeeded and Search should be paused
+- [x] The new campaign is mostly claiming sales the account already won
+- [ ] The test succeeded, so Search should be paused and its budget moved across
 - [ ] The tracking has broken again
 - [ ] The budget for the new campaign should be doubled
 

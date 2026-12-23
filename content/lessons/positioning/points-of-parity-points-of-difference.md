@@ -28,7 +28,7 @@ Their correction to common practice is that marketers rush to difference and neg
 
 ## The Upgrade
 
-The model says what the three pieces are. It does not say how to find your parity list or where each piece should live. Teams usually guess the list, then put all of it on the homepage. Two additions fix both.
+The model says what the three pieces are. It says much less about how to build your parity list from your own sales evidence, or where each piece should live on a page. Teams usually guess the list, then put all of it on the homepage. Two additions fix both.
 
 ### 1. Build the parity list from evidence
 

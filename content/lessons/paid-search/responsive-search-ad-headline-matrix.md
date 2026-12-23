@@ -80,22 +80,22 @@ The ad strength label rates the relevance, quantity and variety of your inputs. 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kiln and Clay is a pottery studio whose ad group targets beginner wheel-throwing classes.
+*Hypothetical business; numbers are illustrative.* Proofing Room is a baking school whose ad group targets beginner sourdough classes.
 
 The owner rebuilds a repetitive first draft with the matrix:
 
 | Job | Headlines |
 | --- | --- |
-| Mirror | Beginner Pottery Classes / Wheel Throwing Classes / Pottery Classes for Adults |
-| Benefit | Take Home Two Finished Pots / Learn the Wheel in One Evening / Get Hands-On From Minute One |
+| Mirror | Beginner Sourdough Classes / Bread Making Classes / Baking Classes for Adults |
+| Benefit | Take Home Two Finished Loaves / Learn Sourdough in One Morning / Get Hands-On From Minute One |
 | Proof | Max 8 Students per Class / Teaching Since 2014 / 1,200+ Beginners Taught |
-| Offer | Clay and Firing Included / New Evening Dates Added |
-| Call to action | Book Your Wheel Online / See Class Dates and Prices |
+| Offer | Flour and Starter Included / New Weekend Dates Added |
+| Call to action | Book Your Bench Online / See Class Dates and Prices |
 | Qualifier | No Experience Needed / Classes From $65 per Person |
 
-The combination test catches two problems. "Learn the Wheel in One Evening" beside "Wheel Throwing Classes" is an echo in practice, so the benefit becomes "Centre Your First Pot Tonight". A leftover headline from the old ad, "Six-Week Courses From $240", clashes with "Classes From $65 per Person": two prices in one ad. The six-week course belongs in its own ad group, so the headline is removed.
+The combination test catches two problems. "Learn Sourdough in One Morning" beside "Beginner Sourdough Classes" is an echo in practice, so the benefit becomes "Shape Your First Loaf Today". A leftover headline from the old ad, "Six-Week Courses From $240", clashes with "Classes From $65 per Person": two prices in one ad. The six-week course belongs in its own ad group, so the headline is removed.
 
-Pins: the three mirror headlines are pinned to position one, because without them the ad could open with a price and never name pottery. Nothing else is pinned.
+Pins: the three mirror headlines are pinned to position one, because without them the ad could open with a price and never name bread. Nothing else is pinned.
 
 The label drops from the top rating to the one below it. Over the next five weeks the new ad earns 31 bookings from 9,400 impressions, against 19 from 9,100 for the old one in the five weeks before. The owner keeps it and ignores the label.
 
@@ -115,8 +115,8 @@ Open your highest-spend ad group and copy its current headlines into a six-row t
 ### Q1. Your responsive ad has twelve headlines, and ten of them are variations on "save money on car insurance". What is the most useful change?
 - [ ] Add three more savings headlines to reach the maximum
 - [ ] Pin the best savings headline to all positions
-- [x] Replace most of them with headlines that do other jobs: mirror, proof, offer, call to action and qualifier
-- [ ] Leave them, because repetition reinforces the message
+- [x] Replace most of them with headlines that do the other jobs
+- [ ] Leave them, because repetition reinforces the message for the searcher
 
 **Why:** The system combines headlines, so near-duplicates produce echoing ads. Different jobs give it parts that add up to a complete argument.
 
@@ -129,9 +129,9 @@ Open your highest-spend ad group and copy its current headlines into a six-row t
 **Why:** Required wording is a case where certainty is worth the lost variety. Pinning only what must appear keeps the rest of the ad adaptable.
 
 ### Q3. After a rewrite, the ad strength label falls one step, while conversions per impression rise over an equal period with similar traffic. What should you do?
-- [ ] Revert, because the label predicts future performance
+- [ ] Revert, because the label predicts how the ad will perform in future
 - [ ] Add filler headlines until the label recovers
 - [ ] Unpin everything immediately
-- [x] Keep the new ad, and treat the label only as a prompt to check for missing or repeated headline jobs
+- [x] Keep the new ad and use the label only as a prompt to check inputs
 
 **Why:** The label describes the inputs you supplied, not the results. Conversions are the outcome the ad exists to produce.

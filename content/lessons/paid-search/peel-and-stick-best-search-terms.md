@@ -114,17 +114,17 @@ Open the search terms report for your busiest ad group. For the top five terms, 
 **Why:** Share and volume alone are not enough. With no click-rate gap and no different promise to make, a peel only divides the data.
 
 ### Q2. You peeled a term two weeks ago, but the new ad group has almost no impressions while the old group still shows the term in its report. What most likely went wrong?
-- [ ] The new ad needs more headlines
+- [ ] The new ad needs more headlines before the system will serve it
 - [ ] The landing page is too slow
 - [ ] The comparison period is too short
-- [x] The term was not added as an exact negative in the source ad group
+- [x] The exact negative was never added to the source group
 
 **Why:** Without the negative, the source group's broader keywords continue to match the search, so traffic never routes to the new group.
 
 ### Q3. After a peel, the term's cost per conversion fell sharply, but the after period included a site-wide discount week. How should you read the result?
-- [ ] As proof the peel worked, since the number improved
+- [ ] As proof the peel worked, since the number improved after the change
 - [ ] As proof the peel failed, since the data is contaminated
-- [x] As inconclusive; extend or repeat the comparison over periods without the promotion
+- [x] As inconclusive; repeat the comparison without the promotion
 - [ ] As a reason to peel more terms immediately
 
 **Why:** A before-and-after comparison cannot separate the peel from the promotion. You need comparable periods before keeping or reversing the change on evidence.

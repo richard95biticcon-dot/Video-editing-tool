@@ -70,12 +70,12 @@ The review matters because no checklist covers your particular business. A clini
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor & Pine Kitchens remodels kitchens in one metropolitan area. A typical project is $38,000, and the firm closes about one in five qualified consultations. It plans a Performance Max campaign at $120 a day alongside its Search campaigns.
+*Hypothetical business; numbers are illustrative.* Fairmount Kitchens remodels kitchens in one metropolitan area. A typical project is $38,000, and the firm closes about one in five qualified consultations. It plans a Performance Max campaign at $120 a day alongside its Search campaigns.
 
 The first draft, built by following the setup flow, had three goals: consultation form, phone call and "viewed gallery page". The checklist changed it:
 
 - **Goals:** gallery views were demoted to observation. The form and calls over 60 seconds stay, and qualified consultations imported from the booking system carry the highest value.
-- **Brand:** "Harbor & Pine" and its misspellings were excluded.
+- **Brand:** "Fairmount Kitchens" and its misspellings were excluded.
 - **Structure:** two asset groups, full remodels and cabinet refacing, each with its own page and project photos.
 - **Automatic creation:** landing page selection was restricted after the owner saw the site included a careers page and a blog post on painting cabinets yourself.
 - **Location:** changed to people present in the service area.
@@ -106,8 +106,8 @@ Open a blank page and write the regret review for a Performance Max campaign you
 ## Quiz
 
 ### Q1. A software company sets "pricing page view" and "trial signup" as goals for a new Performance Max campaign. What is the likely result?
-- [x] The campaign drives many cheap pricing page views, because that is the easiest goal to produce
-- [ ] The campaign ignores page views and focuses on trials
+- [x] Many cheap pricing page views, the easiest goal to produce
+- [ ] The campaign ignores page views and concentrates its spend on trial signups
 - [ ] Nothing changes, since goals only affect reporting
 - [ ] The campaign will refuse to launch with two goals
 
@@ -123,8 +123,8 @@ Open a blank page and write the regret review for a Performance Max campaign you
 
 ### Q3. Your regret review lists "people searching our own brand name". Which ending fits best?
 - [ ] Accepted risk, because brand clicks convert well
-- [ ] Raise the budget so brand and non-brand both get covered
-- [x] Add a brand exclusion and serve brand searches from a separate Search campaign
+- [ ] Raise the budget so that brand and non-brand searches can both be covered
+- [x] Add a brand exclusion and run brand in its own Search campaign
 - [ ] Remove the brand name from all headlines
 
 **Why:** Excluding brand keeps the campaign from meeting its target with demand you already had, and a separate campaign lets you see and control brand spend.

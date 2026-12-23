@@ -78,23 +78,23 @@ A caution that follows from the baseline: improving the score is never the goal.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotaleaf sells staff scheduling software to independent cafes. Its founder sees an account full of 4s and 5s and plans a weekend of rewriting every ad. She runs the triage instead. Her target is $120 per trial signup.
+*Hypothetical business; numbers are illustrative.* Fathom Coworking rents desks, private offices and meeting rooms in one city. Its manager sees an account full of 4s and 5s and plans a weekend of rewriting every ad. She runs the triage instead. Her target is $120 per booked tour.
 
-| Keyword | 30-day cost | Score | Weak component | Cost per trial | Decision |
+| Keyword | 30-day cost | Score | Weak component | Cost per tour | Decision |
 | --- | --- | --- | --- | --- | --- |
-| cafe staff rota software | $1,900 | 5 | Expected click-through rate | $165 | Rewrite the ad |
-| employee scheduling app | $1,400 | 4 | Ad relevance | $210 | Regroup |
-| restaurant shift planner | $900 | 6 | Landing page experience | $150 | Change the page |
-| [competitor name] alternative | $600 | 3 | Ad relevance | $95 | Ignore: profitable |
-| barista timetable template | $40 | 2 | All three | none yet | Ignore: low volume |
+| coworking space [city] | $1,900 | 5 | Expected click-through rate | $165 | Rewrite the ad |
+| private office to rent | $1,400 | 4 | Ad relevance | $210 | Regroup |
+| meeting room hire | $900 | 6 | Landing page experience | $150 | Change the page |
+| [competitor name] membership | $600 | 3 | Ad relevance | $95 | Ignore: profitable |
+| virtual office address | $40 | 2 | All three | none yet | Ignore: low volume |
 
 The spend-weighted score is about 4.6, and three keywords account for nearly all the fixable spend.
 
-- **Rota software:** the ad said "Smart Scheduling for Teams". She adds a headline that uses the phrase cafe staff rota and one that promises a finished rota in ten minutes.
-- **Scheduling app:** it shared an ad group with payroll keywords. It moves to its own group with an ad about scheduling.
-- **Shift planner:** clicks landed on a cafe-themed page. She points them to a version whose headline and screenshots say restaurant.
+- **Coworking space:** the ad said "Flexible Workspace Solutions". She adds a headline that pairs the phrase coworking space with the city's name and one that offers a trial day.
+- **Private office:** it shared an ad group with hot-desk keywords. It moves to its own group with an ad about lockable private offices.
+- **Meeting room:** clicks landed on the membership page. She points them to the meeting room page, which shows hourly prices and a booking calendar.
 
-She leaves the competitor keyword at 3, because it is the cheapest source of trials in the account. Four weeks later she compares cost per trial on the three fixed keywords before she looks at the scores.
+She leaves the competitor keyword at 3, because it is the cheapest source of tours in the account. Four weeks later she compares cost per tour on the three fixed keywords before she looks at the scores.
 
 ## Common Mistakes
 
@@ -111,10 +111,10 @@ Export your keywords with cost, Quality Score and the three components. Sort by 
 ## Quiz
 
 ### Q1. A keyword spends a large share of your budget. Its expected click-through rate is above average, ad relevance is average, and landing page experience is below average. What do you do?
-- [ ] Rewrite the ad with more keywords in the headlines
+- [ ] Rewrite the ad with more keywords in the headlines and descriptions
 - [ ] Pause the keyword until the score improves
 - [ ] Move the keyword to a new ad group
-- [x] Send the click to a page that better continues the search, or improve the current one
+- [x] Send the click to a closer page, or improve the current one
 
 **Why:** The component ratings point at the page. The triage table matches a landing page problem to a landing page fix, not to ad or structure changes.
 
@@ -129,7 +129,7 @@ Export your keywords with cost, Quality Score and the three components. Sort by 
 ### Q3. Why is a spend-weighted Quality Score more useful than a simple average across all keywords?
 - [ ] It is the number the auction uses to rank ads
 - [ ] It is always higher, which looks better in reports
-- [x] It reflects the keywords that carry the budget instead of counting tiny keywords equally
+- [x] It reflects the keywords that carry the budget
 - [ ] It removes the need to look at the three components
 
 **Why:** Weighting by cost shows the quality of the traffic you actually pay for and points you at the keywords where a fix changes spending.

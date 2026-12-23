@@ -22,7 +22,7 @@ A company that signed a three-year contract last spring is not going to buy from
 
 ## The Baseline
 
-John Dawes of the Ehrenberg-Bass Institute, writing with the LinkedIn B2B Institute, set out the reasoning behind the **95-5 rule**. Businesses replace most products and services only once every several years. If a typical company changes its provider in some category about every five years, then about a fifth of companies do so in any one year, and about a twentieth in any one quarter. The other nineteen in twenty are out of market for that quarter.
+John Dawes of the Ehrenberg-Bass Institute, writing with the LinkedIn B2B Institute, set out the reasoning behind the **95-5 rule**. Businesses replace most products and services only once every several years. If a typical company changes its provider in some category about every five years, then about a fifth of companies do so in any one year, and about a twentieth in any one quarter. The other nineteen in twenty are out of market for that quarter. (**In-market** means at a point where a purchase or a change of supplier is actually on the table; **out of market** means it is not.)
 
 His conclusion is about what advertising is for. Since advertising rarely moves a company into the market before its own cycle does, most of your audience at any moment consists of future buyers. The job with them is to be remembered, so that when their own cycle brings them into the market your name comes to mind. The rule explains why short-term response is always small relative to the audience reached, and why that is not a sign of failure.
 
@@ -57,8 +57,8 @@ In short-cycle categories nearly everyone is in-market all the time. The scarce 
 ### The two planning numbers
 
 ```text
-Capturable ceiling = accounts in market x in-market share x open rate
-Future-buyer audience = accounts in market x (1 - in-market share)
+Capturable ceiling = target accounts x in-market share x open rate
+Future-buyer audience = target accounts x (1 - in-market share)
 ```
 
 The first is the most demand anyone could capture this period, shared among all suppliers. The second is the audience that cannot respond yet and must be reached anyway, because some of it becomes next quarter's ceiling.
@@ -91,7 +91,7 @@ The second number changes the plan: **2,200** firms are out of market this quart
 ## Common Mistakes
 
 - **Quoting 5% without doing the sum.** Your category may be at 2% or 25%. Calculate it from your own interval.
-- **Treating the in-market share as your pipeline.** It is the whole market's demand. Apply open rate, inclusion and win rate before promising a number.
+- **Treating the in-market share as your own deal flow.** It is the whole market's demand. Apply open rate, inclusion and win rate before promising a number.
 - **Using the rule to excuse weak capture.** If in-market buyers cannot find you or get a slow reply, fix that first. The rule argues for doing both jobs.
 - **Expecting future buyers to respond now.** Judge marketing aimed at them by whether they remember you later, not by this month's form fills.
 - **Ignoring triggers.** Contract dates are averages. A merger or a service failure pulls an account in early, so keep watching for events.
@@ -122,6 +122,6 @@ Write three numbers on one line: your target account count, your category's typi
 - [x] Show the calculation, agree a target inside the realistic range, and fund reach among future buyers
 - [ ] Increase paid search spend until the target is met
 - [ ] Accept the target and report on leads instead of customers
-- [ ] Widen targeting to companies outside your account definition to make up the volume
+- [ ] Widen targeting to companies outside your account definition, so that the extra lead volume makes up the gap
 
 **Why:** A target above the total open demand cannot be met by capture spending. The honest move is to reset expectations with the numbers and invest in the audience that will come in-market later.

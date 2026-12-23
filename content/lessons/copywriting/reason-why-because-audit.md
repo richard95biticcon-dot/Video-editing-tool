@@ -23,7 +23,7 @@ An unexplained discount makes a reader wonder what is wrong with the product. An
 
 ## The Baseline
 
-In the early 1900s John E. Kennedy argued that an advertisement should do what a salesperson does: give the buyer reasons. That approach became known as reason-why advertising and stood against copy that simply announced a product's name and praised it. Claude Hopkins, who worked at the same agency, Lord & Thomas, practiced and extended it: his copy explained why a claim was true, usually by describing how the product was made or tested, and he preferred to explain why a special offer was being made at all.
+In the early 1900s John E. Kennedy argued that an advertisement should do what a salesperson does: give the buyer reasons. That approach became known as reason-why advertising and stood against copy that simply announced a product's name and praised it. Claude Hopkins, who later joined the same agency, Lord & Thomas, practiced and extended it: his copy explained why a claim was true, often by describing how the product was made or tested. Direct-response writers since have applied the same thinking to the deal itself, explaining why a special offer is being made at all.
 
 The practical teaching is simple. Do not ask the reader to accept a claim or a deal on your say-so. Tell them why it is so.
 
@@ -33,7 +33,7 @@ The practical teaching is simple. Do not ask the reader to accept a claim or a d
 
 ### What the copy-machine study actually found
 
-In 1978 Ellen Langer and two colleagues had someone ask to cut in line at a photocopier. When the favor was small, a request with a reason that added no information ("because I have to make copies") was granted about as often as one with a real reason, and both did better than no reason. When the favor was large, the empty reason did no better than giving none; only the real reason helped.
+In 1978 Ellen Langer and two colleagues had someone approach people about to use a photocopier and ask to go first. When the favor was small, a request with a reason that added no information ("because I have to make copies") was granted about as often as one with a real reason, and both did better than no reason. When the favor was large, the empty reason did no better than giving none; only the real reason helped.
 
 Two cautions. It was a study of a brief favor between strangers, not of buying. And its own result contradicts the popular summary that the word "because" works by magic. The fair reading is that people accept a thin reason when little is at stake and examine the reason when a lot is.
 

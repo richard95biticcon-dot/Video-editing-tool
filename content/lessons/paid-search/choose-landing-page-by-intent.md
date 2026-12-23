@@ -79,26 +79,26 @@ Where the feature stays on, add page exclusions and review the landing page repo
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Cycle Works sells electric bikes online, with a gross profit of about $400 per bike sold. Every ad group currently points to the home page.
+*Hypothetical business; numbers are illustrative.* Kestrel Paddle Co. sells inflatable paddleboards and kayaks online, with a gross profit of about $400 per order. Every ad group currently points to the home page.
 
 | Ad group | Clicks / month | Type | Now | Should be |
 | --- | --- | --- | --- | --- |
-| "kestrel cycle works" | 900 | Brand | Home | Home (correct) |
-| "kestrel ridge 500" | 350 | Specific product | Home | Ridge 500 product page |
-| "electric cargo bike" | 1,200 | Category | Home | Category page filtered to cargo |
-| "are e-bikes worth it for commuting" | 800 | Problem | Home | No suitable page exists |
-| "cargo e-bike vs second car" | 150 | Comparison | Home | No suitable page exists |
+| "kestrel paddle co" | 900 | Brand | Home | Home (correct) |
+| "kestrel ridge 11 paddleboard" | 350 | Specific product | Home | Ridge 11 product page |
+| "inflatable fishing kayak" | 1,200 | Category | Home | Category page filtered to fishing kayaks |
+| "are inflatable kayaks safe on lakes" | 800 | Problem | Home | No suitable page exists |
+| "inflatable kayak vs hardshell" | 150 | Comparison | Home | No suitable page exists |
 
 The product and category changes take ten minutes and cost nothing, so they go live first.
 
-For the commuting group, a freelancer quotes $1,500 for a dedicated page: a cost-per-mile comparison, a section on range and charging, then two commuter models. The group converts at 0.3 percent; the owner's conservative estimate is a lift of 0.4 points.
+For the safety group, a freelancer quotes $1,500 for a dedicated page: how the hulls are built, a section on what to wear and carry on flat water, then two beginner models. The group converts at 0.3 percent; the owner's conservative estimate is a lift of 0.4 points.
 
 ```
 Monthly gain = 800 x 0.004 x $400 = $1,280
 Payback = $1,500 / $1,280 = about 1.2 months
 ```
 
-It passes. The comparison group at 150 clicks would need a far larger lift to pay back the same cost, so it fails and gets the reuse rule: the commuting page template with a swapped headline and a cost table against car ownership.
+It passes. The comparison group at 150 clicks would need a far larger lift to pay back the same cost, so it fails and gets the reuse rule: the safety page template with a swapped headline and a side-by-side table against hardshell kayaks.
 
 Finally, the owner checks the automated shopping campaign and finds clicks landing on the warranty policy page. That page and the blog folder are excluded.
 
@@ -117,7 +117,7 @@ Fill in the five-column table from the worked example for your own top five ad g
 
 ### Q1. An ad group for "best standing desk for small apartments" gets 2,000 clicks a month and lands on your best-selling desk's product page. What does the destination table suggest?
 - [ ] Keep it, because the best seller has the highest site-wide conversion rate
-- [x] Send it to a comparison or filtered page showing compact options with honest trade-offs
+- [x] Send it to a comparison page of compact desks with honest trade-offs
 - [ ] Send it to the home page so visitors can browse freely
 - [ ] Send it to a blog post on the history of standing desks
 
@@ -133,7 +133,7 @@ Fill in the five-column table from the worked example for your own top five ad g
 
 ### Q3. Your site has 40 product pages, an active blog and a careers section. An automated campaign is allowed to choose destinations. What is the sensible setting?
 - [x] Keep it on with the blog and careers sections excluded, and review the landing page report monthly
-- [ ] Leave it fully open so the system has the most options
+- [ ] Leave it fully open, because the system performs best when it has every page on the site to choose from
 - [ ] Turn off all automation in the account
 - [ ] Delete the blog so it cannot be chosen
 

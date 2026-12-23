@@ -24,7 +24,7 @@ Referrals and churn are two taps on the same tank. If customers send you new cus
 
 In the customer referrals section of *$100M Leads*, Alex Hormozi makes a blunt arithmetic point. A business grows through word of mouth alone only when the rate at which customers refer exceeds the rate at which customers leave. Below that line, referrals are welcome but something else has to do the growing.
 
-He draws a second conclusion from the same arithmetic: the way to get more referrals is mostly to deliver more value, because better delivery lowers the leaving rate and raises the referring rate together. Asking and rewarding come after the product earns it.
+He pairs this with a second point: the first way to get more referrals is to deliver more value, and asking comes after the product has earned it. The arithmetic shows why that order makes sense. Better delivery lowers the leaving rate and raises the referring rate together.
 
 ## The Upgrade
 

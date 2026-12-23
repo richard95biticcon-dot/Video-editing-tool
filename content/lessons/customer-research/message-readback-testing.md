@@ -88,7 +88,7 @@ Her intended answers: it is a named HR professional who works for you a few days
 | 4 | 0: "an app for leave requests" | 1 | 0 | 2 |
 | 5 | 1 | 2 | 1 | 0: "there must be extra charges" |
 
-Comprehension fails for three people and is partial for a fourth, so it is fixed first. Three participants used nearly the same phrase for what they wanted: "an HR person we can call." The headline becomes "An HR manager for your 10-to-50-person company, a few days a month." Distinctness failed for the same three people and will probably follow comprehension, so Noor leaves it alone until the retest.
+Comprehension fails for three people and is partial for a fourth, so it is fixed first. Three participants used nearly the same phrase for what they wanted: "an HR person we can call." The headline becomes "An HR manager for your 10-to-50-person company, a few days a month." Relevance and distinctness fell short for the same three people and will probably follow comprehension, so Noor leaves both alone until the retest.
 
 Belief scored below a pass for three people, all doubting the flat fee. That meets the rule. She adds a short section listing exactly what the fee covers and the two things billed separately. One participant disliked the page's color; logged, ignored.
 

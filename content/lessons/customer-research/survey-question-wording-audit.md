@@ -42,7 +42,7 @@ The full method fills a textbook. This lesson compresses the wording part into a
 | UB | Unbalanced scale | Good, very good, excellent, outstanding | Very poor, poor, neither, good, very good |
 | NA | No way out when it does not apply | Rate your last support call (no opt-out) | Add: I have not contacted support |
 
-Two notes on the harder cases. For hypotheticals, the fix is almost always to ask about recent behavior, for the reason covered in The Say-Do Gap: people are poor at forecasting themselves. For vague frequency, give a time window and numbers, because "often" means daily to one person and monthly to another.
+Two notes on the harder cases. For hypotheticals, the fix is almost always to ask about recent behavior, for the reason covered in *The Say-Do Gap: Rank Every Customer Claim on an Evidence Ladder*: people are poor at forecasting themselves. For vague frequency, give a time window and numbers, because "often" means daily to one person and monthly to another.
 
 ### The cut rule
 
@@ -63,7 +63,7 @@ Count flawed questions and cut questions. A draft is ready to pretest when the f
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ridgeback Solar installs home solar panels. Its brief has two decision lines: (1) which worry to address first in the quote follow-up email, and (2) whether to keep paying for the home-show stand. The marketing lead drafts 14 questions for people who received a quote in the last 90 days.
+*Hypothetical business; numbers are illustrative.* Ridgeback Solar installs home solar panels. Its brief has two decision lines: (1) which worry to address first in the quote follow-up email, and (2) whether to keep paying for the home-show stand. The marketing lead drafts 13 questions for people who received a quote in the last 90 days.
 
 The audit finds seven flaws across six questions. Two of those six are cut, along with five others.
 
@@ -78,7 +78,7 @@ The audit finds seven flaws across six questions. Two of those six are cut, alon
 | Where did you first hear about us? | none | Kept, feeds line 2; "home show" added as an option |
 | What, if anything, made you hesitate about going ahead? | none | Kept, feeds line 1 |
 
-Three demographic questions and two more with no decision attached are also cut (age, household size, income band, a brand-personality item and a general satisfaction item). With seven cut and one split in two, the survey goes from 14 questions to 8, and each one has a "1" or "2" written beside it.
+Three demographic questions and two more with no decision attached are also cut (age, household size, income band, a brand-personality item and a general satisfaction item). With seven cut and one split in two, the survey goes from 13 questions to 7, and each one has a "1" or "2" written beside it.
 
 ## Common Mistakes
 
@@ -96,8 +96,8 @@ Take the last survey you sent, or a draft you have now. Run the seven codes down
 
 ### Q1. A draft asks: "How likely would you be to pay 20 dollars a month for a premium tier?" What is the strongest fix?
 - [ ] Add a "does not apply" option
-- [x] Replace it with a question about what they currently pay for or have paid for to solve the same problem
-- [ ] Change the scale from five points to seven
+- [x] Ask what they currently pay, or have paid, to solve the same problem
+- [ ] Change the scale from five points to seven so that respondents can express a finer degree of likelihood
 - [ ] Move it to the end of the survey
 
 **Why:** The flaw is that it asks for a prediction. Recent behavior and real spending are better evidence than a stated intention.
@@ -112,7 +112,7 @@ Take the last survey you sent, or a draft you have now. Run the seven codes down
 
 ### Q3. "How satisfied are you with the speed and accuracy of delivery?" gets an average of 3 out of 5. What can you conclude?
 - [x] Very little, because you cannot tell whether speed, accuracy or both drove the score
-- [ ] Delivery is mediocre on both speed and accuracy
+- [ ] Delivery is mediocre on both speed and accuracy, so both need work before the next survey
 - [ ] Speed is the problem, since it is listed first
 - [ ] The scale should have had more points
 

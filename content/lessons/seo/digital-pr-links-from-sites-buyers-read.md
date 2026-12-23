@@ -23,7 +23,7 @@ Digital PR for SEO means earning coverage, and the links that come with it, by d
 
 ## The Baseline
 
-Wil Reynolds, founder of the agency Seer Interactive, argued that SEOs should stop manufacturing links and start doing what he called Real Company Stuff. The idea: real companies build useful things, serve customers well, take part in their communities and publish what they know. Those activities deserve attention on their own terms, and links arrive as a by-product. Tactics that exist only to produce a link are the opposite.
+Wil Reynolds, founder of the agency Seer Interactive, argued that SEOs should stop manufacturing links and start doing what he called Real Company Stuff, often shortened to RCS. The idea: do the things a real company does that are worth noticing. In my paraphrase, that means work such as building useful things, serving customers well, taking part in a community and sharing what you know. Those activities deserve attention on their own terms, and links follow from them. Tactics that exist only to produce a link are the opposite.
 
 It is a durable principle because it lines up with what search engines try to reward. A link that follows genuine attention looks natural because it is.
 

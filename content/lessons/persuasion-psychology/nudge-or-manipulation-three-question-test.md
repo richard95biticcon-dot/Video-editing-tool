@@ -87,26 +87,26 @@ This test is an ethical screen, not a legal one. Many countries regulate specifi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Climbing is an indoor climbing gym with 1,400 members. The membership manager proposes two changes to the online joining form.
+*Hypothetical business; numbers are illustrative.* Ashby Court is a squash and badminton club with 1,400 members. The membership manager proposes two changes to the online joining form.
 
-**Element A: gear rental add-on, pre-ticked at $12 a month.**
+**Element A: racket hire add-on, pre-ticked at $12 a month.**
 
 - *Publicity.* Caption: "We ticked this for you because most people do not untick boxes." It would not work if noticed, and nobody wants that quoted. Fail.
 - *Regret.* Front-desk staff already hear "I did not know I was paying for that" about a similar add-on. Likely fail.
-- *Pressured buyer.* First-time climbers, the people least able to judge whether they need rental gear, are the ones most likely to miss the box. Fail.
+- *Pressured buyer.* First-time players, the people least able to judge whether they need to hire a racket, are the ones most likely to miss the box. Fail.
 
-Decision: drop the pre-tick. The replacement is a required question with both consequences stated: "Do you have your own shoes and harness? Yes, I will bring mine. No, add rental for $12 a month; remove it any time from your account."
+Decision: drop the pre-tick. The replacement is a required question with both consequences stated: "Do you have your own racket? Yes, I will bring mine. No, add racket hire for $12 a month; remove it any time from your account."
 
 **Element B: a message to members who have not visited in 21 days, offering a free guest pass to bring a friend.**
 
-- *Publicity.* Caption: "You have not been in for three weeks. People climb more with a partner, so here is a pass." Still works, and the gym is happy to say it. Pass.
+- *Publicity.* Caption: "You have not been in for three weeks. People play more with a partner, so here is a pass." Still works, and the club is happy to say it. Pass.
 - *Regret.* Signal: opt-outs from messages within a week of sending, threshold 2%. Pass pending data.
 - *Pressured buyer.* It asks for nothing and costs nothing. Pass.
 
 Decision: ship. The records read:
 
 ```text
-12 Mar. Pre-ticked rental add-on — Publicity: fail. Regret: "did not know" tickets.
+12 Mar. Pre-ticked racket hire add-on — Publicity: fail. Regret: "did not know" tickets.
 Pressured buyer: fail. Decision: drop, replace with required question. Owner: Priya. Review: 12 Jun.
 12 Mar. 21-day guest pass message — Publicity: pass. Regret: opt-outs, threshold 2%.
 Pressured buyer: pass. Decision: ship. Owner: Priya. Review: 12 Apr.
@@ -141,10 +141,10 @@ Pick the one element in your funnel you feel least comfortable about. Write its 
 
 **Why:** A single failure that a design change can fix leads to Change. The pressured-buyer check exists because fairness to the average customer hides harm to the most exposed ones.
 
-### Q3. What is the main purpose of the one-line decision record?
-- [x] To keep the reasoning, owner and review date so the decision is checked and not relitigated
-- [ ] To prove legal compliance
-- [ ] To give marketing a way to overrule other teams
-- [ ] To replace measurement of regret signals
+### Q3. Six months after a pre-ticked add-on was dropped, a new manager proposes it again under the name "smart bundling". What does the one-line decision record let the team do?
+- [x] See why it was dropped and who owns the review, so the idea is not argued from scratch
+- [ ] Show a regulator that the checkout is legally compliant, since the earlier decision was written down
+- [ ] Overrule the manager without looking at the proposal
+- [ ] Skip the regret signals, because the element was already tested
 
 **Why:** The record creates accountability and memory. It is not legal protection, and it points to the regret signals rather than standing in for them.

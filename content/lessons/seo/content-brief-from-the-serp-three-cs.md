@@ -32,7 +32,7 @@ The reasoning is sound: the pattern among the pages that already rank is evidenc
 
 ## The Upgrade
 
-The three Cs tell a writer what to resemble. Followed alone, they produce a page that resembles everything else. The brief below keeps the three Cs and adds two lines of my own that the original leaves out.
+The three Cs tell a writer what to resemble. Followed alone, they produce a page that resembles everything else. The brief below keeps the three Cs and adds two lines of my own that the three Cs, as a way of reading intent, do not cover.
 
 **Line 4: Must-answer questions.** The three Cs describe the container, not the contents. The People Also Ask box shows follow-up questions searchers go on to ask. The headings of the top three to five results show which sub-topics every serious page covers. A question that appears in both places is mandatory. Cap the list at eight.
 
@@ -105,8 +105,8 @@ Pick one page you plan to publish this month. Search its keyword, tally the thre
 ## Quiz
 
 ### Q1. For your keyword, seven of the top ten results are comparison tables on review sites and three are single-product pages. You sell one of the products. What should the brief say about content type and format?
-- [ ] A product page, because that is what you sell and three already rank
-- [x] A comparison page, because that format dominates, with your angle and contribution chosen within it
+- [ ] A product page, because that is what you sell and three of them already rank in the top ten
+- [x] A comparison page, because that format dominates the results
 - [ ] A long opinion essay, to stand out from the tables
 - [ ] Whatever format your best-performing page already uses
 
@@ -121,7 +121,7 @@ Pick one page you plan to publish this month. Search its keyword, tally the thre
 **Why:** It names a specific thing the reader gets and the source that makes it possible; the others describe effort or coverage that any competitor can match.
 
 ### Q3. A question appears in People Also Ask but on none of the top five pages' headings, and it is only loosely related to your keyword. What do you do with it?
-- [ ] Add it, because every People Also Ask question must be answered
+- [ ] Add it to the must-answer list, because every People Also Ask question shows real demand
 - [ ] Make it the main heading of the page
 - [x] Leave it off the must-answer list and note it as a possible separate page
 - [ ] Delete the keyword from your plan

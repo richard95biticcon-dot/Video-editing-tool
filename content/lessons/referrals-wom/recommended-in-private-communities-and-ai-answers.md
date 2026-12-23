@@ -68,7 +68,7 @@ People and assistants repeat what is easy to find and simple to say. Give them:
 - **A one-paragraph plain description:** what you do, who it is for, who it is not for, and where you work.
 - **A facts page:** services, area, typical price ranges, lead times, kept up to date.
 - **The ten questions, answered** in plain text on your own site.
-- **Specific reviews** that name the type of job, which the prompts in Why a Perfect Five-Star Score Hurts are designed to produce.
+- **Specific reviews** that name the type of job, which the prompts in Why a Perfect Five-Star Score Hurts: Collect Reviews Buyers Actually Believe are designed to produce.
 - **The same name and description** on every listing and profile you control.
 
 ### The participation rule
@@ -104,7 +104,7 @@ She traces the errors. A directory listing she filled in years ago has the categ
 
 Her changes: the directory category is corrected, the homepage now opens with "We repair original timber windows; we do not replace them", and a new facts page lists the postcodes covered, a price range per window and the current lead time. She answers one live forum thread, opening with "I run Sashworks, so weigh this accordingly", and in it recommends a different firm for the poster's metal-framed windows.
 
-Next month's audit will show whether the nine mentions describe her more accurately. Mention rate is the second job, and it depends on customers: she adds a one-line "who it is for" description, the kind taught in Design for the Conversations You Will Never See, to her completion email so they have accurate words to use.
+Next month's audit will show whether the nine mentions describe her more accurately. Mention rate is the second job, and it depends on customers: she adds a one-line "who it is for" description, the kind taught in Design for the Conversations You Will Never See: The Say-It-Out-Loud Test, to her completion email so they have accurate words to use.
 
 ## Common Mistakes
 
@@ -122,7 +122,7 @@ Write five questions a buyer would ask when looking for what you sell, using wor
 
 ### Q1. Your audit shows a mention rate of 30% and an accuracy rate of 35%. What should you do first?
 - [ ] Ask customers to post about you more often
-- [ ] Join more groups to raise the mention rate
+- [ ] Join more groups and forums, so the mention rate rises before anything about the descriptions is changed
 - [x] Find the source of the inaccurate descriptions and correct your own listings and copy
 - [ ] Stop auditing AI assistants because their answers vary
 

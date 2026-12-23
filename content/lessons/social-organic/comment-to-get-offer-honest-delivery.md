@@ -74,14 +74,14 @@ Each weak step has a different cause. Low comment rate: the post or the resource
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Lab is a physiotherapist-led coaching service for runners returning from injury. On Instagram it posts a carousel explaining three signs that a runner is ready to restart, which is useful by itself. The last slide and caption say: comment PLAN and we will message you a link to our six-week return-to-running schedule; the page asks for your email so we can send the weekly progressions.
+*Hypothetical business; numbers are illustrative.* Open Road Tuition is a driving school run by two instructors. On Instagram it posts a carousel explaining three signs that a learner is ready to book the driving test, which is useful by itself. The last slide and caption say: comment PLAN and we will message you a link to our six-week practice schedule; the page asks for your email so we can send each week's drills.
 
 The team delivers manually, with a first-name greeting, and replies publicly to anyone they cannot message.
 
 | Step | Count | Rate |
 | --- | --- | --- |
-| Accounts reached | 14,000 | |
-| Keyword comments | 210 | 1.5% of reach |
+| Impressions | 14,000 | |
+| Keyword comments | 210 | 1.5% of impressions |
 | Messages delivered | 188 | 90% |
 | Public fallback replies | 22 | brings delivery to 100% |
 | Links opened | 131 | 62% of commenters |
@@ -104,9 +104,9 @@ Pick one resource you already have. Write the three honesty tests on a page and 
 ## Quiz
 
 ### Q1. Your comment-to-get post earned 400 keyword comments, and you delivered 240 messages before running out of time. What should you do first?
-- [ ] Publish a second comment-to-get post while interest is high
+- [ ] Publish a second comment-to-get post straight away, while interest in the first one is still high
 - [ ] Record the 400 comments as the result and move on
-- [x] Deliver to the remaining 160, using public replies with another route where messages fail
+- [x] Deliver to the remaining 160, with a public fallback reply where a message fails
 - [ ] Delete the undelivered comments so the thread looks tidy
 
 **Why:** The promise was made to every commenter. Delivery below 100% is the most urgent failure because it is visible and breaks trust with people who showed interest.
@@ -114,15 +114,15 @@ Pick one resource you already have. Write the three honesty tests on a page and 
 ### Q2. A draft post says: I built a template that tripled my output, comment SYSTEM and I will send it. The body contains nothing else. Which test does it fail most clearly?
 - [x] The standalone test, because a reader who does not comment learns nothing
 - [ ] The every-commenter test, because the keyword is too long
-- [ ] The worth-an-address test, because templates are never valuable
+- [ ] The worth-an-address test, because a template is never valuable enough to ask an email address for
 - [ ] None, because the offer is clearly stated
 
 **Why:** The post exists only to collect comments. An honest version teaches one usable point in the body and offers the resource as the next step.
 
 ### Q3. Your funnel shows a healthy comment rate, full delivery, a high open rate and a very low signup rate. The post said you would send the checklist, and the link opens a page asking for an email. What is the likeliest fix?
-- [ ] Switch from manual to automated delivery
+- [ ] Switch from manual to automated delivery so that the messages arrive faster
 - [ ] Choose a shorter keyword
 - [ ] Post at a different time of day
-- [x] Say in the post that the link leads to an email signup, or send the file directly and invite the signup separately
+- [x] Say in the post that the link leads to an email signup form
 
-**Why:** People expected a file and met a form, so the drop is a broken expectation at the final step. Disclosing the mechanics, or removing the gate, fixes the mismatch.
+**Why:** People expected a file and met a form, so the drop is a broken expectation at the final step. Disclosing the mechanics in the post fixes the mismatch; sending the file itself and inviting the signup separately would too.

@@ -87,24 +87,24 @@ An angle that wins in search is a strong candidate for the landing page headline
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brindle Payroll sells payroll software to businesses with under 50 staff. Its ads have always led with speed; the marketer suspects owners worry more about tax filing errors.
+*Hypothetical business; numbers are illustrative.* Brindle Tax prepares tax returns for self-employed people. Its ads have always led with speed; the marketer suspects clients worry more about mistakes on the return.
 
-**Hypothesis:** an ad built on "tax filings handled and guaranteed accurate" will produce more trial sign-ups per impression than one built on "run payroll in ten minutes".
+**Hypothesis:** an ad built on "every return checked by a qualified accountant" will produce more bookings per impression than one built on "your return filed in 48 hours".
 
-Both angles run in four ad groups through a 50/50 experiment, labelled Speed and Filing. After four weeks, plus one more week for late sign-ups to be counted:
+Both angles run in four ad groups through a 50/50 experiment, labelled Speed and Accuracy. After four weeks, plus one more week for late bookings to be counted:
 
-| | Speed | Filing |
+| | Speed | Accuracy |
 | --- | --- | --- |
 | Impressions | 40,000 | 40,000 |
 | Click rate | 5.0% | 4.0% |
 | Clicks | 2,000 | 1,600 |
 | Conversion rate | 3.5% | 7.0% |
-| Trial sign-ups | 70 | 112 |
+| Bookings | 70 | 112 |
 | Conversions per impression | 0.175% | 0.280% |
 
-On click rate, Speed wins by a quarter. Judged on conversions per impression, Filing produces 60 percent more sign-ups from the same number of searches. Both versions pass the 50-conversion floor, the test covers whole weeks, and the experiment report marks the difference as significant.
+On click rate, Speed wins by a quarter. Judged on conversions per impression, Accuracy produces 60 percent more bookings from the same number of searches. Both versions pass the 50-conversion floor, the test covers whole weeks, and the experiment report marks the difference as significant.
 
-The log entry's carry-over row reads: test the filing guarantee as the landing page headline, and as the opening line of the trial welcome email. Because Brindle's plans differ in price, the next test will be judged on profit per impression.
+The log entry's carry-over row reads: test the accountant check as the landing page headline, and as the opening line of the booking confirmation email. Because Brindle's packages differ in price, the next test will be judged on profit per impression.
 
 ## Common Mistakes
 
@@ -128,7 +128,7 @@ Export impressions, clicks and conversions for the ads in your busiest ad group 
 **Why:** Conversions per impression is 0.12% for A and 0.16% for B. B turns the same number of searches into more customers.
 
 ### Q2. After ten days, one version leads with 14 conversions against 9. What should you do?
-- [ ] Pause the losing ad immediately
+- [ ] Pause the losing ad immediately, before it wastes more impressions
 - [ ] Double the budget on the leading ad
 - [ ] Rewrite both ads and restart
 - [x] Keep the test running until the minimum-data rule is met
@@ -136,8 +136,8 @@ Export impressions, clicks and conversions for the ads in your busiest ad group 
 **Why:** Ten days and a handful of conversions meets none of the conditions. Differences this small at this volume are often noise.
 
 ### Q3. Your account converts about 20 times a month in its best ad group. How can you still run a meaningful ad test?
-- [x] Run the same two angles across several ad groups on the same split and pool the results by angle label
-- [ ] Test single-word changes so the test finishes sooner
+- [x] Run the same two angles in several ad groups and pool by angle label
+- [ ] Test single-word changes, so that each test finishes much sooner than an angle test
 - [ ] Judge on click rate, since clicks arrive faster
 - [ ] Skip the split and compare this month with last month
 

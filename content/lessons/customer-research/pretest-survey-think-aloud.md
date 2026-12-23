@@ -40,7 +40,7 @@ keep talking as you decide on your answer. If something is confusing,
 that is exactly what I need to hear. I will stay quiet most of the time.
 ```
 
-Use only three probes: "What does [term] mean to you here?", "How did you get to that answer?" and "Was there an answer you wanted that was missing?" Do not explain or defend a question. If you have to explain it, log it.
+Use only three probes: "What does [term] mean to you here?", "How did you get to that answer?" and "Was there an answer you wanted that was missing?" Do not explain or defend a question. If a participant asks what one means, ask what they would assume if you were not there, and log it.
 
 ### Part 2: A problem log with four codes
 
@@ -119,7 +119,7 @@ Take a survey you plan to send and write, next to each question, one line statin
 **Why:** Real respondents have nobody to ask. Their assumption is the data you need, and the ambiguity belongs in the log.
 
 ### Q2. Only one of five participants could not answer a question about last year's spending. Under the rule, what happens?
-- [ ] Nothing, because one flag is below the two-person threshold
+- [ ] Nothing, because one flag is below the two-person threshold that triggers a revision
 - [ ] The participant is replaced with a better-informed one
 - [ ] The question is made required so people try harder
 - [x] The question is revised or cut, because a single cannot-answer code is enough
@@ -128,7 +128,7 @@ Take a survey you plan to send and write, next to each question, one line statin
 
 ### Q3. Your soft launch shows question 5 losing three times as many respondents as any other. The think-aloud sessions flagged nothing there. What is the best reading?
 - [x] Something about question 5 is costly in real conditions, so revise it before the main send
-- [ ] The soft-launch sample was unlucky, so send anyway
+- [ ] The soft-launch sample was unlucky, and since the sessions found nothing the survey can be sent as it is
 - [ ] The think-aloud sessions were run incorrectly
 - [ ] Drop-off is normal and cannot be reduced
 

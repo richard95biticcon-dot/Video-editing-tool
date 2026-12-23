@@ -67,13 +67,13 @@ The order is not arbitrary. Tracking goes first because a tracking fault corrupt
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbour Row Dental runs three clinics and uses a target cost per acquisition strategy. Booking requests in the account fall from 84 to 51 across two fortnights. The owner wants to raise the target so the system bids harder.
+*Hypothetical business; numbers are illustrative.* Ashby Motor Works runs three repair garages and uses a target cost per acquisition strategy. Booking requests in the account fall from 84 to 51 across two fortnights. The owner wants to raise the target so the system bids harder.
 
 The marketer decomposes first. Impressions: 21,000 to 20,400, nearly flat. Click rate: 6.1% to 6.0%. Conversion rate: 6.6% to 4.2%. Demand and competition look quiet, so the suspects are tracking and the website.
 
-Step 1 settles it. Split by action, phone call conversions are steady at 44 and 42. Online booking form conversions go from 40 to 9, and the fall starts on the 9th. The front desk's booking system shows online requests roughly unchanged across both fortnights. Patients are still booking; the account has stopped seeing them. The booking software was updated on the 9th and its confirmation page moved to a new address, so the tag that fired on the old one went silent.
+Step 1 settles it. Split by action, phone call conversions are steady at 44 and 42. Online booking form conversions go from 40 to 9, and the fall starts on the 9th. The workshop diary shows online requests roughly unchanged across both fortnights. Customers are still booking; the account has stopped seeing them. The booking software was updated on the 9th and its confirmation page moved to a new address, so the tag that fired on the old one went silent.
 
-The diagnosis sentence: form tracking broke on the 9th when the confirmation address changed; real bookings are steady; repair the tag and exclude the 9th onward from bidding data. No target changes. Had the target been raised, the clinics would have paid more per click to fix a problem that did not exist.
+The diagnosis sentence: form tracking broke on the 9th when the confirmation address changed; real bookings are steady; repair the tag and exclude the 9th onward from bidding data. No target changes. Had the target been raised, the garages would have paid more per click to fix a problem that did not exist.
 
 ## Common Mistakes
 
@@ -92,16 +92,16 @@ Create a one-page diagnosis sheet. Put the five causes in order down the left, a
 ### Q1. Conversions are down by a third. Impressions and click rate are unchanged, and conversion rate fell sharply from one specific date. What do you check first?
 - [ ] Auction insights for a new competitor
 - [x] Conversions per action against your own order or lead records
-- [ ] Whether the daily budget is limiting the campaign
+- [ ] Whether the daily budget is limiting the campaign in the afternoons and evenings
 - [ ] Search interest compared with last year
 
 **Why:** Steady impressions and clicks with a sudden conversion rate fall points to tracking or the website, and tracking is checked first because a fault there distorts every other reading.
 
 ### Q2. Impressions fell by a quarter, but search impression share is unchanged and auction insights shows the same competitors as before. What is the right response?
-- [ ] Raise bids to recover the lost impressions
+- [ ] Raise bids across the account until the lost impressions have been recovered
 - [ ] Switch every keyword to broad match
 - [ ] Rewrite the ads to improve click rate
-- [x] Treat it as lower demand and adjust expectations and budget for the period
+- [x] Treat it as lower demand and reset expectations for the period
 
 **Why:** Holding the same share of a smaller number of searches means fewer people are searching. No bid or ad change creates searches that are not happening.
 

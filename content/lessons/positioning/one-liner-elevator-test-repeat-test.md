@@ -23,15 +23,15 @@ Your one-liner is not judged at the moment you say it. It is judged the next day
 
 ## The Baseline
 
-In *Crossing the Chasm*, Geoffrey Moore sets the **elevator test**: can you explain your product in the time an elevator ride takes? His reasoning is about transmission. Recommendations pass from person to person in a sentence or two, so a claim that needs a long explanation will not travel by word of mouth, and a team that cannot state it briefly will each state it differently.
+In *Crossing the Chasm*, Geoffrey Moore sets the **elevator test**: can you explain your product in the time an elevator ride takes? His reasoning is about transmission. Recommendations pass from person to person in a sentence or two, so a claim that needs a long explanation will not travel by word of mouth, and a team that cannot state it briefly will each state it differently. He pairs the test with a two-sentence fill-in formula covering the target customer and their need, the product category and its key benefit, and the main competing alternative with how the product differs from it.
 
 Marty Neumeier's *Zag* offers a sharper check on the content of that sentence, the **onliness statement**. You complete a sentence saying your brand is the only something that does something: the first blank is your category, the second is your point of difference. If you cannot fill the second blank truthfully, or a rival could fill it the same way, you have not yet found a difference.
 
-Moore tests length. Neumeier tests uniqueness. Both are checks you run on yourself, at your own desk.
+Moore tests whether the claim is short enough to travel. Neumeier tests uniqueness. Both are checks you run on yourself, at your own desk.
 
 ## The Upgrade
 
-Neither test involves a listener. You can pass both and still produce a line that people nod at and forget. This lesson adds three things of my own: a build order, a rule about when to use onliness, and a measurement.
+Neither test involves a listener. You can pass both and still produce a line that people nod at and forget. This lesson adds three things: a build order that compresses Moore's formula into one spoken sentence, and two of my own, a rule about when to use onliness and a measurement.
 
 ### 1. Build in this order
 

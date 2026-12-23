@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A keyword is winnable when the pages currently ranking for it are beatable by a site like yours, and the only reliable way to know that is to look at them. Difficulty scores are estimates built mostly from link data; they cannot see that the third result is a seven-year-old forum thread.
+A keyword is winnable when the pages currently ranking for it are beatable by a site like yours, and the only reliable way to know that is to look at them. Difficulty scores are estimates, in many tools built mostly from link data; they cannot see that the third result is a seven-year-old forum thread.
 
 ## The Baseline
 
@@ -53,7 +53,7 @@ Two guards keep the test honest. If the results for your specific phrase are nea
 1. **List candidates.** Take a head term for your business and add modifiers buyers actually use: size, situation, problem, audience, place, comparison.
 2. **Search each one** in a private window. Ignore ads and scan the top ten ordinary results.
 3. **Run the duplicate check.** If the results match the head term's results, cross the phrase off as a separate target.
-4. **Count signals.** Open the top five results. Mark each of the four signals present or absent and write down which result shows it.
+4. **Count signals.** Open each of the top ten results. Mark each of the four signals present or absent and write down which result shows it.
 5. **Apply the rule.** Two or more signals: target now. One: park it. Zero: it is a later rung.
 6. **Draw the ladder.** For each target, write the two or three broader terms above it, narrowest first.
 7. **Set the trigger.** Review monthly. When a page holds a first-page average position for its main query, test the next rung.
@@ -66,7 +66,7 @@ Two guards keep the test honest. If the results for your specific phrase are nea
 | --- | --- | --- | --- |
 | chicken coops | National retailers and marketplaces, all current category pages | 0 | Top rung, not now |
 | best chicken coop | Large review publishers, recently updated | 0 | Later rung |
-| walk-in chicken coop kit with run | Big retailers' product pages, plus one thin listing from a small shop | 1 | Park |
+| walk-in chicken coop kit with run | Big retailers' product pages, plus one detailed listing from a small shop | 1 | Park |
 | chicken coop for 6 hens in cold climate | A forum thread in the top five; an old blog post recommending a discontinued model | 2 | Target |
 | how to stop chicken water freezing without electricity | Two forum threads; three small hobby blogs; no page comparing methods side by side | 3 | Target |
 
@@ -91,10 +91,10 @@ Pick one head term you wish you ranked for. Write five more specific versions us
 ### Q1. A tool rates a keyword as very easy. When you search it, the top ten are all current, detailed pages from well-known national brands that match the intent exactly. What should a new site do?
 - [ ] Target it, because the tool has more data than you do
 - [x] Treat it as zero signals and look for a more specific version
-- [ ] Target it, but write a much longer page than the brands have
+- [ ] Target it, but write a much longer page than any of the brands have published
 - [ ] Wait for the tool's score to change before deciding
 
-**Why:** The results page shows no weakness signal, and the page is better evidence than an estimate built mainly from link data.
+**Why:** The results page shows no weakness signal, and the page is better evidence than a tool's estimate, which is often built mainly from link data.
 
 ### Q2. You search a five-word phrase and get almost exactly the same results as for its two-word head term. What does that tell you?
 - [ ] The phrase is an easy long-tail win because it is longer
@@ -108,6 +108,6 @@ Pick one head term you wish you ranked for. Write five more specific versions us
 - [x] Run the four-signal test on the next broader term for the same topic
 - [ ] Jump straight to the broadest head term in your market
 - [ ] Stop working on this topic and start an unrelated one
-- [ ] Rewrite the ranking page to target the head term instead
+- [ ] Rewrite the page that now ranks so that it targets the broadest head term instead
 
 **Why:** Reaching the first page is the trigger to test the next rung up, one step at a time, while the winning page stays in place as support.

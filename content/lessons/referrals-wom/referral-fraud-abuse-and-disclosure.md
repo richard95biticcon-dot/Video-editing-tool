@@ -27,7 +27,7 @@ This lesson is educational, not legal advice. Rules differ by country and by pro
 
 Established practice gives you two starting points.
 
-**Terms.** A sound referral program defines its key words: who counts as a new customer, what purchase qualifies, when the reward is issued, and that you cannot refer yourself. Most programs that get exploited left one of those undefined.
+**Terms.** A sound referral program defines its key words: who counts as a new customer, what purchase qualifies, when the reward is issued, and that you cannot refer yourself. Programs that get exploited have often left one of those undefined.
 
 **Disclosure.** In the United States, the Federal Trade Commission's Endorsement Guides set out the principle that when someone recommending a product has a material connection to the seller, such as a payment or a reward, the audience should be told clearly. Many other countries have comparable advertising and consumer rules. A referrer who gets credit when a friend buys has that kind of connection.
 
@@ -86,7 +86,7 @@ In some fields, including law, healthcare, financial advice and parts of propert
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Longleaf Tea Club sells a monthly loose-leaf tea box. The first box is $48 with a contribution margin of $19. The program gives the friend $20 off and the referrer $20 in credit, issued the moment the friend's order is placed, with a code the referrer types or posts anywhere.
+*Hypothetical business; numbers are illustrative.* Longleaf Plant Club sells a monthly houseplant box. The first box is $48 with a contribution margin of $19. The program gives the friend $20 off and the referrer $20 in credit, issued the moment the friend's order is placed, with a code the referrer types or posts anywhere.
 
 After one month the founder audits 312 redemptions:
 
@@ -101,7 +101,7 @@ The friction rule explains it. The friend discount alone exceeds the $19 margin,
 - New customer means a new household: new payment method and new delivery address.
 - Referrer credit issues 15 days after delivery, once the 14-day refund window has closed.
 - Personal links replace typed codes, with a cap of five rewarded referrals a month and a manual look at anyone who reaches it.
-- The default message now reads: "I get a box of tea from Longleaf every month. Order through my link and you get $20 off your first box, and I get $20 credit."
+- The default message now reads: "I get a houseplant from Longleaf every month. Order through my link and you get $20 off your first box, and I get $20 credit."
 
 The founder will run the same audit next month and compare the suspect share with 41%.
 
@@ -128,7 +128,7 @@ Open your referral terms, or a blank page if you have none, and write four sente
 **Why:** The abuse gain is smaller than the margin, so even a self-referral leaves a profitable order. Heavy checks would cost more in lost honest sharing than they save.
 
 ### Q2. A customer posts your suggested share message on social media. Which version handles disclosure properly?
-- [ ] A message praising the product with the link and no mention of any reward
+- [ ] A message praising the product with the link, leaving the reward out because the friend will see it at checkout anyway
 - [x] A message saying the friend gets a discount through the link and the poster gets credit as well
 - [ ] A message with the reward explained only in the linked terms page
 - [ ] A message that adds a brand hashtag in place of an explanation

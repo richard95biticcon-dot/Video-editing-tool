@@ -45,7 +45,7 @@ Rate any piece of proof on three questions before you use it.
 | **Specific** | Does it state what changed, by how much, over what period? | "Great product, highly recommend" | A named outcome with a number and a timeframe |
 | **Checkable** | Could a sceptical buyer verify it? | Anonymous, initials only | Full name and organization, a public review profile, or a reference call on request |
 
-**Decision rule:** when you must choose, one piece of proof that passes all three beats any aggregate number that passes none. Put the aggregate lower on the page, where it supports rather than leads.
+**Decision rule:** when you must choose, one piece of proof that passes all three beats any aggregate number (a total or average across all customers) that passes none. Put the aggregate lower on the page, where it supports rather than leads.
 
 ### The proof-matching matrix
 
@@ -75,7 +75,7 @@ If you are new, say so and be exact. A statement such as "Built for single-site 
 
 ## How to Apply It
 
-1. **List your two or three buyer segments** and write the single biggest doubt each one raises before buying. Use their words from calls and emails.
+1. **List your two or three buyer segments** (groups of buyers who share a situation) and write the single biggest doubt each one raises before buying. Use their words from calls and emails.
 2. **Inventory every piece of proof you have** and rate each on similar, specific and checkable for each segment.
 3. **Fill in the matrix.** Assign the best-rated proof to each segment's doubt and mark the gaps.
 4. **Close one gap this month.** Ask a matching customer three questions: what was the situation before, what changed and by how much, and what nearly stopped you from buying?
@@ -84,19 +84,19 @@ If you are new, say so and be exact. A statement such as "Built for single-site 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawbook is scheduling software for veterinary clinics, eight months old, with 14 paying clinics. Its homepage says "Trusted by clinics everywhere" over a row of five-star icons. Demo requests are flat.
+*Hypothetical business; numbers are illustrative.* Pawline is an after-hours call answering service for veterinary clinics, eight months old, with 14 paying clinics. Its homepage says "Trusted by clinics everywhere" over a row of five-star icons. Enquiries are flat.
 
 The founder builds the matrix.
 
 | Segment | Main doubt | Proof assigned | Have it? |
 | --- | --- | --- | --- |
-| Single-vet rural practices | "We have no one to set this up" | A solo vet describing a setup done in one afternoon with Pawbook staff on a call | Yes |
-| Multi-vet urban clinics | "Will it cut no-shows enough to matter?" | One clinic's own figures: missed appointments fell from 31 to 12 a month over a quarter | Yes |
-| Emergency hospitals | "Can it handle walk-in triage?" | Nothing; no such customer | No |
+| Single-vet rural practices | "We have no one to set this up" | A solo vet describing a setup done in one afternoon with Pawline staff on a call | Yes |
+| Multi-vet urban clinics | "Will it catch enough missed calls to matter?" | One clinic's own figures: unanswered out-of-hours calls fell from 31 to 12 a month over a quarter | Yes |
+| Emergency hospitals | "Can it handle emergency triage calls?" | Nothing; no such customer | No |
 
-The homepage headline changes to: "Scheduling for independent vet clinics. Fourteen clinics use it; two will take your call." The two cases appear with the vets' names, clinic names and towns, each beside the feature that addresses the doubt. The star icons go.
+The homepage headline changes to: "After-hours call answering for independent vet clinics. Fourteen clinics use it; two will take your call." The two cases appear with the vets' names, clinic names and towns, each beside the part of the service that addresses the doubt. The star icons go.
 
-For emergency hospitals, the page says plainly that Pawbook is not built for triage yet. The founder stops spending on ads to that segment until there is something to show.
+For emergency hospitals, the page says plainly that Pawline is not built for triage yet. The founder stops spending on ads to that segment until there is something to show.
 
 ## Common Mistakes
 
@@ -115,16 +115,16 @@ Draw the five-column matrix. Fill in one row per segment with its main doubt and
 ### Q1. A bookkeeping firm for dentists can lead its page with one of four items. Which is likely to persuade a sceptical dentist most?
 - [ ] "Over 2,000 businesses served"
 - [ ] A five-star average displayed with no reviewer names
-- [ ] A paragraph of praise from the owner of a restaurant group
-- [x] A named local dentist stating how many hours a month the service saved, with an offer of a reference call
+- [ ] A detailed paragraph of praise from the owner of a restaurant group who has been a client for six years
+- [x] A named local dentist stating the hours saved each month, with a reference call offered
 
 **Why:** It is the only option that is similar, specific and checkable. The others are either unverifiable aggregates or from a dissimilar buyer.
 
 ### Q2. You launched three months ago and have six customers. What is the best way to handle social proof?
 - [ ] Round up and describe your customer base as "hundreds of users"
-- [x] State who the product is built for, give the real count, and offer one or two customers who will speak to prospects
+- [x] State who it is built for, give the real count, and offer one or two customers to call
 - [ ] Leave proof off the site until you have at least a hundred customers
-- [ ] Write sample testimonials showing what customers will probably say
+- [ ] Write sample testimonials showing what customers will probably say once they have used it for longer
 
 **Why:** An exact, modest and checkable claim is credible and honest. Inflated or invented proof is deceptive, and hiding proof entirely leaves the buyer's doubt unanswered.
 

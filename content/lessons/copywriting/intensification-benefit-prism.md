@@ -24,11 +24,11 @@ When a benefit is not landing, the tempting fix is a bigger adjective or a bigge
 
 In *Breakthrough Advertising*, Eugene Schwartz treats intensification as one of the working techniques of body copy. His starting point is that the desire already exists in the market; the copywriter cannot manufacture it. What copy can do is sharpen and expand that desire by presenting the satisfaction the product delivers again and again, each time from a fresh perspective, so the reader keeps discovering new reasons to want the same thing.
 
-The key word is *same*. Schwartz is not describing a list of different benefits. He is describing one satisfaction, shown repeatedly without repeating the wording, so the copy never feels like it is saying the thing twice.
+The key word is *same*. This is more than a longer list of different benefits. The satisfaction the product gives is shown repeatedly without repeating the wording, so the copy never feels like it is saying the thing twice.
 
 ## The Upgrade
 
-Schwartz tells you to find fresh perspectives. He leaves finding them to your talent, and he wrote for a market where a vivid scene was rare. Today a vivid scene costs nothing to generate, so writers under pressure drift in two directions: they run out of angles and start repeating themselves, or each new angle quietly promises a little more than the last. The benefit prism (my extension, not Schwartz's) fixes both.
+Schwartz gives his own run of ways to find fresh perspectives, among them showing the product in action, putting the reader inside the scene, stretching the benefit over weeks and months, and picturing the darker alternative. He wrote for a market where a vivid scene was rare. Today a vivid scene costs nothing to generate, so writers under pressure drift in two directions: they run out of angles and start repeating themselves, or each new angle quietly promises a little more than the last. The benefit prism is my extension, not Schwartz's: six angles, some of which echo his, plus two checks of my own. It fixes both.
 
 ### Part 1: The claim ruler
 

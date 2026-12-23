@@ -76,7 +76,7 @@ Their evidence, tagged:
 - "Ethical sourcing" ranked the top reason for subscribing — **R2**
 - Eleven cancellation emails in the last quarter describe one particular week when the coffee ran out before the next box came — **R3**
 - Site recordings show most visitors to the sourcing page leave within a few seconds — **R4**
-- 38% of active subscribers have changed delivery frequency at least once — **R5** (effort spent)
+- 38% of active subscribers have changed delivery frequency at least once — **R4**
 - A decaf bag sold as a one-off add-on last spring was bought by 19 subscribers — **R5**
 
 Both planned moves rest on rungs one and two, and in both cases a higher rung disagrees. The add-on sales contradict the decaf forecast. The recordings contradict the sourcing ranking, which looks like what people feel they ought to say.
@@ -100,7 +100,7 @@ Open your most recent customer survey or set of call notes. Pick the ten finding
 ## Quiz
 
 ### Q1. In an interview a customer says, "Honestly, I always research three or four brands before I buy anything like this." Which rung is it?
-- [ ] Rung 3, because it describes the past
+- [ ] Rung 3, because it is in the past tense and describes what the customer did before buying
 - [x] Rung 2, because it is a generalization with no specific occasion attached
 - [ ] Rung 4, because it describes behavior
 - [ ] Rung 1, because it predicts the next purchase
@@ -119,6 +119,6 @@ Open your most recent customer survey or set of call notes. Pick the ten finding
 - [x] Let the behavior guide the decision and record the conflict as a finding to investigate
 - [ ] Lead your messaging with support, since customers asked for it
 - [ ] Discard the survey entirely as worthless
-- [ ] Average the two signals and give support moderate emphasis
+- [ ] Average the two signals and give support moderate emphasis in the messaging and on the pricing page
 
 **Why:** The higher rung wins, and the mismatch is informative: it may mean support is reassurance rather than a feature people use. That is worth a few conversations about specific past events.

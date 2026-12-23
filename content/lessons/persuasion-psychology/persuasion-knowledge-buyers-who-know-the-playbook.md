@@ -78,23 +78,23 @@ One caution: explaining does not launder a false element. Narrating a fake deadl
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbour Fluent runs live eight-week Spanish cohorts for adults at $480. Its buyers are professionals in their thirties who have bought online courses before. Enrollment closes each cycle, and the page has not changed in two years.
+*Hypothetical business; numbers are illustrative.* Slipstone Pottery runs eight-week wheel-throwing courses for adults at $480. Its buyers are professionals in their thirties who have paid for evening classes before. Enrollment closes before each course, and the page has not changed in two years.
 
 The founder lists seven elements and scores them:
 
 | Element | Recognition | Explanation sentence | Decision |
 | --- | --- | --- | --- |
-| Countdown timer in the header | 2 | Enrollment closes Friday because placement calls happen over the weekend | Explain |
-| "Only 4 seats left" badge, shown every cycle | 2 | None that is true; the badge is static | Remove |
+| Countdown timer in the header | 2 | Enrollment closes Friday because groups are sorted by level and clay is prepared over the weekend | Explain |
+| "Only 4 seats left" badge, shown for every course | 2 | None that is true; the badge is static | Remove |
 | Exit pop-up offering 10% off | 2 | To stop you leaving | Remove |
 | Level-check quiz before pricing | 1 | So you are placed with people at your level | Keep |
-| Student video stories | 1 | So you can hear what week eight sounds like | Keep |
+| Student video stories | 1 | So you can see what students make by week eight | Keep |
 | Monthly payment pre-selected | 0 | Most students pay monthly | Keep, and say so |
 | "No thanks, I prefer staying a beginner" decline link | 2 | To make declining feel bad | Remove |
 
-The timer becomes a line of text: "Enrollment closes Friday at 6pm because we run placement calls on Saturday and Sunday and classes start Monday. The next cohort opens in ten weeks; join the waitlist if this one does not suit you." The static seat badge is replaced with the real figure, which is true and checkable: each class is capped at twelve, and the page shows how many of the twelve places are filled in each time slot.
+The timer becomes a line of text: "Enrollment closes Friday at 6pm because we sort groups by level and prepare each student's clay over the weekend, and classes start Monday. The next course opens in ten weeks; join the waitlist if this one does not suit you." The static seat badge is replaced with the real figure, which is true and checkable: each class is capped at twelve because the studio has twelve wheels, and the page shows how many of the twelve places are filled in each time slot.
 
-Over the following cohort, enrollments hold roughly level, and the founder receives fewer emails asking whether the deadline is real.
+Over the following course, enrollments hold roughly level, and the founder receives fewer emails asking whether the deadline is real.
 
 ## Common Mistakes
 
@@ -117,11 +117,11 @@ Open your highest-traffic page. List its five most noticeable persuasive element
 
 **Why:** A highly recognizable element that dies when explained falls in the Remove cell. Disguising or narrating a false limit does not change what it is.
 
-### Q2. According to the Persuasion Knowledge Model, what happens when a buyer recognizes a tactic?
-- [x] They start judging the seller's choice to use it, and that judgment can be favorable or unfavorable
-- [ ] They always reject the offer
-- [ ] The tactic keeps working exactly as before
-- [ ] They forget the message content entirely
+### Q2. A buyer sees the "recommended" badge on your middle plan and thinks, "that is there to steer me." According to the Persuasion Knowledge Model, what happens next?
+- [x] They judge whether steering them that way was fair, and the verdict can go for or against you
+- [ ] They reject the offer, because a tactic that has been recognized stops working and counts against the seller
+- [ ] The badge keeps working on them exactly as it did before
+- [ ] They stop taking in the rest of the page
 
 **Why:** Recognition triggers a change of meaning and an appropriateness judgment. It does not guarantee resistance, which is why tactics that hold up when explained are safe.
 

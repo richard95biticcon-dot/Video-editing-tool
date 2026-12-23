@@ -23,7 +23,7 @@ Structured data is a label, not a lever. It tells a search engine, in a format i
 
 ## The Baseline
 
-Schema.org was launched jointly by Google, Microsoft, Yahoo and Yandex as a common vocabulary: a large set of types (Product, Recipe, Event, Organization and many more) and properties for describing what is on a page. You usually add it as a block of JSON-LD, a script-like snippet that visitors do not see.
+Schema.org was launched in 2011 by Google, Microsoft and Yahoo, with Yandex joining soon after, as a common vocabulary: a large set of types (Product, Recipe, Event, Organization and many more) and properties for describing what is on a page. You usually add it as a block of JSON-LD, a script-like snippet that visitors do not see.
 
 Google's structured data guidelines add the rules for its own results. A defined list of features, which Google calls **rich results**, can appear when a page carries valid markup of a supported type with the required properties: star ratings and prices on products, images and cooking times on recipes, dates on events, breadcrumb trails. The guidelines also say markup must describe content visible on the page, must not be misleading, and that valid markup makes a page eligible without guaranteeing anything.
 
@@ -36,7 +36,7 @@ The usual workflow is: install a plugin, switch on every schema type, run the va
 Add a type to a template only when you can answer yes to all three:
 
 1. **Does the page type have a matching schema type?** One main thing per page: a product page is a Product, not also an FAQ and an Article.
-2. **Does Google currently list a rich result for that type that your site is eligible for?** Check Google's own gallery of supported features, because the list changes. In 2023, for example, Google restricted FAQ rich results to a narrow group of authoritative government and health sites and withdrew how-to rich results. Sites that had built a strategy on those lost the listing overnight.
+2. **Does Google currently list a rich result for that type that your site is eligible for?** Check Google's own gallery of supported features, because the list changes. In 2023, for example, Google restricted FAQ rich results to a narrow group of authoritative government and health sites and withdrew how-to rich results. Sites that had built a strategy on those lost the listing with little warning.
 3. **Can you supply the required properties from real, visible page content?**
 
 Two types are worth adding for clarity even without a showy listing: Organization on your about or home page, and BreadcrumbList sitewide. Beyond those, unsupported markup is low priority. It is rarely harmful, but it is maintenance with no measurable return.

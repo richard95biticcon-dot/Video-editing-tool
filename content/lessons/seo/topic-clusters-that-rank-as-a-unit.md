@@ -36,7 +36,7 @@ List what a buyer has to resolve between first interest and purchase: what it is
 
 ### 2. Give every spoke a distinct intent
 
-Before a spoke goes on the map, write one line: *a person searching this wants to ...*. If two spokes produce the same line, they are one page. If you are unsure, search both phrases: mostly the same top results means one page (the lesson One Page, One Intent covers this test in full).
+Before a spoke goes on the map, write one line: *a person searching this wants to ...*. If two spokes produce the same line, they are one page. If you are unsure, search both phrases: mostly the same top results means one page (the lesson "One Page, One Intent: Build a Keyword Map That Prevents Cannibalization" covers this test in full).
 
 ### 3. Finish before you start the next
 
@@ -89,8 +89,8 @@ The owner builds the map from questions instead:
 | What is it and is it for me? | get the overview | Pillar guide |
 | What will it cost installed? | budget for the purchase | Cost page (absorbs all four phrases) |
 | Will it cost more to run than my gas boiler? | compare running costs | Comparison |
-| Does it work in a hard winter? | test a doubt | Objection guide |
-| Is it noisy? | test a doubt | Objection guide |
+| Does it work in a hard winter? | check it copes with real cold | Objection guide |
+| Is it noisy? | check it will not disturb them or the neighbours | Objection guide |
 | Do I need new radiators? | check their house is suitable | Suitability guide |
 | What help with the cost is available? | check eligibility | Grants guide |
 | What happens on install day? | understand the process | Process guide |
@@ -98,7 +98,7 @@ The owner builds the map from questions instead:
 
 Nine pages, nine different intent lines. Before the work, three existing pages earned 140 non-brand clicks a month, and two of them were working pages. Four months after the last page went live, the cluster earns 610 non-brand clicks with seven working pages.
 
-The noise guide brings in only 12 clicks a month and is not a working page. Viewed alone it would be cut. As part of the unit it stays: the service page links to it for hesitant visitors.
+The noise guide brings in only 6 clicks a month and is not a working page. Viewed alone it would be cut. As part of the unit it stays: the service page links to it for hesitant visitors.
 
 ## Common Mistakes
 

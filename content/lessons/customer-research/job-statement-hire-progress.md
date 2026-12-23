@@ -31,7 +31,7 @@ They add that every job has three sides. The **functional** side is the practica
 
 ## The Upgrade
 
-The theory is persuasive and hard to use, because it never forces you to write anything down. Two additions fix that.
+The theory is persuasive and hard to use, because it never forces you to write anything down. A sentence format and a quality check fix that.
 
 ### A format you can fill in
 
@@ -107,7 +107,7 @@ Open your notes from your three most recent customer conversations, or your last
 
 ### Q1. A draft reads: "When I run a small online store, I want an email tool with automations so that I can grow revenue." Which test does it fail most clearly on its want clause?
 - [x] The no-solution test, because it names a product category and a feature
-- [ ] The survives-without-you test, because revenue growth is too ambitious
+- [ ] The survives-without-you test, because revenue growth is too ambitious for a small store
 - [ ] None; it has all three clauses so it passes
 - [ ] The picture-it test, because automations are hard to visualize
 
@@ -122,9 +122,9 @@ Open your notes from your three most recent customer conversations, or your last
 **Why:** A job that exists independently of your product is already being handled somehow. Those current solutions, including workarounds, are the real alternatives your marketing has to beat.
 
 ### Q3. Six interviews show four customers buying in one circumstance and two in a clearly different one. What is the best move?
-- [ ] Write one broad statement that covers all six
+- [ ] Write one broad statement that covers all six, so that no customer's story is left out
 - [ ] Discard the two as outliers
 - [ ] Use the circumstance of whichever customer spent the most
-- [x] Write a separate job statement for each circumstance and keep the customer count beside each
+- [x] Write a separate job statement for each circumstance, with its customer count
 
 **Why:** Jobs are defined by circumstance, so different circumstances mean different jobs. Blending them produces a vague sentence, and discarding the smaller group throws away a possible second audience.

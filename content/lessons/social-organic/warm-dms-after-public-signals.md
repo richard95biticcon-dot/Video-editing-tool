@@ -115,8 +115,8 @@ Open your notifications from the last seven days and write down everyone who mee
 
 ### Q1. Which person qualifies for a DM under the trigger rule?
 - [ ] A perfect-fit prospect you found through search who has never seen your posts
-- [x] Someone who has commented on two of your posts this month
 - [ ] A large account you would love to collaborate with
+- [x] Someone who has commented on two of your posts this month
 - [ ] A person who followed you yesterday and has done nothing else
 
 **Why:** Repeated comments are a public signal, so the message continues a conversation they began. The others have given no signal or only a weak one.
@@ -130,8 +130,8 @@ Open your notifications from the last seven days and write down everyone who mee
 **Why:** The permission step lets them choose. It avoids both pitching uninvited and withholding help they might want.
 
 ### Q3. You sent 30 openers last week and got 6 replies. What should you check first?
-- [x] Whether each recipient met a trigger and each opener named something they did
 - [ ] Whether you should send 60 next week to double the replies
+- [x] Whether each recipient met a trigger and each opener named something they did
 - [ ] Whether adding a link to your offer would raise interest
 - [ ] Whether a longer first message would explain your business better
 

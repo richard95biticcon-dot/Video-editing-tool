@@ -116,18 +116,18 @@ List every conversion action in your account in a four-column table: name, 30-da
 ### Q1. Your campaign optimizes for "newsletter signup" and "purchase", both primary with no values. Signups triple; purchases stay flat. What is the most likely cause?
 - [ ] The newsletter content is weak
 - [ ] The purchase tag has stopped working
-- [ ] Automated bidding needs more time to learn
+- [ ] Automated bidding needs several more weeks to learn before purchases catch up
 - [x] Bidding is buying the cheaper of two goals it has been told are equal
 
 **Why:** With both actions primary and unvalued, the system counts them the same and pursues whichever is cheapest to produce. Move the signup to secondary.
 
 ### Q2. People who use your quote calculator buy at 9 percent; people who do not buy at 2 percent. A sale is worth $500 in gross profit and sales are too rare to bid on. How should you treat calculator use?
 - [ ] Keep it secondary, because micro conversions must never be primary
-- [x] Promote it to primary with a value of about $45, and recheck the lift each quarter
+- [x] Promote it to primary with a value of about $45
 - [ ] Promote it to primary with a value of $500
 - [ ] Remove it, since it duplicates the sale
 
-**Why:** Lift is 4.5 and the action is deliberate, so it passes. Its value is 9 percent of $500, not the full sale.
+**Why:** Lift is 4.5 and the action is deliberate, so it passes. Its value is 9 percent of $500, not the full sale, and the lift is rechecked each quarter.
 
 ### Q3. Last month the platform reported 310 leads. Your inbox holds 180 from paid search. What do you check first?
 - [x] Duplicate actions and tags that fire more than once per lead

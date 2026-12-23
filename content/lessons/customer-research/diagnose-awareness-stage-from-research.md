@@ -116,13 +116,13 @@ Export the last 50 search terms that brought visitors to your site, or pull 20 a
 
 ## Quiz
 
-### Q1. A survey respondent writes: "Our team kept missing renewals. I figured there had to be some kind of contract tracker, so I started searching." Which stage were they in when they started searching?
+### Q1. A survey respondent writes: "Our team kept missing renewals. We had a contract tracker at my last company, so I searched for contract trackers for small teams." Which stage were they in when they started searching?
 - [ ] Unaware
 - [ ] Problem aware
 - [x] Solution aware
 - [ ] Product aware
 
-**Why:** They name the problem and a type of solution but no specific product, so the first no is signal 3.
+**Why:** They name the problem and a type of solution they already know from experience, but no specific product, so the first no is signal 3.
 
 ### Q2. Your mix for a social ad channel is 41% problem aware and 36% solution aware, from 60 classified people. Where should the ad open?
 - [x] On the problem, then move quickly to the solution type

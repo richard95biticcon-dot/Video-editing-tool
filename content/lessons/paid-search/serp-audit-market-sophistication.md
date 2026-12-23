@@ -134,16 +134,16 @@ Use the ad preview tool for your single most important search and copy the headl
 **Why:** A page full of one enlarged promise is at the stage where a mechanism stands out. A bigger version of the same claim is just one more echo.
 
 ### Q2. An AI tool gives you twelve headlines. Nine restate claims your tally labelled table stakes. What is the right response?
-- [ ] Use all twelve, since the tool was trained on successful ads
-- [x] Keep at most a third as table stakes, unpinned, and redraft the rest around your open claims, feeding the tally into the prompt
+- [ ] Use all twelve, since the tool learned from ads that are already running successfully
+- [x] Keep at most a third as table stakes and redraft the rest around open claims
 - [ ] Discard AI tools for ad copy entirely
 - [ ] Pin the nine table-stake headlines so they always show
 
 **Why:** The sameness score here is 75%, well above the one-third ceiling. The tool is useful once it is told which claims are already saturated and which are open.
 
 ### Q3. After your rewrite, click rate rises by a third but conversion rate falls by half. How should you read it?
-- [x] The new claim is attracting clicks from people it does not suit, or the landing page does not back it up; fix that before calling it a win
-- [ ] A clear success, because click rate is the metric being tracked
+- [x] The claim attracts the wrong clicks, or the page does not back it up
+- [ ] A clear success, because click rate is the proving metric this lesson tracks
 - [ ] Proof that market sophistication does not apply to search
 - [ ] A reason to raise bids so more people see the ad
 

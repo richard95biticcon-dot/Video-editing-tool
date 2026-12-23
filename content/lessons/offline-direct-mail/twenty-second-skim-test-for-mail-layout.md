@@ -77,21 +77,21 @@ Emphasis works by contrast. Bold, underline and colour create a skim path only w
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lantern Street Playhouse, a 240-seat community theatre, mails 1,900 lapsed subscribers about its new season: five plays for $145 if booked by 12 September, a saving on single tickets.
+*Hypothetical business; numbers are illustrative.* Dunmore Observatory, run by a local astronomy society, mails 1,900 lapsed members about its winter programme: five guided observing nights for $145 if booked by 12 September, a saving on single-night tickets.
 
-The first draft is an elegant page from the artistic director. It opens with two paragraphs about the year the company has had. The price appears in paragraph four. Bold type is used eleven times, mostly on play titles. The photograph caption reads "Last season's company". The P.S. thanks supporters.
+The first draft is an elegant page from the society's chair. It opens with two paragraphs about the year the society has had. The price appears in paragraph four. Bold type is used eleven times, mostly on the names of planets and constellations. The photograph caption reads "The main telescope". The P.S. thanks supporters.
 
-Three volunteers from the front-of-house team take the test. All three say the offer is "the new season". None can give the deadline. Two say they would "go to the website"; one says "ring the box office, probably". That is three fails on the deadline and no clear route.
+Three neighbours who have not seen the letter take the test. All three say the offer is "the winter programme". None can give the deadline. Two say they would "go to the website"; one says "ring the office, probably". That is a vague offer, three fails on the deadline and no agreed route.
 
 The revision changes layout, not length:
 
-- **Headline:** "Five plays for $145: your seat for the whole season."
-- **Subheads:** "Book by 12 September and keep your usual seat" and "Three ways to book in two minutes".
-- **Caption:** "Subscribers choose their seats before single tickets go on sale."
-- **Emphasis:** three phrases only: the price, the date, the box office number.
-- **P.S.:** "Five plays, $145, if you book by 12 September. Call the box office, return the enclosed form, or book at the address on the form."
+- **Headline:** "Five observing nights for $145: your place at the telescope all winter."
+- **Subheads:** "Book by 12 September and choose your nights first" and "Three ways to book in two minutes".
+- **Caption:** "Members choose their nights before single tickets go on sale."
+- **Emphasis:** three phrases only: the price, the date, the booking line number.
+- **P.S.:** "Five nights, $145, if you book by 12 September. Call the booking line, return the enclosed form, or book at the address on the form."
 
-Three different volunteers take the test. All give the offer and the date; all name at least one route. The director's reflective paragraphs remain for those who read on.
+Three different testers take it. All give the offer and the date; all name at least one route. The chair's reflective paragraphs remain for those who read on.
 
 ## Common Mistakes
 
@@ -124,7 +124,7 @@ Print your current or most recent letter. With a pen, circle every emphasised ph
 **Why:** A skim path exists only when a few elements stand out from a plain page. Rationing emphasis to the offer, deadline and route keeps the path readable.
 
 ### Q3. A furniture maker's letter shows a photograph of an oak table captioned "The Ashby table". What is a better caption under the dialogue method?
-- [ ] "Our award-worthy craftsmanship"
+- [ ] "Our award-worthy craftsmanship, built by hand in our own workshop"
 - [x] "Seats eight, delivered and assembled within three weeks"
 - [ ] "Photograph taken in our showroom"
 - [ ] No caption, so the image speaks for itself

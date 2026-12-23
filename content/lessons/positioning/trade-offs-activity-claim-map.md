@@ -107,7 +107,7 @@ Take your single most-used differentiating claim. Write the four lines of the ma
 
 **Why:** There is a distinct activity but no trade-off, so a rival can match it by spending. It is worth keeping with proof, but it should not carry the position.
 
-### Q2. Which of these is a genuine refusal in Porter's sense?
+### Q2. Which of these is a genuine refusal, reflecting a real trade-off of the kind Porter describes?
 - [ ] "We never compromise on quality"
 - [ ] "We do not believe in bad service"
 - [ ] "We choose not to be average"

@@ -23,7 +23,7 @@ Every piece of personal data you hold has a cost: a field someone had to fill in
 
 ## The Baseline
 
-Ann Cavoukian developed **Privacy by Design** while serving as Ontario's privacy commissioner. Its central claim is that privacy should be built into systems from the start and be the default setting, so that a person who does nothing is still protected. She also argued against treating privacy and business goals as a trade-off, describing the aim as positive-sum.
+Ann Cavoukian developed **Privacy by Design** in the 1990s at the office of Ontario's Information and Privacy Commissioner, which she went on to lead. Its central claim is that privacy should be built into systems from the start and be the default setting, so that a person who does nothing is still protected. She also argued against treating privacy and business goals as a trade-off, describing the aim as positive-sum.
 
 The GDPR turns a similar instinct into two legal principles. **Data minimisation** says personal data should be adequate, relevant and limited to what is necessary for the purpose it is collected for. **Storage limitation** says it should be kept in identifiable form no longer than that purpose requires.
 

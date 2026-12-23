@@ -22,7 +22,7 @@ When someone asks an assistant "what is the best tool for X?", the answer is bui
 
 ## The Baseline
 
-Will Scott coined the term **barnacle SEO** for a simple move: if a large, trusted site already ranks for the search you care about, attach yourself to it, the way a barnacle rides on a ship. A small business that cannot outrank a major directory can still be found by having a strong presence on that directory.
+Will Scott coined the term **barnacle SEO** for a simple move: if a large, trusted site already ranks for the search you care about, attach yourself to it, the way a barnacle fixes itself to something far larger. A small business that cannot outrank a major directory can still be found by having a strong presence on that directory.
 
 The idea was a workaround for weak domains in classic search. It treated third-party sites as extra places to rank.
 

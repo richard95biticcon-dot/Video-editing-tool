@@ -11,7 +11,7 @@ objectives:
   - "Run the surprise test on each pairing of a data source and a use"
   - "Sort data uses into expected, explain first, and do not do, and act on each group"
 builds_on:
-  - "Seth Godin — Permission Marketing: permission is a privilege that makes messages anticipated, personal and relevant"
+  - "Seth Godin — Permission Marketing: permission makes messages anticipated, personal and relevant, and the customer can withdraw it at any time"
   - "Helen Nissenbaum — Privacy in Context: contextual integrity, the idea that an information flow should match the norms of the context it came from"
 tags: ["privacy", "permission", "customer-data", "contextual-integrity", "trust"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ People do not hand you data in general. They hand you a piece of information for
 
 ## The Baseline
 
-Seth Godin's *Permission Marketing* argues that attention you have been invited to use is worth far more than attention you interrupt. He describes permission-based messages as anticipated, personal and relevant, and he treats permission as a privilege the customer can take back, not a right the marketer owns. An email address in your database is not permission. An expectation of hearing from you is.
+Seth Godin's *Permission Marketing* argues that attention you have been invited to use is worth far more than attention you interrupt. He describes permission-based messages as anticipated, personal and relevant, and he stresses that the customer can cancel permission at any time. In his later writing he calls it a privilege, not a right. An email address in your database is not permission. An expectation of hearing from you is.
 
 Helen Nissenbaum, a privacy scholar, supplies the missing half in *Privacy in Context*. Her theory of **contextual integrity** says privacy is not about secret versus public. Every setting carries norms about how information should move. You tell a doctor things you would not tell an employer, and the same fact becomes a violation when it travels from one to the other. A flow of information is appropriate when it matches the norms of the context in which the information was shared.
 

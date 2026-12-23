@@ -5,13 +5,13 @@ track: "legends-direct-response"
 module: 2
 order: 3
 level: "beginner"
-summary: "Break the most imitated story ad into its beats, add the proof beat modern viewers need, and write an honest version for video, a creator post or email."
+summary: "Break one of the most imitated story ads into its beats, add the proof beat modern viewers need, and write an honest version for video, a creator post or email."
 objectives:
   - "Identify the doubt, reveal, how-it-happened and offer beats in any story-led ad"
   - "Write a five-beat story script that includes checkable proof"
   - "Apply the honesty line that separates a real customer story from a labelled illustration"
 builds_on:
-  - "John Caples — the 1926 U.S. School of Music advertisement, They Laughed When I Sat Down at the Piano"
+  - "John Caples — the mid-1920s U.S. School of Music advertisement, They Laughed When I Sat Down at the Piano"
 tags: ["caples", "storytelling", "story-ad", "short-video", "testimonials", "honesty"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A story ad sells by letting the reader live through the result before hearing ab
 
 ## The Baseline
 
-In 1926 John Caples, then a young copywriter, wrote an advertisement for the U.S. School of Music, which taught instruments by correspondence. Its headline is the title of this lesson.
+In the mid-1920s John Caples, then a young copywriter, wrote an advertisement for the U.S. School of Music, which taught instruments by correspondence. Its headline is the title of this lesson.
 
 The ad is told in the first person. The narrator sits down at a piano at a social gathering. The other guests expect a joke, because they know he cannot play. He plays well, the room is stunned, and his friends want to know how he learned. He explains that he taught himself at home through the school's lessons, without a private teacher. The ad then turns to the reader and invites them to send for information about the course.
 
@@ -46,7 +46,7 @@ The first three plus the offer are the original's four beats. The fourth row is 
 
 ### 2. The proof beat
 
-The original's narrator has no name and no evidence, and the ad did not need them to hold a reader's attention. A viewer today has seen invented transformations and assumes yours may be one. So between the method and the offer, insert one item that can be verified: the real person on camera, dated footage or photos, a number with its time frame, or a named third party. Add what is typical, too. If this customer's result is better than most, say so.
+The original's narrator is a character in a dramatised scene, not an identified customer, and the story carries no evidence. The ad did not need any to hold a reader's attention. A viewer today has seen invented transformations and assumes yours may be one. So between the method and the offer, insert one item that can be verified: the real person on camera, dated footage or photos, a number with its time frame, or a named third party. Add what is typical, too. If this customer's result is better than most, say so.
 
 ### 3. The honesty line
 

@@ -28,7 +28,7 @@ She describes the failure on each side. A product in a clear category with no tr
 
 ## The Upgrade
 
-That advice was written for trends a few early movers could claim. The current situation is different: one label, AI, has been attached to nearly every product in nearly every category. That changes what a trend does. **A trend every rival claims is a point of parity, not a difference.** Mentioning it may be necessary so you do not look behind, but it cannot be the reason to choose you, and it does not belong in your headline.
+That advice matters more when a trend is everywhere. One label, AI, is now attached to a great many products across most categories. That changes what a trend does. **A trend every rival claims is a point of parity, not a difference.** Mentioning it may be necessary so you do not look behind, but it cannot be the reason to choose you, and it does not belong in your headline.
 
 So the question is no longer "is there a trend we can mention?" It is "does this trend do any work for us?" Three checks answer it.
 

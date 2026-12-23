@@ -114,9 +114,9 @@ Draw the five-column ladder for your own pipeline: stage, close probability, val
 ## Quiz
 
 ### Q1. Your sales average 6 a month and take 90 days to close. Opportunities average 40 a month and are known in 10 days. Which stage should bidding optimize toward?
-- [ ] Sales, because they are the only real outcome
+- [ ] Sales, because a closed deal is the only outcome that truly counts
 - [ ] Form fills, because they have the most volume
-- [x] Opportunities, the deepest stage passing both volume and delay tests
+- [x] Opportunities, the deepest stage that passes both tests
 - [ ] All stages equally, so nothing is lost
 
 **Why:** Sales fail on both volume and delay. Opportunities are the deepest stage with enough events arriving fast enough to guide bids.

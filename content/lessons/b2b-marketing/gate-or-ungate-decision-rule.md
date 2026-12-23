@@ -48,7 +48,7 @@ Only the third row produces sales leads. That single line ends most of the argum
 
 ### The measurement that keeps the form off
 
-Replace download counts with two measures:
+Replace download counts with two measures. A **target account** is a company on your named list of best-fit prospects; a **hand-raiser** is someone who asks to talk or to buy.
 
 ```text
 1. Target-account consumption (monthly)
@@ -107,22 +107,22 @@ Make a three-column table: asset, job (create, personal or conversation), decisi
 ### Q1. Your team spent two months on an original industry survey report. The sales lead wants it gated because it is your best asset. What does the rule say?
 - [ ] Gate it, since high-value content justifies a form
 - [x] Leave it open, because its job is to create demand among future buyers
-- [ ] Gate it for the first month, then open it
+- [ ] Gate it for the first month to collect leads while interest is highest, then open it
 - [ ] Gate it only for visitors from target accounts
 
 **Why:** The decision follows the asset's job, not its production cost. A research report exists to shift thinking widely, and a form shrinks the audience it was built to reach.
 
 ### Q2. A logistics software firm offers a "shipping cost benchmark" that compares a visitor's entered figures against peers and emails a custom report. Is a form acceptable?
 - [ ] No, all forms reduce reach and should be removed
-- [ ] Yes, and everyone who completes it should be called by sales that week
+- [ ] Yes, and everyone who completes it should be called by a sales rep that same week
 - [ ] Only if the form has at least eight qualifying fields
-- [x] Yes, because details are needed to deliver a personal result, provided the form says what happens next and users are not called cold
+- [x] Yes, if the form says what happens next and users are not called cold
 
 **Why:** The asset returns something personal and passes the delivery, fairness and honesty tests. It earns the form, but the people who use it are audience, not sales leads.
 
 ### Q3. Six months after ungating, target-account consumption has tripled but demo requests are unchanged. What should you do first?
 - [ ] Restore the forms to recover lead volume
-- [ ] Conclude that content does not influence buyers
+- [ ] Conclude that open content does not influence buyers in your market
 - [x] Rework the content's argument and its next-step offer
 - [ ] Stop measuring target-account consumption
 

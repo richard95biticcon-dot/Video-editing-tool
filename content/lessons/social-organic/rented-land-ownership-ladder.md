@@ -46,7 +46,7 @@ Next, add two measurements.
 
 **Owned ratio** = email subscribers ÷ total followers on your primary platform. It answers one question: if the account disappeared tomorrow, what fraction of this audience could you still reach?
 
-**Step-up rate** = people on a rung ÷ people on the rung below it. Calculate it for each pair.
+**Step-up rate** = people on a rung ÷ people on the rung below it. Calculate it for each pair. Where a rung is empty, measure against the next rung down.
 
 Then apply the decision rule, in order:
 
@@ -75,9 +75,9 @@ Promote one rung at a time for 30 days. Two invitations in the same week split a
 | Followers | 18,400 |
 | Broadcast channel members | 0 |
 | Email subscribers | 520 |
-| Customers, last 12 months | 610 |
+| Customers, last 12 months | 140 |
 
-Owned ratio: 520 ÷ 18,400, just under 3%. The dependence check shows 17 of the last 20 first-time buyers came from Instagram.
+Owned ratio: 520 ÷ 18,400, just under 3%. With rung 2 empty, the follower-to-email step-up rate is the same figure, and email to customer is 140 ÷ 520, about 27%. The dependence check shows 17 of the last 20 first-time buyers came from Instagram.
 
 Email capture exists, and the owner has put a newsletter invitation in the bio for two months with little effect. Rule 3 applies: the step from follower to email is too large. Fernway opens a broadcast channel called "Restock alerts" that announces new cuttings a day before they go public. Each week one message in the channel invites members to the email list for a monthly care guide matched to the plants on sale.
 
@@ -97,25 +97,25 @@ Open a blank note and fill in the four counts for your primary platform. Calcula
 ## Quiz
 
 ### Q1. An account has 9,000 followers, no platform-native subscribers and 1,400 email subscribers, yet only a handful of those subscribers have ever bought. What does the decision rule point to?
-- [ ] Open a broadcast channel to create a rung 2
+- [ ] Open a broadcast channel so that followers have a rung 2 to step onto
 - [ ] Post more often to grow the follower count
-- [ ] Promote the email list harder in every post
-- [x] Work on the email sequence and the offer, because the owned ratio is healthy and the step to customer is the weak one
+- [ ] Promote the email list harder in every post and on the profile
+- [x] Work on the email sequence and the offer
 
 **Why:** The ratio is above the working target, so more signups are not the constraint. The weakest step-up rate is from subscriber to customer, which is fixed after the signup, not before it.
 
 ### Q2. A creator says her 6,000 platform newsletter subscribers mean she no longer depends on the platform. What is the flaw?
-- [x] She cannot export or contact those people outside the platform, so the feature and the audience can still be withdrawn
-- [ ] Platform newsletters always reach fewer people than ordinary posts
+- [x] She cannot export those subscribers, so the platform can still take them away
+- [ ] Platform newsletters always reach fewer people than ordinary posts do, so the 6,000 is overstated
 - [ ] Newsletter subscribers never become email subscribers
 - [ ] Six thousand is too small a number to count
 
 **Why:** Rung 2 improves reach but remains rented. Ownership starts when you hold contact details with consent and can move them elsewhere.
 
 ### Q3. Your owned ratio fell from 8% to 5% in a month in which one post reached far beyond your usual audience. What is the sensible reading?
-- [ ] Your email invitations have stopped working and need replacing
+- [ ] Your email invitations have stopped working and need replacing with a new offer this month
 - [ ] You should remove the new followers who did not subscribe
-- [x] New followers arrived faster than you invited them up the ladder, so check absolute subscriber growth and aim invitations at the newcomers
+- [x] Followers grew faster than the list, so check subscriber growth and invite the newcomers
 - [ ] The ratio is broken and should be dropped as a measure
 
 **Why:** A surge of followers lowers the ratio even when the list is growing. The trend and the raw subscriber count together show whether the newcomers are being invited to climb.

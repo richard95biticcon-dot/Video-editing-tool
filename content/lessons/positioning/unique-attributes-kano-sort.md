@@ -23,7 +23,7 @@ Being the only one with a feature is not the same as having a feature buyers cho
 
 ## The Baseline
 
-In *Obviously Awesome*, April Dunford makes unique attributes the second component of a position. Once you know what best-fit customers would use instead of you, you list the features and capabilities you have that those alternatives do not. Two disciplines matter. The list is made of **facts**, not benefits: "appointment reminders sent by text with a one-tap reschedule link", not "reduces no-shows". And uniqueness is judged against the real alternatives, which may be a paper diary or a general tool, not the rival you find most irritating.
+In *Obviously Awesome*, April Dunford makes unique attributes the second component of a position. Once you know what best-fit customers would use instead of you, you list the features and capabilities you have that those alternatives do not. Two disciplines matter. The list is made of **facts**, not benefits. To illustrate with our own example: "appointment reminders sent by text with a one-tap reschedule link", not "reduces no-shows". And uniqueness is judged against the real alternatives, which may be a paper diary or a general tool, not the rival you find most irritating.
 
 Noriaki Kano's model, from quality management, sorts attributes by how they affect satisfaction:
 

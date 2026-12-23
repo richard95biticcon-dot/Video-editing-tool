@@ -28,7 +28,7 @@ Two ideas meet here.
 
 **Triggers.** In *Contagious*, Jonah Berger argues that people talk about whatever is on their mind, and that the surroundings decide what is on their mind. A product linked to something people meet often gets recalled often. His research with Eric Schwartz looked at word of mouth across many products and found that those cued more by the everyday environment were talked about more, and kept being talked about, while being interesting helped mainly in the short term.
 
-**Referral orchestration.** Dean Jackson, who teaches marketing largely to real-estate agents, points out that a referral needs three things to happen in a row. Your client has to notice that a conversation is about your kind of problem, think of you at that moment, and then make the introduction. Miss any one and nothing happens.
+**Referral orchestration.** Dean Jackson, a marketing teacher whose referral ideas grew out of his work with real-estate agents, points out that a referral needs three things to happen in a row. Your client has to notice that a conversation is about your kind of problem, think of you at that moment, and then make the introduction. Miss any one and nothing happens.
 
 ## The Upgrade
 

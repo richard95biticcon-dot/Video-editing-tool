@@ -27,7 +27,7 @@ In *Blue Ocean Strategy*, W. Chan Kim and Renée Mauborgne introduce the **strat
 To redraw your own curve they offer the **four actions framework**:
 
 - **Eliminate** factors the industry takes for granted that buyers no longer value.
-- **Reduce** factors that are delivered well beyond what buyers need.
+- **Reduce** factors well below the industry's standard, where rivals have over-delivered beyond what buyers need.
 - **Raise** factors well above the industry's standard.
 - **Create** factors the industry has never offered.
 

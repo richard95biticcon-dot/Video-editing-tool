@@ -43,7 +43,7 @@ Non-brand return = (total conversion value - brand conversion value)
                    / (total cost - brand cost)
 ```
 
-**Rule:** if the non-brand return is below your break-even, the campaign is being carried by demand you already owned. Add a brand exclusion, serve brand from its own Search campaign, and judge Performance Max on what remains.
+**Rule:** if the non-brand return is below your break-even, or brand supplies more than about a third of the conversion value, the headline figure is leaning on demand you already owned. Add a brand exclusion, serve brand from its own Search campaign, and judge Performance Max on what remains.
 
 ### Question 3: Which products get no coverage?
 
@@ -108,10 +108,10 @@ Export last month's search terms from one Performance Max campaign. Filter for y
 ## Quiz
 
 ### Q1. A campaign reports a return of 6.0. Brand terms account for $30,000 of its $48,000 conversion value and $1,000 of its $8,000 cost. Break-even is 3.0. What does the scorecard say?
-- [ ] The campaign is strong and deserves more budget
+- [ ] The campaign is strong at twice break-even and deserves more budget
 - [ ] The campaign should be paused immediately
 - [ ] Brand terms should be added as search themes
-- [x] Non-brand return is about 2.6, below break-even, so exclude brand and reassess
+- [x] Non-brand return is about 2.6, so exclude brand and reassess
 
 **Why:** $18,000 divided by $7,000 is roughly 2.6. The headline figure was produced mostly by people already searching for the brand.
 
@@ -124,9 +124,9 @@ Export last month's search terms from one Performance Max campaign. Filter for y
 **Why:** The rule is triggered. Where no direct channel control is offered, the available levers are exclusions, assets, structure and targets.
 
 ### Q3. Forty percent of your in-stock products had almost no impressions last month. What is the best first move?
-- [ ] Remove them from the feed, since buyers are not interested
+- [ ] Remove them from the feed, since a month without impressions shows buyers are not interested
 - [ ] Raise the campaign budget and wait
-- [x] Check their feed data, then move them into their own campaign or asset group with a looser target
+- [x] Check their feed data, then give them their own campaign or asset group
 - [ ] Lower prices on all of them
 
 **Why:** Starved products have not been tested by buyers at all, so the fix is clean data and a structure that gives them exposure.

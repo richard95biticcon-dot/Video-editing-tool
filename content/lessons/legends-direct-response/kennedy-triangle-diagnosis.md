@@ -24,7 +24,7 @@ A campaign that underperforms has one of three faults: it is aimed at the wrong 
 
 Dan Kennedy's Magnetic Marketing rests on a triangle with three corners. **Market** is who you are trying to reach. **Message** is what you say and offer to them. **Media** is how the message gets there: mail, email, search, social, a stage, a phone call. His claim is that results need all three to match. A strong message sent to people who do not have the problem fails. A well-chosen market reached through a channel they ignore fails. Any one mismatch wastes the money spent on the other two.
 
-Kennedy also insists the corners are not equal in the order you think about them. You begin with who, not with the medium that happens to be fashionable. Businesses that start by asking which platform they should be on have, in his view, started at the wrong corner.
+Kennedy presents the three as interdependent: none works without the other two. People who teach the triangle commonly add an order of thought: begin with who, not with the medium that happens to be fashionable. On that reading, a business that starts by asking which platform it should be on has started at the wrong corner.
 
 ## The Upgrade
 

@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A page earns its ranking by giving a searcher something the other results do not. For years the industry treated that as a length contest. Now that a competent summary of any topic costs nothing to generate, a summary is the floor. What counts is what you add that was not already on the first page.
+Searchers pick, and writers link to, the result that gives them something the others do not. For years the industry treated that as a length contest. Now that a competent summary of any topic costs nothing to generate, a summary is the floor. What counts is what you add that was not already on the first page.
 
 ## The Baseline
 
-Rand Fishkin introduced the phrase 10x content while he was at Moz. His argument was that "good, unique content" had become too low a bar, because results pages were already full of good, unique content. To win a competitive query you should study the best page currently ranking and aim to publish something ten times better.
+Rand Fishkin introduced the phrase 10x content while he was at Moz. His argument was that content which was merely good and unique had become too low a bar, because results pages were already full of it. To win a competitive query you should study the best page currently ranking and aim to publish something ten times better.
 
 It was a real correction: it moved the comparison away from your own previous work and onto the result a searcher would otherwise click.
 
@@ -94,7 +94,7 @@ Take your next unpublished draft, or your most important existing page. Score it
 ## Quiz
 
 ### Q1. Your draft is twice as long as the top result and covers every sub-topic the top ten mention. It scores 0 on all five contribution types. What is the right call?
-- [ ] Publish, because it is clearly the most comprehensive page
+- [ ] Publish, because it is clearly the most comprehensive page on the topic
 - [ ] Add 500 more words to be safe
 - [ ] Publish and add contributions if it fails to rank
 - [x] Hold it until at least two contribution types are substantive
@@ -110,7 +110,7 @@ Take your next unpublished draft, or your most important existing page. Score it
 **Why:** Data you already hold, reported with method and sample size, is original and honest; borrowed, guessed or generated numbers are neither.
 
 ### Q3. After you delete the contributions from a draft, the page reads almost exactly as it did before. What does that tell you?
-- [ ] The page is well structured
+- [ ] The page is well structured, since it holds together without the extra material
 - [ ] The page has too many contributions
 - [x] The contributions were decoration and the page is still a summary
 - [ ] The page should be made longer

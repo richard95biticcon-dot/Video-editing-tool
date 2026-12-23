@@ -80,13 +80,13 @@ If it fails, we will conclude: ______
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairtime sells scheduling software to dental clinics. Its head of growth reads a newsletter claiming that making an annual plan the pre-selected option on a pricing page reliably increases annual sign-ups by a large margin.
+*Hypothetical business; numbers are illustrative.* The Pass is a paid weekly briefing for independent restaurant owners, sold by monthly or annual subscription. Its publisher reads a marketing blog claiming that making an annual plan the pre-selected option on a pricing page reliably increases annual sign-ups by a large margin.
 
-**Grading.** The newsletter cites no study, so the specific claim is rung 4. The principle behind it, that defaults shift choices, sits much higher: it has been found in many field settings and pooled analyses. So the principle is a strong hypothesis, while the promised size is unsupported. Conditions matter too: clinic managers often need an owner's approval for a yearly commitment, which could blunt the effect or produce regret.
+**Grading.** The blog cites no study, so the specific claim is rung 4. The principle behind it, that defaults shift choices, sits much higher: it has been found in many field settings and pooled analyses. So the principle is a strong hypothesis, while the promised size is unsupported. Conditions matter too: a restaurant owner may hesitate over a yearly charge in a slow month, which could blunt the effect or produce regret.
 
 **The plan.**
 
-- Behavior: a clinic manager starting a paid plan chooses annual billing at checkout.
+- Behavior: a restaurant owner starting a paid subscription chooses annual billing at checkout.
 - Barrier: monthly is currently pre-selected, and the annual saving is shown in small text.
 - Mechanism: the pre-selected option is read as the recommended one and takes less effort.
 - Expected direction: annual share of new paid sign-ups rises.
@@ -94,7 +94,7 @@ If it fails, we will conclude: ______
 - Guardrail: refund requests within 30 days on annual plans, currently 3%. Stop if it exceeds 6%.
 - Sample: all new checkouts for six weeks, split evenly at random.
 
-**The result.** Annual share rises to 27%, well short of what the newsletter implied but above the threshold. Refund requests on annual plans reach 5%, close to the stop level, and several mention not noticing the billing period. The team keeps the default, adds a plain line above the pay button stating the total charged today and the renewal date, and re-runs the guardrail check for another month.
+**The result.** Annual share rises to 27%, well short of what the blog implied but above the threshold. Refund requests on annual plans reach 5%, close to the stop level, and several mention not noticing the billing period. The team keeps the default, adds a plain line above the pay button stating the total charged today and the renewal date, and re-runs the guardrail check for another month.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Take one behavioral claim your marketing currently leans on. Trace it one step b
 ### Q1. A consultant says a specific wording trick doubles sign-ups, citing a story from a bestselling book. How should you treat it?
 - [ ] As proven, because the book is widely read
 - [x] As a rung 4 idea to trace to its source and test cheaply before relying on it
-- [ ] As false, because popular books are unreliable
+- [ ] As false, because stories in popular books are unreliable and should be ignored by default
 - [ ] As rung 1, because many marketers repeat it
 
 **Why:** An anecdote from a popular book is the lowest rung. It may be true, but it earns a cheap test, not a rebuild.

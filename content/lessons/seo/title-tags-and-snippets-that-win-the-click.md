@@ -117,16 +117,16 @@ Export your Search Console page data for the last three months, sort by impressi
 
 ### Q2. You rewrote a title. In the next matching period CTR rose from 3 percent to 6 percent and average position moved from 6.3 to 3.1. What can you conclude?
 - [ ] The new title doubled CTR
-- [ ] The new title caused the ranking improvement
+- [ ] The new title caused both the ranking improvement and the higher CTR
 - [ ] The test failed and the title should be reverted
-- [x] The result is inconclusive, because the position change alone would raise CTR
+- [x] Nothing yet: the position change alone would raise CTR
 
 **Why:** CTR rises with position, so a fair comparison needs roughly the same position in both periods.
 
 ### Q3. Which title best applies the four-part formula for a page that genuinely contains a downloadable checklist reviewed by a chartered surveyor?
-- [ ] Home | Harrow Surveys | Surveys, Surveyors, Survey Costs, Survey Checklist
+- [ ] Home | Brackley Surveys | Surveys, Surveyors, Survey Costs, Survey Checklist
 - [ ] You Won't Believe What Surveyors Find in Old Houses
-- [x] House Survey Checklist: 42 Points Reviewed by a Chartered Surveyor | Harrow
+- [x] House Survey Checklist: 42 Points Reviewed by a Chartered Surveyor | Brackley
 - [ ] Our Guide to Everything You Need to Know About Surveys
 
 **Why:** It leads with the keyword, states a specific benefit and a true differentiator, and ends with the brand, without stuffing or baiting.

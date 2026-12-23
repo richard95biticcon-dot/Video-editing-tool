@@ -11,7 +11,7 @@ objectives:
   - "Describe reverse, breakaway and hostile positioning and the risk each one carries"
   - "Select an escape route based on what your best-fit buyers are over-served by"
 builds_on:
-  - "Youngme Moon — Different: Escaping the Competitive Herd: competitive benchmarking breeds sameness; reverse, breakaway and hostile positioning"
+  - "Youngme Moon — Different: Escaping the Competitive Herd: competitive benchmarking breeds sameness; reverse, breakaway and hostile brands"
 tags: ["positioning", "differentiation", "competitive-herd", "swap-test", "ai-sameness"]
 updated: "2026-12"
 ---
@@ -22,13 +22,13 @@ Watching competitors closely makes you resemble them. Each sensible, defensible 
 
 ## The Baseline
 
-In *Different: Escaping the Competitive Herd*, Youngme Moon argues that the habit of benchmarking is the cause of sameness. When companies measure themselves against each other, they shore up their weak points until every product scores acceptably on everything and none stands out. Categories pile on features, and buyers stop being able to tell brands apart.
+In *Different: Escaping the Competitive Herd*, Youngme Moon argues that the habit of benchmarking is a root cause of sameness. When companies measure themselves against each other, they shore up their weak points until every product scores acceptably on everything and none stands out. Categories pile on features, and buyers stop being able to tell brands apart.
 
-She describes three kinds of brand that break the pattern:
+She describes three kinds of brand that break the pattern. She calls them reverse, breakaway and hostile brands; this lesson calls the moves behind them reverse, breakaway and hostile positioning.
 
-- **Reverse positioning.** Take away benefits the category treats as standard, and add something unexpected in their place. The product says no where others say yes.
-- **Breakaway positioning.** Present the product through the frame of a different category, so buyers bring a different set of expectations to it.
-- **Hostile positioning.** Refuse to court everyone. The brand states its terms openly, accepts that some people will dislike it, and earns loyalty from those who stay.
+- **Reverse brands.** Take away benefits the category treats as standard, and add something unexpected in their place. The product says no where others say yes.
+- **Breakaway brands.** Present the product through the frame of a different category, so buyers bring a different set of expectations to it.
+- **Hostile brands.** Refuse to court everyone. The brand states its terms openly, accepts that some people will dislike it, and earns loyalty from those who stay.
 
 Her account is descriptive. It explains what different looks like, and stops short of a procedure for getting there.
 
@@ -54,7 +54,7 @@ These bands are working thresholds, not research findings. Repeat the test with 
 
 ### Why the herd is tighter now
 
-AI writing tools produce the most typical phrasing for a category, because typical is what they are built to predict. When you and your rivals all draft from the same kind of tool, everyone lands on the same handful of safe phrases. So run the swap test on anything AI-assisted before it ships, and feed drafts with specifics a model could not guess: your numbers, your refusals, your customers' own words.
+AI writing tools tend to produce the most typical phrasing for a category, because they are trained to predict likely wording. When you and your rivals all draft from the same kind of tool, everyone lands on the same handful of safe phrases. So run the swap test on anything AI-assisted before it ships, and feed drafts with specifics a model could not guess: your numbers, your refusals, your customers' own words.
 
 ### Choose it: the over-served rubric
 

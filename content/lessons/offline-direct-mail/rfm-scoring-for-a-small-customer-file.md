@@ -80,7 +80,7 @@ Watch two warning signs in the top cells: the response rate falling from one mai
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marrowbone Pet Supply is an independent shop with 1,800 loyalty-card customers. Most buy food roughly every six weeks, so recency scores are 3 for the last 60 days, 2 for 61 to 180 days, and 1 beyond that. A mailing costs $0.80 a piece and an average redeemed visit leaves $32 in margin, which sets break-even at 2.5 percent.
+*Hypothetical business; numbers are illustrative.* Marrowbone Pet Supply is an independent shop with 1,800 loyalty-card customers. Most buy food roughly every six weeks, so recency scores are 3 for the last 45 days (one cycle), 2 for 46 to 90 days, and 1 beyond that. A mailing costs $0.80 a piece and an average redeemed visit leaves $32 in margin, which sets break-even at 2.5 percent.
 
 The first scored mailing goes to all R-3 and R-2 customers. After merging thin cells, the ranking looks like this:
 
@@ -95,9 +95,9 @@ The first scored mailing goes to all R-3 and R-2 customers. After merging thin c
 
 The line falls after 2-2-x. Averaged together, all six groups return 6.2 percent, which would have suggested mailing everyone; the per-cell view shows 270 pieces losing money.
 
-The held cell is not abandoned. Those one-time buyers from a few months ago get a different, cheaper treatment later: a single win-back postcard, tested on its own.
+The held cell is not abandoned. Those one-time buyers from two or three months ago get a different, cheaper treatment later: a single win-back postcard, tested on its own.
 
-For the 210 top customers the owner sets a cap of one promotional mailing per quarter, and uses the second slot for a handwritten-style note announcing a customer evening with nothing to redeem.
+For the 210 top customers the owner sets a cap of one promotional mailing per quarter, and sends them one further piece that quarter which asks for nothing: a short note, signed by the owner, announcing a customer evening.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Export your customer file with last purchase date, purchase count and total spen
 
 ## Quiz
 
-### Q1. Your ranked cells return 11%, 7%, 4%, 2.1% and 0.9%. Break-even is 2.5% and the average across all five is 4.6%. Which cells go in the next mailing?
+### Q1. Your ranked cells return 11%, 7%, 4%, 2.1% and 0.9%. Break-even is 2.5% and the simple average of the five is 5%. Which cells go in the next mailing?
 - [ ] All five, because the average is well above break-even
 - [x] The top three, because the fourth and fifth each fall below break-even
 - [ ] The top four, because 2.1% is close enough
@@ -131,7 +131,7 @@ Export your customer file with last purchase date, purchase count and total spen
 
 ### Q3. Your file has 900 customers and several of your 27 cells contain fewer than 15 people. What should you do?
 - [x] Merge thin cells on the monetary digit first, keeping recency levels separate
-- [ ] Switch to five levels per measure for finer detail
+- [ ] Switch to five levels per measure so each customer is described in finer detail
 - [ ] Drop the thin cells from all future mailings
 - [ ] Merge all recency levels so every cell is large enough
 

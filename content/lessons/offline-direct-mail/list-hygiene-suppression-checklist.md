@@ -137,7 +137,7 @@ Open a spreadsheet and create six tabs named for the six suppression groups in t
 
 **Why:** A rising return share from one source means the file is decaying or being collected badly. Removing returns hides the trend; fixing capture and updating stops it.
 
-### Q3. A gym is mailing a "first month free for new members" offer to a rented list of local residents. Which suppression matters most for avoiding complaints?
+### Q3. A climbing centre is mailing a "first month free for new members" offer to a rented list of local residents. Which suppression matters most for avoiding complaints?
 - [x] Current members, who would receive an offer they cannot use
 - [ ] Households more than five miles away
 - [ ] People who joined the rented list most recently

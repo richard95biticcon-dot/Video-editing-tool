@@ -70,7 +70,7 @@ A codebook is a one-page list of your buckets, each with a definition, a rule fo
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Leash sells an online dog-training membership and has a list of 6,400. Its survey gets 412 responses, 96 of them from past or current members.
+*Hypothetical business; numbers are illustrative.* Steady Leash runs in-person dog-training classes in three towns and has an email list of 6,400. Its survey gets 412 responses, 96 of them from past or current paying clients.
 
 The first agreement check fails: the two coders match on 37 of 50. Most disagreements are answers about dogs lunging at other dogs while on the lead, which one coder called pulling and the other reactivity. The codebook gains a rule (if another dog or person is the cause, code reactivity) and the second check reaches 44 of 50.
 
@@ -84,7 +84,7 @@ The first agreement check fails: the two coders match on 37 of 50. Most disagree
 
 A plain count says puppy basics is the market. The split says almost half of responding buyers (46 of 96) are in reactivity, a bucket that ranks third by volume. The tried marker agrees: most reactivity answers mention a paid trainer or a class that did not help, while most puppy answers mention videos.
 
-Steady Leash rebuilds its sales page around reactive dogs and keeps puppy topics for free videos that grow the list.
+Steady Leash builds its next class and its booking page around reactive dogs, and keeps puppy topics for free videos that grow the list.
 
 ## Common Mistakes
 
@@ -101,7 +101,7 @@ Draft your two survey questions and the buyer marker, then write the first versi
 ## Quiz
 
 ### Q1. A bucket holds 40 percent of all responses but has a buyer index of 0.4. How should you use it?
-- [ ] Build your flagship offer around it because it is the biggest
+- [ ] Build your flagship offer around it, because the biggest bucket has the most potential buyers
 - [ ] Delete it from the analysis as irrelevant
 - [x] Use it for free content and list growth, and base offers on buyer-heavy buckets
 - [ ] Merge it with the next bucket to raise the index
@@ -116,10 +116,10 @@ Draft your two survey questions and the buyer marker, then write the first versi
 
 **Why:** Low agreement means the codebook is ambiguous. Fixing the definitions is the only way the final counts will mean the same thing to everyone.
 
-### Q3. Why add the question about what respondents have already tried?
-- [ ] It makes the survey feel more personal
-- [ ] It lengthens answers, which raises their weight
-- [ ] It replaces the need to split buyers from non-buyers
-- [x] Past effort and spending are evidence of real demand, unlike a stated problem alone
+### Q3. Two buckets have similar buyer indexes. In one, most answers are marked tried-paid; in the other, most are tried-nothing. Which should get your next offer?
+- [ ] The tried-nothing bucket, because those people have no solution yet and so the need is greatest
+- [ ] Either one, since the buyer index is the only number that matters
+- [ ] Neither, until a second survey confirms the split
+- [x] The tried-paid bucket, because past spending on the problem shows real demand
 
-**Why:** Describing a problem is cheap. Having paid or worked to solve it is behavior, and behavior is stronger evidence than a claim.
+**Why:** Describing a problem is cheap. Having paid to solve it is behavior, and behavior is stronger evidence than a claim.

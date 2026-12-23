@@ -107,8 +107,8 @@ Pick your highest-spend campaign. Write yes or no against each of the four readi
 
 ### Q1. A campaign has trusted tracking, conversion-based bidding, solid negative lists and 9 conversions a month. Should it move to broad match?
 - [ ] Yes, three out of four conditions is enough
-- [ ] Yes, because broad match will raise the conversion count
-- [x] No, keep exact and phrase until there is enough conversion volume for the bidding system to learn from
+- [ ] Yes, because broad match will raise the conversion count to the floor
+- [x] No, keep exact and phrase until conversion volume is high enough
 - [ ] No, broad match should never be used by any advertiser
 
 **Why:** The rule requires all four. With too few conversions the bidding system cannot tell good broad matches from poor ones, so you pay to explore without a guide.

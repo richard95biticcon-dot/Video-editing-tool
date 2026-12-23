@@ -130,7 +130,7 @@ Pick the one change you have been debating for your largest campaign. Copy the e
 - [ ] One experiment covering both, to save time
 - [x] Two separate experiments, one after the other, each with its own brief
 - [ ] No experiment; compare the following month with the previous one
-- [ ] Launch both and judge by whichever metric improves
+- [ ] Launch both together and judge the pair by whichever metric has improved most
 
 **Why:** Two changes in one test cannot be separated. Each needs its own split and its own primary metric.
 

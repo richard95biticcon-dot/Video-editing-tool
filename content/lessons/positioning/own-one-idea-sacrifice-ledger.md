@@ -19,13 +19,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A buyer's memory has room for about one thing per company. If you do not choose that thing, the buyer files you under "another one of those" and forgets you. Choosing it has a price: every idea you decline to stand for is revenue you accept losing. Focus that costs nothing is only a slogan.
+Buyers tend to remember about one thing per company. If you do not choose that thing, the buyer files you under "another one of those" and forgets you. Choosing it has a price: every idea you decline to stand for is revenue you accept losing. Focus that costs nothing is only a slogan.
 
 ## The Baseline
 
 In *The 22 Immutable Laws of Marketing*, Al Ries and Jack Trout set out two laws that belong together.
 
-The **law of focus** says the strongest position a company can hold is a single word or simple idea in the prospect's mind. The best ideas are plain and benefit-shaped, not clever. They add a warning: you cannot take an idea a competitor already owns, and trying usually reinforces the competitor.
+The **law of focus** says the strongest position a company can hold is a single word or simple idea in the prospect's mind. The best ideas are plain and benefit-shaped, not clever. They add a warning, developed in the neighbouring law of exclusivity: you cannot take an idea a competitor already owns, and trying usually reinforces the competitor.
 
 The **law of sacrifice** says you must give something up to get something. They name three things to give up: the breadth of your product line, the breadth of your target market, and the urge to keep changing direction. A full line aimed at everybody stands for nothing in particular.
 
@@ -61,7 +61,7 @@ Two rules make the ledger honest. If the total is zero, you have not chosen an i
 
 ### 3. The association score
 
-Ask the same unaided question every quarter, of roughly 20 customers and 20 prospects, and record the share who name you. Never prompt with your name; prompted recognition flatters you. If the share does not move after two rounds, check the ledger first. Most stalled ideas trace back to sacrifices that were written down and never carried out.
+Ask the same unaided question every quarter, of roughly 20 customers and 20 prospects, and record the share who name you. Never prompt with your name; prompted recognition flatters you. If the share does not move after two rounds, check the ledger first. A common cause of a stalled idea is a sacrifice that was written down and never carried out.
 
 ## How to Apply It
 
@@ -126,4 +126,4 @@ Write your three candidate ideas on a page. Send the unaided question for each t
 - [ ] Whether the sample should be reduced to customers only
 - [x] Whether the sacrifices in the ledger were carried out
 
-**Why:** A stalled score most often means the company is still selling and speaking broadly. Confirm the ledger was executed before judging the idea itself.
+**Why:** A stalled score often means the company is still selling and speaking broadly. Confirm the ledger was executed before judging the idea itself.

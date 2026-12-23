@@ -28,7 +28,7 @@ Two further points from his argument matter here. Playing it safe is the risky c
 
 ## The Upgrade
 
-Godin's argument tells you where to end up. It gives no method for getting there, and that gap is where gimmicks come from: the quirky mascot, the stunt, the odd packaging on an ordinary service. They get one remark, about the gimmick, and none about why to buy.
+Godin's argument tells you where to end up, and he does urge readers to explore the limits of their category: the cheapest, the fastest and so on. What the book leaves open is a step-by-step way to choose which limit to go to and what to give up for it, and that gap is where gimmicks come from: the quirky mascot, the stunt, the odd packaging on an ordinary service. They get one remark, about the gimmick, and none about why to buy.
 
 The fix is to treat remarkable as a trade, written down as an **edge brief**. What follows is my extension, built on ordinary positioning practice, not Godin's wording.
 

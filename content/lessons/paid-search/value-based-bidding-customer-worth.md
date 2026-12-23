@@ -91,7 +91,7 @@ Write one line for each of your tracked conversions: what value it sends today a
 
 ### Q1. After moving from revenue values to profit values, a store's conversions drop 12 percent while profit after ad spend rises. How should you read this?
 - [ ] The change failed, because conversions are the goal of the campaign
-- [x] The change is working, since the system is trading low-profit orders for high-profit ones
+- [x] The change is working: low-profit orders were traded for better ones
 - [ ] The tracking must be broken
 - [ ] The target ROAS should be raised immediately to recover the lost conversions
 
@@ -101,7 +101,7 @@ Write one line for each of your tracked conversions: what value it sends today a
 - [ ] Step 4, predicted lifetime value
 - [ ] Step 3, margin-adjusted values
 - [ ] No value bidding is possible without transaction data
-- [x] Step 1, fixed values per conversion type based on close rate and average profit
+- [x] Step 1, fixed values per conversion type
 
 **Why:** Fixed values need only close rates and average profit per type, which the firm has. Higher steps require data it cannot yet supply.
 

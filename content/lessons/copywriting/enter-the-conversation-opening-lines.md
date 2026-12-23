@@ -24,7 +24,7 @@ Nobody arrives at your copy with an empty mind. They were thinking about somethi
 
 Robert Collier wrote sales letters in the early twentieth century and collected what he learned in *The Robert Collier Letter Book*. His central advice on openings: do not begin with your product or your company. Begin with whatever already occupies the reader, and then build a bridge from that thought to what you are selling. He compared it to joining a group of people who are talking. You listen, pick up the thread, and steer from there. You do not walk up and change the subject.
 
-Collier had to guess the thought. His letter landed cold among the rest of the day's mail, so he reasoned from general concerns: the season, the news, money, health, the reader's trade.
+Collier had to work the thought out from a distance. His letters landed cold among the rest of the day's mail, so a writer in his position reasoned from general concerns: the season, the news, money, health, the reader's trade.
 
 ## The Upgrade
 

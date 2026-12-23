@@ -119,13 +119,13 @@ Pick the product you discount most often. From your order export, write its pric
 
 ## Quiz
 
-### Q1. A skincare shop sold a serum at $40 for five months, ran it at $32 for the first two weeks of this month, returned it to $40 last week, and now wants a sale at $30 starting tomorrow. Under the lesson's decision rule, which "was" price may it show?
+### Q1. A skincare shop sold a serum at $40 for five months, ran it at $32 for the first two weeks of this month, returned it to $40 last week, and now wants a sale at $30 starting tomorrow. Under step 1 of the lesson's decision rule, which is the only price that could be its "was" price?
 - [ ] $40, because that is the regular price
 - [x] $32, because it is the lowest price of the past 30 days
 - [ ] $36, the average of the two recent prices
 - [ ] Any price, as long as the sale is short
 
-**Why:** The rule uses the lowest price in the 30 days before the sale. Showing $40 would overstate the saving for anyone who saw it at $32 two weeks ago.
+**Why:** The rule uses the lowest price in the 30 days before the sale. Showing $40 would overstate the saving for anyone who saw it at $32 two weeks ago. Because $32 ran for only two weeks, step 2 then says to drop the was/now claim or wait.
 
 ### Q2. A sofa has been "50% off" continuously for seven months. What is the honest fix?
 - [ ] Add a countdown timer so the sale looks temporary

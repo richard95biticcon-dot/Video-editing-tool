@@ -87,7 +87,7 @@ Tessel designs two signals:
 - **Rung 1:** a four-minute screen recording by the founder for each prospect, walking through their best-selling product page and naming three specific problems.
 - **Rung 3:** terms stating that the final 40 percent of the fee is payable only if the redesigned page beats the old one in a split test the client runs.
 
-Over a month, 60 prospects get the standard email and 60 get the recording with the terms. The standard email earns 2 replies and no projects. The costly version earns 11 replies and 3 signed projects. Each recording took about 35 minutes, so roughly 35 hours bought three projects. Tessel keeps the costly version for larger brands, drops the standard email, and adds dates and client contacts, with permission, to its case studies so the track record can be checked.
+Over a month, 60 prospects get the standard email and 60 get the recording with the terms. The standard email earns 2 replies and no projects. The costly version earns 11 replies and 3 signed projects. Each recording took about 35 minutes, so roughly 35 hours bought three projects, about 12 hours each. Tessel keeps the costly version for larger brands, drops the standard email, and adds dates and client contacts, with permission, to its case studies so the track record can be checked.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ List the five pieces of proof a prospect sees before buying from you and write a
 - [ ] Both will work better as quality rises across the market
 - [x] Neither carries much information, because the cost of producing them is low for everyone
 - [ ] The longer email will win
-- [ ] Buyers will trust the one with more personal details
+- [ ] Buyers will trust whichever email contains more personal details about them and their company
 
 **Why:** A signal that weak and strong sellers can both send cheaply cannot separate them. Its persuasive value falls as its cost does.
 
@@ -119,8 +119,8 @@ List the five pieces of proof a prospect sees before buying from you and write a
 **Why:** The matching rule says to spend costly signals where doubt is high. A cheap, reversible purchase rarely needs one.
 
 ### Q3. Your hand-made audit converts well but takes 90 minutes per prospect. A teammate proposes automating it and keeping the wording that says the founder reviewed the account personally. What should you do?
-- [x] Either keep it genuinely personal for the highest-value prospects or automate it and describe it honestly as automated
-- [ ] Automate it and keep the wording, since the content is the same
+- [x] Keep it personal for the highest-value prospects, or automate it and say so
+- [ ] Automate it and keep the wording, since the content of the audit is exactly the same
 - [ ] Stop doing audits
 - [ ] Automate it and add the founder's photo for credibility
 

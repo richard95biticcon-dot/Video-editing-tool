@@ -36,7 +36,7 @@ They pair this with three tiers of noncustomers. The first tier sits at the edge
 
 ## The Upgrade
 
-The framework is excellent at generating options and silent on two risks. Uncontested space is often uncontested because nobody wants what would fill it. And anything that works in the open gets copied. Three filters, my additions here, sit between the idea and the repositioning.
+The six paths are excellent at generating options. Used alone, they do not test two risks. Uncontested space is often uncontested because nobody wants what would fill it. And anything that works in the open gets copied. Kim and Mauborgne handle both elsewhere in the book, with a sequence of checks that starts from buyer utility and price, and a discussion of what makes a move hard to imitate. The three filters below are my own small-business versions, and they sit between the idea and the repositioning.
 
 ### Filter 1: the demand gate
 

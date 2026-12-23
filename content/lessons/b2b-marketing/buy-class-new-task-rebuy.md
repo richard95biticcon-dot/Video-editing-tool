@@ -49,7 +49,7 @@ Buy class is a state, not a trait, and it changes. Watch for triggers that move 
 
 | Trigger | What it usually means |
 | --- | --- |
-| Contract end within your sales-cycle length | Review is possible; act before the notice period, not after |
+| Contract end within one sales cycle (the usual time from your first conversation to a signed deal) | Review is possible; act before the notice period, not after |
 | New executive over the function | Inherited suppliers get re-examined |
 | Failed audit, recall, outage or missed delivery | The current arrangement has lost its benefit of the doubt |
 | Merger or acquisition | Two supplier lists must become one |
@@ -103,7 +103,7 @@ Choose ten accounts: five prospects and five customers. For each, write the curr
 **Why:** This is a straight rebuy where you are the outsider. Heavy displacement effort is wasted without a trigger, and they do not need category education; a verifiable way to measure their own situation keeps you present until something changes.
 
 ### Q2. One of your own customers has a new operations chief starting next month, five months before renewal. What should you do?
-- [ ] Wait for the renewal conversation so you do not draw attention to the contract
+- [ ] Wait for the scheduled renewal conversation, so you do not draw early attention to the contract
 - [ ] Offer a discount immediately to lock the renewal in
 - [ ] Send the standard product newsletter and assume the relationship carries over
 - [x] Get an account review with the customer's own results in front of the new leader early
@@ -112,7 +112,7 @@ Choose ten accounts: five prospects and five customers. For each, write the curr
 
 ### Q3. A fast-growing company has always handled a process manually and is looking at buying a product for it for the first time. Which proof fits best?
 - [x] A buying guide that helps them set requirements, plus a small pilot
-- [ ] A side-by-side comparison against their current supplier
+- [ ] A side-by-side comparison of your product against their current supplier's
 - [ ] An annual review of the value you have delivered to them
 - [ ] A switching plan with a migration timeline
 

@@ -94,7 +94,7 @@ Open your customer records and build a recruiting sheet with five columns, one p
 ## Quiz
 
 ### Q1. A software founder wants to learn why trial users are not converting. Which group should make up the core of the study?
-- [ ] Customers who have subscribed for more than two years
+- [ ] Customers who have subscribed for more than two years and renewed at least once
 - [ ] Her most active users, since they know the product best
 - [x] People who started a trial in the last 90 days and did not subscribe
 - [ ] People who have never heard of the product
@@ -110,7 +110,7 @@ Open your customer records and build a recruiting sheet with five columns, one p
 **Why:** The minimum mix requires at least one non-survivor group, and fans plus buyers should be no more than half for a growth question. This list can only describe what already works.
 
 ### Q3. A customer who bought five years ago offers to explain exactly why she chose you over a competitor. How should you use her?
-- [ ] As your main source on the purchase decision, since she is articulate and willing
+- [ ] As your main source on the purchase decision, since she is articulate, willing and sure of her memory
 - [ ] Not at all, because her memory is unreliable
 - [ ] As a replacement for interviewing people who left
 - [x] For questions about long-term value and why she stays, not for how the decision was made

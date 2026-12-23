@@ -86,7 +86,7 @@ Track the rate of the unwanted behavior before and after the rewrite. For feedba
 - A reminder email saying most owners overlook their pet's teeth.
 - A loyalty summary telling every client that the average pet visits 1.2 times a year.
 
-The practice checks its records. Among owners of dogs aged eight and over, 7 in 10 booked a dental check in the past year. Dental bookings across the practice are up on the previous year.
+The practice checks its records. Among owners of dogs aged eight and over, 7 in 10 booked a dental check in the past year. Dental bookings across the practice are up on the previous year. And the 62 missed appointments were out of roughly 900, so more than 9 in 10 were kept or cancelled in advance.
 
 The rewrites:
 
@@ -119,7 +119,7 @@ Choose one unwanted behavior and paste every customer-facing line that mentions 
 **Why:** The line puts a descriptive norm for the unwanted behavior in focus, which tells readers that quitting is what people like them do.
 
 ### Q2. Only 30% of your customers use a valuable feature, but usage has risen steadily for a year. No subgroup has a majority. Which rewrite fits?
-- [ ] State that only 30% of customers use the feature
+- [ ] State that only 30% of customers use the feature, so that readers feel they are missing out
 - [ ] Claim that most customers use it
 - [ ] Remove all mention of the feature
 - [x] Say that more customers are using it now than a year ago

@@ -29,7 +29,7 @@ Her warning covers many failure points, including poor questions and asking peop
 
 ## The Upgrade
 
-A warning is hard to act on in the middle of a Tuesday. This check turns it into four steps you can run in a spreadsheet, using data you already hold.
+Hall's warning tells you to distrust the chart, not how to test it. This check adds four steps you can run in a spreadsheet, using data you already hold.
 
 ### 1. Compare on three variables
 
@@ -79,23 +79,23 @@ Based on [n] responses from [who was invited], collected [dates],
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tin Roof Coffee sells a coffee subscription to 3,000 active subscribers. A survey gets 420 responses, a 14 percent response rate. The headline: 48 percent say they would switch to a new one-kilo bag. The founder is ready to order packaging.
+*Hypothetical business; numbers are illustrative.* Tidewash sells laundry-detergent refills by subscription to 3,000 active subscribers. A survey gets 420 responses, a 14 percent response rate. The headline: 48 percent say they would switch to a new three-month bulk pouch. The founder is ready to order packaging.
 
 The tenure comparison:
 
-| Tenure | Share of base | Share of respondents | Respondents | Want one-kilo bag |
+| Tenure | Share of base | Share of respondents | Respondents | Want bulk pouch |
 | --- | --- | --- | --- | --- |
 | Under 3 months | 35% | 12% | 50 | 20% |
 | 3 to 12 months | 40% | 38% | 160 | 40% |
 | Over 12 months | 25% | 50% | 210 | 60% |
 
-Two bands are flagged. Long-term subscribers are twice as present among respondents as in the base, and they are the ones who want the big bag. The weights are 2.9, 1.05 and 0.5, all under the limit of 3.
+Two bands are flagged. Long-term subscribers are twice as present among respondents as in the base, and they are the ones who want the bulk pouch. The weights are 2.9, 1.05 and 0.5, all under the limit of 3.
 
 Weighted result: (0.35 × 20) + (0.40 × 40) + (0.25 × 60) = 7 + 16 + 15 = **38 percent**, ten points lower than the headline.
 
 Spend and acquisition source show no gap above 10 points. The chart goes out with this line: "Based on 420 responses from all 3,000 active subscribers, 2 to 9 March, 14 percent response rate. Respondents over-represent subscribers of more than 12 months and under-represent those under 3 months. Weighted to match the base on tenure."
 
-Tin Roof offers the one-kilo bag to subscribers past their first year first, a smaller and better-supported bet.
+Tidewash offers the bulk pouch to subscribers past their first year first, a smaller and better-supported bet.
 
 ## Common Mistakes
 
@@ -115,15 +115,15 @@ Open your most recent survey export and your customer list. Build one comparison
 - [ ] Discard the survey
 - [x] Report the results unweighted and note the skew toward annual-plan customers
 - [ ] Reweight every question regardless
-- [ ] Remove annual-plan respondents until the shares match
+- [ ] Remove annual-plan respondents at random until their share matches the customer base
 
 **Why:** Skew only distorts a result when the over-represented group answers differently. Here a clear caveat is enough.
 
 ### Q2. A band is 30 percent of your base but 5 percent of respondents, giving a weight of 6. What is the sound move?
-- [ ] Apply the weight, since the formula produced it
+- [ ] Apply the weight as calculated, since the formula produced it
 - [ ] Cap the weight at 3 and say nothing
 - [ ] Ignore that band entirely in all reporting
-- [x] Report bands separately, skip the overall figure, and say the band is thinly covered
+- [x] Report bands separately and skip the overall figure
 
 **Why:** A very large weight lets a few respondents stand in for many customers. Separate reporting is more honest than an unstable blended number.
 

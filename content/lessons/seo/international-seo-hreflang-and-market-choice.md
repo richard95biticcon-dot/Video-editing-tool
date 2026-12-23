@@ -11,7 +11,7 @@ objectives:
   - "Choose between language and country targeting and select a URL structure to match"
   - "Implement and verify hreflang using a checklist and Search Console country filters"
 builds_on:
-  - "Aleyda Solis — international SEO practice: decide language versus country targeting, choose a URL structure, and connect versions with hreflang"
+  - "Aleyda Solis — international SEO practice: assess international potential, decide language versus country targeting, choose a URL structure, and connect versions with hreflang"
   - "Google Search Central — documentation on localized versions and hreflang annotations"
 tags: ["international-seo", "hreflang", "market-selection", "localization", "search-console"]
 updated: "2026-12"
@@ -23,11 +23,11 @@ Most international SEO projects fail before a single tag is written, because the
 
 ## The Baseline
 
-Aleyda Solis is one of the best-known practitioners in international SEO, and the process she teaches has a clear order.
+Aleyda Solis is one of the best-known practitioners in international SEO. The process she teaches begins by assessing your international search potential, including the visibility you already have abroad. Three decisions then follow in order.
 
 **First, decide what you are targeting.** Language targeting serves everyone who speaks a language, wherever they are. Country targeting serves a specific country, and makes sense when price, currency, product range, law or delivery differ there.
 
-**Second, choose a URL structure.**
+**Second, choose a URL structure.** The trade-offs below are the commonly cited ones.
 
 | Structure | Example | Trade-off |
 | --- | --- | --- |
@@ -35,11 +35,11 @@ Aleyda Solis is one of the best-known practitioners in international SEO, and th
 | Subdirectory | example.com/de/ | Shares the main domain's authority; simplest to run |
 | Subdomain | de.example.com | Separate hosting possible; often behaves more like a separate site |
 
-**Third, connect the versions with hreflang.** Hreflang is an annotation that tells search engines which URL is the equivalent page for which language or region. It does not raise rankings. It swaps in the correct version for the searcher, and it stops near-identical versions in one language from being treated as duplicates.
+**Third, connect the versions with hreflang.** Hreflang is an annotation that tells search engines which URL is the equivalent page for which language or region. It does not raise rankings. It swaps in the correct version for the searcher, and it helps search engines read near-identical versions in one language as alternates for different regions, not as plain duplicates.
 
 ## The Upgrade
 
-That process assumes the market is already chosen. Four additions cover what comes before and after.
+In practice the assessment is the step teams skip, and the tags are where launches break. The four tools below are this lesson's own working versions of the process, not Solis's: a scored rule for choosing the market, a checklist for the tags, a research rule and a proof step.
 
 ### 1. The market-selection check
 

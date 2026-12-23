@@ -32,7 +32,7 @@ A consequence follows. Long copy fails when it is dull or covers ground the read
 
 ### 1. List the full inventory
 
-Write every question a complete stranger would need answered before buying. Most offers produce 10 to 20. They fall into six families, which you can use as prompts:
+Write every question a complete stranger would need answered before buying. Aim for at least ten. They fall into six families, which you can use as prompts:
 
 | Family | Typical question |
 | --- | --- |

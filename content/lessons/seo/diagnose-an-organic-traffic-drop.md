@@ -22,7 +22,7 @@ When organic traffic falls, the first change you make is usually wrong, because 
 
 ## The Baseline
 
-Google Search Central's guidance on debugging traffic drops sorts causes into families: technical problems that stop pages being crawled, indexed or served; security issues and manual actions; changes in Google's ranking systems, including core updates; shifts in what people search for, including seasonality; and site moves or migrations. It also points out that the shape of the line is evidence. A sudden cliff suggests something broke or an update rolled out. A slow slide suggests fading interest or content ageing. A dip that repeats each year is the calendar.
+Google Search Central's guidance on debugging traffic drops sorts causes into families: technical problems that stop pages being crawled, indexed or served; security issues and manual actions; changes in Google's ranking systems, including core updates; shifts in what people search for, including seasonality; and site moves or migrations. It also points out that the shape of the line is evidence. In broad terms, a sudden large drop points toward a ranking update or a sitewide problem such as a security or spam issue. A steadier decline points toward technical issues or shifting interest. A dip that repeats each year is the calendar, and a brief dip that corrects itself may be a reporting glitch.
 
 The guidance tells you what the causes are and which Search Console reports to open. It leaves the order of investigation to you.
 

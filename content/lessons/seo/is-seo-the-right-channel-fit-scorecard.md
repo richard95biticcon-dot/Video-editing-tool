@@ -12,6 +12,7 @@ objectives:
   - "Apply a decision rule to commit, run a ten-page bottom-of-funnel test, or prioritize another channel"
 builds_on:
   - "Rand Fishkin — Lost and Founder: marketing as a flywheel that is slow to start and compounds once it turns"
+  - "Jim Collins — Good to Great: the flywheel as an image of momentum that builds slowly and then compounds"
 tags: ["seo-strategy", "channel-selection", "scorecard", "marketing-flywheel", "prioritization"]
 updated: "2026-12"
 ---
@@ -22,7 +23,7 @@ SEO pays late. Months of publishing can pass before the first sale arrives, and 
 
 ## The Baseline
 
-In *Lost and Founder*, Rand Fishkin, who co-founded the SEO software company Moz, describes marketing that works like a flywheel. A flywheel is a heavy wheel that is hard to start and then keeps turning with far less effort. Applied to search, the early pushes are discouraging: you publish, little happens, and the temptation is to quit or chase a shortcut. But each piece of good content can earn visitors, some visitors link to it or share it, those signals help the next piece rank sooner, and the growing audience makes each later push cheaper.
+In *Lost and Founder*, Rand Fishkin, who co-founded the SEO software company Moz, describes marketing that works like a flywheel. A flywheel is a heavy wheel that is hard to start and then keeps turning with far less effort; the image for business momentum was made famous by Jim Collins in *Good to Great*, and Fishkin applies it to marketing, in contrast to short-lived growth hacks. Applied to search, the early pushes are discouraging: you publish, little happens, and the temptation is to quit or chase a shortcut. But each piece of good content can earn visitors, some visitors link to it or share it, those signals help the next piece rank sooner, and the growing audience makes each later push cheaper.
 
 His lesson is about patience and design. Judge the channel by whether the wheel is getting easier to turn, not by what the first few pushes return, and build a loop where every round feeds the next.
 
@@ -47,8 +48,8 @@ Add the scores, then apply the rule.
 5-7   Test. Publish ten bottom-of-funnel pages, then decide.
 0-4   Choose a faster channel first. Revisit in six months.
 
-Override: a 0 on search demand or on runway means you cannot
-"commit", whatever the total.
+Override: a 0 on search demand or on runway means "choose a
+faster channel first", whatever the total.
 ```
 
 The scale and cut-offs are a working tool I am proposing, not an industry standard.
@@ -76,13 +77,13 @@ The scale and cut-offs are a working tool I am proposing, not an industry standa
 
 Total: 7 with no override. Decision: test, not a year-long contract.
 
-The test is ten pages: one per industry served, a pricing explainer, an on-site versus in-lab comparison and a page on audit preparation. At $350 per page for editing plus the technician's review time, the outlay is $3,500. One new contract's first-year margin of $4,500 would cover it. The review date goes in the calendar for five months out, with the three continue criteria written beside it.
+The test is ten pages: seven that pair the service with a food sector Calibra serves (dairy, bakery, brewing and so on), a pricing explainer, an on-site versus in-lab comparison and a page on audit preparation. At $350 per page for editing plus the technician's review time, the outlay is $3,500. One new contract's first-year margin of $4,500 would cover it. The review date goes in the calendar for five months out, with the three continue criteria written beside it.
 
 ## Common Mistakes
 
 - **Scoring demand from a hunch.** Search the queries. If the results are about something else, demand for your offer is not there.
 - **Counting searches instead of available clicks.** A popular query whose answer appears on the results page sends few visitors to anyone. Score what is left.
-- **Letting enthusiasm override a zero.** A high total does not rescue no demand or no runway. Fix the zero or pick another channel.
+- **Letting enthusiasm override a zero.** A high total does not rescue no demand or no runway, and the ten-page test cannot either. Fix the zero or pick another channel.
 - **Running the test on blog topics.** Broad educational posts take longest to pay back. Test with pages for people ready to buy.
 - **Reviewing with no date or criteria.** Without them, "give it more time" always wins. Write both down before publishing.
 
@@ -95,10 +96,10 @@ Copy the five factor names onto one page. Search your five buyer queries, fill i
 ### Q1. A startup has invented a new product category. Results for its product terms are unrelated, but expertise, customer value and runway each score 2 and click potential scores 2. What does the scorecard say?
 - [ ] Commit, because the total is 8
 - [ ] Commit, because new categories have no competition
-- [x] Do not commit; the zero on search demand overrides the total
-- [ ] Run a test of ten educational blog posts
+- [x] Choose a faster channel first; the zero on search demand overrides the total
+- [ ] Run the ten-page test, because a new category needs proof before a full year of publishing
 
-**Why:** With no one searching for the solution, there is nothing for SEO to capture yet. The override exists because a strong total cannot compensate for missing demand.
+**Why:** With no one searching for the solution, there is nothing for SEO or a ten-page test to capture yet. The override exists because a strong total cannot compensate for missing demand.
 
 ### Q2. A consultancy scores 6. Which set of pages fits the recommended test?
 - [ ] Ten broad articles on industry trends

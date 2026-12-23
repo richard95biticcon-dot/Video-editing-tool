@@ -135,7 +135,7 @@ Copy the ten questions into a document and add three columns: clear, vague, refu
 **Why:** A mailer returns to a list only when earlier mailings were worth it, so repeat rental by a similar business is the strongest evidence a data card can offer.
 
 ### Q3. A broker cannot say how the people on a list were told their details would be shared, but offers a discount if you order today. What is the right move?
-- [ ] Order the minimum quantity, since a small test limits the risk
+- [ ] Order the minimum quantity as a random sample, since a small test limits the risk
 - [x] Hold the order until the collection method is confirmed in writing
 - [ ] Order, and add an opt-out line to your piece to cover it
 - [ ] Order only the newest names, which are more likely to be compliant

@@ -31,7 +31,7 @@ Both teach the direction of travel: up, from what the product has to why anyone 
 
 ## The Upgrade
 
-Neither says where to get off. Laddering as a research method deliberately climbs to the top, because the researcher wants the underlying personal value. For positioning that is a problem. Every ladder in a market converges on the same few top rungs: less stress, more money, more time, looking good to the boss. Claim those and you sound like everyone else, because everyone else's ladder ends there too.
+Neither gives a simple rule for where to stop when the goal is a claim rivals cannot share. Laddering as a research method deliberately climbs to the top, because the researcher wants the underlying personal value. For positioning that is a problem. Every ladder in a market converges on the same few top rungs: less stress, more money, more time, looking good to the boss. Claim those and you sound like everyone else, because everyone else's ladder ends there too.
 
 So the climb needs two checks at every rung and a rule for stopping.
 

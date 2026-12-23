@@ -74,20 +74,20 @@ The score runs from -1 to +1. Convert it to 0-10 with `(score + 1) x 5` so it ca
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Parsnip Table sells weekly meal kits to working parents. The homepage leads with choice: dozens of new recipes every month. An earlier rating-scale survey had found every outcome, variety included, rated important by most respondents, so nobody questioned the headline.
+*Hypothetical business; numbers are illustrative.* Trellis Post sells a monthly seed-and-plan box to first-time vegetable gardeners. The homepage leads with choice: dozens of new seed varieties every season. An earlier rating-scale survey had found every outcome, variety included, rated important by most respondents, so nobody questioned the headline.
 
-The marketer writes eight outcomes from 11 interviews and surveys 120 people who cook family dinners on weeknights, about half of them non-customers. Four of the results:
+The marketer writes eight outcomes from 11 interviews and surveys 120 people who grow vegetables at home, about half of them non-customers. Four of the results:
 
 | Outcome | Best-worst | Importance | Satisfaction | Opportunity |
 | --- | --- | --- | --- | --- |
-| Minimize the time it takes to decide what to cook on a weeknight | +0.46 | 7.3 | 3.1 | 11.5 |
-| Minimize the amount of food thrown away at the end of the week | +0.38 | 6.9 | 2.4 | 11.4 |
-| Minimize the time spent cleaning up after cooking | +0.10 | 5.5 | 4.0 | 7.0 |
-| Increase the variety of dinners served in a month | -0.30 | 3.5 | 6.2 | 3.5 |
+| Minimize the time it takes to decide what to sow each month | +0.46 | 7.3 | 3.1 | 11.5 |
+| Minimize the number of seedlings lost after planting out | +0.38 | 6.9 | 2.4 | 11.4 |
+| Minimize the time spent weeding each week | +0.10 | 5.5 | 4.0 | 7.0 |
+| Increase the variety of vegetables grown in a season | -0.30 | 3.5 | 6.2 | 3.5 |
 
-Deciding and waste are tied at the top. Variety, the current headline, was picked least important far more often than most important once people had to choose, and they are already fairly satisfied with it.
+Deciding and lost seedlings are tied at the top. Variety, the current headline, was picked least important far more often than most important once people had to choose, and they are already fairly satisfied with it.
 
-Parsnip Table does not conclude that deciding beats waste by 0.1. It concludes that both belong above the fold and variety belongs lower. The new page opens with dinner already decided for five nights and ingredients portioned so nothing is left to throw out. The recipe count moves to a supporting line.
+Trellis Post does not conclude that deciding beats lost seedlings by 0.1. It concludes that both belong above the fold and variety belongs lower. The new page opens with each month's sowing already decided and a planting-out date matched to the buyer's region. The variety count moves to a supporting line.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Open your interview notes and write five outcome statements in the direction + m
 **Why:** Buyers expect it and already get it, so it cannot differentiate you, but leaving it out would raise doubt. It is table stakes.
 
 ### Q3. Two outcomes score 11.5 and 11.4 on opportunity. What does that tell you?
-- [x] They are in the same tier, and both are candidates to lead with
+- [x] They are tied, and both are candidates to lead
 - [ ] The first should replace the second in the headline
 - [ ] The survey was too small to use at all
 - [ ] The second outcome can be dropped from the page

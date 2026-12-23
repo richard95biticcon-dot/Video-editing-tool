@@ -88,7 +88,7 @@ When a campaign underperforms, check the layers from the top and **stop at the f
 
 In a real diagnosis Oakline would fix this and re-mail. But the top-down pass also shows what else was planned carelessly, so the owner reviews the rest for the next campaign:
 
-- **Offer:** a percentage off an unknown price gives a homeowner nothing to picture. Replacement: a free 20-minute tree safety check with a written note on each tree.
+- **Offer:** a percentage off an unknown price gives a homeowner nothing to picture. Replacement: one named job at a price printed on the card, a crown tidy on any single garden tree for $180 with the waste taken away.
 - **Timing:** enquiries in the job book cluster after the first autumn gales, not in July. New in-home date: late September, with a second card three weeks later to non-responders.
 - **Creative:** the original card is clear enough. It keeps its layout with the new headline.
 
@@ -109,9 +109,9 @@ Take your last campaign that disappointed. On one page, write the four layer nam
 ## Quiz
 
 ### Q1. A gym mails a striking, well-written piece with a strong trial offer to a rented list of households 40 minutes' drive away. Response is poor. What should be fixed first?
-- [x] The audience, because most recipients could not plausibly become members
+- [x] The audience, because most recipients live too far away to join
 - [ ] The offer, because trials are overused
-- [ ] The creative, because striking design can distract
+- [ ] The creative, because striking design can distract from the offer itself
 - [ ] The timing, because gyms should mail in January
 
 **Why:** The diagnostic starts with audience and stops at the first failure. People who live too far away will not join whatever the offer or design.

@@ -24,7 +24,7 @@ Every product is sold with a story, and the story is part of what the buyer pays
 
 In *All Marketers Are Liars*, Seth Godin argues that people do not buy facts. They buy a story that fits how they already see the world, and they tell that story to themselves. The marketer supplies the frame; the buyer does the believing.
 
-He then splits these stories in two. A **fib** is a story that makes the product genuinely better for the person who believes it. If hearing where a wine comes from makes the bottle more enjoyable to drink, the story has become part of the product, and the buyer got what they paid for. A **fraud** is a story told only for the seller's benefit. The buyer would be angry to learn the truth, and the story falls apart the moment they do.
+He then splits these stories in two. A **fib** is a story that makes the product genuinely better for the person who believes it. His opening illustration is a premium wine glass sold on the story that its shape improves the wine: if believing that makes the wine more enjoyable to drink, the story has become part of the product, and the buyer got what they paid for. A **fraud** is a story told only for the seller's benefit. The buyer would be angry to learn the truth, and the story falls apart the moment they do.
 
 Godin's test is essentially about discovery: what happens when the buyer finds out? With a fib, nothing much. With a fraud, the relationship ends.
 

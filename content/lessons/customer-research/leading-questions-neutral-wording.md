@@ -71,15 +71,15 @@ There is no published target for a leading rate. Aim for it to fall from call to
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs residential solar panels. Ines interviews homeowners who requested a quote but did not proceed, and her first summary says the main barrier is price. Before sharing it, she audits one transcript.
+*Hypothetical business; numbers are illustrative.* Alderwick Kitchens designs and fits kitchens. Bronwen interviews homeowners who requested a quote but did not proceed, and her first summary says the main barrier is price. Before sharing it, she audits one transcript.
 
 She asked 22 questions. Nine are leading, a rate of about 41 percent. The codes: four O, two P, two A, one D. Her habit is offering options.
 
-The question behind her headline finding was: "Was it mostly the upfront cost, or were you worried about the payback period?" The homeowner replied, "Yeah, the cost I suppose." Both options were about money, so money was the only possible finding.
+The question behind her headline finding was: "Was it mostly the upfront cost, or were you worried about the monthly payments?" The homeowner replied, "Yeah, the cost I suppose." Both options were about money, so money was the only possible finding.
 
 She rewrites it as "What happened after you received the quote?" and uses it on the next four calls. Nobody opens with price. Three describe some version of the same thing: the quote arrived as a long document, they meant to go through it with a partner, and it sat unread until the moment passed. One mentions uncertainty about whether they would move house within a few years. Price comes up twice, later and with less weight.
 
-Four calls do not settle the question, but they change what Ines tests next: a one-page quote summary and a follow-up call offered to both decision makers, rather than a discount. Her leading rate on the fifth call is 3 of 20.
+Four calls do not settle the question, but they change what Bronwen tests next: a one-page quote summary and a follow-up call offered to both decision makers, rather than a discount. Her leading rate on the fifth call is 3 of 20.
 
 ## Common Mistakes
 

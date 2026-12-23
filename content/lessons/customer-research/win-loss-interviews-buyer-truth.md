@@ -28,7 +28,7 @@ Done well, it is the closest look most companies get at a full evaluation, becau
 
 ## The Upgrade
 
-Most programs fail in three predictable ways. Each has a specific fix.
+Win-loss programs tend to break at the same three points: whose account gets trusted, who asks the questions, and which deals are included.
 
 **Failure 1: the logged reason stands in for the buyer's account.** A lost-reason field is filled in quickly, by someone with a stake, from a short list of options. Price is the easiest thing for a buyer to say and for a seller to hear, so it tends to be over-logged. Fix: treat the logged reason as a hypothesis and record it *before* the interview so you can compare.
 
@@ -116,8 +116,8 @@ Export the last ten closed deals with their logged reasons. Sort them into won, 
 **Why:** The logged reason is a hypothesis recorded by someone with a stake. Until buyers confirm it to a neutral person, acting on it risks fixing the wrong thing.
 
 ### Q2. A buyer evaluated you for two months and then chose to keep their existing process. How should this deal be handled?
-- [x] Interview it as a no-decision deal and ask what would have had to be true to go ahead
-- [ ] Leave it out, since no competitor won
+- [x] Interview it as a no-decision deal, with its own questions
+- [ ] Leave it out of the program, since no competitor won and there is nothing to compare
 - [ ] Count it as a loss to price
 - [ ] Wait a year and interview them if they come back
 

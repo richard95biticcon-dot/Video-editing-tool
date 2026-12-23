@@ -151,7 +151,7 @@ swap test, and send both versions to a colleague for a second opinion.
 - [ ] No, I prefer paying full price
 - [ ] No, I'm fine with falling behind
 - [x] No, keep me on the monthly plan at the current rate
-- [ ] No, I don't want to protect my purchase
+- [ ] No, I don't want to protect my purchase against accidental damage
 
 **Why:** It states the factual outcome in words a reasonable customer would use. The others attach a judgment to declining, which is confirmshaming.
 

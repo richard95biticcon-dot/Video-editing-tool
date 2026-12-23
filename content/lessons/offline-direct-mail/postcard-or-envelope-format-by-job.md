@@ -28,7 +28,7 @@ Three formats cover most mail:
 - A **self-mailer**: a folded piece sealed and posted without an envelope, giving several panels.
 - A **letter package**: an envelope containing a letter and usually a reply piece.
 
-Dick Benson, a direct mail consultant who spent decades testing for publishers and other large mailers, gathered his conclusions into rules of thumb in *Secrets of Successful Direct Mail*. One of them concerns format: self-mailers are less expensive to produce, yet they almost never out-pull an envelope mailing. The implication is not to let the print saving tempt you, because the lost orders can cost more.
+Dick Benson, a direct mail consultant who spent decades testing for publishers and other large mailers, gathered his conclusions into rules of thumb in *Secrets of Successful Direct Mail*. One of them concerns format: self-mailers are less expensive to produce, yet they almost never out-pull an envelope mailing, meaning draw more response than it. The implication is not to let the print saving tempt you, because the lost orders can cost more.
 
 That rule came from real testing, and for the kind of mailing Benson worked on it remains a sensible default.
 
@@ -100,7 +100,7 @@ Write down your next three planned mailings. For each, note the job, the familia
 
 ## Quiz
 
-### Q1. A dental practice wants to tell existing patients that it now opens on Saturdays. Which format fits?
+### Q1. A veterinary practice wants to tell existing clients that it now opens on Saturdays. Which format fits?
 - [ ] A letter package, because envelope mail out-pulls other formats
 - [ ] A self-mailer with six panels describing every treatment
 - [x] A postcard

@@ -11,7 +11,7 @@ objectives:
   - "Define a quality gate that counts only confirmed or activated sign-ups"
   - "Judge a ladder by first-rung reach and by the activation rate of referred sign-ups against everyone else"
 builds_on:
-  - "Established practice: the milestone referral ladder, popularized by Harry's pre-launch waitlist campaign as documented by co-founder Jeff Raider, and later by newsletter referral programs"
+  - "Established practice: the milestone referral ladder, popularized by Harry's pre-launch referral campaign as documented by co-founder Jeff Raider, and later by newsletter referral programs"
 tags: ["referral-ladder", "waitlist", "milestone-rewards", "pre-launch", "referral-quality"]
 updated: "2026-12"
 ---
@@ -22,13 +22,13 @@ A flat reward pays the same for the first referral and the fifth, so most people
 
 ## The Baseline
 
-The milestone ladder is established practice with no single inventor. The version most marketers know comes from the shaving company Harry's. Before launch, the company ran a waitlist page where each person who signed up received a personal link, and the number of friends who joined through that link unlocked progressively larger product rewards. Co-founder Jeff Raider later published an account of how the campaign was built and how it performed.
+The milestone ladder is established practice with no single inventor. The version most marketers know comes from the shaving company Harry's. Before launch, the company ran a sign-up page where each person who left an email address received a personal link, and the number of friends who joined through that link unlocked progressively larger product rewards. Co-founder Jeff Raider later published an account of how the campaign was built and how it performed.
 
 The same structure was then adopted widely by email newsletters, which give subscribers a personal link and a series of rewards at rising referral counts.
 
 ## The Upgrade
 
-The famous examples show that the structure works. They do not spell out why one ladder works and a near-identical one produces a list full of fake addresses. Four design rules and two proof metrics cover that. The rules are my synthesis of what practitioners tend to get right, not a quotation of any one source.
+The famous examples show that the structure can work. They do not spell out why one ladder works and a near-identical one produces a list full of fake addresses. Four design rules and two proof metrics cover that. The rules are my synthesis of what practitioners tend to get right, not a quotation of any one source.
 
 ### Rule 1: The first rung is reachable with one to three referrals
 

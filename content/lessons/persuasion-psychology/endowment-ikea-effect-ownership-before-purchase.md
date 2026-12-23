@@ -71,16 +71,16 @@ Be careful with the second. Completers will almost always convert more, partly b
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rosterly sells staff scheduling software to independent cafes. Its 14-day trial opens with a setup wizard: add every employee, enter contracts, connect payroll, set availability rules. Of 100 trial starters, 22 finish setup and 9 pay.
+*Hypothetical business; numbers are illustrative.* Rosterly sells staff scheduling software to independent garden centres. Its 14-day trial opens with a setup wizard: add every employee, enter contracts, connect payroll, set availability rules. Of 100 trial starters, 22 finish setup and 9 pay.
 
-The team redesigns the first session around a single artifact: **next week's rota for your cafe.**
+The team redesigns the first session around a single artifact: **next week's rota for your garden centre.**
 
 - The prospect types in first names only. Contracts and payroll wait.
-- A template pre-fills typical cafe opening hours and shift lengths.
+- A template pre-fills typical garden-centre opening hours and shift lengths.
 - They drag names into shifts for one week. A banner confirms the rota is complete and shows total hours per person.
 - A button downloads the rota as a printable sheet or sends it to staff by message, with no payment required.
 
-Three cafe owners are timed; all finish in under 12 minutes. In the following month, 61 of 100 starters complete the rota in session one. Completers convert at a much higher rate than non-completers. The team notes that keen owners were always more likely to finish, so it sets up a random split between the names-only start and an even shorter one using a pasted staff list before claiming the redesign caused the lift.
+Three garden-centre owners are timed; all finish in under 12 minutes. In the following month, 61 of 100 starters complete the rota in session one. Completers convert at a much higher rate than non-completers. The team notes that keen owners were always more likely to finish, so it sets up a random split between the names-only start and an even shorter one using a pasted staff list before claiming the redesign caused the lift.
 
 ## Common Mistakes
 
@@ -97,8 +97,8 @@ Write one sentence that finishes this line for your trial, sample or demo: "By t
 ## Quiz
 
 ### Q1. A website builder's trial asks new users to pick a theme, write five pages, connect a domain and set up payments before anything is published. Most abandon partway. What does the lesson recommend?
-- [ ] Add reminder emails listing the unfinished steps
-- [x] Cut the first session to one finishable build, such as a single published page with their own headline and photo
+- [ ] Add a series of reminder emails listing each of the steps the user has not finished yet
+- [x] Cut the first session to one finishable build, such as a single published page
 - [ ] Extend the trial length so users have more time
 - [ ] Require a credit card so users feel committed
 
@@ -116,6 +116,6 @@ Write one sentence that finishes this line for your trial, sample or demo: "By t
 - [x] It crosses the ethical line by holding the user's own work hostage
 - [ ] It is a smart use of the endowment effect
 - [ ] It is fine as long as the price is shown up front
-- [ ] It fails only because the logo takes too long to make
+- [ ] It fails only because a logo takes too long to make in a single short sitting
 
 **Why:** The invested-trial rule requires the output to be portable; using ownership feelings to trap someone's work is manipulation.

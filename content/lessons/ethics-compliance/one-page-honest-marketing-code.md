@@ -11,7 +11,7 @@ objectives:
   - "Name the revenue each commitment may cost so the trade-off is accepted before the deadline arrives"
   - "Test a draft code against three real campaigns and close the gaps it reveals"
 builds_on:
-  - "American Marketing Association — Statement of Ethics: the values of honesty, responsibility, fairness, respect, transparency and citizenship"
+  - "American Marketing Association — Statement of Ethics: the values of honesty, responsibility, equity, transparency and citizenship (earlier versions listed fairness and respect)"
 tags: ["marketing-code", "ethics", "team-process", "decision-rules", "culture"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A value tells you what to care about. It does not tell you what to do at 5 p.m. 
 
 ## The Baseline
 
-The American Marketing Association's Statement of Ethics asks marketers to embrace six values: **honesty, responsibility, fairness, respect, transparency and citizenship**. It sits alongside general norms about avoiding harm and building trust in the marketing system.
+The American Marketing Association's Statement of Ethics asks marketers to embrace a short list of values. The current version names five: **honesty, responsibility, equity, transparency and citizenship**. Earlier versions listed fairness and respect where equity now stands. The values sit alongside general norms about avoiding harm and acting with integrity.
 
 The values are sound, and nothing in this lesson replaces them. They do what a professional statement should: set a shared direction for a whole field, across industries and countries.
 
@@ -68,7 +68,7 @@ Keep it to one page and six to ten lines. Add a line when a new gray area appear
 ## How to Apply It
 
 1. **Collect the gray areas.** With the team, list eight to twelve past decisions where someone hesitated, disagreed or felt uneasy afterwards. Include the ones you got wrong.
-2. **Group them under the six values** to check coverage. A value with no decision under it may be a blind spot, or may not be where your risk lies.
+2. **Group them under the Statement's values** to check coverage. A value with no decision under it may be a blind spot, or may not be where your risk lies.
 3. **Draft one line per decision.** Apply the stranger test: could a new contractor check a draft against this line without asking what you meant?
 4. **Cost each line.** Use a real figure where one exists, such as the conversion gap from a past test. Otherwise describe the cost in words. Do not guess a number.
 5. **Write the tie-breaker and name the escalation person.** Agree the response time with them.

@@ -132,8 +132,8 @@ Take the reminder you send most often. Write down its action rate and opt-out ra
 **Why:** They are already motivated and able, so a plain reminder is enough. Added persuasion costs margin and feels like pressure.
 
 ### Q3. A new daily push notification raises weekly purchases by a small amount, and the opt-out rate for notifications doubles. How should you judge it?
-- [x] As a prompt that is failing, because it buys a short-term lift by shrinking the audience you can reach later
-- [ ] As a success, because purchases went up
+- [x] As a failing prompt: the lift is paid for with the audience you can reach later
+- [ ] As a success, because purchases went up and purchases are the action the notification exists to produce
 - [ ] As inconclusive until purchases double as well
 - [ ] As a success provided the notification copy is friendly
 

@@ -70,13 +70,13 @@ Tools that insert the searcher's keyword into your ad, or swap text on the page 
 | Ad group | Monthly spend | Top search | A | B | C | Total | Conversion rate |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Hearing tests | $1,900 | "hearing test near me" | 2 | 0 | 1 | 3 | 2.1% |
-| Hearing aid repair | $600 | "hearing aid repair same day" | 1 | 0 | 0 | 1 | 0.8% |
+| Hearing aid repair | $600 | "hearing aid repair same day" | 2 | 0 | 0 | 2 | 0.8% |
 | Tinnitus | $450 | "tinnitus treatment" | 2 | 0 | 1 | 3 | 1.9% |
 | Brand | $150 | "tidewater hearing" | 2 | 1 | 1 | 4 | 9.0% |
 
 Repair has the worst score, but hearing tests take more than three times the spend, so it goes first. The ad already says "Book a Free Hearing Test". The fix is a page variant headlined "Free 30-Minute Hearing Test in Norfolk or Chesapeake" with a button reading "Book My Free Test" that opens the calendar. That moves the group from three to six.
 
-Repair comes second, and the audit exposes a different problem. The ad uses keyword insertion and displays "Hearing Aid Repair Same Day", but the clinic sends most repairs to the manufacturer. The owner removes the insertion, writes "In-House Repairs for Most Brands, Loaners While You Wait", and adds "same day" searches as a negative until the clinic can actually offer it.
+Repair comes second, and the audit exposes a different problem. The ad uses keyword insertion and displays "Hearing Aid Repair Same Day", which is what earns the 2 on link A, but the clinic sends most repairs to the manufacturer. The owner removes the insertion, writes "In-House Repairs for Most Brands, Loaners While You Wait", and adds "same day" searches as a negative until the clinic can actually offer it.
 
 Six weeks later the hearing test group converts well above its old rate on the new variant while tinnitus, still on the old page, has not moved. That contrast points to the match, not the season.
 
@@ -95,14 +95,14 @@ Take your highest-spend ad group. Write its top search term, your ad's first hea
 
 ### Q1. An ad group scores A = 2, B = 2, C = 0. What is the visitor experiencing?
 - [ ] The ad does not answer their search
-- [ ] The page headline is about a different topic from the ad
+- [ ] The page headline is about a different topic from the one the ad promised them
 - [x] The page confirms the promise, then asks for an action the ad never offered
 - [ ] The search terms are irrelevant and need negatives
 
 **Why:** Links A and B are intact, so the scent holds until the call to action. The fix is a button and form that deliver exactly what the ad promised.
 
 ### Q2. Group X spends $2,400 a month and scores 3. Group Y spends $90 a month and scores 0. Which do you fix first, and why?
-- [x] Group X, because priority is set by spend and it is already below the threshold
+- [x] Group X, because money at risk sets the order
 - [ ] Group Y, because a zero is the most severe failure
 - [ ] Neither, until both have been paused for a clean comparison
 - [ ] Group Y, because small groups are quicker to rewrite

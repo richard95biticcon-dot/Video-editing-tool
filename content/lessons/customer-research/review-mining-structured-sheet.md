@@ -117,8 +117,8 @@ Create the sheet with its five columns and seven categories. Open one competitor
 **Why:** Mid-rating reviews describe trade-offs most honestly and competitor reviews show pains of people you have not won, so a mixed sample covers both.
 
 ### Q2. A review says "Amazing product, great quality, would buy again!!" and nothing else. What do you do with it?
-- [x] Skip it, because it contains no specific detail of use
-- [ ] Log it under delight, since it is positive
+- [x] Skip it: it has no specific detail of use
+- [ ] Log it under delight, since it is positive and unprompted
 - [ ] Log it only if the rating is five stars
 - [ ] Report it to the platform as fake
 

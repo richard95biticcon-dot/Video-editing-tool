@@ -27,7 +27,7 @@ April Dunford, in *Obviously Awesome*, defines competitive alternatives as what 
 
 Clayton Christensen's jobs-to-be-done work, set out in *Competing Against Luck*, reaches the same place from another direction. People hire a product to make progress in a situation, and the candidates for that job cross category lines. One candidate is non-consumption: going without, because no existing option fits well enough.
 
-Together they tell you where to look. They do not tell you how to turn a pile of anecdotes into a list you can rank.
+Together they tell you where to look. They say less about how to turn a pile of anecdotes into a list you can rank.
 
 ## The Upgrade
 
@@ -62,7 +62,7 @@ One-offs (not kept)   |             |                 |       |
 
 ### The AI assistant check
 
-In many categories a general-purpose AI assistant is now the first thing a buyer tries, especially where the output is text, analysis, code or a plan. It will not appear in your ledger unless you ask, because buyers do not think of it as a product they evaluated. Add one question to every sales call and sign-up form: **"Did you try doing this yourself with an AI assistant first? What happened?"**
+In many categories a general-purpose AI assistant may now be the first thing a buyer tries, especially where the output is text, analysis, code or a plan. It will not appear in your ledger unless you ask, because buyers do not think of it as a product they evaluated. Add one question to every sales call and sign-up form: **"Did you try doing this yourself with an AI assistant first? What happened?"**
 
 If it shows up in three or more records, it is a bucket. Note what buyers say went wrong with it, because that is the gap your position has to speak to. Positioning against each alternative, including inaction, is covered in the lesson Doing Nothing Is Your Biggest Competitor: Position Against the Status Quo.
 

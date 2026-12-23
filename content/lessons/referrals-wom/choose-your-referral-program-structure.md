@@ -22,7 +22,7 @@ A referral structure works when it matches how your customers already buy. A cre
 
 ## The Baseline
 
-In the customer referrals section of *$100M Leads*, Alex Hormozi sets out several ways to ask for referrals instead of a single method. The options include a benefit for the referrer only, a benefit for both the referrer and the friend, asking at the moment someone buys, holding events that customers bring people to, and running a standing program.
+In the customer referrals section of *$100M Leads*, Alex Hormozi sets out several ways to ask for referrals instead of a single method. The options include a benefit for one side only, a benefit for both the referrer and the friend, asking at the moment someone buys, holding events that customers bring people to, and running a standing program.
 
 The useful point is that "a referral program" is not one thing. There are distinct structures, and a business can choose among them. What the menu leaves open is the choice itself, so most owners copy whichever program they last saw as a customer.
 

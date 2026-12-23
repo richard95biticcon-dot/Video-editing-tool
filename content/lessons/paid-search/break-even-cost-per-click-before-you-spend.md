@@ -130,7 +130,7 @@ Write the formula on one line with your own three numbers and a 30 percent buffe
 
 ### Q2. Your target cost per click is $6. The estimated bid range for your main keyword is $9 to $18. What should you do?
 - [ ] Launch anyway and let the campaign optimize itself down to $6
-- [x] Hold the launch on that keyword and improve conversion rate, close rate or gross profit first
+- [x] Hold that keyword and improve one of the three inputs first
 - [ ] Bid $18 to make sure you win the first position
 - [ ] Remove the profit buffer so the numbers work
 

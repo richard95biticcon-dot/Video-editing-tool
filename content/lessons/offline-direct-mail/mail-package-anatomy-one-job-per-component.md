@@ -83,17 +83,17 @@ The same code appears on every route so a web order is still credited to the mai
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Seed Club sells a yearly membership at $68: four seasonal boxes of unusual vegetable seeds with growing notes. It plans to mail 8,000 rented names of home gardeners.
+*Hypothetical business; numbers are illustrative.* Tidewater Yarn Club sells a yearly membership at $68: four seasonal boxes of hand-dyed knitting yarn, each with a pattern. It plans to mail 8,000 rented names of mail-order craft buyers.
 
-The first plan has six pieces: envelope, four-page letter, colour brochure, a lift note, a flyer for garden tools, and an order card with return envelope. Quoted cost is $1.12 a piece. At that cost the mailing needs a response the founder has never seen from a cold list.
+The first plan has six pieces: envelope, four-page letter, colour brochure, a lift note, a flyer for knitting needles, and an order card with return envelope. Quoted cost is $1.12 a piece. At that cost the mailing needs a response the founder has never seen from a cold list.
 
-The one-job map exposes two problems. The tool flyer has no job in a membership sale. And the brochure is mostly paragraphs restating the letter.
+The one-job map exposes two problems. The needle flyer has no job in a membership sale. And the brochure is mostly paragraphs restating the letter.
 
 Applying the cut order:
 
-- The tool flyer goes.
-- The brochure stays, because rare varieties have to be seen, but it becomes a single sheet: twelve photographs with captions and the contents of one box. All argument moves to the letter.
-- The lift note is kept and given a real job. The main doubt is "will these grow where I live?" The note comes from the head grower and explains how varieties are chosen by climate zone, with the replacement guarantee.
+- The needle flyer goes.
+- The brochure stays, because colour has to be seen, but it becomes a single sheet: twelve photographs of the yarns with captions and the contents of one box. All argument moves to the letter.
+- The lift note is kept and given a real job. The main doubt is "what if I do not like the colours?" The note comes from the dyer and explains how members pick a warm, cool or neutral palette when they join, with the exchange guarantee.
 - The reply card gains a short web address and a phone line with the same code, and repeats the price, the guarantee and the reply-by date.
 
 The revised package is quoted at $0.84, and each piece can now answer the lost-in-the-post question.
@@ -122,7 +122,7 @@ Take a package you are planning or one you have received and kept. On one sheet,
 
 ### Q2. A software training firm must reduce package cost by a quarter. Its product is a workshop, with nothing visual to demonstrate. What should go first after any extra inserts?
 - [ ] The reply device
-- [ ] The letter, replaced by a longer brochure
+- [ ] The letter, replaced by a longer brochure that carries the whole argument
 - [x] The brochure, with its strongest facts moved into the letter
 - [ ] The phone and web response routes
 

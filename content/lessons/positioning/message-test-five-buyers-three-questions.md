@@ -12,22 +12,22 @@ objectives:
   - "Tell a wording problem from a wrong-frame problem using the pattern of answers"
 builds_on:
   - "Established practice: qualitative message testing with target buyers"
-  - "Usability research practice: the five-second test of what people take away from a brief first look"
+  - "Usability research practice: the five-second test of what people take away from a brief first look, commonly traced to Christine Perfetti at User Interface Engineering"
 tags: ["positioning", "message-testing", "customer-research", "comprehension", "decision-rules"]
 updated: "2026-12"
 ---
 
 ## The Core Idea
 
-Before a message goes on a homepage or into an ad, find out what a real buyer thinks it says. You are not asking whether they like it. You are checking three things: do they know what it is, do they see it as meant for them, and can they say how it differs from what they use now. Five short conversations are enough to catch the failures that matter.
+Before a message goes on a homepage or into an ad, find out what a real buyer thinks it says. You are not asking whether they like it. You are checking three things: do they know what it is, do they see it as meant for them, and can they say how it differs from what they use now. Five short conversations are usually enough to catch the biggest failures.
 
 ## The Baseline
 
-Two established practices sit behind this lesson, neither with a single owner worth naming.
+Two established practices sit behind this lesson.
 
-**Qualitative message testing** means putting draft messaging in front of people from the target market and listening to how they interpret it. It is small in scale and interpretive. Its purpose is to find misunderstanding, not to predict sales.
+**Qualitative message testing** means putting draft messaging in front of people from the target market and listening to how they interpret it. It has no single originator. It is small in scale and interpretive. Its purpose is to find misunderstanding, not to predict sales.
 
-The **five-second test** comes from usability research. You show someone a page or screen for a few seconds, remove it, and ask what they remember and what they think it was about.
+The **five-second test** comes from usability research, where it is commonly traced to Christine Perfetti and her colleagues at the consultancy User Interface Engineering. You show someone a page or screen for a few seconds, remove it, and ask what they remember and what they think it was about.
 
 Both are useful and both are usually run loosely: different questions each time, whoever is available as a tester, and no agreed point at which the message counts as good enough.
 

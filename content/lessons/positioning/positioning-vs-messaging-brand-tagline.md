@@ -24,7 +24,7 @@ updated: "2026-12"
 
 April Dunford is firm about what positioning is not. It is not a tagline, not a vision statement and not a brand story. Those are outputs. Positioning is the upstream decision about how your product is the best choice for a specific kind of customer, and it feeds messaging, sales conversations, campaigns and product priorities. You could describe a sound position in plain, clumsy language and it would still be a sound position.
 
-Her warning follows from that: teams asked to "do positioning" often go straight to wordsmithing a line for the homepage. They produce something that sounds good and changes nothing, because the decisions underneath were never made.
+A practical warning follows from that: teams asked to "do positioning" often go straight to wordsmithing a line for the homepage. They produce something that sounds good and changes nothing, because the decisions underneath were never made.
 
 ## The Upgrade
 

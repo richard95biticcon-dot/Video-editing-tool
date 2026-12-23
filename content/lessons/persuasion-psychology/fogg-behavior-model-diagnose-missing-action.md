@@ -48,7 +48,7 @@ Take the people who were eligible to act and split them into three rates:
 ### Reading the result
 
 1. Check the rates in Fogg's order: seen, then finished, then started.
-2. Fix the first rate that is clearly losing most of the people who reach it. As a starting rule of thumb (a convention for this worksheet, not a benchmark), treat any rate below one half as a candidate and the lowest of the three as the bottleneck.
+2. Fix the first rate that is clearly losing most of the people who reach it. As a starting rule of thumb (a convention for this worksheet, not a benchmark), treat any rate below one half as losing most of its people. If none is below one half, work on the lowest of the three.
 3. One check before you call it motivation. A low started rate can also mean the action *looks* hard from the outside. Ask ten non-starters a single question: "What stopped you?" Answers about effort, time or confusion send you back to ability. Answers like "not a priority" or "not sure it is for me" confirm motivation.
 
 One fix, one rate. If you move a prompt, the seen rate should rise. If it does not, your diagnosis was wrong, which is cheaper to learn than a failed promotion.
@@ -57,7 +57,7 @@ One fix, one rate. If you move a prompt, the seen rate should rise. If it does n
 
 1. **Define the behavior** as who does what by when. "Trial users send one proposal within seven days," not "users engage."
 2. **Name the prompt.** Write down exactly what asks them to act, where, and when. If you cannot name one, you have your answer already.
-3. **Pull three counts** for the last full month: eligible, saw, began, completed. Calculate the three rates.
+3. **Pull four counts** for the last full month: eligible, saw, began, completed. Calculate the three rates.
 4. **Mark the bottleneck** using the reading order above.
 5. **Run the ten-person check** if the started rate is the weak one.
 6. **Pick one intervention of the matching type** and write down which rate it should move and by when you will look.
@@ -102,7 +102,7 @@ Pick one stalled step in your funnel. On one page, write the behavior as who, wh
 **Why:** Seen and finished are healthy while started is very low, which is the motivation pattern. The ten-person check rules out the action merely looking hard.
 
 ### Q2. A team finds that 30 percent of new customers ever see the onboarding prompt, and decides to add a gift card for completing onboarding. What is wrong with that plan?
-- [x] It is a motivation fix for a prompt problem, so most customers will never learn the gift card exists
+- [x] It is a motivation fix for a prompt problem, so most customers will never see it
 - [ ] Gift cards never change behavior
 - [ ] They should simplify onboarding instead, because ability always comes first
 - [ ] Nothing, as long as the gift card is large enough
@@ -110,7 +110,7 @@ Pick one stalled step in your funnel. On one page, write the behavior as who, wh
 **Why:** The seen rate is the bottleneck, and Fogg's order puts the prompt first. An incentive nobody sees cannot work; move or retime the prompt.
 
 ### Q3. After you simplify a form, the finished rate rises from 35 to 70 percent but total completions barely change. What should you do next?
-- [ ] Reverse the change, since it did not work
+- [ ] Reverse the change, because a fix that leaves total completions flat has not earned the work of keeping it
 - [ ] Simplify the form further
 - [ ] Add a discount to push more people through
 - [x] Recalculate all three rates, because the bottleneck has probably moved to seen or started

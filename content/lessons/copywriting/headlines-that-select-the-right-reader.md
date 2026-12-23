@@ -28,7 +28,7 @@ Two things follow from his argument. First, the headline should say what the pie
 
 ## The Upgrade
 
-Hopkins assumed the medium did part of the selecting. A gardening magazine delivered gardeners. Now a large share of distribution is broad: feeds, recommendation systems and ad delivery that starts wide and narrows based on who responds. Detailed targeting has become less dependable as privacy rules limit tracking. The copy does much of the targeting that the media buy used to do, and delivery systems tend to find more people like whoever engaged. A headline that draws the wrong crowd attracts more of the wrong crowd.
+In the print era Hopkins wrote in, the choice of publication could do part of the selecting. A gardening magazine delivered gardeners. Now a large share of distribution is broad: feeds, recommendation systems and ad delivery that starts wide and narrows based on who responds. Detailed targeting has become less dependable as privacy rules limit tracking. The copy does much of the targeting that the media buy used to do, and delivery systems tend to find more people like whoever engaged. A headline that draws the wrong crowd attracts more of the wrong crowd.
 
 Three changes update the principle.
 

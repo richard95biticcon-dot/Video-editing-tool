@@ -29,7 +29,7 @@ The appeal is obvious. One template, one dataset and a set of variables can cove
 
 ## The Upgrade
 
-The template is the easy part, and generation is now close to free. That is why the same approach produces most of the low-value pages on the web. Google's spam policies name two patterns: **doorway abuse**, meaning many similar pages built to rank for variations of a query while leading people to the same place, and **scaled content abuse**, meaning many pages produced mainly to manipulate rankings and not to help people, however they were made. Four guardrails keep a programmatic project on the right side.
+The template is the easy part, and generation is now close to free. That is why the same approach also produces a great many low-value pages. Google's spam policies name two patterns: **doorway abuse**, meaning many similar pages built to rank for variations of a query while leading people to the same place, and **scaled content abuse**, meaning many pages produced mainly to manipulate rankings and not to help people, however they were made. Four guardrails keep a programmatic project on the right side.
 
 ### 1. The page-level value test
 

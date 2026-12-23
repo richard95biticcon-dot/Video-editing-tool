@@ -24,7 +24,7 @@ Copying a great ad by hand shows you how it is built, but it never tells you whe
 
 ## The Baseline
 
-Gary Halbert treated copywriting as a trade learned by apprenticeship to the best work. In *The Boron Letters* and in his newsletter, he gave would-be writers a regimen with four parts:
+Gary Halbert treated copywriting as a trade learned by apprenticeship to the best work. In *The Boron Letters* and in his newsletter, he gave would-be writers advice that comes down to four habits (the grouping is mine):
 
 - **Copy proven ads and sales letters out by hand.** Writing them slowly, word by word, makes you notice rhythm, order and transitions that reading skips over.
 - **Read the classics** of advertising and selling.

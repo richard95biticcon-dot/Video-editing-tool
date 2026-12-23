@@ -69,7 +69,7 @@ Read them in that order. A low review rate means little while a third of custome
 ```text
 STEP 1 (in person, at the trigger)
 "Would you be willing to write a couple of lines about today's job online?
-People choosing an electrician read those closely. I'll text you the link.
+People choosing [a business like ours] read those closely. I'll text you the link.
 Say whatever you honestly think."
 
 STEP 2 (text, within 24 hours)
@@ -108,7 +108,7 @@ Write down your trigger event in one sentence, paste the direct review link for 
 ## Quiz
 
 ### Q1. Your numbers for the month are: ask rate 55 percent, review rate 24 percent, newest review 6 days old. What do you fix first?
-- [ ] Rewrite the request message to lift the review rate
+- [ ] Rewrite the request message and shorten the steps, to lift the review rate above 24 percent
 - [ ] Add a second review platform to the link
 - [x] Find out why nearly half of eligible customers were never asked
 - [ ] Nothing, because the newest review is recent
@@ -123,10 +123,10 @@ Write down your trigger event in one sentence, paste the direct review link for 
 
 **Why:** Steering only satisfied customers to the public site misleads buyers and breaks major platforms' rules. A private channel is fine only when everyone also gets the public link.
 
-### Q3. A dog groomer asks for reviews by email on the first of each month. Few people respond. Which change follows the system in this lesson?
-- [ ] Offer a free nail trim for every five-star review
+### Q3. A car valeting service asks for reviews by email on the first of each month. Few people respond. Which change follows the system in this lesson?
+- [ ] Offer a free air freshener for every five-star review
 - [ ] Send the monthly email three times instead of once
-- [ ] Ask only the owners who tipped
-- [x] Ask at pickup, when the owner sees the finished dog, and text the link within a day
+- [ ] Ask only the drivers who tipped
+- [x] Ask at handover, when the driver sees the finished car, and text the link within a day
 
 **Why:** The request should start from a trigger event where the customer has just confirmed the result, followed by a prompt link. A calendar date has no connection to the customer's experience.

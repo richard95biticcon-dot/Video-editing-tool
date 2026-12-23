@@ -27,9 +27,9 @@ Google's guidance on helpful, reliable, people-first content suggests judging co
 
 - **Who** created it? Is it clear to a visitor who is behind the content?
 - **How** was it created? Where automation or AI played a substantial part, would readers reasonably expect to be told, and are they?
-- **Why** was it created? Google treats this as the most important of the three. Content made mainly to help people is what its systems aim to reward; content made mainly to attract search visits is not.
+- **Why** was it created? Google singles this out as probably the most important of the three. Content made mainly to help people is what its systems aim to reward; content made mainly to attract search visits is not.
 
-Separately, Google's spam policies define **scaled content abuse**: generating many pages for the primary purpose of manipulating rankings and not helping users. The policy applies however the pages are produced: by AI, by people, or both. The method is not the offence. Volume without value is.
+Separately, Google's spam policies define **scaled content abuse**: producing pages in bulk mainly to manipulate rankings, with little or no benefit to the people who land on them. The policy applies however the pages are produced: by AI, by people, or both. The method is not the offence. Volume without value is.
 
 So using AI to help write is not, by that guidance, a violation, and a human "touch" on each page is no defence if the pages exist only to rank.
 

@@ -22,11 +22,11 @@ Your position should be built from the customers who got the most value from you
 
 ## The Baseline
 
-In *Obviously Awesome*, April Dunford begins her positioning process with the customers who love the product. Her reasoning: these buyers understood the value quickly and feel it strongly, so the things they have in common point to what the product really does better than anything else. Average or unhappy customers blur that picture, because they bought for mixed reasons or were never a good fit.
+In *Obviously Awesome*, April Dunford begins her positioning process with the customers who love the product. Her reasoning: these buyers understood the value quickly and feel it strongly, so the things they have in common point to what the product really does better than anything else. It follows that average or unhappy customers blur that picture, because they often bought for mixed reasons or were never a good fit.
 
 She also addresses the product with no track record. If you do not yet have enthusiastic customers, you cannot know for certain who will love you, so you treat the position as a working guess, sell fairly broadly, and tighten it once a pattern shows up.
 
-Both points are sound. What the approach leaves to you is the selection itself: who counts as someone who loves you, and how many of them you need before the pattern means anything.
+Both points are sound, and she does sketch the best customers as those who buy quickly, rarely press for discounts and tell others. What the approach leaves to you is turning that sketch into a selection you can run on records, and deciding how many such customers you need before the pattern means anything.
 
 ## The Upgrade
 

@@ -114,7 +114,7 @@ Export last month's search terms across all campaigns. Add a column and tag each
 
 ### Q1. Your blended cost per acquisition is comfortably under target, and someone proposes raising the total search budget by 50%. What should you check first?
 - [ ] Whether the account total has been stable for three months
-- [x] The non-brand bucket's cost per new customer, since extra budget will mostly flow there
+- [x] The non-brand bucket's cost per new customer
 - [ ] Whether brand click rate is above average
 - [ ] The competitor campaign's impression count
 
@@ -128,10 +128,10 @@ Export last month's search terms across all campaigns. Add a column and tag each
 
 **Why:** Without a brand exclusion the campaign collects easy brand conversions, which inflates its apparent performance at finding new customers.
 
-### Q3. Which search belongs in the brand bucket for a hypothetical accounting tool called Ledgerly?
-- [ ] "best accounting software for freelancers"
+### Q3. Which search belongs in the brand bucket for a hypothetical bike shop called Velora?
+- [ ] "best bike shop for road bikes"
 - [ ] "alternatives to" a rival product's name
-- [x] "ledgerly invoice templates"
-- [ ] "how to send an invoice"
+- [x] "velora bike servicing prices"
+- [ ] "how to fix a puncture"
 
 **Why:** The query contains the company's name, so the searcher is already looking for it, even though a generic phrase follows.

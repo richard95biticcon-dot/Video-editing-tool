@@ -98,7 +98,7 @@ The timeline shows the problem. Week one asks for $480 and three evenings; the b
 
 **Commit now, start later.** The enrolment page offers cohorts starting in five weeks. Reserving takes a name and email; payment is taken on the start date, and a reminder seven days before carries a one-click cancel link.
 
-**Bundle.** Listening practice is rewritten as a serialized hospital drama, with each new episode unlocked only after that week's drills.
+**Bundle.** Listening practice is rewritten as a serialized hospital drama in Spanish, and each new episode can be heard only inside that week's practice session.
 
 Of 40 people who reserve the next cohort, 6 cancel from the reminder and 29 start and attend the first class, a follow-through of about 73%. The school logs that figure for every cohort. When one cohort with an eight-week wait drops to roughly half, it caps the gap at five weeks.
 
@@ -133,7 +133,7 @@ Draw the two-row timeline for your main offer. Circle the largest gap between a 
 
 ### Q3. Which of these is a true temptation bundle?
 - [x] A weekly bookkeeping session that unlocks the next episode of a members-only show while you do it
-- [ ] A discount on next year's renewal for customers who log in often
+- [ ] A discount on next year's renewal for customers who log in at least once a week for the whole of this year
 - [ ] A certificate mailed after twelve months of use
 - [ ] A bigger headline promise about long-term savings
 

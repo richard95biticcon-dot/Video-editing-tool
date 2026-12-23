@@ -22,7 +22,7 @@ Most visitors arrive with one question and look for the fastest sign that your p
 
 ## The Baseline
 
-In the late 1990s Jakob Nielsen reported from usability studies that people rarely read web pages word by word. They scan, picking out headings, lists and highlighted phrases. His guidance followed from that: meaningful sub-headings, one idea per paragraph, lists, fewer words, and the **inverted pyramid** that news journalists use. In an inverted pyramid the conclusion comes first, the most important supporting detail next, and background last, so a reader who stops at any point still leaves with the most valuable part.
+In the late 1990s Jakob Nielsen reported from usability studies that most people do not read a web page straight through. They scan it, stopping at headings, lists and highlighted phrases. His guidance followed from that: meaningful sub-headings, one idea per paragraph, lists, fewer words, and the **inverted pyramid** that news journalists use. In an inverted pyramid the conclusion comes first, the most important supporting detail next, and background last, so a reader who stops at any point still leaves with the most valuable part.
 
 ## The Upgrade
 
@@ -117,8 +117,8 @@ Open your highest-impression informational page and its question queries in Sear
 ### Q1. A section is headed "Things to Consider" and begins with a customer story before explaining, four paragraphs down, how long a roof inspection takes. What is the best restructure?
 - [ ] Keep the heading and bold the sentence with the answer
 - [ ] Move the whole section to the top of the page
-- [x] Change the heading to the question, put a short self-contained answer first, and move the story below it
-- [ ] Add an FAQ at the bottom that repeats the answer
+- [x] Make the heading the question and put a short self-contained answer first
+- [ ] Add an FAQ at the bottom of the page that repeats the answer in question-and-answer form
 
 **Why:** The block needs a question heading with the answer directly beneath it; bolding or duplicating leaves the structure unchanged.
 
@@ -131,9 +131,9 @@ Open your highest-impression informational page and its question queries in Sear
 **Why:** More impressions with flat clicks points to visibility without visits; the honest fix is to add value beyond the short answer, not to withhold it.
 
 ### Q3. Your page ranks around position 40 for "what is a retainer agreement". You rewrite it into perfect answer-first blocks. What should you expect?
-- [ ] A featured snippet within days, because the structure is correct
+- [ ] A featured snippet within days, because the structure now matches the checklist exactly
 - [ ] No benefit at all to readers
 - [ ] A guaranteed People Also Ask placement
-- [x] Better usability, but little chance of snippet placement until the page ranks much higher
+- [x] Better usability, but little chance of a snippet until it ranks much higher
 
 **Why:** Snippet-style placements are generally drawn from pages already ranking well; structure makes a relevant page easy to choose, and does not replace relevance.

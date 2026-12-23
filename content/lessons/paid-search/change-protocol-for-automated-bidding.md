@@ -90,17 +90,17 @@ Anything not on this list waits for the review date. A single poor day is not on
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tillerpay sells payroll software to independent restaurants. Its search campaign optimizes toward booked demos on a $140 target CPA and produces about 12 demos a week. The marketing lead had changed the target four times in five weeks, each time after a slow few days.
+*Hypothetical business; numbers are illustrative.* Wren Ledger is an accountancy practice for independent restaurants. Its search campaign optimizes toward booked consultations on a $140 target CPA and produces about 12 consultations a week. The marketing lead had changed the target four times in five weeks, each time after a slow few days.
 
-She pulls the time-lag report: 90 percent of demos are booked within 9 days of the click. That explains the pattern — every time she looked at "last 7 days," a large share of demos had not yet arrived.
+She pulls the time-lag report: 90 percent of consultations are booked within 9 days of the click. That explains the pattern — every time she looked at "last 7 days," a large share of consultations had not yet arrived.
 
-Her protocol: change day is Tuesday. Evaluation window is 21 days after any learning status clears (long enough for about 36 demos), ending 9 days before the review.
+Her protocol: change day is Tuesday. Evaluation window is 21 days after any learning status clears (long enough for about 36 consultations), ending 9 days before the review.
 
-On 3 March she logs one major change: target CPA from $140 to $160, a 14 percent step, review on 14 April. On day six, demos look thin. Under the old habit she would have reverted. She checks the intervention table instead: tracking is fine, the site is up, and the gap is nowhere near three times normal. She waits.
+On 3 March she logs one major change: target CPA from $140 to $160, a 14 percent step, review on 14 April. On day six, consultations look thin. Under the old habit she would have reverted. She checks the intervention table instead: tracking is fine, the site is up, and the gap is nowhere near three times normal. She waits.
 
-A week later a tag update fires the demo conversion twice for two days. That is on the list. She fixes the tag and applies a data exclusion for those dates, logged as a correction rather than a major change.
+A week later a tag update fires the consultation conversion twice for two days. That is on the list. She fixes the tag and applies a data exclusion for those dates, logged as a correction rather than a major change.
 
-At review, the trimmed window shows 15 demos a week at a $151 CPA. The step stays, and the next one is scheduled.
+At review, the trimmed window shows 15 consultations a week at a $151 CPA. The step stays, and the next one is scheduled.
 
 ## Common Mistakes
 
@@ -135,6 +135,6 @@ Open your days-to-conversion report and note the day by which about 90 percent o
 - [ ] Revert the budget immediately
 - [ ] Lower the target CPA to compensate
 - [ ] Add negative keywords and pause the weakest ad group today
-- [x] Wait for the review date, because nothing on the intervention list has occurred
+- [x] Wait for the review date and change nothing
 
-**Why:** Instability right after a major change is expected, and three days of data is incomplete. Reacting would stack a second major change on the first.
+**Why:** Nothing on the intervention list has occurred. Instability right after a major change is expected, and three days of data is incomplete. Reacting would stack a second major change on the first.

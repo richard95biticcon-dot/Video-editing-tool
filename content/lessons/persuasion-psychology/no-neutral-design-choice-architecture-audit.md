@@ -101,9 +101,11 @@ EAST scores: Easy 1 (people email to ask which plan suits three days a week), At
 banner about meeting-room credits), Social 0 (the only social cue is the inaccurate label), Timely 1 (the page
 asks for a commitment before the tour).
 
-Three changes follow. The false label is removed and replaced with a true one: "Most chosen by people here 2-3
-days a week" on Flex, which the member data supports. Each plan gets a "best if you come in..." line. The tour
-button moves above the plan cards. They will watch plan mix, sign-up completion and downgrades in the first 60 days.
+Three changes follow, in the order the decision rule sets. The two "?" rows come first: each plan gets a "best
+if you come in..." line, and the start date is left for the member to pick. Next come the lowest scores,
+Attractive and Social: the tour button takes the banner's place above the plan cards, and the false label is
+replaced with a true one, "Most chosen by people here 2-3 days a week" on Flex, which the member data supports.
+That swap also deals with the B row that failed the face-to-face test. They will watch plan mix, sign-up completion and downgrades in the first 60 days.
 
 ## Common Mistakes
 
@@ -141,8 +143,8 @@ next design ticket.
 **Why:** A "?" element is architecture nobody chose. The fix is a conscious decision with a stated beneficiary, which may or may not keep the current setting.
 
 ### Q3. A booking form scores 2 on Easy, Attractive and Timely, and most of its elements are tagged B. What does that combination tell you?
-- [x] The design is effective at producing a behavior that mainly serves the business, so the B rows need the face-to-face test
-- [ ] The form is finished and needs no further work
+- [x] It drives a behavior that mainly serves the business, so the B rows need the face-to-face test
+- [ ] The form is finished, because three top scores show that customers find it easy, clear and well timed
 - [ ] EAST scores are unreliable and should be ignored
 - [ ] The form needs more social proof to balance it
 

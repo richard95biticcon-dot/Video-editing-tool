@@ -42,10 +42,10 @@ Marshall's disqualifiers are usually applied after someone has raised their hand
 | --- | --- | --- |
 | Money | Price, starting price or price range | "Projects From $35,000" |
 | Money | Minimum order, spend or contract | "Minimum Order 500 Units" |
-| Urgent problem | Timeframe you serve | "Installations Booking for Spring" |
-| Buys your proposition | What you do and do not do | "Custom Only. No Flat-Pack." |
-| Ability to say yes | Who it is for | "For Homeowners, Not Rentals" |
-| Fits their plans | Service area, size or type of customer | "Serving the North Valley Only" |
+| Urgency | Timeframe you serve | "Installations Booking for Spring" |
+| Belief | What you do and do not do | "Custom Only. No Flat-Pack." |
+| Authority | Who it is for | "For Homeowners, Not Rentals" |
+| Fit | Service area, size or type of customer | "Serving the North Valley Only" |
 
 The line you do not cross: every qualifier must be true and available. A "from" price has to be a price a real customer can pay, and "limited spaces" has to be a real limit.
 
@@ -96,11 +96,11 @@ The ad gains one headline, "Custom Kitchens From $35,000", and one description l
 | Cost per click | $9.00 | $10.00 |
 | Spend | $3,600 | $3,000 |
 | Leads | 40 | 27 |
-| Qualified leads | 8 | 14 |
+| Qualified leads | 8 | 10 |
 | Cost per lead | $90 | $111 |
-| Cost per qualified lead | $450 | $214 |
+| Cost per qualified lead | $450 | $300 |
 
-Every surface metric got worse: fewer clicks, a dearer click, a dearer lead. The number that matters more than halved, and the team made 13 fewer discovery calls. Fernhill keeps the qualifier.
+Every surface metric got worse: fewer clicks, a dearer click, a dearer lead. The number that matters fell by a third, with no loss of qualified leads, and the team made 13 fewer discovery calls. Fernhill keeps the qualifier.
 
 ## Common Mistakes
 
@@ -116,10 +116,10 @@ List your last 20 leads in a spreadsheet. Mark each Q or R, and write the reject
 ## Quiz
 
 ### Q1. After adding a starting price to your ads, click rate falls by a quarter and cost per lead rises, but cost per qualified lead drops by a third and qualified volume is steady. What should you do?
-- [ ] Remove the price, because click rate is the main quality signal
+- [ ] Remove the price, because click rate is the main quality signal in the auction
 - [ ] Remove the price, because cost per lead went up
 - [ ] Pause the campaign until click rate recovers
-- [x] Keep the price, because the metric tied to revenue improved without losing qualified volume
+- [x] Keep the price, because cost per qualified lead fell and volume held
 
 **Why:** Lower click rate and higher cost per lead are the expected cost of filtering. The rule is settled by cost per qualified lead and qualified volume.
 

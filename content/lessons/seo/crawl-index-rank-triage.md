@@ -48,10 +48,12 @@ Then match what you found to this table. Status labels are paraphrased, because 
 | --- | --- | --- | --- |
 | Google does not know the URL | Discovery | Link to it from pages that are already indexed, add it to the sitemap, request indexing | Rewriting the text |
 | Known but not yet crawled | Crawl | Add internal links from your strongest pages, check the server responds quickly and reliably, then wait | Title changes |
-| Blocked by a robots.txt rule, a noindex tag or a canonical tag pointing elsewhere | Index (self-inflicted) | Remove or correct the instruction | Any content work |
+| Blocked by an instruction on your own site (see below) | Index (self-inflicted) | Remove or correct the instruction | Any content work |
 | Crawled but not indexed | Index | Make the page clearly different from and more substantial than its neighbours, or merge it into a stronger page | Repeated indexing requests |
 | Indexed, but few impressions or a position past the second results page | Rank | Check the page matches what searchers want, improve it, earn internal and external links | Resubmitting the sitemap |
-| Shown on the first results page but rarely clicked | Click | Rewrite the title and description so the result states a specific benefit | Building links |
+| Shown on the first results page but rarely clicked | Click | Rewrite the title and description (the headline and summary shown in the search result) so they state a specific benefit | Building links |
+
+Three instructions cause the self-inflicted row. A **robots.txt rule** is a line in a text file on your site telling crawlers not to fetch certain addresses. A **noindex tag** is a line in a page's code asking not to be stored. A **canonical tag** names the preferred version of a page, and if it points at a different address, that other address is the one stored.
 
 The table tells you where to work, not that the work will succeed. And "crawled but not indexed" is a judgement about the page, so pressing the request button again does not change the answer.
 
@@ -66,13 +68,13 @@ The table tells you where to work, not that the work will succeed. And "crawled 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Quarry Lane Cycle Hire rents bicycles beside a converted railway trail. The owner plans to spend a weekend rewriting three pages that bring in nothing.
+*Hypothetical business; numbers are illustrative.* Quarry Lane Climbing is an indoor climbing centre in a former quarry workshop. The owner plans to spend a weekend rewriting three pages that bring in nothing.
 
-**Page 1, a guide to beginner routes, published five weeks ago.** The site: search shows nothing. URL Inspection says Google does not know the address. The guide was announced in the email newsletter but no page on the site links to it and it is missing from the sitemap. Stage: discovery. Fix: link to it from the home page and the rentals page, add it to the sitemap, request indexing. Twenty minutes, no rewriting.
+**Page 1, a guide to a first visit, published five weeks ago.** The site: search shows nothing. URL Inspection says Google does not know the address. The guide was announced in the email newsletter but no page on the site links to it and it is missing from the sitemap. Stage: discovery. Fix: link to it from the home page and the bookings page, add it to the sitemap, request indexing. Twenty minutes, no rewriting.
 
-**Page 2, tandem bike hire.** Not in the site: search. Inspection reports it was crawled but not indexed. The page has about 60 words and repeats the standard bike page almost exactly. Stage: index. Fix: add what only this page can say, such as rider height limits, which routes suit two riders, photos of the tandems and their pricing.
+**Page 2, children's birthday parties.** Not in the site: search. Inspection reports it was crawled but not indexed. The page has about 60 words and repeats the group bookings page almost exactly. Stage: index. Fix: add what only this page can say, such as age limits, group sizes, what the instructors cover, photos of the party room and the pricing.
 
-**Page 3, a bike size guide.** It appears in the site: search. Over three months it had 2,400 impressions at an average position of 6.8 and earned 19 clicks, a click-through rate of 0.8 percent. Stage: click. The title reads "Size Guide | Quarry Lane Cycle Hire", which never says what is being sized. Fix: a title such as "What Size Bike Do I Need? Frame Chart by Height".
+**Page 3, a climbing shoe size guide.** It appears in the site: search. Over three months it had 2,400 impressions at an average position of 6.8 and earned 19 clicks, a click-through rate of 0.8 percent. Stage: click. The title reads "Size Guide | Quarry Lane Climbing", which never says what is being sized. Fix: a title such as "What Size Climbing Shoes Do I Need? Fit Chart by Street Shoe Size".
 
 Only one of the three pages needed new content.
 
@@ -99,15 +101,15 @@ Pick the one page you most want traffic for. Run the three reads in order and wr
 
 ### Q2. A page shows 3,000 impressions over three months at an average position of 5 and 15 clicks. Which stage is failing?
 - [ ] Crawling, because Google is visiting too rarely
-- [x] The click, because the page is shown on the first results page but rarely chosen
+- [x] The click, because the page is shown on page one but rarely chosen
 - [ ] Indexing, because the page is only partly stored
-- [ ] Ranking, because position 5 is too low to be seen
+- [ ] Ranking, because position 5 is too low on the results page for searchers to see it at all
 
 **Why:** Impressions at position 5 prove the page is crawled, indexed and ranking. A click-through rate of 0.5 percent at that position points to the title and description.
 
 ### Q3. Your new guide does not appear in a site: search. What is the right next move?
-- [x] Check the page in URL Inspection to see whether Google knows it and why it is not indexed
-- [ ] Conclude it is not indexed and start rewriting it
+- [x] Check the page in URL Inspection for its actual status and reason
+- [ ] Conclude that the page is not indexed and start rewriting it before the week is out
 - [ ] Add more keywords to the first paragraph
 - [ ] Wait three months before looking again
 

@@ -60,7 +60,7 @@ Each line is a judgment call. A business that offers a free trial should not blo
 Before any negative goes in, run three tests:
 
 1. **Keyword test.** Search your active keyword list for the word. If a keyword contains it, the negative will block that keyword.
-2. **History test.** Filter your search terms report, for the longest period available, to terms containing the word. If any of them converted, stop.
+2. **History test.** Open your search terms report, the platform's list of the actual searches that triggered your ads, for the longest period available, and filter it to terms containing the word. If any of them converted, stop.
 3. **Narrowest-form test.** If either test finds a conflict, do not abandon the negative. Narrow it: use a phrase or exact negative for the specific bad query, or move it down a tier so it applies to one campaign only.
 
 The decision rule: **add a negative as broad only when both tests come back clean; otherwise use the narrowest form that removes the waste.**
@@ -76,11 +76,11 @@ The decision rule: **add a negative as broad only when both tests come back clea
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Table sells live online Spanish lessons for adults at $180 a month, with two campaigns: Beginner Spanish and Business Spanish. Spend is $2,400 a month. A review of last month's search terms shows about $610 going to searches such as "spanish teacher jobs", "free spanish worksheets pdf", "spanish for kids" and "duolingo login".
+*Hypothetical business; numbers are illustrative.* Lingua Table sells live online Spanish lessons for adults at $180 a month, with two campaigns: Beginner Spanish and Business Spanish. Spend is $2,400 a month. A review of last month's search terms shows about $610 going to searches such as "spanish teacher jobs", "free spanish worksheets pdf", "spanish for kids" and "language app login".
 
-**Tier 1.** The owner builds the Universal list. Job and support terms go in unchanged. On the free line she pauses: Lingua Table offers a free trial lesson. The history test shows "free spanish trial lesson" converted four times. So "free" is not added as a broad negative. Instead she adds the phrase negatives "free worksheets", "free pdf" and "free app".
+**Tier 1.** The owner builds the Universal list. Job and support terms go in unchanged. So do "kids" and "children": Lingua Table teaches adults only, so no campaign should buy those searches. On the free line she pauses: Lingua Table offers a free trial lesson. The history test shows "free spanish trial lesson" converted four times. So "free" is not added as a broad negative. Instead she adds the phrase negatives "free worksheets", "free pdf" and "free app".
 
-**Tier 2.** The Beginner campaign gets "business" and "corporate" as negatives, so those searches reach the Business campaign's ad. Both campaigns get "kids", "children" and "school", because the school teaches adults only.
+**Tier 2.** The Beginner campaign gets "business" and "corporate" as negatives, so those searches reach the Business campaign's ad.
 
 **Tier 3.** Inside Beginner, the ad groups "Spanish lessons online" and "Spanish tutor" overlap. "Tutor" becomes a negative in the lessons group so tutor searches see the one-to-one ad.
 
@@ -118,7 +118,7 @@ Create a shared list called "Universal". Go through the six starter categories, 
 
 ### Q3. You are about to add "rental" to your universal list. The history test shows two conversions from "equipment rental with purchase option". What should you do?
 - [ ] Add it anyway, because two conversions is too few to matter
-- [x] Hold the broad negative and use a narrower form that blocks the wasteful rental queries only
+- [x] Hold the broad negative and use a narrower form instead
 - [ ] Remove all negatives from the account to be safe
 - [ ] Add it and raise bids on other keywords to compensate
 

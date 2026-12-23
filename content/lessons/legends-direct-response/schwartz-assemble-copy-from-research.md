@@ -24,7 +24,7 @@ The blank page is the wrong place to start. Strong copy is mostly found: in what
 
 Eugene Schwartz was consistent on this point in *Breakthrough Advertising* and in talks he gave about how he worked. Copy is not invented at the desk. The desires, the phrases and the selling facts already exist in the market and in the product, and the copywriter's job is to dig them out and arrange them. He described heavy research into the product and its buyers before any drafting.
 
-He also described a strict routine for the writing itself: short timed sessions of roughly half an hour, spent on that one piece of copy and nothing else, followed by a break.
+In those talks he also described a strict routine for the writing itself: short timed sessions of roughly half an hour, spent on that one piece of copy and nothing else, followed by a break.
 
 ## The Upgrade
 

@@ -22,7 +22,7 @@ An ad is a salesperson you cannot hear working. If you would not keep a rep who 
 
 ## The Baseline
 
-In *Scientific Advertising*, Claude Hopkins argued that advertising is salesmanship in print: the same work a salesperson does face to face, multiplied across thousands of readers. From that he drew a blunt conclusion. An ad deserves exactly the scrutiny a salesperson gets, which means comparing what it costs with what it sells.
+In *Scientific Advertising*, Claude Hopkins argued that advertising is salesmanship, an idea John E. Kennedy had earlier summed up as salesmanship in print: the same work a salesperson does face to face, multiplied across thousands of readers. From that he drew a blunt conclusion. An ad deserves exactly the scrutiny a salesperson gets, which means comparing what it costs with what it sells.
 
 Several of his working habits follow from that one idea:
 

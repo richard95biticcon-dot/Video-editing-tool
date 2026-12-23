@@ -49,7 +49,7 @@ Upstream is the criterion people skip. A source who sees the buyer after you are
 
 ### 2. The ten-name bench and give-first plan
 
-Ten is about the number of relationships one person can actively invest in each quarter. For each name, plan one give for the quarter before you expect anything.
+Ten is a starting figure, not a researched limit: enough names to matter, few enough that one person can do something real for each every quarter. For each name, plan one give for the quarter before you expect anything.
 
 - An introduction to a client of yours who needs them
 - Their work credited or featured in something you publish

@@ -38,7 +38,7 @@ You no longer have to infer it. The upgrade is a **slide audit**: measure the sl
 | --- | --- | --- |
 | Page | Scroll depth by section: how many visitors reached each section | Which section people entered and did not leave by the bottom |
 | Video | The retention graph: share of viewers still watching at each second | The moment the line bends downward |
-| Email | Click position: the share of clicks on the top, middle and last link | A rough proxy only, since email tools do not report how far people read |
+| Email | Click position: the share of clicks on the top, middle and last link | A rough proxy only, since most email tools do not report how far people read |
 
 For email, put a link near the top and a different, clearly labelled one in the last lines, such as a P.S. If the last link draws almost nothing across several sends, treat the middle as suspect. Privacy features have made open counts unreliable, so judge by clicks.
 

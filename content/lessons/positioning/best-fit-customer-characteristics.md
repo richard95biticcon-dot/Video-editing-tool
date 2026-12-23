@@ -22,7 +22,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-April Dunford's process in *Obviously Awesome* reaches the target customer late, and on purpose. You first establish the competitive alternatives, then what you have that they lack, then the value those differences create. Only then do you ask: which customers care a lot about that value? The answer is a set of characteristics that make a buyer feel your value more sharply than the next buyer does.
+April Dunford's process in *Obviously Awesome* reaches the target customer late, and on purpose. You first establish the competitive alternatives, then what you have that they lack, then the value those differences create. Only then do you ask: which customers care a lot about that value? The answer is a set of characteristics (the book as first published calls them target market characteristics) that make a buyer feel your value more sharply than the next buyer does.
 
 The order is the lesson. Start with a demographic segment and you tend to describe people who look alike. Start from value and you describe people who need the same thing, which is what a position can actually speak to. Dunford is also clear that this is a focus for the position, not a ban on selling: others may still buy, but your marketing and sales effort aims at the group most likely to love you.
 

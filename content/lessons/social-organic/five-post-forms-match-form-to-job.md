@@ -86,7 +86,7 @@ The check says the next four posts are two opinions and two proof posts. He take
 | Thu | Opinion | Reach, trust | Why he thinks a deposit should be stated before the booking form, not sprung on the client afterwards |
 | Fri | Proof | Movement, trust | A behind-the-scenes look at how he and a studio owner, who agreed to be shown, rebuilt her booking flow in an afternoon |
 
-The week after, he returns to the rotation rule: a story about the week he ran the front desk at a customer's studio and what he got wrong about how artists take bookings, a guide with five-step wording for introducing a deposit policy to existing clients, and a list.
+The week after, he returns to the rotation rule: a story about the week he ran the front desk at a customer's studio and what he got wrong about how artists take bookings, a guide with five-step wording for introducing a deposit policy to existing clients, a list, and one more proof post.
 
 Then he reviews. The first opinion post drew more comments than any earlier guide, several from studio owners who disagreed, which gave him three new post ideas. The no-show proof post had modest reach and two demo requests that mentioned it. Each form did its own job, and he judges each on that job.
 

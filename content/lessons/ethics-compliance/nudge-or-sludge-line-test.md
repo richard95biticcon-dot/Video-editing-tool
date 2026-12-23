@@ -23,9 +23,9 @@ Every screen steers. Something has to be listed first, something has to be the d
 
 ## The Baseline
 
-Richard Thaler, who wrote *Nudge* with Cass Sunstein, describes a nudge as a feature of how choices are presented that shifts behaviour without removing options or changing the price of any of them. He has set out three conditions for nudging for good: the nudge should be **transparent and not misleading**, it should be **easy to opt out of**, and there should be good reason to think it is **in the interest of the person being nudged**. He uses the word **sludge** for the reverse: friction and design that make it harder for people to do what is good for them, or easier to do what is not.
+Richard Thaler, who wrote *Nudge* with Cass Sunstein, describes a nudge as a feature of how choices are presented that shifts behaviour without removing options or significantly changing the incentives attached to them. He has set out three conditions for nudging for good: the nudge should be **transparent and not misleading**, it should be **easy to opt out of**, and there should be good reason to think it is **in the interest of the person being nudged**. He uses the word **sludge** for the reverse: friction and design that make it harder for people to do what is good for them, or easier to do what is not.
 
-Nir Eyal's *Hooked* ends with the **Manipulation Matrix**, which puts two questions to anyone building a habit-forming product: would I use this myself, and does it materially improve the user's life? The answers sort makers into four types, from the **facilitator**, who says yes to both, to the **dealer**, who says no to both.
+Nir Eyal's *Hooked* includes the **Manipulation Matrix**, which puts two questions to anyone building a habit-forming product: would I use this myself, and does it materially improve the user's life? The answers sort makers into four types, from the **facilitator**, who says yes to both, to the **dealer**, who says no to both.
 
 Both are sound. Each has a gap when you are looking at one screen on a Tuesday afternoon. Thaler's conditions are written as principles, without a pass mark. Eyal's matrix judges a whole product and its maker, and a facilitator's product can still contain a manipulative checkout.
 

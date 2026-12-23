@@ -26,7 +26,7 @@ Your ads add up to something whether you plan it or not. Ogilvy's rule is that e
 
 David Ogilvy made the case in a 1955 speech on the image and the brand and returned to it in *Confessions of an Advertising Man*. His argument, in paraphrase: every advertisement should be treated as a contribution to the brand's personality over the long run, not as a one-off sales effort. Products in most categories are similar, so buyers choose partly on the character the brand has acquired. That character takes years of consistent advertising to build and is easily blurred by a new style every season.
 
-His best-known demonstration is the Hathaway shirt campaign. The advertisements showed a distinguished-looking man wearing a black eyepatch, and the same figure kept returning in new settings. Ogilvy credited the device with what he called story appeal: the reader notices something unexplained, wonders what happened to this man, and reads on. The patch did two jobs. It earned attention in one ad, and it tied years of ads together.
+His best-known demonstration is the Hathaway shirt campaign. The advertisements showed a distinguished-looking man wearing a black eyepatch, and the same figure kept returning in new settings. Ogilvy credited the device with story appeal, a term he borrowed from the researcher Harold Rudolph: the reader notices something unexplained, wonders what happened to this man, and reads on. The patch did two jobs. It earned attention in one ad, and it tied years of ads together.
 
 ## The Upgrade
 

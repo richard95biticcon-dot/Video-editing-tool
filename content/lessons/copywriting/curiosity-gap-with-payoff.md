@@ -23,13 +23,13 @@ Curiosity is a loan. The reader gives you attention now in exchange for an answe
 
 ## The Baseline
 
-The psychologist George Loewenstein described curiosity as what a person feels when they notice a gap between what they know and what they want to know. The gap is uncomfortable in a mild way, and closing it is satisfying, so attention moves toward the missing piece. One consequence is useful to writers: a gap is only felt when the reader knows enough to notice it. People are not curious about subjects they know nothing of; they are curious about the missing part of something they already care about.
+The psychologist George Loewenstein described curiosity as what a person feels when they notice a gap between what they know and what they want to know. The gap is uncomfortable in a mild way, and closing it is satisfying, so attention moves toward the missing piece. One consequence is useful to writers: a gap is only felt when the reader knows enough to notice it. People are seldom curious about subjects they know nothing of; curiosity grows around the missing part of something they already know and care about.
 
 John Caples reached a matching conclusion from the other direction. Counting replies to advertisements, he found that headlines relying on curiosity alone rarely performed, while curiosity added to a benefit could strengthen a headline. Put together: a gap pulls attention, but only a gap about something the reader wants pulls a buyer.
 
 ## The Upgrade
 
-Readers today have been tricked by teasing headlines often enough to treat any open question as a warning sign. So the task is not to open a gap. It is to open one the reader trusts, and then to deserve the trust. Three tools do it.
+Many readers have been tricked by teasing headlines often enough to treat an open question as a warning sign. So the task is not to open a gap. It is to open one the reader trusts, and then to deserve the trust. Three tools do it.
 
 ### 1. The three-part test
 

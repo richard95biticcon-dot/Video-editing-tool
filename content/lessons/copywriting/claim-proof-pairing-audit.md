@@ -11,7 +11,7 @@ objectives:
   - "Choose the proof type that fits each kind of claim from a six-item proof menu"
   - "Shrink a claim to what the available evidence supports instead of leaving it unsupported"
 builds_on:
-  - "Gary Bencivenga — Bencivenga Bullets: urgent problem, unique promise, unquestionable proof and user-friendly proposition, with proof as the element most often missing"
+  - "Gary Bencivenga — Marketing Bullets (the Bencivenga Bullets): urgent problem, unique promise, unquestionable proof and user-friendly proposition, with proof as the element he stresses most"
 tags: ["proof", "claims", "credibility", "copy-audit", "skeptical-buyers"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Readers do not reject copy because the promise is too small. They reject it beca
 
 ## The Baseline
 
-Gary Bencivenga, one of the most respected direct-response copywriters of his era, summed up persuasion in his *Bencivenga Bullets* as four ingredients: an urgent problem, a unique promise, unquestionable proof and a user-friendly proposition. His emphasis was on the third. Writers, he argued, spend their energy sharpening the promise, when the reader's real question is whether any of it is true. Strengthen the proof and the same promise sells more, because belief was the limit all along.
+Gary Bencivenga, one of the most respected direct-response copywriters of his era, summed up persuasion in his *Marketing Bullets*, widely known as the Bencivenga Bullets, as four ingredients: an urgent problem, a unique promise, unquestionable proof and a user-friendly proposition. His emphasis was on the third. Writers, he argued, spend their energy sharpening the promise, when the reader's real question is whether any of it is true. Strengthen the proof and the same promise sells more, because belief was the limit all along.
 
 That is a principle. It tells you proof matters most. It does not tell you how to find where a particular draft is short of it.
 

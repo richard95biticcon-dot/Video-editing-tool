@@ -73,7 +73,7 @@ Write the sentence for your dominant motive using words from question 3. Then ap
 
 ### 3. Message-involvement, updated
 
-Few people repeat advert slogans to friends now. What they forward is content: a checklist, a short video, a calculator, a line from your email. The modern test for message-involvement is whether a piece is useful or entertaining to someone who has never heard of you, and whether your name travels with it when it is screenshotted or pasted without the link.
+Advert slogans are a small part of what gets passed on now. What people forward is content: a checklist, a short video, a calculator, a line from your email. The modern test for message-involvement is whether a piece is useful or entertaining to someone who has never heard of you, and whether your name travels with it when it is screenshotted or pasted without the link.
 
 ## How to Apply It
 

@@ -119,7 +119,7 @@ Write down the three barriers you believe stop buyers from choosing you. For eac
 - [ ] The second, because more accounts raised it in total
 - [ ] Neither, since six accounts per side is too few to act on
 - [ ] Both equally
-- [x] The first, because it is concentrated among lost accounts and unanswered
+- [x] The first: it separates lost from won and scores 0
 
 **Why:** The priority rule targets low-coverage rows that separate lost from won; the second barrier is common but already answered and is not costing you deals.
 

@@ -120,7 +120,7 @@ Take one interview recording or transcript you already have. Find one attribute 
 ### Q3. Where does value-level language from the top of your ladder belong?
 - [ ] In headlines for audiences who have never heard of you
 - [ ] Nowhere, because values cannot be proven
-- [x] In messages to customers, subscribers and referrals who already believe the consequence
+- [x] In messages to existing customers and subscribers
 - [ ] In the feature comparison table
 
 **Why:** Value language is abstract and unverifiable to a stranger, but it resonates with people who have already experienced or accepted the concrete consequence.

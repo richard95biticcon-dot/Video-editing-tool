@@ -41,7 +41,7 @@ In *Interviewing Users*, Steve Portigal treats the prepared question list as the
 
 Two rules for using them. First, one probe at a time, then stop. Second, order matters when several cues appear at once: get the **example** before anything else, because every other probe works better on a specific occasion than on a generalization.
 
-The feeling probe is worded as an open question on purpose. Naming an emotion for the person ("that must have been stressful") would plant it; the lesson *Stop Leading the Witness* covers why.
+The feeling probe is worded as an open question on purpose. Naming an emotion for the person ("that must have been stressful") would plant it; the lesson *Stop Leading the Witness: Neutral Wording That Keeps Answers Honest* covers why.
 
 ### Silence, made concrete
 
@@ -66,19 +66,19 @@ Neither number has an official benchmark. As a working rule for a discovery inte
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fretwise sells a $19 monthly online guitar course for adult beginners. Callum interviews members who stayed past month three to learn why they joined.
+*Hypothetical business; numbers are illustrative.* Plotline sells a $19 monthly vegetable-growing subscription for first-time gardeners: seeds by post and a week-by-week planting calendar. Callum interviews subscribers who stayed past month three to learn why they joined.
 
-On his first call the member says, "I'd always wanted to learn, and the reviews were good." Callum moves on. His recording shows a talk share of 46 percent. Of 11 pauses, he spoke first after 9.
+On his first call the subscriber says, "I'd always wanted to grow my own, and the reviews were good." Callum moves on. His recording shows a talk share of 46 percent. Of 11 pauses, he spoke first after 9.
 
 His target for the next call: speak first after fewer than half the pauses. He gets a similar opening answer and works the probes.
 
-- **Example:** "Take me to the day you signed up." The member signed up on a Sunday evening in January.
-- **Timeline:** "What happened just before that?" He had been clearing the spare room and found the guitar his brother gave him years ago.
-- Callum counts to four. The member adds, unprompted, that his daughter had started piano lessons that autumn and he felt odd telling her to practise when he had never stuck at anything musical.
-- **Contrast:** "How was this different from the free videos you mentioned?" Free videos had no order; he never knew whether he was ready for the next one.
+- **Example:** "Take me to the day you signed up." The subscriber signed up on a Sunday evening in January.
+- **Timeline:** "What happened just before that?" He had been clearing the shed and found the raised-bed kit his brother gave him years ago, still boxed.
+- Callum counts to four. The subscriber adds, unprompted, that his daughter had started a school gardening project that autumn and he felt odd telling her to water her seedlings when he had never kept a plant alive.
+- **Contrast:** "How was this different from the free videos you mentioned?" Free videos had no order; he never knew what to plant when.
 - **Magnitude:** "How long had you been using those?" On and off for about two years.
 
-"Always wanted to learn" has become a trigger (the guitar found during a clear-out, the daughter's lessons), a failed alternative (unordered free videos, two years) and a wanted outcome (a path that tells him what comes next). On this call Callum's talk share is 27 percent and he spoke first after 4 of 12 pauses.
+"Always wanted to grow my own" has become a trigger (the kit found during a clear-out, the daughter's project), a failed alternative (unordered free videos, two years) and a wanted outcome (a calendar that tells him what to do next). On this call Callum's talk share is 27 percent and he spoke first after 4 of 12 pauses.
 
 ## Common Mistakes
 
@@ -104,13 +104,13 @@ Open the recording of your last customer call and pick any ten-minute stretch. W
 ### Q2. Your review shows a talk share of 24 percent, but you spoke first after 10 of 11 pauses. What is the most useful target for the next call?
 - [ ] Lower the talk share further
 - [ ] Add more questions to the guide
-- [ ] Shorten the call so there are fewer pauses
+- [ ] Shorten the call so there are fewer pauses and fewer chances to interrupt the customer
 - [x] Count to four after each answer so the customer has the chance to continue
 
 **Why:** Talk share is already low; the weak number is pause behavior. Jumping in after nearly every pause cuts off the unprompted additions that silence produces.
 
 ### Q3. A customer tells a calm, factual story about switching providers during their busiest month. You want to know how much it mattered. What should you say?
-- [ ] "That must have been incredibly stressful."
+- [ ] "That must have been incredibly stressful for you and the team."
 - [ ] "Were you angry or just disappointed?"
 - [x] "What was going through your mind at that point?"
 - [ ] "Why did you do it then?"

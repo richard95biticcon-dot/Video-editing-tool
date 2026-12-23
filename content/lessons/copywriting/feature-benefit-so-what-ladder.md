@@ -25,11 +25,11 @@ A feature is a fact about your product. A benefit is what that fact changes for 
 
 Selling benefits instead of features is one of the oldest rules in the trade. Its best-known expression comes from Elmer Wheeler, a sales trainer of the 1930s, whose book *Tested Sentences That Sell* advised selling the sizzle rather than the steak. His point was that people respond to the experience a product gives them, the sound and smell and anticipation, far more than to a description of the thing itself.
 
-The standard way to practise this is to take a feature and keep asking "so what?" until you reach something a buyer cares about. A 5,000 mAh battery: so what? It lasts two days. So what? You stop carrying a charger. Copy built on the last answer outperforms copy built on the first, because the reader no longer has to work out why the number matters.
+The standard way to practise this is to take a feature and keep asking "so what?" until you reach something a buyer cares about. A 5,000 mAh battery: so what? It lasts two days. So what? You stop carrying a charger. Copy built on the last answer asks less of the reader than copy built on the first, because they no longer have to work out why the number matters.
 
 ## The Upgrade
 
-The rule was written when most advertising was a list of product facts. The problem has since flipped. Pages are now full of benefit-only lines such as "work smarter", "reclaim your time" and "grow with confidence". They could describe any product, they cost nothing to write, and readers skim past them. Keep asking "so what?" without a limit and every product ends at the same place: freedom, happiness, success.
+The rule is aimed at copy that reads as a list of product facts. Much of today's copy has the opposite problem. Pages are now full of benefit-only lines such as "work smarter", "reclaim your time" and "grow with confidence". They could describe any product, they cost nothing to write, and readers skim past them. Keep asking "so what?" without a limit and every product ends at the same place: freedom, happiness, success.
 
 Three rules fix this.
 

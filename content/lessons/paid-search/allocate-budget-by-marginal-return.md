@@ -121,9 +121,9 @@ Choose your two largest campaigns. For each, find two past periods at different 
 **Why:** The extra $2,000 bought 20 extra conversions, so each additional one cost $100, even though the new average is about $58.
 
 ### Q3. Every campaign's marginal CPA sits near break-even and impression share on core searches is high. What does this indicate?
-- [x] The engine is saturated for you, so the next dollar belongs in another engine, campaign type or keyword theme
+- [x] The engine is saturated for you, so the next dollar belongs elsewhere
 - [ ] Budgets should rise across the board because all campaigns are profitable
 - [ ] The account should move back to manual bidding
 - [ ] Break-even was calculated incorrectly
 
-**Why:** Equal marginal returns at break-even with little unreached demand means no cheap conversions remain there. New inventory restarts the curve where returns are still high.
+**Why:** Equal marginal returns at break-even with little unreached demand means no cheap conversions remain there. Another engine, campaign type or keyword theme restarts the curve where returns are still high.

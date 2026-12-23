@@ -55,7 +55,7 @@ Rows 1 to 3 are usually cheaper per customer than row 4, because the searcher ha
 
 **Fund from the top row down, and open the next row only when the row above meets your target cost per customer for four consecutive weeks and is not limited by budget.**
 
-If a row is still losing impression share to budget, extra money belongs there, not one row further from the sale. And when you do open a new row, give it its own campaign and its own target. Row 4 will often look worse on first-visit conversions; judge it on the softer offer it was built around, then on how many of those leads later buy.
+If a row's ads are still missing eligible searches because the daily budget runs out (the platform reports this as impression share lost to budget), extra money belongs there, not one row further from the sale. And when you do open a new row, give it its own campaign and its own target. Row 4 will often look worse on first-visit conversions; judge it on the softer offer it was built around, then on how many of those leads later buy.
 
 ## How to Apply It
 
@@ -83,7 +83,7 @@ The single ad fits row 3 and nothing else. The owner rebuilds:
 - **Row 2 ad:** "Treated By Therapists Who Run — See What A First Visit Covers." Lands on a page comparing a general physio visit with a runner-specific one.
 - **Row 4 ad:** "Knee Pain After Running? Find The Likely Cause In 15 Minutes." The offer is a free 15-minute phone screen, and the page explains common causes in plain terms before inviting the call. It makes no promise of a cure.
 
-Funding: rows 1 to 3 launch first on $900 a month. After five weeks, row 3 produces patients at about $48 each and is no longer capped by budget. Only then does row 4 open, with $300 and its own target: a cost per phone screen, tracked through to booked assessments.
+Funding: rows 1 and 2 launch first. They are small, a few dozen searches a month between them, and after four weeks they sit under the $60 target without using their budget. Row 3 opens next, taking the total to $900 a month. Five weeks later it produces patients at about $48 each and is no longer capped by budget. Only then does row 4 open, with $300 and its own target: a cost per phone screen, tracked through to booked assessments.
 
 ## Common Mistakes
 
@@ -101,8 +101,8 @@ Open your keyword list and add a column numbered 1 to 4. Label every keyword, th
 
 ### Q1. A meal-kit company runs the headline "20% Off Your First Box" on the keyword "what to cook when too tired after work". Why is this a weak match?
 - [ ] The discount is too small to matter
-- [ ] Problem keywords should never be advertised on
-- [x] The searcher is problem aware, so a product discount answers a question they have not asked yet
+- [ ] Problem keywords should never be advertised on, whatever the budget or the offer
+- [x] The searcher is problem aware and has not asked about a product yet
 - [ ] The headline should include the company name
 
 **Why:** A deal is the right opening for most-aware searchers. A problem-aware searcher first needs the problem acknowledged and a next step offered.
@@ -115,7 +115,7 @@ Open your keyword list and add a column numbered 1 to 4. Label every keyword, th
 
 **Why:** The funding order opens a new row only when the row above is profitable and not capped. Unmet demand closer to the sale comes first.
 
-### Q3. A keyword such as "accounting software for freelancers" could sit in the solution row or the comparison row. How should you handle it?
+### Q3. A keyword such as "best payroll service for restaurants" fits the comparison row and the solution row. How should you handle it?
 - [x] Place it in the higher-numbered row and treat the searcher as less aware
 - [ ] Place it in both ad groups so both ads can show
 - [ ] Place it in the brand row to get the highest conversion rate

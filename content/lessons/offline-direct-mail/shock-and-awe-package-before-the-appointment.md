@@ -86,7 +86,7 @@ The cleanest comparison is to alternate for a set period: every second booked le
 
 The full package, in a printed box with a door sample, costs $19 delivered. The lean version, in a board-backed envelope, costs $4.50.
 
-For three months Larkfield alternates: odd-numbered leads get the full package. Result: 31 of 34 package leads keep the appointment against 26 of 35 without it; 13 and 8 buy. The owner notes the gap is encouraging but the groups are small, and continues the split for another quarter before dropping the control group.
+For three months Larkfield alternates: odd-numbered leads get the full package. Result: 31 of 35 package leads keep the appointment against 26 of 34 without it; 13 and 8 buy. The owner notes the gap is encouraging but the groups are small, and continues the split for another quarter before dropping the control group.
 
 ## Common Mistakes
 
@@ -98,7 +98,7 @@ For three months Larkfield alternates: odd-numbered leads get the full package. 
 
 ## Action Step
 
-Write your five most common pre-sale objections in the exact words buyers use. Next to each, name the one item that answers it, and mark it "have", "adapt" or "write". Circle the two rows marked "have": with a covering letter and an appointment page, those are your lean version, ready to send this week.
+Write your five most common pre-sale objections in the exact words buyers use. Next to each, name the one item that answers it, and mark it "have", "adapt" or "write". Circle the two highest-ranked rows you can fill from "have" or "adapt": with a covering letter and an appointment page, those are your lean version, ready to send this week.
 
 ## Quiz
 
@@ -121,7 +121,7 @@ Write your five most common pre-sale objections in the exact words buyers use. N
 ### Q3. After one month, 9 of 10 package leads showed up against 7 of 10 without. What is the sound conclusion?
 - [ ] The package raises show-up rate by 20 points; roll it out to everyone
 - [ ] The package makes no difference at these numbers; stop sending it
-- [x] The direction is promising but the groups are too small; keep alternating and keep counting
+- [x] Promising, but the groups are too small; keep alternating and counting
 - [ ] Show-up rate is the wrong measure; only close rate matters
 
 **Why:** A difference of two people in groups of ten can easily be chance. Continuing the alternating split builds enough cases to trust the result.

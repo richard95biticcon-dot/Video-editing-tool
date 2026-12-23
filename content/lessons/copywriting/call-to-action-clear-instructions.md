@@ -52,7 +52,7 @@ Not all four parts belong on the button. The button carries the action; the line
 
 ### Tool 2: the ask-size rule
 
-Kennedy tells you to be clear about the step. He leaves you to choose the step. Here is a rule for that: **the colder the reader and the higher the price, the smaller the first step you ask for.**
+Kennedy's rule is about being clear on the step. How big a step to ask for is a separate decision. Here is a rule for that: **the colder the reader and the higher the price, the smaller the first step you ask for.**
 
 | | Low price or low commitment | High price or high commitment |
 | --- | --- | --- |

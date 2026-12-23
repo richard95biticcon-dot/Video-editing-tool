@@ -115,7 +115,7 @@ Take one won and one lost recording from the past month. For each, write down th
 **Why:** The gap rule needs the lost-call share to be at least double the won-call share; near-equal shares mean the question is common but not decisive.
 
 ### Q2. Why capture the prospect's problem statement from the first few minutes specifically?
-- [x] It is their own framing before the rep's language and questions have shaped it
+- [x] It is their framing before the rep has shaped it
 - [ ] Prospects are most honest about budget at the start
 - [ ] Transcription tools are more accurate early in a recording
 - [ ] It is the only part of the call covered by consent

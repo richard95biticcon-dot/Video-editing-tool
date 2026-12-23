@@ -119,7 +119,7 @@ Take your five highest-spending products. Next to each current title, write the 
 
 ### Q1. Your own-label kitchen knives have titles that start with your little-known brand name. Search terms are dominated by "8 inch chef knife" and "damascus chef knife". What should the title lead with?
 - [ ] The brand name, because brand always comes first
-- [x] The product type and the most-searched attributes, with the brand moved to the end
+- [x] The product type and most-searched attributes, brand last
 - [ ] A promotional phrase such as a discount, to lift click rate
 - [ ] The internal product code, so reporting is easier
 
@@ -129,7 +129,7 @@ Take your five highest-spending products. Next to each current title, write the 
 - [ ] The rewrite worked and the formula should be applied to every future product
 - [ ] The rewrite failed, because clicks should have risen more than impressions
 - [ ] Titles have no effect in the final quarter of the year
-- [x] Very little, because there was no untouched group to separate the title effect from seasonal demand
+- [x] Very little: no untouched group separates titles from seasonal demand
 
 **Why:** Without a control group over the same weeks, a seasonal rise and a title effect look identical.
 

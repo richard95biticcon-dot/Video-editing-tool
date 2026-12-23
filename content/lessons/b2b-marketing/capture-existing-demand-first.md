@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Right now a small number of companies are actively trying to buy what you sell. If they cannot find you, cannot tell what you cost, or cannot see how you compare, they buy from someone else, and no amount of awareness spending fixes that. Repair the path for buyers who are already looking first. It is the cheapest pipeline you will ever get, and it is also limited, so you need to know when it is full.
+Right now a small number of companies are actively trying to buy what you sell. If they cannot find you, cannot tell what you cost, or cannot see how you compare, they buy from someone else, and no amount of awareness spending fixes that. Repair the path for buyers who are already looking first. It is the cheapest source of new deals you will ever get, and it is also limited, so you need to know when it is full.
 
 ## The Baseline
 
@@ -45,14 +45,14 @@ Honesty matters on comparison pages. A page that claims you win on everything re
 
 ### The saturation rule
 
-Track two numbers for your capture channels (search ads on buying terms, review-site listings, organic buying-intent pages) each month:
+Track two numbers for your capture channels (search ads on buying terms, review-site listings, organic buying-intent pages) each month. A **qualified opportunity** is a potential deal that sales has checked and accepted as a real buyer who fits.
 
 ```text
 Cost per qualified opportunity = capture spend / qualified opportunities from capture
 Volume                         = qualified opportunities from capture
 ```
 
-**If you raise capture spend and, over two to three months, cost per qualified opportunity climbs while volume stays flat, capture is saturated.** You are bidding harder for the same few buyers. The next unit of budget belongs in demand creation, which enlarges the pool of buyers who will later search for you by name.
+**If you raise capture spend and, over two to three months, cost per qualified opportunity climbs while volume stays flat, capture is saturated.** You are bidding harder for the same few buyers. The next unit of budget belongs in **demand creation**, marketing aimed at companies that are not looking yet, which enlarges the pool of buyers who will later search for you by name.
 
 ## How to Apply It
 
@@ -66,16 +66,16 @@ Volume                         = qualified opportunities from capture
 
 ## Worked Example
 
-Northgate Calibration is a hypothetical firm that calibrates laboratory instruments for pharmaceutical and food-testing labs. The numbers are illustrative. The owner wants to sponsor an industry podcast to "build awareness" at $3,000 a month.
+Pinder Weighing is a hypothetical firm that services and calibrates industrial scales and weighbridges for quarries and recycling yards. The numbers are illustrative. The owner wants to sponsor an industry podcast to "build awareness" at $3,000 a month.
 
 Before agreeing, the marketing manager walks the path.
 
 - **Demo and pricing:** the only route is a "Contact us" form with nine fields. No price guidance. Replies take two to three days. **Fail.**
-- **Comparison pages:** none, though prospects routinely ask how Northgate differs from the instrument manufacturers' own service plans. **Fail.**
-- **Directories:** the listing in the main lab-services directory shows an old address and no accreditation details. **Fail.**
-- **Branded search:** a national competitor's ad appears above Northgate's own site for its name. **Fail.**
+- **Comparison pages:** none, though prospects routinely ask how Pinder differs from the scale manufacturers' own service plans. **Fail.**
+- **Directories:** the listing in the main trade directory shows an old address and no accreditation details. **Fail.**
+- **Branded search:** a national competitor's ad appears above Pinder's own site for its name. **Fail.**
 
-The podcast is postponed. In six weeks the team publishes a "how pricing works" page with typical per-instrument ranges, cuts the form to four fields with a same-day reply promise, writes an honest "Northgate vs manufacturer service plans" page, corrects the directory listing, and runs a small ad on its own name.
+The podcast is postponed. In six weeks the team publishes a "how pricing works" page with typical per-scale ranges, cuts the form to four fields with a same-day reply promise, writes an honest "Pinder vs manufacturer service plans" page, corrects the directory listing, and runs a small ad on its own name.
 
 Qualified opportunities from capture go from 6 a month to 11 at similar spend. The team then tests more search budget:
 
@@ -117,7 +117,7 @@ Take your phone, open a private window, and run the four branded searches: your 
 **Why:** Rising cost with flat volume means you are already reaching the in-market buyers available. More budget on capture buys the same people at a higher price.
 
 ### Q3. Which statement best describes the blind spot of inbound marketing in B2B?
-- [ ] Buyers no longer use search engines to research vendors
+- [ ] Buyers no longer use search engines to research vendors, so being found there has stopped paying off
 - [ ] Content is too expensive to produce for small firms
 - [x] It can only reach buyers who are already looking, and that group is small at any moment
 - [ ] It works only for low-priced products

@@ -71,15 +71,15 @@ Holdout: ___% random to generic. Metric: ______. Review date: ______
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Lane is an online running-shoe shop. Its welcome email goes to everyone who creates an account and currently opens with a generic line about new arrivals.
+*Hypothetical business; numbers are illustrative.* Plain & Kind is an online skincare shop. Its welcome email goes to everyone who creates an account and currently opens with a generic line about new arrivals.
 
-The marketer reads sixty recent support chats and finds three recurring reasons for shopping: coming back from a niggling injury, training for a first event, and replacing a favorite pair that wore out. The shop's fit finder already asks, "What brings you here today?" with those three options and "just browsing".
+The marketer reads sixty recent support chats and finds three recurring reasons for shopping: skin that has started reacting to a current product, building a first routine, and replacing a favorite that was discontinued. The shop's routine finder already asks, "What brings you here today?" with those three options and "just browsing".
 
-She fills in the spec. Frame A, for comeback runners, leads with cushioning guidance and the 60-day wear-and-return policy. Frame B, for first-event runners, leads with a mileage-based guide to when shoes need replacing. Frame C, for replacers, leads with a tool that finds the closest current match to a discontinued model. All three link to the same catalogue at the same prices.
+She fills in the spec. Frame A, for reactive skin, leads with a guide to reading ingredient lists and the 60-day return policy. Frame B, for first-routine buyers, leads with a three-step starter guide. Frame C, for replacers, leads with a tool that finds the closest current match to a discontinued product. All three link to the same catalogue at the same prices.
 
-One idea is rejected at the surprise test: showing wide-fit shoes to people whose past orders suggest a foot condition. Nobody told the shop that, so it stays out.
+One idea is rejected at the surprise test: showing blemish treatments to people whose past orders suggest a skin condition. Nobody told the shop that, so it stays out.
 
-She randomly sends 20% of new accounts the generic email whatever they answered. After six weeks, illustrative results show first-order rates of 9% for the holdout, 12% for Frames A and B, and 9% for Frame C. Frame C adds nothing, so replacers go back to the generic email and the shop maintains two frames instead of three.
+She randomly sends 20% of new accounts the generic email whatever they answered. After six weeks she compares each frame with the holdout accounts that gave the same answer. Illustrative first-order rates: 12% against 9% for Frames A and B, and 9% against 9% for Frame C. Frame C adds nothing, so replacers go back to the generic email and the shop maintains two frames instead of three.
 
 ## Common Mistakes
 

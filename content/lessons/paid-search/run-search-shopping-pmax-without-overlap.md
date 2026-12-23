@@ -85,7 +85,7 @@ Total profit and new customers across the account are the blended measures that 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lumen & Oak sells lighting fixtures online at a 45 percent gross margin. It runs Search and standard Shopping, and added Performance Max three months ago. The new campaign reports a return of 6.0, the best in the account. Yet total store revenue has barely moved.
+*Hypothetical business; numbers are illustrative.* Pipit Toys sells wooden toys online at a 45 percent gross margin. It runs Search and standard Shopping, and added Performance Max three months ago. The new campaign reports a return of 6.0, the best in the account. Yet total store revenue has barely moved.
 
 The owner runs a four-week split.
 
@@ -98,7 +98,7 @@ Inside the "with" arm, Performance Max spent $4,000 and claimed $24,000 of reven
 
 Incremental revenue is $4,000 on $2,500 of incremental spend. At a 45 percent margin that is $1,800 of gross profit, so the campaign lost $700 over the period while reporting a return of 6.0.
 
-Following the rule, the owner tightens the map before removing anything. Brand is excluded from Performance Max. The twelve hero pendant lights become eligible in standard Shopping only. The Search campaign, which had been capped by budget, is funded fully.
+Following the rule, the owner tightens the map before removing anything. Brand is excluded from Performance Max. The twelve hero play kitchens become eligible in standard Shopping only. The Search campaign, which had been capped by budget, is funded fully.
 
 The retest: the "with" arm spends $8,600 and earns $42,000 against the same $7,000 and $35,000. Incremental revenue of $7,000 yields $3,150 of gross profit on $1,600 of extra spend: a gain of $1,550. Performance Max now reports a return near 3.4, a lower figure that describes a better campaign, and it stays.
 
@@ -118,7 +118,7 @@ Draw the five-row role map for your account. For each row write the owning campa
 
 ### Q1. After adding Performance Max, its reported return is 7.0, Search conversions fell by a third, and total store orders are flat. What is the most reasonable reading?
 - [ ] Search has stopped working and should be paused
-- [x] Sales were probably reassigned between campaigns, so an uplift test is needed before judging
+- [x] Sales were probably reassigned between campaigns; run an uplift test
 - [ ] Performance Max is clearly the best campaign and should get the whole budget
 - [ ] Tracking must be broken in the Search campaign
 
@@ -133,7 +133,7 @@ Draw the five-row role map for your account. For each row write the owning campa
 **Why:** $10,000 at a 40 percent margin is $4,000 of gross profit, which does not cover $4,500 of added spend.
 
 ### Q3. Your non-brand Search campaign owns "smart thermostat installation" but loses much of its impression share to budget each afternoon. What should you fix first?
-- [x] Fund that Search campaign so it can serve the queries it owns all day
+- [x] Fund that Search campaign so it can serve its queries all day
 - [ ] Add the query as a search theme in Performance Max
 - [ ] Remove the keyword from Search to avoid overlap
 - [ ] Lower the Performance Max target so it wins the query more often

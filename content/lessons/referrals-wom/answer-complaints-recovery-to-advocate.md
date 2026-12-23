@@ -38,7 +38,7 @@ The principle tells you to answer. It does not tell you in what order, how fast,
 | **2. Private resolution** | Email, phone or direct message | Gets the details, fixes it, confirms the fix in writing |
 | **3. Public close-out** | Back in the original thread | One line saying what was done, without personal details |
 
-Most businesses stop after the second move, so onlookers see an apology and never learn how it ended. The third move is the one that makes the story. For a private complaint, only the middle move applies.
+Many businesses stop after the second move, so onlookers see an apology and never learn how it ended. The third move is the one that makes the story. For a private complaint, only the middle move applies.
 
 ```text
 PUBLIC REPLY
@@ -124,7 +124,7 @@ Open your main review site and your social inbox. Find every complaint from the 
 - [ ] A request that they delete the review
 - [ ] A second private apology
 - [x] A public reply and a public close-out saying what was done
-- [ ] Nothing, because the customer is satisfied
+- [ ] Nothing, because the customer is satisfied and the matter was settled between the two of you
 
 **Why:** The audience for a public complaint is everyone who reads it later. Without the public moves, onlookers see a problem and silence.
 

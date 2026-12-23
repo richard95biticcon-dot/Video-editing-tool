@@ -81,7 +81,7 @@ Dana sets up a spreadsheet with the four-line format and seeds it with ten entri
 - **Disagreements:** Dana thinks open shelving is oversold for households that cook daily (opinion).
 - **Past winners:** a before-and-after carousel (a swipeable multi-image post) from spring (proof; new angle: what it looked like a year later).
 
-After four weeks the review shows 26 ideas captured and 12 posts published, a capture ratio just over 2. Twelve ideas were used and five deleted as stale, which leaves nine unused: at three posts a week, depth is 3 weeks. One stream is thin: only one disagreement in a month. Dana adds a habit of saving one renovation post she disagrees with each week. No post was written from a blank page that month, and none was skipped.
+After four weeks the review shows 26 ideas captured, counting the ten seed entries, and 12 posts published: a capture ratio just over 2. Twelve ideas were used and five deleted as stale, which leaves nine unused: at three posts a week, depth is 3 weeks. One stream is thin: the only disagreement in a month is the seed entry, so the weekly minimum of five was missed every week. Dana adds a habit of saving one renovation post she disagrees with each week. No post was written from a blank page that month, and none was skipped.
 
 ## Common Mistakes
 
@@ -114,9 +114,9 @@ Create your idea bank now, paste in the four-line entry format, and add one entr
 **Why:** It states the idea as a sentence, names the stream and form, and keeps the raw material that will make the post specific.
 
 ### Q3. For three weeks you have captured nothing in the disagreement stream. What is the most useful reading of that?
-- [x] You are reading too little of what others in your field are saying
 - [ ] Your field has matured to the point where little bad advice is left
 - [ ] The stream should be removed from your bank
+- [x] You are reading too little of what others in your field are saying
 - [ ] You should post opinions you do not hold to fill the gap
 
 **Why:** An empty stream is a signal about your inputs. Fix the input rather than drop the stream or manufacture opinions you would not defend.

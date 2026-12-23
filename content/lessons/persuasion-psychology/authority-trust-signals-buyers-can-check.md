@@ -73,16 +73,16 @@ Three conditions keep this from becoming a trick. The limitation must be **true*
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Heat installs heat pumps in older houses. Its website opens with "The region's leading heat pump experts", a strip of manufacturer logos and "15 years of experience".
+*Hypothetical business; numbers are illustrative.* Kestrel Damp & Timber surveys and treats damp in older houses. Its website opens with "The region's leading damp experts", a strip of treatment-product manufacturer logos and "15 years of experience".
 
 The audit finds seven signals: six in tier 1, one in tier 3 (a trade registration, mentioned without a number), none in tier 2.
 
 Changes:
 
-- **Converted:** the registration now shows the number and the name of the public register. Two manufacturer logos stay, each captioned with the accreditation level and how to look it up. A third logo, from a brand Kestrel merely stocks, is removed because it implied an approval that does not exist.
-- **Demonstrated:** a page walks through the room-by-room heat-loss calculation for an anonymized 1930s house, showing why the first size estimate was wrong and what was changed. Every quote now includes the buyer's own calculation.
-- **Verifiable:** twelve months of metered running costs from three customers who agreed to share them, with an offer to speak to any of the three.
-- **Weakness first**, as the opening lines of the page: "We are not the cheapest quote you will get, and we turn down houses where the insulation will not support a heat pump yet. What that lets us do is size every system from a full survey and stand behind the running costs."
+- **Converted:** the registration now shows the number and the name of the public register. Two manufacturer logos stay, each captioned with the approved-installer status and how to look it up. A third logo, from a brand whose products Kestrel merely uses, is removed because it implied an approval that does not exist.
+- **Demonstrated:** a page walks through the room-by-room moisture survey of an anonymized 1930s house, showing why the first diagnosis was wrong and what the readings pointed to instead. Every quote now includes the buyer's own readings.
+- **Verifiable:** twelve months of follow-up moisture readings from three customers who agreed to share them, with an offer to speak to any of the three.
+- **Weakness first**, as the opening lines of the page: "We are not the cheapest quote you will get, and we turn down jobs where the cause is something a roofer or plumber should fix first. What that lets us do is diagnose every house from a full survey and stand behind the repair."
 
 ## Common Mistakes
 
@@ -100,7 +100,7 @@ Copy the authority signals from your homepage into a list and tag each one 1, 2 
 ### Q1. A freelance data analyst wants to strengthen her proposal. Which addition moves the most weight to a harder-to-fake tier?
 - [ ] Adding "senior" to her job title
 - [x] Including a short analysis of the prospect's own sample data with her reasoning shown
-- [ ] Listing more software tools she has used
+- [ ] Listing every software tool and programming language she has used across her whole career
 - [ ] Stating that she is passionate about data
 
 **Why:** A worked analysis is demonstrated authority that requires the actual skill. Titles, tool lists and enthusiasm are easy to claim and impossible to check.
@@ -114,8 +114,8 @@ Copy the authority signals from your homepage into a list and tag each one 1, 2 
 **Why:** It names a true limitation that matters to some buyers and ties it to a strength. The first is a disguised boast, the second is vague, and the third undermines competence with nothing to offset it.
 
 ### Q3. Your site shows the logo of a large retailer because one of its employees once bought from you personally. What should you do?
-- [x] Remove the logo, because it implies a company relationship that the retailer would not confirm
-- [ ] Keep it, because the purchase did happen
+- [x] Remove it, because it implies a relationship the retailer would not confirm
+- [ ] Keep it, because the purchase did happen and the logo does not actually say who the customer was
 - [ ] Make it smaller so it is less prominent
 - [ ] Add more logos of the same kind so that it does not stand out
 

@@ -26,7 +26,7 @@ In *Scientific Advertising*, Claude Hopkins devoted a chapter to being specific.
 
 ## The Upgrade
 
-Hopkins says be specific. He does not say how specific, and some writers respond by sprinkling numbers everywhere. The ladder sets the level, claim by claim.
+Hopkins says be specific. How specific each claim needs to be is left to the writer, and some writers respond by sprinkling numbers everywhere. The ladder sets the level, claim by claim.
 
 ### The specificity ladder
 

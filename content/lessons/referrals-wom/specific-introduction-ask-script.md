@@ -11,7 +11,7 @@ objectives:
   - "Apply the specificity rule: one named person or one narrow category per request"
   - "Include a genuine way to decline and limit follow-up so the relationship is never at risk"
 builds_on:
-  - "Bill Cates — Get More Referrals Now: the VIPS method (value discussion, importance, permission to brainstorm, suggest names and categories)"
+  - "Bill Cates — the VIPS method for asking for referrals (value discussion, importance, permission to brainstorm, suggest names and categories)"
 tags: ["referrals", "referral-scripts", "email", "direct-messages", "client-relationships"]
 updated: "2026-12"
 ---

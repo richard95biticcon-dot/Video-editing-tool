@@ -22,13 +22,13 @@ A referral request feels awkward when it arrives as a surprise. If you and the c
 
 ## The Baseline
 
-In *The Referral Engine*, John Jantsch argues that referrals should be designed into a business from the first contact, not requested as an afterthought when the work is done. One part of that is telling new customers early that the business grows through referrals and that you expect to deliver well enough to earn theirs.
+In *The Referral Engine*, John Jantsch argues that referrals should be designed into a business from the first contact, not requested as an afterthought when the work is done. One part of that is telling new customers early that the business grows through referrals and that you expect to deliver well enough to earn theirs. In his wider Duct Tape Marketing teaching he goes further and suggests telling a new client up front that you will be looking for a few referrals from them within the first months.
 
 The logic is sound: by saying out loud that you intend to deserve a recommendation, you raise the bar on your own delivery.
 
 ## The Upgrade
 
-The general version, "we grow by referrals, so we hope you will tell people," has two weaknesses. It names no condition, so the customer cannot tell when the request is coming or whether they have any say in it. And nothing checks whether you ever said it, or ever followed through. Three additions fix both.
+In practice the advice usually gets watered down to "we grow by referrals, so we hope you will tell people." That version has two weaknesses. It names no condition, so the customer cannot tell when the request is coming or whether they have any say in it. And nothing checks whether you ever said it, or ever followed through. Even a dated promise to ask counts time passed, not a result delivered. The three additions below are this lesson's extension, not Jantsch's wording.
 
 ### 1. Make it conditional on a result the customer can verify
 

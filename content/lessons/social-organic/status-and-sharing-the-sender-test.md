@@ -110,12 +110,12 @@ Take the draft you plan to publish next. Write the sender, receiver and signal a
 - [ ] Publish it, because detailed guides are always shared
 - [x] Rewrite the opening so it names one exact situation or role the guide is for
 - [ ] Add a stronger call to action at the end
-- [ ] Add a provocative claim about a competitor to increase sharing
+- [ ] Add a provocative claim about a well-known competitor to give people a reason to share
 
 **Why:** A vague receiver is a failed test, and narrowing the receiver is the first revision move. A sender needs a specific person in mind to forward anything.
 
 ### Q2. A post mocking a named competitor's failed campaign would probably be reposted widely. How does the sender test treat it?
-- [ ] It passes, because a sender and receiver can be named
+- [ ] It passes, because a specific sender and a specific receiver can both be named for it
 - [ ] It passes if the criticism is accurate
 - [ ] It fails only if the competitor is larger than you
 - [x] It fails, because the signal depends on making someone else smaller

@@ -119,9 +119,9 @@ Draw the five-row table on one page. Fill the fired and considered columns from 
 **Why:** When non-consumption is the main alternative, the buyer is not weighing you against another option. The obstacle is inertia, which differentiation does not address.
 
 ### Q3. A colleague proposes asking interviewees, "Did you also look at Brand X and Brand Y?" Why is the open question "What else did you look at or try?" better?
-- [x] It lets alternatives outside your assumed competitor list surface, instead of prompting the names you already expect
+- [x] It lets alternatives outside your assumed competitor list surface
 - [ ] It is shorter and saves interview time
-- [ ] It avoids mentioning competitors, which is always inappropriate
+- [ ] It avoids mentioning competitors by name, which is always inappropriate in an interview
 - [ ] It guarantees the customer will mention a workaround
 
 **Why:** Naming brands leads the witness and confines answers to your existing list. The open question is the only way a spreadsheet, a freelancer or doing nothing gets onto the table.

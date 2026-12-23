@@ -25,11 +25,11 @@ Buyers assume you have a catch and spend the sales process looking for it. Name 
 
 Al Ries and Jack Trout called this the **law of candor** in *The 22 Immutable Laws of Marketing*. Their argument: positive statements about yourself are treated as doubtful, while a negative one is accepted as true at once, because nobody expects a seller to volunteer it. That acceptance opens the prospect's mind, and you use the opening to turn quickly to a positive. They add that the negative should be one the prospect already broadly agrees with, and that the purpose is to set up a benefit, not to apologise.
 
-Social psychologist Elliot Aronson's **pratfall effect** adds a condition. In his experiment, a person shown to be highly capable became more likeable after a small clumsy mistake, while a person shown to be average became less likeable after the same mistake. A flaw humanises competence. It does not create it.
+Social psychologist Elliot Aronson's **pratfall effect** adds a condition. In the original experiment, run with colleagues, a person shown to be highly capable became more likeable after a small clumsy mistake, while a person shown to be average became less likeable after the same mistake. A flaw humanises competence. It does not create it.
 
 ## The Upgrade
 
-The law of candor tells you to admit a negative. It does not tell you which one, and picking wrongly either costs you your best customers or reads as a trick. Aronson supplies the missing guard on timing. Together they give a selection rule.
+The law of candor tells you to admit a negative the prospect already accepts. Beyond that it gives little help in choosing one, and picking wrongly either costs you your best customers or reads as a trick. Aronson's finding suggests a guard on timing. Together they give a selection rule.
 
 ### The four-condition filter
 
@@ -46,7 +46,7 @@ The fourth condition does the most work. A limitation that is the cost of your m
 
 ### The competence-first rule
 
-From Aronson: the admission helps only after the buyer has reason to think you are good. In practice:
+Aronson studied how people judge other people, not sellers, so carrying his finding over to marketing is this lesson's extension: the admission is likely to help only after the buyer has reason to think you are good. In practice:
 
 - Put it **after** proof, never in the first lines a stranger reads.
 - Use it on pages where buyers are evaluating (pricing, comparison, FAQ, proposal), not in an ad meant to earn a first look.

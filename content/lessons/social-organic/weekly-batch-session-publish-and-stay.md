@@ -35,14 +35,14 @@ Three additions make the weekly block finish on time and keep the account soundi
 Batching stalls when you choose, draft and edit at once: you write a line, judge it, doubt the idea, go looking for another. Each of those is a different mental mode. Run them as separate passes with a hard stop on each.
 
 ```
-WEEKLY BATCH SESSION (about 2 hours for 4 posts)
+WEEKLY BATCH SESSION (about 2 hours for 4 posts and a spare)
 
 Pass 1 - CHOOSE (15 min)
   Open the idea bank. Pick this week's ideas plus one spare.
   For each: write the single point and the form. No drafting.
 
-Pass 2 - DRAFT (60 min, about 15 per post)
-  Write every post start to finish, badly if needed.
+Pass 2 - DRAFT (60 min, about 12 per draft)
+  Write every post start to finish, spare included, badly if needed.
   No deleting, no polishing, no checking the feed.
 
   Break (10 min, away from the screen)

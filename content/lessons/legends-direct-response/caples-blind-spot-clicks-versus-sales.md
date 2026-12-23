@@ -24,11 +24,11 @@ Caples judged headlines by orders. Your tools judge them by clicks. Those were c
 
 John Caples's standard in *Tested Advertising Methods* is strict and simple. A headline is good if it brings in more coupons and orders than the alternative. He measured this with **keyed** ads, where each version carries a code so replies can be traced to it, and **split runs**, where two versions appear in alternate copies of the same publication so the audience and timing are equal. What people said they liked, including what the advertiser liked, did not count.
 
-In that setting the response and the result were nearly one event. A reader who clipped a coupon and posted it with payment had already read the whole ad and decided.
+When the coupon was an order, the response and the result were nearly one event. A reader who clipped a coupon and posted it with payment had already read the whole ad and decided. When the coupon only asked for a booklet or a sample, the reply was an inquiry, and mail-order advertisers still had to follow inquiries through to sales. Even then, replying cost the reader a stamp and some effort.
 
 ## The Upgrade
 
-The gap opened after Caples. Today a headline's first measured response is a click or a tap, which costs the reader nothing and happens before they have seen the offer. Platforms report that response prominently, and their delivery systems often optimize toward it or toward engagement. So the measurement that is easiest to get is the one furthest from an order.
+The gap is far wider now. Today a headline's first measured response is a click or a tap, which costs the reader nothing and happens before they have seen the offer. Platforms report that response prominently, and their delivery systems often optimize toward it or toward engagement. So the measurement that is easiest to get is the one furthest from an order.
 
 That creates a predictable failure. A headline that over-promises or teases pulls in more people, most of whom leave when the page turns out to be about something else. Click-through rate goes up. Sales do not. Worse, if the platform is optimizing for clicks, it finds more of the people who click and leave.
 

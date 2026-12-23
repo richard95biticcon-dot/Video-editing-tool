@@ -26,7 +26,7 @@ When a customer passes on your referral offer, they are also saying something ab
 Gangseog Ryu and Lawrence Feick studied referral rewards in a series of experiments published in the *Journal of Marketing* in 2007. Three of their findings matter here:
 
 - Offering a reward increased people's stated likelihood of referring.
-- The increase was largest for **weak ties** (acquaintances, as opposed to close friends and family) and for **weaker brands**. People already recommend strong brands to close friends without being paid.
+- The increase was largest for **weak ties** (acquaintances, as opposed to close friends and family) and for **weaker brands**. People are already inclined to recommend strong brands to close friends without being paid.
 - Who gets the reward matters. For weak ties and weaker brands, rewarding the person making the recommendation worked well. For strong ties and stronger brands, giving at least part of the reward to the person receiving the recommendation appeared to work better.
 
 These were controlled experiments measuring referral likelihood, so treat them as direction, not as a forecast for your program.

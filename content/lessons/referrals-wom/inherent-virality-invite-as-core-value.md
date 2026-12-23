@@ -28,7 +28,7 @@ The observation in the essay was that the product's ordinary use did the adverti
 
 ## The Upgrade
 
-Copy that mechanism literally today and you will be disappointed. Recipients have seen "sent with" footers for decades and skip them. Mail and messaging platforms filter anything that resembles bulk promotion. And users have learned to resent products that treat them as a distribution channel, especially after years of apps that messaged whole address books.
+Copy that mechanism literally today and you will be disappointed. Recipients have seen "sent with" footers for decades and skip them. Mail and messaging platforms tend to filter what resembles bulk promotion. And users have learned to resent products that treat them as a distribution channel, especially after years of apps that messaged whole address books.
 
 What survives is the principle: use that reaches a second person. Four design rules, which are my own distillation of current practice, make it workable now.
 
@@ -121,6 +121,6 @@ Choose the one moment in your product, service or deliverable where a customer p
 - [x] A freelancer sending a client a quote to approve through the quoting tool
 - [ ] A pop-up asking a new user to tell five friends about the app
 - [ ] A banner offering a month free for every friend who joins
-- [ ] An automatic post to the user's social profile after each login
+- [ ] An automatic post to the user's social profile after each login, which the user can switch off in settings
 
 **Why:** Sending the quote is the task the user came to do, so they would do it with no growth goal behind it.

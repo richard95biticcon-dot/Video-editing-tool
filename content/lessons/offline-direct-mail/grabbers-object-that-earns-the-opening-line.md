@@ -83,7 +83,7 @@ Required lift (in response rate) = all-in grabber cost / value of a response
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Harrow & Pike is a two-person bookkeeping firm that wants independent restaurant owners as clients. The offer is a free 30-minute review of last quarter's supplier invoices.
+*Hypothetical business; all figures are illustrative.* Harrow & Pike is a two-person firm that checks supplier invoices for independent restaurants on a monthly retainer, and it wants more owners as clients. The offer is a free 30-minute review of last quarter's supplier invoices.
 
 **Value of a response.** A new client brings about $2,400 gross profit in the first year, and roughly one in four owners who book the review sign up. Value of a response: $600.
 
@@ -127,7 +127,7 @@ Take one letter you plan to mail. Calculate the value of a response and the ceil
 ### Q1. A dog-grooming salon wants to attach a dog biscuit to a letter offering a first groom at half price. What should it check before anything else?
 - [ ] Whether a biscuit is more novel than what competitors have mailed
 - [ ] Whether the biscuit can be printed with the salon logo
-- [x] Whether it can be posted safely and affordably, since it is perishable, crushable and changes the postage
+- [x] Whether it survives the post and what it does to the postage
 - [ ] Whether the letter is long enough to justify an object
 
 **Why:** The link to the offer is easy to make honestly, so the risk here is practical: a food item that crumbles or raises the postal category can fail the cost ceiling or arrive as a mess.

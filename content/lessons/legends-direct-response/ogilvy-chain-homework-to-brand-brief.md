@@ -19,11 +19,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most campaigns that fail were lost before anyone opened a design file. Ogilvy treated a campaign as a chain of decisions, each resting on the one before it, and execution only expresses those decisions. When results disappoint, the useful question is which link is weak. Rewriting the ad is the answer to only one of six possible problems.
+Most campaigns that fail were lost before anyone opened a design file. Read together, Ogilvy's books describe a set of decisions to make before execution. Put in order they form a chain, each resting on the one before it, and execution only expresses those decisions. When results disappoint, the useful question is which link is weak. Rewriting the ad is the answer to only one of six possible problems.
 
 ## The Baseline
 
-Across *Confessions of an Advertising Man* and *Ogilvy on Advertising*, David Ogilvy keeps returning to the same sequence, although he never draws it as a single diagram.
+Across *Confessions of an Advertising Man* and *Ogilvy on Advertising*, David Ogilvy keeps returning to the same handful of decisions. He never draws them as a single chain; the order below is this lesson's arrangement.
 
 - **Homework.** Study the product, the buyer and competing advertising until you know more than the people you are writing against.
 - **Positioning.** Decide what the product does and who it is for. He describes choosing to present Dove as a bar for women with dry skin when it could equally have been sold as a cleaner for dirty hands. Same soap, different business.

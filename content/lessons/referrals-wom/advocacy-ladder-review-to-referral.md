@@ -40,7 +40,7 @@ The research says small steps make larger ones easier. It does not say what the 
 | **3. Named testimonial or referral** | An interview you can quote by name, or one introduction | A specific win, or unprompted praise | Fifteen minutes, plus their reputation |
 | **4. Full case study** | A written or filmed story with figures | A measurable result and a strong relationship | An hour or more, plus sign-off inside their organization |
 
-At rung 3, choose by the customer: someone well connected to your buyers is asked for an introduction; someone with a clear story is asked for a testimonial. The lessons *The Reverse Testimonial* and *Ask for One Introduction, Not 'Anyone You Know'* cover how to make each request.
+At rung 3, choose by the customer: someone well connected to your buyers is asked for an introduction; someone with a clear story is asked for a testimonial. The lessons *The Reverse Testimonial: Start with the Doubt Your Next Buyer Already Has* and *Ask for One Introduction, Not 'Anyone You Know': A Script for Calls, Email and DMs* cover how to make each request.
 
 ### The rules
 
@@ -85,7 +85,7 @@ The first pass at the list shows:
 | 3. Testimonial or referral | 4 |
 | 4. Case study | 1 |
 
-That is 84 in total. Coverage is 32 / 84 = 38 percent, and nine clients have been asked three or more times in a year.
+That is 84 in total. Coverage is 32 / 84 = 38 percent, and nine clients were asked more than once in the same quarter, which breaks the cap.
 
 **The quarter's plan.** Of the 52 never asked, 6 have open support issues and are paused, so 46 get the rung-1 question. All 18 at rung 1 get the review request, including 3 whose feedback was critical, once their issues are closed. The 9 reviewers are each asked for one thing: five for an introduction, four for a testimonial interview. Of the 4 at rung 3, the two with measurable results are invited to a case study.
 
@@ -98,7 +98,7 @@ That is 84 in total. Coverage is 32 / 84 = 38 percent, and nine clients have bee
 | 3 | 9 | 5 | 56% |
 | 4 | 2 | 1 | 50% |
 
-Coverage rises to (32 + 46) / 84 = 93 percent. One of the eight new reviews is three stars and stays up. Palisade ends the quarter with a second case study from a different client and no one asked twice.
+Coverage rises to (32 + 46) / 84 = 93 percent. One of the eight new reviews is three stars and stays up. Palisade ends the quarter with a case study from a second client and no one asked twice.
 
 ## Common Mistakes
 

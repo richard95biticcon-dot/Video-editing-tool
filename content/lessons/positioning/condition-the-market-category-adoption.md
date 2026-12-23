@@ -22,7 +22,7 @@ A new category does not spread through a steady drip of posts. Buyers need to me
 
 ## The Baseline
 
-In *Play Bigger*, Al Ramadan, Dave Peterson, Christopher Lochhead and Kevin Maney describe the lightning strike: a concentrated burst of activity, aimed at the audience that matters, designed to establish the category and the company's claim to lead it. The reasoning is that attention spread thinly over a year goes unnoticed, while the same effort compressed into a short window makes the target audience feel that something has changed. The strike is not the end. The authors describe continued work afterwards to condition the market, so that buyers come to see the problem and the category the way the company describes them.
+In *Play Bigger*, Al Ramadan, Dave Peterson, Christopher Lochhead and Kevin Maney describe the lightning strike: a concentrated burst of activity, aimed at the audience that matters, designed to establish the category and the company's claim to lead it. The reasoning is that attention spread thinly over a year goes unnoticed, while the same effort compressed into a short window makes the target audience feel that something has changed. The strike is not the whole job. The authors treat it as part of a wider effort to condition the market, so that buyers come to see the problem and the category the way the company describes them.
 
 ## The Upgrade
 

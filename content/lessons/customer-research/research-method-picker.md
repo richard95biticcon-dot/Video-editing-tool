@@ -79,7 +79,7 @@ She reorders the work.
 
 **Words (3 hours).** Reviews of scheduling tools on software directories keep using phrases like "retraining the front desk" and "double-booking during the switch."
 
-**Count (6 hours).** Now a four-question survey goes to all recent trial users, with options built from the interviews. "The person who manages our schedule was not involved" is selected by 41% of the 63 who answer. In her original draft that option did not exist.
+**Count (6 hours).** Now a four-question survey goes to trial users from the past year, with options built from the interviews. "The person who manages our schedule was not involved" is selected by 41% of the 63 who answer. In her original draft that option did not exist.
 
 The trial signup page gets a second field inviting the front-desk manager, and the first onboarding email is rewritten for that person.
 
@@ -98,7 +98,7 @@ Write down the three customer questions you most want answered this quarter. Bes
 
 ### Q1. You want to know which of your three plans to feature most prominently, and you have no idea why customers choose one over another. What should come first?
 - [ ] A survey asking customers to rank the plans
-- [ ] A larger survey with more answer options to be safe
+- [ ] A larger survey with many more answer options, so that no possible reason is left out
 - [ ] An A/B test of three different page layouts
 - [x] Interviews with recent buyers of each plan about how they made the choice
 
@@ -113,7 +113,7 @@ Write down the three customer questions you most want answered this quarter. Bes
 **Why:** The answer she needs is a phrase, which is a words question, and mining is the fastest route to it. Recordings show actions, and ratings measure only the headlines she already wrote.
 
 ### Q3. After eight interviews, six buyers describe the same trigger for purchasing. The planned change is a new email subject line that can be reverted in a minute. Should you survey to quantify the trigger first?
-- [ ] Yes, qualitative findings must always be confirmed with numbers
+- [ ] Yes, qualitative findings must always be confirmed with numbers before anyone acts on them
 - [ ] Yes, but only if the survey can reach at least a thousand people
 - [x] No, the pattern is clear and the decision is cheap to reverse, so act on it
 - [ ] No, because surveys are never reliable

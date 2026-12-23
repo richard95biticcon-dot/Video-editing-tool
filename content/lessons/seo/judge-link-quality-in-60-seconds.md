@@ -11,7 +11,7 @@ objectives:
   - "Apply a decision rule that sorts opportunities into pursue, low-effort only and skip"
   - "Recognize link offers that match the patterns search engine spam policies target, and refuse them"
 builds_on:
-  - "Eric Ward and Garrett French — Ultimate Guide to Link Building: pursue links on merit, for the visitors they send"
+  - "Eric Ward and Garrett French — Ultimate Guide to Link Building: pursue links on merit, from places where your content genuinely belongs"
   - "Google Search Central — spam policies for web search: link spam"
 tags: ["link-building", "link-quality", "link-spam", "authority", "rubric"]
 updated: "2026-12"
@@ -23,7 +23,7 @@ A link is worth having when a real editor chose to put it in front of real reade
 
 ## The Baseline
 
-Eric Ward was among the earliest professional link builders, and the idea he is remembered for is simple: earn links on merit. In *Ultimate Guide to Link Building*, written with Garrett French, the approach is to seek links from places where your content genuinely belongs, because those links are worth having for the visitors they send. Any ranking benefit is a consequence of that, not the goal.
+Eric Ward was among the earliest professional link builders, and the idea he is remembered for is simple: earn links on merit. In *Ultimate Guide to Link Building*, written with Garrett French, the approach is to seek links from places where your content genuinely belongs. Links earned that way are worth having for the visitors and credibility they bring, and the ranking benefit follows from the same merit.
 
 The logic holds up because search engines treat a link as a recommendation and have spent years learning to tell real ones from manufactured ones. A link that makes sense to a human reader is the kind least likely to be discounted later.
 

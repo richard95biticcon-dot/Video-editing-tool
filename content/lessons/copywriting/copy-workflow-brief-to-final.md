@@ -22,7 +22,7 @@ Good copy comes from a sequence, and the sequence matters more now that a machin
 
 ## The Baseline
 
-Joseph Sugarman describes his working method in *The Adweek Copywriting Handbook*. First he becomes an expert on the product and the customer, gathering far more than he will use. Then he stops and does something else, letting the material settle; he calls this incubation, and treats time away from the desk as part of the work, not a break from it. When he returns, he writes the first draft quickly, without judging it, so the ideas come out in a natural emotional flow. Only then does he edit.
+Joseph Sugarman describes his working method in *The Adweek Copywriting Handbook*. First he becomes an expert on the product and the customer. Then he stops and does something else, letting the material settle; he calls this incubation, and treats time away from the desk as part of the work, not a break from it. When he returns, he writes the first draft quickly, without judging it, so the ideas come out in a natural emotional flow. Only then does he edit.
 
 ## The Upgrade
 

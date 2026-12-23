@@ -22,13 +22,13 @@ Your first headline is the one everybody in your market would write. The useful 
 
 ## The Baseline
 
-John Caples did not teach headlines as inspiration. In *Tested Advertising Methods* he laid out a catalog of headline types that had earned their place by pulling replies: headlines that begin with how to, headlines that announce news, headlines that ask a question, headlines in a customer's own voice, headlines that give reasons, and more. His advice was to write many headlines for any advertisement and to let results choose between them.
+John Caples did not teach headlines as inspiration. In *Tested Advertising Methods* he laid out a catalog of headline types that had earned their place by pulling replies: headlines that begin with how to, headlines that announce news, headlines that ask a question, headlines in a customer's own voice, headlines that open with why, and more. His method was to run different headlines against each other and let results choose between them.
 
 The catalog endures because each type corresponds to a real way of interesting a person. A how-to headline promises a capability. A news headline promises something they have not heard. A testimonial headline lends another person's experience.
 
 ## The Upgrade
 
-The catalog has been turned into fill-in-the-blank lists, and those lists are now built into every writing tool. When everyone drops their product name into the same blank, the result is a market full of identical headlines that readers have learned to skip. The fault is in how the formulas are used, not in the formulas.
+The catalog has been turned into fill-in-the-blank lists, and those lists are now built into many writing tools. When everyone drops their product name into the same blank, the result is a market full of identical headlines that readers have learned to skip. The fault is in how the formulas are used, not in the formulas.
 
 ### Treat each formula as a question
 

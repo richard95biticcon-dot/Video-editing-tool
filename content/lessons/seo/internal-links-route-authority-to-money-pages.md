@@ -106,10 +106,10 @@ Open your most externally linked page that is not the home page. Read it top to 
 ## Quiz
 
 ### Q1. Your most-linked page is a free template with many external links. Your product page ranks at position 11. Which action best applies the routine?
-- [ ] Add the product page to the footer of every page with the same keyword anchor
+- [ ] Add the product page to the footer of every page on the site, using the same keyword anchor each time
 - [ ] Publish five new blog posts that each link to the product page
 - [ ] Redirect the template to the product page to transfer all its links
-- [x] Add a contextual link from the template page to the product page at a sentence where it is a natural next step
+- [x] Add a contextual link from the template to the product page where it is a natural next step
 
 **Why:** The template is a donor with authority to pass, and a contextual link with a descriptive anchor routes it. Redirecting destroys a page people value; footer repetition breaks the anchor-text line.
 
@@ -123,8 +123,8 @@ Open your most externally linked page that is not the home page. Read it top to 
 
 ### Q3. You raised contextual links to a priority page from 2 to 12 and, three months later, its position and clicks are unchanged. What is the sound conclusion?
 - [ ] Internal links do not affect rankings
-- [ ] Add another 30 links using the exact target keyword
-- [x] Internal authority was probably not the constraint, so examine content quality, intent match and external links
+- [ ] Add another 30 links using the exact target keyword, since 12 was clearly too few to register
+- [x] Internal authority was probably not the constraint; look at content and intent
 - [ ] Remove the page from the site
 
 **Why:** The tracker exists to tell you when linking is not the limiting factor. When more links change nothing, the bottleneck is elsewhere.

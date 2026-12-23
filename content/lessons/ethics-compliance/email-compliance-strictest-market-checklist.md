@@ -27,7 +27,7 @@ Email marketing law falls into two families.
 
 The **opt-out** family is represented by the US CAN-SPAM Act. You do not need permission before sending a commercial email, but the message must meet the conditions in the table, and you stay responsible when someone else sends on your behalf.
 
-The **opt-in** family asks for permission first. Canada's CASL requires express or implied consent; implied consent from a purchase or an enquiry expires after a set period. In the EU, the ePrivacy rules (written into each member state's law) require prior consent to email individuals, with a narrow exception for your own customers and similar products, and GDPR sets the quality bar for that consent. The UK's PECR follows the same pattern and calls the customer exception the soft opt-in.
+The **opt-in** family asks for permission first. Canada's CASL requires express or implied consent; implied consent from a purchase or an enquiry expires after a set period. In the EU, the ePrivacy rules (written into each member state's law) require prior consent to email individuals, with a narrow exception for your own customers and similar products, and GDPR sets the quality bar for that consent. The UK's PECR follows the same pattern, and its customer exception is commonly known as the soft opt-in.
 
 | Requirement | US (CAN-SPAM) | Canada (CASL) | EU and UK (GDPR, ePrivacy, PECR) |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ The cost is real: the strictest standard stops you mailing some people you could
 
 ### The ten-point pre-send checklist
 
-The first six points are the strictest legal rule from the table. The last four extend it into honesty and housekeeping, which the laws only partly cover.
+The first six points are built on the strictest legal rules in the table. The last four extend it into honesty and housekeeping, which the laws only partly cover.
 
 ```
 PERMISSION
@@ -86,7 +86,7 @@ HONESTY
     backed, and any partner sending for us used this list.
 ```
 
-Any unticked box holds the send. The 24-month window is a house choice drawn from the strictest expiry among the regimes; the same-day suppression sync is stricter than any of the laws.
+Any unticked box holds the send. The 24-month window is a house choice modelled on CASL's two-year limit on implied consent after a purchase; the same-day suppression sync is stricter than any of the laws.
 
 ## How to Apply It
 
@@ -148,4 +148,4 @@ Open your most recent promotional email and score it against the ten points, wri
 - [ ] They are deleted from every system immediately
 - [x] They are held out of the segment because the 24-month window has passed
 
-**Why:** The house standard borrows the strictest expiry among the regimes, so permission based on a purchase lapses after 24 months and the contact leaves the promotional segment.
+**Why:** The house standard borrows CASL's two-year limit on purchase-based implied consent, so permission based on a purchase lapses after 24 months and the contact leaves the promotional segment.

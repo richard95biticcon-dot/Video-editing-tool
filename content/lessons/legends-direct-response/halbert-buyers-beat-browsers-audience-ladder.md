@@ -29,7 +29,7 @@ This matches what direct marketers have long practiced under the name recency an
 
 ## The Upgrade
 
-Halbert rented other companies' lists. You own something better: your own purchase records, plus the ability to load them into an email tool and into ad platforms as custom audiences. The upgrade is a ladder that turns his ranking into rungs you can build today, with a metric that tells you whether the ranking holds for your business.
+Halbert was mostly choosing among other companies' lists to rent. You own something better: your own purchase records, plus the ability to load them into an email tool and into ad platforms as custom audiences. The upgrade is a ladder that turns his ranking into rungs you can build today, with a metric that tells you whether the ranking holds for your business.
 
 ### The audience ladder
 
@@ -41,7 +41,7 @@ Halbert rented other companies' lists. You own something better: your own purcha
 | 2. Recent buyers | One order within one cycle | Get the second order: how to use what they bought, and what goes with it |
 | 3. Past buyers | Last order more than one cycle ago | A reason to return: what is new, with a reminder of what they bought |
 | 4. Engaged non-buyers | Subscribers, cart starters and enquirers who have not bought | Remove the one doubt: proof, a guarantee, a small first order |
-| 5. Lookalikes | A platform-built audience modelled on rungs 1 and 2 | Your proven offer, explained from the beginning |
+| 5. Lookalikes | A platform-built audience modelled on rungs 1 and 2, where your ad platform offers one | Your proven offer, explained from the beginning |
 | 6. Cold interest | Targeting by interest or topic | Test only, with a low-commitment first step |
 
 The six rungs and their messages are my translation of Halbert's logic, not a list he wrote.

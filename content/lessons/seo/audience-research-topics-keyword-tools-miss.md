@@ -22,7 +22,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-Rand Fishkin, through SparkToro and his writing on audience research, argues that marketers start in the wrong place. The usual first move is to open a keyword tool and see what has volume. His alternative is to study the audience first: what they read, watch and listen to, whom they follow, which communities they gather in, and the language they use there. Decide what to create only after you know where their attention already goes and what they talk about.
+Rand Fishkin, through SparkToro and his writing on audience research, argues that marketers lean too heavily on keyword data alone. The usual first move is to open a keyword tool and see what has volume. His alternative is to study the audience first: what they read, watch and listen to, whom they follow, which communities they gather in, and the language they use there. Decide what to create only after you know where their attention already goes and what they talk about.
 
 The practical value is that you stop depending on a single dataset. A keyword tool shows demand that has already been measured. Audience research shows what people care about, including things nobody has measured yet.
 
@@ -52,7 +52,7 @@ One signal is an anecdote. Two is worth writing down. Three is a pattern, and pa
 The rule is a bet, so check it. Four to eight weeks after publishing, open Search Console, filter the performance report to the new page, and look at its queries.
 
 - **Impressions across several varied queries:** demand is real. Note the wordings; they are your next topics.
-- **No impressions at all:** first confirm the page is indexed (see "Crawl, Index, Rank"). If it is, rewrite the title and opening in the audience's own phrasing and wait another cycle.
+- **No impressions at all:** first confirm the page is indexed (see "Crawl, Index, Rank: Find the Stage Where Your Page Is Getting Lost"). If it is, rewrite the title and opening in the audience's own phrasing and wait another cycle.
 - **Still nothing:** keep the page as a sales and support resource, and treat that source combination with more caution next time.
 
 ## How to Apply It
@@ -112,7 +112,7 @@ Create the four-column question log. Spend fifteen minutes in one community your
 **Why:** With indexing ruled out, the likeliest fault is that the page's wording does not match how people phrase the question, which is cheap to fix and test.
 
 ### Q3. Your keyword tool reports no volume for a question that two customers asked on calls this month and that also appears in your on-site search log. What is the best reading?
-- [x] It has three independent signals, so it qualifies to publish and then confirm with impressions
+- [x] It has three independent signals, so it qualifies to publish
 - [ ] The tool is authoritative, so the topic has no search demand
 - [ ] It needs a tool-reported volume before it can be considered
 - [ ] It should be answered only by phone because customers ask it on calls

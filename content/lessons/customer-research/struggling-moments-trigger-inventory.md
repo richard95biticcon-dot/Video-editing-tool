@@ -108,7 +108,7 @@ List the last ten customers you won. Beside each, write the event that made them
 ## Quiz
 
 ### Q1. Which of these is a trigger rather than a condition?
-- [ ] "Our reporting has always been a mess"
+- [ ] "Our reporting has always been a mess, and everyone on the team complains about it constantly"
 - [ ] "We never really trusted the numbers"
 - [x] "The board asked for a forecast and we could not produce one by Friday"
 - [ ] "The team finds the old system frustrating"
@@ -125,7 +125,7 @@ List the last ten customers you won. Beside each, write the event that made them
 
 ### Q3. Trigger coverage has been above 80 percent for three months, yet new leads are few. What does that indicate?
 - [x] You understand timing; the gap is being present where the top triggers surface
-- [ ] The inventory is wrong and needs rebuilding from new interviews
+- [ ] The inventory is wrong and needs rebuilding from a fresh round of switch interviews
 - [ ] The trigger question should be removed from onboarding
 - [ ] Buyers have stopped having struggling moments
 

@@ -44,7 +44,7 @@ For every role, write down:
 
 - **Fear:** what goes wrong for this person if the purchase goes badly.
 - **Evidence:** the specific thing that would let them say yes, such as a document, a number, a reference or a trial.
-- **Source:** where they actually get information. A peer group, an analyst, an internal colleague, a review site, your sales rep. If the answer is "the champion forwards it", that is a finding: you need something forwardable.
+- **Source:** where they actually get information. A peer group, an analyst, an internal colleague, a review site, your sales rep. If the answer is "the champion forwards it" (the champion being the person inside the account who argues for your product), that is a finding: you need something forwardable.
 
 ### 2. Add the late-stage reviewers
 
@@ -107,17 +107,17 @@ Take your most recent closed deal, won or lost. On one page, list every person w
 
 ### Q1. A campaign brief reads: "Audience: heads of operations at mid-size logistics firms. Asset: a new benchmark report." What should happen under the three-role rule?
 - [ ] Approve it, because the audience is clearly defined
-- [ ] Approve it once the report is made longer so it covers every stakeholder
+- [ ] Approve it once the report is made longer, with a chapter for every stakeholder it should reach
 - [x] Send it back until it names at least two more roles and an asset meant for each
 - [ ] Reject it because benchmark reports do not work in B2B
 
 **Why:** The rule requires three named roles with an asset each. One audience and one asset is a single-persona campaign, and stretching one report to cover everyone does not create role-specific assets.
 
 ### Q2. Your deals regularly stall for weeks after the main contact says yes. What does the buying center map suggest you check first?
-- [x] Which reviewer roles join after that yes, and whether you have anything ready for them
+- [x] Which reviewer roles join after that yes, and what you have ready for them
 - [ ] Whether the main contact was really interested
 - [ ] Whether a discount would speed up the decision
-- [ ] Whether you should target more senior titles in your ads
+- [ ] Whether your ads should target more senior titles, so the first yes comes from someone with authority
 
 **Why:** A stall after the champion agrees usually means roles such as finance, security or procurement are meeting you unprepared. The map's coverage column shows where there is no asset.
 

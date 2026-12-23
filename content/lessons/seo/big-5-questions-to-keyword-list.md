@@ -34,7 +34,7 @@ Companies avoid these subjects because they feel risky: prices vary, problems ar
 
 ## The Upgrade
 
-Sheridan's method tells you what to answer. It does not tell you which answers can earn search traffic. Some questions come up in every sales call but are typed into a search box by almost nobody. Others are searched constantly, yet the results page is owned by national publishers or resolved by an instant answer before anyone clicks.
+Sheridan's method tells you what to answer, and being found in search is part of the payoff he describes. What it does not supply is a test for which answers can earn search traffic for a site like yours. Some questions come up in every sales call but are typed into a search box by almost nobody. Others are searched constantly, yet the results page is owned by national publishers or resolved by an instant answer before anyone clicks.
 
 The fix is a **validation pass** with three checks and three possible verdicts.
 
@@ -71,18 +71,18 @@ Buyer's words | Big 5 subject | Typed query | Demand? | Top of page | Verdict | 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Kestrel Ridge Solar installs rooftop solar panels and home batteries across one region. The two salespeople list 12 questions from last month's quotes. Six of them:
+*Hypothetical business; details are illustrative.* Kestrel Ridge Kitchens designs and fits kitchens across one region. The two salespeople list 12 questions from last month's quotes. Six of them:
 
 | Buyer's words | Typed query | What the results page showed | Verdict |
 | --- | --- | --- | --- |
-| "What's this going to run me for a roof my size?" | solar panel installation cost [region] | National cost guides for the generic query; with the region added, two thin installer pages and a forum thread | Rank |
-| "Is it even worth it with a north-facing roof?" | are solar panels worth it north facing roof | Autocomplete and a long "people also ask" list; a brief instant answer, but forum threads ranking beneath it | Rank |
-| "Should I get the battery now or add it later?" | add battery to solar later vs now | Clear demand; one manufacturer page, an old blog post and two community threads | Rank |
+| "What's this going to run me for a kitchen my size?" | fitted kitchen cost [region] | National cost guides for the generic query; with the region added, two thin fitter pages and a forum thread | Rank |
+| "Is quartz really worth it, or will laminate do?" | is a quartz worktop worth it vs laminate | Autocomplete and a long "people also ask" list; a brief instant answer, but forum threads ranking beneath it | Rank |
+| "Can I keep my units and just change the doors?" | replace kitchen doors only vs new kitchen | Clear demand; one manufacturer page, an old blog post and two community threads | Rank |
 | "How are you different from the other firm that quoted?" | Kestrel Ridge vs [local competitor] | No autocomplete, no relevant results | Sales use only |
-| "Which panel brands are actually the good ones?" | best solar panel brands | Strong demand, but review publishers and manufacturers hold every top spot | Sales use only; re-check in six months |
-| "Can the inverter go in a different colour box?" | — | Asked once, not part of the buying decision | Skip |
+| "Which appliance brands are actually the good ones?" | best kitchen appliance brands | Strong demand, but review publishers and manufacturers hold every top spot | Sales use only; re-check in six months |
+| "Can the plinth lights be a different colour?" | — | Asked once, not part of the buying decision | Skip |
 
-Across all 12 questions the split is five rank, five sales use only, two skip. Kestrel Ridge now has five SEO projects instead of twelve. The five sales-use pages are short and sent by email before the site survey. The brand comparison includes brands Kestrel Ridge does not install; a best-of list naming only your own stock is an advert.
+Across all 12 questions the split is five rank, five sales use only, two skip. Kestrel Ridge now has five SEO projects instead of twelve. The five sales-use pages are short and sent by email before the measuring visit. The brand comparison includes brands Kestrel Ridge does not supply; a best-of list naming only your own stock is an advert.
 
 ## Common Mistakes
 
@@ -99,15 +99,15 @@ Message whoever handles sales or enquiries (or check your own sent folder) and p
 
 ### Q1. Your sales team hears "how do you compare with [a small local rival]?" on most calls. Searching the translated query shows no autocomplete and no relevant results. What is the right verdict?
 - [ ] Skip, because there is no search demand
-- [ ] Rank for search, because sales hears it constantly
+- [ ] Rank for search with a full page, because the sales team hears the question on most calls
 - [x] Sales use only: publish an honest comparison and have sales send it before calls
 - [ ] Rank for search, but target the rival's brand name alone
 
 **Why:** The question has clear buyer value but no evidence of search demand, so it deserves an answer without an SEO-sized investment or a traffic target.
 
 ### Q2. A buyer asks, "Is it going to be a nightmare to keep this thing clean?" Which is the best translation for the validation pass?
-- [x] A short phrase naming the product category and the task, such as "[product type] cleaning and maintenance"
-- [ ] The buyer's sentence exactly as spoken
+- [x] A short phrase naming the product category and the task
+- [ ] The buyer's sentence exactly as spoken, because it is the real wording
 - [ ] Your brand name plus "cleaning"
 - [ ] The single word "maintenance"
 

@@ -12,7 +12,7 @@ objectives:
   - "Write a concede-then-contrast statement that passes a four-part fairness check"
 builds_on:
   - "Al Ries and Jack Trout — Positioning: The Battle for Your Mind: taking a position against the leader and repositioning the competition"
-  - "Al Ries and Jack Trout — Marketing Warfare: attack the weakness inside the leader's strength; smaller players flank or stay local"
+  - "Al Ries and Jack Trout — Marketing Warfare: attack the weakness inside the leader's strength; smaller players flank or defend a small segment"
 tags: ["positioning", "against-positioning", "competitors", "comparative-claims", "challenger"]
 updated: "2026-12"
 ---
@@ -27,7 +27,7 @@ Al Ries and Jack Trout treat the leader as a fixed point in the buyer's mind tha
 
 In *Marketing Warfare* they sort companies by their place in the market and assign each a kind of campaign. The leader defends. A strong number two or three goes on the offensive, and the guiding principle is to find the weakness that is built into the leader's strength and attack there, on a narrow front. Smaller companies flank into uncontested ground. The smallest act as guerrillas, holding a segment small enough to defend.
 
-The key insight is the phrase *inside the strength*. An ordinary flaw can be fixed. A weakness that is the price of the leader's advantage cannot.
+The key insight is that the weakness sits *inside the strength*. An ordinary flaw can be fixed. A weakness that is the price of the leader's advantage cannot.
 
 ## The Upgrade
 

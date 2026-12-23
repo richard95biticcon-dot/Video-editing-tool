@@ -22,13 +22,13 @@ A piece of copy that tries to say five things is remembered for none of them. Re
 
 ## The Baseline
 
-In *Great Leads*, Michael Masterson and John Forde call this the Rule of One. Masterson describes arriving at it after studying which promotions had performed best and noticing that the strongest ones were built around a single idea rather than a collection of good points. The book spells the rule out in four parts: one good idea, one core emotion, one captivating story and one response you want from the reader.
+In *Great Leads*, Michael Masterson and John Forde call this the Rule of One. Masterson describes arriving at it after looking back over his own published essays and noticing that the ones readers rated highest were each built around a single idea rather than a collection of good points. As he teaches it, the single idea is joined by a single core emotion and a single response you want from the reader; the rest of the list is worded a little differently from one version of the rule to the next.
 
 Their reasoning is about force. Several ideas, each given a paragraph, compete with each other and none is developed far enough to persuade. One idea, supported from several directions with proof, examples and a story, builds up weight. The rule does not mean short copy. It means everything in the piece points the same way.
 
 ## The Upgrade
 
-The rule is easy to agree with and hard to keep. It usually breaks before a word is written, in a meeting, when someone says "can we also mention...". It needs three things the original does not supply: a way to commit in advance, a way to enforce it on a draft, and an answer to the most common real objection, which is "but we have two audiences".
+The rule is easy to agree with and hard to keep. It usually breaks before a word is written, in a meeting, when someone says "can we also mention...". It needs three things the original does not supply: a way to commit in advance, a way to enforce it on a draft, and an answer to the most common real objection, which is "but we have two audiences". The brief below also fixes one reader, which is this lesson's addition to the rule as Masterson and Forde state it.
 
 ### 1. The one-sentence copy brief
 

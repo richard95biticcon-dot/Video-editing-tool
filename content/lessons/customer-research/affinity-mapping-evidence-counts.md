@@ -124,7 +124,7 @@ Take the notes from your three most recent customer conversations. Write a custo
 ### Q3. Which cluster title follows the full-sentence claim rule?
 - [x] Buyers delay purchase until a second quote confirms the first
 - [ ] Purchase delays
-- [ ] Thoughts about quotes and timing
+- [ ] What buyers told us about quotes, timing and how they reached a decision
 - [ ] Decision process (various)
 
 **Why:** Only the first option makes a statement that evidence could support or contradict, which is what makes a theme usable.

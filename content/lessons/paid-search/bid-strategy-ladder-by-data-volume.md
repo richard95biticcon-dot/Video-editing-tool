@@ -75,15 +75,15 @@ Combine campaigns that share a goal, or place them in a shared portfolio strateg
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Physio is a two-site physiotherapy clinic spending $2,400 a month on search. Its one campaign runs on a target CPA of $35 because the platform recommended it.
+*Hypothetical business; numbers are illustrative.* Copperline Driving School has two branches and spends $2,400 a month on search. Its two campaigns, manual lessons and automatic lessons, each run on a target CPA of $35 because the platform recommended it.
 
-The owner counts online bookings from ads: 11, 14 and 9 over three months. The tracking check exposes a second problem. The platform reports 41 conversions last month because clicks on the phone number and visits to the pricing page are both counted. Question 2 fails.
+The owner counts online lesson bookings from ads across both campaigns: 11, 14 and 9 over three months. The tracking check exposes a second problem. The platform reports 41 conversions last month because clicks on the phone number and visits to the pricing page are both counted. Question 2 fails.
 
-Placement: rung 1. The campaign switches to click-based bidding with a $4.50 cap, and only completed online bookings remain as the conversion that bidding uses.
+Placement: rung 1. Both campaigns switch to click-based bidding with a $4.50 cap, and only completed online bookings remain as the conversion that bidding uses.
 
-Two of the clinic's services, sports injury and back pain, sat in separate campaigns with five or six bookings each. They are merged into one campaign with two ad groups so the data pools.
+With only a handful of bookings each, neither campaign can climb alone. They are merged into one campaign with two ad groups so the data pools.
 
-The written triggers: "Move to maximize conversions after a month with 15 or more bookings and a count that matches the booking system. Step back if two months fall under 15." Four months later the merged campaign records 19 and then 23 bookings and moves to rung 2 with the budget held at $2,400.
+The written triggers: "Move to maximize conversions after a month with 15 or more bookings and a count that matches the booking system. Step back if two months fall under 15." Four months later the merged campaign records 19 bookings, the count matches the booking system, and it moves to rung 2 with the budget held at $2,400. The following month brings 23.
 
 ## Common Mistakes
 
@@ -99,7 +99,7 @@ For your highest-spending campaign, write three lines: conversions in each of th
 ## Quiz
 
 ### Q1. A campaign records 40 conversions a month, but half are visits to a contact page that rarely lead to an enquiry. Where does it belong on the ladder?
-- [ ] Rung 3, because 40 conversions clears the volume threshold
+- [ ] Rung 3, because 40 conversions a month comfortably clears the volume threshold for a target
 - [ ] Rung 4, because the two conversion types have different values
 - [x] A rung lower than its raw volume suggests, counting only the real enquiries
 - [ ] Off the ladder entirely until it reaches 100 conversions
@@ -118,6 +118,6 @@ For your highest-spending campaign, write three lines: conversions in each of th
 - [ ] The number of headlines in each ad
 - [ ] The device bid adjustments
 - [ ] The ad schedule
-- [x] The daily budget, because the strategy aims to spend all of it
+- [x] The daily budget
 
 **Why:** Without a target, the strategy pursues as many conversions as the budget buys regardless of their cost, so the budget is your only spending limit.

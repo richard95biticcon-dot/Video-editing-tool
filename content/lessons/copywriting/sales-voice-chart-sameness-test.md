@@ -74,7 +74,7 @@ An opinion must be one you actually hold, and a detail must be true. Manufacture
 4. **Write the at-the-ask column** for every dial.
 5. **Run the sameness test** on your highest-traffic page and calculate the rate.
 6. **Rewrite swappable lines** using an opinion, a detail or an owned phrase.
-7. **Hand the chart to whoever drafts,** human or AI, and rerun the test on what comes back. AI tools follow examples far better than adjectives, so the say and never-say columns do most of the work.
+7. **Hand the chart to whoever drafts,** human or AI, and rerun the test on what comes back. AI tools tend to follow examples better than adjectives, so the say and never-say columns do most of the work.
 
 ## Worked Example
 

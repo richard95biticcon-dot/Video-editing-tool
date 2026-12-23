@@ -32,7 +32,7 @@ Their point is that the three behave differently and should be measured separate
 
 ## The Upgrade
 
-The framework was written for software startups. A dog groomer, a candle shop or a membership gym reading it will conclude that virality is somebody else's topic. It is not, but they need two things the original does not give: a translation and a test.
+The framework was written with online startups in mind. A dog groomer, a candle shop or a membership gym reading it will conclude that virality is somebody else's topic. It is not, but they need two things the original does not give: a translation and a test.
 
 ### The real-world equivalents
 
@@ -107,7 +107,7 @@ Draw a three-column table: line, Question 1, Question 2. Fill in every product o
 
 ### Q2. A meal-planning app offers extra recipes to users who invite three friends. Invites are strong, but they stop completely when the offer is paused. What does this tell you?
 - [x] The virality is artificial, so it should be budgeted and measured as a reward program
-- [ ] The app has inherent virality that needs a bigger reward to unlock
+- [ ] The app has inherent virality, and a larger or permanent reward is what it takes to unlock it
 - [ ] Word of mouth has stopped working
 - [ ] The app should add a second invite screen at sign-up
 

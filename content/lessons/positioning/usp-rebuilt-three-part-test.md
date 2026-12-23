@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A unique selling proposition is a promise with a shelf life. Rosser Reeves's three tests still tell you whether a proposition is worth making, but today's buyers also check the claim themselves, and rivals copy it within months. You need two additions: a test for whether a doubter can confirm it fast, and a date on which you look again.
+A unique selling proposition is a promise with a shelf life. Rosser Reeves's three tests still tell you whether a proposition is worth making, but today's buyers also check the claim themselves, and rivals can copy it quickly. You need two additions: a test for whether a doubter can confirm it fast, and a date on which you look again.
 
 ## The Baseline
 
@@ -29,7 +29,7 @@ In *Reality in Advertising*, Rosser Reeves set out what a unique selling proposi
 2. **The competition cannot or does not offer it.** The uniqueness can sit in the product or simply in the claim.
 3. **It is strong enough to pull new customers over** to your product.
 
-The second test contains two different situations, and Claude Hopkins supplied the well-known example of the second. In *My Life in Advertising* he recounts touring the Schlitz brewery, seeing bottles cleaned with live steam, and being told every brewer did the same. He advertised it anyway, because no brewer had told the public. The process was ordinary; the explanation was new. This is often called a pre-emptive claim.
+The second test contains two different situations, and Claude Hopkins supplied the well-known example of the second. In *My Life in Advertising* he recounts touring the Schlitz brewery, seeing the care taken over purity, from filtered air to the way bottles were cleaned, and being told every brewer did the same. He advertised it anyway, because no brewer had told the public. The process was ordinary; the explanation was new. This is often called a pre-emptive claim.
 
 Reeves's working assumption was mass advertising: pick one claim and repeat it for years until it is lodged in memory.
 

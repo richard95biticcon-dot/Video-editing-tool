@@ -67,19 +67,19 @@ One more boundary: a new **campaign** is justified only by a different budget, l
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Physio is a two-location physiotherapy clinic. Its account has one campaign with a single ad group called "Physio" holding 46 keywords, and a second campaign, built by a previous freelancer, with 31 single-keyword ad groups for sports injuries.
+*Hypothetical business; numbers are illustrative.* Tidewater Vets is a two-location veterinary practice. Its account has one campaign with a single ad group called "Vet" holding 46 keywords, and a second campaign, built by a previous freelancer, with 31 single-keyword ad groups for exotic pets.
 
-The owner writes the headline for the big group: "Physiotherapy Appointments This Week." Against it, "physiotherapist near me" passes. "Pelvic floor physio" fails: that searcher wants a specialist, and the clinic has a dedicated page for it. "Physio for sciatica" fails for the same reason. "Dry needling cost" fails because it asks a price question.
+The owner writes the headline for the big group: "Vet Appointments This Week." Against it, "vet near me" passes. "Dog dental cleaning" fails: that searcher wants one procedure, and the practice has a dedicated page for it. "Cat vaccinations" fails for the same reason. "Pet microchipping cost" fails because it asks a price question.
 
 Clustering the failures gives:
 
-- Pelvic health: 9 keywords, about 420 impressions a week. Split.
-- Back pain and sciatica: 11 keywords, about 610 impressions a week. Split.
-- Dry needling: 2 keywords, about 25 impressions a week. Too thin. The search terms are relevant, so they stay in the general group for now.
+- Dental care: 9 keywords, about 420 impressions a week. Split.
+- Vaccinations: 11 keywords, about 610 impressions a week. Split.
+- Microchipping: 2 keywords, about 25 impressions a week. Too thin. The search terms are relevant, so they stay in the general group for now.
 
-In the sports campaign, 31 groups share about 380 impressions a week between them, and 24 of them could carry the headline "Sports Injury Physio — Back to Training." Those merge into one group. Runner's knee and ACL rehab keep their own groups because they have distinct pages and enough searches.
+In the exotics campaign, 31 groups share about 380 impressions a week between them, and 29 of them could carry the headline "Exotic Pet Vet — Appointments This Week." Those merge into one group. Rabbit vet and reptile vet keep their own groups because each has its own page and more than 100 impressions a week.
 
-Both campaigns target the same suburbs with the same booking goal, and the sports campaign records only 7 bookings a month, so it folds into the main campaign. The result is one campaign and five ad groups, each with an ad that names what the searcher asked for.
+Both campaigns target the same suburbs with the same booking goal, and the exotics campaign records only 7 bookings a month, so it folds into the main campaign. The result is one campaign and six ad groups, each with an ad that names what the searcher asked for.
 
 ## Common Mistakes
 
@@ -104,14 +104,14 @@ Pick your highest-spend ad group. Write one headline for it, then mark each keyw
 **Why:** A renovation quote is a different promise and page from a same-day repair. It fails the relevance test, and whether it gets its own group depends on its volume.
 
 ### Q2. A cluster of failing keywords would get about 15 impressions a week in its own ad group, and its search terms are relevant. What is the sensible move?
-- [x] Leave the keywords in the existing group for now rather than create a group too thin to learn from
+- [x] Leave the keywords in the existing group for now
 - [ ] Split anyway, because relevance always outranks volume
 - [ ] Move them into a new campaign with a small budget
 - [ ] Raise their bids so the new group reaches the floor
 
 **Why:** The rule weighs relevance against data density. A group that small cannot test ads or inform bidding, so splitting only fragments the data.
 
-### Q3. Two ad groups target "invoice software for freelancers" and "freelancer invoicing software" with identical ads and the same landing page. What should you do?
+### Q3. Two ad groups target "dog boarding kennels" and "kennels for dog boarding" with identical ads and the same landing page. What should you do?
 - [ ] Keep both so each keyword has its own quality signals
 - [ ] Write different ads for each to justify the split
 - [ ] Put them in separate campaigns to control budget

@@ -24,7 +24,7 @@ A lead is not a unit of anything. Someone who asked for a demo and someone who s
 
 Chris Walker, founder of Refine Labs, built his argument on a pattern he saw across B2B companies. Marketing teams were measured on lead volume and cost per lead, so they did what the metric rewarded: they put forms in front of ebooks and webinars, bought cheap downloads, and passed the resulting contacts to sales as "marketing qualified leads".
 
-His explanation is simple. A person who downloads a guide wanted the guide. They did not ask for a sales conversation, so calling them wastes a rep's time and irritates the contact. Meanwhile the revenue comes from a much smaller flow of people who arrive and say, in effect, "I would like to talk to you". Walker called work aimed at that second group **demand generation**: teach the market openly, build preference, and measure yourself on the buyers who raise their hands and the pipeline they produce, not on the size of the database.
+His explanation is simple. A person who downloads a guide wanted the guide. They did not ask for a sales conversation, so calling them wastes a rep's time and irritates the contact. Meanwhile the revenue comes from a much smaller flow of people who arrive and say, in effect, "I would like to talk to you". Walker called work aimed at that second group **demand generation**: teach the market openly, build preference, and measure yourself on the buyers who raise their hands and the **pipeline** they produce (the total value of deals sales is actively working), not on the size of the database.
 
 ## The Upgrade
 
@@ -41,7 +41,7 @@ No scoring model, no judgment calls. The action they took decides the lane.
 
 ### 2. The source audit
 
-Pull roughly the last hundred leads that are old enough to have had a fair chance to become an opportunity (older than one typical sales cycle if you can). Fill in this table.
+Pull roughly the last hundred leads that are old enough to have had a fair chance to become an **opportunity**, meaning a potential deal that sales has accepted and is working (older than one typical sales cycle, the usual time from first conversation to signed deal, if you can). Fill in this table.
 
 ```text
                      Leads   Opps   Lead>Opp   Won   Revenue   Sales hours
@@ -69,25 +69,25 @@ The fashionable reading of this idea is "delete every form". Your audit may disa
 2. Tag each row as declared intent or content using the one test. If the creating action is missing, tag it "unknown" and report that count; it is a data problem worth knowing about.
 3. Fill in the audit table. Ask sales for a rough estimate of time spent per content lead if you have no call data.
 4. Within the content row, break out any single source with more than about fifteen leads and check it against the keep rule.
-5. Rewrite the routing: hand-raisers alert a named rep immediately; content leads go to a nurture sequence and are excluded from call lists.
+5. Rewrite the routing: hand-raisers alert a named rep immediately; content leads go to a nurture sequence (a paced series of useful emails) and are excluded from call lists.
 6. Change the monthly report so the headline number is hand-raisers and pipeline from hand-raisers, with content audience shown separately.
 
 ## Worked Example
 
-Tallyfield is a hypothetical company selling maintenance-scheduling software to regional trucking fleets. All numbers are illustrative. Marketing reports 120 leads a month and sales complains that most are useless.
+Tallyfield is a hypothetical company selling equipment-maintenance software to injection-moulding plants. All numbers are illustrative. Marketing reports about 110 leads a month and sales complains that most are useless.
 
-The marketer pulls 110 leads from one quarter earlier in the year:
+The marketer pulls the 110 leads created in one month, five months back:
 
 | | Leads | Opps | Lead to opp | Won | Revenue |
 | --- | --- | --- | --- | --- | --- |
 | Declared intent | 18 | 9 | 50% | 4 | $72,000 |
 | Content leads | 92 | 3 | 3% | 1 | $14,000 |
 
-Sales reps estimate about 25 minutes of chasing per content lead, close to 38 hours for the quarter, for one deal.
+Sales reps estimate about 25 minutes of chasing per content lead, close to 38 hours for that month's leads, for one deal.
 
 Breaking the content row apart changes the picture. Of the 92, 60 came from a syndicated whitepaper program and produced nothing. Fourteen came from a downtime-cost calculator on the website and produced all three opportunities and the one win.
 
-Decisions: the syndication program is cancelled and its budget moves to a short video series for fleet managers, published with no form. The calculator stays, and its results page gains a "walk me through this with a specialist" button so interested users can move themselves into the hand-raiser lane. The monthly report now leads with hand-raisers and the pipeline they create. Eighteen in a quarter is a small number, and the team would rather look at it directly than hide it inside a lead count of 120 a month.
+Decisions: the syndication program is cancelled and its budget moves to a short video series for plant managers, published with no form. The calculator stays, and its results page gains a "walk me through this with a specialist" button so interested users can move themselves into the hand-raiser lane. The monthly report now leads with hand-raisers and the pipeline they create. Eighteen in a month is a small number, and the team would rather look at it directly than hide it inside a lead count of 110.
 
 ## Common Mistakes
 
@@ -98,7 +98,7 @@ Decisions: the syndication program is cancelled and its budget moves to a short 
 
 ## Action Step
 
-Open your CRM, export the 100 or so leads created four to seven months ago, add one column called "Lane" and tag each row H (hand-raiser) or C (content). Count the opportunities in each lane and write the two lead-to-opportunity percentages at the top of the sheet. That one sheet is your starting evidence.
+Open your CRM (the customer relationship management system where leads and deals are recorded), export the 100 or so leads created four to seven months ago, add one column called "Lane" and tag each row H (hand-raiser) or C (content). Count the opportunities in each lane and write the two lead-to-opportunity percentages at the top of the sheet. That one sheet is your starting evidence.
 
 ## Quiz
 
@@ -120,7 +120,7 @@ Open your CRM, export the 100 or so leads created four to seven months ago, add 
 
 ### Q3. After you move to two lanes, total reported leads fall by 70 percent and the finance lead is alarmed. What is the strongest response?
 - [ ] Reintroduce gated ebooks until the number recovers
-- [ ] Explain that lead volume is a vanity metric and ask for patience
+- [ ] Explain that lead volume is a vanity metric and ask for patience until pipeline results arrive
 - [ ] Add content leads back into the total under a new name
 - [x] Show the audit table and report hand-raisers and their pipeline against the previous period
 

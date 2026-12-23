@@ -11,7 +11,7 @@ objectives:
   - "Map each tag to the copy slot it fills: headline, lead, bullets, proof or objection handling"
   - "Tighten a quote into a usable line using editing rules that keep its meaning intact"
 builds_on:
-  - "Eugene Schwartz — Breakthrough Advertising: copy is assembled from the market's existing desires rather than invented"
+  - "Eugene Schwartz — Breakthrough Advertising: copy channels desires that already exist in the market rather than creating them"
   - "Joanna Wiebe — Copyhackers: voice-of-customer research, mining reviews and interviews for messages"
 tags: ["copywriting", "voice-of-customer", "copy-bank", "review-mining", "editing"]
 updated: "2026-12"
@@ -23,9 +23,9 @@ Your customers have already written your best lines; they just wrote them in rev
 
 ## The Baseline
 
-Eugene Schwartz argued in *Breakthrough Advertising* that a copywriter does not create the desire a piece of copy runs on. The hopes, fears and wants are already in the market, and the writer's work is closer to assembly than to authorship: gather what is there and arrange it around the product.
+Eugene Schwartz argued in *Breakthrough Advertising* that a copywriter does not create the desire a piece of copy runs on. The hopes, fears and wants are already in the market, and the writer's job is to channel them onto the product. A remark widely attributed to Schwartz draws the consequence for the writing itself: copy is closer to assembly than to authorship, gathered from what is already there and arranged around the product.
 
-Joanna Wiebe of Copyhackers turned that stance into a practical research method usually called voice-of-customer. You read reviews, interviews, surveys and support conversations, lift the phrases people use about their problem and the result they wanted, and let those phrases shape the message. Her point is that the wording a customer uses will usually beat the wording a marketer prefers, because the reader recognises it.
+Joanna Wiebe of Copyhackers popularised a practical research method for copywriters, usually called voice-of-customer research, a term borrowed from market research. You read reviews, interviews, surveys and support conversations, lift the phrases people use about their problem and the result they wanted, and let those phrases shape the message. Her point is that the wording a customer uses will usually beat the wording a marketer prefers, because the reader recognises it.
 
 Both ideas tell you where copy comes from. Neither says much about the awkward middle: you now have sixty pasted quotes, and no page.
 

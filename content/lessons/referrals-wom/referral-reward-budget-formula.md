@@ -22,7 +22,7 @@ A referral reward is an acquisition cost, so it should be set the way you would 
 
 ## The Baseline
 
-Joe Girard, the car salesman who wrote *How to Sell Anything to Anybody*, built much of his business on two ideas. The first he called the **Law of 250**: each person knows roughly that many people well enough to influence them, so every customer is a door to a wide circle, for better or worse. The second was a network of what he called **birddogs**, people who sent buyers his way and received a fee for each one who bought.
+Joe Girard, the car salesman who wrote *How to Sell Anything to Anybody*, built much of his business on two ideas. The first he called the **Law of 250**: each person has roughly that many people in their life, a figure he took from typical attendance at weddings and funerals, so every customer is a door to a wide circle, for better or worse. The second was a network of what he called **birddogs**, people who sent buyers his way and received a fee for each one who bought.
 
 His discipline was simple and worth copying: the fee was promised in advance, paid for a completed sale and not for a name, and paid reliably. For one salesman selling a high-priced item, a flat fee was an easy call. For a business with thinner margins, it leaves the size of the fee unanswered.
 
@@ -128,7 +128,7 @@ Fill in five numbers: paid acquisition cost, first-order contribution margin, ma
 
 **Why:** Only 10 of the 50 referrals are new, so £20 x 50 / 10 = £100. Most of the spend is going to referrals that would have arrived anyway.
 
-### Q3. A meal-kit company with a 14-day cancellation window wants to pay referrers the moment a friend enters an email address, to make the reward feel instant. What is the better rule?
+### Q3. A razor-blade subscription with a 14-day cancellation window wants to pay referrers the moment a friend enters an email address, to make the reward feel instant. What is the better rule?
 - [ ] Pay instantly, since speed matters more than accuracy
 - [ ] Pay after 12 months, to be certain the customer is loyal
 - [x] Pay once the friend's first paid order has passed the cancellation window, and say so in the offer

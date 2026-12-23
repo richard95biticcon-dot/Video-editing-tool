@@ -22,7 +22,7 @@ A referral ask does not create goodwill; it only collects what delivery has alre
 
 ## The Baseline
 
-In the customer referrals part of *$100M Leads*, Alex Hormozi treats referrals as a result of delivery, not of a tactic. His reasoning: people recommend a business when the value they received is clearly more than the price they paid and more than they were expecting. A customer who got a fair exchange is satisfied and silent.
+In the customer referrals part of *$100M Leads*, Alex Hormozi treats referrals as a result of delivery, not of a tactic. His reasoning: people recommend a business when the value they received is clearly more than the price they paid and more than they were expecting. It follows that a customer who got only a fair exchange is likely to be satisfied and silent.
 
 He then lists ways to widen that gap. Among them: sell to customers who are a better fit for what you do, set expectations you can beat, and get people better results, faster. The first two are often overlooked, because they improve the customer's experience without changing the product at all.
 

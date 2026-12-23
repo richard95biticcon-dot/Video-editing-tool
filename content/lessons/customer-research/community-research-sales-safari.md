@@ -61,7 +61,7 @@ These rules are educational, not legal advice; platform terms and privacy law di
 ## How to Apply It
 
 1. **Pick two or three communities** where buyers talk to each other about the problem, not about products like yours. Write down each one's rules on research and self-promotion.
-2. **Choose threads by a rule, not by interest.** For example: the 30 most recent threads in the relevant category, plus the top 10 results for two problem keywords. This stops you cherry-picking dramatic ones.
+2. **Choose threads by a rule, not by interest.** For example, in each community: the 10 most recent threads in the relevant category, plus the top 5 search results for each of two problem keywords. This stops you cherry-picking dramatic ones.
 3. **Log each observation** as one row, assigning person codes as you go.
 4. **Tally themes** by observations, threads and distinct people. Rank by people.
 5. **Sort themes** into confirmed and hypothesis using the confirmation line.
@@ -105,7 +105,7 @@ Pick one community. Read and note its rules, then log ten observations from the 
 
 ### Q1. A theme has 40 observations across 15 threads, written by 4 people. How should you treat it?
 - [ ] As your lead message, because it has the highest volume
-- [x] As a hypothesis to test in interviews, because too few distinct people raised it
+- [x] As a hypothesis to test in interviews
 - [ ] As noise to delete from the log
 - [ ] As confirmed, because it spans more than three threads
 

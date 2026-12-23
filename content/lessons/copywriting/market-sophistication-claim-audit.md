@@ -34,7 +34,7 @@ His instruction is to find out which stage your market is in before deciding wha
 
 ## The Upgrade
 
-Two gaps make the model hard to use. Schwartz does not give a procedure for locating the stage, so writers argue about it from impressions. And he wrote when moving a market from one stage to the next took years of expensive advertising. Today anyone can generate fifty variants of a rival's promise in an afternoon, so the escalation happens faster and the "bigger claim" step is exhausted almost on arrival.
+Two gaps make the model hard to use. Schwartz tells you to ask how many similar products and claims the market has already met, but he gives no counting procedure, so writers argue about it from impressions. And he wrote when every new version of a claim had to be bought as printed or broadcast advertising. Today anyone can generate fifty variants of a rival's promise in an afternoon, so the escalation can happen much faster and the "bigger claim" step can be exhausted almost on arrival.
 
 ### The competitor claim audit
 

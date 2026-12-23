@@ -84,19 +84,19 @@ The **low-ball technique** fails that test. It secures agreement on attractive t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ward Words teaches workplace Spanish to nurses online. Its site has one button: enrol in the 12-week course for $480. Around 1% of visitors do.
+*Hypothetical business; numbers are illustrative.* Front Desk English teaches workplace English to hotel reception staff online. Its site has one button: enrol in the 12-week course for $480. Around 1% of visitors do.
 
 The founder builds a ladder.
 
-- **Rung 1:** a six-question quiz about which situations the nurse faces most (admissions, pain assessment, discharge). They get a phrase sheet for their top situation. Useful on the next shift even if they never return.
-- **Rung 2:** a free 30-minute live practice session on that situation with a teacher and up to five other nurses. They get corrected pronunciation and a recording.
+- **Rung 1:** a six-question quiz about which situations the receptionist faces most (check-in, complaints, phone bookings). They get a phrase sheet for their top situation. Useful on the next shift even if they never return.
+- **Rung 2:** a free 30-minute live practice session on that situation with a teacher and up to five other receptionists. They get corrected pronunciation and a recording.
 - **Rung 3:** a two-week starter block for $60 covering one situation fully. They get a complete, usable skill.
 
 The 12-week course is offered only to people finishing rung 3, with the $60 credited, as stated on the rung 3 page from the start.
 
 After a month: 1,000 visitors, 300 finish the quiz (30%), 45 attend a session (15%), 27 buy the starter (60%).
 
-The weak rung is the live session. Interviews show why: shifts make a fixed time hard, and speaking in front of strangers feels exposed. The founder splits the rung. Nurses first record themselves reading three phrases and get written feedback within a day; the live session becomes optional and is offered at three times. The next month, 110 of 300 quiz finishers send a recording (37%), and starter purchases rise to 48.
+The weak rung is the live session. Interviews show why: shifts make a fixed time hard, and speaking in front of strangers feels exposed. The founder splits the rung. Learners first record themselves reading three phrases and get written feedback within a day; the live session becomes optional and is offered at three times. The next month, 110 of 300 quiz finishers send a recording (37%), and starter purchases rise to 48.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ The weak rung is the live session. Interviews show why: shifts make a fixed time
 
 ## Action Step
 
-Fill in the three-rung template for your main offer. For each rung, write what the buyer does and what they keep if they stop. Then put last month's numbers beside each rung, calculate the two step conversions, and circle the lower one.
+Fill in the three-rung template for your main offer. For each rung, write what the buyer does and what they keep if they stop. Then put last month's numbers beside each rung, calculate the step conversion into each rung, and circle the lowest.
 
 ## Quiz
 
@@ -115,14 +115,14 @@ Fill in the three-rung template for your main offer. For each rung, write what t
 - [ ] Drive more traffic to rung 1
 - [ ] Discount rung 3 to lift purchases
 - [x] Shrink or split rung 2, or increase what buyers get from it
-- [ ] Send more reminder emails to people who finished rung 1
+- [ ] Send more reminder emails to everyone who finished rung 1 but has not started rung 2
 
 **Why:** Rung 2 has by far the lowest step conversion, so it is the one that is too tall. More traffic, discounts or nagging leave the tall rung in place.
 
 ### Q2. A gym signs people up at an advertised monthly rate, then at the first visit explains that a compulsory joining fee applies. Most pay it. How should you classify this?
 - [x] Low-balling, because the terms changed after the person had committed
 - [ ] An honest ladder, because the member chose to pay
-- [ ] Foot-in-the-door, because a small request came before a larger one
+- [ ] Foot-in-the-door, because a small request came first and a larger one followed it
 - [ ] Acceptable, provided the fee is in the small print
 
 **Why:** The person agreed to one set of terms and got another, relying on their reluctance to back out. Compliance under consistency pressure does not make the sequence honest.

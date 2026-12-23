@@ -67,7 +67,7 @@ A testimonial does not get you around the first check. In many places a quoted r
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewell Water installs whole-home water softeners and filters in a hard-water region, at around $2,400 per install. The owner, Rufus, audits the homepage against 14 interviews and 60 reviews.
+*Hypothetical business; numbers are illustrative.* Tarnbeck Water installs whole-home water softeners and filters in a hard-water region, at around $2,400 per install. The owner, Rufus, audits the homepage against 14 interviews and 60 reviews.
 
 | Thing being named | Our term | Used ours | Customer term | Used theirs | Verdict |
 | --- | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ A testimonial does not get you around the first check. In many places a quoted r
 
 Of 18 terms audited, 13 are replace or define: a gap rate of 72 percent. The headline changes from a line about mineral content solutions to one about ending hard water and the white crust on taps, for the whole house. "Ion-exchange" survives once, in the paragraph explaining how a softener works.
 
-Two customer phrases need the limit. "Spots all over the glasses" describes a problem: D, used freely. "My skin stopped itching," said by four customers, implies a health result: R. Tidewell has no evidence it is typical and it sits in a regulated claim area, so it stays off the page and goes into the notes as a motive to explore.
+Two customer phrases need the limit. "Spots all over the glasses" describes a problem: D, used freely. "My skin stopped itching," said by four customers, implies a health result: R. Tarnbeck has no evidence it is typical and it sits in a regulated claim area, so it stays off the page and goes into the notes as a motive to explore.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Open your homepage and paste the headline, subhead and first three section headi
 **Why:** The phrase implies a result, so publishing it makes the claim yours. Rewording or quotation marks do not remove the need for evidence, permission and compliance.
 
 ### Q3. An audit shows freelancers say "getting paid late" while finance managers at larger clients say "days sales outstanding." Which verdict fits?
-- [x] Split: record both and match each term to the page that group lands on
+- [x] Split: use each group's term on the page that group lands on
 - [ ] Replace everything with the freelancers' phrase because it is plainer
 - [ ] Keep the finance term because it is more precise
 - [ ] Average the counts and use whichever is higher

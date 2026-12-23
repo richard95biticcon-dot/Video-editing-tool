@@ -100,7 +100,7 @@ Self-report over-weights what is **recent** and what is **memorable**. A confere
 
 ## Worked Example
 
-Crewboard is a hypothetical maker of staff-scheduling software for restaurant and hotel groups. Numbers are illustrative. Over one quarter it created 60 opportunities from demo requests.
+Pantryboard is a hypothetical maker of stock-ordering software for restaurant and hotel groups. Numbers are illustrative. Over one quarter it created 60 opportunities from demo requests.
 
 | Source | Software says | Buyer says |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ Crewboard is a hypothetical maker of staff-scheduling software for restaurant an
 
 The software credits 43 of 60 to organic and direct. Buyers credit 40 of 60 to word of mouth, one community and a podcast. The team had been about to cut the founder's podcast appearances as "unmeasurable" and add search budget.
 
-Reading it with the rules: search is capturing demand created elsewhere, so the search budget stays level instead of growing. Podcast guesting continues and is logged by episode date so later spikes in mentions can be checked. The community is one Crewboard does not participate in, so the marketer interviews three of the twelve buyers before doing anything there.
+Reading it with the rules: search is capturing demand created elsewhere, so the search budget stays level instead of growing. Podcast guesting continues and is logged by episode date so later spikes in mentions can be checked. The community is one Pantryboard does not participate in, so the marketer interviews three of the twelve buyers before doing anything there.
 
 ## Common Mistakes
 
@@ -132,7 +132,7 @@ Add the field `How did you hear about us? (The more specific, the better.)` to y
 ## Quiz
 
 ### Q1. Software attributes 70 percent of opportunities to organic search and direct traffic. Self-report for the same opportunities is dominated by "a peer recommended you" and one industry newsletter. What is the soundest conclusion?
-- [ ] The self-report answers are unreliable and should be dropped
+- [ ] The self-report answers contradict the software, so they are unreliable and should be dropped
 - [ ] Search engine optimization is creating most of the demand
 - [x] Search and direct are capturing demand that referrals and the newsletter created
 - [ ] The tracking software is broken and should be replaced

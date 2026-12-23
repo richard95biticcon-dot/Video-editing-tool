@@ -38,7 +38,7 @@ Multiply four numbers for the searches you would actually bid on:
 ```text
 Available searches per month        (searches with buying intent, in your service area)
 x Reachable impression share        (the share of those searches your ad can realistically show on)
-x Click rate                        (the share of impressions that click your ad)
+x Click rate                        (the share of impressions, meaning showings of your ad, that get a click)
 x Conversion rate                   (the share of clicks that become a customer)
 = Demand ceiling                    (the most customers search can deliver per month)
 ```
@@ -106,15 +106,15 @@ Open a blank sheet and build the five-line worksheet for your business. Fill eve
 ### Q1. A specialist retailer calculates a demand ceiling of 40 customers a month from search. Its growth plan needs 150. What does the harvest rule tell it to do?
 - [ ] Triple the search budget until the account reaches 150
 - [ ] Add every loosely related keyword so that available searches look larger
-- [x] Keep search sized to the demand that exists and fund a second channel that creates more of it
+- [x] Size search to existing demand and fund a channel that creates more
 - [ ] Stop search ads, because the channel has failed the test
 
 **Why:** The ceiling is set by how many people search, not by budget. Search stays as the harvest while another channel grows the demand it collects.
 
 ### Q2. You have no account history. Which way of filling in the worksheet is most useful?
-- [x] Use optimistic inputs, label each guess, and see whether even the best case reaches your target
+- [x] Use optimistic inputs, label each guess, and test whether the best case reaches target
 - [ ] Wait until you have six months of data before estimating anything
-- [ ] Use the most pessimistic inputs you can imagine so you are never disappointed
+- [ ] Use the most pessimistic inputs you can imagine, so that the real numbers never disappoint you
 - [ ] Skip impression share, since a good ad shows on every search
 
 **Why:** The worksheet is a best-case test. If generous inputs still fall short, you have learned the channel role before spending anything.

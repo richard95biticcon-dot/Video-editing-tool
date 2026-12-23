@@ -119,14 +119,14 @@ Open your highest-traffic page that asks for a commitment. Read only the part th
 ### Q1. Your onboarding takes about five minutes, but trial signups are low. The page explains the process in one long paragraph covering account creation, data import, permissions and verification. What is the most likely fix?
 - [ ] Add a testimonial above the paragraph
 - [x] Rewrite the process as three short numbered steps with a time on each
-- [ ] Shorten the real onboarding to two minutes
+- [ ] Rebuild the onboarding itself so that it takes two minutes in place of five
 - [ ] Move the paragraph further down the page
 
 **Why:** A description that is hard to read makes the task itself seem hard. The process is already short; its description is the obstacle.
 
 ### Q2. A one-off $19 digital template with a 30-day refund: how many confirmations should the checkout include under the pause rule?
-- [x] None, because it scores zero on size, reversibility, recurrence and misreadability
-- [ ] One, because every purchase deserves a pause
+- [x] None, because it scores zero on all four pause questions
+- [ ] One, because every purchase deserves a pause before money changes hands
 - [ ] Two, to reduce refunds
 - [ ] One, but in small print so it does not hurt conversion
 
@@ -136,6 +136,6 @@ Open your highest-traffic page that asks for a commitment. Read only the part th
 - [ ] Accept it, since fluent numbers are more believable
 - [ ] Accept it, but add an asterisk in pale text
 - [ ] Reject it and remove the number entirely
-- [x] Reject it and find a simpler form that stays true, such as "typically saves around $300 a year"
+- [x] Reject it and keep the range in a plainer form, such as "saves $180 to $420 a year"
 
-**Why:** Fluency must not carry a false claim. The goal is the simplest statement that is still accurate, here a typical figure in place of the best case.
+**Why:** Fluency must not carry a false claim. The goal is the simplest statement that is still accurate, here the plain range in place of the best case.

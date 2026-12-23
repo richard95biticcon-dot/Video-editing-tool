@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most repositioning projects start for the wrong reason: someone inside the company is tired of the story. A position should change when the facts underneath it change, and only then. The job is to tell a changed fact from a bad month, and to know the bill before you agree to pay it.
+Many repositioning projects start for the wrong reason: someone inside the company is tired of the story. A position should change when the facts underneath it change, and only then. The job is to tell a changed fact from a bad month, and to know the bill before you agree to pay it.
 
 ## The Baseline
 

@@ -81,7 +81,7 @@ What passes is anything that depends on *their* situation or on physical reality
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder and Finch Flooring sands and refinishes hardwood floors. A typical job is $4,800. The owner plans to mail 2,500 homeowners in older neighbourhoods and has drafted a postcard reading "Refinish your floors: 10% off, call to book."
+*Hypothetical business; numbers are illustrative.* Alder and Finch Flooring sands and refinishes hardwood floors. A typical job is $4,800. The owner plans to mail 2,500 homeowners in older neighbourhoods and has drafted a postcard reading "Tired floors? We refinish hardwood. Call to book."
 
 Scoring: price and commitment, 1, since nobody spends $4,800 off a postcard without talking to someone. Awareness, 1, since many owners assume worn boards must be replaced and do not know refinishing is an option. Cost of the medium, 1, since a package long enough to close would cost several times the postcard and still could not see the floor. Three points: two-step.
 
@@ -104,7 +104,7 @@ Pick one product and one list. Score the three factors and write the total. If i
 ## Quiz
 
 ### Q1. A coffee roaster is mailing past customers a new seasonal blend at $16 a bag. Which approach fits?
-- [ ] Two-step, offering a free guide to brewing methods
+- [ ] Two-step, offering a free printed guide to brewing methods first
 - [x] One-step, with the price and a simple way to order
 - [ ] Two-step, offering a tasting consultation
 - [ ] No ask, to build awareness first

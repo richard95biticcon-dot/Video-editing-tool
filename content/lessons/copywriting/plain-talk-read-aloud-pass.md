@@ -23,7 +23,7 @@ Nobody rereads a sales message to work out what it meant. If a sentence takes ef
 
 ## The Baseline
 
-Rudolf Flesch made the case for plain writing in *The Art of Plain Talk* in the 1940s and then gave it a number. His Reading Ease formula scores a passage using two measurements: the average number of words per sentence and the average number of syllables per word. Shorter sentences and shorter words give a higher score, and a higher score means easier reading. Most writing tools can still calculate it. His wider advice was to write the way people talk: short sentences, familiar words, and plenty of references to people.
+Rudolf Flesch made the case for plain writing in *The Art of Plain Talk* in the 1940s and then gave it a number. His Reading Ease formula scores a passage using two measurements: the average number of words per sentence and the average number of syllables per word. Shorter sentences and shorter words give a higher score, and a higher score means easier reading. Many writing tools can still calculate it. His wider advice was to write the way people talk: short sentences, familiar words, and plenty of references to people.
 
 Gary Halbert supplied the low-tech test. In *The Boron Letters*, written to his son, he recommends reading your copy out loud and noting every place you stumble, then rewriting those spots until the whole thing reads smoothly. The ear catches what the eye forgives: a sentence too long to say in one breath, an awkward join, a phrase no human would speak.
 
@@ -71,7 +71,7 @@ enhanced rider-machine integration. We utilise dynamic motion capture to
 ascertain optimal positional parameters across all contact points.
 ```
 
-Read aloud, the owner stumbles twice in the first sentence. The counts: 2 sentences, 36 words, average 18. Sentences addressing the reader: 0 of 2. Undefined jargon: "biomechanical optimisation methodology", "KinetiMap protocol", "rider-machine integration", "positional parameters".
+Read aloud, the owner stumbles twice in the first sentence. The counts: 2 sentences, 32 words, average 16, which sits right on the length target and shows why length alone is not enough. Sentences addressing the reader: 0 of 2. Undefined jargon: "biomechanical optimisation methodology", "KinetiMap protocol", "rider-machine integration", "positional parameters".
 
 Then the jargon sort. His readers are club cyclists. They say "saddle height", "reach" and "cleat position" on every ride; those are their plain words and they stay. "KinetiMap" is an internal label and goes.
 
@@ -83,7 +83,7 @@ position until the pain points go quiet. You leave with every measurement
 written down, so you can set up any bike the same way.
 ```
 
-New counts: 5 sentences, 63 words, average under 13. Sentences addressing the reader: 5 of 5. Undefined jargon: 0. The three technical terms survived, because for this reader they are the clearest words available.
+New counts: 4 sentences, 65 words, average about 16, ranging from 12 words to 21. Sentences addressing the reader: 3 of 4. Undefined jargon: 0. The three technical terms survived, because for this reader they are the clearest words available.
 
 ## Common Mistakes
 

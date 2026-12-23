@@ -32,7 +32,7 @@ The logic underneath is about status. People resist those who pursue them and se
 
 ## The Upgrade
 
-Kennedy's method assumed that useful information was scarce and took effort to produce. Neither is true now. Every competitor has a downloadable guide, and an AI assistant can draft a plausible one in minutes. The prospect knows this. So a generic report still collects an email address, but it no longer does the second job: making you the expert. The result is a list of people who downloaded something and feel nothing about you.
+The method took shape when useful information was scarce and took effort to produce. Neither is true now. Every competitor has a downloadable guide, and an AI assistant can draft a plausible one in minutes. The prospect knows this. So a generic report still collects an email address, but it no longer does the second job: making you the expert. The result is a list of people who downloaded something and feel nothing about you.
 
 The repair is to offer an asset that **could not exist without real expertise or real work**. I call these proof-bearing assets; the three types and the tests below are my extension of Kennedy's method.
 

@@ -101,7 +101,7 @@ Open your last ten complaints, refund requests or disappointed reviews. Mark eac
 
 ### Q2. A meal-kit company has almost no delivery errors, but its survey shows many customers rating the effort involved as worse than expected. Where is the problem most likely to be?
 - [x] In how the marketing describes cooking time and work
-- [ ] In the warehouse packing process
+- [ ] In the warehouse packing process, which needs a second quality check
 - [ ] In the courier's performance
 - [ ] In the survey, which should be dropped
 
@@ -109,8 +109,8 @@ Open your last ten complaints, refund requests or disappointed reviews. Mark eac
 
 ### Q3. Why does the script name the most likely snag before the customer buys?
 - [ ] To give the business an excuse for any delay
-- [ ] To make the service look more complicated and justify the price
+- [ ] To make the service look more complicated, which helps to justify a higher price
 - [ ] Because customers enjoy hearing about problems
-- [x] So that if it happens, the customer experiences something they were told about and not a broken promise
+- [x] So that if it happens, the customer meets something they were told about
 
 **Why:** A named snag moves the reference point in advance, so the same event no longer registers as an unexpected loss.

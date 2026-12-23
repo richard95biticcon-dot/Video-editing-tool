@@ -12,6 +12,7 @@ objectives:
   - "Test how search engines and AI assistants identify your brand and trace errors to their source"
 builds_on:
   - "Google — the Knowledge Graph and its things, not strings principle"
+  - "Jason Barnard (Kalicube) — the entity home: one page as the authoritative source of facts about a brand"
 tags: ["entity-seo", "knowledge-graph", "structured-data", "brand-search", "ai-search"]
 updated: "2026-12"
 ---
@@ -32,7 +33,7 @@ For a small brand the concept converts into a checklist with three parts and a t
 
 ### 1. One entity home
 
-Choose a single page as the authoritative statement of who you are; practitioners often call this the entity home. For most small brands the About page is the right choice. It should state in plain sentences, near the top:
+Choose a single page as the authoritative statement of who you are; Jason Barnard of Kalicube named this the entity home, and the term has spread among practitioners. For most small brands the About page is the right choice. It should state in plain sentences, near the top:
 
 - the exact brand name, and the legal name if different
 - what the business is, in one sentence that starts with a category noun
@@ -137,7 +138,7 @@ Write your brand's name, one-sentence description and category on one line each.
 **Why:** Wrong descriptions usually reflect a conflicting source. Finding and correcting it addresses the cause; correcting one chat session changes nothing for the next person.
 
 ### Q2. Which use of sameAs in Organization markup is correct?
-- [ ] Linking to your three main competitors so systems know your category
+- [ ] Linking to your three main competitors so that systems can work out which category you belong to
 - [ ] Linking to every page on your own site
 - [ ] Linking to articles you would like to be associated with
 - [x] Linking to your official profiles and listings that represent the same organization
@@ -145,8 +146,8 @@ Write your brand's name, one-sentence description and category on one line each.
 **Why:** sameAs asserts that the address at the other end identifies the same entity. Anything else gives systems a false equivalence.
 
 ### Q3. Your registered name is "Brightwater Trading Ltd", your site says "Brightwater Studio", and directories use "Brightwater Design". What should you do?
-- [x] Choose one public brand name, use it everywhere, and state the legal name once on the entity home and in markup
-- [ ] Leave them, since varied names widen the range of searches you match
+- [x] Choose one public brand name, use it everywhere and state the legal name once
+- [ ] Leave them as they are, since varied names widen the range of searches the brand can match
 - [ ] Use the legal name on every profile, including social media
 - [ ] Create a separate About page for each name
 

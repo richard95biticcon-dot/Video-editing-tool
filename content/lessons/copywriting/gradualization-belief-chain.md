@@ -28,7 +28,7 @@ The same facts, in a different sequence, produce a different level of belief.
 
 ## The Upgrade
 
-Schwartz describes the effect. He does not give you a way to plan the sequence, and he had no way to see where on the page a reader stopped agreeing. You have rough signals for that now. The belief-chain map (my extension of his idea) adds planning, proof and diagnosis.
+Schwartz describes the effect and shows it at work in advertisements. Turning it into a plan for your own page, link by link, is left to you, and he had no way to see where on the page a reader stopped agreeing. You have rough signals for that now. The belief-chain map (my extension of his idea) adds planning, proof and diagnosis.
 
 ### The map
 

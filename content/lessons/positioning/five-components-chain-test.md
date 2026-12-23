@@ -27,7 +27,7 @@ April Dunford breaks a position into five components plus an optional sixth, and
 1. **Competitive alternatives.** What best-fit customers would do if you did not exist. This includes rival products, and also spreadsheets, hiring someone or doing nothing.
 2. **Unique attributes.** Capabilities or features you have that those alternatives lack.
 3. **Value and proof.** What those attributes let the customer achieve, with evidence.
-4. **Best-fit customer characteristics.** The traits of the buyers who care most about that value.
+4. **Best-fit customer characteristics.** The traits of the buyers who care most about that value. (The book as first published labels this component target market characteristics.)
 5. **Market category.** The frame of reference that makes your value obvious to those buyers.
 6. **Relevant trends (optional).** A current shift that makes the offer feel timely, used only when it truly applies.
 

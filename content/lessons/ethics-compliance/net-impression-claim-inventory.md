@@ -35,7 +35,7 @@ The statement is US guidance, but regulators in many other countries apply a sim
 
 The standard tells you that implied claims matter. It does not tell you how to find yours. Two additions make that possible.
 
-**1. Borrow an explanation from philosophy.** Paul Grice argued that listeners assume a speaker is being cooperative: relevant, informative enough, and not saying things without reason. So they fill in meaning that was never stated. He called the filled-in meaning conversational implicature. Applied to ads (my extension, not his): readers assume everything in your ad is there for a reason. If a water filter ad shows a baby, the reader concludes the product has something to do with keeping babies safe. Otherwise, why show a baby?
+**1. Borrow an explanation from philosophy.** Paul Grice argued that listeners assume a speaker is being cooperative: truthful, relevant, as informative as the moment needs, and clear. So they fill in meaning that was never stated. He called the filled-in meaning conversational implicature. Applied to ads (my extension, not his): readers assume everything in your ad is there for a reason. If a water filter ad shows a baby, the reader concludes the product has something to do with keeping babies safe. Otherwise, why show a baby?
 
 This gives you a list of places where claims hide:
 

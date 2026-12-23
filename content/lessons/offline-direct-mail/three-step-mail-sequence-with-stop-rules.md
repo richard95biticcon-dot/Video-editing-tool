@@ -107,7 +107,7 @@ Steps 1 and 2 cleared the $180 line easily. Step 3 did not. Next term Otterbank 
 
 ## Action Step
 
-Choose one offer with a genuine end date. On one page, write the deadline, count back to three in-home dates, and beside each write the format, the tracking code, the suppression cut-off date and the email date. Add an empty step table with the five columns above, ready to fill in.
+Choose one offer with a genuine end date. On one page, write the deadline, count back to three in-home dates, and beside each write the format, the tracking code, the suppression cut-off date and the email date. Add an empty step table with the same columns as the worked example, ready to fill in.
 
 ## Quiz
 

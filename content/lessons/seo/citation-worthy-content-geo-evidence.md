@@ -22,7 +22,7 @@ AI answers lean on content that carries its own evidence: claims that can be che
 
 ## The Baseline
 
-In 2024, Pranjal Aggarwal and co-authors published a paper that introduced the term **generative engine optimization**, or GEO. They built a benchmark of queries, applied different rewriting methods to source content, and measured how much of the generated answer drew on that content.
+In a paper first circulated in late 2023 and published in 2024, Pranjal Aggarwal and co-authors introduced the term **generative engine optimization**, or GEO. They built a benchmark of queries, applied different rewriting methods to source content, and measured how much of the generated answer drew on that content.
 
 Their headline pattern: methods that added evidence performed best. Citing sources, including quotations from relevant people and adding statistics all increased visibility in their tests. Keyword stuffing, the reflex inherited from old search tactics, did not help. They also reported that the effect of each method varied by the subject area of the query.
 

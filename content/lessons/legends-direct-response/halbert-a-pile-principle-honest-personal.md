@@ -42,7 +42,7 @@ This checklist is my adaptation, based on common practice.
 
 ### 2. The line: the reveal test
 
-Halbert's reasoning stops at "look personal". Carried into digital channels without a limit, that produces fake "Re:" subject lines, invented sender names, and ads styled as news stories. These win the open and lose the reader, and in many countries misleading sender or subject information is also against the law. This is general education, not legal advice.
+As usually taught, the A-pile principle stops at "look personal". Carried into digital channels without a limit, that produces fake "Re:" subject lines, invented sender names, and ads styled as news stories. These win the open and lose the reader, and in many countries misleading sender or subject information is also against the law. This is general education, not legal advice.
 
 Use one question on every element of the message:
 

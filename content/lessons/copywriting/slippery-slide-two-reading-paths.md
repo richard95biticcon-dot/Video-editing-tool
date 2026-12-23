@@ -24,7 +24,7 @@ A reader decides whether to continue many times in one piece of copy, once at th
 
 Joseph Sugarman, who wrote long mail-order advertisements and taught the craft in *The Adweek Copywriting Handbook*, described copy as a slide. In his account, the headline, the picture, the caption and the layout share a single purpose, which is to get the first sentence read. The first sentence has a single purpose too: to get the second sentence read. That is why he favoured very short, easy opening sentences. Momentum builds until stopping takes more effort than continuing.
 
-To keep the slide slippery in the middle, he planted what he called seeds of curiosity: short lines at the end of a paragraph that promise something ahead, so the reader crosses the gap to find out. His test of a draft was simple. If people who begin reading do not reach the end, the slide has a rough patch somewhere.
+To keep the slide slippery in the middle, he planted what he called seeds of curiosity: short lines at the end of a paragraph that promise something ahead, so the reader crosses the gap to find out. The standard he set was demanding: a reader who starts should find it hard to stop before the end. By that standard, a reader who drops out has hit a rough patch somewhere.
 
 ## The Upgrade
 

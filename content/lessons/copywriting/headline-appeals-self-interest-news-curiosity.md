@@ -29,7 +29,7 @@ John Caples spent decades running advertisements against each other and counting
 - **News** — the headline announces something new.
 - **Curiosity** — the headline makes the reader want to know more.
 
-He ranked them in that order. Self-interest headlines were the most dependable, news came second, and curiosity came third. His warning was about the third: a headline that only teases, with no benefit and no news in it, rarely pulled. His strongest headlines stacked the appeals, with self-interest as the base.
+He ranked them in that order. Self-interest headlines were the most dependable, news came second, and curiosity came third. His warning was about the third: a headline that only teases, with no benefit and no news in it, rarely pulled. Curiosity earned its place when it was combined with news or self-interest, not when it stood alone.
 
 David Ogilvy added the reason this matters so much: far more people read a headline than read the copy beneath it. For most of the audience the headline is the whole advertisement.
 

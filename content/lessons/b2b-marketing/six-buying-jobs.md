@@ -37,7 +37,7 @@ The first four have a rough order. The last two run all the way through. The cen
 
 ## The Upgrade
 
-The model names the jobs. It does not show you which one is costing you deals, or whether fixing it worked. An audit grid, a stall-point review and one measure do that.
+Six named jobs are a vocabulary. To act on them you need to know which job is costing you deals and whether your fix worked. An audit grid, a stall-point review and one measure supply both.
 
 ### 1. The audit grid
 
@@ -49,7 +49,7 @@ Then mark each cell:
 - **Thin:** something exists but it is generic or out of date.
 - **Empty:** nothing.
 
-Expect the left side and the champion's row to be crowded, and validation and consensus to be nearly bare for every other role. A full grid is not the goal. Some cells do not matter, and the review below tells you which do.
+Expect the left side and the row for your main contact to be crowded, and validation and consensus to be nearly bare for every other role. A full grid is not the goal. Some cells do not matter, and the review below tells you which do.
 
 ### 2. The stall-point review
 
@@ -113,7 +113,7 @@ Sketch the grid on one sheet: six columns, your roles as rows. Place your ten mo
 
 ### Q2. Your grid shows an empty cell for "problem identification, procurement", but no reviewed deal stalled there. What should you do?
 - [x] Leave it for now and work on the cells where deals actually stall
-- [ ] Fill it first because empty cells are always the priority
+- [ ] Fill it first, because an empty cell in the grid is always a higher priority than a thin one
 - [ ] Remove procurement from the grid
 - [ ] Commission a report on procurement trends
 

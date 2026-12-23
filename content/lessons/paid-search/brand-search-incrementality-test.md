@@ -108,8 +108,8 @@ Search your brand name on your phone and take a screenshot of the results. Score
 
 ### Q1. Your brand campaign reports conversions at a tenth of the cost of non-brand. What does that figure tell you about its incrementality?
 - [ ] It proves brand is your most profitable campaign
-- [ ] It shows brand ads should receive more budget
-- [x] Nothing by itself, since it counts people who may have arrived through the organic listing anyway
+- [ ] It shows brand ads should receive more budget, because each conversion costs so little
+- [x] Nothing by itself; many may have clicked the organic listing anyway
 - [ ] It shows the tracking is double counting
 
 **Why:** A low reported cost reflects how easy brand searchers are to convert, not whether the ad caused the visit. Only a holdout separates the two.
@@ -123,7 +123,7 @@ Search your brand name on your phone and take a screenshot of the results. Score
 **Why:** Without exclusions, another campaign serves ads on the same brand searches, so the holdout regions are not really without brand ads.
 
 ### Q3. A test shows a cost per incremental conversion well below your non-brand cost, and two competitors bid on your name. What is the sensible decision?
-- [x] Keep the brand ads running, since they are adding customers at a good price
+- [x] Keep the brand ads; they add customers at a good price
 - [ ] Cut the brand ads, since the eBay study showed they do not work
 - [ ] Double brand bids to push the competitors out
 - [ ] Move the brand budget into broad match non-brand keywords

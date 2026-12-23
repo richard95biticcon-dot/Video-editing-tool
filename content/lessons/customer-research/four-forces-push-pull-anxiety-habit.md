@@ -91,7 +91,7 @@ One talkative person can produce nine anxiety quotes. Record, for each force and
 
 Push and pull are strong on both sides, so the website, which is almost entirely about how exciting the projects are, is working on forces that are already won. Anxiety appears in all four non-enrolled stories, and three of them voice the same sub-theme: paying for a term and watching the child drop out. The two enrolled parents who felt it were reassured when a coach told them, unprompted, that they could pause.
 
-The founder makes two changes. The enrolment page now leads with a month-by-month plan and a clearly stated pause policy, backed by three short parent accounts of children who wobbled in week three and stayed. For habit, the second-ranked blocker, a Saturday morning club is added so families do not have to drop an existing weekday activity.
+The founder applies the decision rule and works on anxiety alone. The enrolment page now leads with a month-by-month plan and a clearly stated pause policy, backed by three short parent accounts of children who wobbled in week three and stayed. Habit, the second-ranked blocker, is written down for later: a Saturday morning club, so families do not have to drop an existing weekday activity, is the next thing to test once the anxiety change has been measured.
 
 The next six interviews will show whether the commitment worry still dominates among families who decline.
 
@@ -112,7 +112,7 @@ Take the quote bank or notes from your two most recent customer conversations. C
 ### Q1. A prospect says: "We had just renewed our old supplier for twelve months, so it felt silly to change." Which code fits?
 - [ ] PUSH, because it concerns the old supplier
 - [ ] ANX, because they felt uncertain
-- [ ] PULL, because renewal shows they value the category
+- [ ] PULL, because renewing for a full year shows how much they value the category
 - [x] HAB, because it is about the old way and it held them in place
 
 **Why:** The quote concerns the current solution and explains why they stayed. Old way plus held back equals habit.
@@ -127,7 +127,7 @@ Take the quote bank or notes from your two most recent customer conversations. C
 
 ### Q3. One interviewee produced eleven quotes about fearing a complicated setup; no one else mentioned setup. How should this appear in your tally?
 - [x] As one customer under anxiety, noted but not treated as a pattern
-- [ ] As eleven anxiety data points, making it the top theme
+- [ ] As eleven anxiety data points, which makes setup the top theme on the sheet
 - [ ] It should be deleted as an outlier
 - [ ] As habit, because setup relates to changing routines
 

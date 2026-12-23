@@ -145,7 +145,7 @@ Open your current persona, or write down the customer description your team uses
 **Why:** A line survives only if it changes a decision; assumptions are allowed in limited number when visibly tagged and scheduled for checking.
 
 ### Q2. After tagging, eight of a persona's twelve lines are marked `[A]`. What is the right conclusion?
-- [x] It is a hypothesis sheet, and the next step is research to replace the assumptions
+- [x] It is a hypothesis sheet that needs research
 - [ ] It is ready to use because most personas are like this
 - [ ] The tags should be removed so the team trusts the page
 - [ ] The four evidenced lines should be deleted for consistency

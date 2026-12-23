@@ -73,23 +73,23 @@ Two rules keep the page honest. **One behavior per brief:** if you wrote "and", 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Vets is a two-site veterinary practice. Of 3,200 registered dogs and cats, 41% had an annual health check in the past twelve months. The practice manager's first instinct is a loss-framed email about diseases caught too late.
+*Hypothetical business; numbers are illustrative.* Millrace Motors is a two-site independent garage. Of 3,200 cars on its customer records, 41% had an annual service in the past twelve months. The service manager's first instinct is a loss-framed email about faults caught too late.
 
 She writes the brief instead.
 
-**Behavior.** The owner of a registered pet books an annual check within 30 days of receiving the reminder. Current rate: 18% of reminders lead to a booking.
+**Behavior.** The owner of a car on record books its annual service within 30 days of receiving the reminder. Current rate: 18% of reminders lead to a booking.
 
-**Evidence.** Reminders go by post, saying "please call to book". The phone line is open 8:30 to 5:30. Reception logs show a high share of calls abandoned at lunchtime. Twelve lapsed owners were phoned: seven said they meant to book and could not get through or forgot, three were unsure the check was worth the fee for a healthy pet, and two had moved.
+**Evidence.** Reminders go by post, saying "please call to book". The phone line is open 8:30 to 5:30. Reception logs show a high share of calls abandoned at lunchtime. Twelve lapsed customers were phoned: seven said they meant to book and could not get through or forgot, three were unsure the service was worth the fee for a car that was running fine, and two had sold the car.
 
 **Barrier.** Opportunity, physical. Strongest evidence: seven of twelve intended to book but had no workable moment to do it. Motivation is a secondary barrier for a minority.
 
-**Lever.** Prompt tied to the owner's routine plus an easier path. Specific change: send the reminder by text at 7pm with two proposed appointment times and a link to pick another, with no phone call needed.
+**Lever.** Prompt tied to the owner's routine plus an easier path. Specific change: send the reminder by text at 7pm with two proposed drop-off times and a link to pick another, with no phone call needed.
 
 **Ethics.** It works when explained: "we text in the evening because that is when people can deal with it." Regret signal: cancellations and no-shows. A rushed owner can ignore it at no cost. Pass.
 
 **Metrics.** Success: bookings within 30 days of reminder, from 18% to 25%. Guardrail: no-show rate must not exceed the current 6%.
 
-**Test.** Alternate reminders by registration number for eight weeks; practice manager owns it.
+**Test.** Alternate reminders by customer number for eight weeks; service manager owns it.
 
 ## Common Mistakes
 
@@ -122,7 +122,7 @@ Choose one behavior you want more of this quarter. Fill in lines 1 to 3 of the b
 
 ### Q3. Your evidence shows three barriers: most non-buyers never saw the offer, some found the form confusing, a few doubted the value. What should the brief do?
 - [x] Name the never-saw-it barrier as the main one, fix it, then re-diagnose
-- [ ] Address all three in one launch to save time
+- [ ] Address all three in one launch to save time, since each one is losing some buyers
 - [ ] Start with the value doubt because motivation matters most
 - [ ] Average the three into a general awareness campaign
 

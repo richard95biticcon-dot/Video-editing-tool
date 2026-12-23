@@ -61,7 +61,7 @@ Published "average response rates" mix lists, offers and industries that have no
 | --- | --- |
 | Half of it or less | **Go** at planned volume |
 | Between half and all of it | **Test**: mail a portion and read it before committing the rest |
-| Higher than your best past result | **No-go**: change the economics first (list, offer, cost per piece) |
+| Higher than your proven rate | **No-go**: change the economics first (list, offer, cost per piece) |
 | No history at all | **Test**, with a budget you could lose entirely |
 
 The halving is a safety margin, not a law. Small mailings swing widely, and a plan that only works if you match your best-ever result is a hope.

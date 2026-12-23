@@ -39,9 +39,9 @@ A business that funds only traced response tends to follow a pattern: strong ear
 
 ### The complementary idea
 
-In *The Long and the Short of It*, Les Binet and Peter Field analysed a large body of advertising effectiveness case studies and described two kinds of effect. **Activation** produces quick, measurable sales that fade fast. **Brand building** shifts memory and preference slowly, shows little in the short term, and accumulates. Their conclusion was that the two need different creative, different media and different time frames for judgment, and that a balance outperforms either alone. Their often-quoted average split of roughly 60 percent brand to 40 percent activation came mainly from established advertisers, so treat it as a reference point for mature brands, not a rule for a young business.
+In *The Long and the Short of It*, Les Binet and Peter Field analysed a large body of advertising effectiveness case studies and described two kinds of effect. **Activation** produces quick, measurable sales that fade fast. **Brand building** shifts memory and preference slowly, shows little in the short term, and accumulates. Their conclusion was that the two need different creative, different media and different time frames for judgment, and that a balance outperforms either alone. Their often-quoted split of roughly 60 percent brand to 40 percent activation is an average across case studies entered for effectiveness awards, and they have said the right balance varies by category and situation, so treat it as a reference point, not a rule for a young business.
 
-Hopkins supplies the accountability Binet and Field's brand side can lack. They supply the time horizon he lacks.
+Hopkins supplies the accountability that brand-building budgets often lack in practice. Binet and Field supply the time horizon he lacks.
 
 ### The two-ledger rule
 

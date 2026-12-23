@@ -26,7 +26,7 @@ The US Federal Trade Commission's Endorsement Guides set out how the agency read
 
 First, an endorsement has to reflect the honest opinion or experience of the person giving it, and you cannot use a customer to say something you could not lawfully say yourself. If you have no evidence your product does a thing, a customer saying it does not supply the evidence.
 
-Second, a testimonial describing a result is likely to be understood as saying that result is what buyers can generally expect. Until the 2009 revision of the Guides, a small results-not-typical line was treated as enough. It no longer is. If the featured experience is not representative, you are expected either to have evidence that it is, or to disclose clearly what people generally achieve in the circumstances shown.
+Second, a testimonial describing a result is likely to be understood as saying that result is what buyers can generally expect. Until the 2009 revision of the Guides, a results-not-typical disclaimer was treated as enough, and in practice it was often a small line. It no longer is. If the featured experience is not representative, you are expected either to have evidence that it is, or to disclose clearly what people generally achieve in the circumstances shown.
 
 This is US guidance and educational, not legal advice. Other countries apply their own rules, though the principle that a testimonial must be genuine and not misleading is widely shared.
 

@@ -36,7 +36,7 @@ Two features of the method matter. You interview someone who bought **recently**
 
 ## The Upgrade
 
-The original timeline explains why someone switched. Marketers need it to answer two further questions: where should we show up, and when? Three additions get you there.
+The original timeline explains why someone switched. Marketers need it to answer two further questions: where should we show up, and when? A stage guide, two extra columns and a way of reading the result get you there.
 
 ### 1. A stage guide with memory anchors
 
@@ -113,7 +113,7 @@ Create a blank grid with the five stages as rows and three columns: what happene
 ## Quiz
 
 ### Q1. Midway through, the buyer says: "Then I basically looked around online for a while." What is the best next question?
-- [ ] "Which of our competitors did you look at?"
+- [ ] "Which of our competitors did you look at, and what did you think of each one?"
 - [ ] "Why did you choose to look online?"
 - [x] "Where were you when you started looking, and what did you type first?"
 - [ ] "Would you say you looked around a lot or a little?"
@@ -128,10 +128,10 @@ Create a blank grid with the five stages as rows and three columns: what happene
 
 **Why:** Follow-up should match the observed length of active looking. Content that arrives in week five reaches people who have already chosen.
 
-### Q3. Why does the switch interview begin with the purchase and move backward?
-- [ ] Because buyers enjoy talking about what they bought
-- [ ] Because first use is the least important stage
-- [ ] Because it keeps the interview under thirty minutes
-- [x] Because the purchase is the firmest memory, and earlier events can be recalled by stepping back from it
+### Q3. A colleague opens a switch interview with "When did you first hear about us?" and the buyer says, "Not sure, a while back." What should change on the next call?
+- [ ] Send that question in advance so the buyer has time to remember before the call
+- [ ] Offer a few likely channels for the buyer to pick from
+- [ ] Drop the early stages and ask only about first use
+- [x] Open on the day they paid and step backward one stage at a time
 
-**Why:** Recall is strongest for the concrete, recent event of paying. Each earlier stage is easier to retrieve when approached from the one that followed it.
+**Why:** The purchase is the firmest memory, and each earlier stage is easier to retrieve when approached from the one that followed it. Opening at the beginning asks for the haziest memory first.

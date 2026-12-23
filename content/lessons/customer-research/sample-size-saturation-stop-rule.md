@@ -25,7 +25,7 @@ The right number of interviews is not a number you pick beforehand. It is the po
 
 The sociologists Barney Glaser and Anselm Strauss introduced **theoretical saturation** in *The Discovery of Grounded Theory* in 1967. In their approach, a researcher keeps gathering data on a category until new cases stop adding to what is understood about it. The stopping point comes from the data, not from a quota set in advance.
 
-For decades that idea was cited far more often than it was measured. In 2006 Greg Guest, Arwen Bunce and Laura Johnson tested it in a paper titled *How Many Interviews Are Enough?* Working with a set of sixty interviews, they tracked when each new code entered their codebook. The large majority appeared within the first twelve interviews, and the broad overarching themes were visible within about the first six.
+For decades that idea was cited far more often than it was measured. In 2006 Greg Guest, Arwen Bunce and Laura Johnson tested it in a paper titled *How Many Interviews Are Enough?* Working with a set of sixty interviews, they tracked when each new code (a label for a recurring idea) entered their codebook, the running list of those labels. The large majority appeared within the first twelve interviews, and the broad overarching themes were visible within about the first six.
 
 The authors were careful about conditions: their participants were a fairly similar group asked a consistent set of questions. They did not offer twelve as a universal answer.
 
@@ -108,7 +108,7 @@ Create the tracker in a spreadsheet with the six columns shown above. If you hav
 
 ### Q1. Your tracker for one segment shows new themes of 5, 3, 1, 0, 0 across five interviews, and the last two participants were quite different from each other. What should you do?
 - [ ] Do seven more to reach twelve, the standard number
-- [x] Stop this segment, since the floor and the two-in-a-row rule are both met
+- [x] Stop this segment; the floor and the streak are both met
 - [ ] Stop all research, because the whole market is now understood
 - [ ] Continue until you reach twenty to be safe
 
@@ -126,6 +126,6 @@ Create the tracker in a spreadsheet with the six columns shown above. If you hav
 - [ ] Keep going until the themes stop, however long it takes
 - [ ] Stop now and report whatever you have as complete
 - [x] Split the segment into narrower groups or tighten the question, and track each separately
-- [ ] Switch to counting only themes mentioned by three or more people
+- [ ] Switch to counting only themes mentioned by three or more people, and stop once that list stops growing
 
 **Why:** A streak that never arrives signals a segment that is too broad or a question that is too loose. Narrowing it lets each tracker reach saturation.

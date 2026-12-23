@@ -94,7 +94,7 @@ The operations manager shadows a load and fills the inventory. Three rows stand 
 
 "Hospital-grade" fails the specific test and is dropped. All three rows pass true and specific. The wash log passes the checkable test best, because a hotel manager can read it.
 
-The new copy: "Every load is held at 71°C for at least three minutes, the level needed to disinfect bedding. The machine logs it, and the log for your linen comes with each delivery note." A 40-second clip shows the two-door layout. The initialled count tag gets a line explaining what the initials mean.
+The new copy: "Every load is held at 71°C for at least three minutes, the disinfection setting in the laundry guidance we follow. The machine logs it, and the log for your linen comes with each delivery note." A 40-second clip shows the two-door layout. The initialled count tag gets a line explaining what the initials mean.
 
 If a competitor copies the sentence tomorrow, they also have to start sending logs.
 

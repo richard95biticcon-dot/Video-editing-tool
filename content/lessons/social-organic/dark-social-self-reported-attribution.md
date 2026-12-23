@@ -116,7 +116,7 @@ Add an open-text "How did you hear about us?" field to your main signup or enqui
 - [ ] Report 35% as the true attribution figure and discard the analytics
 - [ ] Report 4%, because only tracked data counts
 - [ ] Add the two and report 39%
-- [x] Report both, labelled as counted and stated, and explain that tracked clicks undercount because many buyers arrive by untracked routes
+- [x] Report both, labelled as counted and stated, with the limits of each
 
 **Why:** The two numbers measure different things at different strengths. Presenting them side by side with their limits is accurate and more persuasive than a single inflated figure.
 

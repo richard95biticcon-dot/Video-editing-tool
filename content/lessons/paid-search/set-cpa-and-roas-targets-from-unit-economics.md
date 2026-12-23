@@ -105,7 +105,7 @@ Open a blank sheet and fill in five cells: gross margin, first-order gross profi
 - [ ] Profitable, because any ROAS above 1 returns more than it costs
 - [x] Losing money on each sale, because break-even ROAS at that margin is 4
 - [ ] Exactly at break-even
-- [ ] Impossible to judge without knowing the click-through rate
+- [ ] Impossible to judge without knowing the click-through rate and cost per click
 
 **Why:** Break-even ROAS is 1 divided by gross margin, so 1 / 0.25 = 4. Revenue of 3.2 times ad cost does not cover product cost plus ads.
 
@@ -118,7 +118,7 @@ Open a blank sheet and fill in five cells: gross margin, first-order gross profi
 **Why:** The three signals together show a target too tight to win auctions. Budget is not the limit, so only a looser target restores volume.
 
 ### Q3. A service business has thin cash reserves, and customers pay monthly with strong two-year retention. Which CPA basis fits?
-- [x] Gross profit collected within a short payback window it can actually fund
+- [x] Gross profit collected inside a payback window it can fund
 - [ ] Full two-year lifetime gross profit, since retention is strong
 - [ ] The platform's recommended target
 - [ ] The competitor's estimated cost per click

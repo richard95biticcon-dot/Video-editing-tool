@@ -123,7 +123,7 @@ Write your session plan on one page: the single task you will watch, the two pro
 - [ ] A participant says the task is annoying
 - [ ] A participant repeats a manual step each time without complaint
 - [ ] A participant says they would pay for a better way
-- [x] A participant pays a part-time assistant to handle the task every week
+- [x] A participant pays an assistant to handle it weekly
 
 **Why:** Money already being spent on the problem is behavior, not opinion, and shows a budget exists. Statements about annoyance or future payment are much weaker.
 

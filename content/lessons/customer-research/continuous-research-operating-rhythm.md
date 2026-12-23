@@ -89,11 +89,11 @@ Date | Decision | What we believed before | Evidence | What we did instead
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Loft sells a subscription for live online language tutoring. Its three-person marketing team ran one large study two years ago and has relied on it since.
+*Hypothetical business; numbers are illustrative.* Tallow Street Pilates sells monthly memberships for small-group reformer classes. Its three-person marketing team ran one large study two years ago and has relied on it since.
 
 They set up both automated invitations and two Thursday slots. After the first quarter:
 
-- **Conversations held:** 11 — seven recent subscribers and four people who cancelled.
+- **Conversations held:** 11 — seven recent members and four people who cancelled.
 - **Exposure hours over the last six weeks:** the content lead 4.5, the paid media manager 3, the head of marketing 0.5.
 - **Repository:** 14 active insights. Two from the old study reached review and were retired, because nothing in the recent calls supported them.
 - **Decisions log:** three rows.
@@ -102,7 +102,7 @@ One of the rows:
 
 | Decision | Believed before | Evidence | Did instead |
 | --- | --- | --- | --- |
-| Theme of the lapsed-subscriber email | People cancel because of price | Three of four cancellers described missing two lessons and feeling too embarrassed to rebook | Rewrote the email around a no-questions restart with the same tutor |
+| Theme of the lapsed-member email | People cancel because of price | Three of four cancellers described missing two weeks of classes and feeling too embarrassed to rebook | Rewrote the email around a no-questions restart with the same instructor |
 
 The review flags one problem: the head of marketing, who approves the campaign plan, is under the guideline. She takes one Thursday slot a month from then on.
 

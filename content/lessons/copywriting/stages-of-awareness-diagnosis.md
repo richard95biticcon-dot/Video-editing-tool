@@ -32,6 +32,8 @@ In *Breakthrough Advertising*, Eugene Schwartz describes five states a prospect 
 | Problem aware | That something is wrong, but not what would fix it | The problem, named precisely |
 | Completely unaware | Neither the problem nor the solution, at least not in those terms | A story, an identity or an observation they recognise |
 
+The labels product aware, solution aware and problem aware are shorthand that later writers settled on; Schwartz describes those three states in longer terms.
+
 His rule is that copy has to begin at the reader's present stage and walk them forward. The less aware the reader, the more ground the copy must cover and the less you can say about the product at the start.
 
 This is the most useful single model in copywriting. It is also usually applied by gut feel.

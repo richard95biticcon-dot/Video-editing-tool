@@ -28,7 +28,7 @@ His second point is the arithmetic. Lift each lever by ten percent and revenue d
 
 ## The Upgrade
 
-The model is correct and incomplete. It treats the three levers as equally easy, it counts revenue instead of money you keep, and it assumes the customers you already have stay put. The worksheet below is my extension of his model, and it fixes all three.
+The model is correct and, taken on its own, incomplete. It treats the three levers as equally easy, it counts revenue instead of money you keep, and it assumes the customers you already have stay put. Abraham deals with profit per client and with lapsed clients elsewhere in the book; the worksheet below is my extension, and it puts all of that on one sheet.
 
 ### Add a fourth row: customers you lose
 

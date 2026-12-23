@@ -106,8 +106,8 @@ Take the most prominent number on your main sales page. Write its source and per
 
 ## Quiz
 
-### Q1. A sleep app says users fall asleep 50% faster. Its data shows the average dropped from 20 minutes to 10. What is the best revision?
-- [ ] Change it to 100% faster to round up
+### Q1. A sleep app says users take 50% less time to fall asleep. Its data shows the average dropped from 20 minutes to 10. What is the best revision?
+- [ ] Round it up to 60% so it stands out
 - [ ] Remove the number and say users sleep better
 - [ ] Keep the percentage alone because it is accurate
 - [x] State that average time to fall asleep went from 20 minutes to 10, with the sample and period

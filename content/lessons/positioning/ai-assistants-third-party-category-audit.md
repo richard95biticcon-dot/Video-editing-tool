@@ -58,7 +58,7 @@ Then check the review sites and directories that matter in your market: the cate
 
 ### The source inventory
 
-Mismatches usually have an ordinary cause: you describe yourself differently in different places. List every public place that states what you are, and copy the exact category wording from each.
+Mismatches often have an ordinary cause: you describe yourself differently in different places. List every public place that states what you are, and copy the exact category wording from each.
 
 ```text
 Place | Exact wording of what we are | Who can edit it
@@ -127,7 +127,7 @@ Write your intended category, alternatives and difference in three lines. Ask on
 - [ ] The assistant is broken and the result should be discarded
 - [ ] You should change your product name
 
-**Why:** Buyers usually ask category questions, not name questions. Absence there means third-party and owned sources do not connect you clearly with that category and buyer.
+**Why:** Buyers often ask category questions, not name questions. Absence there means third-party and owned sources do not connect you clearly with that category and buyer.
 
 ### Q3. A colleague suggests giving customers a discount for posting five-star reviews containing an exact sentence about your differentiator. Why is this the wrong fix?
 - [ ] Reviews have no influence on how you are described

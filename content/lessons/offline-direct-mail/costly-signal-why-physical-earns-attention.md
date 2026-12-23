@@ -103,7 +103,7 @@ Take one offline piece you are planning, or the last one you sent. Write the thr
 
 ### Q2. A business scores 3 on customer value, 3 on digital crowding, 3 on margin and 0 on addressability. What should it do?
 - [ ] Run a full test, because the total is 9
-- [ ] Test narrowly on its best segment
+- [ ] Test narrowly on its best segment, such as past customers or one tight area
 - [ ] Raise the budget per piece to compensate
 - [x] Not test yet, because it cannot say who should receive the piece
 

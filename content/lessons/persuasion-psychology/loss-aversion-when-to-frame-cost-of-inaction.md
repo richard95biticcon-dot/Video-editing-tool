@@ -70,7 +70,7 @@ Write both versions of the same message with the same fact, the same offer and t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Fleet Care sends mechanics to service delivery vans in the operator's own yard overnight. Its emails all open with the same line about breakdowns destroying profits, and results are flat.
+*Hypothetical business; numbers are illustrative.* Ironbridge Fleet Care sends mechanics to service delivery vans in the operator's own yard overnight. Its emails all open with the same line about breakdowns destroying profits, and results are flat.
 
 The owner splits the list in two.
 
@@ -103,8 +103,8 @@ Take your most recent sales email. Write the name of the segment it went to, ans
 
 ### Q1. A language school emails adults who have never studied Spanish with a line about how much opportunity they lose each month they stay monolingual. What does the rule say?
 - [ ] Keep it, because losses always outweigh gains
-- [x] Switch to a gain frame, because these buyers are pursuing something new and do not hold anything at risk
-- [ ] Keep the loss frame but make the number larger
+- [x] Switch to a gain frame, because these buyers are pursuing something new
+- [ ] Keep the loss frame but attach a larger and more specific monthly figure to it
 - [ ] Remove all framing and list the course features
 
 **Why:** They do not already have the thing being protected, so the first question fails and the gain frame fits.
@@ -118,7 +118,7 @@ Take your most recent sales email. Write the name of the segment it went to, ans
 **Why:** It is real, built from the buyer's figures and no bigger than the number supports.
 
 ### Q3. Your loss-framed version gets more clicks than the gain version but the same number of purchases and noticeably more unsubscribes. What should you conclude?
-- [ ] The loss frame won and should go to the whole list
+- [ ] The loss frame won, because clicks are the earliest signal, and it should now go to the whole list
 - [ ] The test is invalid because the frames differed
 - [x] The loss frame did not win on the action that matters and is costing goodwill with this segment
 - [ ] Unsubscribes are irrelevant to a framing test

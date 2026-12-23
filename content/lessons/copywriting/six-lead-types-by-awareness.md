@@ -42,7 +42,7 @@ The baseline has two gaps when you apply it now.
 
 First, awareness is not the only input. A reader can be fully product aware and still disbelieve you, because the market has heard the same promise from everyone. Skepticism changes the lead even when awareness stays the same.
 
-Second, the indirect leads were developed in long sales letters, where a reader settled in with several pages. On a phone, an indirect lead that wanders gets about one screen before the thumb moves. Indirect still works. Unlimited indirect does not.
+Second, the indirect leads were developed in long sales letters, where a reader settled in with several pages. On a phone, an indirect lead that wanders may get little more than one screen before the thumb moves. Indirect still works. Unlimited indirect does not.
 
 So use a decision tree with two inputs and a budget.
 
@@ -94,7 +94,7 @@ Draw a line in your draft at the budget. Hand a stranger only the words above th
 
 The table gives problem-solution, then the big secret. The owner's first draft was a story about her own racing injury that ran 310 words before a fit was mentioned. It failed the checkpoint: the test reader thought the page was a blog post.
 
-The rewrite, 74 words:
+The rewrite, 71 words:
 
 ```text
 If your knee starts aching around mile 15, the usual advice is to

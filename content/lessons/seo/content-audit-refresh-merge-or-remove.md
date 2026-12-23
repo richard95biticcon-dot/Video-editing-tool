@@ -24,7 +24,7 @@ Every page you have published is either helping your site or sitting on it. An a
 
 The content audit is long-established practice with no single originator. You list every page, gather performance data for each, and decide its fate: keep it, improve it, consolidate it with another, or remove it.
 
-The practice is right about the main thing. Content is an asset that depreciates. Facts go stale, competitors publish something better, and a site that only ever adds pages ends up with several weak answers to the same question. Google's guidance on helpful content points the same way: it asks whether a site's content as a whole serves people, not only whether single pages do.
+The practice is right about the main thing. Content is an asset that depreciates. Facts go stale, competitors publish something better, and a site that only ever adds pages ends up with several weak answers to the same question. Google's published guidance is consistent with this: it has said its ranking systems work mainly page by page but also take some site-wide signals into account.
 
 ## The Upgrade
 
@@ -119,15 +119,15 @@ In Search Console, open the performance report, compare the last 3 months with t
 ### Q2. A page has had no search clicks in 12 months and no external links, but your support team links customers to it weekly. What should you do?
 - [ ] Delete it to prune low-quality content
 - [ ] Redirect it to the home page
-- [ ] Rewrite it to target a high-volume keyword
+- [ ] Rewrite it to target a high-volume keyword so that it starts earning clicks
 - [x] Keep it, because it has a business purpose outside search
 
 **Why:** Removal is for pages with no traffic, no links and no purpose. A page customers rely on fails the third condition regardless of its search performance.
 
 ### Q3. A colleague proposes "refreshing" forty old posts this week by updating each publish date and rewording the introduction. What is the best response?
-- [x] Decline: a refresh needs new information and stale material removed, so pick the few decaying pages worth doing properly
+- [x] Decline, and properly refresh the few pages the decay alert flags
 - [ ] Agree, since a recent date is the main freshness signal
-- [ ] Agree, but only change the dates and leave the introductions
+- [ ] Agree, but only change the dates and leave the introductions exactly as they are
 - [ ] Decline, and delete all forty posts instead
 
 **Why:** A changed date with no real change misleads readers and gives them nothing new. The refresh check requires substantive updates, applied first to the pages the decay alert flags.

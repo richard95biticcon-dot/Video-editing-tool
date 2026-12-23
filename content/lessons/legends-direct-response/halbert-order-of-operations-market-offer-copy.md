@@ -11,7 +11,7 @@ objectives:
   - "Run a six-question pre-flight check that covers hunger, reach, ability to pay, crowding and offer"
   - "Decide when a crowded market calls for a narrower segment or a verifiable difference"
 builds_on:
-  - "Gary Halbert — The Boron Letters and his seminars: find a starving crowd before deciding what to say"
+  - "Gary Halbert — The Boron Letters, his newsletter and his seminars: find a starving crowd before deciding what to say"
   - "Ed Mayer — the 40-40-20 rule of direct marketing: list, offer, creative"
 tags: ["halbert", "starving-crowd", "market-selection", "offer", "campaign-planning", "effort-audit"]
 updated: "2026-12"
@@ -29,7 +29,7 @@ Two practical points follow from that in his teaching. First, market research me
 
 ## The Upgrade
 
-Halbert told you where to start. He did not give you a way to check whether you actually do, and he left out one awkward fact about hungry crowds. Three additions close those gaps.
+Halbert told you where to start. The starving-crowd story does not come with a way to check whether you actually do, and as usually retold it leaves out one awkward fact about hungry crowds. Three additions close those gaps.
 
 ### 1. Add the weights
 
@@ -50,7 +50,7 @@ If copy and creative took more than about a third of the hours while market and 
 
 ### 3. Pass the pre-flight check, including the crowding question
 
-Halbert's version has a blind spot: an obviously hungry crowd is obvious to everyone. The easier the hunger is to see, the more sellers are already feeding it, the more your ads cost and the less your promise stands out. So the check asks about crowding too.
+The story as usually retold has a blind spot: an obviously hungry crowd is obvious to everyone. The easier the hunger is to see, the more sellers are already feeding it, the more your ads cost and the less your promise stands out. So the check asks about crowding too.
 
 ```text
 PRE-FLIGHT CHECK (all six must be "yes" before copy starts)

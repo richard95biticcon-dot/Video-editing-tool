@@ -22,17 +22,17 @@ Agitation is measurement, not menace. Its job is to help the reader add up what 
 
 ## The Baseline
 
-Problem-agitate-solve, usually shortened to PAS, is one of the oldest structures in direct response. Dan Kennedy teaches it in *The Ultimate Sales Letter* as a dependable formula, and it has three moves:
+Problem-agitate-solve, usually shortened to PAS, is one of the best-known structures in direct response. Dan Kennedy teaches it in *The Ultimate Sales Letter* as a dependable formula, and it has three moves:
 
 1. **Problem.** State the reader's problem plainly, in terms they recognize.
 2. **Agitate.** Dwell on it. Bring out the consequences and the emotions attached until the problem feels urgent.
 3. **Solve.** Present your product or service as the answer.
 
-The logic is sound. People tolerate familiar problems for years, and a solution offered to someone who feels no urgency is ignored. The middle step is what creates the reason to act now. It is also where the formula is silent on an important question: agitate with *what*?
+The logic is sound. People tolerate familiar problems for years, and a solution offered to someone who feels no urgency is ignored. The middle step is what creates the reason to act now. It is also where the formula leaves an important question to the writer: agitate with *what*?
 
 ## The Upgrade
 
-Classic PAS leaves the source of the agitation open, and that gap is where fear-mongering enters. Writers reach for the worst case because it is the most dramatic. The upgrade closes the gap with a test, a ladder and a rule for when to put the formula down.
+As it is usually taught, PAS asks you to stir up the emotions around the problem and sets no limit on the material you use, and that gap is where fear-mongering enters. Writers reach for the worst case because it is the most dramatic. The upgrade closes the gap with a test, a ladder and a rule for when to put the formula down.
 
 ### The two-question honesty test
 

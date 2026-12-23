@@ -22,7 +22,7 @@ E-E-A-T is a description of what a trustworthy page looks like to a careful huma
 
 ## The Baseline
 
-Google employs human reviewers, called quality raters, to assess search results, and publishes the handbook they work from: the *Search Quality Rater Guidelines*. Google has explained that these ratings are used to evaluate how well its ranking systems are performing. A rater's verdict does not move a page up or down.
+Google uses human reviewers, called quality raters, to assess search results, and publishes the handbook they work from: the *Search Quality Rater Guidelines*. Google has explained that these ratings are used to evaluate how well its ranking systems are performing. A rater's verdict does not move a page up or down.
 
 The guidelines ask raters to consider four things:
 
@@ -114,14 +114,14 @@ Open your most important page and run the standard tier as a stranger would. Wri
 - [ ] Both pages need the strict tier
 - [ ] Neither page needs more than a byline
 - [ ] The backpack page needs the strict tier because it earns commission
-- [x] The painkiller page needs the strict tier; the backpack page is well served by the standard tier
+- [x] Only the painkiller page needs the strict tier
 
-**Why:** The tier depends on the harm a mistake could cause. Dosing errors can injure someone, so that page needs a qualified reviewer, primary sources, stated limits and a review routine.
+**Why:** The tier depends on the harm a mistake could cause, not on how the page earns money. Dosing errors can injure someone, so that page needs a qualified reviewer, primary sources, stated limits and a review routine.
 
 ### Q3. An audit shows your guide lacks first-hand proof, and nobody on your team has done the task it describes. What should you do?
-- [ ] Add stock photos and write as though you had done it
+- [ ] Add stock photos of the task and write the guide as though your team had carried it out
 - [ ] Credit the article to an invented expert
-- [x] Involve someone who has done it, or do and document it yourself, before presenting the page as experienced advice
+- [x] Involve someone who has done the task, or do it and document it yourself
 - [ ] Add more keywords to offset the gap
 
 **Why:** The evidence is missing, not hidden, so no formatting can supply it. The honest fix is to obtain real experience; faking it is deception.

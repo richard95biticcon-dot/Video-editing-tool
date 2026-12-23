@@ -18,11 +18,11 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A buyer who is ready to say yes can be talked out of it by the room. If the setting stops fitting the product at any step, the doubt it creates attaches to the product itself. Sugarman controlled one room, the printed ad. You have at least four, and the first often belongs to someone else.
+A buyer who is ready to say yes can be talked out of it by the room. If the setting stops fitting the product at any step, the doubt it creates attaches to the product itself. Sugarman wrote about one room, the printed ad. You have at least four, and the first often belongs to someone else.
 
 ## The Baseline
 
-In *The Adweek Copywriting Handbook*, Joseph Sugarman compares a copywriter with a shopkeeper. A shop's lighting, displays and staff tell you what kind of purchase you are about to make before anyone mentions a product. In print, he argued, the writer builds that setting from layout, typeface, pictures and choice of words, and it must suit what is being sold: a bargain should look and sound like a bargain, an expensive item should arrive in calm, confident surroundings.
+In *The Adweek Copywriting Handbook*, Joseph Sugarman compares writing an ad with selling in person. A seller arranges the physical setting first, and a gallery's or showroom's lighting, displays and staff tell you what kind of purchase you are about to make before anyone mentions a product. In print, he argued, the writer builds that setting from layout, typeface, pictures and choice of words, and it must suit what is being sold: a bargain should look and sound like a bargain, an expensive item should arrive in calm, confident surroundings.
 
 He paired this with **harmony**. Before asking for anything, get the reader agreeing with you: say things they recognise as true, so that by the time the offer appears they have been nodding for several paragraphs. The offer then lands in a setting where yes feels like the natural next step.
 

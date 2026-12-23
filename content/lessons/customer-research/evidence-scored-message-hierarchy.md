@@ -79,7 +79,7 @@ REAL ALTERNATIVE SCORED AGAINST: [name]
 | Never more than three children per teacher | 11 of 15 raised group size; 6 had paid for private top-up lessons elsewhere; the centre runs groups of eight or more | 3 | 3 | 3 | 27 |
 | Missed a week? Make it up free | 5 raised it; 4 had paid for lessons their child missed; the centre offers no make-ups | 2 | 3 | 3 | 18 |
 | The same teacher every week | 8 raised it; 2 rearranged their week to follow a teacher; the centre rotates staff | 3 | 2 | 3 | 18 |
-| A written progress note each half-term | 4 raised it; 3 kept their own notes; the centre gives badges only | 2 | 2 | 2 | 8 |
+| A written progress note each half-term | 4 raised it; 3 kept their own notes; the centre says it tracks progress too, but only with badges | 2 | 2 | 2 | 8 |
 | A warm teaching pool | 9 raised it; no one acted on it; the centre has one too | 3 | 1 | 1 | 3 |
 | Fully qualified teachers | 6 raised it; no one acted on it; the centre can say the same | 2 | 1 | 1 | 2 |
 
@@ -109,13 +109,13 @@ Write down the claim your homepage currently leads with and two alternatives fro
 
 **Why:** High frequency with uniqueness of 1 marks a table-stakes point: buyers expect to see it, but it cannot distinguish you.
 
-### Q2. Two messages both score 12. One was raised by more customers who took no action; the other by fewer customers who each paid for a workaround. Which ranks higher?
-- [ ] The one raised by more customers
+### Q2. Two messages both score 12. One was raised by more customers, who built a spreadsheet workaround; the other by fewer customers, who each paid a freelancer to handle it. Which ranks higher?
+- [ ] The one raised by more customers, because frequency counts distinct people
 - [ ] Neither; run another workshop to decide
 - [ ] Whichever the founder prefers
-- [x] The one where customers paid for a workaround
+- [x] The one where customers paid a freelancer
 
-**Why:** The tie-break is intensity. Money already spent is stronger evidence of a problem worth solving than a wider but milder mention.
+**Why:** The tie-break is intensity. Money already spent is stronger evidence of a problem worth solving than a wider concern that cost people only time.
 
 ### Q3. A message scores 3 on frequency and 3 on uniqueness, but your delivery team hits the promised turnaround only about half the time. What do you do?
 - [x] Remove it at the gate until you can reliably deliver and prove it

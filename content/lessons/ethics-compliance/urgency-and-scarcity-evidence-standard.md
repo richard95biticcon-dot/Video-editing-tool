@@ -11,7 +11,8 @@ objectives:
   - "Apply build rules so timers, stock counts and closing offers match reality"
   - "Run a post-deadline audit using sales made after the stated deadline as the exposing metric"
 builds_on:
-  - "Robert Cialdini — Influence: the scarcity principle, and his distinction between sleuths who point to real scarcity and smugglers who manufacture it"
+  - "Robert Cialdini — Influence: the scarcity principle"
+  - "Robert Cialdini — talks and interviews on ethical influence: sleuths who point to real scarcity versus smugglers who manufacture it"
   - "Alex Hormozi — $100M Offers: build urgency and scarcity from limits that are real"
 tags: ["urgency", "scarcity", "deadlines", "countdown-timers", "honest-marketing"]
 updated: "2026-12"
@@ -23,7 +24,7 @@ Urgency and scarcity work because they are usually true: when something is runni
 
 ## The Baseline
 
-In *Influence*, Robert Cialdini describes scarcity as one of the reliable triggers of human decision-making. People want things more when they are less available, and the prospect of losing an opportunity presses harder than the prospect of gaining one. Cialdini has also drawn an ethical line among people who use influence. A **sleuth** looks for scarcity that genuinely exists in the situation and points it out. A **smuggler** brings in scarcity that is not there. The sleuth informs; the smuggler lies, and loses the customer once found out.
+In *Influence*, Robert Cialdini describes scarcity as one of the reliable triggers of human decision-making. People want things more when they are less available, and the prospect of losing an opportunity presses harder than the prospect of gaining one. In talks and interviews, Cialdini has also drawn an ethical line among people who use influence. A **sleuth** (he also says detective) looks for a principle such as scarcity that genuinely exists in the situation and points it out. A **smuggler** brings in scarcity that is not there. His third type, the bungler, fails to use influence that is honestly available. The sleuth informs; the smuggler lies, and risks losing the customer once found out.
 
 Alex Hormozi makes the practical version of the same point in *$100M Offers*. He treats scarcity (limited quantity) and urgency (limited time) as legitimate tools when the limit is real: you can only serve so many clients, a group programme starts on a set date, a bonus is withdrawn after a point.
 

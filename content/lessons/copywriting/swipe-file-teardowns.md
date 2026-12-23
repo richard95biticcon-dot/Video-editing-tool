@@ -22,7 +22,7 @@ What transfers from a great piece of copy to your own work is its structure, mea
 
 ## The Baseline
 
-In *The Boron Letters*, Gary Halbert advises his son to study successful advertisements and sales letters by writing them out by hand. The reasoning is that reading lets your eye slide over the piece, while copying forces every word through your attention at the speed of your pen. You notice sentence length, the order of ideas, how the writer moves from one thought to the next, and how long they take to reach the offer. The strength of the practice is real: it builds a feel for rhythm and flow that analysis alone does not.
+In *The Boron Letters*, Gary Halbert advises his son to study successful advertisements and sales letters by writing them out by hand. The reasoning usually given for the practice is that reading lets your eye slide over the piece, while copying forces every word through your attention at the speed of your pen. You notice sentence length, the order of ideas, how the writer moves from one thought to the next, and how long they take to reach the offer. The strength of the practice is real: it builds a feel for rhythm and flow that analysis alone does not.
 
 ## The Upgrade
 

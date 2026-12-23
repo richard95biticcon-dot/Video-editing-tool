@@ -33,9 +33,9 @@ He has good reasons. His readers are mostly owner-run businesses with no budget 
 
 John Dawes of the Ehrenberg-Bass Institute gave the problem a memorable name, the 95-5 rule. His illustration concerns business purchases: if firms change a given supplier roughly once every five years, about a fifth are in the market in a given year and about 5 percent in a given quarter. The other 95 percent will not respond now however good the offer is, because they are not buying. The figures are an illustration of the arithmetic, not a constant; your category's share depends on how often people in it buy. The pattern applies to any infrequent purchase: a roof, a kitchen, an accounting system, a wedding venue.
 
-Kennedy's rule handles this group badly in two ways. The campaign gives them nothing they can sensibly do. And when they fail to respond in the campaign window, the tracking records them as failures, so the business learns the wrong lesson about its own marketing.
+Kennedy does not ignore this group: his rules include follow-up, and his lead-generation offers are built for prospects who are not ready to purchase. The leak opens in how the respond-now rule is usually applied: one offer, one deadline, results read when the campaign ends. Run that way, the campaign gives out-of-market buyers nothing they can sensibly do. And when they fail to respond in the campaign window, the tracking records them as failures, so the business learns the wrong lesson about its own marketing.
 
-The lesson Where Hopkins Runs Out covers the budget side of this problem. What follows is narrower: how to change the design of one campaign, and how to count what it does. The design and the tables are my extension, built on Dawes's observation.
+The lesson Where Hopkins Runs Out covers the budget side of this problem. What follows is narrower: how to change the design of one campaign, and how to count what it does. The design and the tables are my extension, built on Dawes's observation and on Kennedy's own lower-commitment offers.
 
 ### The dual-track design
 

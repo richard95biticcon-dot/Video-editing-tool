@@ -26,7 +26,7 @@ A Net Promoter Score records what customers say they would do. Earned growth rec
 
 Fred Reichheld introduced Net Promoter Score (NPS) in the early 2000s and developed it in *The Ultimate Question*. Customers rate from 0 to 10 how likely they are to recommend you. Those answering 9 or 10 are promoters, 0 to 6 are detractors, and the score is the percentage of promoters minus the percentage of detractors.
 
-In *Winning on Purpose*, Reichheld added a companion measure because, as he acknowledged, a survey score is easy to distort: staff plead for tens, unhappy customers do not reply, and the figure is self-reported. Earned growth is taken from the accounts instead. It combines two parts:
+In *Winning on Purpose*, Reichheld added a companion measure because, as he acknowledged, a survey score is self-reported, unaudited and open to gaming. Staff who plead for tens and unhappy customers who never reply are familiar examples. Earned growth is taken from the accounts instead. It combines two parts:
 
 - **Net revenue retention (NRR):** this year's revenue from customers who were already customers last year, as a percentage of last year's total revenue.
 - **Earned new customers:** revenue from new customers who arrived through recommendation rather than through advertising, promotions or sales effort.
@@ -70,7 +70,7 @@ Earned share        = earned growth rate / total growth rate
 For high NPS with low earned growth, look at which part is weak:
 
 - **NRR is weak:** people are leaving, and the survey is being answered by the ones who stayed. Compare the list of respondents with the list of lost customers, then call the lost ones.
-- **Earned new revenue is weak:** customers like you and say nothing. That is a talkability and asking problem, covered earlier in this track in Referral Readiness and The Praise-to-Ask Routine.
+- **Earned new revenue is weak:** customers like you and say nothing. That is a talkability and asking problem, covered earlier in this track in Referral Readiness: Fix the Reasons Customers Stay Quiet Before You Ask and The Praise-to-Ask Routine: Turn Every Compliment into an Introduction.
 
 When the two disagree, believe the invoices about what happened and use the survey comments to find out why.
 

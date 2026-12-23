@@ -24,7 +24,7 @@ A dark pattern is an interface choice that gets people to do something they did 
 
 Harry Brignull, a user-experience specialist, coined the term **dark patterns** and built a public catalogue of them; he now prefers the name **deceptive patterns**. Naming the tricks made them possible to discuss, criticise and regulate.
 
-The types he catalogued include **sneak into basket** (an item is added that the buyer did not choose), **hidden costs** (charges revealed late in checkout), **confirmshaming** (the decline option is worded to make the user feel foolish or guilty), **trick wording** (confusing language that leads to the wrong choice), **preselection** (a default that favours the seller) and **hard to cancel** (joining is easy, leaving is an obstacle course).
+The types he has catalogued, across versions of the list, include **sneak into basket** (an item is added that the buyer did not choose), **hidden costs** (charges revealed late in checkout), **confirmshaming** (the decline option is worded to make the user feel foolish or guilty), **trick wording** (confusing language that leads to the wrong choice), **preselection** (a default that favours the seller) and **hard to cancel** (joining is easy, leaving is an obstacle course).
 
 Regulators in several countries now use this vocabulary, and the practices can breach consumer and privacy law. The detail varies by country; this lesson is educational, not legal advice.
 
@@ -42,7 +42,7 @@ A catalogue tells you what exists. It does not tell you what is in your funnel t
 
 ### 2. The ten-item checklist
 
-My adaptation: six types from Brignull's catalogue named above, plus four neighbouring patterns that are widely recognised in design practice. Score every screenshot against all ten.
+My adaptation: six types from Brignull's catalogue named above, plus four more that are widely recognised in design practice and in current catalogues of deceptive patterns. Score every screenshot against all ten.
 
 | # | Pattern | What to look for |
 | --- | --- | --- |

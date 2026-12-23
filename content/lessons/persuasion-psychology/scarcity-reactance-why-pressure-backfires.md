@@ -108,7 +108,7 @@ Find one limit statement in your current marketing. Score it one point for each 
 - [ ] Add a line explaining the timer creates focus
 - [ ] Lengthen it to 60 minutes so it feels less aggressive
 - [x] Remove it, because the limit is not real and no wording can fix that
-- [ ] Keep it but add a freedom line underneath
+- [ ] Keep it, but add a freedom line underneath saying there is no obligation to buy
 
 **Why:** The Real test comes first; a limit that resets is fake scarcity, which the other three parts cannot repair.
 
@@ -121,8 +121,8 @@ Find one limit statement in your current marketing. Score it one point for each 
 **Why:** That supplies the reason, the check and the freedom to wait, completing the four-part statement.
 
 ### Q3. After a launch with a genuine enrolment deadline, sales spike on the last day, but refunds in the following week are unusually high and several replies mention feeling pushed. What is the right reading?
-- [x] The limit was received as pressure, so the missing parts of the statement need fixing before the next launch
-- [ ] The deadline worked and nothing should change
+- [x] The limit was received as pressure, so fix the missing parts before the next launch
+- [ ] The deadline worked as intended, and refunds are a normal cost of any launch with a spike
 - [ ] Refunds are unrelated to how the deadline was communicated
 - [ ] The next launch should add more reminder emails
 

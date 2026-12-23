@@ -29,7 +29,7 @@ In a 2002 paper, *A Taxonomy of Web Search*, the researcher Andrei Broder argued
 - **Informational:** the person wants to learn something that could be on one or many pages.
 - **Transactional:** the person wants to do something on the web, such as buy, download or sign up.
 
-His lasting point is that queries which look alike can hide different needs, and a page built for one need will not satisfy another.
+The lesson SEO practice has drawn from it is that queries which look alike can hide different needs, and a page built for one need will not satisfy another.
 
 ## The Upgrade
 
@@ -115,7 +115,7 @@ Take the next keyword on your content list. Search it in a private window, tally
 **Why:** Community threads appearing prominently suggest people are looking for unvarnished experience, which tells you what a competing page must contain.
 
 ### Q3. A query's top ten holds five category pages from large retailers, four publisher comparison lists and one small-brand guide. You are a small brand that can write guides but cannot produce an unbiased comparison list. How does the rule classify this query?
-- [ ] Go, because the intent is commercial and you sell the product
+- [ ] Go, because the intent is commercial and you sell the product being searched for
 - [x] Side door, because only one slot holds a page type you can produce
 - [ ] Go, because guides always outrank lists over time
 - [ ] Choose another, because retailers are present

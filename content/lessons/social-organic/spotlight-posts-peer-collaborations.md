@@ -55,7 +55,7 @@ Feature only candidates who score 5 or 6. That threshold allows a single 1 and n
 [ ] My own analysis is at least half the post
 ```
 
-The fifth box is the line that matters most, and it is a caution Natividad's own guidance includes. A spotlight is your commentary on public work. Wording that suggests a partnership which does not exist is deception, and it costs you the relationship.
+The fifth box is the line that matters most. A spotlight is your commentary on public work. Wording that suggests a partnership which does not exist is deception, and it costs you the relationship.
 
 ### 3. The step up to agreed collaborations
 
@@ -111,7 +111,7 @@ Write down five people whose work you sincerely admire and score each with the f
 - [x] A peer with a small following, readers like yours and a new project that shows your topic in action
 - [ ] An account outside your niche with a very large audience and a recent viral post
 
-**Why:** The peer scores high on overlap, relevance and admiration. Size is not part of the test, and a zero on admiration or relevance rules a candidate out.
+**Why:** The peer scores high on overlap, relevance and admiration. Size is not part of the test, and a zero on any of the three questions rules a candidate out.
 
 ### Q2. Your draft says "Excited to team up with Farah on this breakdown" when Farah has not been contacted. What should you do?
 - [ ] Keep it, since the tag will notify Farah anyway

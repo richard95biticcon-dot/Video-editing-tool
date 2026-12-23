@@ -109,7 +109,7 @@ She changes nothing yet. She writes 42 percent at 80 percent response in the log
 ## Common Mistakes
 
 - **Using a dropdown.** You only learn what you already suspected. Use open text and code it yourself.
-- **Making the field required.** Forced answers are junk answers, and at checkout they cost sales. Keep it optional and after the purchase.
+- **Making the field required.** Forced answers tend to be junk answers, and an extra required field before payment can cost sales. Keep it optional and after the purchase.
 - **Reporting the share without the response rate.** Show both, every time.
 - **Recoding from month to month.** Keep a short written rulebook so the trend means something.
 - **Using the answers to cut advertising immediately.** Self-reported source undercounts adverts people do not remember seeing. Use it to see word of mouth, not to settle the whole budget.

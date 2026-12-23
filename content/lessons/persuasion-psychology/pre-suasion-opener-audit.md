@@ -111,8 +111,8 @@ Choose your busiest ask. On one page, answer the five audit items in a sentence 
 ### Q1. A consultant recommends adding subtle images of clocks to your checkout page to make buyers value speed, without mentioning speed anywhere. What is the best response?
 - [ ] Do it, since unnoticed cues are the most powerful
 - [ ] Do it, but only on mobile
-- [ ] Refuse, because directing attention is always manipulative
-- [x] Skip it and put an open, relevant statement or question about delivery speed before the ask
+- [ ] Refuse, because directing a buyer's attention anywhere before an ask is always manipulative
+- [x] Skip it and put an open, relevant question about delivery speed before the ask
 
 **Why:** Incidental, unnoticed cues sit on the research that replicated poorly. Openly directing attention to a relevant strength is both sturdier and fairer.
 
@@ -125,9 +125,9 @@ Choose your busiest ask. On one page, answer the five audit items in a sentence 
 **Why:** The fit measure exists to catch openers that win the click by misdirecting. A win must hold on both numbers.
 
 ### Q3. Your product is the most reliable in its category and mid-priced. Most visitors arrive from a discount-code site. What does the audit suggest?
-- [x] Their attention is on price when they land, so the opener for that path should move it to reliability while keeping the price plainly visible
+- [x] They land thinking about price, so open on reliability and keep the price plainly visible
 - [ ] Remove the price from the page for those visitors
-- [ ] Nothing; the source page is outside your control
+- [ ] Nothing; the source page is outside your control, so the audit only covers the pages you own
 - [ ] Lower the price to match their frame
 
 **Why:** The source sets the dimension buyers are judging on. You redirect attention openly to your real strength without hiding a material fact.

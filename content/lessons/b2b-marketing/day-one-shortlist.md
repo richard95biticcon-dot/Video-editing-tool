@@ -81,18 +81,18 @@ Q2 answers tell you where to build that reach.
 
 ## Worked Example
 
-Verdant Pack is a hypothetical manufacturer of compostable packaging selling to two segments: independent food brands and regional grocery chains. The figures are illustrative. Its marketing budget goes mostly to sample kits and sales brochures. After one quarter of asking the two questions:
+Tessel Labels is a hypothetical maker of electronic shelf-label systems selling to two segments: independent pharmacies and regional grocery chains. The figures are illustrative. Its marketing budget goes mostly to demo kits and sales brochures. After one quarter of asking the two questions:
 
 | Segment | Opps asked | Named on day one | Inclusion rate | Win rate on list | Win rate off list |
 | --- | --- | --- | --- | --- | --- |
-| Independent food brands | 40 | 26 | 65% | 42% | 14% |
+| Independent pharmacies | 40 | 26 | 65% | 42% | 14% |
 | Regional grocery chains | 25 | 4 | 16% | 50% | 10% |
 
-In food brands, Verdant Pack is usually considered and wins a fair share. In grocery chains it is rarely in mind, but wins two of the four deals where it is. The grocery problem is not conversion.
+In pharmacies, Tessel is usually considered and wins a fair share. In grocery chains it is rarely in mind, but wins two of the four deals where it is. The grocery problem is not conversion.
 
-Q2 answers from grocery buyers point to two sources for the vendors they did name: a packaging working group run by a grocers' association, and suppliers their sustainability managers had seen present at a regional retail conference.
+Q2 answers from grocery buyers point to two sources for the vendors they did name: a store-technology working group run by a grocers' association, and suppliers their store-operations managers had seen present at a regional retail conference.
 
-The decision: stop producing a new grocery brochure, and redirect that money for the year toward the grocery segment's future buyers. Verdant Pack joins the association as a supplier member and submits a conference talk on compostability standards. The goal is written as a number: grocery day-one inclusion from 16 percent to 30 percent within four quarters, reviewed quarterly alongside win rate.
+The decision: stop producing a new grocery brochure, and redirect that money for the year toward the grocery segment's future buyers. Tessel joins the association as a supplier member and submits a conference talk on what goes wrong in shelf-label rollouts. The goal is written as a number: grocery day-one inclusion from 16 percent to 30 percent within four quarters, reviewed quarterly alongside win rate.
 
 ## Common Mistakes
 
@@ -124,7 +124,7 @@ Write Q1 and Q2 into your first-call script exactly as worded above, and create 
 **Why:** Being on the list makes winning more likely, so a sample of wins is biased toward inclusion. The audit must cover all new opportunities and losses.
 
 ### Q3. A segment shows 70 percent day-one inclusion and an 11 percent win rate. What does the decision rule suggest?
-- [ ] Spend more on awareness in that segment
+- [ ] Spend more on awareness in that segment, since brand drives the shortlist
 - [x] Investigate late-stage causes such as pricing, proof or product fit
 - [ ] Exit the segment immediately
 - [ ] Stop asking the audit questions there

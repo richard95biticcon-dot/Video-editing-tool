@@ -80,14 +80,14 @@ There is evidence, from work by Small, Loewenstein and Paul Slovic on charitable
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Docket sells appointment-reminder software to dental practices. Its homepage leads with a practice that cut missed appointments from 14 percent to 2 percent.
+*Hypothetical business; numbers are illustrative.* Docket sells appointment-reminder software to physiotherapy clinics. Its homepage leads with a practice that cut missed appointments from 14 percent to 2 percent.
 
 Docket pulls the data for 210 practices that have used the product for at least six months. The median practice went from 11 percent missed appointments to 7 percent. About one in eight saw no meaningful change. The 2 percent practice is the single best result, and it also hired a full-time receptionist the same quarter, so it fails tests one and three.
 
-Docket shortlists five practices near the median and picks a two-dentist practice in a commuter town, the most common customer type. The new block reads:
+Docket shortlists five practices near the median and picks a two-therapist practice in a commuter town, the most common customer type. The new block reads:
 
 ```text
-Dr. Okafor runs a two-chair practice with one receptionist. Before Docket,
+Ms. Okafor runs a two-room practice with one receptionist. Before Docket,
 about 11 in every 100 booked appointments were no-shows. Six months later
 it is 7 in 100, which for her is roughly three more filled slots a week.
 That is what most practices see: the median Docket customer goes from 11%

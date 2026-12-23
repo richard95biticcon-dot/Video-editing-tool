@@ -75,14 +75,14 @@ A caution on reading the grid: a low referral score often reflects opportunity, 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Dog Daycare has 180 active customers. Median annual spend is $2,400. The owner has always given perks, such as first pick of holiday boarding dates, to the top spenders.
+*Hypothetical business; numbers are illustrative.* Fernhill Coworking has 180 active members. Median annual spend is $2,400. The owner has always given perks, such as first pick of the window desks, to the top spenders.
 
 Two rows from the sheet show why that is incomplete:
 
 | Customer | Own spend | Referrals (first-year revenue x weight) | Referral score | Combined |
 | --- | --- | --- | --- | --- |
-| A: five days a week | $6,800 | none | $0 | $6,800 |
-| B: occasional half days | $900 | 2,600 x 1.0; 3,100 x 1.0; 1,800 x 0.5; 2,400 x 0.25 | $7,200 | $8,100 |
+| A: full-time dedicated desk | $6,800 | none | $0 | $6,800 |
+| B: occasional day passes | $900 | 2,600 x 1.0; 3,100 x 1.0; 1,800 x 0.5; 2,400 x 0.25 | $7,200 | $8,100 |
 
 Customer B's score is 2,600 + 3,100 + 900 + 600 = $7,200. On the revenue report B sits near the bottom. Counting who they brought, B is worth more than A.
 
@@ -93,9 +93,9 @@ The full count:
 | **High spend (90)** | 9 | 81 |
 | **Low spend (90)** | 11 | 79 |
 
-Twenty customers out of 180 account for all the meaningful referred revenue, and 11 of those 20 are below-median spenders who have never received a perk.
+Twenty members out of 180 account for all the meaningful referred revenue, and 11 of those 20 are below-median spenders who have never received a perk.
 
-The owner makes two changes. The 11 connectors each get three free trial-day passes to hand out and move to the front of the holiday boarding list alongside the top spenders. For the 81 silent high spenders, she picks 20 and asks each at pickup for one named introduction, using the wording from Ask for One Introduction, Not 'Anyone You Know'. After 60 days she will compare introductions received from the 20 with the 61 she did not ask.
+The owner makes two changes. The 11 connectors each get three free guest day passes to hand out and move to the front of the window-desk list alongside the top spenders. For the 81 silent high spenders, she picks 20 and asks each in person for one named introduction, using the wording from Ask for One Introduction, Not 'Anyone You Know': A Script for Calls, Email and DMs. After 60 days she will compare introductions received from the 20 with the 61 she did not ask.
 
 ## Common Mistakes
 

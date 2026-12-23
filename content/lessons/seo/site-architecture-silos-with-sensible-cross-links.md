@@ -99,8 +99,8 @@ Pick the five pages most important to your revenue. Starting at your home page, 
 
 ### Q1. A guide in your Guides section explains a problem that one of your services solves. A strict silo rule says not to link across sections. What should you do?
 - [ ] Follow the rule so the section's theme is not diluted
-- [x] Add a link at the relevant sentence, since it is the reader's likely next step and the service page is the best target
-- [ ] Add links to all services at the bottom of every guide instead
+- [x] Add a link at the relevant sentence, since it is the reader's likely next step
+- [ ] Add a block of links to all services at the bottom of every guide instead, so none is missed
 - [ ] Move the service page into the Guides section
 
 **Why:** The link passes the usefulness test: a real next step, the best target, and an anchor that can describe it honestly. Boilerplate blocks fail the first question.
@@ -108,7 +108,7 @@ Pick the five pages most important to your revenue. Starting at your home page, 
 ### Q2. Your crawl shows a high-value comparison page at click depth five, reachable only through paginated archive pages. What is the most appropriate fix?
 - [ ] Add the page to the main navigation alongside thirty others
 - [ ] Shorten its URL so it looks closer to the root
-- [ ] Publish it again as a new post so it returns to the first archive page
+- [ ] Publish it again as a new post each quarter so it returns to the first archive page
 - [x] Link it from the hub page of its section, or add a topic sub-hub that lists it
 
 **Why:** Depth is set by links, not URL length. A hub or sub-hub link brings the page within three clicks while keeping the themed structure intact.

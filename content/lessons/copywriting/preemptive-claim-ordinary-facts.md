@@ -22,7 +22,7 @@ The people inside a business stop seeing how the work is done. Steps they repeat
 
 ## The Baseline
 
-Claude Hopkins tells the story in *My Life in Advertising*. Hired to write for Schlitz, he found every brewer shouting that its beer was pure, and nobody believing any of them. He asked for a tour of the brewery. There he saw beer cooled in rooms supplied with filtered air, bottles cleaned repeatedly by machine, and water drawn from deep artesian wells, among other steps.
+Claude Hopkins tells the story in *My Life in Advertising*. Hired to write for Schlitz, he found every brewer shouting that its beer was pure, and nobody believing any of them. He went through the brewery. There he saw beer cooled in rooms supplied with filtered air, bottles cleaned repeatedly by machine, and water drawn from deep artesian wells, among other steps.
 
 He asked why none of this was in the advertising. The answer, as he recounts it, was that every brewer worked the same way, so there was nothing special to say. Hopkins replied that nobody had told the public, and whoever told it first would own it. He wrote the process up plainly, and by his account the campaign lifted the brand sharply.
 
@@ -30,7 +30,7 @@ Two things made it work. He replaced a bare assertion ("pure") with a descriptio
 
 ## The Upgrade
 
-Hopkins had weeks, a factory and a slow-moving market. You need a faster way to find the facts, a way to decide which ones are worth writing up, and a defence against the rival who reads your page on Monday and repeats it on Thursday.
+Hopkins had a factory to walk through and a slow-moving market. You need a faster way to find the facts, a way to decide which ones are worth writing up, and a defence against the rival who reads your page on Monday and repeats it on Thursday.
 
 ### The ten-question factory tour
 

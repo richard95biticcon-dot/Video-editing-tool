@@ -23,15 +23,15 @@ The second product is where a clear position usually starts to blur. Put it unde
 
 ## The Baseline
 
-Al Ries and Jack Trout devote a good part of *Positioning* to what they call the line-extension trap. A name earns its place in the mind by standing for one thing. Stretch it across several different products and, in their view, it stands for each a little less, until a focused rival takes the original ground.
+Al Ries and Jack Trout devote a good part of *Positioning* to what they call the line-extension trap. A name earns its place in the mind by standing for one thing. Stretch it across several different products and, in their view, it stands for each a little less, until a focused rival takes the original ground. They do not make it absolute: a companion chapter sets out when line extension can work, with their own rules of thumb.
 
 David Aaker and Erich Joachimsthaler offer a wider menu in their brand relationship spectrum. At one end is the **branded house**: one master name across everything, with plain descriptors. At the other is the **house of brands**: independent names with no visible link. In between sit **sub-brands**, which add a second name to the master, and **endorsed brands**, which stand on their own with the parent in a supporting role.
 
-Ries and Trout give a strong default. Aaker and Joachimsthaler give the options. Neither hands you a quick rule for which option fits a given product.
+Ries and Trout give a strong default and some exceptions. Aaker and Joachimsthaler give the options and questions for choosing among them. What a small company still lacks is a quick test built from the positioning components it already has.
 
 ## The Upgrade
 
-Taken as an absolute, the line-extension rule does not match what you can observe: plenty of names sit comfortably on many products. The trap is real, but it has conditions. The test and map below are my own way of stating those conditions, using components from earlier in this track.
+The line-extension rule is often repeated as an absolute, which does not match what you can observe: plenty of names sit comfortably on many products. The trap is real, but it has conditions. The test and map below are my own way of stating those conditions, using components from earlier in this track.
 
 ### The three-condition carry-over test
 

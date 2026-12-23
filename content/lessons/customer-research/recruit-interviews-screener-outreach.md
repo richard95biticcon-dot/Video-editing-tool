@@ -33,7 +33,7 @@ Four pieces of execution turn the principle into a calendar with names on it.
 
 ### 1. A screener that filters on behavior
 
-People describe themselves generously. Someone who says they are "responsible for marketing decisions" may have last chosen a tool four years ago. Ask what they did and when, and never reveal which answer qualifies.
+A screener is the short set of questions you ask before inviting someone, to check that they fit the study. People describe themselves generously. Someone who says they are "responsible for marketing decisions" may have last chosen a tool four years ago. Ask what they did and when, and never reveal which answer qualifies.
 
 | Weak screener question | Behavior-based version |
 | --- | --- |
@@ -71,13 +71,13 @@ them here. 20 minutes, [incentive] as a thank-you.
 I work at [company], which makes [product], so I'm declaring that up front.
 I'm trying to learn how people here handle [problem]. I'm not selling
 anything on these calls. If you've dealt with this in the last few
-months and can spare 20 minutes, comment or message me and I'll send two
+months and can spare 20 minutes, comment or message me and I'll send a few
 quick questions to check fit. [Incentive] as thanks.
 ```
 
 ### 3. Incentives that thank without attracting professionals
 
-- **Match the size to the person's time, not to your urgency.** A thank-you that is large for the audience draws people who qualify for anything.
+- **Match the size to the person's time, not to your urgency.** A thank-you that is large for the audience draws professional respondents: people who sign up for studies mainly for the reward and qualify for anything.
 - **Prefer things only a real customer wants:** account credit, a free month, an upgrade. Use a general gift card or a charity donation for non-customers.
 - **Do not lead with the reward** in public posts, and do not publish the qualifying criteria.
 - **Pay everyone who shows up**, whatever they say. A reward tied to positive answers is a bribe, not research.
@@ -106,13 +106,13 @@ Divide each stage by the one before it. The lowest ratio is the step to work on;
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Docket sells appointment software to independent physiotherapy clinics. Tomas wants ten interviews with clinic owners who switched from another system in the last six months.
+*Hypothetical business; numbers are illustrative.* Harrow Linen rents and launders table linen for independent restaurants. Tomas wants ten interviews with restaurant owners who switched from another supplier in the last six months.
 
-His first batch is a brand-signed email to 40 customers: "Help us improve Docket." Three reply, two schedule, one shows. Funnel: 40, 3, 2, 1. The weakest ratio is replied over invited, at under 8 percent, so the invitation is the problem, not the reminders.
+His first batch is a brand-signed email to 40 customers: "Help us improve Harrow Linen." Three reply, two schedule, one shows. Funnel: 40, 3, 2, 1. The weakest ratio is replied over invited, at under 8 percent, so the invitation is the problem, not the reminders.
 
-He changes three things. The email now comes from his own name. The subject becomes a specific question about how they chose a booking system. And he adds a two-question screener: "Which system did you use before Docket?" and "Who made the final choice?" The thank-you is a free month, which only matters to a real clinic.
+He changes three things. The email now comes from his own name. The subject becomes a specific question about how they chose a linen supplier. And he adds a three-question screener: "Which supplier did you use before Harrow?", "In which month did you switch?" and "Who made the final choice?" The thank-you is a free week of service, which only matters to a real restaurant.
 
-The second batch of 40 produces 14 replies. Four screen out: three were on Docket from day one and one is a receptionist who was not involved in the choice. Of the ten remaining, nine schedule and eight show after a day-before reminder. Funnel: 40, 14, 9, 8. A third, smaller batch fills the last two slots.
+The second batch of 40 produces 14 replies. Four screen out: three were with Harrow from their opening day and one is a shift manager who was not involved in the choice. Of the ten remaining, nine schedule and eight show after a day-before reminder. Funnel: 40, 14, 9, 8. A third, smaller batch fills the remaining slots.
 
 ## Common Mistakes
 
@@ -129,8 +129,8 @@ Write a three-question behavior-based screener for your next study and adapt one
 
 ### Q1. Your funnel for one batch reads: invited 50, replied 20, scheduled 6, showed 6. What should you change first?
 - [ ] The subject line of the invitation
-- [x] The scheduling step, such as offering a link with more slots over a longer window
-- [ ] The reminder sequence before the call
+- [x] The scheduling step: offer more slots over a longer window
+- [ ] The reminder sequence, adding a note the day before and a message an hour before the call
 - [ ] The size of the incentive
 
 **Why:** Replies are healthy and everyone who booked showed up. The big drop is between replied and scheduled, which points to booking friction.
@@ -144,8 +144,8 @@ Write a three-question behavior-based screener for your next study and adapt one
 **Why:** It asks for a dated behavior and includes a disqualifying option, so people cannot qualify by describing themselves favorably.
 
 ### Q3. A public post offering a generous gift card for a 20-minute call gets 60 replies in an hour, many with one-word screener answers. What is the most sensible reading?
-- [x] The reward is attracting people who want the reward, so screen hard on the open-text answer and lead with the topic rather than the payment next time
-- [ ] The topic is clearly in high demand, so interview the first ten
+- [x] Reward-seekers are replying, so screen hard on the open-text answer and lead with the topic next time
+- [ ] The topic is clearly in high demand, so interview the first ten people who replied and close the post before more arrive
 - [ ] The screener is too long and should be removed
 - [ ] Incentives should never be offered for research
 

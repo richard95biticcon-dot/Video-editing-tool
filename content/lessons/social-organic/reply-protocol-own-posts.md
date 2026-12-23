@@ -80,7 +80,7 @@ On a Tuesday he posts about why late-payment fees rarely get paid. He stays for 
 
 His log gets three entries: "140 days from an agency" as a story post, "fees in the contract versus agency terms" as an opinion post, and the reminder wording as a how-to. The following week, the reminder post becomes his most saved of the month.
 
-After six weeks, the count of people who commented on more than one post has risen from 5 to 17, and his ideas note holds 40 entries he did not have to invent.
+After six weeks, the count of people who commented on more than one post has risen from 5 to 17, and his log holds about 70 entries he did not have to invent.
 
 ## Common Mistakes
 
@@ -97,7 +97,7 @@ Open your most recent post that received comments. Reply to every unanswered com
 ## Quiz
 
 ### Q1. A follower comments "This is exactly my experience" on your post. Which reply follows the protocol?
-- [ ] "Thank you, glad it resonated!"
+- [ ] "Thank you so much, really glad this one resonated with you!"
 - [x] "Which part hit closest, the pricing bit or the scope creep?"
 - [ ] A like, so you can get to the longer comments faster
 - [ ] "Totally. I wrote a full guide on this, link in my profile."
@@ -105,7 +105,7 @@ Open your most recent post that received comments. Reply to every unanswered com
 **Why:** It gives the commenter an easy, specific thing to answer, which turns agreement into a conversation. Thanks and likes close the exchange, and a pitch changes the subject to you.
 
 ### Q2. A peer invites you to a group whose members comment on each other's posts within ten minutes of publishing. What is the strongest reason to decline?
-- [ ] It takes too much time each day, and that time is better spent writing posts
+- [ ] It takes too much time each day, and that time is better spent on writing your own posts
 - [ ] Pod members usually have small followings, so their comments carry little weight
 - [ ] Platforms ignore comments from accounts in the same field as yours
 - [x] It puts the wrong people first on your post and corrupts your own engagement data
@@ -113,9 +113,9 @@ Open your most recent post that received comments. Reply to every unanswered com
 **Why:** Pod comments come from people outside your audience, so they can mislead the feed about who the post is for and make your own engagement data useless for decisions.
 
 ### Q3. Which closing line is an honest question and not engagement bait?
-- [x] "If you raised prices this year, what did you tell existing clients?"
 - [ ] "Comment YES if you agree."
 - [ ] "Tag someone who needs to hear this."
-- [ ] "Drop a fire emoji below and I'll send you the template I mentioned."
+- [x] "If you raised prices this year, what did you tell existing clients?"
+- [ ] "Drop a fire emoji below and I'll send you the template I mentioned in the post."
 
 **Why:** It is tied to the post, answerable from experience, and the answers are useful to other readers. The others ask for a reaction as a transaction.

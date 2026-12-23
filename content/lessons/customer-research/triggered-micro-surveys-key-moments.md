@@ -44,7 +44,7 @@ All three are open questions with one text box. Keep them optional and skippable
 
 ### 2. One log, one tag scheme
 
-Send every answer to a single sheet with these columns: date, moment, customer segment, verbatim answer, tag, new theme (yes or no). Use the five tags from your interview quote bank, described in Capture Every Interview in One Page: **trigger, struggle, alternatives tried, anxieties, outcome wanted**. Shared tags mean a survey line and an interview quote can sit in the same filter view.
+Send every answer to a single sheet with these columns: date, moment, customer segment, verbatim answer, tag, new theme (yes or no). Use the five tags from your interview quote bank, described in *Capture Every Interview in One Page: Snapshots, Verbatim Quotes and Consent*: **trigger, struggle, alternatives tried, anxieties, outcome wanted**. Shared tags mean a survey line and an interview quote can sit in the same filter view.
 
 ### 3. A monthly review
 
@@ -75,13 +75,13 @@ A falling new-theme share is expected and healthy. It means you have heard the m
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairside sells booking software to independent hair salons. It sets up three questions: one on the sign-up confirmation screen, one emailed when a salon receives its tenth online booking, and one in the cancellation flow.
+*Hypothetical business; numbers are illustrative.* Kerbside Loop runs a paid weekly food-scrap collection for households in one city and returns finished compost to them. It sets up three questions: one on the sign-up confirmation screen, one emailed when a household receives its first bag of compost back, and one in the cancellation flow.
 
-Month one: 140 new sign-ups see the first question and 49 answer (35 percent). Of 60 salons reaching ten bookings, 15 reply (25 percent). Of 22 cancellations, 9 answer (41 percent). That is 73 answers, and 19 are marked as new themes, which is expected with an empty log.
+Month one: 140 new sign-ups see the first question and 49 answer (35 percent). Of 60 households receiving their first compost, 15 reply (25 percent). Of 22 cancellations, 9 answer (41 percent). That is 73 answers, and 19 are marked as new themes, which is expected with an empty log.
 
-By month four, new-theme share for the purchase question has settled at around 5 percent. The dominant trigger is stable: a no-show on a busy Saturday. Then in month five, 6 of 51 purchase answers mention a second chair renter joining the salon and the paper diary no longer working. None of the earlier answers had named this. New-theme share jumps to 12 percent.
+By month four, new-theme share for the purchase question has settled at around 5 percent. The dominant trigger is stable: a kitchen bin that smelled during a hot week. Then in month five, 6 of 51 purchase answers mention moving into a flat with no garden and nowhere to keep a compost heap. None of the earlier answers had named this. New-theme share jumps to 12 percent.
 
-The owner interviews four of those six salons, confirms the pattern, and adds a page for salons with chair renters. The cancellation question, meanwhile, has produced no new theme for three months, so it is rotated to: "What are you using for bookings now?"
+The owner interviews four of those six households, confirms the pattern, and adds a page for people in flats. The cancellation question, meanwhile, has produced no new theme for three months, so it is rotated to: "What are you doing with your food scraps now?"
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Write your three questions and define your first-result event in one sentence. T
 **Why:** A steady response with no new themes means the question is exhausted. A fresh question at the same moment restarts the learning.
 
 ### Q2. Response rate on the cancellation question drops from 40 percent to 15 percent in one month. What should you check first?
-- [ ] Whether customers have become less honest
+- [ ] Whether customers have become less honest or less willing to explain themselves
 - [ ] Whether the question wording is leading
 - [ ] Whether new-theme share also fell
 - [x] Whether the question placement or the cancellation flow changed
@@ -115,7 +115,7 @@ Write your three questions and define your first-result event in one sentence. T
 
 ### Q3. Six answers in one month mention a trigger you have never logged. What is the right weight to give them?
 - [x] Treat them as a strong lead and interview those customers before changing the offer
-- [ ] Rebuild the homepage around the new trigger immediately
+- [ ] Rebuild the homepage around the new trigger immediately, before competitors notice the same shift
 - [ ] Ignore them until they exceed half of all answers
 - [ ] Add the trigger as an answer option in a closed question
 

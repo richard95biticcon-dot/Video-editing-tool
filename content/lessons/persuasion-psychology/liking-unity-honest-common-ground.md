@@ -124,16 +124,16 @@ Fill in the four-line shared-identity statement for your business. Beside it wri
 
 ### Q2. A founder who has never worked in nursing sells scheduling tools to nurses. What is the honest way to build common ground?
 - [x] Say plainly that she is not a nurse, and show the shared goal she is working toward with them
-- [ ] Describe the company as built by nurses for nurses
+- [ ] Describe the company as built by nurses for nurses, since nurses were consulted throughout the design
 - [ ] Use nursing in-jokes throughout the marketing
 - [ ] Avoid mentioning who is behind the company
 
 **Why:** Unity cannot be claimed without membership, but liking through real cooperation on a shared goal is available and credible. Claiming to be a nurse would be false.
 
 ### Q3. Three months after launching an identity statement, a brand sees its phrase used widely, but only in entries to a giveaway that required it. What should the brand conclude?
-- [ ] The identity is working, because usage is high
+- [ ] The identity is working, because the phrase is now in wide use
 - [ ] The giveaway should be repeated every month
 - [ ] The statement fails the specific test
-- [x] It has no evidence yet, because prompted usage does not show customers hold the identity
+- [x] It has no evidence yet, because the usage was prompted
 
 **Why:** The signal is unprompted adoption. Language used to qualify for a prize shows the incentive worked, not that customers see themselves in the statement.

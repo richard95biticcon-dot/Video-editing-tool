@@ -77,15 +77,15 @@ Clicks and impressions are not the measure. Wider matching nearly always produce
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Loadbay sells inventory software to small distributors. Its target cost per qualified demo is $330.
+*Hypothetical business; numbers are illustrative.* Loadbay hires out forklifts and pallet trucks to small distributors. Its target cost per qualified quote request is $330.
 
-First score: landing pages 1 (one general features page), assets 2, value data 1 (demo requests counted, quality not imported), exclusions 0, reporting 1. Total 5, with a zero. Not ready.
+First score: landing pages 1 (one general fleet page), assets 2, value data 1 (quote requests counted, quality not imported), exclusions 0, reporting 1. Total 5, with a zero. Not ready.
 
-Over three weeks the team adds brand exclusions and page exclusions for careers, support and login, expands the negative list, starts importing qualified demos, and publishes four pages for specific situations, such as tracking stock across two warehouses. New score: 8.
+Over three weeks the team adds brand exclusions and page exclusions for careers, support and login, expands the negative list, starts importing qualified quote requests, and publishes four pages for specific situations, such as short-term hire for a seasonal peak. New score: 9, with only reporting still at 1.
 
-The test runs on the main non-brand campaign for six weeks. Control: 62 qualified demos at $310. Test arm: 74 at $325. That is 19% more conversions at a cost inside the limit, so it passes the first gate.
+The test runs on the main non-brand campaign for six weeks. Control: 62 qualified quote requests at $310. Test arm: 74 at $325. That is 19% more conversions at a cost inside the limit, so it passes the first gate.
 
-The theme report shows where the extra 12 came from. Nine arrived through long, question-style searches about multi-warehouse tracking and landed on the new page. Two came from people searching for a competitor's login page and were poor fits; that theme is excluded. One was unclear. Loadbay adopts the feature for this campaign and briefs two more situation pages, since page content proved to be the lever doing the targeting.
+The theme report shows where the extra 12 came from. Nine arrived through long, question-style searches about covering a seasonal peak and landed on the new page. Two came from people searching for a competitor's customer login page and were poor fits; that theme is excluded. One was unclear. Loadbay adopts the feature for this campaign and briefs two more situation pages, since page content proved to be the lever doing the targeting.
 
 ## Common Mistakes
 
@@ -103,9 +103,9 @@ Score your account on the five levers and write the total. For the lowest-scorin
 
 ### Q1. Your readiness total is 8, but exclusions scores 0. Should you start the test?
 - [ ] Yes, because the total is above 7
-- [x] No, set up exclusions first, since a zero there fails the readiness rule
+- [x] No, set up exclusions first; a zero there fails the rule
 - [ ] Yes, but only for brand campaigns
-- [ ] No, wait until every lever scores 2
+- [ ] No, wait until every one of the five levers scores a full 2
 
 **Why:** The rule requires both a total of 7 or more and a non-zero score on exclusions and value data. Without exclusions, spend flows to brand searches and unwanted pages.
 
@@ -113,7 +113,7 @@ Score your account on the five levers and write the total. For the lowest-scorin
 - [ ] Pass, because click volume grew strongly
 - [ ] Pass, because conversions went up
 - [ ] Inconclusive, so extend the feature to more campaigns for data
-- [x] Fail, because it missed the pass mark on both conversions and cost
+- [x] Fail, because it missed both parts of the pass mark
 
 **Why:** The pass mark is at least 10% more conversions at a cost within 10% of target. More clicks without affordable conversions is reach, not results.
 

@@ -80,7 +80,7 @@ There is also a modern reason to prioritize the honesty scale. Polished copy and
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow & Pine designs and builds exhibition stands for trade shows, with projects averaging $28,000. The work is excellent, but about half of the companies that request a quote never respond to it.
+*Hypothetical business; numbers are illustrative.* Alder & Pine designs and builds exhibition stands for trade shows, with projects averaging $28,000. The work is excellent, but about half of the companies that request a quote never respond to it.
 
 **Hard question:** "Will this stand be built properly and be ready on the show floor on time, without a last-minute panic?"
 

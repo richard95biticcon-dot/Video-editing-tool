@@ -45,14 +45,14 @@ Below the threshold, a product with no sales is unproven, not bad.
 
 | Tier | Definition over the lookback period | Action |
 | --- | --- | --- |
-| **Proven** | Past the threshold, return at or above target | Own campaign or product group; never let budget cap it; watch stock |
+| **Proven** | Past the threshold, return at or above its break-even | Own campaign or product group; never let budget cap it; watch stock |
 | **Promising** | Has impressions, below the threshold | Looser target so it can gather data; improve titles and images |
 | **Spenders** | Past the threshold, return below break-even | Tighter target; check price, page and reviews; exclude if still losing after two cycles |
 | **Invisible** | Almost no impressions | Fix the feed first (disapprovals, titles, price); then a low-target group to force exposure |
 
 ### Step three: margin bands
 
-Return on ad spend (ROAS) counts revenue, not profit. The lesson Set CPA and ROAS Targets From Your Unit Economics gives the conversion: break-even ROAS is one divided by gross margin. A product at 25 percent margin breaks even at 4.0; one at 50 percent breaks even at 2.0. Add a second label for margin band, such as low, mid and high, and set each tier's target as a multiple of that band's break-even.
+Return on ad spend (ROAS) counts revenue, not profit. The lesson "Set CPA and ROAS Targets From Your Unit Economics, Not Platform Suggestions" gives the conversion: break-even ROAS is one divided by gross margin. A product at 25 percent margin breaks even at 4.0; one at 50 percent breaks even at 2.0. Add a second label for margin band, such as low, mid and high, and set each tier's target as a multiple of that band's break-even.
 
 ### Step four: labels and a schedule
 
@@ -76,7 +76,7 @@ Inside the Proven tier, list the top five products by profit. These are the top 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow & Bark sells pet supplies: 600 products, one Shopping campaign, a blanket target ROAS of 3.0. Over 60 days it spent $9,000. Conversion rate is 2 percent, so the threshold is 100 clicks.
+*Hypothetical business; numbers are illustrative.* Trowelworks sells garden supplies: 600 products, one Shopping campaign, a blanket target ROAS of 3.0. Over 60 days it spent $9,000. Conversion rate is 2 percent, so the threshold is 100 clicks. A first pass sorts every product against the blanket 3.0:
 
 | Tier | Products | Spend | Revenue |
 | --- | --- | --- | --- |
@@ -87,9 +87,9 @@ Inside the Proven tier, list the top five products by profit. These are the top 
 
 Nearly a third of the budget went to 70 products that returned less than they cost.
 
-The margin labels revealed something the tiers alone hid. Dry dog food runs at 25 percent margin, so it breaks even at 4.0. Eleven food products sat in Proven at a ROAS near 3.5: comfortably above the blanket 3.0 target, and below break-even on every sale. Harnesses and toys run at 55 percent margin and break even near 1.8, so a harness at 3.0 was far more profitable than the account suggested.
+The margin labels revealed something that first pass hid. Bagged compost runs at 25 percent margin, so it breaks even at 4.0. Eleven compost products sat in Proven at a ROAS near 3.5: comfortably above the blanket 3.0 target, and below break-even on every sale. Against their own break-even they are Spenders. Gloves and hand tools run at 55 percent margin and break even near 1.8, so a trowel at 3.0 was far more profitable than the account suggested.
 
-The new structure: Proven high-margin at a 2.5 target with an uncapped budget; Proven low-margin at 4.8; Promising at a deliberately loose target with a fixed test budget; Spenders tightened and reviewed for price; Invisible sent back for the title work in Treat Your Product Feed as Your Keyword List. The top five profit earners were checked weekly for stock.
+The new structure: Proven high-margin at a 2.5 target with an uncapped budget; Proven low-margin at 4.8; Promising at a deliberately loose target with a fixed test budget; Spenders tightened and reviewed for price; Invisible sent back for the title work in "Treat Your Product Feed as Your Keyword List". The top five profit earners were checked weekly for stock.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Export the last 60 days of product-level results. Calculate your data threshold,
 ## Quiz
 
 ### Q1. A product has 35 clicks and no sales. Your store converts at 2.5 percent. Which tier is it in?
-- [ ] Spenders, because it has cost money without selling
+- [ ] Spenders, because it has cost money on 35 clicks without a single sale
 - [ ] Invisible, because it has not sold
 - [x] Promising, because 35 clicks is below the 80-click threshold
 - [ ] Proven, because it is attracting clicks
@@ -122,9 +122,9 @@ Export the last 60 days of product-level results. Calculate your data threshold,
 **Why:** Break-even is 5.0 at a 20 percent margin and about 1.7 at 60 percent, so the same ROAS means a loss for one and a healthy profit for the other.
 
 ### Q3. A Proven product has one weak month and now meets the Spenders definition. What should you do under the system?
-- [ ] Move it to Spenders at once and tighten its target
+- [ ] Move it to Spenders at once and tighten its target before it wastes more budget
 - [ ] Exclude it from all campaigns
 - [ ] Double its budget to recover the lost sales
-- [x] Leave it in Proven, check stock, price and page, and move it only if it qualifies as a Spender again next cycle
+- [x] Leave it in Proven and move it only if it qualifies again next cycle
 
 **Why:** The two-cycle rule prevents one unusual month from reshuffling the structure and disrupting automated bidding.

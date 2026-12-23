@@ -122,11 +122,11 @@ Draw the five-row risk table for your account and score damage and likelihood fr
 
 ### Q2. You have time to build one safeguard this month. Tracking has broken twice this year; budget has never overrun. How do you choose?
 - [ ] Build budget pacing, because overspending is the most visible failure
-- [x] Score damage times likelihood for each and build the higher score, here most likely the tracking heartbeat
+- [x] Score damage times likelihood for each and build the higher score
 - [ ] Build whichever is quickest to set up
 - [ ] Build both at once at loose thresholds
 
-**Why:** Ordering by damage times likelihood puts effort where your own history says failures occur. A repeated tracking fault outranks an overrun that has never happened.
+**Why:** Ordering by damage times likelihood puts effort where your own history says failures occur. Here that is most likely the tracking heartbeat: a repeated tracking fault outranks an overrun that has never happened.
 
 ### Q3. An AI assistant gives you a script that pauses keywords with low conversion rates. What is the right first step?
 - [x] Ask for a log-only version, limit it to labeled campaigns and run it in preview

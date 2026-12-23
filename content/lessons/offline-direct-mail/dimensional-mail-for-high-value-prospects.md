@@ -82,7 +82,7 @@ If meetings per package comes in below the rate you assumed, recalculate the spe
 
 ## Worked Example
 
-*Hypothetical business; all figures are illustrative.* Brightline Telematics sells vehicle-tracking systems to regional haulage firms. It lists 36 operations directors.
+*Hypothetical business; all figures are illustrative.* Corvane Telematics sells vehicle-tracking systems to regional haulage firms. It lists 36 operations directors.
 
 | | Tier A (12 firms, 150+ trucks) | Tier B (24 firms, 40-149 trucks) |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ Open a spreadsheet and enter three figures from your own business: gross profit 
 
 ### Q1. Your deals bring $10,000 gross profit, you close 25% of first meetings, and you expect a 10% meeting rate. A colleague proposes a $120 gift box. What does the tiering rule say?
 - [ ] Approve it; $120 is small against a $10,000 deal
-- [x] Reject it; the limit is about $37 per recipient
+- [x] Reject it; the limit is $37.50 per recipient
 - [ ] Approve it, provided the list is under 50 names
 - [ ] Reject it; parcels only work for deals above $50,000
 

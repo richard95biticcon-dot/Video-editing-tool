@@ -34,7 +34,7 @@ A message written for an earlier stage than the market has reached reads as nois
 
 ## The Upgrade
 
-Schwartz's stages unfolded over years. A mechanism was costly to copy. Now a competitor can read your page on Monday and publish the same mechanism language by Friday, often produced with the same AI tools from the same inputs. Markets reach the late stages much faster, and "which stage are we in?" can no longer be answered from memory. This lesson's additions are an audit that places the market by evidence and a rule for what to lead with at the far end.
+In the print markets Schwartz wrote about, the stages could take years to unfold, because copying a rival's campaign took time. Now a competitor can read your page on Monday and publish the same mechanism language by Friday, often produced with the same AI tools from the same inputs. Markets reach the late stages much faster, and "which stage are we in?" can no longer be answered from memory. This lesson's additions are an audit that places the market by evidence and a rule for what to lead with at the far end.
 
 ### The claim-saturation audit
 

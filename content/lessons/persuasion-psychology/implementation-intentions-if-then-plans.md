@@ -114,7 +114,7 @@ Choose one commit-then-drop point in your business. Write the planning question 
 ## Quiz
 
 ### Q1. A webinar host wants more registrants to attend live. Where should the planning question go?
-- [ ] In a reminder email one hour before the start
+- [ ] In a reminder email one hour before the start, when the session is closest and feels most urgent
 - [x] On the registration confirmation screen, right after they sign up
 - [ ] In the replay email sent afterwards
 - [ ] On the landing page, before they register

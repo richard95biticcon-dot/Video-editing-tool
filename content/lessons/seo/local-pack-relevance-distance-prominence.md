@@ -27,7 +27,7 @@ The **local pack** is the block of map results, usually three businesses, that a
 
 - **Relevance** — how well a business profile matches what was searched.
 - **Distance** — how far the business is from the location named in the search, or from the searcher when no place is named.
-- **Prominence** — how well known the business is, drawing on signals such as links, mentions, directory listings, review count and rating, and its standing in ordinary web results.
+- **Prominence** — how well known the business is, drawing on signals such as links, mentions, directory listings, review count and rating, and its standing in ordinary web results. Some versions of Google's help page call this factor popularity.
 
 That list is short on detail, which is where the **Local Search Ranking Factors** survey comes in. David Mihm started it and Darren Shaw of Whitespark now runs it. It asks experienced local SEO practitioners what they believe matters most. It is informed opinion, not Google's word. A consistent theme is that the Business Profile itself, and the primary category in particular, carries heavy weight for the local pack.
 

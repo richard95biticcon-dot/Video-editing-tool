@@ -73,7 +73,7 @@ If any answer is no, you have two honest options: raise the reward until all thr
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Sorrel and Slate designs and builds gardens, with an average project of £9,000 and a contribution margin of about £2,700 per project. Its website footer says "Refer a friend and earn £50." Last year the firm received 14 referrals, and only 3 of those clients claimed the £50.
+*Hypothetical business; numbers are illustrative.* Sorrel and Slate designs and builds gardens, with an average project of £9,000 and a contribution margin (what is left after the direct costs of the job) of about £2,700 per project. Its website footer says "Refer a friend and earn £50." Last year the firm received 14 referrals, and only 3 of those clients claimed the £50.
 
 Frame questions: clients know the designer by name (yes), they already recommend unprompted (yes), and several have waved the £50 away with some embarrassment (yes). The firm is relationship-led.
 

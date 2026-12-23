@@ -49,6 +49,8 @@ A list of things to turn off has two weaknesses. It treats every account alike, 
 | Auto-applied recommendations | Off for anything that adds keywords, changes match types, bids or budgets | Low-risk tidying, such as removing duplicate keywords | Change history, filtered to automatic changes |
 | Automatically created ad text | Off until you have read what it produces | Large sites with accurate, well-written pages | Asset report, checking for claims you do not make |
 
+To segment a report is to split it by one attribute, such as network or hour of day, so each part shows its own cost and conversions.
+
 Defaults and labels shift over time, so read the table as questions to ask, not buttons at fixed coordinates.
 
 ### Goodhart's law and the optimization score
@@ -75,7 +77,7 @@ Apply it when the answer to the third is yes. Dismiss it when it is no. When you
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Driving School teaches learner drivers in one city and takes bookings by phone and web form. It spends $2,400 a month on a single search campaign built in an afternoon. The optimization score reads 71%.
+*Hypothetical business; numbers are illustrative.* Clutchpoint Driving School teaches learner drivers in one city and takes bookings by phone and web form. It spends $2,400 a month on a single search campaign built in an afternoon. The optimization score reads 71%.
 
 The owner walks the checklist.
 
@@ -105,7 +107,7 @@ Open your highest-spend search campaign, segment it by network, and write down s
 - [ ] Restrict to people physically in the city, because that is always safer
 - [ ] Turn off the campaign until the data is cleaner
 - [ ] Exclude all other countries
-- [x] Keep reaching people interested in the city, since these buyers are a legitimate exception
+- [x] Keep reaching people interested in the city, since they convert
 
 **Why:** Gifting is a case where the buyer is elsewhere, and the user location report shows those clicks convert. The data supports the broader option here.
 

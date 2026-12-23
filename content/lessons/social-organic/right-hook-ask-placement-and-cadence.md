@@ -82,9 +82,9 @@ The thresholds are starting points to tune against your own numbers. The princip
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Imre is a fractional HR consultant who helps independent restaurants with staffing and rotas. He posts four times a week on LinkedIn, has 4,100 followers, and has asked for a newsletter signup once in the past three months.
+*Hypothetical business; numbers are illustrative.* Imre advises independent wedding photographers on contracts and pricing. He posts four times a week on LinkedIn, has 4,100 followers, and has asked for a newsletter signup once in the past three months.
 
-He starts with one ask a week, placed in the final lines of a post about writing a fair split-shift policy. The offer is a monthly rota template by email. Impressions: 3,000. Signups in 48 hours: 21, a rate of 0.7%. Unfollows that day: 2, against a normal 1 or 2.
+He starts with one ask a week, placed in the final lines of a post about writing a fair rescheduling clause. The offer is a monthly contract-clause template by email. Impressions: 3,000. Signups in 48 hours: 21, a rate of 0.7%. Unfollows that day: 2, against a normal 1 or 2.
 
 Weeks two to four produce 0.6%, 0.8% and 0.7%. The four-ask average is 0.7%, so his line is about 0.56%. He moves to two asks a week: one inside a post, one as a reply to commenters who describe a rota problem.
 
@@ -104,25 +104,25 @@ Count the asks in your last 20 posts. Then write one three-part ask for your own
 ## Quiz
 
 ### Q1. A commenter on your post writes that she has the exact problem your free guide solves. Which placement fits best?
-- [ ] Edit the post to add the link at the top
 - [x] Reply to her comment with a short note on the guide and how to get it
+- [ ] Edit the post to add the link at the top, so that every reader sees it first
 - [ ] Wait and mention the guide in next month's post
 - [ ] Add the link to your profile and say nothing
 
 **Why:** She has signalled interest publicly, so a direct reply reaches the right person at the right moment, and other readers with the same problem see it too.
 
 ### Q2. You ask three times a week. Signup rate per ask has dropped to half your earlier average for the last three asks, and unfollows on ask days have doubled. What should you do?
-- [ ] Keep going, because total signups are still rising a little
+- [ ] Keep going, because total signups are still rising a little even though each ask earns less
 - [ ] Stop asking altogether for a few months
-- [ ] Add a fourth ask to make up the lost signups
 - [x] Drop back by one ask a week and watch whether the rate and unfollows recover
+- [ ] Add a fourth ask to make up the lost signups
 
 **Why:** Both the return and the cost signals have crossed their lines. The rule calls for a measured step back, not for abandoning asks or pushing harder.
 
 ### Q3. A founder posts five helpful posts a week and has not mentioned her newsletter in six months because she follows a strict rule of many value posts per ask. What is the most accurate diagnosis?
-- [x] She is far below what her audience would accept and has no data to know it, so she should start at one ask a week and measure
 - [ ] She is applying the jab and right hook idea exactly as intended
+- [x] She is asking far less than her audience would accept, and has no data to show it
 - [ ] Her audience would unfollow if she asked
 - [ ] She should move the newsletter link to the first comment of every post without testing
 
-**Why:** The baseline requires a clear ask after giving value. Without any asks there is no signup rate to read, so the first step is a modest, measured cadence.
+**Why:** The baseline requires a clear ask after giving value. Without any asks there is no signup rate to read, so the first step is a modest, measured cadence, starting at one ask a week.

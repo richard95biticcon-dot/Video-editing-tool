@@ -28,7 +28,7 @@ In *Tested Advertising Methods*, John Caples sorts effective headlines by what h
 - **News** headlines, which announce something new, came second.
 - **Curiosity** headlines came third, and he warned that curiosity by itself was rarely enough. It worked when it was attached to a benefit or to news.
 
-He also pointed out what the losing headlines had in common: they were clever, vague or about the advertiser, and gave the reader no reason to keep going.
+He also lists a fourth quality, a quick and easy way to get the result, which this scorecard treats as part of self-interest. And he was hard on headlines that were merely clever or that meant nothing until the copy was read: they gave the reader no reason to keep going.
 
 ## The Upgrade
 
@@ -36,7 +36,7 @@ A ranking is hard to use at a desk with twelve draft headlines. A scorecard is n
 
 **First, give each quality a score with fixed anchors**, so two people scoring the same line reach about the same number.
 
-**Second, add a fourth line: believability.** Caples's readers met far fewer promises in a day than yours do. Your reader has been burned by headlines that promised and did not deliver, and discounts anything that sounds like those. A headline can be full of self-interest and still fail because nobody credits it.
+**Second, give believability its own line.** A promise that sounds too good to be true was a risk in any era, but Caples's readers met far fewer promises in a day than yours do. Your reader has been burned by headlines that promised and did not deliver, and discounts anything that sounds like those. A headline can be full of self-interest and still fail because nobody credits it.
 
 ### The scorecard
 

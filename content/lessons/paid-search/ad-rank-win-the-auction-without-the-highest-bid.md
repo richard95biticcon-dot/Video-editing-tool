@@ -24,7 +24,7 @@ The search auction is not won by the biggest wallet. Each ad gets a score, calle
 
 Hal Varian, Google's chief economist for many years, explained the logic of the auction in a way that still holds.
 
-**Position comes from bid combined with quality.** The system estimates how likely your ad is to be clicked and how relevant and useful the ad and its landing page are, and combines that with your maximum bid. Ads are ordered by the result, not by bid alone.
+**Position comes from bid combined with quality.** The system estimates how likely your ad is to be clicked and how relevant and useful the ad and its landing page (the page a click leads to) are, and combines that with your maximum bid. Ads are ordered by the result, not by bid alone.
 
 **You pay what it takes to beat the advertiser below you.** Your maximum bid is a ceiling. The actual price depends on the Ad Rank of the next ad down and on your own quality.
 
@@ -32,15 +32,15 @@ A simplified classroom model makes this concrete. Treat quality as one number an
 
 | Advertiser | Max bid | Quality | Ad Rank | Position | Pays about |
 | --- | --- | --- | --- | --- | --- |
-| A | $4.00 | 9 | 36 | 1 | 30 / 9 = $3.34 |
-| B | $6.00 | 5 | 30 | 2 | 24 / 5 = $4.81 |
+| A | $4.00 | 9 | 36 | 1 | 30 / 9 = $3.33 |
+| B | $6.00 | 5 | 30 | 2 | 24 / 5 = $4.80 |
 | C | $8.00 | 3 | 24 | 3 | The minimum needed to show |
 
 A bids half of what C bids, appears first and pays less per click than B below it. That is the case for working on quality.
 
 ## The Upgrade
 
-The baseline tells you quality matters. It does not tell you what to do on Monday, and it describes an auction that has since become far more granular.
+Knowing that quality matters is not yet a plan for Monday, and the auction Varian described has since become far more granular.
 
 ### The cheaper-click checklist
 
@@ -49,7 +49,7 @@ Work down this list in order. Each step costs you more than the one before, so y
 | Order | Lever | What to check | What it costs you |
 | --- | --- | --- | --- |
 | 1 | Relevance and expected click rate | Does the ad say back what the person searched for, and give a reason to pick you? Are unrelated keywords sharing one generic ad? | An hour of rewriting and regrouping |
-| 2 | Assets | Are sitelinks, callouts and, where they fit, call and location assets in place? The expected impact of assets is part of Ad Rank. | An hour of setup |
+| 2 | Assets | Assets are extras that can show with an ad: sitelinks (additional links), callouts (short phrases), a phone number, an address. Are the ones that fit in place? Their expected impact is part of Ad Rank. | An hour of setup |
 | 3 | Landing page | Does the page continue the ad's promise, load quickly on a phone and make the next action obvious? | Days of design or development |
 | 4 | Bid | Only now: is the bid simply too low for a click you can afford? | Money on every click, permanently |
 
@@ -73,15 +73,15 @@ The table above shows one auction. In practice Ad Rank is recalculated for every
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ironbark Movers is a removals company in one city. Its average cost per click has crept up to $9.40, and the owner is about to raise bids because competitors seem to outrank him.
+*Hypothetical business; numbers are illustrative.* Ironbark Locksmiths covers one city. Its average cost per click has crept up to $9.40, and the owner is about to raise bids because competitors seem to outrank him.
 
-He runs the checklist first. One ad group holds "piano movers", "office relocation" and "house movers near me", all served by a single ad headed "Ironbark Movers - Call Today". That fails lever 1: nobody searching for a piano mover sees the word piano. He splits the group into three, each with headlines that name the service and a specific reason to choose Ironbark, such as fixed quotes and padded piano crates.
+He runs the checklist first. One ad group holds "car key replacement", "commercial lock installation" and "locksmith near me", all served by a single ad headed "Ironbark Locksmiths - Call Today". That fails lever 1: nobody searching for a car key sees the words car key. He splits the group into three, each with headlines that name the service and a specific reason to choose Ironbark, such as a fixed call-out price and car keys cut at the roadside.
 
-Lever 2: no assets at all. He adds sitelinks for quotes, packing, storage and reviews, plus callouts and a call asset.
+Lever 2: no assets at all. He adds sitelinks for prices, car keys, lock upgrades and reviews, plus callouts and a call asset.
 
-Lever 3: every ad lands on the home page. He points each group at its service page for now and puts a quote form at the top.
+Lever 3: every ad lands on the home page. He points each group at its service page for now and puts the phone number and a quote form at the top.
 
-Segmenting the data shows something the average hid: house moving clicks cost $6, while piano clicks cost $17 with a large share of impressions lost to rank. A month later the piano group's lost-to-rank share has fallen and its cost per click has dropped, with no bid change. The bids stay where they were.
+Segmenting the data shows something the average hid: general locksmith clicks cost $6, while car key clicks cost $17 with a large share of impressions lost to rank. A month later the car key group's lost-to-rank share has fallen and its cost per click has dropped, with no bid change. The bids stay where they were.
 
 ## Common Mistakes
 
@@ -105,14 +105,14 @@ Pick your single most expensive keyword. Write down its ad headline, how many as
 
 ### Q2. Your clicks cost too much. Your ads are generic, you have no assets and your landing page is the home page. What should you do first?
 - [ ] Raise bids by a fifth so you appear above competitors
-- [ ] Redesign the whole website before touching the account
+- [ ] Redesign the whole website before touching anything in the ad account
 - [ ] Pause the campaign until competitors lower their bids
 - [x] Rewrite the ads so each one answers the searches in its group
 
 **Why:** Relevance and expected click rate come first on the checklist because they cost only time and improve rank while lowering price.
 
 ### Q3. Your account-wide average cost per click rose 15 percent this month. What is the soundest next step?
-- [x] Break the figure down by keyword, device and search term to see which auctions changed
+- [x] Break it down by keyword, device and search term
 - [ ] Assume competitors raised bids and match them
 - [ ] Look up average position to see how far you fell
 - [ ] Lower every bid in the account by 15 percent

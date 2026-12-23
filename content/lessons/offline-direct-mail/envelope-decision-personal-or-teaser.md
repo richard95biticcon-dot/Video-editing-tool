@@ -62,7 +62,7 @@ If either answer is yes, redesign the envelope.
 | Fair | Over the line |
 | --- | --- |
 | Plain envelope with a real person's name and address | Seals, eagles or wording that imitates a government office |
-| A real stamp, a handwriting-style font | "Final notice", "Invoice enclosed" or "Account statement" when there is none |
+| A real stamp, a typed or genuinely handwritten address | "Final notice", "Invoice enclosed" or "Account statement" when there is none |
 | A teaser that states a true offer and a true deadline | A window showing something made to look like a cheque or refund |
 | No logo on the outside | "Here is the article we discussed" from someone who has never spoken to them |
 
@@ -83,17 +83,17 @@ You cannot count opens in a mailbox. Split the list at random, give each envelop
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Heating services boilers in a mid-sized town and plans a 3,000-piece autumn mailing for annual service plans at $189. The owner intended to send everything in a plain white envelope.
+*Hypothetical business; numbers are illustrative.* Cinderford Gutter Care clears and repairs gutters in a mid-sized town and plans a 3,000-piece autumn mailing for annual clearing plans at $189. The owner intended to send everything in a plain white envelope.
 
 The file splits three ways:
 
-- **900 past customers.** Question 1 is a yes. They get the Northgate logo and the line "Your boiler service reminder, and this year's plan price held until 31 October." The price hold is real and the date is real.
-- **400 landlords and small offices.** Question 2 is a yes; a front desk sorts the post. The envelope carries the company name, the service manager's name as sender, the recipient's job title, and "Enclosed: boiler safety inspection schedule for rented properties." That is exactly what is inside.
-- **1,700 cold homeowners** in streets near existing customers. Plain envelope, return address reading "Dana Whitlock, 14 Mill Lane", a stamp. The letter opens: "I run Northgate Heating, and we service eleven boilers on your road."
+- **900 past customers.** Question 1 is a yes. They get the Cinderford logo and the line "Your autumn gutter-clearing reminder, and this year's plan price held until 31 October." The price hold is real and the date is real.
+- **400 landlords and small offices.** Question 2 is a yes; a front desk sorts the post. The envelope carries the company name, the service manager's name as sender, the recipient's job title, and "Enclosed: gutter and roofline inspection schedule for rented properties." That is exactly what is inside.
+- **1,700 cold homeowners** in streets near existing customers. Plain envelope, return address reading "Dana Whitlock, 14 Mill Lane", a stamp. The letter opens: "I run Cinderford Gutter Care, and we clear the gutters of eleven houses on your road."
 
-A designer suggests printing "IMPORTANT: gas safety notice" in red on the cold envelopes. It fails part (b) of the test, since nothing required the reader to open it, so it is dropped.
+A designer suggests printing "IMPORTANT: property maintenance notice" in red on the cold envelopes. It fails part (b) of the test, since nothing required the reader to open it, so it is dropped.
 
-Each segment carries its own code on the reply card and booking page, so Northgate can see which envelope earned its postage.
+Each segment carries its own code on the reply card and booking page, so Cinderford can see which envelope earned its postage.
 
 ## Common Mistakes
 

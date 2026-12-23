@@ -31,7 +31,7 @@ A rule is a past test result with the test details removed. Ogilvy's rules were 
 
 He was open about where these came from: readership research and the results of mail-order advertisers, who could count what each advertisement sold. He preferred that evidence to opinion, including his own.
 
-He also revised himself. In *Confessions* he held that humor does not sell. In *Ogilvy on Advertising*, published two decades later, he reported that newer research showed humor could sell and said he had changed his view. The rule moved because the evidence moved.
+He also revised himself. In *Confessions* he warned copywriters against trying to entertain. In *Ogilvy on Advertising*, published two decades later, he reported that newer research showed humor could now sell, and he revised his advice. The rule moved because the evidence moved.
 
 ## The Upgrade
 

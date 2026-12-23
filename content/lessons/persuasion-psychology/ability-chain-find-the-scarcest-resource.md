@@ -128,7 +128,7 @@ Pick one non-page action you ask of customers, such as replying with information
 
 ### Q3. After you rewrite a document request, completion rate is unchanged in the first two weeks but the median time to complete has fallen from nine days to four. What should you conclude?
 - [x] The change is reducing the cost of the action, so keep it and continue measuring
-- [ ] The change failed, because completion rate is the only measure that counts
+- [ ] The change failed, because completion rate is the only measure that counts and it has not moved in two weeks
 - [ ] The data is contradictory and should be discarded
 - [ ] You should add a deadline penalty to push the rate up
 

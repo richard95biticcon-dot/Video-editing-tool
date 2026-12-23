@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-The person recommending your product is putting their own name on it. If it works, they gain standing. If it fails, colleagues remember who pushed for it. That private calculation sits beside every return-on-investment figure you present, and a strong business case with an unanswered personal risk usually ends in a polite delay. Speak to both.
+The person recommending your product is putting their own name on it. If it works, they gain standing. If it fails, colleagues remember who pushed for it. That private calculation sits beside every payback figure you present, and a strong business case with an unanswered personal risk usually ends in a polite delay. Speak to both.
 
 ## The Baseline
 
@@ -40,7 +40,7 @@ Personal value differs by role. For each person in the buying center, fill in on
 | **Could lose** | What is exposed if it fails or disappoints, and who would notice? |
 | **Must convince** | Who do they have to win over, and what will that person ask? |
 
-The third column matters most for the champion. Their biggest personal risk is often not the product failing. It is walking into a meeting and being unable to answer the finance lead's question.
+The third column matters most for the **champion**, the person inside the account who argues for your product. Their biggest personal risk is often not the product failing. It is walking into a meeting and being unable to answer the finance lead's question.
 
 ### 2. The three-part message
 
@@ -124,7 +124,7 @@ Pick the role that most often champions your product. Write its stake map row, t
 ### Q1. A champion likes your proposal but keeps postponing the internal presentation. Your business case is solid. What is the most useful thing to send?
 - [ ] A larger return-on-investment estimate
 - [x] Material that answers the questions her "must convince" person is likely to ask
-- [ ] A reminder that competitors are moving faster
+- [ ] A reminder that competitors are moving faster and that her company risks falling behind them
 - [ ] A time-limited discount
 
 **Why:** Delay with a sound business case usually signals personal exposure: she is not confident she can defend it. Equipping her for that conversation lowers the real risk.
@@ -139,7 +139,7 @@ Pick the role that most often champions your product. Write its stake map row, t
 
 ### Q3. A colleague drafts this line for an email: "Managers who ignored this problem did not keep their jobs for long." What should you do with it?
 - [x] Replace it with a verifiable way to reduce the buyer's risk, such as a phased start or a reference
-- [ ] Keep it, because fear of blame is a real motivator
+- [ ] Keep it, because fear of blame is a real motivator and the research says personal risk drives decisions
 - [ ] Keep it but add a statistic to make it more credible
 - [ ] Move it to the subject line so more people see it
 

@@ -117,10 +117,10 @@ Pick the strongest theme from your most recent piece of research. Fill in the fi
 ## Quiz
 
 ### Q1. A report states: "11 of 15 customers mentioned that they value good support." What is it missing to count as an insight?
-- [ ] A larger sample
+- [ ] A larger sample, so the count can be reported as a percentage
 - [ ] A more memorable phrasing
 - [ ] A direct quotation from a customer
-- [x] An underlying reason and a specific change to target, message, offer or channel
+- [x] An underlying reason and a specific change it implies
 
 **Why:** It has an observation and a count, but explains nothing and implies no change, so it fails the so-what test and stays a finding.
 

@@ -82,7 +82,7 @@ Tracked at each review, it tells you whether the account is getting cleaner or w
 
 *Hypothetical business; numbers are illustrative.* Kettle and Crank sells refurbished espresso machines online. Target cost per acquisition is $45. Over 90 days its Search campaigns spent $18,000, of which $13,500 appears in the search terms report: a visible share of 75%. The account's conversion rate is 2.1%.
 
-**Rule A** flags two one-word fragments: "rental" ($210, no conversions) and "parts" ($280, no conversions). The store offers neither. Member terms confirm it, and both go on the shared negative list.
+**Rule A** flags five one-word fragments. Two are simple: "rental" ($210, no conversions) and "parts" ($280, no conversions). The store offers neither, member terms confirm it, and both go on the shared negative list. The other three, "user", "pdf" and "instruction", turn up only beside one other word, which rule B catches.
 
 **Rule B** flags "manual": $1,250 spent, 9 conversions, about $139 each. Negating the word looks tempting. The two-word table says otherwise:
 
@@ -114,7 +114,7 @@ Export the last 60 days of search terms from your largest campaign. Build only t
 ## Quiz
 
 ### Q1. Your target cost per acquisition is $60. The fragment "cheap" has spent $70 with no conversions over 90 days. What should you do?
-- [ ] Add it as a negative across the account
+- [ ] Add it as a negative across the account, since it has spent more than the target
 - [ ] Lower bids on every keyword that matched it
 - [ ] Build a landing page for bargain hunters
 - [x] Leave it and review again once more data has accumulated
@@ -132,7 +132,7 @@ Export the last 60 days of search terms from your largest campaign. Build only t
 ### Q3. Your visible share has dropped from 80% to 55% since you widened match types. What does that mean for your audit?
 - [ ] The audit is now more reliable because there are fewer terms to review
 - [ ] Wasted spend has fallen by the same proportion
-- [x] The audit now covers less of your spend, so treat visible terms as a sample and review more often
+- [x] It covers less of your spend, so treat visible terms as a sample
 - [ ] The search terms export is broken and should be re-run
 
 **Why:** A lower visible share means more spend goes to terms you cannot inspect. Patterns found in the visible sample, applied as negatives, are the main way to reach the hidden portion.

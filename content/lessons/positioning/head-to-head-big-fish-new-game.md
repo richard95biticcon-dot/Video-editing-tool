@@ -28,7 +28,7 @@ April Dunford's *Obviously Awesome* describes three ways to position inside a ma
 - **Big fish, small pond.** You aim to dominate a well-defined subsegment of an existing category, serving buyers whose needs the overall leader does not meet. Buyers still understand the category; you add who it is for and why that group needs something different.
 - **Create a new game.** You define a new category because no existing one lets your strengths show. You get to set the criteria, but you carry the work of teaching buyers what the category is and why it matters.
 
-Her guidance is that the first suits a category with no settled leader or a company with the strength to unseat one, the second is the usual route for smaller companies, and the third is the hardest and slowest.
+Her guidance is that the first suits a company that already leads or a category with no settled leader, that winning a subsegment is far easier than taking on an established leader directly, and that the third is the most difficult because buyers must first be taught the category.
 
 ## The Upgrade
 

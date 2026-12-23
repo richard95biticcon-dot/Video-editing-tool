@@ -11,7 +11,7 @@ objectives:
   - "Score each term from one to five using evidence anchors instead of opinion"
   - "Confirm or overturn the diagnosis with the metric each weak term tends to produce"
 builds_on:
-  - "Gary Bencivenga — Marketing Bullets: the persuasion equation of urgent problem, unique promise, unquestionable proof and user-friendly proposition"
+  - "Gary Bencivenga — his persuasion equation: urgent problem, unique promise, unquestionable proof and user-friendly proposition"
 tags: ["gary-bencivenga", "persuasion-equation", "campaign-diagnosis", "funnel-metrics", "proof"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Four things have to be true for someone to buy: they have a problem they want so
 
 ## The Baseline
 
-Gary Bencivenga, one of the most respected direct-response copywriters of the late twentieth century, summed up persuasion in his *Marketing Bullets* as an equation with four terms:
+Gary Bencivenga, one of the most respected direct-response copywriters of the late twentieth century, summed up persuasion in his teaching as an equation with four terms:
 
 - an **urgent problem**: something the prospect already feels and wants dealt with;
 - a **unique promise**: a benefit this product offers that the alternatives do not;

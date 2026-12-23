@@ -76,7 +76,7 @@ Tag every lead with the event that preceded it, or "none". Compare conversion an
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spokewright sells inventory software to independent bike shops. Demos go well. Owners agree their spreadsheet is a mess, then stay with it. The incumbent routine: Monday morning (cue), the owner updates the spreadsheet by walking the shelves (routine), and feels in control of the stock (reward).
+*Hypothetical business; numbers are illustrative.* Spokewright is a parts wholesaler that offers independent bike shops a managed restocking service: it tracks each shop's stock and sends reorders automatically. Sales visits go well. Owners agree their spreadsheet is a mess, then stay with it. The incumbent routine: Monday morning (cue), the owner updates the spreadsheet by walking the shelves (routine), and feels in control of the stock (reward).
 
 Reviewing 10 recent customers, the founder finds 7 bought within about two months of one of three events.
 
@@ -86,7 +86,7 @@ Reviewing 10 recent customers, the founder finds 7 bought within about two month
 | Second location | Moving stock between sites | Announcement on the shop's own page | From lease to about a month after opening | One count across two shops |
 | New till system | Linking sales to stock | Form answer: which till do you use, and since when | First month on the new till | Setting up stock while the till is new |
 
-The first message reads: a new team member starts soon, which usually means working out who counts and reorders stock all over again; here is how shops with one new hire set up shared counting in an afternoon, starting with importing your current spreadsheet.
+The first message reads: a new team member starts soon, which usually means working out who counts and reorders stock all over again; here is how shops with one new hire hand reordering to Spokewright in an afternoon, starting with sending over your current spreadsheet.
 
 Over the next two quarters Spokewright tags its leads. In this illustration, 9 of 30 window leads become customers against 6 of 80 others. The second-location window produces only two leads, so it stays on the map as a watch item rather than a campaign.
 

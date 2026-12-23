@@ -133,7 +133,7 @@ paper what that remedy would look like on the page.
 ### Q1. A specialist yarn shop stocks 400 colours. Its customers are experienced knitters who browse for pleasure and know exactly which fibre they want. What does the checklist suggest?
 - [ ] Cut to 50 colours to raise conversion
 - [ ] Add a mandatory quiz before showing products
-- [ ] Hide most colours behind a "show more" link
+- [ ] Hide most colours behind a "show more" link so the first screen looks like a small range
 - [x] Keep the range, since few overload conditions apply to these buyers
 
 **Why:** These buyers have clear preferences, enjoy browsing and can compare easily. Under those conditions variety is an attraction, not a burden.

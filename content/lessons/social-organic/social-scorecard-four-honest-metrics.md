@@ -69,13 +69,13 @@ The 25% band is a starting width. If nearly every metric moves every week, widen
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Quayside makes appointment software for dental practices. Its one in-house marketer, Noor, posts on LinkedIn from the founder's profile and has been reporting follower growth, which the leadership team finds unconvincing.
+*Hypothetical business; numbers are illustrative.* Quayside makes quoting software for independent print shops. Its one in-house marketer, Noor, posts on LinkedIn from the founder's profile and has been reporting follower growth, which the leadership team finds unconvincing.
 
 This week: 42,000 impressions, 189 comments, 38 reposts and 71 sends, 610 reactions and 205 saves, and 9 demo requests naming LinkedIn.
 
 | Metric | 8-week median | This week | Moved? | Decision |
 | --- | --- | --- | --- | --- |
-| Conversation | 3.1 | 4.5 | Up 45% | Repeat: the post asking practice managers how they handle no-shows drove most comments. Run a follow-up using their answers. |
+| Conversation | 3.1 | 4.5 | Up 45% | Repeat: the post asking shop owners how they handle rush orders drove most comments. Run a follow-up using their answers. |
 | Amplification | 2.4 | 2.6 | No | None |
 | Applause | 19.0 | 19.4 | No | None |
 | Economic value | 0.38 | 0.21 | Down 45% | Fix: no post this week pointed to the demo page. Add one clear ask next week. |
@@ -98,7 +98,7 @@ Open your platform analytics and export or copy the last eight weeks. In a sprea
 
 ### Q1. Your impressions doubled this week because one post reached many non-followers, and total likes rose by 30%. What does the applause rate show?
 - [ ] It rose, because likes went up
-- [ ] It cannot be calculated when non-followers are involved
+- [ ] It cannot be calculated in a week when most of the reach came from non-followers
 - [x] It fell, because reactions grew far more slowly than impressions
 - [ ] It stayed the same, because rates ignore reach
 
@@ -106,9 +106,9 @@ Open your platform analytics and export or copy the last eight weeks. In a sprea
 
 ### Q2. Amplification has sat inside its band for six weeks while conversation dropped 40% below its median this week. What does the review rule ask for?
 - [ ] A decision for all four metrics, to be thorough
-- [x] One decision for conversation, after checking which posts caused the drop, and none for amplification
+- [x] One decision, for conversation, after checking which posts caused the drop
 - [ ] No decisions until the trend lasts a full quarter
-- [ ] A switch to industry benchmarks to see whether the drop is normal
+- [ ] A switch to industry benchmarks, to see whether a drop of that size is normal
 
 **Why:** Decisions attach only to metrics that moved outside the band, and they are made after looking at the posts responsible.
 

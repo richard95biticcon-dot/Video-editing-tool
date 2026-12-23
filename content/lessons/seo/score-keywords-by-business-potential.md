@@ -38,7 +38,7 @@ Each idea leaves a gap the other does not fill. Business potential tells you a k
 | Factor | 0 | 1 | 2 | 3 |
 | --- | --- | --- | --- | --- |
 | **Business potential** | No natural mention of the product | Product is a passing mention | Product helps, but is not required | Product is close to essential to the solution |
-| **Winnability** | — | Strong, current, well-matched pages from big sites | Two weakness signals on the results page | Three or more weakness signals |
+| **Winnability** | — | No weakness signal or only one: mostly strong, current, well-matched pages from big sites | Two weakness signals on the results page | Three or more weakness signals |
 | **Click potential** | — | The results page answers the query itself, or ads and features bury ordinary results | Some features, but a click is still needed for the full answer | Ordinary results are visible early and the query needs a page |
 
 The weakness signals are the ones from "Win the Long Tail First": forum threads, thin or outdated pages, sites no stronger than yours, and mismatched intent. The business potential scale follows Ahrefs; the other two scales and the formula are this lesson's extension.
@@ -75,7 +75,7 @@ Keyword | Volume | BP (0-3) | Win (1-3) | Click (1-3) | Priority | Sessions | Co
 | dog grooming software | 900 | 3 | 1 | 2 | 6 |
 | what is hand stripping a dog | 4,400 | 1 | 2 | 1 | 2 |
 
-Sorted by volume, the list would run almost exactly in reverse, with the definition post first. The formula puts the 90-search alternatives page on top: every searcher is choosing a booking tool, the results are a forum thread and two thin listicles, and nothing answers the query on the results page itself. "Dog grooming software" has perfect fit but scores 6 because review sites and incumbents hold the page; it goes on the list to re-test later.
+Sorted by volume, the list would run almost exactly in reverse, with the definition post first. The formula puts the 90-search alternatives page on top: every searcher is choosing a booking tool, the results are a forum thread and two thin listicles on blogs no bigger than Kennelbook's, and nothing answers the query on the results page itself. "Dog grooming software" has perfect fit but scores 6 because review sites and incumbents hold the page; it goes on the list to re-test later.
 
 Kennelbook already had the hand-stripping post live, so the proof sheet can compare. After 90 days:
 
@@ -101,7 +101,7 @@ Take ten keywords from your current list. Score business potential for all ten f
 ## Quiz
 
 ### Q1. A keyword has enormous volume and soft results, but the only way to mention your product would be an unrelated plug at the end. Using the formula, what is its priority?
-- [ ] High, because volume and winnability outweigh fit
+- [ ] High, because enormous volume and soft results together outweigh a weak product fit
 - [ ] Medium, because two of three factors are strong
 - [x] Zero or near zero, because business potential multiplies everything else
 - [ ] Unknown until the article is published
@@ -117,8 +117,8 @@ Take ten keywords from your current list. Score business potential for all ten f
 **Why:** Judged by conversions per article, the comparison page produced four times the sign-ups from a fraction of the visits, which is the outcome the business needs.
 
 ### Q3. "Best [your category] software" scores 3 for business potential, but the results page is held by large review sites and incumbents with current, well-matched pages. What is the sensible decision?
-- [x] Score winnability 1, keep it on the list, and re-test after narrower pages on the topic have ranked
-- [ ] Make it the first article because fit is perfect
+- [x] Score winnability 1, keep it on the list and re-test later
+- [ ] Make it the first article, because a perfect product fit outweighs everything else
 - [ ] Delete it from the list permanently
 - [ ] Raise its business potential score to compensate
 

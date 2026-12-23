@@ -63,7 +63,7 @@ Two honest limits. First, the stages leak: some people follow straight from the 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Greta runs Northgate Payroll Advisory, a one-person consultancy helping independent restaurants fix payroll errors. She posts on LinkedIn four times a week. Followers have sat near 6,400 for three months, and her plan was to move to daily posting.
+*Hypothetical business; numbers are illustrative.* Greta runs Northgate Payroll Advisory, a one-person consultancy helping small haulage firms fix payroll errors. She posts on LinkedIn four times a week. Followers have sat near 6,400 for three months, and her plan was to move to daily posting.
 
 She runs the numbers first:
 
@@ -76,9 +76,9 @@ She runs the numbers first:
 
 Reach is steady. The collapse is at stage 3: people still visit, and fewer than half as many follow. Daily posting would send more visitors into the same leak.
 
-Greta looks for what changed at the profile. Ten weeks ago she replaced her headline, which named restaurant owners and payroll mistakes, with a job title and a list of certifications, and she unpinned a post that walked through a tip-pooling error. She restores a headline that names the audience and the result, re-pins the tip-pooling post, and changes nothing else for four weeks.
+Greta looks for what changed at the profile. Ten weeks ago she replaced her headline, which named haulage owners and payroll mistakes, with a job title and a list of certifications, and she unpinned a post that walked through a driver overtime error. She restores a headline that names the audience and the result, re-pins the overtime post, and changes nothing else for four weeks.
 
-At the next reading, follows per 100 visits is back to 19. The new lowest ratio is visits per 1,000 impressions, so her next four-week block goes to the follow promise, not the profile.
+At the next reading, follows per 100 visits is back to 21, a ratio of 0.95. Visits per 1,000 impressions has slipped to 8, a ratio of 0.80 and now the lowest, so her next four-week block goes to the follow promise, not the profile.
 
 ## Common Mistakes
 
@@ -95,7 +95,7 @@ Open a spreadsheet and build the four-row table from the worked example with you
 ## Quiz
 
 ### Q1. Your impressions per post are steady, but visits per 1,000 impressions have halved since you started mixing in posts about unrelated personal topics. What should you change first?
-- [ ] Rewrite the bio and replace the pinned post
+- [ ] Rewrite the bio and replace the pinned post with a newer one
 - [x] Tighten the posts back toward the follow promise
 - [ ] Post twice as often to bring in more impressions
 - [ ] Add a newsletter link to every post
@@ -104,7 +104,7 @@ Open a spreadsheet and build the four-row table from the worked example with you
 
 ### Q2. All four ratios come out between 0.95 and 1.05, yet follower growth is flat. What does the reading rule say?
 - [x] Treat reach as the constraint and work on distribution and openers
-- [ ] Rebuild the profile, since it is the cheapest thing to change
+- [ ] Rebuild the profile first, since it is the cheapest of the four stages to change
 - [ ] Conclude the analytics are wrong and ignore them
 - [ ] Change all four stages a little at the same time
 

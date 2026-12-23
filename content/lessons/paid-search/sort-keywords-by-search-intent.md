@@ -79,7 +79,7 @@ Sorting by words is quick. "Buy pottery wheel" and "tabletop pottery wheel price
 
 Then come the unclear ones. The owner expected "pottery wheel" to be the prize keyword. The results page shows shopping results at the top and several retailers advertising, so it is transactional and stays. But "pottery classes" looked promising too, on the theory that students buy wheels. The page is a map of local studios. Those searchers want a room and a teacher this weekend, not a delivery. Skip.
 
-"Pottery wheel for kids" surprised in the other direction. The page is filled with toy-grade products at a fraction of Kiln & Clay's price. The intent is transactional, but for a product the store does not sell. Skip, and note it as a negative keyword.
+"Pottery wheel for kids" surprised in the other direction. The page is filled with toy-grade products at a fraction of Kiln & Clay's price. The intent is transactional, but for a product the store does not sell. Skip, and note it as a negative keyword: a word you tell the platform never to show your ads for.
 
 Final plan: 11 transactional keywords at full bid, 6 investigation keywords at roughly 60 percent of that bid pointing to a "which wheel for which potter" comparison page, and 23 keywords left out. The budget now concentrates on 17 searches instead of thinning across 40.
 
@@ -99,15 +99,15 @@ Take your ten highest-spend keywords, or your ten best candidates if you have no
 
 ### Q1. You sell accounting software. The keyword "invoice template" has high volume, and the results page shows free downloadable templates, an answer box and almost no ads. What is the sound decision?
 - [ ] Bid at full price, because people who invoice need accounting software
-- [x] Skip it for now or bid low to a free template with an email offer, because the page shows informational intent
+- [x] Skip it, or bid low to a free template with an email offer
 - [ ] Bid on it with exact match so only serious buyers see the ad
 - [ ] Classify it as transactional because "template" implies a download
 
 **Why:** The results page shows searchers want a free document, not software. A low bid to a matching free resource can work; a full bid to a sales page pays for the wrong task.
 
 ### Q2. The words of a keyword suggest a buyer, but the results page is dominated by how-to videos and reference articles. Which signal should set your bid?
-- [x] The results page, because it reflects how most searchers actually mean the query
-- [ ] The words, because the advertiser knows the product best
+- [x] The results page, since it shows how most searchers mean the query
+- [ ] The words, because the advertiser knows the product better than the engine does
 - [ ] Neither; bid the average of the two classes
 - [ ] The keyword tool's suggested bid
 

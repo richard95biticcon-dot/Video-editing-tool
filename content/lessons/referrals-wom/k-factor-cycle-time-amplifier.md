@@ -127,6 +127,6 @@ Pick last month's sign-up cohort and fill in this line: share rate, invites per 
 - [ ] Cycle time is irrelevant because K is below 1
 - [ ] The amplification factor is 4
 - [ ] You should stop measuring K until it exceeds 1
-- [x] Most of the amplification arrives after the window closes, so shortening the cycle moves up the priority list
+- [x] Three cycles take 180 days, twice the window, so shortening the cycle moves to the top of the list
 
-**Why:** Roughly three cycles are needed to collect most of the amplification, and 180 days is far outside a 90-day window.
+**Why:** Roughly three cycles are needed to collect most of the amplification. Only one full cycle fits inside 90 days, so half of the extra users arrive after the window, and the rule puts cycle time first in that case.

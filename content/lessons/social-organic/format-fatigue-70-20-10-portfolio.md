@@ -65,7 +65,7 @@ Fix the shares when you plan the month, not post by post. Experiments are the fi
 When a platform launches a feature, take the test out of the 10%, never the 70%.
 
 1. Write the success rule first: "adopt if the median of four posts beats my account median on engagement per impression."
-2. Publish four posts using the feature over two to three weeks, on topics that normally perform at your median.
+2. Publish four posts using the feature from your experiment slots, on topics that normally perform at your median. At two experiment slots a month that takes two months; do not borrow proven slots to go faster.
 3. Compare. If it wins, move it into the 20% for a month. If not, drop it and note the date so you can retry later.
 
 Do not assume a new feature gets extra distribution unless the platform has said so publicly.
@@ -83,7 +83,7 @@ Do not assume a new feature gets extra distribution unless the platform has said
 
 *Hypothetical business; numbers are illustrative.* Kiln Street Studio teaches pottery classes and posts on Instagram five times a week. For a year, its "five mistakes" carousels drove most new followers and class enquiries. Lately they feel flat, though nothing has obviously failed.
 
-Owner Mateus tags 90 days of posts. The account median is 4.0 engagements per 100 impressions.
+Owner Anselm tags 90 days of posts. The account median is 4.0 engagements per 100 impressions.
 
 | Format | Ratio three readings ago | Two ago | Latest |
 | --- | --- | --- | --- |
@@ -91,11 +91,11 @@ Owner Mateus tags 90 days of posts. The account median is 4.0 engagements per 10
 | Before-and-after glaze photo | 1.2 | 1.25 | 1.2 |
 | Student spotlight | 0.9 | 0.85 | 0.9 |
 
-The carousel has fallen three times running and is close to average. Several nearby studios now post near-identical "mistakes" slides. The glaze photos are steady.
+The carousel stood at 1.8 before these readings, so it has fallen three times running and is close to average. Several nearby studios now post near-identical "mistakes" slides. The glaze photos are steady. Student spotlights sit below the median, so they leave the proven group.
 
-His next month has 20 slots. The 14 proven slots go mostly to glaze photos, with a reduced number of carousels. The 4 variations keep the carousel's teaching content and change one thing each: a cover showing a cracked pot instead of a text title, a three-slide version, a question as the opener, a single mistake explained in depth. The 2 experiments are a time-lapse photo sequence of one piece from clay to kiln, and a test of a newly released collaborative-post feature with a local florist, each with a written success rule.
+His next month has 20 slots. The 14 proven slots go mostly to glaze photos, with a reduced number of carousels. The 4 variations keep the carousel's teaching content and change one thing each: a cover showing a cracked pot instead of a text title, a three-slide version, a question as the opener, a single mistake explained in depth. The 2 experiments are a time-lapse photo sequence of one piece from clay to kiln, and the first of four test posts using a newly released collaborative-post feature with a local florist, each with a written success rule.
 
-At review, the single-mistake deep dive has beaten the median twice and moves into the proven group. The collaborative post missed its rule and is dropped for now.
+He keeps the same split the following month. At the second review, the single-mistake deep dive has beaten the median twice and moves into the proven group. The collaborative-post test has two of its four posts in, so its verdict waits.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ List your last 15 posts with format, impressions and engagements. Compute engage
 
 ## Quiz
 
-### Q1. Your best-performing format has a ratio of 1.7, 1.4 and 1.2 over its last three readings. It still beats your median. What should you do?
+### Q1. Your best-performing format has a ratio of 1.7, 1.4 and 1.2 over its last three readings, down from 1.9 before them. It still beats your median. What should you do?
 - [ ] Nothing, because it is still above 1.0
 - [ ] Drop the format immediately and replace it with experiments
 - [x] Treat it as wearing and shift some of its slots into one-change variations

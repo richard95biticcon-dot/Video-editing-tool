@@ -81,22 +81,22 @@ The reasoning: a keyword that cannot gather around 30 clicks in a month will not
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pawbook sells appointment software to independent dog groomers at $49 a month. The founder's seeds were "pet grooming software", "grooming salon management system" and "grooming CRM". The tool returned 300 related terms, most with estimated clicks above the $4.20 break-even.
+*Hypothetical business; numbers are illustrative.* Hushboard sells acoustic wall-panel kits online to people who work from home, at about $280 a kit. The founder's seeds were "acoustic treatment panels", "sound absorption panels" and "studio acoustic foam". The tool returned 300 related terms, most with estimated click costs above the $4.20 break-even.
 
-The harvest tells a different story. On twelve demo calls, nobody said "management system". They said:
+The harvest tells a different story. In twelve pre-sale chats, nobody said "acoustic treatment". They said:
 
-- "I need something to stop no-shows"
-- "an app for booking dog grooming appointments"
-- "text reminders for my grooming clients"
-- "I'm still using a paper diary"
+- "my office echoes on video calls"
+- "panels to stop echo in a room"
+- "something to make my spare room less echoey"
+- "I just hung a blanket on the wall"
 
-Reviews of a competitor repeat one phrase: "online booking for groomers".
+Reviews of a competitor repeat one phrase: "echo panels for home office".
 
-Scored: "dog grooming booking app" gets intent 2, volume 2, affordability 2. "Appointment reminder texts for groomers" gets 2, 1, 2. "Grooming salon management system" gets 2, 1, 0, because the estimated click cost is above break-even, so it is removed despite sounding like the perfect fit. "How to reduce no-shows grooming" scores 0 on intent and goes to the blog list.
+Scored: "panels to stop echo in room" gets intent 2, volume 2, affordability 2. "Echo panels for home office" gets 2, 1, 2. "Acoustic treatment panels" gets 2, 1, 0, because the estimated click cost is above break-even, so it is removed despite sounding like the perfect fit. "How to reduce echo in a room" scores 0 on intent and goes to the blog list.
 
 Budget is $900 a month and Tier 1 clicks are estimated around $3. Launch cap: 900 / (3 x 30) = 10. Tier 1 has 13 keywords, so 10 launch and 3 wait.
 
-The harvest also changes the ad. The headline moves from "All-In-One Grooming Software" to language from the calls: "Stop No-Shows With Automatic Text Reminders."
+The harvest also changes the ad. The headline moves from "Professional Acoustic Treatment" to language from the chats: "Stop the Echo on Your Video Calls."
 
 ## Common Mistakes
 
@@ -114,8 +114,8 @@ Open your three most recent sales conversations or support threads and copy out 
 
 ### Q1. A candidate keyword scores 2 on intent, 2 on volume and 0 on affordability. What should you do with it?
 - [ ] Launch it, because a total of 4 is a decent score
-- [x] Remove it from the launch list, because a zero on affordability disqualifies it
-- [ ] Launch it at a high bid to win the volume
+- [x] Remove it, because a zero on affordability disqualifies it
+- [ ] Launch it at a high bid, because strong intent and volume justify the cost
 - [ ] Put it in Tier 1 and lower the bid to one cent
 
 **Why:** A keyword you cannot afford loses money on every click regardless of intent or volume, so a zero there overrides the total.
@@ -129,7 +129,7 @@ Open your three most recent sales conversations or support threads and copy out 
 **Why:** The cap is 600 / (2 x 30) = 10. Beyond that, each keyword receives too few clicks to show whether it works.
 
 ### Q3. Your tool suggests "enterprise resource scheduling platform" while customers on calls keep saying "staff rota app". Both have search volume. Which is the better seed, and why?
-- [x] The customer phrase, because it reflects the words buyers actually type when they feel the problem
+- [x] The customer phrase, because it is what buyers actually type
 - [ ] The tool phrase, because it sounds more professional
 - [ ] The tool phrase, because tools have more data than a few calls
 - [ ] Neither, because seeds should come only from competitor ads

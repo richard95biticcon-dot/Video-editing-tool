@@ -95,7 +95,7 @@ free, you get the findings in writing, and there is no obligation
 to go ahead.
 ```
 
-The last sentence answers the first fear by handing over the evidence and the decision. Read by five homeowners, the new version draws answers such as "someone who takes care of their place." Over the next mailing of 400 in this illustration, survey bookings rise from 11 to 19, and the defensive replies stop.
+The last sentence answers the first fear by handing over the evidence and the decision. Read by five homeowners, the new version draws answers such as "someone who takes care of their place." In this illustration, the next mailing of 400 brings 19 survey bookings against 11 from the previous mailing of the same size, and the defensive replies stop.
 
 ## Common Mistakes
 
@@ -127,7 +127,7 @@ Open your ten most recent reviews or call notes and highlight every phrase where
 **Why:** It affirms an identity through the buyer's own recorded action and extends it to the new step, instead of assigning an unevidenced label.
 
 ### Q3. In a five-person read, three people say your draft seems to think they are careless with money. What should you do?
-- [ ] Ship it, because strong reactions show the message is working
+- [ ] Ship it, because a strong reaction from readers shows the message is getting through
 - [x] Rewrite it, because the draft is implying an identity on the feared rung
 - [ ] Add a discount to soften the wording
 - [ ] Replace the readers with people who already bought

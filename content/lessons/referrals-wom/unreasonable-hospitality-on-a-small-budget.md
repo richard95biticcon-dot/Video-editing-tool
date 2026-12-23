@@ -97,7 +97,7 @@ Spend was £416 of the £600 available. The account credit, the most "sensible" 
 
 ## Common Mistakes
 
-- **Requiring approval.** Every sign-off step halves the number of gestures. Cap the cost and trust the team.
+- **Requiring approval.** Every sign-off step loses gestures, because the moment passes while someone waits. Cap the cost and trust the team.
 - **Sending generic gifts.** Branded merchandise sent to everyone is a mailing. The gesture must refer to something this customer said.
 - **Attaching an ask.** Keep requests for reviews and referrals in a separate conversation.
 - **Reserving gestures for big accounts.** Cues, not contract size, decide who gets one. Small customers talk too.

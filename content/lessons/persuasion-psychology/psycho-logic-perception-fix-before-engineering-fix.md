@@ -34,6 +34,7 @@ The book makes the case for looking in that space but offers less of a procedure
 
 ```text
 Complaint (customer's words): "..."
+
 Logical fix: [change the spec]              Cost: $___  Time: ___
 Perception fix 1 - Reduce uncertainty:     [what don't they know while it happens?]
 Perception fix 2 - Change the comparison:  [what are they measuring this against?]
@@ -78,7 +79,7 @@ If the rate falls sharply in the test group, you have saved the engineering budg
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Sofas makes sofas to order and sells them online. Delivery takes seven weeks. Of 400 orders last quarter, 72 generated a complaint or chase-up about the wait, a complaint rate of 18 percent, and 22 were cancelled before delivery.
+*Hypothetical business; numbers are illustrative.* Loomstead Sofas makes sofas to order and sells them online. Delivery takes seven weeks. Of 400 orders last quarter, 72 generated a complaint or chase-up about the wait, a complaint rate of 18 percent, and 22 were cancelled before delivery.
 
 **Logical fix:** add a second workshop shift to bring lead time down to four weeks. Cost: roughly $210,000 a year in wages and equipment, and three months to hire.
 
@@ -90,9 +91,9 @@ If the rate falls sharply in the test group, you have saved the engineering budg
 | Change the comparison | Product pages state "Made for you in seven weeks" beside the fabric and size options, placing it alongside other made-to-order goods and not alongside stock items |
 | Change what it means | At the upholstery stage, the customer receives a photo of their own sofa on the bench with the upholsterer's first name |
 
-**Disclosure rule:** every item is true and Fernhill would happily explain each one. An earlier idea, sending "your sofa is nearly ready" in week two to calm people down, is deleted because it is false.
+**Disclosure rule:** every item is true and Loomstead would happily explain each one. An earlier idea, sending "your sofa is nearly ready" in week two to calm people down, is deleted because it is false.
 
-**Test:** every fifth order placed over the next quarter gets the timeline and the bench photo, and each order is followed through its seven weeks to delivery. The setup costs about $3,000 in staff time. Suppose 5 of the 80 test orders generate a complaint about the wait (about 6 percent) against 58 of the other 320 (about 18 percent), with fewer cancellations. Fernhill rolls it out and revisits the second shift only if demand outgrows capacity. Had the test group stayed near 18 percent, the shift would be justified.
+**Test:** every fifth order placed over the next quarter gets the timeline and the bench photo, and each order is followed through its seven weeks to delivery. The setup costs about $3,000 in staff time. Suppose 5 of the 80 test orders generate a complaint about the wait (about 6 percent) against 58 of the other 320 (about 18 percent), with fewer cancellations. Loomstead rolls it out and revisits the second shift only if demand outgrows capacity. Had the test group stayed near 18 percent, the shift would be justified.
 
 ## Common Mistakes
 

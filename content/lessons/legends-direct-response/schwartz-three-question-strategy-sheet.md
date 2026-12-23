@@ -25,7 +25,7 @@ Before a word of the ad is written, three facts about the reader have already de
 In *Breakthrough Advertising*, Eugene Schwartz says the headline is not a matter of inspiration. It follows from three questions:
 
 1. **What mass desire drives this market?** (Covered in the previous lesson of this track, on choosing the dominant desire.)
-2. **How aware is the prospect?** Schwartz describes five states, from most to least aware: the prospect knows your product and wants it; knows the product but is not yet convinced; knows the kind of result they want but not that your product delivers it; feels a problem but knows no solution; or is unaware of both.
+2. **How aware is the prospect?** Schwartz describes five states, from most to least aware: the prospect knows your product and wants it; knows the product but is not yet convinced; knows the kind of result they want but not that your product delivers it; feels a problem but knows no solution; or is unaware of both. The short labels on the sheet below are the names later copywriters gave these states.
 3. **How sophisticated is the market?** That is, how many similar products and claims has it already been exposed to? A market new to a claim responds to a plain statement of it. A market that has heard the claim many times needs something more.
 
 ## The Upgrade

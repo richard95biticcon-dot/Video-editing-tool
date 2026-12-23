@@ -44,7 +44,7 @@ Writing with Jonah Peretti in *Harvard Business Review*, Watts described **big-s
 
 The following plan is my extension of that idea for a small business. It has three parts.
 
-**1. Choose one tightly connected group.** Recommendations work better when the listener has heard the name from more than one person, and that happens only when your early customers know each other. Score candidate groups from 0 to 2 on each line:
+**1. Choose one tightly connected group.** Recommendations tend to work better when the listener has heard the name from more than one person, and that happens only when your early customers know each other. Score candidate groups from 0 to 2 on each line:
 
 | Criterion | 0 | 2 |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Expected total customers = Seed / (1 - R)        (R below 1)
 Seed needed = Target x (1 - R)
 ```
 
-This is the amplification arithmetic from the lesson K-Factor and Cycle Time, turned around to answer a planning question: how many people must you start with? Then check **seed density**: seed divided by group size. If the seed is a tiny fraction of the group, seeded customers will not encounter each other, so narrow the group, for example from a whole profession to one workplace.
+This is the amplification arithmetic from the lesson K-Factor and Cycle Time: Treat Virality as an Amplifier, Not a Miracle, turned around to answer a planning question: how many people must you start with? Then check **seed density**: seed divided by group size. If the seed is a tiny fraction of the group, seeded customers will not encounter each other, so narrow the group, for example from a whole profession to one workplace.
 
 ## How to Apply It
 
@@ -83,7 +83,7 @@ She scores three groups instead. "Nurses nationally" scores 3: big, but stranger
 
 Her data: the last 200 customers each received a code to pass on, and 50 new customers used one. R = 50 / 200 = 0.25.
 
-Target: 600 customers in the network. Seed needed = 600 x (1 - 0.25) = 450. Density is 450 / 4,000, roughly 11% of the group, enough that most wards will have several wearers. She seeds through stalls at shift change, offering a first pair at a price that costs her about $9 in lost margin: 450 x $9 = $4,050, close to her budget.
+Target: 600 customers in the network. Seed needed = 600 x (1 - 0.25) = 450. Density is 450 / 4,000, roughly 11% of the group, enough that most wards will have several wearers. She seeds through stalls at shift change, offering a first pair at a price that costs her about $9 in lost margin: 450 x $9 = $4,050, just over her $4,000 budget.
 
 Six weeks later, the 450 seeded customers have brought in 144 more. R inside the cluster is 144 / 450 = 0.32, higher than her general rate, which is what density is supposed to do. The updated projection is 450 / (1 - 0.32), about 660 customers.
 

@@ -25,7 +25,7 @@ Tailoring a message means changing what you emphasise and where you start. It do
 
 In business-to-business marketing, the standard tool for tailoring is the **messaging matrix**. No single person owns it. You list audiences across the top, usually buyer roles or customer segments, and for each you write what they care about and the message that addresses it. The sound idea behind it is that an operations lead and a finance lead judge the same purchase by different measures.
 
-Eugene Schwartz's *Breakthrough Advertising* supplies the second idea. He argued that a message must begin from the prospect's current state of awareness, and he described a range of five states: people who are unaware of any problem, people who feel the problem but know of no solution, people who know solutions exist but not yours, people who know your product but are not convinced, and people who know it well and only need the offer. The less aware the reader, the earlier in the story you have to start.
+Eugene Schwartz's *Breakthrough Advertising* supplies the second idea. He argued that a message must begin from the prospect's current state of awareness, and he described a range of five states: people who are unaware of any problem, people who feel the problem but know of no solution, people who know the result they want but not that your product provides it, people who know your product but are not convinced, and people who know it well and only need the offer. The less aware the reader, the earlier in the story you have to start.
 
 ## The Upgrade
 

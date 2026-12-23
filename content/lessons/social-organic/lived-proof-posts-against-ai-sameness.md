@@ -111,13 +111,13 @@ Open your three most recent posts and mark each sentence that only you could hav
 ### Q1. A draft titled "7 tips for better client onboarding" is accurate and well organized but contains nothing from your own work. What is the best revision?
 - [x] Rebuild it around one onboarding you ran, with what you changed and why
 - [ ] Ask an AI tool to make the wording more distinctive
-- [ ] Add three more tips so it is more complete than competing posts
+- [ ] Add three more tips so that it is more complete than the competing posts on the topic
 - [ ] Publish it as it is, since accuracy is what matters
 
 **Why:** The post fails the lived-proof test, and no amount of polish or length fixes that. Substance from your own experience is the missing ingredient.
 
 ### Q2. Which use of an AI tool fits the division of labor in this lesson?
-- [ ] Asking it to pick this week's topics and write first drafts
+- [ ] Asking it to pick this week's topics and write the first drafts for you to edit afterwards
 - [ ] Asking it to supply a statistic to support your claim
 - [x] Giving it your rough draft and voice guide and asking it to cut the length
 - [ ] Asking it to write an opinion post on your behalf

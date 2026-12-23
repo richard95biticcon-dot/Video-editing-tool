@@ -134,7 +134,7 @@ Copy the snapshot template into a document and save it as your master. Then take
 
 ### Q1. Two days after a call you write in your notes: "She was worried about implementation complexity." How should this be treated?
 - [ ] As a verbatim quote for the Anxieties tag
-- [ ] As a headline candidate, since it summarizes the concern well
+- [ ] As a headline candidate, since it sums up the concern more clearly than she managed to herself
 - [ ] As unusable, so delete it
 - [x] As a paraphrase to mark (p), then replace with her exact words from the recording
 
@@ -151,7 +151,7 @@ Copy the snapshot template into a document and save it as your master. Then take
 ### Q3. After six snapshots, the Anxieties row is empty on four of them. What is the most useful conclusion?
 - [ ] These customers had no doubts before buying
 - [ ] The Anxieties tag should be dropped from the template
-- [x] Your interviews are not asking about hesitation, so add a question about what nearly stopped them
-- [ ] The snapshots were filled in too quickly
+- [x] Your interviews are not asking about hesitation, so add a question on it
+- [ ] The snapshots were filled in too quickly, so redo all six from the recordings on one synthesis day
 
 **Why:** A repeatedly empty fixed tag usually reflects a gap in the questions, not in the customers. The fixed format is what makes that gap visible.

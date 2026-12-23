@@ -134,7 +134,7 @@ Message five recent buyers with one question: "When you first started looking in
 
 ### Q3. Which interview question best produces a usable entry for the reported column?
 - [ ] "Which social platforms do you use most?"
-- [ ] "Would a recommendation from an expert influence you?"
+- [ ] "Would a recommendation from an expert in the field influence your choice?"
 - [x] "Once you decided to look into it, where did you first look?"
 - [ ] "Do you read our newsletter?"
 

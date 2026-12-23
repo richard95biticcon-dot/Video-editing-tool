@@ -83,7 +83,7 @@ Her brief:
 5. DEADLINE        February 10.
 ```
 
-Kill test: if most buyers finished the course, membership goes ahead. If most stalled early, a weekly stream of new lessons adds to a pile they are not getting through, and a shorter second course makes more sense. Two results, two actions, so the study survives. The list-wide survey does not: any pattern of "yes, I'd like more lessons" answers would have left her exactly where she started.
+Kill test: if at least 4 in 10 buyers got past the halfway mark, membership goes ahead. If fewer did, a weekly stream of new lessons adds to a pile they are not getting through, and a shorter second course makes more sense. Two results, two actions, so the study survives. The list-wide survey does not: any pattern of "yes, I'd like more lessons" answers would have left her exactly where she started.
 
 The platform data takes forty minutes. Of the last 60 buyers, 14 passed the halfway mark. On calls, five of six say some version of the same thing: they bought it for a trip or a gift deadline, painted for two weeks, then stopped.
 
@@ -119,8 +119,8 @@ Take the next marketing decision on your list and write the five lines for it in
 **Why:** A threshold must be specific and observable enough that someone else could tell whether it was met. The other options can be bent to fit any result.
 
 ### Q3. Over a quarter, a team ran four studies and every one confirmed the bet written in the brief. What is the best next move?
-- [x] Review the thresholds in line 3 to check whether they could realistically have been crossed
-- [ ] Conclude the team's instincts are reliable and stop doing research
+- [x] Check whether the line 3 thresholds could realistically have been crossed
+- [ ] Conclude the team's instincts are reliable enough to stop researching these decisions
 - [ ] Double the number of interviews per study
 - [ ] Remove the current-bet line so the team stops biasing itself
 
