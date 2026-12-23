@@ -3,6 +3,7 @@
  * no error state, nothing wider than the window, down to a 360px phone), the public pages, and unknown addresses.
  */
 import { LIBRARY, expect, expectHealthy, expectNoSidewaysScroll, test } from '../support/app.ts';
+import { auditPage } from '../support/audit.ts';
 
 const MEMBER_ROUTES = [
   '/home',
@@ -225,4 +226,56 @@ test('nothing falls apart on a 360px phone', async ({ app }) => {
   await expectNoSidewaysScroll(page, 'post composer at 360px');
   const box = await page.getByRole('dialog', { name: 'New post' }).boundingBox();
   expect(box?.width ?? 999).toBeLessThanOrEqual(360);
+});
+
+test('nothing sticks out of the window or is cut off, and on a phone every control is big enough for a thumb', async ({ app }) => {
+  test.slow();
+  const member = await app.member({ name: 'Thea', tier: 'pro' });
+  await member.api.post('/api/posts', { space: 'wins', kind: 'win', title: `A long title that has to wrap on a narrow screen ${app.tag()}`, body: 'Short body.' });
+  await member.api.post(`/api/learning/lessons/${LIBRARY.free.id}/complete`);
+  const page = await member.page();
+  const screens = ['/home', '/learn', LIBRARY.track.path, LIBRARY.free.path, '/search?q=offer', '/community', '/members', `/u/${member.handle}`, '/messages', '/notifications', '/events', '/leaderboard', '/achievements', '/coach', '/tools', '/upgrade', '/me', '/settings/profile', '/settings/account', '/settings/ai', '/settings/billing'];
+
+  for (const route of screens) {
+    await page.goto(route);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('main [aria-busy="true"]')).toHaveCount(0);
+    const findings = await auditPage(page, { touch: app.phone });
+
+    // Decorative shapes may bleed off the edge; anything with words in it may not.
+    const outside = findings.filter((finding) => finding.kind === 'offscreen' && finding.labelled);
+    expect(outside, `${route}: content outside the window`).toEqual([]);
+    const cut = findings.filter((finding) => finding.kind === 'clipped');
+    expect(cut, `${route}: text cut off without an ellipsis`).toEqual([]);
+
+    // 44px for every button, field, tab and menu entry, and for every link in the bars around the page. Links
+    // that are words in the content (a member's name, "Continue here") are text, and stay text-sized.
+    const small = findings.filter((finding) => finding.kind === 'touch' && (finding.tag !== 'a' || finding.region !== 'main'));
+    expect(small, `${route}: controls smaller than 44px`).toEqual([]);
+  }
+});
+
+test('on a phone the tab of the page you are on is in view, even when the row of tabs does not fit', async ({ app }) => {
+  test.skip(!app.phone, 'the rows fit on a desktop window');
+  const owner = await app.owner();
+  const page = await owner.page();
+
+  for (const [route, nav, link] of [
+    ['/settings/billing', 'Settings sections', 'Billing'],
+    ['/settings/ai', 'Settings sections', 'AI'],
+    ['/admin/audit', 'Admin sections', 'Audit log'],
+    ['/admin/content', 'Admin sections', 'Content'],
+  ] as const) {
+    await page.goto(route);
+    const current = page.getByRole('navigation', { name: nav }).getByRole('link', { name: link, exact: true });
+    await expect(current).toHaveAttribute('aria-current', 'page');
+    await expect(current, `${route}: the current tab is on screen`).toBeInViewport({ ratio: 1 });
+  }
+
+  // Tapping a tab at the far end keeps working from there.
+  await page.goto('/settings/profile');
+  const tabs = page.getByRole('navigation', { name: 'Settings sections' });
+  await tabs.getByRole('link', { name: 'Billing', exact: true }).click();
+  await expect(page).toHaveURL(/\/settings\/billing$/);
+  await expect(tabs.getByRole('link', { name: 'Billing', exact: true })).toBeInViewport({ ratio: 1 });
 });

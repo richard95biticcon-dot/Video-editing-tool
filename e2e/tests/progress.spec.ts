@@ -77,5 +77,7 @@ test('achievements explain XP, show each badge with its progress, and the profil
   const side = other.getByRole('complementary', { name: 'Achievements and learning' });
   await expect(side).toContainText('First Step');
   await expect(side).toContainText(/Lessons? completed\s*1/);
+  // The reading time is shown whole, not cut to fit its tile.
+  await expect(side.getByText('4 min', { exact: true })).toBeVisible();
   await expectHealthy(other, 'profile with badges');
 });

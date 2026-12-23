@@ -6,13 +6,26 @@ import type { Page } from '@playwright/test';
 
 export interface AuditFinding {
   kind: 'offscreen' | 'clipped' | 'contrast' | 'touch';
+  /** the element, as a tag and the start of its text or label */
   what: string;
   detail: string;
+  /** the tag of the element */
+  tag: string;
+  /** where on the page it sits: the nearest header, nav, footer, dialog, menu or main */
+  region: string;
+  /** true when the element has text or a label of its own (a decorative shape has none) */
+  labelled: boolean;
 }
 
 export async function auditPage(page: Page, options: { touch: boolean }): Promise<AuditFinding[]> {
   return page.evaluate(({ touch }) => {
-    const findings: { kind: 'offscreen' | 'clipped' | 'contrast' | 'touch'; what: string; detail: string }[] = [];
+    const findings: { kind: 'offscreen' | 'clipped' | 'contrast' | 'touch'; what: string; detail: string; tag: string; region: string; labelled: boolean }[] = [];
+    const add = (kind: 'offscreen' | 'clipped' | 'contrast' | 'touch', el: Element, detail: string): void => {
+      const landmark = el.closest('header, nav, footer, [role="dialog"], [role="menu"], main');
+      const region = landmark ? (landmark.getAttribute('role') ?? landmark.tagName.toLowerCase()) : 'page';
+      const labelled = (el.getAttribute('aria-label') ?? el.textContent ?? '').trim().length > 0;
+      findings.push({ kind, what: describe(el), detail, tag: el.tagName.toLowerCase(), region, labelled });
+    };
     const viewportWidth = document.documentElement.clientWidth;
 
     const describe = (el: Element): string => {
@@ -98,7 +111,7 @@ export async function auditPage(page: Page, options: { touch: boolean }): Promis
 
       // 1. Sticking out of the window (unless it sits in something that scrolls sideways on purpose).
       if ((rect.right > viewportWidth + 1 || rect.left < -1) && !scrollsSideways(el) && !hiddenByAncestor(el) && style.position !== 'fixed') {
-        findings.push({ kind: 'offscreen', what: describe(el), detail: `left ${Math.round(rect.left)} right ${Math.round(rect.right)} of ${viewportWidth}` });
+        add('offscreen', el, `left ${Math.round(rect.left)} right ${Math.round(rect.right)} of ${viewportWidth}`);
       }
 
       const ownText = Array.from(el.childNodes)
@@ -110,7 +123,7 @@ export async function auditPage(page: Page, options: { touch: boolean }): Promis
       // 2. Text cut off without an ellipsis or a line clamp to say so.
       if (ownText.length > 0 && el.scrollWidth > el.clientWidth + 1 && (style.overflowX === 'hidden' || style.overflowX === 'clip')) {
         const intended = style.textOverflow === 'ellipsis' || style.webkitLineClamp !== 'none';
-        if (!intended) findings.push({ kind: 'clipped', what: describe(el), detail: `${el.scrollWidth}px of text in ${el.clientWidth}px` });
+        if (!intended) add('clipped', el, `${el.scrollWidth}px of text in ${el.clientWidth}px`);
       }
 
       // 3. Contrast of text against what is behind it.
@@ -133,7 +146,7 @@ export async function auditPage(page: Page, options: { touch: boolean }): Promis
             const key = `${style.color}|${background.join(',')}|${Math.round(size)}`;
             if (!seenText.has(key)) {
               seenText.add(key);
-              findings.push({ kind: 'contrast', what: describe(el), detail: `${ratio.toFixed(2)}:1 (needs ${needed}), ${style.color} on rgb(${background.map(Math.round).join(', ')}), ${Math.round(size)}px` });
+              add('contrast', el, `${ratio.toFixed(2)}:1 (needs ${needed}), ${style.color} on rgb(${background.map(Math.round).join(', ')}), ${Math.round(size)}px`);
             }
           }
         }
@@ -165,7 +178,7 @@ export async function auditPage(page: Page, options: { touch: boolean }): Promis
         const inline = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && (el.parentElement?.textContent ?? '').trim().length > (el.textContent ?? '').trim().length + 10;
         if (inline) continue;
         if (width < 43.5 || height < 43.5) {
-          findings.push({ kind: 'touch', what: describe(el), detail: `${Math.round(width)}x${Math.round(height)}` });
+          add('touch', el, `${Math.round(width)}x${Math.round(height)}`);
         }
       }
     }

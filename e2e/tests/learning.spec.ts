@@ -42,6 +42,11 @@ test('a member browses to a lesson, fails and then passes the quiz, completes it
     await expect(page.getByRole('region', { name: 'Ask the coach about this lesson' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Lesson discussion' })).toBeVisible();
     await expectHealthy(page, 'lesson page');
+
+    // The lesson's two-column table is read without scrolling it sideways, on a phone too.
+    const table = page.getByRole('group', { name: 'Table' });
+    await expect(table.getByRole('cell', { name: 'Could a stranger repeat it back after reading it once?' })).toBeVisible();
+    expect(await table.evaluate((node) => node.scrollWidth - node.clientWidth), 'the table fits its frame').toBeLessThanOrEqual(0);
   });
 
   await test.step('one right answer out of three is not a pass, and every answer is explained', async () => {
