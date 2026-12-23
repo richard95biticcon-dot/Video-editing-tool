@@ -128,10 +128,10 @@ export function tonesOf(pixels: Pixels): Tones {
 
 const apart = (a: Area, b: Area): boolean => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
 
-/** What there is to see in a rectangle of a picture: its colours, how busy it is from 0 to 9, and how much of it one looks through. */
-export function tonesIn({ colors, busy, ground, subject }: Omit<Tones, 'rim'>, area: Area): { colors: string[]; busy: number; open: number } {
+/** What there is to see in a rectangle of a picture: its colours, each with how much of it that is, how busy it is from 0 to 9, and how much of it one looks through. */
+export function tonesIn({ colors, busy, ground, subject }: Omit<Tones, 'rim'>, area: Area): { shares: Record<string, number>; busy: number; open: number } {
   // The parts are coarse, but where the one thing there is to see begins is known exactly.
-  if (subject && apart(area, subject)) return ground ? { colors: [ground], busy: 0, open: 0 } : { colors: [], busy: 0, open: 1 };
+  if (subject && apart(area, subject)) return ground ? { shares: { [ground]: 1 }, busy: 0, open: 0 } : { shares: {}, busy: 0, open: 1 };
   const range = (from: number, length: number) => {
     const first = Math.min(PARTS - 1, Math.max(0, Math.floor(from * PARTS + 0.15)));
     const last = Math.min(PARTS - 1, Math.max(first, Math.ceil((from + length) * PARTS - 0.15) - 1));
@@ -139,8 +139,10 @@ export function tonesIn({ colors, busy, ground, subject }: Omit<Tones, 'rim'>, a
   };
   const cells = range(area.y, area.height).flatMap((y) => range(area.x, area.width).map((x) => y * PARTS + x));
   const seen = cells.filter((i) => colors.slice(i * 6, i * 6 + 6) !== NOTHING);
+  const shares: Record<string, number> = {};
+  for (const i of seen) shares[`#${colors.slice(i * 6, i * 6 + 6)}`] = (shares[`#${colors.slice(i * 6, i * 6 + 6)}`] ?? 0) + 1 / seen.length;
   return {
-    colors: [...new Set(seen.map((i) => `#${colors.slice(i * 6, i * 6 + 6)}`))],
+    shares,
     busy: Math.max(0, ...seen.map((i) => Number(busy[i]))),
     open: 1 - seen.length / cells.length,
   };

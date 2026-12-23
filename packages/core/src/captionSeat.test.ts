@@ -156,6 +156,32 @@ describe('where captions stand', () => {
     expect(covers(e)).toBeLessThan(0.03);
   });
 
+  it('is low in a wide picture, where subtitles stand, and each shape has its own', () => {
+    const e = talk(null);
+    e.run('add_captions', { preset: 'punch' });
+    e.run('set_sequence', { aspect: '16:9', runsAs: 'post' });
+    const low = look(e).y;
+    expect(low + captionHeight(look(e), e.seq) / 2).toBeCloseTo(0.42, 2);
+    e.run('add_captions', { preset: 'clean' });
+    expect(look(e).y + captionHeight(look(e), e.seq) / 2).toBeCloseTo(0.42, 2);
+    expect(wornCaptions(e.project, e.seq, e.track('captions')).y).toBe(0.2);
+    // At chin height only when somebody wants them there.
+    e.run('set_caption_style', { style: { y: 0.2 } });
+    expect([look(e).y, captionWish(e.project, e.seq, e.track('captions'))]).toEqual([0.2, null]);
+    e.run('place_captions', {});
+    expect(look(e).y).toBeGreaterThan(0.3);
+    e.run('set_sequence', { aspect: '9:16' });
+    expect(look(e).y).toBe(0.2);
+    // Moved down a little there still means below the chin. Over the head is a place of its own.
+    e.run('set_caption_style', { style: { y: 0.25 } });
+    e.run('set_sequence', { aspect: '16:9' });
+    expect(look(e).y).toBeGreaterThan(0.3);
+    e.run('set_sequence', { aspect: '9:16' });
+    e.run('set_caption_style', { style: { y: -0.3 } });
+    e.run('set_sequence', { aspect: '16:9' });
+    expect(look(e).y).toBe(-0.3);
+  });
+
   it('is moved clear of the buttons, and back to where it was chosen where there are none', () => {
     const e = talk(null);
     e.run('set_usual_captions', { where: ['brand'], preset: 'punch', style: { y: 0.42 } });

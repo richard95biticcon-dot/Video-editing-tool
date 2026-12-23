@@ -52,6 +52,10 @@ function withoutScraps(lines: readonly Sentence<TimelineWord>[]): Sentence<Timel
   return out;
 }
 
+/** The latest translation there is of a timeline into this language. */
+export const translationOf = ({ sequences }: Pick<Project, 'sequences'>, sequenceId: string, language: string): Sequence | undefined =>
+  Object.values(sequences).filter((seq) => seq.madeFrom === sequenceId && seq.language === language && sequences[sequenceId]?.language !== language).toSorted((a, b) => b.createdAt - a.createdAt)[0];
+
 /** Everything somebody says on a timeline, line by line, in the order it begins. */
 export function linesToDub(project: Pick<Project, 'assets' | 'fixes' | 'brand' | 'people' | 'voices'>, seq: Sequence, transcripts: Transcripts): DubLine[] {
   const trackOf = new Map(seq.tracks.flatMap((track) => track.clips.map((clip) => [clip.id, track.id])));

@@ -4,7 +4,9 @@ import { PLATFORMS } from '@cutroom/core/marketing';
 import { appName, type Context, type Rule, type Use } from '../context';
 import { creditedPosts, creditText, isCredited, wantsCredit } from '../credits';
 import type { Finding } from '../finding';
+import { languageOf, openSentence, saysSo } from '../openness';
 import { listed, quote } from '../say';
+import { comesThrough } from './picture';
 import { written } from './wording';
 
 const DAY = 86_400_000;
@@ -122,24 +124,34 @@ const unknownMusic: Rule = (c) => {
 const PEOPLE: ReadonlySet<string> = new Set(['avatar', 'lipsync']);
 const VOICES: ReadonlySet<string> = new Set(['voiceover', 'clone-voice']);
 
-export const shownPeople = (c: Context): { asset: Asset; uses: Use[] }[] => usedMedia(c).filter(({ asset, uses }) => uses.some((u) => u.seen) && (asset.syntheticPerson || PEOPLE.has(asset.ai?.capability ?? '')));
-const heardVoices = (c: Context): { asset: Asset; uses: Use[] }[] => usedMedia(c).filter(({ asset, uses }) => uses.some((u) => u.heard) && VOICES.has(asset.ai?.capability ?? ''));
+type Used = ReturnType<typeof usedMedia>;
 
-const SAYS_SO = /\b(?:made|created|generated|voiced|produced)\s+(?:with|by|using)\s+(?:ai|artificial intelligence)\b|\bai[- ](?:generated|made|created|voice|actor|actress|presenter|person|avatar|model|video)\b|\b(?:virtual|digital|synthetic)\s+(?:presenter|person|human|actor|model|voice)\b/i;
+/** People that do not exist, with where they can be seen. Under other footage nobody sees them. */
+export const shownPeople = (c: Context): Used => usedMedia(c).flatMap(({ asset, uses }) => {
+  const seen = asset.syntheticPerson || PEOPLE.has(asset.ai?.capability ?? '') ? uses.filter((u) => u.seen && comesThrough(c, u.outer)) : [];
+  return seen.length ? [{ asset, uses: seen }] : [];
+});
+
+/** Whether nobody has said this into a microphone. A presenter says what a voice was made for, unless somebody recorded it. */
+const isMadeVoice = ({ ai }: Asset, { assets }: Context['project']): boolean =>
+  VOICES.has(ai?.capability ?? '') || (ai?.capability === 'avatar' && (ai.sourceAssetIds ?? []).every((id) => assets[id]?.kind !== 'audio' || VOICES.has(assets[id].ai?.capability ?? '')));
+const heardVoices = (c: Context): Used => usedMedia(c).flatMap(({ asset, uses }) => {
+  const heard = isMadeVoice(asset, c.project) ? uses.filter((u) => u.heard) : [];
+  return heard.length ? [{ asset, uses: heard }] : [];
+});
 
 /** The sentence that says openly what was made with AI, or null when nobody in the video was. */
 export function disclosure(c: Context): string | null {
-  const [people, voices] = [shownPeople(c).length > 0, heardVoices(c).length > 0];
-  if (!people && !voices) return null;
-  return people ? `The person in this video was made with AI${voices ? ', and so was the voice' : ''}.` : 'The voice in this video was made with AI.';
+  const [person, voice] = [shownPeople(c).length > 0, heardVoices(c).length > 0];
+  return person || voice ? openSentence(languageOf(c), { person, voice }) : null;
 }
 
 /** Letters of a sentence that people are meant to notice. Smaller ones would only hide it. */
 const OPEN = 34;
 
 const undisclosed: Rule = (c) => {
-  const sentence = disclosure(c);
-  if (!sentence || written(c).some(({ text }) => SAYS_SO.test(text)) || c.words.some((_, i) => SAYS_SO.test(c.words.slice(i, i + 6).map((w) => w.text).join(' ')))) return [];
+  const [sentence, language] = [disclosure(c), languageOf(c)];
+  if (!sentence || written(c).some(({ text }) => saysSo(text, language)) || c.words.some((_, i) => saysSo(c.words.slice(i, i + 6).map((w) => w.text).join(' '), language))) return [];
   const people = shownPeople(c);
   const uses = (people.length ? people : heardVoices(c)).flatMap((x) => x.uses);
   const at = Math.min(...uses.map((u) => u.at));

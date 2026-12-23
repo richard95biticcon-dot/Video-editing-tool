@@ -5,13 +5,13 @@ import { headlineOf } from '../headlines';
 import { exactFps } from '../time';
 import { allClips, sequenceDuration } from '../timeline';
 import type { Clip, ClipCandidate, ClipWork, Project, Sequence, Track } from '../types';
-import { clone } from '../util';
 import { buildCommands } from './build';
 import { lacks, usualLook } from './clipLook';
 import { command, invoke } from './define';
 import { addEnding, endingsOf } from './headline';
 import { named } from './pile';
 import { dropScenes, within } from './scenes';
+import { takePlace } from './structure';
 
 const buildClips = named(buildCommands, 'build_clips');
 
@@ -102,20 +102,13 @@ export const renewClipCommands = [
           continue;
         }
         const nested = allClips(old).map(({ clip }) => clip.sequenceId);
-        const { name, createdAt, madeFrom, placement, runsAs, posts, verdicts, cover } = clone(old);
-        const notes = clone(old.markers.filter((m) => m.feedback));
+        const { name } = old;
         const [headline, ending] = [headlineOf(old)?.text?.text, endingsOf(old).at(-1)?.text?.text];
         // The words on the clip count, also when they were changed on its timeline.
         if (known && headline) moment.headline = headline;
         const made = invoke(ctx, buildClips, { candidateIds: [moment.id] }).sequences[0]!.sequenceId;
-        const next = project.sequences[made]!;
-        delete project.sequences[made];
-        project.sequences[id] = {
-          ...next, id, name, createdAt, markers: notes, ...(madeFrom ? { madeFrom } : {}), ...(placement ? { placement } : {}), ...(runsAs ? { runsAs } : {}), ...(posts ? { posts } : {}), ...(verdicts ? { verdicts } : {}), ...(cover ? { cover } : {}),
-        };
+        const seq = takePlace(ctx, project.sequences[made]!, old);
         moment.sequenceId = id;
-        ctx.copied.add(id);
-        const seq = project.sequences[id]!;
         if (ending) within(ctx, id, () => addEnding(ctx, ending));
         dropScenes(ctx, nested);
         renewed.push({ sequenceId: id, name, seconds: Math.round((sequenceDuration(seq) / exactFps(seq.fps)) * 100) / 100 });

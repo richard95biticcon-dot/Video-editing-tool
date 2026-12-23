@@ -1,6 +1,7 @@
 /** A copy of a timeline in another language, and single lines of it said again. */
 import { z } from 'zod';
 import { volumeOf } from '../balance';
+import { hasResults } from '../built';
 import { busesOf, busOf } from '../buses';
 import { retimeWords, withoutSpaces } from '../captions';
 import { makeClip } from '../defaults';
@@ -9,14 +10,15 @@ import { spokenPart } from '../repair';
 import { exactFps } from '../time';
 import { clipEnd, insertClip, isFree, removeClip } from '../timeline';
 import { timelineWords } from '../transcripts';
-import type { Asset, Clip, SpokenLine, Track, TranscriptWord } from '../types';
+import type { Asset, Clip, Sequence, SpokenLine, Track, TranscriptWord } from '../types';
 import { freeName } from '../versions';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { captionTrack, layCaptions, styleCaptions } from './graphics';
 import { rewriteScene } from './readyScenes';
 import { recaption, recordedWith } from './repair';
 import { holdSeats } from './stage';
-import { addCopy, copySequence } from './structure';
+import { addCopy, copySequence, takePlace } from './structure';
+import { assertOpen } from './versions';
 import { wordCommands } from './words';
 
 /** How many decibels a voice goes down by when it is only to be heard under the one that speaks for it, as with an interpreter in the news. */
@@ -72,6 +74,15 @@ function forgetMouths(ctx: CommandContext, voice: Asset, jobIds: readonly string
 /** The text of a line as words spread over the time in which the original is said. */
 const spread = (text: string, start: number, end: number): TranscriptWord[] => retimeWords([{ text: '', start, end }], text.split(/\s+/).flatMap(withoutSpaces).join(' '));
 
+/** The translation whose place a new one takes. It has to be one of the same video into the same language, and nobody may have paid to show it. */
+function olderOne(ctx: CommandContext, source: Sequence, language: string, id: string): Sequence {
+  const old = ctx.sequence(id);
+  if (old.madeFrom !== source.id || old.language !== language) throw new CommandError(`"${old.name}" is not "${source.name}" in ${languageName(language) || language}.`, 'Make the new one beside it.');
+  if (hasResults(ctx.project, id)) throw new CommandError(`"${old.name}" has results, so it stays the film that people saw.`, 'Make the new one beside it.');
+  assertOpen(ctx, old, 0);
+  return old;
+}
+
 const line = z.object({
   at: z.number().min(0), until: z.number().min(0), latest: z.number().min(0).describe('When it has to be over.'),
   original: z.string(), text: z.string(), speaker: z.string().max(120).optional(),
@@ -92,10 +103,12 @@ export const dubCommands = [
       written: z.array(z.object({ text: z.string(), places: z.array(z.object({ clipId: z.string(), field: z.string().optional() })) })).max(2000).default([]).describe('New words for titles and cards.'),
       old: z.enum(['gone', 'quiet', 'stays']).default('gone').describe('What becomes of the old voices. "stays" is for new captions only.'),
       captions: z.boolean().default(true),
+      insteadOf: z.string().optional().describe('An older translation of it into this language, whose place the new one takes. Its name, its texts for the post, its cover and the notes on it stay.'),
     }),
     run(ctx, input) {
       const { project, transcripts } = ctx;
       const source = ctx.sequence(input.sequenceId);
+      const old = input.insteadOf === undefined ? null : olderOne(ctx, source, input.language, input.insteadOf);
       if (!input.lines.length && !input.written.length) throw new CommandError('Nothing is translated yet.', 'Give the lines that are said, or what is written, in the other language.');
       const deaf = source.tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'sequence' && c.enabled && !c.audio.muted && project.sequences[c.sequenceId ?? ''] && linesToDub(project, project.sequences[c.sequenceId!]!, transcripts).length);
       const copy = copySequence(source, ctx.newId, ctx.now);
@@ -167,7 +180,9 @@ export const dubCommands = [
       settle();
       if (deaf.length && input.old !== 'stays') ctx.note(`What is said inside ${deaf.map((c) => `"${c.name}"`).join(' and ')} stays as it is. That is a timeline of its own: open it and translate it as well.`);
       const lines = spoken.flatMap(({ voice, late, pictureIds }) => (voice ? [{ clipId: voice.id, speed: Math.round(voice.speed * 1000) / 1000, late, start: ctx.seconds(voice.start), end: ctx.seconds(clipEnd(voice)), pictureIds }] : []));
-      return { sequenceId: copy.id, name: copy.name, lines };
+      const { id, name } = old ? takePlace(ctx, project.sequences[copy.id]!, old) : copy;
+      project.activeSequenceId = id;
+      return { sequenceId: id, name, lines };
     },
   }),
 
@@ -193,6 +208,8 @@ export const dubCommands = [
       seat(ctx, clip, [track], track.name);
       recaption(ctx, gone, clipId, [from, Math.max(to, clipEnd(clip))], 0);
       const pictureIds = forgetMouths(ctx, old, jobIds, from, to);
+      // The next translation says these words as well, so this is no work that could be lost.
+      if (ctx.seq.built) ctx.seq.built = { ...ctx.seq.built };
       return { ...ctx.describe(clipId), speed: Math.round(clip.speed * 1000) / 1000, late, pictureIds };
     },
   }),

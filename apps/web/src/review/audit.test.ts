@@ -14,7 +14,7 @@ describe('the record beside an export', () => {
     expect(part('MADE WITH AI')).toContain('talk.mp4 (video), made with Avatar V, at 0:00');
     expect(part('MADE WITH AI')).toContain('Shows a person who does not exist');
     expect(part('MADE WITH AI')).toContain('Made from: still.png and a file that was deleted');
-    expect(part('SENTENCE FOR VIEWERS')).toBe('The person in this video was made with AI.');
+    expect(part('SENTENCE FOR VIEWERS')).toBe('The person in this video was made with AI, and so was the voice.');
     expect(part('MEDIA FROM OTHERS')).toContain('- broll.mp4 by Kim Lee (Pexels, Pexels License), at 0:04 to 0:06\n  Limits: Not on TV\n  May be used until 2030-01-01');
     expect(part('OWN MEDIA, OR MEDIA WITHOUT A NOTED SOURCE')).toBe('- still.png (picture), at 0:08 to 0:10');
     expect(text).toContain('15 June 2026');

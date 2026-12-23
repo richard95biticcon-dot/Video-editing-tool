@@ -96,6 +96,39 @@ describe('several versions of an ad in another language', () => {
     expect(text).toContain('Rachel, calm voice, not at home in German, so perhaps with an accent.');
   });
 
+  it('take the place of the older ones when the original has changed, with the words that are right already', async () => {
+    await call('translate_timeline', { language: 'de' }, hands);
+    const [a] = inGerman();
+    await call('correct_translation', { lines: [{ clipId: spokenLines(a!).at(-2)!.clip.id, text: 'Da klebt nichts.' }] }, hands);
+    runByName('set_sequence', { sequenceId: a!.id, name: 'Für Österreich' }, {});
+    // Somebody else goes on with the project, on another computer.
+    useDub.setState({ drafts: {}, language: null });
+    runByName('activate_sequence', { sequenceId: first }, {});
+    makeMany.mockClear();
+    const { text } = await call('translate_timeline', { language: 'de' }, hands);
+    expect(inGerman().map((s) => [s.id, s.name])).toEqual([[a!.id, 'Für Österreich']]);
+    expect(lines(a!.id)).toContain('Da klebt nichts.');
+    // Only what is written in the picture is not known any more.
+    expect(translated().at(-1)!.every((words) => !lines(first).includes(words))).toBe(true);
+    expect(spoken().flat()).toEqual([]);
+    expect(text).toContain('It took the place of the older translation');
+  });
+
+  it('go beside the older one when somebody has worked on that, or when that is wanted', async () => {
+    await call('translate_timeline', { language: 'de' }, hands);
+    const again = async (more: object = {}) => {
+      runByName('activate_sequence', { sequenceId: first }, {});
+      return (await call('translate_timeline', { language: 'de', ...more }, hands)).text;
+    };
+    expect(await again({ beside: true })).toContain('is still there.');
+    expect(inGerman()).toHaveLength(2);
+    runByName('add_marker', { at: 0.5, name: 'Slower here' }, {});
+    expect(await again()).toContain('There is work of your own in it');
+    expect(inGerman()).toHaveLength(3);
+    expect(await again({ beside: false })).toContain('It took the place');
+    expect(inGerman()).toHaveLength(3);
+  });
+
   it('can be corrected in one go, and the open timeline stays open', async () => {
     await call('translate_timeline', { language: 'de', sequenceIds: [first, second] }, hands);
     const [a, b] = inGerman();

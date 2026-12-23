@@ -42,10 +42,10 @@ describe('the look of a picture', () => {
 
   it('says what there is in a part of it', () => {
     const picture = tonesOf(paint(160, 160, (x, y) => (y < 80 ? CREAM : (x + y) % 2 ? BLACK : [250, 250, 250, 255])));
-    expect(tonesIn(picture, { x: 0, y: 0, width: 1, height: 0.4 })).toEqual({ colors: ['#f5eede'], busy: 0, open: 0 });
+    expect(tonesIn(picture, { x: 0, y: 0, width: 1, height: 0.4 })).toEqual({ shares: { '#f5eede': 1 }, busy: 0, open: 0 });
     // Fine black and white averages to grey, and only the other number tells.
     expect(tonesIn(picture, { x: 0.1, y: 0.6, width: 0.5, height: 0.3 }).busy).toBeGreaterThan(7);
     const cut = tonesOf(paint(160, 200, (x, y) => (bottle(x, y) ? BLACK : NONE)));
-    expect(tonesIn(cut, { x: 0, y: 0, width: 1, height: 0.1 })).toEqual({ colors: [], busy: 0, open: 1 });
+    expect(tonesIn(cut, { x: 0, y: 0, width: 1, height: 0.1 })).toEqual({ shares: {}, busy: 0, open: 1 });
   });
 });

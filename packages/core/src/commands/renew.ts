@@ -1,6 +1,6 @@
 /** Brings ads up to date that stand on an older plan, each in its own place. */
 import { z } from 'zod';
-import { changesIn, hasResults, holdsWork, ingredients, usable, whyNotBuilt, withHook } from '../built';
+import { changesIn, hasResults, holdsWork, ingredients, plannedFor, usable, whyNotBuilt } from '../built';
 import { aspectOf } from '../defaults';
 import { spokenShot, voicePart } from '../filmed';
 import { exactFps } from '../time';
@@ -50,10 +50,9 @@ function buildAgain(ctx: CommandContext, old: Sequence): number {
 // Only the recordings
 
 /** What the plan has recorded for the lines of an ad, in the order of its script. A line that is said in the shot itself has nothing of its own. */
-function recordings({ ad, assets }: Project, { variant }: Sequence): { role: string; voice: Asset; part: Range }[] {
-  const hook = ad.hooks.find((h) => h.id === variant!.hookId);
-  return ad.scripts.find((s) => s.id === variant!.scriptId)!.beats.flatMap((original, i) => {
-    const beat = hook && !i ? withHook(original, hook) : original;
+function recordings(project: Project, { variant }: Sequence): { role: string; voice: Asset; part: Range }[] {
+  const { assets } = project;
+  return plannedFor(project, variant!)!.beats.flatMap((beat) => {
     const voice = assets[beat.voAssetId ?? ''];
     return usable(voice) && voice.kind !== 'image' && !spokenShot(beat, assets) ? [{ role: beat.role, voice, part: voicePart(beat, voice) }] : [];
   });

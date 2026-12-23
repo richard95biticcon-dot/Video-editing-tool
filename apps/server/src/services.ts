@@ -74,6 +74,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const convert = new Converter(ffmpeg, tables);
   const importer = new Importer(library, jobs, convert, pool, events);
   const projects = new Projects(paths, library, importer);
+  projects.onSaved = (projectId, rev) => events.publish({ type: 'saved', projectId, rev });
   const shelf = new Shelf(paths, library, projects, events);
   const clients = new Clients(paths, projects, shelf, events);
   const finder = new Finder(paths, clients);

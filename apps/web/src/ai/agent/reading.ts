@@ -1,6 +1,6 @@
 /** Tools that look things up: the timeline, single clips, the library, what was said, the studios and the marketing library. */
 import {
-  LABEL_COLORS, audibleClips, briefly, changesIn, correctedWords, describeAsset, describeBrand, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip,
+  LABEL_COLORS, audibleClips, briefly, changesIn, correctedWords, derivedFrom, describeAsset, describeBrand, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip,
   holdsWork, quote,
   type ClipCandidate, type Project,
 } from '@cutroom/core';
@@ -39,13 +39,14 @@ function describePosts({ sequences }: Project): string[] {
   return [...groups].map(([texts, ids]) => `Post texts of ${ids.join(', ')}:\n${texts}`);
 }
 
-/** What was changed in the studio since an ad was built, and whether building it again would cost somebody their work. A translation is never built from the plan. */
+/** What was changed in the studio since an ad was built, and whether building it again would cost somebody their work. One that was made from another ad is measured by that. */
 function builtState(project: Project, sequenceId: string): string {
   const seq = project.sequences[sequenceId];
   if (!seq) return '';
-  if (seq.language !== undefined) return ' TRANSLATION';
-  const changed = changesIn(project, seq);
-  return `${changed.length ? ` OUT OF DATE, different by now: ${changed.join(', ')}` : ''}${holdsWork(seq, 'plan') ? ' WORKED ON since it was built' : ''}`;
+  const [changed, derived] = [changesIn(project, seq), derivedFrom(project, seq)];
+  const from = derived && ` ${derived.way === 'translate' ? 'TRANSLATION' : seq.row ? 'FROM A TABLE' : 'COPY OF A TRANSLATION'}, made from ${derived.original ? seq.madeFrom : 'an ad that is gone'}`;
+  const how = !derived ? '' : derived.way === 'translate' ? ' (translate_timeline on that again)' : ' (update_versions from that)';
+  return `${from ?? ''}${changed.length ? ` OUT OF DATE, different by now: ${changed.join(', ')}${how}` : ''}${holdsWork(seq, 'plan') ? ' WORKED ON since it was built' : ''}`;
 }
 
 const NEEDS: Record<Need, string> = {

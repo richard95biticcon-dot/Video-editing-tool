@@ -368,6 +368,8 @@ export type ServerEvent =
   | { type: 'job'; job: Job }
   | { type: 'job-removed'; jobId: string }
   | { type: 'transcript'; projectId: string; assetId: string }
+  /** A window has saved the project, or the server has changed it. Whoever has it open too takes that over. */
+  | { type: 'saved'; projectId: string; rev: number }
   | { type: 'spend'; spend: SpendSummary }
   | { type: 'settings' }
   /** Something on the shelf was added, changed or deleted. */

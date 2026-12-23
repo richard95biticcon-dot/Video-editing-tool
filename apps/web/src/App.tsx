@@ -162,7 +162,7 @@ function Conflict() {
         </>
       }
     >
-      <p>Both windows were editing at once, so only one version can stay. Earlier saves are kept as backups on the home page either way.</p>
+      <p>Both windows have changed the same part of it, so only one version can stay. Earlier saves are kept as backups on the home page either way.</p>
     </Dialog>
   );
 }

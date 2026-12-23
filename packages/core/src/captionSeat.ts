@@ -15,15 +15,32 @@ const LOOKS = 300;
 const tidy = (y: number): number => Math.round(y * 1000) / 1000;
 const same = (a: number, b: number): boolean => Math.abs(a - b) < 0.002;
 
-/** This height, moved out from under the buttons of the apps. */
-export const clearHeight = (project: Where, seq: Sequence, style: CaptionStyle, y = style.y): number => tidy(keepSafe(y, captionHeight(style, seq), areaFor(project, seq)));
+/** How far from the lower edge of a wide picture its captions end, as a part of its height. */
+const LOW = 0.08;
+const isWide = ({ width, height }: Pick<Sequence, 'width' | 'height'>): boolean => width > height;
+/** From this height down captions of upright video stand below somebody's face, and not over the picture on purpose. */
+const BELOW = 0.1;
+
+/** Where a look belongs in a picture of this shape. Its own height is made for upright video, where apps write over the lower part. A wide one has its subtitles at the bottom. */
+const homeOf = (seq: Sequence, style: CaptionStyle, y: number): number =>
+  isWide(seq) && same(y, captionPreset(style.preset).y) ? 0.5 - LOW - captionHeight(style, seq) / 2 : y;
+
+/** This height, moved out from under the buttons of the apps. The one that is usual for the look means the usual one for this shape. */
+export const clearHeight = (project: Where, seq: Sequence, style: CaptionStyle, y = style.y): number =>
+  tidy(keepSafe(homeOf(seq, style, y), captionHeight(style, seq), areaFor(project, seq)));
+
+/** The height to wish for in another shape. Below the chin in upright video is the bottom of a wide one, also for captions that somebody has moved a little. */
+export function wishIn(seq: Sequence, was: Pick<Sequence, 'width' | 'height'>, style: CaptionStyle, wish: number): number {
+  const usual = captionPreset(style.preset).y;
+  return isWide(seq) && !isWide(was) && wish >= BELOW && wish < homeOf(seq, style, usual) ? usual : wish;
+}
 
 /** Where captions would stand if nothing were in the way. Null when somebody has put them where they are. */
 export function captionWish(project: Where, seq: Sequence, { captionStyle: style, captionSeat }: Track): number | null {
   if (!style) return null;
   if (captionSeat && same(style.y, captionSeat.y)) return captionSeat.wish;
   const usual = captionPreset(style.preset).y;
-  return same(style.y, usual) || same(style.y, clearHeight(project, seq, style, usual)) ? usual : null;
+  return (!isWide(seq) && same(style.y, usual)) || same(style.y, clearHeight(project, seq, style, usual)) ? usual : null;
 }
 
 /** Puts all captions there. They go on making way for faces, unless their look was given its place on purpose. */

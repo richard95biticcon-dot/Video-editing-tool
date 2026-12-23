@@ -5,7 +5,7 @@ import { refitMark } from '../drawn';
 import { clipSource, facesKnown } from '../faces';
 import { scenesOf, type Scene } from '../floor';
 import { coverOverflow } from '../reframe';
-import { captionWish, clearHeight, putCaptions, seatCaptions } from '../captionSeat';
+import { captionWish, clearHeight, putCaptions, seatCaptions, wishIn } from '../captionSeat';
 import { areaFor, captionHeight, keepSafe } from '../safe';
 import { captionsOf } from '../seams';
 import type { Asset, Clip, Sequence } from '../types';
@@ -61,10 +61,11 @@ export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[]
   const settleFront = holdBehind(ctx.project, seq);
   const captions = captionsOf(seq);
   const style = captions?.captionStyle;
-  const wish = captions && captionWish(ctx.project, { ...seq, ...was }, captions);
+  const wished = captions && captionWish(ctx.project, { ...seq, ...was }, captions);
   const scenes = scenesOn(seq);
-  if (typeof wish === 'number') putCaptions(captions!, wish, clearHeight(ctx.project, seq, style!, wish));
-  else if (style) style.y = clearHeight(ctx.project, seq, style);
+  const wish = style && wishIn(seq, was, style, wished ?? style.y);
+  if (typeof wished === 'number') putCaptions(captions!, wish!, clearHeight(ctx.project, seq, style!, wish));
+  else if (style) style.y = clearHeight(ctx.project, seq, style, wish);
   for (const clip of clips) {
     if (held.has(clip.id)) continue;
     const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;

@@ -11,6 +11,7 @@ import { getProject, getSequence } from '../../state/project';
 import { Dialog, IconButton, Row, Segmented, Toggle } from '../../ui';
 import { CopyVoice } from '../panels/generate/CopyVoice';
 import css from './dub.module.css';
+import { goesBeside, type Older } from './plan';
 import type { LineRow } from './rows';
 import type { Draft } from './work';
 
@@ -35,9 +36,10 @@ interface OptionsProps {
   captions: boolean;
   /** How many shots have a mouth to match, once that is wanted. */
   mouths: number;
+  older: Older | null;
 }
 
-export function Options({ rows, draft, onChange, model, voices, captions, mouths }: OptionsProps) {
+export function Options({ rows, draft, onChange, model, voices, captions, mouths, older }: OptionsProps) {
   const [copying, setCopying] = useState<string | null>(null);
   const copies = useModels('clone-voice').length > 0;
   const lips = useModels('lipsync');
@@ -52,6 +54,13 @@ export function Options({ rows, draft, onChange, model, voices, captions, mouths
   }));
   return (
     <aside className={css.options}>
+      {older && (
+        <section>
+          <h3>There is one in {language} already</h3>
+          {!older.stays && <Segmented label="The older translation" className={css.wide} value={goesBeside(older, draft) ? 'beside' : 'instead'} options={[{ value: 'instead', label: 'Replace it' }, { value: 'beside', label: 'Keep both' }]} onChange={(where) => onChange({ beside: where === 'beside' })} />}
+          <p>{older.stays ? `${older.stays} The new one goes beside it.` : older.lost ?? (goesBeside(older, draft) ? `"${older.seq.name}" stays as it is.` : 'The new one keeps its name, its texts for the post and the notes on it.')}</p>
+        </section>
+      )}
       <section>
         <h3>The old voices</h3>
         <Segmented label="The old voices" className={css.wide} value={draft.old} options={OLD} onChange={(old) => onChange({ old })} />

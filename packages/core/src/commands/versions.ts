@@ -2,7 +2,9 @@
 import { z } from 'zod';
 import { handedOn, holdsWork } from '../built';
 import { takeBuses } from '../buses';
+import { coveredBy } from '../clearPlace';
 import { numbered } from '../defaults';
+import { SEEN } from '../standing';
 import { exactFps } from '../time';
 import { allClips, clipEnd, frameOfSourceTime, handles, sequenceDuration, sortTrack, splitClip, trimHead, trimTail } from '../timeline';
 import type { CaptionWord, Clip, Project, Sequence, Track } from '../types';
@@ -132,7 +134,8 @@ function homeFor(ctx: CommandContext, { tracks }: Sequence, track: Track, taken:
   return made;
 }
 
-function assertOpen(ctx: CommandContext, seq: Sequence, from: number): void {
+/** Throws when something behind this frame may not be replaced. */
+export function assertOpen(ctx: CommandContext, seq: Sequence, from: number): void {
   const shut = seq.tracks.find((t) => !ctx.canEdit(t) && (t.role === 'main' || t.clips.some((c) => clipEnd(c) > from)));
   if (shut) throw new CommandError(`The track "${shut.name}" in "${seq.name}" is ${shut.locked ? 'locked' : 'protected from AI edits'}.`, ctx.actor === 'ai' ? 'The user did that on purpose. Leave this one out, or ask them.' : 'Unlock it there, or leave this one out.');
 }
@@ -243,12 +246,33 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   return { opening: cut / rate, replaced: (before - cut) / rate };
 }
 
+/** A difference in what a text covers that can be seen. */
+const COVERS_MORE = 0.05;
+
+/**
+ * Titles that somebody has moved off a face or the product in this shape. The original has its own frame, where they were in nobody's way, so a copy of it
+ * would put them back on there.
+ */
+function keepClear(ctx: CommandContext, old: Sequence, next: Sequence): void {
+  const titles = (seq: Sequence) => allClips(seq).flatMap(({ clip }) => (clip.text && !clip.seat && !clip.keyframes['transform.x'] && !clip.keyframes['transform.y'] ? [clip] : []));
+  const placed = titles(old);
+  const covers = (clip: Clip) => coveredBy(ctx.project, next, clip, SEEN).share;
+  for (const clip of titles(next)) {
+    const was = placed.filter((c) => c.text!.text === clip.text!.text).sort((a, b) => Math.abs(a.start - clip.start) - Math.abs(b.start - clip.start))[0];
+    if (!was || (was.transform.x === clip.transform.x && was.transform.y === clip.transform.y)) continue;
+    const { x, y } = was.transform;
+    const now = covers(clip);
+    if (now > COVERS_MORE && covers({ ...clip, transform: { ...clip.transform, x, y } }) < now - COVERS_MORE) Object.assign(clip.transform, { x, y });
+  }
+}
+
 /** Makes `target` again from `source`. Its name, its shape, its tag and its texts for the post stay. */
 export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): { opening: number; replaced: number } {
   assertOpen(ctx, target, 0);
   if (holds(ctx.project, source.tracks.flatMap((t) => t.clips), target.id)) throw new CommandError(`"${target.name}" is used inside "${source.name}", so it cannot be made from it.`, 'Leave it out.');
   const replaced = sequenceDuration(target) / exactFps(target.fps);
-  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts, cover } = clone(target);
+  const old = clone(target);
+  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts, cover } = old;
   const { madeFrom: _made, variant: _tag, placement: _place, posts: _posts, row: _row, ...copy } = copySequence(source, ctx.newId, ctx.now);
   const next: Sequence = {
     ...copy, id, name, width, height, createdAt, built: handedOn(source), inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
@@ -264,6 +288,7 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
     if (posts) next.posts = posts;
   }
   refit(ctx, next, next.tracks.flatMap((t) => t.clips), source);
+  keepClear(ctx, old, next);
   return { opening: 0, replaced };
 }
 

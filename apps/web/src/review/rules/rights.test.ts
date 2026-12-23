@@ -1,5 +1,7 @@
 import type { MediaRights } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
+import { LANGUAGES } from '../../studios/clips/languages';
+import { openSentence, saysSo } from '../openness';
 import { Film } from '../testing';
 
 const music = (rights: Partial<MediaRights>, kind: 'ad' | 'clip' = 'ad') => Film.finished(kind).asset('music', { rights: { source: 'Label', ...rights } });
@@ -75,6 +77,32 @@ describe('people and voices made with AI', () => {
     expect(found!.detail).toContain('"The person in this video was made with AI."');
     expect(film.fix('undisclosed-ai')).toEqual([]);
     expect(film.check().filter((f) => f.area === 'text')).toEqual([]);
+  });
+
+  it('have a sentence in the language of the video, and it counts there', () => {
+    const film = Film.finished().asset('talk', { syntheticPerson: true });
+    film.project = { ...film.project, sequences: { ...film.project.sequences, [film.seq.id]: { ...film.seq, language: 'de' } } };
+    expect(film.found('undisclosed-ai')[0]!.detail).toContain('"Die Person in diesem Video wurde mit KI erstellt."');
+    film.run('add_text', { text: 'Mit KI generiert', at: 0, duration: 3 });
+    expect(film.found('undisclosed-ai')).toEqual([]);
+  });
+
+  it('say so themselves in every language, which an ad for something with AI does not', () => {
+    for (const { value } of LANGUAGES) for (const who of [{ person: true, voice: false }, { person: false, voice: true }, { person: true, voice: true }]) expect([value, saysSo(openSentence(value, who), value)]).toEqual([value, true]);
+    expect(saysSo('Unsere KI schreibt deine E-Mails', 'de')).toBe(false);
+    expect(saysSo('Regala qualcosa ai tuoi amici, creato per loro', 'it')).toBe(false);
+    expect(saysSo('Made with AI', 'fr')).toBe(true);
+    expect(openSentence('xx', { person: false, voice: true })).toBe('The voice in this video was made with AI.');
+  });
+
+  it('are not asked about while other footage covers them, but their voice is', () => {
+    const film = new Film().asset('talk', { ai: { provider: 'heygen', model: 'avatar', capability: 'avatar', prompt: 'Hi' } });
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 0, to: 4 });
+    expect(film.found('undisclosed-ai')).toMatchObject([{ title: 'Say that the person was made with AI', detail: expect.stringContaining('and so was the voice') }]);
+    const { clipId } = film.run('add_clip', { assetId: 'broll', at: 0, from: 0, to: 4, role: 'broll' });
+    expect(film.found('undisclosed-ai')).toMatchObject([{ title: 'Say that the voice was made with AI' }]);
+    film.run('trim_clip', { clipId: clipId as string, end: 3 });
+    expect(film.found('undisclosed-ai')).toMatchObject([{ title: 'Say that the person was made with AI' }]);
   });
 
   it('only a tip when it is just the voice, or not an ad', () => {

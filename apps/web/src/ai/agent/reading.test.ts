@@ -49,16 +49,19 @@ describe('the marketing library', () => {
   });
 });
 
-it('says which ads are out of date, and calls no translation so, which is never built again', async () => {
+it('says which ads are out of date, and of a translation when its original has changed', async () => {
   film = new Film();
   const { scriptId, beats } = film.run('add_script', { title: 'Pans', beats: [{ role: 'hook', vo: 'Stop.', overlay: 'Stop', seconds: 2 }, { role: 'cta', overlay: 'Get the pan', seconds: 2 }] }) as unknown as { scriptId: string; beats: { id: string }[] };
   film.run('build_ads', { scriptIds: [scriptId] });
+  const { id } = film.seq;
   film.run('duplicate_sequence', { name: 'In German' });
   film.project = { ...film.project, sequences: { ...film.project.sequences, [film.seq.id]: { ...film.seq, language: 'de' } } };
   const states = async () => { open(); return (await read('get_studio')).split('\n').filter((line) => line.startsWith('var_')).map((line) => line.replace(/^.*own\)/, '')); };
-  expect(await states()).toEqual(['', ' TRANSLATION']);
+  expect(await states()).toEqual(['', ` TRANSLATION, made from ${id}`]);
   film.run('set_beat', { scriptId, beatId: beats[0]!.id, overlay: 'Stop it' });
-  expect(await states()).toEqual([' OUT OF DATE, different by now: script', ' TRANSLATION']);
+  expect(await states()).toEqual([' OUT OF DATE, different by now: script', ` TRANSLATION, made from ${id}`]);
+  film.run('renew_ads', { sequenceIds: [id] });
+  expect(await states()).toEqual(['', ` TRANSLATION, made from ${id} OUT OF DATE, different by now: script (translate_timeline on that again)`]);
 });
 
 it('reads clips of any timeline, and says of one that is gone that it is', async () => {

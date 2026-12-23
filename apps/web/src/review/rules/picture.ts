@@ -26,6 +26,13 @@ export function visible(c: Context, start: number, end: number): Placed[] {
   return layers.slice(Math.max(0, base));
 }
 
+/** Whether a picture can be seen at some moment, and not only what lies over it. */
+export function comesThrough(c: Context, clip: Clip): boolean {
+  const [start, end] = [clip.start, clipEnd(clip)];
+  const edges = [...new Set([start, end, ...during(c.shown, start, end).flatMap((p) => [p.clip.start, clipEnd(p.clip)])])].filter((f) => f >= start && f <= end).sort((a, b) => a - b);
+  return edges.slice(1).some((until, i) => visible(c, edges[i]!, until).some((p) => p.clip === clip));
+}
+
 /** Stretches a neighbour over an empty stretch, when it has the footage and the room. */
 function cover(c: Context, start: number, end: number, without?: Clip): Edit | null {
   const pictures = c.shown.filter((p) => isPicture(p) && p.clip !== without && !isDrawn(p) && !p.track.locked);

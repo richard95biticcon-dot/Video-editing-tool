@@ -538,10 +538,12 @@ export interface Work {
   renew?: readonly string[];
   /** The person knows that somebody has worked on them. */
   anyway?: boolean;
+  /** Just the new recordings go into them, and everything else in them stays. */
+  only?: 'voices';
 }
 
 /** Builds ads from the plan as it is now, as one undo step. Gives back the new ones first, then those that were brought up to date. */
-export async function buildAds({ make = [], renew = [], anyway = false }: Work): Promise<string[]> {
+export async function buildAds({ make = [], renew = [], anyway = false, only }: Work): Promise<string[]> {
   let done: string[] = [];
   await doing('build', 'Finding people in your footage', async (tools) => {
     const { signal } = tools;
@@ -558,7 +560,7 @@ export async function buildAds({ make = [], renew = [], anyway = false }: Work):
         made.push(...output.sequences);
         notes.push(...said);
       }
-      const again = renew.length ? run('renew_ads', { sequenceIds: [...renew], anyway }, o) : null;
+      const again = renew.length ? run('renew_ads', { sequenceIds: [...renew], anyway, ...(only ? { only } : {}) }, o) : null;
       made.push(...(again?.output.renewed ?? []));
       notes.push(...(again?.notes ?? []));
       left = again?.output.left ?? [];

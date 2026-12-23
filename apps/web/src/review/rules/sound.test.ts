@@ -114,6 +114,22 @@ describe('sound', () => {
     expect(film.fix('cut-word')).toEqual([]);
   });
 
+  it('does not end a clip on the first word of the next sentence, or begin it with the last one of the sentence before', () => {
+    const film = new Film('clip');
+    film.transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: speech('We left. That was it. No way back.', 1, 1) } };
+    // "left." lasts from 2 to 2.85, and "No" from 6 to 6.85.
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 2.3, to: 6.6 });
+    expect(film.found('cut-word').map((f) => f.fix?.label)).toEqual(['Cut it out', 'Cut it out']);
+    film.fix('cut-word');
+    expect(film.fix('cut-word')).toEqual([]);
+    expect(film.check().filter((f) => f.area === 'sound' && f.severity === 'problem')).toEqual([]);
+    // A sentence of one word is a whole one.
+    film.transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: speech('Did you leave? No. We stayed.', 1, 1) } };
+    const [clip] = film.track('main').clips;
+    film.run('trim_clip', { clipId: clip!.id, from: 0.9, to: 4.6 });
+    expect(film.found('cut-word')).toMatchObject([{ fix: { label: 'Let it finish' } }]);
+  });
+
   it('does not mistake a split for a cut', () => {
     const film = Film.finished();
     film.run('split_clip', { at: 5.17 });

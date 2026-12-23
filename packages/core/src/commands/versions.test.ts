@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { coveredBy } from '../clearPlace';
+import { makeAsset } from '../defaults';
 import { evaluateScene, type Layer } from '../evaluate';
 import { undo } from '../history';
 import { areaFor, captionHeight } from '../safe';
@@ -267,6 +269,29 @@ describe('the same ad in another shape', () => {
     expect(on(square1, 'overlay').map((c) => c.text!.text)).toEqual(['First', 'Three drops', 'Shop now']);
     expect(e.project.ad.variants.filter((v) => v.sequenceId === square1)).toHaveLength(1);
     expect(undo(e.project, e.history)!.project.sequences[square1]).toEqual(before);
+  });
+
+  it('does not put a title back on a face that somebody has moved it off in this shape', () => {
+    const e = new Editor();
+    const samples = Array.from({ length: 51 }, () => [{ x: 0.5, y: 0.5, w: 0.5, h: 0.3 }]);
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_me: makeAsset({ id: 'ast_me', kind: 'video', name: 'Me', duration: 10, width: 1080, height: 1920, fps: 30, faces: { interval: 0.2, samples } }) } };
+    const tall = e.seq.id;
+    e.run('add_clip', { assetId: 'ast_me', at: 0 });
+    // Above the face in the high frame. The square one is so much closer that the same place is on the forehead.
+    const { clipId } = e.run<{ clipId: string }>('add_text', { text: 'Two drops', at: 0, duration: 4, preset: 'headline', y: -0.24 });
+    const { sequenceId: square } = e.run<{ sequenceId: string }>('duplicate_sequence', { aspect: '1:1' });
+    const title = () => e.project.sequences[square]!.tracks.flatMap((t) => t.clips).find((c) => c.text)!;
+    const hides = () => coveredBy(e.project, e.project.sequences[square]!, title(), ['face']).share;
+    expect(hides()).toBeGreaterThan(0.3);
+    e.run('set_clip', { clipIds: [title().id], y: -0.4 });
+    e.run('activate_sequence', { sequenceId: tall });
+    const again = () => e.run('update_versions', { to: [square], part: 'all' });
+    again();
+    expect([title().transform.y, hides()]).toEqual([-0.4, 0]);
+    // A new place that is just as clear is the one the original wants.
+    e.run('set_clip', { clipIds: [clipId], y: 0.2 });
+    again();
+    expect([title().transform.y, hides()]).toEqual([0.2, 0]);
   });
 
   it('is refused where it would destroy something: another opening, or a copy in the same shape', () => {

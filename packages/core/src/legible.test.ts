@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
 import { contrast } from './contrast';
 import { emptyBrand, makeAsset, makeProject } from './defaults';
-import { behindWords, groundFor, inkFor } from './legible';
+import { behindWords, groundFor, inkFor, mostOf } from './legible';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 import { tonesOf } from './tones';
 import type { Asset, TextStyle, Tones } from './types';
@@ -103,8 +103,8 @@ describe('what lies behind words', () => {
   it('is the part of the picture they stand on', () => {
     const { e, words } = lab(cap);
     e.run('add_clip', { assetId: 'ast_shot', at: 0, duration: 5 });
-    expect(words(-0.35)).toEqual({ colors: ['#101010'], calm: true });
-    expect(words(0.2)).toEqual({ colors: ['#f5eede'], calm: true });
+    expect(words(-0.35)).toMatchObject({ colors: ['#101010'], calm: true });
+    expect(words(0.2)).toMatchObject({ colors: ['#f5eede'], calm: true });
   });
 
   it('follows a picture that was moved and made larger', () => {
@@ -118,7 +118,7 @@ describe('what lies behind words', () => {
     const { e, words } = lab({ colors: dash(32) + '101010'.repeat(32), busy: '0'.repeat(64), rim: [] }, { hasAlpha: true });
     e.run('add_solid', { color: '#f5eede', at: 0, duration: 5, role: 'main' });
     e.run('add_clip', { assetId: 'ast_shot', at: 0, duration: 5, role: 'broll' });
-    expect(words(-0.25)).toEqual({ colors: ['#f5eede'], calm: true });
+    expect(words(-0.25)).toMatchObject({ colors: ['#f5eede'], calm: true });
     expect(words(0.25).colors).toEqual(['#101010']);
   });
 
@@ -128,6 +128,16 @@ describe('what lies behind words', () => {
     e.run('add_clip', { assetId: 'ast_shot', at: 3, duration: 3 });
     expect(words(0, 0.5).calm).toBe(false);
     expect(words(0, 3.5).calm).toBe(false);
+  });
+
+  it('knows how much of the place has a colour, at the moment most of it does', () => {
+    const { e, words } = lab({ colors: ('ffffff'.repeat(4) + '101010' + 'ffffff'.repeat(3)).repeat(8), busy: '0'.repeat(64) });
+    e.run('add_clip', { assetId: 'ast_shot', at: 0, duration: 1 });
+    e.run('add_solid', { color: '#101010', at: 1, duration: 3, role: 'main' });
+    const pale = mostOf(words(0), (color) => color === '#ffffff');
+    expect(pale).toBeGreaterThan(0.5);
+    expect(pale).toBeLessThan(0.9);
+    expect(mostOf(words(0), (color) => color === '#101010')).toBeCloseTo(1);
   });
 
   it('counts every shot the words are shown over', () => {

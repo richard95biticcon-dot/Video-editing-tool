@@ -115,9 +115,10 @@ function placeOf(reach: Reach, around: RecordOptions['around']): { where?: strin
 }
 
 const clash = (a: string, b: string): boolean => a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+export const sharesPart = (parts: readonly string[], others: Iterable<string>): boolean => [...others].some((other) => parts.some((part) => clash(part, other)));
 
 /** Clips whose file or inner timeline is not there. */
-const orphans = ({ sequences, assets }: Project): number =>
+export const orphans = ({ sequences, assets }: Project): number =>
   Object.values(sequences).flatMap(allClips).filter(({ clip }) => (clip.assetId && !assets[clip.assetId]) || (clip.sequenceId && !sequences[clip.sequenceId])).length;
 
 export interface NextStep {
@@ -131,7 +132,7 @@ export function nextOn(way: 'undo' | 'redo', project: Project, { past, future }:
   const here = withInner(project, [project.activeSequenceId]);
   const stays = new Set<string>();
   const free = ({ parts, inverse, patches }: HistoryEntry): boolean =>
-    !stays.size || (!parts.some((part) => [...stays].some((other) => clash(part, other))) && orphans(applyPatches(project, way === 'undo' ? inverse : patches)) <= orphans(project));
+    !stays.size || (!sharesPart(parts, stays) && orphans(applyPatches(project, way === 'undo' ? inverse : patches)) <= orphans(project));
   for (const step of way === 'undo' ? [...past].reverse() : future) {
     const changed = timelinesIn(step);
     // What a studio has made as a whole is not taken away again by somebody who has just opened it.

@@ -1,6 +1,6 @@
 /** Can the text on screen be read, everywhere it will run? */
 import {
-  TITLE_PRESETS, behindWords, captionBand, cardFields, cardGround, cardSeconds, cardTexts, clipEnd, contrast, fieldsInUse, groundUnder, keepSafe, overlap, readableOn, sourceSpan, standing,
+  TITLE_PRESETS, behindWords, captionBand, cardFields, cardGround, cardSeconds, cardTexts, clipEnd, contrast, fieldsInUse, groundUnder, keepSafe, mostOf, overlap, readableOn, sourceSpan, standing,
   type Box, type CardField, type Clip, type Track,
 } from '@cutroom/core';
 import type { Edit } from '../../state/project';
@@ -186,6 +186,8 @@ const tooSmall: Rule = (c) => titles(c).flatMap((title): Finding[] => {
 export const LEGIBLE = 3;
 /** A soft shadow around the letters helps, but does not work wonders. */
 const SHADED = 1.8;
+/** Words cannot be read any more when this much of what is behind them has nearly their colour. */
+const LOST = 0.25;
 /** Eight digits carry an alpha channel. A box that is mostly see-through does not count as a background. */
 export const solid = (hex: string): boolean => hex.length < 9 || parseInt(hex.slice(7), 16) >= 150;
 
@@ -215,13 +217,13 @@ const contrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Findin
     const { stroke, shadow, box, fill, fillTo } = style;
     if (under === undefined || (stroke.width >= 3 && contrast(fill, stroke.color) >= LEGIBLE)) return [];
     const shaded = shadow.enabled && shadow.blur >= 6;
-    const { colors, calm } = behindWords(c.project, c.seq, clip, track);
-    const lost = colors.filter((color) => contrast(fill, color) < (shaded ? SHADED : LEGIBLE));
-    if (!fillTo && lost.length && lost.length >= colors.length / 4) return [{
-      ...TOO_CLOSE, ...base, id: `contrast:${clip.id}`, detail: `${quote(text)} has nearly the same colour as the picture behind it${lost.length < colors.length ? ' in some places' : ''}.`,
+    const behind = behindWords(c.project, c.seq, clip, track);
+    const lost = mostOf(behind, (color) => contrast(fill, color) < (shaded ? SHADED : LEGIBLE));
+    if (!fillTo && lost >= LOST) return [{
+      ...TOO_CLOSE, ...base, id: `contrast:${clip.id}`, detail: `${quote(text)} has nearly the same colour as the picture behind it${lost < 0.99 ? ' in some places' : ''}.`,
       ...c.fix('Make it readable', [{ name: 'make_readable', input: { clipIds: [clip.id] } }], [track]),
     }];
-    if (stroke.width >= 3 || box.mode !== 'none' || shaded || (calm && !lost.length)) return [];
+    if (stroke.width >= 3 || box.mode !== 'none' || shaded || (behind.calm && !lost)) return [];
     return [{
       ...base, id: `contrast:${clip.id}`, severity: 'tip', area: 'text', title: 'Text may get lost in the picture', detail: `${quote(text)} has no outline, shadow or box, so it disappears where the picture has the same colour.`,
       ...c.fix('Add a shadow', [{ name: 'set_text', input: { clipIds: [clip.id], style: { shadow: { enabled: true, color: '#00000099', blur: 18, x: 0, y: 6 } } } }], [track]),

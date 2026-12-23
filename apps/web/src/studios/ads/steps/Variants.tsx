@@ -1,7 +1,7 @@
-import { beatTimes, changesIn, exactFps, hasResults, holdsWork, sequenceDuration, timelinesOf, totalSeconds, whyNotBuilt, type AdVariant, type AdWorkspace, type Change, type Sequence } from '@cutroom/core';
+import { beatTimes, changesIn, derivedFrom, exactFps, hasResults, holdsWork, sequenceDuration, timelinesOf, totalSeconds, whyNotBuilt, type AdVariant, type AdWorkspace, type Change, type Project, type Sequence } from '@cutroom/core';
 import { Check, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { openDub } from '../../../editor/dub/work';
+import { change, openDub } from '../../../editor/dub/work';
 import { openShorter } from '../../../editor/shorter/ShorterDialog';
 import { openTable } from '../../../editor/table/TableDialog';
 import { expected, updateLabel } from '../../../editor/versions/update';
@@ -187,12 +187,35 @@ function updateEntry(sequenceId: string): MenuEntry {
   return others.length > 0 && { label: updateLabel(others), icon: <Layers2 size={14} />, run: () => openVersions(sequenceId) };
 }
 
+interface Renewal {
+  short: string;
+  label: string;
+  about: string;
+  cannot: string | null;
+  run: () => void;
+}
+/** How an ad gets what is new: built from the plan again, or through the one it was made from. */
+function renewalOf(project: Project, seq: Sequence, again: () => void): Renewal {
+  const { original, way } = derivedFrom(project, seq) ?? {};
+  if (!original) return { short: 'Build again', label: 'Build it again', about: 'From its hook and script as they are now, with the voices and pictures of today', cannot: whyNotBuilt(project, seq), run: again };
+  const { id } = original;
+  if (way === 'update') return { short: 'Update', label: 'Update it from its original', about: 'What is in its original now goes into this one as well', cannot: null, run: () => openVersions(id) };
+  return {
+    short: 'Translate again', label: 'Translate it again', about: 'From its original as that is now. Only what is new is translated and spoken.', cannot: null,
+    run: () => {
+      showAd(id);
+      change(id, { language: seq.language! });
+      openDub();
+    },
+  };
+}
+
 function AdCard({ variant, seq, name, open, marked, wrong, onMark, onAgain }: { variant: AdVariant; seq: Sequence; name: string; open: boolean; marked: boolean; wrong: number; onMark: () => void; onAgain: () => void }) {
   const project = useProject((p) => p);
   const poster = usePoster(variant.sequenceId, seq.tracks);
   const hook = project.ad.hooks.find((h) => h.id === variant.hookId);
   const missing = seq.markers.filter((m) => m.kind === 'todo').length;
-  const [changes, cannot] = [changesIn(project, seq), whyNotBuilt(project, seq)];
+  const [changes, renewal] = [changesIn(project, seq), renewalOf(project, seq, onAgain)];
   const here = (work: () => void) => () => {
     showAd(variant.sequenceId);
     work();
@@ -207,14 +230,14 @@ function AdCard({ variant, seq, name, open, marked, wrong, onMark, onAgain }: { 
         <h3 title={seq.name}><span>{name}</span><small>{Math.round(sequenceDuration(seq) / exactFps(seq.fps))} s</small></h3>
         {hook && <p title={hook.verbal}>{hook.verbal}</p>}
         <div className={css.tags}>
-          {changes.length > 0 && <Tag tone="warn" title={`Different since this ad was built: ${inWords(changes)}`}>{CHANGED[changes[0]!]}{changes.length > 1 && `, +${changes.length - 1}`}</Tag>}
+          {changes.length > 0 && <Tag tone="warn" title={`${derivedFrom(project, seq) ? 'New in its original since then' : 'Different since this ad was built'}: ${inWords(changes)}`}>{CHANGED[changes[0]!]}{changes.length > 1 && `, +${changes.length - 1}`}</Tag>}
           {holdsWork(seq, 'plan') && <Tag title="There is work of your own in it. Building the others leaves it alone.">Edited</Tag>}
           {missing > 0 && <Tag tone="warn" title="The ad says what to film in these places">{plural(missing, 'shot')} missing</Tag>}
           {wrong > 0 && !missing && <ReviewButton sequenceId={variant.sequenceId} button={<button type="button" onClick={() => showAd(variant.sequenceId)}><Tag tone="warn"><TriangleAlert size={10} /> {wrong} to check</Tag></button>} />}
         </div>
       </div>
       <div className={css.tools}>
-        {changes.length > 0 && !cannot && <Button size="sm" onClick={onAgain}>Build again</Button>}
+        {changes.length > 0 && !renewal.cannot && <Button size="sm" onClick={renewal.run}>{renewal.short}</Button>}
         <span />
         <IconButton size="sm" label="Open in the editor" icon={<PenLine size={13} />} onClick={() => edit(variant.sequenceId)} />
         <Menu align="end" trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} entries={() => [
@@ -223,7 +246,7 @@ function AdCard({ variant, seq, name, open, marked, wrong, onMark, onAgain }: { 
           { label: 'Make it in another language', icon: <Languages size={14} />, run: here(openDub) },
           { label: 'Fill from a table', icon: <Sheet size={14} />, run: () => openTable(variant.sequenceId) },
           updateEntry(variant.sequenceId),
-          { label: 'Build it again', icon: <RefreshCw size={14} />, ...(cannot ? { disabled: true, why: cannot } : {}), run: onAgain },
+          { label: renewal.label, icon: <RefreshCw size={14} />, ...(renewal.cannot ? { disabled: true, why: renewal.cannot } : {}), run: renewal.run },
           'line',
           { label: 'Remove', icon: <Trash2 size={14} />, tone: 'danger', run: () => remove([variant]) },
         ]} />
@@ -237,19 +260,28 @@ function BuildAgain({ variant, onClose }: { variant: AdVariant; onClose: () => v
   const project = useProject((p) => p);
   const seq = project.sequences[variant.sequenceId]!;
   const ran = hasResults(project, seq.id);
+  const spoken = !ran && changesIn(project, seq).includes('voices');
   const start = (work: Work) => () => {
     onClose();
     void buildAds(work);
   };
   return (
     <Dialog
-      open onClose={onClose} title="Build it again?" about={seq.name}
-      footer={<><Button onClick={onClose}>Cancel</Button>{!ran && <Button variant="danger" onClick={start({ renew: [seq.id], anyway: true })}>Replace it</Button>}<Button variant="primary" onClick={start({ make: [variant] })}>Build a new version beside it</Button></>}
+      open onClose={onClose} title="Build it again?" about={seq.name} width={spoken ? 620 : 520}
+      footer={
+        <>
+          <Button onClick={onClose}>Cancel</Button>
+          {!ran && <Button variant="danger" onClick={start({ renew: [seq.id], anyway: true })}>Replace it</Button>}
+          <Button variant={spoken ? 'secondary' : 'primary'} onClick={start({ make: [variant] })}>Build a new version beside it</Button>
+          {spoken && <Button variant="primary" onClick={start({ renew: [seq.id], only: 'voices' })}>Only put in the new voice</Button>}
+        </>
+      }
     >
       <p className={css.ask}>
         {ran ? 'There are results for it, so it stays the film that people saw. A new version goes beside it, and the numbers of the two stay apart.'
           : seq.built ? 'There is work of your own in it, which is lost when it is replaced. A new version beside it leaves it as it is.'
             : 'It is from before the app noted when somebody works on an ad. If you have changed something in it, that is lost when it is replaced. A new version beside it leaves it as it is.'}
+        {spoken && ' The new recordings can also go into it on their own: scenes last as long as their line, and everything else stays.'}
       </p>
     </Dialog>
   );
@@ -264,12 +296,14 @@ function Preview({ variant, onAgain }: { variant: AdVariant; onAgain: (sequenceI
   if (!seq) return null;
   const tabs = <Segmented label="About this ad" value={tab} onChange={setTab} options={[{ value: 'ad', label: 'Preview' }, { value: 'post', label: 'Post text' }]} />;
   if (tab === 'post') return <aside className={css.panel}>{tabs}<h3>{seq.name}</h3><AdPosts seq={seq} /></aside>;
-  const [changes, cannot, work] = [changesIn(project, seq), whyNotBuilt(project, seq), holdsWork(seq, 'plan')];
+  const [changes, work, derived] = [changesIn(project, seq), holdsWork(seq, 'plan'), derivedFrom(project, seq)];
+  const renewal = renewalOf(project, seq, () => onAgain(seq.id));
   const current = seq.built?.from && !changes.length && !work;
   const state = [
-    changes.length > 0 && `Not in this ad yet: ${inWords(changes).toLowerCase()}.`,
+    changes.length > 0 && `${derived ? 'New in its original since then' : 'Not in this ad yet'}: ${inWords(changes).toLowerCase()}.`,
+    derived?.original && changesIn(project, derived.original).length > 0 && `Its original is out of date itself, so bring "${derived.original.name}" up to date first.`,
     work && 'There is work of your own in it.',
-    !seq.built?.from && !cannot && 'It is from before the app noted what an ad is built from, so it cannot say whether something is new.',
+    !seq.built?.from && !renewal.cannot && 'It is from before the app noted what an ad is built from, so it cannot say whether something is new.',
   ].filter(Boolean).join(' ');
   return (
     <aside className={css.panel}>
@@ -281,7 +315,7 @@ function Preview({ variant, onAgain }: { variant: AdVariant; onAgain: (sequenceI
         <Button variant="secondary" icon={<PenLine size={14} />} onClick={() => edit(variant.sequenceId)}>Open in the editor</Button>
         <ReviewButton sequenceId={variant.sequenceId} />
         <Button variant="secondary" icon={<Download size={14} />} onClick={() => openExport([variant.sequenceId])}>Export</Button>
-        <Tip label={cannot ?? (current ? 'It has everything there is so far' : 'From its hook and script as they are now, with the voices and pictures of today')}><span><Button variant="secondary" icon={<RefreshCw size={14} />} disabled={!!cannot || !!current} onClick={() => onAgain(seq.id)}>Build it again</Button></span></Tip>
+        <Tip label={renewal.cannot ?? (current ? 'It has everything there is so far' : renewal.about)}><span><Button variant="secondary" icon={<RefreshCw size={14} />} disabled={!!renewal.cannot || !!current} onClick={renewal.run}>{renewal.label}</Button></span></Tip>
         {others.length > 0 && <Tip label="Takes what comes after the opening of this ad into the others. Each keeps its own opening."><Button variant="secondary" icon={<Layers2 size={14} />} onClick={() => openVersions(seq.id)}>{updateLabel(others)}</Button></Tip>}
         <Tip label="One ad for every product, price or city in a spreadsheet"><Button variant="secondary" icon={<Sheet size={14} />} onClick={() => openTable(seq.id)}>Fill from a table</Button></Tip>
       </div>

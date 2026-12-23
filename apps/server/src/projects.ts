@@ -77,6 +77,8 @@ export class Projects {
   private readonly lock = new Lock();
   private readonly summaries = new Map<string, { stamp: string; summary: ProjectSummary }>();
   private lastWarning = '';
+  /** Hears of every new state of a project. */
+  onSaved: (projectId: string, rev: number) => void = () => {};
   /** Set by the shelf: a template, or the brand kit and the product of a client, or the standard brand kit. */
   beginWith: (body: CreateProjectBody) => Promise<Beginning | null> = async () => null;
   belonging: Belonging = { of: async () => null, find: async () => { throw notFound('That client'); }, settle: async () => {} };
@@ -173,7 +175,7 @@ export class Projects {
     });
   }
 
-  /** Changes a document from here and keeps the state before it. A window in which it is open hears of it when it saves the next time. */
+  /** Changes a document from here and keeps the state before it. A window in which it is open takes the change over. */
   async rewrite(projectId: string, change: (project: Project) => Project): Promise<void> {
     await this.lock.run(projectId, async () => {
       const before = await this.read(projectId);
@@ -396,6 +398,7 @@ export class Projects {
     const { id } = saved.project;
     await writeAtomic(this.paths.project(id, DOCUMENT), JSON.stringify(saved));
     this.keep(id, saved);
+    this.onSaved(id, saved.rev);
   }
 
   private async parse(path: string): Promise<Saved> {

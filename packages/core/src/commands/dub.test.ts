@@ -159,6 +159,23 @@ describe('a timeline in another language', () => {
     expect(copy!.reason).toContain('different languages');
   });
 
+  it('can take the place of an older translation, with its name, its texts and the notes on it', () => {
+    const { e, original, dub } = talk();
+    const { sequenceId: old } = dub();
+    e.run('set_sequence', { sequenceId: old, name: 'Für Österreich', posts: { tiktok: { title: '', text: 'Jetzt probieren' } } });
+    e.run('activate_sequence', { sequenceId: original.id });
+    e.run('trim_clip', { clipId: e.track('main').clips[0]!.id, endBy: -1 });
+    const other = dub({ language: 'fr' }).sequenceId;
+    const { sequenceId, name, lines } = dub({ insteadOf: old });
+    expect([sequenceId, name, e.project.activeSequenceId]).toEqual([old, 'Für Österreich', old]);
+    expect(Object.keys(e.project.sequences)).toEqual([original.id, old, other]);
+    expect(e.seq).toMatchObject({ madeFrom: original.id, language: 'de', posts: { tiktok: { text: 'Jetzt probieren' } } });
+    expect(sequenceDuration(e.seq)).toBe(sequenceDuration(e.project.sequences[original.id]!));
+    expect(voice(e.seq).map((c) => c.id)).toEqual(lines.map((l) => l.clipId));
+    expect(() => dub({ insteadOf: other })).toThrow(/is not .* in German/);
+    expect(() => dub({ insteadOf: original.id })).toThrow(/is not .* in German/);
+  });
+
   it('is one step back', () => {
     const { e, dub } = talk();
     const before = e.history.past.length;

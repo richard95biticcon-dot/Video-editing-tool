@@ -11,6 +11,7 @@ const slowly = words.map((w) => ({ ...w, start: w.start * 1.5, end: w.end * 1.5 
 /** Two hooks of one script, both 9:16. */
 function ads() {
   const e = new Editor({ transcripts: { ast_voice: { assetId: 'ast_voice', language: 'en', provider: 'test', words }, ast_slow: { assetId: 'ast_slow', language: 'en', provider: 'test', words: slowly } } });
+  e.run('add_assets', { assets: [{ ...e.project.assets.ast_voice!, id: 'ast_slow', name: 'slow', duration: 9 }] });
   e.run('set_product', { name: 'Serum', imageAssetIds: ['ast_still'] });
   e.run('set_ad_settings', { musicAssetId: 'ast_music' });
   const script = e.run<{ scriptId: string; beats: { id: string }[] }>('add_script', { title: 'PAS', beats: [
@@ -62,6 +63,48 @@ describe('what an ad was built from', () => {
     beat(last, { assetId: 'ast_wide' });
     beat(last, { button: 'Get both' });
     expect(changes(one)).toEqual(['script', 'pictures']);
+  });
+});
+
+describe('what an ad has already', () => {
+  it('is not missing in it when somebody has put it there by hand', () => {
+    const { e, demo, last, hooks, one, seq, on, changes, beat } = ads();
+    e.run('activate_sequence', { sequenceId: one });
+    beat(demo, { overlay: 'Three *drops*', voAssetId: 'ast_slow', assetId: 'ast_wide', sourceIn: 12 });
+    beat(last, { overlay: 'Ends on Sunday', button: 'Get both' });
+    e.run('set_hook', { hookId: hooks[0], onScreen: 'Better' });
+    const texts = on(one, 'overlay').filter((c) => c.text);
+    e.run('set_text', { clipIds: [texts[1]!.id], text: 'Three drops' });
+    expect(changes(one)).toEqual(['hook', 'script', 'voices', 'pictures']);
+    e.run('replace_media', { clipIds: [on(one, 'voice')[0]!.id], assetId: 'ast_slow' });
+    expect(changes(one)).toEqual(['hook', 'script', 'pictures']);
+    e.run('replace_media', { clipIds: [on(one, 'main')[1]!.id], assetId: 'ast_wide' });
+    // Another moment of that file is another picture.
+    expect(changes(one)).toEqual(['hook', 'script', 'pictures']);
+    e.run('replace_media', { clipIds: [on(one, 'main')[1]!.id], assetId: 'ast_wide', from: 12 });
+    for (const text of ['Ends on Sunday', 'Get both']) e.run('add_text', { text, at: 8, duration: 1 });
+    expect(changes(one)).toEqual(['hook']);
+    // What it says is on paper only, so nobody can tell whether that is in the ad.
+    e.run('set_text', { clipIds: [texts[0]!.id], text: 'better' });
+    expect(changes(one)).toEqual(['hook']);
+    e.run('set_hook', { hookId: hooks[0], voAssetId: 'ast_voice' });
+    expect(changes(one)).toEqual(['voices']);
+    e.run('add_clip', { assetId: 'ast_voice', at: 0, role: 'voice', mode: 'overwrite' });
+    expect(changes(one)).toEqual([]);
+    expect(holdsWork(seq(one), 'plan')).toBe(true);
+  });
+
+  it('is measured by the original in a translation, which speaks with voices of its own', () => {
+    const { e, demo, one, two, changes, beat, renew } = ads();
+    const translate = (sequenceId: string) => e.run<{ sequenceId: string }>('dub_sequence', { sequenceId, language: 'de', lines: [{ at: 0, until: 1, latest: 2, original: 'Stop.', text: 'Halt.', clipIds: [] }] }).sequenceId;
+    const german = translate(one);
+    beat(demo, { overlay: 'Three drops', voAssetId: 'ast_slow' });
+    expect([changes(one), changes(german)]).toEqual([['script', 'voices'], []]);
+    renew([one]);
+    expect([changes(one), changes(german)]).toEqual([[], ['script']]);
+    expect(changes(translate(one))).toEqual([]);
+    e.run('delete_sequence', { sequenceId: one });
+    expect([changes(german), changes(two)]).toEqual([[], ['script', 'voices']]);
   });
 });
 
@@ -193,7 +236,6 @@ describe('taking over only the new recordings', () => {
   function spokenAnew() {
     const all = ads();
     const { e, demo, one, on, beat } = all;
-    e.run('add_assets', { assets: [{ ...e.project.assets.ast_voice!, id: 'ast_slow', name: 'slow', duration: 9 }] });
     e.run('activate_sequence', { sequenceId: one });
     e.run('set_text', { clipIds: [on(one, 'overlay')[1]!.id], text: 'Mine' });
     e.run('set_audio', { clipIds: [on(one, 'voice')[0]!.id], volume: -3 });

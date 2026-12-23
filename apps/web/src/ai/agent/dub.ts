@@ -1,7 +1,7 @@
 /** Tools for other languages: a whole timeline translated and spoken in one go, and single lines of it said again. */
 import { audibleClips, exactFps, findClip, languageName, quote, spokenLines, type ModelInfo, type Sequence, type SpokenLine, type Voice } from '@cutroom/core';
 import { z } from 'zod';
-import { dubOf, modelFor, speakersIn, voicesFor } from '../../editor/dub/plan';
+import { dubOf, goesBeside, modelFor, olderThan, speakersIn, textsFor, voicesFor } from '../../editor/dub/plan';
 import { asList, byId, byKey, fromList, rowsOf, type LineRow } from '../../editor/dub/rows';
 import { change, draftOf, isDubbed, keepWords, setTexts, useDub, type Draft } from '../../editor/dub/work';
 import { api, ApiFailure } from '../../lib/api';
@@ -64,10 +64,12 @@ async function put(rows: readonly LineRow[], sequenceId: string, language: strin
     if (!found) throw refused(`It is not clear what belongs where: there are ${rows.length} lines.`, `Give one row for each, with its number in front.\n${material('the lines', asList(rows))}`);
     setTexts(sequenceId, language, found);
   }
-  const { texts, wish } = draftOf(useDub.getState(), sequenceId);
+  const draft = draftOf(useDub.getState(), sequenceId);
+  const { wish } = draft;
+  const older = olderThan(getProject(), sequenceCalled(sequenceId), language);
   // A test of three hooks is none any more when the same line says something else in each of them, and it would be spoken three times.
   const shared = Object.assign({}, ...sisters(sequenceId, language).map((other) => (other.wish === wish ? other.texts[language] : {}))) as Record<string, string>;
-  const have = byId(rows, { ...shared, ...(anew && !given ? {} : texts[language]) });
+  const have = byId(rows, { ...shared, ...(anew && !given ? {} : textsFor(older, rows, draft, language)) });
   setTexts(sequenceId, language, byKey(rows, have));
   if (have.size === rows.length) return;
   if (hasKey('anthropic')) setTexts(sequenceId, language, byKey(rows, await translate(rows, language, { wish: wish.trim(), signal, have })));
@@ -89,12 +91,14 @@ function spokenBy({ voices, language, lines }: Dub, offered: readonly Voice[]): 
 interface Made {
   dub: Dub;
   done: Awaited<ReturnType<typeof layDub>>;
+  /** The older translation that stays beside it, and why. */
+  beside?: string;
   /** Mouths that are being matched. Null: the person said no to that price. Left out: nobody asked for it. */
   mouths?: number | null;
 }
 
 /** How one timeline turned out. `told` are the lines Claude has read already, on another version. */
-function report({ dub, done, mouths }: Made, language: string, alone: boolean, told: Set<string>): string {
+function report({ dub, done, beside, mouths }: Made, language: string, alone: boolean, told: Set<string>): string {
   const { name, sequenceId, lines, notes } = done;
   const count = lines.length ? `${plural(lines.length, 'line')} ${lines.length === 1 ? 'is' : 'are'} spoken in ${languageName(language)}.` : 'The voices are the original ones.';
   const words = lines.map((l) => ({ ...l, text: findClip(getProject().sequences[sequenceId]!, l.clipId)?.clip.line?.text ?? '' }));
@@ -102,6 +106,7 @@ function report({ dub, done, mouths }: Made, language: string, alone: boolean, t
   for (const { text } of fresh) told.add(text);
   return [
     alone ? `${quote(name)} (${sequenceId}) is open now, and the original is as it was. ${count}` : `${quote(name)} (${sequenceId}), made from ${dub.sequenceId}: ${count}`,
+    dub.insteadOf ? 'It took the place of the older translation, whose name, post texts and notes it keeps.' : beside,
     lines.some(isHurried) && `${howTheyFit(lines)} Shorter words help: give them with correct_translation.`,
     mouths === undefined ? '' : mouths === null ? 'The mouths stay as they are, because the person said no to that price.' : mouths ? `${plural(mouths, 'mouth')} ${mouths === 1 ? 'is' : 'are'} being matched. Each shows itself when it is ready, and the original is seen until then.` : 'Nobody is seen while they speak, so there is no mouth to match.',
     ...notes,
@@ -123,7 +128,7 @@ export const dubTools = [
     name: 'translate_timeline',
     changes: true,
     description:
-      'Makes a copy of a timeline in another language, or of several at once, in one go: translates what is said and written, has a voice speak every line where the original began and fitted to its time, and puts captions and titles in the new language. Pictures, music and effects stay, and so does the original. Speakers keep apart: each has a voice, the same as the last time. What versions of one ad share is translated and spoken once. The person sees one price for all of it before anything is spoken. Use it to translate, to dub, for a version for another country, and with old "stays" for captions in another language only. It needs no transcript first. Translation and voices are kept, so a second call only costs what is new. Afterwards single lines are changed with correct_translation.',
+      'Makes a copy of a timeline in another language, or of several at once, in one go: translates what is said and written, has a voice speak every line where the original began and fitted to its time, and puts captions and titles in the new language. Pictures, music and effects stay, and so does the original. Speakers keep apart: each has a voice, the same as the last time. What versions of one ad share is translated and spoken once. The person sees one price for all of it before anything is spoken. Use it to translate, to dub, for a version for another country, and with old "stays" for captions in another language only. It needs no transcript first. Translation and voices are kept, so a second call only costs what is new. When the original has changed since, call it again: the new translation takes the place of the older one, unless somebody has worked on that. Afterwards single lines are changed with correct_translation.',
     input: z.object({
       language: z.string().min(2).max(10).describe('Two-letter code, such as "de".'),
       sequenceIds: z.array(id).min(1).max(20).optional().describe('Left out: the open one.'),
@@ -135,9 +140,10 @@ export const dubTools = [
       captions: z.boolean().optional().describe('Left out: when the original has some.'),
       lipsync: z.boolean().optional().describe('Also makes the mouths of whoever is seen say the new words. It is paid by the second, so only when the person wants it.'),
       leaveOutFailed: z.boolean().optional().describe('After a try in which some lines could not be spoken: make it without them.'),
+      beside: z.boolean().optional().describe('With an older translation into this language: true keeps both, false replaces it also when somebody has worked on it, so ask first. Left out: replaced when nothing is lost.'),
     }),
     title: ({ language, sequenceIds = [] }) => `Making ${sequenceIds.length > 1 ? plural(sequenceIds.length, 'timeline') : 'it'} in ${languageName(language) || language}`,
-    async run({ language, sequenceIds = [getSequence().id], notes, translation, voices = [], modelId, old, captions, lipsync, leaveOutFailed }, { signal, approve, how, edit }) {
+    async run({ language, sequenceIds = [getSequence().id], notes, translation, voices = [], modelId, old, captions, lipsync, leaveOutFailed, beside = null }, { signal, approve, how, edit }) {
       const seqs = [...new Set(sequenceIds)].map(sequenceCalled);
       const dubbed = seqs.find(isDubbed);
       if (dubbed) throw refused(`${quote(dubbed.name)} is a translation itself.`, `Give single lines other words with correct_translation, or translate the original${dubbed.madeFrom ? `, ${dubbed.madeFrom}` : ''}.`);
@@ -156,7 +162,7 @@ export const dubTools = [
         // Versions of one video sound alike, now and when another one follows later.
         const { texts: _, ...alike } = first ?? (before.texts[language] ? before : (sisters(seq.id, language).at(-1) ?? before));
         change(seq.id, {
-          ...alike, language, ...picked, ...(notes === undefined ? {} : { wish: notes }), ...(old ? { old } : {}), ...(captions === undefined ? {} : { captions }),
+          ...alike, language, beside, ...picked, ...(notes === undefined ? {} : { wish: notes }), ...(old ? { old } : {}), ...(captions === undefined ? {} : { captions }),
           ...(lipsync === undefined ? {} : { mouths: lipsync ? pickModel('lipsync').id : null }),
         });
         if (!first) {
@@ -168,7 +174,7 @@ export const dubTools = [
 
       const offered = model ? await api.voices(model.provider, getProject().id) : [];
       const cast = voicesFor(getProject(), all, first!, model, offered);
-      const dubs = work.map(({ seq, rows }) => dubOf(seq, rows, draftOf(useDub.getState(), seq.id), cast)!);
+      const dubs = work.map(({ seq, rows }) => dubOf(getProject(), seq, rows, draftOf(useDub.getState(), seq.id), cast)!);
       const failed = new Map<string, string>();
       const mouths = new Map<Dub, MakeOptions>();
       // Mouths are matched to the pictures of one timeline, voices speak for all of them at once.
@@ -185,9 +191,14 @@ export const dubTools = [
 
       const made: Made[] = [];
       for (const dub of dubs) {
+        const older = olderThan(getProject(), sequenceCalled(dub.sequenceId), language);
         const done = await layDub(dub, how);
+        change(dub.sequenceId, { beside: null });
         const ordered = mouths.has(dub) ? await matchMouths(done.lines, dub.mouths!, { how, ...mouths.get(dub) }) : undefined;
-        made.push({ dub, done, ...(ordered === undefined ? {} : { mouths: ordered && ordered.ordered }) });
+        made.push({
+          dub, done, ...(ordered === undefined ? {} : { mouths: ordered && ordered.ordered }),
+          ...(older && goesBeside(older, { beside }) ? { beside: `The older translation, ${quote(older.seq.name)} (${older.seq.id}), is still there.${beside ? '' : ` ${older.stays ?? older.lost}`}` } : {}),
+        });
       }
       const [{ done: opened }] = made as [Made];
       if (made.length > 1) edit('activate_sequence', { sequenceId: opened.sequenceId });

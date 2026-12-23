@@ -15,7 +15,7 @@ import { Button, Dialog, Empty, Input, Progress, Select } from '../../ui';
 import css from './dub.module.css';
 import { Lines, Paste } from './Lines';
 import { Options } from './Options';
-import { dubOf, modelFor, voicesFor, wantsCaptions } from './plan';
+import { dubOf, modelFor, olderThan, textsFor, voicesFor, wantsCaptions } from './plan';
 import { asList, fitOf, rowsOf, rowsSpoken, type LineRow } from './rows';
 import { change, closeDub, draftOf, isDubbed, layNow, makeDub, readWords, sayAgain, setTexts, shortenRows, stopWork, translateRows, useDub } from './work';
 
@@ -83,7 +83,8 @@ function NewLanguage() {
   const set = (patch: Partial<typeof draft>) => change(seq.id, patch);
 
   const rows = useMemo(() => rowsOf(project, seq, transcripts), [project, seq, transcripts]);
-  const texts = (language && draft.texts[language]) || NO_TEXTS;
+  const older = useMemo(() => olderThan(project, seq, language), [project, seq, language]);
+  const texts = useMemo(() => (language ? textsFor(older, rows, draft, language) : NO_TEXTS), [language, older, rows, draft.texts]);
   const textOf = (row: LineRow): string => texts[row.key] ?? '';
   const onText = useCallback((key: string, text: string) => language && setTexts(seq.id, language, { [key]: text }), [seq.id, language]);
   const silent = spokenAssets().filter((id) => !transcripts[id]);
@@ -94,7 +95,7 @@ function NewLanguage() {
   const model = modelFor(ranked, draft, favourite);
   const voices = useVoices(model?.provider);
   const cast = useMemo(() => voicesFor(project, rows, draft, model, voices ?? []), [rows, model, voices, language, draft.voices, project.assets, project.voices]);
-  const dub = useMemo(() => dubOf(seq, rows, draft, cast), [seq, rows, draft, cast]);
+  const dub = useMemo(() => dubOf(project, seq, rows, draft, cast), [project, seq, rows, draft, cast]);
   // Typing comes first, prices a moment later.
   const calm = useDeferredValue(dub);
   const orders = useMemo(() => (calm ? forThePrice(unspoken(calm, project).map((o) => o.request)) : []), [calm, project.assets]);
@@ -132,11 +133,11 @@ function NewLanguage() {
       }
     >
       <div className={css.head}>
-        <div className={css.language}><Select label="Language" value={language} placeholder="Choose a language" options={LANGUAGES.filter((l) => spokenIn.length !== 1 || l.label !== spokenIn[0])} onChange={(v) => set({ language: v })} /></div>
+        <div className={css.language}><Select label="Language" value={language} placeholder="Choose a language" options={LANGUAGES.filter((l) => spokenIn.length !== 1 || l.label !== spokenIn[0])} onChange={(v) => set({ language: v, beside: null })} /></div>
         {claude ? (
           <>
             <Input aria-label="What Claude should keep in mind" placeholder="Anything to keep in mind? Informal, for Austria…" value={draft.wish} onChange={(e) => set({ wish: e.target.value })} />
-            <Button variant={missing ? 'ai' : 'aiSoft'} icon={<Sparkles size={14} />} disabled={!language || Boolean(work) || !rows.length} title={language ? undefined : 'Choose a language first'} onClick={() => void translateRows(rows, language!, missing === 0)}>
+            <Button variant={missing ? 'ai' : 'aiSoft'} icon={<Sparkles size={14} />} disabled={!language || Boolean(work) || !rows.length} title={language ? undefined : 'Choose a language first'} onClick={() => void translateRows(rows, language!, missing ? texts : null)}>
               {missing === 0 && rows.length ? 'Translate again' : missing < rows.length ? `Translate ${missing} more` : 'Translate'}
             </Button>
           </>
@@ -154,7 +155,7 @@ function NewLanguage() {
         {pasting ? <Paste rows={rows} onCancel={() => setPasting(false)} onDone={(found) => { setTexts(seq.id, language!, found); setPasting(false); }} />
           : rows.length ? <Lines rows={rows} textOf={textOf} onText={onText} language={language} locked={work?.kind === 'translation' || work?.kind === 'shorter'} failed={(row) => failed[row.line?.id ?? '']} />
           : <div className={css.none}><Empty title={silent.length ? 'The lines appear here once they are read.' : 'Nobody speaks here, and nothing is written.'} /></div>}
-        <Options rows={rows} draft={draft} onChange={set} model={model} voices={cast} captions={wantsCaptions(seq, draft)} mouths={lips.length} />
+        <Options rows={rows} draft={draft} onChange={set} model={model} voices={cast} captions={wantsCaptions(seq, draft)} mouths={lips.length} older={older} />
       </div>
     </Dialog>
   );

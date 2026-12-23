@@ -131,6 +131,15 @@ describe('titles', () => {
     expect(f.found('contrast')).toEqual([]);
   });
 
+  it('goes by how much of the photo is too close, and not by how many colours it has', () => {
+    // One pale tone left of a bottle in many shades.
+    const row = 'f1ece0'.repeat(4) + ['151515', '1c2430', '223344', '2a2018'].join('');
+    const f = new Film().asset('still', { width: 1080, height: 1920, tones: { colors: row.repeat(8), busy: '0'.repeat(64) } });
+    f.run('add_clip', { assetId: 'still', at: 0, duration: 6, fit: 'cover' });
+    f.run('add_text', { text: '24 hours cold for you', at: 0, duration: 4, y: -0.3, width: 0.9, style: { fill: '#ffffff', shadow: { enabled: false } } });
+    expect(f.found('contrast')).toMatchObject([{ severity: 'problem', detail: expect.stringContaining('in some places') }]);
+  });
+
   it('keeps words off faces', () => {
     const { f, id } = film();
     f.run('delete_clips', { clipIds: f.track('overlay').clips.filter((c) => c.start === 0).map((c) => c.id) });

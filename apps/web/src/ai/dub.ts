@@ -33,6 +33,8 @@ export interface Dub {
   captions: boolean;
   /** The model that makes the mouths match, or null when they stay as they are. */
   mouths: string | null;
+  /** An older translation, whose place it takes. */
+  insteadOf?: string;
 }
 
 type Laid = CommandOutput<'dub_sequence'>;
@@ -182,9 +184,9 @@ function inputFor(dub: Dub, project: Project, voices: ReadonlyMap<string, string
     const assetId = voices.get(id);
     return [{ ...place, original, text: translation.trim(), ...(assetId ? { assetId } : {}) }];
   });
-  const { sequenceId, language, old, captions } = dub;
+  const { sequenceId, language, old, captions, insteadOf = '' } = dub;
   const written = dub.written.filter((w) => w.translation.trim()).map(({ translation, places }) => ({ text: translation.trim(), places: places.filter((p) => findClip(source, p.clipId)) }));
-  return { sequenceId, language, old, captions, lines, written };
+  return { sequenceId, language, old, captions, lines, written, ...(project.sequences[insteadOf] ? { insteadOf } : {}) };
 }
 
 /** Makes the new timeline out of what is spoken, and opens it. Throws, with a reason for the person, when that is not possible any more. */

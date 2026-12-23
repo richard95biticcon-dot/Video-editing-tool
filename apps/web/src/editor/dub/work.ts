@@ -28,8 +28,10 @@ export interface Draft {
   /** Null: as the original has it. */
   captions: boolean | null;
   mouths: string | null;
+  /** Whether the older translation stays and the new one goes beside it. Null: when something would be lost with it. */
+  beside: boolean | null;
 }
-const FRESH: Draft = { language: null, wish: '', texts: {}, modelId: null, voices: {}, old: 'gone', captions: null, mouths: null };
+const FRESH: Draft = { language: null, wish: '', texts: {}, modelId: null, voices: {}, old: 'gone', captions: null, mouths: null, beside: null };
 
 interface Work {
   kind: 'words' | 'translation' | 'shorter' | 'voices';
@@ -119,11 +121,11 @@ const progress = (done: number, of: number): void => void useDub.setState(({ wor
 
 export const readWords = (): Promise<void> => begin('words', async (signal) => void (await ensureTranscripts(spokenAssets(), { signal })));
 
-/** Claude translates the rows that have no translation yet, or all of them once more. */
-export const translateRows = (rows: readonly LineRow[], language: string, all: boolean): Promise<void> => begin('translation', async (signal) => {
+/** Claude translates the rows that have no translation yet, or all of them once more when nothing is given that they have. */
+export const translateRows = (rows: readonly LineRow[], language: string, known: Record<string, string> | null): Promise<void> => begin('translation', async (signal) => {
   const { id } = getSequence();
   const { texts, wish } = draftOf(useDub.getState(), id);
-  const have = all ? new Map<string, string>() : byId(rows, texts[language] ?? {});
+  const have = byId(rows, known ?? {});
   const onLines = (found: Map<string, string>) => {
     if (signal.aborted) return;
     setTexts(id, language, byKey(rows, found));
@@ -132,7 +134,7 @@ export const translateRows = (rows: readonly LineRow[], language: string, all: b
   progress(have.size, rows.length);
   await translate(rows, language, { wish: wish.trim(), signal, have, onLines });
   const before = texts[language];
-  if (all && before) toast('All of it is translated again.', { tone: 'ai', life: 9000, detail: 'What you had changed by hand was replaced.', action: { label: 'Bring it back', run: () => setTexts(id, language, before) } });
+  if (!known && before) toast('All of it is translated again.', { tone: 'ai', life: 9000, detail: 'What you had changed by hand was replaced.', action: { label: 'Bring it back', run: () => setTexts(id, language, before) } });
 });
 
 /** Shorter words for rows that would have to be hurried. `now` is what they say. */
@@ -151,6 +153,7 @@ const undoing = { label: 'Undo', run: undo };
 async function lay(dub: Dub, agreed: number | undefined): Promise<void> {
   const { name, lines, notes } = await layDub(dub);
   closeDub();
+  if (useDub.getState().drafts[dub.sequenceId]) change(dub.sequenceId, { beside: null });
   toast(`"${name}" is open.`, { tone: 'ai', life: 9000, detail: [howTheyFit(lines), ...notes].filter(Boolean).join(' '), action: lines.some(isHurried) ? { label: 'Show the lines', run: () => openDub() } : undoing });
   if (dub.mouths) await match(lines, dub.mouths, agreed);
 }

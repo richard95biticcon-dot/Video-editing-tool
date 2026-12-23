@@ -18,7 +18,12 @@ export interface Behind {
   colors: string[];
   /** Plain letters can be read on it: no fine pattern, nothing that moves, and somebody has looked at it. */
   calm: boolean;
+  /** How much of the place each colour fills, 0 to 1, once for every picture that is seen there one after the other. */
+  shares: Readonly<Record<string, number>>[];
 }
+/** The largest part of the place, 0 to 1, that has one of these colours at any moment. */
+export const mostOf = ({ shares }: Behind, is: (color: string) => boolean): number =>
+  Math.max(0, ...shares.map((at) => Object.entries(at).reduce((sum, [color, share]) => sum + (is(color) ? share : 0), 0)));
 
 /** How busy a part of a picture may be. A soft gradient is, a printed label is not. */
 const CALM = 2;
@@ -27,12 +32,16 @@ const SLIVER = 0.04;
 /** Pictures drift a little while they are shown. */
 const DRIFT = 0.03;
 
-interface Seen extends Behind {
+interface Seen {
+  /** How much of what is seen of it each colour is. */
+  shares: Readonly<Record<string, number>>;
+  calm: boolean;
   /** How much of the place it fills, 0 to 1. */
   share: number;
 }
 
-const UNKNOWN: Behind = { colors: [], calm: false };
+const UNKNOWN: Omit<Seen, 'share'> = { shares: {}, calm: false };
+const only = (color: string): Seen['shares'] => ({ [color.slice(0, 7)]: 1 });
 
 /** What one clip shows in a place of the frame. */
 function shown(project: Media, seq: Sequence, clip: Clip, place: Box): Seen {
@@ -42,7 +51,7 @@ function shown(project: Media, seq: Sequence, clip: Clip, place: Box): Seen {
   const inside = (at: 'cx' | 'cy', of: 'width' | 'height') => Math.max(0, Math.min(mine[at] + mine[of] / 2, place[at] + place[of] / 2) - Math.max(mine[at] - mine[of] / 2, place[at] - place[of] / 2)) / place[of];
   const share = inside('cx', 'width') * inside('cy', 'height');
   const plain = clip.text ? (clip.text.style.box.mode === 'none' ? undefined : clip.text.style.box.color) : clip.shape?.fill ?? (clip.kind === 'solid' ? clip.fill : undefined);
-  if (clip.kind !== 'image' && clip.kind !== 'video' && clip.kind !== 'sequence') return plain && opaque(plain) ? { colors: [plain.slice(0, 7)], calm: clip.opacity > 0.9, share } : { ...UNKNOWN, share: 0 };
+  if (clip.kind !== 'image' && clip.kind !== 'video' && clip.kind !== 'sequence') return plain && opaque(plain) ? { shares: only(plain), calm: clip.opacity > 0.9, share } : { ...UNKNOWN, share: 0 };
   const asset = project.assets[clip.assetId ?? ''];
   const tones = clip.opacity > 0.9 ? asset?.tones : undefined;
   if (!asset || !tones || !share) return { ...UNKNOWN, share };
@@ -54,38 +63,49 @@ function shown(project: Media, seq: Sequence, clip: Clip, place: Box): Seen {
     return [from, Math.max(0.001, to - from)] as const;
   };
   const [[x, width], [y, height]] = [span(0), span(1)];
-  const { colors, busy, open } = tonesIn(tones, { x, y, width, height });
-  return { colors, calm: busy <= CALM, share: share * (1 - open) };
+  const { shares, busy, open } = tonesIn(tones, { x, y, width, height });
+  return { shares, calm: busy <= CALM, share: share * (1 - open) };
 }
 
 /** What is around a picture that does not fill the frame. */
-function around(project: Media, { backdrop, assetId }: Clip): Behind | null {
+function around(project: Media, { backdrop, assetId }: Clip): Omit<Seen, 'share'> | null {
   if (backdrop.type === 'none') return null;
-  if (backdrop.type === 'color') return { colors: [backdrop.color.slice(0, 7)], calm: true };
+  if (backdrop.type === 'color') return { shares: only(backdrop.color), calm: true };
   const tones = project.assets[assetId ?? '']?.tones;
   if (!tones) return UNKNOWN;
-  const dimmed = tonesIn(tones, { x: 0, y: 0, width: 1, height: 1 }).colors.map((c) => `#${[1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * (1 - backdrop.dim)).toString(16).padStart(2, '0')).join('')}`);
-  return { colors: dimmed, calm: true };
+  const dimmed = (color: string) => `#${[1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * (1 - backdrop.dim)).toString(16).padStart(2, '0')).join('')}`;
+  return { shares: sumOf(Object.entries(tonesIn(tones, { x: 0, y: 0, width: 1, height: 1 }).shares).map(([color, share]) => [dimmed(color), share])), calm: true };
 }
 
-const join = (all: readonly Behind[]): Behind => ({ colors: [...new Set(all.flatMap((b) => b.colors))], calm: all.length > 0 && all.every((b) => b.calm) });
+function sumOf(parts: readonly (readonly [color: string, share: number])[]): Record<string, number> {
+  const sum: Record<string, number> = {};
+  for (const [color, share] of parts) sum[color] = (sum[color] ?? 0) + share;
+  return sum;
+}
+
+const join = (all: readonly Behind[]): Behind => ({ colors: [...new Set(all.flatMap((b) => b.colors))], calm: all.length > 0 && all.every((b) => b.calm), shares: all.flatMap((b) => b.shares) });
 
 /** What can be seen in a place of the frame on the tracks below, at one frame. */
 export function behindAt(project: Media, seq: Sequence, place: Box, frame: number, below = seq.tracks.length): Behind {
-  const found: Behind[] = [];
+  const found: Seen[] = [];
   const here = upright(place);
   let left = 1;
+  const all = (): Behind => {
+    const shares = sumOf(found.flatMap((one) => Object.entries(one.shares).map(([color, share]) => [color, share * one.share] as const)));
+    return { colors: Object.keys(shares), calm: found.length > 0 && found.every((one) => one.calm), shares: [shares] };
+  };
   for (const track of seq.tracks.slice(0, below).reverse()) {
     const clip = track.kind === 'video' && !track.hidden ? track.clips.find((c) => c.enabled && c.start <= frame && clipEnd(c) > frame) : undefined;
     if (!clip || clip.kind === 'adjustment' || clip.caption) continue;
     const { share, ...one } = shown(project, seq, clipAtFrame(clip, frame - clip.start), here);
-    if (share * left > SLIVER) found.push(one);
+    if (share * left > SLIVER) found.push({ ...one, share: share * left });
     left *= 1 - share;
     const rest = left > SLIVER ? around(project, clip) : null;
-    if (rest) found.push(rest);
-    if (rest || left <= SLIVER) return join(found);
+    if (rest) found.push({ ...rest, share: left });
+    if (rest || left <= SLIVER) return all();
   }
-  return join([...found, { colors: [seq.background.slice(0, 7)], calm: true }]);
+  found.push({ shares: only(seq.background), calm: true, share: left });
+  return all();
 }
 
 /** Where words stand, in pixels of the frame. */
@@ -96,7 +116,7 @@ function placeOf(project: Media, seq: Sequence, clip: Clip, track: Track): Box |
 /** What lies behind words from their first frame to their last. */
 export function behindWords(project: Media, seq: Sequence, clip: Clip, track: Track): Behind {
   const place = placeOf(project, seq, clip, track);
-  if (!place) return UNKNOWN;
+  if (!place) return { colors: [], calm: false, shares: [] };
   const level = seq.tracks.findIndex((t) => t.id === track.id);
   const [from, to] = [clip.start, clipEnd(clip)];
   const edges = seq.tracks.slice(0, level).flatMap((t) => (t.kind === 'video' ? t.clips.flatMap((c) => [c.start, clipEnd(c)]) : [])).filter((f) => f > from && f < to);
@@ -126,7 +146,7 @@ export function ownGround({ box, stroke, fill, size }: TextStyle): string | null
 export type Ink = Partial<Pick<TextStyle, 'fill' | 'accent' | 'stroke'>> & { box?: Partial<TextStyle['box']>; shadow?: Partial<TextStyle['shadow']> };
 
 /** What has to change about words so that they can be read on what is behind them. Null when they can be already. */
-export function inkFor(style: TextStyle, behind: Behind, { light, dark }: Pick<Given, 'light' | 'dark'>): Ink | null {
+export function inkFor(style: TextStyle, behind: Pick<Behind, 'colors' | 'calm'>, { light, dark }: Pick<Given, 'light' | 'dark'>): Ink | null {
   if (style.fillTo) return null;
   const least = enoughFor(style.size);
   const own = ownGround(style);

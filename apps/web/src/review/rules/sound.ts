@@ -1,5 +1,5 @@
 /** What people hear. The mix is brought to its loudness and kept from clipping on export, so these rules are about balance and cuts. */
-import { CommandError, clipEnd, handles, musicEnding, positionOfSourceTime, runCommand, sourceSpan, spokenLevels, subtractRanges, unevenIn, type Asset, type Clip } from '@cutroom/core';
+import { CommandError, ENDS_SENTENCE, clipEnd, handles, musicEnding, positionOfSourceTime, runCommand, sourceSpan, spokenLevels, subtractRanges, unevenIn, type Asset, type Clip } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import type { Edit } from '../../state/project';
 import { appName, during, isSpeech, tracksOf, type Context, type Placed, type Rule } from '../context';
@@ -123,14 +123,17 @@ const cutWords: Rule = (c) => c.heard.filter((p) => isSpeech(p) && !p.clip.rever
   // The word goes on in the next clip when a clip was only split.
   const continues = (at: number, frame: number, edge: 'in' | 'out') => track.clips.some((other) => other !== clip && other.assetId === clip.assetId && other.enabled && (edge === 'in' ? clipEnd(other) === frame && Math.abs(other.sourceIn + sourceSpan(other, c.seq.fps) - at) < NICK : other.start === frame && Math.abs(other.sourceIn - at) < NICK));
   const find = (at: number, edge: 'in' | 'out'): Finding[] => {
-    const word = words.find((w) => w.start < at && w.end > at);
+    const i = words.findIndex((w) => w.start < at && w.end > at);
+    const word = words[i];
     if (!word || continues(at, edge === 'in' ? clip.start : clipEnd(clip), edge)) return [];
     const length = word.end - word.start;
     const heard = edge === 'in' ? word.end - at : at - word.start;
     const lost = length - heard;
     if (Math.min(lost, heard) < NICK || lost < length * 0.25) return [];
-    // Half a word is worth completing, a snippet is not.
-    const by = heard >= length / 2 ? lost + 0.02 : -(heard + 0.02);
+    // Half a word is worth completing. A snippet is not, and neither is the only word of a sentence that the clip leaves out.
+    const [starts, ends] = [i > 0 && ENDS_SENTENCE.test(words[i - 1]!.text), ENDS_SENTENCE.test(word.text)];
+    const alone = starts !== ends && (edge === 'in' ? ends : starts);
+    const by = heard >= length / 2 && !alone ? lost + 0.02 : -(heard + 0.02);
     const room = handles(clip, asset, c.seq.fps)[edge === 'in' ? 'head' : 'tail'] / c.rate;
     const seconds = Math.round((by / clip.speed) * 1000) / 1000;
     return [{

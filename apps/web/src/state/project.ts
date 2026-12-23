@@ -10,6 +10,8 @@ import {
   readLog,
   record,
   redo as redoHistory,
+  rejoin,
+  reunite,
   runCommand,
   seal,
   undo as undoHistory,
@@ -452,9 +454,13 @@ function tidySelection(): void {
 // Opening and saving
 
 let rev = 0;
+/** The last state of the project that this window and the server both had. */
 let saved: Project | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let saving: Promise<void> | null = null;
+/** The newest state that any window has saved, as far as this one has heard. */
+let newest = 0;
+let following: ReturnType<typeof setTimeout> | undefined;
 
 export async function openProject(id: string): Promise<void> {
   await closeProject();
@@ -463,7 +469,7 @@ export async function openProject(id: string): Promise<void> {
   try {
     const opened = await api.openProject(id);
     const project = withOpen(withoutLeftovers(opened.project));
-    rev = opened.rev;
+    rev = newest = opened.rev;
     saved = project;
     setJobs(opened.jobs);
     set({ status: 'ready', project, client: opened.client ?? null, history: emptyHistory(readLog(opened.project.log)), save: 'saved', transcripts: {}, selection: [], focus: null });
@@ -477,6 +483,7 @@ export async function openProject(id: string): Promise<void> {
 export async function closeProject(): Promise<void> {
   if (!get().project) return;
   finishGesture();
+  clearTimeout(following);
   await saveNow();
   set({ status: 'idle', project: null, client: null, history: emptyHistory(), selection: [], focus: null, transcripts: {} });
 }
@@ -489,10 +496,16 @@ function scheduleSave(): void {
 }
 
 export async function saveNow(): Promise<void> {
+  // Whatever another window has saved in the meantime is taken over first. One that goes on saving is not waited for.
+  for (let tries = 0; tries < 3 && (await saveOnce()) === 'again'; tries++);
+}
+
+async function saveOnce(): Promise<'again' | 'done'> {
   clearTimeout(timer);
   await saving;
   const { project, history, save } = get();
-  if (!project || project === saved || save === 'conflict') return;
+  if (!project || project === saved || save === 'conflict') return 'done';
+  let next: 'again' | 'done' = 'done';
   saving = (async () => {
     set({ save: 'saving' });
     try {
@@ -501,10 +514,11 @@ export async function saveNow(): Promise<void> {
       set({ save: get().project === project ? 'saved' : 'dirty' });
       if (get().project !== project) scheduleSave();
     } catch (error) {
-      const { code } = error as ApiFailure;
-      if (code === 'conflict') set({ save: 'conflict' });
+      const failed = (error as ApiFailure).code === 'conflict' ? await catchUp().then((joined) => (joined ? null : 'conflict'), (e: unknown) => e) : error;
+      if (failed === null) next = 'again';
+      else if (failed === 'conflict') set({ save: 'conflict' });
       else {
-        if (code !== 'offline') showError(error, 'Your project could not be saved.');
+        if ((failed as ApiFailure).code !== 'offline') showError(failed, 'Your project could not be saved.');
         set({ save: 'retrying' });
         timer = setTimeout(() => void saveNow(), 3000);
       }
@@ -513,13 +527,45 @@ export async function saveNow(): Promise<void> {
     }
   })();
   await saving;
+  return next;
+}
+
+/** Takes over what another window has saved. False where both have changed the same thing: then a person has to say which of them stays. */
+async function catchUp(): Promise<boolean> {
+  const id = get().project?.id;
+  if (!id) return true;
+  const opened = await api.openProject(id);
+  // Whoever is in the middle of a drag goes on with what they see.
+  if (gesture) await new Promise<void>((resolve) => waiting.push(resolve));
+  const { project, history } = get();
+  if (project?.id !== id || !saved) return true;
+  const both = reunite(saved, project, opened.project);
+  if (!both) return false;
+  rev = opened.rev;
+  newest = Math.max(newest, rev);
+  saved = both.own ? opened.project : both.project;
+  set({ project: both.project, history: rejoin(history, both.taken, opened.project.log), save: both.own ? 'dirty' : 'saved' });
+  tidySelection();
+  if (both.own) scheduleSave();
+  void loadTranscripts(both.project);
+  return true;
+}
+
+/** What is done in another window shows up here while nobody works in this one. A window that nobody can see waits until somebody does. */
+function follow(): void {
+  clearTimeout(following);
+  following = setTimeout(() => {
+    if (newest <= rev || document.hidden || get().save === 'conflict') return;
+    if (saving || gesture) return follow();
+    void catchUp().catch(() => {});
+  }, 400);
 }
 
 /** Settles a conflict: either keep what this window has, or load what the other window saved. */
 export async function resolveConflict(keep: 'mine' | 'theirs'): Promise<void> {
   const mine = getProject();
   const opened = await api.openProject(mine.id);
-  rev = opened.rev;
+  rev = newest = opened.rev;
   if (keep === 'mine') {
     saved = opened.project;
     set({ save: 'dirty' });
@@ -527,6 +573,7 @@ export async function resolveConflict(keep: 'mine' | 'theirs'): Promise<void> {
   } else {
     saved = opened.project;
     set({ project: opened.project, history: emptyHistory(readLog(opened.project.log)), save: 'saved', selection: [], focus: null });
+    void loadTranscripts(opened.project);
   }
 }
 
@@ -540,6 +587,7 @@ window.addEventListener('beforeunload', (event) => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') void saveNow();
+  else follow();
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -629,7 +677,7 @@ export function oldWords(assetIds: string[], { project, transcripts }: Pick<Proj
 
 async function loadTranscripts(project: Project): Promise<void> {
   for (const asset of Object.values(project.assets)) {
-    if (asset.hasTranscript && get().project?.id === project.id) await fetchTranscript(asset.id).catch(() => null);
+    if (asset.hasTranscript && get().project?.id === project.id && !get().transcripts[asset.id]) await fetchTranscript(asset.id).catch(() => null);
   }
 }
 
@@ -648,6 +696,10 @@ onServerEvent((event) => {
   if (event.type === 'clients' && (event.projectId ? event.projectId === project.id : event.client && event.client.id === get().client?.id)) void belongsTo(project, event.client ?? null);
   else if (event.type === 'asset' && event.projectId === project.id) mergeAsset(event.asset, event.bins);
   else if (event.type === 'job') settleJob(event.job);
+  else if (event.type === 'saved' && event.projectId === project.id && event.rev > newest) {
+    newest = event.rev;
+    follow();
+  }
   else if (event.type === 'transcript' && event.projectId === project.id) void fetchTranscript(event.assetId).catch(showError);
 });
 
@@ -661,5 +713,7 @@ export async function resync(): Promise<void> {
   importAssets([], Object.values(opened.project.bins).filter((bin) => !project.bins[bin.id]));
   for (const asset of Object.values(opened.project.assets)) mergeAsset(asset);
   for (const job of opened.jobs) settleJob(job);
+  newest = Math.max(newest, opened.rev);
   if (get().save === 'retrying') await saveNow();
+  else follow();
 }

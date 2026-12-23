@@ -101,6 +101,20 @@ export function addCopy(ctx: CommandContext, source: Sequence, copy: Sequence): 
   if (listed) ad.variants.push({ ...listed, id: ctx.newId('var'), name: copy.name, aspect: shape, sequenceId: copy.id });
 }
 
+/** Puts a timeline that was just made in the place of an older one, and takes over what belongs to that place: its name and tag, the texts for the post, its cover, and what people have said about it. */
+export function takePlace(ctx: CommandContext, next: Sequence, old: Sequence): Sequence {
+  const { sequences, ad } = ctx.project;
+  const { id, name, createdAt, markers, madeFrom, variant, placement, runsAs, posts, verdicts, cover } = clone(old);
+  delete sequences[next.id];
+  ad.variants = ad.variants.filter((v) => v.sequenceId !== next.id);
+  sequences[id] = {
+    ...next, id, name, createdAt, markers: [...next.markers.filter((m) => !m.feedback), ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at),
+    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(runsAs ? { runsAs } : {}), ...(posts ? { posts } : {}), ...(verdicts ? { verdicts } : {}), ...(cover ? { cover } : {}),
+  };
+  ctx.copied.add(id);
+  return sequences[id];
+}
+
 /** After its shape, when that is what makes the copy different. */
 function copyName(source: Sequence, copy: Sequence): string {
   const [from, to] = [aspectOf(source.width, source.height), aspectOf(copy.width, copy.height)];
