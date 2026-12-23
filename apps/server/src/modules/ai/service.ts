@@ -1,4 +1,4 @@
-import { type Tier, planFor, tierAtLeast } from '@guild/shared';
+import { type DomainEvents, type Tier, planFor, tierAtLeast } from '@guild/shared';
 import {
   type AiAdminConnection,
   type AiConnectionKind,
@@ -325,6 +325,15 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     });
   }
 
+  /**
+   * A balance change made outside this module (a plan change that set the new allowance with the tier, an admin
+   * correcting a balance). The balance is already written; this adds the ledger line that explains it.
+   */
+  function recordOutsideChange(event: DomainEvents['credits.adjusted']): void {
+    if (event.delta === 0 || !users.getById(event.userId)) return;
+    addLedger(event.userId, event.reason === 'plan_change' ? 'plan_change' : 'admin_grant', event.delta, event.balance, event.note);
+  }
+
   function grant(user: User, amount: number, note: string): number {
     return db.transaction(() => {
       const balance = users.adjustCredits(user.id, amount);
@@ -433,6 +442,7 @@ export function createAiService(ctx: Ctx, clientFactory: AiClientFactory) {
     setOwnModel,
     withCurrentCredits,
     onTierChanged,
+    recordOutsideChange,
     grant,
     budget,
     settle,

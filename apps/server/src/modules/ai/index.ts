@@ -36,6 +36,8 @@ export function createAiModule(options: AiModuleOptions = {}): ServerModule {
 
       // A new plan applies at once: the balance is topped up to the new allowance.
       ctx.bus.on('tier.changed', ({ userId }) => service.onTierChanged(userId));
+      // A balance changed by another module (billing or an admin) still belongs in the member's ledger.
+      ctx.bus.on('credits.adjusted', (event) => service.recordOutsideChange(event));
 
       ctx.stats.register('ai', () => {
         const since = new Date(Date.now() - THIRTY_DAYS_MS).toISOString();

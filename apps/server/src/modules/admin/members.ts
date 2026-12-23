@@ -180,6 +180,15 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
     // Moving up tops the AI credits up to the new plan's allowance; moving down leaves the balance alone.
     const aiCredits = tierRank(tier) > tierRank(member.tier) ? Math.max(member.aiCredits, planFor(tier).monthlyAiCredits) : undefined;
     const updated = users.setTier(member.id, tier, { source: 'admin', aiCredits });
+    if (updated.aiCredits !== member.aiCredits) {
+      ctx.bus.emit('credits.adjusted', {
+        userId: member.id,
+        delta: updated.aiCredits - member.aiCredits,
+        balance: updated.aiCredits,
+        reason: 'plan_change',
+        note: `Plan changed to ${planFor(tier).name}: topped up to ${planFor(tier).monthlyAiCredits.toLocaleString('en-US')}`,
+      });
+    }
     tools.audit(me, 'member_tier_changed', 'user', member.id, `Changed the plan of ${tools.label(member)} from ${planFor(member.tier).name} to ${planFor(tier).name}`);
     return ok(c, toAdminMember(updated));
   });
@@ -189,7 +198,14 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
     const member = requireMember(c.req.param('id'));
     const { aiCredits } = await parseBody(c, ChangeCreditsSchema);
     if (member.aiCredits !== aiCredits) {
-      users.setCredits(member.id, aiCredits);
+      const balance = users.setCredits(member.id, aiCredits);
+      ctx.bus.emit('credits.adjusted', {
+        userId: member.id,
+        delta: balance - member.aiCredits,
+        balance,
+        reason: 'admin',
+        note: `Balance set to ${balance.toLocaleString('en-US')} by an admin`,
+      });
       tools.audit(me, 'member_credits_set', 'user', member.id, `Set the AI credits of ${tools.label(member)} from ${member.aiCredits} to ${aiCredits}`);
     }
     return ok(c, toAdminMember(requireMember(member.id)));

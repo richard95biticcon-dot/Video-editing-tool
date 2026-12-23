@@ -123,7 +123,7 @@ const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export type BillingService = ReturnType<typeof createBillingService>;
 
 export function createBillingService(ctx: Ctx, log: Logger) {
-  const { db, users, config, realtime } = ctx;
+  const { db, users, config, realtime, bus } = ctx;
 
   // -------------------------------------------------------------------------
   // Prices
@@ -232,6 +232,16 @@ export function createBillingService(ctx: Ctx, log: Logger) {
     try {
       const updated = users.setTier(userId, entitled, { source: 'billing', aiCredits });
       log.info('membership changed', { userId, from: user.tier, to: entitled, reason });
+      if (updated.aiCredits !== user.aiCredits) {
+        const plan = planFor(entitled);
+        bus.emit('credits.adjusted', {
+          userId,
+          delta: updated.aiCredits - user.aiCredits,
+          balance: updated.aiCredits,
+          reason: 'plan_change',
+          note: `Plan changed to ${plan.name}: topped up to ${plan.monthlyAiCredits.toLocaleString('en-US')}`,
+        });
+      }
       return updated;
     } finally {
       applying = false;
@@ -480,17 +490,14 @@ export function createBillingService(ctx: Ctx, log: Logger) {
     return row.user_id;
   };
 
-  /** A payment went through: clear any failure and, for a new billing period, refill the AI credits. */
-  const recordPayment = (stripeSubscriptionId: string | null, customerId: string | null, startsPeriod: boolean): string | null => {
+  /**
+   * A payment went through: clear any failure. AI credits are not refilled here: the AI module tops every
+   * member up to their plan's allowance at the start of each calendar month, which is the date members are shown.
+   */
+  const recordPayment = (stripeSubscriptionId: string | null, customerId: string | null): string | null => {
     const row = resolveSubscription(stripeSubscriptionId, customerId);
     if (!row) return null;
     if (row.payment_failed_at !== null) db.run('UPDATE billing_subscriptions SET payment_failed_at = NULL, updated_at = ? WHERE id = ?', nowIso(), row.id);
-    if (startsPeriod && isEntitling(row.status)) {
-      const user = users.getById(row.user_id);
-      const allowance = planFor(row.tier).monthlyAiCredits;
-      // Refill up to the plan's allowance; credits the member still holds above it are never taken away.
-      if (user && user.aiCredits < allowance) users.setCredits(user.id, allowance);
-    }
     notify(row.user_id);
     return row.user_id;
   };

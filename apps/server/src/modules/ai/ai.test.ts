@@ -766,6 +766,27 @@ describe('credits', () => {
     expect(ada.fresh().aiCredits).toBe(600);
   });
 
+  it('writes balance changes made by other modules into the ledger', async () => {
+    const ada = await t.signUp({ aiCredits: 25 });
+    // What billing or an admin does on an upgrade: the tier and the new allowance in one write, then the announcement.
+    t.ctx.users.setTier(ada.id, 'pro', { source: 'billing', aiCredits: 600 });
+    t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: 575, balance: 600, reason: 'plan_change', note: 'Plan changed to Pro: topped up to 600' });
+    // An admin correcting the balance.
+    t.ctx.users.setCredits(ada.id, 150);
+    t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: -450, balance: 150, reason: 'admin', note: 'Balance set to 150 by an admin' });
+    // Nothing changed, or nobody there: nothing is written.
+    t.ctx.bus.emit('credits.adjusted', { userId: ada.id, delta: 0, balance: 150, reason: 'admin', note: 'No change' });
+    t.ctx.bus.emit('credits.adjusted', { userId: 'nobody', delta: 5, balance: 5, reason: 'admin', note: 'No member' });
+    await t.settled();
+
+    const ledger = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
+    expect(ledger).toMatchObject([
+      { kind: 'admin_grant', delta: -450, balanceAfter: 150, note: 'Balance set to 150 by an admin' },
+      { kind: 'plan_change', delta: 575, balanceAfter: 600, note: 'Plan changed to Pro: topped up to 600' },
+    ]);
+    expect(ada.fresh().aiCredits).toBe(150);
+  });
+
   it('lets an admin grant credits by handle or email', async () => {
     const admin = await t.signUp({ role: 'admin' });
     const ada = await t.signUp({ aiCredits: 5 });

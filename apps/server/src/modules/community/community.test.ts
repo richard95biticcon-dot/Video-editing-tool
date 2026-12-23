@@ -491,7 +491,7 @@ describe('comments', () => {
     expect((await ada.get('/api/comments/nope')).status).toBe(404);
 
     // A comment in a space above the viewer's plan is as locked as its post.
-    const lounge = (await pro.post<Post>('/api/posts', { spaceSlug: 'pro-lounge', title: 'Pro only', body: 'Members of the lounge' })).data;
+    const lounge = await post(pro, { space: 'pro-lounge', title: 'Pro only' });
     const hidden = await comment(pro, lounge.id, 'Lounge talk');
     expect((await ada.get(`/api/comments/${hidden.id}`)).status).toBe(402);
 

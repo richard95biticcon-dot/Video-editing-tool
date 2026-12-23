@@ -31,6 +31,7 @@ export const adminKeys = {
   reportList: (query: ReportListQuery) => ['admin', 'reports', 'list', query] as const,
   reportCounts: ['admin', 'reports', 'counts'] as const,
   reportedPost: (id: string) => ['admin', 'reports', 'post', id] as const,
+  reportedComment: (id: string) => ['admin', 'reports', 'comment', id] as const,
   codes: ['admin', 'codes'] as const,
   codeList: (query: CodeListQuery) => ['admin', 'codes', 'list', query] as const,
   redemptions: (id: string) => ['admin', 'codes', 'redemptions', id] as const,

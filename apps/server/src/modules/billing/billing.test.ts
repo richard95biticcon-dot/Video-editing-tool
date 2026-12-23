@@ -439,8 +439,8 @@ describe('subscription lifecycle', () => {
       stripeEvent('invoice.paid', { id: 'in_2', customer: 'cus_ada', billing_reason: 'subscription_cycle', parent: { subscription_details: { subscription: 'sub_ada' } } }),
     );
     expect(await membershipOf(ada)).toMatchObject({ tier: 'pro', paymentIssue: false });
-    // A new billing period refills the AI credits up to the plan's allowance.
-    expect(ada.fresh().aiCredits).toBe(600);
+    // A paid invoice does not touch AI credits: the monthly top-up belongs to the AI module.
+    expect(ada.fresh().aiCredits).toBe(40);
 
     // When the provider gives up, the subscription ends and the member moves to the free plan.
     await deliver(stripeEvent('customer.subscription.updated', subscription({ id: 'sub_ada', customer: 'cus_ada', status: 'unpaid' })));

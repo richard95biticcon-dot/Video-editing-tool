@@ -98,16 +98,66 @@ function ReportedPostPreview({ postId }: { postId: string }) {
   );
 }
 
-function ReportTarget({ report, isAdmin }: { report: Report; isAdmin: boolean }) {
-  if (report.targetType === 'post') return <ReportedPostPreview postId={report.targetId} />;
-  if (report.targetType === 'comment') {
+/** The parts of a community comment the queue shows. Read leniently, like the post. */
+const ReportedCommentSchema = z.object({
+  postId: z.string().catch(''),
+  body: z.string().catch(''),
+  author: z.object({ name: z.string(), handle: z.string() }).nullable().catch(null),
+});
+type ReportedComment = z.infer<typeof ReportedCommentSchema>;
+
+/** The reported comment, fetched from the community API, with a link to the discussion it belongs to. */
+function ReportedCommentPreview({ commentId }: { commentId: string }) {
+  const comment = useQuery<ReportedComment, ApiError>({
+    queryKey: adminKeys.reportedComment(commentId),
+    queryFn: async ({ signal }) => ReportedCommentSchema.parse(await api.get<unknown>(`/comments/${encodeURIComponent(commentId)}`, { signal })),
+    staleTime: 60_000,
+    retry: false,
+  });
+
+  if (comment.isPending) {
+    return (
+      <SkeletonGroup label="Loading the reported comment">
+        <SkeletonText lines={2} />
+      </SkeletonGroup>
+    );
+  }
+  if (comment.isError) {
     return (
       <p className="text-sm text-muted">
-        A comment (reference <span className="font-mono text-xs break-all">{report.targetId}</span>). Comments are read in their discussion; removing it here takes it
-        out of the discussion for everyone.
+        {comment.error.code === 'not_found'
+          ? 'This comment no longer exists. It may have been removed already.'
+          : `The comment could not be loaded: ${errorMessage(comment.error)}`}
       </p>
     );
   }
+  return (
+    <>
+      {comment.data.author ? (
+        <p className="text-caption text-muted">
+          Comment by {comment.data.author.name} (@{comment.data.author.handle})
+        </p>
+      ) : null}
+      {comment.data.body ? (
+        <div className="mt-2 max-h-56 overflow-y-auto rounded-md" tabIndex={0} role="group" aria-label="Text of the reported comment">
+          <Markdown compact>{comment.data.body}</Markdown>
+        </div>
+      ) : null}
+      {comment.data.postId ? (
+        <Link
+          to={`/community/post/${comment.data.postId}`}
+          className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline"
+        >
+          Open the discussion <ExternalLink className="size-3.5" aria-hidden="true" />
+        </Link>
+      ) : null}
+    </>
+  );
+}
+
+function ReportTarget({ report, isAdmin }: { report: Report; isAdmin: boolean }) {
+  if (report.targetType === 'post') return <ReportedPostPreview postId={report.targetId} />;
+  if (report.targetType === 'comment') return <ReportedCommentPreview commentId={report.targetId} />;
   const member = report.targetUser;
   if (!member) return <p className="text-sm text-muted">This account no longer exists.</p>;
   return (

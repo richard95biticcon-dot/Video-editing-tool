@@ -267,6 +267,7 @@ describe('admin console', () => {
         queue = queue.filter((report) => report.id !== 'r1');
         return ok(makeReport({ status: 'resolved' }));
       },
+      'GET /api/comments/c9': ok({ id: 'c9', postId: 'p7', body: 'You are a fool.', author: { id: 'u_y', name: 'Trent', handle: 'trent' } }),
       'DELETE /api/comments/c9': ok({}),
       'POST /api/admin/reports/r2/resolve': () => {
         queue = queue.filter((report) => report.id !== 'r2');
@@ -292,6 +293,9 @@ describe('admin console', () => {
     await waitFor(() => expect(screen.queryByText('This is an advert for a crypto scheme')).not.toBeInTheDocument());
 
     const commentReport = screen.getByRole('article', { name: 'Report about a comment' });
+    expect(await within(commentReport).findByText('You are a fool.')).toBeInTheDocument();
+    expect(within(commentReport).getByText('Comment by Trent (@trent)')).toBeInTheDocument();
+    expect(within(commentReport).getByRole('link', { name: /Open the discussion/ })).toHaveAttribute('href', '/community/post/p7');
     await user.click(within(commentReport).getByRole('button', { name: 'Remove comment' }));
     const confirm = await screen.findByRole('dialog', { name: 'Remove this comment?' });
     await user.click(within(confirm).getByRole('button', { name: 'Remove and resolve' }));

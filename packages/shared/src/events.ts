@@ -34,6 +34,13 @@ export interface DomainEvents {
 
   'ai.used': { userId: string; feature: string; model: string; inputTokens: number; outputTokens: number; credits: number };
   'tier.changed': { userId: string; from: Tier; to: Tier; source: string };
+  /**
+   * A member's AI credit balance was changed by something other than the AI module: a plan change that set the
+   * new allowance together with the tier, or an admin correcting a balance. Emit it after the write; the AI
+   * module records it in the member's credit ledger so the history has no gaps. `delta` is the change (never 0),
+   * `balance` the balance after it, `note` one plain sentence the member will read.
+   */
+  'credits.adjusted': { userId: string; delta: number; balance: number; reason: 'plan_change' | 'admin'; note: string };
 
   /**
    * Something a staff member did that belongs in the audit log. Any module may emit it (after its own write

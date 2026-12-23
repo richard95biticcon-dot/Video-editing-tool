@@ -419,8 +419,7 @@ export default defineModule({
         case 'invoice.paid':
         case 'invoice.payment_succeeded': {
           const invoice = validate(StripeInvoiceSchema, event.data.object);
-          const startsPeriod = invoice.billing_reason === 'subscription_cycle' || invoice.billing_reason === 'subscription_create';
-          service.recordPayment(subscriptionIdOfInvoice(invoice), invoice.customer ?? null, startsPeriod);
+          service.recordPayment(subscriptionIdOfInvoice(invoice), invoice.customer ?? null);
           return;
         }
         default:
