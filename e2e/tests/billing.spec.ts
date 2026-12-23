@@ -2,7 +2,7 @@
  * Plans on an installation without a payment provider: the upgrade page is honest that nothing can be bought,
  * and an upgrade code from the admin still changes the plan and opens the library.
  */
-import { LIBRARY, expect, expectHealthy, test } from '../support/app.ts';
+import { LIBRARY, PASSWORD, expect, expectHealthy, test } from '../support/app.ts';
 
 test('without a payment provider, the plans are shown but cannot be bought', async ({ app }) => {
   const member = await app.member({ name: 'Uma' });
@@ -101,4 +101,30 @@ test('the admin creates an upgrade code; redeeming it upgrades the member and un
     expect(late.status).toBeGreaterThanOrEqual(400);
     expect((await someoneElse.me()).tier).toBe('free');
   });
+});
+
+test('an invite link that carries a plan: the visitor sees the code, signs up and is on that plan from the start', async ({ app }) => {
+  const owner = await app.owner();
+  const code = `GIFT-${app.tag().toUpperCase()}`;
+  await owner.api.post('/api/billing/codes', { code, tier: 'pro', maxUses: 1, note: 'A guest of the e2e suite' });
+  const email = `gwen.${app.tag()}@example.com`;
+
+  const page = await app.visitor();
+  await page.goto(`/register?invite=${code}`);
+  // Anyone may join here, so the code is optional: but the visitor can see what they are joining with.
+  await expect(page.getByRole('textbox', { name: /^Invite code/ })).toHaveValue(code);
+  await page.getByLabel('Name').fill('Gwen Guest');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page).toHaveURL(/\/welcome$/);
+  await page.getByRole('button', { name: 'Skip to my dashboard' }).click();
+  await expect(page).toHaveURL(/\/home$/);
+
+  const { api } = await app.signIn(email);
+  expect(await api.get('/api/auth/me')).toMatchObject({ tier: 'pro', aiCredits: 600 });
+  await page.goto(LIBRARY.pro.path);
+  await expect(page.getByRole('heading', { level: 2, name: 'The Core Idea' })).toBeVisible();
+  await page.goto('/settings/billing');
+  await expect(page.getByText('Pro', { exact: true }).first()).toBeVisible();
 });

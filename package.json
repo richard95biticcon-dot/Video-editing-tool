@@ -17,7 +17,7 @@
     "dev:web": "npm run dev -w @guild/web",
     "build": "npm run build -w @guild/web && npm run build -w @guild/server",
     "start": "node apps/server/dist/server.mjs",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p e2e",
     "test": "npm run test --workspaces --if-present",
     "seed": "npm run seed -w @guild/server",
     "e2e": "playwright test",

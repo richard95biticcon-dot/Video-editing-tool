@@ -40,6 +40,8 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const inviteOnly = config.data?.inviteOnly ?? false;
+  // Someone who followed an invite link sees the code they are joining with, even when anyone may join.
+  const cameWithInvite = params.has('invite');
   const set = (field: FieldName) => (event: { target: { value: string } }) => setValues((current) => ({ ...current, [field]: event.target.value }));
 
   const onSubmit = async (event: FormEvent) => {
@@ -127,8 +129,13 @@ export default function RegisterPage() {
         <Field label="Password" error={errors.password} hint={`At least ${PASSWORD_MIN_LENGTH} characters.`}>
           <PasswordInput name="password" autoComplete="new-password" value={values.password} onChange={set('password')} />
         </Field>
-        {inviteOnly ? (
-          <Field label="Invite code" error={errors.inviteCode}>
+        {inviteOnly || cameWithInvite ? (
+          <Field
+            label="Invite code"
+            error={errors.inviteCode}
+            optional={!inviteOnly}
+            hint={inviteOnly ? undefined : 'From your invite link. If the code comes with a plan, the plan is added when you join.'}
+          >
             <Input name="inviteCode" autoComplete="off" autoCapitalize="none" spellCheck={false} value={values.inviteCode} onChange={set('inviteCode')} maxLength={64} />
           </Field>
         ) : null}

@@ -279,3 +279,57 @@ test('on a phone the tab of the page you are on is in view, even when the row of
   await expect(page).toHaveURL(/\/settings\/billing$/);
   await expect(tabs.getByRole('link', { name: 'Billing', exact: true })).toBeInViewport({ ratio: 1 });
 });
+
+test('the server sends the headers and the cookie a careful browser expects', async ({ app }) => {
+  const page = await app.visitor();
+  const response = await page.request.get('/');
+  const headers = response.headers();
+  expect(headers['content-security-policy']).toContain("default-src 'self'");
+  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['content-security-policy']).not.toContain("script-src 'self' 'unsafe-inline'");
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['referrer-policy']).toBeTruthy();
+
+  // Hashed assets are cached for good; the page that names them is not.
+  const html = await response.text();
+  const asset = /\/assets\/[^"']+\.js/.exec(html)?.[0];
+  expect(asset).toBeTruthy();
+  const script = await page.request.get(asset as string);
+  expect(script.headers()['cache-control']).toMatch(/immutable|max-age=31536000/);
+  expect(headers['cache-control']).toMatch(/no-cache|no-store|max-age=0/);
+  expect((await page.request.get('/assets/definitely-not-there.js')).status()).toBe(404);
+
+  // The session cookie cannot be read by scripts, and a write without the app's header is refused.
+  const login = await page.request.post('/api/auth/login', {
+    data: { email: 'olive@example.com', password: 'correct-horse-battery-staple' },
+    headers: { 'X-Guild-Client': 'web' },
+  });
+  const cookie = login.headers()['set-cookie'] ?? '';
+  expect(cookie).toMatch(/guild_session=/);
+  expect(cookie).toMatch(/HttpOnly/i);
+  expect(cookie).toMatch(/SameSite=(Lax|Strict)/i);
+  expect(JSON.stringify(await login.json())).not.toMatch(/password|hash/i);
+  const forged = await page.request.patch('/api/me', { data: { name: 'Forged Name' } });
+  expect(forged.status()).toBe(403);
+  const fromElsewhere = await page.request.patch('/api/me', { data: { name: 'Forged Name' }, headers: { 'X-Guild-Client': 'web', Origin: 'https://evil.example' } });
+  expect(fromElsewhere.status()).toBe(403);
+  await page.request.post('/api/auth/logout', { headers: { 'X-Guild-Client': 'web' } });
+});
+
+test('each page names itself in the browser tab', async ({ app }) => {
+  const member = await app.member({ name: 'Tab' });
+  const page = await member.page();
+  for (const [route, title] of [
+    ['/home', /^Home · /],
+    ['/learn', /^Library · /],
+    [LIBRARY.track.path, new RegExp(`^${LIBRARY.track.title} · `)],
+    [LIBRARY.free.path, new RegExp(`^${LIBRARY.free.title} · `)],
+    ['/community', /^Community · /],
+    ['/achievements', /^Achievements · /],
+    ['/settings/billing', /· /],
+    ['/nowhere', /^Page not found · /],
+  ] as const) {
+    await page.goto(route);
+    await expect(page).toHaveTitle(title);
+  }
+});

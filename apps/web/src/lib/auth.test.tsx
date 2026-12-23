@@ -319,6 +319,25 @@ describe('sign-up screen', () => {
     expect(requestsTo(fetchMock, 'POST /api/auth/register')[0]?.body).toMatchObject({ inviteCode: 'GUILD-42' });
   });
 
+  it('shows the code from an invite link when anyone may join, as an optional field that is sent along', async () => {
+    const fetchMock = mockApi({
+      'GET /api/auth/me': SIGNED_OUT,
+      'GET /api/config': ok(makeConfig()),
+      'POST /api/auth/register': ok({ user: makeUser({ onboarded: false }), token: 't' }),
+    });
+    renderApp(<RegisterPage />, { path: '/register?invite=GIFT-PRO', routes: landings });
+    const invite = await screen.findByRole('textbox', { name: /^Invite code/ });
+    expect(invite).toHaveValue('GIFT-PRO');
+    expect(screen.getByText(/If the code comes with a plan/)).toBeInTheDocument();
+
+    await userEvent.type(screen.getByLabelText('Name'), 'Ada Lovelace');
+    await userEvent.type(screen.getByLabelText('Email'), 'ada@example.com');
+    await userEvent.type(screen.getByLabelText('Password'), 'correct horse');
+    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await screen.findByText('welcome page');
+    expect(requestsTo(fetchMock, 'POST /api/auth/register')[0]?.body).toMatchObject({ inviteCode: 'GIFT-PRO' });
+  });
+
   it('puts server-side validation and conflicts next to the right field', async () => {
     let attempt = 0;
     mockApi({

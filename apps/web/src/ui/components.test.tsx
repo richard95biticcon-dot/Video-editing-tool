@@ -163,6 +163,19 @@ describe('Markdown', () => {
     expect(container.textContent).not.toContain('alert(1)');
   });
 
+  it('lets a two-column table wrap inside a phone, and gives wider tables room to scroll', async () => {
+    const two = ['| Test | Question |', '| - | - |', '| Specific | Could a stranger repeat it back? |'].join('\n');
+    const four = ['| A | B | C | D |', '| - | - | - | - |', '| 1 | 2 | 3 | 4 |'].join('\n');
+    render(
+      <MemoryRouter>
+        <Markdown>{[two, '', 'Between.', '', four].join('\n')}</Markdown>
+      </MemoryRouter>,
+    );
+    const [narrow, wide] = await screen.findAllByRole('table');
+    expect(narrow?.style.minWidth).toBe('');
+    expect(wide?.style.minWidth).toBe('30rem');
+  });
+
   it('opens external links safely, keeps in-app links in the router and drops dangerous URLs', async () => {
     render(
       <MemoryRouter>

@@ -8,7 +8,8 @@ import { defineConfig } from '@playwright/test';
  * The suite never reads content/ or data/.
  *
  * Every project starts with its `first-run` journey (the very first account, which becomes the admin). The
- * other journeys depend on it, sign up their own members and do not depend on each other.
+ * other journeys depend on it, sign up their own members and do not depend on each other. The `last-run`
+ * journey closes registration, so it runs after all of them.
  */
 const basePort = Number(process.env.E2E_PORT ?? 8791);
 
@@ -26,6 +27,8 @@ const targets = [
 ] as const;
 
 const FIRST_RUN = /first-run\.setup\.ts$/;
+// Changes who may sign up, so it runs when every other journey of the project has finished.
+const LAST_RUN = /last-run\.teardown\.ts$/;
 
 export default defineConfig({
   testDir: './e2e/tests',
@@ -52,8 +55,9 @@ export default defineConfig({
   projects: targets.flatMap((target) => {
     const use = { ...target.use, baseURL: `http://localhost:${target.port}` };
     return [
-      { name: `${target.name}:first-run`, testMatch: FIRST_RUN, use },
-      { name: target.name, testIgnore: FIRST_RUN, dependencies: [`${target.name}:first-run`], use },
+      { name: `${target.name}:first-run`, testMatch: FIRST_RUN, teardown: `${target.name}:last-run`, use },
+      { name: target.name, testIgnore: [FIRST_RUN, LAST_RUN], dependencies: [`${target.name}:first-run`], use },
+      { name: `${target.name}:last-run`, testMatch: LAST_RUN, use },
     ];
   }),
   webServer: targets.map((target) => ({

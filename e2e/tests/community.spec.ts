@@ -161,3 +161,65 @@ test('spaces that belong to a plan are closed to free members, and the directory
   await expect(directory).toContainText('Pro');
   await expectHealthy(freePage, 'member directory');
 });
+
+test('a member edits and deletes their own post; nobody else is offered either', async ({ app }) => {
+  const author = await app.member({ name: 'Edie' });
+  const other = await app.member({ name: 'Noel' });
+  const tag = app.tag();
+  const post = await author.api.post<{ id: string }>('/api/posts', { space: 'questions', kind: 'question', title: `Which metric first ${tag}`, body: 'Replies or clicks?' });
+
+  const page = await author.page();
+  await page.goto(`/community/post/${post.id}`);
+  await page.getByRole('button', { name: 'Post actions' }).click();
+  await page.getByRole('menuitem', { name: 'Edit' }).click();
+  const editor = page.getByRole('dialog');
+  await editor.getByLabel('Title').fill(`Which metric should come first ${tag}`);
+  await editor.getByLabel('Post', { exact: true }).fill('Replies or clicks? Edited: for a cold list of 400.');
+  await editor.getByRole('button', { name: /^Save/ }).click();
+  await expect(editor).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: `Which metric should come first ${tag}` })).toBeVisible();
+  await expect(page.getByText('for a cold list of 400.')).toBeVisible();
+
+  // Another member gets neither action, in the menu or from the server.
+  const otherPage = await other.page();
+  await otherPage.goto(`/community/post/${post.id}`);
+  await otherPage.getByRole('button', { name: 'Post actions' }).click();
+  await expect(otherPage.getByRole('menuitem', { name: 'Report' })).toBeVisible();
+  await expect(otherPage.getByRole('menuitem', { name: 'Edit' })).toHaveCount(0);
+  await expect(otherPage.getByRole('menuitem', { name: 'Delete' })).toHaveCount(0);
+  expect((await other.api.call('PATCH', `/api/posts/${post.id}`, { title: 'Hijacked title' })).status).toBeGreaterThanOrEqual(403);
+  expect((await other.api.call('DELETE', `/api/posts/${post.id}`)).status).toBeGreaterThanOrEqual(403);
+
+  await page.getByRole('button', { name: 'Post actions' }).click();
+  await page.getByRole('menuitem', { name: 'Delete' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Delete/ }).click();
+  await expect(page).toHaveURL(/\/community(\/s\/questions)?$/);
+  await expect(page.getByText(`Which metric should come first ${tag}`)).toHaveCount(0);
+  expect((await other.api.call('GET', `/api/posts/${post.id}`)).status).toBe(404);
+});
+
+test('hostile text in a post is shown as text: no script runs, no unsafe link survives', async ({ app }) => {
+  const author = await app.member({ name: 'Mal' });
+  const tag = app.tag();
+  const post = await author.api.post<{ id: string }>('/api/posts', {
+    space: 'questions',
+    title: `<img src=x onerror="window.__pwned=1"> ${tag}`,
+    body: `<script>window.__pwned = 1</script>\n\n<img src=x onerror="window.__pwned=1">\n\n[click me](javascript:window.__pwned=1)\n\n[fine](https://example.com/page) and **bold**.`,
+  });
+
+  const page = await author.page();
+  for (const route of [`/community/post/${post.id}`, '/community', '/home', `/search?q=${tag}`]) {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('main [aria-busy="true"]')).toHaveCount(0);
+    expect(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned), `${route} ran injected script`).toBeUndefined();
+    expect(await page.locator('main img[src="x"], main script').count(), `${route} rendered raw HTML`).toBe(0);
+    expect(await page.locator('main a[href^="javascript:" i]').count(), `${route} kept a javascript: link`).toBe(0);
+  }
+  await page.goto(`/community/post/${post.id}`);
+  await expect(page.locator('strong', { hasText: 'bold' })).toBeVisible();
+  const safe = page.getByRole('link', { name: /fine/ });
+  await expect(safe).toHaveAttribute('href', 'https://example.com/page');
+  await expect(safe).toHaveAttribute('rel', /noopener/);
+  await expect(safe).toHaveAttribute('target', '_blank');
+});
