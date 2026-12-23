@@ -71,7 +71,7 @@ The constant 2.66 is the standard scaling factor for XmR charts. Do not swap in 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs commercial rooftop systems and tracks qualified leads per week. The last 12 weeks: 42, 38, 45, 40, 36, 44, 41, 39, 47, 37, 43, 40.
+*Hypothetical business; numbers are illustrative.* Ashby Flooring fits commercial floors for offices and shops and tracks qualified leads per week. The last 12 weeks: 42, 38, 45, 40, 36, 44, 41, 39, 47, 37, 43, 40.
 
 - Average: 492 / 12 = **41.0**
 - Moving ranges: 4, 7, 5, 4, 8, 3, 2, 8, 10, 6, 3. Sum 60, average **5.45**
@@ -80,7 +80,7 @@ The constant 2.66 is the standard scaling factor for XmR charts. Do not swap in 
 
 Week 13 brings 30 leads. The sales director calls it a 25 percent collapse and wants the agency replaced. On the chart, 30 sits inside the limits. The report says "within normal variation", and no one rewrites the campaigns. Week 14 comes in at 43.
 
-Weeks 15 to 22 read 46, 44, 48, 45, 47, 43, 49, 46. None is above 55.5, but all eight are above 41. That is a rule 2 signal. The marketing lead investigates and finds a trade association began listing Northgate in its supplier directory in week 15. That is a real, lasting change, so she recalculates the limits from week 15 onward and adds a second directory to next quarter's plan.
+Weeks 15 to 22 read 46, 44, 48, 45, 47, 43, 49, 46. None is above 55.5, but all eight are above 41. That is a rule 2 signal. The marketing lead investigates and finds a trade association began listing Ashby in its supplier directory in week 15. That is a real, lasting change, so she recalculates the limits from week 15 onward and adds a second directory to next quarter's plan.
 
 A single week of 58 would have been a rule 1 signal and investigated the same day.
 
@@ -108,7 +108,7 @@ Export the last 12 to 20 weeks of one metric, CAC, conversion rate or leads. Pas
 
 ### Q2. Conversion rate has been inside the limits every week, but the last eight weeks have all been slightly below the average. What does this mean?
 - [ ] Nothing, because no point is outside the limits
-- [x] It is a signal of a small sustained shift and deserves an investigation
+- [x] It is a signal of a small sustained shift
 - [ ] The limits were calculated incorrectly
 - [ ] The metric should be removed from the report
 

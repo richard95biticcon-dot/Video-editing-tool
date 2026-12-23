@@ -125,7 +125,7 @@ Take your next planned campaign. Write down the featured product's units on hand
 
 ### Q3. A seasonal product has far more cover than weeks left in its season, and a bundle has run for two weeks with little effect. What is the next step?
 - [x] Offer it as a gift with purchase above an order-value threshold
-- [ ] Put it on public clearance at half price
+- [ ] Put it on public clearance at half price until the season ends
 - [ ] Raise ad spend on it at full price
 - [ ] Remove it from the store
 

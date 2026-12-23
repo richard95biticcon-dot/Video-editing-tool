@@ -106,7 +106,7 @@ Pick one real project you will work on this month. In 15 minutes, fill in the th
 
 ## Quiz
 
-### Q1. A ceramics studio plans a public video called "Studio update: what we made in October." Its audience is mostly strangers reached through recommendations. What is the best change?
+### Q1. A letterpress print studio plans a public video called "Studio update: what we made in October." Its audience is mostly strangers reached through recommendations. What is the best change?
 - [ ] Improve the lighting and music so the update feels more polished
 - [x] Rebuild it around one real question with a constraint and a stake from October's work
 - [ ] Shorten it to two minutes

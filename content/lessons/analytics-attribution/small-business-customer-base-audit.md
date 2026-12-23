@@ -111,7 +111,7 @@ Growth depended entirely on acquisition replacing $70,000 of profit that walked 
 | Event-planner referrals | 15% | 42% | 2.8 |
 | Organic search | 30% | 28% | 0.9 |
 | Paid search | 40% | 20% | 0.5 |
-| Marketplace listing | 15% | 10% | 0.7 |
+| Marketplace listing | 15% | 10% | 0.67 |
 
 By first product, trade-show kits were the first order for 12% of all customers and 50% of the top decile.
 

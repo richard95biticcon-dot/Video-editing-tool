@@ -69,7 +69,7 @@ One limit on exclusion: draw the line by situation, goal or behaviour. Excluding
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Dana runs Proof & Crumb, a paid membership she is planning for home bakers. Her first draft: "A friendly community for people who love baking."
+*Hypothetical business; details are illustrative.* Margit runs Proof & Crumb, a paid membership she is planning for home bakers. Her first draft: "A friendly community for people who love baking."
 
 That is a category. It fails all three tests: nobody would dispute it, nobody is excluded, and it permits everything from sourdough photos to cake decorating to opening a cafe.
 
@@ -79,7 +79,7 @@ Her second version: "Home bakers who sell at weekend markets, comparing prices, 
 - **Exclusion:** passes. Hobby bakers who do not sell, and bakeries with staff and a shopfront, are not who this is for. Her not-for line says so and points hobby bakers to the free recipe groups they already use.
 - **Decision:** she tests five open questions. A member wants a recipe-sharing space: no. A request for a monthly "what sold out, what came home" thread: yes. A wholesale-to-cafes workshop: no, different business. A packaging supplier asks to join: no. A session on pricing a new item: yes. Five clear answers.
 
-Dana loses the recipe crowd, which was most of her social following. What she gains is a sentence that tells a market baker in ten seconds that this room was built for them.
+Margit loses the recipe crowd, which was most of her social following. What she gains is a sentence that tells a market baker in ten seconds that this room was built for them.
 
 ## Common Mistakes
 
@@ -95,16 +95,16 @@ Set a timer for 15 minutes. Write your category line, then three template versio
 ## Quiz
 
 ### Q1. A host writes: "A welcoming space for marketers to connect, share and grow." Which is the most accurate diagnosis?
-- [ ] It passes because it names who the community is for
+- [ ] It passes the exclusion test, because it names marketers as the people it is for
 - [ ] It only needs a stronger verb than "connect"
-- [x] It is a category in friendly wording: nobody would dispute it and it refuses nothing
+- [x] It is a category in friendly wording and refuses nothing
 - [ ] It fails only because it is too short
 
 **Why:** The sentence fails all three tests. No reasonable person disagrees with it, no one is excluded, and it cannot settle a single topic or event decision.
 
 ### Q2. Your purpose is for "in-house marketers at companies with no marketing team but them, reviewing each other's quarterly plans." An agency owner with a large following asks to join. What does the purpose tell you to do?
-- [x] Decline and say why, because the purpose is defined by a situation the agency owner is not in
-- [ ] Accept, because a large following will help the community grow
+- [x] Decline and say why: the agency owner is not in the situation it names
+- [ ] Accept, because a large following will help the community grow and one exception does no harm
 - [ ] Accept, but ask them not to post
 - [ ] Rewrite the purpose so it covers agency owners too
 

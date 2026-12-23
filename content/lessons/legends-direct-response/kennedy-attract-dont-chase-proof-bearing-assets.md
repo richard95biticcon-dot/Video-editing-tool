@@ -101,9 +101,9 @@ Write one sentence for each asset type, diagnostic, original data and teardown, 
 ## Quiz
 
 ### Q1. A landscape designer's free "Garden Planning Guide" gets plenty of downloads, yet almost nobody replies to follow-ups. Which change best applies the lesson?
-- [ ] Redesign the guide with better photography
+- [ ] Redesign the guide with better photography and a more professional layout
 - [ ] Shorten the opt-in form to raise download volume
-- [x] Offer a short assessment of the prospect's own plot, such as sun, drainage and soil notes from their photos
+- [x] Offer a short assessment of the prospect's own plot from their photos
 - [ ] Send follow-up emails more often
 
 **Why:** The guide attracts but does not prove expertise. An asset that tells prospects something about their own situation is hard to fake and gives follow-up a reason to be welcome.
@@ -117,8 +117,8 @@ Write one sentence for each asset type, diagnostic, original data and teardown, 
 **Why:** The measure is conversations, both as a rate (3 percent to 25 percent) and as a count. Lower volume is expected when the asset asks for a little more and proves more.
 
 ### Q3. Which proposed asset passes the would-they-pay test most clearly?
-- [x] A benchmark of response times built from your own records of 80 client projects
-- [ ] A list of ten industry tips drafted with an AI assistant
+- [x] A response-time benchmark built from your own 80 client projects
+- [ ] A list of ten industry tips drafted with an AI assistant and edited by you
 - [ ] A glossary of common terms in your field
 - [ ] A brochure describing your services and process
 

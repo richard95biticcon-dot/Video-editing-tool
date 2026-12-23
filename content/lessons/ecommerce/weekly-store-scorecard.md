@@ -37,7 +37,7 @@ and how to get from "this number moved" to "so we will do this".
 
 | # | Number | What it tells you |
 | --- | --- | --- |
-| 1 | Sessions | How much attention reached the store |
+| 1 | Sessions | Visits to the store: how much attention reached it |
 | 2 | Conversion rate | Share of sessions that ended in an order |
 | 3 | Average order value | Size of the typical order |
 | 4 | New-customer orders | Whether the inflow of first-time buyers is holding |
@@ -100,8 +100,8 @@ We will know it worked when ______ returns to ______ by ______.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow & Bark sells dog harnesses and leads. Its hero is the
-trail harness in five sizes and three colors, fifteen variants. Monday's scorecard:
+*Hypothetical business; numbers are illustrative.* Briar & Bloom sells gardening gloves and hand tools. Its hero is the
+thornproof glove in five sizes and three colors, fifteen variants. Monday's scorecard:
 
 | Number | This week | Eight-week range | Flag |
 | --- | --- | --- | --- |
@@ -116,13 +116,13 @@ trail harness in five sizes and three colors, fifteen variants. Monday's scoreca
 | In-stock rate on heroes | 73% | 93% - 100% | Yes |
 
 Four flags. The owner's first instinct is that the ads have stopped working, since new orders and margin are both
-down. Reading from the bottom gives a different answer. In-stock rate is 73%: four of fifteen harness variants are
+down. Reading from the bottom gives a different answer. In-stock rate is 73%: four of fifteen glove variants are
 unavailable, including size medium in two colors, the best-selling size. Sessions are normal, so ads are still
 delivering visitors. They are landing on a product many of them cannot buy in their size.
 
 That one cause explains the other three flags.
 
-The decision sentence: "This week we will point harness ads only at in-stock colors, add a notify-me sign-up to
+The decision sentence: "This week we will point glove ads only at in-stock colors, add a notify-me sign-up to
 the sold-out sizes and expedite the open purchase order, because in-stock rate on heroes fell outside its range.
 We will know it worked when conversion rate returns to at least 1.9% by the review in two weeks."
 
@@ -157,14 +157,14 @@ even if the decision is "collect the missing weeks of data by Friday".
 - [ ] With new-customer orders, because acquisition drives growth
 - [x] With the in-stock rate, because stock problems sit upstream of the other two
 - [ ] With contribution margin, because it is measured in money
-- [ ] With all three in parallel, assigning each to a different person
+- [ ] With all three in parallel, assigning each to a different person so nothing waits
 
 **Why:** The reading order starts at the bottom of the scorecard. A missing hero variant commonly causes the drop in orders and margin, so fixing it resolves all three.
 
 ### Q3. Refund and return rate jumps outside its range. According to the check-next rule, what is the first thing to look at?
-- [x] Return reasons broken down by product
 - [ ] Total sessions for the week
-- [ ] The number of emails sent
+- [ ] The number of emails and texts sent that week
+- [x] Return reasons broken down by product
 - [ ] Average order value
 
 **Why:** A rise in returns is usually concentrated in one product or one reason, and the reasons tell you whether to fix the page, the packaging or the product itself.

@@ -112,14 +112,14 @@ Open your order or billing records and pick one month of new customers from at l
 - [ ] The nine-month figure, because it is the longest observed
 - [ ] The forecast lifetime value, because the data is reliable
 - [x] The four-month figure, because the window is capped at one third of runway
-- [ ] The one-month figure, because first-sale break-even is safest
+- [ ] The one-month figure, because breaking even on the first sale is the only safe rule
 
 **Why:** Observed data is necessary but not sufficient; the window must also fit within runway divided by three, which is four months here.
 
 ### Q2. A founder computes 90-day contribution by dividing the total by the 140 customers still active, out of 200 acquired. What is the effect?
 - [ ] The allowable cost is understated
 - [x] The allowable cost is overstated, because acquisition spend was paid for all 200
-- [ ] There is no effect as long as contribution is used instead of revenue
+- [ ] There is no effect on the figure, as long as contribution is used instead of revenue
 - [ ] The payback window becomes longer than runway allows
 
 **Why:** You paid to acquire every customer in the cohort, so the contribution must be spread across all of them. Dividing by survivors inflates the figure.

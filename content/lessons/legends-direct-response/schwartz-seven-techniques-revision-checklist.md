@@ -74,7 +74,7 @@ Five of the techniques mislead only if you put false material into them. Two can
 
 1. **Finish the draft first.** Do not run the pass on an outline.
 2. **Number the lines** or paragraphs so every answer can point at evidence.
-3. **Answer the seven questions** strictly. "Sort of" is a no.
+3. **Answer the seven questions** strictly. A hesitant yes counts as a no.
 4. **Collect symptoms.** Read recent comments, replies and call notes, and tag each to a technique using the table.
 5. **Choose two repairs** under the repair rule and write the new passages from real material.
 6. **Check the two lines** on any comparison or native-format piece before it ships.
@@ -118,8 +118,8 @@ Take one finished sales page or long email. Number its paragraphs, answer the se
 ### Q2. Which use of concentration stays inside the line?
 - [ ] Describing a rival's product using a flaw it fixed two years ago
 - [ ] Hinting that alternatives are unsafe without evidence
-- [ ] Comparing your premium plan with a competitor's free tier without saying so
-- [x] Comparing your service with doing it yourself, using real time figures and saying when doing it yourself is the better choice
+- [ ] Comparing your premium plan with a competitor's free tier without telling the reader the tiers differ
+- [x] Comparing your service with doing it yourself, using real hours and saying when that is the better choice
 
 **Why:** Fair concentration compares like with like, uses current and accurate facts, and admits where the alternative wins.
 

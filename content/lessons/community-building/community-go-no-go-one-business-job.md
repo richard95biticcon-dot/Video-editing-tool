@@ -121,13 +121,13 @@ Write the Gate 1 sentence, the host's name with weekly hours, and the completed 
 - [ ] Launch a community focused on the Support objective
 - [ ] Launch a community and add events to create interest
 - [ ] Launch with all six SPACES objectives and see which one works
-- [x] Invest in a support channel and help centre, because Gate 1 fails
+- [x] Build a support channel instead, because Gate 1 fails
 
 **Why:** With no reason for members to talk to each other, the first gate is a no, and a support channel does the job at far lower cost.
 
 ### Q2. A founder says the community host will be "whoever on the team has time that week". Which gate does this fail, and why does it matter?
-- [x] Gate 2, because a community needs one consistent person with protected hours for long enough to show value
-- [ ] Gate 1, because members will have nothing to talk about
+- [x] Gate 2, because a community needs one named person with protected hours
+- [ ] Gate 1, because without a steady host members will have nothing to talk to each other about
 - [ ] Gate 3, because no metric has been chosen
 - [ ] None, because rotating hosts spreads the workload fairly
 

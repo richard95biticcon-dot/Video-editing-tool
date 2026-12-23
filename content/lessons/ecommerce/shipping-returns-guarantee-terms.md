@@ -80,7 +80,7 @@ Watch three numbers together: **conversion rate, return rate and contribution ma
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Swim sells swimwear with an average order of $90. Product cost is $27, the payment fee $3 and pick and pack $4, so a kept order contributes $56 when the customer pays the $6 shipping. Customers currently pay return postage, 18 percent of orders come back, and each return loses $12 (fee, pick and pack, inspection and a $3 allowance for unsellable stock).
+*Hypothetical business; numbers are illustrative.* Longshore Swim sells swimwear with an average order of $90. Product cost is $27, the payment fee $3 and pick and pack $4, so a kept order contributes $56 when the customer pays the $6 shipping. Customers currently pay return postage, 18 percent of orders come back, and each return loses $12 (fee, pick and pack, inspection and a $3 allowance for unsellable stock).
 
 **Current terms, per 100 orders:** 82 x $56 = $4,592, minus 18 x $12 = $216. Total $4,376, or **$43.76 per order.**
 
@@ -118,8 +118,8 @@ Write your current terms as a single line: delivered cost, arrival time, and wha
 **Why:** Required lift is current margin divided by new margin, minus one: 20 / 16 - 1 = 0.25. The same traffic must produce a quarter more orders before the policy stops costing you money.
 
 ### Q2. A store sells heavy garden planters on thin margin. Return shipping costs nearly as much as the product. Which approach fits best?
-- [x] State paid returns clearly up front and invest in dimensions, scale photos and material samples to prevent wrong orders
-- [ ] Offer free returns to match the best-known retailers
+- [x] State paid returns up front and invest in dimensions, scale photos and samples to prevent wrong orders
+- [ ] Offer free returns to match the best-known retailers, and raise prices later if the margin cannot carry it
 - [ ] Offer free returns but put the conditions on a separate policy page
 - [ ] Remove any mention of returns from the product page
 

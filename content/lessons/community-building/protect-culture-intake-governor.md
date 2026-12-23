@@ -81,15 +81,15 @@ Veteran activity is the more serious signal. Reminders show friction. Veterans l
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rootstock Growers is a paid membership for small-scale market gardeners. Its culture is practical and exact: members state their climate, soil and scale before asking for advice. It has 210 members, 64 of them active veterans.
+*Hypothetical business; numbers are illustrative.* Spoke and Rim is a paid membership for independent bicycle mechanics. Its culture is practical and exact: members state the bike, the parts and what they have already tested before asking for advice. It has 210 members, 64 of them active veterans.
 
-A popular farming podcast features the founder, and 300 people join the waitlist in a week. Admitting them all would make newcomers the majority overnight.
+A popular cycling podcast features the founder, and 300 people join the waitlist in a week. Admitting them all would make newcomers the majority overnight.
 
-The cap is 64 x 0.5 = 32. The founder admits 32 per month, tells the waitlist exactly why and gives each person an expected date. Orientation is a 20-minute recording built around one model question, and the first task is to answer another grower's post.
+The cap is 64 x 0.5 = 32. The founder admits 32 per month, tells the waitlist exactly why and gives each person an expected date. Orientation is a 20-minute recording built around one model question, and the first task is to answer another mechanic's post.
 
 Baseline: 2 guideline reminders a week, 41 veterans active in a typical week. After batch one, reminders rise to 5 in week one and return to 2 by week three, and veteran activity holds at 40. Both steady, so batch two goes to a 0.6 ratio: 38 people.
 
-After batch two, reminders stay at 7 for four weeks, mostly for questions with no growing conditions given, and veteran activity slips to 33. Both signals have worsened. The founder halves batch three to 19, adds a required first-post template, and calls three veterans. They say they are tired of asking the same clarifying questions, which the template now handles.
+After batch two, reminders stay at 7 for four weeks, mostly for questions with no diagnostic details given, and veteran activity slips to 33. Both signals have worsened. The founder halves batch three to 19, adds a required first-post template, and calls three veterans. They say they are tired of asking the same clarifying questions, which the template now handles.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ Count your active veterans using the three-part definition, multiply by 0.5, and
 
 ### Q1. Your community has 400 members, of whom 50 are active veterans. A launch partner offers to send you 200 new members next month. Using a 0.5 ratio, what is the right response?
 - [x] Admit about 25 in the first batch and place the rest on an honest waitlist with dates
-- [ ] Admit all 200, because total membership of 400 can absorb them
+- [ ] Admit all 200 in one go, because a total membership of 400 is large enough to absorb them
 - [ ] Admit 200 but send them a longer rules document
 - [ ] Decline the partnership entirely
 

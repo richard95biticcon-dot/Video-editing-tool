@@ -119,7 +119,7 @@ Draw the five-row ledger on one page. Fill in each statement as your team believ
 
 ### Q2. Which interview question best feeds the best-fit customer link?
 - [x] "What was going on when you first started looking for something different?"
-- [ ] "Which of our features do you use most?"
+- [ ] "Which of our features do you use most, and which could you not do without?"
 - [ ] "How likely are you to recommend us?"
 - [ ] "What would you improve about the product?"
 

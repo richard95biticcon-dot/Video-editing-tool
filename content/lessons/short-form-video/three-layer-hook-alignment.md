@@ -61,32 +61,32 @@ Layers may divide the work, though. The picture can show the evidence, the text 
 
 1. **Write the claim first.** One sentence: what this video is and what the viewer gets. Everything in the opening serves this sentence.
 2. **Fill in the grid.** Three rows, one per layer. Write exactly what the viewer sees, reads and hears in the first three seconds.
-3. **Run the mute test** on the draft or the rough cut. Note what a stranger could and could not tell.
+3. **Run the mute test** on the draft or the rough cut (your first, unpolished edit). Note what a stranger could and could not tell.
 4. **Run the eyes-closed test.** Same note.
 5. **Write the five-word summaries** and compare them. Circle any layer whose summary has a different subject.
 6. **Fix the weakest layer only**, then rerun both tests. Changing all three at once hides which change helped.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Fernwick Plant Studio sells houseplants online and posts care videos. The owner drafts a video on why pothos leaves turn yellow. Her claim: yellow leaves often mean too much water, and a ten-second soil check tells you.
+*Hypothetical business; details are illustrative.* Crumbwell Bakehouse is a micro-bakery that runs weekend bread classes and posts baking videos. The owner drafts a video on why a home-baked loaf comes out gummy in the middle. Her claim: a gummy middle often means the loaf left the oven too early, and a ten-second tap on the base is a quick check.
 
 Her first opening, in the grid:
 
 | Layer | Draft | Five-word summary |
 | --- | --- | --- |
-| First frame | Owner at the shop counter, smiling | A person in a shop |
-| On-screen text | "Plant care tips" | General tips about plants |
+| First frame | Owner at the bakery counter, smiling | A person in a bakery |
+| On-screen text | "Baking tips" | General tips about baking |
 | First spoken line | "Hi everyone, lots of you have been asking about this" | Somebody asked about something |
 
-Mute test: a stranger sees a person and a label. Nothing about yellow leaves. Eyes-closed test: the first sentence contains no subject at all. Three summaries, three subjects, none of them the claim.
+Mute test: a stranger sees a person and a label. Nothing about a gummy loaf. Eyes-closed test: the first sentence contains no subject at all. Three summaries, three subjects, none of them the claim.
 
 The rebuilt opening:
 
 | Layer | Rebuilt | Five-word summary |
 | --- | --- | --- |
-| First frame | A hand lifting a yellow pothos leaf above dark, wet soil | Yellow leaf, wet soil |
-| On-screen text | "Yellow leaves? Check the soil" | Yellow leaves, check soil |
-| First spoken line | "Yellow pothos leaves often mean too much water, and this ten-second check tells you" | Yellow leaves mean overwatering |
+| First frame | A knife pulling out of a sliced loaf with a dense, shiny middle | Gummy middle of a loaf |
+| On-screen text | "Gummy loaf? Tap the base" | Gummy loaf, tap the base |
+| First spoken line | "A gummy middle often means the loaf came out too early, and this ten-second tap checks it before you slice" | Gummy loaf came out early |
 
 Muted, the frame and text carry the whole promise. With eyes closed, the sentence carries it. The summaries share a subject. The greeting was not rewritten; it was deleted.
 
@@ -105,8 +105,8 @@ Open your most recent video. Draw the three-row grid and write down what the fir
 ## Quiz
 
 ### Q1. Your opening shows you holding the finished product, the text reads "3 packaging mistakes", and your first line is "So, I have been meaning to film this for a while." Which layer do you fix first?
+- [x] The spoken line, because it fails the eyes-closed test
 - [ ] The first frame, because a product shot is not interesting enough
-- [x] The spoken line, because it fails the eyes-closed test while the other two layers carry the claim
 - [ ] The text, because numbers in on-screen text reduce reach
 - [ ] All three at once, so the opening feels new
 
@@ -121,8 +121,8 @@ Open your most recent video. Draw the three-row grid and write down what the fir
 **Why:** Each layer is clear alone, but together they make two different promises. The one-claim rule catches what the two tests cannot.
 
 ### Q3. You want a full sentence on screen during your first spoken line. Which choice follows the lesson?
-- [x] Show the key words of the sentence you are speaking
 - [ ] Show a second, related fact so the viewer gets more value per second
+- [x] Show the key words of the sentence you are speaking
 - [ ] Show your account name so viewers remember who you are
 - [ ] Show the sentence you will say next, to build anticipation
 

@@ -42,7 +42,7 @@ allowable cost     = what you can afford to pay for one new customer
 The sample pays when:  cost per customer  <=  allowable cost
 ```
 
-Set the allowable cost conservatively. If you have no reliable repeat-purchase data, use the gross margin on the first order. If you do, use the margin from a period you have actually observed, such as the first six months.
+Set the allowable cost conservatively. If you have no reliable repeat-purchase data, use the gross margin on the first order: the price minus what it costs you to supply it. If you do, use the margin from a period you have actually observed, such as the first six months.
 
 The formula also gives you a target. Divide cost per request by allowable cost and you get the **break-even conversion rate**, the minimum share of sample takers who must buy.
 

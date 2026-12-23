@@ -75,7 +75,7 @@ The threshold is not a cliff: an ad set at 80 percent of it is not broken. The f
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle and Leaf sells a loose-leaf tea subscription. The founder spends $90 a day across three purchase-optimized ad sets with a target CPA of $36. Results lurch every few days.
+*Hypothetical business; numbers are illustrative.* Ridgefoot sells trail-running vests online. The founder spends $90 a day across three purchase-optimized ad sets with a target CPA of $36. Results lurch every few days.
 
 She checks the platform's help page, which at that time asks for 50 events in 7 days.
 
@@ -84,7 +84,7 @@ She checks the platform's help page, which at that time asks for 50 events in 7 
 
 **Step A.** All three ad sets share the same event, country and margins. She merges them. One ad set at $90 a day yields about 17 or 18 purchases a week. Better, still well short.
 
-**Step B.** Her add-to-cart event costs about $8, and across the last three months roughly one in four carts became a subscription with little variation. $8 x 50 / 7 = about $57 a day. That fits inside $90. The risk is that the system finds people who add to cart and leave, so she sets a check: if the cart-to-purchase rate falls below one in five for two weeks, she switches back.
+**Step B.** Her add-to-cart event costs about $8, and across the last three months roughly one in four carts became an order with little variation. $8 x 50 / 7 = about $57 a day. That fits inside $90. The risk is that the system finds people who add to cart and leave, so she sets a check: if the cart-to-purchase rate falls below one in five for two weeks, she switches back.
 
 **Step C** stays in reserve. If she returns to the purchase event at $90 a day, she will judge it on a three-week window.
 

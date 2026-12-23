@@ -114,8 +114,8 @@ Open your busiest collection on your phone and screenshot the first two screens.
 **Why:** The pooled evidence shows the effect of more options is inconsistent and depends on how hard the choice is, which page structure can change without shrinking the range.
 
 ### Q2. After a redesign, clicks from the collection to product pages rise 20 percent but revenue per collection visit falls. What does that suggest?
-- [x] Shoppers are clicking more but finding the right product less often, so the change is not working
-- [ ] The redesign succeeded, because engagement increased
+- [x] Shoppers are clicking more but buying less, so the change is not working
+- [ ] The redesign succeeded, because more clicks mean shoppers are more engaged with the range
 - [ ] Revenue per visit is the wrong metric for collection pages
 - [ ] The page needs more products in the top row
 
@@ -123,7 +123,7 @@ Open your busiest collection on your phone and screenshot the first two screens.
 
 ### Q3. Which filter set fits a collection of running shoes?
 - [ ] Supplier, SKU prefix and season code
-- [ ] Twelve filters covering every attribute in the product database
+- [ ] Twelve filters covering every attribute held in the product database, so nothing is missed
 - [ ] No filters, because filters add complexity
 - [x] Surface (road or trail), cushioning level, width and typical distance
 

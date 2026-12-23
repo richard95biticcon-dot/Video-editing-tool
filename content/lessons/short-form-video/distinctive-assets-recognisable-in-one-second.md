@@ -86,17 +86,17 @@ Repeat it with three-second audio clips to test the sound layer. This is a rough
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Roasters is a small coffee roaster that sells beans by subscription. Its videos are filmed wherever is convenient, with whatever caption style the editing app suggests that day. In a first hide-the-username test, five customers group only two of nine frames correctly.
+*Hypothetical business; numbers are illustrative.* Saltmarsh Spice Co. is a small spice merchant that sells blends by subscription. Its videos are filmed wherever is convenient, with whatever caption style the editing app suggests that day. In a first hide-the-username test, five customers group only two of nine frames correctly.
 
-The owner audits and finds one accidental constant: a dented copper scoop appears in four videos. She builds from there.
+The owner audits and finds one accidental constant: a dented copper scoop appears in five of the nine videos. She builds from there.
 
-- **Prop and gesture (picture):** every video opens with the copper scoop pouring beans onto a white tray, already in motion.
+- **Prop and gesture (picture):** every video opens with the copper scoop tipping a spice onto a white tray, already in motion.
 - **Caption style (picture):** one cream-coloured typeface on a dark bar, always in the upper third.
-- **Opening stem (sound):** "Most people get [blank] wrong about coffee." The blank changes: grind size, water temperature, storage, freshness dates.
+- **Opening stem (sound):** "Most people get [blank] wrong about spices." The blank changes: toasting, grinding, storage, best-before dates.
 
-She rejects two candidates. A jingle fails check 1 and check 4 because it would play before she speaks. A wall of burlap sacks fails check 3: four of the ten roaster accounts she looked at film in front of one.
+She rejects two candidates. A jingle fails check 1 and check 4 because it would play before she speaks. A wall of glass jars fails check 3: four of the ten spice accounts she looked at film in front of one.
 
-The frame is fixed; the hook lives in the blank and in whatever beans or equipment land on the tray. After 30 videos she repeats the test and seven of nine frames are grouped correctly. Comments begin to mention the scoop by name, a small sign the asset is being learned.
+The frame is fixed; the hook lives in the blank and in whatever spice lands on the tray. After 30 videos she repeats the test and seven of nine frames are grouped correctly. Comments begin to mention the scoop by name, a small sign the asset is being learned.
 
 ## Common Mistakes
 
@@ -113,7 +113,7 @@ Screenshot the first frame of your last nine videos, cover the usernames and lay
 
 ### Q1. A consultant wants every video to begin with a two-second animated logo and a chime. Under the four checks, what is the problem?
 - [ ] Animated logos are never unique
-- [x] It occupies the opening before the hook, so it fails the first-second and hook-safe checks
+- [x] It plays before the hook, so it fails checks 1 and 4
 - [ ] It covers only the sound layer
 - [ ] It would take more than 30 videos to become recognised
 
@@ -128,9 +128,9 @@ Screenshot the first frame of your last nine videos, cover the usernames and lay
 **Why:** Being grouped with competitors means the element signals the niche rather than your account. The fix is an unclaimed asset, not more repetition of a shared one.
 
 ### Q3. Which opening follows the frame-and-content rule?
-- [x] The same setting and sentence stem every time, with a different claim filling the blank
-- [ ] A new location and caption style in each video so the feed never sees a repeat
+- [ ] A new location and a new caption style in each video, so the feed never shows the same look twice
 - [ ] The identical first sentence, word for word, in every video
+- [x] The same setting and sentence stem every time, with a different claim filling the blank
 - [ ] A different catchphrase each week to keep the account fresh
 
 **Why:** The frame stays constant so the account is recognised, and the content inside it changes so each video has a new hook. A word-for-word identical line has no new content, and changing everything leaves nothing to recognise.

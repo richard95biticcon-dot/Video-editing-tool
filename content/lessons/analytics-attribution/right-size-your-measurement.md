@@ -66,7 +66,7 @@ Each stage depends on the one before. A geo test read against unreconciled sales
 1. **List your open budget decisions** for the next two quarters, each as a choice between named options.
 2. **Fill in the worksheet** for any measurement someone has proposed, including ones already being paid for.
 3. **Count every cost.** A holdout gives up sales in the control group; include your estimate.
-4. **Rank proposals by ratio** and fund from the top. Cancel anything under 1.
+4. **Rank proposals by ratio** and fund from the top. Cancel anything under 1, and redesign anything between 1 and 3 to cost less before funding it.
 5. **Locate your stage** on the roadmap and write down the trigger that would justify the next one.
 6. **Recheck when spend changes materially.** Stakes scale with budget, so a method that failed the rule last year may pass now.
 

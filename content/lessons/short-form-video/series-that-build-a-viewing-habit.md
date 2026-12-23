@@ -115,10 +115,10 @@ Write the premise sentence, the fixed opening line and six episode titles for on
 **Why:** The feed serves episodes out of order to people who have seen nothing else. Each episode must carry its own premise and context; the number should remain as a label that signals more episodes exist.
 
 ### Q2. A series gives a product demonstration one week, a personal story the next and a quiz after that, all under one series name. Which part of the loop is broken?
-- [ ] The trigger, because the series name is repeated too often
+- [ ] The trigger, because the series name is repeated too often to stay noticeable
 - [ ] The investment, because viewers were not asked to comment
 - [ ] The action, because the episodes are too long
-- [x] The variable reward, because the kind of payoff keeps changing so there is no pattern to return for
+- [x] The variable reward, because the kind of payoff keeps changing
 
 **Why:** Variation should be in the content of the reward, not in its type. Viewers form a habit around a dependable kind of payoff delivered with fresh material.
 

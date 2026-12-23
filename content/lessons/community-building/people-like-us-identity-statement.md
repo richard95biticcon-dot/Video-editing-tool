@@ -110,8 +110,8 @@ Write the opponent your community stands against in one sentence, then apply the
 
 ### Q1. A community for independent bookshop owners defines itself as "not like the people who shop at the big online retailers." What is the best fix?
 - [ ] Keep it, because a clear enemy builds loyalty faster
-- [x] Aim the identity at a problem, such as towns losing the places where readers discover books
-- [ ] Remove any opponent so the identity stays positive
+- [x] Aim it at a problem, such as towns losing places to discover books
+- [ ] Remove any opponent at all, so the identity stays positive and nobody can be offended
 - [ ] Name a specific competitor instead of its customers
 
 **Why:** The opponent rule requires a problem or status quo. Shoppers are people, many of them potential customers; the loss of discovery is something anyone can stand against.
@@ -120,7 +120,7 @@ Write the opponent your community stands against in one sentence, then apply the
 - [ ] The identity is adopted, because it appears constantly in the community
 - [ ] Members need a rule requiring them to use the name
 - [ ] The sample is too small to tell anything
-- [x] The language belongs to the host, and should be rebuilt from phrases members already use
+- [x] The language is the host's; rebuild it from members' own phrases
 
 **Why:** Host usage is not adoption. A low unprompted count after two months or more means the words did not come from, or land with, the members.
 

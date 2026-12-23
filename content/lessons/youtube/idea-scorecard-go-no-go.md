@@ -65,7 +65,7 @@ Your scores are guesses. Record them, then compare with what happened.
 Idea | B | C | D | F | Del | Total | Decision | Result vs channel median | What I misjudged
 ```
 
-For the result, compare the video's views after a fixed period (say 28 days) with the median of your recent uploads, written as a multiple: 0.6x, 1.0x, 2.3x. After ten videos, look for the pattern. If high Demand scores keep lining up with above-median videos and high Curiosity scores do not, your curiosity judgment is off and your anchors need rewriting.
+For the result, compare the video's views after a fixed period (say 28 days) with the median of your recent uploads (the middle value when you sort them by views), written as a multiple: 0.6x, 1.0x, 2.3x. After ten videos, look for the pattern. If high Demand scores keep lining up with above-median videos and high Curiosity scores do not, your curiosity judgment is off and your anchors need rewriting.
 
 ## How to Apply It
 
@@ -79,19 +79,19 @@ For the result, compare the video's views after a fixed period (say 28 days) wit
 
 ## Worked Example
 
-*Hypothetical, with illustrative numbers.* Spoke & Sprocket is a two-person bike repair shop with a channel of 1,400 subscribers. Its promise: fix your own bike with basic tools. The owner, Tomas, lists twenty ideas and scores them. Three of the rows:
+*Hypothetical, with illustrative numbers.* Sixth String Repairs is a two-person guitar repair shop with a channel of 1,400 subscribers. Its promise: fix your own guitar with basic tools. The owner, Tomas, lists twenty ideas and scores them. Three of the rows:
 
 | Working title | B | C | D | F | Del | Total | Decision |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | How we organise our workshop bench | 0 | 1 | 0 | 1 | 3 | 5 | Kill |
-| I rode a 400 dollar bike for a year. Here is what broke | 3 | 3 | 1 | 2 | 3 | 12 | Rework |
-| Why your gears skip (and the two-minute fix) | 2 | 2 | 3 | 3 | 3 | 13 | Go |
+| I played a 150 dollar guitar for a year. Here is what broke | 3 | 3 | 1 | 2 | 3 | 12 | Rework |
+| Why your strings buzz (and the two-minute fix) | 2 | 2 | 3 | 3 | 3 | 13 | Go |
 
 The bench tour is the one Tomas most wanted to make. It scores 5 and has two zeros.
 
-The year-long test totals 12, but Demand is 1: he has seen no comparable video do well. He searches for long-term ownership reviews on cycling channels and finds several that beat those channels' usual results. Demand moves to 2 and the idea becomes a go, queued behind the gears video.
+The year-long test totals 12, but Demand is 1: he has seen no comparable video do well. He searches for long-term ownership reviews on guitar channels and finds several that beat those channels' usual results. Demand moves to 2 and the idea becomes a go, queued behind the string-buzz video.
 
-He films the gears video. After 28 days it sits at 1.8 times his median. His log note: "Demand 3 was right. Customers ask this weekly, and that was the best evidence I had."
+He films the string-buzz video. After 28 days it sits at 1.8 times his median. His log note: "Demand 3 was right. Customers ask this weekly, and that was the best evidence I had."
 
 ## Common Mistakes
 

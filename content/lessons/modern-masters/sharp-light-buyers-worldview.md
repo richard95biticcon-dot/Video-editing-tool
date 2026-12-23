@@ -116,7 +116,7 @@ Open your order export and build the three-row table for the last twelve months.
 
 ### Q2. A report says loyalty members spend three times as much as non-members. Why is that weak evidence that the program works?
 - [ ] Loyalty members usually lie about their spending
-- [ ] Three times is too small a difference to matter
+- [ ] Three times is too small a difference to matter for a program of that cost
 - [ ] Non-members cannot be tracked at all
 - [x] People who already buy a lot are the ones most likely to join
 

@@ -70,7 +70,7 @@ If the delivered scan does not arrive by the expected date plus a margin, the fl
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Emberline Cookware sells cast-iron pans. Its current flow sends a review request five days after checkout and a 10 percent "come back" code on day ten. Standard delivery takes four to seven days, so many customers are asked to review a skillet they have not unboxed. Reviews are thin and several say only "arrived fine."
+*Hypothetical business; numbers are illustrative.* Hobnail Cookware sells cast-iron pans. Its current flow sends a review request five days after checkout and a 10 percent "come back" code on day ten. Standard delivery takes four to seven days, so many customers are asked to review a skillet they have not unboxed. Reviews are thin and several say only "arrived fine."
 
 The rebuilt flow for the 26 cm skillet, the most common first purchase:
 

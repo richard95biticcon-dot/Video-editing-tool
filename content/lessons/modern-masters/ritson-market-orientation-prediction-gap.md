@@ -82,7 +82,7 @@ Also note **who** was closest; it tells you whose instincts to weight next time.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Dental is a two-location dental practice planning a campaign for clear-aligner treatment. The plan, drafted by the two owner-dentists and the practice manager, leads with the technology of their scanning equipment and targets people in their twenties.
+*Hypothetical business; numbers are illustrative.* Calder Street Dental is a two-location dental practice planning a campaign for clear-aligner treatment. The plan, drafted by the two owner-dentists and the practice manager, leads with the technology of their scanning equipment and targets people in their twenties.
 
 Six people predict: both dentists, the manager, two receptionists and a hygienist. That is 30 predictions.
 
@@ -131,7 +131,7 @@ Write your five questions with answer lists on one page, then record your own pr
 
 ### Q3. The junior support agent's predictions were far more accurate than the marketing director's. What is the most useful response?
 - [x] Give frontline input more weight in future diagnosis and find out what the agent hears that others do not
-- [ ] Discard the result as a fluke of a small sample
+- [ ] Discard the result as a fluke of a small sample and keep weighting everyone's views by seniority as before
 - [ ] Remove the director from planning
 - [ ] Stop running the test, since it causes friction
 

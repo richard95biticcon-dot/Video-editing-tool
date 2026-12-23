@@ -84,9 +84,9 @@ Use your first count as the baseline. If the share falls, change the prompts: as
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Aperture Table is a paid membership for wedding photographers at 45 dollars a month. Its pitch is "every business question answered", backed by a large library of pricing guides and email templates. Cancellations have risen, and exit notes repeat one theme: members can get the answers elsewhere now.
+*Hypothetical business; numbers are illustrative.* Margin Notes is a paid membership for freelance translators at 45 dollars a month. Its pitch is "every business question answered", backed by a large library of rate guides and email templates. Cancellations have risen, and exit notes repeat one theme: members can get the answers elsewhere now.
 
-The founder runs the sort. Supporting: the template library, how-to guides, general pricing advice. Core: monthly gallery critiques, a referral board for dates members cannot take, a small accountability group for raising prices, and reports from members on what specific venues are like to work in.
+The founder runs the sort. Supporting: the template library, how-to guides, general pricing advice. Core: monthly critiques of members' sample translations, a referral board for jobs members cannot take, a small accountability group for raising rates, and reports from members on what specific agencies are like to work with.
 
 The promise is rewritten to lead with critiques and the referral board. The library stays as a supporting resource. The question format becomes: what I tried, what happened, what I am deciding. The AI policy is published after a week of member comments.
 
@@ -102,7 +102,7 @@ The baseline sample finds 9 of 30 threads with first-hand experience, 30 percent
 
 ## Action Step
 
-List the eight things your membership offers. Mark each core or supporting using the five-minute test. Then rewrite the first sentence of your sales page or welcome message so it names one core item, and paste the three-rule policy into a draft post for member comment.
+List up to eight things your membership offers. Mark each core or supporting using the five-minute test. Then rewrite the first sentence of your sales page or welcome message so it names one core item, and paste the three-rule policy into a draft post for member comment.
 
 ## Quiz
 
@@ -125,7 +125,7 @@ List the eight things your membership offers. Mark each core or supporting using
 ### Q3. Your first-hand share drops from 55 percent to 30 percent over two months while total posts rise. What is the best first response?
 - [x] Change prompts and question formats to ask what members tried and what happened
 - [ ] Celebrate the growth in activity
-- [ ] Add more how-to content to the library
+- [ ] Add more how-to content to the library so members have better material to draw on when they post
 - [ ] Stop measuring, because the sample is too small to matter
 
 **Why:** More posts with less experience in them means the community is drifting toward generic advice. The prompt format is the fastest lever on what members write.

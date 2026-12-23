@@ -43,12 +43,14 @@ Baseline  = member's average meaningful actions per week
             over the previous 8 weeks
 Recent    = average over the last 2 weeks
 
-FLAG when Recent is half of Baseline or less
-  OR when a member with a Baseline of 1+ has had 2 weeks at zero
+FLAG when Baseline is 1 or more
+  AND Recent is half of Baseline or less
+BELOW 1 (a steady less-than-weekly member): flag only after
+  8 weeks with no meaningful action at all
 SKIP members in their first 4 weeks (onboarding covers them)
 ```
 
-A member who has always been a once-a-month attender is not flagged. That is their normal.
+A member who has always been a once-a-month attender is not flagged unless they miss two months running. Monthly is their normal.
 
 ### 3. Ask about the goal, not the absence
 
@@ -112,7 +114,7 @@ The quarterly exit codes tell the same story at scale. Of 21 cancellations: Time
 
 ## Action Step
 
-Write down your two to four meaningful actions. Then pick ten members, count their actions for each of the last ten weeks, and apply the flag rule by hand. Send the goal message to anyone flagged.
+Write down your two to four meaningful actions. Then pick five members, count their actions for each of the last ten weeks, and apply the flag rule by hand. Send the goal message to anyone flagged.
 
 ## Quiz
 
@@ -127,7 +129,7 @@ Write down your two to four meaningful actions. Then pick ten members, count the
 ### Q2. Which opening line fits the outreach script best?
 - [ ] "We noticed you have not logged in for 16 days."
 - [x] "When you joined you wanted to land your first three clients. Where has that got to?"
-- [ ] "Here is 30 percent off if you stay another month."
+- [ ] "We would hate to lose you, so here is 30 percent off if you decide to stay for another month."
 - [ ] "You are missing a lot of great new content this month."
 
 **Why:** Asking about the member's stated goal opens a useful conversation. Reporting their inactivity feels like monitoring, and a discount assumes a price problem you have not confirmed.

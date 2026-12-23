@@ -66,19 +66,19 @@ Fail any one, and the ceiling is first-order contribution margin. A loss taken o
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Switchback Cycle Co. sells cycling clothing. Two products bring in most new customers.
+*Hypothetical business; numbers are illustrative.* Switchback Run Co. sells running clothing. Two products bring in most new customers.
 
 | Entry product | First order | Day 30 | Day 60 | Day 90 | Current cost per new customer |
 | --- | --- | --- | --- | --- | --- |
-| Bib shorts ($120) | $44 | $52 | $66 | $78 | $50 |
+| Rain jacket ($120) | $44 | $52 | $66 | $78 | $50 |
 | Sock three-pack ($30) | $9 | $11 | $14 | $19 | $21 |
 
 Switchback pays its factory half on order and half on shipment, and reorders roughly every ten weeks. The owner decides ad money can be out for 60 days at most.
 
-- **Bib shorts:** ceiling = $66 x 0.8 = $52.80. The current $50 is under it, with a $6 first-order loss per customer at today's cost. Test one passes: eight cohorts have aged past 60 days. Test two passes: they are consistent. Test three: at the ceiling, the loss is $8.80 x 500 customers a month x 2 months = $8,800 outstanding, which the business can carry. Budget goes up.
-- **Sock three-pack:** ceiling = $14 x 0.8 = $11.20, against a cost of $21. No window the store can afford rescues this. Socks stop being an advertised entry product and become a cart add-on for bib buyers.
+- **Rain jacket:** ceiling = $66 x 0.8 = $52.80. The current $50 is under it, with a $6 first-order loss per customer at today's cost. Test one passes: eight cohorts have aged past 60 days. Test two passes: they are consistent. Test three: at the ceiling, the loss is $8.80 x 500 customers a month x 2 months = $8,800 outstanding, which the business can carry. Budget goes up.
+- **Sock three-pack:** ceiling = $14 x 0.8 = $11.20, against a cost of $21. No window the store can afford rescues this. Socks stop being an advertised entry product and become a cart add-on for jacket buyers.
 
-Waiting for 90 days would have raised the bib ceiling to $62.40, but that money would still be out when the next factory deposit fell due. The owner leaves it at 60.
+Waiting for 90 days would have raised the jacket ceiling to $62.40, but that money would still be out when the next factory deposit fell due. The owner leaves it at 60.
 
 ## Common Mistakes
 
@@ -111,9 +111,9 @@ Pick your best-selling entry product. From the customers who first bought it bet
 **Why:** The window comes from how long cash can stay out. Supplier credit lengthens it; paying up front shortens it.
 
 ### Q3. An accessory brings in many new customers cheaply per click, but its cost per new customer is double its ceiling at every window you can fund. What is the best move?
-- [x] Stop advertising it as an entry product and offer it as an add-on to buyers of stronger products
-- [ ] Extend the window to 180 days until the numbers work
-- [ ] Keep spending because new-customer volume is high
+- [x] Stop advertising it and sell it as an add-on instead
+- [ ] Extend the window to 180 days, or however long it takes for the numbers to work
+- [ ] Keep spending, because new-customer volume is high and some will return
 - [ ] Raise the multiplier from 0.8 to 1.0
 
 **Why:** If no affordable window covers the cost, the product is a poor acquisition vehicle; it can still earn margin as an add-on where it carries no acquisition cost.

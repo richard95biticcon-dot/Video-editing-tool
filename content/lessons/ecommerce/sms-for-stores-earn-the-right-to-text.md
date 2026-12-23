@@ -100,9 +100,9 @@ Consent: explicit SMS opt-in, sender named, STOP honored; checked for: [countrie
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow and Bark sells natural dog chews, with many customers on a monthly box. It has 6,000 SMS subscribers and texts every promotion, about nine marketing texts a month.
+*Hypothetical business; numbers are illustrative.* Paper Otter sells craft kits for children, with many customers on a monthly box. It has 6,000 SMS subscribers and texts every promotion, about nine marketing texts a month.
 
-The owner audits one month. Six of nine texts were sitewide offers or new-product news: time-sensitive at best, not personal. Three passed: a "your box ships in two days, edit it now" notice, a back-in-stock alert to people who requested it, and early access to a limited seasonal chew for those who joined that list.
+The owner audits one month. Six of nine texts were sitewide offers or new-product news: time-sensitive at best, not personal. Three passed: a "your box ships in two days, edit it now" notice, a back-in-stock alert to people who requested it, and early access to a limited seasonal kit for those who joined that list.
 
 Over the past year SMS produced about $54,000 in contribution margin on an average list of 5,000, so a subscriber is worth roughly $10.80 a year.
 
@@ -139,11 +139,11 @@ Fill in the policy template for your store. Then take your three most recent mar
 
 ### Q2. A promotional text earned $900 in margin and caused 70 opt-outs. A subscriber is worth about $12 a year. How should you read the send?
 - [ ] A clear success, since it made $900
-- [x] Roughly break-even or worse, because the opt-outs cost about $840
+- [x] Barely ahead, because the opt-outs cost about $840
 - [ ] A failure only if the email version did better
 - [ ] Impossible to judge without the click rate
 
-**Why:** Seventy lost subscribers at $12 each is $840 of future margin, which nearly erases the gain. The paired metrics exist to show exactly this.
+**Why:** Seventy lost subscribers at $12 each is $840 of future margin, which leaves about $60 of the $900. The paired metrics exist to show exactly this.
 
 ### Q3. A customer receives your back-in-stock text and buys within the hour. What should happen to the matching back-in-stock email and tomorrow's reminder text?
 - [ ] Both still send, for consistency

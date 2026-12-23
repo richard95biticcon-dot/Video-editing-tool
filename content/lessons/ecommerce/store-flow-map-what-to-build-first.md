@@ -23,7 +23,7 @@ A flow is a set of automated messages started by something a person does: subscr
 
 ## The Baseline
 
-Ezra Firestone, who runs DTC brands and teaches store marketing, is one of the practitioners who have taught lifecycle flows widely to small stores. The approach he and other store-email practitioners teach: stop treating the list as one audience that gets one newsletter. Instead, match automated messages to where each person is. Before the first purchase, that means a welcome series and cart recovery. After it, order follow-up, a prompt to buy again, and a win-back attempt for customers who have gone quiet.
+Ezra Firestone, who runs DTC (direct-to-consumer) brands and teaches store marketing, is one of the practitioners who have taught lifecycle flows widely to small stores. The approach he and other store-email practitioners teach: stop treating the list as one audience that gets one newsletter. Instead, match automated messages to where each person is. Before the first purchase, that means a welcome series and cart recovery. After it, order follow-up, a prompt to buy again, and a win-back attempt for customers who have gone quiet.
 
 The logic holds up. A message triggered by behavior reaches a person at the moment the topic matters to them, which a scheduled campaign cannot do. And because flows run every day without anyone pressing send, a small team gets steady output from work done once.
 
@@ -44,7 +44,7 @@ For each candidate flow, estimate two things. **Entries per month** comes from y
 | Browse abandonment | Viewed product, nothing added | 1 |
 | Win-back | No order for well past the normal repurchase gap | 1 |
 
-Multiply entries by intent and build from the top. A flow with a high intent score and four entries a month can wait.
+Multiply entries by intent and build from the top. A flow with a high intent score and four entries a month can wait. One tiebreak: when two scores are within about 10 percent of each other, build the higher-intent flow first, because low-intent messages annoy more people per sale.
 
 ### 2. Write the plumbing before the copy
 
@@ -84,23 +84,23 @@ Compare revenue per entrant, or better, contribution margin per entrant, between
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Tea sells loose-leaf tea online. The owner planned to start with a win-back flow because a course listed it as essential.
+*Hypothetical business; numbers are illustrative.* Gallery Wren sells framed art prints online. The owner planned to start with a win-back flow because a course listed it as essential.
 
-Last month's counts: 420 checkouts started without an order, 610 new subscribers, 380 orders, 1,900 identifiable browse sessions, and about 90 customers passing the 120-day quiet mark.
+Last month's counts: 420 checkouts started without an order, 610 new subscribers, 380 orders, 800 product viewers who are identifiable subscribers, and about 90 customers passing the 120-day quiet mark.
 
 | Flow | Entries | Intent | Score |
 | --- | --- | --- | --- |
 | Checkout abandonment | 420 | 3 | 1,260 |
 | Welcome | 610 | 2 | 1,220 |
 | Post-purchase | 380 | 2 | 760 |
-| Browse abandonment | 1,900 | 1 | 1,900 |
+| Browse abandonment | 800 | 1 | 800 |
 | Win-back | 90 | 1 | 90 |
 
-Browse scores highest on raw volume, but the owner applies a tiebreak: where scores are close, intent wins, because low-intent messages annoy more people per sale. Build order: checkout abandonment, welcome, post-purchase, then a single browse message. Win-back goes last.
+Two pairs are within 10 percent of each other, so the tiebreak applies twice: checkout abandonment (1,260) goes ahead of welcome (1,220), and post-purchase (760) goes ahead of browse (800) even though browse scores slightly higher. Build order: checkout abandonment, welcome, post-purchase, then a single browse message. Win-back goes last.
 
 The plumbing catches a real problem. A new subscriber who starts checkout would have received a welcome email and a cart email within the same hour. With the ladder, the welcome flow pauses while the cart flow runs.
 
-After ten weeks, the checkout flow's platform report claims $6,400 in revenue. The holdout tells a smaller story: 1,000 entrants who got the flow produced $21.00 each, and 110 held-out entrants produced $17.50 each. The lift is $3.50 per entrant, about $3,500 across the mailed group. Still worth running, but worth just over half the claimed figure, and not enough to justify the discount the owner was about to add to message two.
+After ten weeks, the checkout flow's platform report claims $6,400 in revenue. The holdout tells a smaller story: 1,000 entrants who got the flow produced $21.00 each, and 110 held-out entrants produced $17.50 each. The lift is $3.50 per entrant, about $3,500 across the mailed group. Still worth running, but worth just over half the claimed figure, and not enough to justify the discount the owner was about to add to message two. With only 110 people held out, the owner treats this as an early read and keeps the holdout running until it passes a few hundred.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ After ten weeks, the checkout flow's platform report claims $6,400 in revenue. T
 
 ## Action Step
 
-Open your store and email reports and fill in a five-row table: flow, monthly entries, intent score, product of the two. Circle the top flow. Under the table, write its entry, exit and suppression rule in one sentence each.
+Open your store and email reports and fill in a table with one row per flow you run or plan: flow, monthly entries, intent score, product of the two. Apply the tiebreak and circle the top flow. Under the table, write its entry, exit and suppression rule in one sentence each.
 
 ## Quiz
 

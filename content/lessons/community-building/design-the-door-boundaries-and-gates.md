@@ -87,11 +87,11 @@ Track it per intake. A gate that admits people who never show up is theatre. If 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ines, a former practice manager, is starting Open Books Circle for owners of independent dental practices. The purpose is for owners to compare monthly financials and staffing decisions.
+*Hypothetical business; numbers are illustrative.* Ines, a former shop manager, is starting Open Books Circle for owners of independent bike shops. The purpose is for owners to compare monthly financials and staffing decisions.
 
-Her first plan was a paid open door at $150 a month with "limited spots" on the page. Step 1 changed it: members would be sharing profit figures and staff problems. An equipment sales rep could pay $150 and read all of it. That calls for an application.
+Her first plan was a paid open door at $150 a month with "limited spots" on the page. Step 1 changed it: members would be sharing profit figures and staff problems. A distributor's sales rep could pay $150 and read all of it. That calls for an application.
 
-Her accept criteria: owns or co-owns one to three practices; will share real monthly figures; no vendors or consultants. Question 1 asks for number of locations and explains that the group compares like with like. She removes "limited spots" because there is no cap, and writes instead: "Entry is by short application because members share real financials. We accept practice owners only."
+Her accept criteria: owns or co-owns one to three shops; will share real monthly figures; no vendors or consultants. Question 1 asks for number of locations and explains that the group compares like with like. She removes "limited spots" because there is no cap, and writes instead: "Entry is by short application because members share real financials. We accept shop owners only."
 
 Each accepted owner is introduced by name on the next monthly call. In the first intake 22 apply, 15 are accepted, and 12 post or attend within 14 days: 80 percent. The three who did not all wrote that they were "mainly curious" in question 2. Ines adds "a specific question you want answered" to her accept criteria.
 
@@ -119,7 +119,7 @@ Write the list from step 1: what members will share that they would not post pub
 ### Q2. A host admits everyone who applies but displays "waitlist open, next intake soon" to increase demand. What is the problem?
 - [ ] Nothing, as long as members are happy once inside
 - [ ] The waitlist should be longer to be convincing
-- [x] It claims a constraint that does not exist, which is fake scarcity
+- [x] It claims a constraint that does not exist
 - [ ] Waitlists are never acceptable for communities
 
 **Why:** A waitlist is honest when people are genuinely waiting on a real limit. Inventing one to create urgency is a deceptive claim.

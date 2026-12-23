@@ -121,7 +121,7 @@ Open your most-watched video from the last three months. Write down the timestam
 
 ### Q3. You have just finished a video on writing a cold email. Which video should the handoff point to?
 - [x] Your video on what to send when the first email gets no reply
-- [ ] Your most-viewed video, which is about choosing a laptop
+- [ ] Your most-viewed video of all time, which is about choosing a laptop for work
 - [ ] Your newest upload, whatever its topic
 - [ ] A playlist of everything on the channel
 

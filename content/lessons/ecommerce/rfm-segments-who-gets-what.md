@@ -67,15 +67,15 @@ Peter Fader's argument in *Customer Centricity* is that customers are far from e
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ember Pantry sells spice blends and has 6,000 customers. It emails a 15 percent code to everyone each month.
+*Hypothetical business; numbers are illustrative.* Fretwire sells guitar strings and picks and has 6,000 customers. It emails a 15 percent code to everyone each month.
 
 The median gap between repeat orders is 70 days, so I = 70. The cut-offs are 105 days and 210 days.
 
 | Segment | Customers | Plan |
 | --- | --- | --- |
-| New | 1,150 | Recipes for the blend they bought, then a full-price second-order suggestion |
+| New | 1,150 | A restringing guide for the set they bought, then a full-price second-order suggestion |
 | Promising | 520 | Introduce a second product family; no discount |
-| Loyal | 780 | Early access to seasonal blends; a thank-you note for the top fifth |
+| Loyal | 780 | Early access to limited-run sets; a thank-you note for the top fifth |
 | At risk | 1,480 | Reminder at day 105, then 15 percent off at day 114 if no order |
 | Lapsed | 2,070 | One final sequence; suppress at day 280 if silent |
 
@@ -101,8 +101,8 @@ Export your orders and find the median gap between repeat purchases. Multiply it
 
 ### Q1. A store selling water-filter cartridges has a median repurchase gap of 120 days. A two-order customer last bought 200 days ago. Which segment are they in?
 - [ ] Promising, because they have two orders
-- [ ] Lapsed, because more than 90 days have passed
-- [x] At risk, because 200 days is between 1.5 and 3 times the interval
+- [ ] Lapsed, because more than 90 days have passed since the last order
+- [x] At risk, because 200 days is between 180 and 360
 - [ ] Loyal, because they came back once
 
 **Why:** The cut-offs are 180 and 360 days. At 200 days the customer is past the active boundary but well short of lapsed, so the win-back sequence should be running.

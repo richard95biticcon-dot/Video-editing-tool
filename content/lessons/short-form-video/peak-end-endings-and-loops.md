@@ -129,14 +129,14 @@ Open your last posted video and note the timestamp where the payoff is complete 
 
 ### Q2. Your retention graph shows 50 percent of viewers present when the last beat begins but only 22 percent at the final second. What is the most likely cause to investigate first?
 - [ ] The hook over-promised
-- [x] Something in the last stretch signals that the video is ending before the payoff finishes
+- [x] Something in the last stretch signals that the video is ending
 - [ ] The video is too short to hold attention
-- [ ] The topic is wrong for the audience
+- [ ] The topic is wrong for the audience that the feed chose for this video
 
 **Why:** Viewers who reached the final beat were interested enough to stay. A steep fall inside that beat points to a spoken, visual or audio cue telling them it is over.
 
 ### Q3. You write a loop where the video cuts off halfway through the answer so that viewers must replay to understand it. Why does this fail the lesson's standard?
-- [x] The payoff must be complete before the loop begins, or the hook's promise is broken
+- [x] The payoff must be complete before the loop begins
 - [ ] Loops only work on videos longer than a minute
 - [ ] A loop should always include a spoken request to follow
 - [ ] Loops should connect to the middle of the video, not the opening

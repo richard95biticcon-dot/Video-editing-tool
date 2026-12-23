@@ -126,7 +126,7 @@ Pick your two largest traffic sources. For each, copy the sheet, find one piece 
 
 ### Q2. In one segment, about half the audience is solution aware and half is problem aware. Which opening does the majority rule choose?
 - [x] The problem-aware opening, because the more aware half can still follow it
-- [ ] The solution-aware opening, because it is shorter
+- [ ] The solution-aware opening, because it is shorter and reaches the product sooner
 - [ ] A blend that names the product in the first line
 - [ ] Two openings joined in one ad
 

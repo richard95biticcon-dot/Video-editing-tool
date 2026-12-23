@@ -83,18 +83,18 @@ This is a fairness rule, not legal advice. Laws on volunteers and unpaid work fo
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Lab is a paid membership for adult recreational runners with 420 members. The coach who runs it spends 14 hours a week on it, about 6 of them welcoming new members and keeping the weekly training-log thread alive.
+*Hypothetical business; numbers are illustrative.* Open String is a paid membership for adults learning the violin, with 350 members. The teacher who runs it spends 14 hours a week on it, about 6 of them welcoming new members and keeping the weekly practice-log thread alive.
 
 She scores 30 active members. Four reach 5 or more. The most prolific poster scores 3: plenty of posts, few replies to others, and two guideline reminders. He is not invited.
 
 She defines two roles:
 
 - **Welcome lead:** reply to every introduction within a day and point each newcomer to one member with a similar goal. Two hours a week, three-month term. A steady commitment with a schedule, so it earns free membership for the term.
-- **Race-week host:** run one race-preparation thread a month. Under an hour a week, so it is recognized with a title and a vote on the next season's plan.
+- **Recital host:** run one recital-preparation thread a month. Under an hour a week, so it is recognized with a title and a vote on the next term's repertoire.
 
 A third task, handling payment disputes and removing members, stays with her. By the rule that is paid work, and she is not ready to hire.
 
-At the first monthly check-in the welcome lead reports that the role is taking closer to four hours. The coach does not accept the extra time as a gift. She splits the role between two members and rewrites both cards.
+At the first monthly check-in the welcome lead reports that the role is taking closer to four hours. The teacher does not accept the extra time as a gift. She splits the role between two members and rewrites both cards.
 
 ## Common Mistakes
 
@@ -128,7 +128,7 @@ Take one task you do every week that needs no special authority. Fill in the rol
 
 ### Q3. Why is the end date the most important line on the role card?
 - [x] It lets a leader finish with honor and gives you a planned moment to rotate or renew
-- [ ] It makes the role look more official
+- [ ] It makes the role look more official, which helps other members take the leader seriously
 - [ ] It guarantees the leader will work harder
 - [ ] It removes the need for check-ins
 

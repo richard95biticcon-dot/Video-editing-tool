@@ -59,7 +59,7 @@ You cannot see another person's screen, so the audit is an approximation. Build 
 
 ### Tool 2: the complaint translator
 
-Every complaint about the algorithm is a statement about viewers in disguise. Translate it, then check the report that answers it.
+Every complaint about the algorithm is a statement about viewers in disguise. Translate it, then check the report that answers it. Four terms first. **Impressions** are the times a video's title and thumbnail were shown to viewers. **Click-through rate** is the share of those showings that became a click. **Audience retention** is the share of viewers still watching at each moment of the video. A **traffic source** is where a view came from, such as search, the home feed or the suggested list beside another video.
 
 | Complaint | Viewer question | Where to look |
 | --- | --- | --- |

@@ -116,14 +116,14 @@ Write your account promise sentence using the three-part template. Then open you
 ### Q2. You show your top nine videos to an outsider, who says: "It is about home coffee, but I could not tell you who it is for." What does this result call for?
 - [ ] Nothing, because the topic is clear
 - [ ] A complete change of topic
-- [ ] Posting more often so the grid refreshes faster
+- [ ] Posting more often so the grid refreshes faster and shows newer covers
 - [x] Naming the viewer and their situation in your hooks and titles
 
 **Why:** The topic is visible but the viewer is missing, so the videos are on subject without being addressed to anyone. Making the intended viewer explicit is the fix for that row of the table.
 
 ### Q3. An off-promise video about a celebrity news story gets five times your usual views but almost no follows. What is the soundest reading?
-- [x] It reached people who do not want the rest of your videos, so it is not a direction to repeat without a deliberate test
-- [ ] The account promise is wrong and should be replaced with celebrity news
+- [x] It reached people who do not want your other videos, so test before repeating it
+- [ ] The account promise is wrong and should be replaced with celebrity news, which viewers clearly prefer
 - [ ] Follows do not matter as long as views are high
 - [ ] The platform has started suppressing your on-promise videos
 

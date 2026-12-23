@@ -53,14 +53,14 @@ For question 5, set the limit first: the most you can pay for a lead or order an
 ### The decision rule
 
 - **Keep:** 8-10 points and a 2 on question 5. Leave it alone and spend your time elsewhere.
-- **Fix:** question 5 scores 0 or 1, and at least one of questions 1-4 scores below 2. Repair the lowest-scoring question only, rerun, and rescore.
+- **Fix:** at least one of questions 1-4 scores below 2, and either the cost is outside the limit or the total is under 8. Repair the lowest-scoring question only (the earliest one on a tie), rerun, and rescore.
 - **Cut:** questions 1-4 all score 2 and the cost is still outside the limit, or one fix round has not moved the cost. The message is clear and the market has answered.
 
 The order matters. A clear ad that costs too much has a channel or offer problem, and rewriting it again wastes a month.
 
 ### The rule for assets you cannot trace
 
-Organic posts, podcasts and community answers rarely connect to a single sale. Pretending they do produces made-up numbers. Instead:
+Organic (unpaid) posts, podcasts and community answers rarely connect to a single sale. Pretending they do produces made-up numbers. Instead:
 
 1. Score questions 1-4 as usual. A post still needs a reader, a point, a reason to believe it and a next step, even if the step is only to follow or reply.
 2. Replace question 5 with **one job and one signal**. The job is a single sentence: reach new people, build trust with people who already know you, or capture demand. The signal is something you can observe that fits the job, such as saves and shares for reach, replies and direct messages for trust, or the number of new customers who name the asset when asked how they found you.
@@ -87,7 +87,7 @@ She audits three assets.
 | Social ad: "Move better. Live better." | 0 | 0 | 0 | 1 | 0 ($96) | Fix |
 | Weekly exercise video | 2 | 2 | 2 | 1 | job and signal | Keep, fix Q4 |
 
-The social ad fails the first question, so she repairs only that: the new version opens with "Desk workers with a stiff neck by 3pm". After two weeks the cost per booking falls to $58. Better, but still outside the limit after a fix round, so she cuts it and moves the budget to search.
+The social ad scores 0 on three questions. The tie goes to the earliest, so she repairs only question 1: the new version opens with "Desk job and a neck that aches by lunchtime?" After two weeks the cost per booking is $91, barely changed from $96. One fix round has not moved the cost, so she cuts it and moves the budget to search.
 
 The video cannot be traced to bookings. Its job is to build trust with local runners. Its signal is the intake form answer: 9 of 40 new patients last quarter mentioned the videos. She keeps it and adds a spoken next step at the end of each one.
 
@@ -106,7 +106,7 @@ Pick the one ad or email you spend the most on. Score it on the five questions, 
 ## Quiz
 
 ### Q1. An email scores 2 on audience, promise, proof and next step, yet its cost per order has stayed at double your limit through one fix round. What does the audit say to do?
-- [ ] Rewrite the subject line and body again
+- [ ] Rewrite the subject line and the body copy one more time
 - [ ] Keep it, because the copy scores well
 - [x] Cut it and examine the offer or channel instead
 - [ ] Add a second call to action

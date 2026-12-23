@@ -101,7 +101,7 @@ Because copying is fast, date the audit and repeat it every quarter, and immedia
 | C: promise better or more restful sleep | 18 of 20 |
 | E: enlarged ("best sleep of your life", "fall asleep in minutes") | 11 of 20 |
 | M: name a mechanism | 15 of 20 |
-| Mechanisms named | cooling gel foam 7, zoned support 5, hybrid pocket springs 3 |
+| Mechanisms named | cooling gel foam 7, zoned support 5, hybrid pocket springs 3 (from two brands) |
 | R: mechanisms used by three or more brands | 2 (cooling gel foam, zoned support) |
 
 M is 15 and R is 2. Either would place the market at stage five. The planned headline pairs the most repeated claim with a mechanism five rival ads already use.
@@ -141,8 +141,8 @@ Open a spreadsheet with the five tally columns. Collect ten competitor ads or pa
 
 ### Q3. Which item is the strongest lead in a stage-five market?
 - [ ] A trademarked name for a common feature
-- [ ] A promise of faster results than anyone else
-- [x] Fifteen years of your own outcome records, shown with the method of counting
+- [ ] A promise of faster results than anyone else in the category offers
+- [x] Fifteen years of your own counted outcome records
 - [ ] A longer list of benefits than competitors show
 
 **Why:** The test is how long an honest competitor would need to match it. Years of records cannot be reproduced in a week; names, promises and lists can.

@@ -66,7 +66,7 @@ A cohort averaging seven days old with 17 orders, on the curve above, projects t
 
 Group results by the date of the click or spend, not the date of the order. Order-date reporting misleads in both directions. While a campaign is ramping up, this week's large spend is set against sales from last week's smaller spend, so return looks poor. When you cut spend, late orders from earlier clicks land against a tiny cost, so return looks superb just as you turn it off.
 
-One honest limit: tracking loses some long-delay buyers when cookies expire or people switch devices, so any measured curve is somewhat shorter than the truth. Treat your maturity day as a minimum.
+A caveat on the curve itself: tracking loses some long-delay buyers when cookies expire or people switch devices, so any measured curve is somewhat shorter than the truth. Treat your maturity day as a minimum.
 
 ## How to Apply It
 
@@ -80,7 +80,7 @@ One honest limit: tracking loses some long-delay buyers when cookies expire or p
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder & Ash sells made-to-order standing desks at an average of $900. Buyers measure their space, compare options and often ask a partner or employer before ordering. Break-even ROAS is 2.2.
+*Hypothetical business; numbers are illustrative.* Perch Desk Co. sells made-to-order standing desks at an average of $900. Buyers measure their space, compare options and often ask a partner or employer before ordering. Break-even ROAS is 2.2.
 
 The marketing manager exports 400 recent orders and builds the curve: 30% arrive the day of the click, 50% by day 3, 68% by day 7, 77% by day 10, 85% by day 14 and 100% by day 30. The 40% mark falls on day 2 and the 80% mark on day 12.
 
@@ -112,7 +112,7 @@ Export your last 200 or so orders with first-click date and order date. Count ho
 ### Q1. Your curve shows 60% of eventual orders arrive by day 5. A cohort with an average age of five days has 12 orders. What is the sound reading?
 - [ ] The campaign will finish with exactly 20 orders, so scale it now
 - [ ] It has 12 orders and should be judged on 12
-- [x] It projects to about 20 orders; treat that as directional and limit any budget change until the cohort matures
+- [x] It projects to about 20 orders; treat that as directional
 - [ ] The data is too early to look at for any purpose
 
 **Why:** 12 ÷ 0.60 = 20, but at 60% arrived the cohort is in the directional zone, where the corrected figure guides small moves and no large ones.

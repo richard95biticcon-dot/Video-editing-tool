@@ -92,7 +92,7 @@ Borrowing sits below all four. It buys time but does not shorten the cycle.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhouse Pots sells ceramic planters online and does $60,000 a month. Cost of goods is 42% of revenue and net margin is 9%. The owner plans to grow 12% a month through spring.
+*Hypothetical business; numbers are illustrative.* Fernhouse Baskets sells handwoven storage baskets online and does $60,000 a month. Cost of goods is 42% of revenue and net margin is 9%. The owner plans to grow 12% a month through spring.
 
 - Days inventory held: 95
 - Days to collect: 3
@@ -102,7 +102,7 @@ CCC = 95 + 3 + 30 = 128 days, or 4.27 months.
 
 Growth-speed limit = 0.09 / (0.42 x 4.27) = about 5% a month. The plan asks for more than double that. The 13-week forecast confirms it: closing cash falls below the $15,000 minimum line in week 9, when a deposit and a VAT payment land together.
 
-The owner works down the ranking. After two years of on-time payments, the pottery agrees to 30% on order and 70% thirty days after delivery, which moves the weighted days to pay from minus 30 to plus 12. Ordering every six weeks instead of every ten cuts days held to 70, at a slightly higher unit cost that trims net margin to 8%.
+The owner works down the ranking. After two years of on-time payments, the workshop agrees to 30% on order, still a month before arrival, and 70% thirty days after delivery. That moves the weighted days to pay from minus 30 to plus 12 (0.3 x -30 + 0.7 x 30). Ordering every six weeks instead of every ten cuts days held to 70, at a slightly higher unit cost that trims net margin to 8%.
 
 New CCC = 70 + 3 - 12 = 61 days, about 2 months. New limit = 0.08 / (0.42 x 2.03) = about 9.4% a month. The spring plan is reset to 9% growth, and week 9 stays above the line.
 

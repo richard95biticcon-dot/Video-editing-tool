@@ -84,7 +84,7 @@ For twelve weeks, one in five new customers sees no program. At the review, 1,60
 | Bought from needles and tools | 18% | 11% |
 | Contribution margin per customer, after rewards | $27.40 | $23.90 |
 
-The program adds about $3.50 of margin per new customer. Cards completed so far have cost $2,340, and 310 customers are one step from finishing, so the owner records that pending cost as owed. The old percentage-back scheme is closed with 90 days of notice to use existing points.
+The program adds about $3.50 of margin per new customer. Cards completed so far have cost $2,340, and 310 customers are one step from finishing, so the owner records that pending cost, up to $2,015 at $6.50 a card, as owed. The old percentage-back scheme is closed with 90 days of notice to use existing points.
 
 ## Common Mistakes
 

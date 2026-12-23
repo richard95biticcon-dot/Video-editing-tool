@@ -67,7 +67,7 @@ Use this decision rule each month:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Loyal Hound sells joint chews for older dogs. Its curve from two years of orders: month 1 = 22%, month 2 = 16%, month 3 = 13%, months 4 to 6 = 10% each, months 7 to 12 = 6% each.
+*Hypothetical business; numbers are illustrative.* Tuckaway sells plant-based baby wipes by the case. Its curve from two years of orders: month 1 = 22%, month 2 = 16%, month 3 = 13%, months 4 to 6 = 10% each, months 7 to 12 = 6% each.
 
 Forecasting March:
 
@@ -76,13 +76,13 @@ Forecasting March:
 | February | $40,000 | 1 | 22% | $8,800 |
 | January | $44,000 | 2 | 16% | $7,040 |
 | December | $60,000 | 3 | 13% | $7,800 |
-| September to November | $120,000 | 4 to 6 | 10% | $12,000 |
+| September to November | $150,000 | 4 to 6 | 10% | $15,000 |
 | March to August last year | $210,000 | 7 to 12 | 6% | $12,600 |
-| **Total** | | | | **$48,240** |
+| **Total** | | | | **$51,240** |
 
-The March target is $95,000, so new-customer revenue must be $46,760. A new customer spends $52 in their first month, which means about 900 new customers. At an allowable cost of $30 each, the acquisition budget is roughly $27,000.
+The March target is $95,000, so new-customer revenue must be $43,760. A new customer spends $52 in their first month, which means about 840 new customers. At an allowable cost of $30 each, the acquisition budget is roughly $25,000.
 
-The table also shows a problem. Month-0 revenue fell from $60,000 in December to $40,000 in February, while February's blended ROAS looked strong because returning buyers carried the month. The curve adds up to 117% across months 1 to 12, so every $10,000 of new-customer revenue the store stops buying removes about $11,700 of returning revenue over the following year. The owner raises prospecting spend back toward the $27,000 the forecast calls for and reports new-customer count beside ROAS from now on.
+The table also shows a problem. Month-0 revenue averaged $50,000 a month through the autumn and reached $60,000 in December, then fell to $44,000 in January and $40,000 in February, while February's blended ROAS looked strong because returning buyers carried the month. The curve adds up to 117% across months 1 to 12, so every $10,000 of new-customer revenue the store stops buying removes about $11,700 of returning revenue over the following year. The owner raises prospecting spend back toward the $25,000 the forecast calls for and reports new-customer count beside ROAS from now on.
 
 ## Common Mistakes
 
@@ -107,17 +107,17 @@ Export the last six months of orders. In a spreadsheet, mark each order as "firs
 **Why:** Returning revenue sits in the numerator regardless of prospecting, so ROAS can rise as new-customer acquisition falls; the cost shows up later as smaller cohorts age.
 
 ### Q2. Your forecast shows $70,000 of returning revenue against a $100,000 target, and the resulting acquisition budget is twice what you can fund. What should you do?
-- [x] Lower the target or find more cash, because the gap and the allowable cost are both real constraints
+- [x] Lower the target or find more funding
 - [ ] Double the allowable cost per customer so the plan balances
-- [ ] Assume returning customers will spend more this month
+- [ ] Assume returning customers will spend more this month than the curve says
 - [ ] Drop the new-customer line from the forecast
 
 **Why:** The allowable cost is set by margin, not by the target. If the required spend is unaffordable, the honest fix is the target or the funding.
 
 ### Q3. You want a curve value for month 9, and you have cohorts aged 2, 5, 10 and 14 months. Which cohorts can you use?
-- [ ] All four, averaged
+- [ ] All four, averaged, so the estimate rests on more data
 - [ ] Only the two youngest, because they are most recent
 - [ ] None, because month 9 must be estimated from month 1
-- [x] Only the cohorts aged 10 and 14 months, because they have actually lived through month 9
+- [x] Only the cohorts aged 10 and 14 months
 
 **Why:** A cohort can only tell you about ages it has reached; younger cohorts have no month-9 data to contribute.

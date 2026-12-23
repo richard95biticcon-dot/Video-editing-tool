@@ -94,11 +94,11 @@ visitors and dilutes conversion. So every project gets one guard metric with a f
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Tea sells loose-leaf tea online. Each month 20,000 new
+*Hypothetical business; numbers are illustrative.* Brightcomb Honey sells raw honey online. Each month 20,000 new
 visitors arrive, 2.0% buy (400 new customers), the average order is $40, and a customer places 1.5 orders in a
 year. Ad spend is $6,000 a month.
 
-An order costs $14 in tea, $6 in shipping and packaging and $1.20 in payment fees, leaving $18.80. One month of new
+An order costs $14 in honey, $6 in shipping and packaging and $1.20 in payment fees, leaving $18.80. One month of new
 customers therefore produces 600 orders x $18.80 = $11,280, less $6,000 of ads: **$5,280**.
 
 | 10% lift on | New monthly contribution | Gain | Cost | Time | Score |
@@ -110,9 +110,9 @@ customers therefore produces 600 orders x $18.80 = $11,280, less $6,000 of ads: 
 
 The owner had planned to raise the ad budget. The table shows it is the weakest move, and that assumes extra
 traffic costs no more than current traffic, which is optimistic. Order value wins because the extra $4 carries
-only its tea cost and a few cents of fees: margin per order rises from $18.80 to $21.28.
+only its honey cost and a few cents of fees: margin per order rises from $18.80 to $21.28.
 
-The project: a three-tin sampler set and a free-shipping threshold just above the typical order. The guard metric
+The project: a three-jar sampler set and a free-shipping threshold just above the typical order. The guard metric
 is conversion rate. Holding $5,280 at the new margin takes 530 orders, about 353 customers, so the floor is roughly
 1.77%. If conversion drops below that, the higher order value is losing money and the threshold comes back down.
 
@@ -136,23 +136,23 @@ gain beside each, rate cost and time, and circle the highest score. Under it, wr
 
 ### Q1. Your model shows a 10% lift in visitors and a 10% lift in conversion rate produce the same extra orders. Why can the conversion lift still be worth roughly twice as much?
 - [ ] Converted visitors always place larger orders
-- [x] The extra visitors have to be paid for, while the conversion lift uses traffic you have already bought
+- [x] The extra visitors cost ad money, while the conversion lift uses traffic already paid for
 - [ ] Conversion rate improvements are permanent and traffic is not
-- [ ] Platforms reward stores with higher conversion rates
+- [ ] Platforms reward stores with higher conversion rates by sending them cheaper traffic over time
 
 **Why:** In contribution margin, added paid traffic carries added ad cost; a conversion gain produces the same orders with no extra acquisition spend.
 
 ### Q2. You raise your free-shipping threshold and average order value climbs 12%, but total contribution margin falls. What most likely happened, and what should have caught it?
 - [ ] Payment fees rose with the larger orders; a fee audit
 - [ ] Returning customers stopped buying; a loyalty report
-- [ ] Ad costs rose that month; a budget cap
 - [x] Conversion rate fell by more than the order-value gain could cover; a guard metric with a floor set in advance
+- [ ] Ad costs rose that month; a budget cap
 
 **Why:** Order value and conversion interact. A pre-calculated conversion floor shows the moment the tactic turns from profit to loss.
 
 ### Q3. Two levers show a similar contribution gain. One is cheap and shows results in three weeks; the other is equally cheap but takes two quarters to read. Which do you choose for the next 90 days?
-- [x] The fast one, because a result you can read inside the quarter lets you confirm or correct the bet
-- [ ] The slow one, because slow levers are more durable
+- [x] The fast one, because you can read the result and correct course inside the quarter
+- [ ] The slow one, because levers that take longer to move tend to produce more durable gains
 - [ ] Both, splitting the time evenly
 - [ ] Neither, until a third option scores higher
 

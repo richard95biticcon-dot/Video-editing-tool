@@ -86,7 +86,7 @@ For retargeting, the holdout is an exclusion audience. Platforms match only part
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Roasters sells coffee beans online and has 24,000 past customers on its list. Its monthly promotional email is credited by the email platform with about $44,000 in revenue. In a typical 14-day stretch, about 4% of the list buys.
+*Hypothetical business; numbers are illustrative.* Thimble Lane sells fabric and sewing patterns online and has 24,000 past customers on its list. Its monthly promotional email is credited by the email platform with about $44,000 in revenue. In a typical 14-day stretch, about 4% of the list buys.
 
 **Sizing.** With p = 0.04:
 

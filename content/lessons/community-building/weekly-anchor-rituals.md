@@ -68,17 +68,17 @@ Also watch the host share: if you start more than half the contributions yoursel
 
 ## Worked Example
 
-*Hypothetical community; numbers are illustrative.* Glaze Room is a paid membership for studio potters who sell their work, with 140 members and 60 active in the last 30 days. The host runs three weekly threads: Monday goals, Wednesday tips and a Friday photo share. Participation over four weeks averages 5, 4 and 9 people, which is 8%, 7% and 15% of active members.
+*Hypothetical community; numbers are illustrative.* Proof Press is a paid membership for printmakers who sell their work, with 140 members and 60 active in the last 30 days. The host runs three weekly threads: Monday goals, Wednesday tips and a Friday photo share. Participation over four weeks averages 5, 4 and 9 people, which is 8%, 7% and 15% of active members.
 
-By the rule, Monday and Wednesday are killed and Friday is repaired. The host rebuilds it on the canvas:
+Monday and Wednesday are under 10% and a community this size gets one anchor, so the host ends both without a repair attempt and puts the effort into Friday. The host rebuilds it on the canvas:
 
 ```text
 Day:          Friday, 8:00 a.m. Eastern
-Script:       "Kiln Opening. Post one piece from this week's firing:
+Script:       "Off the Press. Post one print from this week's run:
                one photo, one thing that worked, one thing you would
                change. Then answer the question on the post above yours."
 Member role:  A different member opens the thread each week and picks
-               one piece to feature in next week's opener.
+               one print to feature in next week's opener.
 Payoff:       Every poster gets at least one specific answer to their
                "would change" line, from the member below them.
 ```
@@ -88,7 +88,7 @@ The repair changed two things at once, role and payoff, which the host accepts b
 ## Common Mistakes
 
 - **Rewriting the prompt every week to keep it fresh.** Predictability is the feature. Keep the script fixed and let the members supply the novelty.
-- **Counting reactions as participation.** Count only people who did the ritual action. A like is not a firing photo.
+- **Counting reactions as participation.** Count only people who did the ritual action. A like is not a posted print.
 - **Dividing by total members.** Total membership includes people who left in spirit months ago. Use active members so the number reflects the ritual, not your churn.
 - **Keeping a ritual because two loyal members love it.** Offer those two a smaller format, such as a pod, and free the main feed.
 - **Launching a second ritual to rescue the first.** Fix or end the weak one before adding anything.
@@ -100,16 +100,16 @@ List every recurring thread, call and post your community runs now. Next to each
 ## Quiz
 
 ### Q1. A six-week-old community with 45 active members runs a Tuesday wins thread (6 participants on average) and a Thursday feedback thread (7 on average). What should the host do?
-- [ ] Add a weekend ritual so that members have more chances to join in
+- [ ] Add a weekend ritual so that members who miss both have more chances to join in
 - [ ] Keep both, since together they reach 13 members a week
-- [x] Choose the one closer to the community purpose, repair it on the canvas and retire the other
+- [x] Keep the one closer to the purpose, repair it and retire the other
 - [ ] Post both threads daily until participation rises
 
 **Why:** Both sit in the repair band at about 13% and 16%, and a new community should concentrate attention on one anchor. Splitting a small group across two rituals keeps both threads thin.
 
 ### Q2. A weekly ritual averages 22% participation, but the host writes 12 of the 20 contributions each week. What does that indicate?
-- [x] The ritual lacks a real member role and is functioning as a scheduled broadcast
-- [ ] The ritual is healthy and ready for a second one alongside it
+- [x] The ritual is a scheduled broadcast with no real member role
+- [ ] The ritual is healthy, above 20%, and ready for a second one alongside it
 - [ ] The day of the week is wrong
 - [ ] Active members are being counted incorrectly
 

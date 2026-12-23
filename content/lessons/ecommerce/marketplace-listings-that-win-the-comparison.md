@@ -118,9 +118,9 @@ Search your single most important term on your phone, screenshot the first scree
 **Why:** In the grid, shoppers only see image, title, price and rating, so the reason for the price must be visible there and within the platform's image rules.
 
 ### Q3. Where is the best place to find the five comparison questions for Stage 2?
-- [x] Reviews and customer questions on your closest rivals' listings
-- [ ] Your own brand guidelines
-- [ ] The keyword tool's highest-volume terms
+- [x] Reviews and questions on your closest rivals' listings
+- [ ] Your own brand guidelines and product brief
+- [ ] The keyword tool's list of highest-volume search terms
 - [ ] The marketplace's listing style guide
 
 **Why:** Rival reviews and questions show, in shoppers' words, what they weigh when choosing between near-identical products.

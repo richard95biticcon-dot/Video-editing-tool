@@ -83,7 +83,7 @@ Track **attach rate per pairing** before and after you place it. Then watch the 
 
 *Hypothetical business; numbers are illustrative.* Spokewell sells cycling accessories. Its main product is a commuter light set at $48. The recommendation app currently shows a water bottle, a helmet and a jersey beside it.
 
-The owner tallies the last 150 orders containing the light set:
+The owner tallies the last 200 orders containing the light set:
 
 | Add-on | Price | Attach rate | Base rate | Lift | Three-part test |
 | --- | --- | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ Export the last 100 orders containing your best-selling product. Tally the five 
 ## Quiz
 
 ### Q1. Tote bags appear in 30 percent of orders containing your main product and in 29 percent of all store orders. What does that tell you?
-- [ ] The tote bag is your best cross-sell for this product
+- [ ] The tote bag is your best cross-sell, since nearly a third of these buyers add it
 - [x] The tote bag is simply popular; there is no particular link to this product
 - [ ] The tote bag should go on the product page
 - [ ] The data is too small to read
@@ -130,9 +130,9 @@ Export the last 100 orders containing your best-selling product. Tally the five 
 **Why:** The grinder fails the fraction-of-price test for the product page or cart, since it reopens the buying decision. Offering it once payment is complete keeps the main sale safe.
 
 ### Q3. A product-page cross-sell reaches a 25 percent attach rate, but the main product's add-to-cart rate drops from 9 to 7 percent. What should you do?
-- [x] Move the cross-sell to the cart or remove it, then check that add-to-cart rate recovers
 - [ ] Keep it, because 25 percent is a high attach rate
 - [ ] Add two more cross-sells to offset the drop
+- [x] Move the cross-sell to the cart or remove it
 - [ ] Lower the price of the main product
 
 **Why:** The add-on is winning small sales while costing main-product sales. The guard metric exists for exactly this case, and the main product comes first.

@@ -84,7 +84,7 @@ No one can promise that an assistant will recommend you. The tools and their sou
 
 *Hypothetical business; numbers are illustrative.* Tallgrass sells camping hammocks. Its best seller, the Duo, has this description: "Our most-loved hammock. Ultra-light, super strong, perfect for any adventure."
 
-The audit gives it 6 out of 14. Identifiers score 2. Attributes score 1: weight is listed, capacity is not. Use cases, who it is for and comparisons score 0. Terms score 1 ("fast shipping, easy returns"). Consistency scores 2.
+The audit gives it 5 out of 14. Identifiers score 2. Attributes score 1: weight is listed, capacity is not. Use cases, who it is for and comparisons score 0. Terms score 1 ("fast shipping, easy returns"). Consistency scores 1: price and stock agree everywhere, but a marketplace listing has not been touched since launch.
 
 In the first answer check, the question "which hammock holds two adults and packs small for hiking?" produces no mention of Tallgrass in two assistants. A third names the Duo but says it is a single-person hammock, repeating an old marketplace listing.
 
@@ -96,7 +96,7 @@ The rewrite adds facts:
 - **Comparison:** 180 g heavier than the Solo and rated for twice the load; straps are sold separately, unlike the Trail Kit.
 - **Terms:** ships in 2 business days; free returns within 30 days if unused; 2-year warranty on seams.
 
-The old marketplace listing is corrected to match. The score rises to 13. Tallgrass repeats the answer check monthly and logs whether the single-person error persists.
+The old marketplace listing is corrected to match. The score rises to 13: comparisons stay at 1 until the page also says how the Duo differs from the usual alternative, a small tent. Tallgrass repeats the answer check monthly and logs whether the single-person error persists.
 
 ## Common Mistakes
 

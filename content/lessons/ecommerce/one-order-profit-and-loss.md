@@ -154,8 +154,8 @@ at the bottom, and circle the single largest cost line after product cost. That 
 
 ### Q1. A store sells a $60 item that costs $18 to buy in, and the owner sets a maximum acquisition cost of $42. What is wrong with that ceiling?
 - [ ] Nothing; it equals price minus product cost
-- [x] It ignores discounts, fees, shipping, packaging, packing and returns, so the true break-even is much lower
-- [ ] It should be based on the average of all orders, not one order
+- [ ] It should be based on the average of all orders across the year, not on one typical order
+- [x] It leaves out the other variable costs, so the true break-even is much lower
 - [ ] It should include a share of rent and salaries
 
 **Why:** Break-even acquisition cost is the contribution margin after every variable cost. Price minus product cost overstates it and leads to buying customers at a loss.

@@ -95,8 +95,8 @@ Take fifteen minutes and write five numbers on one page: active customers, avera
 ## Quiz
 
 ### Q1. A subscription snack company can raise customers, order size or order frequency by ten percent. Acquisition would need ads it has never run; order size needs a bundle that takes one week to build. Using the worksheet rules, what happens to the acquisition row?
-- [ ] It is ranked first because new customers compound
-- [x] Its net gain is halved before ranking because the estimate rests on an unobserved response rate
+- [ ] It is ranked first, because new customers go on to feed the other two levers and so compound
+- [x] Its net gain is halved before ranking, because the response rate is unobserved
 - [ ] It is removed from the worksheet entirely
 - [ ] It is ranked by revenue instead of contribution
 
@@ -111,9 +111,9 @@ Take fifteen minutes and write five numbers on one page: active customers, avera
 **Why:** The discount reduces margin on every rebooked visit, including the ones customers would have made at full price, so revenue can rise while money kept falls.
 
 ### Q3. A business has 1,000 customers and loses 300 a year. It wins 300 new ones annually and calls its customer lever flat. What does the fourth row reveal?
-- [x] Keeping some of the 300 who leave raises the customer count as surely as acquiring more, and is worth pricing separately
+- [x] Keeping some of the 300 who leave raises the count as surely as winning more
 - [ ] Acquisition is working well and should receive more budget
-- [ ] Retention cannot be improved because it is not one of the three levers
+- [ ] Retention is outside the model, because it is not one of Abraham's three levers and cannot be priced
 - [ ] The business should focus only on transaction size
 
 **Why:** Net customers equal new minus lost. Retention is a hidden part of the first lever and often the cheaper way to move it.

@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Three purchases for $40 on day two tells you almost nothing. Small counts bounce around by chance, and an ad that is merely average will sometimes open with a lucky streak. You need rules, fixed in advance, that say how much spend and how many conversions count as a verdict, so luck gets fewer chances to fool you.
+Three purchases at $40 each on day two tell you almost nothing. Small counts bounce around by chance, and an ad that is merely average will sometimes open with a lucky streak. You need rules, fixed in advance, that say how much spend and how many conversions count as a verdict, so luck gets fewer chances to fool you.
 
 ## The Baseline
 

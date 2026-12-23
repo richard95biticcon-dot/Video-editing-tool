@@ -112,8 +112,8 @@ Write down three questions your members disagree about, score each yes or no on 
 **Why:** The ideas-or-person rule says a thread has crossed when recent replies are about someone instead of something, and personal disputes are handled privately.
 
 ### Q2. Why is the swap round the most important part of the format?
-- [x] Arguing the other side's case forces each debater to understand it and shows members that both positions are reasonable
-- [ ] It makes the session longer, which increases engagement
+- [x] Arguing the other side's case forces each debater to understand it
+- [ ] It gives the audience twice as much material, which keeps the open floor busy for longer
 - [ ] It lets the host see who is the better speaker
 - [ ] It guarantees that one side will concede
 

@@ -83,7 +83,7 @@ Write it, date it, and share it with anyone who can change a budget.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlowe Candle Co. sells gift candles online. Its target CPA in ordinary weeks is $22, against a break-even of $30. It plans a late-November promotion running from the 27th to the 30th, with 20 percent off.
+*Hypothetical business; numbers are illustrative.* Marlowe Puzzle Works sells wooden jigsaw puzzles online, mostly bought as gifts. Its target CPA in ordinary weeks is $22, against a break-even of $30. It plans a late-November promotion running from the 27th to the 30th, with 20 percent off.
 
 **Tolerance.** Last year, ordinary-week CPA was $20. In the two weeks before the promotion it was $27, during the promotion $17, and the week after $31.
 

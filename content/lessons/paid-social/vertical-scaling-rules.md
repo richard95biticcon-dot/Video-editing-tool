@@ -149,10 +149,10 @@ into your change log, even if the table says hold.
 
 **Why:** The trigger applies to CPA across the whole observation period, because one day is too noisy to judge. Acting early, or adding other changes, destroys the reading.
 
-### Q3. Why can CPA rise after a budget increase even if the ad set never re-enters learning?
-- [ ] The platform charges a fee for larger budgets
-- [ ] Ads always fatigue within a week of a budget change
-- [ ] Higher budgets lower the quality score of the ad
-- [x] The system has to reach beyond the cheapest likely converters to spend the extra money
+### Q3. You raise a budget by 15%. The ad set never re-enters learning, yet CPA over the full observation period settles 12% higher than before. What is the most likely explanation?
+- [ ] A delivery glitch that will clear if you wait another week
+- [ ] The ads fatigued because the budget changed
+- [ ] The edit restarted learning without the platform showing it
+- [x] The system is reaching beyond its cheapest likely converters to spend the extra money
 
-**Why:** Delivery buys the most efficient impressions first, so additional budget goes to less likely or more expensive people. That effect is separate from learning instability.
+**Why:** Delivery buys the most efficient impressions first, so additional budget goes to less likely or more expensive people. That effect is separate from learning instability and lasts at that spend level until something else changes.

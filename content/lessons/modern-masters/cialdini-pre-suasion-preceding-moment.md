@@ -79,7 +79,7 @@ The audit shows:
 - **Call opener:** "What's your budget?" Focus: price again. Mismatch.
 - **Deposit to confirmation:** a receipt for $2,500. Focus: money gone. Mismatch.
 
-The owner rewrites three openers, all true and all pointed at schedule:
+The owner rewrites the three mismatched handoffs, all true and all pointed at schedule:
 
 ```text
 Ad:    "How long can your household manage without a kitchen?"
@@ -88,7 +88,7 @@ Call:  "When you picture this going wrong, what are you most worried about?"
 Confirmation: "Your build is booked. Here is your 15-day calendar and your site lead, Dana."
 ```
 
-Most callers answer the call question with some version of delays and mess, which puts the pitch on Tidewater's strongest ground. For the test, half of the ad traffic sees the old price-led ad and page headline, half sees the new pair; everything below the headline stays the same. The owner compares consultation bookings per 100 visitors over four weeks.
+Most callers answer the call question with some version of delays and mess, which puts the pitch on Tidewater's strongest ground. For the test, the new page headline goes live for everyone first. Then half of the ad traffic sees the old price-led ad and half sees the new ad, both landing on that same page, so only the opener differs. The owner compares consultation bookings per 100 visitors over four weeks.
 
 ## Common Mistakes
 
@@ -122,7 +122,7 @@ Take your best-performing ad and the page it leads to. Write the ad's promise in
 ### Q3. You want to know whether a new landing page headline works better. Which test design tells you?
 - [x] Same ad, offer, proof and button on both versions; only the headline differs
 - [ ] New headline, new price and new testimonials against the old page
-- [ ] Run the new headline for a week, then compare with last year
+- [ ] Run the new headline for a week, then compare bookings with the same week last year
 - [ ] Ask the team which headline they prefer
 
 **Why:** An opener-only test holds everything else constant, so any change in progression rate can be attributed to the opener.

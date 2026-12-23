@@ -78,17 +78,17 @@ If views rise while returning viewers stay flat, you are collecting one-time vis
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Small Plot Studio is a garden design firm that works on compact city gardens. Its channel has 40 videos: client project tours, plant care tips, a tool review, two vlogs from a trade show and a video on studio pricing.
+*Hypothetical business; numbers are illustrative.* Tidy Nook is a home-organising service for small flats. Its channel has 40 videos: client room tours, cleaning tips, a product review, two vlogs from a trade show and a video on the service's pricing.
 
-The founder drafts the promise: "For people with a small city garden they are embarrassed by, this channel shows how to plan a space that looks designed, through start-to-finish makeovers of real gardens under 40 square metres."
+The founder drafts the promise: "For people in a small flat whose cupboards overflow, this channel shows how to set up storage that stays tidy, through start-to-finish resets of real rooms under 12 square metres."
 
 Sorting the last twelve videos gives five on-promise and seven off.
 
-In the next-video test, the five strangers predict: "something about pruning", "a product review", "another garden tour", "plant tips" and "not sure, maybe their business". One hit out of five. The plant-care thumbnails dominate the page, so strangers read it as a general gardening channel, a shelf already full of much larger channels.
+In the next-video test, the five strangers predict: "something about cleaning", "a product review", "another room being reorganised", "stain removal tips" and "not sure, maybe their business". One hit out of five. The cleaning-tip thumbnails dominate the page, so strangers read it as a general cleaning channel, a shelf already full of much larger channels.
 
-Changes made: the banner now reads "Small garden makeovers, planned step by step". Makeovers sit in the first row of the page. The plant-care idea queue is put through the off-promise rule. "How to prune lavender" cannot be reframed and stays out, while "The five plants we use in every tiny garden" reframes cleanly and stays in. The pricing video becomes unlisted and is sent to enquiries instead.
+Changes made: the banner now reads "Small-room resets, planned step by step". Resets sit in the first row of the page. The cleaning-tip idea queue is put through the off-promise rule. "How to descale a kettle" cannot be reframed and stays out, while "The five containers we use in every small kitchen" reframes cleanly and stays in. The pricing video becomes unlisted, meaning only people with the link can watch it, and is sent to enquiries instead.
 
-The founder notes that 14% of viewers in the last four weeks were returning viewers, and sets a reminder to compare after eight makeover uploads. A second round of the test with new strangers scores four of five.
+The founder notes that 14% of viewers in the last four weeks were returning viewers, and sets a reminder to compare after eight reset uploads. A second round of the test with new strangers scores four of five.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Write your channel promise using the three-part template. Then send a screenshot
 ### Q1. Five strangers look at your page. Their predictions for the next video are all different, and only one matches something you would make. What should you change first?
 - [ ] Upload more often so the page looks active
 - [ ] Ask friends to take the test instead, since they know the channel better
-- [x] The banner, the page layout and the titles, so on-promise videos dominate what a visitor sees
+- [x] The banner, page layout and titles, so on-promise videos lead
 - [ ] The channel name
 
 **Why:** A score of one in five means the promise is not visible on the page. The fastest fix is what a visitor sees in the first seconds, and friends would hide the problem.

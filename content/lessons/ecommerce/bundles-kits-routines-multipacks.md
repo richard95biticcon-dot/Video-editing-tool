@@ -82,7 +82,7 @@ Average order value is a guard metric at best. It rises whenever you sell more i
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhold sells houseplant care products. Its typical order is one bottle of liquid plant food at $14. Per-order costs: packing $3, shipping absorbed $2, payment fees 3 percent.
+*Hypothetical business; numbers are illustrative.* Sill & Stem sells houseplant care products. Its typical order is one bottle of liquid plant food at $14. Per-order costs: packing $3, shipping absorbed $2, payment fees 3 percent.
 
 The owner sees that new buyers often return for a moisture meter ($16) and pruning snips ($18). The buyer situation is "unsure": a new plant owner who does not know what they need. That calls for a starter kit.
 
@@ -110,9 +110,9 @@ Take your best-selling entry product. From your last 100 orders, note what else 
 
 ### Q1. A candle store finds that 40 percent of orders already include all three items it planned to put in a discounted set. What should it do?
 - [ ] Launch the set with a deeper discount so the take rate is high
-- [x] Change the contents or shrink the discount, because many buyers would get money off an order they already place
+- [x] Change the contents or shrink the discount, because many buyers already place that order
 - [ ] Stop selling the items separately so everyone buys the set
-- [ ] Launch as planned, since a high take rate proves the bundle works
+- [ ] Launch as planned, since so many buyers wanting all three items proves the set will sell well
 
 **Why:** Full-set buyers turn the bundle into a pure markdown. With that many of them, the loss side of the margin check can outweigh the gain from upgraders.
 
@@ -125,9 +125,9 @@ Take your best-selling entry product. From your last 100 orders, note what else 
 **Why:** Order value counts revenue only. When the discount lands on orders that would have happened anyway, revenue per order can rise from the few upgraders while profit per order drops.
 
 ### Q3. A razor store wants to serve customers who already reorder the same blade refills every few weeks. Which bundle fits?
-- [x] A multipack of refills, with a discount funded by the saved shipping and packing
 - [ ] A starter kit with a handle, one refill and shaving cream
 - [ ] A complete set containing every product in the range
+- [x] A multipack of the refills they already buy
 - [ ] A mystery box of assorted items
 
 **Why:** These buyers already know what they want. A multipack matches the repeat-user situation, and one shipment instead of several is what pays for the discount.

@@ -120,7 +120,7 @@ Draw the numbers-of-record table for your three largest channels. Fill in last m
 - [ ] The backend is undercounting and should be corrected upward
 - [ ] Nothing, since different methods never match
 - [ ] Every factor should be cut by the same proportion
-- [x] At least one factor is too high, most likely a provisional one
+- [x] At least one factor is too high
 
 **Why:** Channels cannot have caused more sales than occurred. The overshoot points to an untested factor, which becomes the priority for the next experiment.
 

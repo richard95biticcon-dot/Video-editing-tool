@@ -89,24 +89,24 @@ A title that scores no on question 4 is out, whatever else it scores.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Rootstock Garden Supply sells raised-bed kits and soil mixes. Its next video shows the owner filling a new raised bed three different ways and comparing tomato growth over a season. The thumbnail concept is settled: three beds side by side in late summer, one visibly ahead of the others. That image shows the result, so the title must supply the method or condition. The main door is the home feed; gardeners rarely search for this exact comparison.
+*Hypothetical business; details are illustrative.* Millrace Baking Supply sells flour and bread-baking kits. Its next video shows the owner baking the same loaf with three different flours and comparing the results. The thumbnail concept is settled: three loaves side by side, one visibly taller than the others. That image shows the result, so the title must supply the method or condition. The main door is the home feed; home bakers rarely search for this exact comparison.
 
 A sample from the twenty:
 
-- Self-interest: "Fill a Raised Bed for Half the Cost Without Losing Yield"
-- Self-interest: "The Raised Bed Fill That Grew the Most Tomatoes"
-- News: "I Tested 3 Raised Bed Fills for a Full Season"
-- Curiosity: "Why the Cheapest Raised Bed Fill Won"
-- Combination: "3 Raised Bed Fills, One Season: The Cheapest Grew the Most"
+- Self-interest: "Bake the Same Loaf With Flour That Costs Half as Much"
+- Self-interest: "The Bread Flour That Baked the Tallest Loaf"
+- News: "I Tested 3 Bread Flours in the Same Recipe"
+- Curiosity: "Why the Cheapest Bread Flour Won"
+- Combination: "3 Bread Flours, One Recipe: The Cheapest Rose the Most"
 
-Scoring the shortlist: "I Tested 3 Raised Bed Fills for a Full Season" is front-loaded and honest, but it restates what three beds in a picture already imply, so it fails question 1. "Why the Cheapest Raised Bed Fill Won" adds the fact the image cannot show (which bed is the cheap one), leads with the surprise, gives a feed viewer a reason to care, and is true to the footage. Four out of four.
+Scoring the shortlist: "I Tested 3 Bread Flours in the Same Recipe" is front-loaded and honest, but it restates what three loaves in a picture already imply, so it fails question 1. "Why the Cheapest Bread Flour Won" adds the fact the image cannot show (which loaf is the cheap one), leads with the surprise, gives a feed viewer a reason to care, and is true to the footage. Four out of four.
 
-One check remains. The title is only honest if the cheapest fill really did come out ahead. Had the result been a tie, the right choice would have been the cost-saving title, not this one.
+One check remains. The title is only honest if the cheapest flour really did come out ahead. Had the result been a tie, the right choice would have been the cost-saving title, not this one.
 
 ## Common Mistakes
 
 - **Captioning the thumbnail.** If image and title say the same thing, rewrite the title to add the method, the stakes or the twist.
-- **Saving the point for the end.** "My Honest Thoughts After a Full Season of Testing Raised Bed Fills" hides the subject where it may be cut off. Move it forward.
+- **Saving the point for the end.** "My Honest Thoughts After a Month of Testing Bread Flours" hides the subject where it may be cut off. Move it forward.
 - **Curiosity with no benefit.** Caples rated it weakest alone. Attach it to something the viewer wants.
 - **Stuffing search phrases into a feed title.** It reads like a label and gives a scrolling viewer no reason to stop. Choose the main door.
 - **Stopping at five titles.** The first few are the ones every competitor also wrote. The drill is twenty for that reason.
@@ -119,7 +119,7 @@ Pick one upcoming video with a thumbnail idea already in mind. Set a timer for 1
 
 ### Q1. Your thumbnail shows a finished kitchen shelf with a price tag reading a low figure. Which title best divides the work?
 - [ ] "A Cheap Kitchen Shelf"
-- [ ] "Look at This Low-Cost Shelf I Made"
+- [ ] "Look at This Low-Cost Kitchen Shelf I Just Made"
 - [ ] "Kitchen Shelf Price Reveal"
 - [x] "Built in One Afternoon With Two Hand Tools"
 

@@ -107,7 +107,7 @@ Pick the topic you know best. Set a timer for three minutes and list every point
 ### Q1. Which of these is a passing takeaway sentence for a video by a dog trainer?
 - [ ] "Everything you need to know about recall training."
 - [ ] "Recall depends on rewards and also on how you use the lead and your tone of voice."
-- [x] "Never call your dog to you for something it dislikes, or it will learn to stay away."
+- [x] "Never call your dog to you for something it dislikes, or it learns to stay away."
 - [ ] "Consistency is really important with dogs."
 
 **Why:** It makes one specific claim a viewer could repeat and act on. The others are a topic, a multi-point sentence, and a statement too vague to check.

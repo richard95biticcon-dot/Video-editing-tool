@@ -97,16 +97,16 @@ A slow month is not on the list.
 *Hypothetical business; numbers are illustrative.* Mosswell makes compostable mailer bags and has eleven customers scattered across industries. The founder writes three hypotheses:
 
 - **A:** for speciality coffee roasters who ship subscriptions and currently use plastic-lined pouches inside cardboard.
-- **B:** for indie skincare brands who currently use bubble mailers and get complaints about waste.
+- **B:** for independent knitwear brands who currently use plastic mailers and get complaints about waste.
 - **C:** for meal-kit startups who currently use insulated plastic liners.
 
 Each gets the same one-page email with different framing, sent to 40 businesses per group, at the same price per thousand bags.
 
 Round one: A draws 9 replies and 4 orders in a median of 6 days. B draws 12 replies and 5 orders in a median of 15 days. C draws 3 replies and no orders; their real problem is insulation, which Mosswell does not solve.
 
-Round two, C dropped: A wins 5 orders, B wins 4. At 60 days, 7 of the 9 roasters have reordered against 3 of the 9 skincare brands. The roasters keep saying the same thing: their subscribers post unboxing photos and the bag is in every shot.
+Round two, C dropped: A wins 5 orders in a median of 7 days, B wins 4 in a median of 13. Sixty days after each round, 7 of the 9 roasters have reordered (3 of 4 from round one, 4 of 5 from round two) against 3 of the 9 knitwear brands (2 of 5, then 1 of 4). The roasters keep saying the same thing: their subscribers post unboxing photos and the bag is in every shot.
 
-A leads on speed, repeat orders and referrals in both rounds, with seven named repeat customers using similar words. The rule is met. Mosswell commits to roasters, keeps selling to skincare brands who ask, and stops writing for them.
+A leads on speed and repeat orders in both rounds, with seven named repeat customers using similar words. The rule is met. Mosswell commits to roasters, keeps selling to knitwear brands who ask, and stops writing for them.
 
 ## Common Mistakes
 
@@ -131,7 +131,7 @@ Write two positioning hypotheses with the template above, each for a group you c
 **Why:** The rule needs a lead on two measures across two consecutive rounds plus customers who stayed. One round with split results has not met it.
 
 ### Q2. You have tight positioning and a strong base of best-fit customers. Sales dip for a month. Which event would justify reopening the positioning?
-- [ ] The dip itself, because results are the only real test
+- [ ] The dip itself, because a month of weaker results is the only real test of whether a position works
 - [x] Your best customers start comparing you with a new alternative that did not exist last year
 - [ ] A competitor redesigns its logo
 - [ ] A team member finds the current category label boring

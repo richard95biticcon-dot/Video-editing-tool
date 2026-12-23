@@ -127,7 +127,7 @@ Score your main product on the four evaluation questions and write the band at t
 
 ### Q3. Your worksheet shows a strong value claim on a widely shared one-page document that carries no brand cues. What is the right fix?
 - [x] Add your fixed cues to the document so the claim is attributed to you
-- [ ] Rewrite the claim to be bolder
+- [ ] Rewrite the claim to be bolder so that it stands out without any branding
 - [ ] Remove the document, since unbranded material is harmful
 - [ ] Change your brand colours to match the document
 

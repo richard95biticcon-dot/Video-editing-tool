@@ -73,7 +73,7 @@ Three rules make it work. Each invitation must be answerable in under a minute. 
 Record each member's **highest rung reached** in the month: 0 for none, then 1 to 4. Track two numbers:
 
 - **Step-up count:** members whose highest rung this month is above last month's.
-- **Satisfied-reader share:** members at rung 0 or 1 with value received, as a share of all members.
+- **Satisfied-reader share:** members at rung 0 with value received, as a share of all members.
 
 The first shows whether the ladder works, the second how much of your silence is healthy. The raw percentage of members who post shows neither.
 
@@ -89,15 +89,15 @@ The first shows whether the ladder works, the second how much of your silence is
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallybird makes invoicing software for wedding photographers and runs a free customer community of 400 members, managed by Ines. Leadership is worried because only 26 members posted last month.
+*Hypothetical business; numbers are illustrative.* Tallybird is a bookkeeping practice for freelance translators that runs a free client community of 400 members, managed by Corinne. The partners are worried because only 26 members posted last month.
 
-Ines sorts the membership. Contributors, who reacted, voted, replied or posted and also show value signals: 58. Satisfied readers, who opened at least two digests or attended the monthly workflow session but did nothing visible: 187. At risk, with no signals at all: 152. Dutiful posters: 3.
+Corinne sorts the membership. Contributors, who reacted, voted, replied or posted and also show value signals: 58. Satisfied readers, who opened at least two digests or attended the monthly workflow session but did nothing visible: 187. At risk, with no signals at all: 152. Dutiful posters: 3.
 
 Nearly half the community is reading and attending quietly. The real concern is the 152, not the 374 who did not post.
 
-She runs the ladder for a month. Monday: bookmark this thread to get the late-payment reminder template. Wednesday: a poll on whether the next session covers deposits or album upsells. Friday: reply with the number of days you give clients to pay. The next Monday: a fill-in-the-blank post about one invoice wording change that worked.
+She runs the ladder for a month. Monday: bookmark this thread to get the late-payment reminder template. Wednesday: a poll on whether the next session covers deposits or late fees. Friday: reply with how you chase a client who has not paid. The next Monday: a fill-in-the-blank post about one invoice wording change that worked.
 
-At month end, 71 members have a higher rung than the month before. Eleven moved to rung 3 and four wrote a first post. The reply rung was weakest, so Ines makes it a one-word answer. She reports step-ups and the at-risk count to leadership in place of the posting percentage.
+At month end, 71 members have a higher rung than the month before. Eleven moved to rung 3 and four wrote a first post. The reply rung was weakest, so Corinne shrinks it to one number: the days you give clients to pay. She reports step-ups and the at-risk count to the partners in place of the posting percentage.
 
 ## Common Mistakes
 
@@ -114,15 +114,15 @@ Write four invitations for your community, one per rung, each answerable in unde
 ### Q1. A member has never posted or reacted, but opens every weekly digest and attends each monthly call. How should you treat them?
 - [ ] As at risk, and send a win-back message
 - [ ] As a free-rider who should be removed
-- [x] As a satisfied reader who can be left alone and offered low-effort ways to take part
-- [ ] As a contributor, because attendance is a form of posting
+- [x] As a satisfied reader, left in peace and offered the ladder
+- [ ] As a contributor, because turning up to every call is a form of posting
 
 **Why:** Their value-received signals are strong, so the membership is working for them. They are not contributing, which is fine, and the ladder gives them an easy option if they want one.
 
 ### Q2. Your poll invitations get plenty of votes, but almost nobody responds to the reply invitation. What is the most likely fix?
 - [x] Make the reply smaller, such as a one-word or one-number answer
 - [ ] Remove polls so members have to reply instead
-- [ ] Tag the voters by name and ask them to explain their choice
+- [ ] Tag the voters by name in the thread and ask them to explain their choice
 - [ ] Offer a prize for the longest reply
 
 **Why:** A weak rung usually asks for too much effort or exposure. Shrinking the reply keeps the step small, while forcing, tagging or rewarding length raises the barrier.

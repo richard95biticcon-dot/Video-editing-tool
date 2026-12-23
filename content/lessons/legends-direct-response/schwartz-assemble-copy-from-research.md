@@ -37,9 +37,9 @@ Every item goes on its own row with a source. An item is one statement: a senten
 ```text
 ID  | Source (who / where / date)      | Exact words or fact               | Tag
 ----|----------------------------------|-----------------------------------|----
-017 | Parent call, 12 March            | "..."                             | D
+017 | Customer call, 12 March          | "..."                             | D
 018 | Review, public listing, February | "..."                             | O
-019 | Internal records, spring term    | (documented product fact)         | P
+019 | Internal records, April          | (documented product fact)         | P
 
 D = Desire:    what they want, fear or are trying to escape, in their words
 O = Objection: why they hesitate, doubt or delay
@@ -89,19 +89,19 @@ The thresholds are a working rule, not a law. Sourced does not mean sufficient, 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Tutoring offers one-to-one maths tutoring for 14 to 16 year olds at $45 a session. Its page opens: "Unlock your child's mathematical potential with our passionate expert tutors." The owner checks that page first: 30 lines, of which 9 trace to anything real. Source ratio 9 / 30 = 30%. Back to research.
+*Hypothetical business; numbers are illustrative.* Gatepost Gardens does fortnightly garden maintenance for homeowners at $45 a visit. Its page opens: "Transform your outdoor space with our passionate expert gardeners." The owner checks that page first: 30 lines, of which 9 trace to anything real. Source ratio 9 / 30 = 30%. Back to research.
 
-She gathers notes from 12 parent calls, 38 written reviews and 60 enquiry emails, and breaks them into 96 items: 41 tagged D, 33 tagged O, 22 tagged P.
+She gathers notes from 12 customer calls, 38 written reviews and 60 enquiry emails, and breaks them into 96 items: 41 tagged D, 33 tagged O, 22 tagged P.
 
-She gives the rows to an AI tool with the instruction to cluster by theme and return only IDs. The largest D cluster, 14 items, is not about grades. It is about evenings: parents describing homework that ends in an argument. The largest O cluster, 11 items, is "we tried a tutor before and it made no difference." One AI summary includes a line about "a 40% improvement in confidence". No ID carries it. She deletes it.
+She gives the rows to an AI tool with the instruction to cluster by theme and return only IDs. The largest D cluster, 14 items, is not about how the garden looks. It is about weekends: owners describing a Saturday lost to mowing and hedges. The largest O cluster, 11 items, is "we had a gardener before and could never tell what they had done." One AI summary includes a line about "a 40% saving in upkeep time". No ID carries it. She deletes it.
 
-Assembly, in two timed sessions: the opening is built from the evening items, in parents' phrasing. The first body section takes the previous-tutor objection and answers it with P items: every student sits a 20-minute diagnostic before the first session, and parents get a written note after each one. The second objection, price, has only one P item under it, so it goes on the gap list: collect how many sessions students typically book.
+Assembly, in two timed sessions: the opening is built from the weekend items, in owners' phrasing. The first body section takes the previous-gardener objection and answers it with P items: every garden gets a 20-minute walk-round before the first visit, and the owner gets a written note after each one listing what was done. The second objection, price, has only one P item under it, so it goes on the gap list: collect how many visits customers typically book in a year.
 
 The new draft is 30 lines, of which 21 carry an ID. Source ratio 21 / 30 = 70%. She edits for flow, gets permission for the two quotes used word for word, and sends it to a test against the old page.
 
 ## Common Mistakes
 
-- **Tidying the buyer's words.** "Homework ends in tears by nine" becomes "reduce homework stress" and the force is gone. Keep the wording as said.
+- **Tidying the buyer's words.** "There goes my whole Saturday" becomes "save time on garden upkeep" and the force is gone. Keep the wording as said.
 - **Researching only happy customers.** Objections come from people who hesitated or left. Include enquiries that never converted.
 - **Asking AI to "write in the customer's voice".** That produces invented voice. Ask it to sort rows you supply and return IDs.
 - **Writing around a gap.** An objection with no proof under it is not solved by a confident sentence. Put it on the research list.

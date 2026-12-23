@@ -46,20 +46,20 @@ Ratio          = lifetime gross profit per customer / fully loaded CAC
 Payback months = fully loaded CAC / gross profit per customer per month
 ```
 
-Use gross profit, not revenue, in both. Then set a **payback ceiling**: the longest you can wait to get your acquisition money back. Twelve months is the common default for subscription businesses; set yours lower if cash is tight. (The next lesson, "Payback Period: Measure How Fast Each Customer Repays Their Acquisition Cost", shows how to derive the ceiling from your reserves.)
+Use gross profit, not revenue, in both. Fully loaded CAC includes team time, commissions and acquisition discounts, not only ad spend. Then set a **payback ceiling**: the longest you can wait to get your acquisition money back. Twelve months is the common default for subscription businesses; set yours lower if cash is tight. (The next lesson, "Payback Period: Measure How Fast Each Customer Repays Their Acquisition Cost", shows how to derive the ceiling from your reserves.)
 
 ### The four-quadrant decision table
 
 | | **Payback within ceiling** | **Payback beyond ceiling** |
 | --- | --- | --- |
 | **Ratio 3:1 or better** | **Scale.** Raise spend in steps and recheck both numbers after each step. | **Fix cash timing.** The customers are worth it but pay too slowly. Pull money forward: annual prepay, a setup fee, a paid first project. |
-| **Ratio below 3:1** | **Fix retention.** You get your money back quickly, then customers leave or stop buying. Work on churn and repeat purchase before buying more of them. | **Stop.** Slow and thin. Pause the spend and rework the offer or the audience before trying again. |
+| **Ratio below 3:1** | **Fix retention.** You get your money back quickly, then customers leave or stop buying. Work on churn (customers cancelling) and repeat purchase before buying more of them. | **Stop.** Slow and thin. Pause the spend and rework the offer or the audience before trying again. |
 
 ### The under-investment check
 
 If the ratio is far above 3:1 and payback is short, do not celebrate yet. Ask what happens at the margin: raise spend by a fixed step, say 20%, and measure the CAC of the **additional** customers. Keep stepping until those extra customers land near 3:1 or payback reaches your ceiling. A business holding a 9:1 ratio has usually chosen efficiency over growth without deciding to.
 
-Run the table per channel or segment. A blended ratio can sit in "scale" while one segment inside it belongs in "stop".
+Run the table per channel or segment. A blended ratio, averaged across every channel, can sit in "scale" while one segment inside it belongs in "stop".
 
 ## How to Apply It
 
@@ -106,14 +106,14 @@ For your two largest acquisition channels, write down four numbers each: lifetim
 ### Q1. A channel shows a 4:1 ratio and a 22-month payback. Your ceiling is 12 months. What does the table tell you to do?
 - [ ] Scale it, because 4:1 beats the benchmark
 - [ ] Stop it, because payback is too long
-- [ ] Work on retention so customers stay longer
-- [x] Keep it but change when customers pay, for example with annual prepay or a setup fee
+- [ ] Work on retention so customers stay longer and the ratio climbs further
+- [x] Keep it, and pull cash forward with prepay or a setup fee
 
 **Why:** A strong ratio with slow payback is a cash-timing problem. The customers are valuable; the money simply arrives too late to fund growth.
 
 ### Q2. Your only paid channel returns 11:1 with a two-month payback, and you have kept its budget flat for a year. What is the most likely reading?
-- [x] You are under-investing and should raise spend in steps while watching the CAC of the additional customers
-- [ ] The channel is perfectly optimized and should be left alone
+- [x] You are under-investing; raise spend in steps and track the added customers' CAC
+- [ ] The channel is perfectly optimized, so the budget should be left exactly where it is
 - [ ] The ratio proves the tracking is broken
 - [ ] You should cut the budget to push the ratio even higher
 

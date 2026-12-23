@@ -111,7 +111,7 @@ Take your last ten returns, refunds or lost deals and write each reason in the b
 - [ ] Nowhere, since mentioning it will reduce sign-ups
 - [ ] In the FAQ at the bottom of the page
 - [x] Early, after showing the app's main benefit, stated plainly with the reason for it
-- [ ] As the headline, before anything else is said
+- [ ] As the headline, before anything else is said, so nobody can claim they were not warned
 
 **Why:** Buyers will discover it immediately and it does not defeat the core job, so the rule says admit it early. Strength first, then the flaw next to the claim it qualifies, with a truthful trade-off.
 
@@ -124,8 +124,8 @@ Take your last ten returns, refunds or lost deals and write each reason in the b
 **Why:** The principle is honesty about real weaknesses the buyer will meet. A manufactured confession is a tactic dressed as candour and falls on the wrong side of the line.
 
 ### Q3. A portable speaker's battery lasts two hours, and most buyers want it for full-day outdoor use. Which decision does the selection rule give?
-- [ ] Admit it early with a trade-off about sound quality
-- [x] Fix the product or change who it is sold to, because the flaw defeats the core job for most buyers
+- [ ] Admit it early, next to the sound-quality claim, and present it as a trade-off for a lighter speaker
+- [x] Fix the product or change who it is sold to, since it defeats the core job for most
 - [ ] Correct the misunderstanding with evidence
 - [ ] Leave it out and rely on the returns policy
 

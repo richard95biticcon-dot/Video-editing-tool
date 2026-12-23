@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most campaigns that fail were lost before anyone opened a design file. Read together, Ogilvy's books describe a set of decisions to make before execution. Put in order they form a chain, each resting on the one before it, and execution only expresses those decisions. When results disappoint, the useful question is which link is weak. Rewriting the ad is the answer to only one of six possible problems.
+A campaign that fails has usually been lost before anyone opened a design file. Read together, Ogilvy's books describe a set of decisions to make before execution. Put in order they form a chain, each resting on the one before it, and execution only expresses those decisions. When results disappoint, the useful question is which link is weak. Rewriting the ad is the answer to only one of six possible problems.
 
 ## The Baseline
 
@@ -132,8 +132,8 @@ Take the campaign you are running or about to run. Copy the chain brief and fill
 **Why:** Two honest rewrites that change nothing suggest the fault lies in a decision above execution, so the next move is up the chain.
 
 ### Q3. Why does the brief ask you to test the promise in plain form before developing the big idea?
-- [x] A big idea dramatizes a promise; if the bare promise draws no response, the idea has nothing worth dramatizing
-- [ ] Plain ads always outperform creative ones
+- [x] If the bare promise draws no response, the idea has nothing to dramatize
+- [ ] Plain text ads always outperform creative ones in every channel
 - [ ] It saves the cost of ever needing a big idea
 - [ ] Ogilvy believed creative concepts were unnecessary
 

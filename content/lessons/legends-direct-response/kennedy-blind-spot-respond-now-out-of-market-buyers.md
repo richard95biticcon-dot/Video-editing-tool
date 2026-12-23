@@ -35,7 +35,7 @@ John Dawes of the Ehrenberg-Bass Institute gave the problem a memorable name, th
 
 Kennedy does not ignore this group: his rules include follow-up, and his lead-generation offers are built for prospects who are not ready to purchase. The leak opens in how the respond-now rule is usually applied: one offer, one deadline, results read when the campaign ends. Run that way, the campaign gives out-of-market buyers nothing they can sensibly do. And when they fail to respond in the campaign window, the tracking records them as failures, so the business learns the wrong lesson about its own marketing.
 
-The lesson Where Hopkins Runs Out covers the budget side of this problem. What follows is narrower: how to change the design of one campaign, and how to count what it does. The design and the tables are my extension, built on Dawes's observation and on Kennedy's own lower-commitment offers.
+The lesson Where Hopkins Runs Out: Keep His Discipline Without Starving What Coupons Cannot Count covers the budget side of this problem. What follows is narrower: how to change the design of one campaign, and how to count what it does. The design and the tables are my extension, built on Dawes's observation and on Kennedy's own lower-commitment offers.
 
 ### The dual-track design
 
@@ -67,7 +67,7 @@ Converted in days 181-365: ____
 Cumulative rate: ____%   Still subscribed: ____%
 ```
 
-**Decision rule.** Do not judge Track B before one full typical buying cycle has passed. Until then, watch two early signals: the share still subscribed, and replies or timing updates. If both are dead after 90 days, the hand-raise is not useful enough; rebuild it. After a full cycle, divide Track B's total cost by its lagged customers. If that cost per customer is one you would accept from Track A, the track stays.
+**Decision rule.** Set a review window before launch: one typical buying cycle, or twelve months where the cycle runs longer than a year. Do not judge Track B before that window has passed. Until then, watch two early signals: the share still subscribed, and replies or timing updates. If both are dead after 90 days, the hand-raise is not useful enough; rebuild it. After the window, divide Track B's total cost by its lagged customers. If that cost per customer is one you would accept from Track A, the track stays.
 
 ## How to Apply It
 
@@ -77,11 +77,11 @@ Cumulative rate: ____%   Still subscribed: ____%
 4. **Add it as a clearly secondary option** in the same ad, page or mailer: one line for people who are not ready yet.
 5. **Write the light sequence:** one useful contact every four to six weeks, each restating the trigger.
 6. **Set up the cohort table** before launch, with a way to match later customers to the hand-raise list.
-7. **Review at the buying-cycle mark** using the decision rule, not at the end of the campaign month.
+7. **Review at the end of the review window** using the decision rule, not at the end of the campaign month.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stonecrop Kitchens remodels kitchens, a purchase most households make perhaps once in fifteen years or more. In March it mails 5,000 homeowners.
+*Hypothetical business; numbers are illustrative.* Stonecrop Kitchens remodels kitchens, a purchase most households make perhaps once in fifteen years or more, so at most about 7 percent of them are in the market in any year. The cycle is far longer than a year, so the review window is twelve months. In March it mails 5,000 homeowners.
 
 Track A offers a free in-home design consultation, with March installation slots as the true reason to act. It gets 20 bookings, a 0.4 percent response, and 5 signed projects.
 
@@ -101,8 +101,8 @@ That is 27 consultations from 180 hand-raisers, a cumulative 15 percent, and 8 s
 - **Dropping Track A to make room.** The in-market few still pay this month's bills. Add; do not replace.
 - **Making the hand-raise a disguised sales call.** If it needs a conversation, not-yet buyers will skip it. Keep it self-serve.
 - **Pitching hand-raisers weekly.** Send useful, spaced contact and let the timing question tell you who to approach.
-- **Closing the books at 30 days.** Set the review date by the buying cycle and use the cohort table.
-- **Keeping Track B on faith.** If early signals are dead at 90 days or the lagged cost fails after a full cycle, change it.
+- **Closing the books at 30 days.** Set the review date by the review window and use the cohort table.
+- **Keeping Track B on faith.** If early signals are dead at 90 days or the lagged cost fails at the end of the review window, change it.
 
 ## Action Step
 
@@ -110,10 +110,10 @@ Write your Track B in four lines: what the not-yet buyer gets, the trigger it ti
 
 ## Quiz
 
-### Q1. A commercial roofing contractor's campaign offers a free inspection this month. Response is 0.5 percent and the owner concludes the other 99.5 percent are not prospects. What is wrong with that conclusion?
-- [ ] Nothing; non-responders have shown they are not interested
+### Q1. A driveway-resurfacing firm's campaign offers a free site survey this month. Response is 0.5 percent and the owner concludes the other 99.5 percent are not prospects. What is wrong with that conclusion?
+- [ ] Nothing; people who did not respond have shown they are not interested and can be dropped from future mailings
 - [ ] The offer was too weak, so the copy should be rewritten
-- [x] Roofs are replaced rarely, so most future buyers were simply out of market and had no response available to them
+- [x] Driveways are redone rarely, so most future buyers were out of market and had nothing to respond to
 - [ ] The response rate proves the mailing list was poor
 
 **Why:** In an infrequent purchase, most eventual customers are not buying in any given month. A respond-now-only campaign records them as failures when they are future buyers.
@@ -128,8 +128,8 @@ Write your Track B in four lines: what the not-yet buyer gets, the trigger it ti
 
 ### Q3. Sixty days after launch, your hand-raise track has almost no sales, but 85 percent of hand-raisers are still subscribed and several have replied with updated timelines. Your buying cycle is about a year. What should you do?
 - [ ] Cut the track, because it has failed to convert
-- [ ] Switch hand-raisers to a daily sales sequence to force a decision
+- [ ] Switch hand-raisers to a daily sales sequence to force a decision while they still remember the mailing
 - [ ] Replace the hand-raise with a deeper discount
 - [x] Keep it running and judge it at the buying-cycle mark, since the early signals are healthy
 
-**Why:** The decision rule says not to judge the lagged track before a full cycle unless early signals are dead. Here they are alive, so cutting it would repeat the original error.
+**Why:** The decision rule says not to judge the lagged track before its review window, here a full cycle, unless early signals are dead. Here they are alive, so cutting it would repeat the original error.

@@ -107,8 +107,8 @@ Pick one live campaign. Write the four terms down the side of a page, give each 
 
 ### Q1. A campaign for a meal-planning service gets a strong click-through, visitors read most of the page and many open the reviews section, but few begin sign-up. Which term is the likeliest weak link?
 - [ ] Problem, because people are not interested
-- [ ] Proposition, because the sign-up is too hard
-- [x] Proof, because interested readers are looking for reasons to believe and not finding enough
+- [ ] Proposition, because the sign-up is too hard and too few people begin it
+- [x] Proof, because interested readers are not finding reasons to believe
 - [ ] Promise, because the page sounds generic
 
 **Why:** Strong clicks and deep reading rule out problem and promise; they have not reached the form, so the proposition is untested. Interested but unconvinced readers point to proof.
@@ -116,7 +116,7 @@ Pick one live campaign. Write the four terms down the side of a page, give each 
 ### Q2. You score promise 2 and proposition 2, with problem and proof at 4. Which do you work on first?
 - [x] Promise, because it comes earlier in the sequence and the proposition depends on it
 - [ ] Proposition, because it is closest to the sale
-- [ ] Both together, to save time
+- [ ] Both together, since they are tied and one release can then test the two fixes at once
 - [ ] Proof, to make it a five
 
 **Why:** The tie-break is the earlier term. An easy way to accept an undifferentiated promise still leaves buyers with no reason to choose you.

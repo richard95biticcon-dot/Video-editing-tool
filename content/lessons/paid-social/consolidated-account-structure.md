@@ -46,7 +46,7 @@ Keep two things separate only if at least one of these is true.
 | **3. Different country or language** | Prices, shipping, legal rules and ad copy differ, and auction costs vary by market | English ads for Ireland, German ads for Austria |
 | **4. A budget you must protect** | Left alone, delivery drifts toward the easiest conversions, often existing customers or the best-selling product | A fixed amount reserved for new customers or a launch |
 
-Notice what is not on the list: age bands, interests, devices, placements, time of day, and "I wanted to see it separately." You can see those in breakdown reports without building walls. (Reading those breakdowns has its own trap, covered in the lesson The Breakdown Effect: Why Pausing Your Worst-Looking Ad Set Can Raise Your Costs.)
+Notice what is not on the list: age bands, interests, devices, placements, time of day, and "I wanted to see it separately." You can see those in breakdown reports (views that split one campaign's results by age, placement, device and so on) without building walls. (Reading those breakdowns has its own trap, covered in the lesson The Breakdown Effect: Why Pausing Your Worst-Looking Ad Set Can Raise Your Costs.)
 
 ### The merge rule
 
@@ -87,7 +87,7 @@ The account records about 54 conversions a week. Across 14 ad sets that averages
 Running the split test:
 
 - Age, interest and device ad sets: no reason applies. **Merge** into one broad ad set.
-- Statement plants campaign: reason 2. A £140 plant with a higher margin can afford a much higher CPA than a £18 first subscription box. **Keep separate.**
+- Statement plants campaign: reason 2. A £140 plant with a higher margin can afford a much higher CPA than an £18-a-month subscription. **Keep separate.**
 - Retargeting ad set: the owner checks reason 4. She does want subscription spend kept for people who have never ordered, but that takes an exclusion, not a wall. **Merge** it into the broad ad set and exclude past buyers there.
 
 The result is two campaigns and two ad sets. The subscription ad set, at £1,200 a week and a £25 CPA, now expects 48 conversions a week. The statement-plant campaign, at £300 a week and a £50 CPA, expects only six, so the owner switches its optimization event to add-to-cart for now and notes a date to revisit.

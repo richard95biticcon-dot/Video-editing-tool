@@ -45,7 +45,7 @@ Then ask three questions.
 
 | Question | Honest | Deceptive |
 | --- | --- | --- |
-| Is the subject stated? | "Why Our Cheapest Bathroom Quote Cost the Most" | "This Ruined Everything" |
+| Is the subject stated? | "Why the Cheapest Moving Quote Cost the Most" | "This Ruined Everything" |
 | Does the implied event happen? | The thing shown or suggested occurs on screen | An arrow points at something that never appears |
 | Is the gap closed in full? | The answer is given plainly in this video | The answer is partial, or sold in another video |
 
@@ -75,13 +75,13 @@ Comments that say some version of "that is not what the title said" settle any d
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallis Renovations is a small bathroom-remodeling contractor publishing project videos. A recent job went over budget because the homeowner's original low quote, from another firm, left out waterproofing and had to be redone.
+*Hypothetical business; numbers are illustrative.* Tallis Removals is a small moving company publishing videos of its jobs. A recent customer came to it after a move that went over budget: their original low quote, from another firm, left out the charge for carrying furniture up stairs, which was added on the day.
 
-First draft of the package: title "This Bathroom Was a DISASTER," thumbnail of the owner holding his head next to a red arrow pointing at a wall. Honesty test: the subject is not stated, and the arrow points at nothing in particular. Two fails.
+First draft of the package: title "This Move Was a DISASTER," thumbnail of the owner holding his head next to a red arrow pointing at a van. Honesty test: the subject is not stated, and the arrow points at nothing in particular. Two fails.
 
-The gap formula: viewers know quotes for the same bathroom vary widely. They do not know which missing line makes a cheap quote expensive later. The video closes this at the four-minute mark, where the two quotes are compared line by line.
+The gap formula: viewers know quotes for the same move vary widely. They do not know which missing line makes a cheap quote expensive later. The video closes this at the four-minute mark, where the two quotes are compared line by line.
 
-Rewrite: "The Line Missing From the Cheapest Bathroom Quote," with a thumbnail showing two quotes side by side, one line highlighted on the dearer one and blank on the other. The subject is stated, the comparison happens on screen, and the answer is given in full.
+Rewrite: "The Line Missing From the Cheapest Moving Quote," with a thumbnail showing two quotes side by side, one line highlighted on the dearer one and blank on the other. The subject is stated, the comparison happens on screen, and the answer is given in full.
 
 A week later, click-through sits slightly above the channel's usual range and the share watching at 30 seconds matches it. Row one: keep it, and note that "the missing item" is a gap pattern worth reusing.
 
@@ -89,7 +89,7 @@ A week later, click-through sits slightly above the channel's usual range and th
 
 - **Hiding the subject.** "This changed everything" gives the viewer nothing to be curious about. State the topic; withhold only the answer.
 - **Celebrating click-through alone.** A high rate with early exits teaches the system and the viewer that your packages disappoint. Always read the pair.
-- **Closing the gap in the title.** "Waterproofing Is Missing From Cheap Quotes" leaves nothing to find out. Keep one piece open.
+- **Closing the gap in the title.** "Cheap Moving Quotes Leave Out the Stairs" leaves nothing to find out. Keep one piece open.
 - **Paying off late with no signal.** If the answer comes at minute four, say so early and make the route there useful.
 - **Fixing an over-promise by adding hype to the video.** Change the package to fit what you made, or change the video before it is shot.
 
@@ -110,15 +110,15 @@ Open your most recent upload. Write its gap in the three-line formula, answer th
 ### Q2. Which title opens an honest, usable curiosity gap?
 - [ ] "You Will Not Believe This"
 - [ ] "Something Went Very Wrong Today"
-- [ ] "Cheap Quotes Leave Out Waterproofing"
-- [x] "The Line Missing From the Cheapest Bathroom Quote"
+- [ ] "Cheap Laptops Feel Slow Because of Their Storage"
+- [x] "The One Part That Makes a Cheap Laptop Feel Slow"
 
 **Why:** It states the subject the viewer knows and leaves one specific piece unknown. The first two hide the subject, and the third closes the gap before the click.
 
 ### Q3. Your thumbnail circles an object in the frame to create intrigue, but the object plays no part in the video. What should you do?
 - [x] Replace it, because the image implies something that is not in the video
 - [ ] Keep it, since viewers enjoy a mystery
-- [ ] Keep it but mention the object briefly in the outro
+- [ ] Keep it, but mention the object briefly in the outro so the image is technically covered
 - [ ] Make the circle smaller
 
 **Why:** Implying an event or element the video does not contain is where curiosity becomes deception. The thumbnail must show something that is actually there.

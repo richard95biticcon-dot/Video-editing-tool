@@ -82,22 +82,22 @@ The lesson Read a Conversion Lift Study: Turn One Experiment Into an Everyday Co
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Corvid Coding School sells a part-time online course for $2,400. A vendor proposes a multi-touch attribution platform at $1,500 a month. The marketing lead scores the checklist first.
+*Hypothetical business; numbers are illustrative.* Corvid Guitars builds electric guitars to order and sells them online at about $2,400 each. A vendor proposes a multi-touch attribution platform at $1,500 a month. The marketing lead scores the checklist first.
 
 | Check | Finding | Pass? |
 | --- | --- | --- |
-| Conversion volume | 90 enrollments a month | No |
-| Multi-touch paths | 38% of enrollments have two or more tracked touches | No |
+| Conversion volume | 90 orders a month | No |
+| Multi-touch paths | 38% of orders have two or more tracked touches | No |
 | Tracking coverage | 64 tracked of 90 actual, or 71% | No |
-| Identity | Most students research on a phone and enroll on a laptop, with no login until checkout | No |
+| Identity | Most buyers research on a phone and order on a laptop, with no login until checkout | No |
 | Clickable spend | 45% of budget goes to podcast and video sponsorships | No |
 | Calibration | An email and retargeting holdout is feasible | Yes |
 
 Score: 1 of 6. The verdict is not to buy.
 
-The free data-driven model inside the school's analytics tool confirms why. It credits retargeting with 31 enrollments last month. A four-week holdout, in which a random tenth of site visitors saw no retargeting ads, scales up to an estimate of 9 incremental enrollments. The calibration ratio is 9 ÷ 31 = 0.29.
+The free data-driven model inside the shop's analytics tool confirms why. It credits retargeting with 31 orders last month. A four-week holdout, in which a random tenth of site visitors saw no retargeting ads, scales up to an estimate of 9 incremental orders. The calibration ratio is 9 ÷ 31 = 0.29.
 
-The model was giving retargeting more than three times the credit it earned, while the sponsorships that start most journeys barely registered. Corvid caps retargeting spend, adds a how-did-you-hear question to the enrollment form, and puts the $1,500 a month toward a regional test of the podcast sponsorships.
+The model was giving retargeting more than three times the credit it earned, while the sponsorships that start most journeys barely registered. Corvid caps retargeting spend, adds a how-did-you-hear question to the order confirmation page, and puts the $1,500 a month toward a regional test of the podcast sponsorships.
 
 ## Common Mistakes
 
@@ -112,9 +112,9 @@ Score your business on the six checks using last month's figures. Write the scor
 
 ## Quiz
 
-### Q1. A business has 1,200 conversions a month, good coverage and logged-in buyers, but 60 percent of spend goes to television and podcasts. How should it use multi-touch attribution?
+### Q1. A business has 1,200 conversions a month, good coverage and logged-in buyers, but only a third of conversions have more than one tracked touch and 60 percent of spend goes to television and podcasts. How should it use multi-touch attribution?
 - [ ] As the main tool for splitting budget across all channels
-- [x] To compare campaigns within its clickable channels, with other methods for the cross-channel split
+- [x] To compare campaigns within its clickable channels only
 - [ ] Not at all, because volume is too low
 - [ ] As proof that television and podcasts do not work
 
@@ -123,8 +123,8 @@ Score your business on the six checks using last month's figures. Write the scor
 ### Q2. Your model credits paid social with 200 conversions. A lift test over the same period finds 180 incremental conversions. What do you do?
 - [ ] Discard the model, because the numbers differ
 - [ ] Cut paid social by 10 percent
-- [ ] Assume every other channel is equally accurate
-- [x] Use the model's paid social credits as they are, keep other channels marked unverified, and retest when the mix changes
+- [ ] Assume every other channel in the model is credited with the same accuracy
+- [x] Use the model's paid social credits and keep other channels unverified
 
 **Why:** A ratio of 0.9 is inside the 0.7 to 1.3 band, so the model is close for that channel. It says nothing about the accuracy of the others.
 

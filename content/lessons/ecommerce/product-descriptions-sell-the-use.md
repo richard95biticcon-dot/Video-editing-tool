@@ -111,8 +111,8 @@ Take your best-selling product in your hands, or use it for its real purpose, fo
 **Why:** A layer 2 bullet leads with what the buyer gets in use and ties it to the spec that proves it. The other options are either an unsupported claim or a bare spec.
 
 ### Q2. You paste your description onto a competitor's near-identical product and every sentence still reads as true. What does that tell you?
-- [x] The copy contains nothing specific to your product, so it needs a handled detail and sharper proof
-- [ ] The copy is accurate, so it is ready to publish
+- [x] Nothing in the copy is specific to your product, so it needs a handled detail
+- [ ] The copy is accurate for both products, which confirms it is safe and ready to publish
 - [ ] The competitor has copied your product
 - [ ] The description is too long and should be shortened
 
@@ -122,6 +122,6 @@ Take your best-selling product in your hands, or use it for its real purpose, fo
 - [ ] The outcome line, which should have included the dimensions
 - [ ] The benefit bullets, which should each have listed a dimension
 - [ ] None; emailing is a normal part of buying
-- [x] The full details layer, which should hold every specification even though it is collapsed
+- [x] The full details layer, which should hold every specification
 
 **Why:** Layer 3 exists for the buyer who needs to confirm one fact before purchasing. A missing dimension usually costs the sale without an email ever being sent.

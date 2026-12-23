@@ -82,25 +82,25 @@ REVIEW DATE: ____   REOPEN IF: ____
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettlewell Accounts sells cloud bookkeeping software to independent cafes and restaurants for a monthly fee. The two-person marketing team targets one segment: owner-operated venues with one to three sites in its home country, estimated at 20,000 businesses.
+*Hypothetical business; numbers are illustrative.* Kettlewell Payroll runs payroll as a managed service for independent childcare nurseries, for a monthly fee. The two-person marketing team targets one segment: owner-operated nurseries with one to three sites in its home country, estimated at 20,000 businesses.
 
-Position: the bookkeeping tool built for hospitality, that handles tips and supplier invoices without workarounds.
+Position: the payroll service built for nurseries, that handles term-time and part-time staff contracts without workarounds.
 
-From a 150-response panel survey of owners and the product's own data, the funnel per 100 owners in the segment looks like this:
+A "parallel run" is Kettlewell's free trial: it runs one month's payroll alongside the nursery's current provider so the owner can compare. From a 150-response panel survey of owners and its own sales records, the funnel per 100 owners in the segment looks like this:
 
 | Stage | Per 100 owners | Conversion from previous |
 | --- | --- | --- |
 | Aware of Kettlewell | 46 | — |
 | Would consider it | 30 | 65 percent |
-| Started a free trial | 6 | 20 percent |
+| Started a free parallel run | 6 | 20 percent |
 | Became paying | 4 | 67 percent |
 | Still paying at 6 months | 3.4 | 85 percent |
 
-The team had planned an awareness push. The table says otherwise: nearly half the segment knows the name and most of those would consider it, yet only one in five considerers starts a trial. Interviews from the diagnosis suggest why — owners assume moving their books mid-year will be painful.
+The team had planned an awareness push. The table says otherwise: nearly half the segment knows the name and most of those would consider it, yet only one in five considerers starts a parallel run. Interviews from the diagnosis suggest why — owners assume moving payroll mid-year will be painful.
 
-That drop is fixable by marketing and the base above it is large. One objective: raise consideration-to-trial from 20 percent to 30 percent by the end of the quarter.
+That drop is fixable by marketing and the base above it is large. One objective: raise consideration-to-parallel-run from 20 percent to 30 percent by the end of the quarter.
 
-Will not do: no awareness advertising beyond current spend, no campaign for hotels or caterers, no work on onboarding emails (trial-to-paid is healthy).
+Will not do: no awareness advertising beyond current spend, no campaign for schools or care homes, no work on onboarding emails (parallel-run-to-paid is healthy).
 
 Review in 13 weeks; reopen targeting only if the next survey shows awareness below 35 percent.
 
@@ -120,7 +120,7 @@ Draw a five-stage funnel for your main segment on one page and write your best a
 ## Quiz
 
 ### Q1. Your funnel shows 8 percent awareness in the target segment, 60 percent of the aware would consider you, and only 15 percent of considerers buy. Where does the first objective go?
-- [ ] Consideration to purchase, because 15 percent is the lowest ratio
+- [ ] Consideration to purchase, because 15 percent is the lowest ratio anywhere in the funnel
 - [ ] All three stages, split evenly
 - [x] Awareness, because the base is too small for a later-stage fix to matter
 - [ ] Retention, because keeping customers is cheaper

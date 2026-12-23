@@ -34,7 +34,7 @@ There are five standard parameters:
 | `utm_content` | Which version or placement? | `header-button` |
 | `utm_term` | Which keyword or audience? | `beginner-weavers` |
 
-Standard advice is to tag every link you control that points to your site from somewhere else: emails, social posts, ads, QR codes. Without tags, much of that traffic is filed under direct.
+Standard advice is to tag every link you control that points to your site from somewhere else: emails, social posts, ads, QR codes. Without tags, much of that traffic is filed under direct, the bucket for visits whose origin the tool cannot identify.
 
 ## The Upgrade
 
@@ -78,7 +78,7 @@ Unreadable session share = (direct + unassigned sessions) / all sessions
 Unreadable order share   = (direct + unassigned orders)   / all orders
 ```
 
-Direct will never reach zero; people do type your address or use bookmarks. Watch the trend, not an outside benchmark. A falling or steady share means the system is holding. A jump means someone sent untagged links, a redirect is stripping the tags, or a new channel was launched outside the sheet.
+Unassigned (some tools call it "other") holds visits whose tags the tool could not match to a channel. Direct will never reach zero; people do type your address or use bookmarks. Watch the trend, not an outside benchmark. A falling or steady share means the system is holding. A jump means someone sent untagged links, a redirect is stripping the tags, or a new channel was launched outside the sheet.
 
 ## How to Apply It
 
@@ -96,7 +96,7 @@ Direct will never reach zero; people do type your address or use bookmarks. Watc
 
 Ines looks for the cause before blaming the platforms. She finds three:
 
-- The weekly newsletter has no tags at all, so its clicks from email apps arrive with no referrer.
+- The weekly newsletter has no tags at all, so its clicks from email apps arrive with no referrer, the note a browser passes along saying which site a click came from.
 - A link-in-bio tool redirects through a page that drops the parameters.
 - The homepage banner for the spring course carries `utm_source=homepage`, which overwrites the true source of anyone who clicks it.
 
@@ -126,7 +126,7 @@ Open your analytics source and medium report for the last 30 days. Write down th
 ### Q1. Your report shows `Instagram / social`, `instagram / paid-social`, `ig / Social` and `instagram.com / referral`. What is the root fix?
 - [ ] Merge the rows by hand in a spreadsheet each month
 - [ ] Stop tagging Instagram links so the tool can classify them itself
-- [x] A closed lowercase vocabulary with links generated from a shared sheet with dropdowns
+- [x] A closed vocabulary and a shared link sheet with dropdowns
 - [ ] Ask each team member to be more careful when typing tags
 
 **Why:** The spellings exist because people type values freely. A fixed list and a builder remove the opportunity; manual clean-up and good intentions do not last.
@@ -141,8 +141,8 @@ Open your analytics source and medium report for the last 30 days. Write down th
 
 ### Q3. Your unreadable order share rises from 22 percent to 35 percent in one month while total orders are flat. What should you check first?
 - [ ] Whether brand awareness has surged
-- [ ] Whether the vocabulary needs more medium values
+- [ ] Whether the vocabulary needs more medium values to cover the new traffic
 - [ ] Whether to stop reporting on direct traffic
-- [x] Whether a recent send, new channel or redirect is delivering links without tags
+- [x] Whether recent links went out untagged or a redirect strips tags
 
 **Why:** A sudden jump with flat sales points to a tagging failure, not a change in buyer behavior. Look for untagged links or stripped parameters before drawing any marketing conclusion.

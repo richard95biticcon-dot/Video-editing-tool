@@ -91,6 +91,7 @@ One trap sits in line 8. A recurring offer draws on the same pool month after mo
 | Members | 6,000 / 15 = 400 |
 | Replacements at 92% stay rate | 400 x 0.08 = 32 a month |
 | Share needed | 400 / 6,000 = 6.7% |
+| Monthly pull | 32 / 6,000 = 0.5% of the list, every month |
 
 That share is more than twice what a one-off purchase converted, and a recurring commitment is a bigger ask than a set of plans. It is a stretch. And 32 joiners a month from 150 new subscribers means about one in five newcomers joining, indefinitely.
 
@@ -101,6 +102,7 @@ That share is more than twice what a one-off purchase converted, and a recurring
 | Members | 6,000 / 60 = 100 |
 | Replacements at 92% stay rate | 100 x 0.08 = 8 a month |
 | Share needed | 100 / 6,000 = 1.7% |
+| Monthly pull | 8 / 6,000 = 0.13% of the list, every month |
 
 The share is below his past conversion and eight joiners a month is within reach of his list growth. The cost is real: Plan B needs hours of critique that Plan A does not, so Tomas caps the membership at 120 and says so plainly.
 
@@ -128,9 +130,9 @@ Fill in the eight lines for your membership idea at one price and three stay rat
 **Why:** Replacements are members multiplied by the share who leave: 250 x 0.06 = 15.
 
 ### Q2. Your sheet shows you need 9% of your email list to join. Your last two paid offers converted about 1.5% each. What is the soundest response?
-- [x] Change an input: raise price and value so fewer members are needed, lower the first-year target, or grow the list first
+- [x] Change an input: price and value, the first-year target, or the size of the list
 - [ ] Launch anyway and plan to promote harder
-- [ ] Assume recurring offers convert better than one-off offers
+- [ ] Assume a recurring offer will convert several times better than the one-off offers did
 - [ ] Count social followers as audience so the share looks smaller
 
 **Why:** A required share six times past conversion is unrealistic as written. The fix is in the inputs, not in effort or in redefining the audience.

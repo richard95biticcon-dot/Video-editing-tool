@@ -62,7 +62,7 @@ Total subscriber count hides a bad fit. Look at **cancellations by renewal numbe
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Aquatics sells home aquarium supplies and wants to put subscribe-and-save on everything.
+*Hypothetical business; numbers are illustrative.* Reedbank Aquatics sells home aquarium supplies and wants to put subscribe-and-save on everything.
 
 | Product | P | H | V | Path result |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Fish food depends on how many fish someone keeps: gaps range from 20 to 95 days.
 
 Live plants score high on variety but are bought in bursts when someone redesigns a tank. A monthly plant box is tempting, but P is 0, so the path says no.
 
-One more fact changes the plan: the best customers order six or seven times a year across categories. Tidewater adds a paid membership with included shipping and first access to rare plant stock.
+One more fact changes the plan: the best customers order six or seven times a year across categories. Reedbank adds a paid membership with included shipping and first access to rare plant stock.
 
 Three cycles later, 82 of the first 100 cartridge subscribers are active after the second charge and 76 after the third. The loss is gradual, so the fit holds.
 
@@ -94,13 +94,13 @@ Pick your three most reordered products. Score each one 0 to 2 on P, H and V, us
 
 ## Quiz
 
-### Q1. A candle store finds customers reorder at widely different intervals, enjoy browsing, and almost always pick a new scent. What does the fit test suggest?
-- [ ] Subscribe-and-save with a larger discount to create a habit
-- [ ] A fixed monthly shipment of the best-selling scent
-- [x] A curated box only if consumption is at least fairly regular and fresh selections can be sourced; otherwise no subscription
-- [ ] A subscription on every candle so buyers can choose
+### Q1. A candle store's repeat buyers reorder regularly but at a pace that varies a lot (P = 1), enjoy browsing (H = 0) and almost always pick a new scent (V = 2). The owner can source new scents every month. What does the decision path suggest?
+- [ ] Subscribe-and-save on the best-selling scent, with a larger discount to build the habit
+- [ ] No recurring offer at all, because P is below 2 and H is 0
+- [x] A curated box of new scents
+- [ ] Subscribe-and-save on every candle, so buyers can pick their own schedule
 
-**Why:** High variety appetite points to a curated box, but that path needs at least moderate predictability and a real sourcing plan. Without them, reminders or nothing beats a forced subscription.
+**Why:** V is 2 and P is at least 1, which is the curated-box path, and the sourcing condition is met. Subscribe-and-save needs P = 2 and a buyer who wants the same item again.
 
 ### Q2. A supplement subscription keeps 55 of every 100 new subscribers after the second charge, then loses very few. What is the most likely reading?
 - [ ] The product is poor and should be dropped
@@ -111,9 +111,9 @@ Pick your three most reordered products. Score each one 0 to 2 on P, H and V, us
 **Why:** A cluster of cancellations right after the first renewal signals stockpiling or discount-only sign-ups. The fix is the interval or the model, checked against cancellation reasons.
 
 ### Q3. A product scores P = 2, H = 0 and V = 0. What should you expect from subscribe-and-save?
-- [x] It fits the consumption pattern, but take-up will lean on the discount because reordering is not a burden
-- [ ] It will fail because variety is too low
-- [ ] It should be replaced by a curated box
-- [ ] It needs a paid membership instead
+- [x] It fits, but take-up will lean on the discount
+- [ ] It will fail, because buyers with no appetite for variety get bored
+- [ ] It should be replaced by a curated box to add interest
+- [ ] It needs a paid membership instead, since the product is predictable
 
 **Why:** Predictable use and no wish for variety suit subscribe-and-save, but with no reorder hassle the convenience is worth little, so the discount carries the offer and its margin cost deserves a check.

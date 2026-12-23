@@ -80,7 +80,7 @@ The host, Imani, sorts her ten moments into four groups and writes four rules: r
 
 She posts the draft for seven days. Members point out that the vendor rule does not say who counts as a vendor, so she adds a definition: anyone who sells to practices. A member volunteers as the appeal reader.
 
-In the first two months the log holds 14 entries: nine public nudges, four private notes, one time-out. Three of the 13 members involved needed a second action within 60 days, and all three were about client names. The rule was clear, but the nudge had not explained how to blur a screenshot. Imani adds a two-line how-to to the nudge wording. The following month the names rule produces one repeat.
+In the first two months the log holds 14 entries: ten public nudges and four private notes, covering 11 members. Three of those 11 needed a second action within 60 days, and all three repeats were about client names. The rule was clear, but the nudge had not explained how to blur a screenshot. Imani adds a two-line how-to to the nudge wording. The following month the names rule produces one repeat.
 
 ## Common Mistakes
 
@@ -116,6 +116,6 @@ Open your current guidelines, or a blank page if you have none. Rewrite the thre
 - [x] Share your own product only in the weekly showcase thread
 - [ ] Be a positive presence in the community
 - [ ] Do not post low-quality content
-- [ ] Treat others the way you would like to be treated
+- [ ] Treat other members the way you would want to be treated yourself
 
 **Why:** Two people can check where a product was posted and agree. The other three depend on personal judgment about tone or quality.

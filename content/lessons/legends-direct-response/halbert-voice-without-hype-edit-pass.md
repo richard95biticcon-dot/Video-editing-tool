@@ -133,7 +133,7 @@ Open the last sales email or landing page you published. Underline every superla
 
 ### Q1. Your page says "Sale ends Friday". The same discount has reappeared every month this year. What does the true-deadline test require?
 - [ ] Keep the line, since the sale does technically end on Friday
-- [ ] Replace it with a countdown timer to make the deadline clearer
+- [ ] Replace it with a countdown timer so the Friday deadline is clearer to visitors
 - [x] Cut the urgency, or change the offer so it ends for real and say why
 - [ ] Shorten the deadline to make it more convincing
 
@@ -149,7 +149,7 @@ Open the last sales email or landing page you published. Underline every superla
 
 ### Q3. After the edit pass, conversion falls sharply while complaints stay flat. What is the most reasonable conclusion?
 - [x] The exaggeration was covering a weak offer, so the offer needs improving
-- [ ] Honest copy does not work, so the hype should be restored
+- [ ] Honest copy does not work for this audience, so the original hype should be restored
 - [ ] The conversational voice should be replaced with a formal one
 - [ ] The read-aloud step should be skipped next time
 

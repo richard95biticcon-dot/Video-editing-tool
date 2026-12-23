@@ -85,7 +85,7 @@ She writes the job: convert home bakers into paying members. She sets floors fro
 
 The counts: 81 of 900 free members did anything in the last 30 days, which is 9 percent. Of the 200 who joined in spring, 6 upgraded within 90 days, which is 3 percent. Both are under the floor.
 
-Rather than close it at once, she gives it one redesign with a date. The open chat is removed. The free layer becomes a costing spreadsheet, one weekly pricing-question thread, and a monthly open call where she reviews two members' menus. Pods, the supplier directory and weekly calls stay paid, and the join page says so. The review is set four months out. If either number is still under its floor, the free group is replaced with a 14-day guest pass and the five hours go back to paying members.
+No review date was ever set, so instead of closing it at once she gives it one redesign with a date. The open chat is removed. The free layer becomes a costing spreadsheet, one weekly pricing-question thread, and a monthly open call where she reviews two members' menus. Pods, the supplier directory and weekly calls stay paid, and the join page says so. The review is set four months out. If either number is still under its floor, the free group is replaced with a 14-day guest pass and the five hours go back to paying members.
 
 ## Common Mistakes
 

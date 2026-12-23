@@ -71,7 +71,7 @@ Film the highest scorer. On a tie, the rule above decides.
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tallybrook is a small invoicing app for freelance designers. Its marketer plans a video with this payoff: add a three-line payment-terms block to every invoice (due date, accepted methods, what happens after the due date) so clients have fewer reasons to delay.
+*Hypothetical business; details are illustrative.* Tallybrook is a two-person studio selling invoice and contract templates to freelance designers. One founder plans a video with this payoff: add a three-line payment-terms block to every invoice (due date, accepted methods, what happens after the due date) so clients have fewer reasons to delay.
 
 Her first idea was "Let's talk about invoices." She runs the drill instead.
 
@@ -85,7 +85,7 @@ Her first idea was "Let's talk about invoices." She runs the drill instead.
 **News**
 
 5. "We reviewed our own last 50 invoices. Here is what the late ones were missing"
-6. "New in Tallybrook: a terms block you can add in one tap"
+6. "New in the Tallybrook invoice template: a ready-made terms block"
 7. "Invoices just changed" (struck out: nothing changed)
 
 **Curiosity plus benefit**
@@ -94,7 +94,7 @@ Her first idea was "Let's talk about invoices." She runs the drill instead.
 9. "The three lines most freelance invoices leave out"
 10. "Most designers skip this step and then chase payment for weeks"
 
-Hook 7 is gone. Hook 6 is honest only if the feature shipped recently, and it suits existing users more than strangers, so she saves it for an update video. Hooks 2, 3 and 9 each score three. The rule breaks the tie: the video is for cold viewers, so self-interest leads. She films hook 2, puts hook 9 on screen as the text, and uses hook 1 in the caption.
+Hook 7 is gone. Hook 5 is honest only because the review was really done. Hook 6 is honest only if the block was added recently, and it suits existing customers more than strangers, so she saves it for an update video. Hooks 2, 3 and 9 each score three. The rule breaks the tie: the video is for cold viewers, so self-interest leads, and of the two self-interest hooks, 2 names the viewer's situation. She films hook 2, puts hook 9 on screen as the text, and uses hook 1 in the caption.
 
 ## Common Mistakes
 
@@ -113,8 +113,8 @@ Choose a video you plan to make this week. Write its payoff in one sentence, set
 ### Q1. You are posting to an audience that is almost entirely strangers, and nothing about your topic has changed recently. Which hook type should lead?
 - [ ] News, because announcements feel urgent
 - [ ] Curiosity alone, because mystery stops the scroll
-- [ ] Whichever type you used on your last successful video
-- [x] Self-interest, because a clear benefit works without trust or prior interest
+- [ ] Whichever type you used on your last successful video, since it has proof
+- [x] Self-interest, because a clear benefit needs no prior trust
 
 **Why:** Cold viewers have no reason to care about you yet, and with no real change there is no honest news hook. A plain benefit is the dependable default.
 
@@ -130,6 +130,6 @@ Choose a video you plan to make this week. Write its payoff in one sentence, set
 - [x] Film the self-interest hook and reuse the other as on-screen text or caption
 - [ ] Film the curiosity hook, since it is more original
 - [ ] Discard both and write ten more
-- [ ] Combine them into one long opening sentence
+- [ ] Combine them into one long opening sentence so that neither strong hook is wasted
 
 **Why:** The decision rule breaks ties toward self-interest for cold viewers, and the runner-up still has value elsewhere in the same video.

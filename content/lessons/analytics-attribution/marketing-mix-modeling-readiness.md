@@ -82,12 +82,12 @@ Ask these of any model, yours or a vendor's.
 The marketing lead runs the gate first.
 
 - **History:** 70 weeks. Fail, since most seasons appear only once.
-- **Variation:** television has gone on and off in bursts (pass), but paid search has stayed within a few percent of $18,000 every month (fail).
+- **Variation:** television has gone on and off in bursts, but paid search has stayed within a few percent of $18,000 every month. Fail, because the gate needs every modeled channel to vary.
 - **Channels versus data:** six channels plus five controls is 11 variables against 70 points, about six points each. Fail.
 - **Recorded events:** nobody logged the dates of four clearance sales. Fail.
 - **Trusted outcome:** weekly orders come from the point-of-sale and store systems. Pass.
 
-Two passes out of five. She declines the full model and sets a plan: rebuild the promotion calendar from old emails, fold podcast into radio and direct mail into a single offline group, and alternate search budgets between $14,000 and $22,000 by month for two quarters. Meanwhile, the television question goes to a geo experiment, which can answer it sooner.
+One pass out of five. She declines the full model and sets a plan: rebuild the promotion calendar from old emails, fold podcast into radio and direct mail into a single offline group, and alternate search budgets between $14,000 and $22,000 by month for two quarters. Meanwhile, the television question goes to a geo experiment, which can answer it sooner.
 
 ## Common Mistakes
 
@@ -103,7 +103,7 @@ Open a blank sheet and write the five gates down the side. For each, enter what 
 
 ## Quiz
 
-### Q1. Your email-sponsored-newsletter budget has been a steady $5,000 a month for two years. A model reports it as your most efficient channel. How should you read that?
+### Q1. Your newsletter-sponsorship budget has been a steady $5,000 a month for two years. A model reports it as your most efficient channel. How should you read that?
 - [ ] Trust it, because two years is a long history
 - [ ] Double the budget, since the return is highest
 - [x] Distrust it, because a channel with no spend variation gives the model nothing to learn from
@@ -112,7 +112,7 @@ Open a blank sheet and write the five gates down the side. For each, enter what 
 **Why:** A model estimates effects from changes in spend. With flat spend, the estimate is driven by assumptions and noise, so the right response is to create variation or run a test, not to scale or cut.
 
 ### Q2. A vendor shows a chart where predicted sales follow actual sales almost perfectly across the whole history. What should you ask for next?
-- [x] The error on weeks the model was not trained on, and the results when the data window shifts
+- [x] The error on weeks the model never saw
 - [ ] A more detailed chart with daily data
 - [ ] The same chart for each individual ad
 - [ ] Nothing further, since the fit shows the model works

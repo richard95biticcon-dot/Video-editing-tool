@@ -89,7 +89,7 @@ Delivery takes four days and the buffer is six, so:
 - 150 ml: 74 - 4 - 6 = **day 64**
 - 400 ml: 171 - 4 - 6 = **day 161**
 
-For the small bottle, new entrants are split between day 54 and day 64, and the window is set at day 104, which is 30 days past the median. After ten weeks, 300 customers have passed through each arm. In the day-54 arm, 66 reordered by day 104, a rate of 22 percent. In the day-64 arm, 87 reordered, a rate of 29 percent. Snooze clicks were also twice as common in the earlier arm. Day 64 becomes the default, and the next test compares it with day 70.
+For the small bottle, new entrants are split between day 54 and day 64, and the window is set at day 104, which is 30 days past the median. The owner waits until 300 customers in each arm have reached day 104. In the day-54 arm, 66 reordered by day 104, a rate of 22 percent. In the day-64 arm, 87 reordered, a rate of 29 percent. Snooze clicks were also twice as common in the earlier arm. Day 64 becomes the default, and the next test compares it with day 70.
 
 Forty-one customers have reordered the small bottle three or more times. Each receives one invitation to subscribe at their own interval, rounded to the nearest week.
 
@@ -116,10 +116,10 @@ Choose your single most reordered product in one size. Pull its last 30 repeat-o
 **Why:** The measured gap, less delivery time and a short buffer, puts the reminder near the real run-out point. A discount on a mistimed message pays people to stockpile.
 
 ### Q2. Two send days are being compared. The earlier one has a higher click rate; the later one has a higher reorder rate within the window. Which wins?
-- [ ] The earlier one, because engagement is higher
-- [ ] Neither, since the results conflict
+- [ ] The earlier one, because higher engagement shows the timing is right
+- [ ] Neither, since the two results conflict and the test must be rerun
 - [ ] The earlier one, because customers see it sooner
-- [x] The later one, because reorder rate within the window is the outcome that matters
+- [x] The later one, because reorders are the goal
 
 **Why:** The reminder exists to produce reorders. Clicks without orders suggest the message arrived before the customer needed the product.
 

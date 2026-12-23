@@ -89,7 +89,7 @@ Write half a page now: who files an appeal, where account IDs and business docum
 1. **Work down the pre-flight checklist**, marking each row pass or fail.
 2. **Fix failures in order of damage:** ownership first, then administrators and two-factor login, then payment.
 3. **Read the policy pages for your category** and list the claims and phrases you will not use.
-4. **Add the triage flow to your creative brief** so whoever writes ads knows the three outcomes.
+4. **Add the triage flow to your creative brief** (the written instructions you give whoever makes your ads) so whoever writes ads knows the three outcomes.
 5. **Start a rejection log:** date, ad name, policy cited, triage outcome.
 6. **Write the recovery plan** and store it with the offline records.
 
@@ -130,7 +130,7 @@ Open your business account and write down, for each of these, the name of the ow
 - [ ] Edit and resubmit with the claim written in different spelling
 - [ ] Request review, since reviewers often make errors
 - [ ] Resubmit the same ad from a different ad account
-- [x] Change the claim to something you can support and the policy permits
+- [x] Change the claim to one you can support
 
 **Why:** The problem is the promise, not a detail of wording. Disguising the claim or routing around the review is evasion, which platforms treat as a serious violation in its own right.
 

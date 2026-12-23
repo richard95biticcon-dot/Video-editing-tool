@@ -74,9 +74,9 @@ Two guardrails keep the rule honest. First, some effort is useful: a qualificati
 
 The marketing lead's plan was to add "Popular: booked 9 times this week" labels and a first-lesson discount timer. Instead she runs the order.
 
-**Prompt.** Recordings show the "Book trial" button sits below a long tutor biography; on phones many visitors never scroll to it. Verdict: weak. Fix: a button fixed to the bottom of the screen on tutor profiles, and a next-day email to people who saved a tutor, with one link.
+**Prompt.** The view-to-click step loses the most people, 6,800 of 8,000, so she starts there. Recordings show the "Book trial" button sits below a long tutor biography; on phones many visitors never scroll to it. Verdict: weak. Fix: a button fixed to the bottom of the screen on tutor profiles, and a next-day email to people who saved a tutor, with one link.
 
-**Ability.** The 1,200-to-300 drop is the largest. Form analytics show the booking flow asks for account creation, a level test of 20 questions, a time-zone selection and payment, in that order. Most abandonment happens during the level test. Support messages include "I just wanted to try one lesson". Verdict: fails. Fix: move the level test to after booking as optional preparation, detect time zone automatically, and let people pay before setting a password.
+**Ability.** Of the 1,200 who click, only 300 finish, so three in four people who asked to book are lost. Form analytics show the booking flow asks for account creation, a level test of 20 questions, a time-zone selection and payment, in that order. Most abandonment happens during the level test. Support messages include "I just wanted to try one lesson". Verdict: fails. Fix: move the level test to after booking as optional preparation, detect time zone automatically, and let people pay before setting a password.
 
 She ships both fixes with no new persuasion. Clicks on "Book trial" rise because the button is visible, and a far larger share of those who click finish booking.
 
@@ -115,6 +115,6 @@ Complete your own main conversion action on your phone as a new visitor, with a 
 - [x] Motivation is the gap, so add honest proof from customers of the same size
 - [ ] Remove more form fields
 - [ ] Send more reminder emails
-- [ ] Hide the price until later in the flow
+- [ ] Hide the price until later in the flow, so that fewer people leave when they first see it
 
 **Why:** With prompt and ability passing, the evidence points to doubt. That is the job influence cues are for, matched to the stated concern and kept truthful.

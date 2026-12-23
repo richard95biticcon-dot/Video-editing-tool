@@ -74,7 +74,7 @@ Keep two guard metrics. If add-to-cart rises but completed orders do not, the fi
 
 *Hypothetical business; numbers are illustrative.* Pedalwise sells balance bikes for toddlers. Its best seller, the Scout 12, costs $129. On a phone the first screen shows a promotion bar, a tall lifestyle photo of a child in a park, the name "Scout 12" and half of the price.
 
-Three testers score it. Two think it is a scooter or a bike with pedals. None can say what age it suits, what delivery costs or when it would arrive. Average score: 3 out of 10, with questions 2, 4 and 5 at zero across the board.
+Three testers score it. Two think it is a scooter or a bike with pedals. None can say what age it suits, when it would arrive or whether it can be returned, and all three have to guess at the price. Average score: under 2 out of 10, with questions 2, 4 and 5 at zero across the board.
 
 The rebuild:
 
@@ -100,8 +100,8 @@ Open your best-selling product on your phone and take a screenshot before scroll
 ## Quiz
 
 ### Q1. Your product page has a detailed shipping and returns tab lower down. In the five-second test, nobody can say what happens if the product is wrong. What do you conclude?
-- [ ] The testers were not paying enough attention, so run it again with longer exposure
-- [x] The question is unanswered on the first screen, so a one-line version belongs beside the buy button
+- [ ] The testers were not paying enough attention, so run the test again and give them longer to look
+- [x] The first screen does not answer it, so put a one-line version beside the buy button
 - [ ] Returns information is only read after purchase, so no change is needed
 - [ ] The tab should be renamed so it is easier to find
 
@@ -116,9 +116,9 @@ Open your best-selling product on your phone and take a screenshot before scroll
 **Why:** More people adding to cart but not buying suggests they meet a surprise later. That is why completed orders are a guard metric alongside add-to-cart rate.
 
 ### Q3. Who is the best tester for the five-second phone test?
-- [x] A neighbour who has never visited your store
 - [ ] Your most loyal customer
 - [ ] The freelancer who designed the page
+- [x] A neighbour who has never visited your store
 - [ ] A co-founder who has not looked at the page for a month
 
 **Why:** The test measures what a stranger grasps at a glance. Anyone who already knows the product or the store fills the gaps from memory and hides the problem.

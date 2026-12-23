@@ -95,7 +95,7 @@ The audit finds five joins, all "and then". Rewritten as claims:
 5. **But** this falls apart the first time a squirrel appears, because you trained on a quiet street.
 6. **Therefore** you raise the difficulty in three stages, and here is the order.
 
-The harness section joined to nothing. Equipment is a different question from behaviour, so it is saved as its own video. "Common mistakes" is cut as a section, and its two best points move inside claims 3 and 4, where they act as the "but". The video is one section shorter, and every remaining section opens with a reason to keep watching.
+The harness section joined to nothing. Equipment is a different question from behaviour, so it is saved as its own video. "Common mistakes" is cut as a section, and its two best points move inside claims 3 and 4, where they act as the "but". The outline still has six sections, but every one now opens with a reason to keep watching.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Take the outline of your next video, or the chapter list of your most recent one
 **Why:** Headings that are only topics can be joined by nothing except "and then". The joins cannot be audited or repaired until each section states a claim.
 
 ### Q2. In a case-study video, one section explains an interesting tool you used. It does not follow from the previous section or set up the next. What is the best decision?
-- [ ] Keep it where it is and introduce it with "but"
+- [ ] Keep it where it is and introduce it with "but" so it sounds connected
 - [ ] Move it to the start so viewers get it out of the way
 - [ ] Shorten it by half and keep it in place
 - [x] Save it as a separate video and remove it from this one

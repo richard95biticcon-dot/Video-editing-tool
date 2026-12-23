@@ -120,8 +120,8 @@ Open the last thing you published. Score it on the six lines, total it, and rewr
 ## Quiz
 
 ### Q1. A course creator's sales page shows a 24-hour countdown that restarts for every new visitor. How does it fare on the honest-urgency test?
-- [ ] It passes, because every visitor does face a 24-hour limit
-- [x] It fails, because the limit will not stay true: the offer is still there after the clock runs out
+- [ ] It passes, because every visitor does face a 24-hour limit from the moment they arrive
+- [x] It fails, because the offer is still there after the clock runs out
 - [ ] It passes as long as the price is fair
 - [ ] It fails only if the page lacks tracking
 
@@ -136,8 +136,8 @@ Open the last thing you published. Score it on the six lines, total it, and rewr
 **Why:** The discipline is that every piece asks for a countable response. In teaching content the ask shrinks to something low-commitment rather than vanishing.
 
 ### Q3. A draft scores 10 of 12, with 2s everywhere except tracking, which scores 0. What should you do?
-- [x] Hold it until the response can be tied to this piece, because a zero blocks publishing
-- [ ] Publish, since 10 clears the threshold of 9
+- [x] Hold it until responses can be tied to this piece
+- [ ] Publish, since a total of 10 clears the threshold of 9
 - [ ] Add a second offer to raise the total
 - [ ] Shorten the deadline to increase response
 

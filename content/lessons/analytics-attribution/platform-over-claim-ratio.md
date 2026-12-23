@@ -77,7 +77,7 @@ A view-through conversion means an ad was displayed to someone who later bought.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Climbing runs three bouldering gyms and sells memberships online. In March its payment system shows 500 new paid memberships.
+*Hypothetical business; numbers are illustrative.* Greenlight Driving School has three branches and sells lesson packages online. In March its payment system shows 500 paid package bookings.
 
 | Source of claim | Click-through | View-through | Total claimed |
 | --- | --- | --- | --- |
@@ -89,13 +89,13 @@ A view-through conversion means an ad was displayed to someone who later bought.
 
 Over-claim ratio: 830 ÷ 500 = **1.66**. Click-only: 670 ÷ 500 = **1.34**.
 
-The audit explains much of it. The search platform uses a far longer click window than the others. The short-video platform is optimizing to, and counting, free day-pass registrations instead of paid memberships. The email tool counts a sale for anyone who opened an email, not only those who clicked.
+The audit explains much of it. The search platform uses a far longer click window than the others. The short-video platform is optimizing to, and counting, free theory-quiz sign-ups instead of paid bookings. The email tool counts a sale for anyone who opened an email, not only those who clicked.
 
-After aligning everything to paid memberships, a seven-day click window and one conversion per person, the click-through claims become 200, 215, 45 and 95: a total of 555 and a ratio of **1.11**. The view-through line stays at 160, reported separately and marked unverified.
+After aligning everything to paid bookings, a seven-day click window and one conversion per person, the click-through claims become 200, 215, 45 and 95: a total of 555 and a ratio of **1.11**. The view-through line stays at 160, reported separately and marked unverified.
 
-Two decisions change. The short-video platform, which looked like a cheap source of members, drops from 120 claims to 45 and no longer justifies the budget increase planned for it. And the report now opens with 500 memberships, never with 830.
+Two decisions change. The short-video platform, which looked like a cheap source of learners, drops from 120 claims to 45 and no longer justifies the budget increase planned for it. And the report now opens with 500 bookings, never with 830.
 
-One more check: 180 of the 500 memberships had no tracked ad or email click at all. The 555 aligned claims therefore sit on at most 320 orders, about 1.7 claims per touched order. Overlap among the platforms is still heavy, which is the case for a holdout test on the largest retargeting campaign.
+One more check: 180 of the 500 bookings had no tracked ad or email click at all. The 555 aligned claims therefore sit on at most 320 orders, about 1.7 claims per touched order. Overlap among the platforms is still heavy, which is the case for a holdout test on the largest retargeting campaign.
 
 ## Common Mistakes
 
@@ -112,8 +112,8 @@ Open each ad platform and your email tool, write down last month's claimed purch
 ## Quiz
 
 ### Q1. Your over-claim ratio has been steady near 1.3 and jumps to 1.7 the month after you launch a retargeting campaign. Backend orders are flat. What is the most likely reading?
-- [x] The new campaign is claiming orders that other channels already claim, without adding sales
-- [ ] Retargeting has made every platform more effective
+- [x] The new campaign is claiming orders other channels already claim
+- [ ] Retargeting has made every platform more effective at the same time
 - [ ] Your backend order system is under-counting
 - [ ] Ratios above 1.5 are normal and need no attention
 
@@ -121,9 +121,9 @@ Open each ad platform and your email tool, write down last month's claimed purch
 
 ### Q2. Platform X reports a cost per sale of $20 using a long click window plus view-through. Platform Y reports $31 using a short click-only window. What should you do before shifting budget to X?
 - [ ] Shift the budget, because $20 is lower than $31
-- [ ] Divide both figures by the over-claim ratio and compare again
+- [ ] Divide both figures by the over-claim ratio and compare them a second time
 - [ ] Turn off Platform Y for a month
-- [x] Read both platforms under the same event, click window and counting rule, with views split out
+- [x] Compare both under the same event, click window and counting rule
 
 **Why:** The gap may be produced entirely by the settings. Only a comparison on aligned rules says anything about the platforms themselves.
 

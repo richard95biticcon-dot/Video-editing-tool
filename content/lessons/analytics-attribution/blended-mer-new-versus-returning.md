@@ -70,7 +70,7 @@ Only after those three should you conclude that the market itself has become mor
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northlight Roasters sells coffee beans online, with many customers reordering every few weeks. The founder reports MER to her business partner monthly and it has been a reassuring 4.0 since spring.
+*Hypothetical business; numbers are illustrative.* Emberline Roasters sells coffee beans online, with many customers reordering every few weeks. The founder reports MER to her business partner monthly and it has been a reassuring 4.0 since spring.
 
 | | March | April | May | June |
 | --- | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ Revenue is up 10% and MER has not moved. Underneath, the store is winning 300 fe
 
 She starts with spend mix. In March, 20% of spend went to retargeting and branded search. By June it is 38%, because the main shopping campaign had no exclusion for past buyers and had learned to chase reorders. She adds a customer-list exclusion to prospecting campaigns and caps retargeting and brand at 20% of spend.
 
-She also tells her partner what to expect: blended MER may dip while the change beds in, because some reorders will no longer be recorded alongside ad spend that did not cause them. The number to watch is new customers per month.
+She also tells her partner what to expect: blended MER may dip while the change beds in, because money moved from reorder audiences to strangers brings in less revenue at first. The number to watch is new customers per month.
 
 ## Common Mistakes
 
@@ -105,17 +105,17 @@ Export last month's orders and marketing spend. Calculate blended MER, new-custo
 
 ### Q1. Over four months your blended MER holds at 3.5 while blended new-customer CAC climbs from $40 to $58. What should you look at first?
 - [ ] Whether email open rates have fallen
-- [x] The share of spend reaching existing customers through retargeting, brand search and campaigns without buyer exclusions
+- [x] The share of spend reaching existing customers
 - [ ] Whether to raise prices to protect the ratio
 - [ ] Nothing, because a steady blended MER means marketing is healthy
 
 **Why:** This is the masked-decline pattern, and drift of spend toward people who already buy from you is a common cause and the quickest one to fix.
 
 ### Q2. Why can blended MER stay flat while acquisition gets worse?
-- [ ] Ad platforms adjust their reporting to keep the ratio stable
+- [ ] Ad platforms adjust their reporting behind the scenes to keep the ratio stable
 - [ ] Marketing spend is usually understated in the calculation
 - [ ] New customers always spend less than returning ones
-- [x] Revenue from past customers grows with the customer base and is counted in the numerator regardless of this period's spend
+- [x] Repeat revenue grows with the customer base whatever this period's spend
 
 **Why:** Repeat revenue accumulates as the base grows, so it can offset a shrinking flow of new-customer revenue and leave the total ratio unchanged.
 

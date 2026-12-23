@@ -96,7 +96,7 @@ Wait until you have about 100 coded answers before comparing shares. That figure
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stillwater Kitchens remodels kitchens in one metro area. In a quarter, 120 people fill in its consultation form and 104 leave a usable answer.
+*Hypothetical business; numbers are illustrative.* Stillwater Kitchens remodels kitchens across one county. In a quarter, 120 people fill in its consultation form and 104 leave a usable answer.
 
 | Self-reported (104 answers) | Count | Share |
 | --- | --- | --- |
@@ -131,8 +131,8 @@ Add the question, worded as above, to your order confirmation page or main enqui
 ## Quiz
 
 ### Q1. Podcast sponsorships get 2 percent of click-based credit and are named by 18 percent of buyers in your survey. What is the best reading?
-- [ ] The survey is wrong, because clicks are objective
-- [x] The podcast is probably creating demand that software cannot track, and deserves a proper test before any budget cut
+- [ ] The survey is wrong, because clicks are objective and people's memories are not
+- [x] The podcast probably creates demand software cannot track; test before cutting
 - [ ] The podcast causes exactly 18 percent of sales
 - [ ] Listeners are lying to seem interesting
 
@@ -141,8 +141,8 @@ Add the question, worded as above, to your order confirmation page or main enqui
 ### Q2. Why keep "Google" or "looked online" as a separate code instead of adding it to paid or organic search?
 - [ ] Because search engines never influence buyers
 - [ ] Because it keeps the table shorter
-- [ ] Because those answers should be deleted as unusable
-- [x] Because it usually describes how the person reached you, not what made them aware of you
+- [ ] Because those answers are too vague and should be deleted as unusable
+- [x] Because it usually describes the route, not the origin
 
 **Why:** Many people search for a business after hearing about it elsewhere. Folding those answers into search would credit the route instead of the origin.
 

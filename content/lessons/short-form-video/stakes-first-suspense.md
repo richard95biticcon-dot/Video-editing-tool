@@ -76,25 +76,25 @@ Delaying a payoff is fair. Withholding it is not. Two rules keep you on the righ
 
 ## Worked Example
 
-*Hypothetical business; the figures are illustrative.* Spoke and Sprocket is a small independent bike shop. Its videos so far show a mechanic building a bike to music, ending on the finished bike. Viewers who do not already love bikes have no reason to wait for it.
+*Hypothetical business; the figures are illustrative.* Second Boot is a small computer repair shop. Its videos so far show a technician taking a laptop apart to music, ending on the machine switching on. Viewers who do not already love hardware have no reason to wait for it.
 
-The next video starts from a real customer question: can you get a reliable commuter bike for less than a new budget model?
+The next video starts from a real customer question: can a second-hand laptop be made reliable for less than a new budget model?
 
-**Stakes statement:** "This frame cost 40 pounds at a car boot sale. I have 200 pounds in total to turn it into a bike I would trust on a daily ten-mile commute, or I tell you to buy new."
+**Stakes statement:** "This laptop cost 40 pounds at a car boot sale. I have 200 pounds in total to turn it into a machine I would trust for three years of coursework, or I tell you to buy new."
 
 **Marker:** a count. A running total sits in the top corner and ticks up with each part.
 
 | Beat | On screen | Total |
 | --- | --- | --- |
-| Frame, with stakes statement | The rusty frame on the stand | 40 |
-| Used wheelset from the parts bin | Wheels trued on the stand | 95 |
-| New chain, cables and brake pads | Parts laid out, then fitted | 138 |
-| **Doubt:** the bottom bracket is seized | Mechanic shaking his head | 138 |
-| Replacement bottom bracket | Old part out, new part in | 162 |
-| Tyres and a second-hand saddle | Final assembly | 194 |
-| Test ride and verdict | Riding away, total on screen | 194 of 200 |
+| Laptop, with stakes statement | The scuffed laptop on the bench | 40 |
+| Used solid-state drive and memory | Old drive out, replacement in | 95 |
+| New charger, keyboard and hinge screws | Parts laid out, then fitted | 138 |
+| **Doubt:** unplugged, the battery dies in ten minutes | Technician shaking her head | 138 |
+| Replacement battery | Old battery out, new one in | 162 |
+| Second-hand screen panel | Final assembly | 194 |
+| Test and verdict | A full day unplugged, total on screen | 194 of 200 |
 
-The seized part is the moment the budget looks blown, and the counter is why the viewer feels it. The video ends with the verdict stated plainly, including the mechanic's honest note that his labour is not in the total.
+The dead battery is the moment the budget looks blown, and the counter is why the viewer feels it. The video ends with the verdict stated plainly, including the technician's honest note that her labour is not in the total.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Pick the next video you plan to film. Write its stakes statement using the templ
 ### Q1. A skincare founder's video shows her mixing a batch and reveals at the end that the whole batch is for one customer with a severe allergy. Retention is weak in the middle. What change follows from this lesson?
 - [ ] Shorten the mixing footage and keep the reveal at the end
 - [ ] Add faster music so the middle feels more exciting
-- [ ] Tease that there is a twist coming without saying what it is
+- [ ] Tease in the opening that there is a twist coming, without saying what the twist is
 - [x] Open by saying who the batch is for and what goes wrong if one ingredient is off
 
 **Why:** The reveal is a surprise the audience could not anticipate. Telling them the stakes first turns the ordinary mixing footage into something they watch with concern.
@@ -127,8 +127,8 @@ Pick the next video you plan to film. Write its stakes statement using the templ
 
 ### Q3. Your video promises "one shelf, 30 pounds of timber, strong enough to hold my whole record collection". You run out of filming time before the load test. What should you do?
 - [ ] Post it and tell viewers to follow for the result
-- [x] Hold the video until the load test is filmed and included
 - [ ] Post it and describe a successful test in the caption without showing it
+- [x] Hold the video until the load test is filmed and included
 - [ ] Remove the progress counter so the missing ending is less obvious
 
 **Why:** The honesty line says a payoff you delay must arrive in the same video, in full. The stakes statement promised the test, so the video is not finished without it.

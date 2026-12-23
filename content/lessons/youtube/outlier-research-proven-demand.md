@@ -32,7 +32,7 @@ Done casually, outlier hunting goes wrong in three predictable ways. Each has a 
 
 ### Fix 1: measure against the median, not the average
 
-The average is dragged upward by the very hits you are trying to detect. Take a channel whose last ten videos got 4k, 5k, 5k, 6k, 6k, 7k, 7k, 8k, 9k and 93k views. The average is 15k, which makes an 18k video look barely above normal. The median, the middle value when you sort them, is 6.5k, which shows the 18k video for what it is: nearly three times the channel's usual result.
+The average is dragged upward by the very hits you are trying to detect. Take a channel whose last ten videos got 4k, 5k, 5k, 6k, 6k, 7k, 7k, 8k, 9k and 93k views. The average is 15k, which makes a 21k video look only modestly above normal. The median, the middle value when you sort them, is 6.5k, which shows the 21k video for what it is: more than three times the channel's usual result.
 
 ```text
 Outlier multiple = video views / median views of that channel's last 10-20 long-form uploads
@@ -74,7 +74,7 @@ Channel | Video | Views | Channel median | Multiple | Date | Topic | Angle | For
 
 ## Worked Example
 
-*Hypothetical, with illustrative numbers.* Ledgerline is a bookkeeping practice for freelancers with an 800-subscriber channel of dutiful explainers. Its owner, Priya, spends an hour on outlier research.
+*Hypothetical, with illustrative numbers.* Ledgerline is a tax-return service for freelancers with an 800-subscriber channel of dutiful explainers. Its owner, Priya, spends an hour on outlier research.
 
 Her own niche gives her little: the accounting outliers are all deadline-week tax videos that every competitor has already made. So she looks at adjacent channels serving freelancers and solo workers, and finds this on a productivity channel:
 
@@ -102,13 +102,13 @@ Pick one adjacent-niche channel. In 15 minutes, find the median of its last ten 
 
 ## Quiz
 
-### Q1. A channel's last nine videos got 3k, 3k, 4k, 4k, 5k, 5k, 6k, 6k and 60k views. A newer video has 14k. Is it an outlier worth studying?
-- [ ] No, because it is only slightly above the average of about 10.7k
-- [x] Yes, because it is close to three times the median of 5k
+### Q1. A channel's last nine videos got 3k, 3k, 4k, 4k, 5k, 5k, 6k, 6k and 60k views. A newer video has 16k. Is it an outlier worth studying?
+- [ ] No, because it is not even twice the average of about 10.7k
+- [x] Yes, because it is over three times the median of 5k
 - [ ] No, because only the 60k video counts as an outlier
 - [ ] It cannot be judged without knowing the subscriber count
 
-**Why:** The 60k hit inflates the average and hides the 14k video. Against the median of 5k it is a 2.8x result, right at the level worth a closer look.
+**Why:** The 60k hit inflates the average and hides the 16k video. Against the median of 5k it is a 3.2x result, above the 3x cut-off.
 
 ### Q2. You find a 6x outlier in your own niche. You plan to cover the same topic with the same ranking format and a similar thumbnail layout, in your own words. What is the problem?
 - [ ] Nothing, since the script is original

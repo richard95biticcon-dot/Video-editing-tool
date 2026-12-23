@@ -90,9 +90,9 @@ For each attendee, count posts and replies in the four weeks before the meetup a
 
 *Hypothetical business; numbers are illustrative.* Loop and Ply is a paid online community for people who knit from independent designers' patterns. Its founder lives hours from most of her 900 members, and 34 of them list the same large city on their profiles.
 
-She asks two members there, Bea and Tomas, to host. Their round prompts: what brought you to Loop and Ply; what is on your needles now; one ask and one offer. They book a table area at a library cafe on a Wednesday from 6:30 to 8:30 pm. Eleven members reply in the thread and ten come.
+She asks two members there, Bea and Kofi, to host. Their round prompts: what brought you to Loop and Ply; what is on your needles now; one ask and one offer. They book a table area at a library cafe on a Wednesday from 6:30 to 8:30 pm. Eleven members reply in the thread and ten come.
 
-In round three, one member asks for help reading a charted pattern and another offers to walk her through it on video. Someone offers leftover yarn. At 8:15 Bea asks about a photo. Two people step out of the frame, and nobody comments on it. Tomas writes the post that night with every ask and offer listed.
+In round three, one member asks for help reading a charted pattern and another offers to walk her through it on video. Someone offers leftover yarn. At 8:15 Bea asks about a photo. Two people step out of the frame, and nobody comments on it. Kofi writes the post that night with every ask and offer listed.
 
 Four weeks on, the founder counts. The ten attendees made 31 posts and replies in the four weeks before and 58 in the four weeks after. A sample of non-attending members in other cities was roughly flat. She notes that these ten were keener than average to begin with, takes the result as encouraging, and sends the kit to members in a second city.
 
@@ -121,7 +121,7 @@ Copy the host kit into a document. Replace the three round prompts with ones tha
 - [ ] The meetup caused the whole increase
 - [x] It is an encouraging sign, though attendees were likely more engaged to start with
 - [ ] The comparison is meaningless and should be dropped
-- [ ] Meetups should now be made compulsory for new members
+- [ ] The result is strong enough that meetups should now be made compulsory for all new members
 
 **Why:** People who choose to attend differ from those who do not, so the comparison supports continuing the program without proving cause.
 

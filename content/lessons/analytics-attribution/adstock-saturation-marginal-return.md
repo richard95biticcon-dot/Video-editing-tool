@@ -64,7 +64,7 @@ Compare each channel's marginal CAC with your **allowable CAC** (the most you ca
 | Within about 10% either way | Hold |
 | Unknown (spend never varied) | Create a deliberate step up or down to learn it |
 
-One **step** is at most 15% of a channel's current budget. After each step, wait one full maturity window, recompute, and repeat. Stop when marginal CACs across channels are roughly level, or all sit near allowable. Small steps matter because your estimate is local: it describes the curve near where you have been, not far beyond it.
+One **step** is at most 15% of a channel's current budget. When money moves between two channels, size the step from the smaller budget, so neither side moves by more than 15%. After each step, wait one full maturity window, recompute, and repeat. Stop when marginal CACs across channels are roughly level, or all sit near allowable. Small steps matter because your estimate is local: it describes the curve near where you have been, not far beyond it.
 
 ## How to Apply It
 
@@ -77,21 +77,21 @@ One **step** is at most 15% of a channel's current budget. After each step, wait
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lingua Loft is an online tutoring marketplace for adult language learners. Allowable CAC for a new paying student is $120.
+*Hypothetical business; numbers are illustrative.* Gleamline books mobile car detailing online in a dozen cities. Allowable CAC for a new customer is $120.
 
 | Channel | Lower month | Higher month | Average CAC at higher level |
 | --- | --- | --- | --- |
-| Paid search | $20,000, 250 students | $26,000, 280 students | $93 |
-| Video ads | $8,000, 64 students | $11,000, 94 students | $117 |
+| Paid search | $20,000, 250 customers | $26,000, 280 customers | $93 |
+| Video ads | $8,000, 64 customers | $11,000, 94 customers | $117 |
 
 On averages, search wins easily. Now the margins:
 
-- **Paid search:** $6,000 more bought 30 more students. Marginal CAC is $200, well above $120.
-- **Video ads:** $3,000 more bought 30 more students. Marginal CAC is $100, below $120.
+- **Paid search:** $6,000 more bought 30 more customers. Marginal CAC is $200, well above $120.
+- **Video ads:** $3,000 more bought 30 more customers. Marginal CAC is $100, below $120.
 
-Search is the donor despite its better average, because its early dollars captured people already looking for tutors and the extra dollars are bidding on weaker queries. One step is 15% of $26,000, or $3,900, moved to video.
+Search is the donor despite its better average, because its early dollars captured people already looking for a detailer and the extra dollars are bidding on weaker queries. Video has the smaller budget, so one step is 15% of $11,000, or $1,650, moved from search to video.
 
-The team waits six weeks, since their data shows video-driven signups trail spend by about a month. At $14,900, video's marginal CAC has risen to $115, close to allowable, so video moves to hold. Search, now at $22,100, lost only 17 students for the $3,900 removed, a marginal CAC of about $229 on the dollars cut. One more step comes out of search and goes to a test of a third channel.
+The team waits six weeks, since their data shows video-driven bookings trail spend by about a month. At $12,650, video gained 15 customers for the extra $1,650, a marginal CAC of $110. That is within 10% of allowable, so video moves to hold. Search, now at $24,350, lost only 8 customers for the $1,650 removed, a marginal CAC of about $206 on the dollars cut. One more step comes out of search and goes to a test of a third channel.
 
 ## Common Mistakes
 
@@ -109,7 +109,7 @@ Pick your largest channel. Find its highest-spend and lowest-spend comparable mo
 
 ### Q1. Channel A has an average CAC of $60 and a marginal CAC of $180. Channel B has an average CAC of $110 and a marginal CAC of $90. Allowable CAC is $130. Where does the next budget step go?
 - [ ] To A, because its average CAC is far lower
-- [x] From A to B, because A's next dollar costs more than allowable and B's costs less
+- [x] From A to B: A's next dollar costs too much, B's does not
 - [ ] Nowhere, because both averages are under allowable
 - [ ] Out of both channels, because marginal figures are unreliable
 

@@ -116,7 +116,7 @@ For your best-selling consumable, write the unit-one line and the marginal contr
 
 ### Q1. A candle costs you $9 to make and sells for $20. An extra candle in the same box adds $1 shipping and $0.60 in fees. What is the largest discount on the second candle that still adds profit?
 - [ ] Up to $11, the gross margin
-- [ ] Up to $20, since acquisition is already paid
+- [ ] Up to $20, since acquisition and base shipping are already paid by the first candle
 - [x] Just under $9.40, its marginal contribution at full price
 - [ ] No discount is possible
 
@@ -124,7 +124,7 @@ For your best-selling consumable, write the unit-one line and the marginal contr
 
 ### Q2. A coffee roaster's bags cost $11 to produce and sell for $18. Most customers are returning buyers. Which structure fits the working rule?
 - [x] Tiered percentages, because product cost is a large share of the price
-- [ ] Buy 1 get 1 free, because free is more persuasive
+- [ ] Buy 1 get 1 free, because the word free persuades more buyers than any percentage
 - [ ] Buy 2 get 1 free on a twelve-bag minimum
 - [ ] No quantity offer of any kind
 

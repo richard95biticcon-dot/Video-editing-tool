@@ -122,15 +122,15 @@ Create your log with the six columns. Audit your last three videos against the l
 ### Q2. A video you made to practise tighter cuts gets a third of your usual views, but no pause or filler survived the edit. How should it be logged?
 - [ ] Fail, because the views dropped
 - [ ] Not logged, because it is an outlier
-- [ ] Fail, and return to the previous rung
+- [ ] Fail, and go back to the previous rung until the views recover
 - [x] Pass, because it met the check for the skill being practised
 
 **Why:** Pass or fail is judged on the yes-or-no check for the rung, which you control. Views on one video are too noisy to tell you whether the skill improved.
 
 ### Q3. One video takes you two hours. You can reliably protect five hours a week, though some weeks you manage eight. What minimum pace should you set?
-- [x] Two videos a week
 - [ ] Four videos a week
 - [ ] One video a day
+- [x] Two videos a week
 - [ ] Three videos a week
 
 **Why:** Five reliable hours divided by two hours each is 2.5, rounded down to two. The floor is set from the hours you can protect every week, not from your best weeks.

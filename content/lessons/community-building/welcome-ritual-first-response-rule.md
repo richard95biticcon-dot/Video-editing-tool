@@ -115,9 +115,9 @@ Pull up your last ten first posts. For each, note the hours until the first repl
 ## Quiz
 
 ### Q1. Your in-window rate is 98 percent, but the member-answered rate is 12 percent. What does this tell you?
-- [ ] The system is working and needs no change
+- [ ] The system is working, since nearly every newcomer is answered on time
 - [ ] The response window is too short
-- [x] The rule is being kept, but it depends almost entirely on the host
+- [x] The rule is kept, but almost entirely by the host
 - [ ] Newcomers are posting poor introductions
 
 **Why:** The promise is being met, but by one person. That will not survive growth or a week away, so the crew, its kit or its size needs attention.
@@ -125,8 +125,8 @@ Pull up your last ten first posts. For each, note the hours until the first repl
 ### Q2. A new member posts: "Hi, I'm Tolu, I make leather goods. Happy to be here!" What is the best response from a crew member?
 - [ ] "Welcome, Tolu! Great to have you."
 - [ ] Leave it, because there is no question to answer
-- [ ] Send a private message with links to the ten most useful resources
-- [x] Welcome him, ask what he is stuck on right now, and mention a member who also works in leather
+- [ ] Send a private message with links to the ten most useful resources so he can get started on his own
+- [x] Welcome him, ask what he is stuck on, and mention a member who also works in leather
 
 **Why:** When the introduction lacks an ask, the reply should draw one out and create a link to another member. A bare greeting or a pile of links gives him no exchange to continue.
 

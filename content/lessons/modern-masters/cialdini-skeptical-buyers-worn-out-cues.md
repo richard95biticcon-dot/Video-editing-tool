@@ -60,8 +60,8 @@ Keep the specific version only if it beats the control with your own buyers. If 
 ## How to Apply It
 
 1. **List every cue** on one page or sequence: counts, ratings, logos, timers, badges, expert mentions.
-2. **Score each** 0-2 for specific and 0-2 for checkable.
-3. **Delete anything untrue** outright. Scoring is for honest cues only.
+2. **Delete anything untrue** outright. Scoring is for honest cues only.
+3. **Score each remaining cue** 0-2 for specific and 0-2 for checkable.
 4. **Rewrite the low scorers** by asking: who exactly, what result, over what period, and where could someone confirm it?
 5. **Write the one-line hypothesis** for your biggest rewrite.
 6. **Test one change at a time** against the current version on the step where the cue sits.
@@ -69,26 +69,26 @@ Keep the specific version only if it beats the control with your own buyers. If 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Slotwise sells appointment-scheduling software to physiotherapy clinics for $149 a month. The pricing page converts 2.1 percent of visitors into free trials, and the sales lead keeps hearing "every tool says the same thing".
+*Hypothetical business; numbers are illustrative.* Forkwell Training runs forklift and warehouse-safety courses for logistics firms at $149 a trainee. The pricing page converts 2.1 percent of visitors into quote requests, and the sales lead keeps hearing "every provider says the same thing".
 
 The cue inventory and scores:
 
 | Cue | Specific | Checkable | Total |
 | --- | --- | --- | --- |
-| "Trusted by hundreds of clinics" | 0 | 0 | 0 |
+| "Trusted by hundreds of warehouses" | 0 | 0 | 0 |
 | Five unattributed star quotes | 0 | 0 | 0 |
 | "Offer ends soon" banner (it never ends) | — | — | Untrue: deleted |
-| "Recommended by clinic owners" | 0 | 0 | 0 |
+| "Recommended by warehouse managers" | 0 | 0 | 0 |
 
 Rewrites:
 
-- "Trusted by hundreds" becomes "312 physiotherapy clinics booked appointments through Slotwise last month", with the figure pulled from the product database and dated. Score 4.
-- The anonymous quotes become two named clinic owners, each with clinic name, town, number of practitioners and one measured result: "No-shows fell from 11 a week to 4 in our first quarter". Each links to the clinic's public profile and has agreed to take calls from prospects. Score 4.
-- "Recommended by clinic owners" becomes the product's rating on an independent review site, with the number of reviews. Score 4.
+- "Trusted by hundreds" becomes "312 operators from 41 warehouses completed a Forkwell course last quarter", with the figure taken from booking records and dated. That is specific 2 but checkable only 1, so Forkwell adds a public list of the warehouses that agreed to be named. Score 4.
+- The anonymous quotes become two named warehouse managers, each with company name, town, number of operators trained and one measured result: "All 14 of our new starters passed the practical assessment first time". Each links to the company's public profile and has agreed to take calls from prospects. Score 4.
+- "Recommended by warehouse managers" becomes the company's rating on an independent review site, with the number of reviews. Score 4.
 
-Hypothesis: for owners of two-to-six-practitioner clinics on the pricing page, replacing generic popularity claims with named, checkable clinic results will raise trial starts because their doubt is whether it works for a clinic their size.
+The biggest rewrite is tested first, on its own. Hypothesis: for operations managers at warehouses with 20 to 60 staff on the pricing page, replacing the anonymous star quotes with named, checkable warehouse results will raise quote requests because their doubt is whether the training holds up on a site like theirs.
 
-Slotwise splits pricing-page traffic for five weeks. The team also tracks how many prospects mention a named clinic on sales calls, a sign the evidence is being read and believed.
+Forkwell splits pricing-page traffic between the two versions for five weeks; the other two rewrites wait for their own tests. The team also tracks how many prospects mention a named warehouse on sales calls, a sign the evidence is being read and believed.
 
 ## Common Mistakes
 
@@ -121,9 +121,9 @@ Take the most-viewed proof element on your site, such as a customer count or a t
 **Why:** Effects vary by context and some findings have been hard to reproduce, so a study justifies a test rather than a prediction. The scarcity must also be true.
 
 ### Q3. In a test, the page with a generic "bestseller" badge performs the same as the page with no badge. What should you conclude?
-- [x] The badge is doing nothing for these buyers and can be removed or replaced with specific evidence
+- [x] The badge does nothing for these buyers; remove or replace it
 - [ ] The test must be broken, because badges always work
-- [ ] The badge should be made bigger and tested again indefinitely
+- [ ] The badge should be made bigger and re-tested until it finally shows a lift
 - [ ] Social proof does not exist as a principle
 
 **Why:** A cue that cannot beat its own absence is decoration in your market. The result says nothing about the principle in general, only about this worn-out expression of it.

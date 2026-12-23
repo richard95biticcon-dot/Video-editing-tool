@@ -80,7 +80,7 @@ The freelance editor's first cut applies a style borrowed from entertainment cha
 
 The 72 go. Then the script is checked for sag points. Minutes four to six are one person explaining waste tracking to camera. Two pattern changes are written in and shot: at 4:20 the presenter walks into a real walk-in fridge and weighs a tray of trimmed vegetables, and at 5:40 the screen shows a live count being entered. The reveal of the true food-cost figure at 8:10 gets two seconds of silence, tagged E.
 
-The final cut has 71 events, each tagged. On-screen figures are enlarged after the television check.
+The final cut has 71 events, each tagged: the 68 that survived, the two pattern changes and the silence. On-screen figures are enlarged after the television check.
 
 ## Common Mistakes
 
@@ -106,7 +106,7 @@ Take two minutes from the middle of your most recent video. List every edit even
 
 ### Q2. Your editor adds a two-second pause with no music just before the before-and-after reveal. How should it be tagged?
 - [ ] No tag; pauses are dead time and should be removed
-- [x] E, because the silence builds the anticipation the moment calls for
+- [x] E, because the silence builds anticipation
 - [ ] U, because it explains the result
 - [ ] R, because every pause is a rhythm event
 

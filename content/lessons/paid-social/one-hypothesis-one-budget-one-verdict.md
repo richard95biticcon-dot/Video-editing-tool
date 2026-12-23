@@ -55,7 +55,7 @@ If it loses, we will:  [next action]
 Learning (filled in after): one sentence about the customer, not the ad.
 ```
 
-A hypothesis has a "because". "Video B will do better" cannot teach you anything; "because buyers worry about mess, showing cleanup will beat showing taste" can.
+A hypothesis has a "because". "Video B will do better" cannot teach you anything; "because buyers fear a smelly kitchen, showing the sealed lid will beat showing the finished compost" can.
 
 ### 2. Force a fair comparison
 
@@ -78,19 +78,19 @@ The second setup is less pure, because the same person can see both ads, but eac
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow & Bone sells long-lasting dog chews online. Target cost per first purchase is $30. The owner's best ad shows a dog happily chewing. Reviews keep mentioning something else: no smell and no crumbs on the sofa.
+*Hypothetical business; numbers are illustrative.* Peelwick sells a countertop compost bin online. Target cost per first purchase is $30. The owner's best ad shows finished compost going onto a garden bed. Reviews keep mentioning something else: no smell and no fruit flies in the kitchen.
 
 The card reads:
 
-- **Hypothesis:** Because owners avoid chews that stink and stain, a video opening on a clean sofa after an hour of chewing will beat the "happy dog" control on cost per purchase.
+- **Hypothesis:** Because buyers expect a kitchen bin of scraps to smell and draw flies, a video opening on the lid being lifted after a week of scraps, with no reaction from the person lifting it, will beat the "garden bed" control on cost per purchase.
 - **Variable:** The first five seconds and the opening line. Same offer, same ending, same page.
 - **Deciding metric:** Cost per purchase.
 - **Budget:** $240 per ad (eight times target), in two ad sets at $30 a day each.
 - **Keep if:** eight or more purchases at $30 or less. **Kill if:** $90 spent with no purchase, or the full budget spent with CPA above $45.
 - **End date:** day 8.
-- **If it wins:** brief three more "no mess" ads. **If it loses:** test durability as the next angle.
+- **If it wins:** brief three more "no smell" ads. **If it loses:** test ease of emptying as the next angle.
 
-On day 8 the new ad has 10 purchases at $24; the control has 7 at about $34. Verdict: keep. Learning: for this audience, what the chew spares the owner is a stronger reason than what it gives the dog.
+On day 8 the new ad has 10 purchases at $24; the control has 7 at about $34. Verdict: keep. Learning: for this audience, what the bin spares the kitchen is a stronger reason than what it gives the garden.
 
 ## Common Mistakes
 

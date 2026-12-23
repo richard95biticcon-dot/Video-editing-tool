@@ -74,17 +74,17 @@ One caution: this assumes you pay for ads in the month you run them and that CAC
 
 1. **Pick an acquisition month at least 90 days old** and count the new customers acquired in it.
 2. **Total their gross profit** at 30, 60 and 90 days, after all variable costs, and divide each by the customers acquired.
-3. **Get fully loaded CAC** for the same month.
+3. **Get fully loaded CAC** (ad spend plus fees, team time and acquisition discounts) for the same month.
 4. **Calculate payback days** with the formula, and compare 30-day gross profit with CAC to see how far you are from client-financed.
 5. **Calculate tied-up cash per monthly customer**, then the trough at your current and planned intake.
 6. **Apply the ceiling rule** and write down the maximum monthly intake your cash supports.
-7. **Repeat for each new monthly cohort.** Lengthening payback is an early warning that arrives well before profit figures show a problem.
+7. **Repeat for each new cohort,** meaning each month's group of new customers. Lengthening payback is an early warning that arrives well before profit figures show a problem.
 
 ## Worked Example
 
 *Hypothetical business; numbers are illustrative.* Harbor Hound delivers fresh dog food on subscription. The founder, Marcus, wants to grow from 400 to 800 new customers a month over six months, about 12% a month. Fully loaded CAC is $90.
 
-His June cohort shows this gross profit per customer acquired:
+His June cohort, everyone acquired that month, shows this gross profit per customer acquired:
 
 | Checkpoint | Cumulative gross profit | Still owed against $90 CAC |
 | --- | --- | --- |
@@ -128,8 +128,8 @@ Pull the list of customers you acquired three or four months ago. Write down how
 ### Q2. A profitable subscription business doubles its monthly customer intake and finds its bank balance falling. Unit economics have not changed. What is the most likely explanation?
 - [ ] The customers have become unprofitable
 - [ ] Gross margin must have dropped
-- [ ] The ad platform is over-reporting conversions
-- [x] More customers are in the unrecovered part of their payback period, so more cash is tied up
+- [ ] The ad platform is over-reporting conversions, so fewer customers were won than the reports show
+- [x] More customers are still repaying their acquisition cost, so more cash is tied up
 
 **Why:** Each new customer is cash out now and gross profit back later. Doubling intake roughly doubles the outstanding balance even when every customer eventually repays.
 

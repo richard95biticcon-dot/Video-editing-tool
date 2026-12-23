@@ -40,7 +40,7 @@ Ogilvy's story appeal explains why a device gets noticed. Romaniuk's measures te
 
 ### 2. Write the personality brief
 
-This format is my extension, not Ogilvy's or Romaniuk's.
+This format is this lesson's extension, not Ogilvy's or Romaniuk's.
 
 ```
 PERSONALITY BRIEF: [brand]
@@ -86,15 +86,15 @@ Then run a rough recognition check: show the device with the brand name removed 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spokesmith is a mobile bicycle repair service that fixes bikes at customers' homes and offices.
+*Hypothetical business; numbers are illustrative.* Lastwell is a mail-in shoe repair workshop that resoles and restores worn boots and shoes.
 
 **Traits.** Exacting, which means naming every part replaced, never means jargon. Unhurried, which means showing the work at real speed, never means slow to reply. Dry, which means one understated line, never means jokes at a customer's expense.
 
-**Device.** The mechanics already tie a handwritten orange tag to the handlebar listing what was done. It is ownable, true, works on video and on paper, and raises a small question: what did they find on this one? Rule: the tag is the first thing visible in every ad. The bike, place and handwriting change. The colour and tag shape do not.
+**Device.** The cobblers already tie a handwritten orange tag through the top eyelet listing what was done. It is ownable, true, works on video and on paper, and raises a small question: what did they find on this one? Rule: the tag is the first thing visible in every ad. The shoe, setting and handwriting change. The colour and tag shape do not.
 
-**Never.** Countdown discounts, stock photos of cyclists, shaming a neglected bike.
+**Never.** Countdown discounts, stock photos of shoes, shaming a neglected pair.
 
-**Audit.** Twelve ads ran last quarter. The tag appears in 4, a device share of 33 percent: several images. Trait scores total 17, an average of 1.4. Three ads break the never-list, two flash sales and one stock photo. In the recognition check, 3 of 10 customers name Spokesmith from a photo of a blank orange tag, 1 names a rival shop and 6 cannot say.
+**Audit.** Twelve ads ran last quarter. The tag appears in 4, a device share of 33 percent: several images. Trait scores total 17, an average of 1.4. Three ads break the never-list, two flash sales and one stock photo. In the recognition check, 3 of 10 customers name Lastwell from a photo of a blank orange tag, 1 names a rival repairer and 6 cannot say.
 
 **Targets.** The tag opens at least 10 of the next 12 ads (83 percent), trait average of 2 or higher, zero violations, and the recognition check repeated in two quarters.
 
@@ -111,13 +111,13 @@ Open your last ten ads or posts side by side. On paper, list anything that appea
 
 ## Quiz
 
-### Q1. Your audit shows the device in 9 of 12 ads, a trait average of 1.2 and no never-list violations. What should you fix first?
+### Q1. Your audit shows the device in 10 of 12 ads, a trait average of 1.2 and no never-list violations. What should you fix first?
 - [ ] Replace the device, since it is not doing its job
-- [x] Sharpen the traits or brief the creators on them, because the ads carry the device but not the personality
+- [x] Sharpen the traits and brief whoever makes the ads on them
 - [ ] Add a second device to strengthen recognition
-- [ ] Nothing, since the device share is above the drifting range
+- [ ] Nothing, since a device share above 80 percent means one image
 
-**Why:** Device share of 75 percent is near healthy, but a trait average below 2 says the personality is vague or ignored. The device ties ads together; the traits decide what they add up to.
+**Why:** A device share of 83 percent reads as one image, but a trait average below 2 says the personality is vague or ignored. The device ties ads together; the traits decide what they add up to.
 
 ### Q2. In a recognition check, most customers recognise your teal-and-white colour scheme, but half attribute it to your largest competitor. How should you read this?
 - [ ] The asset is strong because recognition is high

@@ -55,7 +55,7 @@ Calculate your figure relative to the middle value of the similar-size group. Th
 | Within about 15% either way | In line with your size | Put growth money into acquisition; keep retention at maintenance level |
 | 15-25% below | Unclear | Hold budget, re-measure next quarter, read the last 30 complaints |
 | More than 25% below | Likely defect | Find and fix the product or experience fault before buying more customers |
-| More than 25% above | Possible niche | Ask whether narrow distribution or a narrow audience is capping your buyer count |
+| More than 15% above | Possible niche | Ask whether narrow distribution or a narrow audience is capping your buyer count |
 
 ### Step three: retire targets that defy the pattern
 
@@ -77,13 +77,13 @@ If yes: replace it with (a) a buyer-count target and (b) a "stay in band" loyalt
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Saltmarsh Skincare sells direct to about 9,000 customers a year. Its twelve-month repeat rate is 24 percent. The category leader is reported at roughly 38 percent, and the team has set a goal of 40 percent by year-end with a points scheme and a subscription push.
+*Hypothetical business; numbers are illustrative.* Saltmarsh Shaving sells razors, creams and oils direct to about 9,000 customers a year. Its twelve-month repeat rate is 24 percent. The category leader is reported at roughly 38 percent, and the team has set a goal of 40 percent by year-end with a points scheme and a subscription push.
 
 The marketing lead asks four brands of similar size in a founders' group for the same metric. They report 21, 23, 26 and 27 percent. The middle value is 24.5 percent, so Saltmarsh sits about 2 percent below its peers: firmly in line. The gap to the leader is a size effect.
 
 The 40 percent goal fails the target test, since it asks a small brand to out-retain a competitor many times larger. It is replaced with two lines: grow annual buyers from 9,000 to 11,500, and keep repeat rate between 21 and 28 percent.
 
-The same rule is then run inside the range. Three lines repeat at 24 to 27 percent. The retinol serum repeats at 11 percent, more than half below its siblings. Reviews show the pump clogs after a few weeks. That is a real defect, and it gets fixed before the serum is featured in any acquisition campaign.
+The same rule is then run inside the range. Three lines repeat at 24 to 27 percent. The beard oil repeats at 11 percent, more than half below its siblings. Reviews show the pump clogs after a few weeks. That is a real defect, and it gets fixed before the oil is featured in any acquisition campaign.
 
 ## Common Mistakes
 
@@ -110,7 +110,7 @@ Write your loyalty metric and its exact definition at the top of a page. Below i
 ### Q2. One of your four product lines repeats at 9 percent while the others repeat at 22 to 25 percent. What does the rule suggest?
 - [x] Investigate a product or experience defect in that line before promoting it
 - [ ] Increase advertising on the weak line to raise its repeat rate
-- [ ] Ignore it, because double jeopardy explains all low loyalty
+- [ ] Ignore it, because double jeopardy explains all low loyalty figures, including this one
 - [ ] Raise the price of the weak line
 
 **Why:** A figure far below comparable lines is a deviation that size does not explain, which points to a fault worth fixing first.

@@ -122,7 +122,7 @@ Copy the decision table into a document. For each row, write your own community'
 ### Q3. A long-standing, well-liked member often recommends a tool and earns a commission on sign-ups, which they have never mentioned. What is the right response?
 - [ ] Nothing, because their recommendations are sincere
 - [x] Ask them to state the affiliate relationship in each recommendation, and to edit recent ones
-- [ ] Ban affiliate links across the community
+- [ ] Ban affiliate links across the community, since a hidden commission shows they cannot be trusted
 - [ ] Remove their past posts without comment
 
 **Why:** The recommendation can stay; what members are owed is the knowledge that the recommender benefits. Disclosure applies regardless of status or sincerity.

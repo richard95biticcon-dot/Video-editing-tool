@@ -115,7 +115,7 @@ Take your most recent campaign and fill in the four-bucket table from your calen
 ## Quiz
 
 ### Q1. A campaign for a well-written offer flopped. The audit shows 70 percent of the hours went to creative, and the audience was picked by job title. What should happen first?
-- [ ] Rewrite the headline with a stronger promise
+- [ ] Rewrite the headline with a stronger promise and test it against the old one on the same list
 - [ ] Add a larger discount to the offer
 - [x] Find evidence that a reachable group already spends money on the problem
 - [ ] Commission new design for the landing page
@@ -124,7 +124,7 @@ Take your most recent campaign and fill in the four-bucket table from your calen
 
 ### Q2. You find a clearly hungry market, and eight competitors are already making your exact promise to it. What does the pre-flight check require?
 - [x] Narrow to a segment or name a difference a buyer can verify before writing
-- [ ] Abandon the market, because competition proves it is exhausted
+- [ ] Abandon the market, because eight competitors prove it is exhausted and nothing is left to win
 - [ ] Proceed, because hunger is the only thing that matters
 - [ ] Outspend the competitors with the same promise
 

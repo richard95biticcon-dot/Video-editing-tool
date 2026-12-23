@@ -38,7 +38,7 @@ The definition has a blind spot: it does not say what "spent" includes. In pract
 | **2. Paid-loaded CAC** | Tier 1 plus agency or freelancer fees, creative production, and tools used for acquisition | Comparing **channels with each other**, and deciding whether an agency or tool pays for itself |
 | **3. Fully loaded CAC** | Tier 2 plus salaries and commissions for the time spent acquiring customers, and acquisition discounts or free trials | **Business-viability** decisions: pricing, payback, whether you can afford to grow, anything you compare with customer value |
 
-The rule in one line: **the wider the decision, the more costs go in.** A tier 1 number must never be set against lifetime value, because that comparison silently treats your team and your discounts as free.
+The rule in one line: **the wider the decision, the more costs go in.** A tier 1 number must never be set against lifetime value (what a customer is worth over their whole time with you), because that comparison silently treats your team and your discounts as free.
 
 One note on discounts. An introductory discount is money you gave up to win the customer. Count it in tier 3 **or** deduct it from that customer's first-period gross profit. Never both, and never neither.
 
@@ -61,9 +61,9 @@ Customers: first-time members only
 ## How to Apply It
 
 1. **Pick one closed period** old enough that its leads have had time to convert.
-2. **Count new customers** from your order or CRM records for leads from that period. Remove anyone with an earlier purchase.
+2. **Count new customers** from your order records or CRM (customer relationship management system) for leads from that period. Remove anyone with an earlier purchase.
 3. **List costs in three blocks**: media; then agency, freelancer, creative and tools; then people time, commissions and acquisition discounts.
-4. **Estimate people time honestly.** Multiply hours spent on acquisition by a loaded hourly cost. An approximate figure is better than leaving the line out.
+4. **Estimate people time honestly.** Multiply hours spent on acquisition by a loaded hourly cost (wage plus payroll taxes and benefits). An approximate figure is better than leaving the line out.
 5. **Divide each running total** by the same customer count to get tiers 1, 2 and 3.
 6. **Record all three with the label**, and write next to each recurring decision which tier it uses.
 
@@ -71,7 +71,7 @@ Customers: first-time members only
 
 *Hypothetical business; numbers are illustrative.* Northbank Reformer is a Pilates studio that sells a three-class intro pack and then a monthly membership. The owner, Priya, wants February's CAC.
 
-The ad platform reports 41 conversions for February. Priya instead traces February's trial bookings through to the end of March: 38 became members. Six of those had been members before. **New customers: 32.**
+The ad platform reports 41 conversions (the actions it counts as results) for February. Priya instead traces February's trial bookings through to the end of March: 38 became members. Six of those had been members before. **New customers: 32.**
 
 | Cost block | Items | Amount | Running total | CAC |
 | --- | --- | --- | --- | --- |
@@ -102,10 +102,10 @@ Take last full month's records and build the three-row table above: media, then 
 ## Quiz
 
 ### Q1. You are deciding whether your subscription price leaves enough room to keep acquiring customers profitably. Which CAC should you use?
-- [ ] Media-only, because it is the most precise number
+- [ ] Media-only, because it is the most precise number and comes straight from the platform
 - [ ] Paid-loaded, because salaries are a fixed cost
 - [ ] Whichever is lowest, to give the plan the best chance
-- [x] Fully loaded, because the decision is about whether the business works with every acquisition cost included
+- [x] Fully loaded, because viability needs every acquisition cost
 
 **Why:** Viability decisions compare what a customer costs with what a customer is worth, so team time, commissions and acquisition discounts all belong in the figure.
 
@@ -118,7 +118,7 @@ Take last full month's records and build the three-row table above: media, then 
 **Why:** CAC counts new customers only. $6,000 divided by 90 is $66.67; salaries are not part of the media-only tier.
 
 ### Q3. Your buyers typically take about a month from first inquiry to purchase, and you doubled ad spend in April. If you divide April spend by April's new customers, what happens?
-- [x] CAC looks worse than it is, because April's customers were mostly produced by March's smaller spend
+- [x] CAC looks worse than it is, because April's customers came mostly from March's spend
 - [ ] CAC looks better than it is, because more ads always mean more same-month customers
 - [ ] Nothing changes, because the two errors cancel out
 - [ ] CAC becomes fully loaded automatically

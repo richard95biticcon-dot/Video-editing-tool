@@ -79,19 +79,19 @@ If both answers are high, the product is a doorway. It brings in good customers 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ridgeline Cycle Supply sells 46 bike accessories. Median contribution margin is $11 per unit and median 90-day sell-through is 45 percent.
+*Hypothetical business; numbers are illustrative.* Highmoor Camp Supply sells 46 camping accessories. Median contribution margin is $11 per unit and median 90-day sell-through is 45 percent.
 
 | Product | Margin per unit | Sell-through | First pass |
 | --- | --- | --- | --- |
-| Rechargeable light set | $19 | 78% | Feature |
-| Inner tubes | $4 | 85% | Keep |
-| Leather bar tape | $17 | 12% | Fix |
-| Frame-mount pump | $6 | 15% | Cut |
-| Puncture repair kit | $3 | 22% | Cut |
+| Rechargeable lantern | $19 | 78% | Feature |
+| Tent pegs | $4 | 85% | Keep |
+| Titanium cook pot | $17 | 12% | Fix |
+| Folding trowel | $6 | 15% | Cut |
+| Tent repair kit | $3 | 22% | Cut |
 
-The entry-point check changes one answer. Sixty-two percent of repair kit orders are first orders, and 41 percent of those customers buy again within 90 days against a store average of 24 percent. The kit is a doorway, so it moves to Keep and goes into a bundle with the light set.
+The entry-point check changes one answer. Sixty-two percent of repair kit orders are first orders, and 41 percent of those customers buy again within 90 days against a store average of 24 percent. The kit is a doorway, so it moves to Keep and goes into a bundle with the lantern.
 
-The pump shows nothing similar. Across the whole catalog, nine products end up in Cut with $7,400 of stock at cost. The owner stops reordering them, offers three as add-ons at checkout, and marks the rest down after 30 days. The bar tape gets new close-up photos and a place in the "Upgrade your cockpit" collection for a 30-day trial.
+The trowel shows nothing similar. Across the whole catalog, nine products end up in Cut with $7,400 of stock at cost. The owner stops reordering them, offers three as add-ons at checkout, and marks the rest down after 30 days. The cook pot gets new close-up photos and a place in the "Camp kitchen" collection for a 30-day trial.
 
 ## Common Mistakes
 
@@ -117,7 +117,7 @@ Export 90 days of product sales into a spreadsheet. Add columns for margin per u
 
 ### Q2. A low-margin, slow-selling item is on your Cut list, but most of its orders are first orders and those customers reorder more than average. What is the right call?
 - [x] Reclassify it as Keep and judge it by the customers it brings in
-- [ ] Cut it anyway, because the grid says so
+- [ ] Cut it anyway, because the grid says so and exceptions defeat the purpose of a rule
 - [ ] Double its price to move it into the high-margin row
 - [ ] Hide it from new visitors and show it only to past buyers
 
@@ -125,8 +125,8 @@ Export 90 days of product sales into a spreadsheet. Add columns for margin per u
 
 ### Q3. Why does the long tail argument fit a small inventory-holding store poorly?
 - [ ] Niche products never sell online
-- [ ] Shoppers dislike large catalogs
-- [x] Each extra product ties up cash and attention, a cost that sellers of digital goods barely face
+- [ ] Shoppers dislike large catalogs and leave when offered too many options
+- [x] Each extra product ties up cash and attention
 - [ ] Marketplaces forbid large assortments
 
 **Why:** The long tail depends on near-zero cost per added item. A store that buys and holds stock pays for every product it adds.

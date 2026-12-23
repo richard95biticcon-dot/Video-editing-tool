@@ -68,7 +68,7 @@ The spread is a floor on your uncertainty, not the whole of it. All three models
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernway Outfitters sells camping gear online. Last month it had 400 tracked orders at an average of $120, and its break-even return on ad spend is 1.6.
+*Hypothetical business; numbers are illustrative.* Ridgeline Outfitters sells camping gear online. Last month it had 400 tracked orders at an average of $120, and its break-even return on ad spend is 1.6.
 
 | Channel | Last click | First click | Linear | Low to high | Spread | Ranks |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -105,14 +105,14 @@ Export last month's conversions by channel under last click and first click (add
 ### Q1. A channel earns a return of 2.4 under first click and 1.1 under last click. Your break-even is 1.5. What should you do?
 - [ ] Use the average of 1.75 and increase the budget
 - [ ] Trust last click because it is the more conservative model
-- [x] Hold the budget steady and plan an experiment on that channel
+- [x] Hold the budget and plan an experiment on that channel
 - [ ] Switch your reporting to first click permanently
 
 **Why:** The range straddles break-even, so the choice of model is deciding the outcome. Only a test can say which side of break-even the channel is really on.
 
 ### Q2. All three models give a channel almost identical credit and the same rank. What have you learned?
-- [x] The result does not depend on the credit rule, though the channel's true incremental effect is still unproven
-- [ ] The channel is definitely causing those sales
+- [x] The result does not depend on the credit rule; causation is still unproven
+- [ ] The channel is definitely causing those sales, since three independent methods agree
 - [ ] The tracking for that channel must be broken
 - [ ] The channel should be excluded from future comparisons
 

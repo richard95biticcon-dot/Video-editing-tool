@@ -119,14 +119,14 @@ Open one unedited or already-posted video. Run the muted, friend and question pa
 - [x] Keep the steps chronological and show the finished automation briefly at the start
 - [ ] Open halfway through at the most complicated step
 - [ ] Start with the last step and work backwards
-- [ ] Shuffle the steps so the most visual ones come first
+- [ ] Shuffle the steps so the most visual ones come first and the dull settings screens come last
 
 **Why:** The follow-along rule applies: viewers who will perform the steps need them in order. A short look at the result first is the only borrowing that does not confuse them.
 
 ### Q3. You have chosen a peak, but the context line keeps growing to three or four sentences before the video makes sense. What does that tell you?
-- [ ] The video needs a longer introduction before the peak
+- [ ] The video needs a longer spoken introduction placed before the peak begins
 - [ ] Context lines should be removed entirely
 - [ ] The process section should be cut to make room
-- [x] The peak depends on too much background, so a different moment should open the video
+- [x] The peak depends on too much background, so open on a different moment
 
 **Why:** The context line has one job and one line. If a stranger needs a paragraph to understand the opening moment, it is the wrong moment to lead with.

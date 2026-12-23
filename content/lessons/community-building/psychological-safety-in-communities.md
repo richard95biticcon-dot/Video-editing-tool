@@ -77,7 +77,7 @@ There is no universal target; compare against your own previous count. As a work
 
 ## Worked Example
 
-*Hypothetical community; numbers are illustrative.* Second Shooter Society is a membership for 420 wedding photographers. The host, Mateus, counts the last 50 posts: 31 are portfolio highlights or booking celebrations, 12 are his own announcements, and 7 are questions. Candor share is 14 percent, and four of the seven questions are about equipment, the safest topic there is.
+*Hypothetical community; numbers are illustrative.* Second Shooter Society is a membership for 460 wedding photographers. The host, Mateus, counts the last 50 posts: 31 are portfolio highlights or booking celebrations, 12 are his own announcements, and 7 are questions. Candor share is 14 percent, and four of the seven questions are about equipment, the safest topic there is.
 
 He knows from private messages that members are struggling with enquiries that go silent after the price is sent. Nobody posts about it because it means admitting the calendar is empty, in front of photographers who work the same region.
 
@@ -95,7 +95,7 @@ He adds a "Stuck" tag with the template and states the question-first norm. Over
 
 ## Action Step
 
-Sort your community's last 50 top-level posts into candid and presentational, calculate the candor share, and write down the number along with how many different members wrote the candid ones. Then draft your own stuck post using the five-line format and schedule it for tomorrow.
+Sort your community's last 50 top-level posts into candid and presentational, calculate the candor share, and write down the number along with how many different members wrote the candid ones. Then draft your own stuck post using the stuck format and schedule it for tomorrow.
 
 ## Quiz
 
@@ -108,7 +108,7 @@ Sort your community's last 50 top-level posts into candid and presentational, ca
 **Why:** The host-first practice works by modelling the risk members are being asked to take, which is admitting something unresolved.
 
 ### Q2. Your candor share rises from 15 to 35 percent, but nearly all the candid posts come from the same six founding members. What does this tell you?
-- [ ] The problem is solved, since the share doubled
+- [ ] The problem is solved, since the share more than doubled
 - [ ] Candor share is not a useful measure
 - [ ] The founding members should be asked to post less
 - [x] Safety exists inside a small group, and newer members still need a lower-cost way to take a first risk
@@ -116,7 +116,7 @@ Sort your community's last 50 top-level posts into candid and presentational, ca
 **Why:** The share must be read alongside the number of different authors. A clique that feels safe can hide a wider membership that does not.
 
 ### Q3. A member posts a stuck entry about losing a client. Which first reply best supports the norm?
-- [ ] "Here are five things you should have done differently."
+- [ ] "Here are the five things you should have done differently, starting with how you took the client on."
 - [ ] "This happens to everyone, don't worry about it."
 - [x] "What reason did the client give, and had anything changed in the weeks before?"
 - [ ] "You should read the retention guide in the library."

@@ -73,15 +73,15 @@ A test win is a result under test conditions: small budget, short period, someti
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Sunridge Solar installs home solar systems in one metropolitan area and optimizes for booked site surveys. It spends $6,000 a month and gets about 22 bookings a week at a $65 target.
+*Hypothetical business; numbers are illustrative.* Clutchway is a driving school in one metropolitan area and optimizes for booked first lessons. It spends $6,000 a month and gets about 22 bookings a week at a $65 target.
 
 The freelancer managing the account had built a testing campaign with six ad sets at $15 a day each. None reached more than two bookings a week, and the main campaign slipped below its learning threshold. Nothing could be judged.
 
 With 22 weekly conversions, the account belongs in the first row. The rebuild:
 
 - Testing campaign switched off. Two test ad sets added inside the main campaign, one new ad in each, each with a minimum spend of $30 a day (15% of the $200 daily budget), due to be removed after 14 days.
-- New ad 1, a homeowner walking through her actual electricity bill, reaches 8 bookings for $416 by day 14, a $52 cost per booking. New ad 2 spends $195, three times target, with no bookings and is killed.
-- Graduation: the winning post is added to the main ad set using the existing post, so its 40-odd comments from neighbours come with it. Nothing is paused. Both test ad sets are removed.
+- New ad 1, an instructor talking a nervous learner through her first roundabout, reaches 8 bookings for $416 by day 14, a $52 cost per booking. New ad 2 spends $195, three times target, with no bookings and is killed.
+- Graduation: the winning post is added to the main ad set using the existing post, so its 40-odd comments from former pupils come with it. Nothing is paused. Both test ad sets are removed.
 - After a week it takes 31% of campaign spend and campaign cost per booking moves from $66 to $61. True winner.
 
 ## Common Mistakes

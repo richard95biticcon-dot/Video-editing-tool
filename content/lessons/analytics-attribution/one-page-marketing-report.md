@@ -129,7 +129,7 @@ Open your most recent report. Copy out every sentence that contains "because", "
 - [ ] Present it confidently so leadership does not hesitate
 - [ ] Remove the grades from this report
 - [ ] Wait a year for more data before reporting anything
-- [x] Recommend a smaller reversible move or the test that would upgrade the evidence
+- [x] Recommend a smaller, reversible move or a test
 
 **Why:** A recommendation may be no bolder than its weakest supporting grade. Attributed and guessed evidence supports a small, reversible step or a test, not a large commitment.
 

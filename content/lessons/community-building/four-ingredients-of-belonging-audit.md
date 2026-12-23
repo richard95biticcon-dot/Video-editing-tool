@@ -84,7 +84,7 @@ If two elements tie, start with membership or needs. People who are unsure they 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Clinic Circle is a membership for independent physiotherapy clinic owners: 95 members at $59 a month, with a monthly expert session and a discussion forum. Renewals are slipping, and the host, Marcus, assumes members want more expert sessions.
+*Hypothetical business; numbers are illustrative.* Dual Control is a membership for owners of independent driving schools: 95 members at $59 a month, with a monthly expert session and a discussion forum. Renewals are slipping, and the host, Marcus, assumes members want more expert sessions.
 
 He sends the audit. Thirty-one members reply. The averages:
 
@@ -95,7 +95,7 @@ He sends the audit. Thirty-one members reply. The averages:
 | Connection | 3.2 |
 | Influence | 2.1 |
 
-Influence is the bottleneck. The open answers explain it: several members had asked for sessions on hiring and on insurer paperwork, and the calendar carried on with topics Marcus had picked months earlier.
+Influence is the bottleneck. The open answers explain it: several members had asked for sessions on hiring instructors and on insurer paperwork, and the calendar carried on with topics Marcus had picked months earlier.
 
 Marcus skips the extra sessions and posts a vote with four candidate topics for the next quarter, all taken from member requests. Sixty-two members vote, twice the number who answered the survey. Hiring wins. He announces the result, names the members who suggested it, and asks two owners who have recently hired to co-lead the session.
 
@@ -117,7 +117,7 @@ Do a 15-minute read-through. Open the last month of posts in your community and 
 ### Q1. A community scores 4.4 on needs, 4.0 on membership, 3.9 on influence and 2.3 on shared emotional connection. What should the host do first?
 - [ ] Add a second weekly training, since needs is what members value most
 - [ ] Run a member vote on the next topic
-- [x] Run a shared, time-limited experience such as a short challenge and retell it afterwards
+- [x] Run a short shared challenge and retell it afterwards
 - [ ] Tighten the entry criteria
 
 **Why:** Connection is the bottleneck, and its paired fix is a shared experience. Training and votes act on elements that already score well.

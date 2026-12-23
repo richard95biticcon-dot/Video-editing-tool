@@ -71,7 +71,7 @@ Saturation is a supply problem, so the fix is more supply or a new reason to act
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kiln Street Pottery runs two studios in one mid-sized city and advertises a two-session taster course to people within eight kilometres of either studio. Cost per taster sale has gone from $38 to $57 over five weeks. The manager has already commissioned two new videos, and they launched poorly.
+*Hypothetical business; numbers are illustrative.* Lindenhall Dance runs two partner-dance studios in one mid-sized city and advertises a two-session taster course to people within eight kilometres of either studio. Cost per taster sale has gone from $38 to $57 over five weeks. The manager has already commissioned two new videos, and they launched poorly.
 
 The readings:
 

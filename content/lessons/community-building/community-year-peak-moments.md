@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Members do not remember your calendar. They remember a handful of moments from it. A year of forty identical weekly calls leaves a thinner memory than a year with a handful of occasions that were plainly different from the rest, so plan the few high points first and fit the routine around them.
+Members do not remember your calendar. They remember a handful of moments from it. A year of forty identical weekly calls leaves a thinner memory than a year with a few occasions that were plainly different from the rest, so plan the few high points first and fit the routine around them.
 
 ## The Baseline
 
@@ -88,7 +88,7 @@ Her calendar:
 - **Early July peak:** a three-week "run it anyway" streak challenge in teams of four, ending before the late-July dip.
 - **Late November peak:** a year-in-miles showcase where each member posts their first logged run beside their longest. Insight and pride.
 - **February peak:** a goal-setting evening in small groups for the season ahead.
-- **Milestones:** first 10-mile run (a personal message from Oksana naming the run), day 100 of membership (timed ahead of the month-four dip, with a note showing their mileage since day one), race day, and a one-year note sent three weeks before renewal.
+- **Milestones:** first 10-mile run (a personal message from Oksana naming the run), day 75 of membership (timed ahead of the month-four dip, with a note showing their mileage since day one), race day, and a one-year note sent three weeks before renewal.
 
 To pay for it she drops six of the twelve guest talks, which had the lowest attendance. She will compare July, December and month-four activity with the previous year's figures.
 
@@ -124,7 +124,7 @@ Draw a twelve-box grid, one box per month. Shade the two months where activity w
 
 ### Q3. A planned quarterly peak is a guest lecture on the usual call day in the usual format. How would you strengthen it?
 - [x] Change the setting and add a paired activity so it carries elevation and connection
-- [ ] Extend the lecture by thirty minutes
+- [ ] Extend the lecture by thirty minutes and send the recording to everyone who could not attend
 - [ ] Promote it with more reminder emails
 - [ ] Hold two of them in the same month
 

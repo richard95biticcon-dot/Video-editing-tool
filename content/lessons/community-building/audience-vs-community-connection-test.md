@@ -107,17 +107,17 @@ Open your main space and tally the last 50 interactions into the two piles. Writ
 
 ### Q1. A paid group has 2,000 members and dozens of comments a day, nearly all of them replies to the founder's daily post. What does the test say?
 - [ ] It is a community, because the comment volume is high
-- [x] It is an audience, because the activity runs between members and the host rather than between members
+- [x] It is an audience, because the activity runs through the host
 - [ ] It is a community, because the members are paying
-- [ ] It cannot be judged without knowing the retention rate
+- [ ] It cannot be judged until you know the retention rate and how long members stay
 
 **Why:** The test looks at the direction of interactions. Volume and payment say nothing about whether members are connected to each other.
 
 ### Q2. Your ratio is 14%. A member posts a question you could answer in one line. What is the best first move?
-- [ ] Answer it immediately so the member feels looked after
+- [ ] Answer it immediately and in full, so the member feels looked after and sees you are responsive
 - [ ] Leave it unanswered so that members learn to step in
 - [ ] Open a new help channel for questions like it
-- [x] Reply by naming a member with relevant experience and inviting them to answer, then add your view later
+- [x] Name a member with relevant experience and invite them to answer first
 
 **Why:** Reply-first hosting keeps the member acknowledged while routing the exchange to another member, which is the interaction the ratio needs.
 

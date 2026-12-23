@@ -106,9 +106,9 @@ Three ideas go through the filter.
 | --- | --- | --- | --- | --- |
 | "Outer Knee Pain: Run or Rest? A 2-Minute Self-Test" | Yes | Yes | Yes, gives a decision the forum cannot | Accept |
 | "A Day in the Life of a Physiotherapist" | No | No | No | Reject |
-| "The Anatomy of the Knee Explained" | No | Yes | No | Reject as is |
+| "The Anatomy of the Knee Explained" | No | Yes | No | Reject |
 
-The anatomy idea is reworked into "Why Your Knee Hurts Downhill but Not Uphill", which now does the job. The clinic also notes that the Done field means videos should close with a clear next-run instruction, with the reminder that a video is general education and not a diagnosis.
+The anatomy idea fails two checks, so it goes. Its subject does suggest a different idea, "Why Your Knee Hurts Downhill but Not Uphill", which is run through the filter as a new idea and passes all three checks. The clinic also notes that the Done field means videos should close with a clear next-run instruction, with the reminder that a video is general education and not a diagnosis.
 
 ## Common Mistakes
 
@@ -133,10 +133,10 @@ Open the comments on the largest video in your niche. Copy five lines that revea
 **Why:** A job states a situation, the progress wanted and what it makes possible. The other options are demographics, interests or viewing habits.
 
 ### Q2. An idea passes the job check and the follows check but offers nothing a viewer could see that beats the alternatives. What does the filter tell you to do?
-- [ ] Reject it outright
-- [x] Rework the angle so it visibly beats one alternative, then check again
-- [ ] Accept it, since two of three is a majority
-- [ ] Change the profile so the idea fits
+- [ ] Reject it outright, since an idea with no visible advantage cannot earn the click
+- [x] Rework the angle, then run the three checks again
+- [ ] Accept it, since passing two of the three checks is a majority
+- [ ] Change the Instead field of the profile so the idea fits
 
 **Why:** One failed check means rework, not rejection. The idea serves the right viewer and needs a clearer advantage over what they would otherwise watch.
 

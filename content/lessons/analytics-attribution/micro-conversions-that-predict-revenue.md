@@ -43,7 +43,7 @@ Downstream purchase rate = people who did the action and bought within the windo
 Value per action         = downstream purchase rate x gross profit per purchase
 ```
 
-Use a window that fits your sales cycle: 30 days for a low-priced product, 90 or more for a considered purchase. Use gross profit, not revenue, so the value is money you keep.
+Use a window that fits your sales cycle: 30 days for a low-priced product, 90 or more for a considered purchase. Use gross profit (revenue minus the direct costs of delivering the sale), not revenue, so the value is money you keep.
 
 ### The keep-or-cut rule
 
@@ -72,23 +72,23 @@ One honest limit: a high purchase rate shows that the action marks out likely bu
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroot sells inventory software to plant nurseries. A new customer brings about $1,500 of gross profit in the first year. Its ads are set to maximize guide downloads, which cost $6 each, and sales have not followed. The marketing lead, Okonkwo, investigates.
+*Hypothetical business; numbers are illustrative.* Wrenfield Rings makes engagement rings to order and sells them online. Each sale brings about $1,500 of gross profit. Its ads are set to maximize guide downloads, which cost $6 each, and sales have not followed. The marketing lead, Okonkwo, investigates.
 
 He pulls 90 days of data. In that period 30,000 people visited and 120 became customers, a baseline rate of 0.4 percent.
 
 | Action | People | Bought | Rate | Lift vs 0.4% | Value per action |
 | --- | --- | --- | --- | --- | --- |
-| Started free trial | 400 | 72 | 18% | 45x | $270 |
-| Watched half of demo video | 900 | 54 | 6% | 15x | $90 |
+| Booked a design consultation | 400 | 72 | 18% | 45x | $270 |
+| Watched half of the workshop video | 900 | 54 | 6% | 15x | $90 |
 | Viewed pricing page | 2,600 | 104 | 4% | 10x | $60 |
-| Downloaded care-calendar guide | 1,500 | 9 | 0.6% | 1.5x | $9 |
+| Downloaded ring-size guide | 1,500 | 9 | 0.6% | 1.5x | $9 |
 | Joined newsletter | 800 | 4 | 0.5% | 1.25x | $7.50 |
 
-Trial starts, demo views and pricing views pass lift and volume. The guide and the newsletter fail both.
+Consultations, video views and pricing views pass lift and volume. The guide and the newsletter fail both.
 
-Then the paid-traffic cut. Among the 1,100 guide downloads that came from ads, 2 bought: under 0.2 percent, worth less than $3 each against a $6 cost. Many downloaders turn out to be home gardeners, not nursery owners. Trial starts from ads convert at 15 percent, close to the overall 18 percent, so that signal holds.
+Then the paid-traffic cut. Among the 1,100 guide downloads that came from ads, 2 bought: under 0.2 percent, worth less than $3 each against a $6 cost. Many downloaders turn out to want a ring size for some other purchase, not a made-to-order ring. Consultations booked from ads convert at 15 percent, close to the overall 18 percent, so that signal holds.
 
-Okonkwo switches the campaign goal to trial starts with a value of $270, keeps demo views as a secondary event at $90, and leaves the guide on the site as a free resource with no value attached. Cost per conversion in the ad account rises sharply, which is expected: he is now buying a far scarcer action.
+Okonkwo switches the campaign goal to consultation bookings with a value of $270, keeps video views as a secondary event at $90, and leaves the guide on the site as a free resource with no value attached. Cost per conversion in the ad account rises sharply, which is expected: he is now buying a far scarcer action.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ Choose the one micro-conversion your ads or reports lean on most. Export everyon
 
 ### Q1. A gym's ads are optimized for "class timetable viewed", which costs very little per event. Timetable viewers join at 1.1 percent against a baseline of 0.9 percent. What does the keep-or-cut rule say?
 - [ ] Keep it, because the cost per event is low
-- [x] Cut it as an optimization event, because its purchase rate is barely above baseline
+- [x] Cut it as an optimization event; the lift is far too small
 - [ ] Keep it, because any lift above baseline is a valid signal
 - [ ] Raise its assigned value so the platform finds better people
 
@@ -115,7 +115,7 @@ Choose the one micro-conversion your ads or reports lean on most. Export everyon
 - [ ] The overall rate is the true one, so value every request at 20 percent
 - [ ] Quote requests should no longer be tracked at all
 - [ ] The ad platform's reporting must be broken
-- [x] The signal weakens when the action is bought, so value paid requests at their own rate and review targeting
+- [x] Value paid requests at their own rate and review the targeting
 
 **Why:** The paid-traffic test exists to catch this. Ads are producing form fills from people unlike your organic requesters, so the overall rate overstates what a paid request is worth.
 

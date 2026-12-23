@@ -82,13 +82,13 @@ Track it by month. If the share is flat or falling while wins inside are plentif
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Crumb Circle is a paid membership for people running licensed home bakeries. It has 140 members, and nearly all growth comes from the founder's own posts.
+*Hypothetical business; numbers are illustrative.* Kiln Share is a paid membership for studio potters who sell their own work. It has 170 members, and nearly all growth comes from the founder's own posts.
 
-Members regularly post wins in the community: a first wholesale account, a repriced menu that finally covers ingredient costs. None of it leaves the room. The founder sets up the loop.
+Members regularly post wins in the community: a first stockist, a repriced range that finally covers clay and firing costs. None of it leaves the room. The founder sets up the loop.
 
 - **Win and artifact:** a monthly "Pricing Teardown" in which a member shares their old and new price sheet. The teardown is tidied into a one-page before-and-after.
 - **Consent:** the founder messages the member with the exact page and asks whether they want it shared, under which name, and with which numbers hidden. Two of the first six decline, and nothing happens to them.
-- **Share:** four members post their page on their own accounts. The footer reads: "Worked out in Crumb Circle's monthly pricing teardown."
+- **Share:** four members post their page on their own accounts. The footer reads: "Worked out in Kiln Share's monthly pricing teardown."
 - **Measure:** the join form asks what made them decide. Before the loop, 3 of 25 new members named a member or a member's work, a share of 12 percent. Three months later it is 11 of 28, about 39 percent.
 
 The founder also sees that most of those eleven mention a price sheet, so the next artifact format follows the same pattern for packaging costs.
@@ -108,7 +108,7 @@ Find the best member win from the last 60 days. Draft the three-line version of 
 ## Quiz
 
 ### Q1. A member posts a strong result in your private space. You want to use it in a public post tomorrow. What comes first?
-- [ ] Post it with the name removed, since anonymous use needs no permission
+- [ ] Post it with the name and any identifying details removed, since anonymous use needs no permission
 - [x] Send the member the exact text and credit you plan to use and wait for a written yes
 - [ ] Post it and tag the member so they can object if they mind
 - [ ] Offer the member a free month in exchange for a more enthusiastic version

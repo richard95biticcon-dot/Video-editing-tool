@@ -68,33 +68,34 @@ A script can pass the audit on paper and still stall when spoken. Read it aloud 
 
 ## Worked Example
 
-*Hypothetical business; the details are illustrative.* Fernwick Plant Studio, a houseplant shop, drafts a video on why monstera leaves turn yellow. The first draft, tagged:
+*Hypothetical business; the details are illustrative.* Millrace Motors, a small independent garage, drafts a video on checking tyre pressure. The first draft, tagged:
 
 ```text
-1. Hey everyone, it's Dara from Fernwick.            X  throat-clearing
-2. Today I want to talk about yellow leaves.         X  the on-screen title says it
-3. Monsteras are tropical plants from rainforests.   N  explanation before stakes
-4. So they like humidity and indirect light.         N
-5. A lot of people ask us about yellowing.           X
-6. Usually it's overwatering.                        N
-7. Overwatering is the most common cause.            X  repeats line 6
-8. Push a finger into the soil to check.             N
-9. If it's damp two knuckles down, don't water.      N
-10. Hope that helps, see you next time.              X
+1. Hey everyone, it's Imran from Millrace.             X  throat-clearing
+2. Today I want to talk about tyre pressure.          X  the on-screen title says it
+3. Tyres lose a little air over time.                 N  explanation before stakes
+4. So you need to top them up now and then.           N
+5. A lot of customers ask us about this.              X
+6. The number on the tyre is the wrong one to use.    N
+7. Most people pump to the wrong number.              X  repeats line 6
+8. The right one is on a sticker inside the door.     N
+9. Measure when the tyres are cold.                   N
+10. Hope that helps, see you next time.               X
 ```
 
 Five of ten lines are X, and there is not a single Q. The rewrite:
 
 ```text
-1. Yellow leaves on a monstera usually mean you are being too kind to it.   Q
-2. The cause is in the pot, not on the leaf.                                Q
-3. It is overwatering: roots sitting in wet soil cannot take in air.        P, N
-4. But there is a five-second way to know before you pour.                  Q
-5. Push a finger in to the second knuckle.                                  N
-6. Damp at that depth means wait. Dry means water.                          P
+1. The pressure printed on your tyre is not the one to pump it to.          Q
+2. That number is the most the tyre can take, not what your car needs.      N
+3. The right figure is already on your car.                                 Q
+4. Open the driver's door: it is on a sticker in the frame, or in the       P
+   handbook.
+5. But one condition decides whether your reading means anything.           Q
+6. Measure before you drive, while the tyres are cold.                      P
 ```
 
-Read aloud, the first draft runs about 27 seconds and the rewrite about 19. The timing pass flags one stretch: lines 5 and 6 take roughly six seconds over the same static shot. Dara covers them with a close-up of a finger going into the soil, so the picture changes while the instruction lands.
+Read aloud, the first draft runs about 27 seconds and the rewrite about 19. The timing pass flags one stretch: lines 5 and 6 take roughly six seconds over the same static shot. Imran covers them with a close-up of a gauge going onto the valve, so the picture changes while the instruction lands.
 
 ## Common Mistakes
 
@@ -111,8 +112,8 @@ Take the script or transcript of your most recent video. Put one sentence per li
 
 ### Q1. Your script contains the line "This next part is something a lot of people get wrong." How should the audit treat it?
 - [ ] Cut it, because it adds no information
-- [x] Keep it as a Q only if a later line clearly pays it off with the specific mistake
 - [ ] Keep it, because it adds energy to the delivery
+- [x] Keep it as a Q only if a later line pays it off
 - [ ] Move it to the first line, since questions belong at the start
 
 **Why:** The line raises a question, which is a legitimate job, but only when a matching payoff follows. Without one it is an unpaid promise and should go.
@@ -126,8 +127,8 @@ Take the script or transcript of your most recent video. Put one sentence per li
 **Why:** The paper audit checks what each line does, not how long it takes to say. The timing pass finds stretches that stall when spoken.
 
 ### Q3. A draft opens with two sentences of background on how a product is made, then says the mistake that ruins it for most buyers. What is the best fix?
-- [x] Move the line about the mistake above the background, then keep only the background the fix depends on
-- [ ] Delete all the background, because context is always an X
+- [x] Move the mistake line above the background, then trim the background
+- [ ] Delete all the background, because context before the stakes is always an X
 - [ ] Leave the order and speak the background faster
 - [ ] Add a greeting before the background so the viewer settles in
 

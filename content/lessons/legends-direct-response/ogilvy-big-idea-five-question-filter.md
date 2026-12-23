@@ -44,7 +44,7 @@ The list has three problems when you use it as a working tool.
 
 ### The filter
 
-Score each line 0 to 3. Lines 1 and 5 replace gut feeling and the thirty-year test.
+Score each line 0 to 3. The table gives the two anchors; use 1 and 2 for the ground between them. On the stretch test, 8 to 13 executions is a 1 and 14 to 19 is a 2. Lines 1 and 5 replace gut feeling and the thirty-year test.
 
 | # | Criterion | How to score it | 0 | 3 |
 | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Total out of 15.
 
 Any 0 on Unique or Fits the strategy  -> DROP (no other score rescues it)
 12-15 with no line below 2            -> GO: build the campaign
-8-11, or one line at 1                -> IMPROVE: rework the lowest line once, rescore
+8-11, or 12+ with any line below 2    -> IMPROVE: rework the lowest line once, rescore
 7 or below                            -> DROP: return to the fact bank
 ```
 
@@ -126,7 +126,7 @@ Take the concept behind your current or next campaign. Write it in one sentence,
 
 ### Q3. You run the pre-test before deciding what counts as a pass. The concept is slightly ahead of the control on 30 clicks per version. What is the sound conclusion?
 - [x] The result is inconclusive; set a threshold and minimum sample, then test again
-- [ ] The concept passed, since it was ahead
+- [ ] The concept passed, since it was ahead of the control when you looked
 - [ ] The concept failed, since the lead was small
 - [ ] Pre-tests are unreliable and gut reaction should decide
 

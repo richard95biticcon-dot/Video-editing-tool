@@ -124,7 +124,7 @@ Copy the brief template into a document and fill it in for a decision you are fa
 
 **Why:** A suggestion phrased as a question skips the step where the group establishes what the problem is, so it belongs in the advice round.
 
-### Q2. Two applicants for the same pod run wedding photography businesses in the same town. Both are at a similar stage. What do you do?
+### Q2. Two applicants for the same pod run bookkeeping practices in the same town. Both are at a similar stage. What do you do?
 - [ ] Put them together because they understand each other's market
 - [x] Place them in different pods
 - [ ] Put them together but ask them not to share numbers

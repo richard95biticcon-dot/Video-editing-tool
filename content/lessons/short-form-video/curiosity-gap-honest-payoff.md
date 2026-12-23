@@ -60,7 +60,7 @@ A hook that passes all three is curiosity. A hook that fails any one is clickbai
 
 ### Signals that a hook over-promised
 
-- **A steep early drop** in the retention graph, just after the opening: people arrived for one thing and saw another coming.
+- **A steep early drop** in the retention graph (the analytics chart showing what share of viewers is still watching at each second), just after the opening: people arrived for one thing and saw another coming.
 - **Comments asking for the answer**: "so what was it?" means the gap never closed.
 - **Comments that give the answer in one line** for other viewers: the payoff was too small for the wait.
 
@@ -77,24 +77,24 @@ When you see these, fix the hook or the payoff. Do not add more delay.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Lead is a one-person dog training business selling a six-week group class. The trainer wants a video on why dogs obey at home and ignore commands outdoors.
+*Hypothetical business; numbers are illustrative.* Brightpane is a two-person window cleaning business that sells a monthly round to households. The owner wants a video on why windows that looked spotless show streaks an hour later.
 
-Her payoff: dogs do not automatically carry a skill from one place to another, so "sit" has to be re-taught at rising levels of distraction: hallway, garden, quiet street, then park.
+Her payoff: on glass in direct sun the cleaning solution dries before it can be wiped away, and what it leaves behind is the streak. So clean each side of the house while it is in shade, and dry each pane before moving to the next.
 
-Her first hook: "The one thing ruining your dog's training." There is no context. The viewer cannot tell whether this concerns food, leads, timing or anything else, so there is no specific hole.
+Her first hook: "The one thing ruining your windows." There is no context. The viewer cannot tell whether this concerns the cleaner, the cloth, the water or anything else, so there is no specific hole.
 
 Using the template:
 
-- **Context:** your dog sits perfectly in the kitchen and ignores you at the park.
-- **Missing piece:** the cause is not stubbornness, and it is one step most owners skip.
+- **Context:** you clean your windows, they look perfect, and the streaks are back when the sun comes round.
+- **Missing piece:** the cause is not the product, and it is one choice made before the cloth touches the glass.
 
-Hook: "Your dog sits perfectly in the kitchen and ignores you at the park. That is not stubbornness. It is one skipped step."
+Hook: "You clean your windows, they look perfect, and the streaks are back by lunchtime. It is not your cleaner. It is one choice you made before you started."
 
-Planted question: what is the skipped step?
+Planted question: what is the choice?
 
-Payoff-match: **Present**, the step is named at second nine. **Complete**, she lists the four locations in order and says to move on only after five clean repetitions in a row. **Proportionate**, the hook said "one skipped step", and that is what she delivers. An earlier draft said "the secret trainers will not tell you", which fails proportionate; the step is standard practice, so she cut it.
+Payoff-match: **Present**, the choice is named at second nine: when you clean. **Complete**, she shows how to follow the shade round the house and says to dry each pane before starting the next. **Proportionate**, the hook said "one choice", and that is what she delivers. An earlier draft said "the secret window cleaners will not tell you", which fails proportionate; working in the shade is standard practice, so she cut it.
 
-After posting, the comments are owners describing their own dogs, and nobody asks what the step was. The gap closed.
+After posting, the comments are people naming which of their windows catch the sun, and nobody asks what the choice was. The gap closed.
 
 ## Common Mistakes
 
@@ -118,9 +118,9 @@ Pick the next video on your list. Write its payoff in two sentences, then fill i
 
 **Why:** It starts from an experience the viewer can recognise and points at one specific missing piece. The others hide the subject, so there is no hole for curiosity to form around.
 
-### Q2. Your hook is "The pricing mistake that quietly costs freelancers the most." The video explains the mistake clearly, then says the fix is in your paid guide. Which check fails?
+### Q2. Your hook is "The pricing mistake that quietly costs freelancers the most, and how to fix it." The video explains the mistake clearly, then says the fix is in your paid guide. Which check fails?
 - [x] Complete, because the viewer cannot act without something outside the video
-- [ ] Proportionate, because the wording is too dramatic
+- [ ] Proportionate, because the wording of the hook is too dramatic for a video about pricing
 - [ ] None, because the mistake itself was named
 - [ ] Present, because the mistake was never identified
 
@@ -130,6 +130,6 @@ Pick the next video on your list. Write its payoff in two sentences, then fill i
 - [ ] Hold the answer back longer so people must keep watching
 - [ ] Turn comments off on future videos
 - [ ] Add louder music to the opening
-- [x] Bring the hook's language down to the true size of the answer, or deepen the answer
+- [x] Scale the hook's wording to the true size of the answer
 
 **Why:** Both signals say the wait was larger than the reward. Matching the promise to the payoff fixes the cause; more delay makes it worse.

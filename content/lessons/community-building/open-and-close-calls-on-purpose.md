@@ -60,7 +60,7 @@ Three rules make it work.
 
 **2. Latecomers join a call that is already moving.** Paste the purpose line and the current prompt in the chat for them. Do not restart.
 
-**3. The closing round feeds a thread.** A next action is one sentence in the form "By [day], I will [visible thing]." Within an hour of the call, post a thread listing every action. Members reply "done" under their own line. Open the next call by reading out the count.
+**3. The closing round feeds a thread.** A next action is one sentence in the form "By [day], I will [visible thing]." Whatever the round format, every member also types their action in the chat, so you leave with the full list. Within an hour of the call, post a thread listing every action. Members reply "done" under their own line. Open the next call by reading out the count.
 
 That last step gives you a number: **action completion rate** = actions marked done divided by actions stated. If it is low, the actions are too big or the closing round is rushed. Shrink the ask before you blame the members.
 
@@ -76,15 +76,15 @@ That last step gives you a number: **action completion rate** = actions marked d
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rooted Tables is a paid membership for small market gardeners who sell weekly vegetable boxes. The host, Dara, runs a Tuesday evening call with about 18 growers. Until now she started six minutes late, read out supplier discounts, taught for 45 minutes and ended with "that is time, thanks all."
+*Hypothetical business; numbers are illustrative.* Lead and Collar is a paid membership for independent dog walkers who sell monthly walking packages. The host, Dara, runs a Tuesday evening call with about 18 walkers. Until now she started six minutes late, read out supplier discounts, taught for 45 minutes and ended with "that is time, thanks all."
 
-Her new opening, said at 7:00 exactly: "This is the room for growers who sell direct, and tonight we fix one thing about your box renewal message." Prompt: "In one line, what did your last renewal reminder say?" With 18 people she uses pairs for three minutes, then asks two growers to read theirs aloud.
+Her new opening, said at 7:00 exactly: "This is the room for walkers who run their own client list, and tonight we fix one thing about your package renewal message." Prompt: "In one line, what did your last renewal reminder say?" With 18 people she uses pairs for three minutes, then asks two walkers to read theirs aloud.
 
 Supplier discounts move to 7:30, three minutes, pasted in chat.
 
-At 7:52 her alarm goes. Closing prompt: "By Friday, I will..." Each grower types one line and sends on her count. Examples: "By Friday, I will send the new reminder to my 40 lapsed box customers." Her last line: "Eighteen of you rewrote a renewal message tonight. See you in the thread."
+At 7:52 her alarm goes. Closing prompt: "By Friday, I will..." Each walker says theirs to a partner, then types the line in chat. One example: "By Friday, I will send the new reminder to my six lapsed clients." Her last line: "Eighteen of you rewrote a renewal message tonight. See you in the thread."
 
-She posts the 16 actions she collected. By the next Tuesday, 9 are marked done, a completion rate of 56 percent. She opens the next call with that number and asks one grower what happened when she sent hers. The following week she asks for smaller actions and watches whether the rate moves.
+She posts the 16 actions she collected. By the next Tuesday, 9 are marked done, a completion rate of 56 percent. She opens the next call with that number and asks one walker what happened when she sent hers. The following week she asks for smaller actions and watches whether the rate moves.
 
 ## Common Mistakes
 

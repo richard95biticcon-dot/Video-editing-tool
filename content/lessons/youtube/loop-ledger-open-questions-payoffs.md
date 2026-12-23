@@ -89,7 +89,7 @@ The revised ledger:
 
 Each section loop now opens before the previous one closes.
 
-The honesty test catches one row. The original script held the tool list back until minute six "to build suspense", but nothing depended on the wait, so it now pays off by 3:10. The regret loop passes, because the regret only becomes clear during the build.
+The honesty test catches one row. The first draft of the revision held the tool list back until minute six "to build suspense", but nothing depended on the wait, so it now pays off by 3:10. The regret loop passes, because the regret only becomes clear during the build.
 
 ## Common Mistakes
 
@@ -122,9 +122,9 @@ Take the script or transcript of one video and build its loop ledger with the si
 **Why:** A payoff withheld only to hold viewers fails the honesty test. Pay it off where it fits and build the remaining stretch on a real question.
 
 ### Q3. After publishing, retention falls sharply straight after the reveal of your main test result at 9:00, with four minutes of video left. What does the ledger most likely show?
-- [x] No other loop was open at 9:00, so the reveal felt like the end of the video
-- [ ] The intro was too long
-- [ ] The thumbnail was misleading
-- [ ] The video had too many small loops in the first minute
+- [x] No other loop was still open at 9:00
+- [ ] The intro ran long, so viewers were worn out by nine minutes
+- [ ] The thumbnail promised more than the test could deliver
+- [ ] Too many small loops were opened in the first minute
 
-**Why:** A drop immediately after a payoff means that payoff closed the last open question. Open a new loop before the reveal, or end the video there.
+**Why:** A drop immediately after a payoff means that payoff closed the last open question, so the reveal felt like the end of the video. Open a new loop before the reveal, or end the video there.

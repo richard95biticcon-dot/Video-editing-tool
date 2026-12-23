@@ -87,7 +87,7 @@ Changes made:
 - **Homepage first screen:** four age tiles, a "New this month" row, and the stacker with its price.
 - **Product pages:** a breadcrumb reading "Toys / Ages 1-2", a single line saying what Fernhollow makes, and a row titled "More for ages 1-2".
 
-On the retest the gift buyer reaches a suitable toy in two taps. Over the next four weeks the share of homepage sessions reaching a product page moves from 41 percent to 58 percent, and second-page views from product-page entrances rise from 18 percent to 27 percent.
+On the retest a new gift buyer reaches a suitable toy in two taps. Over the next four weeks the share of homepage sessions reaching a product page moves from 41 percent to 58 percent, and second-page views from product-page entrances rise from 18 percent to 27 percent.
 
 ## Common Mistakes
 
@@ -104,8 +104,8 @@ Open your landing-page report and write down your top five entrance pages with t
 
 ### Q1. Your report shows 65 percent of sessions begin on product pages from ads. Where should you spend effort explaining who you are?
 - [ ] On a longer homepage hero section
-- [x] On the product pages themselves, with a breadcrumb, a one-line store description and a route to alternatives
-- [ ] In a pop-up that sends visitors to the homepage first
+- [x] On the product pages themselves, where those visitors land
+- [ ] In a pop-up on product pages that sends ad visitors to the homepage before they can browse
 - [ ] Nowhere, because ad visitors already know the brand
 
 **Why:** For those visitors the product page is the entrance, so the orientation has to happen there rather than on a page they never see.
@@ -119,9 +119,9 @@ Open your landing-page report and write down your top five entrance pages with t
 **Why:** Buyers shop by need, use or recipient. Internal range names force them to learn your catalog before they can find anything.
 
 ### Q3. Most of your homepage visitors are returning customers. Which first screen serves them best?
-- [x] Category shortcuts, what is new and a quick route to reorder
 - [ ] A full-screen lifestyle image with the brand slogan
 - [ ] A long founder letter explaining the company's values
-- [ ] A sign-up pop-up offering a first-order discount
+- [x] Category shortcuts, what is new and a quick route to reorder
+- [ ] A sign-up pop-up offering a first-order discount in exchange for an email address
 
 **Why:** Returning visitors already know the brand and want to get to products quickly, so shelves and shortcuts beat a poster.

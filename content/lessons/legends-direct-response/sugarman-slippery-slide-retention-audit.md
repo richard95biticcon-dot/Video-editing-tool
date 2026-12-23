@@ -74,19 +74,19 @@ Fix the earliest steep drop only, then measure a similar number of visitors or v
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alderbrook Hearing is an independent hearing clinic. Its page offering a free hearing check had 2,000 visitors last month and 44 bookings, a rate of 2.2%.
+*Hypothetical business; numbers are illustrative.* Wrenfield Dog Training runs group classes and one-to-one sessions. Its page offering a free behaviour assessment had 2,000 visitors last month and 44 bookings, a rate of 2.2%.
 
 | Section | Reached by | Lost inside this section |
 | --- | --- | --- |
 | 1. Headline and opening | 2,000 | 440 of 2,000 = 22.0% |
-| 2. Why hearing fades | 1,560 | 160 of 1,560 = 10.3% |
-| 3. Our technology | 1,400 | 640 of 1,400 = 45.7% |
-| 4. Meet the audiologist | 760 | 60 of 760 = 7.9% |
+| 2. Why dogs pull | 1,560 | 160 of 1,560 = 10.3% |
+| 3. Our method | 1,400 | 640 of 1,400 = 45.7% |
+| 4. Meet the trainer | 760 | 60 of 760 = 7.9% |
 | 5. Booking form | 700 | n/a |
 
-The four losses in order are 7.9%, 10.3%, 22.0% and 45.7%. The median is the midpoint of the middle two, about 16.2%, so the threshold is about 32.3%. Only section 3 crosses it.
+The four losses in order are 7.9%, 10.3%, 22.0% and 45.7%. The median is the midpoint of the middle two, about 16.1%, so the threshold is about 32.3%. Only section 3 crosses it.
 
-Section 3 is 600 words on chip processing speeds and microphone arrays. The table points to a seller-centred block. The owner cuts it to 120 words on what the wearer notices, moves the specifications behind a link, and ends the section with a seed of curiosity: the part most people do not expect is what happens in the first ten minutes of the check.
+Section 3 is 600 words of learning-theory terms and the trainers' certifications. The table points to a seller-centred block. The owner cuts it to 120 words on what a dog's owner will notice on walks, moves the theory behind a link, and ends the section with a seed of curiosity: the part most people do not expect is what happens in the first ten minutes of the assessment.
 
 Over the next 2,000 visitors, 1,120 reach section 4, 1,010 reach the form and 62 book, a rate of 3.1%. This is a before-and-after comparison, not a split test, so a seasonal shift could explain part of it. The retention numbers at section 3 are the more trustworthy evidence, because that is the only thing that changed.
 

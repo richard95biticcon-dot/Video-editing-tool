@@ -79,7 +79,7 @@ Adding "up to" in front of the old number is not shrinking. A smaller claim that
 
 *Hypothetical business; numbers are illustrative.* Halden Solar installs rooftop solar panels for homeowners. Its page leads with "Cut your electricity bill by 70%."
 
-The owner inventories the proof. There are 38 customers with a full year of bills before and after installation. Their median bill reduction is 46%; five of the 38 reached 70% or more. A handful of systems report production to a monitoring service the company does not control. Reviews sit on an independent platform: 4.8 from 112 reviewers.
+The owner inventories the proof. There are 38 customers with a full year of bills before and after installation. Their median bill reduction is 46%; five of the 38 reached 70% or more. Twelve systems report production to a monitoring service the company does not control. Reviews sit on an independent platform: 4.8 from 112 reviewers.
 
 | Claim | Size | Best proof held | Same screen? | Verdict |
 | --- | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ Open your main sales page and copy its three biggest claims into the audit templ
 
 ### Q1. A language app's page says learners become conversational in 30 days. The only support is eight enthusiastic quotations with first names. The team has usage data showing that learners who completed 20 lessons could hold a five-minute scripted conversation in an assessed call. What is the best move?
 - [ ] Add more quotations to strengthen the claim
-- [ ] Keep the claim and add a money-back guarantee
+- [ ] Keep the 30-day claim and add a money-back guarantee to carry the buyer's risk
 - [ ] Change the claim to say up to 30 days
 - [x] Shrink the claim to the measured result and show how it was assessed
 
@@ -129,7 +129,7 @@ Open your main sales page and copy its three biggest claims into the audit templ
 
 ### Q3. A cleaning company holds a certificate from an independent trade body and prints it only on its About page. Its home page claims the highest standards in the city. What does the audit recommend?
 - [x] Replace the superlative with the specific accreditation and show it beside the claim
-- [ ] Leave both as they are, since the proof exists on the site
+- [ ] Leave both as they are, since the proof exists on the site and a doubtful buyer can find it
 - [ ] Remove the certificate because buyers ignore such things
 - [ ] Make the superlative bolder to match the certificate
 

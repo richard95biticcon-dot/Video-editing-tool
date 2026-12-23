@@ -24,7 +24,7 @@ A name is the only label that travels with an ad into every export, dashboard an
 
 Established practice has two halves.
 
-**Structured names.** Instead of "New campaign 3 - copy", each campaign, ad set and ad gets a name built from agreed pieces of information, such as the objective, the audience and the creative.
+**Structured names.** Instead of "New campaign 3 - copy", each campaign, ad set and ad gets a name built from agreed pieces of information, such as the objective, the audience and the creative (the image or video in the ad).
 
 **UTM parameters.** These are tags added to the end of a destination URL (utm_source, utm_medium, utm_campaign, utm_content and utm_term) that tell your site analytics where a visitor came from. They originated with the Urchin analytics software that Google later acquired, which is where the name comes from, and most analytics tools read them. With them in place, the ad platform's view (spend, impressions, clicks) and the site's view (sessions, sign-ups, orders) can be joined on a shared label.
 
@@ -49,7 +49,7 @@ AD:        angle_format_hook_creator_version_date
            noshow_video_textmsg_staff-amy_v2_2026-11
 ```
 
-Because order and delimiter never change, "split text to columns" in any spreadsheet turns names into filterable columns. The ad name carries the fields you will analyze most: **angle** (the argument the ad makes), **format** (video, image, carousel), **hook** (the opening idea) and **date**.
+Because order and delimiter never change, "split text to columns" in any spreadsheet turns names into filterable columns. The ad name carries the fields you will analyze most: **angle** (the argument the ad makes), **format** (video, image, or carousel, a set of images the viewer swipes through), **hook** (the opening idea) and **date**.
 
 Write dates as year-month so they sort correctly as text.
 

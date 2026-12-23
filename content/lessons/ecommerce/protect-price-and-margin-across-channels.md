@@ -130,10 +130,10 @@ Take your best-selling product and fill in the seven-line P&L for two channels u
 **Why:** Revenue hides commission, fulfillment, storage, ads and returns; contribution margin shows what each channel leaves you.
 
 ### Q2. A reseller's stock of your genuine product appears on a marketplace below your price. What is the right first move?
-- [ ] Report the listing as counterfeit
-- [ ] Drop your own price to match
-- [ ] Stop supplying all resellers
-- [x] Identify the seller and trace which wholesale order the stock came from
+- [ ] Report the listing to the marketplace as counterfeit
+- [ ] Drop your own price to match theirs
+- [ ] Stop supplying all resellers until it is resolved
+- [x] Identify the seller and trace the stock
 
 **Why:** The escalation routine starts with identifying and tracing; reporting is reserved for real violations, and genuine goods sold cheaply are not counterfeit.
 

@@ -75,17 +75,17 @@ The thresholds are starting points. Adjust them to your own account, and judge a
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lanternhouse Kitchens designs and fits kitchens within about an hour of one city. A typical project costs £18,000 to £30,000.
+*Hypothetical business; numbers are illustrative.* Brackenfield Kitchens designs and fits kitchens within about an hour of one city. A typical project costs £18,000 to £30,000.
 
-**First attempt, notch 4:** "Homeowners in our city planning a kitchen renovation, listen up." Early views come in at roughly a third of the account's median. The few commenters are a good fit, but there are only four.
+**First attempt, notch 4:** "Homeowners in our city planning a kitchen renovation, listen up." Early views come in at roughly a third of the account's median. The few commenters are a good fit, but there are only four. The rule says one notch broader.
 
-**Second attempt, notch 2:** "Kitchen hacks everyone should know." Views are five times the median. The responder check on 20 commenters and followers gives 3 P, 14 N and 3 unclear: renters, students, people in other countries who liked the drawer organiser.
+**Second attempt, notch 2 (an overcorrection: two notches, not one):** "Kitchen hacks everyone should know." Views are five times the median. The responder check on 20 commenters and followers gives 3 P, 14 N and 3 unclear: renters, students, people in other countries who liked the drawer organiser. Three of seventeen is far fewer than half, so the dial goes one notch narrower.
 
 **Third attempt, notch 3:** "If your kitchen quote came back thousands over budget, check these three lines before you sign." The video explains worktop allowances, electrical work and waste removal.
 
 Views land a little above median. The responder check gives 12 P, 5 N and 3 unclear. Several comments mention a quote the commenter is holding right now. The viewers selected themselves by situation: only someone with a quote in hand cares about its line items.
 
-Twelve of seventeen is "most are P" with normal views, so the rule says hold. The location goes into the caption and the closing line, and Lanternhouse writes four more hooks from its list of situations.
+Twelve of seventeen is "most are P" with normal views, so the rule says hold. The location goes into the caption and the closing line, and Brackenfield writes four more hooks from its list of situations.
 
 ## Common Mistakes
 
@@ -110,7 +110,7 @@ Take your most recent video that got comments. Open the latest 20 commenters and
 **Why:** Most responders are plausible buyers but early views are far below normal, which signals a call-out that is too narrow. One notch broader, to a shared situation, keeps the selection while giving the video a chance to travel.
 
 ### Q2. A video reaches ten times your median views. The responder check shows 4 plausible buyers out of 20. What is the sound conclusion?
-- [ ] The hook is perfect and should be repeated exactly
+- [ ] The hook is perfect and should be repeated exactly on the next three videos
 - [ ] The responder check must be wrong, given the views
 - [ ] You should stop using call-outs altogether
 - [x] The call-out is too broad, so add one qualifying detail next time
@@ -120,7 +120,7 @@ Take your most recent video that got comments. Open the latest 20 commenters and
 ### Q3. A mortgage adviser who only serves one region wants to filter by location without starving the video. Which approach fits the lesson?
 - [ ] Open with the region's name as the first spoken words
 - [ ] Leave the region out everywhere so reach is maximised
-- [x] Open on a situation buyers share, and put the region in the caption and later in the video
+- [x] Open on a situation buyers share, and put the region in the caption and later on
 - [ ] Open with "everyone needs to know this" and mention the region in the last second only
 
 **Why:** A situation call-out selects likely buyers in the opening, while the hard qualifier still filters from a position where it does not cost the first seconds.

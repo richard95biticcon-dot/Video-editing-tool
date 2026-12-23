@@ -69,7 +69,8 @@ Limit yourself to one hero, or two if they serve clearly different buyers. Three
 
 1. **List your top five to eight products** by units sold over the last six months. That is the candidate pool,
    not the answer.
-2. **Calculate margin per order** for each, using a typical order that contains it.
+2. **Calculate margin per order** for each, using a typical order that contains it: what is left after product,
+   shipping, fees and the other per-order costs. The One-Order P&L lesson in this module has the template.
 3. **Pull the next-purchase data.** For each candidate, take customers whose first order included it. What share
    ordered again, and what did they buy?
 4. **Check proof.** Count reviews with real detail and look up each product's return rate and reasons.
@@ -81,25 +82,25 @@ Limit yourself to one hero, or two if they serve clearly different buyers. Three
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Pan & Ember sells cookware online. Its enameled Dutch oven at
+*Hypothetical business; numbers are illustrative.* Glaze & Grain sells handmade ceramic tableware online. Its large serving platter at
 $180 is the top product by revenue, so it leads the homepage and takes most of the ad budget. The owner scores
 three candidates.
 
-| Factor | Dutch oven ($180) | Carbon steel skillet ($89) | Chef's apron ($48) |
+| Factor | Serving platter ($180) | Pour-over coffee set ($89) | Linen napkin set ($48) |
 | --- | --- | --- | --- |
 | Margin per order | 5 ($58) | 4 ($31) | 2 ($11) |
 | Next purchase | 2 (12% reorder) | 5 (34% reorder) | 3 (19% reorder) |
-| Proof | 2 (9% returned, chipped in transit) | 5 (2% returned, detailed reviews) | 3 |
-| Demonstrability | 2 (a braise takes hours) | 5 (an egg slides across the pan) | 2 |
+| Proof | 1 (9% returned, chipped in transit) | 5 (2% returned, detailed reviews) | 3 |
+| Demonstrability | 2 (a platter sitting on a table) | 5 (coffee drips through into the cup) | 2 |
 | Inventory depth | 1 (5 weeks of stock, 12-week lead time) | 4 (14 weeks of stock) | 5 |
-| **Total** | **12** | **23** | **15** |
+| **Total** | **11** | **23** | **15** |
 
 The revenue leader scores lowest and is knocked out twice over: it cannot be restocked in time if sales double, and
-nearly one in eleven arrives chipped. Each chipped pot is a refund and a one-star review bought with ad money.
+nearly one in eleven arrives chipped. Each chipped platter is a refund and a one-star review bought with ad money.
 
-The skillet earns less per order, but a third of its buyers return within six months for a lid, seasoning wax or a
-second pan, and the sliding egg explains the product without a word. It becomes the hero. The Dutch oven stays in
-the catalog and is offered to skillet buyers by email, where there is no acquisition cost to cover, while the
+The pour-over set earns less per order, but a third of its buyers return within six months for filters, a matching
+mug or a second set, and the pour explains the product without a word. It becomes the hero. The platter stays in
+the catalog and is offered to pour-over buyers by email, where there is no acquisition cost to cover, while the
 owner fixes the packaging and places a deeper stock order.
 
 ## Common Mistakes
@@ -123,7 +124,7 @@ highest total that has no score of 1. The question marks are your data to pull t
 ## Quiz
 
 ### Q1. Product A totals 21 and Product B totals 20. B's first-time buyers reorder far more often than A's. Which should lead?
-- [ ] A, because it has the higher total
+- [ ] A, because the scorecard exists to produce a total and the higher total should always lead
 - [ ] Both, with the budget split evenly
 - [x] B, because totals within two points are decided by the next-purchase score
 - [ ] Neither, until one reaches 25
@@ -139,9 +140,9 @@ highest total that has no score of 1. The question marks are your data to pull t
 **Why:** A score of 1 on inventory depth is a knockout. Advertising a product you cannot ship wastes spend and disappoints the buyers you paid to reach.
 
 ### Q3. A jewelry store wants to judge whether a necklace is demonstrable. Which test matches the scorecard?
-- [x] Show a stranger a silent clip for about five seconds and ask what makes the product better
 - [ ] Count how many product photos the page has
-- [ ] Ask the designer to explain the craftsmanship
+- [x] Show a stranger a silent clip for about five seconds and ask what makes the product better
+- [ ] Ask the designer to explain the craftsmanship on camera and see whether viewers watch to the end
 - [ ] Check whether the description is longer than competitors' descriptions
 
 **Why:** Demonstrability is about whether the benefit can be seen quickly by someone with no context, which is the condition under which most first-time visitors meet the product.

@@ -93,7 +93,7 @@ Open your three most recent videos. For each, watch only the opening seconds and
 ### Q1. Your account has 15,000 followers, yet a new video gets fewer views than one you posted when you had 500. What is the most likely explanation under interest-graph distribution?
 - [ ] The platform is penalising your account for growing too quickly
 - [ ] Your followers have stopped opening the app
-- [x] The video was tested on viewers and their response did not earn wider distribution
+- [x] Viewers' response to this video did not earn it wider reach
 - [ ] Videos from large accounts are shown to followers only
 
 **Why:** Each video is judged on how viewers respond to it, so follower count offers no guarantee. The earlier video simply earned its reach and this one did not.
@@ -107,8 +107,8 @@ Open your three most recent videos. For each, watch only the opening seconds and
 **Why:** It recaps the needed backstory in a line, states what the video is and promises a payoff, so a viewer who sees this episode first can follow it. The others depend on earlier videos or on being a follower.
 
 ### Q3. A finished video fails question 2 (what is this?) and question 5 (what do I get by the end?). What does the scoring rule tell you to do?
-- [x] Rewrite the opening, because two fails point to a problem with the premise
-- [ ] Publish it and explain the topic in the caption
+- [x] Rewrite the opening, because the premise is the problem
+- [ ] Publish it as it is and explain the topic and the payoff in the caption
 - [ ] Add your name and a greeting at the start
 - [ ] Delete the video and avoid the topic in future
 

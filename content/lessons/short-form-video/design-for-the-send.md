@@ -122,14 +122,14 @@ Take your next planned video and write its send sentence in full: the viewer's s
 - [ ] Video A, because it has more than twice as many shares
 - [x] Video B, at 8 shares per thousand views against 2 for Video A
 - [ ] They are equal, because both were shared
-- [ ] It cannot be judged without knowing who received the sends
+- [ ] It cannot be judged without knowing who received each of the sends
 
 **Why:** Shares per thousand views removes the effect of reach. Video B was sent four times as often per viewer, so its design is the one to learn from.
 
 ### Q3. A draft opens with "Send this to the laziest person you know" over footage of a messy desk. What is the best revision?
 - [ ] Keep it, since it names a recipient
 - [ ] Add a second line asking viewers to save it too
-- [ ] Make the footage more shocking so people feel stronger emotion
-- [x] Replace the instruction with a call-out of a shared dynamic that teases both people and gives the recipient something useful
+- [ ] Make the footage more shocking so people feel a stronger emotion and share it
+- [x] Replace the instruction with a shared dynamic that teases both people
 
 **Why:** An instruction is not a reason, and a video that insults the recipient is awkward to send. A recognisable dynamic that is fair to both sides lets the sender say "this is us" without attacking anyone.

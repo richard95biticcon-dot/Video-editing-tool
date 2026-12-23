@@ -82,7 +82,7 @@ If a sale takes months, the platform cannot learn from it. Choose an earlier eve
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northbank IT runs outsourced IT support for small offices in one metro area, with a typical contract around $40,000 a year and one salesperson who can run about twelve assessment calls a week. Contracts are signed six to ten weeks after first contact.
+*Hypothetical business; numbers are illustrative.* Tarnbrook IT runs outsourced IT support for small offices in one metro area, with a typical contract around $40,000 a year and one salesperson who can run about twelve assessment calls a week. Contracts are signed six to ten weeks after first contact.
 
 Qualified means: has ten or more staff, is located in the service area, states a monthly budget at or above the smallest plan, and books an assessment call. Because signing takes too long, assessment booked is also the proxy event; past records show nearly all signed contracts began with one.
 

@@ -78,15 +78,15 @@ Group joiners by the week they joined. For each cohort record three numbers: the
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Slow Miles is a $29-a-month community for adults training for their first trail race, run by a coach named Imre. New members used to get a welcome email listing twelve training plans, the video library and five channels.
+*Hypothetical business; numbers are illustrative.* Daily Line is a $29-a-month community for adults learning to draw from scratch, run by an illustrator named Imre. New members used to get a welcome email listing twelve courses, the video library and five channels.
 
-Imre defines the win as: complete one 20-minute easy run using the walk-run guide and post the route or a photo in the home base. The connection event is a reply from another member on any post of theirs.
+Imre defines the win as: complete one 20-minute still-life sketch using the starter guide and post a photo of it in the home base. The connection event is a reply from another member on any post of theirs.
 
-His first tracked cohort has 24 joiners. Seventeen get the connection event (71 percent). Nine post a run (38 percent). Eight have both (33 percent).
+His first tracked cohort has 24 joiners. Seventeen get the connection event (71 percent). Nine post a sketch (38 percent). Eight have both (33 percent).
 
-Connection is working. The win is the weak event. Most of the nine posts came from people who already ran. The others said they were waiting for new shoes or a free weekend. A 20-minute run felt like something to prepare for.
+Connection is working. The win is the weak event. Most of the nine posts came from people who already drew. The others said they were waiting for a proper sketchbook or a free weekend. A 20-minute still life felt like something to prepare for.
 
-He halves the task to a 10-minute walk-run from the front door in whatever shoes they own, and changes the day 3 message to say it takes ten minutes and counts today. The next cohort of 21 reaches 62 percent on the win and 52 percent on both. He will compare three-month stay rates for activated and non-activated members once those cohorts are old enough.
+He halves the task to a 10-minute sketch of whatever is on the kitchen table, in any pen on any paper, and changes the day 3 message to say it takes ten minutes and counts today. The next cohort of 21 reaches 62 percent on the win and 52 percent on both. He will compare three-month stay rates for activated and non-activated members once those cohorts are old enough.
 
 ## Common Mistakes
 

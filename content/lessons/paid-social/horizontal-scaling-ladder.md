@@ -121,8 +121,8 @@ angles to take there and enough margin to pay for learning its shipping and retu
 
 ## Action Step
 
-Draw the five rungs on one page. Under each, list what you have tested in the past 90 days. Circle the highest
-rung with nothing under it and complete the test card for one move on that rung, with the budget in dollars and
+Draw the five rungs on one page. Under each, list what you have tested in the past 90 days. Circle the first
+rung, counting from rung 1, with nothing under it and complete the test card for one move on that rung, with the budget in dollars and
 the success line as a number.
 
 ## Quiz

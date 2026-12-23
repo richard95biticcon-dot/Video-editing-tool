@@ -115,7 +115,7 @@ Create the results log as a seven-column sheet using the headings above. Then wr
 **Why:** Early results rest on few viewers and frequently reverse. Stopping on a lead you happened to check is peeking, which manufactures false winners.
 
 ### Q2. A test ends with version A drawing more clicks and version B producing more watch time. Which is the winner?
-- [ ] A, because more people chose it
+- [ ] A, because a package exists to earn clicks and it earned more of them
 - [x] B, because the people it attracted actually watched
 - [ ] Neither, because the measures disagree
 - [ ] Whichever you personally prefer

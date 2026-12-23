@@ -99,7 +99,7 @@ After a pile-on, always message the target privately as well.
 
 The host, Aroha, sees three moments in one thread: wrong advice, a pile-on forming, and a dominant member. She handles them in order of harm.
 
-Public, in the thread: "People build from what they read here, so accuracy matters, most of all for anything a child will chew. The finish suggested above is not one makers generally treat as suitable for a cot. Check the manufacturer's safety data and your country's rules for children's furniture before choosing. Viktor, could you add that caveat to your reply? And the question about cure time has been asked and made; let's give Dana room to respond."
+Public, in the thread: "People build from what they read here, so accuracy matters, most of all for anything a child will chew. The finish suggested above is not one makers generally treat as suitable for a cot. Check the manufacturer's safety data and your country's rules for children's furniture before choosing. Viktor, could you add that caveat to your reply? And the point about experience has been made several times now; let's leave room for the members who raised concerns to respond."
 
 Private, to Viktor: the dominant-member script. Private, to the two newer members: thanks for raising it.
 
@@ -136,7 +136,7 @@ Pick the one situation of the five that has happened in your community most rece
 
 ### Q3. You corrected a member publicly yesterday and today they repeat the behavior and argue with you in the thread. What is the right move?
 - [x] Stop replying in the thread and continue the conversation in a direct message
-- [ ] Post a longer public explanation so everyone sees your reasoning
+- [ ] Post a longer public explanation in the thread so that every member can follow your reasoning
 - [ ] Ask other members to weigh in on who is right
 - [ ] Ignore it so the argument loses energy
 

@@ -88,15 +88,15 @@ Fail one check: **rework** the angle once and repeat the brief. Fail again, or f
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Kiln Lane Studio sells beginner pottery wheel kits online and runs a small channel. The owner wants to make a video called "Our Wheel Kit Explained."
+*Hypothetical business; details are illustrative.* Purl Lane sells beginner knitting kits online and runs a small channel. The owner wants to make a video called "Our Wheel Kit Explained."
 
-She runs the brief. The viewer: an adult hobbyist deciding whether pottery at home is realistic. Ten titles in, the product-tour versions all read like a catalog page. Title seven is different: "I Gave a Complete Beginner a Pottery Wheel for 7 Days." Title nine: "What You Can Really Make in Your First Week of Pottery."
+She runs the brief. The viewer: an adult deciding whether learning to knit from a kit is realistic. Ten titles in, the product-tour versions all read like a catalog page. Title seven is different: "I Gave a Complete Beginner Knitting Needles for 7 Days." Title nine: "What You Can Really Knit in Your First Week."
 
-Sketches: (A) the wheel kit on a white background, (B) seven bowls in a row, wobbly on the left and clean on the right, (C) a beginner with clay up to the elbows. Sketch B needs no caption.
+Sketches: (A) the kit on a white background, (B) seven swatches in a row, lumpy on the left and even on the right, (C) a beginner tangled in yarn. Sketch B needs no caption.
 
-The promise: by the end, the viewer will have seen exactly how far a beginner gets in seven days. The capture list: a photo of each day's best piece on the same table, same angle, plus one collapsed pot.
+The promise: by the end, the viewer will have seen exactly how far a beginner gets in seven days. The capture list: a photo of each day's best swatch on the same table, same angle, plus one unravelled attempt.
 
-The original idea would have failed the kill rule; no stranger chooses a product tour. The reworked idea passes all three checks, so the video changes from a tour to a documented week. The kit still appears in every scene. And because the capture list existed on day one, the seven bowls were photographed as they were made, instead of being reconstructed from memory.
+The original idea would have failed the kill rule; no stranger chooses a product tour. The reworked idea passes all three checks, so the video changes from a tour to a documented week. The kit still appears in every scene. And because the capture list existed on day one, the seven swatches were photographed as they were made, instead of being reconstructed from memory.
 
 ## Common Mistakes
 
@@ -128,10 +128,10 @@ Take the next video on your list and spend 15 minutes on a short version of the 
 
 **Why:** The idea failed the same check twice. The rule exists to stop production time going to a video that cannot be shown at a glance.
 
-### Q3. Why does the brief include a capture list?
-- [ ] So the editor knows which music to use
-- [ ] So the title can be changed after publishing
-- [ ] So the video can be made longer
-- [x] So the images the thumbnail depends on are recorded while the shoot is happening
+### Q3. Your best thumbnail sketch shows a failed first attempt beside the finished result. In the edit you find nobody photographed the failed attempt. Which part of the brief was skipped?
+- [ ] The ten candidate titles
+- [x] The capture list
+- [ ] The one promise
+- [ ] The kill rule, which should have stopped the idea
 
-**Why:** A thumbnail planned in advance often needs a specific result or comparison shot. Listing it before the shoot means it exists when you need it.
+**Why:** A thumbnail planned in advance often needs a specific result or comparison shot. Listing it before the shoot means it is recorded while everything is still set up.

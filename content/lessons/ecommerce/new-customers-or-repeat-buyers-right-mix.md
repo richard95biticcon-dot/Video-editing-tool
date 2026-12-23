@@ -143,16 +143,16 @@ six months. Write your store type and target range, then one sentence: "The warn
 **Why:** A desk is bought once in years, so the natural interval caps repeat revenue. A 40% target ignores how the category is bought.
 
 ### Q2. Returning share has climbed from 48% to 61% over six months at a skincare store, while first-time customers fell each month. How should you read this?
-- [ ] Loyalty is improving, so cut acquisition spend
+- [ ] Loyalty is improving, so acquisition spend can be cut and the savings moved into retention emails
 - [ ] The store has outgrown the need for new buyers
 - [ ] The data is unreliable and should be ignored
-- [x] The share is rising because the new-buyer side is shrinking, and returning revenue will follow it down later
+- [x] Returning share is up only because new buyers are down, and returning revenue will follow later
 
 **Why:** A ratio can improve while the business weakens. Today's returning revenue comes from customers acquired earlier, so a thinner inflow now reduces it in future months.
 
 ### Q3. An occasional-category store loses $6 on each first order after acquisition cost. Which adjustment does the lesson's rule call for?
-- [x] Shift the effort split one step toward repeat purchase until the first order pays or repeat orders reliably cover the gap
-- [ ] Move to an 85/15 split in favor of acquisition
+- [ ] Move to an 85/15 split in favor of acquisition, so that volume brings the cost down
+- [x] Shift the effort split one step toward repeat purchase
 - [ ] Ignore it, because penetration is what drives growth
 - [ ] Stop all acquisition until margins improve
 

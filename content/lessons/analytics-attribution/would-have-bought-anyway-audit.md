@@ -77,21 +77,21 @@ If rivals advertise on your brand terms, your ad also pushes theirs down the pag
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Ledgerleaf sells invoicing software to freelancers on a free trial.
+*Hypothetical business; numbers are illustrative.* Waymark Cover sells annual travel insurance policies online.
 
 | Campaign | Monthly cost | Know you | Intent | Free route | Score |
 | --- | --- | --- | --- | --- | --- |
 | Brand search | $4,200 | 2 | 2 | 2 | 6 |
-| Retargeting of trial users | $2,600 | 2 | 2 | 1 | 5 |
-| 20% annual-plan code on the pricing page | $3,100 in margin | 2 | 2 | 2 | 6 |
+| Retargeting of people who started a quote | $2,600 | 2 | 2 | 1 | 5 |
+| 20% code shown on the quote page | $3,100 in margin | 2 | 2 | 2 | 6 |
 | Non-brand search | $5,500 | 0 | 2 | 0 | 2 |
 | Podcast sponsorships | $3,000 | 0 | 0 | 0 | 0 |
 
-Brand search is the most expensive harvester, so it goes first. In the baseline, combined brand clicks average 9,000 a week and vary by about 400. Paid trials average 310 a week. One competitor shows up on the brand term occasionally.
+Brand search is the most expensive harvester, so it goes first. In the baseline, combined brand clicks average 9,000 a week and vary by about 400. Policies sold average 310 a week. One competitor shows up on the brand term occasionally.
 
-In Stage 1, with ads paused in half the regions, combined brand clicks in those regions slip about 3 percent, inside normal variation. In Stage 2, the full pause, combined clicks average 8,750 and paid trials 306. Neither change stands out from ordinary weeks.
+In Stage 1, with ads paused in half the regions, combined brand clicks in those regions slip about 3 percent, inside normal variation. In Stage 2, the full pause, combined clicks average 8,750 and policies sold 306. Neither change stands out from ordinary weeks.
 
-Ledgerleaf keeps a $500 exact-match defensive campaign, moves $3,700 a month to non-brand search and podcasts, and schedules the pricing-page discount code as the next test.
+Waymark keeps a $500 exact-match defensive campaign, moves $3,700 a month to non-brand search and podcasts, and schedules the quote-page discount code as the next test.
 
 ## Common Mistakes
 
@@ -108,18 +108,18 @@ List your five highest-cost campaigns, flows or discount codes. Score each on th
 ## Quiz
 
 ### Q1. Your brand search campaign shows the highest attributed return in the account. What does the rubric suggest?
-- [ ] Increase its budget, since it is the most efficient campaign
+- [ ] Increase its budget, since it is the most efficient campaign in the account
 - [ ] Leave it alone, because brand search always protects sales
 - [ ] Cut it immediately, because brand search never works
-- [x] Treat the high return as a reason to test it, because its audience already knew you and had a free route to your site
+- [x] Test it, because its audience already knew you and had a free route
 
 **Why:** High proximity produces flattering attribution whether or not the ad changed anything. Only a staged test tells you which case you are in.
 
 ### Q2. During a partial brand pause, paid brand clicks fall to zero, organic brand clicks rise by almost the same amount, and total orders are unchanged. What is the reasonable conclusion?
 - [ ] The test failed because paid clicks disappeared
-- [x] Most of the paid brand clicks were replacing organic clicks, so the ads added little in that slice
+- [x] Most paid brand clicks were replacing organic clicks in that slice
 - [ ] Organic search improved for unrelated reasons
-- [ ] You need to increase bids to recover the lost clicks
+- [ ] You need to increase bids on other keywords to recover the clicks that were lost
 
 **Why:** The combined figure and total orders held, which means searchers reached you through the free listing. That supports moving to the next stage.
 

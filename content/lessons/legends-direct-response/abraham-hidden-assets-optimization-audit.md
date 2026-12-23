@@ -77,7 +77,7 @@ Each asset: one owner, one metric, one stop date
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Music School teaches 180 students at $140 a month and wants to grow without advertising. The director's inventory:
+*Hypothetical business; numbers are illustrative.* Fernbank Music School teaches 180 students at $140 a month and wants to grow without advertising. The director's inventory:
 
 | Asset | Raw size | After the gate | Size | Ease | Speed | Score |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -128,8 +128,8 @@ Set a timer for fifteen minutes and write the five headings on a page. Under eac
 **Why:** Multiplying the factors lets ease and speed outweigh raw size, which is the point of a thirty-day plan.
 
 ### Q3. A potential host offers to export its customer email list so you can send your offer directly. What is the right response?
-- [x] Decline the export and ask the host to send the message itself, disclosing any benefit it receives
-- [ ] Accept, since the host has agreed
+- [x] Decline the export and ask the host to send it in its own name
+- [ ] Accept, since the host has agreed and its customers already trust its judgment
 - [ ] Accept, but only email half of the list
 - [ ] Accept and add the contacts to your regular newsletter
 

@@ -88,7 +88,7 @@ Rules on testimonials and endorsements differ by country and platform; treat thi
 
 ## Worked Example
 
-*Hypothetical business and customer; details are illustrative.* Fernwood Swim teaches adults who never learned to swim, in an eight-week course of small-group evening lessons for $240. A customer, Dana, 46, has agreed in writing to share her story and a clip her sister filmed.
+*Hypothetical business and customer; details are illustrative.* Larkpool Swim teaches adults who never learned to swim, in an eight-week course of small-group evening lessons for $240. A customer, Dana, 46, has agreed in writing to share her story and a clip her sister filmed.
 
 A 40-second video, beat by beat:
 
@@ -97,7 +97,7 @@ A 40-second video, beat by beat:
 | Doubt | Dana at the pool edge on holiday, fully dressed | "Every family holiday, I held the towels. My kids stopped asking me to come in." |
 | Reveal | Her sister's phone clip: Dana swims a length; the kids shout | "This August I swam out to them. My son thought it was a prank." |
 | How | Dana in a lesson, four adults in the shallow end | "Eight Tuesday evenings. Four adults, one coach, and we did not leave the shallow end until week three." |
-| Proof | Clip date visible; caption | "Dana, Fernwood course, spring. Most of our adult beginners swim a full length by week eight; some need a second course." |
+| Proof | Clip date visible; caption | "Dana, Larkpool course, spring. Most of our adult beginners swim a full length by week eight; some need a second course." |
 | Offer | Booking screen | "The first lesson is a free trial. Come and stand in the shallow end." |
 
 The doubt is social, as in the original: the person left out while everyone else is in the water. The reveal happens in front of the people who doubted. The proof beat names her, shows the date, and admits not everyone finishes in one course, which makes the claim easier to credit, not harder.
@@ -133,8 +133,8 @@ Message one recent customer with this question: "Before you started, what did yo
 **Why:** The method only matters once the viewer has seen the result and wants to know how. Doubt comes first.
 
 ### Q3. Which item is the strongest proof beat?
-- [x] The named customer on camera with dated footage and a line on what most customers achieve
-- [ ] A line saying thousands of people love the product
+- [x] The named customer on camera, dated footage and a typical-results line
+- [ ] A line saying thousands of people love the product and rate it five stars
 - [ ] A dramatic musical swell at the reveal
 - [ ] The founder promising the story is true
 

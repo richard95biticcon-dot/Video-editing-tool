@@ -89,22 +89,22 @@ Next review: ____   I will shift a split only if: ____
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Movement is a three-clinic physiotherapy group, four years old, run by its founder with one marketing manager, Tomas.
+*Hypothetical business; numbers are illustrative.* Elm Court Repairs is a three-shop phone and laptop repair business, four years old, run by its founder with one marketing manager, Tomas.
 
-**Context:** established locally; high gross margin on treatment; purchase cycle of days once someone is injured, but most residents are not injured at any given time; modest budget.
+**Context:** established locally; high gross margin on repairs; purchase cycle of days once a device breaks, but most residents do not have a broken device at any given time; modest budget.
 
-**Current splits**, from last quarter's records: now/future 95/5 (nearly everything is search ads for people in pain today); niche/reach 90/10 (runners only); different/distinctive 80/20; persuasion/trust 60/40.
+**Current splits**, from last quarter's records: now/future 95/5 (nearly everything is search ads for people with a broken device today); niche/reach 90/10 (students only); different/distinctive 80/20; persuasion/trust 60/40.
 
-**Targets:**
+**Targets**, each approached one 10-point step per quarter:
 
-- **Now/future: 95/5 to 75/25.** Payback on search ads is reliable and most future patients are out of market, so two conditions point toward future demand. Tomas takes two 10-point steps over two quarters.
-- **Niche/reach: 90/10 to 70/30.** The cost of reaching local runners has climbed and new-patient numbers from running clubs are flat. Reach widens to all active adults within a set distance of each clinic.
-- **Different/distinctive: 80/20 to 50/50.** Choosing a physio after an injury is quick. Recognition matters, so the clinics adopt one colour, one tagline and the same booking phrase everywhere.
-- **Persuasion/trust: 60/40 to 40/60.** Health claims are regulated in many countries and buyers are wary; plain injury-education content replaces urgency-led offers.
+- **Now/future: 95/5 to 75/25.** Payback on search ads is reliable and most future customers are out of market, so two conditions point toward future demand. Tomas takes two 10-point steps over two quarters.
+- **Niche/reach: 90/10 to 70/30.** The cost of reaching local students has climbed and new-customer numbers from campus channels are flat. Reach widens to all adults within a set distance of each shop.
+- **Different/distinctive: 80/20 to 50/50.** Choosing a repair shop after a breakage is quick. Recognition matters, so the shops adopt one colour, one tagline and the same booking phrase everywhere; the default is the first target.
+- **Persuasion/trust: 60/40 to 40/60.** Buyers are wary of repair shops and the category is full of bold speed claims; plain content on what a repair costs and how long it takes replaces urgency-led offers.
 
-**Lead tools:** diagnosis, the prediction-gap test; strategy, three answers at the biggest leak; acquisition, reach inside the clinic catchments; conversion, a principle matched to buyer state on the booking page; memory, distinctive assets.
+**Lead tools:** diagnosis, the prediction-gap test; strategy, three answers at the biggest leak; acquisition, reach inside the shop catchments; conversion, a principle matched to buyer state on the booking page; memory, distinctive assets.
 
-**Slow-side indicators:** branded search volume and the share of new patients who say they already knew the name.
+**Slow-side indicators:** branded search volume and the share of new customers who say they already knew the name.
 
 ## Common Mistakes
 
@@ -136,8 +136,8 @@ Copy the template onto one page. Fill in your four context facts and estimate yo
 **Why:** Splits move only on stated conditions, in 10-point steps, once a quarter, with a 10 percent floor. A single weak month is not a condition and the slow side is judged on lagging indicators.
 
 ### Q3. Your product is a low-priced item bought quickly and repeatedly. How should the differentiation versus distinctiveness split move from an even default?
-- [x] Toward distinctive recognition, because quick habitual purchases depend more on being noticed and remembered
-- [ ] Toward differentiated value, because cheap products need more explanation
+- [x] Toward distinctive recognition, because quick habitual purchases lean on being noticed
+- [ ] Toward differentiated value, because cheap products need more explanation to justify the purchase
 - [ ] It should not move; the default applies to every category
 - [ ] Toward whichever side the competition ignores
 

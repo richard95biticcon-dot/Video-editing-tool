@@ -77,7 +77,7 @@ Four to six stages is enough. More than that and members stop being able to hold
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Sixth String is a $25-a-month membership for adults learning guitar from scratch. It has 140 members and a large lesson library. The owner, Tomas, maps the path.
+*Hypothetical business; numbers are illustrative.* Sixth String is a $25-a-month membership for adults learning guitar from scratch. It has 140 members and a large lesson library. The owner, Anselm, maps the path.
 
 | Stage | Milestone | Give-back | Expected | In stage | Stuck |
 | --- | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Four to six stages is enough. More than that and members stop being able to hold
 | 4. Playing with others | Played with another person, in a room or on a call, and posted about it | Host a play-along for stage 3 | 12 weeks | 18 | 4 |
 | 5. Your own set | Performed three songs for an audience of any size | Share your practice routine | Open | 5 | 0 |
 
-Tomas had been planning a course on fingerstyle technique for stage 4 because his most vocal members wanted it. The count says otherwise: 29 members have been in stage 2 for more than six weeks. Reading their posts, he finds they start a song, hit the chord change they cannot make, and switch to a different song.
+Anselm had been planning a course on fingerstyle technique for stage 4 because his most vocal members wanted it. The count says otherwise: 29 members have been in stage 2 for more than six weeks. Reading their posts, he finds they start a song, hit the chord change they cannot make, and switch to a different song.
 
 So the next thing he builds is small: a monthly "one song, start to finish" challenge with three approved easy songs and a rule that you post the rough version. Stage-3 members do their give-back by commenting on those clips. He will recount in six weeks and expects to see the stage-2 stuck number fall; if it does not, the hurdle is something else and he will ask the stuck members directly.
 
@@ -107,15 +107,15 @@ Draw the seven-column template on one page. Fill in the destination row and the 
 
 ### Q1. Which stage definition can a member verify for themselves?
 - [ ] "Feels ready to start selling"
-- [ ] "Has a growth mindset about pricing"
+- [ ] "Has a growth mindset about pricing and feels able to charge what the work is worth"
 - [ ] "Is comfortable with the basics"
 - [x] "Has sent a priced proposal to a real prospect and posted the outcome"
 
 **Why:** It describes something done and visible. The other three are internal states that neither the member nor the host can count.
 
 ### Q2. Your stuck-stage count shows 40 members overdue in stage 2 and 3 overdue in stage 5. Stage-5 members are asking for an advanced masterclass. What do you build next?
-- [ ] The masterclass, because those members are the most engaged
-- [x] Something aimed at the stage-2 hurdle, after reading what those members are stuck on
+- [ ] The masterclass, because those members are the most engaged and asked first
+- [x] Something aimed at the stage-2 hurdle those members are stuck on
 - [ ] Both at once, to keep everyone happy
 - [ ] Nothing, until the numbers even out by themselves
 

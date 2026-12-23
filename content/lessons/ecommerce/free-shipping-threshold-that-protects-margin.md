@@ -82,9 +82,9 @@ A threshold far above the hump lifts almost nobody. Worse, it reminds every ordi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Tea sells loose-leaf tea. It charges $4.95 shipping on every order. Its copied-from-a-rival banner says free shipping over $90, and 3 orders in 100 reach it.
+*Hypothetical business; numbers are illustrative.* Milkweed Soap Co. sells handmade bar soap. It charges $4.95 shipping on every order. Its copied-from-a-rival banner says free shipping over $90, and 3 orders in 100 reach it.
 
-The owner bands 200 orders. The hump is $30 to $35: two pouches of tea. The natural add-ons are a sample tin at $9 and a pack of paper filters at $11. So the trial threshold is $45.
+The owner bands 200 orders. The hump is $30 to $35: four bars of soap. The natural add-ons are a cedar soap dish at $9 and a sisal wash bag at $11. So the trial threshold is $45.
 
 - **S** = $4.95
 - **M:** lifted orders are expected to add about $13 of merchandise at a 70 percent margin = $9.10
@@ -94,7 +94,7 @@ Break-even L = (14 x 4.95) / (9.10 - 4.95) = 69.30 / 4.15, or about 17 orders pe
 
 Four weeks after the change, 21 orders per 100 have stretched, so 35 per 100 cross the line. Gain: 21 x $9.10 = $191.10. Shipping income given up: 35 x $4.95 = $173.25. Net: about $18 per 100 orders from order size alone. Conversion rate edges from 2.6 to 2.7 percent, which is where most of the real benefit sits.
 
-The owner notes how thin the order-size gain is and decides to test $48 next quarter, with a $14 sampler as the featured add-on.
+The owner notes how thin the order-size gain is and decides to test $48 next quarter, with a $14 mini-bar sampler as the featured add-on.
 
 ## Common Mistakes
 
@@ -119,9 +119,9 @@ Export your last 200 orders, count them in $5 bands, and circle the busiest band
 **Why:** A gap that one familiar add-on can close is the one shoppers act on. A line inside the hump gives shipping away for nothing, and a distant one lifts very few orders.
 
 ### Q2. Your lifted orders add $6 of contribution margin each, and you charge $7 for shipping today. What does the break-even check tell you?
-- [x] At this level the threshold cannot pay through order size, so raise the line or feature higher-margin add-ons
+- [x] At this level the threshold cannot pay through order size alone
 - [ ] You need about 14 lifted orders per 100
-- [ ] The threshold pays as long as conversion stays flat
+- [ ] The threshold pays as long as conversion stays flat and enough orders cross the line
 - [ ] Shipping should be made free on all orders
 
 **Why:** When M is smaller than S, every lifted order loses money on the exchange before you even count the orders already above the line.

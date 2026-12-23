@@ -78,19 +78,19 @@ Widen by adjacency: the next postcode, the neighbouring profession, the next occ
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow & Finch Eyecare is an independent optician with one shop. Its catchment holds about 180,000 adults, nearly all of whom will need an eye test or glasses at some point. The owner spends $1,800 a month, almost all of it retargeting 6,000 website visitors and past patients, who each see around 14 ads a month.
+*Hypothetical business; numbers are illustrative.* Harrow & Finch Motors is an independent car-servicing garage with one site. Its catchment holds about 180,000 adults, most of whom run a car that needs servicing at some point in the year. The owner spends $1,800 a month, almost all of it retargeting 6,000 website visitors and past customers, who each see around 14 ads a month.
 
 Broad local delivery costs about $12 per 1,000 impressions.
 
 ```text
 Monthly impressions = (1,800 / 12) x 1,000 = 150,000
 Reachable people    = 150,000 / 2.5        = 60,000
-Boundary size       = 60,000 / 0.70        = about 85,000
+Boundary size       = 60,000 / 0.70        = about 86,000
 ```
 
-The whole catchment is too big. The three postcodes nearest the shop contain roughly 82,000 adults, so that becomes the boundary. Retargeting is cut to a small share, and the rest runs to all adults in those postcodes, every month, with a frequency limit.
+The whole catchment is too big. The three postcodes nearest the garage contain roughly 82,000 adults, so that becomes the boundary. Retargeting is cut to a small share, and the rest runs to all adults in those postcodes, every month, with a frequency limit.
 
-After two months the check shows 48 percent coverage at an average frequency of 4.6. Delivery is too concentrated. The owner removes an age filter left over from an old campaign and adds local audio streaming. Coverage rises to 66 percent at a frequency of 2.7. When the budget later grows to $2,400, the formula supports about 114,000 people, and a fourth postcode is added.
+After two months the check shows 39 percent coverage at an average frequency of 4.6. Delivery is too concentrated. The owner removes an age filter left over from an old campaign and adds local audio streaming. Coverage rises to 66 percent at a frequency of 2.7. When the budget later grows to $2,400, the formula supports about 114,000 people, and a fourth postcode is added.
 
 ## Common Mistakes
 
@@ -107,18 +107,18 @@ Take your sustainable monthly budget and your latest cost per 1,000 impressions 
 ## Quiz
 
 ### Q1. Your report shows 35 percent coverage of your boundary with an average frequency of 7. What does the planning check tell you to do?
-- [ ] Shrink the boundary because the budget is too small
+- [ ] Shrink the boundary straight away, because the budget is clearly too small to cover this many people
 - [x] Broaden delivery inside the boundary by removing narrow filters or adding a channel
 - [ ] Increase the budget and change nothing else
 - [ ] Switch to a single large burst each quarter
 
 **Why:** High frequency with low coverage means the money is landing on the same people, so the fix is wider delivery, not a smaller boundary.
 
-### Q2. A consultancy selling to independent veterinary practices has a small budget. Which boundary follows the lesson?
+### Q2. A consultancy selling to independent pharmacies has a small budget. Which boundary follows the lesson?
 - [ ] Past website visitors only
 - [ ] Every business owner in the country
 - [ ] People with an interest in animals
-- [x] Owners and managers of independent practices in a set of regions sized to the budget
+- [x] Owners and managers of independent pharmacies in a set of regions sized to the budget
 
 **Why:** A profession boundary sized by the formula keeps every category buyer in scope while making full coverage affordable.
 

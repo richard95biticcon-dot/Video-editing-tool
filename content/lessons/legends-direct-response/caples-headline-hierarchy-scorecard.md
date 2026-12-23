@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most headline arguments are arguments about taste. Caples replaced taste with a ranking: a headline earns attention first by offering the reader something they want, second by telling them something new, and only third by making them curious. Turn that ranking into numbers and you can judge a headline in a minute, before a test spends any money on it.
+Arguing over which headline is better usually means arguing about taste. Caples replaced taste with a ranking: a headline earns attention first by offering the reader something they want, second by telling them something new, and only third by making them curious. Turn that ranking into numbers and you can judge a headline in a minute, before a test spends any money on it.
 
 ## The Baseline
 
@@ -80,21 +80,21 @@ The score is a filter, not a forecast. It removes weak candidates before a test;
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Climbing is an indoor climbing gym launching a four-week beginners' course for adults at $95. The manager drafts headlines for the sign-up email and a poster.
+*Hypothetical business; numbers are illustrative.* Mendwell Phone Repair is a high-street shop launching a while-you-wait screen replacement, $95 for most models and about 40 minutes at the bench. The manager drafts headlines for the shop's email list and a window poster.
 
 | Draft | Self | News | Cur. | Bel. | Total | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| What happens at Northgate on Tuesday nights? | 0 | 0 | 2 | 1 | 3 | Fails: curiosity only |
-| Reach new heights with us | 1 | 0 | 0 | 0 | 1 | Fails |
-| New: a four-week climbing course for adults who have never climbed | 1 | 2 | 0 | 2 | 5 | Ships |
-| Never climbed before? Top your first wall in four Tuesday evenings | 2 | 0 | 1 | 2 | 5 | Ships |
-| Become an expert climber in a month | 2 | 0 | 0 | 0 | 2 | Fails: not believable |
+| What happens at Mendwell's back bench every lunchtime? | 0 | 0 | 2 | 1 | 3 | Fails: curiosity only |
+| Repairs you can rely on | 1 | 0 | 0 | 0 | 1 | Fails |
+| New: a while-you-wait screen repair service for most phone models | 1 | 2 | 0 | 2 | 5 | Ships |
+| Cracked screen? Hand it over at 12:30 and have it back before lunch ends | 2 | 0 | 1 | 2 | 5 | Ships |
+| Make any phone as good as new in minutes | 2 | 0 | 0 | 0 | 2 | Fails: not believable |
 
-The first draft was the manager's favorite. Applying the rewrite rule: name the payoff (a complete beginner gets up a wall) and move the question to the how (what happens across four Tuesdays). That produces the fourth line.
+The first draft was the manager's favorite. Applying the rewrite rule: name the payoff (a cracked screen fixed inside a lunch break) and move the question to the how (what makes a repair that quick). That produces the fourth line.
 
-The last draft shows why the fourth line exists. It is pure self-interest and nobody will credit it. Shrinking the promise to something the course delivers for most attendees, and adding the time frame, moves believability from 0 to 2.
+The last draft shows why the fourth line exists. It is pure self-interest and nobody will credit it. Shrinking the promise to something the shop delivers for most models, and adding the time frame, moves believability from 0 to 2.
 
-The manager then combines the two that ship: "New for adults who have never climbed: top your first wall in four Tuesday evenings." Scores 2, 2, 1, 2. That line and the plain news version go into the test.
+The manager then combines the two that ship: "New: your cracked screen replaced while you wait, back in your hand before lunch ends." Scores 2, 2, 1, 2. That line and the plain news version go into the test.
 
 ## Common Mistakes
 
@@ -128,7 +128,7 @@ Take the headline of the last thing you published: an ad, an email subject line 
 
 ### Q3. Two of your headlines pass with totals of 6 and 7. What should happen next?
 - [x] Test both live and compare the results with your scores
-- [ ] Run the 7 and discard the 6
+- [ ] Run the 7 and discard the 6, since the higher score will win
 - [ ] Keep rewriting until one reaches 8
 - [ ] Ask the team to vote between them
 

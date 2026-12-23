@@ -71,7 +71,7 @@ The ladder has limits you should state openly. Weekly sales are noisy, so a sing
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lumen & Oak sells pendant lights and lamps online. Variable costs take half of revenue, so the contribution margin rate before ads is 50% and break-even ROAS is 2.0. The marketing lead has been praised for a ROAS of 6.0 on $5,000 a week. The owner asks what would happen at higher spend, and over several months they climb a ladder, holding each rung three weeks. Weekly averages:
+*Hypothetical business; numbers are illustrative.* Lumen & Oak sells pendant lights and lamps online. Variable costs take half of revenue, so the contribution margin rate before ads is 50% and break-even ROAS is 2.0. The marketing lead has been praised for a ROAS of 6.0 on $5,000 a week. The owner asks what would happen at higher spend, and over several months they climb a ladder, holding each rung three weeks. Because spend starts so small against revenue, they use fixed $5,000 steps, larger than the usual 15 to 25 percent. Weekly averages:
 
 | Weekly spend | Revenue | Average ROAS | Contribution before marketing | Contribution after marketing | Incremental ROAS of the step |
 | --- | --- | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ Write your break-even ROAS at the top of a page. Beneath it, calculate contribut
 ## Quiz
 
 ### Q1. You raise weekly spend from $8,000 to $10,000 and weekly revenue rises from $36,000 to $40,400. Break-even ROAS is 2.5. What does the step tell you?
-- [ ] Average ROAS is 4.04, above break-even, so keep climbing
+- [ ] Average ROAS is 4.04, comfortably above the 2.5 break-even, so keep climbing the ladder
 - [ ] Revenue grew, so the step was profitable
 - [ ] Incremental ROAS is 4.4, so the step was highly profitable
 - [x] Incremental ROAS is 2.2, below break-even, so the extra $2,000 lost money
@@ -113,8 +113,8 @@ Write your break-even ROAS at the top of a page. Beneath it, calculate contribut
 **Why:** The step added $4,400 of revenue for $2,000 of spend, an incremental ROAS of 2.2. That is under the 2.5 break-even even though the average ROAS still looks healthy.
 
 ### Q2. An agency proposes cutting your budget by 40% and concentrating on retargeting, forecasting ROAS will rise from 3.5 to 6.0. What is the right question to ask?
-- [ ] Whether 6.0 beats the industry benchmark
-- [x] What happens to total contribution dollars after marketing, since a higher ratio on less spend can mean less profit
+- [ ] Whether a ROAS of 6.0 beats the benchmark for your industry
+- [x] What happens to total contribution dollars after marketing
 - [ ] Whether the retargeting creative has been refreshed
 - [ ] How quickly the change can go live
 

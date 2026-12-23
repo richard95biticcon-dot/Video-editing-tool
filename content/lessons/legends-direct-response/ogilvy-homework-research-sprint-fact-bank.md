@@ -111,8 +111,8 @@ Create the fact bank sheet with its six columns now. Then spend ten minutes on a
 **Why:** A summary points to sources but is not one. A figure you cannot trace to something you can open stays unverified and out of the ad.
 
 ### Q2. It is the end of day five. You have 40 entries but feel you could learn more from another week of customer calls. What should you do?
-- [x] Stop, run the readiness check, and put the remaining questions on a next-sprint list
-- [ ] Keep going until you feel fully confident
+- [x] Stop, run the readiness check, and list open questions for the next sprint
+- [ ] Keep going for another week, until you feel fully confident in the material
 - [ ] Discard the bank and restart with a longer plan
 - [ ] Skip the readiness check, since 40 entries is clearly enough
 

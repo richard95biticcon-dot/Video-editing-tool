@@ -32,7 +32,7 @@ Turn the principle into four lines, each with a single job. Spoken at a normal p
 
 | Line | Job | Test |
 | --- | --- | --- |
-| 1. Confirm | Restate the title's promise, in the viewer's situation | Could a viewer match it to the title with the sound off? |
+| 1. Confirm | Restate the title's promise, in the viewer's situation | Would a viewer hear the title's key words in it? |
 | 2. Stakes | Say what goes wrong, or what is gained, if they get this right | Does it name a cost or a prize, not a topic? |
 | 3. Evidence | Show that this video will pay off | Is it something visible: the result, the test, the before state? |
 | 4. First question | Open the question the first section answers | Does it make the next minute necessary? |
@@ -51,7 +51,7 @@ Line 3 is the one most intros skip. Show rather than assert: the finished object
 | Cut from the opening | Where it can go instead |
 | --- | --- |
 | Greeting and your name | A text label on screen during line 1, or nowhere |
-| Logo sting or channel branding | After the four lines, kept very short, or dropped |
+| Logo sting (a short animated logo) or channel branding | After the four lines, kept very short, or dropped |
 | Backstory about why you made this | At the moment it explains a decision in the video |
 | Request to subscribe | After the first real payoff, when they have a reason |
 | Sponsor read | After the first section has delivered something |
@@ -61,7 +61,7 @@ For search-led videos, compress lines 2 and 3 into one sentence: a person who ty
 
 ### The measurement
 
-YouTube's retention report lets you read the share of viewers still watching at about thirty seconds. It shifts with topic, length and traffic source, so compare it only with your own last ten videos of a similar type.
+YouTube's retention report lets you read the share of viewers still watching at about thirty seconds. It shifts with topic, length and traffic source, so compare it only with your own last ten videos of a similar type. Use their median, the middle value when you sort the ten figures.
 
 - **Below your own median, with a steep fall in the first five seconds:** the opening does not match the package. Fix line 1 or the title.
 - **Below your median, with a steady slide from ten to thirty seconds:** viewers believed they were in the right place but saw no reason to stay. Fix lines 2 and 3.
@@ -79,25 +79,25 @@ YouTube's retention report lets you read the share of viewers still watching at 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spoke & Sprocket is a two-person bicycle repair shop that publishes maintenance tutorials. A new video is titled "Fix Squealing Disc Brakes in 10 Minutes (No Special Tools)".
+*Hypothetical business; numbers are illustrative.* Second Spin is a two-person appliance repair shop that publishes repair tutorials. A new video is titled "Fix a Washing Machine That Won't Drain in 10 Minutes (No Special Tools)".
 
 The first draft opens with a wave, the shop name, a logo sting and a story about a customer who came in last week. The promised fix begins at 0:41. Across the shop's last ten tutorials, median thirty-second retention is 61 percent.
 
 The rewrite:
 
-1. **Confirm:** "If your disc brakes squeal every time you stop, you can fix that in about ten minutes with what is already in your kitchen."
-2. **Stakes:** "Do this in the wrong order and you will contaminate the pads, and then they need replacing."
-3. **Evidence:** A five-second clip of the same bike braking, loud before and silent after.
-4. **Question:** "Before you touch anything, you need to know which of two causes you have, and there is a ten-second test for that."
+1. **Confirm:** "If your washing machine has stopped with water still in the drum, you can fix that in about ten minutes with a towel and a baking tray."
+2. **Stakes:** "Do this in the wrong order and the water ends up across your floor instead of in the tray."
+3. **Evidence:** A five-second clip of the same machine, full of water before and draining after.
+4. **Question:** "Before you touch anything, you need to know which of two blockages you have, and there is a ten-second test for that."
 
-The shop name becomes a small label during line 1. The customer story moves to the section on contaminated pads, where it explains why the order matters.
+The shop name becomes a small label during line 1. The customer story moves to the section on draining the drum, where it explains why the order matters.
 
 The video lands at 70 percent at thirty seconds. One result proves little, so the owners repeat the structure on three more tutorials before calling it a rule.
 
 ## Common Mistakes
 
 - **Confirming in different words from the title.** A clever paraphrase makes viewers wonder if they misread. Reuse the title's key words.
-- **Stating stakes as a topic.** "Brake maintenance matters" is not a stake. Name what it costs to get it wrong.
+- **Stating stakes as a topic.** "Washing machine maintenance matters" is not a stake. Name what it costs to get it wrong.
 - **Promising evidence instead of showing it.** "I'll show you the results later" is a claim. Put a few seconds of the result on screen.
 - **Giving the whole answer in line 4.** Open the first question; do not close it. The first section closes it.
 - **Judging thirty-second retention against other channels.** Their audience and traffic are not yours. Use your own median.
@@ -109,7 +109,7 @@ Open the script or the first minute of your next video. Write its title at the t
 ## Quiz
 
 ### Q1. Your video is titled "Repot a Root-Bound Monstera Without Killing It". Which opening line best does the job of line 1?
-- [ ] "Hey everyone, welcome back to the channel, I hope you are having a great week."
+- [ ] "Hey everyone, welcome back to the channel, I hope you are all having a really great week so far."
 - [ ] "Houseplants have become hugely popular over the last few years."
 - [x] "If your monstera's roots are circling the pot, here is how to repot it without losing a single leaf."
 - [ ] "Today's video is one I have wanted to make for a really long time."
@@ -125,7 +125,7 @@ Open the script or the first minute of your next video. Write its title at the t
 **Why:** A fall in the first few seconds means viewers judged the mismatch before hearing any argument, which points at line 1 or at the package itself.
 
 ### Q3. You have a strong story about why you started making these videos. Where does it belong?
-- [ ] In the first ten seconds, so viewers connect with you before the content starts
+- [ ] In the first ten seconds, so viewers connect with you as a person before the content starts
 - [ ] Directly after the greeting and before the logo
 - [ ] Nowhere; personal stories never belong in a tutorial
 - [x] At the point in the video where it explains a decision the viewer is watching you make

@@ -87,7 +87,7 @@ A working flywheel shows organic share rising while ad spend per unit falls. If 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northfell Gear launches a rechargeable headlamp at $36 with a contribution margin of $11 per unit before ads. Supplier lead time is six weeks. Forecast is 60 units a week, so the gate is nine weeks of cover: 540 units in stock before any ads run. The loss budget is $3,000, with a stop date at week 12.
+*Hypothetical business; numbers are illustrative.* Lumenary launches a rechargeable reading light at $36 with a contribution margin of $11 per unit before ads. Supplier lead time is six weeks. Forecast is 60 units a week, so the gate is nine weeks of cover: 540 units in stock before any ads run. The loss budget is $3,000, with a stop date at week 12.
 
 | Week | Total units | Ad units | Organic share | Ad spend | Ad spend per unit |
 | --- | --- | --- | --- | --- | --- |
@@ -96,9 +96,9 @@ A working flywheel shows organic share rising while ad spend per unit falls. If 
 | 10 | 110 | 44 | 60% | $660 | $6.00 |
 | 14 | 120 | 30 | 75% | $420 | $3.50 |
 
-In week 2 every unit loses money: $18 of ads against $11 of margin. That is the planned push. By week 10 ad spend per unit is below margin and organic share has climbed for a month, so Northfell begins the taper. Cutting bids on two terms in week 12 leaves total units steady; cutting a third drops units by a fifth, so that bid is restored.
+In week 2 every unit loses money: $18 of ads against $11 of margin. That is the planned push. By week 10 ad spend per unit is below margin and organic share has climbed for a month, so Lumenary begins the taper. Cutting bids on two terms in week 12 leaves total units steady; cutting a third drops units by a fifth, so that bid is restored.
 
-In week 9, stock cover fell to five weeks, below lead time. Northfell trimmed ad budgets for a fortnight until a shipment landed, accepting slower growth to avoid an empty shelf.
+In week 9, stock cover fell to five weeks, below lead time. Lumenary trimmed ad budgets for a fortnight until a shipment landed, accepting slower growth to avoid an empty shelf.
 
 ## Common Mistakes
 

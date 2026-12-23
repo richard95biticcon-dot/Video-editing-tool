@@ -83,11 +83,11 @@ YouTube's analytics separates a video's audience into people new to the channel 
 
 ## Worked Example
 
-*Hypothetical, with illustrative numbers.* Steady Paws is a mobile dog training business with a channel of 22,000 subscribers and a visible returning audience, so it uses the established rule. The trainer, Imani, wants to make "Week 6 progress with Biscuit: loose-lead work."
+*Hypothetical, with illustrative numbers.* Clear Road is a one-instructor driving school with a channel of 22,000 subscribers and a visible returning audience, so it uses the established rule. The instructor, Imani, wants to make "Lesson 6 with Callum: MSM at roundabouts."
 
-Her scores: Core 2 (regulars follow Biscuit), Casual 0 (it needs weeks one to five), New 0 (a stranger does not know Biscuit or what loose-lead means). Total 2. No go.
+Her scores: Core 2 (regulars follow Callum's lessons), Casual 0 (it needs lessons one to five), New 0 (a stranger does not know Callum or what MSM means). Total 2. No go.
 
-She keeps the footage plan and changes the entry point: "Why your dog pulls on the lead (and the 10-minute fix I use)", with Biscuit as the demonstration dog and a short recap line for anyone new. Rescored: Core 2, since it is still Biscuit and her method. Casual 2, a problem nearly every owner has. New 2, clear without any history. Total 6. Go.
+She keeps the footage plan and changes the entry point: "Why you panic at roundabouts (and the 10-minute drill I use)", with Callum as the learner at the wheel and a short recap line for anyone new. Rescored: Core 2, since it is still Callum and her method. Casual 2, a fear many learners share. New 2, clear without any history. Total 6. Go.
 
 Four weeks on, the video's audience is 58 percent new viewers against her usual 35 percent, and its returning-viewer count is slightly above her normal video. Both groups showed up. In her notes she writes: "Series episodes work when the title is the problem, not the episode number."
 
@@ -115,7 +115,7 @@ Take your next three planned videos. In 15 minutes, score each for Core, Casual 
 
 ### Q2. An established channel's last four videos each drew plenty of new viewers, while returning viewers fell well below normal each time. What is the right response?
 - [x] Enforce the Core floor and make the next videos ones regulars subscribed for
-- [ ] Continue, since new viewers matter more than returning ones
+- [ ] Continue as before, since an established channel grows through new viewers, not returning ones
 - [ ] Stop measuring returning viewers
 - [ ] Switch to the early-stage weighting
 

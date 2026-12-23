@@ -72,7 +72,7 @@ In your analytics, list videos by views for the last full month, add up the view
 A rising share means the library is doing more of the work. If it stays low for three months running:
 
 1. **Check the tags.** Count your last twenty uploads. If few were evergreen, the mix is the cause.
-2. **Check the evergreen videos you do have.** If they earn little from search or suggested traffic, the topic is not one people keep looking for, or the title hides it. Retitle around the lasting problem.
+2. **Check the evergreen videos you do have.** If they earn little from search or from suggested traffic (views that come from the recommendations shown beside or after another video), the topic is not one people keep looking for, or the title hides it. Retitle around the lasting problem.
 3. **Check for dating.** A video that opens with stale references gets abandoned. Note it for a remake.
 
 ## How to Apply It

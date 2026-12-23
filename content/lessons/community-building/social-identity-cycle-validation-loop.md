@@ -58,15 +58,15 @@ Validation deserves suspicion first, for a structural reason: it is the only sta
 **Tag the right member in.** A host reply is good. A reply from a peer with relevant experience is better, because it builds a relationship that does not run through you. Use a script:
 
 ```text
-@Dana, you went through this with your second location last year.
-What would you tell Marcus before he signs?
+@Renata, you went through this with your second location last year.
+What would you tell Joel before he signs?
 ```
 
 **Close the thread.** When a discussion winds down, the host or the original poster adds a final comment stating what was decided or learned. The poster sees that their question produced something, and later readers get the answer without reading forty comments.
 
 ```text
 Closing this one out. What we landed on: (1) ... (2) ...
-Marcus is going with ... and will report back on the 15th.
+Joel is going with ... and will report back on the 15th.
 ```
 
 ## How to Apply It
@@ -81,11 +81,11 @@ Marcus is going with ... and will report back on the 15th.
 
 ## Worked Example
 
-*Hypothetical community; numbers are illustrative.* Open Table is a paid peer group for owners of independent physiotherapy clinics, 210 members. Posts have slowed and the host is drafting a daily prompt calendar.
+*Hypothetical community; numbers are illustrative.* Chalk Line is a paid peer group for owners of independent climbing gyms, 210 members. Posts have slowed and the host is drafting a daily prompt calendar.
 
 Instead she counts first. Of 40 members who joined in the last 60 days, 31 completed profiles (78%) and 29 returned in two or more weeks (73%). Identification looks sound. Twenty-two posted at least once (55%). Participation is reasonable. Then the break: of 64 member posts last month, 27 got a reply within 48 hours (42%), the median time to first reply was 31 hours, and 19 of those 27 replies came from the host. Of the 22 first-time posters, 6 posted again (27%).
 
-The prompt calendar is shelved. She adopts the 24-hour rule, recruits four long-standing clinic owners as a reply crew, and builds a tag-in sheet with entries such as "hiring a second therapist" and "insurance billing disputes". She closes every thread that passes ten comments.
+The prompt calendar is shelved. She adopts the 24-hour rule, recruits four long-standing gym owners as a reply crew, and builds a tag-in sheet with entries such as "hiring a head route setter" and "lease renewals". She closes every thread that passes ten comments.
 
 A month later: 58 of 66 member posts answered within 48 hours (88%), median first reply 5 hours, more than half of first replies from members, and 11 of 20 first-time posters posting again (55%). Nothing was done to increase posting, and posting increased.
 
@@ -107,13 +107,13 @@ Take your last 20 member-started posts. In a three-column list, write for each: 
 - [ ] Identification, because they do not feel the community is for them
 - [ ] Participation, because posting is too difficult
 - [ ] Nowhere, since a first post is the goal
-- [x] Validation, because first contributions are not getting a useful response
+- [x] Validation, because first posts are not getting a useful response
 
 **Why:** Returning and posting once show that identification and participation are working. A drop between the first and second post points to what happened after the first.
 
 ### Q2. A member asks a detailed question about a problem you know another member solved last year. What is the strongest response?
 - [ ] Answer it fully yourself within the hour
-- [x] Reply briefly and tag in the member who solved it, with a specific question for them
+- [x] Reply briefly and tag in the member who solved it
 - [ ] React with an emoji so the poster knows it was seen
 - [ ] Leave it for the community to find on its own
 

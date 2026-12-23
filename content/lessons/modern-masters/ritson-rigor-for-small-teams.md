@@ -129,7 +129,7 @@ Open your calendar and block the next 13 weeks: five days labelled diagnosis, tw
 
 ### Q2. Two customers in interviews said your price felt high, but lost-deal notes and checkout data show no price pattern. Should you escalate?
 - [x] No; the evidence comes from only one source, so keep watching and gather more
-- [ ] Yes; any mention of price is serious
+- [ ] Yes; any mention of price by a customer is serious enough to take to the founder
 - [ ] Yes, but only if the founder asks
 - [ ] No; price is never marketing's concern
 

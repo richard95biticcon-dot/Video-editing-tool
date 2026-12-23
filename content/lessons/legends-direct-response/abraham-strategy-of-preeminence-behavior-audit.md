@@ -71,13 +71,13 @@ Preeminence language makes an effective sales script: the seller presents as an 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Stride Lab is a specialist running-shoe shop with three floor staff. The owner believes the shop is known for honest advice.
+*Hypothetical business; numbers are illustrative.* Aperture Lane is a specialist camera shop with three floor staff. The owner believes the shop is known for honest advice.
 
-The audit says 7 out of 16. Staff do ask questions before suggesting a shoe (behavior 3 scores 2), but there is no follow-up, no written trade-offs, and a monthly bonus tied to average sale value.
+The audit says 7 out of 16. Staff do ask questions before suggesting a camera (behavior 3 scores 2), but there is no follow-up, no written trade-offs, and a monthly bonus tied to average sale value.
 
-The numbers: of 600 people who first bought last year, 150 bought again within twelve months, a 25 percent repeat rate. Of 200 new customers last quarter, 30 said a friend sent them, a 15 percent referral share. Of 40 returns, 22 were tagged "wrong shoe for me", a 55 percent advice-failure share.
+The numbers: of 600 people who first bought last year, 150 bought again within twelve months, a 25 percent repeat rate. Of 200 new customers last quarter, 30 said a friend sent them, a 15 percent referral share. Of 40 returns, 22 were tagged "wrong camera for me", a 55 percent advice-failure share.
 
-Three changes follow. The bonus switches from average sale value to the shop's total returns falling. A card at the fitting bench lists three situations where staff should say "your current shoes are fine for another few months". Every buyer gets a message after three weeks asking only how the first runs felt.
+Three changes follow. The bonus switches from average sale value to the shop's total returns falling. A card at the counter lists three situations where staff should say "your current camera is fine; you do not need a new one yet". Every buyer gets a message after three weeks asking only how the first shoots went.
 
 Two quarters later the audit scores 13. Returns are 28, with 9 tagged as advice failures, which is 32 percent. Referral share is 46 of 210 new customers, about 22 percent. Repeat rate needs a full year before it can be read honestly, so the owner leaves it blank.
 
@@ -96,7 +96,7 @@ Score yourself on the eight behaviors right now, writing the specific piece of e
 ## Quiz
 
 ### Q1. A consultancy trains its team to open calls with caring diagnostic questions. In ninety days, every call that closed ended on the top-tier package. What does the audit conclude?
-- [ ] Preeminence is working, since diagnosis comes before prescription
+- [ ] Preeminence is working, since the team diagnoses before it prescribes, which is behavior 3 on the audit
 - [ ] The top tier must simply be the best fit for every client
 - [x] The advisor stance is functioning as a script, because the advice has never reduced a sale
 - [ ] The team should ask fewer questions
@@ -104,8 +104,8 @@ Score yourself on the eight behaviors right now, writing the specific piece of e
 **Why:** Advice that always lands on the most expensive option, with no instance of a smaller recommendation, fails the test that separates advising from scripted selling.
 
 ### Q2. A retailer scores 14 on the audit. A year later repeat rate, referral share and advice-failure refunds are all unchanged. What is the most defensible reading?
-- [x] The behaviors are documented but buyers are not experiencing them, so the evidence behind the scores needs checking
-- [ ] Preeminence does not affect customer behavior
+- [x] The behaviors exist on paper only, so the evidence behind the scores needs checking
+- [ ] Preeminence does not affect how customers behave in retail, so the audit can be dropped
 - [ ] The three measures are the wrong ones for retail
 - [ ] The score should be raised to 16 to see an effect
 

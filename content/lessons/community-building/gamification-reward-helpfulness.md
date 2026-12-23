@@ -97,16 +97,16 @@ Open your points settings and copy every scored action into a two-column list: a
 ## Quiz
 
 ### Q1. Your top scorer posts 15 short comments a day, nearly all without replies. What is the best first move?
-- [ ] Remove their points and post a warning about spam
+- [ ] Remove their points and post a public warning about spam so that others do not copy the behavior
 - [ ] Leave it, since any activity keeps the feed lively
-- [x] Change the rules so points come from peer-confirmed help, and privately point them toward unanswered questions
+- [x] Reward peer-confirmed help instead, and privately point them to unanswered questions
 - [ ] Add a bigger prize for the top of the leaderboard
 
 **Why:** The member is responding rationally to a system that pays for volume. Fixing the incentive and redirecting their energy solves the cause without humiliating someone who followed the rules.
 
 ### Q2. Why does a reply marked helpful by the asker fit self-determination theory better than a point for each comment?
-- [ ] It is harder to earn, and scarcity always motivates
-- [x] It works as feedback on competence from a peer, instead of a payment for output
+- [ ] It is harder to earn, and a scarce reward always motivates people more than a common one
+- [x] It is feedback on competence from a peer, not payment for output
 - [ ] It removes the need for moderation
 - [ ] It guarantees members will stay longer
 

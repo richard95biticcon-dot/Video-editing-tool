@@ -94,14 +94,14 @@ Back-filling the log, nobody can find the original test. It is entered as a Hunc
 | Variable | Subject line: roast name versus 15 percent off |
 | Held constant | Same email body, same send time, same offer inside |
 | Audience | 6,000 past buyers, split evenly at random |
-| Result | Orders: roast name 96, discount 71 |
+| Result | Orders: roast name 96 of 3,000, discount 71 of 3,000; the full 6,000 was the sample set in advance |
 | Learning | For past buyers, a roast-name subject line produced more orders than a discount subject line when the offer inside was identical |
 | Confidence | Supported |
 | Review trigger | New audience segment; change in discount depth |
 
 Six weeks later they replicate with a different roast and a fresh random split. The roast-name line wins again and the learning is promoted to Rule.
 
-Then the audience trigger fires. Relay Roast starts emailing 5,000 new subscribers from a giveaway who have never ordered. The rule goes Under review for that segment, and a retest shows the discount line winning with non-buyers. The log now holds two rules with their conditions, where the team used to have one belief that would have been wrong for a third of the list.
+Then the audience trigger fires. Relay Roast starts emailing 5,000 new subscribers from a giveaway who have never ordered. The rule goes Under review for that segment, and a retest shows the discount line winning with non-buyers. The log now holds two rules with their conditions, where the team used to have one belief that would have been wrong for 5,000 of its subscribers.
 
 ## Common Mistakes
 

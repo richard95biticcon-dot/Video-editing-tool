@@ -86,15 +86,15 @@ These are starting points to adjust, not research findings.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kettle and Leaf sells loose-leaf tea by subscription. For two years the founder has funded only ads with a traceable cost per subscriber, under a limit of $30.
+*Hypothetical business; numbers are illustrative.* Brassline Candles sells hand-poured candles by subscription. For two years the founder has funded only ads with a traceable cost per subscriber, under a limit of $30.
 
 Labelling the $10,000 monthly budget shows $9,600 in paid response ads and $400 on a newsletter: a 96/4 split. The offer is proven, so the table suggests 75-85 percent response.
 
 Then the tripwire. Traced cost per subscriber over the last four months: $22, $24, $27, $29, with spend and offer unchanged. Three rises in a row. The new checkout question shows 81 percent of new subscribers had never heard of the brand before the ad, so nearly every sale is a cold one.
 
-She moves to 80/20: $2,000 a month into a weekly tea-tasting video series and sponsorship of two food newsletters, judged on brand searches, the "heard of us" share and blended cost.
+The rising cost points toward the third row of the table, but she does not jump there in one move. She goes to 80/20, which puts her inside the proven-offer range and more than covers the tripwire's ten points: $2,000 a month into a weekly candle-pouring video series and sponsorship of two home-decor newsletters, judged on brand searches, the "heard of us" share and blended cost.
 
-After two quarters, brand searches have risen from about 300 to 520 a month and the "heard of us" share from 19 to 31 percent. Traced cost per subscriber on the response ledger has settled at $26. Blended cost is $33, higher than before but stable. She holds the split and reviews again next quarter. The result is a reading, not a proof, and she records it as such.
+After two quarters, brand searches have risen from about 300 to 520 a month and the "heard of us" share from 19 to 31 percent. Traced cost per subscriber on the response ledger has settled at $26. Blended cost is about $31, slightly above the $30 it was before the move, and stable. She holds the split and reviews again next quarter. The result is a reading, not a proof, and she records it as such.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ List every marketing expense from last month, mark each R or M, and total the tw
 ## Quiz
 
 ### Q1. Your traced cost per new customer has risen three months running with the same spend and offer. What does the two-ledger rule say to do?
-- [ ] Cut all untraceable spending to protect margin
+- [ ] Cut all untraceable spending to protect margin until the cost comes back down
 - [ ] Rewrite the response ads every week until cost falls
 - [x] Shift ten points of budget from response to memory and hold for two quarters
 - [ ] Double the response budget to reach more people
@@ -120,9 +120,9 @@ List every marketing expense from last month, mark each R or M, and total the tw
 
 ### Q2. A founder with an unproven offer wants to put half the budget into brand video because established brands do. What is the better call?
 - [ ] Agree, since a balance always outperforms
-- [x] Keep nearly all spend on traced response until the offer is shown to sell
+- [x] Keep nearly all spend on traced response until the offer sells
 - [ ] Spend nothing until the brand is known
-- [ ] Split evenly and review in a year
+- [ ] Split the budget evenly now and review the result in a year
 
 **Why:** At the unproven stage you need quick, traced answers. The commonly cited balanced split came mainly from established advertisers.
 

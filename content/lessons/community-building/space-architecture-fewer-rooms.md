@@ -78,11 +78,11 @@ Habit and ownership often pull apart: the tools members use daily tend to give y
 
 *Hypothetical business; numbers are illustrative.* Kiln Row is a paid online club for hobby potters, run by a studio owner named Dessa, with 85 members at $18 a month. She launched with eleven channels: glazes, wheel throwing, hand building, kiln logs, firing schedules, tools, buy and sell, wins, questions, off-topic and announcements.
 
-Her 30-day count shows 140 member posts in total. Glazes has 61, questions has 38, wins has 22. The remaining eight channels share 19 posts, and five of them have fewer than four.
+Her 30-day count shows 140 member posts in total. Glazes has 61, questions has 38, wins has 22. The remaining eight channels share 19 posts. Announcements is hers alone, and five of the other seven have fewer than four.
 
-She archives those five with a short note, merges questions, wins and the leftovers into a home base called "The Studio Floor", and keeps start-here and announcements. Glazes is the interesting case. It was 44 percent of all posts, well over a third, and two members had said glaze recipes were getting buried. It passes the add rule, so it stays as the single extra room.
+She archives those five with a short note, merges questions, wins and the two leftover channels into a home base called "The Studio Floor", keeps announcements and adds a start-here space. Glazes is the interesting case. It was 44 percent of all posts, well over a third, and two members had said glaze recipes were getting buried. It passes the add rule, so it stays as the single extra room.
 
-On platform, her chat app scores 2 on member habit, 1 on gating, 0 on contact ownership and 1 on export. The veto applies. Rather than migrate, she adds a join form that collects an email and consent before sending the invite link, and exports the member list on the first of each month.
+On platform, her chat app scores 2 on member habit, 1 on gating, 0 on contact ownership and 1 on export. Weighted, that is 6 + 2 + 0 + 2 = 10 out of a possible 20, and the veto applies. Rather than migrate, she adds a join form that collects an email and consent before sending the invite link, and exports the member list on the first of each month.
 
 ## Common Mistakes
 
@@ -99,8 +99,8 @@ Open your community and count member posts per space for the last 30 days. Mark 
 
 ### Q1. Your 60-member community has nine channels, and seven of them had fewer than four member posts last month. What should you do first?
 - [ ] Post daily prompts in the quiet channels to revive them
-- [ ] Add a channel directory so members can find the right place
-- [x] Archive the quiet channels and point their topics back to one home base
+- [ ] Add a channel directory and a pinned guide so members can find the right place
+- [x] Archive the quiet channels and point their topics to one home base
 - [ ] Move to a platform with better channel organisation
 
 **Why:** The problem is conversation spread too thin, not navigation or software. Concentrating it in one home base is what makes the space look and feel alive.

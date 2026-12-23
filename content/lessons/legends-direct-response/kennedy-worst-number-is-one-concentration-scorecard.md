@@ -95,7 +95,7 @@ At every stage, do the things that cut dependence without opening a new channel:
 
 Months to replace: the owner estimates nine months to replace the law firm's revenue and has cash to cover four months of costs. The client row is upgraded to red.
 
-Stage: referrals have produced clients at almost no cost for years, and the owner can describe exactly how. That is Stage 2. So the decision is to build a second source, not to launch five. The agency picks direct outreach to in-house legal teams at mid-sized companies, which also reduces reliance on the law firm, and commits one day a week, about 20 percent of the owner's marketing time. The referral partnership keeps its existing attention.
+Stage: referrals have produced clients at almost no cost for years, and the owner can describe exactly how. That is Stage 2. So the decision is to build a second source, not to launch five. The agency picks direct outreach to in-house legal teams at mid-sized companies, which also reduces reliance on the law firm, and the owner, who spends about ten hours a week on marketing, commits two of them to it: a fixed 20 percent. The referral partnership keeps its existing attention.
 
 Insurance this week: export the client contact list and propose a 90-day notice clause to the law firm at renewal. The target for the next four quarterly scores is the partner's share of leads below 50 percent and the top client below 40 percent.
 
@@ -114,7 +114,7 @@ Take your last 30 new customers or leads and write the source beside each. Count
 ## Quiz
 
 ### Q1. A new skincare brand has tried five channels in four months and none has produced customers at an acceptable cost. A mentor says its real problem is that it depends too little on any one thing. What does the stage rule say?
-- [ ] Add more channels until one of them shows results
+- [ ] Add more channels, because the next one tried may be the one that finally shows results
 - [x] It is at Stage 1: pick the most promising channel from the tests and go deep on it
 - [ ] Split the budget evenly so no channel exceeds 30 percent
 - [ ] Wait for a quarterly re-score before changing anything
@@ -131,7 +131,7 @@ Take your last 30 new customers or leads and write the source beside each. Count
 
 ### Q3. Your largest client is 35 percent of revenue. You estimate eight months to replace them and have cash for three months of costs. How should the row be rated?
 - [x] Red, because replacement would take longer than your cash lasts
-- [ ] Amber, because the share is between 30 and 50 percent
+- [ ] Amber, because a 35 percent share sits inside the 30 to 50 percent band
 - [ ] Green, because no client is over half of revenue
 - [ ] It cannot be rated without lead-source data
 

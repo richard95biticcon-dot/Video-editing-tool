@@ -78,7 +78,7 @@ Slice far enough and you will always find a segment that looks dramatic. Three g
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lanternfish is a language-tutoring app. Its key rate is the share of landing-page visitors who book a free trial lesson. In the monthly review the rate has fallen from 4.0% to 3.3%, and the proposal on the table is to roll back last month's page redesign.
+*Hypothetical business; numbers are illustrative.* Lanternfish runs escape rooms in three cities. Its key rate is the share of landing-page visitors who book a session. In the monthly review the rate has fallen from 4.0% to 3.3%, and the proposal on the table is to roll back last month's page redesign.
 
 The first cut, by source:
 
@@ -100,7 +100,7 @@ Every source converts at a higher rate than before, yet the total fell. Paid soc
 
 **Sample check.** All three segments clear 30 bookings. The wobble check on paid social gives roughly 1.2% to 1.8% before and 1.5% to 2.0% after. The ranges overlap, so the honest wording is "no evidence any source got worse", not "every source improved".
 
-The report becomes: "Booking rate fell 0.7 points. All of it is mix: paid social grew from 40% to 64% of traffic. At a constant mix the rate would be 4.3%. Total bookings rose from 600 to 820." The redesign stays. The real question, whether the extra paid bookings are worth their cost, moves to the paid budget review.
+The report becomes: "Booking rate fell 0.7 points. Mix took off 1.0 point as paid social grew from 40% to 64% of traffic; rates within sources added back 0.3. At a constant mix the rate would be 4.3%. Total bookings rose from 600 to 820." The redesign stays. The real question, whether the extra paid bookings are worth their cost, moves to the paid budget review.
 
 ## Common Mistakes
 
@@ -133,9 +133,9 @@ Take the last rate change you reported or were shown. Pull visits and conversion
 **Why:** The rate effect is 1.9% minus 2.0%, a small decline, while the mix effect is plus 0.5 points. The headline improvement came from a shift toward higher-converting segments, not better performance.
 
 ### Q3. Cutting by device, you find tablet conversion fell from 5.0% to 2.5%: 6 orders, then 3. What should you do with this?
-- [x] Note it as too small to read and leave it out of the conclusion
+- [x] Note it as too small to read
 - [ ] Report it as the main cause of the month's change
-- [ ] Cut tablets further by source to find the problem
+- [ ] Cut tablets further by source and by new versus returning to find the problem
 - [ ] Pause all campaigns that reach tablet users
 
 **Why:** Both periods fall far below the 30-conversion floor, so the halving is three orders' difference. Slicing it further would only produce smaller, noisier numbers.

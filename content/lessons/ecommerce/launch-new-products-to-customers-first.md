@@ -80,17 +80,17 @@ Check one more thing: whether launch orders were added on top of normal orders o
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Paper Lantern Stationery sells planners and notebooks. Its median gap between orders is about 120 days, so it schedules three launches a year. The next one is an undated weekly desk pad.
+*Hypothetical business; numbers are illustrative.* Oddpiece Puzzles sells jigsaw puzzles for adults. Its median gap between orders is about 120 days, so it schedules three launches a year. The next one is a 1,000-piece puzzle of a night-sky map.
 
 The waitlist opens 12 days out and collects 640 sign-ups, 510 of them past customers. On that basis the owner orders 900 units, and the launch page says so: "900 made in this first run."
 
 Early access goes to the waitlist and to 6,200 emailable past customers for 72 hours. By day 30:
 
-- 372 past customers bought the pad: a take rate of 6.0 percent. The previous launch, a pen set, reached 3.1 percent.
+- 372 past customers bought the puzzle: a take rate of 6.0 percent. The previous launch, a felt sorting-tray set, reached 3.1 percent.
 - 97 of those 372 had not ordered for more than 240 days: a reactivation share of 26 percent.
 - Past-customer revenue for the month was $31,000 against a typical $22,000, so most launch sales were additional.
 
-Take rate is nearly double the reference, so the pad gets a four-week ad test with its own budget. The reactivation result also earns it a place in the win-back email for lapsed buyers.
+Take rate is nearly double the reference, so the puzzle gets a four-week ad test with its own budget. The reactivation result also earns it a place in the win-back email for lapsed buyers.
 
 ## Common Mistakes
 
@@ -107,7 +107,7 @@ Export your orders, calculate the median days between first and second purchase,
 ## Quiz
 
 ### Q1. Your customers reorder about every six months. How many launches a year fits the cadence rule?
-- [ ] Twelve, one each month to stay top of mind
+- [ ] Twelve, one each month, so the store stays top of mind between orders
 - [x] About two, spaced roughly one repurchase interval apart
 - [ ] One every two years, to protect exclusivity
 - [ ] As many as the supplier can produce
@@ -123,9 +123,9 @@ Export your orders, calculate the median days between first and second purchase,
 **Why:** A sell-out reflects how few units existed. Take rate measures appetite across the customer base and is the number that decides ad spend.
 
 ### Q3. Which launch message stays on the right side of honest scarcity?
-- [x] "We made 500 of these. When they are gone, the next batch arrives in March."
 - [ ] "Only 3 left!" shown to every visitor regardless of stock
-- [ ] A countdown timer that restarts each time the page loads
+- [ ] A countdown timer reading "offer ends in 10:00" that restarts each time the page loads
+- [x] "We made 500 of these. When they are gone, the next batch arrives in March."
 - [ ] "Selling out fast" on a product with unlimited supply
 
 **Why:** Stating the real quantity and the real restock date gives customers accurate information; the other three invent pressure that is not true.

@@ -77,7 +77,7 @@ The platform report is still useful for one thing: comparing variants **inside**
 2. **Fill in the test sheet** and get the decider to agree to the thresholds in writing.
 3. **Build the keys:** two codes, two page addresses, and the how-did-you-hear field.
 4. **Run both variants at once**, to the same kind of audience, with equal budgets.
-5. **Do not open the results until the floor is reached** or the budget cap is hit.
+5. **Do not compare the variants until the floor is reached** or the budget cap is hit. Until then, one person checks only the response count for each variant.
 6. **Read your keys first,** then the platform. Apply the scale or kill line exactly as written.
 7. **Record the answer in one sentence** so the same argument is not held again next quarter.
 
@@ -113,10 +113,10 @@ Copy the test sheet into a document and complete every line for the marketing di
 ## Quiz
 
 ### Q1. After three days a test shows variant A with 7 orders and variant B with 4. The sheet sets a floor of 50 per variant. What should you do?
-- [ ] Declare A the winner and move the budget
+- [ ] Declare A the winner and move the remaining budget behind it
 - [ ] Stop the test because B is clearly weaker
 - [ ] Lower the floor to 5 so the result counts
-- [x] Leave both running untouched until the floor or the budget cap is reached
+- [x] Leave both running until the floor or budget cap is reached
 
 **Why:** A gap that small on so few responses is usually luck. The floor exists to stop early peeking from deciding the test.
 

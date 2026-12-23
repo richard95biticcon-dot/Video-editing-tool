@@ -71,17 +71,17 @@ Setting the threshold in advance is the part that changes behavior. A trigger wr
 
 **Instagram followers** went up by 400 last month. So what? More people see the posts. So what? Some may request a quote someday. So what would we do differently? Nothing. No decision, and it explains no other metric. **Cut.**
 
-**Cost per booked estimate** from paid search is $140. So what? The ceiling the owner agreed on is $120. So what? Most of the overspend sits in two ad groups for boiler repair, a service Kestrel rarely wins. Action: pause them. **Keep**, with the row filled in:
+**Cost per booked estimate** from paid search is $140, with bookings counted in the CRM (the customer relationship management system where leads and jobs are logged). So what? The ceiling the owner agreed on is $120. So what? Most of the overspend sits in two ad groups (sets of ads sharing the same keywords) for boiler repair, a service Kestrel rarely wins. Action: pause them. **Keep**, with the row filled in:
 
 ```text
-Metric:   Cost per booked estimate, paid search (CRM bookings / ad spend)
+Metric:   Cost per booked estimate, paid search (ad spend / CRM bookings)
 Decision: Keep, cut or reallocate search budget by service line
 Owner:    Dana
 Trigger:  Above $120 for two consecutive weeks -> pause the worst two ad groups
           Below $90 for two consecutive weeks -> raise daily budget 15%
 ```
 
-**Click-through rate** leads to no decision by itself, but when cost per booked estimate rises, it helps show whether the ads or the landing page caused it. **Diagnostics.**
+**Click-through rate**, the share of people who click after seeing an ad, leads to no decision by itself, but when cost per booked estimate rises, it helps show whether the ads or the landing page caused it. **Diagnostics.**
 
 After the audit, Kestrel's main report holds six numbers: booked estimates, cost per booked estimate, estimate-to-install rate, average install value, maintenance-plan renewals due, and review rating. Nine metrics move to the diagnostics tab and eight are cut.
 
@@ -102,7 +102,7 @@ Open your most recent report and copy its first ten metrics into a sheet with th
 ### Q1. Your newsletter open rate rose from 41% to 44%. After three so-whats, the only answer is "people seem to like the subject lines". No budget, send schedule or content choice depends on it. What does the audit say?
 - [ ] Keep it, because a rising number shows the channel is healthy
 - [ ] Keep it, and set a trigger later if it ever falls
-- [x] Move it to diagnostics if it helps explain a Keep metric such as email revenue; otherwise cut it
+- [x] Diagnostics if it explains a Keep metric; otherwise cut
 - [ ] Replace it with total subscribers, which is a larger number
 
 **Why:** No decision came out of three so-whats, so it cannot stay on the main report. It survives only as a diagnostic that explains a metric someone acts on.
@@ -119,6 +119,6 @@ Open your most recent report and copy its first ten metrics into a sheet with th
 - [ ] Add a second page so all 14 are visible
 - [ ] Cut the seven with the smallest values
 - [ ] Accept it, because every row has a decision written in
-- [x] Tighten the triggers and apply the 90-day check until only the metrics that really change decisions remain
+- [x] Tighten the triggers and apply the 90-day check
 
 **Why:** Fourteen Keep metrics usually means decisions were written generously. Testing each against a real decision in the last or next 90 days shrinks the list to what is actually used.

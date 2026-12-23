@@ -38,7 +38,7 @@ Grove's examples are from manufacturing and management. Marketing targets have t
 | Cost per lead | Looser targeting, shorter forms, giveaways that attract non-buyers | Lead-to-customer rate |
 | ROAS | Shift spend to retargeting, brand search and existing customers | New-customer share of revenue |
 | Email open rate | Curiosity-bait subject lines, mailing only the most engaged | Revenue per recipient, unsubscribe rate |
-| Number of leads or MQLs | Lower the qualification bar | Sales-accepted rate |
+| Number of leads or MQLs (marketing-qualified leads) | Lower the qualification bar | Sales-accepted rate |
 | Organic traffic | Publish for high-volume topics unrelated to the product | Sign-ups or enquiries per organic session |
 | Conversion rate | Deeper discounts, sending only warm traffic | Contribution per order, new-customer count |
 | Follower growth | Giveaways and follow-for-follow | Share of followers who visit or buy |

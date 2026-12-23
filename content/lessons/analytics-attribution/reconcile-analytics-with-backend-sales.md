@@ -23,15 +23,15 @@ Your payment records say what happened. Analytics and ad platforms offer estimat
 
 ## The Baseline
 
-Two established ideas sit underneath this lesson.
+This lesson joins a habit from finance to a warning from experimentation.
 
-The first is the **system of record**. Finance teams treat one system as the authority for each kind of fact, and for sales that is the place money is recorded: the payment processor and the order or billing system. Everything else is a copy or an estimate.
+The habit is the **system of record**. Finance teams treat one system as the authority for each kind of fact, and for sales that is the place money is recorded: the payment processor and the order or billing system. Everything else is a copy or an estimate.
 
-The second is **Twyman's law**, usually credited to Tony Twyman and brought to a wide digital audience by Ron Kohavi, Diane Tang and Ya Xu in *Trustworthy Online Controlled Experiments*. Its message is that a figure which looks unusually interesting or different is more likely to be a mistake than a discovery. The authors apply it to experiments; the same reflex belongs in marketing reporting.
+The warning is **Twyman's law**, usually credited to Tony Twyman and brought to a wide digital audience by Ron Kohavi, Diane Tang and Ya Xu in *Trustworthy Online Controlled Experiments*. Its message is that a figure which looks unusually interesting or different is more likely to be a mistake than a discovery. The authors apply it to experiments; the same reflex belongs in marketing reporting.
 
 ## The Upgrade
 
-Both ideas are easy to agree with and rarely practiced, because nobody has written down which source wins, how much disagreement is normal, or what "look for the bug" means in steps. Three tools close that gap.
+Neither changes a Monday report by default, because nobody has written down which source wins, how much disagreement is normal, or what "look for the bug" means in steps. Three tools close that gap.
 
 ### Tool 1: the source-of-truth hierarchy
 
@@ -39,8 +39,8 @@ When two systems disagree about the same metric, the higher one wins.
 
 | Rank | Source | Settles | Known blind spots |
 | --- | --- | --- | --- |
-| 1 | Payment processor or bank | Money received, refunds, chargebacks | No marketing context |
-| 2 | Store, billing system or CRM | Orders, customers, products, new versus returning | Orders not yet paid, test orders |
+| 1 | Payment processor or bank | Money received, refunds, chargebacks (payments reversed by the buyer's bank) | No marketing context |
+| 2 | Store, billing system or CRM (customer database) | Orders, customers, products, new versus returning | Orders not yet paid, test orders |
 | 3 | Analytics tool | On-site behavior, traffic source of tracked visits | Blocked scripts, declined consent, cross-device journeys |
 | 4 | Ad platforms | Spend, impressions, clicks on their own ads | Each claims conversions by its own rules, so totals overlap |
 
@@ -63,7 +63,7 @@ Run this whenever a reported number moves sharply or leaves the band, before any
 1. **Same thing, same period?** Confirm matching dates, time zones, currency and tax or shipping treatment, and that the period is complete.
 2. **Did the system of record move too?** If payments are flat while analytics revenue jumped, you have a measurement event, not a market event.
 3. **What changed in the tracking?** Check for a site release, a new checkout or payment option, a consent banner change, an edited tag, or a new app or plugin.
-4. **Duplicates or gaps?** Compare unique order IDs with event counts. Look for purchase events firing twice on a reloaded confirmation page, test orders, or a payment method that never returns the buyer to the confirmation page.
+4. **Duplicates or gaps?** Compare unique order IDs with event counts. Look for purchase events (the signal a page sends to analytics when an order completes) firing twice on a reloaded confirmation page, test orders, or a payment method that never returns the buyer to the confirmation page.
 5. **Did a definition change?** Check for an altered attribution setting, a newly counted conversion event, a changed filter, or internal and bot traffic getting through.
 
 Only when all five come back clean does the number earn a marketing story.
@@ -79,20 +79,20 @@ Only when all five come back clean does the number earn a marketing story.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow Pet Supply sells orthopedic dog beds online. Its marketer, Dario, has reconciled for two months. Analytics normally records 86 to 91 percent of store orders, so that is the band.
+*Hypothetical business; numbers are illustrative.* Roxbury Picturehouse is an independent cinema that sells tickets through its online box office. Its marketer, Dario, has reconciled for two months. Analytics normally records 86 to 91 percent of box-office orders, so that is the band.
 
 One Monday the analytics dashboard shows last week's revenue up 38 percent. A new video ad launched the same week, and the founder is ready to double its budget. Dario fills in the sheet first.
 
 | Source | Orders | Revenue |
 | --- | --- | --- |
 | Payment processor | 409 | $51,900 |
-| Store | 412 | $52,300 |
+| Box-office system | 412 | $52,300 |
 | Analytics | 498 | $63,400 |
 | Ad platforms, summed | 571 claimed | n/a |
 
 Capture rate is 498 divided by 412, or 121 percent. Analytics cannot honestly see more orders than exist, so the checklist starts.
 
-Step 1: dates and currency match. Step 2: store revenue is up 3 percent on the prior week, not 38. Step 3: the release log shows a new order-confirmation page went live on Wednesday, with a "track your delivery" feature that customers reopen. Step 4: analytics holds 498 purchase events but only 371 unique order IDs. Customers returning to the page are firing the purchase event again.
+Step 1: dates and currency match. Step 2: box-office revenue is up 3 percent on the prior week, not 38. Step 3: the release log shows a new order-confirmation page went live on Wednesday, with a "view your tickets" button that customers reopen on the night. Step 4: analytics holds 498 purchase events but only 371 unique order IDs. Customers returning to the page are firing the purchase event again.
 
 The true picture: a 3 percent week, a duplicate-event bug, and underlying capture of 371 out of 412, or 90 percent, inside the band. The developer changes the page so the event fires once per order ID. The video ad gets a normal evaluation, and because ad platforms received the same duplicated events, their claims for the week are marked unreliable.
 
@@ -113,13 +113,13 @@ Create the four-row sheet and fill in last week only: orders and revenue from yo
 - [ ] Pause the campaigns that analytics shows declining
 - [ ] Report the 25 percent drop and look for a creative fatigue explanation
 - [ ] Average the two figures and report a 13 percent decline
-- [x] Treat it as a tracking problem and check what changed in tags, consent or checkout
+- [x] Treat it as a tracking problem and check what changed
 
 **Why:** The system of record barely moved, so sales did not fall by a quarter. The gap between sources changed, which points to measurement, and step 3 of the checklist is where to look.
 
 ### Q2. Your capture rate has sat between 84 and 89 percent for two months. This week it is 87 percent and analytics revenue is up 20 percent. How should you read that?
 - [ ] The rise is probably a bug, because large moves are always errors
-- [x] The gap is normal, so the rise is likely real, and you can confirm it against store revenue
+- [x] The gap is normal, so the rise is probably real
 - [ ] The capture rate should be 100 percent, so nothing can be concluded
 - [ ] The tolerance band needs widening
 

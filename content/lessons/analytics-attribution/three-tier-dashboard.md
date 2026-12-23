@@ -109,7 +109,7 @@ Take your most-viewed dashboard and pick its top five tiles. Write a tile card f
 **Why:** A tile needs all three fields. Without a written trigger action it is not monitored for a decision, so it leaves the main views; it may live in tier 3 if it explains something else.
 
 ### Q2. The founder of a small company asks to see ad click-through rate and bounce rate on the monthly outcomes view. What is the best response?
-- [x] Keep them in a diagnostic view that is opened when an outcome or channel tile crosses its trigger
+- [x] Keep them in a diagnostic view linked to the tiles they explain
 - [ ] Add them, since leadership should see everything
 - [ ] Add them but in a smaller font
 - [ ] Replace cost per new customer with them, because they update faster

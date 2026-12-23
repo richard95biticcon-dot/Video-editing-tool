@@ -131,7 +131,7 @@ Find the most recent lift study for any platform you use; if you have none, draf
 **Why:** The factor is a ratio to platform-attributed conversions under one specific setting. Counting more attributed conversions changes the denominator, so the old ratio would overstate incremental sales.
 
 ### Q3. The platform reports 400 conversions this week. Your factor range is 0.4 to 0.9. How should the weekly report state incremental conversions?
-- [x] 160 to 360, with the date and scope of the study that produced the factor
+- [x] 160 to 360, citing the study's date and scope
 - [ ] 260, the midpoint
 - [ ] 400, with a footnote that some may not be incremental
 - [ ] 360, since the high end reflects recent improvements

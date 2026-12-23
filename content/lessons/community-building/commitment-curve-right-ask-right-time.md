@@ -66,9 +66,9 @@ Once a month, count how many members have completed each step. Divide each step 
 4. **Write one invitation per step**, sent only to members sitting on the step below. Make it personal and specific:
 
 ```text
-Hi Priya, your answer to Tom's question about pacing was exactly
+Hi Noor, your answer to Tom's question about outlining was exactly
 what he needed. Would you start a thread this week on how you
-planned your long runs? Three or four lines is plenty.
+planned your middle chapters? Three or four lines is plenty.
 ```
 
 5. **Count conversions monthly** and mark the lowest ratio.
@@ -76,11 +76,11 @@ planned your long runs? Three or four lines is plenty.
 
 ## Worked Example
 
-*Hypothetical community; numbers are illustrative.* First Fifty is a paid membership run by a running coach for people training for their first 50-kilometre trail race. It has 180 members. The coach keeps asking in the main feed for volunteers to lead weekend check-in threads and gets silence.
+*Hypothetical community; numbers are illustrative.* First Draft Year is a paid membership run by a writing coach for people drafting their first novel. It has 180 members. The coach keeps asking in the main feed for volunteers to lead weekend check-in threads and gets silence.
 
-She builds the table and counts completions: profile 150, introduction 120, reply to a member 84, start a thread 60, attend a live call 45, post a full training-week review 9, lead a check-in thread 3.
+She builds the table and counts completions: profile 150, introduction 120, reply to a member 84, start a thread 60, attend a live call 45, post a full writing-week review 9, lead a check-in thread 3.
 
-The ratios: introduction to reply 70%, reply to thread 71%, thread to call 75%, call to training-week review 20%, review to leading 33%. The cliff is the training-week review. It asks members to publish their mileage, missed sessions and doubts, which is a jump in exposure as well as effort.
+The ratios: introduction to reply 70%, reply to thread 71%, thread to call 75%, call to writing-week review 20%, review to leading 33%. The cliff is the writing-week review. It asks members to publish their word count, missed sessions and doubts, which is a jump in exposure as well as effort.
 
 She inserts a step: during live calls, members can submit one week for a five-minute review that she leads, with the member simply answering questions. Next, anyone who has done that is invited personally to post a written review using a four-line template. Her public call for thread leaders stops. Those invitations now go only to members who have posted a review.
 
@@ -110,9 +110,9 @@ Write your asks in a single column, smallest to largest, until you have eight to
 
 ### Q2. Your counts show 90 members attend live sessions but only 8 have shared a teardown of their own work. What is the best response?
 - [ ] Remind all members about teardowns in every weekly email
-- [ ] Remove teardowns from the curve because members dislike them
+- [ ] Remove teardowns from the curve, because the numbers show members dislike doing them
 - [ ] Offer a prize for the best teardown each month
-- [x] Add an intermediate step with less effort and exposure, such as a short guided review during a session
+- [x] Add a smaller step in between, such as a short guided review during a session
 
 **Why:** A ratio under 10% marks a step that is too steep. A smaller step in the gap lets members build up to it; louder reminders do not make it less steep.
 

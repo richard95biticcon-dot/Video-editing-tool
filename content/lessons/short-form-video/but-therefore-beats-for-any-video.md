@@ -77,33 +77,33 @@ Then post it as a list, put the number of items in the hook so the viewer knows 
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Loose Lead, a dog-training business run by one trainer, plans a video called "3 tips to stop your dog pulling". The first outline:
+*Hypothetical business; details are illustrative.* Sixth String Studio, a one-teacher guitar school for adult beginners, plans a video called "3 tips to get better at guitar". The first outline:
 
 ```text
-1. Stop walking when the dog pulls.
+1. Practise every day.
    (and)
-2. Use high-value treats.
+2. Keep each session to ten minutes.
    (and)
-3. Keep sessions short.
+3. Work on the hard bar slowly.
    (and)
 4. Follow for more tips.
 ```
 
-Three connectors, all A. Score: 0 of 3. The trainer checks the list test: owners will not save this as reference to consult mid-walk, and the tips are not independent, because the treats only work if the stopping happens first. So it gets rebuilt.
+Three connectors, all A. Score: 0 of 3. The teacher checks the list test: learners will not save this as reference to consult mid-practice, and the tips are not independent, because the short session only pays off if it is spent on the hard bar. So it gets rebuilt.
 
 ```text
-CLAIM      Everyone tells you to stop walking when your dog pulls.
-BUT        Stopping only teaches him that pulling fails. It never shows him what works.
-THEREFORE  The moment the lead goes slack, pay him right at your knee with something
-           better than kibble.
-BUT        After about five minutes he is full, bored and pulling again.
-THEREFORE  Train for five minutes at the start of the walk, then clip the lead to a
-           harness and let the rest be an ordinary walk.
+CLAIM      Everyone tells you to practise guitar every day.
+BUT        An hour a day is easy to promise and easy to skip, so daily turns
+           into Sundays only.
+THEREFORE  Make it ten minutes, with the guitar on a stand where you can see it.
+BUT        Ten minutes vanishes if you spend it on the songs you can already play.
+THEREFORE  Choose one hard bar before you sit down and play only that, slowly,
+           until the timer goes. Then play whatever you like.
 ```
 
-Four connectors, all B or T. The three tips survived intact, and "keep sessions short" is no longer a spare instruction but the solution to a problem the viewer has just watched appear.
+Four connectors, all B or T. The three tips survived intact, and "work on the hard bar slowly" is no longer a spare instruction but the solution to a problem the viewer has just watched appear.
 
-The same week the trainer plans "7 things to pack for a puppy's first vet visit". That is reference content with independent items. It stays a numbered list with the count in the hook.
+The same week the teacher plans "8 things to check before you buy a second-hand guitar". That is reference content with independent items. It stays a numbered list with the count in the hook.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Open the script or caption of your last tips video. Write its beats one per line
 
 ### Q1. Your outline for a video on pricing freelance work scores one B or T out of five connectors. The points build on each other when you think about it. What is the right next step?
 - [ ] Post it as planned, since the points are all accurate
-- [ ] Insert the word "but" before each point when filming
+- [ ] Insert the word "but" before each point when filming, so the connectors count as B
 - [x] Reorder the points so each one answers a problem created by the one before
 - [ ] Cut it down to the single strongest tip
 

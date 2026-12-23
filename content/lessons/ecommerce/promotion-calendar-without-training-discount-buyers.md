@@ -119,15 +119,15 @@ List every promotion you ran in the last 12 months with its dates and mechanic. 
 
 ### Q2. You have reached your discount cap in September and want a reason for customers to buy in October. Which option fits the plan?
 - [ ] A sitewide 15 percent code, since it is only one more
-- [ ] A flash sale announced as ending tonight, then quietly extended
+- [ ] A flash sale announced as ending tonight, then quietly extended if orders are slow
 - [ ] Raising prices first so the discount costs less
 - [x] A limited-edition product in a genuinely limited quantity at full price
 
 **Why:** Once the cap is spent, promotions must use a mechanic that does not cut price, and any stated limit has to be real.
 
 ### Q3. Why does the frequency of sales matter as much as their depth?
-- [x] Regular sales teach customers that waiting pays, which erodes full-price buying
 - [ ] Frequent sales always bring in more new customers
+- [x] Regular sales teach customers that waiting pays
 - [ ] Customers do not notice how often a store discounts
 - [ ] Email platforms penalize stores that run few promotions
 

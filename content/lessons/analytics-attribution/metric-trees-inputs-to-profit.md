@@ -81,7 +81,7 @@ This check is a screen, not proof. It is a correlation over a handful of weeks, 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Roasters sells coffee by subscription and one-off bags. Two people run marketing. Their weekly review covers three inputs: new ad creatives launched, Instagram posts published, and free sample kits sent to people who abandoned checkout.
+*Hypothetical business; numbers are illustrative.* Suds & Cedar sells refillable cleaning concentrates by subscription and as one-off starter bottles. Two people run marketing. Their weekly review covers three inputs: new ad creatives launched, Instagram posts published, and free sample kits sent to people who abandoned checkout.
 
 They write the hypotheses:
 
@@ -132,7 +132,7 @@ Sketch your tree on one page, from your top marketing number down to at most six
 **Why:** The check is a correlation and the holiday is an obvious alternative explanation. A deliberate push outside the seasonal period is what separates the input's effect from the calendar's.
 
 ### Q3. An input has been reported weekly for six months, but its value has been almost identical every week. What does the lagged check tell you?
-- [x] Nothing yet, because without variation there are no high and low weeks to compare, so vary it on purpose first
+- [x] Nothing yet; vary it on purpose first
 - [ ] That the input works, because the output has been stable too
 - [ ] That the input should be reported daily instead
 - [ ] That the lag was chosen incorrectly

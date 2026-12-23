@@ -76,7 +76,7 @@ One boundary: do not use the marketplace's packaging or messaging to steer buyer
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow & Bark sells dog supplements from its own store and is deciding what to list on a large marketplace. Its floor is 25% of price.
+*Hypothetical business; numbers are illustrative.* Marrowfield sells dog supplements from its own store and is deciding what to list on a large marketplace. Its floor is 25% of price.
 
 | Product | Price | Fee-adjusted margin on marketplace | Repeat pull | Decision |
 | --- | --- | --- | --- | --- |
@@ -110,8 +110,8 @@ Take your three best-selling products. For each, write the fee-adjusted contribu
 **Why:** High repeat pull with healthy margin makes the product a good way to be discovered, but the ongoing orders are worth more on the channel where you keep margin and the relationship.
 
 ### Q2. Your marketplace revenue doubled this quarter. Which check tells you whether that channel is doing its job?
-- [x] New-to-brand units and contribution margin per unit after fees and ad spend
-- [ ] Total marketplace revenue compared with store revenue
+- [x] New-to-brand units and margin per unit after fees and ads
+- [ ] Total marketplace revenue compared with own-store revenue for the quarter
 - [ ] The number of products you have listed there
 - [ ] Email subscribers gained in the same period
 

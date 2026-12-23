@@ -110,17 +110,17 @@ Open your highest-traffic landing page. On paper, split it into sections, write 
 **Why:** Cold visitors are in the no-trust state, so only relationship cues match. An action cue at that step answers a question they are not yet asking.
 
 ### Q2. A prospect has requested a quote, agreed it looks right, then gone quiet for a week. Which follow-up fits their state?
-- [x] A message that restates the goal they gave you and offers one small next step with a real available date
-- [ ] A long email with twelve new testimonials
+- [x] A note restating the goal they gave you, with one small next step
+- [ ] A long email with twelve new testimonials from customers in other industries
 - [ ] A free guide introducing your company
 - [ ] Your full list of awards and certifications
 
 **Why:** They are ready but delaying, so the matching group is action: consistency with what they already said, plus a true limit if one exists.
 
-### Q3. Why does grouping the principles by purpose improve on simply using as many as possible?
-- [ ] Because some of the principles have stopped working entirely
-- [ ] Because using more than two principles is unethical
-- [ ] Because buyers only ever respond to one principle in their lifetime
-- [x] Because each group answers a different buyer question, and a cue answering the wrong question is wasted or reads as pressure
+### Q3. Returning visitors spend a long time on your pricing section and ask in chat, "Will this work for a business like mine?" The section holds a founder story and a free checklist. What does the audit say?
+- [ ] Keep both and add a deadline so the visitors stop hesitating
+- [ ] Remove every cue from the section, because these visitors already trust you
+- [ ] Add a second free gift, because generosity answers any doubt
+- [x] Move both cues to an earlier step and put proof from similar customers here
 
-**Why:** The principles do different jobs. Matching the cue to the buyer's current question is what makes it relevant.
+**Why:** These visitors are unsure it will work, so the matching group is uncertainty: social proof or authority. Relationship cues at that step answer a question they have already settled.

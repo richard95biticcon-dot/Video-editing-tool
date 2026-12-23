@@ -76,25 +76,25 @@ Refresh quarterly from the latest cohort data. Change a ceiling only when the re
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Pest Control serves one metro area and has run all advertising to a single target of $120 per new customer. Blended CAC is $118, so the owner believes acquisition is on plan. Cash allows a six-month payback window. Overhead takes about 30% of gross profit and he wants to keep 10%, so the reinvestment share is 60%.
+*Hypothetical business; numbers are illustrative.* Cogwheel Cycle Works repairs and services bicycles from one workshop and has run all advertising to a single target of $120 per new customer. Blended CAC is $118, so the owner believes acquisition is on plan. Cash allows a six-month payback window. Overhead takes about 30% of gross profit and he wants to keep 10%, so the reinvestment share is 60%.
 
-Residential leads come from ads and are counted from platform reports, so they take a 25% haircut. Commercial accounts come through a sales call where the source is asked and logged, so they take 10%.
+Individual riders come from ads and are counted from platform reports, so they take a 25% haircut. Fleet accounts, for courier and delivery firms, come through a sales call where the source is asked and logged, so they take 10%.
 
 | Segment | Gross profit in 6 months | Reinvest | Haircut | Allowable CAC | Actual CAC |
 | --- | --- | --- | --- | --- | --- |
-| One-time residential treatment | $90 | 60% | 25% | $40.50 | $95 |
-| Residential quarterly plan | $180 | 60% | 25% | $81.00 | $105 |
-| Commercial contract | $900 | 60% | 10% | $486.00 | $310 |
+| One-off repair | $90 | 60% | 25% | $40.50 | $95 |
+| Rider service plan | $180 | 60% | 25% | $81.00 | $105 |
+| Fleet contract | $900 | 60% | 10% | $486.00 | $310 |
 
 The single $120 target was wrong in both directions.
 
-**One-time treatments** cost $95 to win and can support $40.50. Every one loses money inside the window. He stops bidding on emergency one-off search terms as a standalone offer and reworks the landing page so the one-time visit is presented as the first visit of a plan.
+**One-off repairs** cost $95 to win and can support $40.50. Every one loses money inside the window. He stops bidding on urgent repair search terms as a standalone offer and reworks the landing page so the repair is presented as the first visit of a service plan.
 
-**Quarterly plans** are over the ceiling by $24. That is close enough to work on: he tightens the service area to cut wasted clicks and tests a first-visit offer that requires plan sign-up.
+**Service plans** are over the ceiling by $24. That is close enough to work on: he narrows ad targeting to riders near the workshop to cut wasted clicks and tests a first-visit offer that requires plan sign-up.
 
-**Commercial contracts** cost $310 against a ceiling of $486. The campaign had been capped because its CAC looked alarming next to $120. He raises the budget in steps, watching whether CAC stays under the ceiling as volume grows.
+**Fleet contracts** cost $310 against a ceiling of $486. The campaign had been capped because its CAC looked alarming next to $120. He raises the budget in steps, watching whether CAC stays under the ceiling as volume grows.
 
-In the next quarter's refresh, commercial gross profit comes in at $870, a 3% change, so the ceiling stays where it is.
+In the next quarter's refresh, fleet gross profit comes in at $870, a 3% change, so the ceiling stays where it is.
 
 ## Common Mistakes
 
@@ -120,9 +120,9 @@ Pick your two most different customer segments. For each, write down gross profi
 
 ### Q2. Your blended CAC is exactly on the company-wide target. What does that tell you about each segment?
 - [ ] Every segment is being acquired profitably
-- [ ] The target should be raised to win more auctions
+- [ ] The target should be raised so the business wins more auctions against rivals
 - [ ] Segment analysis is unnecessary this quarter
-- [x] Very little, because an on-target average can combine segments far above their ceiling with segments far below
+- [x] Very little; the average can hide segments far over or under
 
 **Why:** Segments differ in gross profit per customer, so one average can hide overpaying for low-value customers and underinvesting in high-value ones.
 

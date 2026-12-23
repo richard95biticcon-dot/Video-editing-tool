@@ -97,9 +97,9 @@ Pick your weakest live campaign. Write its four numbers in a row: reached, respo
 ## Quiz
 
 ### Q1. An email to a purchased list of 5,000 addresses gets very few opens, and most of the mail lands in spam. What can you conclude about the copy inside the email?
-- [ ] The copy is weak and should be rewritten
+- [ ] The copy is weak and should be rewritten before the next send to the same list
 - [ ] The offer is priced too high
-- [x] Nothing yet, because the message has not arrived and the fault to check first is media
+- [x] Nothing yet: the message has not arrived, so check media first
 - [ ] The market does not want the product
 
 **Why:** Low delivery is a media symptom. Until people actually see the message, its performance tells you nothing about the copy or the offer.

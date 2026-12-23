@@ -84,13 +84,13 @@ Read the result with caution. **Members who respond to introductions are usually
 
 *Hypothetical business; numbers are illustrative.* Open Kennel is a $95-a-month community for owners of independent veterinary clinics, with 140 members, run by a former practice manager named Thaddeus.
 
-A new member, Priyanka, opened a single-vet clinic in Leeds eight months ago. Her form says her goal is hiring her first veterinary nurse and her obstacle is that she has never written a job advert.
+A new member, Sorcha, opened a single-vet clinic in Leeds eight months ago. Her form says her goal is hiring her first veterinary nurse and her obstacle is that she has never written a job advert.
 
 Thaddeus picks three matches. Same goal: an owner in Bristol who is also recruiting a nurse this quarter. One step ahead: an owner who hired her first two nurses last spring. Same area: a clinic owner in Bradford, twenty minutes away.
 
-His introduction to the second match reads: "Priyanka, meet Oriel. Priyanka is hiring her first nurse and has not written an advert before. Oriel hired two last spring and can tell you what she would change. Oriel, Priyanka has just set up the online booking system you were asking about. Priyanka, could you send Oriel your draft advert, however rough?"
+His introduction to the second match reads: "Sorcha, meet Oriel. Sorcha is hiring her first nurse and has not written an advert before. Oriel hired two last spring and can tell you what she would change. Oriel, Sorcha has just set up the online booking system you were asking about. Sorcha, could you send Oriel your draft advert, however rough?"
 
-By day 30 the Oriel match has turned into a call and an edited advert, and the Bradford owner has invited Priyanka to a local owners' breakfast. The Bristol match stalled after one message, so Thaddeus introduces a different owner who is recruiting.
+By day 30 the Oriel match has turned into a call and an edited advert, and the Bradford owner has invited Sorcha to a local owners' breakfast. The Bristol match stalled after one message, so Thaddeus introduces a different owner who is recruiting.
 
 After a quarter, 19 of 31 joiners reached three relationships. Seventeen of those 19 are still members, against 7 of the other 12. Thaddeus records the gap and notes beside it that the 19 were also the most active from day one. He decides to compare this whole cohort's retention with the previous quarter's before claiming the system works.
 
@@ -108,7 +108,7 @@ Pick the three most recent people to join. For each, write the name of one same-
 
 ### Q1. A complete beginner joins your community. Who is the strongest one-step-ahead match?
 - [ ] Your most accomplished member, who has ten years of experience
-- [x] A member who was a beginner eight months ago and recently got past the same obstacle
+- [x] A member who got past the same obstacle eight months ago
 - [ ] Another complete beginner who joined the same week
 - [ ] You, the host
 
@@ -118,7 +118,7 @@ Pick the three most recent people to join. For each, write the name of one same-
 - [ ] Count it as one of the three relationships
 - [ ] Message both people repeatedly until they talk
 - [ ] Conclude that this member does not want relationships
-- [x] Count it as zero and make a different introduction with a specific first question
+- [x] Count it as zero and make a different introduction
 
 **Why:** A relationship needs exchanges in both directions. Some matches fizzle for ordinary reasons, so the fix is a new match with a clearer first move, not pressure.
 

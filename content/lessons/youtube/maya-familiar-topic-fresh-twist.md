@@ -54,7 +54,7 @@ A viewer meets your idea as a title and a small image, for a second or two, besi
 
 The check: can you say the idea as **[familiar topic] + [one change]** without using the word "and"? If not, cut twists until you can.
 
-### 3. The three-person glance test
+### 3. The three-person read-back test
 
 You know too much about your own idea to judge whether it is clear. Show the working title to three people who resemble your target viewer for about ten seconds, then take it away and ask two questions:
 
@@ -76,7 +76,7 @@ A contrarian twist has a hard limit. Take a position against the standard advice
 3. Write one version for each of the six twists. Do not skip the ones that feel awkward.
 4. Cross out any version you could not honestly deliver.
 5. Run the "and" check on the rest and cut extra twists.
-6. Put your top two through the glance test with three people.
+6. Put your top two through the read-back test with three people.
 7. Keep the version all three described correctly and wanted to watch.
 
 ## Worked Example
@@ -108,11 +108,11 @@ Odile films the 30-day video and keeps the head-to-head idea for the month after
 
 ## Action Step
 
-Take the topic of your most-viewed video. In 15 minutes, write one new version for each of the six twists, run the "and" check, and send your top two as plain text to three people with the two glance-test questions.
+Take the topic of your most-viewed video. In 15 minutes, write one new version for each of the six twists, run the "and" check, and send your top two as plain text to three people with the two read-back questions.
 
 ## Quiz
 
-### Q1. A cooking channel's glance test on "I cooked a week of dinners for 20 dollars" gets three accurate, near-identical descriptions and visible interest. What does that tell you?
+### Q1. A cooking channel's read-back test on "I cooked a week of dinners for 20 dollars" gets three accurate, near-identical descriptions and visible interest. What does that tell you?
 - [ ] The idea is too familiar and needs a second twist
 - [ ] The idea is too advanced and needs simplifying
 - [ ] The test was too easy and should be repeated with experts
@@ -120,7 +120,7 @@ Take the topic of your most-viewed video. In 15 minutes, write one new version f
 
 **Why:** Matching descriptions show it is understood, and interest shows the single constraint twist adds enough novelty. Adding more would risk the clarity it already has.
 
-### Q2. Your working idea is "I restored a rusted bike in 48 hours using only hand tools while riding it to work every day." What is the right fix?
+### Q2. Your working idea is "I refinished an old dining table in 48 hours using only hand tools while serving dinner on it every night." What is the right fix?
 - [ ] Add personal stakes so it stands out more
 - [x] Cut it back to the topic plus one twist, such as the hand-tools constraint
 - [ ] Keep all of it and explain the details in the thumbnail

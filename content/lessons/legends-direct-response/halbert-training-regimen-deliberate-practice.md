@@ -52,7 +52,7 @@ The fix borrows from a method Benjamin Franklin describes in his autobiography: 
 | 3. Rewrite | 20 | Write a version for your own product using that outline | Transfer |
 | 4. Compare | 10 | Put yours beside the original. Record gaps | Feedback |
 
-For step 4, write three lines in a gap log:
+For step 4, fill in a gap log:
 
 ```text
 Ad studied:
@@ -111,7 +111,7 @@ Pick one proven ad or email of no more than 300 words. Copy the first half by ha
 ## Quiz
 
 ### Q1. A writer has hand-copied an ad every morning for three months and says it now feels easy and pleasant. What does that most likely indicate?
-- [ ] The method has finished its work and they have mastered copywriting
+- [ ] The method has finished its work: ease is the sign that they have mastered copywriting
 - [x] The practice has stopped stretching them and needs an attempt-and-compare step
 - [ ] They should copy longer ads to increase the volume
 - [ ] They should switch from handwriting to typing for speed
@@ -127,9 +127,9 @@ Pick one proven ad or email of no more than 300 words. Copy the first half by ha
 **Why:** Practice improves fastest when aimed at a named weakness. The weekly review exists to convert a repeated gap into the next week's target.
 
 ### Q3. An AI tool gives you six versions of a landing-page headline. Which habit best builds the skill this lesson says is now scarce?
-- [x] Write down which you expect to win and why before testing, then check the result
+- [x] Write down your pick and why before testing, then check the result
 - [ ] Publish the version the tool rates highest
 - [ ] Hand-copy all six versions
-- [ ] Merge the best phrases from each into one headline
+- [ ] Merge the best phrases from each version into one headline and publish that
 
 **Why:** Judgment is trained by committing to a prediction and getting feedback on it. The other options either outsource the judgment or skip the feedback.

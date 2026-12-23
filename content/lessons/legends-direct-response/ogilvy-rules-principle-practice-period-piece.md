@@ -35,7 +35,7 @@ He also revised himself. In *Confessions* he warned copywriters against trying t
 
 ## The Upgrade
 
-Ogilvy's readers often do the opposite of what he did: they freeze his conclusions and ignore his method. The books do not give a way to tell which conclusions have aged. This three-bin sort is my extension.
+Ogilvy's readers often do the opposite of what he did: they freeze his conclusions and ignore his method. The books do not give a way to tell which conclusions have aged. This three-bin sort is this lesson's extension.
 
 ### The three bins
 
@@ -114,9 +114,9 @@ Write down five marketing rules you obey without thinking. Beside each, restate 
 ## Quiz
 
 ### Q1. A colleague insists that every email must be at least 600 words because long copy sells. How should you classify the rule?
-- [ ] A durable principle, since Ogilvy's evidence supported long copy
+- [ ] A durable principle, since Ogilvy's evidence from mail-order results supported long copy
 - [ ] A period piece, since nobody reads long text any more
-- [x] A split: buyers wanting enough information is a principle, the 600-word minimum is a practice to re-test in email
+- [x] A split: a principle about buyers needing information, plus a length practice to re-test in email
 - [ ] A matter of taste that testing cannot settle
 
 **Why:** Stripping the medium leaves a claim about interested buyers needing information. The specific length is tied to a channel and audience, so it belongs on a re-test card.
@@ -125,7 +125,7 @@ Write down five marketing rules you obey without thinking. Beside each, restate 
 - [ ] Fails here, because the rule-breaking version led
 - [x] Inconclusive, choosing the cheaper version for now and noting the question is open
 - [ ] Holds here, because the difference was small
-- [ ] Nothing, because a test that misses its sample should be forgotten
+- [ ] Nothing, because a test that misses its planned sample is best forgotten entirely
 
 **Why:** The pass mark and minimum sample were set in advance to stop small leads being read as verdicts. The decision rule for an inconclusive result is to take the cheaper option and keep the question open.
 

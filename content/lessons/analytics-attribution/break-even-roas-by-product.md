@@ -67,9 +67,9 @@ One boundary: this is a first-order calculation. Products that reliably bring re
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow & Bark sells pet products online and runs every campaign to a 3.0 ROAS target. The account averages 3.2, so the owner assumes all is well. She builds the table per order:
+*Hypothetical business; numbers are illustrative.* Castwell Kitchen sells cookware online and runs every campaign to a 3.0 ROAS target. The account averages 3.2, so the owner assumes all is well. She builds the table per order:
 
-| | Orthopedic bed | Treat bundle | Grooming kit |
+| | Cast-iron casserole | Spice set | Knife-care kit |
 | --- | --- | --- | --- |
 | Checkout revenue after discount | $100.00 | $30.00 | $60.00 |
 | Expected refunds | $8.00 | $0.60 | $1.80 |
@@ -84,18 +84,18 @@ One boundary: this is a first-order calculation. Products that reliably bring re
 
 Now the single 3.0 target can be read properly. At a ROAS of 3.0:
 
-- **Bed:** ad cost is $33.33 per order against $28.00 of contribution. Each sale loses $5.33.
-- **Treat bundle:** ad cost $10.00 against $11.70. Each sale keeps $1.70.
-- **Grooming kit:** ad cost $20.00 against $34.60. Each sale keeps $14.60.
+- **Casserole:** ad cost is $33.33 per order against $28.00 of contribution. Each sale loses $5.33.
+- **Spice set:** ad cost $10.00 against $11.70. Each sale keeps $1.70.
+- **Knife-care kit:** ad cost $20.00 against $34.60. Each sale keeps $14.60.
 
-The bed campaign, the biggest revenue line and the one praised in every weekly review, is the one losing money. She decides the business needs 10% of revenue left after ads:
+The casserole campaign, the biggest revenue line and the one praised in every weekly review, is the one losing money. She decides the business needs 10% of revenue left after ads:
 
-| | Bed | Treat bundle | Grooming kit |
+| | Casserole | Spice set | Knife-care kit |
 | --- | --- | --- | --- |
 | Target ROAS | 5.56 | 3.45 | 2.10 |
 | Target CPA | $18.00 | $8.70 | $28.60 |
 
-The grooming kit had been throttled by a 3.0 goal it never needed, so its target drops to 2.1 and spend can expand. The bed goes to 5.56; if the campaign cannot reach that, the real work is on the bed's shipping cost and return rate, not on the ads.
+The knife-care kit had been throttled by a 3.0 goal it never needed, so its target drops to 2.1 and spend can expand. The casserole goes to 5.56; if the campaign cannot reach that, the real work is on the casserole's shipping cost and return rate, not on the ads.
 
 ## Common Mistakes
 
@@ -120,7 +120,7 @@ Take your highest-spend product. From the last 90 days, write down its average c
 **Why:** Target ROAS is 1 divided by the margin rate minus the required rate: 1 ÷ (0.40 − 0.15) = 4.0. The 2.5 figure is only break-even.
 
 ### Q2. Two campaigns both report a ROAS of 3.0. One sells a product with a 50% margin rate, the other a product with a 30% margin rate. What is the right reading?
-- [x] The first is profitable before overhead and the second is losing money on every order
+- [x] The first is profitable before overhead; the second loses money on every order
 - [ ] Both are performing equally and deserve the same budget
 - [ ] Both are losing money because 3.0 is below a healthy benchmark
 - [ ] The second is stronger because lower-margin products usually sell in higher volume

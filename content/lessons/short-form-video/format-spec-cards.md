@@ -78,22 +78,22 @@ The experimental slot is where one-off ideas and new candidates go. A candidate 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Spoke & Sprocket is a two-person bicycle repair shop. One mechanic posts when he has time, and four past videos stood out. He writes a spec card for each and scores them.
+*Hypothetical business; numbers are illustrative.* Selvedge Row is a two-person clothing alterations shop. One tailor posts when she has time, and four past videos stood out. She writes a spec card for each and scores them.
 
 | Candidate | Repeatability | Cost | Difference | Total | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| "What's That Noise?" — a customer bike makes a sound, he finds the cause on camera | 5 | 4 | 4 | 13 | Commit |
-| "One-Tool Fix" — a repair a rider can do with a single common tool | 4 | 4 | 3 | 11 | Commit |
-| Mechanic reacts to clips of bad repairs | 4 | 4 | 2 | 10 | Drop |
-| Full commuter-bike rebuild on a budget | 2 | 1 | 4 | 7 | Experimental slot, occasionally |
+| "Can It Be Saved?" — a customer brings in a damaged garment and she gives the verdict on camera | 5 | 4 | 4 | 13 | Commit |
+| "One-Needle Fix" — a repair anyone can do with a needle and thread | 4 | 4 | 3 | 11 | Commit |
+| Tailor reacts to clips of bad alterations | 4 | 4 | 2 | 10 | Drop |
+| Full remake of a charity-shop coat | 2 | 1 | 4 | 7 | Experimental slot, occasionally |
 
-"What's That Noise?" wins because the shop supplies the variable for free: noisy bikes arrive every day. Its spec reads: premise, *every strange bike noise has a findable cause*; variable, the bike and the noise; hook pattern, the sound itself in the first frame with the line "This [bike type] makes this noise every time the rider [action]"; beats, noise, two suspects ruled out, the cause, the fix, the silent test ride; length, 30 to 45 seconds.
+"Can It Be Saved?" wins because the shop supplies the variable for free: damaged clothes arrive every day. Its spec reads: premise, *every damaged garment gets an honest verdict*; variable, the garment and the damage; hook pattern, the damage itself in the first frame with the line "This [garment] has [damage]. Can it be saved?"; beats, the damage, two options weighed, the verdict, the repair, the garment being worn; length, 30 to 45 seconds.
 
-The reaction format scores well on effort but fails the rule: several local competitors post the same thing, so it sits below 3 on difference. The rebuild is distinctive but took most of a weekend. He commits to two formats and keeps the rebuild as an occasional experiment.
+The reaction format scores well on effort but fails the rule: several local competitors post the same thing, so it sits below 3 on difference. The remake is distinctive but took most of a weekend. She commits to two formats and keeps the remake as an occasional experiment.
 
 ## Common Mistakes
 
-- **Calling a topic a format.** "Maintenance tips" is a subject. A format has a fixed premise, a hook pattern and beats. Write the spec to find out which you have.
+- **Calling a topic a format.** "Sewing tips" is a subject. A format has a fixed premise, a hook pattern and beats. Write the spec to find out which you have.
 - **Scoring cost from memory.** People remember the shoot and forget the edit. Time the next episode with a clock.
 - **Keeping a format because one episode took off.** One result may be the topic or luck. Publish three from the spec before deciding.
 - **Changing the fixed parts every episode.** If the hook pattern and beats keep moving, you lose both the saved effort and the audience's expectation. Change the variable only.
@@ -107,24 +107,24 @@ Choose the one video from your last 20 that you would most like to repeat. Fill 
 
 ### Q1. A format scores 5 on repeatability, 5 on cost and 2 on difference. What does the decision rule say?
 - [ ] Commit, because 12 is above the threshold of 11
-- [x] Do not commit yet, because one factor is below 3; find an angle only you have or drop it
+- [x] Do not commit yet, because one factor is below 3
 - [ ] Commit, but post it less often than your other formats
 - [ ] Drop it permanently, because difference cannot be improved
 
-**Why:** The rule needs both a total of 11 or more and no factor under 3. A cheap, endless format that looks like everyone else's will be made consistently and ignored consistently, so the weak factor has to be raised first.
+**Why:** The rule needs both a total of 11 or more and no factor under 3. A cheap, endless format that looks like everyone else's will be made consistently and ignored consistently, so the weak factor has to be raised first, by finding an angle only you have, or the format dropped.
 
 ### Q2. You try to fill in "next 10 episodes" for a video that did well and can only name three without padding. What is the most sensible conclusion?
+- [x] It is a strong one-off or an occasional experiment, not a committed format
 - [ ] The video was a failure in disguise
 - [ ] You should commit anyway and trust that ideas will come
 - [ ] The length range on the spec is wrong
-- [x] It is a strong one-off or an occasional experiment, not a committed format
 
 **Why:** The episode list is the evidence for repeatability. Three real episodes means the recipe runs dry quickly, so it belongs in the experimental slot rather than taking a committed one.
 
 ### Q3. A solo creator currently rotates five formats and posts each about once every two weeks. Which change follows from the slot rule?
-- [x] Score all five, keep the best two as committed formats and use one slot for experiments
 - [ ] Add a sixth format to find out which type the audience prefers
 - [ ] Keep all five but shorten every video
 - [ ] Stop using formats and post one-offs until something goes viral
+- [x] Score all five, keep the best two as committed formats and use one slot for experiments
 
 **Why:** Two committed formats plus one experiment gives each format enough episodes to improve and to build expectation. Five formats spread one person's output too thinly to learn from any of them.

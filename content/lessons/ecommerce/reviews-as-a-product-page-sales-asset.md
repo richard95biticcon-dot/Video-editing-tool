@@ -88,13 +88,13 @@ These practices mislead buyers, and regulators in a number of countries treat th
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Burrow & Bark sells walking gear for dogs. Its padded harness has 212 reviews averaging 4.7 stars, yet "which size?" is the most common pre-sale question and wrong size is the most common return reason.
+*Hypothetical business; numbers are illustrative.* Pawpath sells walking gear for dogs. Its padded harness has 212 reviews averaging 4.7 stars, yet "which size?" is the most common pre-sale question and wrong size is the most common return reason.
 
 The reviews are mostly one line: "Great harness, love it."
 
 The changes:
 
-- **Timing:** the request moves from 5 days after order to 12 days after delivery, long enough for a couple of weeks of walks.
+- **Timing:** the request moves from 5 days after order to 14 days after delivery, long enough for a couple of weeks of walks.
 - **Attribute fields:** breed, weight band, chest measurement, size bought, fit (snug, right, loose) and main use (pulls on the lead, long hikes, car travel).
 - **Request wording:** "Before you ordered, what were you unsure about? How did it turn out?"
 - **Placement:** beside the size selector now sits a review from the owner of a 14 kg whippet with a 58 cm chest who chose a medium and reports it fits on the tightest setting. Beside the materials section sits a review about six months of use by a dog that pulls.
@@ -117,7 +117,7 @@ For your best-selling product, write down the three doubts shoppers raise most b
 
 ### Q1. A skincare store's moisturiser has hundreds of short five-star reviews, but shoppers keep asking whether it suits oily skin. What is the most useful change?
 - [ ] Display the average rating in a larger font near the title
-- [ ] Offer a discount code to customers who leave a five-star review
+- [ ] Offer a discount code to customers who leave a five-star review that mentions their skin type
 - [ ] Remove the three-star reviews that mention greasiness
 - [x] Add a skin-type field to the review form and let shoppers filter reviews by it
 
@@ -125,8 +125,8 @@ For your best-selling product, write down the three doubts shoppers raise most b
 
 ### Q2. A reviewer gives two stars because a zip failed after a month. You replaced the item. What should you do with the review?
 - [ ] Hide it, since the problem was resolved
-- [x] Leave it visible and reply with what happened, what you did, and whether anything has changed
-- [ ] Ask the customer to delete it in exchange for a refund
+- [x] Leave it visible and reply with what happened and what you did
+- [ ] Ask the customer to update or delete it in exchange for the refund
 - [ ] Reply that the fault was probably caused by misuse
 
 **Why:** A visible, well-handled complaint shows future shoppers how you respond when things go wrong. Hiding it or bargaining for its removal misleads them.

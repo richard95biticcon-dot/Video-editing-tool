@@ -75,15 +75,15 @@ For each B, apply the matching adjustment:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Quillstack is a two-year-old subscription tool that manages client intake for small immigration law firms. About 3,200 such firms exist in its market, and it has 140 customers. A new marketing lead, fresh from reading Sharp, proposes dropping account targeting for broad lawyer-wide advertising and cutting the customer success budget because loyalty simply follows size.
+*Hypothetical business; numbers are illustrative.* Roundtrip is a two-year-old subscription service that supplies, collects and washes reusable takeaway containers for independent restaurants. About 3,200 such restaurants exist in its region, and it has 140 customers. A new marketing lead, fresh from reading Sharp, proposes dropping account targeting for broad advertising to the whole hospitality trade and cutting the customer success budget because loyalty simply follows size.
 
-The check gives: question 1, B, since most firms still use forms and email and do not see intake as a software category. Question 2, B, annual contracts. Question 3, B, two years old. Question 4, B, 3,200 nameable firms. Question 5, B, a partner and an office manager decide over about six weeks. That is zero A answers.
+The check gives: question 1, B, since most restaurants still buy disposable packaging and do not see reusable containers as a service they could subscribe to. Question 2, B, annual contracts. Question 3, B, two years old. Question 4, B, 3,200 nameable restaurants. Question 5, B, an owner and a head chef decide over about six weeks. That is zero A answers.
 
 Every finding becomes a hypothesis. The plan changes accordingly:
 
-- Reach is redefined as coverage of all 3,200 firms, most of them not in the market this quarter, in line with Dawes. Broad lawyer-wide advertising is dropped.
-- Customer success stays funded. Churn of 14 percent a year is tracked against two peer vendors of similar size.
-- One test is set: 800 firms receive problem-education content for two quarters, and 800 matched firms do not. The measure is inbound demo requests per group.
+- Reach is redefined as coverage of all 3,200 restaurants, most of them not in the market this quarter, in line with Dawes. Broad trade-wide advertising is dropped.
+- Customer success stays funded. Churn of 14 percent a year is tracked against two peer suppliers of similar size.
+- One test is set: 800 restaurants receive problem-education content for two quarters, and 800 matched restaurants do not. The measure is inbound trial requests per group.
 
 ## Common Mistakes
 
@@ -117,7 +117,7 @@ Copy the five questions onto a page and answer each with one sentence of evidenc
 
 ### Q3. A supplier has 250 possible customers, all of whom can be named. What does "reach all category buyers" mean here?
 - [ ] National advertising to the general public
-- [ ] Contacting only the accounts showing buying signals this month
+- [ ] Contacting only the accounts showing buying signals this month, since the rest are wasted spend
 - [ ] Nothing, because the idea does not apply in B2B
 - [x] Sustained coverage of the full list of 250, including those not currently in the market
 

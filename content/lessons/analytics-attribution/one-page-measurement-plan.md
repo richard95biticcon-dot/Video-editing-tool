@@ -26,7 +26,7 @@ Avinash Kaushik's Digital Marketing and Measurement Model, published on his blog
 
 1. **Business objectives.** Why does this website, campaign or program exist? A short list of answers, in plain business language.
 2. **Goals.** The specific things marketing must do for each objective to be met.
-3. **KPIs.** A metric for each goal that shows whether it is being met.
+3. **KPIs (key performance indicators).** A metric for each goal that shows whether it is being met.
 4. **Targets.** The value of each KPI that counts as success, agreed in advance.
 5. **Segments.** The groups of people, sources or behaviors worth splitting each KPI by, because the total rarely tells you where to act.
 
@@ -111,9 +111,9 @@ Copy the template into a document and complete it for one objective only. Write 
 ## Quiz
 
 ### Q1. Your plan lists "newsletter signups" as a KPI, but when you reach the if-missed column you cannot think of anything you would change if signups fell. What should you do?
-- [ ] Keep it and write "monitor closely" in the column
+- [ ] Keep it and write "monitor closely" in the column so the page has no empty cells
 - [ ] Raise the target so a miss feels more urgent
-- [x] Remove it as a KPI or move it to diagnostics, and choose a number a miss would make you act on
+- [x] Remove it, or move it to diagnostics, and pick a KPI a miss would change
 - [ ] Add two more signup metrics to give a fuller picture
 
 **Why:** A KPI earns its place by changing a decision. If no miss would trigger action, it is a diagnostic at best and should not sit on the one-page plan.
@@ -129,7 +129,7 @@ Copy the template into a document and complete it for one objective only. Write 
 ### Q3. Why should KPI definitions on the plan avoid a specific tool's event names?
 - [ ] Tool event names are usually inaccurate
 - [ ] Plain language makes the targets easier to hit
-- [ ] Stakeholders are not allowed to see technical details
-- [x] A plain-language definition still holds when the analytics tool is replaced, so the plan does not need rewriting
+- [ ] Stakeholders reading the page are not allowed to see technical details
+- [x] Plain definitions still hold when the analytics tool is replaced
 
 **Why:** The plan describes what the business needs to know. Tool setup changes far more often than objectives do, so it belongs in a separate technical document.

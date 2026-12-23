@@ -129,8 +129,8 @@ Write your target CPA, multiply it by 2, 10 and 20, and total the three. Put tha
 **Why:** Stage 2 tests for signal, not economics; cost becomes the pass or fail test only in stage 3.
 
 ### Q3. After a failed stage 3, a founder wants to add another 20 units because surely it is about to work. What does the plan require?
-- [x] A written verdict: stop, or one named fix under a new countersigned limit
-- [ ] Carrying on, since persistence is the point of 100 days
+- [ ] Carrying on, since persistence is the whole point of the 100 days
+- [x] A written verdict: stop, or one fix under a new signed limit
 - [ ] Restarting at stage 1 with the same campaigns
 - [ ] Switching platforms and keeping the same budget
 

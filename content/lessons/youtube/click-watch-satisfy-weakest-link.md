@@ -43,7 +43,7 @@ So the chain has three stages:
 | Watch | "Is this delivering what I chose it for?" | Average percentage viewed and the retention curve |
 | Satisfy | "Am I glad I watched, and do I want more?" | Likes per view, subscribers gained per view, returning viewers, what comments say |
 
-Satisfaction has no single report, so you read it from several signals. The lesson *Measure Satisfaction, Not Just Watch Time: A Proxy Scorecard* builds that out fully. Here, likes per thousand views and subscribers gained per thousand views are enough to start.
+The retention curve is the graph of what share of viewers is still watching at each moment. Satisfaction has no single report, so you read it from several signals. The lesson *Measure Satisfaction, Not Just Watch Time: A Proxy Scorecard* builds that out fully. Here, likes per thousand views and subscribers gained per thousand views are enough to start.
 
 ### Compare against yourself
 
@@ -80,7 +80,7 @@ The rule protects you from the two most common wastes of effort: redesigning a t
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Steady Paws is a one-trainer dog training business that publishes a weekly video. From ten recent videos of eight to twelve minutes, the middle-six ranges are:
+*Hypothetical business; numbers are illustrative.* Home Row is a one-person touch-typing coaching business that publishes a weekly video. From ten recent videos of eight to twelve minutes, the middle-six ranges are:
 
 | Stage | Normal range |
 | --- | --- |
@@ -88,13 +88,13 @@ The rule protects you from the two most common wastes of effort: redesigning a t
 | Average percentage viewed | 34% to 43% |
 | Likes per 1,000 views | 28 to 41 |
 
-The newest video, "Stop Leash Pulling in One Walk", shows 7.1% click-through, 24% viewed and 15 likes per thousand views. That is Above, Below, Below.
+The newest video, "Touch Type in One Evening", shows 7.1% click-through, 24% viewed and 15 likes per thousand views. That is Above, Below, Below.
 
-The trainer's instinct was to celebrate the title and make more like it. Rule 3 says otherwise: the package is outrunning the video. The retention curve drops hard at the two-minute mark, where the trainer explains that the method takes three weeks of daily practice. Viewers chose "one walk" and were given "three weeks".
+The coach's instinct was to celebrate the title and make more like it. Rule 3 says otherwise: the package is outrunning the video. The retention curve drops hard at the two-minute mark, where the coach explains that the method takes three weeks of daily practice. Viewers chose "one evening" and were given "three weeks".
 
-Why the multiplication matters: of 10,000 people shown the video, 710 clicked and watched about a quarter. A version titled honestly at the channel's normal 5% click-through and 40% viewed would have produced fewer views, 500, but more total minutes watched and far fewer disappointed viewers.
+Why the multiplication matters: of 10,000 people shown the video, 710 clicked and watched 24% of a ten-minute video, about 1,700 minutes in total. A version titled honestly at the channel's normal 5% click-through and 40% viewed would have produced fewer views, 500, but about 2,000 minutes watched and far fewer disappointed viewers.
 
-The fix is to the promise. The next video is titled around the first visible improvement, which the first walk does deliver, and it says in the opening lines how long the full change takes.
+The fix is to the promise. The next video is titled around the first visible improvement, which the first evening does deliver, and it says in the opening lines how long the full change takes.
 
 ## Common Mistakes
 

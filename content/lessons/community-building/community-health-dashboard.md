@@ -68,7 +68,7 @@ Running totals such as total members and total posts almost always rise, so they
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewell makes scheduling software for dental practices and runs a free customer community of 1,400 practice managers. Its business job is support: the seventh number is the count of how-to tickets per 100 customers.
+*Hypothetical business; numbers are illustrative.* Tidewell makes booking software for hair salons and runs a free customer community of 1,400 salon managers. Its business job is support: the seventh number is the count of how-to tickets per 100 customers.
 
 The community manager, Odile, reviews the sheet in March:
 
@@ -86,7 +86,7 @@ Total members grew by 90, which is the figure her director had been congratulati
 
 Activation and active share are inside their normal range. Reply rate, time to first reply and member-to-member share have all crossed their triggers for two periods. Reading upstream, the earliest broken link is replies. Odile looks at who used to write them and finds that two members had supplied a large share of answers; one changed jobs in February and the other went quiet. She had been covering for them herself, which explains why the member-to-member share fell even as some posts still got answered.
 
-Her single response for April: invite six experienced practice managers to form an answer crew, each taking one weekday, and apply the tag-in response to unanswered posts. She does not launch the webinar series she had drafted. The ticket number is expected to follow the reply numbers, so she watches those first.
+Her single response for April: invite six experienced salon managers to form an answer crew, each taking one weekday, and apply the tag-in response to unanswered posts. She does not launch the webinar series she had drafted. The ticket number is expected to follow the reply numbers, so she watches those first.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ Create the seven-row sheet. For each number, write how you will count it, the re
 ### Q1. Your community added 200 members this quarter and total posts are up, but reply rate fell from 68 percent to 45 percent over two months. How should you read this?
 - [ ] The community is healthy, because growth and posting are both rising
 - [ ] The reply rate is probably a measurement error and can be ignored
-- [x] There is a validation problem that totals are hiding, so run the reply-rate response
+- [x] There is a reply problem that totals are hiding, so run the reply-rate response
 - [ ] Pause all new member intake until the totals stop rising
 
 **Why:** Totals rise almost regardless of health. A sustained fall in reply rate means members are posting into silence, which is the paired trigger for tagging in answerers and sweeping unanswered posts.
@@ -120,7 +120,7 @@ Create the seven-row sheet. For each number, write how you will count it, the re
 
 ### Q3. A community exists to bring new customers to a software product. Which is the best choice for the seventh, business number?
 - [x] Members who start a product trial each month
-- [ ] Total community members
+- [ ] Total community members, since a bigger audience means more potential customers
 - [ ] Number of posts published by the host
 - [ ] Average length of member posts
 

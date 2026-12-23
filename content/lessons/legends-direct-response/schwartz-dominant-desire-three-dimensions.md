@@ -130,6 +130,6 @@ Write down four desires your product could serve. For each, spend three minutes 
 - [x] It does not qualify as scored, because one dimension is below 2
 - [ ] It qualifies, because the total is 11
 - [ ] It qualifies only if you hold proof at level 3
-- [ ] It should lead, because urgency matters most
+- [ ] It should lead, because urgency matters most of the three dimensions
 
 **Why:** A total of 10 or more is not enough when a dimension is below 2. An intense desire that almost nobody in your market shares cannot carry a campaign for that market.

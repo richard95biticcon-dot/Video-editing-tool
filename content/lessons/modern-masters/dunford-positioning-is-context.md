@@ -97,21 +97,21 @@ Open your five most recent sales call notes and your five most recent cancellati
 
 ## Quiz
 
-### Q1. In 8 of your last 20 calls, prospects asked how you differ from a tool you never thought of as a competitor. Price objections appeared in 2. What do you revisit first?
-- [ ] Value, because buyers clearly do not see why you are worth more
-- [x] Competitive alternatives, because buyers are using a comparison your positioning ignores
-- [ ] Best-fit customers, because these prospects are the wrong audience
+### Q1. In 8 of your last 20 calls, prospects asked how you differ from a tool you never thought of as a competitor. The product needed a long explanation in 4, and early discount requests appeared in 2. What do you revisit first?
+- [ ] Market category, because a product that needs a long explanation is in the wrong frame
+- [x] Competitive alternatives, because buyers are using a comparison you ignore
+- [ ] Best-fit customers, because prospects who compare you with that tool are the wrong audience
 - [ ] Nothing, because a total score under 3 means positioning is healthy
 
-**Why:** Eight of 20 scores 2 on the wrong-comparison signal, which maps to alternatives. The buyer's actual comparison is the starting point of the whole chain.
+**Why:** Eight of 20 scores 2, four scores 1 and two scores 0, so the total is at least 3 and the highest signal is wrong comparison, which maps to alternatives.
 
 ### Q2. Your signals for price pressure and for long explanations both score 2. Which do you work on first, and why?
-- [ ] Price pressure, because it affects revenue most directly
-- [ ] Both at once, because a high score means everything is broken
-- [ ] Neither, until you have 50 more calls
-- [x] Whichever maps to the earlier component in the chain, because later components inherit its errors
+- [ ] Long explanations, because confusion loses deals before price is ever discussed
+- [ ] Both at once, because two signals at the top score mean everything is broken
+- [ ] Neither, until you have reviewed 50 more calls
+- [x] Price pressure, because value sits earlier in the chain than category
 
-**Why:** The tie-break sends you to the earlier link, since a later component built on a faulty earlier one will stay faulty however well you rewrite it.
+**Why:** Price pressure maps to value and long explanations map to market category. The tie-break sends you to the earlier link, since a category chosen on top of a faulty value statement stays faulty however well you rewrite it.
 
 ### Q3. A founder reads Dunford's warning signs and says, "We have a bit of all of them, so we need a full repositioning." What is the better response?
 - [x] Count each signal in real records first; a low total with one high signal calls for one targeted fix

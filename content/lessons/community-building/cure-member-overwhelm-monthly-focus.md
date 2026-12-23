@@ -133,7 +133,7 @@ Write next month's focus card using the template, filling in every line includin
 ### Q2. Which monthly action is best designed?
 - [ ] "Explore the email marketing section of the library"
 - [ ] "Make real progress on your launch this month"
-- [ ] "Watch all nine videos in the pricing series"
+- [ ] "Watch all nine videos in the pricing series and take notes on the ones that apply to you"
 - [x] "Send one price-increase email to five past clients and post how many replied"
 
 **Why:** It is a single task with observable proof that members can post, so it can be done together and counted. The others are open-ended or measure consumption.

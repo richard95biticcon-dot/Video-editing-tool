@@ -85,7 +85,7 @@ Open wider only when **at least two-thirds of founders have both posted and repl
 
 *Hypothetical business; numbers are illustrative.* Priyanka is a consultant starting The Only One in HR, a membership at $39 a month for people who are the entire HR function at a small company.
 
-She lists 58 candidates from past clients, workshop attendees and people who reply to her newsletter. After scoring, 34 qualify. She cuts two former clients with large followings: both score 1 on availability.
+She lists 58 candidates from past clients, workshop attendees and people who reply to her newsletter. After scoring, 34 qualify. Two former clients with large followings are not among them: both total 7, but each scores 1 on availability.
 
 Of 34 invited, 27 accept. The founding terms: $29 a month for as long as they stay, in exchange for an introduction, two calls, and one reply to another member each week for 30 days.
 
@@ -105,16 +105,16 @@ Open a blank sheet with four columns: name, need, generosity, availability. Ente
 ## Quiz
 
 ### Q1. A candidate is a respected figure in your field, clearly has the problem your community addresses, and has told you they are overloaded until next quarter. What does the rubric say?
-- [ ] Invite them, because their name will attract others
+- [ ] Invite them, because their name will attract others even if they rarely show up
 - [ ] Invite them and waive the participation ask
-- [x] Do not include them in the founding group, because a 1 on availability rules them out
+- [x] Leave them out for now: a 1 on availability rules them out
 - [ ] Score availability as 2 to get them over the line
 
 **Why:** The no-1 clause exists for this case. A founder who cannot show up teaches the group that silence is normal, whatever their reputation.
 
 ### Q2. At day 30, every one of your 30 founders has posted an introduction and answered your weekly prompts, but only 8 have replied to another member. What should you do?
-- [ ] Open the doors, since participation is 100 percent
-- [x] Hold off, find out why founders are not replying to each other, and change the activity
+- [ ] Open the doors, since every founder has posted and participation is 100 percent
+- [x] Hold off and find out why founders are not replying to each other
 - [ ] Replace the quiet founders with new ones
 - [ ] Post more prompts yourself to raise activity
 
@@ -124,6 +124,6 @@ Open a blank sheet with four columns: name, need, generosity, availability. Ente
 - [ ] "Only 30 spots will ever be available," when you plan to open to everyone next quarter
 - [ ] "Founding price," which you intend to raise for founders after six months without saying so
 - [ ] "Join the hundreds already inside," when the community has not started
-- [x] "Founding price of $29 for as long as you stay, in exchange for taking part during the first 30 days"
+- [x] "Founding price of $29 for as long as you stay, for taking part in the first 30 days"
 
 **Why:** It states a benefit you will keep and an ask the member can weigh. The other three create false scarcity, a hidden term or invented social proof.

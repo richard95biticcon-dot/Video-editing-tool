@@ -32,7 +32,7 @@ The original design assumes many regions and a statistician. Here is a version f
 
 ### 1. Score candidate markets
 
-Pull 26 to 52 weeks of weekly sales for each region. For every candidate pairing, record two things.
+Pull 26 to 52 weeks of weekly sales for each region. For every candidate pairing, score three things.
 
 | Criterion | How to measure | Score 2 | Score 1 | Score 0 |
 | --- | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Export weekly sales by region for the last 26 weeks into a spreadsheet. Use the 
 **Why:** The control group shows what would have happened anyway. Only the test group's rise beyond that counts as the channel's effect.
 
 ### Q2. Two candidate regions have a weekly sales correlation of 0.91 and similar size, but they share local radio stations and many commuters cross between them. What should you do?
-- [x] Avoid pairing them as test and control, because exposure will spill into the control region
+- [x] Avoid pairing them as test and control
 - [ ] Use them, because correlation is the criterion that matters most
 - [ ] Use them, but double the test length
 - [ ] Put both in the test group to increase the lift

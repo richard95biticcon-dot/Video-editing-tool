@@ -126,8 +126,8 @@ Take last year's and this year's customers, orders and revenue for the same peri
 **Why:** The factors multiply (1.30 x 0.92 is about 1.20). A fast-growing base contains more new and lighter buyers, which lowers average frequency without any existing customer becoming less loyal.
 
 ### Q2. Your repeat rate is 18%. A brand half your size reports 23% and a brand three times your size reports 29%. What does this suggest?
-- [ ] You are performing normally for your size
-- [x] You have a genuine retention defect worth investigating
+- [ ] You are performing normally for a brand of your size
+- [x] You have a genuine retention defect
 - [ ] You should target 29% through a points programme
 - [ ] Repeat rate is not a useful metric for your business
 

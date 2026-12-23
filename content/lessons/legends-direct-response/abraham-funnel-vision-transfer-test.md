@@ -114,8 +114,8 @@ Write down the single stage where you lose the most prospects. List three indust
 ## Quiz
 
 ### Q1. A boutique law firm wants to copy the "freemium" model it sees in software, giving away basic legal work to win paid clients. Which transfer question is most likely to fail?
-- [ ] Buyer psychology, because legal clients never hesitate
-- [x] Unit economics, because each free matter consumes costly professional hours while free software users cost their seller little
+- [ ] Buyer psychology, because people hiring a lawyer never hesitate over the first purchase
+- [x] Unit economics, because each free matter consumes costly professional hours
 - [ ] Constraint, because law firms have no conversion stage
 - [ ] None; the model transfers unchanged
 
@@ -130,8 +130,8 @@ Write down the single stage where you lose the most prospects. List three indust
 **Why:** The test drive reduces hesitation before a first purchase. The café's bottleneck is frequency, so the play targets the wrong stage.
 
 ### Q3. A pilot's written success threshold was 10 orders from 40 prospects. It produced 9, and the owner feels the play "clearly worked". What is the disciplined next step?
-- [x] Treat it as below threshold, and either adjust the play and rerun it or stop, as the pre-written rules say
-- [ ] Roll it out, since 9 is close to 10
+- [x] Treat it as below threshold: adjust and rerun, or stop, as the written rules say
+- [ ] Roll it out, since 9 is close to 10 and a small sample cannot tell the two apart anyway
 - [ ] Lower the threshold to 9 and declare success
 - [ ] Discard the comparison group's results
 

@@ -80,7 +80,7 @@ One honest limit: the indicators are correlations. Competitor moves, press cover
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Marlow Optics sells prescription glasses online. It commits $15,000 a month to podcast sponsorships and online video aimed at people who are not shopping for glasses yet. In the platform reports the spend shows a return well under break-even, and the finance lead wants it gone by month three.
+*Hypothetical business; numbers are illustrative.* Marlow Cycles sells commuter e-bikes online. It commits $15,000 a month to podcast sponsorships and online video aimed at people who are not shopping for a bike yet. In the platform reports the spend shows a return well under break-even, and the finance lead wants it gone by month three.
 
 The marketer presents the rule instead and gets four quarters. History shows branded demand swinging up to 6% year on year by itself, and share of search moving within two points.
 
@@ -126,7 +126,7 @@ Write your competitor list of three to six brands. Using a search-trend tool, no
 **Why:** The indicators are meant to check each other. A rise in searches without base sales, alongside heavier discounting, fails the three-of-four test and calls for a change or an experiment.
 
 ### Q3. Why should you record each indicator's normal range before brand spending starts?
-- [x] So a later change can be told apart from the swings that happen without any brand activity
+- [x] To tell a real change from ordinary swings
 - [ ] So the scorecard can be reviewed weekly
 - [ ] Because search-trend tools require a baseline to function
 - [ ] So you can adjust the competitor list each quarter

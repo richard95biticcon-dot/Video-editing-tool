@@ -50,12 +50,12 @@ Fill it from reviews, sales calls, support messages and the reasons customers gi
 
 **Round 1: wide and plain.** Pick four to six appeals. For each, write **two** plain headlines that state it differently. Run them in an identical frame: same image or format, same audience, same budget, same call to action. Two phrasings per appeal means a single lucky or unlucky sentence cannot decide the result.
 
-**Round 2: confirm.** Take the top two appeals, write two fresh phrasings for each, and run them again. Only an appeal that wins both rounds earns long copy, video or a landing page rebuild.
+**Round 2: confirm.** Take the top two appeals by total actions, write two fresh phrasings for each, and run them again. Only an appeal that wins both rounds earns long copy, video or a landing page rebuild.
 
 Two decision rules keep you honest:
 
 - **Floor:** decide before launch how many target actions (sign-ups, add-to-carts, enquiries) an appeal needs before you read the result. A working floor is 30 per appeal across its two headlines. If your budget cannot reach the floor, test fewer appeals, not smaller samples.
-- **Clear win:** an appeal advances when both of its headlines beat the best headline of the appeals it is eliminating. If the two headlines of one appeal land far apart, wording is driving the result and the appeal is unproven.
+- **Clear win:** an appeal has clearly won a round when both of its headlines beat the best single headline of every other appeal. If the two headlines of one appeal land far apart, wording is driving the result and the appeal is unproven.
 
 ### 3. The separation rule
 
@@ -85,7 +85,7 @@ The inventory produces eleven lines. Five go into Round 1:
 | Identity | The home office that looks like you mean it | 19 |
 | Gain | More focus in the slow part of the afternoon | 31 |
 
-Each headline gets $40 against the same audience, $400 in total. Both "Money" headlines (33 and 28 add-to-carts) beat the best single headline from any other appeal (21). "Identity" misses the floor and is set aside as unproven, not dead.
+Each headline gets $40 against the same audience, $400 in total. Both "Money" headlines (33 and 28 add-to-carts) beat the best single headline from any other appeal (21). "Ease" is second on total and goes through as the challenger. "Identity" misses the floor and is set aside as unproven, not dead.
 
 Round 2 reruns Money and Ease with new phrasings. Money wins again. Only now does Kettlebrook rebuild its page and film a video, both built on the idea that the buyer does not need a new desk. The posture ad the founder had polished for months was never in the top two.
 

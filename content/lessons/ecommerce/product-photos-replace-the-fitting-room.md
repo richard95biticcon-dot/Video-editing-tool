@@ -105,8 +105,8 @@ Open your best seller's gallery and write the numbers 1 to 6 down a page. Beside
 ## Quiz
 
 ### Q1. A store selling storage baskets sees repeated returns saying "much smaller than it looked". The gallery has a hero shot, a texture close-up and a styled shelf photo. What should be added first?
-- [x] A scale shot showing the basket beside a familiar object, with dimensions in a caption
-- [ ] A second styled photograph from a different angle
+- [x] A scale shot of the basket beside a familiar object
+- [ ] A second styled photograph of the shelf, taken from a different angle
 - [ ] A higher-resolution version of the hero image
 - [ ] A longer product description
 
@@ -114,8 +114,8 @@ Open your best seller's gallery and write the numbers 1 to 6 down a page. Beside
 
 ### Q2. What should the demonstration video concentrate on?
 - [ ] The brand story and how the business started
-- [ ] A slideshow of the existing still images set to music
-- [x] The movement or function that a still image cannot show, clear even with sound off
+- [ ] A slideshow of the existing still images, set to music and captions
+- [x] The movement or function that a still image cannot show
 - [ ] A customer testimonial recorded on a phone
 
 **Why:** The video's job in the gallery is to replace trying the product out. Movement, mechanism and behaviour in use are what stills leave unanswered.

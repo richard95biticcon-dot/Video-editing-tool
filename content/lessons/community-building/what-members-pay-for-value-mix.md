@@ -119,10 +119,10 @@ Draw the four-row table for your membership or the one you plan. Fill in what yo
 **Why:** The rule is to lead with the highest-scoring part, the one members cannot get free. Here that is coaching on their own work.
 
 ### Q2. Your content scores highest of the four parts, at 1. What is the most accurate reading?
-- [ ] Content is the product, so publish more of it
+- [ ] Content is the part members value most, so publish more of it and lead the sales page with the library
 - [ ] The scoring method does not apply to this membership
 - [ ] The membership should be closed
-- [x] No part is hard to replace yet, so one of connection, coaching or access needs to be built up before relying on the promise
+- [x] No part is hard to replace yet, so build up connection, coaching or access
 
 **Why:** Content leading with a low score is a warning that nothing in the membership is difficult to replace. The fix is to strengthen a part that cannot be downloaded or generated.
 

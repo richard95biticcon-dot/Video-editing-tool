@@ -22,7 +22,7 @@ Tracking no longer sees every conversion, and the share it misses is not spread 
 
 ## The Baseline
 
-A small script from an analytics tool or ad platform, usually called a pixel or tag, loaded in the visitor's browser. It stored an identifier in a cookie, and when the visitor later bought, the script reported the purchase and tied it back to the earlier click or ad view.
+Conversion tracking was built on a small script from an analytics tool or ad platform, usually called a pixel or tag, that loaded in the visitor's browser. It stored an identifier in a cookie, and when the visitor later bought, the script reported the purchase and tied it back to the earlier click or ad view.
 
 Three developments have worn that down:
 
@@ -44,7 +44,7 @@ That advice treats the loss as something you fix once. Treat it as a quantity yo
 | **Modeled** | A conversion the platform estimates happened, based on patterns among people it could observe | Treat as an estimate; you usually cannot audit it |
 | **Lost** | A conversion neither observed nor modeled | Invisible in the tool; only your backend shows it |
 
-Two things recover some of the lost share. **Server-side event sending** means your own server reports the purchase to the platform directly, so a blocked browser script no longer hides it. **First-party data** means identifiers the customer gave you, such as an email address at checkout, sent in hashed form and only where consent allows, so the platform can match more purchases to its users. Neither one overrides a refusal of consent.
+Two things recover some of the lost share. **Server-side event sending** means your own server reports the purchase to the platform directly, so a blocked browser script no longer hides it. **First-party data** means identifiers the customer gave you, such as an email address at checkout, sent in hashed (scrambled, unreadable) form and only where consent allows, so the platform can match more purchases to its users. Neither one overrides a refusal of consent.
 
 ### The tracking coverage ratio
 
@@ -83,7 +83,7 @@ The most useful rule: **never compare two segments whose coverage differs by mor
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fennick Eyewear sells prescription glasses online. Its paid social manager, Priya, is about to cut the budget for iPhone audiences because the ad platform shows their cost per purchase at twice the desktop figure. She calculates coverage for the last four weeks first.
+*Hypothetical business; numbers are illustrative.* Fennick Eyewear sells prescription glasses online. Its paid social manager, Leila, is about to cut the budget for iPhone audiences because the ad platform shows their cost per purchase at twice the desktop figure. She calculates coverage for the last four weeks first.
 
 | Segment | Backend orders | Recorded by analytics | Coverage | Tier |
 | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ The most useful rule: **never compare two segments whose coverage differs by mor
 
 For paid social specifically, backend orders with stored paid social tags total 300, of which 180 came from iPhones. The platform reports 96 click-based purchases on iPhone, a coverage of 53 percent, against 91 percent for desktop.
 
-The iPhone audience is not twice as expensive. It is roughly half as visible. Adjusting the platform's iPhone cost per purchase by its coverage puts it close to desktop. Priya leaves the budget where it is and adds server-side purchase events with hashed email for consenting customers. A month later iPhone coverage for paid social is 72 percent, labeled directional in her report.
+The iPhone audience is not twice as expensive. It is roughly half as visible. Adjusting each cost per purchase by its coverage puts iPhone about a sixth above desktop, not double. Leila leaves the budget where it is and adds server-side purchase events with hashed email for consenting customers. A month later iPhone coverage for paid social is 72 percent, labeled directional in her report.
 
 ## Common Mistakes
 
@@ -111,17 +111,17 @@ Export last month's orders from your backend with device type, and last month's 
 
 ### Q1. Your ad platform shows a cost per purchase of $40 on desktop and $75 on iPhone. Coverage is 92 percent on desktop and 50 percent on iPhone. What is the best reading?
 - [ ] iPhone buyers are nearly twice as expensive, so shift budget to desktop
-- [x] Much of the gap is visibility; adjusted for coverage the two segments are close, so do not cut on this evidence
+- [x] Much of the gap is visibility; adjusted for coverage the two are close
 - [ ] The desktop number is inflated and should be ignored
 - [ ] Both figures are useless, so stop measuring by device
 
 **Why:** With half of iPhone purchases unseen, the reported cost is roughly double the real one. Segments in different tiers cannot be compared without adjusting.
 
 ### Q2. After adding server-side purchase events, a store's coverage in a country with strict consent rules moves from 58 to 63 percent. The team is disappointed. What explains it?
-- [ ] The server-side setup must be misconfigured
+- [ ] The server-side setup must be misconfigured, since it should have closed most of the gap
 - [ ] Coverage ratios do not work outside the home market
 - [ ] The backend is over-counting orders in that country
-- [x] Server-side sending recovers blocked scripts but not visitors who declined consent, so the remaining gap is expected
+- [x] Server-side sending cannot recover visitors who declined consent
 
 **Why:** Server-side events fix technical loss, not a refusal of permission. Where many visitors decline, a large share stays untracked by design and must be estimated from backend and survey data.
 

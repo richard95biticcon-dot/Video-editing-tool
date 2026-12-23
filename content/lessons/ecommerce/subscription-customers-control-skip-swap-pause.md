@@ -80,7 +80,7 @@ Track what share of each starting group is still active after charge 2, 3, 4 and
 3. **Switch on the pre-charge reminder** with skip, swap and date-change links that work without a password where your platform allows.
 4. **Rebuild the cancel flow** as one reason question, one matched remedy and a visible cancel button.
 5. **Set up the failed-payment routine:** expiry warning, retries, update link, pause as the final state.
-6. **Record the retention table** before the change and again after two billing cycles.
+6. **Record the retention table** before the change, and again once subscribers who joined after it have passed the renewal where people used to drop.
 
 ## Worked Example
 
@@ -90,7 +90,7 @@ Labelling them shows 150 voluntary and 60 failed payments. Of the 150, 81 chose 
 
 The changes: a reminder three days before each charge with skip and swap links; a three-week and four-week option; and a cancel screen where "too much" offers "switch to every four weeks" or "pause until a date you choose" above the cancel button. For failed payments, a card-expiry warning, three retries over eight days and a pause in place of automatic cancellation.
 
-Two cycles later, the share of new subscribers still active after their fourth charge has moved from 58 percent to 69 percent. Skips now run at about one order in seven. Revenue per subscriber per month dips slightly, but more subscribers remain, and refund requests for unwanted parcels have nearly stopped. Lantern also changes its default sign-up option to every three weeks, since that is where slowed-down subscribers settle.
+A quarter later, among subscribers who joined after the changes, the share still active after their fourth charge is 69 percent, against 58 percent before. Skips now run at about one order in seven. Revenue per subscriber per month dips slightly, but more subscribers remain, and refund requests for unwanted parcels have nearly stopped. Lantern also changes its default sign-up option to every three weeks, since that is where slowed-down subscribers settle.
 
 ## Common Mistakes
 
@@ -107,8 +107,8 @@ Subscribe to your own product with a personal card, then try to skip an order an
 ## Quiz
 
 ### Q1. Sixty percent of your voluntary cancellations give "I still have plenty left" as the reason. What should change first?
-- [x] The default delivery interval and the visibility of skip and frequency controls
-- [ ] The discount offered in the cancellation flow
+- [x] The default delivery interval and how easy it is to skip
+- [ ] The size of the discount offered in the cancellation flow
 - [ ] The product formula
 - [ ] The number of steps needed to cancel
 

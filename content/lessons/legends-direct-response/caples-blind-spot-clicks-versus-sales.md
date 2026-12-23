@@ -47,7 +47,7 @@ Use QPM when the sale happens later or offline.
 "Qualified" must be defined in writing before the test.
 ```
 
-**Decision rule:** the headline with the higher QPM or RPM wins, whatever click-through rate says. Do not call it until each version has reached a floor you set in advance; 20 qualified outcomes per version is a workable minimum for a first read. When the click-winner and the outcome-winner differ, log the difference: it tells you the click-winner's promise is attracting the wrong people.
+**Decision rule:** the headline with the higher QPM or RPM wins, whatever click-through rate says. Do not call it until each version has reached a floor you set in advance or used up the spend cap you set with it; 20 qualified outcomes per version is a workable minimum for a first read. When the click-winner and the outcome-winner differ, log the difference: it tells you the click-winner's promise is attracting the wrong people.
 
 Tracing is harder than keying a coupon, because privacy limits often stop platforms seeing what happens after the click. Use Caples's own method: key each headline yourself with a tagged link, a version-specific page or a code, and carry that key into your lead form or CRM so the outcome can be matched by you, not inferred by the platform.
 
@@ -75,7 +75,7 @@ Before any spend, put the headline beside the first screen of the page it leads 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Sillstone Windows replaces windows for homeowners in one metro area. A qualified lead is a homeowner in the service area who books an in-home quote. Two headlines run with $900 each.
+*Hypothetical business; numbers are illustrative.* Sillstone Windows replaces windows for homeowners in one metro area. A qualified lead is a homeowner in the service area who books an in-home quote. Two headlines run with a floor of 20 qualified leads per version and a spend cap of $900 each.
 
 | | Headline A | Headline B |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ Before any spend, put the headline beside the first screen of the page it leads 
 | **QPM** | **0.60** | **0.20** |
 | Cost per qualified lead | $33 | $100 |
 
-The dashboard ranks B first: three times the click-through rate and more form fills. On the outcome Caples would have counted, A is three times better.
+The dashboard ranks B first: three times the click-through rate and more form fills. On the outcome Caples would have counted, A is three times better. A passed the floor; B used its whole cap and reached only 9, which is an answer in itself.
 
 The promise-match check would have flagged B before launch. Echo: the page talks about quotes, not a mistake. Delivery: no mistake is ever explained. Surprise: readers expecting an article meet a sales form. B fails all three. A passes, provided the page shows a price range, so Sillstone adds a simple cost table on the first screen.
 
@@ -110,16 +110,16 @@ Pick your current best-performing ad or email by click-through rate. Open its la
 ### Q1. Headline X has twice the click-through rate of headline Y, but Y produces more revenue from the same number of impressions. Which do you scale?
 - [ ] X, because it earns more attention
 - [ ] Both equally, since each wins one measure
-- [ ] X, after raising its budget so revenue catches up
-- [x] Y, because revenue per thousand impressions is the outcome that counts
+- [ ] X, after raising its budget so that its revenue can catch up with Y
+- [x] Y, because revenue per thousand impressions decides
 
 **Why:** The standard is orders, not interest. Higher RPM from the same impressions means Y's promise brings in buyers.
 
 ### Q2. A headline promises "the exact price list" and the page asks for a phone number before showing any prices. Which check fails, and what is the fix?
-- [x] Delivery fails; show the prices on the page or change the headline to match what the page gives
+- [x] Delivery fails; show the prices, or change the headline to match the page
 - [ ] Echo fails; repeat the headline in larger type
 - [ ] Nothing fails, because the prices are eventually provided
-- [ ] Surprise fails; move the form lower so fewer people notice it
+- [ ] Surprise fails; move the form further down the page so fewer people notice it
 
 **Why:** The specific thing promised is not available without an unannounced step. The honest fixes are to keep the promise or stop making it.
 

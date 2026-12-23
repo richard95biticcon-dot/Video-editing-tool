@@ -135,9 +135,9 @@ List your funnel events, write last month's count beside each, and circle the de
 **Why:** This is Goodhart's law in delivery form: the target was the form fill, so the system bought form fills, not buyers.
 
 ### Q3. You have stepped down from booked calls to leads. Which number should decide whether the campaign is working?
+- [ ] Cost per lead, because leads are the event the system is now optimizing for
+- [ ] Click-through rate on the ads
 - [x] Cost per booked call, with the lead-to-call rate as a guard
-- [ ] Cost per lead
-- [ ] Click-through rate
-- [ ] Total number of leads
+- [ ] Total number of leads collected each week
 
 **Why:** Judging on the deeper event keeps the shallow target honest, and the guard metric warns you when lead quality starts to slip.

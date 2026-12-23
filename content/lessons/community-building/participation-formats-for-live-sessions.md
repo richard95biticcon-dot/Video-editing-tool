@@ -69,7 +69,7 @@ After each session, calculate **contribution share**: attendees who spoke or con
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Dockhand is a software company that sells inventory tools to online shops, and it runs a customer community for operations managers. Its monthly "ops hour" draws about 30 people. The format has been a 40-minute product walkthrough and a question period in which the same four customers speak.
+*Hypothetical business; numbers are illustrative.* Dockhand is a wholesaler that supplies packaging to online shops, and it runs a customer community for operations managers. Its monthly "ops hour" draws about 30 people. The format has been a 40-minute walkthrough of new product lines and a question period in which the same four customers speak.
 
 The community lead, Imre, checks three past sessions. Contributors were 5 of 31, 4 of 28 and 6 of 30, a baseline of roughly 17 percent. He sets a target of half.
 

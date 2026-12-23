@@ -127,7 +127,7 @@ Fill in the comparison for one candidate gift: its product cost, packing, the sh
 
 ### Q3. A gift is not sold separately in your store. How should you describe its value in the offer?
 - [x] Describe what it is and what it does, without a dollar figure
-- [ ] Use the price a competitor charges for something similar
+- [ ] Use the price a competitor charges for something similar, and say so in small print
 - [ ] Use triple its production cost as the stated value
 - [ ] State the price you might charge if you sold it one day
 

@@ -65,7 +65,7 @@ Story appeal is a question the video answers. An image that is staged to shock a
 
 ## How to Apply It
 
-1. **Scrub through your footage and list three candidate frames**, one per option if the content allows: an action, an oddity, a before-state.
+1. **Scrub through your footage (drag slowly along the timeline) and list three candidate frames**, one per option if the content allows: an action, an oddity, a before-state.
 2. **Screenshot each candidate** and run the screenshot test at feed size.
 3. **Choose the frame whose question the video answers most directly.** A strong question about a side detail misleads.
 4. **Trim so the video starts on that exact frame.** Remove every frame before it, including the half-second of you settling.
@@ -106,7 +106,7 @@ Take screenshots of the first frame of your last six videos and lay them side by
 
 ### Q1. You are filming a video on repairing a cracked phone screen at home. Which first frame has the most story appeal?
 - [x] A close shot of the shattered screen with a small tool already lifting one corner
-- [ ] You at your desk, smiling and about to introduce the topic
+- [ ] You at your desk with the repair kit laid out neatly, smiling and about to introduce the topic
 - [ ] Your logo animating in for one second
 - [ ] A title card reading "Phone repair tutorial"
 
@@ -114,7 +114,7 @@ Take screenshots of the first frame of your last six videos and lay them side by
 
 ### Q2. A colleague suggests opening a video about email subject lines with a clip of a glass smashing, because it grabs attention. What is the right call?
 - [ ] Use it, because any strong image stops the scroll
-- [ ] Use it, but only for the first half-second
+- [ ] Use it, but only for the first half-second, so viewers barely register the mismatch
 - [x] Do not use it, because the image raises a question the video never answers
 - [ ] Use it if you add dramatic music
 

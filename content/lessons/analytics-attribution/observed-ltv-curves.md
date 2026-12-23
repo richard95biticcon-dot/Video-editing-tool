@@ -89,12 +89,12 @@ The founder builds the observed table. Cumulative gross profit per acquired cust
 | Q2 2025 | $35 | $57 | $86 | |
 | Q3 2025 | $41 | $66 | $99 | |
 | Q4 2025 (gift promotion) | $29 | $44 | | |
-| Q1 2026 | $37 | | | |
+| Q1 2026 | $37 | $60 | | |
 
 What the curves say:
 
 - **12-month LTV: $94, range $86 to $99**, from three cohorts.
-- **6-month LTV: $59.50 median, range $44 to $66.** The low end is the holiday gift cohort, where many subscriptions ended when the gift ran out.
+- **6-month LTV: $60 median, range $44 to $66**, from five cohorts. The low end is the holiday gift cohort, where many subscriptions ended when the gift ran out.
 - **The curve is flattening.** The oldest cohort added $32 between months 6 and 12, and $18 between months 12 and 18. Reaching $336 would need many more years at a pace that is already slowing.
 - **The horizon stops at 18 months**, where one cohort gives $112. Nothing beyond that is reported.
 

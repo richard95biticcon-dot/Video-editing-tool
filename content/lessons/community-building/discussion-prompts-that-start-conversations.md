@@ -80,10 +80,10 @@ What do you all think about raising prices in the new year?
 
 It drew 34 reactions, 8 answers along the lines of "definitely, know your worth", and no replies between members. Scored on the rubric: opinion (0), quick to answer (1), a whole topic (0), no stake (0), answers all alike (0). One out of five.
 
-The host looks for a real situation and finds one: a member, Imani, has told her she is about to quote a returning client. With Imani's permission, the rewrite is:
+The host looks for a real situation and finds one: a member, Odette, has told her she is about to quote a returning client. With Odette's permission, the rewrite is:
 
 ```text
-Imani is quoting a couple this Friday whose sister she photographed
+Odette is quoting a couple this Friday whose sister she photographed
 two years ago at her old rate. Her package is now 40% higher.
 
 If you have quoted a repeat or referral client after a price rise:
@@ -95,7 +95,7 @@ what did you actually say, and did they book?
 
 Score: experience (1), two minutes (1), one situation (1), a stake with a date (1), answers will differ (1). Five.
 
-At 72 hours the thread has 11 answers and 14 member-to-member replies, including a back-and-forth between two members who took opposite approaches to legacy rates. Reactions total 12, a third of the earlier post. On Saturday Imani closes the thread with the wording she used and how the couple responded.
+At 72 hours the thread has 11 answers and 14 member-to-member replies, including a back-and-forth between two members who took opposite approaches to legacy rates. Reactions total 12, a third of the earlier post. On Saturday Odette closes the thread with the wording she used and how the couple responded.
 
 ## Common Mistakes
 
@@ -120,17 +120,17 @@ Take the next prompt you plan to post and score it out of five. Rewrite it until
 **Why:** It asks for a specific experience, names one situation, carries a stake with a date and will produce differing answers worth following up. The others ask for opinions or declarations.
 
 ### Q2. A prompt gets 50 reactions and 15 answers, with no replies between members. How should the host read it?
-- [ ] As the best prompt of the month, to be repeated weekly
+- [ ] As the best prompt of the month, worth repeating weekly in the same form
 - [ ] As proof that members prefer reacting to writing
 - [ ] As a failure of the platform notification settings
-- [x] As a survey: members answered the host and had no reason to engage with each other
+- [x] As a survey: members answered the host, not each other
 
 **Why:** The measure is replies between members. Fifteen parallel answers with nothing between them means the answers were too similar or too opinion-based to invite follow-up.
 
 ### Q3. You want to tag members into a prompt about recovering from a failed launch. One member told you privately about theirs. What should you do?
 - [ ] Tag them, since their story is the most relevant
 - [ ] Skip tagging entirely for this prompt
-- [x] Tag members who have discussed the topic openly, and ask the other member privately whether they would like to contribute
-- [ ] Summarize their story yourself in the prompt without naming them
+- [x] Tag members who have discussed it openly, and ask the other member privately first
+- [ ] Summarize their story yourself in the prompt without naming them, since nobody could trace it back
 
 **Why:** The tag-in rule depends on known, shareable experience. Something told in confidence stays private unless the member chooses otherwise.

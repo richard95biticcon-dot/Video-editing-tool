@@ -110,17 +110,17 @@ Take the next video idea in your notes and write the four-line card for it, star
 **Why:** The blank-line rule says a video with an empty line is not ready to film. Without a defined reward, the hook is a promise with nothing behind it.
 
 ### Q2. You post a 40-second walkthrough of the five settings to change on a new camera. Which route fits best?
-- [x] Ask viewers to save it, because it is reference material they will need when the camera is in their hands
+- [x] Ask viewers to save it, since it is reference material
 - [ ] Ask viewers to like, comment, follow and share
-- [ ] Tell viewers the fifth setting is on your profile
+- [ ] Tell viewers the fifth setting is waiting for them on your profile
 - [ ] Leave the route out, because tutorials should not include an ask
 
 **Why:** The route should follow from the reward, and a settings list is something people come back to. Stacked asks dilute each other, and moving part of the payoff to the profile breaks the promise of the hook.
 
 ### Q3. A video holds viewers to the end and earns warm comments, but almost nobody follows after your "follow for more" line. What is the most useful next move?
-- [ ] Add a second and third ask to the end of the next video
+- [ ] Add a second and third ask to the end of the next video to raise the odds
 - [ ] Conclude the topic is wrong and abandon it
-- [x] Keep the content approach and test a route that fits the reward better, such as naming the series they would be following
+- [x] Keep the content and test a route that fits the reward better
 - [ ] Move the follow request to the first second of the video
 
-**Why:** The hook, retain and reward jobs are working, so the weak link is the route. A follow request works when the viewer knows what they will get next, so make that specific or choose a route that suits this video.
+**Why:** The hook, retain and reward jobs are working, so the weak link is the route. A follow request works when the viewer knows what they will get next, so name the series they would be following, or choose a route that suits this video.

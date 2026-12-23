@@ -109,14 +109,14 @@ Draw the six-row matrix, score every format, strike the 1s and circle your top t
 ### Q1. A potter scores the skit format 5 on comfort, 1 on minutes because each takes two hours, and 4 on product, for a total of 10, which is her second-highest. What should she do?
 - [ ] Choose it, because it is in her top two totals
 - [ ] Choose it, but only film it once a month
-- [x] Strike it and take the next-highest format, because a 1 on any factor rules a format out
+- [x] Strike it, because a 1 on any factor rules a format out
 - [ ] Re-score minutes as 3 so the total reflects how much she enjoys it
 
 **Why:** The strike rule overrides the total. A format that takes more time than she can spare will be abandoned however comfortable she is making it.
 
 ### Q2. You have a 30-second clip of your team unloading a delivery and cannot complete the point line. What is the right decision?
 - [ ] Post it with trending audio so it has energy
-- [ ] Add the caption "Behind the scenes" and publish it
+- [ ] Add the caption "Behind the scenes" and publish it as a look at how the team works
 - [ ] Lengthen it so viewers have more to look at
 - [x] Put it in the archive, because footage without a takeaway is a record, not a video
 

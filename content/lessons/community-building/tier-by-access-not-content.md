@@ -83,16 +83,16 @@ Measure over six months. A low rate with open seats means the step is too steep,
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Second Shooter is a membership for wedding photographers with 300 members at $39 a month. Its "Pro" tier at $79 added 40 editing presets and extra tutorials. Few members took it, and those who did rarely stayed.
+*Hypothetical business; numbers are illustrative.* Inkwell Table is a membership for freelance illustrators with 300 members at $39 a month. Its "Pro" tier at $79 added 40 brush sets and extra tutorials. Few members took it, and those who did rarely stayed.
 
-The host, Imani, rebuilds the tiers from access. She can commit 24 hours a month to upper tiers.
+The host, Ngozi, rebuilds the tiers from access. She can commit 24 hours a month to upper tiers.
 
-- **Pods, $129 a month.** Six photographers meet monthly for a gallery review that Imani facilitates. Each pod uses two host hours including preparation. She assigns 12 hours: 12 / 2 = 6 pods, or 36 seats.
-- **Studio Table, $450 a month.** A group of eight shares pricing and booking numbers, and each member gets a monthly one-to-one. Each seat uses about 1.5 host hours. She assigns the other 12 hours: 12 / 1.5 = 8 seats.
+- **Pods, $129 a month.** Six illustrators meet monthly for a portfolio review that Ngozi facilitates. Each pod uses two host hours including preparation. She assigns 12 hours: 12 / 2 = 6 pods, or 36 seats.
+- **Studio Table, $450 a month.** A group of eight shares pricing and commission numbers, and each member gets a monthly one-to-one. Each seat uses about 1.5 host hours. She assigns the other 12 hours: 12 / 1.5 = 8 seats.
 
-Criteria: Pods require 60 days of membership and one gallery posted for critique. Studio Table requires six months in a pod and a full-time photography business, so the numbers shared are comparable.
+Criteria: Pods require 60 days of membership and one portfolio piece posted for critique. Studio Table requires six months in a pod and a full-time illustration business, so the numbers shared are comparable.
 
-The presets move to the base tier, since they never justified a price on their own. Six months later, 240 members met the pod criteria at the start of the period and 22 moved up, a migration rate of about 9 percent, with 14 pod seats still open. Imani reads that as a visibility problem and adds a monthly open pod session that any member can observe.
+The brush sets move to the base tier, since they never justified a price on their own. Six months later, 240 members met the pod criteria at the start of the period and 22 moved up, a migration rate of about 9 percent, with 14 pod seats still open. Ngozi reads that as a visibility problem and adds a monthly open pod session that any member can observe.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Draw the three-column ring canvas for your current or planned tiers. Run the str
 ### Q2. A host can give 10 hours a month to a tier where each member uses about 2.5 host hours including preparation. A marketing advisor suggests advertising "only 3 seats left" each month to drive urgency. What should the host do?
 - [ ] Use the line, since scarcity always improves conversion
 - [ ] Remove any cap so nobody is turned away
-- [ ] Sell 12 seats and shorten each member's time without saying so
+- [ ] Sell 12 seats and quietly shorten each member's time so that the hours still fit
 - [x] Publish the real cap of 4 seats and report open seats truthfully
 
 **Why:** Ten hours divided by 2.5 is four seats. A cap that comes from real hours is honest scarcity; a number invented for urgency is not.

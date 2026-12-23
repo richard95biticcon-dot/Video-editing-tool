@@ -47,7 +47,7 @@ Assume the viewer remembers nothing about you. Look only at the opening: the fir
 ```text
 Pass: 7 or 8 out of 8, with no zero on any check.
 Any zero: fix that check before anything else.
-5 or 6: rewrite the opening, keep the idea.
+6 or below with no zero: rewrite the opening, keep the idea.
 ```
 
 ### Run it on a real person
@@ -95,7 +95,7 @@ Take the ad or email you most recently published. Crop it to the opening, score 
 
 ### Q1. An ad opens with a striking lifestyle image and a witty line; the brand name appears in the last second. It scores Who 0, What 1, When 2, How 1. What comes first?
 - [ ] Add a second buying situation
-- [ ] Lengthen the ad so the name has more time at the end
+- [ ] Lengthen the ad so the brand name has more time on screen at the end
 - [ ] Add a discount to strengthen the next step
 - [x] Bring the name and a consistent brand cue into the opening
 

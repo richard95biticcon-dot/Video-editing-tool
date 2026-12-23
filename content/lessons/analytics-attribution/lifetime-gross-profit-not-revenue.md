@@ -41,7 +41,7 @@ A cost belongs in the calculation if it **would not exist without this customer 
 | 1 | Product or direct delivery cost (materials, inventory, contractor hours) | Usually counted already |
 | 2 | Payment processing fees | Bank or platform charges |
 | 3 | Shipping and packaging you pay for | Operations |
-| 4 | Refunds, returns, replacements and chargebacks | Netted off revenue, with the lost goods and shipping forgotten |
+| 4 | Refunds, returns, replacements and chargebacks (payments reversed by the buyer's bank) | Netted off revenue, with the lost goods and shipping forgotten |
 | 5 | Onboarding labor (setup calls, account configuration, first-session time) | Salaries |
 | 6 | Support labor (tickets, chats, calls per customer) | Salaries |
 | 7 | Per-customer software, licences or usage fees | Tools |
@@ -55,13 +55,13 @@ Do not jump to the final number. Subtract one cost at a time and record the valu
 
 ### One table per product line
 
-Margins differ between products, and so do refund rates and support load. A blended LTGP hides a product line that cannot support its own advertising behind one that can. Build a separate table for each line you advertise separately.
+Margins differ between products, and so do refund rates and support load. A blended LTGP, one average across every product, hides a product line that cannot support its own advertising behind one that can. Build a separate table for each line you advertise separately.
 
 ## How to Apply It
 
 1. **Choose a product line and a group of customers** who first bought at least 12 months ago, so "lifetime" is based on real behavior. If you are newer than that, use the longest history you have and call it "LTGP to date".
 2. **Calculate average revenue per customer** over that period from order records.
-3. **Walk the checklist.** For each line, pull the real figure from the past year and convert it to a per-order or per-customer amount. For labor, multiply minutes per customer by a loaded hourly cost.
+3. **Walk the checklist.** For each line, pull the real figure from the past year and convert it to a per-order or per-customer amount. For labor, multiply minutes per customer by a loaded hourly cost (wage plus payroll taxes and benefits).
 4. **Build the sensitivity table**: revenue in the first row, then one row per cost with a running value.
 5. **Repeat for each product line.**
 6. **Replace revenue-based customer value** with the bottom row wherever you set acquisition budgets.
@@ -80,7 +80,7 @@ Margins differ between products, and so do refund rates and support load. A blen
 | After refunds and replacements (8% / 2% of revenue) | $53.50 | $84.00 |
 | After support labor ($2.40 / $0.50 per shipment) | **$47.50** | **$80.00** |
 
-Fernhouse's accounts had been reporting the second row as gross profit: $97.50 and $120.00. The full checklist takes the plant customer down to $47.50, less than a third of revenue.
+Fernhouse's accounts had been reporting the "after product cost" row as gross profit: $97.50 and $120.00. The full checklist takes the plant customer down to $47.50, less than a third of revenue.
 
 Set against a $45 acquisition cost, the picture changes completely:
 
@@ -106,8 +106,8 @@ Pick your best-selling product line. Write its average revenue per customer at t
 
 ### Q1. A coaching business reports 80% gross margin on a $2,000 program. Each client also gets a 90-minute onboarding call and about four hours of chat support from paid staff. How should customer value be calculated?
 - [ ] Use $2,000, because coaching has no physical product
-- [ ] Use $1,600, because salaries are fixed costs
-- [x] Subtract the onboarding and support time per client at a loaded hourly cost, along with payment fees and refunds
+- [ ] Use $1,600, because the staff are salaried and salaries are fixed costs whatever the client count
+- [x] Also subtract onboarding and support time per client, payment fees and refunds
 - [ ] Subtract the office rent divided by the number of clients
 
 **Why:** Labor that scales with each client is a variable cost of serving them. Rent does not change with one more client, so it stays out.
@@ -124,6 +124,6 @@ Pick your best-selling product line. Write its average revenue per customer at t
 - [ ] Raise ad spend, since $70 is still positive
 - [ ] Remove the refunds row because it is unusually large
 - [ ] Switch back to revenue so the number is more stable
-- [x] Investigate why refunds are high, because that single cost is destroying the most customer value
+- [x] Investigate why refunds are so high
 
 **Why:** The table exists to show which cost does the damage. A $50 drop on one line points to a product, expectation or fulfilment problem worth more than any media change.

@@ -89,7 +89,7 @@ Next audit date: ____
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harrow & Pike is a 14-person commercial landscaping firm that maintains grounds for office parks and housing associations. Its marketing coordinator, Dana, logs 22 activities for the quarter totalling about 310 hours of effort including converted spend.
+*Hypothetical business; numbers are illustrative.* Greenacre Grounds is a 14-person commercial landscaping firm that maintains grounds for office parks and housing associations. Its marketing coordinator, Ruth, logs 22 activities for the quarter totalling about 310 hours of effort including converted spend.
 
 The only strategy document is a one-page plan from January naming one segment (property managers of multi-site housing associations), one position (the contractor that never misses a scheduled visit) and one objective (12 site-survey bookings from that segment by the end of June).
 
@@ -97,13 +97,13 @@ Tagging gives:
 
 - **Connected, 95 hours:** a direct-mail sequence to housing association managers, two case studies about visit reliability, and a survey-booking page.
 - **Partial, 80 hours:** a monthly email newsletter (segment is "everyone on the list"), and a van-wrap redesign (carries the position, no segment or objective).
-- **Untagged, 135 hours:** a regional home-and-garden show stand, daily short videos of mowing, a sponsored golf day and a podcast guest spot.
+- **Untagged, 135 hours:** a regional home-and-garden show stand (60), daily short videos of mowing (45), a sponsored golf day (20) and a podcast guest spot (10).
 
 Score: (80 + 135) / 310 = about 69 percent.
 
-Decisions: the home show is **stopped** — its visitors are homeowners, a group the firm does not serve. Daily videos are **stopped** and replaced by one site-walkthrough video per month for the survey page. The van wrap is **kept**: it is already paid for and carries the position. The newsletter is **kept** after being split so housing association contacts get their own version. The golf day goes to **justify**, owned by the managing director, measured by survey bookings from attendees, reviewed in September.
+Decisions: the home show is **stopped** — its visitors are homeowners, a group the firm does not serve. Daily videos are **stopped** and replaced by one site-walkthrough video per month for the survey page. The podcast spot is **stopped**: nobody can name its segment or a result. The van-wrap redesign is finished, so there is no effort left to stop; it has no result to show, and further vehicle work is **stopped** until it has a segment and an objective. The newsletter is **kept**: three survey bookings came from replies to it, and it is split so housing association contacts get their own version, tagged to the survey objective. The golf day goes to **justify**, owned by the managing director, measured by survey bookings from attendees, reviewed in September.
 
-Roughly 110 hours are released and reassigned to the direct-mail sequence.
+The stops release 115 hours. About 5 go to the monthly walkthrough video, and the remaining 110 or so are reassigned to the direct-mail sequence.
 
 ## Common Mistakes
 
@@ -134,10 +134,10 @@ Open your calendar for the last 30 days and write down the ten marketing activit
 
 **Why:** It is partial, has no result to show, and keep requires evidence. Stop is the default; justify is available only with an owner, a measure and a date.
 
-### Q3. Why does the audit weight activities by effort rather than counting them?
-- [ ] Because small activities are never strategic
-- [ ] Because spend is the only reliable marketing metric
-- [ ] Because it makes the score lower and easier to present
-- [x] Because one large unconnected project can consume more resource than many small connected ones
+### Q3. A team's quarter holds 18 connected social posts taking 20 hours in total and one untagged trade-show stand taking 100 hours. What is its tactification score?
+- [ ] About 5 percent, because 1 of 19 activities is untagged
+- [ ] 50 percent, because one kind of activity is connected and the other is not
+- [ ] Zero, because the connected activities outnumber the untagged one
+- [x] About 83 percent
 
-**Why:** The score is meant to show where time and money actually went. A simple count lets a big untagged item hide behind a long list of minor tagged ones.
+**Why:** The score is weighted by effort: 100 untagged hours out of 120. A simple count lets one big untagged item hide behind a long list of minor tagged ones.
