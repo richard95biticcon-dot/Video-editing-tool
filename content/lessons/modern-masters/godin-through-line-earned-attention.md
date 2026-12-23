@@ -59,11 +59,11 @@ Then run the **observability test** on each line. Ask three questions:
 
 A line that fails any question is marked **vague** and rewritten before any campaign work starts. A line you cannot rewrite is not a writing problem; it is a decision you have not made yet. That is the diagnostic value: the brief shows which of Godin's ideas your project is currently missing.
 
-One honest limit. The brief describes intent, not proof. Lines 3 to 5 are hypotheses until real people opt in, say the sentence and show up.
+One limit: lines 3 to 5 are hypotheses until real people opt in, say the sentence and show up.
 
 ## How to Apply It
 
-1. **Draft all five lines in ten minutes.** Speed matters; slow drafts get polished into vagueness.
+1. **Draft all five lines in ten minutes.**
 2. **Underline every adjective.** Adjectives ("busy", "premium", "engaged") are where vagueness hides. Replace each with a behavior or a number.
 3. **Run the three test questions** on each line and mark it pass or vague.
 4. **Rewrite the vague lines** using evidence you already have: order history, replies, reviews, the last five customer conversations.

@@ -29,7 +29,7 @@ Russell Brunson's three best-known books each cover one part of a single machine
 - **Expert Secrets** is about persuasion inside that structure: stories that change what a buyer believes, so the offer makes sense to them.
 - **Traffic Secrets** is about filling the structure: finding where your buyers already gather and getting in front of them.
 
-Hook, story, offer is his shorthand for what happens at every step of that machine. The **hook** stops the right person. The **story** builds enough interest and belief that they want what comes next. The **offer** is the specific thing you ask them to take, with its price and terms. It applies at every scale: a subject line is a hook, an ad is a small hook-story-offer, and so is a whole webinar.
+Hook, story, offer is his shorthand for what happens at every step of that machine. The **hook** stops the right person. The **story** builds enough interest and belief that they want what comes next. The **offer** is the specific thing you ask them to take, with its price and terms.
 
 His diagnostic advice is simple: when results are poor, do not blame the platform or the audience first. Look at the hook, the story and the offer, because one of them is the problem.
 
@@ -93,7 +93,6 @@ She keeps the hook and the offer and records two new middles. One follows a nerv
 - **Judging the offer by overall conversion.** A weak hook makes every offer look bad. Measure the offer only among people who reached it.
 - **Cutting the price as the first move.** Price is part of the offer. Touch it only after the offer metric points there.
 - **Chasing a hook that stops the wrong people.** A stop rate that climbs while offer conversion falls means the hook promises something the offer does not deliver. The hook must be true to what follows.
-- **Reading results too early.** Set the sample before launch and wait for it.
 
 ## Action Step
 

@@ -24,7 +24,7 @@ Remarkable means one thing: a customer has something specific to say about you t
 
 In *Purple Cow*, Seth Godin argues that the old formula of making a safe, average product and pushing it with advertising has stopped working, because people have too many choices and too little attention to notice anything ordinary. His image is a field of brown cows: after a few minutes they are invisible, and only a purple one would make you stop.
 
-Two parts of the argument are often missed. First, he uses remarkable literally, as worth making a remark about, not as a synonym for excellent. Very good is the brown cow. Second, the remarkable element has to be part of the product or service itself. It is a design decision made early, not a campaign bolted on later. He also argues that playing safe is the risky choice, and that the place to look is at the edges, the extremes of what a product could be, rather than the comfortable middle.
+Two parts of the argument are often missed. First, he uses remarkable literally, as worth making a remark about, not as a synonym for excellent. Very good is the brown cow. Second, the remarkable element has to be part of the product or service itself. It is a design decision made early, not a campaign bolted on later. He also argues that playing safe is the risky choice, and that the place to look is at the edges rather than the comfortable middle.
 
 ## The Upgrade
 
@@ -66,7 +66,7 @@ Ask every new customer how they heard of you, with "someone told me" as an expli
 Mention share = new customers who arrived by a personal mention / all new customers in the period
 ```
 
-Track it monthly. With privacy-limited tracking this self-reported number is often the most reliable source data you have. It is a trend indicator, not an exact figure: people forget and misreport, so compare month against month rather than trusting any single reading.
+Track it monthly. With privacy-limited tracking, this self-reported number is often the best source data you have. People forget and misreport, so read the trend, not any single month.
 
 ## How to Apply It
 
@@ -85,7 +85,7 @@ The remark test scores 7 out of 20. Seven answers are versions of "good, turned 
 
 That is a service edge hiding in one person's habit. The owner checks the filters: it fits one sentence, rivals would need to change engineer routines to copy it, and it can be done every visit. She adds a constraint edge beside it: a written quote before any work, never revised upward on the day.
 
-Both become standard. Every job ends with the bagged part, a photo and a three-line explanation. Before the change, 9 of 60 new customers in a quarter said a person sent them, a mention share of 15 percent. Two quarters later it is 19 of 68, or 28 percent, and the retest scores 15, with eight customers mentioning the bag. The owner treats the lift as encouraging, not proven, and keeps counting.
+Both become standard. Every job ends with the bagged part, a photo and a three-line explanation. Before the change, 9 of 60 new customers in a quarter said a person sent them, a mention share of 15 percent. Two quarters later it is 19 of 68, or 28 percent, and the retest scores 15, with eight customers mentioning the bag. She treats the lift as encouraging, not proven.
 
 ## Common Mistakes
 

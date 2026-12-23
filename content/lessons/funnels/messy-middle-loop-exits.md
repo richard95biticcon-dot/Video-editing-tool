@@ -29,7 +29,7 @@ In *Decoding Decisions* (2020), Alistair Rennie and Jonny Protheroe of Google's 
 
 Buyers do not pass through these once. They loop between them, sometimes many times, until they feel sure enough to buy. All of it happens against a background of **exposure**: everything the buyer already knows and feels about the brands in the category.
 
-The research also examined how well-known behavioural biases, such as social proof, authority and the pull of getting something sooner, affect which option wins during the loop. The practical conclusion was that a brand does not need to force buyers out of the loop. It needs to be present in it and give people what they need to feel finished.
+The research also examined how behavioural biases, such as social proof and authority, affect which option wins during the loop. The practical conclusion: a brand needs to be present in the loop and give people what they need to feel finished.
 
 ## The Upgrade
 
@@ -61,7 +61,7 @@ If it fails:    __     Step where it arises: ____________
 
 **Rule:** fix every 0 before improving any 1. A missing answer guarantees an exit; a weak one only risks it.
 
-Two conditions make an answer count. It has to be **visible at the step where the question arises**, since a refund policy in the footer does not help someone hesitating at checkout. And it has to be **honest enough to be believed**. A comparison in which you win every row reads as an advert and sends the buyer off to check it. Admitting who should choose the alternative is what makes the rest credible. The same line applies to the biases in the research: real reviews and real deadlines are fair evidence, invented ones are deception.
+Two conditions make an answer count. It has to be **visible at the step where the question arises**, since a refund policy in the footer does not help someone hesitating at checkout. And it has to be **honest enough to be believed**. A comparison in which you win every row reads as an advert and sends the buyer off to check it. Admitting who should choose the alternative is what makes the rest credible. Likewise, real reviews and real deadlines are fair evidence; invented ones are deception.
 
 ### The measurement
 
@@ -73,21 +73,19 @@ Same-sequence purchase share = buyers who purchased inside the sequence they sta
 
 Privacy limits make cross-device tracking unreliable, so pair it with a first-hand question at checkout or onboarding: "Did you look anywhere else before deciding? Where?" If the share rises after you add an answer and fewer buyers name that topic, the exit is closing. If the share is flat, the answer is in the wrong place or is not believed.
 
-Looping is not the enemy. Some buyers will always check elsewhere, and should. The aim is that they leave by choice, not because you were silent.
-
 ## How to Apply It
 
-1. **Collect the questions.** Pull 30 recent pre-sale messages: chats, emails, call notes, comments. Add the search terms that include your name plus another word.
-2. **Sort each into the four loop questions.** Anything that fits none goes into a fifth pile to review later.
+1. **Collect the questions.** Pull 30 recent pre-sale messages: chats, emails, call notes, comments.
+2. **Sort each into the four loop questions.**
 3. **Locate where each question arises** in your funnel: which page or email the buyer was on.
 4. **Score the checklist** honestly, as a buyer would experience it on a phone.
 5. **Build one asset for each 0**, placed at the step from step 3, in the buyer's own wording.
 6. **Add the checkout question** and record your baseline same-sequence share before the changes go live.
-7. **Review after 30 days** or a meaningful number of sales, whichever comes later.
+7. **Review after 30 days** or a meaningful number of sales, whichever is later.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Cadence Rota sells staff scheduling software to independent cafes for $79 a month, with a 14-day trial. Of 60 recent customers, 21 bought within the trial sequence they first started, a same-sequence share of 35 percent. The rest vanished mid-trial and came back weeks later.
+*Hypothetical business; numbers are illustrative.* Cadence Rota sells staff scheduling software to independent cafes for $79 a month, with a 14-day trial. Of 60 recent customers, 21 bought within the trial sequence they first started, a same-sequence share of 35 percent.
 
 The founder sorts 30 pre-sale messages: 11 ask how it differs from the scheduling feature inside their till system, 9 ask whether it suits a cafe with mostly part-time students, 6 ask about per-user charges, 4 ask about cancelling.
 
@@ -100,7 +98,6 @@ Fixes: a "Cadence or your till's built-in rota?" page linked from trial day 3, s
 - **Putting all the answers on one FAQ page.** Buyers do not go looking for it. Place each answer at the step where the doubt appears.
 - **Writing a comparison you always win.** State who the alternative suits. A buyer who is a poor fit was going to leave or refund anyway.
 - **Hiding cost until the call or the checkout.** A late price surprise restarts the loop. Show the full figure early.
-- **Reading every departure as lost interest.** Check whether they left with a question before you write them off or retarget them with a discount.
 - **Judging the change by conversion rate alone.** Conversion moves for many reasons. Same-sequence share plus the checkout question points at the loop specifically.
 
 ## Action Step

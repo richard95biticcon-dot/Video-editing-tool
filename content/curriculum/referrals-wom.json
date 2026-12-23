@@ -1,0 +1,389 @@
+{
+  "track": "referrals-wom",
+  "overview": "How to get customers to talk about you and send you buyers on purpose. The track starts with why people recommend anything, then works through making a product and experience worth repeating, asking for referrals, designing rewards and programs, using reviews and testimonials as fuel, and building viral loops, and ends with measuring and protecting word of mouth. It is for founders, freelancers, in-house marketers and creators who want customers, not only ad budgets, to do more of the selling.",
+  "outcomes": [
+    "Diagnose whether organic talk, asked-for referrals or built-in virality fits your business, and measure your current word-of-mouth share",
+    "Redesign a product or service experience so customers have a specific, repeatable thing to say about it",
+    "Ask for introductions with scripts, timing rules and a referral kit that make saying yes easy",
+    "Design, price and troubleshoot a referral program, including reward type, reward size, abuse controls and disclosure",
+    "Track word of mouth with referral rate, earned growth, viral coefficient and customer referral value, and act on what the numbers show"
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Why People Talk, and Whether It Can Grow You",
+      "description": "The foundations: the three ways customers bring you customers, the motives behind a recommendation, where those conversations really happen, and the two baseline numbers to collect before you build anything.",
+      "lessons": [
+        {
+          "slug": "three-engines-of-customer-driven-growth",
+          "title": "Talk, Referrals or Virality: Choose the Customer-Driven Engine That Fits Your Business",
+          "level": "beginner",
+          "objective": "Tell organic word of mouth, asked-for referrals and built-in virality apart, and pick the one to build first for your business model.",
+          "baseline": "Andy Sernovitz — Word of Mouth Marketing: word of mouth can be worked on deliberately through the Five Ts (talkers, topics, tools, taking part, tracking).",
+          "upgrade": "The Five Ts treat all customer-driven growth as one activity. This lesson splits it into three mechanisms with different owners and metrics (unprompted talk, requested referrals, product-driven invites) and adds a three-question decision rule to choose a 90-day focus: how visible is use, how often do customers meet similar buyers, and does the product work better with other people in it."
+        },
+        {
+          "slug": "four-reasons-customers-talk",
+          "title": "The Four Reasons Customers Talk, and the Sentence Each One Makes Them Say",
+          "level": "beginner",
+          "objective": "Identify which motive is behind the mentions you already get and write the one sentence a customer would naturally say about you.",
+          "baseline": "Ernest Dichter — How Word-of-Mouth Advertising Works (Harvard Business Review, 1966): people talk out of product-involvement, self-involvement, other-involvement and message-involvement.",
+          "upgrade": "Turns Dichter's four motives into a talk-motive map: a five-customer interview script that reveals which motive actually drives your mentions, and a rule to write the exact sentence a customer would say for that motive and shape the experience around it rather than around a slogan. Updates message-involvement, originally about memorable adverts, for content people forward today."
+        },
+        {
+          "slug": "design-for-conversations-you-cannot-see",
+          "title": "Design for the Conversations You Will Never See: The Say-It-Out-Loud Test",
+          "level": "beginner",
+          "objective": "Check whether customers can describe what you do in one spoken sentence, and give them wording that survives being repeated from memory.",
+          "baseline": "Ed Keller and Brad Fay — The Face-to-Face Book: most brand recommendations happen in spoken, offline conversation rather than in public posts.",
+          "upgrade": "Updates the finding for group chats, direct messages and voice notes, where talk is private and compressed. Adds the say-it-out-loud test (five customers describe you in one spoken sentence, and you compare their words with your own pitch) and a one-line 'who it is for' phrasing that a customer can repeat without notes."
+        },
+        {
+          "slug": "how-did-you-hear-about-us-baseline",
+          "title": "Measure Word of Mouth from Day One with a 'How Did You Hear About Us?' Baseline",
+          "level": "beginner",
+          "objective": "Set up a self-reported source question and calculate the share of new customers who arrive through other people.",
+          "baseline": "Alexis Madrigal — Dark Social (The Atlantic, 2012): a large share of sharing happens in private channels that analytics tools record as direct or unknown traffic.",
+          "upgrade": "Adds the measurement that analytics cannot provide: an open-text 'how did you hear about us?' question at signup or checkout, a six-code tagging scheme (named person, existing customer, community, search, advert, other), a follow-up 'who should we thank?' field, and a monthly word-of-mouth share figure you can track before building any program."
+        },
+        {
+          "slug": "referral-rate-versus-churn-math",
+          "title": "The Referral Math: Find Out Whether Word of Mouth Can Outrun Your Churn",
+          "level": "beginner",
+          "objective": "Calculate your referral rate against your churn or repeat rate and decide whether to fix delivery, ask more often, or add a program.",
+          "baseline": "Alex Hormozi — $100M Leads (customer referrals): word of mouth compounds only when customers bring in new customers faster than you lose them.",
+          "upgrade": "Turns the principle into a one-page worksheet: monthly referral rate (referred new customers divided by active customers) set against monthly churn, the gap between them, and a version for one-off purchases that uses referrals per 100 buyers. Ends with a decision rule for what to work on first depending on which number is weak."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Be Worth Talking About",
+      "description": "Before any ask or reward, the product and the experience have to give people something to say. Five ways to earn the remark: a deliberate edge, a repeatable talk trigger, delivery that exceeds expectations, a strong ending, and personal gestures on a budget.",
+      "lessons": [
+        {
+          "slug": "purple-cow-remarkable-on-purpose",
+          "title": "Remarkable on Purpose: Turn the Purple Cow into One Deliberate Edge",
+          "level": "beginner",
+          "objective": "Choose one attribute to push to an extreme your best-fit buyers care about, and test whether it is worth remarking on.",
+          "baseline": "Seth Godin — Purple Cow: safe, very good products are invisible; growth comes from being remarkable, meaning worth making a remark about.",
+          "upgrade": "Fixes the blind spot that 'be remarkable' offers no method and invites gimmicks. Adds an edge brief: list the attributes your category competes on, push one to an extreme your best-fit buyer values, accept being visibly worse on one they do not, and pass three tests (tied to the core job, hard to copy, describable in one sentence). Proof metric: unprompted mentions of that attribute in reviews and referrals."
+        },
+        {
+          "slug": "talk-triggers-operational-differentiator",
+          "title": "Talk Triggers: Give Every Customer the Same Story to Tell",
+          "level": "beginner",
+          "objective": "Design one operational choice that every customer experiences and repeats, and measure whether it is actually being mentioned.",
+          "baseline": "Jay Baer and Daniel Lemin — Talk Triggers: a strategic operational choice that creates conversation, tested against the four Rs (remarkable, relevant, reasonable, repeatable).",
+          "upgrade": "Adds the numbers the four Rs leave out: a cost-per-customer ceiling for the trigger, a mention-rate metric (the share of reviews and 'how did you hear' answers that name it), and a 90-day keep, change or kill rule so a trigger nobody repeats gets replaced instead of defended."
+        },
+        {
+          "slug": "referral-readiness-diagnostic",
+          "title": "Referral Readiness: Fix the Reasons Customers Stay Quiet Before You Ask",
+          "level": "beginner",
+          "objective": "Score whether your delivery has earned referrals yet and name the one delivery gap to close before launching any referral ask.",
+          "baseline": "Alex Hormozi — $100M Leads (customer referrals): people refer when the value they received clearly exceeds what they paid and expected, and you widen that gap by selling to better-fit customers, setting better expectations and delivering better, faster results.",
+          "upgrade": "Turns the list into a readiness diagnostic scored on evidence you already hold: refund and complaint rate, time to first result, the share of customers who say they would recommend you, and unprompted referrals last quarter. Adds a decision rule: below the bar, fix the weakest delivery lever first; above it, start asking."
+        },
+        {
+          "slug": "peak-end-high-arousal-ending",
+          "title": "Engineer the Ending: Make the Last Moment the One Customers Repeat",
+          "level": "intermediate",
+          "objective": "Audit the final touchpoint of your customer experience and redesign it to end on an emotion people act on and talk about.",
+          "baseline": "Daniel Kahneman — the peak-end rule, as applied to customer experience by Chip and Dan Heath in The Power of Moments: people remember an experience by its high point and its ending.",
+          "upgrade": "Combines the peak-end rule with Jonah Berger and Katherine Milkman's finding that high-arousal emotions drive sharing while contentment does not. Adds an ending audit (what is the customer's literal last touchpoint, which is usually an invoice) and a redesign template that ends on pride, awe or visible relief, placed just before any request."
+        },
+        {
+          "slug": "unreasonable-hospitality-on-a-small-budget",
+          "title": "Unreasonable Hospitality on a Small Budget: A System for One-of-a-Kind Gestures",
+          "level": "intermediate",
+          "objective": "Set up a simple routine that lets a small team spot cues and deliver personal gestures customers retell, within a fixed budget.",
+          "baseline": "Will Guidara — Unreasonable Hospitality: bespoke gestures for individual guests ('legends'), funded by managing most of the budget tightly and spending a small slice freely (the 95/5 rule).",
+          "upgrade": "Makes the idea workable outside a fine-dining margin: a listen-for cue list for calls and messages, a fixed monthly gesture budget, a menu of pre-approved gestures anyone on the team can trigger without sign-off, and a log linking each gesture to later mentions, reviews or referrals so you learn which ones travel."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Engineer the Talk: STEPPS Applied to Products and Services",
+      "description": "Jonah Berger's principles are usually used on content. This module applies them to what you sell and how you deliver it: an audit, then social currency, triggers, visibility and stories, each turned into a tool with a test.",
+      "lessons": [
+        {
+          "slug": "stepps-scorecard-for-your-customer-experience",
+          "title": "The STEPPS Scorecard: Find the Two Cheapest Ways to Make Your Business More Talkable",
+          "level": "intermediate",
+          "objective": "Score your customer experience on the six STEPPS principles and choose the two improvements with the best return on effort.",
+          "baseline": "Jonah Berger — Contagious: six principles that make things spread (social currency, triggers, emotion, public, practical value, stories).",
+          "upgrade": "STEPPS is usually applied to content and campaigns. This lesson turns it into a scored audit of the customer experience itself: a 0 to 2 rating per principle with the evidence required for each score, then a rule to raise the two low scores that are cheapest to change rather than chasing all six at once."
+        },
+        {
+          "slug": "social-currency-make-the-sharer-look-good",
+          "title": "Social Currency: Design Sharing That Makes Your Customer Look Good, Not Sponsored",
+          "level": "intermediate",
+          "objective": "Rework what customers share about you so that passing it on raises their standing with the people who hear it.",
+          "baseline": "Jonah Berger — Contagious (social currency): people share what makes them look smart, helpful or in the know, through inner remarkability, insider access and visible achievement.",
+          "upgrade": "Updates the principle for skeptical audiences who assume any recommendation is paid. Adds the sharer's-caption test (write the exact words a customer would use and ask what those words say about them), a list of status-safe formats such as a useful finding, an earned result or early access they can pass on, and a rule to cut anything that reads like an advert in their voice."
+        },
+        {
+          "slug": "referral-triggers-teach-the-cue",
+          "title": "Referral Triggers: Teach Customers the Exact Moment to Mention You",
+          "level": "intermediate",
+          "objective": "Map the everyday situations that signal a need for what you sell and teach customers to recognize them in other people.",
+          "baseline": "Jonah Berger — Contagious (triggers), building on his research with Eric Schwartz: products cued often by the everyday environment get talked about more, and for longer.",
+          "upgrade": "Combines triggers with Dean Jackson's referral-orchestration idea that a client has to notice the conversation, think of you and make the introduction. Adds a trigger map: list the situations and phrases that signal the need in other people's lives, pick the most frequent, and teach it to customers as 'when you hear someone say X'. Metric: the share of referrals that arrive already describing that situation."
+        },
+        {
+          "slug": "make-private-use-public-shareable-artifacts",
+          "title": "Make Private Use Public: Shareable Artifacts for Products Nobody Sees",
+          "level": "intermediate",
+          "objective": "Create a visible, branded by-product of using your service that customers want to show and that leads viewers back to you.",
+          "baseline": "Jonah Berger — Contagious (public): what is built to show is built to grow; visible use and lasting 'behavioral residue' let other people imitate a choice.",
+          "upgrade": "Fixes the gap for services, software and other invisible purchases. Adds a menu of artifact types (result summaries, before-and-after reports, certificates, branded outputs, milestone cards), a three-part check (the customer wants to show it, it carries your name, it gives a viewer a way back to you) and a consent rule so nothing is published on a customer's behalf."
+        },
+        {
+          "slug": "retell-test-stories-that-carry-your-name",
+          "title": "The Retell Test: Customer Stories That Still Carry Your Name on the Third Telling",
+          "level": "intermediate",
+          "objective": "Write a short customer story and test whether your name, the buyer type and the benefit survive when other people retell it.",
+          "baseline": "Jonah Berger — Contagious (stories): information travels inside stories like a Trojan horse, and it only helps you if the brand is essential to the plot ('valuable virality').",
+          "upgrade": "Turns valuable virality into a test you can run: tell the story to three people, ask each to retell it a day later, and score whether the brand, the buyer type and the benefit survive. Adds a three-sentence story template (situation, turn, result) and a rewrite rule for when the name drops out."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Ask for Referrals Without Making It Awkward",
+      "description": "Most willing customers never refer because nobody asks well. This module covers when to raise the subject, what to say, how to remove the effort, and how to earn introductions from people who are not customers.",
+      "lessons": [
+        {
+          "slug": "set-the-referral-expectation-at-the-start",
+          "title": "Set the Referral Expectation on Day One, So the Ask Is Already Agreed",
+          "level": "intermediate",
+          "objective": "Add a conditional referral agreement to your onboarding so that the later request is expected rather than a surprise.",
+          "baseline": "John Jantsch — The Referral Engine: build the expectation of referrals into the start of the customer relationship instead of springing a request at the end.",
+          "upgrade": "Adds a conditional agreement script tied to a measurable result ('when we reach X, I will ask you to introduce two people like you; is that fair?'), the point in onboarding where it belongs, and two tracking numbers: the share of new customers who heard it and the share later asked. Sets the line you must not cross: service quality never depends on referring."
+        },
+        {
+          "slug": "praise-to-ask-routine",
+          "title": "The Praise-to-Ask Routine: Turn Every Compliment into an Introduction",
+          "level": "intermediate",
+          "objective": "Recognize the moments when a customer is most ready to refer and respond within two days with a specific request.",
+          "baseline": "Fred Reichheld — The Ultimate Question: customers who score nine or ten on the likelihood-to-recommend question (promoters) are the ones who drive referrals.",
+          "upgrade": "Fixes the gap between stated likelihood and action: a survey score is an intention, not a referral. Adds behavioral ask triggers (an unprompted compliment, a result reached, a renewal, a repeat order), a 48-hour response rule, and a three-line bridge from thanks to a specific request. Metrics: asks made per trigger event and introductions per ask."
+        },
+        {
+          "slug": "specific-introduction-ask-script",
+          "title": "Ask for One Introduction, Not 'Anyone You Know': A Script for Calls, Email and DMs",
+          "level": "intermediate",
+          "objective": "Make a referral request that names one person or one narrow category and leaves the customer an easy way to decline.",
+          "baseline": "Bill Cates — Get More Referrals Now: the VIPS method (discuss the value delivered, treat the request as important, get permission to brainstorm, suggest names and categories).",
+          "upgrade": "Updates a method built for face-to-face meetings to written and asynchronous asks, with word-for-word versions for email and direct message. Adds a specificity rule (one named person or one narrow category per ask) and an explicit, comfortable way to say no, so the relationship is never the price of the request."
+        },
+        {
+          "slug": "referral-kit-remove-the-effort",
+          "title": "The Referral Kit: Remove Every Step Between 'Happy To' and 'Done'",
+          "level": "intermediate",
+          "objective": "Audit the effort a referral costs your customer and build a kit that cuts it to a single forward or click.",
+          "baseline": "BJ Fogg — the Fogg Behavior Model: a behavior happens when motivation, ability and a prompt come together at the same moment.",
+          "upgrade": "Applies the model to referrals, where willing customers usually fail on ability and prompt rather than motivation. Adds a friction audit that counts the steps and decisions between agreeing and a completed introduction, and a kit to remove them: a forwardable message in the customer's voice, a one-line 'who this is for and not for', a single link, and a reminder timed to the moment of need."
+        },
+        {
+          "slug": "referral-source-bench-non-customers",
+          "title": "Build a Referral Source Bench: Earn Introductions from People Who Never Bought from You",
+          "level": "intermediate",
+          "objective": "Choose ten non-customer referral sources, plan what you will give each one first, and track introductions in both directions.",
+          "baseline": "Ivan Misner — the VCP process (visibility, then credibility, then profitability) and BNI's 'Givers Gain' philosophy for referral relationships.",
+          "upgrade": "Adds a scorecard for choosing sources (same ideal client, no competition, and they meet the buyer before you do), a ten-name bench with a quarterly give-first plan, and a two-way ledger of introductions given and received. Draws the boundary with partnerships: once fees or formal terms are involved it is a partner deal and needs different rules."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Design a Referral Program People Actually Use",
+      "description": "Turning the ask into a program: which structure fits, who gets the reward and how it is framed, whether to pay in cash or something else, how much you can afford, and how to find the stage where a live program is leaking.",
+      "lessons": [
+        {
+          "slug": "choose-your-referral-program-structure",
+          "title": "Pick One Referral Program Structure: A Decision Matrix by Price, Frequency and Relationship",
+          "level": "intermediate",
+          "objective": "Select the referral structure that fits your price point, purchase frequency and customer relationship, and define how you will judge it.",
+          "baseline": "Alex Hormozi — $100M Leads (customer referrals): a menu of ways to ask, including one-sided and two-sided benefits, asking at the point of purchase, referral events and ongoing programs.",
+          "upgrade": "A menu does not tell you which item to order. Adds a decision matrix that matches structure to purchase price, buying frequency and how personal the relationship is, a rule to launch one structure and run it for a full buying cycle, and the single number that shows whether it worked: referred customers per 100 active customers."
+        },
+        {
+          "slug": "two-sided-rewards-give-not-get",
+          "title": "Give, Don't Get: Frame Two-Sided Rewards as a Gift Your Customer Hands a Friend",
+          "level": "intermediate",
+          "objective": "Decide how to split a referral reward between referrer and friend and word the offer so that sharing it feels generous.",
+          "baseline": "Gangseog Ryu and Lawrence Feick — A Penny for Your Thoughts: Referral Reward Programs and Referral Likelihood (Journal of Marketing, 2007): rewards raise referral likelihood, most for weak ties and weaker brands, and who receives the reward changes the result.",
+          "upgrade": "Combines the reward research with Jonah Berger's social currency: a referrer who is paid to recommend risks looking like a salesperson. Adds a framing rule (lead with what the friend receives), a split rule by tie strength and brand familiarity, and a headline test comparing 'give' and 'get' wording on share rate."
+        },
+        {
+          "slug": "cash-or-gift-referral-reward-type",
+          "title": "Cash, Credit or Gift? Match the Reward to the Kind of Relationship You Have",
+          "level": "intermediate",
+          "objective": "Choose a reward type that fits how customers see their relationship with you, and check that it is large enough to offer at all.",
+          "baseline": "Dan Ariely — Predictably Irrational (social norms versus market norms, from research with James Heyman): paying for a favor moves it from a social exchange to a market one and can reduce effort.",
+          "upgrade": "Turns the principle into a reward-type decision rule: cash or account credit for frequent, transactional products; gifts, experiences, donations or recognition for relationship-led services. Adds Uri Gneezy and Aldo Rustichini's warning that a small payment can do worse than none, with a floor test for whether your reward is big enough to mention."
+        },
+        {
+          "slug": "referral-reward-budget-formula",
+          "title": "How Much to Pay for a Referral: A Reward Budget You Can Defend",
+          "level": "intermediate",
+          "objective": "Calculate the most you can afford to pay per referred customer and set the event that triggers the payout.",
+          "baseline": "Joe Girard — How to Sell Anything to Anybody: the Law of 250 (every customer is a door to a wide circle of people) and paying 'birddogs' a fee for each referred buyer.",
+          "upgrade": "Adds the economics a flat fee skips: a reward ceiling set by the lower of your paid acquisition cost and a share of first-order contribution margin, a discount for referrals that would have happened anyway, and a pay-on-qualifying-event rule (after the refund window) that protects margin and discourages gaming."
+        },
+        {
+          "slug": "referral-program-funnel-diagnostic",
+          "title": "The Referral Funnel: Find Where Your Program Leaks Between Invite and Purchase",
+          "level": "intermediate",
+          "objective": "Measure a live referral program stage by stage and fix the stage that is losing the most referred customers.",
+          "baseline": "Established practice: tracking a referral program by participation rate, shares sent and referred conversions.",
+          "upgrade": "Organizes the metrics into a five-stage diagnostic (aware, shared, clicked, bought, rewarded) with the usual cause and fix at each stage: placement straight after a moment of value, a message in the customer's voice, a friend-side page that names the referrer, a low-risk first step, and fast reward delivery. Includes the order in which to fix the stages."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Reviews and Testimonials as Word-of-Mouth Fuel",
+      "description": "Reviews and testimonials are recommendations that keep working after the conversation ends. This module covers collecting them steadily, making them believable, answering critics, and moving customers from a review toward a referral.",
+      "lessons": [
+        {
+          "slug": "review-request-system-without-gating",
+          "title": "Build a Review Habit: A Request System That Keeps Fresh Proof Coming Without Gating",
+          "level": "intermediate",
+          "objective": "Set up a repeatable review request that goes to every customer at the right moment and track whether it is producing recent reviews.",
+          "baseline": "Robert Cialdini — Influence (social proof): when people are unsure what to do, they look at what others like them have done.",
+          "upgrade": "Turns social proof into an operating routine: a trigger event for each request, a two-step ask, a single direct link, and three tracked numbers (ask rate, review rate, age of the newest review). Sets the line: ask every customer, never steer unhappy ones away from public sites, and never reward a positive rating. Notes that platform and legal rules differ by country."
+        },
+        {
+          "slug": "imperfect-reviews-are-more-believable",
+          "title": "Why a Perfect Five-Star Score Hurts: Collect Reviews Buyers Actually Believe",
+          "level": "intermediate",
+          "objective": "Prompt customers for detailed, balanced reviews and use recurring criticisms to tell the wrong buyers this is not for them.",
+          "baseline": "Northwestern University's Spiegel Research Center — How Online Reviews Influence Sales: purchase likelihood tends to peak at a rating below a perfect five, because flawless scores look too good to be true.",
+          "upgrade": "Adds a way to earn credible detail rather than hoping for it: three review prompts (what nearly stopped you, who is this right for, what changed), a rule to keep critical reviews visible, and a method for turning recurring criticisms into honest 'not for you if' copy. Updates for AI-generated review summaries, which draw on what reviewers wrote rather than on star counts."
+        },
+        {
+          "slug": "reverse-testimonial-interview",
+          "title": "The Reverse Testimonial: Start with the Doubt Your Next Buyer Already Has",
+          "level": "intermediate",
+          "objective": "Interview a customer and edit the result into a testimonial that opens with their original hesitation and answers one objection.",
+          "baseline": "Sean D'Souza — The Brain Audit: the reverse testimonial, which opens with the customer's initial skepticism before describing the result.",
+          "upgrade": "Adds a 15-minute interview guide and an editing rule that keeps the customer's own wording, a match rule (place each testimonial beside the objection it answers, from a customer similar to the reader), and a consent and accuracy checklist: written permission, no invented details, and results presented as one customer's experience rather than a promise."
+        },
+        {
+          "slug": "answer-complaints-recovery-to-advocate",
+          "title": "Answer Every Complaint: A Recovery Routine That Turns Critics into Advocates",
+          "level": "intermediate",
+          "objective": "Respond to public and private complaints with a consistent routine and follow up so that a resolved problem becomes a positive story.",
+          "baseline": "Jay Baer — Hug Your Haters: answer every complaint, in every channel, every time, because the audience for a public reply is everyone else who is watching.",
+          "upgrade": "Adds a triage rule (public reply first, private resolution second, public close-out third), a response-time target for each channel, and a follow-up step after the fix that invites the customer to update their view. Covers the blind spot that most unhappy customers never complain where you can see it, with a proactive check-in for silent detractors and a count of recovered customers."
+        },
+        {
+          "slug": "advocacy-ladder-review-to-referral",
+          "title": "The Advocacy Ladder: Sequence Your Asks from Review to Referral to Case Study",
+          "level": "intermediate",
+          "objective": "Order your requests so each customer is asked for the right next step, and keep a record that stops over-asking.",
+          "baseline": "Robert Cialdini — Influence (commitment and consistency), drawing on Jonathan Freedman and Scott Fraser's foot-in-the-door research: people who take a small public position tend to act in line with it later.",
+          "upgrade": "Turns the principle into a four-rung ladder (private feedback, public review, named testimonial or referral, full case study) with the trigger for each step, a cap on how often any one customer is asked, and an advocate list recording the last rung each person reached, so nobody is asked twice for the same thing or skipped entirely."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Viral Loops and Product-Led Sharing",
+      "description": "When use of the product itself brings in the next user. This module separates real virality from wishful thinking, covers the math, the design rules for built-in and incentivized loops, and how to seed a loop so it has a chance to run.",
+      "lessons": [
+        {
+          "slug": "three-kinds-of-virality",
+          "title": "Three Kinds of Virality: Find the One Your Product Can Honestly Support",
+          "level": "intermediate",
+          "objective": "Classify the kind of virality available to your product and decide whether to build a loop, a reward or a talk trigger.",
+          "baseline": "Alistair Croll and Benjamin Yoskovitz — Lean Analytics: virality comes in three forms: inherent (built into use), artificial (incentivized) and word of mouth.",
+          "upgrade": "Extends a software framework to services, e-commerce and memberships with a real-world equivalent of each form, and adds a fit test: does using it with someone else make it better, does use leave something other people see, or neither? The answer decides what to build, and when to stop pretending a product is viral."
+        },
+        {
+          "slug": "k-factor-cycle-time-amplifier",
+          "title": "K-Factor and Cycle Time: Treat Virality as an Amplifier, Not a Miracle",
+          "level": "advanced",
+          "objective": "Measure your viral coefficient and cycle time by cohort and work out how much they reduce your blended acquisition cost.",
+          "baseline": "David Skok — Lessons Learned: Viral Marketing (For Entrepreneurs): growth depends on the viral coefficient (new users each user brings in) and, even more, on viral cycle time.",
+          "upgrade": "Fixes the all-or-nothing reading that only a coefficient above one matters. Adds the amplification factor, 1 divided by (1 minus K), to show how a modest coefficient lowers blended acquisition cost, a cohort method for measuring invites sent, acceptance and cycle time, and a rule for which of the three to improve first."
+        },
+        {
+          "slug": "inherent-virality-invite-as-core-value",
+          "title": "Build the Invite into the Product: Design Rules for Sharing That Is Part of Using It",
+          "level": "advanced",
+          "objective": "Design a sharing step that completes a task the user already wants done and gives the recipient value before they sign up.",
+          "baseline": "Steve Jurvetson and Tim Draper — Viral Marketing (1997): Hotmail's sign-up line at the foot of every outgoing email turned each user's normal use into an advertisement for the product.",
+          "upgrade": "Updates the playbook for inboxes that punish spam and users who resent being used. Adds four design rules: the share completes a task the user already wants done, the recipient gets value before signing up, branding on outputs is visible but removable, and nothing goes to a user's contacts without a clear, deliberate action. Metric: the share of new accounts that begin from a received item."
+        },
+        {
+          "slug": "milestone-referral-ladders-and-waitlists",
+          "title": "Milestone Ladders and Waitlists: Reward Structures That Keep Referrers Going",
+          "level": "advanced",
+          "objective": "Design a tiered referral ladder with a reachable first rung, a visible tracker and a quality gate on what counts as a referral.",
+          "baseline": "Established practice: the milestone referral ladder, popularized by Harry's pre-launch waitlist campaign (documented by co-founder Jeff Raider) and later by newsletter referral programs.",
+          "upgrade": "Adds the design rules the famous examples do not spell out: a first reward reachable with one to three referrals, rewards that rise in status and not only in cost, a visible progress tracker, and a quality gate that counts only confirmed or activated sign-ups. Proof metrics: the share of participants reaching the first rung, and the activation rate of referred sign-ups against everyone else."
+        },
+        {
+          "slug": "big-seed-over-influencer-hunting",
+          "title": "Stop Hunting the Few: Seed Many Ordinary Customers in One Dense Cluster",
+          "level": "advanced",
+          "objective": "Plan the starting audience for a referral or viral push by choosing one tightly connected group and sizing the seed from your own data.",
+          "baseline": "Malcolm Gladwell — The Tipping Point: the Law of the Few, which says a small number of connectors, mavens and salesmen drive social epidemics.",
+          "upgrade": "Corrects the Law of the Few with Duncan Watts's research, which found that large cascades depend more on a critical mass of easily influenced people than on rare influentials, and with the 'big seed' approach he described with Jonah Peretti. Adds a seeding plan: pick one tightly connected group, seed widely inside it, and size the seed from your measured sharing rate instead of betting on a few stars."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Measure, Protect and Scale Word of Mouth",
+      "description": "The advanced layer: measuring referrals that really happened, finding customers whose value is in who they bring, guarding a program against abuse and compliance trouble, and winning recommendations in B2B niches, private communities and AI answers.",
+      "lessons": [
+        {
+          "slug": "earned-growth-beyond-nps",
+          "title": "Beyond NPS: Measure the Referrals That Actually Happened with Earned Growth",
+          "level": "advanced",
+          "objective": "Calculate earned growth from your own sales records and read it alongside Net Promoter Score to decide what to fix.",
+          "baseline": "Fred Reichheld — The Ultimate Question and Winning on Purpose: Net Promoter Score and its accounting-based complement, Earned Growth Rate (revenue from returning customers and from referred new ones).",
+          "upgrade": "Addresses the long-running criticism, including research by Timothy Keiningham and colleagues, that a stated intention to recommend is a weak predictor of growth on its own. Adds a small-business method for calculating earned growth from invoices and a 'how did you hear' field, a table for reading the two measures together, and what to do when they disagree."
+        },
+        {
+          "slug": "customer-referral-value-quadrants",
+          "title": "Customer Referral Value: Find the Quiet Advocates Your Revenue Reports Hide",
+          "level": "advanced",
+          "objective": "Score customers on what they spend and on what they bring in, and apply a different referral play to each group.",
+          "baseline": "V. Kumar, J. Andrew Petersen and Robert Leone — How Valuable Is Word of Mouth? (Harvard Business Review, 2007): customer referral value is separate from lifetime value, and the biggest spenders are often not the best referrers.",
+          "upgrade": "Makes the model usable without a data team: a spreadsheet method that scores each customer on spend and on referred revenue, discounts referrals that would probably have arrived anyway, and assigns a play to each quadrant, such as asking high spenders who never refer and equipping low spenders who refer often."
+        },
+        {
+          "slug": "referral-fraud-abuse-and-disclosure",
+          "title": "Protect the Program: Stop Referral Abuse and Stay on the Right Side of Disclosure Rules",
+          "level": "advanced",
+          "objective": "Review a referral program against the common abuse patterns and disclosure duties before launch and write terms customers can understand.",
+          "baseline": "Established practice: referral terms that define a qualifying purchase and exclude self-referral, alongside endorsement rules such as the US FTC Endorsement Guides, which require incentivized recommendations to be disclosed.",
+          "upgrade": "Turns scattered fixes into one pre-launch checklist: the common abuse patterns and the control for each (delayed payout, caps, a new-customer definition, coupon-site leakage), a rule for scaling friction to reward size, plain disclosure wording for share messages, consent before contacting a referred friend, and a flag for professions where referral fees are restricted. Educational, not legal advice; rules vary by country."
+        },
+        {
+          "slug": "reference-density-b2b-word-of-mouth",
+          "title": "Reference Density: Win Word of Mouth One B2B Segment at a Time",
+          "level": "advanced",
+          "objective": "Measure how many referenceable customers you have inside a target niche and run a reference bench without exhausting your advocates.",
+          "baseline": "Geoffrey Moore — Crossing the Chasm: pragmatist buyers rely on references from peers in their own industry, so word of mouth travels within a segment rather than across segments.",
+          "upgrade": "Adds a metric and a program: reference density (referenceable customers divided by target accounts in a niche), a rule for staying in a segment until density makes peer conversations likely, and a reference bench with permissions, a request limit per customer and rotation so your best advocates are not worn out."
+        },
+        {
+          "slug": "recommended-in-private-communities-and-ai-answers",
+          "title": "Be the Name That Comes Up: Recommendations in Private Communities and AI Answers",
+          "level": "advanced",
+          "objective": "Audit whether you are named when buyers ask for recommendations in closed groups, forums and AI assistants, and improve how accurately you are described.",
+          "baseline": "Emanuel Rosen — The Anatomy of Buzz: recommendations travel through largely invisible networks of hubs and clusters rather than through channels a company controls.",
+          "upgrade": "Updates the map for where buyers now ask: closed groups, forums, group chats and AI assistants that summarize what customers have written. Adds a recommendation audit (ten real buyer questions checked monthly in each place, noting whether and how you are named), a list of answerable assets that make you easy to recommend accurately, and a participation rule: disclose who you are and never plant fake praise."
+        }
+      ]
+    }
+  ]
+}

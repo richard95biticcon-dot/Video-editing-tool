@@ -24,7 +24,7 @@ An audience owner reading your pitch is asking one thing: "Is this good for my p
 
 In *$100M Leads*, Alex Hormozi treats affiliates as one of the groups who can get leads for you, and makes a point people skip: recruiting them is lead generation too. The affiliate is the lead. So you find them with the same core methods you use for customers (reaching out to people who know you, reaching out to people who do not, publishing content, and running paid ads), and you need an offer for them just as you need one for buyers. That offer has to make plain what they get for promoting you and make promoting easy.
 
-The mindset shift is the valuable part. A partner is not doing you a favour. They are a prospect evaluating a deal, and a vague deal loses.
+A partner is not doing you a favour. They are a prospect evaluating a deal, and a vague deal loses.
 
 ## The Upgrade
 
@@ -60,7 +60,7 @@ Close: a yes-or-no question.
 
 Keep it near 150 words. Parts 1 to 3 are about them and their people; your product appears as the answer to their audience's problem, not as the opening.
 
-The assets line matters more than its length suggests. A busy owner's real objection is often work, not money. Showing that the work is already done removes it.
+A busy owner's real objection is often work, not money. Showing that the work is already done removes it.
 
 ### The two numbers
 

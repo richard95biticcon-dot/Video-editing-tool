@@ -30,7 +30,7 @@ In 2009 David Court and his colleagues at McKinsey argued that the funnel pictur
 - **Purchase** — they choose.
 - **Post-purchase experience** — what happens after buying shapes whether they come back and what they tell other people, which feeds the next buyer's initial consideration.
 
-Two points matter for funnel design. Much of the evaluation phase is driven by the buyer, through reviews, recommendations and their own searching, not by the seller's marketing. And the journey loops: a good experience can send a customer straight back to purchase next time, skipping evaluation.
+Two points matter for funnel design. Much of the evaluation phase is driven by the buyer, through reviews, recommendations and their own searching, not by the seller's marketing. And a good experience can send a customer straight back to purchase next time, skipping evaluation.
 
 ## The Upgrade
 
@@ -76,12 +76,11 @@ Five buyers will not give you statistics, and they are all people who bought, so
 ## How to Apply It
 
 1. **Pick five recent buyers.** Mix them: one fast decision, one slow, at least two from different sources.
-2. **Ask for 15 minutes.** Say you are improving how new customers find you. Offer nothing that would bias the answers.
+2. **Ask for 15 minutes.** Say you are improving how new customers find you.
 3. **Walk backwards from the purchase.** Start with "Take me to the day you bought" and step back one event at a time to the trigger. People recall sequences better in reverse.
 4. **Fill in the template during the call.** Write their words, with rough dates.
 5. **Build the grid and mark O, U and G** on every event.
 6. **Apply the three-of-five rule** and write one fix for each pattern that passes it.
-7. **Note the time between steps.** A long silence in several timelines marks a place where follow-up is missing.
 
 ## Worked Example
 
@@ -100,7 +99,6 @@ None of these appears on the whiteboard. The fixes follow directly: a page with 
 - **Sending a survey instead of talking.** Surveys return opinions and tidy stories. Hold a conversation and ask for the sequence of events.
 - **Asking why before asking what.** Buyers invent reasons on request. Get the timeline first; the reasons show up in it.
 - **Interviewing only your happiest customers.** Include a buyer who took a long time or nearly chose someone else. Their timeline holds the gaps.
-- **Treating unowned touchpoints as out of scope.** You cannot control a friend's opinion, but you can give customers something worth passing on.
 - **Fixing every detour.** Use the three-of-five rule, or the map becomes a to-do list nobody finishes.
 
 ## Action Step

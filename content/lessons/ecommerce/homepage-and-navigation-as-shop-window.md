@@ -24,7 +24,7 @@ Your homepage is one entrance among many, and for most stores it is not the busi
 
 In *Why We Buy*, Paco Underhill reports what his firm learned from watching shoppers move through physical stores. Layout is not neutral: where things sit changes what people notice, pick up and buy.
 
-One of his best-known observations concerns the entrance. People walking in are still adjusting. They are slowing down, getting used to the light and working out where things are. Signs, baskets and displays placed in that first stretch, which he calls the transition zone, are largely missed. Good retailers keep the entrance clear and put their important messages a few steps further in, where shoppers are ready to look.
+One of his best-known observations concerns the entrance. People walking in are still adjusting. Signs, baskets and displays placed in that first stretch, which he calls the transition zone, are largely missed. Good retailers keep the entrance clear and put their important messages a few steps further in, where shoppers are ready to look.
 
 Online, the usual translation is: do not waste the top of the homepage, and keep the way in simple.
 
@@ -49,7 +49,7 @@ A visitor from an ad lands on a product page with no idea who you are. That page
 
 ### 3. Organize the menu by how buyers shop
 
-Internal categories reflect your stockroom. Buyers shop by one of three things: the **need** they have, the **use** they intend, or the **recipient** they are buying for. Pick the one your reviews and support messages show most often and make it the first level of the menu. Use plain labels of one or two words. Keep "About", "Our story" and the blog out of the main shopping menu and in the footer.
+Internal categories reflect your stockroom. Buyers shop by one of three things: the **need** they have, the **use** they intend, or the **recipient** they are buying for. Pick the one your reviews and support messages show most often and make it the first level of the menu. Keep "About", "Our story" and the blog out of the main shopping menu and in the footer.
 
 ### The three-route test
 
@@ -94,7 +94,6 @@ On the retest the gift buyer reaches a suitable toy in two taps. Over the next f
 - **Treating the homepage as the brand's manifesto.** Put products and routes first; tell the story further down and on the About page.
 - **Assuming every visitor has seen the homepage.** Check landing pages, then give product pages their own orientation.
 - **Naming menu items after internal ranges.** "The Heritage Line" means nothing to a newcomer. Use the words customers use.
-- **A rotating banner carrying five messages.** Most visitors see only the first. Choose one message and make the rest static rows.
 - **Testing the layout yourself.** You know where everything is. Use people who have never seen the store.
 
 ## Action Step

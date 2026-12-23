@@ -36,7 +36,7 @@ The sequence matters to him. A strong offer makes every lead activity work bette
 
 ## The Upgrade
 
-The books tell you how to build each part. They are published separately, though, so most readers apply whichever one they read last. Someone fresh from the leads book doubles their outreach into an offer nobody wants. Someone fresh from the offers book polishes bonuses for an audience of forty people.
+The books tell you how to build each part. Most readers apply whichever one they read last: one doubles outreach into an offer nobody wants, another polishes bonuses for an audience of forty people.
 
 What is missing is a way to tell which part is the constraint, the single point that limits the output of the whole system. Here is a diagnostic built from three symptoms you can observe without special tools.
 
@@ -50,13 +50,13 @@ What is missing is a way to tell which part is the constraint, the single point 
 
 **The order-of-work rule.** When two symptoms show up together, use this sequence:
 
-1. **Get a readable sample first.** You cannot judge an offer from six conversations. If you have had fewer than about 20 qualified conversations in the last 90 days, do just enough lead work to reach 20. This is a starting threshold, not a statistical law; the point is to stop guessing from a handful.
+1. **Get a readable sample first.** You cannot judge an offer from six conversations. If you have had fewer than about 20 qualified conversations in the last 90 days, do just enough lead work to reach 20. This is a starting threshold, not a statistical law.
 2. **If qualified people are declining, fix the offer before adding volume.** More leads poured into an offer that loses spends money to collect more rejections.
-3. **If qualified people mostly say yes but there are too few of them, work on leads.** Leave the offer alone.
+3. **If qualified people mostly say yes but there are too few of them, work on leads.**
 4. **Work on the money model third**, with one exception: if cash is the reason you cannot buy more leads, it moves up to second.
-5. **Re-diagnose every 30 days.** Fixing one constraint always reveals the next. That is progress.
+5. **Re-diagnose every 30 days.** Fixing one constraint always reveals the next.
 
-Set your own line for "declining" by comparing against your past quarters rather than borrowing someone else's close rate. Rates vary enormously by price and industry.
+Set your own line for "declining" by comparing against your past quarters rather than borrowing someone else's close rate.
 
 ## How to Apply It
 
@@ -78,7 +78,7 @@ Her 90-day numbers:
 - First-month cash per new customer: $180 plus a $150 opening clean, $330 in total
 - Cost to win and serve in month one: about $140
 
-Roughly two in three qualified homeowners already say yes, and each new customer more than covers their cost in the first month. The offer and the money model are healthy. The constraint is the second row of the table: two conversations a week cannot fill a route that has room for 40 more pools.
+Two in three qualified homeowners say yes, and each new customer more than covers their cost in the first month. The offer and the money model are healthy. The constraint is the second row of the table: two conversations a week cannot fill a route that has room for 40 more pools.
 
 Dana stops editing the offer. She picks one lead activity, asking each existing customer for an introduction to a neighbour with a pool, and backs it with door hangers on the streets she already drives. Thirty days later conversations are up to five a week, and her technicians are nearly full. The diagnosis now points somewhere new: with capacity tight, the next constraint is likely to be the money model, raising what each stop on the route is worth.
 
@@ -87,12 +87,12 @@ Dana stops editing the offer. She picks one lead activity, asking each existing 
 - **Working on the part you read about most recently.** Let the three numbers choose, not the last book or video.
 - **Counting every inquiry as a rejected offer.** Remove people who could never have bought before you calculate a close rate.
 - **Fixing two parts at once.** When both change, you cannot tell which change moved the number. One constraint per 30 days.
-- **Calling a delivery limit a lead problem.** If you could not serve more customers anyway, more leads create a waiting list and unhappy buyers. Capacity is its own constraint; solve it before turning up volume.
+- **Calling a delivery limit a lead problem.** If you could not serve more customers anyway, more leads create a waiting list and unhappy buyers. Solve capacity before turning up volume.
 - **Treating the diagnosis as permanent.** The constraint moves as soon as you relieve it.
 
 ## Action Step
 
-Draw three boxes on a page labelled Offer, Leads and Money Model. Under each, write its number for the last 90 days, using estimates where you lack records and marking them as estimates. Circle the box whose symptom matches your situation and write one sentence below it: "For the next 30 days I work only on ___, and I will know it worked when ___ moves."
+Draw three boxes on a page labelled Offer, Leads and Money Model. Under each, write its number for the last 90 days, marking any estimates. Circle the box whose symptom matches your situation and write one sentence below it: "For the next 30 days I work only on ___, and I will know it worked when ___ moves."
 
 ## Quiz
 

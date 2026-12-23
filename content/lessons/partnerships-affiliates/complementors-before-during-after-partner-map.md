@@ -24,7 +24,7 @@ Your best partners are not businesses like yours. They are the businesses your c
 
 In *Co-opetition*, Adam Brandenburger and Barry Nalebuff draw a business's surroundings as a Value Net with four kinds of players around it: customers, suppliers, competitors and complementors. The first three were familiar. The fourth was the useful addition.
 
-Their definition is customer-centred. A player is your **complementor** if customers value your product more when they also have that player's product. A competitor is the reverse: customers value yours less when they have the other one. Printers and ink, a mortgage broker and a home inspector, a camera and an editing course.
+Their definition is customer-centred. A player is your **complementor** if customers value your product more when they also have that player's product. A competitor is the reverse: customers value yours less when they have the other one.
 
 Two things follow. First, the same company can be a competitor in one respect and a complementor in another, which is why the authors merged the two words in their title. Second, strategy is not only about fighting for a share of the existing pie. Working with complementors can make the pie bigger for both of you.
 
@@ -44,7 +44,7 @@ Split the customer's journey into three columns, then force yourself through fiv
 | Communities (groups, forums, associations) | | | |
 | Publications (newsletters, podcasts, channels) | | | |
 
-That is fifteen cells. Two names per cell is thirty candidates. Empty cells are information too: they show the stages where nobody is serving your buyer, or where you have never looked.
+That is fifteen cells. Two names per cell is thirty candidates.
 
 The columns behave differently, which helps later when you choose whom to pitch first:
 
