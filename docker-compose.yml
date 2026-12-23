@@ -1,0 +1,61 @@
+# Runs the hosted server with its data on a named volume.
+#
+#   cp .env.example .env        # then set APP_SECRET and PUBLIC_URL (see the comments in that file)
+#   docker compose up -d --build
+#   docker compose logs -f
+#
+# Compose reads .env for the ${...} values below. Only the variables listed here reach the container:
+# PORT, HOST and the storage paths are fixed inside the image.
+#
+# Put a TLS-terminating reverse proxy (Caddy, nginx, Traefik, a load balancer) in front for a public address,
+# point PUBLIC_URL at the https:// address members use, and set TRUST_PROXY to the number of proxies. The proxy
+# must not buffer responses: the realtime stream and AI answers are server-sent events.
+#
+# Back up the volume to back up everything: the database (guild.sqlite and its -wal file) is all the state there is.
+
+name: guild
+
+services:
+  guild:
+    build:
+      context: .
+    image: guild-server:local
+    restart: unless-stopped
+    init: true
+    ports:
+      # host:container. Change HTTP_PORT to publish on another port; bind 127.0.0.1 when a proxy runs on this host.
+      - '${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-8787}:8787'
+    environment:
+      # Required: at least 32 characters; encrypts stored API keys. Generate one with: openssl rand -base64 48
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env. Generate one with "openssl rand -base64 48" and keep it stable.}
+      # The address members use. The default only suits a trial on this machine.
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8787}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      REGISTRATION: ${REGISTRATION:-open}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      # Optional: the platform's Claude API key for the AI coach (members can also connect their own).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Optional: payments.
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+      STRIPE_PRICE_PRO_MONTHLY: ${STRIPE_PRICE_PRO_MONTHLY:-}
+      STRIPE_PRICE_PRO_YEARLY: ${STRIPE_PRICE_PRO_YEARLY:-}
+      STRIPE_PRICE_ELITE_MONTHLY: ${STRIPE_PRICE_ELITE_MONTHLY:-}
+      STRIPE_PRICE_ELITE_YEARLY: ${STRIPE_PRICE_ELITE_YEARLY:-}
+    volumes:
+      - guild-data:/data
+    # The process needs nothing but its volume: a read-only root file system, no capabilities, no new privileges.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+
+volumes:
+  guild-data:

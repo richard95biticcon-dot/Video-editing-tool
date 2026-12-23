@@ -81,6 +81,8 @@ export function NewMessageDialog({ onClose, initialRecipient = null }: NewMessag
   const options = (search.data ?? []).filter((result) => !chosen.has(result.member.id) && !result.blockedByMe);
   const full = recipients.length >= MAX_RECIPIENTS;
   const isGroup = recipients.length > 1;
+  // Suggestions help with the first pick. After that the list only appears while searching, so the message stays in view.
+  const showResults = !full && (recipients.length === 0 || term.trim() !== '');
 
   // Free members may continue a conversation they already have, but not open a new one.
   const mayStart = hasTier(START_CONVERSATION_TIER) || hasRole('moderator');
@@ -222,7 +224,7 @@ export function NewMessageDialog({ onClose, initialRecipient = null }: NewMessag
           </ul>
         ) : null}
 
-        {full ? null : (
+        {showResults ? (
           <div aria-live="polite">
             {search.isPending ? (
               <SkeletonGroup label="Searching members" className="flex flex-col gap-2 px-2.5">
@@ -251,7 +253,7 @@ export function NewMessageDialog({ onClose, initialRecipient = null }: NewMessag
               </>
             )}
           </div>
-        )}
+        ) : null}
 
         {isGroup ? (
           <Field label="Group name" optional error={errors.title}>

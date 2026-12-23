@@ -52,7 +52,6 @@ export const BUSINESS_STAGES: ReadonlyArray<{ value: BusinessStage; label: strin
 
 export const WEEKLY_GOAL_MIN = 1;
 export const WEEKLY_GOAL_MAX = 50;
-export const WEEKLY_GOAL_DEFAULT = 5;
 
 export const WEEKLY_GOAL_PRESETS: ReadonlyArray<{ value: number; label: string; description: string }> = [
   { value: 3, label: 'Steady', description: 'Three lessons a week. Easy to keep up next to a full workload.' },

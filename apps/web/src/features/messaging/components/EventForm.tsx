@@ -156,7 +156,7 @@ export function EventForm({ event, submitLabel, onSubmit, cancelTo }: EventFormP
   };
 
   return (
-    <form ref={form} onSubmit={(submitEvent) => void submit(submitEvent)} noValidate className="flex flex-col gap-6">
+    <form ref={form} onSubmit={(submitEvent) => void submit(submitEvent)} noValidate className="flex max-w-3xl flex-col gap-6">
       {formError ? <Alert tone="danger">{formError}</Alert> : null}
 
       <Card className="flex flex-col gap-5">

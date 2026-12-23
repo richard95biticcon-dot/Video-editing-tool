@@ -1,0 +1,41 @@
+# Keep the build context to what the image needs: manifests, the server, the web app, shared packages, content.
+.git
+.github
+.vscode
+.idea
+.DS_Store
+
+**/node_modules
+**/dist
+**/release
+**/coverage
+**/*.log
+**/*.tsbuildinfo
+
+# Local data and secrets never enter an image
+data
+.env
+.env.*
+!.env.example
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
+
+# The desktop and mobile shells are built on their own; only their manifests are needed (for the lockfile)
+apps/desktop/*
+!apps/desktop/package.json
+apps/mobile/*
+!apps/mobile/package.json
+
+# Tests and their output
+e2e
+playwright-report
+test-results
+.playwright
+apps/server/test
+**/*.test.ts
+**/*.test.tsx
+
+Dockerfile
+docker-compose.yml
+.dockerignore

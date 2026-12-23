@@ -1,0 +1,11 @@
+# The web build for the shells (made by "npm run build:web", contains the community's address)
+www/
+
+# Native build output; the generated projects' own .gitignore files cover the rest
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/

@@ -970,6 +970,28 @@ describe('tools', () => {
   });
 });
 
+describe('rate limits', () => {
+  it('slows down key checks and chat messages', async () => {
+    await t.close();
+    start({ rateLimits: true });
+    const ada = await t.signUp({ tier: 'pro' });
+    fake.rejectKey(BAD_KEY);
+    // Every attempt makes a live call with a key the caller supplies, so attempts are limited.
+    for (let attempt = 0; attempt < 8; attempt++) expect((await ada.put('/api/ai/key', { apiKey: BAD_KEY })).status).toBe(400);
+    const blocked = await ada.put('/api/ai/key', { apiKey: BAD_KEY });
+    expect(blocked.status).toBe(429);
+    expect(blocked.error?.code).toBe('rate_limited');
+    expect(blocked.headers.get('retry-after')).not.toBeNull();
+    expect(fake.calls).toHaveLength(8);
+
+    for (let message = 0; message < 20; message++) expect((await chat(ada, { message: `Question ${message}` })).status).toBe(200);
+    expect((await chat(ada, { message: 'One too many' })).status).toBe(429);
+    // Another member is not affected.
+    const bo = await t.signUp({ tier: 'pro' });
+    expect((await chat(bo, { message: 'Hello' })).status).toBe(200);
+  });
+});
+
 describe('seed', () => {
   it('creates clearly marked demo data once', async () => {
     const module = createAiModule({ clientFactory: fake.factory });

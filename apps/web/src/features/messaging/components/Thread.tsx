@@ -73,7 +73,8 @@ function Bubble({ message, mine, groupStart, groupEnd, showSender, onDelete }: B
   return (
     <li className={cn('group/message flex items-end gap-2', mine ? 'flex-row-reverse' : 'flex-row', groupStart ? 'mt-3' : 'mt-0.5')}>
       {mine ? null : (
-        <span className="w-8 shrink-0">
+        // The avatar lines up with the bubble, not with the time under it.
+        <span className="w-8 shrink-0 pb-[1.125rem]">
           {groupEnd ? <Avatar name={message.sender.name} src={message.sender.avatarUrl} seed={message.sender.id} size="sm" decorative /> : null}
         </span>
       )}
@@ -103,7 +104,7 @@ function Bubble({ message, mine, groupStart, groupEnd, showSender, onDelete }: B
           label="Delete message"
           size="sm"
           onClick={() => onDelete(message)}
-          className="mb-4 opacity-0 transition-opacity group-focus-within/message:opacity-100 group-hover/message:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-60"
+          className="mb-4 opacity-0 transition-opacity group-focus-within/message:opacity-100 group-hover/message:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-40"
         />
       ) : null}
     </li>
@@ -122,8 +123,7 @@ function ThreadSkeleton() {
 }
 
 /** "Seen", or who has seen the member's latest message in a group. */
-function seenLabel(conversation: Conversation, lastOwnId: string | null): string | null {
-  if (lastOwnId === null) return null;
+function seenLabel(conversation: Conversation, lastOwnId: string): string | null {
   const readers = conversation.participants.filter((participant) => participant.lastReadMessageId !== null && participant.lastReadMessageId >= lastOwnId);
   if (readers.length === 0) return null;
   if (conversation.kind === 'direct') return 'Seen';
@@ -375,8 +375,9 @@ export function Thread({ conversationId }: { conversationId: string }) {
     );
   }
 
-  const lastOwn = [...messages].reverse().find((message) => message.sender.id === me.id && !message.deleted);
-  const seen = seenLabel(conversation, lastOwn?.id ?? null);
+  // "Seen" belongs under the member's own message, so it only shows while that message is the latest one.
+  const newest = messages.at(-1);
+  const seen = newest && newest.sender.id === me.id && !newest.deleted ? seenLabel(conversation, newest.id) : null;
   const subtitle =
     conversation.kind === 'direct'
       ? other

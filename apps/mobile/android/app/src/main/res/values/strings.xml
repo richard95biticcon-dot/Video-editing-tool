@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Marketers Guild</string>
+    <string name="title_activity_main">Marketers Guild</string>
+    <string name="package_name">community.marketersguild.app</string>
+    <string name="custom_url_scheme">community.marketersguild.app</string>
+</resources>

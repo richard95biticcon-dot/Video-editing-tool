@@ -52,17 +52,17 @@ export default function ToolsPage() {
               return (
                 <li key={tool.id}>
                   <Card to={`/tools/${tool.id}`} className="flex h-full flex-col gap-3">
-                  <span className="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-text" aria-hidden="true">
-                    <Icon className="size-5" />
-                  </span>
-                  <div className="flex-1">
-                    <h2 className="text-heading text-fg">{tool.name}</h2>
-                    <p className="mt-1 text-[0.9375rem] text-muted">{tool.tagline}</p>
-                  </div>
-                  <span className="flex items-center gap-1.5 text-sm font-semibold text-brand-text">
-                    Open
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </span>
+                    <span className="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-text" aria-hidden="true">
+                      <Icon className="size-5" />
+                    </span>
+                    <div className="flex-1">
+                      <h2 className="text-heading text-fg">{tool.name}</h2>
+                      <p className="mt-1 text-[0.9375rem] text-muted">{tool.tagline}</p>
+                    </div>
+                    <span className="flex items-center gap-1.5 text-sm font-semibold text-brand-text">
+                      Open
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </span>
                   </Card>
                 </li>
               );

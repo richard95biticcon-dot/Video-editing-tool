@@ -50,7 +50,7 @@ export function CreditsSection({ status }: { status: AiStatus }) {
           value={Math.min(balance, monthlyAllowance)}
           max={Math.max(1, monthlyAllowance)}
           label="Credits left this month"
-          valueText={`${formatNumber(balance)} of ${formatNumber(monthlyAllowance)}`}
+          valueText={balance > monthlyAllowance ? `${formatNumber(balance)}, including extra credits` : `${formatNumber(balance)} of ${formatNumber(monthlyAllowance)}`}
           tone="gold"
         />
         <p className="text-[0.9375rem] text-muted">

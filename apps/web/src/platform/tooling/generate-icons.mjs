@@ -7,7 +7,7 @@
 //   apps/desktop/resources   icon.png (1024) and icons/<size>x<size>.png       (electron-builder: macOS, Windows, Linux)
 //   apps/mobile/assets   icon-only.png, icon-foreground.png, icon-background.png, splash.png, splash-dark.png
 //                        (the inputs `npx @capacitor/assets generate` expects)
-//   apps/mobile/android  launcher icons and splash drawables, when the Android project has been generated
+//   apps/mobile/android  launcher icons, splash drawables and the app label, when the Android project exists
 //
 // The output is committed, so builds never need a browser. Run it again only after changing mark.svg or the
 // brand colour in packages/shared/src/brand.ts.
@@ -25,7 +25,8 @@ const androidRes = join(repo, 'apps/mobile/android/app/src/main/res');
 
 const brandSource = readFileSync(join(repo, 'packages/shared/src/brand.ts'), 'utf8');
 const BRAND_COLOR = /themeColor:\s*'(#[0-9a-fA-F]{6})'/.exec(brandSource)?.[1];
-if (!BRAND_COLOR) throw new Error('Could not read BRAND.themeColor from packages/shared/src/brand.ts');
+const BRAND_NAME = /name:\s*'([^']+)'/.exec(brandSource)?.[1];
+if (!BRAND_COLOR || !BRAND_NAME) throw new Error('Could not read BRAND.name and BRAND.themeColor from packages/shared/src/brand.ts');
 
 /** Canvas colours of the two themes (apps/web/src/styles/tokens.css), used behind the splash screens. */
 const CANVAS_LIGHT = '#faf8f4';
@@ -178,6 +179,17 @@ try {
 
   if (existsSync(androidRes)) {
     console.log('Android project');
+    // The adaptive icon is the white glyph on the brand colour; the launcher label is the product name.
+    write(
+      join(androidRes, 'values', 'ic_launcher_background.xml'),
+      `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">${BRAND_COLOR}</color>\n</resources>\n`,
+    );
+    const stringsFile = join(androidRes, 'values', 'strings.xml');
+    const escaped = BRAND_NAME.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, "\\'");
+    write(
+      stringsFile,
+      readFileSync(stringsFile, 'utf8').replace(/(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${escaped}$2`),
+    );
     const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
     const legacy = iconSvg({ inset: 0.06, radius: 0.24, glyph: 0.86 });
     const round = iconSvg({ inset: 0.04, radius: 0.5, glyph: 0.8 });

@@ -71,8 +71,8 @@ function OfferGraderResult({ output }: { output: OfferGraderOutput }) {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-fg">{info.name}</p>
-                    <p className="flex items-center gap-1 text-caption text-muted">
-                      <Direction className="size-3 shrink-0" aria-hidden="true" />
+                    <p className="flex items-start gap-1 text-caption text-muted">
+                      <Direction className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
                       {info.question}
                     </p>
                   </div>

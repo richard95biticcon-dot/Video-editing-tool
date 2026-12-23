@@ -170,10 +170,10 @@ describe('NotificationsPage', () => {
     expect(requestsTo(fetchMock, 'GET /api/messaging/notifications').at(-1)?.url.searchParams.get('filter')).toBe('unread');
 
     await user.click(screen.getByRole('radio', { name: 'All' }));
-    await user.click(screen.getByRole('button', { name: 'Mark all as read' }));
+    await user.click(screen.getByRole('button', { name: 'Mark all read' }));
     await waitFor(() => expect(requestsTo(fetchMock, 'POST /api/messaging/notifications/read-all')).toHaveLength(1));
     await waitFor(() => expect(screen.getAllByText('Unread')).toHaveLength(1));
-    expect(screen.getByRole('button', { name: 'Mark all as read' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Mark all read' })).toBeDisabled();
   });
 
   it('shows an empty state, and an error state that can retry', async () => {

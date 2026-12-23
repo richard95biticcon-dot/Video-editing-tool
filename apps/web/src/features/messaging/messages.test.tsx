@@ -163,6 +163,9 @@ describe('starting a conversation', () => {
     const dialog = await screen.findByRole('dialog', { name: 'New message' });
     await user.click(await within(dialog).findByRole('button', { name: /Grace Hopper/ }));
     expect(within(dialog).queryByLabelText(/Group name/)).not.toBeInTheDocument();
+    // With someone chosen the suggestions step aside; searching brings the list back.
+    expect(within(dialog).queryByRole('button', { name: /Joan Clarke/ })).not.toBeInTheDocument();
+    await user.type(within(dialog).getByLabelText('To'), 'joan');
     await user.click(await within(dialog).findByRole('button', { name: /Joan Clarke/ }));
 
     await user.type(within(dialog).getByLabelText(/Group name/), 'Compiler club');
@@ -255,6 +258,20 @@ describe('a conversation', () => {
     await waitFor(() => expect(requestsTo(fetchMock, 'POST /api/messaging/conversations/c1/read')).toHaveLength(1));
     // On phones the header leads back to the inbox.
     expect(screen.getByRole('link', { name: 'Back to messages' })).toHaveAttribute('href', '/messages');
+  });
+
+  it('does not claim "Seen" once someone else has written after the member', async () => {
+    const newer = makeMessage({ id: 'm4', body: 'Great, see you then', createdAt: '2026-03-04T10:05:00.000Z' });
+    setup(
+      {
+        'GET /api/messaging/conversations/c1': ok(thread({ lastMessage: newer, lastReadMessageId: 'm4', participants: [{ ...grace, lastReadMessageId: 'm4' }] })),
+        'GET /api/messaging/conversations/c1/messages': ok(pageOf([newer, ...history])),
+      },
+      { path: '/messages/c1' },
+    );
+    const log = await screen.findByRole('log', { name: 'Messages' });
+    await within(log).findByText('Great, see you then');
+    expect(within(log).queryByText('Seen')).not.toBeInTheDocument();
   });
 
   it('sends a message with Enter and adds it to the thread', async () => {

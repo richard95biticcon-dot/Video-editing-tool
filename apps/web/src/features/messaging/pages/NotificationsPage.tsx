@@ -75,7 +75,7 @@ export default function NotificationsPage() {
         actions={
           <>
             <Button variant="secondary" icon={CheckCheck} onClick={() => void readAll()} loading={markingAll} disabled={!hasUnread}>
-              Mark all as read
+              Mark all read
             </Button>
             <Button variant="ghost" icon={SlidersHorizontal} onClick={() => setPreferencesOpen(true)}>
               Preferences

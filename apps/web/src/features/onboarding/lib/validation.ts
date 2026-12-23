@@ -144,8 +144,6 @@ export function parseWeeklyGoal(raw: string): WeeklyGoalResult {
 // Business profile
 // ---------------------------------------------------------------------------
 
-export const EMPTY_BUSINESS: BusinessProfile = { businessName: '', industry: '', audience: '', offer: '', stage: '', goals: '' };
-
 const BUSINESS_TEXT_FIELDS = Object.keys(BUSINESS_LIMITS) as Array<keyof typeof BUSINESS_LIMITS>;
 
 export function validateBusiness(values: Partial<BusinessProfile>): FieldErrors<keyof BusinessProfile> {

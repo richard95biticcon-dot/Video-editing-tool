@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Validate, typecheck, test, build, end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The Electron binary is only needed by the desktop job below; types and unit tests work without it.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate the lesson library
+        run: npm run content:validate
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit and API tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Install the browser for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npm run e2e
+
+      - name: Keep the Playwright report
+        if: ${{ !cancelled() && failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+            e2e/playwright-report/
+            e2e/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  desktop:
+    name: Desktop app smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the product the app embeds
+        run: npm run build
+
+      # Launches the real app: first run, the embedded server on a random loopback port, the sign-in screen,
+      # window hardening, a second launch, and the hosted mode.
+      - name: Smoke test
+        run: xvfb-run -a npm run smoke -w @guild/desktop
+
+  image:
+    name: Container image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t guild-server:ci .
+
+      - name: Start it and wait until it is healthy
+        run: |
+          docker run -d --name guild -p 8787:8787 \
+            -e APP_SECRET="$(openssl rand -base64 48)" \
+            --read-only --tmpfs /tmp --cap-drop ALL \
+            guild-server:ci
+          for attempt in $(seq 1 30); do
+            status="$(docker inspect --format '{{.State.Health.Status}}' guild)"
+            if [ "$status" = "healthy" ]; then break; fi
+            sleep 2
+          done
+          docker logs guild
+          test "$status" = "healthy"
+
+      - name: Check what it serves
+        run: |
+          curl --fail --silent http://localhost:8787/api/health
+          curl --fail --silent --output /dev/null http://localhost:8787/
+          curl --fail --silent --output /dev/null http://localhost:8787/sw.js
+          curl --fail --silent --output /dev/null http://localhost:8787/manifest.webmanifest
+          test "$(docker exec guild id -u)" != "0"

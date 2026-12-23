@@ -258,11 +258,11 @@ export function seedMessaging(ctx: Ctx): void {
   };
 
   for (const handle of ['demo_admin', 'maya_okafor', 'leo_brandt', 'priya_raman', 'sam_whitfield', 'jo_castellano']) {
-    once(handle, 'welcome', {
+    once(handle, 'events', {
       kind: 'announcement',
       data: {
-        title: 'Welcome to the demo community',
-        body: 'Everything you see here was created by the seed command so you can explore: demo members, demo conversations and demo events.',
+        title: 'Demo: events are on the calendar',
+        body: 'The seed command scheduled a few demo events. Save a spot on one to see reminders arrive here.',
       },
       link: '/events',
     });

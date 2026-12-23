@@ -313,7 +313,7 @@ function Tool({ toolId }: { toolId: AiToolId }) {
       <PageHeader back={{ to: '/tools', label: 'All tools' }} eyebrow="AI tool" title={tool.name} description={tool.description} actions={<CreditMeter />} />
 
       {status.isPending ? (
-        <SkeletonGroup label="Loading the tool" className="grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+        <SkeletonGroup label="Loading the tool" className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
           <Skeleton className="h-96 rounded-xl" />
           <SkeletonText lines={6} />
         </SkeletonGroup>
@@ -331,8 +331,8 @@ function Tool({ toolId }: { toolId: AiToolId }) {
           </p>
         </div>
       ) : (
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
-          <div className="flex flex-col gap-6">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+          <div className="flex min-w-0 flex-col gap-6">
             <Card as="section" aria-label={`${tool.name} input`}>
               <form onSubmit={(event) => void run(event)} className="flex flex-col gap-5" noValidate>
                 <Fields values={values} errors={errors} set={set} disabled={running} />

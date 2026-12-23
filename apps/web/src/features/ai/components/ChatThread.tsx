@@ -112,7 +112,11 @@ export function ChatThread({ messages, compact = false, className }: ChatThreadP
                 <VisuallyHidden>You said: </VisuallyHidden>
                 <p className="whitespace-pre-wrap wrap-break-word">{message.content}</p>
               </div>
-              {compact ? null : <Avatar name={me.name} src={me.avatarUrl} seed={me.id} size="sm" decorative className="mt-0.5 hidden sm:block" />}
+              {compact ? null : (
+                <span className="mt-0.5 hidden shrink-0 sm:block">
+                  <Avatar name={me.name} src={me.avatarUrl} seed={me.id} size="sm" decorative />
+                </span>
+              )}
             </li>
           ) : (
             <li key={message.id} className="flex gap-2.5">
