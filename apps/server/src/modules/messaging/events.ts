@@ -72,7 +72,8 @@ export function sendEventReminders(ctx: Ctx, notifier: Notifier, now: number = D
   const at = (ms: number): string => new Date(ms).toISOString();
   let sent = 0;
 
-  const remind = (kind: 'event_reminder_hour' | 'event_reminder_day', rows: Pick<EventRow, 'id' | 'title'>[]): void => {
+  type Due = Pick<EventRow, 'id' | 'title' | 'starts_at'>;
+  const remind = (kind: 'event_reminder_hour' | 'event_reminder_day', rows: Due[]): void => {
     for (const event of rows) {
       for (const userId of attendeeIds(ctx, event.id)) {
         const delivered = notifier.notify({
@@ -80,7 +81,8 @@ export function sendEventReminders(ctx: Ctx, notifier: Notifier, now: number = D
           kind,
           data: { eventId: event.id, eventTitle: event.title },
           link: `/events/${event.id}`,
-          dedupeKey: `event:${event.id}:${kind}`,
+          // The start time is part of the key: an event that moves is worth a second reminder.
+          dedupeKey: `event:${event.id}:${kind}:${event.starts_at}`,
           collapse: { mode: 'once', withinMs: null },
         });
         if (delivered) sent += 1;
@@ -89,8 +91,8 @@ export function sendEventReminders(ctx: Ctx, notifier: Notifier, now: number = D
   };
 
   // Starting within the hour. Marking both flags stops a late "tomorrow" reminder for an event that is about to start.
-  const soon = db.all<Pick<EventRow, 'id' | 'title'>>(
-    `SELECT id, title FROM messaging_events
+  const soon = db.all<Due>(
+    `SELECT id, title, starts_at FROM messaging_events
       WHERE status = 'scheduled' AND reminder_hour_at IS NULL AND starts_at > ? AND starts_at <= ?`,
     at(now),
     at(now + HOUR_MS),
@@ -100,8 +102,8 @@ export function sendEventReminders(ctx: Ctx, notifier: Notifier, now: number = D
   }
   remind('event_reminder_hour', soon);
 
-  const tomorrow = db.all<Pick<EventRow, 'id' | 'title'>>(
-    `SELECT id, title FROM messaging_events
+  const tomorrow = db.all<Due>(
+    `SELECT id, title, starts_at FROM messaging_events
       WHERE status = 'scheduled' AND reminder_day_at IS NULL AND starts_at > ? AND starts_at <= ?`,
     at(now + HOUR_MS),
     at(now + DAY_MS),

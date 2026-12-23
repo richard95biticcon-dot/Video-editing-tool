@@ -39,6 +39,7 @@ let state: ServiceWorkerState = { supported: false, offlineReady: false, update:
 const listeners = new Set<() => void>();
 let registration: ServiceWorkerRegistration | null = null;
 let promptMounted = false;
+let reloadPage = (): void => window.location.reload();
 
 function setState(patch: Partial<ServiceWorkerState>): void {
   const next = { ...state, ...patch };
@@ -89,7 +90,7 @@ function reloadOnce(): void {
   } catch {
     // see above
   }
-  window.location.reload();
+  reloadPage();
 }
 
 /** Switches to the downloaded version: the waiting worker takes over and the page reloads under it. */
@@ -142,12 +143,15 @@ export function serviceWorkerSupported(): boolean {
 export interface StartOptions {
   container?: ServiceWorkerContainer;
   queryClient?: QueryClient;
+  /** Replaces `location.reload()` (tests). */
+  reload?: () => void;
 }
 
 /** Registers /sw.js and wires everything described at the top of this file. Safe to call once per page load. */
 export async function startServiceWorker(options: StartOptions = {}): Promise<void> {
   const container = options.container ?? navigator.serviceWorker;
   const client = options.queryClient ?? appQueryClient;
+  if (options.reload) reloadPage = options.reload;
   let controlled = container.controller !== null;
   setState({ supported: true, offlineReady: controlled });
 

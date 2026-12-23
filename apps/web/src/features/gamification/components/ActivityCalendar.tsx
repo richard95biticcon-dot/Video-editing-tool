@@ -24,7 +24,7 @@ function describe(day: ActivityDay): string {
   const date = formatDay(day.date, { weekday: 'long', month: 'long', day: 'numeric' });
   if (day.lessons === 0 && day.xp === 0) return `${date}: no activity`;
   const parts: string[] = [];
-  if (day.lessons > 0) parts.push(`${formatNumber(day.lessons)} ${pluralize(day.lessons, 'lesson')}`);
+  if (day.lessons > 0) parts.push(pluralize(day.lessons, 'lesson'));
   if (day.xp > 0) parts.push(`${formatNumber(day.xp)} XP`);
   return `${date}: ${parts.join(', ')}`;
 }
@@ -99,7 +99,7 @@ export function ActivityCalendar({ calendar, className }: ActivityCalendarProps)
         <p>
           {activeDays === 0
             ? 'No activity in this period yet.'
-            : `${formatNumber(lessons)} ${pluralize(lessons, 'lesson')} across ${formatNumber(activeDays)} active ${pluralize(activeDays, 'day')}.`}
+            : `${pluralize(lessons, 'lesson')} across ${formatNumber(activeDays)} active ${activeDays === 1 ? 'day' : 'days'}.`}
         </p>
         <p className="flex items-center gap-1" aria-hidden="true">
           Less

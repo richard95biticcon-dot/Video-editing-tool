@@ -5,6 +5,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 // A relative import (not '@guild/shared') so Vite bundles it into the config instead of asking Node to load TypeScript.
 import { BRAND } from '../../packages/shared/src/brand.ts';
+import { serviceWorker } from './src/platform/build/sw-plugin.ts';
 
 const API_TARGET = process.env.GUILD_API_TARGET ?? 'http://localhost:8787';
 
@@ -24,7 +25,12 @@ function webManifest(): Plugin {
       description: BRAND.tagline,
       start_url: '/home',
       scope: '/',
+      lang: 'en',
+      dir: 'ltr',
       display: 'standalone',
+      display_override: ['standalone', 'minimal-ui'],
+      // Opening the installed app, a shortcut or a captured link reuses the window that is already open.
+      launch_handler: { client_mode: ['navigate-existing', 'auto'] },
       orientation: 'any',
       background_color: CANVAS_LIGHT,
       theme_color: BRAND.themeColor,
@@ -32,14 +38,31 @@ function webManifest(): Plugin {
       icons: [
         { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
         { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
       ],
       shortcuts: [
-        { name: 'Library', url: '/learn' },
-        { name: 'Community', url: '/community' },
-        { name: 'AI coach', url: '/coach' },
+        {
+          name: 'Library',
+          description: 'Browse tracks and continue a lesson',
+          url: '/learn',
+          icons: [{ src: '/shortcut-learn.png', sizes: '192x192', type: 'image/png' }],
+        },
+        {
+          name: 'Community',
+          description: 'See what members are discussing',
+          url: '/community',
+          icons: [{ src: '/shortcut-community.png', sizes: '192x192', type: 'image/png' }],
+        },
+        {
+          name: 'AI coach',
+          description: 'Ask the coach about your marketing',
+          url: '/coach',
+          icons: [{ src: '/shortcut-coach.png', sizes: '192x192', type: 'image/png' }],
+        },
       ],
+      prefer_related_applications: false,
     },
     null,
     2,
@@ -62,7 +85,7 @@ function webManifest(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), webManifest()],
+  plugins: [react(), tailwindcss(), webManifest(), serviceWorker()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

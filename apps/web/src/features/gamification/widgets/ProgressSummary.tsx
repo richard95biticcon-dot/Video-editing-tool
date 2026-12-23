@@ -46,7 +46,7 @@ export default function ProgressSummary() {
           <div className="min-w-0">
             <dt className="text-caption text-muted">Streak</dt>
             <dd className="text-sm font-semibold tabular-nums">
-              {streak > 0 ? `${formatNumber(streak)} ${pluralize(streak, 'day')} in a row` : 'Starts with your next lesson'}
+              {streak > 0 ? `${pluralize(streak, 'day')} in a row` : 'Starts with your next lesson'}
             </dd>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function ProgressSummary() {
                 <>
                   <p className="text-sm font-semibold tabular-nums">
                     {goal.reached
-                      ? `Goal reached: ${formatNumber(goal.completed)} ${pluralize(goal.completed, 'lesson')} this week`
+                      ? `Goal reached: ${pluralize(goal.completed, 'lesson')} this week`
                       : `${formatNumber(goal.completed)} of ${formatNumber(goal.goal)} lessons this week`}
                   </p>
                   <ProgressBar

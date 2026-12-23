@@ -318,8 +318,13 @@ const EventCapacitySchema = z
   .max(EVENT_MAX_CAPACITY, 'That capacity is too large')
   .nullable();
 
-const endsAfterStart = (value: { startsAt?: string; endsAt?: string }): boolean =>
-  value.startsAt === undefined || value.endsAt === undefined || Date.parse(value.endsAt) > Date.parse(value.startsAt);
+/** Only judges two valid times: a missing or malformed one is reported by its own field. */
+const endsAfterStart = (value: { startsAt?: string; endsAt?: string }): boolean => {
+  if (value.startsAt === undefined || value.endsAt === undefined) return true;
+  const start = Date.parse(value.startsAt);
+  const end = Date.parse(value.endsAt);
+  return Number.isNaN(start) || Number.isNaN(end) || end > start;
+};
 const END_AFTER_START = { path: ['endsAt'], message: 'The end must be after the start' };
 
 /** POST /api/messaging/events (moderators and admins) */

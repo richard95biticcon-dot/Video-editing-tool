@@ -31,7 +31,7 @@ export function BadgeDetailDialog({ badge, onClose, own = true }: BadgeDetailDia
       size="sm"
       footer={
         <Button variant="secondary" onClick={onClose} data-autofocus="">
-          Close
+          Done
         </Button>
       }
     >

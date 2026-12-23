@@ -12,7 +12,7 @@ import {
 import { useAuth } from '@/lib/auth.tsx';
 import { cn } from '@/lib/cn.ts';
 import { useRealtime, useRealtimeReconnect } from '@/lib/realtime.ts';
-import { formatCompactNumber, formatNumber, pluralize, useToast } from '@/ui';
+import { formatCompactNumber, formatNumber, useToast } from '@/ui';
 import { gamificationKeys } from './api.ts';
 import { CelebrationBanner, type Celebration } from './components/Celebration.tsx';
 import './gamification.css';
@@ -99,7 +99,7 @@ export default function XpChip() {
     <>
       <Link
         to="/achievements"
-        aria-label={`Level ${user.level}, ${formatNumber(user.xp)} XP, ${formatNumber(user.streak)}-${pluralize(user.streak, 'day')} streak. Open achievements`}
+        aria-label={`Level ${user.level}, ${formatNumber(user.xp)} XP, ${formatNumber(user.streak)}-day streak. Open achievements`}
         className="touch-target relative inline-flex h-9 shrink-0 items-center gap-2.5 rounded-full border border-line bg-surface px-3 text-[0.8125rem] font-semibold tabular-nums shadow-xs transition-colors duration-(--duration-fast) hover:border-line-strong"
       >
         <span className="inline-flex items-center gap-1">

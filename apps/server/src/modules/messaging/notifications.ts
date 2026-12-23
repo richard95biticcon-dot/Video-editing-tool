@@ -169,7 +169,10 @@ export function createNotifier(ctx: Ctx): Notifier {
   const describe = (row: NotificationRow, actor: User | null, count: number): { title: string; body: string; link: string | null } => {
     const data = parseData(row.data);
     const people = who(actor, count);
-    const eventTitle = text(data.eventTitle, 'An event');
+    const eventTitle = (): string => {
+      const current = typeof data.eventId === 'string' ? db.get<{ title: string }>('SELECT title FROM messaging_events WHERE id = ?', data.eventId) : undefined;
+      return current?.title ?? text(data.eventTitle, 'An event');
+    };
     switch (row.kind) {
       case 'post_comment':
         return { title: `${people} commented on your post`, body: '', link: row.link };
@@ -205,13 +208,13 @@ export function createNotifier(ctx: Ctx): Notifier {
       case 'announcement':
         return { title: text(data.title, 'Announcement'), body: text(data.body, ''), link: row.link };
       case 'event_reminder_day':
-        return { title: `Coming up: ${eventTitle}`, body: 'It starts within a day. Your spot is saved.', link: row.link };
+        return { title: `Coming up: ${eventTitle()}`, body: 'It starts within a day. Your spot is saved.', link: row.link };
       case 'event_reminder_hour':
-        return { title: `Starting soon: ${eventTitle}`, body: 'It starts within the hour.', link: row.link };
+        return { title: `Starting soon: ${eventTitle()}`, body: 'It starts within the hour.', link: row.link };
       case 'event_updated':
-        return { title: `${eventTitle} has a new time`, body: 'Check the details and update your calendar.', link: row.link };
+        return { title: `${eventTitle()} has a new time`, body: 'Check the details and update your calendar.', link: row.link };
       case 'event_cancelled':
-        return { title: `${eventTitle} was cancelled`, body: 'Your spot has been released.', link: row.link };
+        return { title: `${eventTitle()} was cancelled`, body: 'Your spot has been released.', link: row.link };
     }
   };
 
