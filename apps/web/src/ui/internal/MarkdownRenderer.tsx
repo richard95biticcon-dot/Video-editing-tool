@@ -28,11 +28,12 @@ function columnCount(table: { children: ReadonlyArray<unknown> } | undefined): n
 }
 
 /**
- * The narrowest a table may get before it scrolls sideways instead: about 7.5rem a column. A two-column table
- * has no minimum, so on a phone its sentences wrap instead of running off the screen.
+ * The narrowest a table may get before it scrolls sideways instead. Up to three columns there is no minimum:
+ * on a phone their sentences wrap, which reads better than a table that runs off the screen. From four columns
+ * on, each gets about 7.5rem and the table scrolls inside its frame.
  */
 function tableMinWidth(columns: number): string | undefined {
-  return columns <= 2 ? undefined : `${Math.min(columns, 8) * 7.5}rem`;
+  return columns <= 3 ? undefined : `${Math.min(columns, 8) * 7.5}rem`;
 }
 
 function CodeBlock({ children }: { children?: ReactNode }) {

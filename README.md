@@ -305,8 +305,8 @@ Checklist:
 
 | Command | What runs | Where |
 | --- | --- | --- |
-| `npm test` | 843 unit and API tests: server (380, including `test/integration.test.ts`, which runs the seams between all seven modules), web (427), desktop (33), mobile (3) | `apps/*/src/**/*.test.ts(x)`, `apps/server/test/` |
-| `npm run e2e` | 46 Playwright journeys against the production build with a fixture library, each in a 1440 × 900 desktop window and on a 390 × 844 phone (Chromium): first run and onboarding, lessons and quizzes, locked lessons, search, bookmarks and notes, the community, direct messages and live notifications, events, the leaderboard and achievements, the AI coach without a connection, plans and upgrade codes, the admin console, settings, sign-out and sign-in, installability and offline reading, registration modes, and every route down to 360 px | `e2e/`, `playwright.config.ts` |
+| `npm test` | 845 unit and API tests: server (380, including `test/integration.test.ts`, which runs the seams between all seven modules), web (429), desktop (33), mobile (3) | `apps/*/src/**/*.test.ts(x)`, `apps/server/test/` |
+| `npm run e2e` | 49 Playwright journeys against the production build with a fixture library, each in a 1440 × 900 desktop window and on a 390 × 844 phone (Chromium): first run and onboarding, lessons and quizzes, locked lessons, search, bookmarks and notes, the community, direct messages and live notifications, events, the leaderboard and achievements, the AI coach without a connection, plans and upgrade codes, the admin console, settings, sign-out and sign-in, installability and offline reading, registration modes, and every route down to 360 px | `e2e/`, `playwright.config.ts` |
 | `npm run smoke -w @guild/desktop` | 23 checks of the Electron app | `apps/desktop/scripts/smoke.mjs` |
 | `node apps/web/src/platform/tooling/verify-pwa.mjs --url=<server>` | Manifest, icons, offline reading, cache hygiene, update flow | needs a running built server |
 | `npm run content:validate` | Every curriculum and lesson file | `scripts/` |

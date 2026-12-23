@@ -244,8 +244,10 @@ test('the lesson page answers to its keyboard shortcuts', async ({ app }) => {
 
   await page.keyboard.press('n');
   await expect(page).toHaveURL(new RegExp(`${LIBRARY.free2.path}$`));
+  await expect(page.getByRole('heading', { level: 1, name: LIBRARY.free2.title })).toBeVisible();
   await page.keyboard.press('p');
   await expect(page).toHaveURL(new RegExp(`${LIBRARY.free.path}$`));
+  await expect(page.getByRole('heading', { level: 1, name: LIBRARY.free.title })).toBeVisible();
   await page.keyboard.press('/');
   await expect(page.getByRole('banner').getByRole('searchbox', { name: 'Search' })).toBeFocused();
 });

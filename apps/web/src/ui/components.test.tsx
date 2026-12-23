@@ -163,17 +163,18 @@ describe('Markdown', () => {
     expect(container.textContent).not.toContain('alert(1)');
   });
 
-  it('lets a two-column table wrap inside a phone, and gives wider tables room to scroll', async () => {
+  it('lets a table of up to three columns wrap inside a phone, and gives wider tables room to scroll', async () => {
     const two = ['| Test | Question |', '| - | - |', '| Specific | Could a stranger repeat it back? |'].join('\n');
+    const three = ['| A | B | C |', '| - | - | - |', '| 1 | 2 | 3 |'].join('\n');
     const four = ['| A | B | C | D |', '| - | - | - | - |', '| 1 | 2 | 3 | 4 |'].join('\n');
+    const six = ['| A | B | C | D | E | F |', '| - | - | - | - | - | - |', '| 1 | 2 | 3 | 4 | 5 | 6 |'].join('\n');
     render(
       <MemoryRouter>
-        <Markdown>{[two, '', 'Between.', '', four].join('\n')}</Markdown>
+        <Markdown>{[two, 'Between.', three, 'Between.', four, 'Between.', six].join('\n\n')}</Markdown>
       </MemoryRouter>,
     );
-    const [narrow, wide] = await screen.findAllByRole('table');
-    expect(narrow?.style.minWidth).toBe('');
-    expect(wide?.style.minWidth).toBe('30rem');
+    const tables = await screen.findAllByRole('table');
+    expect(tables.map((table) => table.style.minWidth)).toEqual(['', '', '30rem', '45rem']);
   });
 
   it('opens external links safely, keeps in-app links in the router and drops dangerous URLs', async () => {
