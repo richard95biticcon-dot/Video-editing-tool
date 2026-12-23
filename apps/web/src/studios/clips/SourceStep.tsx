@@ -1,7 +1,8 @@
-import type { Asset } from '@cutroom/core';
+import type { Asset, Feed } from '@cutroom/core';
 import { Film as FilmIcon, Link, Pause, Play, Upload, Video } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
-import { addLines } from '../../editor/panels/media/actions';
+import { addLines, isLink } from '../../editor/panels/media/actions';
+import { Episodes } from '../../editor/panels/media/Episodes';
 import { placeText } from '../../editor/panels/transcript/text';
 import { Thumb, useDrop } from '../../kit';
 import { bytes, cx, plural } from '../../lib/format';
@@ -33,6 +34,16 @@ const recordOne = (): void => void openRecorder({ title: 'Record', kept: ({ file
 const upload = (): void => void pickAndImport({ accept: ACCEPT, multiple: true }).then((made) => made[0] && use(made[0].id)).catch(reportImport);
 
 export function SourceStep() {
+  const [feed, setFeed] = useState<Feed | null>(null);
+  return (
+    <>
+      <Recordings onFeed={setFeed} />
+      {feed && <Episodes feed={feed} binId={null} onAdded={([id]) => id && use(id)} onClose={() => setFeed(null)} />}
+    </>
+  );
+}
+
+function Recordings({ onFeed }: { onFeed: (feed: Feed) => void }) {
   const assets = useProject((p) => p.assets);
   const [showAll, setShowAll] = useState(false);
   const source = useSource();
@@ -47,9 +58,9 @@ export function SourceStep() {
         <Empty
           icon={<Upload size={26} strokeWidth={1.6} />}
           title="Start with a long video"
-          actions={<><Button variant="primary" size="lg" icon={<Upload size={15} />} onClick={upload}>Choose a file</Button><LinkButton large /><Button size="lg" icon={<Video size={15} />} onClick={recordOne}>Record</Button></>}
+          actions={<><Button variant="primary" size="lg" icon={<Upload size={15} />} onClick={upload}>Choose a file</Button><LinkButton large onFeed={onFeed} /><Button size="lg" icon={<Video size={15} />} onClick={recordOne}>Record</Button></>}
         >
-          Drop a podcast, talk, stream, interview or webinar here. Sound-only recordings work too. Very long files are best linked: they stay where they are and nothing is copied.
+          Drop a podcast, talk, stream, interview or webinar here. Sound-only recordings work too. Very long files are best linked: they stay where they are and nothing is copied. An episode of a podcast can come from the web page of the show.
         </Empty>
       </div>
     );
@@ -62,7 +73,7 @@ export function SourceStep() {
           {shown.map((a) => <li key={a.id}><File asset={a} on={a.id === source?.id} /></li>)}
           {files.length > long.length && <li><button type="button" className={css.more} aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>{showAll ? 'Hide shorter files' : plural(files.length - long.length, 'shorter file')}</button></li>}
         </ul>
-        <footer><Button icon={<Upload size={14} />} onClick={upload}>Upload</Button><LinkButton /><IconButton variant="secondary" label="Record camera or screen" icon={<Video size={14} />} onClick={recordOne} /></footer>
+        <footer><Button icon={<Upload size={14} />} onClick={upload}>Upload</Button><LinkButton onFeed={onFeed} /><IconButton variant="secondary" label="Record camera or screen" icon={<Video size={14} />} onClick={recordOne} /></footer>
       </section>
       {source && <Recording key={source.id} asset={source} />}
     </div>
@@ -80,24 +91,25 @@ function File({ asset, on }: { asset: Asset; on: boolean }) {
   );
 }
 
-function LinkButton({ large }: { large?: boolean }) {
+function LinkButton({ large, onFeed }: { large?: boolean; onFeed: (feed: Feed) => void }) {
   const [open, setOpen] = useState(false);
   const [path, setPath] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
+  const line = path.trim().replace(/^["']|["']$/g, '');
   const add = async () => {
     setBusy(true);
     setProblem('');
-    const before = new Set(Object.keys(getProject().assets));
     try {
-      const [failed] = await addLines([path.trim().replace(/^["']|["']$/g, '')], null);
-      const fresh = Object.values(getProject().assets).find((a) => !before.has(a.id) && (a.kind === 'video' || a.kind === 'audio'));
-      if (failed && !fresh) setProblem(failed.reason);
+      const { assetIds, failed: [failed], feeds: [feed] } = await addLines([line], null);
+      const fresh = assetIds.find((id) => ['video', 'audio'].includes(getProject().assets[id]?.kind ?? ''));
+      if (!fresh && !feed) setProblem(failed?.reason ?? 'That is not a video or a sound recording.');
       else {
-        if (fresh) use(fresh.id);
+        if (feed) onFeed(feed);
+        else toast(isLink(line) ? 'It is being downloaded into the project.' : 'Linked. The file stays where it is.', { tone: 'ok' });
+        if (fresh) use(fresh);
         setOpen(false);
         setPath('');
-        toast('Linked. The file stays where it is.', { tone: 'ok' });
       }
     } catch (error) {
       showError(error);
@@ -114,10 +126,10 @@ function LinkButton({ large }: { large?: boolean }) {
           if (path.trim()) void add();
         }}
       >
-        <p>Uses a file on this computer without copying it. Paste where it is, or a web address of the file itself.</p>
+        <p>Uses a file on this computer without copying it. Paste where it is. Or paste a web address: of a file, a sharing link of Google Drive or Dropbox, or the web page or feed of a podcast.</p>
         <Input value={path} autoFocus invalid={!!problem} aria-label="Path or address" placeholder="/Users/you/Movies/episode-41.mp4" onChange={(e) => setPath(e.target.value)} />
         {problem && <p data-bad role="alert">{problem}</p>}
-        <Button type="submit" variant="primary" busy={busy} disabled={!path.trim()}>Link it</Button>
+        <Button type="submit" variant="primary" busy={busy} disabled={!path.trim()}>{isLink(line) ? 'Get it' : 'Link it'}</Button>
       </form>
     </Popover>
   );

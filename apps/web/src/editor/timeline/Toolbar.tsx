@@ -4,6 +4,7 @@ import {
   StretchHorizontal, Trash2, UnfoldHorizontal, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { openCompare } from '../../compare/store';
 import { actionOf } from '../../keys/catalog';
 import { clock } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
@@ -13,6 +14,7 @@ import { setView, useView, type Tool } from '../../state/view';
 import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
 import { addMarker, addTransition, remove, split, toggleClosedUp, zoomToFit } from '../actions';
 import { findOnTimeline } from '../goTo';
+import { dubLabel, openDub } from '../dub/work';
 import { openShorter } from '../shorter/ShorterDialog';
 import { openTable } from '../table/TableDialog';
 import { expected, updateLabel } from '../versions/update';
@@ -85,8 +87,10 @@ export function sequenceEntries(): MenuEntry[] {
     { label: 'Copy into another shape', items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: aspect, run: () => void run('duplicate_sequence', { aspect }) })) },
     { label: 'Duplicate', run: () => void run('duplicate_sequence', {}) },
     { label: 'Shorter version', run: openShorter },
+    { label: dubLabel(seq), run: () => openDub() },
     { label: 'Fill from a table', run: () => openTable(seq.id) },
     all.length > 1 && { label: updateLabel(others), run: () => openVersions(seq.id) },
+    { label: 'What changed', run: () => openCompare() },
     { label: `Delete "${seq.name}"`, tone: 'danger', disabled: all.length === 1, why: 'A project needs one timeline at least.', run: () => void run('delete_sequence', { sequenceId: seq.id }) },
   ];
 }

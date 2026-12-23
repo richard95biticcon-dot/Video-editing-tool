@@ -21,6 +21,24 @@ interface Running {
 const here = new Map<string, Running>();
 /** Jobs whose result shows up in front of the person anyway, so that no message has to say that it is ready. */
 export const quietJobs = new Set<string>();
+/** Jobs whose failure is shown where it belongs by whoever started them. */
+export const ownFailures = new Set<string>();
+
+const asked = new Set<Promise<unknown>>();
+/** For the answer of the server that brings the number of a new job. */
+export function expectNumber<T>(answer: Promise<T>): Promise<T> {
+  asked.add(answer);
+  const got = () => void asked.delete(answer);
+  answer.then(got, got);
+  return answer;
+}
+/** Resolves when all of them have a number and it is known which ones are quiet. The news that a job is done can be faster than the answer that names it. */
+export async function numbered(): Promise<void> {
+  await Promise.allSettled([...asked]);
+  // Whoever started them comes first.
+  await new Promise((resolve) => setTimeout(resolve));
+}
+
 let nextId = 1;
 
 /** One after the other: each of these wants the whole graphics card. */

@@ -1,5 +1,5 @@
 /** What the search over the whole panel finds. An empty search finds everything. */
-import { EFFECTS, LOOKS, MOTIONS, type Asset, type EffectDef, type Look, type MotionPreset } from '@cutroom/core';
+import { EFFECTS, LOOKS, MOTIONS, moveFits, type Asset, type Clip, type EffectDef, type Look, type MotionPreset } from '@cutroom/core';
 import { matches } from '../match';
 import type { Slot } from './scenes';
 
@@ -15,4 +15,6 @@ export const findLooks = (query: string): Look[] => LOOKS.filter((l) => matches(
 export const findOwnLooks = (query: string, own: Asset[]): Asset[] => own.filter((a) => matches(query, a.name, 'look cube lut own'));
 export const findEffects = (query: string): EffectDef[] => EFFECTS.filter((e) => matches(query, e.name, e.about, e.group, 'effect'));
 export const findMoves = (query: string, slot: Slot): MotionPreset[] => MOTIONS.filter((m) => m.kind === KINDS[slot] && matches(query, m.name, m.about, SLOTS.find((s) => s.value === slot)!.title, 'motion animation'));
+/** What has to be selected before a move can be used. */
+export const missing = (move: MotionPreset, clips: Clip[]): string | false => !!move.needs && !(clips.length > 0 && clips.every((c) => moveFits(move, c))) && `Select a ${move.needs === 'letters' ? 'title' : 'mark drawn by hand'} to use it.`;
 export const findsAnything = (query: string, own: Asset[]): boolean => [findLooks(query), findOwnLooks(query, own), findEffects(query), ...SLOTS.map((s) => findMoves(query, s.value))].some((found) => found.length > 0);

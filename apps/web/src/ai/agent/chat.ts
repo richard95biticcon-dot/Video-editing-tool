@@ -7,6 +7,7 @@
 import type { BetaContentBlockParam, BetaImageBlockParam, BetaMessage, BetaMessageParam, BetaTextBlockParam, BetaToolResultBlockParam, BetaToolUnion, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import { commandDef } from '@cutroom/core';
 import { create } from 'zustand';
+import { forgetWords, teach } from '../../brandkit/lessons';
 import { api, ApiFailure } from '../../lib/api';
 import { toBase64 } from '../../lib/base64';
 import { useApp } from '../../state/app';
@@ -14,9 +15,9 @@ import { getProject, getSequence, runByName, undoGroup, useProjectStore } from '
 import { useView } from '../../state/view';
 import { streamClaude } from '../claude';
 import type { PriceLine } from '../generate';
-import { editorBlock, readsAll, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
+import { clientBlock, editorBlock, readsAll, rulesNews, seeNow, systemPrompt, timelineNews, type Seen } from './prompt';
 import { describeFile } from './reading';
-import { inSentences, planFirst, short, type Hands, type Plan } from './tool';
+import { inSentences, planFirst, short, type Hands, type Plan, type Suggestion } from './tool';
 import { call, titleOf, toolbox } from './toolbox';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -31,6 +32,8 @@ export type Item = { id: number } & (
   | { type: 'price'; title: string; lines: PriceLine[]; answer: 'open' | 'yes' | 'no' }
   /** `changed`: the person wrote what should be different instead of agreeing. */
   | { type: 'plan'; plan: Plan; answer: 'open' | 'yes' | 'no' | 'changed' }
+  /** Whether the brand should remember this. Nobody waits for the answer. */
+  | ({ type: 'lesson'; answer: 'open' | 'yes' | 'no' } & Suggestion)
   | { type: 'trouble'; code: string; message: string; hint?: string }
   /** It has worked for a long time and waits for a go. */
   | { type: 'pause' }
@@ -41,6 +44,8 @@ type Fields<T> = T extends Item ? Omit<T, 'id'> : never;
 
 interface Chat {
   projectId: string | null;
+  /** For whom the project is. What was said about one client is not there any more once it belongs to another. */
+  clientId: string | null;
   startedAt: number;
   items: Item[];
   busy: boolean;
@@ -49,7 +54,7 @@ interface Chat {
   cost: number;
 }
 
-export const useChat = create<Chat>(() => ({ projectId: null, startedAt: 0, items: [], busy: false, doing: null, cost: 0 }));
+export const useChat = create<Chat>(() => ({ projectId: null, clientId: null, startedAt: 0, items: [], busy: false, doing: null, cost: 0 }));
 const get = useChat.getState;
 const set = useChat.setState;
 
@@ -59,7 +64,7 @@ function add(item: Fields<Item>): number {
   set((s) => ({ items: [...s.items, { ...item, id } as Item] }));
   return id;
 }
-const change = (id: number, fields: Partial<Fields<Extract<Item, { type: 'step' }>>> | { text: string } | { waiting: boolean } | { answer: 'yes' | 'no' | 'changed' }): void =>
+const change = (id: number, fields: Partial<Fields<Extract<Item, { type: 'step' }>>> | { text: string } | { waiting: boolean } | { answer: 'yes' | 'no' | 'changed'; rule?: string }): void =>
   set((s) => ({ items: s.items.map((item) => (item.id === id ? ({ ...item, ...fields } as Item) : item)) }));
 const remove = (ids: Iterable<number>): void => {
   const gone = new Set(ids);
@@ -69,10 +74,10 @@ const remove = (ids: Iterable<number>): void => {
 // ---------------------------------------------------------------------------------------------------------------------
 // Kept on this computer
 
-const keyOf = (projectId: string) => `cutroom.chat.${projectId}`;
+const keyOf = (projectId: string, clientId: string | null) => `cutroom.chat.${projectId}${clientId ? `.${clientId}` : ''}`;
 
 function keep(): void {
-  const { projectId, items, startedAt } = get();
+  const { projectId, clientId, items, startedAt } = get();
   if (!projectId) return;
   const lines = items.slice(-160).map((item) => {
     if (item.type === 'step') {
@@ -82,16 +87,16 @@ function keep(): void {
     return (item.type === 'price' || item.type === 'plan') && item.answer === 'open' ? { ...item, answer: 'no' } : item;
   });
   try {
-    if (lines.length) localStorage.setItem(keyOf(projectId), JSON.stringify({ startedAt, items: lines }));
-    else localStorage.removeItem(keyOf(projectId));
+    if (lines.length) localStorage.setItem(keyOf(projectId, clientId), JSON.stringify({ startedAt, items: lines }));
+    else localStorage.removeItem(keyOf(projectId, clientId));
   } catch {
     // Storage is full or switched off. The chat still works, it is only not there next time.
   }
 }
 
-function load(projectId: string): Pick<Chat, 'items' | 'startedAt'> {
+function load(projectId: string, clientId: string | null): Pick<Chat, 'items' | 'startedAt'> {
   try {
-    const saved = JSON.parse(localStorage.getItem(keyOf(projectId)) ?? '') as Pick<Chat, 'items' | 'startedAt'>;
+    const saved = JSON.parse(localStorage.getItem(keyOf(projectId, clientId)) ?? '') as Pick<Chat, 'items' | 'startedAt'>;
     nextId = Math.max(nextId, ...saved.items.map((item) => item.id + 1));
     return saved;
   } catch {
@@ -105,6 +110,7 @@ function earlier(items: Item[]): string {
     if (item.type === 'person') return [`Person: ${item.text}`];
     if (item.type === 'text') return [`You: ${item.text}`];
     if (item.type === 'plan') return [`(Your plan, ${item.answer === 'yes' ? 'agreed' : 'not agreed'}: ${item.plan.title}. ${item.plan.steps.join(' ')})`];
+    if (item.type === 'lesson') return [`(You asked whether to remember "${item.rule}" for the brand. ${{ open: 'Not answered yet.', yes: 'They said yes.', no: 'They said no.' }[item.answer]})`];
     return item.type === 'step' && item.state === 'ok' ? [`(You did: ${item.title})`] : [];
   });
   const text = lines.join('\n');
@@ -120,6 +126,8 @@ interface Mind {
   messages: BetaMessageParam[];
   /** The timeline as Claude last saw it. */
   seen: Seen | null;
+  /** The rules of the brand as it was last told. */
+  rules: string;
   /** Size of all pictures so far; there is a limit to one request. */
   bytes: number;
   stopped: boolean;
@@ -138,12 +146,14 @@ const words = ({ text, assetIds }: Message): string => [text, assetIds.length ? 
 function tell(messages: Message[], before: Item[]): void {
   const first = !mind;
   const { kind } = getProject();
-  mind ??= { system: systemPrompt(kind), tools: toolbox(kind), messages: [], seen: null, bytes: 0, stopped: false };
+  mind ??= { system: systemPrompt(kind), tools: toolbox(kind), messages: [], seen: null, rules: '', bytes: 0, stopped: false };
   const { seen, text: timeline } = timelineNews(mind.seen);
   const context = editorBlock({ timeline, stopped: mind.stopped, planFirst: useView.getState().planFirst });
+  const { rules, text: news } = rulesNews(mind.rules);
   mind.seen = seen;
+  mind.rules = rules;
   mind.stopped = false;
-  const parts = [context, first ? earlier(before) : '', ...messages.map(words)].filter(Boolean);
+  const parts = [mind.messages.length ? '' : clientBlock(), news, context, first ? earlier(before) : '', ...messages.map(words)].filter(Boolean);
   mind.messages.push({ role: 'user', content: parts.map((text): BetaTextBlockParam => ({ type: 'text', text })) });
 }
 
@@ -160,6 +170,19 @@ let queue: (Message & { itemId: number })[] = [];
 const prices = new Map<number, (yes: boolean) => void>();
 
 export const answerPrice = (id: number, yes: boolean): void => prices.get(id)?.(yes);
+
+const typed = (): string[] => get().items.flatMap((item) => (item.type === 'person' ? [item.text] : []));
+const lessons = () => get().items.filter((item) => item.type === 'lesson');
+
+/** The person decides whether the brand remembers it, and may change the words. With null they do not want it, or not any more. */
+export async function answerLesson(id: number, rule: string | null): Promise<void> {
+  const item = lessons().find((l) => l.id === id);
+  if (!item) return;
+  if (rule !== null) await teach(rule, item.instead);
+  else if (item.answer === 'yes') await forgetWords(item.rule);
+  change(id, rule === null ? { answer: 'no' } : { answer: 'yes', rule: rule.trim() });
+  keep();
+}
 
 /** The plan that waits for an answer. */
 let plan: ((yes: boolean, wish?: string) => void) | null = null;
@@ -221,7 +244,7 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
   const mine = (stop = new AbortController());
   const { signal } = mine;
   const group = `ai${Date.now()}`;
-  const how = { actor: 'ai' as const, group, groupTitle: short(messages[0]?.text ?? 'Copilot', 60), strict: true };
+  const how = { actor: 'ai' as const, by: 'Copilot', group, groupTitle: short(messages[0]?.text ?? 'Copilot', 60), strict: true };
   set({ busy: true, doing: 'Thinking' });
   let held = useView.getState().planFirst;
   const hands: Hands = {
@@ -238,6 +261,7 @@ async function work(messages: Message[], before: Item[]): Promise<void> {
       return answer;
     },
     startOver: () => undoGroup(group),
+    memory: { typed, asked: lessons, ask: (suggestion) => void add({ type: 'lesson', ...suggestion, answer: 'open' }) },
   };
   try {
     if (messages.length) tell(messages, before);
@@ -390,7 +414,11 @@ async function listen(signal: AbortSignal): Promise<{ message: BetaMessage; step
   if (message.stop_reason === 'refusal' || message.stop_reason === 'model_context_window_exceeded') {
     remove(shown);
     // Asking the same thing again would end the same way, so the request does not stay in the conversation.
-    if (messages.at(-1)?.role === 'user' && !hasResults(messages.at(-1)!)) messages.pop();
+    if (messages.at(-1)?.role === 'user' && !hasResults(messages.at(-1)!)) {
+      messages.pop();
+      // Whatever it said about the timeline and the brand is gone with it.
+      Object.assign(mind!, { seen: null, rules: '' });
+    }
     throw message.stop_reason === 'refusal'
       ? new ApiFailure('refused', 'Claude declined to help with this.', 'Word it differently, or leave out the part it may be about.', 200)
       : new ApiFailure('too_long', 'This chat has become too long to go on.', 'Start a new one. Your project stays as it is.', 200);
@@ -474,15 +502,19 @@ async function countCost(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// One chat per project
+// One chat per project and client
 
-function follow(projectId: string | null): void {
-  if (projectId === get().projectId) return;
+function follow(projectId: string | null, clientId: string | null): void {
+  if (projectId === get().projectId && clientId === get().clientId) return;
   letGo();
   keep();
-  set({ projectId, busy: false, doing: null, cost: 0, ...(projectId ? load(projectId) : { items: [], startedAt: 0 }) });
+  set({ projectId, clientId, busy: false, doing: null, cost: 0, ...(projectId ? load(projectId, clientId) : { items: [], startedAt: 0 }) });
   if (projectId && get().items.length) void countCost();
 }
 
-useProjectStore.subscribe((s) => follow(s.project?.id ?? null));
-follow(useProjectStore.getState().project?.id ?? null);
+const followNow = (): void => {
+  const { project, client } = useProjectStore.getState();
+  follow(project?.id ?? null, client?.id ?? null);
+};
+useProjectStore.subscribe(followNow);
+followNow();

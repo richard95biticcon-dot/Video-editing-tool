@@ -16,6 +16,7 @@ import { KIND_NAMES, assetOf } from './clips';
 import { ChoiceRow, SliderRow, plain } from './fields';
 import { MakeForm, Making, type Words } from './MakeForm';
 import css from './making.module.css';
+import { hasNext, NextShot } from './NextShot';
 import { QuickJob } from './QuickJob';
 import { follow, swapIn, swapSound, useStartedJob, whenMade } from './remake';
 import { aimAt, bareName, requestAgain, shapeLike } from './requests';
@@ -67,7 +68,7 @@ const TASKS: Task[] = [
   },
   {
     id: 'stretch', title: 'Make the bad seconds again', short: 'new shots for bad seconds', words: 'regenerate only part of a clip fix repair glitch artifact morph hand face wrong redo inpaint in between end frame', action: 'Make them again', suffix: 'mended',
-    about: 'The good pictures before and after them stay. A new shot goes from the one to the other and lies exactly over the bad part.',
+    about: 'A new shot goes from the last good picture to the next good one, and lies exactly over the bad part.',
     does: { video: 'image-to-video' },
   },
   {
@@ -114,11 +115,13 @@ export function AiSection({ clips }: { clips: Clip[] }) {
   }) : [];
   const locked = fitting.filter((f) => !f.ready);
   const filmed = clips.every((c) => c.kind === 'video' && c.assetId);
+  const films = models?.some((m) => m.capability === 'image-to-video' && m.available);
   return (
     <Section id="ai" title="Do it with AI" words="generate copilot" ai summary={asset?.ai ? 'Made with AI' : undefined}>
       <Ask clips={clips} />
       {clip && asset?.ai && <Origin key={clip.id} clip={clip} asset={asset} />}
       {clip && asset && fitting.map(({ task, capability, ready }) => ready && (task.id === 'stretch' ? <BadSeconds key={`${clip.id} ${task.id}`} task={task} clip={clip} asset={asset} /> : <TaskGroup key={`${clip.id} ${task.id}`} task={task} capability={capability} clip={clip} asset={asset} />))}
+      {clip && hasNext(clip) && films && <NextShot key={`${clip.id} next`} clip={clip} />}
       {filmed && <Follow clips={clips} />}
       {locked.length > 0 && (
         <Part words={`key ${locked.map(({ task }) => `${task.title} ${task.words}`).join(' ')}`}>

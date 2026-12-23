@@ -58,11 +58,15 @@ export interface Edge {
   to: number;
   /** Equal power, for a blend long enough to hear. The hairline fades at cuts keep the sum of both sides at one instead. */
   slow: boolean;
+  /** How much both sides of a slow blend are the same wave, 0 to 1. Those add up to more than two different sounds do. */
+  same?: number;
 }
 
-function progress({ from, to, slow }: Edge, n: number): number {
+function progress({ from, to, slow, same = 0 }: Edge, n: number): number {
   const x = Math.min(1, Math.max(0, (n - from) / (to - from)));
-  return slow ? Math.sin((x * Math.PI) / 2) : x * x * (3 - 2 * x);
+  if (!slow) return x * x * (3 - 2 * x);
+  const [rise, fall] = [Math.sin((x * Math.PI) / 2), Math.cos((x * Math.PI) / 2)];
+  return rise / Math.sqrt(1 + 2 * same * rise * fall);
 }
 
 const falling = (edge: Edge, n: number): number => progress({ ...edge, from: -edge.to, to: -edge.from }, -n);
@@ -103,9 +107,16 @@ class Excerpt implements Sound {
 const RUN_UP = 24;
 const RUN_UP_HUM = 140;
 /** Settings that need the sound to be made anew. The others are applied on top of it. */
-const TONE = ['channels', 'eqLow', 'eqMid', 'eqHigh', 'highpass', 'compress', 'deEss', 'deHum', 'humHz', 'deReverb'] as const;
+const TONE = ['channels', 'eqLow', 'eqMid', 'eqHigh', 'highpass', 'compress', 'deEss', 'deHum', 'humHz', 'deReverb', 'deNoise'] as const;
 /** Slower than this, sound is a hum of repeated scraps, so it fades out towards a freeze. */
 const SLOWEST = 0.04;
+
+/** What was measured in the whole recording, as far as anybody did. */
+export interface Measured {
+  loudness: number | undefined;
+  /** Its steady noise, `VoiceSound.noise`. */
+  noise: readonly number[] | undefined;
+}
 
 export class Voice {
   /** Samples on the timeline between which it can be heard. */
@@ -129,8 +140,7 @@ export class Voice {
     private clip: Clip,
     readonly source: Sound,
     private readonly fps: number,
-    /** Loudness of the whole recording, when it has been measured. */
-    readonly loudness: number | undefined,
+    readonly measured: Measured,
   ) {
     const { sourceIn, reversed, speed, ramp, audio } = clip;
     this.version = source.version;
@@ -140,16 +150,19 @@ export class Voice {
     // Projects made before the settings existed do not have them.
     const part = (of: Sound) => new Excerpt(of, Math.round((sourceIn + (reversed ? sourceSpan(clip, fps) : 0)) * RATE), reversed, audio.channels ?? 'stereo');
     this.excerpt = part(source);
-    const played = audio.deReverb ? part(new Drier(source, audio.deReverb)) : this.excerpt;
+    const { deReverb = 0, deNoise = 0 } = audio;
+    const { loudness, noise } = measured;
+    const hiss = deNoise && noise?.length ? { noise, amount: deNoise } : undefined;
+    const played = deReverb || hiss ? part(new Drier(source, deReverb, hiss)) : this.excerpt;
     this.sound = speed === 1 && !ramp?.length ? played : new (clip.preservePitch ? Stretched : Resampled)(played, this.travel);
     this.tone = toneChain(audio, loudness);
   }
 
   /** True when `clip` only differs in things that `set` can change. */
-  fits(clip: Clip, source: Sound, fps: number, loudness: number | undefined): boolean {
+  fits(clip: Clip, source: Sound, fps: number, { loudness, noise }: Measured): boolean {
     const a = this.clip;
     const same = (['start', 'duration', 'sourceIn', 'speed', 'reversed', 'ramp', 'preservePitch'] as const).every((k) => a[k] === clip[k]);
-    return same && source === this.source && source.version === this.version && fps === this.fps && loudness === this.loudness && TONE.every((k) => a.audio[k] === clip.audio[k]);
+    return same && source === this.source && source.version === this.version && fps === this.fps && loudness === this.measured.loudness && noise === this.measured.noise && TONE.every((k) => a.audio[k] === clip.audio[k]);
   }
 
   set(clip: Clip, edgeIn: Edge, edgeOut: Edge): void {

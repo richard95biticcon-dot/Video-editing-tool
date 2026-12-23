@@ -1,6 +1,7 @@
 .picker,
 .voice {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 10px;
   min-width: 0;
@@ -71,6 +72,97 @@
 .current small,
 .take small {
   color: var(--text-3);
+}
+
+.find {
+  display: inline-flex;
+}
+/* The tip says why it is switched off, and a disabled button hears no mouse. */
+.find > button:disabled {
+  pointer-events: none;
+}
+.takes {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.takes h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 550;
+}
+.takes h3 small {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.takes ul {
+  display: grid;
+  gap: 4px;
+  max-height: 232px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.takes li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-right: 6px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.takes li:hover {
+  background: var(--bg-3);
+}
+.takes li[data-on] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.takes li > button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px;
+  text-align: left;
+}
+.takes li > button:first-child > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.takes b,
+.takes li small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.takes b {
+  font-weight: 550;
+}
+.takes q,
+.takes li small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.takes q {
+  color: var(--text-2);
+}
+.takes li small {
+  color: var(--text-3);
+}
+.takeThumb {
+  flex: none;
+  width: 30px;
+  height: 40px;
 }
 
 .making {

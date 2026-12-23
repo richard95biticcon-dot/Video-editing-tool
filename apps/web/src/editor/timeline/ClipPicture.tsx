@@ -1,4 +1,4 @@
-import { SILENCE_DB, exactFps, sourceTimeAt, type Asset, type Clip } from '@cutroom/core';
+import { SILENCE_DB, exactFps, momentIn, sourceTimeAt, type Asset, type Clip } from '@cutroom/core';
 import { memo, useEffect, useRef } from 'react';
 import { usePeaks, useSheet } from '../../lib/media';
 
@@ -39,7 +39,7 @@ export const ClipPicture = memo(function ClipPicture({ clip, asset, fps, ppf, he
       const cell = asset.thumbs ?? { cols: 1, rows: 1, count: 1, interval: Infinity, width: image.width, height: image.height };
       const w = Math.max(12, (cell.width / cell.height) * h);
       for (let i = Math.floor(from / w); i * w < to; i++) {
-        const time = asset.thumbs ? sourceTimeAt(clip, Math.min(clip.duration - 1, (i * w) / ppf), fps) : 0;
+        const time = asset.thumbs ? momentIn(asset, sourceTimeAt(clip, Math.min(clip.duration - 1, (i * w) / ppf), fps)) : 0;
         const index = Math.min(cell.count - 1, Math.max(0, Math.round(time / cell.interval) || 0));
         c.drawImage(image, (index % cell.cols) * cell.width, Math.floor(index / cell.cols) * cell.height, cell.width, cell.height, i * w - from, 0, w, h);
       }

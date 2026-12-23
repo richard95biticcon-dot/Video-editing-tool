@@ -1,4 +1,4 @@
-import type { Asset, Job } from '@cutroom/core';
+import { languageName, type Asset, type Job } from '@cutroom/core';
 import { Captions, Check, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ensureTranscripts } from '../../ai/actions';
@@ -11,7 +11,7 @@ import { showError, toast, useApp } from '../../state/app';
 import { endCoalescing, fetchTranscript, run, useProject, useProjectStore } from '../../state/project';
 import { cancelJob } from '../../state/tasks';
 import { Button, Chips, Field, Input, Popover, Progress, Row, Select, Spinner, Tag, TextArea } from '../../ui';
-import { languageName, LANGUAGES } from './languages';
+import { LANGUAGES } from './languages';
 import { pauseStage, playStage } from './playback';
 import css from './source.module.css';
 

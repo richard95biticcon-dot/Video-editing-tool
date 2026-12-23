@@ -11,6 +11,7 @@ import { BezierPlot, EasingPicker } from './Easing';
 import { HeadBar, Name, type Finding } from './Head';
 import css from './inspector.module.css';
 import { MARKER_KINDS, PLAIN_KINDS, type PlainKind } from './marks';
+import { StandsStill } from './NextShot';
 import { NoteHead, NotePanel } from './Notes';
 import { ParamRow } from './Param';
 import { Part, Section } from './section';
@@ -44,7 +45,7 @@ export function CutHead({ clipId, where, ...finding }: { clipId: string; where: 
   };
   return (
     <HeadBar
-      {...finding} picture={<ArrowRightLeft size={16} />} title={<strong>{transitionDef(transition.type)?.name ?? 'Transition'}</strong>}
+      {...finding} picture={<ArrowRightLeft size={16} />} title={<strong>{clip.kind === 'audio' ? 'Blend' : (transitionDef(transition.type)?.name ?? 'Transition')}</strong>}
       meta={<span title={before ? `${before.name} to ${clip.name}` : undefined}>{before ? `${before.name} to ${clip.name}` : where === 'start' ? `Start of ${clip.name}` : `End of ${clip.name}`}</span>}
     >
       <Button size="sm" variant="ghost" onClick={watch}>Play it</Button>
@@ -66,19 +67,22 @@ export function CutPanel({ clipId, where }: { clipId: string; where: Where }) {
   const edit = (fields: Partial<CommandInput<'set_transition'>>) => ({ name: 'set_transition' as const, input: { clipIds: [clipId], type, where, ...fields } });
   const change = (key: string, fields: Partial<CommandInput<'set_transition'>>) => liveEdit(`transition ${clipId} ${where} ${key}`, [edit(fields)]);
   const everywhere = () => run('set_transition', { trackId: trackId!, type, seconds: duration / fps, align, ease: curve, params });
+  // One sound goes over into the next. There is no other way, and no curve to choose.
+  const sound = clip.kind === 'audio';
   return (
-    <Section id="cut" title="Transition" words="dissolve wipe cut" open>
-      <SelectRow label="Type" words="kind effect" options={KINDS} property={plain<string>(type, (next) => runEdits('Transition', [edit({ type: next as Transition['type'] })]), settled)} />
+    <Section id="cut" title={sound ? 'Blend' : 'Transition'} words="dissolve wipe cut crossfade" open>
+      {!sound && <SelectRow label="Type" words="kind effect" options={KINDS} property={plain<string>(type, (next) => runEdits('Transition', [edit({ type: next as Transition['type'] })]), settled)} />}
       <SliderRow label="Length" words="duration seconds" min={0.05} max={2} limits={[0.03, 5]} step={0.05} digits={2} unit="s" neutral={def?.seconds} property={plain<number>(duration / fps, (seconds) => change('length', { seconds }))} />
       {before && <ChoiceRow label="Place" words="align cut centre start end" options={PLACES} property={plain<Transition['align']>(align, (next) => runEdits('Transition', [edit({ align: next })]), settled)} />}
       {def?.params.map((param) => <ParamRow key={param.key} param={param} from={{ property: plain<Value>(params[param.key] ?? param.default, (value) => change(param.key, { params: { [param.key]: value as string | number | boolean } })) }} />)}
-      <CutSoundRow at={[cutAt(clip, where)]} />
-      <Part words="easing curve speed ease" className={css.slot}>
+      {!sound && before && <StandsStill clip={clip} />}
+      {!sound && <CutSoundRow at={[cutAt(clip, where)]} />}
+      {!sound && <Part words="easing curve speed ease" className={css.slot}>
         <EasingPicker label="How it runs" value={curve} onChange={(ease) => runEdits('Easing', [edit({ ease })])} />
         {typeof curve !== 'string' && <BezierPlot value={curve} write={(ease) => [edit({ ease })]} />}
-      </Part>
+      </Part>}
       <Part words="use on every cut all">
-        <div className={css.actions}><Button size="sm" title="Puts the same transition on every place of this track where two clips touch" onClick={everywhere}>Use on every cut of this track</Button></div>
+        <div className={css.actions}><Button size="sm" title={`Puts the same ${sound ? 'blend' : 'transition'} on every place of this track where two clips touch`} onClick={everywhere}>Use on every cut of this track</Button></div>
       </Part>
     </Section>
   );

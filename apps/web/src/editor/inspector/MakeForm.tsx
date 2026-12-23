@@ -6,6 +6,7 @@ import { fittingSettings } from '../../ai/fitting';
 import type { Made, MakeOptions, MakeRequest } from '../../ai/generate';
 import { MakeButton, ModelSelect, ModelSettings, NeedsKey, useModel, type Settings } from '../../kit';
 import { showError } from '../../state/app';
+import { perProject } from '../../state/perProject';
 import { cancelJob } from '../../state/tasks';
 import { Button, Progress, Row, TextArea } from '../../ui';
 import css from './making.module.css';
@@ -24,8 +25,9 @@ interface Draft {
 }
 const EMPTY: Draft = { modelId: null, prompt: '', values: {} };
 
-/** Kept while the app is open, so that the next clip can get the same treatment. */
+/** Kept while the project is open, so that the next clip can get the same treatment. */
 const useDrafts = create<Record<string, Draft>>(() => ({}));
+perProject(useDrafts);
 
 export interface Words {
   label: string;

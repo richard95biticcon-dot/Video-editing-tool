@@ -1,7 +1,10 @@
 /** Tools between Claude and the person: a plan to agree on, showing something, switching screens, taking everything back. */
 import { findClip, secondsToFrames } from '@cutroom/core';
 import { z } from 'zod';
+import { READY } from '../../editor/layouts/ready';
+import { chooseLayout, layoutCalled, useLayouts } from '../../editor/layouts/store';
 import { showSource } from '../../editor/sourceLink';
+import { closeStills, openStills } from '../../editor/stills/store';
 import { ApiFailure } from '../../lib/api';
 import { go, projectPath } from '../../lib/router';
 import { getProject, getSequence, run, select } from '../../state/project';
@@ -28,22 +31,28 @@ export const aroundTools = [
 
   tool({
     name: 'show',
-    description: 'Shows the person something in the app: moves the playhead, selects clips, opens a sequence, points out a file in the library, or switches between the timeline (edit) and the studios (ads, clips). Changes nothing in the video.',
+    description: 'Shows the person something in the app: moves the playhead, selects clips, opens a sequence, points out a file in the library, lays a still over the preview, arranges the panels, or switches between the timeline (edit) and the studios (ads, clips). Changes nothing in the video.',
     input: z.object({
       sequenceId: id.optional(),
       at: z.number().min(0).optional().describe('Seconds on the timeline.'),
       clipIds: z.array(id).max(50).optional(),
       assetId: id.optional(),
       sourceAt: z.number().min(0).optional().describe('With assetId: opens the file in the source viewer at this second of the file, for "show me the original of this shot" or "where in the recording is that".'),
+      stillId: id.nullable().optional().describe('A reference still or another picture of the library: lays it over the left half of the preview with a line to drag, so that the person can compare it with the frame at the playhead as it is now. null takes it away.'),
       screen: z.enum(['edit', 'ads', 'clips']).optional(),
+      layout: z.string().max(60).optional().describe('Arranges the panels of the editor: cut, words, colour, sound or review, or the name of a layout the person saved. Only when they ask for it.'),
     }),
-    title: ({ screen, clipIds, assetId }) => (assetId ? 'Pointing out a file' : clipIds?.length ? 'Selecting clips' : screen ? 'Switching screens' : 'Moving to the right place'),
-    run({ sequenceId, at, clipIds, assetId, sourceAt, screen }) {
+    title: ({ screen, clipIds, assetId, stillId, layout }) => (stillId ? 'Laying a still over the preview' : assetId ? 'Pointing out a file' : clipIds?.length ? 'Selecting clips' : layout ? 'Arranging the panels' : screen ? 'Switching screens' : 'Moving to the right place'),
+    run({ sequenceId, at, clipIds, assetId, sourceAt, stillId, screen, layout }) {
+      const arranged = layout && layoutCalled(layout);
+      if (layout && !arranged) throw new ApiFailure('not_found', `There is no layout "${layout}".`, `There is: ${[...READY.map((l) => l.id), ...useLayouts.getState().own.map((l) => l.name)].join(', ')}.`, 404);
+      if (stillId && getProject().assets[stillId]?.kind !== 'image') throw new ApiFailure('not_found', `There is no picture "${stillId}" in the library.`, 'keep_still makes one of a frame, and get_library lists those that are there.', 404);
       if (sequenceId && sequenceId !== getSequence().id) run('activate_sequence', { sequenceId }, { actor: 'ai', strict: true });
       const seq = getSequence();
       const missing = clipIds?.find((clipId) => !findClip(seq, clipId));
       if (missing) throw new ApiFailure('not_found', `There is no clip "${missing}" on the open sequence.`, undefined, 404);
-      if (screen) go(projectPath(getProject().id, screen));
+      if (screen || arranged) go(projectPath(getProject().id, screen ?? 'edit'));
+      if (arranged) chooseLayout(arranged);
       if (clipIds) select(clipIds);
       if (at !== undefined) seek(secondsToFrames(at, seq.fps));
       else if (clipIds?.length) seek(findClip(seq, clipIds[0]!)!.clip.start);
@@ -55,6 +64,11 @@ export const aroundTools = [
           go(projectPath(getProject().id, 'edit'));
           showSource(assetId, Math.min(sourceAt, asset.duration));
         }
+      }
+      if (stillId === null) closeStills();
+      else if (stillId) {
+        go(projectPath(getProject().id, 'edit'));
+        openStills(stillId);
       }
       return { text: 'Shown.', ...(clipIds ? { clipIds } : {}), ...(at === undefined ? {} : { at }) };
     },

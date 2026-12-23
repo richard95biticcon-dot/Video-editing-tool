@@ -4,6 +4,7 @@ import { create } from 'zustand';
 import { api, ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
+import { perProject } from '../../state/perProject';
 import { getProject, importAssets, run, runTogether } from '../../state/project';
 import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
 import { asLink, readPage } from './craft/page';
@@ -26,6 +27,7 @@ interface Reading {
 const nothing: Reading = { open: false, page: null, facts: [], people: [], pictures: [] };
 export const useReading = create<Reading>(() => nothing);
 export const closeReading = (): void => useReading.setState(nothing);
+perProject(useReading);
 
 /** More pictures than this in an ad's library are other products and banners. */
 const PICKED_FIRST = 4;

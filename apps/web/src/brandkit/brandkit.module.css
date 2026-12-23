@@ -222,3 +222,55 @@
     display: none;
   }
 }
+
+/* What it has learned */
+.lessons {
+  display: grid;
+  gap: 4px;
+}
+.lessons li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.lessons li p {
+  flex-basis: 100%;
+  color: var(--danger);
+}
+.lessons textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding-block: 6px;
+  resize: none;
+  field-sizing: content;
+}
+.lessons span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.teach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.teach p {
+  grid-column: 1 / -1;
+  color: var(--danger);
+}
+.kept {
+  color: var(--text-3);
+}
+.part h4 {
+  font-weight: 600;
+  color: var(--text-2);
+}
+.waiting {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-2);
+}

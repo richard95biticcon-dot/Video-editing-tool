@@ -3,6 +3,7 @@ import { allClips, clipEnd, sequenceDuration } from '@cutroom/core';
 import { canPaste, copiedClips, selectedIds, targets } from '../editor/actions';
 import { openPart } from '../editor/sourceLink';
 import { shownAt } from '../editor/where';
+import { whyNotAgain } from '../macros';
 import { getSequence, useProjectStore } from '../state/project';
 import { currentFrame } from '../state/transport';
 import { useView } from '../state/view';
@@ -30,11 +31,11 @@ const mark = (edge: 'inPoint' | 'outPoint', name: string): Need => () => getSequ
 
 const NEEDS: Record<string, Need> = {
   'edit.split': inside, 'edit.split-all': inside, 'edit.trim-start': inside, 'edit.trim-end': inside, 'edit.freeze': inside,
-  'edit.extend': footage, 'edit.transition': footage, 'edit.select-all': footage, 'edit.select-on': footage, 'edit.clips': footage, 'edit.zoom-fit': footage,
+  'edit.extend': footage, 'edit.trim': footage, 'edit.transition': footage, 'edit.select-all': footage, 'edit.select-on': footage, 'edit.clips': footage, 'edit.zoom-fit': footage, 'edit.still': footage,
   'edit.delete': anything, 'edit.ripple-delete': anything, 'edit.select-none': anything,
   'edit.copy': chosen, 'edit.cut': chosen, 'edit.duplicate': chosen, 'edit.nudge-back': chosen, 'edit.nudge-on': chosen, 'edit.nudge-back-ten': chosen, 'edit.nudge-on-ten': chosen,
   'edit.slip-back': chosen, 'edit.slip-on': chosen, 'edit.enable': here, 'edit.mute': here, 'edit.detach': here, 'edit.mark-clip': here,
-  'edit.paste': copied, 'edit.paste-insert': copied,
+  'edit.paste': copied, 'edit.paste-insert': copied, 'edit.again': () => whyNotAgain() ?? false,
   'edit.paste-look': () => (copiedClips().length !== 1 && 'Copy one clip first, whose look the others should get.') || chosen(),
   'edit.match': () => footage() || (!shownAt(getSequence(), currentFrame(), selectedIds()) && 'Put the playhead on a shot, a picture or a sound first.'),
   'edit.mark-clear': () => Boolean(mark('inPoint', 'in')() && mark('outPoint', 'out')()) && 'Neither is set.',

@@ -2,6 +2,7 @@
 import { effectDef, motionPreset, type Clip, type CommandInput } from '@cutroom/core';
 import { run, runTogether, select } from '../../../state/project';
 import { openSection } from '../../inspector/section';
+import { addEffect } from '../../preview/place';
 import { nothingChosen, spot } from '../subject';
 import type { Slot } from './scenes';
 
@@ -17,10 +18,10 @@ export function applyLook(clips: Clip[], id: string | null): void {
 const carries = (type: string) => (clip: Clip): boolean => clip.effects.some((e) => e.type === type);
 export const hasEffect = (clips: Clip[], type: string): boolean => all(clips, carries(type));
 export function applyEffect(clips: Clip[], type: string): void {
-  if (!clips.length) nothingChosen();
-  else if (hasEffect(clips, type)) run('remove_effects', { clipIds: idsOf(clips), type });
+  if (!clips.length) return nothingChosen();
+  if (hasEffect(clips, type)) return void run('remove_effects', { clipIds: idsOf(clips), type });
   // Clips that carry it already keep theirs, with its settings.
-  else if (run('add_effect', { clipIds: idsOf(clips.filter((c) => !carries(type)(c))), type })) openSection('effects');
+  addEffect(idsOf(clips.filter((c) => !carries(type)(c))), type);
 }
 
 /** On an adjustment layer, so that everything below it changes: for the marked range, or from the playhead on. */

@@ -77,6 +77,16 @@ describe('what the server is asked for', () => {
     expect(request(f, { format: 'gif', every: 3 })).not.toHaveProperty('subtitles');
   });
 
+  it('the cover beside a video, unless its moment was cut out', () => {
+    const f = film();
+    expect(request(f)).not.toHaveProperty('cover');
+    f.run('set_cover', { at: 3, title: 'Look' });
+    expect(request(f, { range: 'marked', fps: 60, captions: 'none' }).cover).toBe(true);
+    for (const format of ['gif', 'mp3', 'jpg'] as const) expect(request(f, { format })).not.toHaveProperty('cover');
+    f.run('delete_ranges', { ranges: [{ start: 2, end: 4 }] });
+    expect(request(f)).not.toHaveProperty('cover');
+  });
+
   it('a note about AI only when AI made something, and only where the file has a place for it', () => {
     const made = (provider: string, capability: string, sourceAssetIds: string[] = []) => ({ ai: { provider, model: 'm', capability, sourceAssetIds } });
     const note = (f: Film, extra: Partial<ExportSettings> = {}) => request(f, extra).madeWithAi;

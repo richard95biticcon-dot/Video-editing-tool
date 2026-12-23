@@ -3,11 +3,13 @@ import { mkdir, readdir, rm } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { Analyzer } from './analysis';
+import { Clients } from './clients';
 import type { Config, SafeFetch, Services } from './contracts';
 import { Converter } from './convert';
 import { EventHub } from './events';
 import { Exporter } from './exporter';
 import { Ffmpeg } from './ffmpeg';
+import { Finder } from './finder';
 import { Importer } from './importer';
 import { Intake } from './intake';
 import { JobQueue } from './jobs';
@@ -32,6 +34,8 @@ export interface MediaServices extends Services {
   library: Library;
   projects: Projects;
   shelf: Shelf;
+  clients: Clients;
+  finder: Finder;
   packer: Packer;
   importer: Importer;
   intake: Intake;
@@ -63,6 +67,8 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const importer = new Importer(library, jobs, convert, pool, events);
   const projects = new Projects(paths, library, importer);
   const shelf = new Shelf(paths, library, projects, events);
+  const clients = new Clients(paths, projects, shelf, events);
+  const finder = new Finder(paths, clients);
   const packer = new Packer(paths, library, projects);
   const preparer = new Preparer(ffmpeg, pool);
   const media = new MediaService(library, projects, importer, preparer, ffmpeg, events, options.fetch ?? safeFetch);
@@ -79,7 +85,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   };
   let timer: NodeJS.Timeout | undefined;
   return {
-    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, packer, importer, intake, layers, analyzer, exporter, pages, convert, pool,
+    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, clients, finder, packer, importer, intake, layers, analyzer, exporter, pages, convert, pool,
     async open() {
       // Uploads and exports that were cut off when the server stopped.
       await rm(paths.opening, { recursive: true, force: true });

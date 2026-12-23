@@ -11,7 +11,7 @@ export interface ParamDef {
   min?: number;
   max?: number;
   step?: number;
-  unit?: '%' | 'px' | '°' | 'x' | 's';
+  unit?: '%' | 'px' | '°' | 'x' | 's' | 'stops';
   options?: { value: string; label: string }[];
 }
 
@@ -28,6 +28,14 @@ const num = (key: string, label: string, def: number, min: number, max: number, 
 });
 const color = (key: string, label: string, def: string): ParamDef => ({ key, label, type: 'color', default: def });
 
+/** Where in the picture an effect works: fractions of it, as it was filmed. Whatever follows something moves these. */
+const place = (softness: number): ParamDef[] => [
+  { key: 'shape', label: 'Shape', type: 'select', default: 'oval', options: [{ value: 'oval', label: 'Oval' }, { value: 'box', label: 'Box' }] },
+  num('softness', 'Soft edge', softness, 0, 1),
+  num('x', 'Centre X', 0.5, -0.5, 1.5, 0.001), num('y', 'Centre Y', 0.5, -0.5, 1.5, 0.001),
+  num('width', 'Width', 0.25, 0, 2, 0.001), num('height', 'Height', 0.25, 0, 2, 0.001), num('turn', 'Turn', 0, -3600, 3600, 0.1, '°'),
+];
+
 export const EFFECTS: EffectDef[] = [
   { id: 'blur', name: 'Gaussian blur', group: 'Blur', about: 'Even softening. Hides detail or pushes a background back.', params: [num('amount', 'Radius', 20, 0, 200, 1, 'px')] },
   { id: 'motion-blur', name: 'Directional blur', group: 'Blur', about: 'Streaks along one angle, as if the camera moved.', params: [num('amount', 'Length', 40, 0, 300, 1, 'px'), num('angle', 'Angle', 0, -180, 180, 1, '°')] },
@@ -38,15 +46,18 @@ export const EFFECTS: EffectDef[] = [
     id: 'spot', name: 'Hide a spot', group: 'Blur', about: 'Blurs, pixelates or covers one place of the picture, such as a face or a number plate. It can follow it.',
     params: [
       { key: 'style', label: 'With', type: 'select', default: 'blur', options: [{ value: 'blur', label: 'Blur' }, { value: 'pixels', label: 'Pixels' }, { value: 'solid', label: 'Colour' }] },
-      num('strength', 'Strength', 0.6, 0, 1),
-      { key: 'shape', label: 'Shape', type: 'select', default: 'oval', options: [{ value: 'oval', label: 'Oval' }, { value: 'box', label: 'Box' }] },
-      num('softness', 'Soft edge', 0.2, 0, 1),
-      num('x', 'Centre X', 0.5, -0.5, 1.5, 0.001), num('y', 'Centre Y', 0.5, -0.5, 1.5, 0.001),
-      num('width', 'Width', 0.25, 0, 2, 0.001), num('height', 'Height', 0.25, 0, 2, 0.001), num('turn', 'Turn', 0, -3600, 3600, 0.1, '°'),
-      color('color', 'Colour', '#101010'),
+      num('strength', 'Strength', 0.6, 0, 1), ...place(0.2), color('color', 'Colour', '#101010'),
     ],
   },
 
+  {
+    id: 'local-color', name: 'Correct one place', group: 'Light', about: 'Light and colour in one place of the picture, or everywhere but there: a face brighter, a sky deeper. It can follow what is there. Also called a power window.',
+    params: [
+      num('exposure', 'Exposure', 0, -3, 3, 0.01, 'stops'), num('contrast', 'Contrast', 0, -1, 1), num('highlights', 'Highlights', 0, -1, 1), num('shadows', 'Shadows', 0, -1, 1),
+      num('temperature', 'Temperature', 0, -1, 1), num('tint', 'Tint', 0, -1, 1), num('saturation', 'Saturation', 0, -1, 1),
+      { key: 'outside', label: 'Outside it', type: 'toggle', default: false }, ...place(0.5),
+    ],
+  },
   { id: 'glow', name: 'Glow', group: 'Light', about: 'Highlights bloom outward; dreamy, premium, night scenes.', params: [num('amount', 'Amount', 0.6, 0, 2), num('threshold', 'Threshold', 0.6, 0, 1), num('radius', 'Radius', 40, 2, 160, 1, 'px')] },
   { id: 'vignette', name: 'Vignette', group: 'Light', about: 'Darkens the edges to pull the eye to the centre.', params: [num('amount', 'Amount', 0.5, -1, 1), num('size', 'Size', 0.6, 0, 1), num('softness', 'Softness', 0.5, 0.01, 1)] },
   { id: 'light-leak', name: 'Light leak', group: 'Light', about: 'Drifting warm flare, like film exposed to light.', params: [num('amount', 'Amount', 0.6, 0, 1.5), num('hue', 'Hue', 24, 0, 360, 1, '°'), num('speed', 'Speed', 0.4, 0, 3)] },
@@ -78,6 +89,11 @@ export const EFFECTS: EffectDef[] = [
 ];
 
 export const effectDef = (id: string): EffectDef | undefined => EFFECTS.find((e) => e.id === id);
+
+/** Effects that work on one place of the picture, which can follow something in it. */
+export const PLACED: ReadonlySet<string> = new Set(EFFECTS.filter((e) => e.params.some((p) => p.key === 'turn')).map((e) => e.id));
+/** How far the softest edge of such a place reaches out of it, as a share of its shorter side. What is hidden needs a tight one. */
+export const SOFT_EDGE: Record<string, number> = { spot: 0.35, 'local-color': 1 };
 
 export function defaultParams(id: string): Record<string, number | string | boolean> {
   return Object.fromEntries((effectDef(id)?.params ?? []).map((p) => [p.key, p.default]));

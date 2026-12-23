@@ -1,9 +1,10 @@
 /** What each key action does. Which keys those are, and what they are called, is in keys/catalog.ts. */
 import { sequenceDuration } from '@cutroom/core';
 import type { Shortcut } from '../lib/shortcuts';
+import { doAgain, runNumber } from '../macros';
 import { startNote } from '../notes/store';
 import { toggleSearch } from '../search/store';
-import { openSettings, useApp } from '../state/app';
+import { openSettings, showError, useApp } from '../state/app';
 import { getSequence, redo, saveNow, select, undo } from '../state/project';
 import { currentFrame, jumpToEdit, pause, seek, setLoop, shuttle, step, togglePlay, useTransport } from '../state/transport';
 import { openExport, setView, useView } from '../state/view';
@@ -12,12 +13,30 @@ import {
   slip, split, toggleClosedUp, toggleEnabled, toggleMuted, trimToPlayhead, zoomToFit,
 } from './actions';
 import { findOnTimeline } from './goTo';
+import { chooseLayout, chooseOwn } from './layouts/store';
 import { matchBack, matchFrame } from './sourceLink';
+import { saveStill } from './preview/still';
+import { flipStill } from './stills/store';
 import { zoomTo } from './timeline/view';
+import { closeTrim, nextSide, openNearest, putHere, runOn, stepCut, trimBy, trimming, watchCut } from './trim/store';
 
 const flip = (key: 'snapping' | 'rippleTrim' | 'safeZones' | 'guides') => () => setView((s) => ({ [key]: !s[key] }));
 
 export const EDITOR_SHORTCUTS: Shortcut[] = [
+  // First, because while a cut is trimmed the keys of the player work on that cut.
+  { id: 'trim.back', run: () => trimBy(-1), when: trimming },
+  { id: 'trim.on', run: () => trimBy(1), when: trimming },
+  { id: 'trim.back-five', run: () => trimBy(-5), when: trimming },
+  { id: 'trim.on-five', run: () => trimBy(5), when: trimming },
+  { id: 'trim.run-back', run: () => runOn(-1), when: trimming },
+  { id: 'trim.here', run: putHere, when: trimming },
+  { id: 'trim.run-on', run: () => runOn(1), when: trimming },
+  { id: 'trim.around', run: watchCut, when: trimming },
+  { id: 'trim.side', run: nextSide, when: trimming },
+  { id: 'trim.cut-back', run: () => stepCut(-1), when: trimming },
+  { id: 'trim.cut-on', run: () => stepCut(1), when: trimming },
+  { id: 'trim.done', run: closeTrim, when: trimming },
+
   { id: 'edit.play', run: togglePlay },
   { id: 'edit.backwards', run: () => shuttle(-1) },
   { id: 'edit.pause', run: pause },
@@ -37,6 +56,7 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.trim-start', run: () => trimToPlayhead('start') },
   { id: 'edit.trim-end', run: () => trimToPlayhead('end') },
   { id: 'edit.extend', run: extendToPlayhead },
+  { id: 'edit.trim', run: openNearest },
   { id: 'edit.delete', run: () => remove(false) },
   { id: 'edit.ripple-delete', run: () => remove(true) },
   { id: 'edit.transition', run: () => addTransition() },
@@ -64,6 +84,17 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.mute', run: toggleMuted },
   { id: 'edit.detach', run: detachAudio },
 
+  { id: 'edit.again', run: doAgain },
+  { id: 'edit.macro-1', run: () => void runNumber(1) },
+  { id: 'edit.macro-2', run: () => void runNumber(2) },
+  { id: 'edit.macro-3', run: () => void runNumber(3) },
+  { id: 'edit.macro-4', run: () => void runNumber(4) },
+  { id: 'edit.macro-5', run: () => void runNumber(5) },
+  { id: 'edit.macro-6', run: () => void runNumber(6) },
+  { id: 'edit.macro-7', run: () => void runNumber(7) },
+  { id: 'edit.macro-8', run: () => void runNumber(8) },
+  { id: 'edit.macro-9', run: () => void runNumber(9) },
+
   { id: 'edit.tool-select', run: () => setView({ tool: 'select' }) },
   { id: 'edit.tool-blade', run: () => setView({ tool: 'blade' }) },
   { id: 'edit.tool-forward', run: () => setView({ tool: 'forward' }) },
@@ -89,6 +120,18 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.zoom-fit', run: zoomToFit },
   { id: 'edit.safe-zones', run: flip('safeZones') },
   { id: 'edit.guides', run: flip('guides') },
+  { id: 'edit.still', run: () => void saveStill().catch(showError) },
+  { id: 'edit.compare', run: flipStill },
+
+  { id: 'edit.layout-cut', run: () => chooseLayout('cut') },
+  { id: 'edit.layout-words', run: () => chooseLayout('words') },
+  { id: 'edit.layout-colour', run: () => chooseLayout('colour') },
+  { id: 'edit.layout-sound', run: () => chooseLayout('sound') },
+  { id: 'edit.layout-review', run: () => chooseLayout('review') },
+  { id: 'edit.layout-own-1', run: () => chooseOwn(1) },
+  { id: 'edit.layout-own-2', run: () => chooseOwn(2) },
+  { id: 'edit.layout-own-3', run: () => chooseOwn(3) },
+  { id: 'edit.layout-own-4', run: () => chooseOwn(4) },
 ];
 
 export const APP_SHORTCUTS: Shortcut[] = [

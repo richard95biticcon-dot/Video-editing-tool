@@ -45,14 +45,20 @@ export interface VoiceChoice {
   params: Params;
 }
 
-/** The voice that spoke for somebody the last time, so that the next line sounds the same. Without one: what fits the project. */
-export function voiceFor({ assets, people, voices }: Project, speaker: string | undefined): VoiceChoice | null {
-  const models = modelsFor('voiceover').filter((m) => m.available);
+/** The voice that spoke for somebody the last time, so that the next line sounds the same. Null when none did, or it cannot be used any more. */
+export function lastVoiceOf({ assets, people, voices }: Project, speaker: string | undefined): VoiceChoice | null {
   const person = speaker ? personNamed({ ...(people ? { people } : {}) }, speaker) : undefined;
-  const spoken = Object.values(assets).filter(({ id, ai }) => ai?.capability === 'voiceover' && models.some((m) => m.id === ai.model) && person && voices?.[id]?.some((turn) => turn.person === person.id));
+  if (!person) return null;
+  const models = modelsFor('voiceover').filter((m) => m.available);
+  const spoken = Object.values(assets).filter(({ id, ai }) => ai?.capability === 'voiceover' && models.some((m) => m.id === ai.model) && voices?.[id]?.some((turn) => turn.person === person.id));
   const last = spoken.sort((a, b) => b.createdAt - a.createdAt)[0]?.ai;
-  if (last) return { modelId: last.model, params: (last.params ?? {}) as Params };
-  return models[0] ? { modelId: models[0].id, params: fittingSettings(models[0]) } : null;
+  return last ? { modelId: last.model, params: (last.params ?? {}) as Params } : null;
+}
+
+/** The same, and what fits the project for somebody who had no voice yet. */
+export function voiceFor(project: Project, speaker: string | undefined): VoiceChoice | null {
+  const model = modelsFor('voiceover').find((m) => m.available);
+  return lastVoiceOf(project, speaker) ?? (model ? { modelId: model.id, params: fittingSettings(model) } : null);
 }
 
 /** What speaks with a certain voice. Null when nothing of its maker can be used. */
@@ -137,8 +143,7 @@ export async function layAnew(anew: Anew, voice: Asset, { run: how, signal }: Ho
 // ---------------------------------------------------------------------------------------------------------------------
 // The mouth
 
-export function mouthRequest({ clipId, voiceId, footage }: Mouth): MakeRequest {
-  const seq = getSequence();
+export function mouthRequest({ clipId, voiceId, footage }: Mouth, seq = getSequence()): MakeRequest {
   const [picture, voice] = [clipId, voiceId].map((id) => findClip(seq, id)!.clip) as [Clip, Clip];
   return { capability: 'lipsync', inputs: { video: picture.assetId!, audio: voice.assetId! }, params: { ...footage }, name: `${bare(picture.name)}, new words` };
 }
@@ -149,6 +154,19 @@ export function layMouth({ clipId, voiceId }: Mouth, result: Asset, how?: How['r
   return now ? run('lay_over', { clipId, at: now.at, duration: now.duration, assetId: result.id, from: now.from, speed: now.speed }, how) : null;
 }
 
+/** Gives footage with the new mouth its place while it is still being made. The old one is seen until then. */
+export function reserveMouth({ clipId, at, duration, from, speed }: Mouth, { jobId }: Pick<Made, 'jobId'>, name: string, how?: How['run']): RunResult<'lay_over'> | null {
+  const done = run('lay_over', { clipId, at, duration, from, speed, making: { jobId, name } }, how);
+  settled(jobId);
+  return done;
+}
+
+/** Quick ones can be finished before their place existed. */
+export function settled(jobId: string): void {
+  const job = useApp.getState().jobs[jobId];
+  if (job) settleJob(job);
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // The picture
 
@@ -157,6 +175,14 @@ export const withPictures = (footage: Asset, { first, last }: Mend, signal?: Abo
   const [image, endImage] = await keepPictures(footage, last === null ? [first] : [first, last], signal);
   return { ...request, inputs: { image: image!.id, ...(endImage ? { endImage: endImage.id } : {}) } };
 };
+
+/** How footage that is on its way is going to play, and what it waits for. */
+export function ordered(mend: Pick<Mend, 'seconds' | 'lead' | 'last'>, jobId: string, { params, name = 'New shot' }: Pick<MakeRequest, 'params' | 'name'>) {
+  const seconds = Number(params?.seconds) || mend.seconds;
+  const play = playMend(mend, seconds);
+  // With no picture to arrive at, footage that is long enough is not fitted to its place but cut off at the end.
+  return { ...play, making: { jobId, name, ...(mend.last === null && play.speed === 1 ? {} : { seconds }) } };
+}
 
 /**
  * Gives a new shot its place over the bad part, wherever that is by now. The old pictures are seen until it is there. Null when the clip is gone,
@@ -169,10 +195,8 @@ export function layMend(flaw: Flaw, { jobId, asset }: Made, { params, name = 'Me
   const mend = clip && mendFor(seq, clip.id, ...framesOf(clip, flaw, seq.fps));
   if (asset && footage) importAssets([{ ...asset, ...handedOn(footage) }], []);
   if (!mend) return null;
-  const seconds = Number(params?.seconds) || mend.seconds;
-  const done = run('lay_over', { clipId: clip.id, at: mend.at, duration: mend.duration, ...playMend(mend, seconds), making: { jobId, name, seconds } }, how);
-  // Quick ones can be finished before their place existed.
-  const job = useApp.getState().jobs[jobId];
-  if (job) settleJob(job);
+  // Hard edges: it meets the good pictures by itself, and a dissolve would let the bad ones shine through.
+  const done = run('lay_over', { clipId: clip.id, at: mend.at, duration: mend.duration, ...ordered(mend, jobId, { params, name }), blend: 0 }, how);
+  settled(jobId);
   return done;
 }

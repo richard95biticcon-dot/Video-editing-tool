@@ -1,7 +1,8 @@
 import { aspectOf, exactFps, sequenceDuration, type AdVariant, type AdWorkspace } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
-import { Check, Download, Info, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
+import { Check, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { openDub } from '../../../editor/dub/work';
 import { openShorter } from '../../../editor/shorter/ShorterDialog';
 import { openTable } from '../../../editor/table/TableDialog';
 import { expected, updateLabel } from '../../../editor/versions/update';
@@ -197,6 +198,7 @@ function AdCard({ variant, name, open, marked, wrong, onOpen, onMark }: { varian
         <Menu align="end" trigger={<IconButton size="sm" label="More" icon={<MoreHorizontal size={14} />} />} entries={() => [
           { label: 'Export this one', icon: <Download size={14} />, run: () => openExport([variant.sequenceId]) },
           { label: 'Make a shorter version', icon: <Scissors size={14} />, run: () => { run('activate_sequence', { sequenceId: variant.sequenceId }); openShorter(); } },
+          { label: 'Make it in another language', icon: <Languages size={14} />, run: () => { run('activate_sequence', { sequenceId: variant.sequenceId }); openDub(); } },
           { label: 'Fill from a table', icon: <Sheet size={14} />, run: () => openTable(variant.sequenceId) },
           updateEntry(variant.sequenceId),
           { label: possible ? 'Build it again' : 'Its hook or script is gone', icon: <RefreshCw size={14} />, disabled: !possible, run: () => void again() },

@@ -6,6 +6,8 @@ import { estimate, make, modelsFor, useModels, type Made, type MakeOptions, type
 import { api, type ApiFailure } from '../lib/api';
 import { cx, money } from '../lib/format';
 import { openSettings, showError, useApp } from '../state/app';
+import { perProject, placeNow } from '../state/perProject';
+import { useProjectStore } from '../state/project';
 import { Button, Input, Popover, Row, Segmented, Select, SliderNumber, Spinner, TextArea, Tip, Toggle, type ButtonProps } from '../ui';
 import css from './kit.module.css';
 
@@ -82,17 +84,21 @@ export function useModel(capability: Capability, modelId: string | null, fits: (
 // Voices
 
 const useVoiceLists = create<{ lists: Partial<Record<ProviderId | 'all', Voice[]>>; error: string | null; round: number }>(() => ({ lists: {}, error: null, round: 0 }));
+// A copied voice carries the name of somebody, who may belong to one client alone.
+perProject(useVoiceLists);
 
-/** Loaded once per vendor and window. */
+/** Loaded once per vendor and project. */
 export function useVoices(provider?: ProviderId): Voice[] | null {
   const key = provider ?? 'all';
   const list = useVoiceLists((s) => s.lists[key]);
   const round = useVoiceLists((s) => s.round);
   const settings = useApp((s) => s.settings);
+  const projectId = useProjectStore((s) => s.project?.id);
   useEffect(() => {
-    api.voices(provider).then((voices) => useVoiceLists.setState((s) => ({ lists: { ...s.lists, [key]: voices }, error: null })), (error: ApiFailure) => useVoiceLists.setState({ error: error.message }));
+    const place = placeNow();
+    api.voices(provider, projectId).then((voices) => placeNow() === place && useVoiceLists.setState((s) => ({ lists: { ...s.lists, [key]: voices }, error: null })), (error: ApiFailure) => useVoiceLists.setState({ error: error.message }));
     // Again when a key is added.
-  }, [provider, key, settings, round]);
+  }, [provider, key, settings, round, projectId]);
   return list ?? null;
 }
 

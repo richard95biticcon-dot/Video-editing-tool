@@ -1,6 +1,6 @@
 /** Files and folders of the project: a list that can hold thousands, chosen from like in any file manager. */
 import { LABEL_COLORS, type Asset, type AssetKind, type SavedSearch } from '@cutroom/core';
-import { Bookmark, ChevronRight, Copy, FilePlus2, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Tags, Trash2, Upload, Video, X } from 'lucide-react';
+import { Bookmark, ChevronRight, Columns2, Copy, FilePlus2, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Tags, Trash2, Upload, Video, X } from 'lucide-react';
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from 'react';
 import { bytes, clock, cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
@@ -9,6 +9,8 @@ import { record } from '../../../record';
 import { getProject, useProject } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { useReveal } from '../../../state/view';
+import { openTakes } from '../../../takes/store';
+import { canStand, LEAST, MOST } from '../../../takes/which';
 import { Button, Empty, IconButton, Menu, Popover, RightClick, Segmented, Slider, Tip, Toggle, type MenuEntry } from '../../../ui';
 import { SearchBox, useSize } from '../parts';
 import * as act from './actions';
@@ -410,12 +412,14 @@ function Status({ shown }: { shown: Shown }) {
   const files: Asset[] = known.length ? act.allFiles(known).map((id) => getProject().assets[id]!) : shown.assets;
   if (!shown.ids.length) return null;
   const seconds = files.reduce((sum, a) => sum + a.duration, 0);
+  const takes = files.filter(canStand);
   if (known.length) {
     return (
       <div className={css.status}>
         <span>{plural(known.length, 'item')}{seconds > 0 && ` · ${clock(seconds)}`}</span>
         <IconButton size="sm" label="Add at the playhead" shortcut="enter" side="top" icon={<Plus size={15} />} disabled={!files.some(act.canPlace) && !files.some((a) => a.kind === 'lut')} onClick={() => act.add(known)} />
         <IconButton size="sm" label={files.length > 0 && files.every((a) => a.favorite) ? 'Remove from favourites' : 'Favourite'} side="top" icon={<Star size={14} />} disabled={!files.length} onClick={() => act.toggleFavorite(files.map((a) => a.id))} />
+        {takes.length >= LEAST && takes.length <= MOST && <IconButton size="sm" label="Compare side by side" side="top" icon={<Columns2 size={14} />} onClick={() => openTakes(takes.map((a) => a.id))} />}
         <IconButton size="sm" label="Details and rights" side="top" icon={<Info size={14} />} disabled={!files.length} onClick={() => setMedia({ dialog: { type: 'details', ids: files.map((a) => a.id) } })} />
         <IconButton size="sm" label="Delete" shortcut="del" side="top" icon={<Trash2 size={14} />} onClick={() => act.remove(known)} />
         <Menu align="end" side="top" trigger={<IconButton size="sm" label="Everything else" side="top" icon={<MoreHorizontal size={15} />} />} entries={() => entriesFor(known)} />

@@ -137,8 +137,8 @@ export function removeAll(): void {
 }
 
 /** Plays the moment around a cut. */
-export function playCut(cut: Cut): void {
+export function playCut(cut: Cut, seconds = 0.8): void {
   const rate = exactFps(getSequence().fps);
-  const around = (transitionOf(cut)?.duration ?? 0) / 2 + rate * 0.8;
+  const around = (transitionOf(cut)?.duration ?? 0) / 2 + rate * seconds;
   getPlayer()?.play({ from: Math.max(0, Math.round(cut.at - around)), to: Math.round(cut.at + (joined(cut) || cut.where === 'start' ? around : 0)) });
 }

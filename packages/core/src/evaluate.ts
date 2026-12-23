@@ -4,6 +4,7 @@
  */
 import { cardPictures } from './cards/table';
 import { ease, sampleKeyframes } from './ease';
+import { trackAbove } from './inside';
 import { motionState, type MotionState } from './motion';
 import { floorFrame, framesToSeconds } from './time';
 import { clipAt, clipEnd, sourceTimeAt, transitionWindows, type TransitionWindow } from './timeline';
@@ -19,6 +20,8 @@ export interface Layer {
   /** Seconds in the source, for video and nested sequences. */
   sourceTime: number;
   motion: MotionState;
+  /** What this one is seen through, because its clip says so. It is not in the scene by itself. */
+  within?: SceneItem;
 }
 
 export type SceneItem =
@@ -106,6 +109,19 @@ export function visibleTracks(seq: Sequence): Track[] {
   return video.some((t) => t.solo) ? video.filter((t) => t.solo) : video;
 }
 
+const layersOf = (item: SceneItem): Layer[] => (item.type === 'layer' ? [item.layer] : [item.from, item.to]).filter((l) => l !== null);
+
+/** Takes layers out of the scene that something on the track right below them is seen through, and hangs them onto that. */
+function lookThrough(seq: Sequence, items: SceneItem[]): void {
+  for (let i = items.length - 2; i >= 0; i--) {
+    const seen = layersOf(items[i]!).filter((l) => l.clip.inside);
+    const above = items[i + 1]!;
+    if (!seen.length || trackAbove(seq, seen[0]!.track)?.id !== layersOf(above)[0]?.track.id) continue;
+    for (const layer of seen) layer.within = above;
+    items.splice(i + 1, 1);
+  }
+}
+
 export function evaluateScene(seq: Sequence, frame: number): Scene {
   const items: SceneItem[] = [];
   for (const track of visibleTracks(seq)) {
@@ -124,6 +140,7 @@ export function evaluateScene(seq: Sequence, frame: number): Scene {
     const clip = clipAt(track, frame);
     if (clip?.enabled) items.push({ type: 'layer', layer: makeLayer(clip, track, frame, seq.fps) });
   }
+  lookThrough(seq, items);
   return { width: seq.width, height: seq.height, fps: seq.fps, frame, background: seq.background, items };
 }
 
@@ -139,9 +156,9 @@ export interface MediaNeed {
 export function mediaNeeds(project: Project, seq: Sequence, frame: number, depth = 0): MediaNeed[] {
   if (depth > 8) return [];
   const needs: MediaNeed[] = [];
+  const all = (item: SceneItem): Layer[] => layersOf(item).flatMap((l) => (l.within ? [l, ...all(l.within)] : [l]));
   for (const item of evaluateScene(seq, frame).items) {
-    for (const layer of item.type === 'layer' ? [item.layer] : [item.from, item.to]) {
-      if (!layer) continue;
+    for (const layer of all(item)) {
       const { clip } = layer;
       if ((clip.kind === 'video' || clip.kind === 'image') && clip.assetId) {
         needs.push({ assetId: clip.assetId, clipId: clip.id, time: layer.sourceTime, kind: clip.kind });

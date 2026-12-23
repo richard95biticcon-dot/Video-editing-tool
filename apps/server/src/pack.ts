@@ -5,7 +5,7 @@
  * Whoever made such a file may mean harm. So nothing in it decides where something is written or which other file of this computer is
  * read, and what its media are is found out here again.
  */
-import { isId, makeId, MEDIA_FILES, PACK_ENDING, PACK_MARK, type Asset, type MediaFile, type OpenProject, type PackFacts, type Project } from '@cutroom/core';
+import { isId, makeId, MEDIA_FILES, PACK_ENDING, PACK_MARK, unasked, type Asset, type MediaFile, type OpenProject, type PackFacts, type Project } from '@cutroom/core';
 import { mkdir, open, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Readable } from 'node:stream';
@@ -161,7 +161,7 @@ export class Packer {
       } as unknown as AssetRecord;
       await writeFile(join(folder, id, NOTES), JSON.stringify(record));
     }
-    return { project, versions };
+    return { project: unasked(project), versions: versions.map((v) => ({ ...v, project: unasked(v.project) })) };
   }
 }
 

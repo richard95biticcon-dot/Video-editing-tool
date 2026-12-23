@@ -210,3 +210,258 @@
     min-height: 0;
   }
 }
+
+/* Clients: whose work is shown, and what is kept for them */
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 104px;
+  overflow: auto;
+  margin-bottom: 26px;
+}
+.clients button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 240px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-weight: 550;
+}
+.clients button:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.clients button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.clients span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clients small {
+  color: var(--text-3);
+  font-weight: 400;
+}
+.clients .add {
+  gap: 5px;
+  background: none;
+  color: var(--text-3);
+}
+.clientHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px 12px;
+  margin-bottom: 26px;
+}
+.clientHead h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.clientHead h1 i {
+  width: 17px;
+  height: 17px;
+  margin: 0 3px 3px 4px;
+  vertical-align: middle;
+}
+.clientHead p {
+  grid-column: 1;
+  max-width: 760px;
+  color: var(--text-2);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.startsWith {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-height: 28px;
+  margin-top: 12px;
+  color: var(--text-2);
+}
+.product {
+  width: auto;
+  max-width: 320px;
+}
+.kept {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 8px;
+}
+.kept li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 24px;
+  align-content: center;
+  gap: 1px 10px;
+  padding: 7px;
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.kept li > span {
+  position: relative;
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  overflow: hidden;
+}
+.kept li > span[data-wide] {
+  width: 66px;
+}
+.kept span[data-wide] b {
+  font-size: 11px;
+}
+.kept span[data-wide] img {
+  max-height: 20px;
+}
+.kept span[data-wide] i {
+  display: none;
+}
+.kept li > b,
+.kept li > small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kept li > b {
+  align-self: end;
+  font-weight: 600;
+}
+.kept li > small {
+  grid-column: 2;
+  color: var(--text-3);
+  font-size: 11px;
+}
+.kept li > button {
+  grid-area: 1 / 3 / span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: var(--text-3);
+}
+.kept li > button:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+
+/* Projects by client, and what a search found in them */
+.group + .group {
+  margin-top: 30px;
+}
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 26px;
+  margin-bottom: 11px;
+  font-size: 13px;
+  font-weight: 620;
+}
+.group h3 > button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font: inherit;
+}
+.group h3 span {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group h3 svg {
+  color: var(--text-3);
+}
+.group h3 > button:first-child:hover {
+  color: var(--accent);
+}
+.group h3 small {
+  color: var(--text-3);
+  font-weight: 400;
+  margin-right: auto;
+}
+.card .whose {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+.card .found {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.found b {
+  margin-right: 4px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.grid + .none {
+  margin-top: 16px;
+}
+.away {
+  margin-top: 34px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.away > button {
+  margin-left: -10px;
+}
+.away > ul {
+  margin-top: 14px;
+}
+.gone {
+  display: grid;
+  gap: 6px;
+}
+.gone li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gone li > button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 520px;
+  color: var(--text-2);
+}
+.gone span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gone small {
+  flex: none;
+  color: var(--text-3);
+}

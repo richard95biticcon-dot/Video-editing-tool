@@ -2,7 +2,7 @@
  * What the two halves of the server promise each other: the media half (projects, files, jobs, exports) and the AI half
  * (src/ai: keys, vendors, spend). Routes and payloads shared with the browser are in @cutroom/core api.ts.
  */
-import type { ApiError, Asset, Job, JobKind, MediaFile, Project, ProviderId, ServerEvent, SpendEntry, Transcript } from '@cutroom/core';
+import type { ApiError, Asset, Job, JobKind, MediaFile, Project, ProviderId, ServerEvent, SpendEntry, Transcript, Voice } from '@cutroom/core';
 import type { Hono } from 'hono';
 
 /** Throw this anywhere. The web layer answers with { error } and this status; a job records it. */
@@ -118,11 +118,18 @@ export interface Spend {
   check(usd: number): void;
 }
 
+/** For whom voices were copied. They carry the names of people, so a project never sees those of another client. */
+export interface VoiceOwners {
+  voicesFor(projectId: string, voices: Voice[]): Promise<Voice[]>;
+  keepVoice(projectId: string, voice: Voice): Promise<Voice>;
+}
+
 export interface Services {
   config: Config;
   events: Events;
   jobs: Jobs;
   media: Media;
+  clients?: VoiceOwners;
 }
 
 /** src/ai/index.ts exports this. It registers the "generate" and "transcribe" jobs and returns routes to mount at /api. */

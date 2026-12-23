@@ -7,6 +7,7 @@ import type { Made, MakeRequest } from '../../ai/generate';
 import { canMend, mendRequest, mendSettings, pace, sharpnessOf, wordsOf } from '../../ai/mends';
 import { layMend, withPictures } from '../../ai/repair';
 import { priceTag, Still, useModel, useStills } from '../../kit';
+import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getSequence, select, useProject, useSequence } from '../../state/project';
 import { currentFrame, seek, useTransport } from '../../state/transport';
@@ -67,7 +68,7 @@ function Mending({ clip, asset, fits }: { clip: Clip; asset: Asset; fits: (model
         id={`stretch ${asset.id}`} target={`${clip.id} ${flaw.from.toFixed(3)}`} capability="image-to-video" fits={fits} omit={['seconds', 'aspect', 'audio']} start={{ prompt: wordsOf(asset, assets) }}
         words={{ label: 'What happens in these seconds', example: 'She puts the glass down and looks up.' }} fitting={fitting}
         missing={mend ? undefined : 'Leave at least one good picture before or after it'} complete={(request) => (mend ? { ...request, ...mendRequest(asset, mend) } : request)} note={(request) => mend && pace(request, mend)}
-        {...(mend ? { prepare: withPictures(asset, mend) } : {})} action={`Make ${Number(length.toFixed(1))} seconds again`} onMade={onMade}
+        {...(mend ? { prepare: withPictures(asset, mend) } : {})} action={`Make ${plural(Number(length.toFixed(1)), 'second')} again`} onMade={onMade}
       />
     </>
   );
@@ -166,4 +167,4 @@ function GoodPictures({ asset, mend }: { asset: Asset; mend: Mend | null }) {
   );
 }
 
-const Picture = ({ label, children }: { label: string; children: ReactNode }) => <figure>{children}<figcaption>{label}</figcaption></figure>;
+export const Picture = ({ label, children }: { label: string; children: ReactNode }) => <figure>{children}<figcaption>{label}</figcaption></figure>;

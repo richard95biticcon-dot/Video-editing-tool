@@ -4,7 +4,7 @@ import { MoreHorizontal, Paintbrush, PencilLine, Plus } from 'lucide-react';
 import { useMemo } from 'react';
 import { openWindow } from '../../../shelf/windows';
 import { plural } from '../../../lib/format';
-import { getProject, getSequence, useProject } from '../../../state/project';
+import { getProject, getSequence, useProject, useProjectStore } from '../../../state/project';
 import { Button, Menu, Tip, type MenuEntry } from '../../../ui';
 import { NewStyle } from '../../inspector/TitleStyle';
 import { useSelectedClips } from '../../properties';
@@ -64,7 +64,7 @@ function entries(style: TitleStyle): MenuEntry[] {
   return [
     { label: 'Change or rename', run: () => setText({ styling: id }) },
     { label: here ? `Select its ${plural(here, 'title')} here` : 'Select its titles here', disabled: !here, why: 'No title on this timeline follows it.', run: () => selectFollowers(id) },
-    { label: 'Save for every project…', run: () => openWindow({ type: 'save', draft: { kind: 'title', content, name, projectId: project.id } }) },
+    { label: 'Save for every project…', run: () => openWindow({ type: 'save', draft: { kind: 'title', content, name, projectId: project.id, client: useProjectStore.getState().client } }) },
     'line',
     { label: 'Delete', tone: 'danger', run: () => removeStyle(style) },
   ];

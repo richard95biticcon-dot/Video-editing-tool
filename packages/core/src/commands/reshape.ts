@@ -1,6 +1,7 @@
 /** Fits what was laid out for one shape of frame into another: the same part of a shot stays in the middle, and texts stay in the clear. */
 import { holdBehind } from '../behind';
 import { cardSize, refitCard } from '../cards';
+import { refitMark } from '../drawn';
 import { clipSource, facesKnown } from '../faces';
 import { coverOverflow, reframe } from '../reframe';
 import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
@@ -52,6 +53,7 @@ export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[]
     const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
     if (asset && (clip.kind === 'video' || clip.kind === 'image')) recrop(clip, asset, seq, was);
     if (clip.card) clip.card = refitCard(clip.card, was, seq);
+    refitMark(clip, was, seq);
     if (!(clip.text || clip.card) || clip.keyframes['transform.y']) continue;
     const height = clip.card ? (cardSize(clip.card, seq).height * clip.transform.scale) / seq.height : textHeight(clip, seq);
     const y = keepSafe(clip.transform.y, height, area);

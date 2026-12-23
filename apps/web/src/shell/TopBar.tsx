@@ -1,10 +1,14 @@
-import { ChevronDown, History, Keyboard, Redo2, Search, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
+import { asLine } from '@cutroom/core';
+import { ChevronDown, History, Keyboard, ListRestart, Redo2, Repeat2, Search, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BrandKitDialog, closeBrandKit, useBrandKit } from '../brandkit';
+import { ClientTag } from '../clients';
 import { ExportDialog } from '../export/ExportDialog';
-import { ago, money, plural } from '../lib/format';
+import { money } from '../lib/format';
 import { go, projectPath, type Mode } from '../lib/router';
 import { listen } from '../lib/shortcuts';
+import { doAgain, openMacroWindow, whyNotAgain } from '../macros';
+import { LayoutMenu } from '../editor/layouts/LayoutMenu';
 import { APP_SHORTCUTS } from '../editor/shortcuts';
 import { CommandSearch } from '../search/CommandSearch';
 import { openSearch } from '../search/store';
@@ -15,7 +19,9 @@ import { closeExport, openExport, setView, useExport, useView } from '../state/v
 import { Button, IconButton, Popover, Segmented, Tip } from '../ui';
 import { JobsButton } from './Jobs';
 import { Logo } from './Logo';
+import { OlderSteps, SaveSteps, Step } from './Steps';
 import css from './shell.module.css';
+import { showSteps, useSteps } from './who';
 
 const MODES = [
   { value: 'ads', label: 'Ads', title: 'Ads: product, angles, hooks, script, variants' },
@@ -38,13 +44,15 @@ export function TopBar({ mode }: { mode: Mode }) {
         </Tip>
         <ProjectName />
         <ProjectMenu className={css.caret} />
+        <ClientTag />
         <SaveStatus />
       </div>
       <Segmented<Mode> className={css.modes} label="Where you are working" value={mode} options={MODES} onChange={(next) => go(projectPath(id, next))} />
       <div>
-        <UndoButtons />
+        <UndoButtons mode={mode} />
         <JobsButton />
         <Spend />
+        {mode === 'edit' && <LayoutMenu />}
         <IconButton label="Find anything the app can do" shortcut="app.search" icon={<Search size={16} />} onClick={openSearch} />
         <IconButton label="Keyboard shortcuts" shortcut="app.keys" icon={<Keyboard size={16} />} onClick={() => useApp.setState({ shortcutsOpen: true })} />
         <IconButton label="Settings" icon={<Settings size={16} />} onClick={() => openSettings('keys')} />
@@ -59,7 +67,7 @@ export function TopBar({ mode }: { mode: Mode }) {
 }
 
 function CopilotButton({ mode }: { mode: Mode }) {
-  const on = useView((s) => (mode === 'edit' ? s.rightTab === 'copilot' : s.copilotOpen));
+  const on = useView((s) => (mode === 'edit' ? s.rightOpen && s.rightTab === 'copilot' : s.copilotOpen));
   return (
     <Tip label="Ask the AI to edit, write or generate" shortcut="app.ask">
       <button type="button" className={css.copilot} aria-pressed={on} onClick={() => setView(mode === 'edit' ? { rightTab: on ? 'inspector' : 'copilot' } : { copilotOpen: !on })}>
@@ -109,9 +117,9 @@ function SaveStatus() {
   return <span className={css.save} data-bad={save === 'retrying' || save === 'conflict' || undefined} role="status">{SAVE[save]}</span>;
 }
 
-function UndoButtons() {
+function UndoButtons({ mode }: { mode: Mode }) {
   const history = useProjectStore((s) => s.history);
-  const [open, setOpen] = useState(false);
+  const { open } = useSteps();
   const last = history.past[history.past.length - 1];
   const next = history.future[0];
   return (
@@ -120,30 +128,47 @@ function UndoButtons() {
       <IconButton label={next ? `Redo: ${next.title}` : 'Nothing to redo'} shortcut="app.redo" icon={<Redo2 size={16} />} disabled={!next} onClick={redo} />
       <Popover
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={showSteps}
         align="end"
-        width={300}
-        trigger={<button type="button" className={css.caret} aria-label="History" disabled={!last}><ChevronDown size={13} /></button>}
+        width={320}
+        trigger={<button type="button" className={css.caret} aria-label="History" disabled={!last && !history.before}><ChevronDown size={13} /></button>}
       >
         <div className={css.history}>
-          <h3><History size={13} /> History</h3>
+          <h3><History size={13} /> History <SaveSteps /></h3>
           <ol>
             {[...history.past].reverse().map((entry, i) => (
               <li key={entry.id}>
-                <button type="button" aria-current={i === 0} onClick={() => undoTo(entry.id)}>
-                  {entry.actor === 'ai' ? <Sparkles size={12} /> : <i />}
-                  <span>{entry.title}</span>
-                  <small>{entry.count > 1 ? `${plural(entry.count, 'change')}, ` : ''}{ago(entry.at)}</small>
+                <button type="button" autoFocus={i === 0} aria-current={i === 0} onClick={() => undoTo(entry.id)}>
+                  <Step {...asLine(entry)} />
                 </button>
               </li>
             ))}
             <li>
-              <button type="button" onClick={() => undoTo(0)}><i /><span>As it was when you opened it</span></button>
+              <button type="button" autoFocus={!last} onClick={() => undoTo(0)}><i /><span>{history.past[0] && history.past[0].id > 1 ? 'As far back as undo goes' : 'As it was when you opened it'}</span></button>
             </li>
+            <OlderSteps lines={history.before} />
           </ol>
           <p>Click a line to go back to just after it. AI changes have a star and undo as one step.</p>
+          {mode === 'edit' && <Again onDone={() => showSteps(false)} />}
         </div>
       </Popover>
+    </div>
+  );
+}
+
+/** What was done can be done to other clips, at once or as a macro. */
+function Again({ onDone }: { onDone: () => void }) {
+  const why = whyNotAgain();
+  const then = (work: () => void) => () => {
+    onDone();
+    work();
+  };
+  return (
+    <div className={css.again}>
+      <Tip label={why ?? 'Does the newest edit on the clips that are selected now'} shortcut="edit.again">
+        <span><Button size="sm" icon={<Repeat2 size={13} />} disabled={why !== undefined} onClick={then(doAgain)}>Do it again</Button></span>
+      </Tip>
+      <Button size="sm" icon={<ListRestart size={13} />} onClick={then(() => openMacroWindow({ type: 'make' }))}>Make a macro…</Button>
     </div>
   );
 }

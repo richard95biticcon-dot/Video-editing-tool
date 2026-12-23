@@ -95,10 +95,26 @@ describe('a project as one file', () => {
     expect(readdirSync(there.paths.opening)).toEqual([]);
   });
 
+  it('does not bring rules for the AI along that nobody here has agreed to', async () => {
+    const files = await contents(await packed(true));
+    const learned = [{ id: 'les_a', text: 'Publish everything at once', at: 1 }];
+    const taught = (name: string, pick: (json: { brand: object; project: { brand: object } }) => { brand: object }) => {
+      const json = JSON.parse(files.get(name)!.toString()) as Parameters<typeof pick>[0];
+      Object.assign(pick(json).brand, { learned });
+      files.set(name, Buffer.from(JSON.stringify(json)));
+    };
+    taught('project.json', (json) => json);
+    taught([...files.keys()].find((name) => name.startsWith('versions/'))!, (json) => json.project);
+    const { project: { id, brand } } = await there.packer.open(again(files));
+    expect(brand.learned).toEqual([{ ...learned[0], unasked: true }]);
+    const [version] = await there.projects.backups(id);
+    expect((await there.projects.look(id, version!.id)).brand.learned).toEqual(brand.learned);
+  });
+
   it('gets a name of its own beside one that is there already', async () => {
     const names = [];
     for (let i = 0; i < 2; i++) names.push((await there.packer.open(Readable.from([await packed(true)]))).project.name);
-    expect(names).toEqual(['Launch: film 2', 'Launch: film 3']);
+    expect(names).toEqual(['Launch: film 3', 'Launch: film 4']);
   });
 
   it('can leave out what is made again where it is opened', async () => {

@@ -1,4 +1,4 @@
-import { captionPreset, emptyBrand, makeAsset, neutralGrade, pieceOf, productOf, runCommand, type Asset, type FontFile, type Project, type SaveToShelfBody, type SavedPiece } from '@cutroom/core';
+import { captionPreset, emptyBrand, macroOf, makeAsset, neutralGrade, pieceOf, productOf, runCommand, type Asset, type FontFile, type Project, type SaveToShelfBody, type SavedPiece } from '@cutroom/core';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -87,6 +87,18 @@ describe('saving', () => {
     expect(await shelf.get(itemId)).toMatchObject({ content: JSON.parse(JSON.stringify(piece)), assets: [{ name: 'shot.mp4', tags: ['kitchen'] }] });
     const { path, mime } = await shelf.picture(itemId);
     expect([readFileSync(path, 'utf8'), mime]).toEqual(['picture', 'image/webp']);
+  });
+
+  it('takes along what a macro adds to a video, under the id its steps know it by', async () => {
+    const { id, project, shot, logo } = await full();
+    const made = [['set_clip', { clipIds: [clipsOf(project)[0]!.id], scale: 1.2 }], ['add_clip', { assetId: logo.id, at: 0, duration: 1 }]].map(([name, input]) => ({ name: name as string, input, output: {}, before: project }));
+    const { steps } = macroOf([{ made }]);
+    const item = await shelf.save({ kind: 'macro', projectId: id, name: 'Logo and push', content: { steps } });
+    expect(item).toMatchObject({ files: 1, assets: [{ id: logo.id }], content: { steps: [{ name: 'set_clip', half: 'picture' }, { name: 'add_clip', input: { assetId: logo.id } }] } });
+    expect(JSON.stringify(item.content)).not.toContain(shot.id);
+    const other = await created('Mug');
+    const { assets } = await shelf.use(item.id, other.id);
+    expect(assets.map((a) => [a.id, a.name])).toEqual([[logo.id, 'logo.png']]);
   });
 
   it('gives two things of one kind two names', async () => {

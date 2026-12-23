@@ -1,4 +1,4 @@
-import { makeAsset, makeClip, makeProject, makeSequence, makeTrack, SOUND_GROUPS, type Asset, type Clip, type Project, type Sequence, type Track } from '@cutroom/core';
+import { NOISE_BANDS, makeAsset, makeClip, makeProject, makeSequence, makeTrack, makeTransition, SOUND_GROUPS, type Asset, type Clip, type Project, type Sequence, type Track, type Transition } from '@cutroom/core';
 import { expect, test } from 'vitest';
 import { Mixer } from './mixer';
 import { RATE, stereo, type Sound, type SoundLibrary, type Stereo } from './sound';
@@ -66,6 +66,14 @@ test('a nested sequence sounds like its contents', () => {
   expect(difference(nested, stereo(nested.left.length), 0, start - 100)).toBe(0);
 });
 
+test('a blend between two places of a song that are the same wave gets neither louder nor softer', () => {
+  // The first tone swings 200 times a second, so three swings later it is the same wave.
+  const cut = (fields: Partial<Transition>) => mix(project(makeSequence({ id: 'cut', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 30, { sourceIn: 1 }), clip(a, 'y', 30, 30, { sourceIn: 2 + 3 / 200, transitionIn: makeTransition('dissolve', 6, { align: 'end', ...fields }) })] })] })), 'cut', 0.5, 1);
+  const whole = mix(project(makeSequence({ id: 'whole', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 60, { sourceIn: 1 })] })] })), 'whole', 0.5, 1);
+  expect(difference(cut({ same: 1 }), whole)).toBeLessThan(1e-4);
+  expect(difference(cut({}), whole)).toBeGreaterThan(0.07);
+});
+
 test('a sequence inside itself is silent instead of endless', () => {
   const loop = makeSequence({ id: 'loop', tracks: [makeTrack('video', { clips: [makeClip('sequence', { id: 'n', start: 0, duration: 60, sequenceId: 'loop' })] }), makeTrack('audio', { clips: [clip(a, 'x', 0, 60)] })] });
   const plain = makeSequence({ id: 'plain', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 60)] })] });
@@ -93,6 +101,25 @@ test.each([
   const p = project(seq);
   const whole = mix(p, 's', 0, 3);
   const late = mix(p, 's', 1.234, 1);
+  const from = Math.round(1.234 * RATE);
+  expect(difference({ left: whole.left.subarray(from), right: whole.right.subarray(from) }, late, 0, RATE)).toBeLessThan(2e-3);
+});
+
+test('noise only goes once it was measured, and then the same from the middle as from the start', () => {
+  const seq = makeSequence({ id: 's', tracks: [makeTrack('audio', { clips: [clip(a, 'x', 0, 90, { audio: { ...clip(a, 'q', 0, 1).audio, deNoise: 0.5 } })] })] });
+  const plain = project(seq);
+  const quiet = { rumble: -99, sharp: -99, room: -99, quiet: 0, loud: 0 };
+  const heard = (db: number): Project => ({ ...plain, assets: { ...plain.assets, a: { ...a, voice: { noise: NOISE_BANDS.map(() => db), ...quiet } } } });
+  const mixer = new Mixer(library());
+  const loud = ({ left }: Stereo) => Math.max(...left.subarray(RATE / 2, RATE).map(Math.abs));
+  expect(loud(mix(plain, 's', 0, 1.2, mixer))).toBeCloseTo(0.2, 3);
+  // A steady tone that is as strong as the noise cannot be told from it.
+  const asNoise = heard(0);
+  expect(mixer.update(asNoise, 's')).toBe(true);
+  expect(loud(mix(asNoise, 's', 0, 1.2, mixer))).toBeCloseTo(0.2 * 10 ** (-12 / 20), 2);
+  expect(mixer.update(asNoise, 's')).toBe(false);
+  expect(loud(mix(heard(-60), 's', 0, 1.2, mixer))).toBeCloseTo(0.2, 2);
+  const [whole, late] = [mix(asNoise, 's', 0, 3), mix(asNoise, 's', 1.234, 1)];
   const from = Math.round(1.234 * RATE);
   expect(difference({ left: whole.left.subarray(from), right: whole.right.subarray(from) }, late, 0, RATE)).toBeLessThan(2e-3);
 });

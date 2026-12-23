@@ -1,5 +1,5 @@
 /** Getting files and whole folders into the project. */
-import type { Asset, AssetRole } from '@cutroom/core';
+import type { Asset, AssetRole, Feed } from '@cutroom/core';
 import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
@@ -130,16 +130,24 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
   );
   if (skipped.length) {
     const [first] = skipped;
-    toast(skipped.length === 1 ? `"${first!.name}" was left out.` : `${plural(skipped.length, 'file')} left out.`, { detail: skipped.length === 1 ? first!.reason : skipped.slice(0, 4).map((s) => s.name).join(', '), life: 9000 });
+    toast(skipped.length === 1 ? `"${first!.name}" was left out.` : `${plural(skipped.length, 'file')} left out.`, { detail: skipped.every((s) => s.reason === first!.reason) ? first!.reason : skipped.slice(0, 4).map((s) => s.name).join(', '), life: 9000 });
   }
   return results.flat();
+}
+
+/** The address was the feed of a podcast, and nobody has said yet which episode is wanted. */
+export class PodcastFound extends Error {
+  constructor(readonly feed: Feed) {
+    super(`"${feed.title}" is a podcast. Use the address of one of its episodes.`);
+  }
 }
 
 /** Loads one file from the web into the library. Its address is kept with it, so that a table can call for it by that. */
 export async function importFromWeb({ url, name }: { url: string; name?: string }, { role, signal }: { role?: AssetRole; signal?: AbortSignal } = {}): Promise<Asset> {
   const projectId = getProject().id;
-  const { assets: [asset], bins, skipped } = await api.importUrl(projectId, { url, ...(name ? { name } : {}), ...(role ? { role } : {}) });
+  const { assets: [asset], bins, skipped, feed } = await api.importUrl(projectId, { url, ...(name ? { name } : {}), ...(role ? { role } : {}) });
   if (useProjectStore.getState().project?.id !== projectId) throw new DOMException('The project was closed', 'AbortError');
+  if (feed) throw new PodcastFound(feed);
   if (!asset) throw new ApiFailure('vendor', skipped[0]?.reason ?? 'It could not be imported.', undefined, 0);
   importAssets([{ ...asset, rights: { source: new URL(url).hostname.replace(/^www\./, ''), url, ...asset.rights } }], bins);
   return whenUsable(asset.id, signal);

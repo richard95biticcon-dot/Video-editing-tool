@@ -1,15 +1,17 @@
-import { findClip } from '@cutroom/core';
+import { findClip, LESSON_LENGTH } from '@cutroom/core';
 import { Check, ChevronRight, CircleAlert, CircleSlash, KeyRound, Redo2, RotateCcw, Sparkles, Undo2, X } from 'lucide-react';
 import { memo, useState } from 'react';
+import { openBrandKit } from '../../brandkit';
+import { refuses, useHolds } from '../../brandkit/lessons';
 import { Thumb } from '../../kit';
 import { cx, money, plural } from '../../lib/format';
 import { currentRoute, go, projectPath } from '../../lib/router';
-import { openSettings } from '../../state/app';
+import { openSettings, showError } from '../../state/app';
 import { getProject, getSequence, redo, run, select, undo, useProject, useProjectStore } from '../../state/project';
 import { seek, seekSeconds } from '../../state/transport';
 import { showInLibrary } from '../../state/view';
-import { Button, Dialog, Spinner } from '../../ui';
-import { answerPlan, answerPrice, newChat, resume, type Item } from '../agent/chat';
+import { Button, Dialog, Spinner, TextArea } from '../../ui';
+import { answerLesson, answerPlan, answerPrice, newChat, resume, type Item } from '../agent/chat';
 import css from './chat.module.css';
 import { Words } from './Words';
 
@@ -34,6 +36,7 @@ export const ItemView = memo(function ItemView({ item, last }: { item: Exclude<I
     case 'note': return <p className={css.note}>{item.text}</p>;
     case 'price': return <Price item={item} />;
     case 'plan': return <PlanCard item={item} />;
+    case 'lesson': return <Lesson item={item} />;
     case 'trouble': return <Trouble item={item} last={last} />;
     case 'pause': return last ? <Pause /> : null;
     case 'changes': return <Changes group={item.group} />;
@@ -177,6 +180,46 @@ function Price({ item: { id, title, lines, answer } }: { item: Of<'price'> }) {
         <Button variant="ai" icon={<Sparkles size={13} />} onClick={() => answerPrice(id, true)}>{unknown ? 'Make it' : `Spend ${money(total)}`}</Button>
         <Button onClick={() => answerPrice(id, false)}>Not now</Button>
       </div>
+    </section>
+  );
+}
+
+/** The person has the last word, also about the words. */
+function Lesson({ item: { id, rule, said, instead, answer } }: { item: Of<'lesson'> }) {
+  const client = useProjectStore((s) => s.client?.name);
+  const brand = useProject((p) => p.brand.name);
+  const holds = useHolds(rule);
+  const [text, setText] = useState(rule);
+  const [busy, setBusy] = useState(false);
+  const decide = (words: string | null) => {
+    setBusy(true);
+    answerLesson(id, words).catch(showError).finally(() => setBusy(false));
+  };
+  if (answer !== 'open') {
+    return (
+      <div className={css.lesson}>
+        {answer === 'yes' ? <Check size={12} /> : <X size={12} />}
+        <p>{answer === 'no' ? 'Not remembered' : holds ? 'Remembered' : 'Remembered, and changed or removed since'}: {rule}</p>
+        {answer === 'yes' && (
+          <div>
+            <Button size="sm" onClick={() => openBrandKit('learned')}>See all</Button>
+            {holds && <Button size="sm" variant="ghost" busy={busy} onClick={() => decide(null)}>Take it back</Button>}
+          </div>
+        )}
+      </div>
+    );
+  }
+  const refused = refuses(text, instead);
+  return (
+    <section className={css.card} data-tone="ai" aria-label="Remember this for the brand">
+      <h4>Remember this for {client || brand || 'this brand'}?</h4>
+      <TextArea rows={1} value={text} maxLength={LESSON_LENGTH} aria-label="What to remember" onChange={(e) => setText(e.target.value.replace(/\n/g, ' '))} />
+      <p className={css.hint}>{instead ? `Takes the place of "${instead}". ` : ''}You wrote "{said}".</p>
+      <div className={css.actions}>
+        <Button variant="ai" icon={<Sparkles size={13} />} busy={busy} disabled={refused !== null} title={refused ?? undefined} onClick={() => decide(text)}>Remember it</Button>
+        <Button disabled={busy} onClick={() => decide(null)}>No</Button>
+      </div>
+      <p className={css.hint}>{client ? `The AI then keeps to it in every project for ${client}.` : 'The AI then keeps to it in this project, and in others that start with this brand kit once you save it.'} The list is in the brand kit.</p>
     </section>
   );
 }

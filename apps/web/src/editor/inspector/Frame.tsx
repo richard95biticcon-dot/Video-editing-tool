@@ -1,14 +1,14 @@
 /** Where a clip sits in the frame, how it is cut and edged, and what is behind it. */
 import { safeArea, targetPlatforms, type Clip } from '@cutroom/core';
-import { CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Circle, Crop, Pipette, RectangleHorizontal, RotateCw, Square, SquareDashedMousePointer } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { CaretsToAxisDashedHorizontal, CaretsToAxisDashedVertical, Crop, Pipette, RotateCw } from 'lucide-react';
 import { getProject, getSequence, runEdits, useSequence, type Edit } from '../../state/project';
-import { pickColor, setView, useView } from '../../state/view';
+import { pickColor } from '../../state/view';
 import { Button, IconButton, Tip } from '../../ui';
 import { propertyEdits, setProperty, useProperty, valueNow } from '../properties';
-import { isMedia, restingBox } from './clips';
+import { groundFor, isMedia, restingBox } from './clips';
 import { Actions, ChoiceRow, ColorRow, PairRow, SelectRow, SliderRow, ToggleRow, resettable, useSource, type Bind, type PairItem } from './fields';
 import css from './inspector.module.css';
+import { InsideGroup, MASK, MASK_NAMES, MaskGroup, OnPicture } from './Mask';
 import { placeOffset } from './maths';
 import { Group, Part, Section } from './section';
 
@@ -38,7 +38,7 @@ function moveTo(clips: Clip[], title: string, column: -1 | 0 | 1, row: -1 | 0 | 
   runEdits(`Move to the ${title.toLowerCase()}`, clips.flatMap((clip): Edit[] => {
     const box = restingBox(project, seq, clip);
     if (!box) return [];
-    const by = placeOffset(box, seq, area, column, row);
+    const by = placeOffset(box, groundFor(seq, clip), clip.surface ? null : area, column, row);
     return [...propertyEdits([clip.id], 'transform.x', Number(valueNow(clip, 'transform.x')) + by.x), ...propertyEdits([clip.id], 'transform.y', Number(valueNow(clip, 'transform.y')) + by.y)];
   }));
 }
@@ -88,12 +88,16 @@ export function FrameSection({ clips, open }: { clips: Clip[]; open?: boolean })
   const drawn = clips.some((c) => c.kind === 'text' || c.kind === 'caption');
   const paths = [...POSITION, 'opacity', 'blend', ...(media ? ['fit'] : [])];
   const layer = clips.every((c) => c.kind === 'adjustment');
+  // A surface has no size in pixels.
+  const lies = clips.some((c) => c.surface);
+  const along = (length: number) => (lies ? { step: 0.001, digits: 1, ...percent } : { step: 1 / length, scale: length, unit: 'px' });
   return (
     <Section id="frame" title="Position and size" words="transform place layout" open={open} summary={<ScaleNow clips={clips} />} {...resettable('Position and size', clips, [...paths, ...CROP, ...(drawn ? [] : EDGES)])}>
+      {lies && <Part><p className={css.note}>It lies on a surface, and its place and size count inside of that. The corners are under Follow and steady.</p></Part>}
       {clips.every((c) => c.kind !== 'caption') && <QuickPlace clips={clips} />}
       <PairRow
-        clips={clips} label="Position" words="x y move" title="Distance from the middle of the frame"
-        items={[{ path: 'transform.x', prefix: 'X', label: 'Position X', min: -2, max: 2, step: 1 / width, scale: width, unit: 'px' }, { path: 'transform.y', prefix: 'Y', label: 'Position Y', min: -2, max: 2, step: 1 / height, scale: height, unit: 'px' }]}
+        clips={clips} label="Position" words="x y move" title={`Distance from the middle of the ${lies ? 'surface' : 'frame'}`}
+        items={[{ path: 'transform.x', prefix: 'X', label: 'Position X', min: -2, max: 2, ...along(width) }, { path: 'transform.y', prefix: 'Y', label: 'Position Y', min: -2, max: 2, ...along(height) }]}
       />
       <SliderRow clips={clips} path="transform.scale" label="Scale" words="size zoom" min={0} max={2} limits={[0, 20]} {...percent} />
       <SliderRow clips={clips} path="transform.rotation" label="Rotation" words="turn angle" min={-180} max={180} limits={[-3600, 3600]} step={0.1} digits={1} unit="°" />
@@ -127,18 +131,11 @@ function StretchGroup({ clips }: { clips: Clip[] }) {
   );
 }
 
-/** Switches the handles on the picture between moving, cropping and masking. */
-function OnPicture({ mode, label, icon }: { mode: 'crop' | 'mask'; label: string; icon: ReactNode }) {
-  const overlay = useView((s) => s.overlay);
-  const on = overlay === mode;
-  return <IconButton size="sm" label={on ? 'Done' : label} icon={icon} on={on} onClick={() => setView({ overlay: on ? 'transform' : mode })} />;
-}
-
 const side = (path: string, prefix: string, label: string): PairItem => ({ path, prefix, label, min: 0, max: 0.99, ...percent });
 
 function CropGroup({ clips }: { clips: Clip[] }) {
   return (
-    <Group id="frame.crop" title="Crop" words="trim edges cut" {...resettable('Crop', clips, CROP)} aside={clips.length === 1 && <OnPicture mode="crop" label="Crop on the picture" icon={<Crop size={13} />} />}>
+    <Group id="frame.crop" title="Crop" words="trim edges cut" {...resettable('Crop', clips, CROP)} aside={clips.length === 1 && <OnPicture clip={clips[0]!} mode="crop" label="Crop on the picture" icon={<Crop size={13} />} />}>
       <PairRow clips={clips} label="Sides" items={[side('crop.left', 'L', 'Crop left'), side('crop.right', 'R', 'Crop right')]} />
       <PairRow clips={clips} label="Top, bottom" items={[side('crop.top', 'T', 'Crop top'), side('crop.bottom', 'B', 'Crop bottom')]} />
     </Group>
@@ -181,34 +178,25 @@ export function ShadowRows({ bind }: { bind: Bind }) {
 // ---------------------------------------------------------------------------------------------------------------------
 // Mask, green screen and what is behind
 
-const MASK = ['shape', 'x', 'y', 'width', 'height', 'rotation', 'feather', 'radius', 'invert'].map((key) => `mask.${key}`);
 const KEY = ['enabled', 'color', 'similarity', 'smoothness', 'spill'].map((key) => `key.${key}`);
 const BACKDROP = ['type', 'color', 'blur', 'dim'].map((key) => `backdrop.${key}`);
-
-const MASK_SHAPES = [
-  { value: 'none' as const, label: 'None' }, { value: 'rect' as const, label: <Square size={13} />, title: 'Box' }, { value: 'ellipse' as const, label: <Circle size={13} />, title: 'Oval' },
-  { value: 'linear' as const, label: <RectangleHorizontal size={13} />, title: 'Straight edge' },
-];
-const MASK_NAMES = { rect: 'Box mask', ellipse: 'Oval mask', linear: 'Straight mask' };
 
 export function CutoutSection({ clips }: { clips: Clip[] }) {
   const pictures = clips.every((c) => c.kind === 'video' || c.kind === 'image');
   const media = clips.every(isMedia);
+  const name = media ? 'Mask and background' : 'Mask and window';
   const [first] = clips;
   const { mask, key, backdrop } = first!;
-  const inUse = [mask.shape !== 'none' && MASK_NAMES[mask.shape], media && backdrop.type !== 'none' && (backdrop.type === 'blur' ? 'Blur behind' : 'Colour behind'), pictures && key.enabled && 'Green screen'].filter(Boolean);
+  const inUse = [mask.shape !== 'none' && MASK_NAMES[mask.shape], first!.inside && 'Inside a layer', media && backdrop.type !== 'none' && (backdrop.type === 'blur' ? 'Blur behind' : 'Colour behind'), pictures && key.enabled && 'Green screen'].filter(Boolean);
   return (
     <Section
-      id="cutout" title={media ? 'Mask and background' : 'Mask'} words="green screen key chroma backdrop" summary={inUse.join(', ')}
-      {...resettable(media ? 'Mask and background' : 'Mask', clips, [...MASK, ...(pictures ? KEY : []), ...(media ? BACKDROP : [])])}
+      id="cutout" title={name} words="green screen key chroma backdrop" summary={inUse.join(', ')}
+      {...resettable(name, clips, [...MASK, ...(pictures ? KEY : []), ...(media ? BACKDROP : [])])}
     >
-      {media ? (
-        <>
-          <BackdropGroup clips={clips} />
-          <Group id="cutout.mask" title="Mask" open words="shape cut out window" {...resettable('Mask', clips, MASK)}><MaskRows clips={clips} /></Group>
-          {pictures && <KeyGroup clips={clips} />}
-        </>
-      ) : <MaskRows clips={clips} />}
+      {media && <BackdropGroup clips={clips} />}
+      <MaskGroup clips={clips} />
+      <InsideGroup clips={clips} />
+      {pictures && <KeyGroup clips={clips} />}
     </Section>
   );
 }
@@ -225,31 +213,6 @@ function BackdropGroup({ clips }: { clips: Clip[] }) {
       {type === 'blur' && <SliderRow clips={clips} path="backdrop.dim" label="Darken" words="dim" min={0} max={1} {...percent} />}
       {type === 'color' && <ColorRow clips={clips} path="backdrop.color" label="Colour" />}
     </Group>
-  );
-}
-
-function MaskRows({ clips }: { clips: Clip[] }) {
-  const { value: shape } = useProperty<string>(clips, 'mask.shape');
-  const used = shape !== 'none';
-  const pair = (a: string, b: string, names: [string, string], max: number): [PairItem, PairItem] => [
-    { path: `mask.${a}`, prefix: names[0], label: `Mask ${a}`, min: a === 'x' ? -1 : 0, max, ...percent }, { path: `mask.${b}`, prefix: names[1], label: `Mask ${b}`, min: b === 'y' ? -1 : 0, max, ...percent },
-  ];
-  return (
-    <>
-      <ChoiceRow clips={clips} path="mask.shape" label="Shape" words="mask" options={MASK_SHAPES} />
-      {used && (
-        <>
-          <PairRow clips={clips} label="Centre" words="mask position" items={pair('x', 'y', ['X', 'Y'], 2)}>
-            {clips.length === 1 && <OnPicture mode="mask" label="Shape it on the picture" icon={<SquareDashedMousePointer size={13} />} />}
-          </PairRow>
-          {shape !== 'linear' && <PairRow clips={clips} label="Size" words="mask width height" items={pair('width', 'height', ['W', 'H'], 3)} />}
-          <SliderRow clips={clips} path="mask.rotation" label="Rotation" words="mask" min={-180} max={180} limits={[-360, 360]} step={0.1} digits={1} unit="°" />
-          <SliderRow clips={clips} path="mask.feather" label="Feather" words="mask soft edge" min={0} max={1} {...percent} />
-          {shape === 'rect' && <SliderRow clips={clips} path="mask.radius" label="Corners" words="mask round" min={0} max={1} {...percent} />}
-          <ToggleRow clips={clips} path="mask.invert" label="Invert" words="mask outside" title="Shows what is outside of the shape instead" />
-        </>
-      )}
-    </>
   );
 }
 

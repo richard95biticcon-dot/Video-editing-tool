@@ -1,17 +1,19 @@
 /**
- * Runs an in-browser test page in headless Chromium: node packages/engine/test/run.mjs <suite> [--shots dir]
+ * Runs in-browser tests in headless Chromium: node packages/engine/test/run.mjs [suite …] [--shots dir]. Without a name all of them run.
  * A suite is packages/engine/test/<suite>.ts. It registers tests with `test(name, fn)` from ./harness.ts.
  * Files under packages/engine/test/media/ are served at /media-files/ with range support.
  */
 import { createRequire } from 'node:module';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import { createServer } from 'vite';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const suites = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !all[i - 1]?.startsWith('--'));
+const named = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !all[i - 1]?.startsWith('--'));
+const isSuite = (file) => file.endsWith('.ts') && /^\s*test\(/m.test(readFileSync(join(here, file), 'utf8'));
+const suites = named.length ? named : readdirSync(here).filter(isSuite).map((file) => file.slice(0, -3));
 const shotsAt = process.argv.indexOf('--shots');
 const shots = shotsAt > 0 ? resolve(process.argv[shotsAt + 1]) : null;
 if (shots) mkdirSync(shots, { recursive: true });
@@ -31,7 +33,7 @@ const server = await createServer({
   root: here,
   configFile: false,
   logLevel: 'error',
-  cacheDir: join(here, '../node_modules/.vite-test-' + (suites[0] ?? 'all')),
+  cacheDir: join(here, '../node_modules/.vite-test-' + (named[0] ?? 'all')),
   server: { port: 0, host: '127.0.0.1', fs: { allow: [resolve(here, '../../..')] }, hmr: false, watch: null },
   optimizeDeps: { include: ['mediabunny'] },
 });

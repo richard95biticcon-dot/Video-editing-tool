@@ -1,5 +1,6 @@
 /** What the text panel shows. It stays as it was left while other panels are open. */
 import { create } from 'zustand';
+import { perProject } from '../../../state/perProject';
 import type { Idea, Purpose } from './ideas';
 
 interface TextState {
@@ -21,3 +22,4 @@ interface TextState {
 
 export const useText = create<TextState>(() => ({ tab: 'styles', styling: null, words: '', purpose: 'hook', about: '', styles: { hook: 'headline', offer: 'price', cta: 'button' }, written: {}, writing: null }));
 export const setText = useText.setState;
+perProject(useText, 'styling', 'words', 'about', 'styles', 'written');

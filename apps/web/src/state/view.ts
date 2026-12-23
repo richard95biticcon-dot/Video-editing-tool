@@ -3,12 +3,13 @@ import type { GenerateRequest } from '@cutroom/core';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { ScopeKind } from '../editor/preview/plots';
+import { perProject } from './perProject';
 
 export type LeftTab = 'media' | 'generate' | 'text' | 'captions' | 'elements' | 'effects' | 'transitions' | 'audio' | 'transcript';
 export type RightTab = 'inspector' | 'copilot';
 export type Tool = 'select' | 'blade' | 'slip' | 'slide' | 'roll' | 'stretch' | 'forward';
 
-interface ViewState {
+export interface ViewState {
   leftTab: LeftTab;
   leftOpen: boolean;
   leftWidth: number;
@@ -16,6 +17,7 @@ interface ViewState {
   /** The copilot beside the Ads and Clips studios. In the editor it is a tab. */
   copilotOpen: boolean;
   copilotWidth: number;
+  rightOpen: boolean;
   rightWidth: number;
   timelineHeight: number;
   /** Pixels per second. */
@@ -26,8 +28,8 @@ interface ViewState {
   rippleTrim: boolean;
   safeZones: boolean;
   guides: boolean;
-  /** What the handles on the picture change. "pick" waits for a click that chooses a colour, "mark" for a box around something. */
-  overlay: 'transform' | 'crop' | 'mask' | 'pick' | 'mark';
+  /** What the handles on the picture change. "pick" waits for a click that chooses a colour, "mark" for a box around something, "draw" for an outline, "place" is where an effect works. */
+  overlay: 'transform' | 'crop' | 'mask' | 'pick' | 'mark' | 'draw' | 'place';
   /** Preview detail relative to the space it has. */
   quality: 1 | 0.5 | 0.25;
   /** The picture without colour and effects, to compare. */
@@ -46,7 +48,7 @@ interface ViewState {
 export const useView = create<ViewState>()(
   persist(
     (): ViewState => ({
-      leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, copilotWidth: 380, rightWidth: 330, timelineHeight: 340,
+      leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, copilotWidth: 380, rightOpen: true, rightWidth: 330, timelineHeight: 340,
       zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1, bypass: false, scopes: [], planFirst: false,
       clipList: false, clipListWidth: 300, notes: false,
     }),
@@ -54,7 +56,11 @@ export const useView = create<ViewState>()(
   ),
 );
 
-export const setView = useView.setState;
+/** Whoever turns to a page of the right panel wants to see it, so that opens the panel too. */
+export const setView = (change: Partial<ViewState> | ((now: ViewState) => Partial<ViewState>)): void => void useView.setState((now) => {
+  const next = typeof change === 'function' ? change(now) : change;
+  return next.rightTab && next.rightOpen === undefined ? { ...next, rightOpen: true } : next;
+});
 
 /** Set while `overlay` is "pick": receives the colour under the click. */
 let picked: ((hex: string) => void) | null = null;
@@ -70,6 +76,7 @@ export function finishPick(hex: string | null): void {
 
 /** A request on its way to the copilot. It takes it as soon as it is on screen. */
 export const useDraft = create<{ draft: { text: string; send: boolean } | null }>(() => ({ draft: null }));
+perProject(useDraft);
 
 /** Opens the copilot with a request filled in, or sends it right away. */
 export function askCopilot(text: string, send = false): void {
@@ -84,6 +91,7 @@ export function openLeft(tab: LeftTab): void {
 /** Something to make, on its way to the Generate panel, which takes it as soon as it is on screen. */
 export type MakeDraft = Pick<GenerateRequest, 'capability' | 'prompt' | 'inputs' | 'params'>;
 export const useMakeDraft = create<{ draft: MakeDraft | null }>(() => ({ draft: null }));
+perProject(useMakeDraft);
 
 export function openGenerate(draft: MakeDraft): void {
   useMakeDraft.setState({ draft });

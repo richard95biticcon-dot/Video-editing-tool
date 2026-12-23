@@ -34,8 +34,14 @@ float clouds(vec2 p, int seed) {
 }
 `;
 
-export const COLOR_GLSL = `
-const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+/** What each colour adds to brightness. A name for the text, because one shader may get it from two snippets. */
+export const LUMA_GLSL = `
+#ifndef LUMA
+#define LUMA vec3(0.2126, 0.7152, 0.0722)
+#endif
+`;
+
+export const COLOR_GLSL = `${LUMA_GLSL}
 float luma(vec3 c) { return dot(c, LUMA); }
 vec3 bare(vec4 c) { return c.rgb / max(c.a, 1e-4); }
 vec3 hueColor(float degrees) { return clamp(abs(mod(degrees / 60.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0); }

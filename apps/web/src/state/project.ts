@@ -4,6 +4,8 @@ import {
   allClips,
   emptyHistory,
   findClip,
+  logOf,
+  readLog,
   record,
   redo as redoHistory,
   runCommand,
@@ -12,6 +14,7 @@ import {
   type Actor,
   type Asset,
   type Bin,
+  type Client,
   type Clip,
   type CommandInput,
   type CommandName,
@@ -19,7 +22,9 @@ import {
   type CommandResult,
   type History,
   type Job,
+  type Made,
   type Project,
+  type Rehearsal,
   type Sequence,
   type Transcript,
 } from '@cutroom/core';
@@ -37,6 +42,8 @@ interface ProjectState {
   status: 'idle' | 'loading' | 'ready' | 'error';
   error: ApiFailure | null;
   project: Project | null;
+  /** For whom the open project is. Null: for nobody in particular. */
+  client: Client | null;
   history: History;
   save: SaveState;
   transcripts: Record<string, Transcript>;
@@ -45,7 +52,7 @@ interface ProjectState {
 }
 
 export const useProjectStore = create<ProjectState>(() => ({
-  status: 'idle', error: null, project: null, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null,
+  status: 'idle', error: null, project: null, client: null, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null,
 }));
 
 const get = useProjectStore.getState;
@@ -82,6 +89,8 @@ export const getSequence = (): Sequence => activeSequence(getProject());
 
 export interface RunOptions {
   actor?: Actor;
+  /** Which AI it is: the copilot, or the name of another assistant. */
+  by?: string;
   /** Folds rapid repeats of one gesture (a slider being dragged) into one undo step. */
   coalesce?: string;
   /** Folds a whole AI turn or a multi-step action into one undo step. */
@@ -93,11 +102,11 @@ export interface RunOptions {
 
 export type RunResult<N extends CommandName> = { output: CommandOutput<N>; notes: string[] };
 
-function apply(result: CommandResult, options: RunOptions): void {
+function apply(result: Pick<CommandResult, 'project' | 'patches' | 'inverse' | 'title' | 'undoable'>, options: RunOptions, made: Made[]): void {
   set((s) => ({
     project: result.project,
     history: record(s.history, result, {
-      actor: options.actor ?? 'human', now: Date.now(),
+      actor: options.actor ?? 'human', now: Date.now(), made, ...(options.by ? { by: options.by } : {}),
       ...(options.coalesce ? { coalesce: options.coalesce } : {}), ...(options.group ? { group: options.group } : {}), ...(options.groupTitle ? { groupTitle: options.groupTitle } : {}),
     }),
   }));
@@ -111,8 +120,9 @@ export function run<N extends CommandName>(name: N, input: CommandInput<N>, opti
 export function run<N extends CommandName>(name: N, input: CommandInput<N>, options: RunOptions = {}): RunResult<N> | null {
   finishGesture();
   try {
-    const result = runCommand(getProject(), name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
-    apply(result, options);
+    const before = getProject();
+    const result = runCommand(before, name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
+    apply(result, options, [{ name, input, output: result.output, before }]);
     if (!options.strict && result.notes.length) toast(result.notes[0]!, result.notes[1] ? { detail: result.notes.slice(1, 3).join(' ') } : {});
     return { output: result.output as CommandOutput<N>, notes: result.notes };
   } catch (error) {
@@ -125,9 +135,15 @@ export function run<N extends CommandName>(name: N, input: CommandInput<N>, opti
 /** The same, for callers that only have a name and data, such as the AI. Always throws on failure. */
 export function runByName(name: string, input: unknown, options: RunOptions = {}): { output: unknown; notes: string[]; title: string } {
   finishGesture();
-  const result = runCommand(getProject(), name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
-  apply(result, options);
+  const before = getProject();
+  const result = runCommand(before, name, input, { actor: options.actor ?? 'human', transcripts: get().transcripts });
+  apply(result, options, [{ name, input, output: result.output, before }]);
   return { output: result.output, notes: result.notes, title: result.title };
+}
+
+/** Takes over edits that were tried on a copy of the open project, as one undo step. */
+export function takeOver(title: string, tried: Rehearsal, options: RunOptions = {}): void {
+  apply({ ...tried, title, undoable: true }, options, tried.made);
 }
 
 let groupId = 0;
@@ -153,13 +169,14 @@ interface Gesture {
   base: Project;
   history: History;
   last: CommandResult | null;
+  made: Made[];
 }
 let gesture: Gesture | null = null;
 const waiting: (() => void)[] = [];
 
 export function beginGesture(): void {
   finishGesture();
-  gesture = { base: getProject(), history: get().history, last: null };
+  gesture = { base: getProject(), history: get().history, last: null, made: [] };
 }
 
 /** Returns false when the edit is not possible from here; the picture stays at the last possible state. */
@@ -168,6 +185,7 @@ export function updateGesture<N extends CommandName>(name: N, input: CommandInpu
   try {
     const result = runCommand(gesture.base, name, input, { transcripts: get().transcripts });
     gesture.last = result;
+    gesture.made = [{ name, input, output: result.output, before: gesture.base }];
     set({ project: result.project });
     return { output: result.output as CommandOutput<N>, notes: result.notes };
   } catch (error) {
@@ -187,13 +205,16 @@ export function updateGestureMany(edits: Edit[]): boolean {
     let last: CommandResult | null = null;
     const patches: CommandResult['patches'] = [];
     const inverse: CommandResult['inverse'] = [];
+    const made: Made[] = [];
     for (const { name, input } of edits) {
       last = runCommand(project, name, input, { transcripts: get().transcripts });
+      made.push({ name, input, output: last.output, before: project });
       ({ project } = last);
       patches.push(...last.patches);
       inverse.unshift(...last.inverse);
     }
     gesture.last = { ...last!, project, patches, inverse };
+    gesture.made = made;
     set({ project });
     return true;
   } catch (error) {
@@ -244,10 +265,10 @@ export function finishGesture(): void {
   liveKey = '';
   clearTimeout(liveTimer);
   if (!gesture) return;
-  const { last, history } = gesture;
+  const { last, history, made } = gesture;
   gesture = null;
   if (last) {
-    set({ history: record(history, last, { actor: 'human', now: Date.now() }) });
+    set({ history: record(history, last, { actor: 'human', now: Date.now(), made }) });
     tidySelection();
     scheduleSave();
     // What a drag does is plain to see, what it did to another clip may not be.
@@ -369,7 +390,7 @@ export async function openProject(id: string): Promise<void> {
     rev = opened.rev;
     saved = opened.project;
     setJobs(opened.jobs);
-    set({ status: 'ready', project: opened.project, history: emptyHistory(), save: 'saved', transcripts: {}, selection: [], focus: null });
+    set({ status: 'ready', project: opened.project, client: opened.client ?? null, history: emptyHistory(readLog(opened.project.log)), save: 'saved', transcripts: {}, selection: [], focus: null });
     for (const job of opened.jobs) settleJob(job);
     void loadTranscripts(opened.project);
   } catch (error) {
@@ -381,7 +402,7 @@ export async function closeProject(): Promise<void> {
   if (!get().project) return;
   finishGesture();
   await saveNow();
-  set({ status: 'idle', project: null, history: emptyHistory(), selection: [], focus: null, transcripts: {} });
+  set({ status: 'idle', project: null, client: null, history: emptyHistory(), selection: [], focus: null, transcripts: {} });
 }
 
 function scheduleSave(): void {
@@ -394,12 +415,12 @@ function scheduleSave(): void {
 export async function saveNow(): Promise<void> {
   clearTimeout(timer);
   await saving;
-  const { project, save } = get();
+  const { project, history, save } = get();
   if (!project || project === saved || save === 'conflict') return;
   saving = (async () => {
     set({ save: 'saving' });
     try {
-      ({ rev } = await api.saveProject(project, rev));
+      ({ rev } = await api.saveProject({ ...project, log: logOf(history) }, rev));
       saved = project;
       set({ save: get().project === project ? 'saved' : 'dirty' });
       if (get().project !== project) scheduleSave();
@@ -429,7 +450,7 @@ export async function resolveConflict(keep: 'mine' | 'theirs'): Promise<void> {
     await saveNow();
   } else {
     saved = opened.project;
-    set({ project: opened.project, history: emptyHistory(), save: 'saved', selection: [], focus: null });
+    set({ project: opened.project, history: emptyHistory(readLog(opened.project.log)), save: 'saved', selection: [], focus: null });
   }
 }
 
@@ -448,8 +469,14 @@ document.addEventListener('visibilitychange', () => {
 // ---------------------------------------------------------------------------------------------------------------------
 // News from the server
 
+/** The answer to an upload or an order can be slower than the news of what has become of the file since. Then the news counts. */
+function asHeard(asset: Asset): Asset {
+  const known = get().project?.assets[asset.id];
+  return known && asset.status === 'processing' && (known.status === 'ready' || known.status === 'error') ? { ...asset, ...known } : asset;
+}
+
 export const importAssets = (assets: Asset[], bins: Bin[]): void => {
-  if (assets.length || bins.length) system('add_assets', { assets, bins });
+  if (assets.length || bins.length) system('add_assets', { assets: assets.map(asHeard), bins });
 };
 
 const MINE = new Set<string>(EDITABLE_ASSET_FIELDS);
@@ -490,10 +517,20 @@ async function loadTranscripts(project: Project): Promise<void> {
   }
 }
 
+/** With another client it may have another brand kit and product, and its undo steps lead back to those of the one before, so it is opened anew. */
+async function belongsTo({ id }: Project, client: Client | null): Promise<void> {
+  const same = client?.id === get().client?.id;
+  set({ client });
+  if (same) return;
+  await saveNow();
+  if (get().project?.id === id && !unsaved()) await openProject(id);
+}
+
 onServerEvent((event) => {
   const { project } = get();
   if (!project) return;
-  if (event.type === 'asset' && event.projectId === project.id) mergeAsset(event.asset, event.bins);
+  if (event.type === 'clients' && (event.projectId ? event.projectId === project.id : event.client && event.client.id === get().client?.id)) void belongsTo(project, event.client ?? null);
+  else if (event.type === 'asset' && event.projectId === project.id) mergeAsset(event.asset, event.bins);
   else if (event.type === 'job') settleJob(event.job);
   else if (event.type === 'transcript' && event.projectId === project.id) void fetchTranscript(event.assetId).catch(showError);
 });
@@ -503,6 +540,7 @@ export async function resync(): Promise<void> {
   const { project } = get();
   if (!project) return;
   const opened = await api.openProject(project.id);
+  set({ client: opened.client ?? null });
   setJobs(opened.jobs);
   importAssets([], Object.values(opened.project.bins).filter((bin) => !project.bins[bin.id]));
   for (const asset of Object.values(opened.project.assets)) mergeAsset(asset);

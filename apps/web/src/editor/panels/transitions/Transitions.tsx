@@ -1,5 +1,5 @@
 import { TRANSITIONS, exactFps, transitionDef, type TransitionDef } from '@cutroom/core';
-import { ArrowRight, ChevronLeft, ChevronRight, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Play, ScissorsLineDashed, Sparkles } from 'lucide-react';
 import { useMemo } from 'react';
 import { clock, plural } from '../../../lib/format';
 import { withKeys } from '../../../lib/shortcuts';
@@ -9,6 +9,7 @@ import { askCopilot } from '../../../state/view';
 import { Button, IconButton, Segmented } from '../../../ui';
 import { SliderRow, plain, type Value } from '../../inspector/fields';
 import { ParamRow } from '../../inspector/Param';
+import { openTrim } from '../../trim/store';
 import { CutSoundRow } from '../audio/CutSound';
 import { LivePicture } from '../LivePicture';
 import { Card, Cards, Hint, PanelBody, Section } from '../parts';
@@ -104,6 +105,7 @@ function Aim({ scope, cut, cuts }: { scope: Scope; cut: Cut | null; cuts: Cut[] 
   return (
     <div className={css.aim}>
       <span className={css.names}><b>{clock(cut.at / fps)}</b><span>{names}</span></span>
+      <IconButton size="sm" label="Trim this cut with both of its pictures" shortcut="edit.trim" icon={<ScissorsLineDashed size={13} />} onClick={() => openTrim(cut)} />
       <IconButton size="sm" label="Play around the cut" icon={<Play size={13} />} onClick={() => playCut(cut)} />
       <IconButton size="sm" label="Cut before" icon={<ChevronLeft size={14} />} disabled={index <= 0} onClick={go(-1)} />
       <IconButton size="sm" label="Next cut" icon={<ChevronRight size={14} />} disabled={index >= places.length - 1} onClick={go(1)} />

@@ -2,6 +2,9 @@ import { makeAsset, makeProject, makeSequence, runCommand, type CommandInput, ty
 import { expect, it } from 'vitest';
 import { COMBINATIONS, LOGO, SHAPES, type Act } from './build';
 import { GRAPHICS } from './graphics';
+import { MARKS } from './marks';
+import { signOffs } from './signoffs';
+import { stickerGroups } from './stickers';
 
 const project = (width: number, height: number): Project => {
   const plain = makeProject('Test', 'edit', {
@@ -13,7 +16,7 @@ const project = (width: number, height: number): Project => {
 
 for (const [width, height] of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
   it(`puts every element together at ${width} by ${height}, in order from the lowest`, () => {
-    for (const element of [...SHAPES, ...GRAPHICS, ...COMBINATIONS, LOGO]) {
+    for (const element of [...SHAPES, ...GRAPHICS, ...MARKS, ...stickerGroups({ style: 'inked', colors: 'brand' }).flatMap((group) => group.all), ...COMBINATIONS, ...signOffs({ line: 'Made to last', sound: false }), LOGO]) {
       let now = project(width, height);
       const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
         const result = runCommand(now, name, input);

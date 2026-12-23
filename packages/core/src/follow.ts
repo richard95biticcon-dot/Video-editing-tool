@@ -1,11 +1,13 @@
 /** Turns where something was seen in a film into points in time on a clip, few enough to be changed by hand. */
 import type { CommandContext } from './commands/define';
 import { sampleKeyframes } from './ease';
+import { PLACED } from './effects';
 import { makeLayer } from './evaluate';
 import { clipSize, type Size } from './layout';
-import { chainMaps, pictureInBox, pictureOnCanvas, spotOnCanvas, type Spot } from './picture';
+import { applyMap, chainMaps, pictureInBox, pictureOnCanvas, spotOnCanvas, type Spot } from './picture';
 import { readProperty, writeProperty } from './properties';
 import { exactFps } from './time';
+import { aspectSeen, quadOf } from './surface';
 import { consumed, sourceSpan, sourceTimeAt } from './timeline';
 import type { Clip, Keyframe, Track } from './types';
 
@@ -25,13 +27,10 @@ const SAME = 1e-3;
 const FRAME = 0.07;
 
 const spotKeys = ['x', 'y', 'width', 'height', 'turn'] as const;
-const between = (a: Sighting, b: Sighting, t: number): Spot => {
-  const p = Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t || 1)));
-  return Object.fromEntries(spotKeys.map((key) => [key, a[key] + (b[key] - a[key]) * p])) as unknown as Spot;
-};
+const between = (a: Sighting, b: Sighting, p: number): Spot => Object.fromEntries(spotKeys.map((key) => [key, a[key] + (b[key] - a[key]) * p])) as unknown as Spot;
 
 /** What was seen at a moment of the file, or null when it was out of sight. */
-export function sightingAt(runs: readonly Run[], time: number): Spot | null {
+function seenAt<T extends { t: number }, R>(runs: readonly (readonly T[])[], time: number, mix: (a: T, b: T, p: number) => R): T | R | null {
   for (const run of runs) {
     const [first, last] = [run[0]!, run[run.length - 1]!];
     const length = run.length > 1 ? Math.min(FRAME, (last.t - first.t) / (run.length - 1)) : FRAME;
@@ -39,10 +38,12 @@ export function sightingAt(runs: readonly Run[], time: number): Spot | null {
     let i = 0;
     while (i < run.length - 1 && run[i + 1]!.t <= time + SAME) i++;
     const [a, b] = [run[i]!, run[i + 1]];
-    return b && b.t - a.t > FRAME ? between(a, b, time) : a;
+    return b && b.t - a.t > FRAME ? mix(a, b, Math.min(1, Math.max(0, (time - a.t) / (b.t - a.t)))) : a;
   }
   return null;
 }
+
+export const sightingAt = (runs: readonly Run[], time: number): Spot | null => seenAt(runs, time, between);
 
 /** The same for every frame of a clip. */
 export const spotsOf = (clip: Clip, runs: readonly Run[], fps: number): (Spot | null)[] =>
@@ -122,6 +123,17 @@ export function momentsOf(clip: Clip, paths: readonly string[], gone: ReadonlySe
   });
 }
 
+/** The same, with null for the frames in which nothing was seen: before the first point, behind one that is held, and after the last. */
+export function foundMoments(clip: Clip, paths: readonly string[]): Moments {
+  const keys = paths.map((path) => clip.keyframes[path]).find((list) => list?.length) ?? [];
+  const found = new Set(keys.flatMap((key, i) => {
+    const next = keys[i + 1]?.t;
+    if (next !== undefined && key.ease !== 'hold') return Array.from({ length: next - key.t }, (_, k) => key.t + k);
+    return key.seen ? [key.t] : [];
+  }));
+  return momentsOf(clip, paths).map((moment, i) => (found.has(i) ? moment : null));
+}
+
 /** How much larger than the thing itself a place to hide or to cut out is, so that its edge is covered as well. */
 export const ROOMY = 1.15;
 export const grown = <S extends Spot>(spot: S, by: number): S => ({ ...spot, width: spot.width * by, height: spot.height * by });
@@ -185,6 +197,46 @@ export function alongMoments(target: Clip, followed: { clip: Clip; track: Track;
     return [(x + c * awayX - s * awayY) / canvas.width - 0.5, (y + s * awayX + c * awayY) / canvas.height - 0.5, along.size ? scale * k : scale, rotation + by];
   });
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Something flat
+
+/** The four corners of something flat in one frame, from its top left clockwise: x and y of each, as fractions of the filmed picture. */
+export interface FlatSighting {
+  t: number;
+  at: readonly number[];
+}
+
+export const CORNERS = [0, 1, 2, 3].flatMap((i) => [`surface.corners.${i}.x`, `surface.corners.${i}.y`]);
+
+/** Where the corners of a clip have to be so that it stays on something flat in the footage. Null for the frames in which that is not seen. */
+export function surfaceMoments(target: Clip, { clip, track, runs, natural }: { clip: Clip; track: Track; runs: readonly (readonly FlatSighting[])[]; natural: Size | null }, canvas: Size, fps: number): Moments {
+  const places = calmed(Array.from({ length: clip.duration }, (_, frame) => {
+    const seen = clip.kind === 'image' ? runs[0]?.[0] : seenAt(runs, sourceTimeAt(clip, frame, fps), (a, b, p) => ({ t: a.t, at: a.at.map((v, i) => v + (b.at[i]! - v) * p) }));
+    if (!seen) return null;
+    const map = pictureOnCanvas(makeLayer(clip, track, clip.start + frame, fps), natural, canvas);
+    return [0, 2, 4, 6].flatMap((i) => {
+      const [x, y] = applyMap(map, seen.at[i]!, seen.at[i + 1]!);
+      return [x / canvas.width - 0.5, y / canvas.height - 0.5];
+    });
+  }), CORNERS.map(() => 1));
+  return Array.from({ length: target.duration }, (_, i) => places[target.start + i - clip.start] ?? null);
+}
+
+/** So many moments of a path say what there is to say about the shape of a thing. */
+const VIEWS = 16;
+
+/** The shape of what a clip lies on as its corners show it: at all moments where it was followed, and else in the one place it has. */
+export function shapeSeen(clip: Clip, canvas: Size): number {
+  const found = CORNERS.some((path) => isFollowed(clip.keyframes[path])) ? foundMoments(clip, CORNERS).filter((moment) => moment !== null) : [];
+  const count = Math.min(VIEWS, found.length);
+  const views = Array.from({ length: count }, (_, i) => found[Math.floor(((i + 0.5) / count) * found.length)]!);
+  const places = views.length ? views.map((at) => [0, 2, 4, 6].map((i) => ({ x: at[i]!, y: at[i + 1]! }))) : [clip.surface!.corners];
+  return Math.min(10, Math.max(0.1, aspectSeen(places.map((corners) => quadOf(corners, canvas)), canvas)));
+}
+
+/** Whether the shape was worked out that way, and not chosen. */
+export const isAsSeen = (clip: Clip, canvas: Size): boolean => Math.abs(clip.surface!.aspect / shapeSeen(clip, canvas) - 1) < 0.005;
 
 /** Gives a clip the values and the points in time that were worked out for these properties, and takes the ones it had. */
 export function putKeys(clip: Clip, paths: readonly string[], { base, keys }: Path, seen = true): void {
@@ -257,7 +309,7 @@ export function keepOnFilm({ project, fps }: Pick<CommandContext, 'project' | 'f
   if (!(sourceSpan(before, fps) > 0 && sourceSpan(clip, fps) > 0)) return;
   // A mask that was moved by hand follows something when it goes both ways. One that only slides or grows is how the clip comes in.
   const moves = (paths: readonly string[]) => (clip.keyframes[paths[0]!]?.length && clip.keyframes[paths[1]!]?.length) || paths.some((path) => isFollowed(clip.keyframes[path]));
-  const followers = [MASK, ...clip.effects.filter((e) => e.type === 'spot').map((e) => spotPaths(e.id))].filter(moves);
+  const followers = [MASK, ...clip.effects.filter((e) => PLACED.has(e.type)).map((e) => spotPaths(e.id))].filter(moves);
   const film = exactFps((clip.sequenceId ? project.sequences[clip.sequenceId]?.fps : project.assets[clip.assetId ?? '']?.fps) || fps);
   /** Seconds of the film in the middle of a frame, and which frame of the film that is. Counted the way the clip ran before, so that both rise. */
   const way = before.reversed ? -1 : 1;

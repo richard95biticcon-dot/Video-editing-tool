@@ -3,7 +3,9 @@ import { aspectOf } from '../defaults';
 import { refScale, type Size } from '../layout';
 import type { CardContent, Clip } from '../types';
 import { CardFields, readable, type CardField, type Given } from './fields';
-import { CHAT_SHAPE, chatArrives, chatMessages, chatSeconds, priceLands, searchOpens, searchSeconds, searchTyped } from './moments';
+import { chartTrouble, linesOf, partsOf } from './figures';
+import { CHAT_SHAPE, chartBuilt, chatArrives, chatMessages, chatSeconds, priceLands, searchOpens, searchSeconds, searchTyped } from './moments';
+import { STICKER_TEMPLATES } from './stickers';
 
 export interface CardTemplate {
   id: string;
@@ -26,12 +28,16 @@ export interface CardTemplate {
   seconds: (card: CardFields) => number;
   /** About how tall it gets, in reference pixels, for finding a place before anything has measured it. */
   height: (card: CardFields, width: number) => number;
+  /** The same for its width, for one that is only as wide as its words. */
+  wide?: (card: CardFields, width: number) => number;
+  /** The colour its words lie on, for one without a background. Empty when that is the picture. */
+  under?: (card: CardFields) => string;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Fields that several of them share
 
-type More = Pick<CardField, 'hint' | 'when' | 'appears'>;
+type More = Pick<CardField, 'hint' | 'when' | 'appears' | 'trouble'>;
 const words = (key: string, name: string, start: Extract<CardField, { type: 'text' }>['start'], max: number, more: More & { lines?: boolean; hidden?: boolean } = {}): CardField => ({ key, name, type: 'text', start, max, ...more });
 const amount = (key: string, name: string, start: number, min: number, max: number, step: number, more: More & { unit?: string; usual?: number } = {}): CardField => ({ key, name, type: 'number', start, min, max, step, ...more });
 
@@ -53,6 +59,14 @@ const points = ({ benefits }: Given): string => {
 
 const counts = (card: CardFields): boolean => card.text('look') !== 'date';
 
+const SMALL_PRINT = words('note', 'Small print', '', 120, { hint: 'Who was asked, when, and where the numbers are from.' });
+const BUILD = amount('build', 'Builds up in', 1.2, 0, 10, 0.1, { unit: 's', usual: 4, hint: '0 shows everything at once.' });
+/** What charts have in common: a title, their numbers, and where those are from. */
+const chart = (kind: Parameters<typeof chartTrouble>[1], start: string, hint: string, own: CardField[] = []): CardField[] => [
+  words('title', 'Title', '[What this shows]', 80), words('data', 'Numbers', start, 2000, { lines: true, hint: `${hint} Cells copied from a spreadsheet can be pasted.`, appears: chartBuilt, trouble: (card) => chartTrouble(card, kind) }),
+  ...own, SMALL_PRINT, BUILD, ...look('ground', 'body'),
+];
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Sizes and times
 
@@ -60,6 +74,11 @@ const rows = (text: string, size: number, width: number): number => text.split('
 /** People read about three words a second, and need a moment to notice that there is something to read. */
 const reading = (...texts: string[]): number => 1 + texts.join(' ').split(/\s+/).filter(Boolean).length / 3;
 const between = (low: number, seconds: number, high: number): number => Math.round(Math.min(high, Math.max(low, seconds)) * 2) / 2;
+/** Charts are read while they build themselves up, and stay for a moment once they have. */
+const charted = (card: CardFields): number => between(3, Math.max(chartBuilt(card) + 1.5, reading(...['title', 'data', 'label', 'value', 'text', 'note'].map((key) => card.text(key)))), 12);
+/** What stands above and below the numbers. */
+const around = (card: CardFields, width: number): number =>
+  104 + (card.text('title') ? 36 + rows(card.text('title'), 50, width - 104) * 58 : 0) + (card.text('note') ? 30 + rows(card.text('note'), 30, width - 104) * 39 : 0);
 
 export const CARDS: readonly CardTemplate[] = [
   {
@@ -161,6 +180,46 @@ export const CARDS: readonly CardTemplate[] = [
     height: (card, width) => 264 + Math.max(0, rows(card.text('text'), 50, width - 250) * 58 - 84),
   },
   {
+    id: 'number', name: 'Counting number', use: 'One number that counts up and lands: how many, how much, how fast. Only a true one.', title: 'value',
+    fields: [
+      words('label', 'Line above', '', 60), words('value', 'Number', '[214]', 24, { hint: 'As it should be shown: 214, €1.2M, 3 days.', appears: chartBuilt }), words('text', 'Line below', '[What it counts]', 120), SMALL_PRINT, BUILD, ...look('ground', 'heading'),
+    ],
+    width: 760, y: -0.04, motionIn: 'pop', lifted: true,
+    seconds: charted,
+    height: (card, width) => around(card, width) + 210 + (card.text('label') ? 58 : 0) + (card.text('text') ? 14 + rows(card.text('text'), 44, width - 104) * 55 : 0),
+  },
+  {
+    id: 'bars', name: 'Bar chart', use: 'A few numbers beside each other: before and after, ours and others, the answers of a survey. Only true ones.', title: 'title',
+    fields: chart('bars', '* [First] 60%\n[Second] 35%\n[Third] 20%', 'One per line: a name, then the number as it should be shown. A line that starts with * is picked out.', [
+      { key: 'look', name: 'Bars', type: 'choice', start: 'sideways', options: [{ value: 'sideways', name: 'Sideways' }, { value: 'upright', name: 'Upright' }], hint: 'Upright ones are for short names.' },
+    ]),
+    width: 860, y: 0, motionIn: 'slide-up', lifted: true,
+    seconds: charted,
+    height: (card, width) => around(card, width) + (card.text('look') === 'upright' ? 560 : partsOf(card).reduce((n, part) => n + 82 + (part.label ? rows(part.label, 36, width - 104) * 46 : 0), -30)),
+  },
+  {
+    id: 'line', name: 'Line chart', use: 'How something changed over time: sales by month, weight by week. Only true numbers.', title: 'title',
+    fields: chart('line', '[Start] 12\n[Later] 18\n[Now] 31', 'One per line, in order: when it was, then the number. A line that starts with * shows its number on the way. Several columns of numbers make several lines.', [
+      { key: 'zero', name: 'Starts at zero', type: 'switch', start: true, hint: 'Off, small changes look larger than they are.' },
+    ]),
+    width: 900, y: 0, motionIn: 'slide-up', lifted: true,
+    seconds: charted,
+    height: (card, width) => around(card, width) + 470 + (linesOf(card).some((l) => l.name) && linesOf(card).length > 1 ? 66 : 0),
+  },
+  {
+    id: 'ring', name: 'Ring chart', use: 'One share of a whole, such as 3 out of 4, or how a whole is split into up to six parts. Only true numbers.', title: 'title',
+    fields: chart('ring', '* [Who or what] 75%', 'One share, such as "would buy it again 3 out of 4", or one line for every part. A line that starts with * is picked out.'),
+    width: 760, y: 0, motionIn: 'slide-up', lifted: true,
+    seconds: charted,
+    height: (card, width) => {
+      const [parts, room, small] = [partsOf(card), width - 104, Math.min(320, width * 0.4)];
+      if (parts.length < 2) return around(card, width) + Math.min(520, width * 0.58) + (parts[0]?.label ? 30 + rows(parts[0].label, 42, room) * 52 : 0);
+      const [word, number] = [parts.flatMap((part) => part.label.split(' ')), parts.map((part) => part.figure.text)].map((texts) => Math.max(...texts.map((text) => text.length)));
+      // With a long word in a name, the names stand below the ring instead of beside it.
+      return around(card, width) + (word! * 16 > room - small - number! * 23 - 112 ? Math.min(400, room * 0.6) + 40 : 0) + parts.length * 70;
+    },
+  },
+  {
     id: 'wave', name: 'Sound wave', use: 'An audiogram: bars that move with the sound of the video at that moment. Gives a recording without a picture something to look at.', title: 'look',
     fields: [
       { key: 'look', name: 'Shape', type: 'choice', start: 'middle', options: [{ value: 'middle', name: 'Out from the middle' }, { value: 'passing', name: 'Passing by' }] },
@@ -174,7 +233,7 @@ export const CARDS: readonly CardTemplate[] = [
   },
 ];
 
-const BY_ID = new Map(CARDS.map((t) => [t.id, t]));
+const BY_ID = new Map([...CARDS, ...STICKER_TEMPLATES].map((t) => [t.id, t]));
 /** Undefined for a card from a newer version of the app. */
 export const cardTemplate = (id: string): CardTemplate | undefined => BY_ID.get(id);
 
@@ -192,6 +251,15 @@ export function cardSeconds(card: CardContent): number {
   return template && !template.whole ? template.seconds(cardFields(card)) : 0;
 }
 
+/** What on a card cannot be shown the way it is filled in, and what to do about it. */
+export function cardTroubles(card: CardContent): string[] {
+  const fields = cardFields(card);
+  return cardTemplate(card.template)?.fields.flatMap((field) => field.trouble?.(fields) ?? []) ?? [];
+}
+
+/** The colour the words on a card lie on. Empty when they lie on the picture. */
+export const cardGround = (card: CardContent): string => (cardTemplate(card.template)?.under ?? ((fields: CardFields) => fields.text('background')))(cardFields(card));
+
 /** How wide a new card is, as a fraction of the frame. */
 export const cardWidth = ({ width }: CardTemplate, frame: Size): number => Math.round(Math.min(0.92, (width * refScale(frame)) / frame.width) * 1000) / 1000;
 
@@ -202,7 +270,8 @@ export const TALLEST_CARD = 0.92;
 export function cardSize(card: CardContent, frame: Size): Size {
   const ref = refScale(frame);
   const width = card.width * frame.width;
-  return { width, height: Math.min(TALLEST_CARD * frame.height, (cardTemplate(card.template)?.height(cardFields(card), width / ref) ?? 0) * ref) };
+  const [template, fields] = [cardTemplate(card.template), cardFields(card)];
+  return { width: template?.wide ? template.wide(fields, width / ref) * ref : width, height: Math.min(TALLEST_CARD * frame.height, (template?.height(fields, width / ref) ?? 0) * ref) };
 }
 
 /** The same card in a frame of another shape, as large as it was where that fits. */

@@ -1,0 +1,23 @@
+/** What the elements panel shows. It stays as it was left while other panels are open. */
+import { create } from 'zustand';
+
+/** How a new sticker comes: flat or like a print, in its own colours or in those of the brand. */
+export interface Dress {
+  style: 'clean' | 'inked';
+  colors: 'own' | 'brand';
+}
+
+/** What new sign-offs come with. */
+export interface Closing {
+  /** A few words under the logo. */
+  line: string;
+  sound: boolean;
+}
+
+interface ElementsState extends Dress, Closing {
+  tab: 'graphics' | 'stickers' | 'drawn' | 'basics';
+  query: string;
+}
+
+export const useElements = create<ElementsState>(() => ({ tab: 'graphics', query: '', style: 'clean', colors: 'own', line: '', sound: true }));
+export const setElements = useElements.setState;

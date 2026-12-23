@@ -1,5 +1,5 @@
 /** Between the shelf and the open project: saving what was made there, and putting saved things to use, each as one undo step. */
-import { findClip, type CaptionStyle, type Clip, type CommandInput, type CommandName, type Product, type Project, type ShelfContents, type ShelfItem, type ShelfItemOf, type ShelfKind } from '@cutroom/core';
+import { findClip, type CaptionStyle, type Client, type Clip, type CommandInput, type CommandName, type Product, type Project, type SavedMacro, type ShelfContents, type ShelfItem, type ShelfItemOf, type ShelfKind } from '@cutroom/core';
 import type { Act } from '../editor/panels/elements/build';
 import { nothingChosen } from '../editor/panels/subject';
 import { api, ApiFailure } from '../lib/api';
@@ -19,8 +19,14 @@ export interface TemplateDraft {
   name: string;
   project: Project;
 }
-/** On its way to the shelf, waiting for a name. */
-export type Draft = (Taken | TemplateDraft) & { projectId: string };
+export interface MacroDraft {
+  kind: 'macro';
+  name: string;
+  content: SavedMacro;
+}
+/** On its way to the shelf, waiting for a name. `client` is for whom the project is that it comes from. */
+export type Draft = (Taken | TemplateDraft | MacroDraft) & { projectId: string; client: Client | null };
+const fromHere = () => ({ projectId: getProject().id, client: useProjectStore.getState().client ?? null });
 
 /** The clips a person means: the selected ones, else the one under the playhead. A piece is only made of what was chosen on purpose. */
 export function chosenClips(kind: Takeable): Clip[] {
@@ -34,15 +40,16 @@ export function chosenClips(kind: Takeable): Clip[] {
 export function draftOf(kind: Takeable, clips = chosenClips(kind)): Draft {
   const missing = lacks(kind, getProject(), getSequence(), clips);
   if (missing) throw new ApiFailure('nothing_to_save', `${missing}.`, undefined, 422);
-  return { ...take(kind, getProject(), getSequence(), clips), projectId: getProject().id };
+  return { ...take(kind, getProject(), getSequence(), clips), ...fromHere() };
 }
+export const macroDraft = (name: string, content: SavedMacro): Draft => ({ kind: 'macro', name, content, ...fromHere() });
 
 export const isOpen = (projectId: string): boolean => useProjectStore.getState().project?.id === projectId;
 
 /** Also for a project that is not open. */
 export async function templateDraft(projectId: string): Promise<Draft> {
-  const project = isOpen(projectId) ? getProject() : (await api.openProject(projectId)).project;
-  return { kind: 'template', name: project.name, project, projectId };
+  const { project, client = null } = isOpen(projectId) ? { project: getProject(), client: useProjectStore.getState().client } : await api.openProject(projectId);
+  return { kind: 'template', name: project.name, project, projectId, client };
 }
 
 export const drawDraft = (draft: Draft): Promise<string | undefined> =>
@@ -64,13 +71,16 @@ interface Naming {
   /** Takes the place of the one that has this name already. */
   replace?: boolean;
   picture?: string | undefined;
+  /** For every project, although the one it comes from is for a client. */
+  shared?: boolean;
 }
 
-export async function putOnShelf(draft: Draft, { name, note, withMedia = false, replace = false, picture }: Naming): Promise<ShelfItem> {
+export async function putOnShelf(draft: Draft, { name, note, withMedia = false, replace = false, picture, shared = false }: Naming): Promise<ShelfItem> {
   await saveFirst(draft.projectId);
-  const old = replace ? savedAs(draft.kind, name) : undefined;
+  const clientId = shared ? null : (draft.client?.id ?? null);
+  const old = replace ? savedAs(draft.kind, name, clientId) : undefined;
   const what = draft.kind === 'template' ? { kind: draft.kind, withMedia } : { kind: draft.kind, content: draft.content };
-  return api.saveToShelf({ ...what, projectId: draft.projectId, name: name.trim(), ...(note?.trim() ? { note: note.trim() } : {}), ...(picture ? { picture } : {}), ...(old ? { replaces: old.id } : {}) } as Parameters<typeof api.saveToShelf>[0]);
+  return api.saveToShelf({ ...what, projectId: draft.projectId, clientId, name: name.trim(), ...(note?.trim() ? { note: note.trim() } : {}), ...(picture ? { picture } : {}), ...(old ? { replaces: old.id } : {}) } as Parameters<typeof api.saveToShelf>[0]);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

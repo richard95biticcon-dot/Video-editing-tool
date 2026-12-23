@@ -1,0 +1,82 @@
+.find {
+  margin-bottom: 8px;
+}
+.rows {
+  max-height: min(50vh, 440px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.rows li + li {
+  border-top: 1px solid var(--line);
+}
+.rows label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 5px 12px;
+}
+.rows label:hover,
+.rows label:focus-within {
+  background: var(--bg-2);
+}
+.rows input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+.rows label > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.rows b,
+.rows small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rows b {
+  font-weight: 500;
+}
+.rows small {
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.rows em {
+  flex: none;
+  color: var(--text-3);
+  font-size: 11px;
+  font-style: normal;
+}
+.none {
+  padding: 28px 12px;
+  color: var(--text-3);
+  text-align: center;
+}
+.more {
+  display: grid;
+  justify-items: center;
+  padding: 6px;
+}
+.sum {
+  flex: 1;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.failed {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text-2);
+}
+.failed b {
+  display: block;
+  color: var(--danger);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}

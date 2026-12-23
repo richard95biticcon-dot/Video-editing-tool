@@ -75,7 +75,20 @@
   padding: 0 8px;
   border-bottom: 1px solid var(--line);
 }
-.tabs button {
+.tabs > :last-child {
+  margin: auto 0 auto auto;
+}
+.strip {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  background: var(--bg-1);
+  border-left: 1px solid var(--line);
+}
+.tabs button[role] {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -86,7 +99,7 @@
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
 }
-.tabs button:hover {
+.tabs button[role]:hover {
   color: var(--text);
 }
 .tabs button[aria-selected='true'] {

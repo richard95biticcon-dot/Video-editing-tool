@@ -38,9 +38,9 @@ function edgesOf(track: Track, sounds: ReadonlyMap<Clip, Sound>, fps: number): M
       out: joined(clip, track.clips[i + 1]) ? { from: end - CUT, to: end + CUT, slow: false } : { from: end - FREE, to: end, slow: false },
     });
   });
-  for (const { from, to, start, end } of transitionWindows(track)) {
+  for (const { from, to, start, end, transition } of transitionWindows(track)) {
     if (from?.enabled === false || to?.enabled === false) continue;
-    const blend: Edge = { from: at(start), to: at(end), slow: true };
+    const blend: Edge = { from: at(start), to: at(end), slow: true, ...(from && to && transition.same && { same: transition.same }) };
     const [leaving, coming] = [from && edges.get(from), to && edges.get(to)];
     if (leaving) leaving.out = blend;
     if (coming) coming.in = blend;
@@ -99,9 +99,10 @@ export class Mixer implements Sound {
       for (const [clip, edge] of edgesOf(track, sounds, fps)) {
         const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
         const sound = sounds.get(clip)!;
+        const measured = { loudness: asset?.loudness, noise: asset?.voice?.noise };
         const voiceOf = (key: string, heard: Sound): Voice => {
           const known = this.voices.get(key);
-          const voice = known?.fits(clip, heard, fps, asset?.loudness) ? known : new Voice(clip, heard, fps, asset?.loudness);
+          const voice = known?.fits(clip, heard, fps, measured) ? known : new Voice(clip, heard, fps, measured);
           voice.set(clip, edge.in, edge.out);
           voices.set(key, voice);
           return voice;
@@ -113,7 +114,7 @@ export class Mixer implements Sound {
         // Who speaks inside a nested sequence has to be heard even where only its music is mixed.
         const whole = talking && inner && this.only ? this.soundOf(project, clip, sequenceId, nested) : null;
         if (talking) talkers.push({ voice: whole ? voiceOf(`${clip.id} whole`, whole) : voice, level: amplitude(track.volume), track });
-        recipe.push(voice, clip.audio, clip.keyframes['audio.volume'], clip.keyframes['audio.pan'], edge.in.from, edge.in.to, edge.out.from, edge.out.to, talking);
+        recipe.push(voice, clip.audio, clip.keyframes['audio.volume'], clip.keyframes['audio.pan'], edge.in.from, edge.in.to, edge.in.same, edge.out.from, edge.out.to, edge.out.same, talking);
       }
       strips.push(strip);
     }

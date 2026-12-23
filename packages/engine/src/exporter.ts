@@ -67,6 +67,7 @@ interface RoomOptions {
   height: number;
   quality: 'preview' | 'full';
   transparent?: boolean | undefined;
+  without?: ReadonlySet<string> | undefined;
   signal?: AbortSignal | undefined;
 }
 
@@ -139,11 +140,11 @@ class Darkroom {
 
   /** Draws one frame from exactly the right pictures, and gets the pictures of the next ones going. */
   private async draw(frame: number, next: readonly number[]): Promise<void> {
-    const { project, sequenceId, transparent = false, signal } = this.options;
+    const { project, sequenceId, transparent = false, without, signal } = this.options;
     const needs = (f: number): MediaNeed[] => mediaNeeds(project, this.seq, f);
     await this.pictures.load(project, needs(frame), next.map(needs), signal);
     if (this.away) await orStop(this.away, signal);
-    const lost = this.compositor.render(project, sequenceId, frame, this.pictures, { transparent }).missing[0];
+    const lost = this.compositor.render(project, sequenceId, frame, this.pictures, { transparent, ...(without ? { without } : {}) }).missing[0];
     // In the first moments of a reset nothing can be drawn. Reading that frame back fails, and it gets another try.
     if (lost && !this.canvas.getContext('webgl2')?.isContextLost()) throw new Error(`Frame ${frame} is not complete, because the picture of "${project.assets[lost.assetId]?.name ?? 'a clip'}" is missing there. Import the file again, or replace the clip.`);
   }
@@ -163,11 +164,11 @@ export interface StillsOptions extends StillOptions {
 const pixels = (size: number): number => Math.max(1, Math.round(size));
 
 /** Every frame as an image, in turn. */
-async function* images({ project, sequenceId, mediaUrl, frames, transparent, signal, ...size }: StillsOptions): AsyncGenerator<ImageData> {
+async function* images({ project, sequenceId, mediaUrl, frames, transparent, without, signal, ...size }: StillsOptions): AsyncGenerator<ImageData> {
   const seq = sequenceOf(project, sequenceId);
   const width = pixels(size.width);
   const height = pixels(size.height ?? (width * seq.height) / seq.width);
-  const room = new Darkroom({ project, sequenceId, mediaUrl, width, height, quality: Math.min(width, height) <= PROXY_SIDE ? 'preview' : 'full', transparent, signal });
+  const room = new Darkroom({ project, sequenceId, mediaUrl, width, height, quality: Math.min(width, height) <= PROXY_SIDE ? 'preview' : 'full', transparent, without, signal });
   try {
     for await (const { buffer } of room.develop(frames, 'rgba')) yield new ImageData(new Uint8ClampedArray(buffer), width, height);
   } finally {

@@ -9,7 +9,7 @@ import { api, ApiFailure } from '../lib/api';
 import { cutOutFlat, cutOutObject, mattePerson, transcribeHere, type CutPoint, type WhisperSize } from '../local';
 import { jobDone, setJobs, useApp } from '../state/app';
 import { fetchTranscript, getProject, importAssets, run } from '../state/project';
-import { quietJobs, runTask, type Work } from '../state/tasks';
+import { expectNumber, ownFailures, quietJobs, runTask, type Work } from '../state/tasks';
 import { importFiles, whenUsable } from '../state/uploads';
 
 export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
@@ -105,8 +105,8 @@ export interface MakeOptions {
   /** The price on the button that was pressed. Skips the question unless the real price turned out noticeably higher. */
   approvedUsd?: number;
   signal?: AbortSignal;
-  /** The result is put to use right away, or whoever started this says so when it is ready. */
-  quiet?: boolean;
+  /** The result is put to use right away, or whoever started this says so when it is ready. "also failures": and shows what went wrong as well. */
+  quiet?: boolean | 'also failures';
   /** Asks in another way than with the dialog. The copilot asks inside the chat. */
   approve?: (title: string, lines: PriceLine[]) => Promise<boolean>;
   /** Makes what the request still needs, see its `later`. Called once the price is agreed, so that a no leaves nothing behind. */
@@ -125,13 +125,18 @@ export interface Made {
 
 const titleOf = (request: MakeRequest): string => request.name || CAPABILITY_NAMES[request.capability];
 
-/** Prices everything and gets one yes or no for the total. Null when the person said no. */
-async function agree(title: string, requests: MakeRequest[], { approvedUsd, signal, approve }: MakeOptions): Promise<Estimate[] | null> {
+/** What several cost, each and together. Throws when the budget does not allow them. */
+export async function priceAll(requests: MakeRequest[]): Promise<{ quotes: Estimate[]; total: number | null }> {
   const quotes = await Promise.all(requests.map(estimate));
-  signal?.throwIfAborted();
   const stopped = quotes.find((q) => q.blocked)?.blocked;
   if (stopped) throw new ApiFailure(stopped.code, stopped.message, stopped.hint, 402);
-  const total = quotes.some((q) => q.usd === null) ? null : quotes.reduce((sum, q) => sum + q.usd!, 0);
+  return { quotes, total: quotes.some((q) => q.usd === null) ? null : quotes.reduce((sum, q) => sum + q.usd!, 0) };
+}
+
+/** Prices everything and gets one yes or no for the total. Null when the person said no. */
+async function agree(title: string, requests: MakeRequest[], { approvedUsd, signal, approve }: MakeOptions): Promise<Estimate[] | null> {
+  const { quotes, total } = await priceAll(requests);
+  signal?.throwIfAborted();
   const agreed = approvedUsd !== undefined && total !== null && total <= approvedUsd * 1.05 + 0.005;
   if (agreed || freely(total)) return quotes;
   const lines = quotes.map((q, i) => ({ name: `${titleOf(requests[i]!)}, ${q.model.name}`, usd: q.usd, explain: q.explain }));
@@ -166,8 +171,9 @@ async function start(planned: MakeRequest, quote: Estimate, { signal, quiet, pre
   }
 
   const projectId = getProject().id;
-  const { job, asset } = await api.generate({ ...full, projectId, ...(usd === null ? {} : { approvedUsd: usd }) });
+  const { job, asset } = await expectNumber(api.generate({ ...full, projectId, ...(usd === null ? {} : { approvedUsd: usd }) }));
   if (quiet) quietJobs.add(job.id);
+  if (quiet === 'also failures') ownFailures.add(job.id);
   setJobs([job]);
   importAssets([asset], []);
   const done = jobDone(job.id, signal).then(async () => {

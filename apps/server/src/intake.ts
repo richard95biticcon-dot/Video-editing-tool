@@ -18,6 +18,7 @@ import type { MediaService } from './media';
 import type { Paths } from './paths';
 import { measure, probe } from './probe';
 import type { Projects } from './projects';
+import { openLink } from './sharing';
 import { sniff } from './sniff';
 
 export interface Arrival {
@@ -129,17 +130,15 @@ export class Intake {
   async url(projectId: string, { url, name, role, binId }: { url: string } & Partial<Arrival>): Promise<ImportResult> {
     await this.library.all(projectId);
     const stop = new AbortController();
-    const response = await this.media.request(url.trim(), undefined, stop.signal);
-    const type = response.headers.get('content-type')?.split(';')[0]!.trim().toLowerCase() ?? '';
-    if (type.includes('html')) {
-      stop.abort();
-      throw new ServerError('unsupported', 'That address is a web page, not a media file.', 'Copy the address of the picture or video itself, or download it in your browser and drop it here.', 415);
-    }
+    const found = await openLink(url, (address) => this.media.request(address, undefined, stop.signal));
+    if ('feed' in found) return { ...skip(found.feed.title, 'This is a podcast. Choose which of its episodes to bring in.'), feed: found.feed };
+    const { file: response, type, url: address } = found;
     const title = tidyName(name || nameOf(response));
-    const kind = /^(video|audio|image)\//.exec(type)?.[1] ?? (/\.(png|jpe?g|webp|gif|avif|svg)$/i.test(title) ? 'image' : /\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(title) ? 'audio' : 'video');
-    const asset = await this.media.reserve(projectId, { kind: kind as Asset['kind'], name: title, binId: binId ?? null, ...(role ? { role } : {}) }, { url: response.url });
+    const names = [title, nameOf(response)];
+    const kind = /^(video|audio|image)\//.exec(type)?.[1] ?? (names.some((n) => /\.(png|jpe?g|webp|gif|avif|svg)$/i.test(n)) ? 'image' : names.some((n) => /\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(n)) ? 'audio' : 'video');
+    const asset = await this.media.reserve(projectId, { kind: kind as Asset['kind'], name: title, binId: binId ?? null, ...(role ? { role } : {}) }, { url: address });
     this.begun.set(asset.id, { response, stop });
-    await this.queueDownload(projectId, asset, response.url);
+    await this.queueDownload(projectId, asset, address);
     return only([asset]);
   }
 

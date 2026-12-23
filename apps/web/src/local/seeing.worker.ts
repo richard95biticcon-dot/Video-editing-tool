@@ -1,10 +1,13 @@
 /** Looks at every frame of a stretch of film: follows what was marked, goes along with faces, and measures how the camera shook. */
-import { mergeRanges, packShake, type Appearance, type FaceBox, type Range, type ShakeTrack, type Sighting } from '@cutroom/core';
+import { isSurface, mergeRanges, packShake, type Appearance, type FaceBox, type FlatSighting, type Quad, type Range, type ShakeTrack, type Sighting } from '@cutroom/core';
 import { CanvasSink, VideoSampleSink } from 'mediabunny';
 import { Refusal, serve, type Tell } from './calls';
-import { chase, type Chased, type Frame as Shown, type Loss } from './chase';
+import { chase, type Frame as Shown, type Loss } from './chase';
 import { glance, greyOf, isCut, pyramid, type Grey, type Pyramid } from './flow';
+import { Plane, meanSide } from './plane';
+import { followFlat } from './planeFilm';
 import { ShakeMeter } from './shake';
+import { snapQuad, type Snapped } from './snap';
 import { tonesOf, type Tones } from './tint';
 import { Tracker, type Place } from './tracker';
 import { Trails } from './trails';
@@ -16,9 +19,9 @@ export interface Copies {
   proxy: string | undefined;
 }
 
-export interface Followed {
+export interface Followed<Seen = Sighting> {
   /** Unbroken stretches from the first to the last. */
-  runs: Sighting[][];
+  runs: Seen[][];
   lost: Loss[];
   /** Where nothing says any more that it is still the same thing. Seconds of the file. */
   unsure: Range[];
@@ -38,6 +41,8 @@ const LONG = 640;
 /** Things smaller than this are looked at in a larger picture, up to the longest one that is still quick. */
 const SHORT = 72;
 const LONGEST = 1600;
+/** What lies on something flat has to fit on it to a part of a pixel, so that is looked at in more detail. */
+const FLAT = 1280;
 const LEVELS = 4;
 /** Seconds that are read at once on the way back. */
 const PIECE = 1;
@@ -112,49 +117,97 @@ const frameOf = ({ t, grey, tones }: Read): Frame => {
   return { t, picture, sight: glance(picture), tones };
 };
 
-/** Follows what was marked in the first of these frames. */
-async function followIn(frames: AsyncGenerator<Frame>, reader: Reader, mark: Omit<Sighting, 't'>, seen: (t: number) => void): Promise<Chased> {
-  const { width, height } = reader;
-  async function* shown(): AsyncGenerator<Shown> {
-    let before: Frame | undefined;
-    for await (const { t, picture, sight, tones } of frames) {
-      seen(t);
-      const now = { t, picture, sight, tones };
-      const cut = !before ? undefined : reader.known(before, now) ? ('sure' as const) : isCut(before.sight, sight) ? ('maybe' as const) : undefined;
-      yield { t, picture, ...(tones ? { tones } : {}), ...(cut ? { cut } : {}) };
-      before = now;
-    }
+/** Frames with a word about every cut between them. */
+async function* shown(frames: AsyncGenerator<Frame>, reader: Reader, seen: (t: number) => void): AsyncGenerator<Shown> {
+  let before: Frame | undefined;
+  for await (const { t, picture, sight, tones } of frames) {
+    seen(t);
+    const now = { t, picture, sight, tones };
+    const cut = !before ? undefined : reader.known(before, now) ? ('sure' as const) : isCut(before.sight, sight) ? ('maybe' as const) : undefined;
+    yield { t, picture, ...(tones ? { tones } : {}), ...(cut ? { cut } : {}) };
+    before = now;
   }
-  const place = { x: mark.x * width - 0.5, y: mark.y * height - 0.5, width: mark.width * width, height: mark.height * height, turn: (mark.turn * Math.PI) / 180 };
-  return chase(shown(), place, ({ picture }) => {
-    if (!Tracker.canFollow(picture, place)) throw new Refusal('There is nothing in the box to hold on to.', 'Draw it around something with edges or detail, or make it larger.');
+}
+
+/** Follows something from a moment on to the end and back to the start, as far as asked, and puts the two together in the order of time. */
+async function bothWays<Seen extends { t: number }>(
+  tell: Tell, reader: Reader, t: number, { start, end }: Range, ways: { back: boolean; on: boolean }, work: (frames: AsyncIterable<Shown>) => Promise<Followed<Seen>>,
+): Promise<Followed<Seen>> {
+  const spans = [ways.on ? end - t : 0, ways.back ? t - start : 0].map((s) => Math.max(0, s));
+  const total = spans[0]! + spans[1]! || 1;
+  const told = (before: number) => (now: number) => tell.progress(Math.min(1, (before + Math.abs(now - t)) / total), 'Following it');
+  const on = await work(shown(reader.forwards(t, ways.on ? end : t + 1e-6), reader, told(0)));
+  const first = on.runs[0]?.[0];
+  if (!first) throw refusal();
+  // It starts from the marked frame again, and only then goes back.
+  const back = ways.back && first.t > start ? await work(shown(reader.backwards(start, first.t + 1e-6), reader, told(spans[0]!))) : { runs: [[first]], lost: [], unsure: [] };
+  const [near = [], ...far] = back.runs.map((run) => [...run].reverse());
+  return {
+    runs: [...far.reverse(), [...near.slice(0, -1), ...on.runs[0]!], ...on.runs.slice(1)], lost: [...back.lost.reverse(), ...on.lost], unsure: [...back.unsure.reverse(), ...on.unsure],
+  };
+}
+
+/** Four corners as fractions of the picture, and where they are among its pixels. */
+type Room = { width: number; height: number };
+const quadIn = (at: readonly number[], { width, height }: Room): Quad => [0, 2, 4, 6].map((i) => [at[i]! * width - 0.5, at[i + 1]! * height - 0.5]) as unknown as Quad;
+const shares = (quad: Quad, { width, height }: Room): number[] => quad.flatMap(([x, y]) => [(x + 0.5) / width, (y + 0.5) / height]);
+
+/** The original, where it can be read, because the small copy blurs the edges. */
+async function sharp({ full, proxy }: Copies, at: readonly number[], cuts: readonly number[] = []): Promise<Reader> {
+  const film = await openFilm(full).catch((error: unknown) => {
+    if (!proxy || proxy === full) throw error;
+    return openFilm(proxy);
   });
+  const { displayWidth: width, displayHeight: height } = film.track;
+  const small = meanSide(quadIn(at, { width, height }));
+  return new Reader(film, Math.min(LONGEST, Math.max(FLAT, (Math.max(width, height) * SHORT) / Math.max(1, small))), cuts);
 }
 
 const jobs = {
   /** `mark` says what and where in the frame at its time. `ways` says whether to go back to the start of the range, on to its end, or both. */
-  follow: async (tell: Tell, copies: Copies, mark: Sighting, { start, end }: Range, cuts: readonly number[], ways: { back: boolean; on: boolean }): Promise<Followed> => {
+  follow: async (tell: Tell, copies: Copies, mark: Sighting, stretch: Range, cuts: readonly number[], ways: { back: boolean; on: boolean }): Promise<Followed> => {
     const short = ({ track }: Film) => Math.min(mark.width * track.displayWidth, mark.height * track.displayHeight);
     const film = await open(copies, (small) => short(small) >= SHORT / 2);
     const { displayWidth, displayHeight } = film.track;
-    const long = Math.max(displayWidth, displayHeight);
-    const reader = new Reader(film, Math.min(LONGEST, Math.max(LONG, (long * SHORT) / Math.max(1, short(film)))), cuts, true);
-    const spans = [ways.on ? end - mark.t : 0, ways.back ? mark.t - start : 0].map((s) => Math.max(0, s));
-    const total = spans[0]! + spans[1]! || 1;
-    const told = (before: number) => (t: number) => tell.progress(Math.min(1, (before + Math.abs(t - mark.t)) / total), 'Following it');
-    const on = await followIn(reader.forwards(mark.t, ways.on ? end : mark.t + 1e-6), reader, mark, told(0));
-    const first = on.runs[0]?.[0];
-    if (!first) throw refusal();
-    // It starts from the marked frame again, and only then goes back.
-    const back = ways.back && first.t > start ? await followIn(reader.backwards(start, first.t + 1e-6), reader, mark, told(spans[0]!)) : { runs: [[first]], lost: [], unsure: [] };
-    const [near = [], ...far] = back.runs.map((run) => [...run].reverse());
+    const reader = new Reader(film, Math.min(LONGEST, Math.max(LONG, (Math.max(displayWidth, displayHeight) * SHORT) / Math.max(1, short(film)))), cuts, true);
+    const { width, height } = reader;
+    const place = { x: mark.x * width - 0.5, y: mark.y * height - 0.5, width: mark.width * width, height: mark.height * height, turn: (mark.turn * Math.PI) / 180 };
+    const { runs, ...rest } = await bothWays(tell, reader, mark.t, stretch, ways, (frames) => chase(frames, place, ({ picture }) => {
+      if (!Tracker.canFollow(picture, place)) throw new Refusal('There is nothing in the box to hold on to.', 'Draw it around something with edges or detail, or make it larger.');
+    }));
     const sighting = ({ t, place }: { t: number; place: Place }): Sighting => ({
-      t, x: (place.x + 0.5) / reader.width, y: (place.y + 0.5) / reader.height, width: place.width / reader.width, height: place.height / reader.height, turn: (place.turn * 180) / Math.PI,
+      t, x: (place.x + 0.5) / width, y: (place.y + 0.5) / height, width: place.width / width, height: place.height / height, turn: (place.turn * 180) / Math.PI,
     });
-    return {
-      runs: [...far.reverse(), [...near.slice(0, -1), ...on.runs[0]!], ...on.runs.slice(1)].map((run) => run.map(sighting)),
-      lost: [...back.lost.reverse(), ...on.lost], unsure: [...back.unsure.reverse(), ...on.unsure],
+    return { runs: runs.map((run) => run.map(sighting)), ...rest };
+  },
+
+  /** The same for something flat with its four corners, exactly enough to lay something else on it. */
+  surface: async (tell: Tell, copies: Copies, mark: FlatSighting, stretch: Range, cuts: readonly number[], ways: { back: boolean; on: boolean }): Promise<Followed<FlatSighting>> => {
+    const reader = await sharp(copies, mark.at, cuts);
+    const quad = quadIn(mark.at, reader);
+    const { runs, ...rest } = await bothWays(tell, reader, mark.t, stretch, ways, (frames) => followFlat(frames, quad, ({ picture }) => {
+      if (!Plane.canFollow(picture, quad)) throw new Refusal('There is nothing on or around it to hold on to.', 'Put the corners on something with edges that can be seen, at a moment when it is sharp.');
+    }));
+    return { runs: runs.map((run) => run.map(({ t, quad: now }) => ({ t, at: shares(now, reader) }))), ...rest };
+  },
+
+  /** Pulls four corners onto the edges next to them. Without a time it is a still. */
+  snap: async (_tell: Tell, copies: Copies, { t, at }: { t: number | null; at: readonly number[] }): Promise<{ at: number[]; sides: Snapped['sides'] }> => {
+    const pull = (grey: Grey) => {
+      const quad = quadIn(at, grey);
+      const { quad: next, sides } = snapQuad(grey, quad, Math.min(40, Math.max(5, 0.1 * meanSide(quad))));
+      return { at: isSurface(next) ? shares(next, grey) : [...at], sides };
     };
+    if (t !== null) {
+      for await (const { picture } of (await sharp(copies, at)).forwards(t, t + 1e-6)) return pull(picture[0]!);
+      throw refusal();
+    }
+    const still = await createImageBitmap(await (await fetch(copies.full)).blob());
+    const scale = Math.min(1, LONGEST / Math.max(still.width, still.height));
+    const [width, height] = [Math.round(still.width * scale), Math.round(still.height * scale)];
+    const context = new OffscreenCanvas(width, height).getContext('2d')!;
+    context.drawImage(still, 0, 0, width, height);
+    return pull(greyOf(context.getImageData(0, 0, width, height)));
   },
 
   shake: async (tell: Tell, copies: Copies, { start, end }: Range, cuts: readonly number[]): Promise<ShakeTrack> => {

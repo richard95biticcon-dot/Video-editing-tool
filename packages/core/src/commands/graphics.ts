@@ -3,10 +3,11 @@ import { z } from 'zod';
 import { CAPTION_PRESETS, captionFixes, captionPreset, inkOn, pageWords, retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { makeClip } from '../defaults';
+import { changeMark, DRAWN, drawnMark } from '../drawn';
 import { dresser, keepEmoji } from '../dress';
 import { nearestWeight } from '../fonts';
 import { refScale } from '../layout';
-import { motionPreset } from '../motion';
+import { misfit, motionPreset } from '../motion';
 import { captionHeight, captionsCovered, keepSafe, safeArea, targetPlatforms } from '../safe';
 import type { SavedTitle } from '../shelf';
 import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, titlePreset } from '../textStyles';
@@ -14,7 +15,7 @@ import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { titleStyles } from '../titleStyles';
 import { timelineWords, type TimelineWord } from '../transcripts';
-import type { CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
+import type { CaptionStyle, CaptionWord, Clip, DrawnShape, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle } from './schemas';
@@ -55,11 +56,13 @@ export function motions(ctx: CommandContext, clip: Clip, input: { in?: z.output<
     if (value === null) delete clip[key];
     if (!value) continue;
     const def = motionPreset(value.id)!;
+    const wrong = misfit(def, clip);
+    if (wrong) ctx.note(wrong);
     clip[key] = { id: value.id, duration: Math.max(1, Math.min(def.kind === 'loop' ? Infinity : clip.duration, ctx.frames(value.seconds ?? def.seconds) || clip.duration)), strength: value.strength ?? 1 };
   }
 }
 
-function captionTrack(ctx: CommandContext): Track {
+export function captionTrack(ctx: CommandContext): Track {
   const existing = ctx.seq.tracks.find((t) => t.role === 'captions' && ctx.canEdit(t));
   if (existing) return existing;
   const track = ctx.newTrack('video', { role: 'captions' });
@@ -85,7 +88,7 @@ export function clearCaptions(ctx: CommandContext, track: Track): boolean {
 }
 
 /** The look new captions get: the wanted one, or what the track has, or the brand's. Moved up when the app's buttons would cover them. */
-function styleCaptions(ctx: CommandContext, track: Track, preset: string | undefined): CaptionStyle {
+export function styleCaptions(ctx: CommandContext, track: Track, preset?: string): CaptionStyle {
   if (preset) setTrackPreset(track, preset);
   const style = (track.captionStyle ??= captionPreset(ctx.project.brand.captionPreset));
   if (style.y === captionPreset(style.preset).y && clearCaptions(ctx, track)) ctx.note('Captions were placed a little higher so the app\'s buttons do not cover them.');
@@ -234,12 +237,22 @@ export const graphicsCommands = [
 
   command({
     name: 'set_shape', title: 'Edit shape', group: 'text',
-    description: 'Changes the size, colours or corners of shape clips.',
-    input: z.object({ clipIds, width: z.number().min(0.001).max(3).optional(), height: z.number().min(0.001).max(3).optional(), fill: hex.optional(), fillTo: hex.nullable().optional(), stroke: stroke.optional(), radius: z.number().min(0).max(999).optional() }),
+    description: 'Changes the size, colours or corners of shape clips, and the pen of marks drawn by hand: which mark it is, its thickness, how much of it is drawn, and which hand drew it.',
+    input: z.object({
+      clipIds, width: z.number().min(0.001).max(3).optional(), height: z.number().min(0.001).max(3).optional(), fill: hex.optional(), fillTo: hex.nullable().optional(), stroke: stroke.optional(), radius: z.number().min(0).max(999).optional(),
+      shape: z.enum(DRAWN.map((m) => m.id) as [DrawnShape, ...DrawnShape[]]).optional().describe('Makes it this mark, see add_mark.'),
+      thickness: z.number().min(0.5).max(300).optional(), drawn: z.number().min(0).max(1).optional().describe('1 is the whole mark. Keyframes on shape.drawn let it draw itself at your own pace.'),
+      hand: z.number().int().min(1).max(9999).optional().describe('Another number draws the same mark a little differently.'), alive: z.boolean().optional().describe('The line trembles, as in a film drawn picture by picture.'),
+    }),
     run(ctx, input) {
       for (const id of input.clipIds) {
         const { clip } = ctx.clip(id);
         if (!clip.shape) throw new CommandError(`${id} is a ${clip.kind} clip, not a shape.`);
+        if (!input.shape && !drawnMark(clip.shape.shape) && (['thickness', 'drawn', 'hand', 'alive'] as const).some((key) => input[key] !== undefined)) throw new CommandError(`${id} is a plain shape, and only marks drawn by hand have a pen.`, 'Its outline is "stroke". Give "shape" to turn it into a mark.');
+        const named = drawnMark(clip.shape.shape)?.name === clip.name;
+        changeMark(clip.shape, input, ctx.seq.width / ctx.seq.height);
+        // Its name goes along, unless somebody chose one.
+        if (named) clip.name = drawnMark(clip.shape.shape)!.name;
         for (const key of ['width', 'height', 'fill', 'radius'] as const) if (input[key] !== undefined) (clip.shape as unknown as Record<string, unknown>)[key] = input[key];
         if (input.fillTo === null) delete clip.shape.fillTo;
         else if (input.fillTo) clip.shape.fillTo = input.fillTo;
@@ -309,7 +322,7 @@ export const graphicsCommands = [
 
   command({
     name: 'write_captions', title: 'Write captions', group: 'text',
-    description: 'Creates captions from text and times you supply, for footage without speech or for a translation.',
+    description: 'Creates captions from text and times you supply, for footage without speech. For another language use translate_timeline, which keeps the original as well.',
     input: z.object({ lines: z.array(z.object({ text: z.string().min(1), start: z.number().min(0), end: z.number().min(0) })).min(1).max(2000), preset: captionPresetId.optional(), replace: z.boolean().default(true) }),
     run(ctx, input) {
       const track = captionTrack(ctx);

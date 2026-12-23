@@ -1,0 +1,191 @@
+import { describe, expect, it } from 'vitest';
+import { overlap, roughBox, upright } from '../boxes';
+import { apart } from '../cards';
+import { makeAsset } from '../defaults';
+import { undo } from '../history';
+import { safeArea, targetPlatforms } from '../safe';
+import { clipEnd } from '../timeline';
+import type { Clip } from '../types';
+import { SIGN_OFFS } from './signoffs';
+import { Editor } from './testing';
+
+const FPS = 30;
+type Made = { clipIds: string[]; start: number; end: number };
+
+/** Six seconds of film in a frame of this shape, with a brand that has a logo and a website. */
+function film([width, height] = [1080, 1920], logo: [number, number] | null = [1000, 1000]): Editor {
+  const e = new Editor();
+  e.run('set_sequence', { width, height });
+  e.run('add_clip', { assetId: 'ast_wide', at: 0, from: 0, to: 6, fit: 'cover' });
+  if (logo) e.project = { ...e.project, assets: { ...e.project.assets, ast_logo: makeAsset({ id: 'ast_logo', kind: 'image', name: 'logo.png', role: 'logo', hasAlpha: true, width: logo[0], height: logo[1] }) } };
+  e.run('set_brand', { name: 'Halden', website: 'https://www.halden.co/', ...(logo ? { logoAssetId: 'ast_logo' } : {}) });
+  return e;
+}
+const layer = (e: Editor, id: string): number => e.seq.tracks.findIndex((t) => t.clips.some((c) => c.id === id));
+const named = (e: Editor, made: Made, name: string): Clip => made.clipIds.map((id) => e.clip(id)).find((c) => c.name === name)!;
+const box = (e: Editor, clip: Clip) => upright(roughBox(e.project, e.seq, clip)!);
+
+describe('where a sign-off goes', () => {
+  it.each(SIGN_OFFS)('$name comes in over the last picture, as one group', ({ id, covers }) => {
+    const e = film();
+    const made = e.run<Made>('add_sign_off', { way: id });
+    expect(made.start).toBeCloseTo(6 - (covers ?? 3), 1);
+    expect(made.end).toBeCloseTo(made.start + 3, 1);
+    const all = made.clipIds.map((clipId) => e.clip(clipId));
+    expect(all.every((c) => c.start >= made.start * FPS - 1 && clipEnd(c) <= made.end * FPS + 1)).toBe(true);
+    expect(Math.max(...all.map(clipEnd))).toBe(Math.round(made.end * FPS));
+    expect(all[0]!.groupId).toBeTruthy();
+    expect(new Set(all.map((c) => c.groupId)).size).toBe(1);
+  });
+
+  it.each(SIGN_OFFS)('$name lies in order above everything that is on the picture meanwhile', ({ id, covers }) => {
+    const e = film();
+    e.run('add_text', { text: 'Shop now', at: 4, duration: 2 });
+    e.run('add_text', { text: 'Only this week', at: 5, duration: 1 });
+    const taken = e.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text).map((c) => layer(e, c.id)));
+    const { clipIds } = e.run<Made>('add_sign_off', { way: id });
+    const layers = clipIds.map((clipId) => layer(e, clipId));
+    expect(layers).toEqual(layers.toSorted((a, b) => a - b));
+    expect(new Set(layers).size).toBe(layers.length);
+    if (covers !== 0) expect(layers[0]).toBeGreaterThan(Math.max(...taken));
+  });
+
+  it('hides the film before it ends, in every shape', () => {
+    for (const size of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
+      for (const { id, covers } of SIGN_OFFS) {
+        if (covers === null) continue;
+        const e = film([...size]);
+        const made = e.run<Made>('add_sign_off', { way: id });
+        const ground = named(e, made, 'Background');
+        // A turned rectangle and a circle reach further than their frame, or a corner of the film would look out.
+        const { width, height } = roughBox(e.project, e.seq, ground)!;
+        const [w, h] = size;
+        const turn = (ground.transform.rotation * Math.PI) / 180;
+        const [along, across] = [w * Math.cos(turn) + h * Math.abs(Math.sin(turn)), h * Math.cos(turn) + w * Math.abs(Math.sin(turn))];
+        if (ground.shape?.shape === 'ellipse') expect(Math.min(width, height), `${id} ${w}`).toBeGreaterThanOrEqual(Math.hypot(w, h));
+        else expect(width >= along - 1 && height >= across - 1, `${id} ${w}`).toBe(true);
+        expect(ground.start).toBeLessThanOrEqual(made.start * FPS + 8);
+      }
+    }
+  });
+
+  it('stays until a voice has finished that goes on after the film', () => {
+    const e = film();
+    e.run('add_clip', { assetId: 'ast_voice', at: 3 });
+    const made = e.run<Made>('add_sign_off', { way: 'calm' });
+    expect(made.start).toBeCloseTo(5.5, 1);
+    expect(made.end).toBeCloseTo(9.4, 1);
+  });
+
+  it('is gone after one undo', () => {
+    const e = film();
+    const before = e.project;
+    e.run('add_sign_off', { way: 'colours' });
+    expect(undo(e.project, e.history)!.project.sequences).toEqual(before.sequences);
+  });
+});
+
+describe('what is on it', () => {
+  it('keeps logo and words apart and in the frame, whatever their shape and length', () => {
+    for (const size of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
+      for (const logo of [[1000, 1000], [2400, 300], [300, 1200], null] as const) {
+        for (const { id } of SIGN_OFFS) {
+          const e = film([...size], logo && [...logo]);
+          const made = e.run<Made>('add_sign_off', { way: id, line: 'Good knives for people who cook every day', website: 'shop.halden-kitchen-knives.co.uk/spring-sale' });
+          const said = made.clipIds.map((clipId) => e.clip(clipId)).filter((c) => c.text || c.name === 'Logo');
+          const boxes = said.map((c) => box(e, c));
+          expect(said.length).toBe(id === 'strip' ? 2 : 3);
+          boxes.forEach((b, i) => {
+            const what = `${id} ${size.join('x')} ${logo?.join('x') ?? 'name'} ${said[i]!.name}`;
+            expect(b.cx - b.width / 2, what).toBeGreaterThanOrEqual(0);
+            expect(b.cx + b.width / 2, what).toBeLessThanOrEqual(size[0]);
+            expect(b.cy - b.height / 2, what).toBeGreaterThanOrEqual(0);
+            expect(b.cy + b.height / 2, what).toBeLessThanOrEqual(size[1]);
+            for (const other of boxes.slice(i + 1)) expect(overlap(b, other), what).toBe(0);
+          });
+        }
+      }
+    }
+  });
+
+  it('shows a wide logo about as large as a round one', () => {
+    const area = (logo: [number, number]) => {
+      const e = film([1080, 1920], logo);
+      const { width, height } = box(e, named(e, e.run<Made>('add_sign_off', { way: 'calm' }), 'Logo'));
+      return width * height;
+    };
+    expect(area([900, 500]) / area([1000, 1000])).toBeCloseTo(1, 1);
+  });
+
+  it('writes the address without its beginning, and the name where there is no logo', () => {
+    const e = film([1080, 1920], null);
+    const said = (more = {}) => e.run<Made>('add_sign_off', { way: 'calm', at: 20, ...more }).clipIds.flatMap((id) => e.clip(id).text?.text ?? []);
+    expect(said()).toEqual(['Halden', 'halden.co']);
+    expect(said({ website: '', line: 'Sharp for *years*' })).toEqual(['Halden', 'Sharp for years']);
+    expect(said({ website: 'halden.co/try' })).toEqual(['Halden', 'halden.co/try']);
+  });
+
+  it('writes in a colour that can be read on the one behind it', () => {
+    for (const ground of ['#ffffff', '#101010', '#d7f64a', '#c4342b']) {
+      for (const { id } of SIGN_OFFS) {
+        const e = film();
+        const { clipIds } = e.run<Made>('add_sign_off', { way: id, ground, line: 'Made to last' });
+        const line = clipIds.map((clipId) => e.clip(clipId)).find((c) => c.text?.text.startsWith('Made to last'))!;
+        expect(apart(line.text!.style.fill, ground), `${id} on ${ground}`).toBeGreaterThan(0.35);
+      }
+    }
+  });
+
+  it('stays clear of the buttons of the apps when the film goes on behind it', () => {
+    const e = film();
+    const card = named(e, e.run<Made>('add_sign_off', { way: 'strip' }), 'Card');
+    const { cy, height } = box(e, card);
+    const area = safeArea(e.seq, targetPlatforms(e.project))!;
+    expect((cy + height / 2) / 1920).toBeLessThanOrEqual(1 - area.bottom + 0.001);
+  });
+
+  it('puts the words below a wide logo where they could not be read beside it', () => {
+    for (const [logo, below] of [[[1300, 380], true], [[1000, 1000], false]] as const) {
+      const e = film([1080, 1920], [...logo]);
+      const made = e.run<Made>('add_sign_off', { way: 'strip', line: 'Knives for people who cook' });
+      const [mark, words, card] = [named(e, made, 'Logo'), made.clipIds.map((id) => e.clip(id)).find((c) => c.text)!, named(e, made, 'Card')].map((c) => box(e, c)) as [ReturnType<typeof box>, ReturnType<typeof box>, ReturnType<typeof box>];
+      expect(words.cy > mark.cy + mark.height / 2, logo.join('x')).toBe(below);
+      for (const part of [mark, words]) expect(overlap(part, card), logo.join('x')).toBeCloseTo(1);
+      expect(made.clipIds.map((id) => e.clip(id)).find((c) => c.text)!.text!.style.size, logo.join('x')).toBeGreaterThanOrEqual(40);
+    }
+  });
+});
+
+describe('its sound', () => {
+  const withSound = (e: Editor) => { e.project = { ...e.project, assets: { ...e.project.assets, ast_hit: makeAsset({ id: 'ast_hit', kind: 'audio', name: 'Hit', role: 'sfx', duration: 1.6, hasAudio: true }) } }; return e; };
+
+  it('is loudest when the logo lands', () => {
+    const e = withSound(film());
+    const made = e.run<Made>('add_sign_off', { way: 'stamp', sound: { assetId: 'ast_hit', loudest: 0.1 } });
+    const sound = e.clip(made.clipIds.at(-1)!);
+    expect(e.track('sfx').clips).toContain(sound);
+    expect(sound.start / FPS + 0.1).toBeCloseTo(made.start + 0.32, 1);
+  });
+
+  it('loses its beginning at the start of the timeline, instead of coming late', () => {
+    const e = withSound(film());
+    const made = e.run<Made>('add_sign_off', { way: 'stamp', at: 0, sound: { assetId: 'ast_hit', loudest: 0.8 } });
+    const sound = e.clip(made.clipIds.at(-1)!);
+    expect(sound.start).toBe(0);
+    expect(0.8 - sound.sourceIn).toBeCloseTo(0.32, 2);
+  });
+
+  it('lets the music run on that ended with the film, as far as it goes', () => {
+    const music = (more: object, to = 6) => {
+      const e = film();
+      e.run('add_clip', { assetId: 'ast_music', at: 0, from: 0, to });
+      const { end } = e.run<Made>('add_sign_off', { way: 'calm', ...more });
+      return { seconds: clipEnd(e.track('music').clips[0]!) / FPS, end, notes: e.lastNotes };
+    };
+    const carried = music({});
+    expect(carried.seconds).toBeCloseTo(carried.end, 1);
+    expect(carried.notes).toEqual(['The music goes on under it.']);
+    expect(music({}, 4).seconds).toBeCloseTo(4, 1);
+    expect(music({ at: 2 }).seconds).toBeCloseTo(6, 1);
+  });
+});

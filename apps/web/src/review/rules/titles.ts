@@ -1,6 +1,6 @@
 /** Can the text on screen be read, everywhere it will run? */
 import {
-  TITLE_PRESETS, captionHeight, cardFields, cardSeconds, cardSize, cardTexts, clipEnd, fieldsInUse, keepSafe, refScale, sourceSpan, standing, type CardField, type Clip, type Sequence, type Track,
+  TITLE_PRESETS, captionHeight, cardFields, cardGround, cardSeconds, cardSize, cardTexts, clipEnd, fieldsInUse, keepSafe, refScale, sourceSpan, standing, type CardField, type Clip, type Sequence, type Track,
 } from '@cutroom/core';
 import { contrast, readableOn } from '../../brandkit/colors';
 import type { Edit } from '../../state/project';
@@ -184,9 +184,9 @@ const makeIt = (color: string): string => (color === '#ffffff' ? 'Make it white'
 
 /** On a graphic both colours are known. */
 const cardContrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Finding[] => {
-  const card = clip.card && cardFields(clip.card);
-  if (!card || !solid(card.text('background')) || contrast(card.text('ink'), card.text('background')) >= LEGIBLE) return [];
-  const ink = readableOn(card.text('background'));
+  const ground = clip.card && cardGround(clip.card);
+  if (!ground || !solid(ground) || contrast(cardFields(clip.card!).text('ink'), ground) >= LEGIBLE) return [];
+  const ink = readableOn(ground);
   return [{
     ...TOO_CLOSE, id: `contrast:${clip.id}`, at: c.seconds(clip.start), clipIds: [clip.id], detail: `The text ${quote(text)} is too close in colour to the graphic it is on.`,
     ...c.fix(makeIt(ink), [{ name: 'set_card', input: { clipIds: [clip.id], fields: { ink } } }], [track]),

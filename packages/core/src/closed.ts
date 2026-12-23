@@ -96,7 +96,7 @@ function pull(clip: Clip, was: Track, main: readonly Clip[], known: ReadonlySet<
 }
 
 /** The free place nearest to where a clip wants to start. */
-function freePlace(taken: readonly { start: number; duration: number }[], duration: number, wanted: number): number {
+export function freePlace(taken: readonly { start: number; duration: number }[], duration: number, wanted: number): number {
   let best = Infinity;
   let place = 0;
   let from = 0;
@@ -129,25 +129,31 @@ function settle(track: Track, wanted: ReadonlyMap<Clip, number | null>): void {
 const sameTiming = (a: readonly Clip[], b: readonly Clip[]): boolean => a.length === b.length && a.every((c, i) => c.id === b[i]!.id && c.start === b[i]!.start && c.duration === b[i]!.duration);
 
 /** Closes the main track of a draft. `before` is the sequence as it was before the edit that is being finished. */
-export function closeUp(seq: Sequence, before: Sequence | undefined, canEdit: (track: Track) => boolean): void {
+export function closeUp(seq: Sequence, before: Sequence | undefined, canEdit: (track: Track) => boolean, places?: ReadonlyMap<string, number>): void {
   const main = mainTrack(seq);
   if (!main || !canEdit(main)) return;
   close(main);
-  const was = before && mainTrack(before);
-  if (!was) return;
+  if (before) goAlong(seq, before, canEdit, places);
+}
+
+/** What lies over footage that moved goes along with it. `places` holds the clips of which the edit knows better where they belong. */
+export function goAlong(seq: Sequence, before: Sequence, canEdit: (track: Track) => boolean, places: ReadonlyMap<string, number> = new Map()): void {
+  const [main, was] = [mainTrack(seq), mainTrack(before)];
+  if (!main || !was) return;
   // Read from the draft once: this runs on every step of a drag, for every caption of the video.
   const now = main.clips.map((c) => ({ ...c }));
   if (sameTiming(now, was.clips)) return;
   const known = new Set(was.clips.map((c) => c.id));
   for (const track of seq.tracks) {
-    // Music runs under the whole video and belongs to no shot.
-    if (track.id === main.id || track.role === 'music' || !canEdit(track)) continue;
+    if (track.id === main.id || !canEdit(track)) continue;
     const old = new Map(before.tracks.find((t) => t.id === track.id)?.clips.map((c) => [c.id, c]));
     const wanted = new Map<Clip, number | null>();
     for (const clip of track.clips) {
+      const place = places.get(clip.id);
+      if (place !== undefined) wanted.set(clip, place);
       const own = old.get(clip.id);
-      // What the edit itself moved or made is already where it should be.
-      if (!own || own.start !== clip.start) continue;
+      // Music runs under the whole video and belongs to no shot. What the edit itself moved or made is already where it should be.
+      if (place !== undefined || track.role === 'music' || !own || own.start !== clip.start) continue;
       const by = pull(own, was, now, known, seq.fps);
       if (by !== 0) wanted.set(clip, by === null ? null : clip.start + by);
     }

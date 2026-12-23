@@ -3,15 +3,20 @@ import { Copilot } from './ai/Copilot';
 import { Outside } from './ai/Outside';
 import { PriceDialog } from './ai/PriceDialog';
 import { APP_NAME } from './brand';
+import { ClientWindows } from './clients';
+import { CompareHost } from './compare/WhatChanged';
 import { Home } from './home/Home';
 import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
 import { CamerasHost } from './editor/cameras/CamerasDialog';
+import { CoverHost } from './editor/cover/CoverDialog';
+import { DubHost } from './editor/dub/DubDialog';
 import { PaperHost } from './editor/paper/PaperDialog';
 import { ShorterHost } from './editor/shorter/ShorterDialog';
 import { TableHost } from './editor/table/TableDialog';
 import { VersionsHost } from './editor/versions/VersionsDialog';
 import { AssetPicker } from './kit';
+import { MacroWindows } from './macros';
 import { CutOutHost } from './local/cutout';
 import { NotesHost } from './notes/Arrivals';
 import { RecordHost } from './record';
@@ -22,6 +27,7 @@ import { TopBar } from './shell/TopBar';
 import { showError, useApp } from './state/app';
 import { closeProject, openProject, resolveConflict, useProjectStore } from './state/project';
 import { setView, useView } from './state/view';
+import { TakesHost } from './takes/Takes';
 import { Button, Dialog, Empty, OverlayProvider, Spinner, Splitter, Toasts } from './ui';
 import css from './shell/shell.module.css';
 
@@ -45,6 +51,7 @@ export function App() {
         <ShortcutsDialog />
         <PriceDialog />
         <ShelfWindows />
+        <ClientWindows />
         <Outside />
       </ErrorBoundary>
       <Toasts />
@@ -94,13 +101,18 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <Conflict />
       <AssetPicker />
       <ShorterHost />
+      <DubHost />
       <PaperHost />
       <CamerasHost />
+      <CoverHost />
       <VersionsHost />
       <TableHost />
       <CutOutHost />
       <RecordHost />
       <NotesHost />
+      <CompareHost />
+      <TakesHost />
+      <MacroWindows />
     </div>
   );
 }

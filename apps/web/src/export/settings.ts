@@ -202,6 +202,7 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
       hasAudio: settings.format !== 'gif' && hasSound(project, seq),
       transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && !encoders.includes('libx264') ? 'h264' : 'nv12',
       ...(beside.length ? { subtitles: toFile(beside) } : {}), ...(madeWithAi ? { madeWithAi } : {}),
+      ...(part === 'video' && settings.format !== 'gif' && original.cover && !original.cover.gone ? { cover: true } : {}),
       // So that notes on this video still find their place when the timeline has changed.
       ...(part === 'video' ? { footprint: footprintOf(original, shown.from, shown.to) } : {}),
     },

@@ -1,8 +1,9 @@
-import type { Asset, ModelInfo } from '@cutroom/core';
+import { voicePart, type Asset, type ModelInfo } from '@cutroom/core';
 import { Mic, Pause, Play, Square, Upload, Volume2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
 import { MakeButton, NeedsKey, useModel, VoicePicker } from '../../../kit';
+import { clock } from '../../../lib/format';
 import { showError } from '../../../state/app';
 import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { importFiles, pickAndImport, reportImport, whenUsable } from '../../../state/uploads';
@@ -12,6 +13,7 @@ import { follow, setCard, type Card } from './card';
 import { isFilmed, setSpoken } from './film';
 import { voiceIn, voiceRequest } from './requests';
 import { canSpeak, speak } from './speech';
+import { HearPart, TakeList } from './TakeList';
 import css from './media.module.css';
 
 /** The voice of one line: made, recorded, or uploaded. */
@@ -21,6 +23,8 @@ export function VoiceTake({ card }: { card: Card }) {
   const model = useModel('voiceover', ad.voice.model || null);
   const words = card.vo.trim();
   const request = words && model ? voiceRequest(words, `${card.name}: ${words}`, model) : null;
+  // Out of a longer recording, only what is used of it is played and counted.
+  const part = asset && asset.duration > 0 ? (isFilmed(card) ? { start: card.sourceIn, end: card.sourceOut ?? asset.duration } : voicePart(card, asset)) : null;
   const take = (asset: Asset) => {
     setCard(card, { voAssetId: asset.id });
     // Captions and the timing of the picture come from the words in the recording.
@@ -30,11 +34,12 @@ export function VoiceTake({ card }: { card: Card }) {
     <div className={css.voice}>
       {asset ? (
         <div className={css.take}>
-          <PlayAsset asset={asset} />
-          <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : asset.duration > 0 ? `${asset.duration.toFixed(1)} s` : 'Still being prepared'}</small></span>
+          {asset.status === 'ready' && part ? <HearPart part={{ id: `voice ${card.id}`, asset, ...part }} /> : <PlayAsset asset={asset} />}
+          <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : part ? `${(part.end - part.start).toFixed(1)} s${part.start > 0 ? ` from ${clock(part.start)}` : ''}` : 'Still being prepared'}</small></span>
           <IconButton size="sm" label={isFilmed(card) ? 'Use only the picture of the shot' : 'Take the voice off'} icon={<X size={13} />} onClick={() => (isFilmed(card) ? setSpoken(card, asset, false) : setCard(card, { voAssetId: null }))} />
         </div>
       ) : <p className={css.quiet}>{words ? 'No voice yet. With one, the picture and the captions follow its timing.' : 'Write the spoken line first.'}</p>}
+      <TakeList card={card} as="voice" />
       {!model ? <NeedsKey capability="voiceover">A made voice needs a key.</NeedsKey> : (
         <div className={css.actions}>
           <MakeButton request={request} why={words ? undefined : 'Write the spoken line first'} onMade={(made) => follow(card.id, made, 'voice')}>{isFilmed(card) ? 'Lay a made voice over it' : asset ? 'Another take' : 'Make the voice'}</MakeButton>

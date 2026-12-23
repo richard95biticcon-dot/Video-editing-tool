@@ -1,5 +1,5 @@
 /** What people hear. The mix is brought to its loudness and kept from clipping on export, so these rules are about balance and cuts. */
-import { clipEnd, handles, positionOfSourceTime, sourceSpan, subtractRanges, type Asset } from '@cutroom/core';
+import { CommandError, clipEnd, handles, musicEnding, positionOfSourceTime, runCommand, sourceSpan, subtractRanges, type Asset, type Clip } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import type { Edit } from '../../state/project';
 import { appName, during, isSpeech, tracksOf, type Context, type Placed, type Rule } from '../context';
@@ -130,15 +130,37 @@ const musicEnds: Rule = (c) => {
   const last = music.reduce<Heard | null>((a, b) => (!a || clipEnd(b.clip) > clipEnd(a.clip) ? b : a), null);
   if (!last) return [];
   const { clip, track, asset } = last;
-  const left = c.end - clipEnd(clip);
-  const base = { severity: 'tip' as const, area: 'sound' as const, clipIds: [clip.id], at: c.seconds(Math.max(clip.start, clipEnd(clip) - Math.round(c.rate))) };
+  const { at, own } = musicEnding(asset, clip, c.seq.fps);
+  const left = c.end - at;
+  const base = { severity: 'tip' as const, area: 'sound' as const, clipIds: [clip.id], at: c.seconds(Math.max(clip.start, at - Math.round(c.rate))) };
+  const fade = () => c.fix('Fade it out', [{ name: 'set_audio', input: { clipIds: [clip.id], fadeOut: 0.8 } }], [track]);
+  const fit = () => c.fix('Cut it to fit', [{ name: 'fit_music', input: { clipId: clip.id } }], [track]);
   if (c.seconds(left) > 1.5 && !clip.audio.fadeOut) {
     const enough = handles(clip, asset, c.seq.fps).tail >= left && !during(track.clips.map((other) => ({ clip: other, track })), clipEnd(clip), c.end).length;
-    return [{ ...base, id: 'music-short', title: 'The music stops too early', detail: `The last ${lasts(c.seconds(left))} have no music.${enough ? '' : ' The recording is not long enough. Add another piece, or fade this one out.'}`, ...(enough ? c.fix('Let it play to the end', [{ name: 'trim_clip', input: { clipId: clip.id, end: c.seconds(c.end) } }], [track]) : c.fix('Fade it out', [{ name: 'set_audio', input: { clipIds: [clip.id], fadeOut: 0.8 } }], [track])) }];
+    const again = canBeFitted(c, clip);
+    const over = own && !!asset.repeats;
+    return [{
+      ...base, id: 'music-short', title: 'The music stops too early',
+      detail: `The last ${lasts(c.seconds(left))} have no music.${again ? ' A part of it can be played again, so that it ends with the video.' : enough ? '' : ` The recording is not long enough. Add another piece, or ${over ? 'let this one begin later' : 'fade this one out'}.`}`,
+      ...(again ? fit() : enough ? c.fix('Let it play to the end', [{ name: 'trim_clip', input: { clipId: clip.id, end: c.seconds(c.end) } }], [track]) : over ? {} : fade()),
+    }];
   }
-  const stops = !clip.audio.fadeOut && !clip.keyframes['audio.volume'] && handles(clip, asset, c.seq.fps).tail > c.rate * 0.4;
-  return stops ? [{ ...base, id: 'music-stops', title: 'The music is cut off', detail: 'It stops in the middle of the tune. A short fade sounds finished. Leave it if the video is meant to loop.', ...c.fix('Fade it out', [{ name: 'set_audio', input: { clipIds: [clip.id], fadeOut: 0.8 } }], [track]) }] : [];
+  if (own || clip.audio.fadeOut || clip.keyframes['audio.volume'] || handles(clip, asset, c.seq.fps).tail <= c.rate * 0.4) return [];
+  const cut = canBeFitted(c, clip);
+  return [{ ...base, id: 'music-stops', title: 'The music is cut off', detail: `It stops in the middle of the tune. ${cut ? 'It can be cut so that its own ending comes last.' : `A short fade sounds finished.${asset.repeats ? '' : ' So does its own ending: "Ends with the video" in its sound settings cuts it to fit.'}`} Leave it if the video is meant to loop.`, ...(cut ? fit() : fade()) }];
 };
+
+/** Whether somebody has listened to this music for places that sound alike, and it can be cut to this length. */
+function canBeFitted({ project, seq }: Context, { id, assetId }: Clip): boolean {
+  if (!project.assets[assetId ?? '']?.repeats) return false;
+  try {
+    runCommand({ ...project, activeSequenceId: seq.id }, 'fit_music', { clipId: id });
+    return true;
+  } catch (error) {
+    if (!(error instanceof CommandError)) throw error;
+    return false;
+  }
+}
 
 const standIn: Rule = (c) => {
   const lines = c.heard.filter(({ asset }) => asset.ai?.provider === 'local' && asset.ai.capability === 'voiceover');

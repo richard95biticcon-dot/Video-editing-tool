@@ -1,6 +1,6 @@
 /** The files of this project: being made, failed, and done. */
 import type { Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
-import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Inbox, MessageSquareShare, MessageSquareText, RotateCw, X } from 'lucide-react';
+import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Image, Inbox, MessageSquareShare, MessageSquareText, RotateCw, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
@@ -165,6 +165,7 @@ function Ready({ file, canShow }: { file: Finished; canShow: boolean }) {
         canShow ? { label: 'Show it to someone', icon: <MessageSquareShare size={14} />, run: () => openPage([file.key]) } : null,
         path ? { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(path, 'The path of the file is copied.') } : null,
         file.subtitles ? { label: 'Save the captions (.srt)', icon: <FileText size={14} />, run: () => fetchAndSave(file.subtitles!, `${stem}.srt`) } : null,
+        facts.cover ? { label: 'Save the cover (.jpg)', icon: <Image size={14} />, run: () => fetchAndSave(`/api/exports/${file.key}/cover`, `${stem}.jpg`) } : null,
         seq ? { label: 'Save a record of AI and sources', icon: <FileText size={14} />, run: record } : null,
         file.entry ? 'line' : null,
         file.entry ? { label: 'Remove from this list', icon: <X size={14} />, run: () => forget(file.entry!) } : null,
@@ -200,7 +201,7 @@ function ReadyPage({ job, page, folder }: { job: Job; page: SharedPage | undefin
 }
 
 const fetchAndSave = (url: string, name: string): void => void fetch(url).then(async (r) => {
-  if (!r.ok) throw new Error('The captions file is not there any more. Export again to get a new one.');
+  if (!r.ok) throw new Error(`"${name}" is not there any more. Export again to get a new one.`);
   save(await r.blob(), name);
 }).catch(showError);
 

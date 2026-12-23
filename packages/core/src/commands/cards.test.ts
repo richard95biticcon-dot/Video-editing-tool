@@ -99,6 +99,16 @@ describe('set_card', () => {
     expect(e.lastNotes).toEqual([expect.stringMatching(/^"Chat: Message 0.*" lasts 5 seconds and needs 9 to play out/)]);
   });
 
+  it('says what a chart leaves out or shows wrongly', () => {
+    const e = new Editor();
+    const { clipId } = e.run('add_card', { template: 'ring', at: 0, fields: { data: 'Taste 62%\nPrice 48%' } });
+    expect(e.lastNotes).toEqual([expect.stringMatching(/110%.*bar chart/)]);
+    e.run('set_card', { clipIds: [clipId], fields: { data: 'Taste 62%\nPrice 38%' } });
+    expect(e.lastNotes).toEqual([]);
+    e.run('set_card', { clipIds: [clipId], fields: { data: 'Taste 62%\nPrice' } });
+    expect(e.lastNotes).toEqual([expect.stringMatching(/no number in "Price"/)]);
+  });
+
   it('refuses other clips', () => {
     const e = new Editor();
     const { clipId } = e.run('add_text', { text: 'Hi', at: 0 });

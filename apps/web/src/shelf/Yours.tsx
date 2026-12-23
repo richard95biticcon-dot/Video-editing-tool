@@ -8,7 +8,7 @@ import type { Still } from '../editor/panels/stage';
 import { useFontLoads } from '../editor/panels/text/TitlePicture';
 import { secondsFor } from '../editor/panels/text/words';
 import { bytes, clock, plural } from '../lib/format';
-import { useSequence } from '../state/project';
+import { useProjectStore, useSequence } from '../state/project';
 import { Button, Menu, Tip } from '../ui';
 import { addPiece, addSavedTitle, restyleTitles, toggleEffects, toggleLook } from './actions';
 import { itemEntries } from './menus';
@@ -56,10 +56,11 @@ export function useFindsYours(query: string, ...kinds: Takeable[]): boolean {
 const Tools = ({ item, children }: { item: ShelfItem; children?: ReactNode }) => (
   <>
     {children}
-    <Menu align="end" trigger={<button type="button" aria-label={`More for ${item.name}`}><MoreHorizontal size={13} /></button>} entries={itemEntries(item)} />
+    <Menu align="end" trigger={<button type="button" aria-label={`More for ${item.name}`}><MoreHorizontal size={13} /></button>} entries={() => itemEntries(item)} />
   </>
 );
-const aboutOf = (item: ShelfItem, use: string): string => (item.note ? `${item.note.replace(/\s+/g, ' ').slice(0, 160)}` : use);
+/** In an open project the only client whose things are there is its own. */
+const aboutOf = (item: ShelfItem, use: string): string => `${item.clientId ? `Kept for ${useProjectStore.getState().client?.name}. ` : ''}${item.note ? item.note.replace(/\s+/g, ' ').slice(0, 160) : use}`;
 
 interface YourCaptionsProps {
   words: string[];

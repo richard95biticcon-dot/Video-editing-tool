@@ -2,15 +2,17 @@
  * The contract between the browser and the local server. Both sides import these types, so a mismatch is a compile
  * error. Every route is under /api, speaks JSON unless noted, and answers errors as { error: ApiError }.
  */
+import type { Client } from './clients';
+import type { Found } from './contents';
 import type { AiShare } from './mark';
 import type { ShelfContents, ShelfFacts, ShelfKind } from './shelf';
-import type { Asset, AssetRole, Bin, Footprint, Project, ProjectKind, SharedPage, Transcript } from './types';
+import type { Asset, AssetRole, Bin, Footprint, LabelColor, Lesson, Project, ProjectKind, SharedPage, Transcript } from './types';
 
 /**
  * Asset fields a person or the AI edits in the project. After the import, the project's value wins for these; every other
  * field describes the file and is the server's to say.
  */
-export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'label', 'binId', 'rights', 'syntheticPerson', 'subclips', 'filmedFor', 'inset'] as const satisfies readonly (keyof Asset)[];
+export const EDITABLE_ASSET_FIELDS = ['name', 'tags', 'role', 'description', 'favorite', 'label', 'binId', 'rights', 'syntheticPerson', 'subclips', 'filmedFor', 'inset', 'still'] as const satisfies readonly (keyof Asset)[];
 
 export interface ApiError {
   /** Stable, for code: "not_found", "conflict", "no_key", "budget", "vendor", "invalid", "busy", "unsupported". */
@@ -27,12 +29,16 @@ export const CLIENT_HEADER = 'x-cutroom';
 // ---------------------------------------------------------------------------------------------------------------------
 // Projects
 
-/** GET /api/projects -> ProjectSummary[]   POST /api/projects { name, kind, template? } -> OpenProject */
+/** GET /api/projects -> ProjectSummary[]   POST /api/projects CreateProjectBody -> OpenProject */
 export interface CreateProjectBody {
   name: string;
   kind: ProjectKind;
   /** A template from the shelf to start from. It decides about the kind then. Without one, the standard brand kit comes along. */
   template?: string;
+  /** For whom it is made. Their brand kit and their product come along. */
+  client?: string;
+  /** The product of that client it is about, from the shelf. Null: none yet. Left out: the only one there is. */
+  product?: string | null;
 }
 
 /** GET /api/projects/:id   (also POST /api/projects/:id/duplicate { backup? }, POST /api/projects/:id/restore { backup }) */
@@ -41,6 +47,8 @@ export interface OpenProject {
   /** Goes up by one with every save. */
   rev: number;
   jobs: Job[];
+  /** For whom it is made. */
+  client?: Client;
 }
 
 /** PUT /api/projects/:id -> { rev }.  409 with code "conflict" when someone saved in between. */
@@ -64,6 +72,41 @@ export interface ProjectBackup {
   sizeBytes: number;
   name?: string;
   note?: string;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Clients: for whom projects are made. Their brand kits, products and pieces are on the shelf, marked with their id
+//
+// GET    /api/clients -> Client[]                    by name
+// POST   /api/clients  ClientBody -> Client
+// PUT    /api/clients/:id  Partial<ClientBody> -> Client
+// DELETE /api/clients/:id                            only when nothing belongs to it any more
+// PUT    /api/projects/:id/place  PlaceBody -> ProjectSummary
+// GET    /api/search?q= -> ProjectFound[]            looks at everything that is written or said in the projects
+
+export interface ClientBody {
+  name: string;
+  color: LabelColor;
+  note?: string;
+  away?: boolean;
+  /** The whole list, as it should be. */
+  learned?: Lesson[];
+}
+
+/** Where a project stands in the list of projects. Only what is named changes. */
+export interface PlaceBody {
+  name?: string;
+  away?: boolean;
+  /** Null: for nobody in particular. */
+  clientId?: string | null;
+  /** Puts the brand kit and the product of the new client in the place of those that are in the project. */
+  dress?: boolean;
+}
+
+export interface ProjectFound {
+  id: string;
+  /** Empty when its name says it already. */
+  found: Found[];
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -94,6 +137,7 @@ export interface PackFacts {
 // The shelf: styles, looks, effects, pieces, brand kits, products and templates, kept on this computer for every project
 //
 // GET    /api/shelf -> ShelfItem[]                 newest first; pieces and templates without their content and media
+//        ?project=<id>: only what may be seen in that project, which is nothing of another client
 // GET    /api/shelf/:id -> ShelfItem
 // POST   /api/shelf  SaveToShelfBody -> ShelfItem  the media it needs is copied from the project
 // PUT    /api/shelf/:id  ShelfChange -> ShelfItem
@@ -106,6 +150,8 @@ export interface ShelfItemOf<K extends ShelfKind> {
   kind: K;
   name: string;
   note?: string;
+  /** The client it is kept for. Without one it is there for every project: see clients.ts. */
+  clientId?: string;
   createdAt: number;
   updatedAt: number;
   /** Null for things that are drawn from their content. */
@@ -115,7 +161,7 @@ export interface ShelfItemOf<K extends ShelfKind> {
   sizeBytes: number;
   /** Those files. The addresses work without a project. Empty in a list when the content is left out. */
   assets: Asset[];
-  /** The brand kit new projects start with. */
+  /** The brand kit new projects start with: those of its client, or those without one. */
   standard?: boolean;
   /** Of pieces and templates. */
   facts?: ShelfFacts;
@@ -132,6 +178,8 @@ export type SaveToShelfBody = {
   picture?: string;
   /** Takes the place of this one. */
   replaces?: string;
+  /** Whose it is. Left out: that of the project. Null: it is kept for every project. */
+  clientId?: string | null;
 } & ({ [K in Exclude<ShelfKind, 'template'>]: { kind: K; content: ShelfContents[K] } }[Exclude<ShelfKind, 'template'>]
   /** Made by the server from the project as it was last saved. */
   | { kind: 'template'; withMedia: boolean });
@@ -140,6 +188,8 @@ export interface ShelfChange {
   name?: string;
   note?: string;
   standard?: boolean;
+  /** Null: for every project. */
+  clientId?: string | null;
 }
 
 /** The item with its content, and its media as it is in the project now. */
@@ -153,7 +203,7 @@ export interface ShelfUse {
 //
 // POST   /api/projects/:id/assets?name=&path=&role=&binId=   raw file body -> ImportResult
 //        "path" is the relative folder path of a dropped folder; bins are created to match it.
-// POST   /api/projects/:id/assets/url    { url, name?, role?, binId? } -> ImportResult
+// POST   /api/projects/:id/assets/url    { url, name?, role?, binId? } -> ImportResult       a file, a sharing link, or the feed of a podcast
 // POST   /api/projects/:id/assets/link   { path } -> ImportResult       links a file or folder on this computer without copying it
 // GET    /media/:projectId/:assetId/:file                               Range requests supported
 // POST   /api/projects/:id/assets/:assetId/analyze { what: AnalysisKind[] } -> { job }
@@ -204,14 +254,33 @@ export interface LayersOfFile {
   notes: string[];
 }
 
+/** One recording that a podcast offers. */
+export interface Episode {
+  title: string;
+  /** The address of the file. */
+  url: string;
+  /** When it came out, in milliseconds. This and the rest are missing when the feed does not say. */
+  at?: number;
+  seconds?: number;
+  sizeBytes?: number;
+}
+
+export interface Feed {
+  title: string;
+  /** The newest first, or in the order of the feed where dates are missing. */
+  episodes: Episode[];
+}
+
 export interface ImportResult {
   assets: Asset[];
   bins: Bin[];
   /** Files that were left out, with a reason a person can act on. */
   skipped: { name: string; reason: string }[];
+  /** The address was the feed of a podcast. Nothing is imported before somebody chooses from it. */
+  feed?: Feed;
 }
 
-export type AnalysisKind = 'silence' | 'scenes' | 'loudness' | 'beats';
+export type AnalysisKind = 'silence' | 'scenes' | 'loudness' | 'beats' | 'repeats' | 'voice';
 
 export const MEDIA_FILES = ['original', 'proxy', 'mezzanine', 'audio', 'peaks', 'thumbs', 'poster', 'matte'] as const;
 export type MediaFile = (typeof MEDIA_FILES)[number];
@@ -266,6 +335,8 @@ export type ServerEvent =
   | { type: 'settings' }
   /** Something on the shelf was added, changed or deleted. */
   | { type: 'shelf' }
+  /** A project got another place, and `client` is for whom it is now. Without a project: that client was added or changed, or one was deleted. */
+  | { type: 'clients'; projectId?: string; client?: Client | null }
   | { type: 'outside'; status: OutsideStatus }
   /** Only to the window that is asked to do it. */
   | { type: 'outside-call'; callId: string; client: string; name: string; input: unknown }
@@ -398,8 +469,8 @@ export interface GenerateRequest {
 
 /** What would this cost? */
 export interface EstimateRequest extends GenerateRequest {
-  /** Pictures of this size that are only made once the price is agreed. */
-  later?: { inputs: ('image' | 'endImage')[]; width: number; height: number };
+  /** What is only made once the price is agreed: pictures of this size, or a voice of so many seconds. */
+  later?: { inputs: ('image' | 'endImage')[]; width: number; height: number } | { audio: number };
 }
 
 /** POST /api/ai/estimate  EstimateRequest -> Estimate */
@@ -429,7 +500,7 @@ export interface Voice {
   languages?: string[];
 }
 
-/** GET /api/ai/voices?provider= -> Voice[] */
+/** GET /api/ai/voices?provider=&project= -> Voice[]   for a project without the copied voices of other clients */
 
 /** POST /api/ai/voices  CloneVoiceBody -> Voice */
 export interface CloneVoiceBody {
@@ -584,6 +655,7 @@ export interface SpendSummary {
 // 1. POST /api/projects/:id/exports ExportRequest -> { job }
 // 2. WebSocket /api/exports/:jobId/frames   binary messages in order, answered with ExportAck so memory stays flat
 // 3. PUT  /api/exports/:jobId/audio         WAV body (skipped when hasAudio is false)
+//    PUT  /api/exports/:jobId/cover         JPG body (only when cover is true)
 // 4. POST /api/exports/:jobId/finish -> { job }   the job turns "done" and gets downloadUrl
 
 export type ExportFormat = 'mp4' | 'mov' | 'webm' | 'gif' | 'png' | 'wav' | 'mp3';
@@ -609,6 +681,8 @@ export interface ExportRequest {
   transport: 'nv12' | 'rgba' | 'h264';
   /** Also write captions next to the video. */
   subtitles?: string;
+  /** Also put the cover next to the video. It is on its way as a finished JPG. */
+  cover?: boolean;
   /** Says inside an MP4 or MOV file that AI made all or some of it. */
   madeWithAi?: AiShare;
   /** The cut that is in the file. Notes that somebody writes on it find their place by it when the timeline has changed. */
@@ -621,7 +695,7 @@ export interface ExportAck {
   error?: ApiError;
 }
 
-/** GET /api/projects/:id/exports -> Job[]  (finished exports, newest first)      GET /api/exports/:jobId/file */
+/** GET /api/projects/:id/exports -> Job[]  (finished exports, newest first)      GET /api/exports/:jobId/{file,subtitles,cover} */
 
 // ---------------------------------------------------------------------------------------------------------------------
 // A page to show to somebody: finished exports in one HTML file that needs neither internet nor this server

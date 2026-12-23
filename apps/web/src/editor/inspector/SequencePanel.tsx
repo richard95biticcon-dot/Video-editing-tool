@@ -4,6 +4,7 @@ import { PLATFORMS } from '@cutroom/core/marketing';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { followPeople } from '../../ai/actions';
+import { openCompare } from '../../compare/store';
 import { clock, plural } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
@@ -14,6 +15,7 @@ import { setView, useView } from '../../state/view';
 import { Button, IconButton, Menu, type MenuEntry } from '../../ui';
 import { addMarker, markRange } from '../actions';
 import { LiveCameras } from '../cameras/CamerasSection';
+import { CoverSection } from '../cover/CoverSection';
 import { openTable } from '../table/TableDialog';
 import { updateLabel } from '../versions/update';
 import { openVersions } from '../versions/VersionsDialog';
@@ -36,6 +38,7 @@ export function SequencePanel() {
       <LiveCameras />
       <FrameSection seq={seq} />
       <SoundSection seq={seq} />
+      <CoverSection seq={seq} />
       <RangeSection seq={seq} />
       <NotesSection />
       <MarkerSection markers={seq.markers} fps={exactFps(seq.fps)} />
@@ -203,6 +206,9 @@ function VersionSection({ seq }: { seq: Sequence }) {
           <div className={css.actions}><Button size="sm" title="Takes over what was changed in this one. Other openings keep their own opening." onClick={() => openVersions(seq.id)}>{updateLabel(behind)}</Button></div>
         </Part>
       )}
+      <Part words="what changed compare difference before after earlier version take back">
+        <div className={css.actions}><Button size="sm" title="Beside an earlier version of the project, or another timeline: what is new, gone, moved or looks different. Single changes can be taken back." onClick={() => openCompare()}>What changed</Button></div>
+      </Part>
       <Part words="make a version in another shape duplicate aspect">
         <p className={css.note}>A copy in another shape:</p>
         <div className={css.actions}>{SHAPES.filter((s) => s.value !== shape).map((s) => <Button key={s.value} size="sm" title={s.title} onClick={() => make(s.value)}>{s.value}</Button>)}</div>

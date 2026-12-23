@@ -9,7 +9,7 @@ import { clampSpeed, clearRange, clipEnd, findClip, fitExtras, freeTrack, handle
 import { knownMatch } from '../together';
 import { audibleClips, timelineWords, type TimelineWord } from '../transcripts';
 import { makeTransition } from '../transitions';
-import type { CaptionWord, Clip, Track } from '../types';
+import type { CaptionWord, Clip, Sequence, Track } from '../types';
 import { clone } from '../util';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { clipFromAsset } from './edit';
@@ -41,6 +41,22 @@ function playIn(clip: Clip, frames: number, fps: number): void {
 const spread = (from: number, to: number, by: number) => (frame: number): number =>
   frame <= from ? frame : frame >= to ? frame + by : from + Math.round(((frame - from) * (to - from + by)) / (to - from));
 
+/** Where the story ends, without the music under it. */
+export const storyEnd = ({ tracks }: Pick<Sequence, 'tracks'>): number => Math.max(0, ...tracks.filter((t) => t.role !== 'music').flatMap((t) => t.clips.map(clipEnd)));
+
+/** Music that ended with the story before that got longer or shorter still does. */
+export function endMusic(ctx: CommandContext, before: number): void {
+  const { fps, seq } = ctx;
+  const end = storyEnd(seq);
+  for (const track of seq.tracks) {
+    const last = track.clips.at(-1);
+    if (track.role !== 'music' || !last || !ctx.canEdit(track) || clipEnd(last) < before - 2) continue;
+    const more = end - clipEnd(last);
+    if (more < 0) clearRange(track, end, Number.MAX_SAFE_INTEGER, fps, ctx.clipId);
+    else trimTail(last, Math.min(more, handles(last, ctx.project.assets[last.assetId ?? ''], fps).tail), fps);
+  }
+}
+
 /**
  * Makes a stretch of the timeline last longer or shorter without a cut and without a gap. `footage` plays slower or faster. Other
  * pictures show more or less of themselves, sounds keep their length, and everything behind the stretch moves along.
@@ -48,12 +64,10 @@ const spread = (from: number, to: number, by: number) => (frame: number): number
 function stretchTime(ctx: CommandContext, from: number, to: number, by: number, footage: ReadonlySet<string>): void {
   const { fps, seq } = ctx;
   const now = spread(from, to, by);
-  const story = seq.tracks.filter((t) => t.role !== 'music');
-  const end = () => Math.max(0, ...story.flatMap((t) => t.clips.map(clipEnd)));
-  const before = end();
+  const before = storyEnd(seq);
   const talking = new Set(audibleClips(ctx.project, seq).map((a) => a.clip.id));
-  for (const track of story) {
-    if (!ctx.canEdit(track) || track.role === 'captions') continue;
+  for (const track of seq.tracks) {
+    if (!ctx.canEdit(track) || track.role === 'music' || track.role === 'captions') continue;
     // Somebody else who is speaking just then stays in time with what comes later.
     const others = by > 0 && track.kind === 'audio' ? track.clips.filter((c) => talking.has(c.id) && !footage.has(c.id)) : [];
     const begins = new Set(others.filter((c) => c.start >= from).map((c) => c.id));
@@ -83,18 +97,11 @@ function stretchTime(ctx: CommandContext, from: number, to: number, by: number, 
       else if (over > 0) trimTail(clip, -over, fps);
     }
   }
-  // Music that ended with the video still does.
-  for (const track of seq.tracks) {
-    const last = track.clips.at(-1);
-    if (track.role !== 'music' || !last || !ctx.canEdit(track) || clipEnd(last) < before - 2) continue;
-    const more = end() - clipEnd(last);
-    if (more < 0) clearRange(track, end(), Number.MAX_SAFE_INTEGER, fps, ctx.clipId);
-    else trimTail(last, Math.min(more, handles(last, ctx.project.assets[last.assetId ?? ''], fps).tail), fps);
-  }
+  endMusic(ctx, before);
 }
 
 /** Everything that was recorded with these clips and runs at that moment: linked sound or picture, other cameras, other microphones. */
-function recordedWith(ctx: CommandContext, clipIds: Iterable<string>, start: number, end: number): Placed[] {
+export function recordedWith(ctx: CommandContext, clipIds: Iterable<string>, start: number, end: number): Placed[] {
   const { project, seq, fps } = ctx;
   const named = [...clipIds].map((id) => findClip(seq, id)!.clip);
   const partners = withPartners(seq, named.map((c) => c.id), false);
@@ -142,7 +149,7 @@ type Spelled = Parameters<typeof layCaptions>[2][number];
  * Captions of words that are said differently: the new words stand where the old ones stood, and what else is on those pages stays as
  * somebody left it. `old` names the words that are gone, as captions refer to them, and `voiceId` is the clip that says the new ones.
  */
-function recaption(ctx: CommandContext, old: ReadonlySet<string>, voiceId: string, [from, to]: [number, number], by: number): void {
+export function recaption(ctx: CommandContext, old: ReadonlySet<string>, voiceId: string, [from, to]: [number, number], by: number): void {
   const rate = exactFps(ctx.fps);
   const now = spread(from, to, by);
   const heard = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
@@ -195,6 +202,45 @@ function recaption(ctx: CommandContext, old: ReadonlySet<string>, voiceId: strin
 const wordRef = z.object({ clipId: z.string(), assetId: z.string(), word: z.number().int().min(0).describe('Number of the word in the transcript of its file.') });
 
 const setSpeaker = wordCommands.find((c) => c.name === 'set_speaker')!;
+
+/** Footage for a certain place: a file, or one that is still being made. */
+export const FOOTAGE = {
+  assetId: z.string().optional(),
+  making: z.object({
+    jobId: z.string(), name: z.string(),
+    seconds: z.number().positive().optional().describe('The length it was ordered in, when all of it has to play here, however long it turns out.'),
+  }).optional().describe('Instead of assetId: footage that does not exist yet.'),
+  from: z.number().min(0).default(0).describe('Where to begin in the new footage, seconds.'),
+  speed: z.number().min(0.05).max(20).default(1),
+};
+type Footage = z.output<z.ZodObject<typeof FOOTAGE>>;
+
+/** What a clip does not share with new footage that looks like it. */
+const OWN = ['assetId', 'sequenceId', 'ramp', 'steady', 'fill', 'note', 'beat', 'column', 'front', 'linkId', 'groupId', 'motionIn', 'motionOut', 'transitionIn', 'transitionOut'] as const;
+
+/** A silent clip that looks like another one and plays new footage, or waits for it. It is as long as the footage allows. */
+export function filmLike(ctx: CommandContext, like: Clip, { assetId = '', making, from, speed }: Footage, start: number, duration: number): Clip {
+  const asset = making ? null : ctx.asset(assetId);
+  if (asset && asset.kind !== 'video') throw new CommandError(`"${asset.name}" is ${asset.kind === 'image' ? 'a picture' : `an ${asset.kind} file`}, not footage.`, 'Pick a video.');
+  const most = asset ? Math.floor(((asset.duration - from) / speed) * exactFps(ctx.fps) + 1e-3) : duration;
+  if (asset && most < Math.min(duration, 3)) throw new CommandError(`"${asset.name}" is over before it reaches this stretch.`, `It lasts ${asset.duration.toFixed(1)} s and would have to begin at ${from.toFixed(1)} s.`);
+  const clip = clone(like);
+  for (const key of OWN) delete clip[key];
+  Object.assign(clip, { id: ctx.clipId(), kind: 'video', start, duration: Math.min(duration, most), sourceIn: from, speed, reversed: false, origin: ctx.actor });
+  if (asset) Object.assign(clip, { assetId: asset.id, name: asset.name });
+  else if (making) Object.assign(clip, { name: making.name, pendingJobId: making.jobId, timed: making.seconds ? { seconds: making.seconds } : {} });
+  clip.audio.muted = true;
+  return clip;
+}
+
+/** Puts a clip right above the picture it lies over, so that b-roll and titles stay in front of it. */
+export function layAbove(ctx: CommandContext, track: Track, clip: Clip): void {
+  const { tracks } = ctx.seq;
+  const row = tracks.indexOf(track) + 1;
+  const above = tracks[row];
+  if (above?.role !== 'broll' || !ctx.canEdit(above) || !isFree(above, clip.start, clipEnd(clip))) tracks.splice(row, 0, ctx.newTrack('video', { role: 'broll' }));
+  insertClip(tracks[row]!, clip);
+}
 
 export const repairCommands = [
   command({
@@ -265,48 +311,36 @@ export const repairCommands = [
     ai: false,
     description: 'Puts new footage exactly over a stretch of a clip, with the place, crop, colour and effects of that clip and without its own sound. Footage that is still being made takes its place there when it is ready, and until then the clip under it is seen.',
     input: z.object({
-      clipId: z.string(), at, duration: z.number().min(0.03),
-      assetId: z.string().optional(),
-      making: z.object({
-        jobId: z.string(), name: z.string(),
-        seconds: z.number().positive().optional().describe('The length it was ordered in, when all of it has to play here, however long it turns out.'),
-      }).optional().describe('Instead of assetId: footage that does not exist yet.'),
-      from: z.number().min(0).default(0).describe('Where to begin in the new footage, seconds.'),
-      speed: z.number().min(0.05).max(20).default(1),
+      clipId: z.string(), at, duration: z.number().min(0.03), ...FOOTAGE,
       blend: z.number().min(0).max(1).default(0.1).describe('Seconds over which it comes and goes within the clip, so that small differences do not jump.'),
     }),
     run(ctx, input) {
-      const { seq } = ctx;
       const { clip, track } = ctx.clip(input.clipId);
-      const asset = input.making ? null : ctx.asset(input.assetId ?? '');
-      if (asset && asset.kind !== 'video') throw new CommandError(`"${asset.name}" is ${asset.kind === 'image' ? 'a picture' : `an ${asset.kind} file`}, not footage.`, 'Pick a video.');
-      const start = ctx.frames(input.at);
-      const over = clone(clip);
-      for (const key of ['assetId', 'ramp', 'steady', 'fill', 'note', 'beat', 'column', 'front', 'linkId', 'groupId', 'motionIn', 'motionOut', 'transitionIn', 'transitionOut'] as const) delete over[key];
-      Object.assign(over, { id: ctx.clipId(), kind: 'video', start, duration: Math.max(1, ctx.frames(input.duration)), sourceIn: input.from, speed: input.speed, reversed: false, origin: ctx.actor });
-      if (asset) Object.assign(over, { assetId: asset.id, name: asset.name });
-      else if (input.making) {
-        const { jobId, name, seconds } = input.making;
-        Object.assign(over, { name, pendingJobId: jobId, timed: seconds ? { seconds } : {} });
-      }
+      const [start, wanted] = [ctx.frames(input.at), Math.max(1, ctx.frames(input.duration))];
+      const over = filmLike(ctx, clip, input, start, wanted);
+      if (over.duration < wanted - 3) ctx.note(`"${over.name}" is too short for all of it. The original comes back after ${ctx.seconds(over.duration).toFixed(1)} s.`);
       for (const keys of Object.values(over.keyframes)) for (const key of keys) key.t -= start - clip.start;
-      over.audio.muted = true;
-      const most = asset ? Math.floor(((asset.duration - input.from) / input.speed) * exactFps(ctx.fps) + 1e-3) : over.duration;
-      if (asset && most < Math.min(over.duration, 3)) throw new CommandError(`"${asset.name}" is over before it reaches this stretch.`, `It lasts ${asset.duration.toFixed(1)} s and would have to begin at ${input.from.toFixed(1)} s.`);
-      if (asset && most < over.duration - 3) ctx.note(`"${asset.name}" is too short for all of it. The original comes back after ${ctx.seconds(most).toFixed(1)} s.`);
-      over.duration = Math.min(over.duration, most);
       const blend = Math.min(ctx.frames(input.blend), Math.floor(over.duration / 3));
       // At a cut the old picture would shine through for a moment.
       if (blend > 0 && over.start > clip.start) over.transitionIn = makeTransition('dissolve', blend);
       if (blend > 0 && clipEnd(over) < clipEnd(clip)) over.transitionOut = makeTransition('dissolve', blend);
       fitExtras(over);
-      // Right above the picture it mends, so that b-roll and titles stay in front of it.
-      const row = seq.tracks.indexOf(track);
-      const above = seq.tracks[row + 1];
-      const home = above?.role === 'broll' && ctx.canEdit(above) && isFree(above, start, clipEnd(over)) ? above : ctx.newTrack('video', { role: 'broll' });
-      if (home !== above) seq.tracks.splice(row + 1, 0, home);
-      insertClip(seq.tracks[row + 1]!, over);
+      layAbove(ctx, track, over);
       return ctx.describe(over.id);
+    },
+  }),
+
+  command({
+    name: 'wait_again', title: 'Try again', group: 'edit',
+    ai: false,
+    description: 'Lets a clip whose footage never came wait for another attempt, in the same place and with the same timing.',
+    input: z.object({ clipId: z.string(), jobId: z.string() }),
+    run(ctx, { clipId, jobId }) {
+      const { clip } = ctx.clip(clipId);
+      if (clip.assetId) throw new CommandError(`"${clip.name}" has its media already.`);
+      clip.pendingJobId = jobId;
+      clip.name = clip.name.replace(/^Failed: /, '');
+      return ctx.describe(clip.id);
     },
   }),
 ];

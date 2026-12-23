@@ -1,5 +1,5 @@
 /** Colour by numbers: evens out a shot, or gives it the colours of another one. Both only move the sliders below. */
-import { allClips, clockTime, exactFps, type Clip } from '@cutroom/core';
+import { allClips, clockTime, exactFps, stillsOf, type Clip } from '@cutroom/core';
 import { Activity, Blend, Wand } from 'lucide-react';
 import { balance, match, type Recolored, type Reference } from '../../ai/colors';
 import { pickAsset } from '../../kit';
@@ -9,18 +9,20 @@ import { getProject, getSequence, undo } from '../../state/project';
 import { setView, useView } from '../../state/view';
 import { Button, IconButton, Menu, type MenuEntry } from '../../ui';
 import { Actions } from './fields';
+import { bareName } from './requests';
 import { Part } from './section';
 import { useWork } from './work';
 
-const filmed = (clip: Clip): boolean => (clip.kind === 'video' || clip.kind === 'image') && clip.assetId !== undefined;
+/** Has colours of its own that can be measured. */
+export const filmed = (clip: Clip): boolean => (clip.kind === 'video' || clip.kind === 'image') && clip.assetId !== undefined;
 
 /** Says what was moved, so that nobody has to look for it. */
-function tell(what: string, already: string, done: Recolored[]): void {
+export function tell(what: string, already: string, done: Recolored[], seen = 'The sliders below show it.'): void {
   const changed = done.filter((d) => d.words);
   if (!changed.length) return void toast(already, { detail: 'Nothing was changed.' });
-  toast(done.length > 1 ? `${what} ${plural(changed.length, 'clip')}.` : `${what}.`, {
+  toast(done.length > 1 ? `${what}: ${plural(changed.length, 'clip')}.` : `${what}.`, {
     tone: 'ok', life: 9000, action: { label: 'Undo', run: undo },
-    detail: changed.length === 1 ? `Now ${changed[0]!.words}. The sliders below show it.` : 'The sliders of every clip show what was done.',
+    detail: changed.length === 1 ? `Now ${changed[0]!.words}. ${seen}` : 'The sliders of every clip show what was done.',
   });
 }
 
@@ -50,6 +52,7 @@ export function Matching({ clips }: { clips: Clip[] }) {
     const others = all.filter(({ clip }) => !ids.includes(clip.id)).sort((a, b) => a.clip.start - b.clip.start);
     const beside = others.filter((c) => c.track.id === track).map((c) => c.clip);
     const [before, after] = [beside.findLast((c) => c.start < clips[0]!.start), beside.find((c) => c.start > clips[0]!.start)];
+    const stills = stillsOf(getProject());
     const nameOf = (clip: Clip): string => getProject().assets[clip.assetId!]?.name ?? 'Clip';
     return [
       { label: 'The clip before', disabled: !before, why: 'There is none on this track', run: () => like({ clipId: before!.id }, 'the clip before') },
@@ -57,6 +60,10 @@ export function Matching({ clips }: { clips: Clip[] }) {
       {
         label: 'Another clip', disabled: !others.length,
         items: others.slice(0, 30).map(({ clip }) => ({ label: `${clockTime(clip.start / fps)}  ${nameOf(clip)}`, run: () => like({ clipId: clip.id }, `"${nameOf(clip)}"`) })),
+      },
+      {
+        label: 'A still', disabled: !stills.length, why: 'Keep a frame first, with the camera under the preview',
+        items: stills.slice(0, 30).map(({ id, name }) => ({ label: bareName(name), run: () => like({ assetId: id }, `"${bareName(name)}"`) })),
       },
       'line',
       { label: 'A picture or video from your media', run: () => void fromLibrary() },

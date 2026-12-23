@@ -3,7 +3,7 @@ import { isId, type IdPrefix } from '@cutroom/core';
 import { join } from 'node:path';
 import { notFound } from './errors';
 
-const WHAT: Partial<Record<IdPrefix, string>> = { prj: 'That project', ast: 'That media', job: 'That job', shf: 'That saved item' };
+const WHAT: Partial<Record<IdPrefix, string>> = { prj: 'That project', ast: 'That media', job: 'That job', shf: 'That saved item', cli: 'That client' };
 
 export function checkId(id: unknown, prefix: IdPrefix): string {
   if (!isId(id, prefix)) throw notFound(WHAT[prefix] ?? 'That item');
@@ -27,6 +27,10 @@ export class Paths {
   /** What is kept for every project: styles, pieces, brand kits, templates. */
   get shelf(): string {
     return join(this.dataDir, 'shelf');
+  }
+  /** For whom projects are made. */
+  get clients(): string {
+    return join(this.dataDir, 'clients.json');
   }
   saved(itemId: string, ...rest: string[]): string {
     return join(this.shelf, checkId(itemId, 'shf'), ...rest);

@@ -6,6 +6,7 @@ import {
 import { modelsFor } from '../../../ai/generate';
 import { placeBoth } from '../../../record';
 import { getProject, useProjectStore } from '../../../state/project';
+import { fileTakes } from '../../../takes/entries';
 import type { MenuEntry } from '../../../ui';
 import { openCameras } from '../../cameras/CamerasDialog';
 import { mayTalk } from '../../paper/lines';
@@ -100,6 +101,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     single && act.canPlace(single) && { label: selected ? 'Replace the selected clip' : 'Replace the selected clip (select one first)', icon: <Film size={14} />, disabled: !selected, run: () => act.replaceSelected(single.id) },
     single?.kind === 'lut' && { label: 'Use on the selected clips', icon: <Plus size={14} />, run: () => act.add(ids) },
     single && single.status === 'ready' && single.kind !== 'lut' && single.kind !== 'font' && { label: 'Open in the source viewer', icon: <Play size={14} />, shortcut: 'space', run: () => openSource(single.id) },
+    fileTakes(files),
     single?.subclips?.length && single.status === 'ready' ? { label: 'Subclips', icon: <Bookmark size={14} />, items: single.subclips.map((part) => ({ label: part.name, run: () => showSubclip(single.id, part) })) } : null,
     'line',
     visual.length + heard.length > 0 && {

@@ -9,10 +9,12 @@ import { mouthsUnder, type Mouth } from '../../../ai/mouths';
 import { layAnew, layMouth, mouthRequest, sayAnew, speaksAs, spokenBy, voiceFor, voiceRequest, type Anew, type VoiceChoice } from '../../../ai/repair';
 import { MakeButton, ModelSelect, ModelSettings, NeedsKey, pickAsset, useModel } from '../../../kit';
 import { showError, toast, useApp } from '../../../state/app';
+import { perProject } from '../../../state/perProject';
 import { getSequence, run, undo, useProject } from '../../../state/project';
 import { quietJobs } from '../../../state/tasks';
 import { getPlayer } from '../../../state/transport';
 import { Button, Dialog, IconButton, Row, TextArea, Toggle } from '../../../ui';
+import { openDub } from '../../dub/work';
 import { Making } from '../../inspector/MakeForm';
 import { active, follow, useStartedJob, whenMade } from '../../inspector/remake';
 import { CopyVoice } from '../generate/CopyVoice';
@@ -41,8 +43,9 @@ export function WaitForWords({ selected }: { selected: boolean }) {
   return <div className={css.box}><Head title="Select the words that should be said differently" onClose={() => reword('no')} /></div>;
 }
 
-/** Who speaks for whom, as it was chosen here. Kept while the app is open. */
+/** Who speaks for whom, as it was chosen here. Kept while the project is open. */
 const useChoices = create<Record<string, VoiceChoice>>(() => ({}));
+perProject(useChoices);
 
 /** What was started last. It outlives the panel, because a voice takes a while. */
 interface Last {
@@ -52,6 +55,7 @@ interface Last {
   done?: { clipId: string; pictureIds: string[] };
 }
 const useLast = create<{ last: Last | null }>(() => ({ last: null }));
+perProject(useLast);
 const forget = (): void => useLast.setState({ last: null });
 
 const undoing = { label: 'Undo', run: undo };
@@ -77,8 +81,28 @@ function speak(made: Made, anew: Anew): void {
   });
 }
 
-/** `onStarted` is called when the voice is on its way and nothing is left to choose. */
-export function Differently({ words, span, onClose, onStarted }: { words: SpokenWord[]; span: Span; onClose: () => void; onStarted: () => void }) {
+interface DifferentlyProps {
+  words: SpokenWord[];
+  span: Span;
+  onClose: () => void;
+  /** The voice is on its way and nothing is left to choose. */
+  onStarted: () => void;
+}
+
+/** A line of a translated timeline is said again as a whole, which its own window is for. */
+export function Differently(props: DifferentlyProps) {
+  const { words, span, onClose } = props;
+  const { clipId } = (words as TimelineWord[])[span.from]!;
+  const translated = Boolean(findClip(getSequence(), clipId)?.clip.line);
+  useEffect(() => {
+    if (!translated) return;
+    onClose();
+    openDub({ clipId });
+  }, [translated]);
+  return translated ? null : <OtherWords {...props} />;
+}
+
+function OtherWords({ words, span, onClose, onStarted }: DifferentlyProps) {
   const project = useProject((p) => p);
   const spoken = words as TimelineWord[];
   const { speaker, assetId } = words[span.from]!;
@@ -175,7 +199,7 @@ function OldMouth({ mouths }: { mouths: Mouth[] }) {
     });
   };
   const several = async () => {
-    const started = await makeMany('Match the mouth', mouths.map(mouthRequest));
+    const started = await makeMany('Match the mouth', mouths.map((mouth) => mouthRequest(mouth)));
     started?.forEach((s, i) => (s.status === 'fulfilled' ? lay(mouths[i]!)(s.value) : showError(s.reason)));
   };
   const cover = async () => {

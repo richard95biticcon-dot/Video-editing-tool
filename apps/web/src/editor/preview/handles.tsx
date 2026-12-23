@@ -1,26 +1,21 @@
-import { boxContains, croppedBox, findClip, type Box, type Clip } from '@cutroom/core';
+import { boxContains, croppedBox, findClip, insideQuad, quadOf, type Box, type Clip } from '@cutroom/core';
 import type { DrawnLayer } from '@cutroom/engine';
 import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { cornersAt } from '../../ai/surfaces';
 import { dragPointer } from '../../lib/pointer';
 import { beginGesture, cancelGesture, finishGesture, getSequence, select, updateGestureMany, useProjectStore } from '../../state/project';
-import { useTransport } from '../../state/transport';
+import { currentFrame, useTransport } from '../../state/transport';
 import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
+import { maskNow } from './drawing';
+import { OutlinePoints } from './Outline';
+import { PlaceBox } from './PlaceBox';
 import css from './preview.module.css';
+import { SurfaceCorners, dragCorners } from './Surface';
+import { scaled, turn, type Place } from './trace';
 
 type Down = ReactPointerEvent<HTMLElement>;
-interface Point {
-  x: number;
-  y: number;
-}
-
-const turn = (x: number, y: number, degrees: number): Point => {
-  const a = (degrees * Math.PI) / 180;
-  return { x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) };
-};
-
-const scaled = (box: Box, k: number): Box => ({ cx: box.cx * k, cy: box.cy * k, width: box.width * k, height: box.height * k, rotation: box.rotation });
 
 /** The box before cropping, worked back from what was drawn. */
 function uncropped(box: Box, crop: Clip['crop']): Box {
@@ -46,19 +41,30 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
   const playing = useTransport((s) => s.playing);
   const selection = useProjectStore((s) => s.selection);
   const overlay = useView((s) => s.overlay);
+  // The boxes of the layers stay the same while a mask moves over one of them.
+  useProjectStore((s) => (overlay === 'mask' ? s.project : null));
+  useTransport((s) => (overlay === 'mask' ? s.frame : 0));
   const root = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [lines, setLines] = useState<{ x: number | null; y: number | null }>({ x: null, y: null });
 
-  const at = (e: { clientX: number; clientY: number }): Point => {
+  const at = (e: { clientX: number; clientY: number }): Place => {
     const box = root.current!.getBoundingClientRect();
     return { x: e.clientX - box.left, y: e.clientY - box.top };
   };
   /** What was cut out to stand in front of a title goes along by itself, so a click on it means the words or the picture. */
   const means = ({ kind, clipId }: DrawnLayer) => kind !== 'adjustment' && (selection.includes(clipId) || !findClip(getSequence(), clipId)?.clip.front);
-  const under = (p: Point): DrawnLayer[] => [...layers].reverse().filter((l) => means(l) && boxContains(scaled(l.box, k), p.x, p.y));
+  const cornersOf = (clipId: string) => {
+    const found = findClip(getSequence(), clipId);
+    return found && cornersAt(found, currentFrame());
+  };
+  const covers = ({ clipId, box }: DrawnLayer, p: Place): boolean => {
+    const corners = cornersOf(clipId);
+    return corners ? insideQuad(quadOf(corners, { width, height }), p.x, p.y) : boxContains(scaled(box, k), p.x, p.y);
+  };
+  const under = (p: Place): DrawnLayer[] => [...layers].reverse().filter((l) => means(l) && covers(l, p));
 
-  const live = (e: Down, move: (p: Point, event: PointerEvent) => void, click?: () => void) =>
+  const live = (e: Down, move: (p: Place, event: PointerEvent) => void, click?: () => void) =>
     dragPointer(e, {
       start: beginGesture,
       move: ({ event }) => move(at(event), event),
@@ -111,7 +117,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     }, click);
   };
 
-  const pivotOf = (clip: Clip, box: Box): Point => {
+  const pivotOf = (clip: Clip, box: Box): Place => {
     const full = uncropped(box, clip.crop);
     const d = turn((clip.transform.anchorX - 0.5) * full.width, (clip.transform.anchorY - 0.5) * full.height, full.rotation);
     return { x: full.cx + d.x, y: full.cy + d.y };
@@ -131,7 +137,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     e.stopPropagation();
     const pivot = pivotOf(clip, box);
     const start = at(e);
-    const along = (p: Point) => turn(p.x - pivot.x, p.y - pivot.y, -box.rotation)[axis];
+    const along = (p: Place) => turn(p.x - pivot.x, p.y - pivot.y, -box.rotation)[axis];
     const from = Math.max(4, Math.abs(along(start)));
     const wrap = clip.text?.width ?? clip.card?.width;
     if (wrap !== undefined) {
@@ -147,7 +153,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
   const rotate = (e: Down, clip: Clip, box: Box) => {
     e.stopPropagation();
     const pivot = pivotOf(clip, box);
-    const angle = (p: Point) => (Math.atan2(p.y - pivot.y, p.x - pivot.x) * 180) / Math.PI;
+    const angle = (p: Place) => (Math.atan2(p.y - pivot.y, p.x - pivot.x) * 180) / Math.PI;
     const from = angle(at(e));
     const r0 = Number(valueNow(clip, 'transform.rotation'));
     live(e, (p, event) => {
@@ -171,13 +177,15 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     });
   };
 
-  const mask = (e: Down, clip: Clip, full: Box, part: 'move' | 'size') => {
+  /** A mask lies in what is left of the clip after cropping. */
+  const mask = (e: Down, clip: Clip, box: Box, part: 'move' | 'size') => {
     e.stopPropagation();
     const start = at(e);
-    const m = { x: Number(valueNow(clip, 'mask.x')), y: Number(valueNow(clip, 'mask.y')), width: Number(valueNow(clip, 'mask.width')), height: Number(valueNow(clip, 'mask.height')) };
+    const m = maskNow(clip);
     live(e, (p) => {
-      const d = turn(p.x - start.x, p.y - start.y, -full.rotation);
-      const [dx, dy] = [d.x / full.width, d.y / full.height];
+      const by = turn(p.x - start.x, p.y - start.y, -box.rotation);
+      const across = part === 'move' ? by : turn(by.x, by.y, -m.rotation);
+      const [dx, dy] = [across.x / Math.abs(box.width), across.y / Math.abs(box.height)];
       updateGestureMany(
         part === 'move'
           ? [...propertyEdits([clip.id], 'mask.x', m.x + dx), ...propertyEdits([clip.id], 'mask.y', m.y + dy)]
@@ -199,11 +207,15 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     }
     if (!current) select([target.clipId], e.shiftKey ? 'add' : 'replace');
     const found = findClip(getSequence(), target.clipId);
-    if (!found || found.track.locked || overlay !== 'transform') return;
-    move(e, found.clip, scaled(target.box, k), () => {
-      // A second click reaches the layer underneath.
+    if (!found || found.track.locked) return;
+    // A second click reaches the layer underneath.
+    const click = () => {
       if (current && hits.length > 1) select([hits[(hits.indexOf(current) + 1) % hits.length]!.clipId]);
-    });
+    };
+    const corners = cornersOf(found.clip.id);
+    // Choosing it must not already push it off what it lies on.
+    if (corners) return current && dragCorners(e, found.clip.id, corners, null, { width, height }, { click });
+    if (overlay === 'transform') move(e, found.clip, scaled(target.box, k), click);
   };
 
   if (playing) return <div ref={root} className={css.handles} onPointerDown={press} />;
@@ -232,8 +244,11 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
       {hovered && <div className={css.outline} data-hover style={placed(scaled(hovered.box, k))} />}
       {chosen.map((layer) => {
         const found = findClip(seq, layer.clipId);
-        if (!found || layer.kind === 'adjustment') return null;
+        if (!found) return null;
         const { clip, track } = found;
+        if (overlay === 'place' && chosen.length === 1 && !track.locked && !clip.surface) return <PlaceBox key={clip.id} clipId={clip.id} k={width / seq.width} at={at} />;
+        if (layer.kind === 'adjustment') return null;
+        if (clip.surface) return <SurfaceCorners key={clip.id} clip={clip} track={track} width={width} height={height} fixed={chosen.length > 1 || track.locked} />;
         const box = scaled(layer.box, k);
         const full = uncropped(box, clip.crop);
         if (chosen.length > 1 || track.locked) return <div key={clip.id} className={css.outline} style={placed(box)} />;
@@ -249,11 +264,12 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
           );
         }
         if (overlay === 'mask' && clip.mask.shape !== 'none') {
-          const m = { x: Number(valueNow(clip, 'mask.x')), y: Number(valueNow(clip, 'mask.y')), width: Number(valueNow(clip, 'mask.width')), height: Number(valueNow(clip, 'mask.height')), rotation: Number(valueNow(clip, 'mask.rotation')) };
+          if (clip.mask.shape === 'path') return <OutlinePoints key={clip.id} clip={clip} box={box} width={width} height={height} onMove={(e) => mask(e, clip, box, 'move')} />;
+          const m = maskNow(clip);
           return (
-            <div key={clip.id} className={css.outline} data-faint style={placed(full)}>
-              <div className={css.maskBox} data-shape={clip.mask.shape} style={{ left: `${(m.x - m.width / 2) * 100}%`, top: `${(m.y - m.height / 2) * 100}%`, width: `${m.width * 100}%`, height: `${m.height * 100}%`, transform: `rotate(${m.rotation}deg)` }} onPointerDown={(e) => mask(e, clip, full, 'move')}>
-                <i className={css.corner} data-corner="se" onPointerDown={(e) => mask(e, clip, full, 'size')} />
+            <div key={clip.id} className={css.outline} data-faint style={placed(box)}>
+              <div className={css.maskBox} data-shape={clip.mask.shape} style={{ left: `${(m.x - m.width / 2) * 100}%`, top: `${(m.y - m.height / 2) * 100}%`, width: `${m.width * 100}%`, height: `${m.height * 100}%`, transform: `rotate(${m.rotation}deg)` }} onPointerDown={(e) => mask(e, clip, box, 'move')}>
+                <i className={css.corner} data-corner="se" onPointerDown={(e) => mask(e, clip, box, 'size')} />
               </div>
             </div>
           );

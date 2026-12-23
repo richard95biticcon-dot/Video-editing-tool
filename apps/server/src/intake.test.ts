@@ -263,8 +263,8 @@ describe('a file from the web', () => {
     answer = serve(at('film.mp4').replace('film.mp4', 'fake.txt'), { 'content-type': 'video/mp4' });
     writeFileSync(at('fake.txt'), 'Not found, sorry');
     const { assets: [first] } = await services.intake.url(projectId, { url: `${site}/clip.mp4` });
-    await settled();
-    expect(await asset(first!.id)).toMatchObject({ status: 'error', error: expect.stringMatching(/text file, not media/) });
+    await until(async () => (await asset(first!.id)).status === 'error', 'the failure to show');
+    expect((await asset(first!.id)).error).toMatch(/text file, not media/);
   });
 
   it('that broke off can be fetched again', async () => {
@@ -283,6 +283,34 @@ describe('a file from the web', () => {
     await services.jobs.retry(job.id);
     await until(async () => (await asset(first!.id)).status === 'ready', 'the second attempt');
     expect(await asset(first!.id)).not.toHaveProperty('error');
+  });
+
+  it('is fetched again from where the link leads now, not from where it led before', async () => {
+    let turn = 0;
+    answer = (request, response) => {
+      if (request.url === '/share') return void response.writeHead(302, { location: `/once/${++turn}` }).end();
+      if (request.url === '/once/2') return serve(song, { 'content-type': 'application/binary', 'content-disposition': 'attachment; filename="song.mp3"' })(request, response);
+      response.writeHead(turn === 1 ? 200 : 404, { 'content-length': 1e6 });
+      response.write(Buffer.alloc(5000), () => response.destroy());
+    };
+    const { assets: [first] } = await services.intake.url(projectId, { url: `${site}/share` });
+    await until(async () => (await asset(first!.id)).status === 'error', 'the failure to show');
+    await services.jobs.retry(services.jobs.list(projectId)[0]!.id);
+    await until(async () => (await asset(first!.id)).status === 'ready', 'the second attempt');
+  });
+
+  it('of a podcast is chosen from its episodes first', async () => {
+    const feed = `<rss><channel><title>The Halden Hour</title><item><title>Pans/pots, part 1</title><enclosure url="/audio/9f3a.mp3" type="audio/mpeg"/></item><item><title>Trap</title><enclosure url="http://127.0.0.1:9/x.mp3" type="audio/mpeg"/></item></channel></rss>`;
+    answer = (request, response) => (request.url === '/feed.xml' ? void response.writeHead(200, { 'content-type': 'application/rss+xml' }).end(feed) : serve(song)(request, response));
+    const listed = await services.intake.url(projectId, { url: `${site}/feed.xml` });
+    expect(listed).toMatchObject({ assets: [], skipped: [{ name: 'The Halden Hour', reason: expect.stringMatching(/Choose/) }], feed: { episodes: [{ title: 'Pans/pots, part 1', url: `${site}/audio/9f3a.mp3` }, { title: 'Trap' }] } });
+    expect((await services.projects.open(projectId)).project.assets).toEqual({});
+    const [one, trap] = listed.feed!.episodes;
+    const { assets: [first] } = await services.intake.url(projectId, { url: one!.url, name: 'Pans and pots, part 1' });
+    expect(first).toMatchObject({ name: 'Pans and pots, part 1', kind: 'audio' });
+    await settled();
+    expect(await asset(first!.id)).toMatchObject({ status: 'ready', kind: 'audio' });
+    await expect(services.intake.url(projectId, { url: trap!.url })).rejects.toMatchObject({ status: 403 });
   });
 });
 

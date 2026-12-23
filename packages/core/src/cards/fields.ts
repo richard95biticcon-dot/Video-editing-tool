@@ -33,6 +33,8 @@ export type CardField = {
   when?: (card: CardFields) => boolean;
   /** Seconds until it can be seen. Everything else is there from the start. */
   appears?: (card: CardFields) => number;
+  /** What cannot be shown as it is filled in, and what to do about it. Null when all is well. */
+  trouble?: (card: CardFields) => string | null;
 } & (
   | { type: 'text'; start: Start<string>; max: number; /** One entry per line. */ lines?: boolean; /** Kept with the card, never drawn. */ hidden?: boolean }
   | { type: 'number'; start: number; min: number; max: number; /** Where a slider ends that would be useless with all of the range on it. */ usual?: number; step: number; unit?: string }

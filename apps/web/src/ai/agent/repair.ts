@@ -1,18 +1,20 @@
-/** Tools that mend what is there instead of making it again: other words for the spoken ones, and a mouth that says them. */
-import { findClip, positionOf, timelineWords, type TimelineWord } from '@cutroom/core';
+/** Tools that mend what is there instead of making it again: other words for the spoken ones, a mouth that says them, and a new shot for the seconds that went wrong. */
+import { exactFps, findClip, flawIn, mendFor, positionOf, timelineWords, type Asset, type ModelInfo, type TimelineWord } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
+import { plural } from '../../lib/format';
 import { getProject, getSequence, useProjectStore } from '../../state/project';
 import { fittingSettings } from '../fitting';
-import { make, makeMany, pickModel } from '../generate';
+import { make, makeMany, modelsFor, pickModel, type MakeRequest } from '../generate';
+import { canMend, mendRequest, mendSettings, pace, sharpnessOf, wordsOf } from '../mends';
 import { mouthsUnder, type Mouth } from '../mouths';
-import { layAnew, layMouth, mouthRequest, sayAnew, speaksAs, voiceFor, voiceRequest, type VoiceChoice } from '../repair';
+import { layAnew, layMend, layMouth, mouthRequest, sayAnew, speaksAs, voiceFor, voiceRequest, withPictures, type VoiceChoice } from '../repair';
 import { failure, REFUSED } from './making';
 import { id, short, tool } from './tool';
 
 const word = z.number().int().min(0);
 const time = (seconds: number): string => seconds.toFixed(2);
-const stretch = ({ clipId, at, duration }: Mouth): string => `${clipId} from ${time(at)} to ${time(at + duration)} s`;
+const stretch = ({ clipId, at, duration }: Pick<Mouth, 'clipId' | 'at' | 'duration'>): string => `${clipId} from ${time(at)} to ${time(at + duration)} s`;
 
 /** Words by the numbers get_transcript gives them, as they are on the open timeline now. */
 function spanOf({ assetId, from, to, clipId = '' }: { assetId: string; from: number; to: number; clipId?: string | undefined }): { words: TimelineWord[]; from: number; to: number } {
@@ -25,7 +27,7 @@ function spanOf({ assetId, from, to, clipId = '' }: { assetId: string; from: num
 /** The voice that was asked for, else the one that spoke for this person before. */
 async function choose(speaker: string | undefined, modelId: string | undefined, voiceId: string | undefined): Promise<VoiceChoice> {
   if (voiceId) {
-    const voice = (await api.voices()).find((v) => v.id === voiceId);
+    const voice = (await api.voices(undefined, getProject().id)).find((v) => v.id === voiceId);
     const found = voice && speaksAs(voice, modelId);
     if (!found) throw new ApiFailure('not_found', `The voice "${voiceId}" cannot be used${modelId ? ` with ${modelId}` : ''}.`, 'Take one from get_voices.', 404);
     return found;
@@ -34,6 +36,14 @@ async function choose(speaker: string | undefined, modelId: string | undefined, 
   if (known && (!modelId || known.modelId === modelId)) return known;
   const model = pickModel('voiceover', modelId);
   return { modelId: model.id, params: fittingSettings(model) };
+}
+
+/** The model that was asked for, else the favourite among those that film from one picture to another. */
+function filmer(footage: Asset, modelId: string | undefined): ModelInfo {
+  const able = modelsFor('image-to-video').filter((m) => canMend(m, footage));
+  const model = modelId ? able.find((m) => m.id === modelId) : able[0];
+  if (model) return pickModel('image-to-video', model.id);
+  throw new ApiFailure('unsupported', `${modelId ?? 'Nothing here'} cannot film from one picture to another in the shape of this footage.`, able.length ? `Use one of: ${able.map((m) => m.id).join(', ')}.` : 'Lay b-roll over the stretch, or cut it out.', 404);
 }
 
 export const repairTools = [
@@ -55,6 +65,8 @@ export const repairTools = [
     title: ({ text }) => `Saying "${short(text, 36)}" instead`,
     async run({ text, wholeSentence, voiceId, modelId, ...given }, { signal, approve, how }) {
       const { words, ...span } = spanOf(given);
+      const said = findClip(getSequence(), words[span.from]!.clipId)?.clip;
+      if (said?.line) throw new ApiFailure('invalid', 'These words are a line of a translation.', `Use correct_translation for ${said.id} and give all of the line. It says "${said.line.text}" now.`, 422);
       const anew = sayAnew(words, span, text, wholeSentence);
       const made = await make(voiceRequest(anew, await choose(anew.speaker, modelId, voiceId)), { signal, approve, quiet: true });
       if (!made) return REFUSED;
@@ -70,6 +82,42 @@ export const repairTools = [
           mouths.length > 0 && `The mouth still says the old words in ${mouths.map(stretch).join(' and ')}. Offer b-roll over it, or match_mouth for ${clipId}.`,
         ].filter(Boolean).join(' '),
         clipIds: [clipId], at: start,
+      };
+    },
+  }),
+
+  tool({
+    name: 'remake_stretch',
+    changes: true,
+    description:
+      'Films only the bad seconds of a clip again and leaves the rest as it is: a hand or face that melts in an AI shot, a flash, a slip of the camera. The last good picture before the stretch and the first good one behind it go to a model that films from the one to the other, and the new shot lies exactly over the stretch, without sound, on the track above. Find the ends with look first: every bad picture has to be inside, or the fault is carried on into the new shot. It takes its place by itself when it is ready, so go on working. For all of a clip use remake_clip.',
+    input: z.object({
+      clipId: id,
+      from: z.number().min(0).describe('Where it goes wrong, timeline seconds.'),
+      to: z.number().min(0).describe('Where it is good again.'),
+      prompt: z.string().trim().max(2000).optional().describe('What happens in these seconds. Left out: the words the clip was made from.'),
+      modelId: z.string().optional().describe('An image-to-video model from get_models that takes an endImage.'),
+    }),
+    title: ({ from, to }) => `Making ${plural(Number((to - from).toFixed(1)), 'second')} of a clip again`,
+    async run({ clipId, from, to, prompt, modelId }, { signal, approve, how }) {
+      const seq = getSequence();
+      const { assets } = getProject();
+      const clip = findClip(seq, clipId)?.clip;
+      const footage = assets[clip?.assetId ?? ''];
+      if (!clip || footage?.kind !== 'video') throw new ApiFailure('not_found', `"${clipId}" is not a clip with footage on the open timeline.`, 'Take ids from get_timeline.', 404);
+      const [start, end] = [from, to].map((seconds) => Math.round(seconds * exactFps(seq.fps))) as [number, number];
+      const mend = mendFor(seq, clipId, start, end);
+      if (!mend) throw new ApiFailure('invalid', 'No good picture is left to go on from.', `The clip runs from ${time(clip.start / exactFps(seq.fps))} to ${time((clip.start + clip.duration) / exactFps(seq.fps))} s and must not stand still. Leave a part of it at one end at least, or use remake_clip for all of it.`, 422);
+      const model = filmer(footage, modelId);
+      const request: MakeRequest = { modelId: model.id, prompt: prompt ?? wordsOf(footage, assets), params: mendSettings(model, footage, mend, sharpnessOf(footage, seq)), ...mendRequest(footage, mend) };
+      const made = await make(request, { signal, approve, prepare: withPictures(footage, mend) });
+      if (!made) return REFUSED;
+      const laid = layMend(flawIn(clip, start, end, seq.fps), made, request, how);
+      if (!laid) return `It is being made (job ${made.jobId}), but its clip is gone, so it only comes into the library.`;
+      const { output, notes } = laid;
+      return {
+        text: [`${output.clipId} lies over ${stretch({ clipId, ...mend })} and shows the new shot as soon as it is ready (job ${made.jobId}). Until then the old picture is seen.`, pace(request, mend), ...notes].filter(Boolean).join(' '),
+        clipIds: [output.clipId], at: mend.at,
       };
     },
   }),

@@ -1,14 +1,17 @@
 import { Plus, Upload, Video } from 'lucide-react';
-import { useEffect, useRef, type ClipboardEvent, type DragEvent } from 'react';
+import { useEffect, useRef, type ClipboardEvent, type DragEvent, type KeyboardEvent, type SyntheticEvent } from 'react';
+import { keysOf } from '../../keys/store';
 import { hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
+import { comboOf } from '../../lib/shortcuts';
 import { record } from '../../record';
-import { showError, toast } from '../../state/app';
+import { showError } from '../../state/app';
 import { useProject } from '../../state/project';
 import { filesFromDrop, importFiles, reportImport } from '../../state/uploads';
 import { useReveal } from '../../state/view';
 import { Button, Dialog, IconButton, Menu, Splitter } from '../../ui';
-import { addLines, currentFolder, isLink } from './media/actions';
+import { paste as pasteClips } from '../actions';
+import { addLines, currentFolder, isLink, tellFailed } from './media/actions';
 import { MediaDialogs } from './media/dialogs';
 import { Library, importEntries } from './media/Library';
 import css from './media/media.module.css';
@@ -23,6 +26,11 @@ import { Panel, PanelTabs, useSize } from './parts';
 const NARROW = 280;
 /** Below this there is no room for the viewer and the library together. */
 const LOW = 400;
+
+/** Not in a text field, and not in a window that was opened from here: those tell the panel too, but are not inside of it. */
+const isInside = ({ target, currentTarget }: SyntheticEvent): boolean => currentTarget.contains(target as Node) && !(target as HTMLElement).closest('input, textarea');
+/** Some sets of keys insert with it. */
+const pasteCopied = (): void => pasteClips(keysOf('edit.paste-insert').includes('mod+v') ? 'insert' : 'place');
 
 export function MediaPanel() {
   const root = useRef<HTMLDivElement>(null);
@@ -62,19 +70,30 @@ export function MediaPanel() {
     },
   };
 
-  /** A copied picture, or the address of a file. */
+  const unanswered = useRef(0);
+  /** The key pastes copied clips everywhere else. Here the browser is asked first: a copied picture or link belongs in the library. */
+  const pasteKey = (event: KeyboardEvent) => {
+    if (comboOf(event.nativeEvent) !== 'mod+v' || !isInside(event)) return;
+    event.stopPropagation();
+    // Safari says nothing while no text field has the focus.
+    unanswered.current = window.setTimeout(pasteCopied, 150);
+  };
   const paste = (event: ClipboardEvent) => {
-    if ((event.target as HTMLElement).closest('input, textarea')) return;
+    if (!isInside(event)) return;
+    clearTimeout(unanswered.current);
     const files = [...event.clipboardData.files];
     const lines = event.clipboardData.getData('text').split('\n').map((line) => line.trim()).filter(isLink);
-    if (!files.length && !lines.length) return;
     event.preventDefault();
     if (files.length) void importFiles(files.map((file) => ({ file })), { binId: currentFolder() }).catch(reportImport);
-    else addLines(lines, currentFolder()).then(([bad]) => bad && toast('That link could not be added.', { tone: 'error', detail: bad.reason })).catch((error) => showError(error));
+    else if (!lines.length) pasteCopied();
+    else addLines(lines, currentFolder()).then(({ failed, feeds }) => {
+      tellFailed(failed);
+      if (feeds.length) setMedia({ dialog: { type: 'link', feeds } });
+    }).catch((error) => showError(error));
   };
 
   return (
-    <Panel className={css.media} onPaste={paste} {...drop}>
+    <Panel className={css.media} onKeyDown={pasteKey} onPaste={paste} {...drop}>
       <PanelTabs label="Media" value={tab} onChange={(next) => setMedia({ tab: next })} options={[{ value: 'library', label: 'Library' }, { value: 'stock', label: 'Free stock' }]}>
         <IconButton size="sm" label="Record camera or screen" icon={<Video size={14} />} onClick={record} />
         <Menu align="end" trigger={<Button size="sm" icon={<Plus size={13} />}>Import</Button>} entries={importEntries} />

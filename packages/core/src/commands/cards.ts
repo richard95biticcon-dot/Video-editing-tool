@@ -1,15 +1,15 @@
 /** Ready-made graphics, and two pictures shown against each other. */
 import { z } from 'zod';
-import { CARDS, cardFields, cardName, cardSeconds, cardSize, cardTemplate, cardWidth, cardY, changeCard, givenBy, startValues, type CardField, type CardTemplate } from '../cards';
+import { CARDS, cardFields, cardName, cardSeconds, cardSize, cardTemplate, cardTroubles, cardWidth, cardY, changeCard, givenBy, startValues, type CardField, type CardTemplate } from '../cards';
 import { makeClip } from '../defaults';
 import { fitSize, refScale } from '../layout';
 import { captionHeight, keepSafe, safeArea, targetPlatforms, type SafeArea } from '../safe';
 import { clipEnd, sequenceDuration } from '../timeline';
 import type { Asset, CaptionStyle, CardContent, CardValue, Clip, Sequence } from '../types';
 import { command, CommandError, invoke, type CommandContext } from './define';
-import { editCommands, putClip } from './edit';
-import { graphicsCommands, motions } from './graphics';
-import { lookCommands } from './look';
+import { putClip } from './edit';
+import { motions } from './graphics';
+import { addClip, addShape, addText, linkClips, setClip, setKeyframes } from './pile';
 import { at, beat, clipIds, hex, motionIn, motionLoop } from './schemas';
 
 const LOOKS = new Set(['background', 'ink', 'accent', 'font']);
@@ -24,7 +24,7 @@ function described(field: CardField): string {
 const list = CARDS.map((c) => `${c.id}: ${c.use} Fields: ${c.fields.filter((f) => !LOOKS.has(f.key)).map(described).join(', ')}.`).join('\n');
 
 const templateId = z.enum(CARDS.map((c) => c.id) as [string, ...string[]]);
-const fields = z.record(z.string(), z.union([z.string().max(4000), z.number().finite(), z.boolean(), z.null()]));
+export const fields = z.record(z.string(), z.union([z.string().max(4000), z.number().finite(), z.boolean(), z.null()]));
 const cardWide = z.number().min(0.05).max(1).describe('Fraction of the frame. The height follows from what is written.');
 
 function checked(ctx: CommandContext, field: CardField, value: CardValue): CardValue {
@@ -54,7 +54,7 @@ function checked(ctx: CommandContext, field: CardField, value: CardValue): CardV
   }
 }
 
-function filled(ctx: CommandContext, template: CardTemplate, values: Record<string, CardValue>): Record<string, CardValue> {
+export function filled(ctx: CommandContext, template: CardTemplate, values: Record<string, CardValue>): Record<string, CardValue> {
   return Object.fromEntries(Object.entries(values).map(([key, value]) => {
     const field = template.fields.find((f) => f.key === key);
     if (!field) throw new CommandError(`"${template.name}" has no field "${key}".`, `It has ${template.fields.map((f) => f.key).join(', ')}.`);
@@ -64,14 +64,6 @@ function filled(ctx: CommandContext, template: CardTemplate, values: Record<stri
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Before and after
-
-const named = <T extends { name: string }, N extends T['name']>(from: readonly T[], name: N) => from.find((c) => c.name === name) as Extract<T, { name: N }>;
-const addClip = named(editCommands, 'add_clip');
-const group = named(editCommands, 'link_clips');
-const setClip = named(lookCommands, 'set_clip');
-const setKeyframes = named(lookCommands, 'set_keyframes');
-const addShape = named(graphicsCommands, 'add_shape');
-const addText = named(graphicsCommands, 'add_text');
 
 /**
  * Where the line is: it waits, crosses to the middle, lets both pictures be compared, and crosses the rest. It starts
@@ -105,7 +97,7 @@ const captionsWith = (seq: Sequence, { start, duration }: Pick<Clip, 'start' | '
 const GAP = 0.04;
 
 /** Where the middle of a new graphic goes: clear of the apps' buttons, and above the captions that are on screen with it. */
-function placeFor(seq: Sequence, clip: Clip, area: SafeArea | null): number {
+export function placeFor(seq: Sequence, clip: Clip, area: SafeArea | null): number {
   const tall = cardSize(clip.card!, seq).height / seq.height;
   const y = keepSafe(cardY(cardTemplate(clip.card!.template)!, seq), tall, area);
   const captions = captionsWith(seq, clip);
@@ -147,6 +139,7 @@ export const cardCommands = [
       clip.transform.y = input.y ?? placeFor(seq, clip, area);
       motions(ctx, clip, { in: input.in === undefined && template.motionIn ? { id: template.motionIn } : input.in, out: input.out, loop: input.loop });
       putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
+      for (const trouble of cardTroubles(card)) ctx.note(trouble);
       return ctx.describe(clip.id);
     },
   }),
@@ -165,6 +158,7 @@ export const cardCommands = [
         changeCard(clip, (card) => ({ ...card, fields: { ...card.fields, ...values }, width: input.width ?? card.width }));
         const [needs, lasts] = [cardSeconds(clip.card), ctx.seconds(clip.duration)];
         if (needs > before && needs > lasts + 0.25) ctx.note(`"${clip.name}" lasts ${lasts} seconds and needs ${needs} to play out. Make it longer.`);
+        for (const trouble of cardTroubles(clip.card)) ctx.note(trouble);
       }
       return { changed: input.clipIds };
     },
@@ -215,7 +209,7 @@ export const cardCommands = [
         return text.trim() ? [invoke(ctx, addText, { text, at: input.at + from * duration, duration: (to - from) * duration, preset: 'badge', style: { size: 46 }, ...(sideways ? { x: half, y: level } : { x: 0, y: half }), in: { id: 'fade', seconds: 0.2 }, out: { id: 'fade', seconds: 0.2 }, loop: null }).clipId] : [];
       };
       const made = [under, over, line, ...label(input.labels[0], true, 0, PASSES.second), ...label(input.labels[1], false, PASSES.first, 1)];
-      invoke(ctx, group, { clipIds: made, action: 'group' });
+      invoke(ctx, linkClips, { clipIds: made, action: 'group' });
       // Which track each part went on means nothing to somebody who asked for a comparison.
       ctx.notes.length = said;
       if (duration < input.duration - 0.05) ctx.note(`It is ${ctx.seconds(ctx.frames(duration))} seconds long, all that the shorter video has.`);

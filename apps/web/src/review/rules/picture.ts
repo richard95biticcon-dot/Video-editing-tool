@@ -1,5 +1,5 @@
 /** What people look at: is there always something, does it move, is it sharp? */
-import { clipEnd, clipSize, halfShown, handles, hiddenBetween, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
+import { PLACED, clipEnd, clipSize, halfShown, handles, hiddenBetween, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
 import type { Edit } from '../../state/project';
 import { during, speaks, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
@@ -136,10 +136,11 @@ const standstill: Rule = (c) => {
 /** A face or a number plate is hidden for as long as it was followed. A clip that was made longer later shows more. */
 const uncovered: Rule = (c) => c.shown.flatMap(({ clip }) => clip.effects.flatMap((effect): Finding[] => {
   const { to, before, after } = hiddenBetween(clip, effect.id);
-  if (effect.type !== 'spot' || !effect.enabled || !(before || after)) return [];
+  if (!PLACED.has(effect.type) || !effect.enabled || !(before || after)) return [];
+  const hides = effect.type === 'spot';
   return [{
-    id: `uncovered:${clip.id}:${effect.id}`, severity: 'problem', area: 'picture', title: 'Something hidden may show again', at: c.seconds(clip.start + (before ? 0 : to)), clipIds: [clip.id],
-    detail: `${quote(clip.name)} was made longer after something in it was hidden. From here it is not followed. Select the clip, and press Follow the rest under Follow and steady in the Inspector.`,
+    id: `uncovered:${clip.id}:${effect.id}`, severity: hides ? 'problem' : 'tip', area: 'picture', title: hides ? 'Something hidden may show again' : 'A correction stays behind', at: c.seconds(clip.start + (before ? 0 : to)), clipIds: [clip.id],
+    detail: `${quote(clip.name)} was made longer after something in it was ${hides ? 'hidden' : 'corrected'}. From here it is not followed. Select the clip, and press Follow the rest under Follow and steady in the Inspector.`,
   }];
 }));
 

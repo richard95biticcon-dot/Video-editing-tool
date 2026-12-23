@@ -1,7 +1,8 @@
 /** Earlier versions of a project. One can be looked at while the project stays as it is, brought back, or opened as a project of its own. */
 import { exactFps, sequenceDuration, type Project, type ProjectBackup } from '@cutroom/core';
-import { Bookmark, Copy, Pencil, Trash2, Undo2 } from 'lucide-react';
+import { Bookmark, Copy, GitCompareArrows, Pencil, Trash2, Undo2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { openCompare } from '../compare/store';
 import { api } from '../lib/api';
 import { ago, clock, plural } from '../lib/format';
 import { showError } from '../state/app';
@@ -52,6 +53,7 @@ export function Versions({ project, chosen: first }: { project: OfProject; chose
             <Button icon={version.name ? <Pencil size={13} /> : <Bookmark size={13} />} title={version.name ? undefined : 'With a name it is kept until you delete it'} onClick={() => ask('name version')}>{version.name ? 'Rename…' : 'Name it…'}</Button>
             {version.name && <IconButton label="Delete this version" icon={<Trash2 size={14} />} onClick={() => ask('delete version')} />}
           </span>
+          {now && <Button icon={<GitCompareArrows size={13} />} title="Lists what is different now, with both pictures. Single changes can be taken back." onClick={() => { closeWindow(); openCompare({ type: 'version', id: version.id }); }}>What changed</Button>}
           <Button icon={<Copy size={13} />} busy={busy === 'copy'} disabled={!!busy} onClick={() => work('copy', openAsCopy)}>Open as a copy</Button>
           <Button variant="primary" icon={<Undo2 size={13} />} busy={busy === 'back'} disabled={!!busy} title="What you have now is kept in this list" onClick={() => work('back', bringBack)}>Bring it back</Button>
         </>

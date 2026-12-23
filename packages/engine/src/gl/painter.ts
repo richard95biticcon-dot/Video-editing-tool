@@ -2,7 +2,10 @@
  * Puts the layers of a sequence onto a stage, bottom to top. For every clip: picture, crop, key, grade, effects, corners
  * and stroke, mask, shadow, place, opacity, blend. A clip that needs none of the extras costs a single draw.
  */
-import { cardPictures, chainMaps, evaluateScene, exactFps, heardLevels, layerBox, look as builtInLook, nestedFrame, pictureInBox, refScale, resolveGrade, type Asset, type Box, type Layer, type Project, type SceneItem, type Sequence, type Size } from '@cutroom/core';
+import {
+  cardPictures, chainMaps, evaluateScene, exactFps, flatSize, fromSquare, heardLevels, inverted, isSurface, look as builtInLook, nestedFrame, pictureInBox, quadOf, refScale, resolveGrade, sideLines,
+  type Asset, type Box, type Inside, type Layer, type Project, type SceneItem, type Sequence, type Size,
+} from '@cutroom/core';
 import type { PictureSource, RenderOptions, RenderReport } from '../contract';
 import type { Hear } from '../raster/cards';
 import { blendOver, needsBelow, replaceBelow } from './blend';
@@ -60,6 +63,38 @@ void main() {
 }`,
 };
 
+/** One picture through the shape or the light of another. */
+const THROUGH: Shader = {
+  name: 'seen through',
+  source: `
+uniform sampler2D uTex, uWindow;
+uniform int uBy;
+void main() {
+  ivec2 p = ivec2(vPos);
+  vec4 w = texelFetch(uWindow, p, 0);
+  float light = dot(w.rgb, vec3(0.2126, 0.7152, 0.0722));
+  float open = uBy == 0 ? w.a : uBy == 1 ? 1.0 - w.a : uBy == 2 ? light : 1.0 - light;
+  outColor = dithered(texelFetch(uTex, p, 0) * clamp(open, 0.0, 1.0));
+}`,
+};
+const THROUGH_BY: Record<Inside, number> = { shape: 0, around: 1, bright: 2, dark: 3 };
+
+/** A flat picture on a surface that is seen at an angle. Four reads for each pixel, because the far end of it is shown smaller. */
+const TILTED: Shader = {
+  name: 'tilted',
+  source: `
+uniform sampler2D uTex;
+uniform mat3 uFlat;
+uniform vec3 uSide[4];
+vec4 flatAt(vec2 p) { vec3 q = uFlat * vec3(p, 1.0); return textureLod(uTex, clamp(q.xy / q.z, 0.0, 1.0), 0.0); }
+void main() {
+  float cover = 1.0;
+  for (int i = 0; i < 4; i++) cover *= clamp(dot(uSide[i], vec3(vPos, 1.0)) + 0.5, 0.0, 1.0);
+  vec4 c = flatAt(vPos + vec2(0.125, 0.375)) + flatAt(vPos + vec2(-0.375, 0.125)) + flatAt(vPos + vec2(-0.125, -0.375)) + flatAt(vPos + vec2(0.375, -0.125));
+  outColor = dithered(c * 0.25 * cover);
+}`,
+};
+
 const NO_SIDES: Sides = [0, 0, 0, 0];
 const ALL_SIDES: Sides = [1, 1, 1, 1];
 const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
@@ -90,14 +125,27 @@ export class Painter {
   }
 
   sequence(seq: Sequence, frame: number, stage: Stage, job: Job): void {
-    for (const item of evaluateScene(seq, frame).items) {
-      if (item.type === 'layer') this.layer(item.layer, stage, job);
-      else this.transition(item, seq, frame, stage, job);
-    }
+    for (const item of evaluateScene(seq, frame).items) this.item(item, seq, frame, stage, job);
+  }
+
+  private item(item: SceneItem, seq: Sequence, frame: number, stage: Stage, job: Job): void {
+    if (item.type === 'layer') this.layer(item.layer, stage, job);
+    else this.transition(item, seq, frame, stage, job);
   }
 
   private layer(layer: Layer, stage: Stage, job: Job): void {
+    if (job.options.without?.has(layer.clip.id)) return;
     if (layer.clip.kind === 'adjustment') return this.adjust(layer, stage, job);
+    if (layer.within) {
+      const { within, ...alone } = layer;
+      const own = this.sheet(stage);
+      this.layer({ ...alone, clip: { ...layer.clip, blend: 'normal' } }, own, job);
+      const seen = this.through(own.target, layer, within, stage, job);
+      this.lay(seen.texture, stage, layer.clip.blend, 1);
+      this.gpu.release(seen);
+      return;
+    }
+    if (layer.clip.surface) return this.tilt(layer, stage, job);
     const placed = this.place(layer, stage, job);
     if (!placed) return;
     this.note(layer, visibleBox(placed), job);
@@ -116,6 +164,46 @@ export class Painter {
     this.draw(placed, group, 1, job);
     this.lay(group.target.texture!, stage, clip.blend, opacity);
     this.gpu.release(group.target);
+  }
+
+  /** Puts a clip together as if the surface it lies on were the whole frame, and tilts that into its place. */
+  private tilt(layer: Layer, stage: Stage, job: Job): void {
+    const { gpu } = this;
+    const { surface, ...lying } = layer.clip;
+    const { corners, aspect } = surface!;
+    const quad = quadOf(corners, stage.canvas);
+    const [xs, ys] = [quad.map((p) => p[0]), quad.map((p) => p[1])];
+    const [left, top, right, bottom] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    this.note(layer, { cx: (left + right) / 2, cy: (top + bottom) / 2, width: right - left, height: bottom - top, rotation: 0 }, job);
+    const seen = overlap({ x: Math.floor(left) - 1, y: Math.floor(top) - 1, width: Math.ceil(right - left) + 3, height: Math.ceil(bottom - top) + 3 }, { x: 0, y: 0, ...stage.canvas });
+    if (!seen || !isSurface(quad)) return;
+    // Large enough for its nearest end. Few sizes, because one that is followed is a little larger or smaller in every frame.
+    const near = flatSize(quad);
+    const wanted = 2 ** (Math.ceil(Math.log2(Math.max(64, near.height, near.width / aspect)) * 2) / 2);
+    const height = Math.min(wanted, gpu.maxSize, gpu.maxSize / aspect, Math.max(stage.canvas.width, stage.canvas.height) * 2);
+    const canvas = { width: Math.max(1, Math.round(height * aspect)), height: Math.max(1, Math.round(height)) };
+    const flat: Stage = { ...this.sheet({ ...stage, canvas }), path: `${stage.path}/${lying.id}` };
+    this.layer({ ...layer, clip: { ...lying, blend: 'normal' } }, flat, { ...job, report: { layers: [], missing: job.report.missing } });
+    const [a, b, c, d, e, f, g, h, i] = inverted(fromSquare(quad));
+    const uniforms = { uTex: flat.target.texture!, uFlat: [a, d, g, b, e, h, c, f, i], uSide: sideLines(quad) };
+    if (needsBelow(lying.blend)) {
+      const own = this.sheet(stage);
+      gpu.draw(TILTED, own.target, uniforms, { rect: seen });
+      this.lay(own.target.texture!, stage, lying.blend, 1);
+      gpu.release(own.target);
+    } else gpu.draw(TILTED, stage.target, uniforms, { rect: seen, blend: 'over' });
+    gpu.release(flat.target);
+  }
+
+  /** Keeps of a picture the size of the canvas what is seen through another layer, and gives the picture itself back to the pool. */
+  private through(picture: Layer2D, { clip, frame }: Layer, window: SceneItem, stage: Stage, job: Job): Layer2D {
+    const seq = job.project.sequences[job.open.at(-1)!]!;
+    const shape = this.sheet(stage);
+    this.item(window, seq, clip.start + frame, shape, job);
+    const out = this.gpu.pass(THROUGH, stage.canvas, { uTex: picture.texture, uWindow: shape.target.texture!, uBy: THROUGH_BY[clip.inside!] });
+    this.gpu.release(picture);
+    this.gpu.release(shape.target);
+    return out;
   }
 
   /** Remembers where a clip of the outermost sequence was drawn, for handles and hit testing. */
@@ -232,7 +320,7 @@ export class Painter {
       radius: clip.radius * unit,
       strokeWidth: subject.cutout ? 0 : clip.stroke.width * unit,
       stroke: parseColor(clip.stroke.color),
-      mask: clip.mask.shape === 'none' ? null : clip.mask,
+      mask: clip.mask.shape === 'none' || (clip.mask.shape === 'path' && (clip.mask.path?.length ?? 0) < 3) ? null : clip.mask,
       wipe: motion.wipe,
       cut,
     };
@@ -324,7 +412,7 @@ export class Painter {
     let current = gpu.acquire(columns, rows);
     drawLayer(gpu, current, subject, { ...NO_FRAME, box: content, cut: framed ? NO_SIDES : sides }, look, { rect, pixel, blend: 'replace' }, this.shrink);
     const fx: Fx = {
-      gpu,
+      gpu, grades: this.grades,
       frame: { x: (frame.x - x) / pixel, y: (frame.y - y) / pixel, width: frame.width / pixel, height: frame.height / pixel },
       picture: chainMaps(pictureInBox(layer.clip, layer.sourceTime), { x: [box.width / pixel, 0, (-box.width / 2 - x) / pixel], y: [0, box.height / pixel, (-box.height / 2 - y) / pixel] }),
       ends: cutout ? ALL_SIDES : framed ? NO_SIDES : sides,
@@ -395,13 +483,14 @@ export class Painter {
     };
     const changed = this.rework(under, { view: whole, frame: whole, line: unit, sides: NO_SIDES, framed: false }, look, steps, softness, stage)!;
 
-    const cover = this.sheet(stage);
+    let cover: Layer2D = this.sheet(stage).target;
     const view = canvasSeenFrom(area.box, canvas);
     const { frame, locked } = visibleFrame(area.subject.box, view, area.box.rotation);
     const shape = this.frameOf(area, clip.radius > 0 ? frame : area.subject.content, locked ? unit : area.unit, visibleSides(area.subject.content, view));
-    drawLayer(gpu, cover.target, area.subject, { ...shape, strokeWidth: 0 }, PLAIN, { rect: grow(area.subject.content, 1), box: area.box }, this.shrink);
-    this.swap(stage, replaceBelow(gpu, stage.target.texture!, changed.texture, cover.target.texture, clip.blend, opacity));
-    gpu.release(cover.target);
+    drawLayer(gpu, cover, area.subject, { ...shape, strokeWidth: 0 }, PLAIN, { rect: grow(area.subject.content, 1), box: area.box }, this.shrink);
+    if (layer.within) cover = this.through(cover, layer, layer.within, stage, job);
+    this.swap(stage, replaceBelow(gpu, stage.target.texture!, changed.texture, cover.texture, clip.blend, opacity));
+    gpu.release(cover);
   }
 
   private transition(item: SceneItem & { type: 'transition' }, seq: Sequence, frame: number, stage: Stage, job: Job): void {

@@ -13,7 +13,8 @@ export async function isPack(file: Blob): Promise<boolean> {
   return (await file.slice(0, PACK_MARK.length + 1).text()) === `${PACK_MARK}\0`;
 }
 
-export async function openPack(file: File): Promise<void> {
+/** With a client it is for them. The file does not say for whom it was made. */
+export async function openPack(file: File, clientId?: string): Promise<void> {
   if (useOpening.getState().now) return;
   if (!(await isPack(file))) {
     toast(`"${file.name}" is not a project that was saved by Cutroom.`, { tone: 'error', detail: 'To use a picture, video or sound, start a project and drop it there.' });
@@ -24,6 +25,7 @@ export async function openPack(file: File): Promise<void> {
   show(0);
   try {
     const { project } = await api.openPack(file, { signal: abort.signal, onProgress: (done) => show(done < 1 ? done : null) });
+    if (clientId) await api.placeProject(project.id, { clientId });
     go(projectPath(project.id, FIRST_MODE[project.kind]));
   } catch (error) {
     if ((error as Error).name !== 'AbortError') showError(error);

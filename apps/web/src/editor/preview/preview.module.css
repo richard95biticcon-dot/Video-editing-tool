@@ -217,6 +217,148 @@
 .maskBox[data-shape='ellipse'] {
   border-radius: 50%;
 }
+.placeBox {
+  composes: maskBox;
+  touch-action: none;
+}
+.placeBox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.placeBox > span {
+  position: absolute;
+  border: 1px dashed rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+}
+/* An outline drawn by hand, and its points */
+.shape,
+.lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lines {
+  overflow: visible;
+}
+.lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.lines path[data-dark] {
+  stroke: rgb(0 0 0 / 0.5);
+  stroke-width: 3.5;
+}
+.lines path[data-back] {
+  stroke: rgb(255 255 255 / 0.6);
+  stroke-dasharray: 4 4;
+}
+.lines path[data-inside] {
+  stroke: none;
+  pointer-events: all;
+  cursor: move;
+}
+.lines path[data-grab] {
+  stroke: transparent;
+  stroke-width: 13;
+  pointer-events: stroke;
+  cursor: copy;
+}
+.dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  outline: 0;
+  cursor: pointer;
+  touch-action: none;
+  pointer-events: auto;
+}
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: 5.5px;
+  background: #fff;
+  border: 1.5px solid #171c05;
+  border-radius: 2px;
+}
+.dot[data-round='true']::before {
+  border-radius: 50%;
+}
+.dot:hover::before,
+.dot:focus::before,
+.dot[data-first]::before {
+  background: var(--accent);
+}
+.markLayer .dot {
+  pointer-events: none;
+}
+.dot[data-first]::before {
+  inset: 4px;
+  border-radius: 50%;
+}
+.quad {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.quad polygon {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.quad[data-hover] polygon {
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1;
+}
+.point {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 50%;
+  outline-offset: -2px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.point::before {
+  content: '';
+  position: absolute;
+  inset: 6.5px;
+  background: #fff;
+  border: 1.5px solid #171c05;
+  border-radius: 50%;
+}
+.point:hover::before {
+  background: var(--accent);
+}
+/* The place under it has to be seen while it moves. */
+.point[data-held='true'] {
+  opacity: 0;
+}
+.glass {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #000 no-repeat;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #000, var(--shadow);
+  pointer-events: none;
+}
+.glass svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.glass line,
+.glass circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
 .snapLine {
   position: absolute;
   background: #ff9d3d;
@@ -447,6 +589,12 @@
 }
 @container (max-width: 560px) {
   .volume {
+    display: none;
+  }
+}
+/* The menu beside it does the same. */
+@container (max-width: 910px) {
+  .roomy {
     display: none;
   }
 }

@@ -1,6 +1,6 @@
 import type { Asset, StockItem } from '@cutroom/core';
 import { SHOTS } from '@cutroom/core/marketing';
-import { Clapperboard, ImagePlus, LibraryBig, RotateCcw, Search, Type, Video, X } from 'lucide-react';
+import { Clapperboard, Columns2, ImagePlus, LibraryBig, RotateCcw, Search, Type, Video, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { make, useModels, type MakeRequest } from '../../../ai/generate';
 import { MakeButton, ModelSelect, NeedsKey, pickAsset, PresenterPicker, Thumb, useDrop, useModel, type Settings } from '../../../kit';
@@ -9,13 +9,17 @@ import { clock, cx } from '../../../lib/format';
 import { showError } from '../../../state/app';
 import { endLive, getProject, importAssets, liveEdit, useProject, useProjectStore } from '../../../state/project';
 import { openGenerate } from '../../../state/view';
+import { takesKnown } from '../../../takes/entries';
+import { openTakesOf } from '../../../takes/store';
 import { Button, IconButton, Input, Row, Segmented, Select, SliderNumber, Spinner, Tip, Toggle } from '../../../ui';
 import { matchFootage, sourceOf } from '../craft/match';
 import { EditText, typing } from '../parts/EditText';
 import { factsFor, useAd } from '../state';
 import { dismissFailure, follow, givePicture, setCard, useWaiting, type Card } from './card';
-import { chooseTake, filmCards, isFilmed, setSpoken, takesOf } from './film';
+import { chooseTake, filmCards, isFilmed, setSpoken } from './film';
+import { useRecorded } from './recorded';
 import { pictureRequest, videoRequest, type Wish } from './requests';
+import { TakeList } from './TakeList';
 import css from './media.module.css';
 
 type Way = 'own' | 'stock' | 'image' | 'video' | 'presenter';
@@ -29,6 +33,7 @@ export function ShotPicker({ card, aspect }: { card: Card; aspect: string }) {
   const words = typing(`visual ${card.id}`, (visual) => [card.scriptId ? { name: 'set_beat', input: { scriptId: card.scriptId, beatId: card.id, visual } } : { name: 'set_hook', input: { hookId: card.id, visual } }]);
   return (
     <div className={cx(css.picker, over && css.over)} {...target}>
+      <TakeList card={card} as="shot" />
       <label className={css.visual}>
         <span>What we see</span>
         <EditText label="What we see" value={card.visual} placeholder="An egg slides across the pan and off the edge" {...words} />
@@ -37,7 +42,6 @@ export function ShotPicker({ card, aspect }: { card: Card; aspect: string }) {
         <Select label="Kind of shot" value={card.shotId} placeholder="Any" options={SHOTS.map((s) => ({ value: s.id, label: s.name, about: s.description }))} onChange={(shotId) => setCard(card, { shotId })} />
       </Row>
       {asset && <Current card={card} asset={asset} />}
-      <Takes card={card} />
       <Trouble card={card} />
       <Segmented label="Where the picture comes from" className={css.ways} value={way} onChange={setWay} options={[
         { value: 'own', label: 'Yours', title: 'Your footage and product pictures' }, { value: 'stock', label: 'Stock' }, { value: 'image', label: 'AI still', title: 'A generated picture' }, { value: 'video', label: 'AI video', title: 'A generated moving shot' }, { value: 'presenter', label: 'Presenter', title: 'A computer-made person who speaks the line' },
@@ -54,6 +58,9 @@ export function ShotPicker({ card, aspect }: { card: Card; aspect: string }) {
 function Current({ card, asset }: { card: Card; asset: Asset }) {
   const most = Math.max(0, asset.duration - Math.min(asset.duration, 0.5));
   const spoken = isFilmed(card);
+  const takes = takesKnown(asset);
+  // What was filmed for this card brings its own voice.
+  const put = (take: Asset) => (take.filmedFor === card.id ? chooseTake(card, take) : givePicture(card, take.id, 0, sourceOf(take)));
   const set = (change: { sourceIn: number } | { sourceOut: number }) => liveEdit(`${Object.keys(change)[0]} ${card.id}`, [card.scriptId ? { name: 'set_beat', input: { scriptId: card.scriptId, beatId: card.id, ...change } } : { name: 'set_hook', input: { hookId: card.id, ...change } }]);
   return (
     <>
@@ -68,23 +75,9 @@ function Current({ card, asset }: { card: Card; asset: Asset }) {
         </div>
         <IconButton size="sm" label="Take the picture off" icon={<X size={13} />} onClick={() => setCard(card, { assetId: null, sourceIn: 0 })} />
       </div>
+      {takes > 1 && <Button size="sm" icon={<Columns2 size={13} />} title="Side by side, playing together. The one you keep goes onto this card." onClick={() => openTakesOf(asset, null, { name: 'the card', assetId: asset.id, put })}>Compare {takes} takes</Button>}
       {asset.kind === 'video' && asset.hasAudio && asset.duration > 0 && card.vo.trim() && <Toggle label="The line is spoken in this shot" about="It keeps its sound and gets captions, and no voice is laid over it." checked={spoken} onChange={(on) => setSpoken(card, asset, on)} />}
     </>
-  );
-}
-
-/** What was filmed for this card, to compare one take with another. */
-function Takes({ card }: { card: Card }) {
-  const assets = useProject((p) => p.assets);
-  const takes = takesOf(card.id, assets);
-  if (!takes.some((t) => t.id !== card.assetId)) return null;
-  const choose = (id: string) => chooseTake(card, assets[id]!);
-  return (
-    <Row label="Take" title="What you filmed for this card. Every take is in your library too, under Recordings.">
-      {takes.length > 6
-        ? <Select label="Take" value={card.assetId} placeholder="Another picture" options={takes.map((t) => ({ value: t.id, label: t.name }))} onChange={choose} />
-        : <Segmented label="Take" value={card.assetId ?? ''} options={takes.map((t, i) => ({ value: t.id, label: String(i + 1), title: t.name }))} onChange={choose} />}
-    </Row>
   );
 }
 
@@ -118,7 +111,9 @@ export function Trouble({ card, small }: { card: Card; small?: boolean }) {
 function Own({ card }: { card: Card }) {
   const assets = useProject((p) => p.assets);
   const transcripts = useProjectStore((s) => s.transcripts);
-  const matches = useMemo(() => matchFootage({ role: card.role, visual: card.visual, vo: card.vo, shotId: card.shotId, seconds: card.seconds }, { assets }, transcripts).filter((m) => m.asset.id !== card.assetId || Math.abs(m.sourceIn - card.sourceIn) > 0.5).slice(0, 6), [assets, transcripts, card.visual, card.vo, card.shotId, card.assetId, card.sourceIn]);
+  // A recording of the line itself is on the list of takes, where it brings its sound.
+  const takes = useRecorded(card).get(card.id);
+  const matches = useMemo(() => matchFootage({ role: card.role, visual: card.visual, vo: card.vo, shotId: card.shotId, seconds: card.seconds }, { assets }, transcripts).filter((m) => !takes?.some((t) => t.assetId === m.asset.id) && (m.asset.id !== card.assetId || Math.abs(m.sourceIn - card.sourceIn) > 0.5)).slice(0, 6), [assets, transcripts, takes, card.visual, card.vo, card.shotId, card.assetId, card.sourceIn]);
   const choose = () => void pickAsset({ title: `Picture for "${card.name}"`, about: card.visual, kinds: ['video', 'image'] }).then((id) => id && givePicture(card, id, 0, sourceOf(getProject().assets[id]!)));
   return (
     <>

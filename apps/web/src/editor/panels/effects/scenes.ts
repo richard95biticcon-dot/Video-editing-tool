@@ -20,7 +20,7 @@ export const lookScene = (still: Still, grade: ColorGrade = neutralGrade(), id: 
 
 interface Demo {
   /** Strong enough to be seen on a card; the clip gets the default. */
-  params?: Record<string, number | string>;
+  params?: Record<string, number | string | boolean>;
   /** The setting that comes up from nothing while the pointer is on the card. */
   sweep?: readonly [key: string, from: number, to: number];
   /** For effects that move by themselves: how long to play, and the moment that shows them best. */
@@ -37,6 +37,7 @@ export const DEMOS: Record<string, Demo> = {
   'tilt-shift': { params: { size: 0.2, y: 0.46 }, sweep: ['amount', 0, 90] },
   sharpen: { sweep: ['amount', 0, 3], zoom: 3 },
   spot: { params: { style: 'pixels', width: 0.5, height: 0.6 }, sweep: ['strength', 0, 0.9] },
+  'local-color': { params: { outside: true, saturation: -0.6, x: 0.5, y: 0.45, width: 0.4, height: 0.5 }, sweep: ['exposure', 0, -1.8] },
   glow: { params: { radius: 110, threshold: 0.55 }, sweep: ['amount', 0, 1.5] },
   vignette: { params: { size: 0.5 }, sweep: ['amount', 0, 0.95] },
   'light-leak': { params: { amount: 1.1, speed: 0.8 }, seconds: 5, rest: 1.2 },
@@ -86,8 +87,6 @@ export function effectScene({ id }: EffectDef, still: Still): Shown {
 export type Slot = 'in' | 'out' | 'loop' | 'camera';
 /** Seconds the picture rests between two rounds. */
 const PAUSE = 0.9;
-/** Moves that uncover letters, so they need letters to show. */
-export const TEXT_ONLY: ReadonlySet<string> = new Set(['write', 'words']);
 const BACKGROUND = '#25272d';
 
 /** Two words of a title in its own style, as large as the card allows. */
@@ -98,7 +97,8 @@ export function wordsOf(text: string, style: TextStyle = DEFAULT_TEXT_STYLE): No
 }
 
 function mover(preset: MotionPreset, duration: number, title: Clip | undefined): Clip {
-  if (title?.text || TEXT_ONLY.has(preset.id)) return makeClip('text', { id: 'clip', start: 0, duration, text: title?.text ? wordsOf(title.text.text, title.text.style) : wordsOf('like this') });
+  if (preset.needs === 'mark') return makeClip('shape', { id: 'clip', start: 0, duration, shape: { shape: 'curved-arrow', width: 0.62, height: 0.46, thickness: 44, drawn: 1, fill: '#f2f3f5', stroke: { color: '#000000', width: 0 }, radius: 0 } });
+  if (title?.text || preset.needs === 'letters') return makeClip('text', { id: 'clip', start: 0, duration, text: title?.text ? wordsOf(title.text.text, title.text.style) : wordsOf('like this') });
   const clip = picture(duration, { radius: 70, fit: 'contain' });
   clip.transform.scale = 0.64;
   return clip;

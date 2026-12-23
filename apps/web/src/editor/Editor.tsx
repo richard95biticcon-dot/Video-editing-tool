@@ -1,10 +1,10 @@
-import { SlidersHorizontal, Sparkles } from 'lucide-react';
+import { PanelRightClose, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Copilot } from '../ai/Copilot';
 import { listen } from '../lib/shortcuts';
 import { ErrorBoundary } from '../shell/ErrorBoundary';
 import { setView, useView } from '../state/view';
-import { Splitter } from '../ui';
+import { IconButton, Splitter } from '../ui';
 import css from './editor.module.css';
 import { Inspector } from './inspector/Inspector';
 import { PANELS } from './panels';
@@ -14,13 +14,15 @@ import { ClipList } from './timeline/ClipList';
 import { Timeline } from './timeline/Timeline';
 
 const RAIL = 60;
+/** What stays of the right panel while it is closed. */
+const STRIP = 44;
 /** The picture never gets narrower or lower than this, whatever the panels want. */
 const PREVIEW = { width: 380, height: 220 };
 
 export function Editor() {
   const root = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 1440, height: 850 });
-  const { leftTab, leftOpen, leftWidth, rightTab, rightWidth, timelineHeight, clipList, clipListWidth, notes } = useView();
+  const { leftTab, leftOpen, leftWidth, rightTab, rightOpen, rightWidth, timelineHeight, clipList, clipListWidth, notes } = useView();
   useEffect(() => listen(EDITOR_SHORTCUTS), []);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
@@ -30,7 +32,7 @@ export function Editor() {
 
   // Notes stand beside the picture, which stays large enough to see what they are about.
   const free = size.width - RAIL - PREVIEW.width - (notes ? 170 : 0);
-  const right = Math.max(280, Math.min(rightWidth, free - (leftOpen ? 260 : 0)));
+  const right = rightOpen ? Math.max(280, Math.min(rightWidth, free - (leftOpen ? 260 : 0))) : STRIP;
   const left = Math.max(240, Math.min(leftWidth, free - right));
   const timeline = Math.max(140, Math.min(timelineHeight, size.height - PREVIEW.height));
   const list = Math.max(220, Math.min(clipListWidth, size.width / 2));
@@ -60,16 +62,26 @@ export function Editor() {
         <main className={css.centre}>
           <Preview />
         </main>
-        <Splitter axis="x" flip label="Width of the right panel" value={right} min={280} max={Math.max(280, free - (leftOpen ? 240 : 0))} onChange={(rightWidth) => setView({ rightWidth })} onReset={() => setView({ rightWidth: 330 })} />
-        <aside className={css.right} style={{ width: right }}>
-          <div className={css.tabs} role="tablist">
-            <button type="button" role="tab" aria-selected={rightTab === 'inspector'} onClick={() => setView({ rightTab: 'inspector' })}><SlidersHorizontal size={13} /> Inspector</button>
-            <button type="button" role="tab" data-ai aria-selected={rightTab === 'copilot'} onClick={() => setView({ rightTab: 'copilot' })}><Sparkles size={13} /> Copilot</button>
-          </div>
-          <div className={css.panel} role="tabpanel">
-            <ErrorBoundary key={rightTab} small>{rightTab === 'copilot' ? <Copilot /> : <Inspector />}</ErrorBoundary>
-          </div>
-        </aside>
+        {rightOpen ? (
+          <>
+            <Splitter axis="x" flip label="Width of the right panel" value={right} min={280} max={Math.max(280, free - (leftOpen ? 240 : 0))} onChange={(rightWidth) => setView({ rightWidth })} onReset={() => setView({ rightWidth: 330 })} />
+            <aside className={css.right} style={{ width: right }}>
+              <div className={css.tabs} role="tablist">
+                <button type="button" role="tab" aria-selected={rightTab === 'inspector'} onClick={() => setView({ rightTab: 'inspector' })}><SlidersHorizontal size={13} /> Inspector</button>
+                <button type="button" role="tab" data-ai aria-selected={rightTab === 'copilot'} onClick={() => setView({ rightTab: 'copilot' })}><Sparkles size={13} /> Copilot</button>
+                <IconButton size="sm" label="Close this panel" icon={<PanelRightClose size={14} />} onClick={() => setView({ rightOpen: false })} />
+              </div>
+              <div className={css.panel} role="tabpanel">
+                <ErrorBoundary key={rightTab} small>{rightTab === 'copilot' ? <Copilot /> : <Inspector />}</ErrorBoundary>
+              </div>
+            </aside>
+          </>
+        ) : (
+          <aside className={css.strip} style={{ width: STRIP }} aria-label="The right panel is closed">
+            <IconButton label="Open the inspector" side="left" icon={<SlidersHorizontal size={16} />} onClick={() => setView({ rightTab: 'inspector' })} />
+            <IconButton label="Open the copilot" side="left" icon={<Sparkles size={16} />} onClick={() => setView({ rightTab: 'copilot' })} />
+          </aside>
+        )}
       </div>
       <Splitter axis="y" flip label="Height of the timeline" value={timeline} min={140} max={Math.max(140, size.height - PREVIEW.height)} onChange={(timelineHeight) => setView({ timelineHeight })} onReset={() => setView({ timelineHeight: 340 })} />
       <div className={css.bottom} style={{ height: timeline }}>

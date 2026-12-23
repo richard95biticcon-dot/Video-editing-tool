@@ -21,7 +21,7 @@ const back = () => setText({ styling: null });
 const MOVES = [
   { slot: 'in', label: 'Comes in', words: 'entrance' }, { slot: 'loop', label: 'Meanwhile', words: 'loop camera move' }, { slot: 'out', label: 'Goes out', words: 'exit' },
 ] as const;
-const movesFor = (slot: 'in' | 'out' | 'loop') => [{ value: 'none', label: 'Nothing' }, ...MOTIONS.filter((m) => (m.kind === 'inout') === (slot !== 'loop')).map((m) => ({ value: m.id, label: m.name, about: m.about }))];
+const movesFor = (slot: 'in' | 'out' | 'loop') => [{ value: 'none', label: 'Nothing' }, ...MOTIONS.filter((m) => (m.kind === 'inout') === (slot !== 'loop') && m.needs !== 'mark').map((m) => ({ value: m.id, label: m.name, about: m.about }))];
 
 export function StyleEditor({ style }: { style: TitleStyle }) {
   const facts = useProject((p) => followersLine(p, style.id));

@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import { ask, material } from '../../../ai/claude';
 import { api, type ApiFailure } from '../../../lib/api';
 import { showError, toast } from '../../../state/app';
+import { onOtherPlace, placeNow } from '../../../state/perProject';
 import { getProject, getSequence, run, select, useProjectStore } from '../../../state/project';
 import { currentSeconds } from '../../../state/transport';
 import { whenUsable } from '../../../state/uploads';
@@ -33,6 +34,11 @@ export const setStock = useStock.setState;
 
 /** Answers can overtake each other; only the last question counts. */
 let latest = 0;
+onOtherPlace(() => {
+  latest++;
+  const { kind, fitting } = useStock.getState();
+  setStock({ ...useStock.getInitialState(), kind, fitting });
+});
 
 export async function search(page = 1): Promise<void> {
   const mine = ++latest;
@@ -120,13 +126,14 @@ const SYSTEM = `You pick stock footage for the editor of a short video. From wha
 /** Searches that suit this video, from the AI. */
 export async function thinkOfSearches(): Promise<void> {
   const project = getProject();
+  const place = placeNow();
   setStock({ thinking: true });
   try {
     const { searches } = await ask({
       purpose: 'stock-ideas', system: SYSTEM, effort: 'low', schema: Ideas,
       prompt: `${material('product and script', describeProduct(project))}\n\n${material('what is said in the video', describeSpoken(project, getSequence(), useProjectStore.getState().transcripts))}`,
     });
-    setStock({ ideas: searches.map((s) => s.trim()).filter(Boolean).slice(0, 10) });
+    if (placeNow() === place) setStock({ ideas: searches.map((s) => s.trim()).filter(Boolean).slice(0, 10) });
   } catch (error) {
     showError(error);
   } finally {

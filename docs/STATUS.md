@@ -1,6 +1,6 @@
 # Status
 
-Updated 22 December 2026. Read this first when carrying on, and update it whenever a piece is finished.
+Updated 23 December 2026. Read this first when carrying on, and update it whenever a piece is finished.
 
 **In one line:** the whole tool is there and works from start to finish on a Linux computer without any key: a recording becomes finished clips, a
 product becomes a set of ads, both open in the editor, and exported files are right. What nobody has done yet is run it on a Mac and with real API keys.
@@ -13,7 +13,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 87 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Project document, 165 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
 | Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
@@ -47,16 +47,27 @@ through the edits.
 | G. More versions of an ad at once, tables, post texts, results that come back | `core/src/versions.ts`, `fill.ts`, `results.ts`, `web/src/editor/versions`, `table` | Finished |
 | Library: colours, saved searches, doubles, what each file is | `core/src/commands/finding.ts`, `web/src/editor/panels/media` | Finished. Claude's look at the files only with a pretend answer |
 
-## Under way: the third round
+## The third round
 
-Four parts, described in `docs/briefs/third-round.md`. Their code is in the repository as far as it is written.
+Four parts, described in `docs/briefs/third-round.md`. "Finished" as above.
 
 | Part | Where | State |
 | - | - | - |
-| K. Photoshop files as layers, products kept for every project, links to shared folders | `server/src`, `web/src/shelf`, `web/src/editor/panels/media` | Being written |
-| L. Titles that change together, words behind the person, music that fits, cover pictures, studio voice | `web/src/editor/panels/text`, `web/src/export` | Being written |
-| M. A page for the client, notes that come back, what changed, comparing takes | `web/src/notes`, `server/src` | Being written |
-| N. Say it differently, make only the bad seconds again, another language, takes for a script | `web/src/ai` | Being written |
+| K. Photoshop files as layers, products kept for every project, links to shared folders and podcasts | `server/src/layers.ts`, `sharing.ts`, `feed.ts`, `web/src/shelf`, `web/src/editor/panels/media/layers` | Finished. No file saved by a real design program and no real sharing link was tried |
+| L. Titles that change together, words behind the person, music that fits, cover pictures, studio voice | `web/src/editor/panels/text`, `web/src/editor/cover`, `core/src/commands/{styles,behind,music,cover,studioVoice}.ts` | Being finished. Its code is here |
+| M. A page for the client, notes that come back, what changed, comparing takes, who did what | `server/src/page`, `web/src/{notes,compare,takes}`, `core/src/commands/{notes,compare,alternates}.ts` | Finished. The page was opened as a file at desktop and phone size, not on a real phone |
+| N. Say it differently, make only the bad seconds again, another language, takes for a script | `web/src/ai/{repair,dub}.ts`, `web/src/editor/dub`, `core/src/{repair,dub,recorded}.ts` | Finished, with pretend services |
+
+## Under way: the fourth round
+
+Described in `docs/briefs/fourth-round.md`. Its code is in the repository as far as it is written.
+
+| Part | Where | State |
+| - | - | - |
+| O. Stickers, drawn marks, sign-offs, charts, a graphic from a description | `web/src/editor/panels/elements`, `core/src/cards`, `engine/src/raster/stickers` | Being written |
+| P. Clients kept apart, layouts, learned rules, macros, trimming with both pictures, reference stills | `web/src/{clients,macros}`, `web/src/editor/{layouts,trim,stills}` | Finished. Whether the real Claude proposes rules at the right moment is not known |
+| Q. A shot between two shots, longer shots, takes in one place, a sound for a picture | `web/src/ai/onward.ts`, `core/src/commands/onward.ts` | Being written |
+| R. Drawn masks, a clip inside another, something laid on a screen, correcting one place | `core/src/{inside,surface,follow}.ts`, `web/src/local/{plane,planeFilm,snap}.ts`, `web/src/editor/preview/{drawing,mark,place}.ts`, `web/src/editor/inspector/{Mask,Surface}.tsx` | Finished so far. Next: less noise, smooth slow motion, flicker, bent lines, skin |
 
 ## Next, in this order
 
@@ -67,10 +78,10 @@ Four parts, described in `docs/briefs/third-round.md`. Their code is in the repo
 3. **A real recording of an hour** through the Clips studio (a test picture of an hour went well), and **a real product** through the Ads studio.
 4. The features marked "Partly" and "must" in `docs/FEATURES.md`, then phase 9 in `docs/SCOPE.md`.
 
-## Last full check, 22 December 2026
+## Last full check, 23 December 2026
 
 On Linux, without a graphics card and without real keys:
-- All 1479 tests, the types, and every test in the browser pass.
+- All 3341 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
 - Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
 - Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
 - With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
@@ -93,7 +104,23 @@ On Linux, without a graphics card and without real keys:
 - The script panel reads the timeline, not single library files.
 - Playing backwards and faster than four times is silent.
 
+**Following, masks and surfaces**
+- What is laid on a screen was measured on made-up films only, one of them with a drawn phone in front of real people. Corners marked more than about 3 % of
+  the thing's size off can land on the rim of a phone instead of its glass. A picture on a soft screen whose content scrolls can lose a corner by ten pixels.
+  What is laid there also covers fingers in front of it.
+- An outline cannot be drawn on something that lies on a surface. The box for correcting one place is not shown there either.
+- A correction and a blur end where the thing is lost, with a marker. Masks and pinned clips do not say so when their clip is made longer later.
+
+**Repairs, languages, notes**
+- A voice can be copied with ElevenLabs only. New shots last two or three seconds at least, so a shorter bad stretch plays them faster.
+- Taking the old voices away for another language also takes music away that was recorded with them. Timelines inside of others stay as they are.
+- Takes are found by their words, one line at a time, and need a transcript.
+- Notes on an older export do not follow later cuts. Mail programs on phones run no scripts: the page can be watched there, not written on.
+- The project file holds the list of steps, with what the copilot was asked.
+
 **Media**
+- Of a Photoshop file, effects, adjustment layers and smart filters are named, not drawn.
+- Files on Google Drive above about 100 MB have to be downloaded in the browser first.
 - 5.1 sound is mixed to stereo with a quieter centre.
 - `.cube` files that hold both a curve and a cube are refused.
 

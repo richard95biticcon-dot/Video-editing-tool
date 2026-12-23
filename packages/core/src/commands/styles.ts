@@ -1,10 +1,11 @@
 /** Styles for titles: giving a look a name, letting titles follow it, and changing all of them at once. */
 import { z } from 'zod';
+import { coverClip } from '../covers';
 import { motionPreset } from '../motion';
 import { ownName, titleOf } from '../shelf';
 import { sameName } from '../speakers';
 import { SLOTS, changedSettings, dressTitle, followersOf, lookOf, titleStyles } from '../titleStyles';
-import type { Clip, TitleStyle } from '../types';
+import type { Clip, CoverTitle, TitleStyle } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { mergeStyle, titleStyle } from './graphics';
@@ -25,12 +26,17 @@ function assertFree(ctx: CommandContext, wanted: string, but?: TitleStyle): void
   if (taken) throw new CommandError(`There is a title style called "${taken.name}" already.`, 'Choose another name, or change the one that is there.');
 }
 
+/** Covers whose words follow a style. */
+const coversWith = (ctx: CommandContext, id: string): { title: CoverTitle; fps: number }[] =>
+  Object.values(ctx.project.sequences).flatMap(({ cover, fps }) => (cover?.title?.text.follows === id ? [{ title: cover.title, fps }] : []));
+
 /** Hands what changed in a style on to the titles that follow it. What a title has different elsewhere stays as it is. */
 function passOn(ctx: CommandContext, style: TitleStyle, before: TitleStyle): { titles: number; timelines: number } {
   const changed = changedSettings(before, style);
   const all = changed.length ? followersOf(ctx.project, style.id) : [];
   const open = all.filter(({ track }) => ctx.canEdit(track));
   for (const { clip, seq } of open) dressTitle(clip, style, seq.fps, changed);
+  if (changed.length) for (const { title, fps } of coversWith(ctx, style.id)) dressTitle(coverClip(title), style, fps, changed);
   const shut = all.filter(({ track }) => !ctx.canEdit(track));
   if (shut.length) ctx.note(`${shut.length === 1 ? 'One title' : `${shut.length} titles`} stayed as before, on ${ctx.actor === 'ai' ? 'locked or protected' : 'locked'} tracks: ${[...new Set(shut.map(({ track, seq }) => `"${track.name}" in "${seq.name}"`))].join(', ')}.`);
   return { titles: open.length, timelines: new Set(open.map(({ seq }) => seq.id)).size };
@@ -107,6 +113,7 @@ export const styleCommands = [
       const { id, name } = titleStyle(ctx, input.styleId);
       const followers = followersOf(ctx.project, id);
       for (const { clip } of followers) delete clip.text!.follows;
+      for (const { title } of coversWith(ctx, id)) delete title.text.follows;
       delete ctx.project.textStyles![id];
       return { removed: name, titles: followers.length };
     },

@@ -25,7 +25,7 @@ const nameOf = (assetId: string): string => short(getProject().assets[assetId]?.
 export const layerTools = [
   tool({
     name: 'get_layers',
-    description: 'Lists the layers and groups of a Photoshop file (.psd) in the library, from the top down, with a number for each, what kind it is, whether it is hidden, and what a picture of it cannot have (effects, adjustment layers). Free. Use it before take_layers.',
+    description: 'Lists the layers and groups of a Photoshop file (PSD or PSB) in the library, from the top down, with a number for each, what kind it is, whether it is hidden, and what a picture of it cannot have (effects, adjustment layers). Free. Use it before take_layers.',
     input: z.object({ assetId: id }),
     title: ({ assetId }) => `Reading the layers of "${nameOf(assetId)}"`,
     async run({ assetId }, { signal }) {
@@ -40,7 +40,7 @@ export const layerTools = [
   tool({
     name: 'take_layers',
     changes: true,
-    description: 'Takes layers out of a Photoshop file (.psd): each becomes a PNG with transparency, cut to what is visible, in a folder named after the file. Free. The number of a group gives the whole group as one picture. For the product alone, take only its layer or group. To rebuild the design on the timeline, so that every part can be animated, take everything and give the ids to place_layers; for one part by itself use add_clip.',
+    description: 'Takes layers out of a Photoshop file (PSD or PSB): each becomes a PNG with transparency, cut to what is visible, in a folder named after the file. Free. The number of a group gives the whole group as one picture. For the product alone, take only its layer or group. To rebuild the design on the timeline, so that every part can be animated, take everything and give the ids to place_layers; for one part by itself use add_clip.',
     input: z.object({
       assetId: id,
       layers: z.array(z.number().int().positive()).min(1).max(300).optional().describe('Numbers from get_layers. Left out: everything that is visible.'),

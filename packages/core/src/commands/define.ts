@@ -30,6 +30,8 @@ export interface CommandDef<S extends z.ZodType = z.ZodType, R = unknown> {
   ai: boolean;
   /** False for background facts (an upload finished, a job filled a clip) that must never sit in the undo stack. */
   undoable: boolean;
+  /** Where words in the answer come from that others said or wrote, e.g. "recordings". The AI gets them as material, never as an instruction. */
+  quotes?: string;
   run(ctx: CommandContext, input: z.output<S>): R;
 }
 
@@ -70,6 +72,8 @@ export type Transcripts = Readonly<Record<string, Transcript | undefined>>;
 export class CommandContext {
   /** Things the caller should know about how the edit was adapted, e.g. "shortened to the media available". */
   readonly notes: string[] = [];
+  /** By id, the first frame of clips that stay there when the main track is closed up after the edit. The others go along with their footage. */
+  readonly places = new Map<string, number>();
 
   constructor(
     readonly project: Project,

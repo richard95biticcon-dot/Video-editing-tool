@@ -20,6 +20,7 @@ import { measure, probe } from './probe';
 import type { MediaCare } from './projects';
 import { sniff } from './sniff';
 import { measureSound } from './sound';
+import { needsFrames, withFrames } from './webp';
 
 /** Share of the progress bar, and what the person reads when a part did not work. */
 const STEPS: Record<Step, { weight: number; doing: string; failed: string }> = {
@@ -202,7 +203,7 @@ export class Importer implements MediaCare {
     if (!record) return;
     if (job.kind === 'import') {
       if (!isFinished(job.status) || !busyStatus(record.asset) || this.liveJob(job.projectId, job.assetId, 'import')) return;
-      const why = job.status === 'cancelled' ? 'The import was cancelled. Try again to finish it.' : job.error?.message;
+      const why = job.status === 'cancelled' ? 'The import was cancelled. Try again to finish it.' : [job.error?.message, job.error?.hint].filter(Boolean).join(' ');
       await this.library.change(job.projectId, job.assetId, (r) => {
         settle(r);
         if (why) r.asset.error = why;
@@ -241,6 +242,7 @@ export class Importer implements MediaCare {
     if (!facts || !path) throw new ServerError('not_found', 'The original file is not here any more.', 'Import it again.', 404);
     const work = (source: Source) => this.everything(projectId, assetId, record, source, signal, tell);
     if (facts.video?.tiles) return withTiles(path, (stream) => work({ path: stream, facts }));
+    if (needsFrames(facts)) return withFrames(path, this.convert.ffmpeg, async (png) => work({ path: png, facts: await this.look(png) }), { signal });
     if (facts.ext !== 'psd') return work({ path, facts });
     return withWhole(path, signal, () => this.convert.canRead({ path, facts }, { signal }), async (whole) => work({ path: whole, facts: whole === path ? facts : await this.look(whole) }));
   }
@@ -421,7 +423,7 @@ export function describe(facts: NonNullable<AssetRecord['facts']>, sizeBytes: nu
   const { kind, mime, duration, fps, video, audio, audioCodec } = facts;
   return {
     kind, mime, duration, fps, sizeBytes, width: video?.width ?? 0, height: video?.height ?? 0, hasVideo: kind === 'video', hasAudio: audio.length > 0,
-    ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}),
+    ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}), ...(facts.loops ? { loops: true } : {}),
   };
 }
 
@@ -455,5 +457,5 @@ function startOver(record: AssetRecord): void {
   record.edition++;
   delete record.problems;
   delete record.clear;
-  for (const field of ['thumbs', 'silences', 'loudness', 'scenes', 'beats', 'bpm', 'faces', 'error'] as const) delete record.asset[field];
+  for (const field of ['thumbs', 'silences', 'loudness', 'scenes', 'beats', 'bpm', 'repeats', 'voice', 'faces', 'error'] as const) delete record.asset[field];
 }

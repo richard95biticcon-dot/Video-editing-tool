@@ -108,6 +108,13 @@ export function slim(asset: Asset): Asset {
   return rest;
 }
 
+/** Of what is not made yet only the size or the length is known, which is enough for the price and for what the model refuses. */
+function planned(input: ModelInput, later: EstimateRequest['later']): Asset | null {
+  if (!later) return null;
+  if ('audio' in later) return input === 'audio' ? makeAsset({ kind: 'audio', name: 'The new voice', duration: later.audio, hasAudio: true }) : null;
+  return (input === 'image' || input === 'endImage') && later.inputs.includes(input) ? makeAsset({ kind: 'image', name: input === 'image' ? 'The first picture' : 'The last picture', width: later.width, height: later.height }) : null;
+}
+
 async function loadInputs(model: Model, request: EstimateRequest, media: Media, sources: Asset[]): Promise<Ask['inputs']> {
   const { inputs: given = {}, later } = request;
   const { required, optional, maxReferences = 1 } = model.inputs;
@@ -121,15 +128,13 @@ async function loadInputs(model: Model, request: EstimateRequest, media: Media, 
   for (const input of ['image', 'endImage', 'video', 'audio', 'mask', 'references'] as const) {
     const value = given[input];
     const ids = Array.isArray(value) ? value : value ? [value] : [];
-    const planned = later && (input === 'image' || input === 'endImage') && later.inputs.includes(input);
-    if (!ids.length && !planned) {
+    const plan = planned(input, later);
+    if (!ids.length && !plan) {
       if (required.includes(input)) throw invalid(`${model.name} needs ${WANTS[input]}.`, `Pick ${WANTS[input]} from your library.`);
       continue;
     }
     if (!required.includes(input) && !optional.includes(input)) throw invalid(`${model.name} cannot use ${WANTS[input]}.`, 'Leave it out, or pick another model.');
-    // Of this one only the size is known, which is enough for the price and for what the model refuses.
-    if (planned) out[input] = makeAsset({ kind: 'image', name: input === 'image' ? 'The first picture' : 'The last picture', width: later.width, height: later.height });
-    else if (input !== 'references') out[input] = await load(input, ids[0]!);
+    if (input !== 'references') out[input] = plan ?? (await load(input, ids[0]!));
     else if (ids.length > maxReferences) throw invalid(`${model.name} takes at most ${maxReferences} reference pictures, and you picked ${ids.length}.`, 'Remove some of them.');
     else out.references = await Promise.all(ids.map((id) => load(input, id)));
   }

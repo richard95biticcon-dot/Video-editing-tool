@@ -153,6 +153,8 @@ export interface SelectOption {
   label: string;
   about?: string | undefined;
   disabled?: boolean;
+  /** A small drawing of it. */
+  icon?: ReactNode;
   /** Font to preview the option in, or other styling. */
   style?: React.CSSProperties;
 }
@@ -169,6 +171,7 @@ export function Select({ value, options, onChange, label, placeholder = 'Choose'
           <RSelect.Viewport>
             {options.map((o) => (
               <RSelect.Item key={o.value} value={o.value} disabled={o.disabled} className={css.option}>
+                {o.icon}
                 <div>
                   <RSelect.ItemText>
                     <span style={o.style}>{o.label}</span>

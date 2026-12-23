@@ -106,7 +106,7 @@ export class Ducker {
       const heard = level * voice.level(n + STEP / 2);
       if (!heard) return false;
       const loud = Math.sqrt(voice.power(n, STEP));
-      return loud * heard > AUDIBLE && loud > fromDb((voice.loudness ?? USUAL_DB) - RANGE_DB);
+      return loud * heard > AUDIBLE && loud > fromDb((voice.measured.loudness ?? USUAL_DB) - RANGE_DB);
     });
   }
 }

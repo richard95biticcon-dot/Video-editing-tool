@@ -7,6 +7,8 @@ import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, re
 import { currentFrame, seek } from '../../state/transport';
 import { useView } from '../../state/view';
 import { selectForward } from '../actions';
+import type { Subject } from '../trim/cut';
+import { endPassing, showPassing } from '../trim/store';
 import { yToLevel } from './ClipPicture';
 import { snap, snapPoints } from './geometry';
 import { clearDragUi, contentY, edgeScroll, frameAt, laneX, ppf, secondsOf, signed, trackAt, useDragUi } from './view';
@@ -147,22 +149,27 @@ export function pressEdge(e: Down, clip: Clip, track: Track, side: 'start' | 'en
     updateGesture('trim_clip', { clipId: clip.id, [side === 'start' ? 'startBy' : 'endBy']: secondsOf(delta), ripple: ripple ? 'all' : 'none' });
     const now = findClip(getSequence(), clip.id)!.clip;
     ui({ guide: at, hint: { x, y, text: `${signed(now.duration - clip.duration)}   ${secondsOf(now.duration).toFixed(2)}s${ripple ? '  ripple' : ''}` } });
-  });
+  }, undefined, track.kind === 'video' ? { kind: 'cut', clipId: clip.id, where: side, side: side === 'start' ? 'after' : 'before' } : undefined);
 }
 
-/** The common shape of a drag that replays one command. */
-function gesture(e: Down, move: Parameters<typeof dragPointer>[1]['move'], click?: () => void): void {
+/** The common shape of a drag that replays one command. What it trims is shown in the preview meanwhile. */
+function gesture(e: Down, move: Parameters<typeof dragPointer>[1]['move'], click?: () => void, trims?: Subject): void {
   dragPointer(e, {
-    start: beginGesture,
+    start: () => {
+      beginGesture();
+      if (trims) showPassing(trims);
+    },
     tick: (m) => edgeScroll(m.x),
     move,
     end: () => {
       clearDragUi();
       finishGesture();
+      if (trims) endPassing();
     },
     cancel: () => {
       clearDragUi();
       cancelGesture();
+      if (trims) endPassing();
     },
     ...(click ? { click } : {}),
   });
@@ -182,7 +189,7 @@ function roll(e: Down, clip: Clip, side: 'start' | 'end'): void {
     const { delta, at } = snapped([right.start], moved(x), points, event.shiftKey);
     updateGesture('roll_edit', { clipId: right.id, by: secondsOf(delta) });
     ui({ guide: at, hint: { x, y, text: `Roll ${signed(findClip(getSequence(), right.id)!.clip.start - right.start)}` } });
-  });
+  }, undefined, track.kind === 'video' ? { kind: 'cut', clipId: right.id, where: 'start', side: 'both' } : undefined);
 }
 
 function slip(e: Down, clip: Clip): void {
@@ -192,7 +199,7 @@ function slip(e: Down, clip: Clip): void {
     const { speed } = clip;
     updateGesture('slip_clip', { clipId: clip.id, by: -secondsOf(moved(x)) * (speed || 1) * (clip.reversed ? -1 : 1) });
     ui({ hint: { x, y, text: `Slip ${(findClip(getSequence(), clip.id)!.clip.sourceIn - clip.sourceIn).toFixed(2)}s` } });
-  });
+  }, undefined, clip.kind === 'audio' ? undefined : { kind: 'slip', clipId: clip.id });
 }
 
 function slide(e: Down, clip: Clip): void {
@@ -204,7 +211,7 @@ function slide(e: Down, clip: Clip): void {
     const { delta, at } = snapped([clip.start, clipEnd(clip)], moved(x), points, event.shiftKey);
     updateGesture('slide_clip', { clipId: clip.id, by: secondsOf(delta) });
     ui({ guide: at, hint: { x, y, text: `Slide ${signed(findClip(getSequence(), clip.id)!.clip.start - clip.start)}` } });
-  });
+  }, undefined, clip.kind === 'audio' ? undefined : { kind: 'slide', clipId: clip.id });
 }
 
 function stretch(e: Down, clip: Clip, side: 'start' | 'end'): void {

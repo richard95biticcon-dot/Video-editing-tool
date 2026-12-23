@@ -11,7 +11,7 @@ const { useProjectStore, getProject, getSequence, run } = await import('../state
 const { seek } = await import('../state/transport');
 const { useDraft } = await import('../state/view');
 const { call } = await import('../ai/agent/toolbox');
-const { askAboutNotes, changeDraft, editNote, keepDraft, notesIn, pointAt, startNote, takeNotes, useNotes } = await import('./store');
+const { askAboutNotes, changeDraft, editNote, keepDraft, notesIn, openArrivals, pointAt, startNote, takeNotes, useNotes } = await import('./store');
 const { outcomeOf } = await import('./Arrivals');
 const { asText, changedSince, isAt, placeOf, reachedBy, report, strayed } = await import('./words');
 
@@ -102,6 +102,18 @@ describe('writing a note', () => {
     expect(useNotes.getState().draft).toMatchObject({ at: 60, text: '' });
   });
 
+  it('stays with the timeline it was begun on, when another one is opened in between', () => {
+    const first = getSequence().id;
+    startNote();
+    changeDraft({ text: 'For the first one' });
+    run('create_sequence', { name: 'Second' });
+    expect(getSequence().id).not.toBe(first);
+    startNote();
+    expect(notes()).toHaveLength(0);
+    expect(getProject().sequences[first]!.markers).toMatchObject([{ at: 0, feedback: { text: 'For the first one' } }]);
+    expect(useNotes.getState().draft).toMatchObject({ sequenceId: getSequence().id, text: '' });
+  });
+
   it('can be written anew, and its spot can be taken away', () => {
     run('add_note', { at: 1, until: 2, text: 'First', x: 0.1, y: 0.1 });
     editNote(getSequence().markers[0]!);
@@ -138,6 +150,16 @@ describe('notes that came back', () => {
     expect(await notesIn(file('Notes from Ana.txt', 'Hello\n[video notes 1\nabc\nend]', 'text/plain'))).toContain('[video notes 1');
     expect(await notesIn(file('list.txt', 'Shot list for Monday', 'text/plain'))).toBeNull();
     expect(await notesIn(file('film.mp4', '[video notes 1', 'video/mp4'))).toBeNull();
+  });
+
+  it('add up while the window is open, and what cannot be read makes way', () => {
+    const pack = (letter: unknown) => `[video notes 1\n${Buffer.from(JSON.stringify(letter)).toString('base64')}\nend]`;
+    const waiting = () => (useNotes.getState().incoming!.match(/video notes/g) ?? []).length;
+    openArrivals('[video notes 1\ncut off');
+    openArrivals(pack({ ...letter(), reader: 'ana000' }));
+    expect(waiting()).toBe(1);
+    openArrivals(pack({ ...letter(), reader: 'ben000', by: 'Ben' }));
+    expect(waiting()).toBe(2);
   });
 
   it('can be copied as a text, with what was answered', () => {

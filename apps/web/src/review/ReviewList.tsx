@@ -5,10 +5,11 @@ import { clock, plural } from '../lib/format';
 import { showError } from '../state/app';
 import { undo, useProjectStore } from '../state/project';
 import { Button, IconButton, Popover, Tip } from '../ui';
-import { alike, applyFix, showFinding, writeCaptions } from './act';
+import { alike, applyFix, chooseCover, showFinding, writeCaptions } from './act';
 import { ruleOf, type Finding, type Severity } from './finding';
 import css from './review.module.css';
 import { NO_CAPTIONS } from './rules/captions';
+import { LOST_COVER } from './rules/media';
 import { leaveAsItIs, showAgain, useReview } from './useReview';
 
 const ICONS = { blocker: OctagonX, problem: TriangleAlert, tip: Lightbulb };
@@ -59,7 +60,7 @@ export function ReviewList({ sequenceId, onJump }: { sequenceId: string; onJump?
         </div>
       )}
       {grouped(open).map((group) => (
-        <Group key={group[0]!.id} group={group} onFix={fix} onLeave={() => leaveAsItIs(sequenceId, group)} onShow={(finding) => { showFinding(sequenceId, finding); onJump?.(); }} onCaptions={() => writeCaptions(sequenceId)} />
+        <Group key={group[0]!.id} group={group} onFix={fix} onLeave={() => leaveAsItIs(sequenceId, group)} onShow={(finding) => { showFinding(sequenceId, finding); onJump?.(); }} onCaptions={() => writeCaptions(sequenceId)} onCover={() => chooseCover(sequenceId)} />
       ))}
       {left > 0 && (
         <button type="button" className={css.more} onClick={() => showAgain(sequenceId)}>{plural(left, 'finding')} left as {left === 1 ? 'it is' : 'they are'}. Show again</button>
@@ -68,7 +69,7 @@ export function ReviewList({ sequenceId, onJump }: { sequenceId: string; onJump?
   );
 }
 
-function Group({ group, onFix, onLeave, onShow, onCaptions }: { group: Finding[]; onFix: (finding: Finding, everywhere: boolean) => void; onLeave: () => void; onShow: (finding: Finding) => void; onCaptions: () => Promise<unknown> }) {
+function Group({ group, onFix, onLeave, onShow, onCaptions, onCover }: { group: Finding[]; onFix: (finding: Finding, everywhere: boolean) => void; onLeave: () => void; onShow: (finding: Finding) => void; onCaptions: () => Promise<unknown>; onCover: () => void }) {
   const [all, setAll] = useState(false);
   const [first] = group as [Finding, ...Finding[]];
   const fixable = group.filter((f) => f.fix);
@@ -89,7 +90,7 @@ function Group({ group, onFix, onLeave, onShow, onCaptions }: { group: Finding[]
               </Tip>
             )}
             <p>{finding.detail}</p>
-            {finding.fix ? <Button size="sm" variant={fixable.length > 1 ? 'ghost' : 'secondary'} onClick={() => onFix(finding, false)}>{finding.fix.label}</Button> : ruleOf(finding) === NO_CAPTIONS && <WriteCaptions onWrite={onCaptions} />}
+            {finding.fix ? <Button size="sm" variant={fixable.length > 1 ? 'ghost' : 'secondary'} onClick={() => onFix(finding, false)}>{finding.fix.label}</Button> : ruleOf(finding) === NO_CAPTIONS ? <WriteCaptions onWrite={onCaptions} /> : ruleOf(finding) === LOST_COVER && <Button size="sm" onClick={onCover}>Choose another</Button>}
           </li>
         ))}
       </ul>

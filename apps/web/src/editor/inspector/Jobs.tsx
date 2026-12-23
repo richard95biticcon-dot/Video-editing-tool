@@ -5,6 +5,7 @@ import { ensureTranscripts, followPeople, measure, spokenAssets } from '../../ai
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';
+import { isDubbed, openDub } from '../dub/work';
 import { openShorter } from '../shorter/ShorterDialog';
 import { ChoiceRow, SelectRow, SliderRow, ToggleRow, plain } from './fields';
 import { QuickJob } from './QuickJob';
@@ -35,6 +36,7 @@ export function SequenceJobs() {
       <PunchIns why={silent ?? unseen} />
       <Beat why={nothing} />
       <Shorter why={nothing} />
+      <Language why={nothing} />
     </Section>
   );
 }
@@ -124,3 +126,13 @@ function Beat({ why }: { why: string | undefined }) {
 const Shorter = ({ why }: { why: string | undefined }) => (
   <QuickJob id="jobs.shorter" title="Make it shorter" words="cut down length seconds version cutdown" why={why} action="Choose what stays" work={async () => openShorter()} about="Makes a copy of 30, 15 or 6 seconds out of the best lines. This one stays as it is." />
 );
+
+function Language({ why }: { why: string | undefined }) {
+  const dubbed = useSequence(isDubbed);
+  return (
+    <QuickJob
+      id="jobs.language" title={dubbed ? 'Say lines again' : 'Another language'} words="translate translation dub dubbing voices lip sync localise localize foreign" why={why} action={dubbed ? 'Look at the lines' : 'Choose a language'} work={async () => openDub()}
+      about={dubbed ? 'This timeline is a translation. Change single lines, and the same voice says them again in the same place.' : 'Makes a copy in which other voices say everything, each line in its own time, with new captions and titles. This one stays as it is.'}
+    />
+  );
+}

@@ -18,7 +18,7 @@
     "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/engine --noEmit && tsc -p apps/server --noEmit && tsc -p apps/web --noEmit",
     "test": "vitest run",
     "doctor": "node scripts/doctor.mjs",
-    "test:browser": "node packages/engine/test/make-media.mjs && node packages/engine/test/run.mjs smoke compositor compositor-looks compositor-words seeing playback playback-audio playback-live playback-export && node packages/engine/test/playback-files.mjs",
+    "test:browser": "node packages/engine/test/make-media.mjs && node packages/engine/test/run.mjs && node packages/engine/test/playback-files.mjs",
     "standin": "tsx tools/standin/start.ts",
     "look": "tsx tools/standin/look.ts"
   },

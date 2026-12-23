@@ -129,15 +129,17 @@ function take(ctx: CommandContext, letter: Letter, timelines: Readonly<Record<st
 export const noteCommands = [
   command({
     name: 'add_note', title: 'Add note', group: 'sequence',
-    description: 'Writes a note on a moment of the open sequence, for somebody to work through later: about one moment or, with `until`, a stretch, and with x and y about a spot in the picture. It stays with what it is about when the cut changes. For chapters, beats and plain marks use add_marker.',
-    input: z.object({ at, until: at.optional(), text, x: spot.optional().describe('Fraction of the frame from its centre.'), y: spot.optional().describe('Downwards.') }),
-    run(ctx, { at: from, until, text: said, x, y }) {
+    description: 'Writes a note on a moment of a sequence, for somebody to work through later: about one moment or, with `until`, a stretch, and with x and y about a spot in the picture. It stays with what it is about when the cut changes. For chapters, beats and plain marks use add_marker.',
+    input: z.object({ at, until: at.optional(), text, x: spot.optional().describe('Fraction of the frame from its centre.'), y: spot.optional().describe('Downwards.'), sequenceId: z.string().optional().describe('Left out: the open sequence.') }),
+    run(ctx, { at: from, until, text: said, x, y, sequenceId }) {
+      const seq = sequenceId === undefined ? ctx.seq : ctx.project.sequences[sequenceId];
+      if (!seq) throw new CommandError(`There is no sequence "${sequenceId}".`, 'Leave sequenceId out for the open one.');
       const marker: Marker = {
-        id: ctx.newId('mrk'), at: ctx.frames(from), duration: lasting(from, until, ctx.fps), name: '', color: NOTE_COLOR, kind: 'feedback',
+        id: ctx.newId('mrk'), at: floorFrame(from, seq.fps), duration: lasting(from, until, seq.fps), name: '', color: NOTE_COLOR, kind: 'feedback',
         feedback: { text: said, by: '', ...(ctx.actor === 'ai' ? { ai: true } : {}), at: ctx.now, ...(x === undefined || y === undefined ? {} : { x, y }) },
       };
-      ctx.seq.markers.push(marker);
-      inOrder(ctx.seq);
+      seq.markers.push(marker);
+      inOrder(seq);
       return { noteId: marker.id };
     },
   }),

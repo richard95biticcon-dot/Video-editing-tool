@@ -3,13 +3,13 @@
  * without a key, and writes down what it found as ordinary edits. Buttons and the copilot both use this.
  */
 import {
-  ROOMY, allClips, appearances, clipEnd, clipSource, clockTime, exactFps, findClip, hiddenBetween, makeLayer, mergeRanges, pictureOnCanvas, positionOfSourceTime, spotFromCanvas, spotOnCanvas,
-  takingTurns, unmeasured, type Appearance, type Asset, type Box, type Clip, type Sighting, type Spot, type Track,
+  ROOMY, allClips, appearances, clipEnd, clipSize, clipSource, clockTime, croppedBox, exactFps, findClip, hiddenBetween, layerBox, makeLayer, maskOnBox, mergeRanges, pictureOnCanvas, positionOfSourceTime, spotFromCanvas, spotOnCanvas,
+  takingTurns, unmeasured, type Appearance, type Asset, type Box, type Clip, type CommandInput, type Range, type Sighting, type Spot, type Track,
 } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import { followFaces, followThing, measureShake } from '../local';
 import { getProject, getSequence, run, type RunOptions } from '../state/project';
-import { runTask } from '../state/tasks';
+import { runTask, type Work } from '../state/tasks';
 import { ensureFaces } from './actions';
 
 /** A box around something in the picture of a clip, at one frame of the timeline. In pixels of the sequence. */
@@ -19,10 +19,14 @@ export interface Marked {
   box: Box;
 }
 
+/** Light and colour for one place, or for everywhere but there. */
+export type Correction = Omit<CommandInput<'correct_spot'>, 'clipId' | 'runs' | 'grow' | 'effectId' | 'shape'>;
+
 /** What the path of the thing is for. With `goOn` or an effect id the frames that were found now are added to what is there. */
 export type Use =
   | { for: 'hide'; style?: 'blur' | 'pixels' | 'solid'; shape?: 'oval' | 'box'; effectId?: string }
-  | { for: 'mask'; shape?: 'ellipse' | 'rect'; goOn?: boolean }
+  | ({ for: 'correct'; shape?: 'oval' | 'box'; effectId?: string } & Correction)
+  | { for: 'mask'; shape?: 'ellipse' | 'rect' | 'path'; grow?: number; goOn?: boolean }
   | { for: 'pin'; clipIds: string[]; size: boolean; turn: boolean; goOn?: boolean }
   | { for: 'title'; text: string };
 
@@ -39,7 +43,11 @@ export interface Followed {
   unsure: number[];
 }
 
-type Extra = { run?: RunOptions; signal?: AbortSignal };
+export type Extra = { run?: RunOptions; signal?: AbortSignal };
+export interface Ways {
+  back: boolean;
+  on: boolean;
+}
 
 /** A clip whose picture can be looked at, with its file. */
 export function footage(clipId: string): { clip: Clip; track: Track; asset: Asset } {
@@ -58,8 +66,8 @@ export function footageUnder(frame: number, clipId?: string): Clip | null {
   return (top < 0 ? layers : layers.slice(0, top)).findLast(({ clip }) => clip.kind === 'video')?.clip ?? null;
 }
 
-/** The thing that is hidden in a frame, without the room around it. */
-function hiddenIn(clipId: string, effectId: string, frame: number): Box | undefined {
+/** What an effect works on in a frame, without the room around it. */
+function placeIn(clipId: string, effectId: string, frame: number): Box | undefined {
   const { clip, track, asset } = footage(clipId);
   const seq = getSequence();
   const layer = makeLayer(clip, track, frame, seq.fps);
@@ -67,38 +75,57 @@ function hiddenIn(clipId: string, effectId: string, frame: number): Box | undefi
   return spot && spotOnCanvas(pictureOnCanvas(layer, asset, seq), { ...spot, width: spot.width / ROOMY, height: spot.height / ROOMY });
 }
 
-/** Where something that is hidden already was seen last, up to a frame, as a box to mark it with again. */
+/** Where something that is followed already was seen last, up to a frame, as a box to mark it with again. */
 export function lastSeen(clipId: string, effectId: string, frame: number): Box | undefined {
   const { clip } = footage(clipId);
   const sizes = clip.keyframes[`effects.${effectId}.width`]?.filter((k) => k.v > 0) ?? [];
   const seen = sizes.findLast((k) => clip.start + k.t <= frame) ?? sizes[0];
-  const box = hiddenIn(clipId, effectId, seen ? clip.start + seen.t : frame);
+  const box = placeIn(clipId, effectId, seen ? clip.start + seen.t : frame);
   return box && { ...box, rotation: 0 };
 }
 
-const both = { back: true, on: true };
+/** What lies inside the mask of a clip in a frame, to follow it from there. */
+export function insideMask(clipId: string, frame: number): Marked {
+  const { clip, track, asset } = footage(clipId);
+  const seq = getSequence();
+  const layer = makeLayer(clip, track, frame, seq.fps);
+  return { clipId, frame, box: maskOnBox(croppedBox(layerBox(layer, clipSize(layer.clip, asset, seq), seq), layer.clip.crop), layer.clip.mask) };
+}
 
-/** Follows what was marked through the whole clip, and uses its path. `ways` are meant as seen on the timeline. */
-export async function follow({ clipId, frame, box }: Marked, use: Use, ways = both, { run: how, signal }: Extra = {}): Promise<Followed | null> {
+export const BOTH: Ways = { back: true, on: true };
+
+/** Watches what a clip shows of its file. Before and after are meant as seen on the timeline, which is the other way round when it runs backwards. */
+export const watch = <T>(title: string, { clip, asset }: { clip: Clip; asset: Asset }, { back, on }: Ways, signal: AbortSignal | undefined, look: (part: Range, ways: Ways, work: Work) => Promise<T>): Promise<T> =>
+  runTask({ title: `${title} ${asset.name}`, kind: 'analyze', assetId: asset.id, ...(signal ? { signal } : {}) }, (work) => look(clipSource(clip, getSequence().fps), clip.reversed ? { back: on, on: back } : { back, on }, work)).done;
+
+/** Where something was lost and where it may be something else, in seconds of the timeline, for whoever comes from the moment at which it was marked. */
+export function whereabouts(clip: Clip, marked: number, { lost, unsure }: { lost: readonly { t: number; why: 'left' | 'covered' | 'cut'; back?: number }[]; unsure: readonly Range[] }): Pick<Followed, 'lost' | 'unsure'> {
+  const { fps } = getSequence();
+  const seconds = (t: number) => positionOfSourceTime(clip, t, fps) / exactFps(fps);
+  return {
+    lost: lost.map(({ t, why, back }) => ({ at: seconds(t), why, before: seconds(t) < seconds(marked), ...(back === undefined ? {} : { back: seconds(back) }) })).sort((a, b) => a.at - b.at),
+    unsure: unsure.map(({ start, end }) => seconds(start < marked ? end : start)).sort((a, b) => a - b),
+  };
+}
+
+/** Follows what was marked through the whole clip, and uses its path. */
+export async function follow({ clipId, frame, box }: Marked, use: Use, ways = BOTH, { run: how, signal }: Extra = {}): Promise<Followed | null> {
   const { clip, track, asset } = footage(clipId);
   const seq = getSequence();
   const layer = makeLayer(clip, track, frame, seq.fps);
   const mark: Sighting = { t: layer.sourceTime, ...spotFromCanvas(pictureOnCanvas(layer, asset, seq), box) };
   const seen = clip.kind === 'image'
     ? { runs: [[mark]], lost: [], unsure: [] }
-    : await runTask({ title: `Following something in ${asset.name}`, kind: 'analyze', assetId: asset.id, ...(signal ? { signal } : {}) }, (work) =>
-        followThing(asset, mark, clipSource(clip, seq.fps), clip.reversed ? { back: ways.on, on: ways.back } : ways, work)).done;
+    : await watch('Following something in', { clip, asset }, ways, signal, (part, way, work) => followThing(asset, mark, part, way, work));
   const { runs } = seen;
   // The clip may have been moved while the film was watched.
   const now = footage(clipId).clip;
   const fps = exactFps(seq.fps);
   const seconds = (t: number) => positionOfSourceTime(now, t, seq.fps) / fps;
-  const lost = seen.lost.map(({ t, why, back }) => ({ at: seconds(t), why, before: seconds(t) < seconds(mark.t), ...(back === undefined ? {} : { back: seconds(back) }) })).sort((a, b) => a.at - b.at);
-  const unsure = seen.unsure.map(({ start, end }) => seconds(start < mark.t ? end : start)).sort((a, b) => a - b);
   const group: RunOptions = how ?? { group: `follow ${clipId} ${Date.now()}`, groupTitle: use.for === 'title' ? 'Title that follows' : 'Follow something' };
   const finish = (clipIds: string[], done: { from: number; to: number; effectId?: string }): Followed => {
-    const followed = { clipIds, ...done, lost, unsure };
-    remind(use, followed, group);
+    const followed = { clipIds, ...done, ...whereabouts(now, mark.t, seen) };
+    remind(use.for, followed, group);
     return followed;
   };
   // The mark was looked up in the middle of its frame.
@@ -107,6 +134,11 @@ export async function follow({ clipId, frame, box }: Marked, use: Use, ways = bo
     case 'hide': {
       const { for: _what, ...look } = use;
       const done = run('hide_spot', { clipId, runs, ...look }, group)?.output;
+      return done ? finish([clipId], { effectId: done.effectId, from: done.from, to: done.to }) : null;
+    }
+    case 'correct': {
+      const { for: _what, ...look } = use;
+      const done = run('correct_spot', { clipId, runs, ...look }, group)?.output;
       return done ? finish([clipId], { effectId: done.effectId, from: done.from, to: done.to }) : null;
     }
     case 'mask': {
@@ -134,21 +166,21 @@ export async function follow({ clipId, frame, box }: Marked, use: Use, ways = bo
 }
 
 const REMINDER = 'Look here: ';
-const FITS = { hide: 'does the blur still fit?', mask: 'does the mask still fit?', pin: 'does it still go along?', title: 'does the title still go along?' };
+const FITS = { hide: 'does the blur still fit?', correct: 'does the correction still fit?', mask: 'does the mask still fit?', pin: 'does it still go along?', title: 'does the title still go along?', surface: 'does it still lie where it should?' };
 
 /** Leaves a note on the timeline wherever somebody should look: where it may be something else by now, and where a blur ends although the thing may still be there. */
-function remind(use: Use, { from, to, lost, unsure }: Followed, how: RunOptions): void {
+export function remind(what: keyof typeof FITS, { from, to, lost, unsure }: Followed, how: RunOptions): void {
   const old = getSequence().markers.filter((m) => {
     const at = m.at / exactFps(getSequence().fps);
     return m.kind === 'todo' && m.name.startsWith(REMINDER) && at > from - 0.1 && at < to + 0.1;
   });
   if (old.length) run('remove_markers', { markerIds: old.map((m) => m.id) }, how);
-  const notes = unsure.map((at) => ({ at, name: FITS[use.for] }));
-  if (use.for === 'hide') notes.push(...lost.filter((l) => l.why === 'covered' && l.back === undefined).map(({ at, before }) => ({ at, name: before ? 'the blur begins only now, because it was lost before.' : 'the blur ends, because it was lost.' })));
+  const notes = unsure.map((at) => ({ at, name: FITS[what] }));
+  if (what === 'hide') notes.push(...lost.filter((l) => l.why === 'covered' && l.back === undefined).map(({ at, before }) => ({ at, name: before ? 'the blur begins only now, because it was lost before.' : 'the blur ends, because it was lost.' })));
   for (const { at, name } of notes) run('add_marker', { at: Math.max(0, at), name: REMINDER + name, kind: 'todo' }, how);
 }
 
-/** Goes on with something that is hidden already where the clip was made longer afterwards, from the outermost frames in which its place is known. */
+/** Goes on with something that is hidden or corrected already where the clip was made longer afterwards, from the outermost frames in which its place is known. */
 export async function followRest(clipId: string, effectId: string, { run: how = { group: `rest ${effectId} ${Date.now()}`, groupTitle: 'Follow the rest' }, signal }: Extra = {}): Promise<Followed | null> {
   let done: Followed | null = null;
   for (const side of ['after', 'before'] as const) {
@@ -156,7 +188,8 @@ export async function followRest(clipId: string, effectId: string, { run: how = 
     const hidden = hiddenBetween(clip, effectId);
     if (!hidden[side]) continue;
     const frame = clip.start + (side === 'after' ? hidden.to - 1 : hidden.from);
-    const next = await follow({ clipId, frame, box: hiddenIn(clipId, effectId, frame)! }, { for: 'hide', effectId }, { back: side === 'before', on: side === 'after' }, { run: how, ...(signal ? { signal } : {}) });
+    const what = clip.effects.find((e) => e.id === effectId)!.type === 'spot' ? 'hide' : 'correct';
+    const next = await follow({ clipId, frame, box: placeIn(clipId, effectId, frame)! }, { for: what, effectId }, { back: side === 'before', on: side === 'after' }, { run: how, ...(signal ? { signal } : {}) });
     if (!next) return null;
     done = done ? { ...next, from: Math.min(done.from, next.from), to: Math.max(done.to, next.to), lost: [...next.lost, ...done.lost], unsure: [...next.unsure, ...done.unsure] } : next;
   }

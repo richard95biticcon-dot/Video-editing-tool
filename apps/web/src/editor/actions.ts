@@ -8,6 +8,7 @@ import { clipUnderPlayhead, currentFrame, currentSeconds, seek } from '../state/
 import { useView } from '../state/view';
 import { HEADER, MAX_ZOOM, MIN_ZOOM } from './timeline/geometry';
 import { getScroller } from './timeline/view';
+import { showPassing } from './trim/store';
 
 export const selectedIds = (): string[] => useProjectStore.getState().selection;
 
@@ -73,7 +74,9 @@ export function nudge(frames: number): void {
 
 export function slip(frames: number): void {
   const [clipId] = selectedIds();
-  if (clipId) run('slip_clip', { clipId, by: seconds(frames) }, { coalesce: `slip ${clipId}` });
+  if (!clipId) return;
+  if (findClip(getSequence(), clipId)!.track.kind === 'video') showPassing({ kind: 'slip', clipId }, true);
+  run('slip_clip', { clipId, by: seconds(frames) }, { coalesce: `slip ${clipId}` });
 }
 
 export function duplicate(): void {

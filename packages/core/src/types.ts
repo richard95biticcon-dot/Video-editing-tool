@@ -99,6 +99,8 @@ export interface Asset {
   hasVideo: boolean;
   hasAudio: boolean;
   hasAlpha: boolean;
+  /** Goes round and round, as a moving GIF does. `duration` is one round, and a clip of it can be as long as one likes. */
+  loops?: boolean;
   videoCodec?: string;
   audioCodec?: string;
   files: AssetFiles;
@@ -121,6 +123,10 @@ export interface Asset {
   /** Musical beat times in seconds. */
   beats?: number[];
   bpm?: number;
+  /** What sounds alike in a piece of music, and where it really ends. */
+  repeats?: Repeats;
+  /** How a voice was recorded, for Studio voice. */
+  voice?: VoiceSound;
   /** Subject position over time for auto-reframe, normalised 0..1 in the frame. */
   faces?: FaceTrack;
   ai?: GenerationInfo;
@@ -137,6 +143,8 @@ export interface Asset {
   inset?: Area;
   /** The place of a picture that was taken out of a layered file. */
   layer?: LayerPlace;
+  /** Kept to compare shots with, see stills.ts. */
+  still?: Still;
 }
 
 /** A rectangle as fractions of what it lies in, from the top left. */
@@ -202,6 +210,15 @@ export interface Subclip {
   out: number;
 }
 
+/** What makes a picture a reference still. */
+export interface Still {
+  /** The frame of this project that it shows. Missing for a picture from elsewhere. */
+  sequenceId?: string;
+  frame?: number;
+  /** What the footage in it measured without the titles over it: brightness, casts of blue and red in the dark, middle and bright parts, colourfulness. */
+  colors?: { tones: number[]; casts: [blue: number, red: number][]; colour: number };
+}
+
 export interface FontFile {
   /** Files with the same family name are the weights and slants of one font. */
   family: string;
@@ -240,6 +257,44 @@ export interface FaceTrack {
   samples: FaceBox[][];
   /** The parts that were looked at, in seconds of the file. Left out: all of it. */
   ranges?: { start: number; end: number }[];
+}
+
+/** Two beats of a piece of music around which it sounds alike: what follows one can follow the other. Seconds in the file. */
+export interface Repeat {
+  a: number;
+  /** Later than `a`, and exact enough that the beat goes on without a stumble. */
+  b: number;
+  /** How alike they sound: 1 is the same to every ear, below 0.7 the change can be heard. */
+  likeness: number;
+  /** How much of it is the very same sound, wave for wave, 0 to 1. A blend between two such places must not get louder in the middle. */
+  same: number;
+}
+
+export interface Repeats {
+  /** When the last sound has died away, and from when on it is so quiet that nobody misses the rest. Seconds in the file. */
+  end: number;
+  fades: number;
+  /** Beats in a bar, 3 or 4, and the beat where a bar begins for the first time, seconds in the file. */
+  bar: number;
+  one: number;
+  places: Repeat[];
+}
+
+/** How a voice was recorded. Levels are decibels next to the loudness of the recording, and -99 is nothing at all. */
+export interface VoiceSound {
+  /** The steady noise between the words: for every band of `NOISE_BANDS` how loud white noise as strong as this would be, dB of full scale. Empty when there was no moment without words. */
+  noise: number[];
+  /** Steps, wind and traffic, below any voice. */
+  rumble: number;
+  /** The tone of mains current, its pitch and how loud it is to an ear, when there is one. */
+  hum?: { hz: number; level: number };
+  /** How loud the S sounds get. */
+  sharp: number;
+  /** What the room still makes of a word a seventh of a second after it ended. */
+  room: number;
+  /** Quiet and loud words. */
+  quiet: number;
+  loud: number;
 }
 
 export interface Bin {
@@ -366,8 +421,17 @@ export interface Crop {
   bottom: number;
 }
 
+/** A point of a mask that was drawn by hand, as fractions of the mask's own box from its middle. The outline bends through a round one. */
+export interface MaskPoint {
+  x: number;
+  y: number;
+  round?: boolean;
+}
+
 export interface Mask {
-  shape: 'none' | 'rect' | 'ellipse' | 'linear';
+  shape: 'none' | 'rect' | 'ellipse' | 'linear' | 'path';
+  /** The outline of a "path", in order around it. */
+  path?: MaskPoint[];
   /** Centre and size as fractions of the clip's own box. */
   x: number;
   y: number;
@@ -379,6 +443,26 @@ export interface Mask {
   /** Corner rounding for rect, 0..1 */
   radius: number;
   invert: boolean;
+}
+
+/**
+ * A clip that is only seen through the layer on the track right above it, which is not shown by itself then. "shape": where that layer is; "around":
+ * everywhere but there; "bright" and "dark": by how light it is. Where nothing lies above, all of the clip shows.
+ */
+export type Inside = 'shape' | 'around' | 'bright' | 'dark';
+
+/** A place in the frame, as fractions from its centre, y down. */
+export interface FramePoint {
+  x: number;
+  y: number;
+}
+
+/** Something flat in the picture that a clip lies on, such as the screen of a phone. It takes the place of the frame: the clip is fitted into it and moves in it. */
+export interface Surface {
+  /** From the top left, clockwise, as somebody would see it who holds it upright. */
+  corners: FramePoint[];
+  /** Width for one unit of height, seen straight from the front. */
+  aspect: number;
 }
 
 export interface ChromaKey {
@@ -465,6 +549,8 @@ export interface Transition {
   align: 'center' | 'start' | 'end';
   ease: Ease;
   params: Record<string, number | string | boolean>;
+  /** Between two sounds: how much they are the same wave there, 0 to 1. Two equal waves at equal power would be too loud in the middle. */
+  same?: number;
 }
 
 /** What fills the canvas behind a clip that does not cover it. */
@@ -585,8 +671,13 @@ export interface CaptionContent {
   speaker?: string;
 }
 
+/** Marks drawn by hand, see drawn.ts. */
+export type DrawnShape =
+  | 'drawn-arrow' | 'curved-arrow' | 'looped-arrow' | 'circled' | 'boxed' | 'brackets' | 'underline' | 'double-underline' | 'squiggle'
+  | 'cross' | 'tick' | 'highlighter' | 'scribble' | 'sparks' | 'burst';
+
 export interface ShapeContent {
-  shape: 'rect' | 'ellipse' | 'triangle' | 'line' | 'arrow' | 'star' | 'progress';
+  shape: 'rect' | 'ellipse' | 'triangle' | 'line' | 'arrow' | 'star' | 'progress' | DrawnShape;
   /** Size as a fraction of canvas width / height. */
   width: number;
   height: number;
@@ -595,6 +686,14 @@ export interface ShapeContent {
   stroke: Stroke;
   /** Corner radius in reference pixels. */
   radius: number;
+  /** The rest is only for marks drawn by hand. Thickness of the line in reference pixels. */
+  thickness?: number;
+  /** How much of the drawing is done, 0 to 1. */
+  drawn?: number;
+  /** Another number is another try by the same hand: a slightly different line. */
+  hand?: number;
+  /** The line trembles, as in a film drawn picture by picture. */
+  alive?: boolean;
 }
 
 export type CardValue = string | number | boolean | null;
@@ -636,7 +735,16 @@ export interface ClipAudio {
   /** Pitch of the hum in Hz: 50 in most of the world, 60 in the Americas. */
   humHz?: number;
   deReverb?: number;
+  /** Less of the steady noise that was measured in the recording (`Asset.voice`), 0..1: 24 dB at 1. */
+  deNoise?: number;
+  /** Studio voice is on: what it set, what was there before, and the recording it listened to. */
+  studio?: { assetId: string; set: StudioSettings; before: StudioSettings };
+  /** The volume at which it only lies under a voice that speaks for it, as with an interpreter. What is said here counts again once it is turned up past that. */
+  under?: number;
 }
+
+/** Everything Studio voice sets. */
+export type StudioSettings = Required<Pick<ClipAudio, 'highpass' | 'deHum' | 'humHz' | 'deNoise' | 'deReverb' | 'deEss' | 'compress' | 'volume'>>;
 
 export interface Ducking {
   enabled: boolean;
@@ -690,6 +798,8 @@ export interface Clip {
   stroke: Stroke;
   shadow: Shadow;
   mask: Mask;
+  inside?: Inside;
+  surface?: Surface;
   key: ChromaKey;
   backdrop: Backdrop;
   color: ColorGrade;
@@ -724,6 +834,8 @@ export interface Clip {
    * play in the time of this clip, however long it turns out.
    */
   timed?: { seconds?: number };
+  /** Only on a voice that speaks for somebody else, as in a translated video. */
+  line?: SpokenLine;
   /** Story beat, used by variants and Creative QA. */
   beat?: BeatRole;
   /** The column of a table whose picture takes this one's place, see fill_table. */
@@ -735,6 +847,16 @@ export interface Clip {
   /** Who made it. The timeline marks AI work so a person can always see what was touched. */
   origin: 'human' | 'ai';
   note?: string;
+}
+
+/** A line that is said in place of the one somebody really said. See dub.ts. */
+export interface SpokenLine {
+  original: string;
+  /** What is said now. */
+  text: string;
+  speaker?: string;
+  /** How long the original took. */
+  seconds: number;
 }
 
 /** A see-through file, and what of another file is cut out in it. All times are seconds of that other file. */
@@ -866,10 +988,31 @@ export interface Sequence {
   posts?: Record<string, PostText>;
   /** The sequence this one was copied from. */
   madeFrom?: string;
+  /** What it was translated into, as a code such as "de". Left out, it is in the language it was made in. */
+  language?: string;
   /** What a row of a table put into this copy, by the name of the field in the original. */
   row?: Record<string, string>;
   /** What the people it was shown to said last, one entry for each of them. */
   verdicts?: Verdict[];
+  cover?: Cover;
+}
+
+/** The picture that stands for a video before somebody plays it. The export writes it beside the video. */
+export interface Cover {
+  /** Frame of the timeline. After an edit it is where that moment is then. */
+  at: number;
+  /** The moment is not in the video any more. `at` is where it was. */
+  gone?: true;
+  title?: CoverTitle;
+  /** With the texts and graphics that the video shows at that moment. */
+  words?: true;
+}
+
+/** Words that are only on the cover. The middle of the text as fractions from the middle of the frame, y down. */
+export interface CoverTitle {
+  text: TextContent;
+  x: number;
+  y: number;
 }
 
 /** Just enough of a clip to find a moment of it again. What is left out has its starting value. */
@@ -930,6 +1073,17 @@ export interface BrandKit {
   website: string;
   captionPreset: string;
   voiceId: string | null;
+  /** What somebody corrected or decided. In a project for a client most of it is kept with the client. See lessons.ts. */
+  learned?: Lesson[];
+}
+
+export interface Lesson {
+  id: string;
+  /** One sentence, such as "Never say cheap". */
+  text: string;
+  at: number;
+  /** It came with a file, and nobody here has agreed to it yet. */
+  unasked?: true;
 }
 
 export interface Audience {
@@ -981,6 +1135,13 @@ export interface AdAngle {
   origin: 'human' | 'ai';
 }
 
+export interface VoicePart {
+  assetId: string;
+  /** Seconds in the file. */
+  start: number;
+  end: number;
+}
+
 export interface AdHook {
   id: string;
   /** AdAngle id. */
@@ -1000,7 +1161,11 @@ export interface AdHook {
   sourceIn: number;
   /** Where the line ends in a shot in which it is spoken. */
   sourceOut?: number | null;
+  /** Where the next words begin in that shot. It never goes on until there. */
+  sourceNext?: number | null;
   voAssetId: string | null;
+  /** The part of the voice recording that says the line, when the recording holds more. It counts only for the file it names. */
+  voPart?: VoicePart | null;
   jobId: string | null;
   origin: 'human' | 'ai';
 }
@@ -1023,7 +1188,11 @@ export interface ScriptBeat {
   sourceIn: number;
   /** Where the line ends in a shot in which it is spoken. */
   sourceOut?: number | null;
+  /** Where the next words begin in that shot. It never goes on until there. */
+  sourceNext?: number | null;
   voAssetId: string | null;
+  /** The part of the voice recording that says the line, when the recording holds more. It counts only for the file it names. */
+  voPart?: VoicePart | null;
   jobId: string | null;
 }
 
@@ -1249,8 +1418,22 @@ export interface Project {
   paper?: PaperLine[];
   /** What was sent to people to watch, by the id of the page. */
   pages?: Record<string, SharedPage>;
+  /** Who did what, the newest last: see log.ts. */
+  log?: LogLine[];
   ad: AdWorkspace;
   clip: ClipWorkspace;
+}
+
+/** A step as it is remembered after the project was closed. It cannot be undone any more. */
+export interface LogLine {
+  /** When it was done, in milliseconds. */
+  at: number;
+  title: string;
+  actor: 'human' | 'ai';
+  /** Which AI: the copilot, or the name of another assistant. */
+  by?: string;
+  /** How many changes it was, when it was more than one. */
+  count?: number;
 }
 
 export interface ProjectSummary {
@@ -1262,4 +1445,8 @@ export interface ProjectSummary {
   assetCount: number;
   sequenceCount: number;
   posterUrl: string | null;
+  /** For whom it is made. Kept beside the project, not in it: see clients.ts. */
+  clientId?: string;
+  /** Put away: it is not in the list of projects any more. */
+  away?: boolean;
 }

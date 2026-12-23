@@ -31,7 +31,7 @@ const SHOWN_CHARGES = 200;
 
 const isUnfinished = ({ status }: Job): boolean => status === 'queued' || status === 'running';
 
-export const createAi: CreateAi = async ({ config, events, jobs, media }) => {
+export const createAi: CreateAi = async ({ config, events, jobs, media, clients }) => {
   const tempDir = join(config.dataDir, 'ai-temp');
   await mkdir(tempDir, { recursive: true });
   const ffmpeg = new Ffmpeg(config.ffmpeg, config.ffprobe);
@@ -96,8 +96,15 @@ export const createAi: CreateAi = async ({ config, events, jobs, media }) => {
   app.get('/ai/models', (c) => c.json(generator.models(z.enum(CAPABILITIES).optional().parse(c.req.query('capability')))));
   app.post('/ai/estimate', async (c) => c.json(await generator.estimate(await readBody(c, Question))));
   app.post('/ai/generate', async (c) => c.json(await generator.generate(await readBody(c, Request))));
-  app.get('/ai/voices', async (c) => c.json(await voices.list(c.req.query('provider') as ProviderId | undefined)));
-  app.post('/ai/voices', async (c) => c.json(await voices.clone(await readBody(c, CloneBody))));
+  app.get('/ai/voices', async (c) => {
+    const [all, projectId] = [await voices.list(c.req.query('provider') as ProviderId | undefined), c.req.query('project')];
+    return c.json(clients && projectId ? await clients.voicesFor(projectId, all) : all);
+  });
+  app.post('/ai/voices', async (c) => {
+    const body = await readBody(c, CloneBody);
+    const voice = await voices.clone(body);
+    return c.json(clients ? await clients.keepVoice(body.projectId, voice) : voice);
+  });
   app.get('/ai/avatars', async (c) => c.json(await voices.presenters()));
   app.get('/stock', async (c) => c.json(await stock.search(SearchQuery.parse(c.req.query()))));
   app.post('/projects/:id/assets/stock', async (c) => c.json(await stock.bringIn(c.req.param('id'), (await readBody(c, ImportBody)).item)));

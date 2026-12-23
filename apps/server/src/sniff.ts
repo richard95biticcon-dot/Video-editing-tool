@@ -1,6 +1,6 @@
 /** Tells what a file is from its first bytes. Names lie and extensions get lost, so they are never trusted. */
 import { parseSubtitles, type Cue } from '@cutroom/core';
-import { open, readFile, stat } from 'node:fs/promises';
+import { open, readFile, stat, type FileHandle } from 'node:fs/promises';
 import { ServerError } from './contracts';
 import type { Still } from './still';
 
@@ -15,10 +15,28 @@ export type Sniffed =
 
 const HEAD = 65_536;
 const MAX_TEXT = 40e6;
+/** Of the list of an archive. A drawing with many layers has some ten thousand parts. */
+const MAX_LIST = 8e6;
 
 const ascii = (bytes: Buffer, at: number, length: number): string => bytes.toString('latin1', at, at + length);
 const refuse = (message: string, hint?: string): ServerError => new ServerError('unsupported', message, hint, 415);
 
+const FIGMA = 'In Figma select the frame and use Export in the panel on the right: PNG at 2x for a picture, SVG for a logo.';
+const ILLUSTRATOR = 'In Illustrator choose File, Export, Export As: SVG for a logo, PNG with a transparent background for a picture, PSD to keep the layers.';
+
+/**
+ * Working files of drawing programs, which only those programs can open. Some call themselves a ZIP archive or a PDF, and are known by something
+ * only their program puts inside. A PSD keeps the most of them: its layers can be taken apart here.
+ */
+const DRAWINGS: [magic: string, inside: string, what: string, hint: string][] = [
+  ['PK\x03\x04', 'Document.archive', 'a Procreate file', 'In Procreate choose Actions, Share, PSD: its layers can be taken apart here. PNG gives the picture alone.'],
+  ['PK\x03\x04', 'canvas.fig', 'a Figma file', FIGMA],
+  ['fig-kiwi', '', 'a Figma file', FIGMA],
+  ['\0\xffKA', '', 'an Affinity file', 'In Affinity choose File, Export: PSD to keep the layers, PNG for the picture alone, SVG for a logo.'],
+  ['%PDF', 'Adobe Illustrator', 'an Illustrator file', ILLUSTRATOR],
+  ['%!PS', '', 'an Illustrator or EPS file', ILLUSTRATOR],
+  ['\xc5\xd0\xd3\xc6', '', 'an EPS file', ILLUSTRATOR],
+];
 const DOCUMENTS: [magic: string, what: string, hint: string][] = [
   ['%PDF', 'a PDF', 'Export the page you need as PNG or JPEG.'],
   ['PK\x03\x04', 'a ZIP archive or an office document', 'Unpack it and import the files inside.'],
@@ -32,12 +50,25 @@ const DOCUMENTS: [magic: string, what: string, hint: string][] = [
   ['IIU\0', 'a camera RAW photo', 'Export it as JPEG, PNG or TIFF first.'],
 ];
 
+async function read(file: FileHandle, from: number, length: number): Promise<Buffer> {
+  const { buffer, bytesRead } = await file.read(Buffer.alloc(length), 0, length, from);
+  return buffer.subarray(0, bytesRead);
+}
+
+/** The list at the end of a ZIP archive, with the names of everything inside. Nothing is unpacked. */
+async function contents(file: FileHandle): Promise<Buffer> {
+  const tail = await read(file, Math.max(0, (await file.stat()).size - HEAD), HEAD);
+  const end = tail.lastIndexOf('PK\x05\x06');
+  return end < 0 || end + 20 > tail.length ? tail : read(file, tail.readUInt32LE(end + 16), Math.min(tail.readUInt32LE(end + 12), MAX_LIST));
+}
+
 export async function sniff(path: string): Promise<Sniffed> {
   const file = await open(path, 'r');
   let bytes: Buffer;
   try {
-    const { buffer, bytesRead } = await file.read(Buffer.alloc(HEAD), 0, HEAD, 0);
-    bytes = buffer.subarray(0, bytesRead);
+    bytes = await read(file, 0, HEAD);
+    const inside = ascii(bytes, 0, 4) === 'PK\x03\x04' ? await contents(file) : bytes;
+    for (const [magic, name, what, hint] of DRAWINGS) if (ascii(bytes, 0, magic.length) === magic && inside.includes(name)) throw refuse(`This is ${what}, not a finished picture.`, hint);
   } finally {
     await file.close();
   }
@@ -62,10 +93,8 @@ function still(b: Buffer): Sniffed | null {
   const tag = ascii(b, 0, 4);
   if (tag === '\x89PNG') return b.includes('acTL') ? { type: 'media' } : make('png');
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return make('jpeg');
-  if (tag === 'RIFF' && ascii(b, 8, 4) === 'WEBP') {
-    if (ascii(b, 12, 4) === 'VP8X' && b[20]! & 2) throw refuse('Animated WebP pictures are not supported by ffmpeg.', 'Save it as GIF or MP4 and import that.');
-    return make('webp');
-  }
+  // One that moves is taken apart in webp.ts.
+  if (tag === 'RIFF' && ascii(b, 8, 4) === 'WEBP') return ascii(b, 12, 4) === 'VP8X' && b[20]! & 2 ? { type: 'media' } : make('webp');
   if (tag === 'II*\0' || tag === 'MM\0*') {
     if (ascii(b, 8, 2) === 'CR') throw refuse('This is a camera RAW photo, not media.', 'Export it as JPEG, PNG or TIFF first.');
     return make('tiff');

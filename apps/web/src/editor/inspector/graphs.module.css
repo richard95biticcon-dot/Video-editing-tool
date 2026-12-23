@@ -61,6 +61,21 @@
   color: var(--text-3);
 }
 
+/* A curve in a list of curves */
+.mini {
+  flex: none;
+  width: 44px;
+  height: 18px;
+  overflow: visible;
+  color: var(--text-2);
+}
+.mini > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
 /* Colour wheels */
 .wheels {
   display: grid;

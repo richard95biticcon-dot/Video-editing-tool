@@ -10,7 +10,7 @@ import { STEADY_ZOOM, fitSteady } from '../steady';
 import type { Clip } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
-import { at, clipIds } from './schemas';
+import { at, clipIds, grade } from './schemas';
 
 const share = z.number().min(0).max(1);
 const sighting = z.object({ t: z.number(), x: z.number(), y: z.number(), width: z.number().min(0), height: z.number().min(0), turn: z.number() });
@@ -20,7 +20,7 @@ const grow = z.number().min(0.5).max(4).default(ROOMY).describe('How much larger
 const PICTURES: ReadonlySet<Clip['kind']> = new Set(['video', 'image', 'sequence']);
 
 /** The size of what a clip shows, before it is fitted into the frame. */
-function naturalOf(ctx: CommandContext, clip: Clip): Size | null {
+export function naturalOf(ctx: CommandContext, clip: Clip): Size | null {
   if (clip.kind === 'sequence') return ctx.project.sequences[clip.sequenceId ?? ''] ?? null;
   const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
   return asset ? { width: asset.width, height: asset.height } : null;
@@ -41,34 +41,49 @@ function followed(ctx: CommandContext, clipId: string, found: readonly Run[]) {
 /** Nothing moves in a still picture, so a place in it needs no points in time. */
 const place = (clip: Clip, paths: readonly string[], path: Path): void => putKeys(clip, paths, clip.kind === 'image' ? { ...path, keys: paths.map(() => []) } : path);
 
+/** What can be changed in one place only. */
+export const correction = grade.pick({ exposure: true, contrast: true, highlights: true, shadows: true, temperature: true, tint: true, saturation: true });
+
+const going = {
+  clipId: z.string(), runs, grow, effectId: z.string().optional().describe('Goes on with this one: the new stretches replace what it did in those frames.'),
+  shape: z.enum(['oval', 'box']).optional(), softness: share.optional(),
+};
+
+/** Lets an effect that works on one place go along with what was found. */
+function goAlong(ctx: CommandContext, type: string, { clipId, runs: found, grow: by, effectId, ...look }: { clipId: string; runs: Run[]; grow: number; effectId?: string | undefined; [setting: string]: unknown }) {
+  const { clip, now, spots, span } = followed(ctx, clipId, found);
+  const before = effectId ? now.effects.find((e) => e.id === effectId) : undefined;
+  if (effectId && before?.type !== type) throw new CommandError('The effect that should go on is no longer there.', 'Follow it without going on from an earlier one.');
+  const id = effectId ?? ctx.newId('fx');
+  if (!before) clip.effects.push({ id, type, enabled: true, params: { ...defaultParams(type), ...sanitizeParams(type, look) } });
+  const paths = spotPaths(id);
+  const moments = spots.map((spot) => spot && [spot.x, spot.y, spot.width * by, spot.height * by, spot.turn]);
+  place(clip, paths, before ? addStretch(now, paths, moments) : keysFor(moments, TOLERANCE, SIZES));
+  return { clipId, effectId: id, ...span, points: clip.keyframes[paths[0]!]?.length ?? 0 };
+}
+
 export const seeingCommands = [
   command({
     name: 'hide_spot', title: 'Hide and follow', group: 'clip', ai: false,
     description: 'Blurs, pixelates or covers something and moves along with it.',
-    input: z.object({
-      clipId: z.string(), runs, grow,
-      effectId: z.string().optional().describe('Goes on with this one: the new stretches replace what it did in those frames.'),
-      style: z.enum(['blur', 'pixels', 'solid']).optional(), shape: z.enum(['oval', 'box']).optional(), strength: share.optional(), softness: share.optional(),
-    }),
-    run(ctx, { clipId, runs: found, grow: by, effectId, ...look }) {
-      const { clip, now, spots, span } = followed(ctx, clipId, found);
-      const before = effectId ? now.effects.find((e) => e.id === effectId) : undefined;
-      if (effectId && before?.type !== 'spot') throw new CommandError('The blur that should go on is no longer there.', 'Follow it without going on from an earlier one.');
-      const id = effectId ?? ctx.newId('fx');
-      if (!before) clip.effects.push({ id, type: 'spot', enabled: true, params: { ...defaultParams('spot'), ...sanitizeParams('spot', look) } });
-      const paths = spotPaths(id);
-      const moments = spots.map((spot) => spot && [spot.x, spot.y, spot.width * by, spot.height * by, spot.turn]);
-      place(clip, paths, before ? addStretch(now, paths, moments) : keysFor(moments, TOLERANCE, SIZES));
-      return { clipId, effectId: id, ...span, points: clip.keyframes[paths[0]!]?.length ?? 0 };
-    },
+    input: z.object({ ...going, style: z.enum(['blur', 'pixels', 'solid']).optional(), strength: share.optional() }),
+    run: (ctx, input) => goAlong(ctx, 'spot', input),
+  }),
+
+  command({
+    name: 'correct_spot', title: 'Correct and follow', group: 'clip', ai: false,
+    description: 'Changes light and colour in one place of the picture, or everywhere but there, and moves along with it.',
+    input: z.object({ ...going, outside: z.boolean().optional(), ...correction.shape }),
+    run: (ctx, input) => goAlong(ctx, 'local-color', input),
   }),
 
   command({
     name: 'follow_with_mask', title: 'Mask follows', group: 'clip', ai: false,
     description: 'Shows only what was followed, or everything but it.',
-    input: z.object({ clipId: z.string(), runs, grow, shape: z.enum(['rect', 'ellipse']).optional(), feather: share.optional(), invert: z.boolean().optional(), goOn: z.boolean().default(false).describe('Keeps the mask where it was in frames without a new place.') }),
+    input: z.object({ clipId: z.string(), runs, grow, shape: z.enum(['rect', 'ellipse', 'path']).optional().describe('"path" keeps the outline that was drawn.'), feather: share.optional(), invert: z.boolean().optional(), goOn: z.boolean().default(false).describe('Keeps the mask where it was in frames without a new place.') }),
     run(ctx, { clipId, runs: found, grow: by, shape, feather, invert, goOn }) {
       const { clip, now, track, spots, natural, span } = followed(ctx, clipId, found);
+      if (shape === 'path' && !now.mask.path) throw new CommandError('No outline was drawn on this clip yet.', 'Draw one first.');
       Object.assign(clip.mask, { shape: shape ?? (goOn && now.mask.shape !== 'none' ? now.mask.shape : 'ellipse'), ...(feather === undefined ? {} : { feather }), ...(invert === undefined ? {} : { invert }) });
       const moments = maskMoments(now, track, spots.map((s) => s && grown(s, by)), natural, ctx.seq, ctx.fps);
       const known = goOn && now.mask.shape !== 'none' ? momentsOf(now, MASK) : [];

@@ -14,24 +14,40 @@ export interface Spot {
   seconds: number;
   /** Only for things made of one clip. */
   trackId?: string;
+  /** At the end of the video, whatever `at` says. */
+  last?: true;
+  /** What is selected on the picture, for marks that go around something and stickers that go on it. The box as fractions of the frame, x and y from its centre. */
+  thing?: { clipId: string; words: boolean; box: { x: number; y: number; width: number; height: number } };
 }
 
 export interface Element {
   id: string;
   name: string;
   about: string;
+  /** Other names people look for. */
+  words?: string;
   /** Seconds it stays when no part of the timeline is marked. */
   seconds: number;
   /** Runs along with the whole video instead. */
   whole?: boolean;
+  /** Belongs at the end of the video, and goes there when it is clicked. */
+  last?: boolean;
   /** Moves with the sound of the video. */
   sound?: boolean;
   /** Pictures or videos to choose first. */
   pictures?: string[];
   /** How far along it looks most like itself, 0 to 1. */
   rest?: number;
+  /** Shown this much larger on its card, for things that are small on a frame. */
+  zoom?: number;
+  /** Its card is a page with words on it, for things that only make sense there. */
+  page?: boolean;
+  /** The colour of its card, for things that are hard to see on the usual one. */
+  ground?: string;
   /** Returns its clips, the lowest first. `pictures` are the chosen files, or clips of the timeline that show them. */
   build: (act: Act, spot: Spot, project: Project, pictures: string[]) => string[];
+  /** For things that have to look at a picture or make a sound first. Returns how it is built then. */
+  prepare?: () => Promise<Element['build']>;
 }
 
 /** What an element is made to fit: the brand, the product, and the shape of the video. */

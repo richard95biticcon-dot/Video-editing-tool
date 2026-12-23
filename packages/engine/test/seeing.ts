@@ -21,6 +21,7 @@ library.add('photo', photo(1280, 720), { kind: 'video', duration: 10, fps: 30 })
 library.add('tall', photo(1080, 1920));
 
 const spot = (params: Effect['params'] = {}): Effect => ({ id: 'fx', type: 'spot', enabled: true, params: { ...defaultParams('spot'), ...params } });
+const corrected = (params: Effect['params']): Effect => ({ id: 'fx', type: 'local-color', enabled: true, params: { ...defaultParams('local-color'), ...params } });
 const at = (fields: Partial<Clip['transform']>): Clip['transform'] => ({ ...defaultTransform(), ...fields });
 const film = (fields: Partial<Clip> = {}): Clip => clip('video', { assetId: 'dot', ...fields });
 
@@ -120,6 +121,52 @@ test('nothing is done for a place without a size', async () => {
   const plain = await draw(scene([film()], library.assets), library, 640, 360);
   const gone = await draw(scene([film({ effects: [spot({ width: 0 })] })], library.assets), library, 640, 360);
   near(gone.largest(plain), 0, 0, 'difference');
+});
+
+test('one place is corrected as a whole clip would be, and the rest stays as it was', async () => {
+  const change = { exposure: 0.9, contrast: 0.2, highlights: -0.3, shadows: 0.4, temperature: 0.5, tint: -0.2, saturation: 0.3 };
+  const place = { x: 0.4, y: 0.45, width: 0.2, height: 0.3, turn: 20 };
+  const cells: { name: string; image: OffscreenCanvas }[] = [];
+  for (const way of WAYS.slice(0, 5)) {
+    const show = (more: Partial<Clip> = {}) => draw(scene([film({ assetId: 'photo', ...way, ...more })], library.assets), library, 960, 540);
+    // A turned clip with an effect is sampled once more, so both are drawn with one: far beside the picture, and larger than it.
+    const [plain, whole] = [await show({ effects: [corrected({ ...change, x: -0.5, width: 0.01, height: 0.01 })] }), await show({ effects: [corrected({ ...change, width: 2, height: 2, shape: 'box' })] })];
+    if (!way.transform?.rotation) near((await show({ color: { ...neutralGrade(), ...change } })).largest(whole), 0, 2, 'the same as the settings of the clip');
+    const s = scene([film({ assetId: 'photo', ...way })], library.assets);
+    const map = pictureOnCanvas(makeLayer(s.seq.tracks[0]!.clips[0]!, s.seq.tracks[0]!, 0, 30), { width: 1280, height: 720 }, { width: 960, height: 540 });
+    const box = spotOnCanvas(map, place);
+    const angle = (box.rotation * Math.PI) / 180;
+    for (const shape of ['oval', 'box']) {
+      for (const outside of [false, true]) {
+        const drawn = await show({ effects: [corrected({ ...place, ...change, shape, outside, softness: 0 })] });
+        let [inside, beside] = [0, 0];
+        for (let y = 0; y < 540; y++) {
+          for (let x = 0; x < 960; x++) {
+            const [dx, dy] = [x + 0.5 - box.cx, y + 0.5 - box.cy];
+            const [u, v] = [(dx * Math.cos(angle) + dy * Math.sin(angle)) / (box.width / 2), (dy * Math.cos(angle) - dx * Math.sin(angle)) / (box.height / 2)];
+            const far = shape === 'oval' ? Math.hypot(u, v) : Math.max(Math.abs(u), Math.abs(v));
+            if (far > 0.96 && far < 1.06) continue;
+            const like = (far < 1) === outside ? plain : whole;
+            const off = Math.max(...drawn.at(x, y).map((c, i) => Math.abs(c - like.at(x, y)[i]!)));
+            if (far < 1) inside = Math.max(inside, off);
+            else beside = Math.max(beside, off);
+          }
+        }
+        const name = `${shape}${outside ? ', all but it' : ''} of ${JSON.stringify(way)}`;
+        assert(inside <= 2 && beside <= 2, `${name}: off by ${inside} inside and ${beside} beside it`);
+        cells.push({ name, image: (await show({ effects: [corrected({ ...place, ...change, shape, outside })] })).canvas() });
+      }
+    }
+  }
+  await shot('f-places.png', contactSheet(cells, 4, 480));
+});
+
+test('a correction that has lost its place leaves nothing out, and one without a change is not drawn', async () => {
+  const show = (more: Partial<Clip> = {}) => draw(scene([film({ assetId: 'photo', ...more })], library.assets), library, 640, 360);
+  const [plain, whole] = [await show(), await show({ color: { ...neutralGrade(), exposure: -1 } })];
+  near((await show({ effects: [corrected({})] })).largest(plain), 0, 0, 'without a change');
+  near((await show({ effects: [corrected({ exposure: -1, width: 0 })] })).largest(plain), 0, 0, 'nowhere');
+  near((await show({ effects: [corrected({ exposure: -1, width: 0, height: 0, outside: true })] })).largest(whole), 0, 2, 'everywhere but nowhere');
 });
 
 // Every colour there is, coarsely: 16 shades of red across, 16 of green down, 16 of blue in squares.

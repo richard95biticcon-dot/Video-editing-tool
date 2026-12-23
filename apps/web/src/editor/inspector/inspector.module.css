@@ -86,6 +86,8 @@
   border: 0;
   margin-right: -12px;
   margin-left: -6px;
+  /* The bar of its section stays on top while one scrolls. */
+  scroll-margin-top: 32px;
 }
 .group > .bar {
   position: static;
@@ -358,6 +360,9 @@
 .write > small {
   color: var(--text-3);
   text-wrap: pretty;
+}
+.write > small[data-trouble] {
+  color: var(--warn);
 }
 .short {
   display: flex;

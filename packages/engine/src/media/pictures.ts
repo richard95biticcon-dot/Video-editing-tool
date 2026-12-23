@@ -1,5 +1,5 @@
 /** Hands out the picture of every clip at every moment: decoded video frames, stills and lookup tables. */
-import { decodePeaks, type Asset, type Clip, type MediaNeed, type Peaks, type Project } from '@cutroom/core';
+import { decodePeaks, momentIn, type Asset, type Clip, type MediaNeed, type Peaks, type Project } from '@cutroom/core';
 import type { Lut, MediaUrl, Picture, PictureSource } from '../contract';
 import type { EncodedPacket } from 'mediabunny';
 import { describeProblem, MediaError, PieceCache } from './range';
@@ -195,7 +195,7 @@ export class Pictures implements PictureSource {
         copies.set(need.clipId, copy + 1);
         const key = `${need.clipId}/${copy}`;
         const entry = wanted.get(key) ?? { asset, clipId: need.clipId, times: [], urgent: index === 0 };
-        entry.times.push(need.time);
+        entry.times.push(momentIn(asset, need.time));
         wanted.set(key, entry);
       }
     });
@@ -288,7 +288,7 @@ export class Pictures implements PictureSource {
       return still ? { key: `${asset.id} ${this.url(asset)}`, source: still, width: asset.width || still.width, height: asset.height || still.height, rotation: 0, premultiplied: true } : null;
     }
     for (const feed of this.feeds.values()) {
-      const picture = feed.clipId === clipId ? feed.picture(asset, time, loose) : null;
+      const picture = feed.clipId === clipId ? feed.picture(asset, momentIn(asset, time), loose) : null;
       if (picture) return picture;
     }
     return null;

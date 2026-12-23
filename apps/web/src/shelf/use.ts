@@ -70,8 +70,9 @@ export function wearEffects(act: Act, clipIds: string[], effects: SavedEffect[])
 export const putPiece = (act: Act, { from, sequences }: SavedPiece, { at, mode = 'place' }: Place): string[] => act('add_piece', { from, sequences, at, mode }).newClipIds;
 
 /** Its logo and fonts have to be in the project. */
-export function wearBrand(act: Act, { name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId }: BrandKit): void {
+export function wearBrand(act: Act, { name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId, learned = [] }: BrandKit): void {
   act('set_brand', clone({ name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId }));
+  act('set_learned', { learned: clone(learned) });
 }
 
 /** Every field, so that nothing of another product is left in between. Its pictures have to be in the project. */

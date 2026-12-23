@@ -1,4 +1,6 @@
 /** How well something fits what was typed. A few letters are enough, in any order, and so are the words other editors use. */
+import { plain } from '@cutroom/core';
+
 export interface Findable {
   id: string;
   label: string;
@@ -11,8 +13,6 @@ export interface Findable {
   blocked?: string | undefined;
 }
 
-/** Without capitals, accents and quotation marks: "Café" is found by "cafe". */
-const plain = (text: string): string => text.toLowerCase().normalize('NFD').replace(/[\p{M}’'"“”]/gu, '');
 const split = (text: string): string[] => plain(text).split(/[^\p{L}\p{N}%:+]+/u).filter(Boolean);
 
 interface Reading {

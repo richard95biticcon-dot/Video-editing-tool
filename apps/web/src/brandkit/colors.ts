@@ -2,7 +2,7 @@
 import type { Asset } from '@cutroom/core';
 import { mediaUrl } from '../lib/api';
 
-interface Pixels {
+export interface Pixels {
   data: Uint8ClampedArray;
   width: number;
   height: number;
@@ -110,7 +110,9 @@ export function brandPalette(found: string[], current: string[]): string[] {
 }
 
 /** Draws the logo small and reads its colours. Nothing leaves this computer. */
-export async function readLogoColors(asset: Asset): Promise<string[]> {
+export const readLogoColors = async (asset: Asset): Promise<string[]> => mainColors(await logoPixels(asset));
+
+export async function logoPixels(asset: Asset): Promise<Pixels> {
   const url = mediaUrl(asset, 'original') ?? mediaUrl(asset, 'proxy') ?? mediaUrl(asset, 'poster');
   if (!url) throw new Error('The logo is still being read. Try again in a moment.');
   const image = new Image();
@@ -126,5 +128,5 @@ export async function readLogoColors(asset: Asset): Promise<string[]> {
   const [width, height] = [Math.max(2, Math.round(w * scale)), Math.max(2, Math.round(h * scale))];
   const canvas = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true })!;
   canvas.drawImage(image, 0, 0, width, height);
-  return mainColors({ data: canvas.getImageData(0, 0, width, height).data, width, height });
+  return { data: canvas.getImageData(0, 0, width, height).data, width, height };
 }

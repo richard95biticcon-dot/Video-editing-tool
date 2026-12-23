@@ -4,6 +4,7 @@ import { BetaMessageStream } from '@anthropic-ai/sdk/lib/BetaMessageStream';
 import type { BetaContentBlockParam, BetaMessage, BetaRawMessageStreamEvent, MessageCreateParamsBase } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 import { CLAUDE_MODELS } from '@cutroom/core';
 import type { z } from 'zod';
+import { houseRules } from '../brandkit/lessons';
 import { ApiFailure, request, toFailure } from '../lib/api';
 import { useApp } from '../state/app';
 import { useProjectStore } from '../state/project';
@@ -111,11 +112,13 @@ export interface Ask<T> {
 /** One question whose answer is data in the given shape. */
 export async function ask<T>({ purpose, system, prompt, schema, effort = 'medium', signal, onItems }: Ask<T>): Promise<T> {
   const { schema: shape } = betaZodOutputFormat(schema as never);
+  const rules = houseRules();
+  const content = rules ? [{ type: 'text' as const, text: rules }, ...(typeof prompt === 'string' ? [{ type: 'text' as const, text: prompt }] : prompt)] : prompt;
   let seen = 0;
   for (let attempt = 1; ; attempt++) {
     const message = await streamClaude({
       system: [{ type: 'text', text: WRITING_RULES }, { type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
-      messages: [{ role: 'user', content: prompt }],
+      messages: [{ role: 'user', content }],
       thinking: { type: 'adaptive' },
       output_config: { effort, format: { type: 'json_schema', schema: shape as Record<string, unknown> } },
     }, {

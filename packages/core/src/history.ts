@@ -4,12 +4,23 @@
  */
 import { applyPatches, type Patch } from 'immer';
 import type { Actor, CommandResult } from './commands';
-import type { Project } from './types';
+import { logOf } from './log';
+import type { LogLine, Project } from './types';
+
+/** One edit as it was made: with what it was given, what it answered, and the project it was made on. */
+export interface Made {
+  name: string;
+  input: unknown;
+  output: unknown;
+  before: Project;
+}
 
 export interface HistoryEntry {
   id: number;
   title: string;
   actor: Actor;
+  /** Which AI: the copilot, or the name of another assistant. */
+  by?: string;
   at: number;
   /** Set for AI turns; entries sharing one were made by the same request. */
   group?: string;
@@ -18,28 +29,45 @@ export interface HistoryEntry {
   patches: Patch[];
   inverse: Patch[];
   coalesce?: string;
+  /** The edits themselves, so that they can be done again elsewhere: see again.ts. */
+  made?: Made[];
 }
 
 export interface History {
   past: HistoryEntry[];
   future: HistoryEntry[];
   nextId: number;
+  /** What was done and cannot be undone any more: before the project was opened, or too many steps ago. */
+  before?: LogLine[];
 }
 
-export const emptyHistory = (): History => ({ past: [], future: [], nextId: 1 });
+export const emptyHistory = (before: LogLine[] = []): History => ({ past: [], future: [], nextId: 1, ...(before.length ? { before } : {}) });
 
 export interface RecordOptions {
   actor: Actor;
+  by?: string;
   now: number;
   /** Folds everything with the same group into one entry, as long as nothing else was edited in between. */
   group?: string;
   groupTitle?: string;
   /** Folds rapid repeats of the same gesture, such as dragging one slider, into one entry. */
   coalesce?: string;
+  made?: readonly Made[];
 }
 
 /** Going to another step of a studio is navigation: undo takes back edits, it does not walk through pages. */
 const isEdit = ({ path }: Patch): boolean => path[0] !== 'updatedAt' && !((path[0] === 'clip' || path[0] === 'ad') && path[1] === 'step');
+
+/** One gesture is one edit: setting the same thing again makes the time before pointless, and small moves add up. */
+function together(before: readonly Made[] = [], next: readonly Made[] = []): Made[] {
+  const [last, one] = [before.at(-1), next[0]];
+  if (!last || !one || next.length > 1 || last.name !== one.name) return [...before, ...next];
+  const [was, is] = [last, one].map((m) => (m.input ?? {}) as Record<string, unknown>) as [Record<string, unknown>, Record<string, unknown>];
+  const alike = Object.keys({ ...was, ...is }).every((key) => (key in was && key in is) && (!/^clipIds?$/.test(key) || JSON.stringify(was[key]) === JSON.stringify(is[key])));
+  if (!alike || !(last.name.startsWith('set_') || 'by' in is)) return [...before, ...next];
+  const input = typeof is.by === 'number' && typeof was.by === 'number' ? { ...is, by: was.by + is.by } : is;
+  return [...before.slice(0, -1), { ...one, input, before: last.before }];
+}
 
 const LIMIT = 300;
 const COALESCE_MS = 900;
@@ -55,14 +83,17 @@ export function record(history: History, result: Pick<CommandResult, 'patches' |
       patches: [...last.patches, ...result.patches],
       // The newest change has to be undone first.
       inverse: [...result.inverse, ...last.inverse],
+      ...(last.made || options.made ? { made: sameGesture ? together(last.made, options.made) : [...(last.made ?? []), ...(options.made ?? [])] } : {}),
     };
     return { ...history, past: [...history.past.slice(0, -1), merged], future: [] };
   }
   const entry: HistoryEntry = {
     id: history.nextId, title: options.groupTitle ?? result.title, actor: options.actor, at: options.now, count: 1, patches: result.patches, inverse: result.inverse,
-    ...(options.group ? { group: options.group } : {}), ...(options.coalesce ? { coalesce: options.coalesce } : {}),
+    ...(options.by ? { by: options.by } : {}), ...(options.group ? { group: options.group } : {}), ...(options.coalesce ? { coalesce: options.coalesce } : {}), ...(options.made ? { made: [...options.made] } : {}),
   };
-  return { past: [...history.past, entry].slice(-LIMIT), future: [], nextId: history.nextId + 1 };
+  const past = [...history.past, entry];
+  const gone = past.slice(0, -LIMIT);
+  return { ...history, past: past.slice(-LIMIT), future: [], nextId: history.nextId + 1, ...(gone.length ? { before: logOf({ ...history, past: gone }) } : {}) };
 }
 
 /** Ends the current gesture, so the next edit starts a new entry even if it follows at once. */

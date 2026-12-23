@@ -1,5 +1,5 @@
 /** The lines a section is made of: a name, a control for one property of the selected clips, and its keyframe buttons. */
-import { exactFps, makeClip, type Clip } from '@cutroom/core';
+import { defaultParams, exactFps, makeClip, type Clip } from '@cutroom/core';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
 import { FontSelect } from '../../kit';
@@ -18,6 +18,8 @@ const newClips = new Map<Clip['kind'], Clip>();
 
 /** What a property is on a clip that nobody has changed. */
 function untouched(clip: Clip, path: string): Value | undefined {
+  const [part, id, key] = path.split('.');
+  if (part === 'effects') return defaultParams(clip.effects.find((e) => e.id === id)?.type ?? '')[key!];
   if (!newClips.has(clip.kind)) newClips.set(clip.kind, makeClip(clip.kind, { id: '', start: 0, duration: 1 }));
   return readAny(newClips.get(clip.kind)!, path);
 }

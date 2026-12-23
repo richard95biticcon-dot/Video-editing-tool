@@ -1,5 +1,5 @@
 /** Filming the lines of an ad. Every take that is kept goes onto the card whose words it says, with its own sound. */
-import { speakingSeconds, type Asset } from '@cutroom/core';
+import { isSpokenInShot, speakingSeconds, type Asset } from '@cutroom/core';
 import { ensureTranscripts } from '../../../ai/actions';
 import { onlyQuiet, openRecorder, spokenPart, type Kept } from '../../../record';
 import { showError, toast } from '../../../state/app';
@@ -9,7 +9,7 @@ import { getAd, oneStep } from '../state';
 import { findCard, setCard, type Card } from './card';
 
 /** The line is spoken in the shot itself. */
-export const isFilmed = ({ assetId, voAssetId }: Pick<Card, 'assetId' | 'voAssetId'>): boolean => assetId !== null && assetId === voAssetId;
+export const isFilmed = isSpokenInShot;
 
 /** The captions come from the words in the recordings. */
 const writeDown = (assetIds: string[]): void => { if (assetIds.length) void ensureTranscripts(assetIds).catch(showError); };

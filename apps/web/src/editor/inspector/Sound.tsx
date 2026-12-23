@@ -1,28 +1,28 @@
 /** The sound of clips and of the track they are on. */
-import { exactFps, findClip, type Clip, type Track } from '@cutroom/core';
+import { VOICE_LEVEL, exactFps, findClip, studioFindings, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
 import { Gauge, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useApp } from '../../state/app';
-import { liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
+import { getSequence, liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
 import { Button, IconButton } from '../../ui';
 import { useProperty } from '../properties';
+import { hear, useHearing } from '../studioVoice';
 import { assetOf } from './clips';
 import { Actions, ChoiceRow, PairRow, SliderRow, ToggleRow, plain, resettable, useSource } from './fields';
 import css from './graphs.module.css';
 import { EQ_BANDS, clamp, curvePath, hzToX, toneResponse, xToHz, type Point } from './maths';
+import { MusicFitGroup } from './MusicFit';
 import { Plot } from './Plot';
 import { Group, Part, Section, openSection } from './section';
+import { StudioVoice } from './StudioVoice';
 
 const TONE = ['audio.eqLow', 'audio.eqMid', 'audio.eqHigh'];
-const REPAIR = ['audio.deEss', 'audio.highpass', 'audio.deHum', 'audio.humHz', 'audio.deReverb'];
-const PATHS = ['audio.volume', 'audio.pan', 'audio.channels', 'audio.muted', 'audio.fadeIn', 'audio.fadeOut', 'audio.compress', ...TONE, ...REPAIR];
+const REPAIR = ['audio.deNoise', 'audio.deEss', 'audio.highpass', 'audio.deHum', 'audio.humHz', 'audio.deReverb'];
+const PATHS = ['audio.studio', 'audio.volume', 'audio.pan', 'audio.channels', 'audio.muted', 'audio.fadeIn', 'audio.fadeOut', 'audio.compress', ...TONE, ...REPAIR];
 
 const CHANNELS = [
   { value: 'stereo' as const, label: 'Stereo' }, { value: 'left' as const, label: 'Left', title: 'The left side in both ears' },
   { value: 'right' as const, label: 'Right', title: 'The right side in both ears' }, { value: 'mono' as const, label: 'Mono', title: 'Both sides mixed' },
 ];
-
-/** What a recording of a voice should measure, in LUFS, so clips from different places sound equally loud. */
-const VOICE_LEVEL = -16;
 
 const signed = (db: number): string => `${db > 0 ? '+' : ''}${Math.round(db * 10) / 10} dB`;
 
@@ -30,16 +30,22 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
   const ids = clips.map((c) => c.id);
   const muted = useProperty<boolean>(clips, 'audio.muted');
   const volume = useProperty(clips, 'audio.volume');
+  const studio = clips.filter((c) => c.audio.studio).map((c) => c.id);
   const flip = () => {
     muted.set(!muted.value);
     muted.done();
   };
+  const summary = [studio.length === clips.length && 'Studio voice', !!volume.value && signed(volume.value)].filter(Boolean).join(', ');
   return (
     <Section
-      id="sound" title="Sound" words="audio volume" open={open} summary={muted.value ? 'Muted' : volume.value === null || volume.value === 0 ? undefined : signed(volume.value)} {...resettable('Sound', clips, PATHS)}
-      onReset={() => runEdits('Reset sound', [{ name: 'set_audio', input: { clipIds: ids, volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0, deEss: 0, deHum: 0, humHz: 50, deReverb: 0 } }])}
+      id="sound" title="Sound" words="audio volume" open={open} summary={muted.value ? 'Muted' : summary || undefined} {...resettable('Sound', clips, PATHS)}
+      onReset={() => runEdits('Reset sound', [
+        ...(studio.length ? [{ name: 'studio_voice', input: { clipIds: studio, on: false } } satisfies Edit] : []),
+        { name: 'set_audio', input: { clipIds: ids, volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0, deNoise: 0, deEss: 0, deHum: 0, humHz: 50, deReverb: 0 } },
+      ])}
       aside={<IconButton size="sm" label={muted.value ? 'Unmute' : 'Mute'} icon={muted.value ? <VolumeX size={13} /> : <Volume2 size={13} />} on={!!muted.value} onClick={flip} />}
     >
+      <StudioVoice clips={clips} />
       <SliderRow clips={clips} path="audio.volume" label="Volume" words="level gain loud db" min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" />
       <SliderRow clips={clips} path="audio.pan" label="Pan" words="left right balance" title="Left is negative, right is positive" min={-1} max={1} scale={100} />
       <Fades clips={clips} />
@@ -47,6 +53,7 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
       <SliderRow clips={clips} path="audio.compress" label="Even out" words="compressor compress voice dynamics" title="Compressor: brings quiet and loud words closer together. 40 to 60% suits a phone recording." min={0} max={1} scale={100} unit="%" />
       <Leveller clips={clips} />
       {clips.length === 1 && <CleanVoice clip={clips[0]!} />}
+      <MusicFitGroup clips={clips} />
       <Group id="sound.repair" title="Repair" words="voice fix noise clean" about="Common faults of a recording, each with its own amount. Works on this computer, without a key." {...resettable('Repair', clips, REPAIR)}><Repair clips={clips} /></Group>
       <Group id="sound.tone" title="Equaliser" words="eq bass treble tone" {...resettable('Equaliser', clips, TONE)}><Tone clips={clips} /></Group>
       <TrackGroup clips={clips} />
@@ -137,6 +144,7 @@ function Repair({ clips }: { clips: Clip[] }) {
   const mains = plain<'50' | '60'>(pitch.value === null ? null : pitch.value > 55 ? '60' : '50', (hz) => pitch.set(Number(hz)), pitch.done);
   return (
     <>
+      <Noise clips={clips} />
       <SliderRow clips={clips} path="audio.deEss" label="S sounds" words="de-ess deess sibilance sharp" title="Softens sharp S sounds, and leaves everything between them alone. 30 to 60% is enough for most voices." min={0} max={1} scale={100} unit="%" />
       <SliderRow clips={clips} path="audio.highpass" label="Rumble" words="high-pass highpass low cut wind traffic" title="High-pass: takes away everything below this pitch. 80 to 100 Hz frees a voice from rumble." min={0} max={400} limits={[0, 1000]} step={5} unit="Hz" />
       <SliderRow clips={clips} path="audio.deHum" label="Hum" words="de-hum buzz mains electricity 50 60 hz" title="Takes out the steady tone that mains current leaves in a recording, with everything above it" min={0} max={1} scale={100} unit="%" />
@@ -148,6 +156,40 @@ function Repair({ clips }: { clips: Clip[] }) {
     </>
   );
 }
+
+/** A noise has to be known before it can be taken out, so somebody listens to the recording the first time. */
+function Noise({ clips }: { clips: Clip[] }) {
+  const assets = useProject((p) => p.assets);
+  const ids = clips.map((c) => c.id);
+  /** The recordings whose noise is to go, as things are now. */
+  const wanted = (seq: Sequence) => [...new Set(ids.flatMap((id) => {
+    const { audio, assetId = '' } = findClip(seq, id)?.clip ?? {};
+    return audio?.deNoise && assets[assetId]?.hasAudio ? [assets[assetId]] : [];
+  }))];
+  const files = wanted(useSequence((s) => s));
+  const busy = useHearing((s) => files.some(({ id }) => s[id]));
+  const amount = useProperty(clips, 'audio.deNoise');
+  const done = () => {
+    amount.done();
+    void hear(wanted(getSequence()));
+  };
+  const why = files.map(noNoise).find(Boolean);
+  return (
+    <>
+      <SliderRow
+        clips={clips} path="audio.deNoise" property={{ ...amount, done }} label="Noise" words="de-noise denoise hiss fan air conditioning wind background steady"
+        title="Less of a steady noise such as hiss, a fan or traffic far away: 10 dB at 40%, 17 dB at 70%. Listens to the recording first. People talking or music behind the voice stay; for those, use Clean up this voice." min={0} max={1} scale={100} unit="%"
+      />
+      {busy ? <Part><p className={css.hint} role="status">Listening to the recording, to learn its noise.</p></Part>
+        : files.some((a) => !a.voice) ? <Part><Actions className={css.level}><span>Its noise is not known yet.</span><Button size="sm" onClick={() => void hear(files)}>Listen to it</Button></Actions></Part>
+          : why && <Part><p className={css.hint}>{why}</p></Part>}
+    </>
+  );
+}
+
+/** Why nothing is heard of taking the noise out. */
+const noNoise = ({ name, voice, loudness = 0 }: Asset): string | undefined =>
+  voice && (!voice.noise.length ? `Nobody pauses in "${name}", so its noise cannot be told from the voice.` : studioFindings(voice, loudness).deNoise === 'none' ? `There is next to no steady noise in "${name}".` : undefined);
 
 function TrackGroup({ clips }: { clips: Clip[] }) {
   const track = useSequence((seq): Track | null => {

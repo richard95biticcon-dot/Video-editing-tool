@@ -2,6 +2,7 @@
  * The shelf: what a person has set up once and wants to have in the next project as well. Here is what such a thing consists of and how it
  * is taken out of a project. Where it is kept is up to the server (api.ts); putting it to use goes through the ordinary edits.
  */
+import type { SavedMacro } from './again';
 import { cardPictures } from './cards';
 import { neutralGrade } from './defaults';
 import { forgetRemarks } from './notes';
@@ -59,6 +60,8 @@ export interface ShelfContents {
   piece: SavedPiece;
   brand: BrandKit;
   product: Product;
+  /** Several edits, for any clip. */
+  macro: SavedMacro;
   template: Project;
 }
 
@@ -109,7 +112,7 @@ function nestedIn(project: Project, seq: Sequence, found: Record<string, Sequenc
 /** Takes clips, and what is linked or grouped with them, out of a sequence as a piece that can stand on its own. Null when there are none. */
 export function pieceOf(project: Project, seq: Sequence, clipIds: Iterable<string>): SavedPiece | null {
   const chosen = withPartners(seq, clipIds);
-  const { variant: _variant, posts: _posts, placement: _placement, madeFrom: _madeFrom, row: _row, closedUp: _closedUp, ...rest } = seq;
+  const { variant: _variant, posts: _posts, placement: _placement, madeFrom: _madeFrom, row: _row, closedUp: _closedUp, cover: _cover, ...rest } = seq;
   const from = clone<Sequence>({ ...rest, markers: [], inPoint: null, outPoint: null, tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => chosen.has(c.id)) })).filter((t) => t.clips.length) });
   if (!from.tracks.length) return null;
   const sequences = nestedIn(project, from);
@@ -169,6 +172,7 @@ export function templateOf(project: Project, keeps: (asset: Asset) => boolean): 
     return clip.kind !== 'audio' || has(clip.assetId);
   };
   delete copy.pages;
+  delete copy.log;
   for (const seq of Object.values(copy.sequences)) {
     forgetRemarks(seq);
     for (const track of seq.tracks) track.clips = track.clips.filter(stays);

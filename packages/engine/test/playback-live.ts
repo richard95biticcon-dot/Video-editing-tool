@@ -1,4 +1,4 @@
-import type { Clip, Project } from '@cutroom/core';
+import { NOISE_BANDS, type Clip, type Project } from '@cutroom/core';
 import type { PlayerState } from '../src/contract';
 import { renderMix } from '../src/audio/render';
 import { createPlayer } from '../src/player';
@@ -456,7 +456,7 @@ test('edits during playback show at once and do not stop it', async () => {
 
 /** Plays from a frame on and compares what comes out of the loudspeakers with the finished mix. */
 const soundsLikeTheExport = (from: number, settings: Partial<Clip['audio']>) => async (): Promise<void> => {
-  const voice = soundAsset('voice.wav', 14, { loudness: -17.3 });
+  const voice = soundAsset('voice.wav', 14, { loudness: -17.3, voice: { noise: NOISE_BANDS.map(() => -55), rumble: -99, sharp: -9, room: -99, quiet: -5, loud: 1 } });
   const music = soundAsset('music.wav', 40, { loudness: -18.4 });
   const { project, seq } = edit([voice, music], [
     audioTrack([loud(clip(voice, 0, 300), { ...settings, volume: -6 })], { role: 'voice' }),
@@ -486,7 +486,7 @@ const soundsLikeTheExport = (from: number, settings: Partial<Clip['audio']>) => 
 };
 
 test('what is heard while editing is what gets exported', soundsLikeTheExport(0, { eqLow: 3, highpass: 80, compress: 0.5 }));
-test('a repaired voice is heard as it gets exported, from the middle of a clip on too', soundsLikeTheExport(100, { deEss: 0.6, deHum: 0.8, humHz: 60, deReverb: 0.6 }));
+test('a repaired voice is heard as it gets exported, from the middle of a clip on too', soundsLikeTheExport(100, { deEss: 0.6, deHum: 0.8, humHz: 60, deReverb: 0.6, deNoise: 0.6 }));
 
 test('a hidden tab plays on and ends by itself', async () => {
   const native = globalThis.requestAnimationFrame;

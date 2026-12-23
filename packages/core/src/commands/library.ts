@@ -44,11 +44,12 @@ export const libraryCommands = [
 
   command({
     name: 'set_asset', title: 'Edit media details', group: 'library',
-    description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, a colour, its bin, where it came from and what it may be used for, or whether it shows an AI-made person. Good labels are what lets the ad builder pick the right shot.',
+    description: 'Labels media: name, what it is for (role), tags, a description of what it shows, favourite, a colour, its bin, where it came from and what it may be used for, whether it shows an AI-made person, or whether a picture is kept as a reference still. Good labels are what lets the ad builder pick the right shot.',
     input: z.object({ assetIds: z.array(z.string()).min(1), name: z.string().min(1).max(300).optional(), role: role.nullable().optional(), tags: z.array(z.string().max(60)).max(40).optional(), addTags: z.array(z.string().max(60)).max(40).optional(), description: z.string().max(4000).optional(), favorite: z.boolean().optional(), label: z.enum(LABEL_COLORS).nullable().optional().describe('A colour to sort by. The person decides what it stands for.'), binId: z.string().nullable().optional(),
       rights: z.object({ source: z.string().max(300), author: z.string().max(300).optional(), url: z.string().max(2000).optional(), license: z.string().max(300).optional(), limits: z.string().max(500).optional(), expires: z.iso.date().optional() }).nullable().optional(),
       syntheticPerson: z.boolean().optional().describe('True when it shows an AI-made person. Ads with one may have to say so.'),
       filmedFor: z.string().nullable().optional().describe('Id of the hook or beat this is a take of. The person can switch between the takes on its card.'),
+      still: z.boolean().optional().describe('Keeps a picture among the reference stills, which the person lays over the preview to compare shots with. false takes it out again; it stays in the library.'),
       inset: inset.nullable().optional().describe('For a recording of a screen, a stream or a call with a small camera picture in it: where that picture is, without its border, as fractions of width and height from the top left. camera_and_screen and the clip layout "screen" use it.') }),
     run(ctx, input) {
       if (input.binId && !ctx.project.bins[input.binId]) throw new CommandError(`No bin "${input.binId}".`, `Bins: ${Object.values(ctx.project.bins).map((b) => `${b.id} (${b.name})`).join(', ') || 'none yet; use create_bin'}.`);
@@ -69,6 +70,11 @@ export const libraryCommands = [
         if (input.syntheticPerson !== undefined) asset.syntheticPerson = input.syntheticPerson;
         if (input.filmedFor === null) delete asset.filmedFor;
         else if (input.filmedFor) asset.filmedFor = input.filmedFor;
+        if (input.still === false) delete asset.still;
+        else if (input.still) {
+          if (asset.kind !== 'image') throw new CommandError(`"${asset.name}" is not a picture, so it cannot be a still.`, 'Keep a frame of it instead: put it on the timeline and save the frame there.');
+          asset.still ??= {};
+        }
         if (input.inset === null) delete asset.inset;
         else if (input.inset) {
           const settle = holdWords(ctx.project, ctx.seq);

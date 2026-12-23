@@ -1,9 +1,9 @@
 /** Marking something in the picture with a box, for whatever wants to follow it. */
-import { clipEnd, findClip, type Box } from '@cutroom/core';
+import { findClip, type Box } from '@cutroom/core';
 import { create } from 'zustand';
 import type { Marked } from '../../ai/seeing';
 import { getSequence } from '../../state/project';
-import { currentFrame, pause, seek } from '../../state/transport';
+import { pauseOn } from '../../state/transport';
 import { setView } from '../../state/view';
 
 interface Marking {
@@ -24,12 +24,13 @@ export function startMark(clipId: string, { by = clipId, goOn, box }: { by?: str
   const seq = getSequence();
   const clip = findClip(seq, clipId)?.clip;
   if (!clip) return;
-  pause();
-  const frame = Math.min(clipEnd(clip) - 1, Math.max(clip.start, currentFrame()));
-  if (frame !== currentFrame()) seek(frame);
+  const frame = pauseOn(clip);
   const side = Math.min(seq.width, seq.height) * 0.3;
   useMark.setState({ mark: { clipId, frame, box: box ?? { cx: seq.width / 2, cy: seq.height / 2, width: side, height: side, rotation: 0 } }, placed: box !== undefined, by, goOn });
   setView({ overlay: 'mark' });
 }
 
 export const endMark = (): void => void setView({ overlay: 'transform' });
+
+/** For a clip that follows what it lies on: whether a corner that is moved is put right everywhere or only from that moment on. */
+export const useCorners = create<{ onwards: boolean }>(() => ({ onwards: false }));

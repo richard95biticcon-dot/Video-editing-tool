@@ -101,6 +101,13 @@ describe('a request', () => {
     await expect(read('google/omni-1.2-image-to-video', { prompt: 'go', params: { seconds: 12 }, ...later(1920, 1080) })).rejects.toThrow('at most 10 seconds');
   });
 
+  it('knows what matching a mouth costs before the voice is made', async () => {
+    const { ask, sources } = await read('fal/heygen-lipsync', { inputs: { video: 'clip' }, params: { from: 2, to: 6 }, later: { audio: 3.8 } });
+    expect(quote(ask).usd).toBeCloseTo(0.4);
+    expect(sources.map((s) => s.id)).toEqual(['clip']);
+    await expect(read('fal/heygen-lipsync', { inputs: { video: 'clip' } })).rejects.toThrow('needs');
+  });
+
   it('takes the sound of a video, and names from the brand kit', async () => {
     const { ask } = await read('elevenlabs/scribe_v3', { inputs: { audio: 'clip' } });
     expect(ask.length).toBe(20);

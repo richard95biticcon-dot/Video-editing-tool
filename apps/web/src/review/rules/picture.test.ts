@@ -172,5 +172,10 @@ describe('what is hidden', () => {
     expect(film.found('uncovered')).toMatchObject([{ severity: 'problem', at: 4, clipIds: [clipId] }]);
     film.run('trim_clip', { clipId, end: 3.5 });
     expect(film.found('uncovered')).toEqual([]);
+    // Light that no longer goes along looks odd, and gives nobody away.
+    film.run('remove_effects', { clipIds: [clipId] });
+    film.run('correct_spot', { clipId, runs: [run], exposure: 1 });
+    film.run('trim_clip', { clipId, end: 6 });
+    expect(film.found('uncovered')).toMatchObject([{ severity: 'tip', title: 'A correction stays behind' }]);
   });
 });

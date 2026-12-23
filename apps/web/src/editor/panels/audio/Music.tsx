@@ -1,10 +1,11 @@
 import type { Asset } from '@cutroom/core';
 import { Plus, Sparkles, Upload } from 'lucide-react';
 import { useState } from 'react';
-import { useProject } from '../../../state/project';
+import { useProject, useSequence } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { openGenerate, openLeft } from '../../../state/view';
 import { Button, Select } from '../../../ui';
+import { cutToFit, lastMusic, useFitting } from '../../musicFit';
 import { findBeats, useListening } from '../listen';
 import { PanelBody, Section } from '../parts';
 import { setCuts } from '../transitions/store';
@@ -27,7 +28,20 @@ export function Music() {
       <Section title="Cuts on the beat" about="Moves the cuts of the b-roll or the main track to the nearest beat.">
         <Button onClick={() => { setCuts({ tab: 'rhythm' }); openLeft('transitions'); }}>Fit the cuts to the beat</Button>
       </Section>
+      <Ending />
     </PanelBody>
+  );
+}
+
+/** The other way round: the music follows the video. */
+function Ending() {
+  const assets = useProject((p) => p.assets);
+  const music = useSequence((seq) => lastMusic(assets, seq)?.asset);
+  const busy = useFitting((s) => (music ? (s.listening[music.id] ?? false) : false));
+  return (
+    <Section title="An ending that fits" about="Cuts the music on the timeline where two places of it sound alike, so that its own ending comes with the last picture.">
+      <Button busy={busy} disabled={!music} title={music ? `"${music.name}"` : 'Put music on the timeline first'} onClick={() => void cutToFit()}>{busy ? 'Listening to it' : 'Cut the music to fit'}</Button>
+    </Section>
   );
 }
 

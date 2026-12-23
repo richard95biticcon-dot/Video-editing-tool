@@ -108,6 +108,28 @@ describe('sound', () => {
     expect(film.fix('music-short')).toEqual([]);
   });
 
+  it('cuts music to fit when it was listened to, and leaves its own ending alone', () => {
+    const film = Film.finished();
+    const [music] = film.track('music').clips;
+    const places = [2, 6, 10].flatMap((a) => [4, 8, 12, 16].map((by) => ({ a, b: a + by, likeness: 0.95, same: 1 })));
+    film.asset('music', { duration: 60, beats: Array.from({ length: 112 }, (_, i) => i / 2), repeats: { end: 58, fades: 57, bar: 4, one: 0, places } });
+    film.run('set_audio', { clipIds: [music!.id], fadeOut: 0 });
+    expect(film.found('music-stops')).toMatchObject([{ fix: { label: 'Cut it to fit', edits: [{ name: 'fit_music' }] } }]);
+    expect(film.fix('music-stops')).toEqual([]);
+    expect(film.found('music-short')).toEqual([]);
+  });
+
+  it('does not fade out music that is over with its own ending', () => {
+    const film = Film.finished();
+    const [music] = film.track('music').clips;
+    film.run('trim_clip', { clipId: music!.id, end: 9 });
+    film.run('set_audio', { clipIds: [music!.id], fadeOut: 0 });
+    film.asset('music', { duration: 9, beats: [], repeats: { end: 8.5, fades: 8, bar: 4, one: 0, places: [] } });
+    const [short] = film.found('music-short');
+    expect(short).not.toHaveProperty('fix');
+    expect(short!.detail).toMatch(/Add another piece, or let this one begin later\.$/);
+  });
+
   it('does not let the computer voice out', () => {
     const film = Film.finished();
     film.asset('talk', { ai: { provider: 'local', model: 'local/computer-voice', capability: 'voiceover' } });

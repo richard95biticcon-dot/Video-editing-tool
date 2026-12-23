@@ -2,6 +2,7 @@
 import { aspectOf, describeChanges, describeSequence, exactFps, sequenceDuration, type ProjectKind, type Sequence } from '@cutroom/core';
 import { CLIP_EDITING_RULES, PLAYBOOK } from '@cutroom/core/marketing';
 import { APP_NAME } from '../../brand';
+import { houseRules } from '../../brandkit/lessons';
 import { plural } from '../../lib/format';
 import { currentRoute } from '../../lib/router';
 import { useApp } from '../../state/app';
@@ -77,6 +78,7 @@ ${guide(kind)}
 - At the end say what is different now, in plain words and few of them: no tool names, no ids, no list of every step. Mention what you chose for them and what is left to do.
 - Point at moments as [12.4s]; the person can click that to go there. Name clips by what they show.
 - Answer in the language the person writes in. If they only ask a question, answer it without changing anything.
+- <house_rules> is what they corrected or decided earlier about this brand. When they now correct how you write, cut or design, or decide how things are done for it, change it, and then call remember_for_brand, so that they need not say it again. A wish about this one video is no rule.
 
 # More tools
 These are not in front of you yet. Find them with tool_search_tool_bm25 by describing what you want to do, then call them:
@@ -91,6 +93,21 @@ ${guide(kind)}
 # Talking about it
 - Say what is different now in plain words, and name moments as minutes and seconds. Ids mean nothing to the person.
 - When a call answers that the person has to agree to a price in the window, tell them so.`;
+
+/** For whom the work is. It is said once, because a conversation never goes on when the project gets another client. */
+export function clientBlock(): string {
+  const { client } = useProjectStore.getState();
+  if (!client) return '';
+  return `<client>
+This project is made for "${client.name}". What the person keeps for them is at hand here, besides what is kept for every project. All of it is for them alone: if you know anything about another client of the person, leave it out.${client.note ? `\nWhat the person noted about them, for all of their projects: ${client.note}` : ''}
+</client>`;
+}
+
+/** The rules of the brand, when they are not what they were. */
+export function rulesNews(told: string): { rules: string; text: string } {
+  const rules = houseRules();
+  return { rules, text: rules === told ? '' : rules || '<house_rules>\nThe person has removed them all. None holds any more.\n</house_rules>' };
+}
 
 /** Longer timelines are read on request. */
 const TIMELINE_LIMIT = 9000;

@@ -62,6 +62,8 @@ export interface RenderOptions {
   transparent?: boolean;
   /** Draw these clips without their grade and effects, for "before / after". */
   bypass?: ReadonlySet<string>;
+  /** Leave these clips out, to see what is under them. */
+  without?: ReadonlySet<string>;
 }
 
 export interface Compositor {
@@ -124,6 +126,7 @@ export interface StillOptions {
   type?: 'image/png' | 'image/jpeg' | 'image/webp';
   quality?: number;
   transparent?: boolean;
+  without?: ReadonlySet<string>;
 }
 
 export interface Player {

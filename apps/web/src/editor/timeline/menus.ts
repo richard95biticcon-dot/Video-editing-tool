@@ -1,4 +1,6 @@
 import { TRANSITIONS, clipEnd, findClip, type Clip, type Track, type Transition } from '@cutroom/core';
+import { canMake } from '../../ai/generate';
+import { againEntries } from '../../macros';
 import { noteEntries } from '../../notes/entries';
 import { showNotes, startNote } from '../../notes/store';
 import { writerOf } from '../../notes/words';
@@ -8,13 +10,20 @@ import { getProject, getSequence, run, select, setFocus, useProjectStore } from 
 import { currentFrame, seek } from '../../state/transport';
 import { askCopilot, openGenerate, openLeft, setView, showInLibrary } from '../../state/view';
 import { openSearch } from '../../search/store';
+import { clipTakes } from '../../takes/entries';
 import type { MenuEntry } from '../../ui';
 import { behindEntries } from '../behind';
+import { insideEntries } from '../inside';
 import { recordingEntries } from '../cameras/actions';
 import { partEntries } from '../cameraScreen';
+import { openDub } from '../dub/work';
+import { markFlaw } from '../inspector/BadSeconds';
+import { musicEntries } from '../musicFit';
+import { studioEntries } from '../studioVoice';
 import { addMarker, canPaste, copiedClips, copy, cut, duplicate, extendToPlayhead, freeze, markRange, paste, pasteAttributes, remove, selectForward, split, toggleEnabled, toggleMuted } from '../actions';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
 import { titleEntry } from '../titleStyles';
+import { openNearest } from '../trim/store';
 import { gapAt } from '../where';
 import { frameAt, secondsOf } from './view';
 
@@ -45,11 +54,13 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
   const copied = copiedClips()[0];
   return [
     { label: 'Split at playhead', shortcut: 'edit.split', disabled: !inside, why: 'The playhead is not inside this clip.', run: () => split() },
+    { label: 'Trim with both pictures of the cut', shortcut: 'edit.trim', run: openNearest },
     { label: 'Bring the nearest edge to the playhead', shortcut: 'edit.extend', disabled: at === clip.start || at === clipEnd(clip), why: 'An edge is already at the playhead.', run: extendToPlayhead },
     { label: 'Copy', shortcut: 'edit.copy', run: () => void copy() },
     { label: 'Cut', shortcut: 'edit.cut', run: cut },
     { label: 'Duplicate', shortcut: 'edit.duplicate', run: duplicate },
     { label: 'Paste look', shortcut: 'edit.paste-look', disabled: !copied || ids.includes(copied.id), why: 'Copy another clip first.', run: () => pasteAttributes() },
+    ...againEntries(),
     'line',
     timed && !many && { label: 'Speed', items: [
       ...SPEEDS.map((s): MenuEntry => ({ label: `${s * 100}%`, checked: !clip.ramp && clip.speed === s, run: () => void run('set_speed', { clipId: clip.id, speed: s }) })),
@@ -63,7 +74,11 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     partEntries(ids),
     titleEntry(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     ...behindEntries(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
+    ...insideEntries(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     clip.kind !== 'audio' && { label: joined ? 'Transition from previous clip' : 'Fade or wipe in', items: transitionEntries((type) => void run('set_transition', { clipIds: ids, type }), clip.transitionIn?.type) },
+    clip.kind === 'audio' && joined && !many && { label: 'Blend with the clip before', checked: !!clip.transitionIn, run: () => void run('set_transition', { clipIds: ids, type: clip.transitionIn ? null : 'dissolve' }) },
+    ...studioEntries(ids),
+    ...musicEntries(ids),
     'line',
     many && { label: 'Group', run: () => void run('link_clips', { clipIds: ids, action: 'group' }) },
     many && { label: 'Link', run: () => void run('link_clips', { clipIds: ids, action: 'link' }) },
@@ -75,7 +90,10 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     'line',
     asset && !many && { label: 'Show this frame in its file', shortcut: 'edit.match', disabled: at < clip.start || at >= clipEnd(clip), why: 'The playhead is not on this clip.', run: matchFrame },
     asset && !many && { label: 'Show in media library', run: () => showInLibrary(asset.id) },
+    !many && clipTakes(clip, asset),
     asset?.hasTranscript && !many && { label: 'Edit by transcript', run: () => openLeft('transcript') },
+    clip.kind === 'video' && asset && clip.speed !== 0 && !many && { label: 'Make the bad seconds again', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => markFlaw(clip) },
+    !!clip.line && !many && { label: 'Say this line differently', tone: 'ai', run: () => openDub({ clipId: clip.id }) },
     { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') },
     'line',
     { label: 'Select everything after', run: () => selectForward(clip, null) },
@@ -123,10 +141,10 @@ function gapMenu(track: Track | undefined, frame: number): MenuEntry[] {
 function transitionMenu(clip: Clip, where: 'start' | 'end', transition: Transition): MenuEntry[] {
   const set = (fields: Partial<Parameters<typeof run<'set_transition'>>[1]>) => void run('set_transition', { clipIds: [clip.id], type: transition.type, where, ...fields });
   setFocus({ type: 'transition', clipId: clip.id, where });
+  const kinds: MenuEntry[] = clip.kind === 'audio' ? [] : [...transitionEntries((type) => set({ type }), transition.type), 'line'];
   return [
-    { heading: 'Transition' },
-    ...transitionEntries((type) => set({ type }), transition.type),
-    'line',
+    { heading: clip.kind === 'audio' ? 'Blend' : 'Transition' },
+    ...kinds,
     where === 'start' && { label: 'Centre on the cut', checked: transition.align === 'center', run: () => set({ align: 'center' }) },
     where === 'start' && { label: 'Start at the cut', checked: transition.align === 'start', run: () => set({ align: 'start' }) },
     where === 'start' && { label: 'End at the cut', checked: transition.align === 'end', run: () => set({ align: 'end' }) },

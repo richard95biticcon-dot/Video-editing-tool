@@ -3,6 +3,7 @@
  * back and forth shows the same as playing. Times are the clip's own, which a trimmed or split card keeps.
  */
 import type { CardFields } from './fields';
+import { partsOf } from './figures';
 
 /** How far something is that starts at `from` and takes `seconds`: 0 to 1. In hundredths, so that a card at rest is always the same picture. */
 const done = (t: number, from: number, seconds: number): number => Math.round(Math.min(1, Math.max(0, (t - from) / seconds)) * 100) / 100;
@@ -77,3 +78,25 @@ export const checklistAt = (card: CardFields, t: number): { ticked: number[] } =
 export const reviewAt = (_card: CardFields, t: number): { shown: number } => ({ shown: done(t, 0.25, 0.8) });
 export const pollAt = (_card: CardFields, t: number): { filled: number } => ({ filled: done(t, 0.5, 0.9) });
 export const stepsAt = (_card: CardFields, t: number): { filled: number } => ({ filled: done(t, 0.3, 0.6) });
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Charts
+
+/** They begin to build themselves up when they have arrived on the picture. */
+const ARRIVED = 0.35;
+/** Fine enough for a line that takes ten seconds. Something that takes no time is there from the start. */
+const along = (t: number, from: number, seconds: number): number => (seconds > 0 ? Math.round(Math.min(1, Math.max(0, (t - from) / seconds)) * 1000) / 1000 : 1);
+
+/** Until every number is there. */
+export const chartBuilt = (card: CardFields): number => (card.number('build') > 0 ? ARRIVED + card.number('build') : 0);
+
+/** Bars grow one after the other, and the last one is done when the time is up. */
+export function barsAt(card: CardFields, t: number): { grown: number[] } {
+  const [count, seconds] = [partsOf(card).length, card.number('build')];
+  const each = count > 1 ? seconds * 0.6 : seconds;
+  return { grown: Array.from({ length: count }, (_, i) => along(t, ARRIVED + (count > 1 ? ((seconds - each) * i) / (count - 1) : 0), each)) };
+}
+
+/** `built` is how far a line, a ring or a number is, and `landed` how far the end of it has settled. */
+export const chartAt = (card: CardFields, t: number): { built: number; landed: number } =>
+  ({ built: along(t, ARRIVED, card.number('build')), landed: card.number('build') > 0 ? done(t, chartBuilt(card) - 0.05, 0.3) : 1 });

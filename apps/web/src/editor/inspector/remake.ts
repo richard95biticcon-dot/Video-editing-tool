@@ -86,7 +86,9 @@ export function reserveInstead(clip: Clip, name: string, made: Made): void {
   const found = findClip(seq, clip.id);
   if (!found) return;
   const kind = clip.kind === 'audio' ? 'audio' : clip.kind === 'image' ? 'image' : 'video';
-  const placed = run('add_placeholder', { kind, at: found.clip.start / fps, duration: found.clip.duration / fps, jobId: made.jobId, name, trackId: found.track.id, mode: 'overwrite', ...(clip.beat ? { beat: clip.beat } : {}) });
+  // What was cut to the time of its place keeps that place as it is.
+  const placed = found.clip.timed ? run('wait_again', { clipId: clip.id, jobId: made.jobId })
+    : run('add_placeholder', { kind, at: found.clip.start / fps, duration: found.clip.duration / fps, jobId: made.jobId, name, trackId: found.track.id, mode: 'overwrite', ...(clip.beat ? { beat: clip.beat } : {}) });
   if (placed) select([placed.output.clipId]);
   // Quick ones can be finished before their place existed.
   const job = useApp.getState().jobs[made.jobId];
@@ -114,4 +116,4 @@ export function fillShot(card: Clip, put: (place: Place, seconds: number, option
 }
 
 /** Somebody already speaks over this, so footage put here should not bring its own sound. */
-export const spokenOver = (clip: Clip): boolean => getSequence().tracks.some((t) => t.role === 'voice' && t.clips.some((c) => c.enabled && !c.audio.muted && c.start < clip.start + clip.duration && c.start + c.duration > clip.start));
+export const spokenOver = (clip: Pick<Clip, 'start' | 'duration'>): boolean => getSequence().tracks.some((t) => t.role === 'voice' && t.clips.some((c) => c.enabled && !c.audio.muted && c.start < clip.start + clip.duration && c.start + c.duration > clip.start));

@@ -3,6 +3,7 @@ import type { ClipCandidate } from '@cutroom/core';
 import { create } from 'zustand';
 import { ask, material } from '../../ai/claude';
 import { hasKey, showError } from '../../state/app';
+import { perProject } from '../../state/perProject';
 import { getProject } from '../../state/project';
 import { headlinesFrom, openingsFrom } from './finder';
 import { stretchOf, type Line, type Stretch } from './moments';
@@ -25,6 +26,7 @@ interface Ideas {
   busy: Record<string, boolean>;
 }
 export const useIdeas = create<Ideas>(() => ({ headlines: {}, openings: {}, busy: {} }));
+perProject(useIdeas);
 
 const brief = (moment: ClipCandidate, lines: Line[], inside: Stretch): string => {
   const { assets, brand, clip } = getProject();

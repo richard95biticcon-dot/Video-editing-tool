@@ -61,15 +61,16 @@ function Arrivals({ text }: { text: string }) {
   };
   const unknown = letters.some((l) => lookInto(project, l).some((v) => !v.sequenceId && !chosen[v.id]));
   const fresh = (outcome?.added ?? 0) + (outcome?.changed ?? 0);
+  const why = !outcome ? 'Nothing in it is new.' : outcome.sequenceIds.length ? undefined : 'Choose the timeline of a video first.';
 
   return (
     <Dialog
       open onClose={closeArrivals} width={620} title="Notes that came back" about={letters.length ? undefined : 'From a page you sent to somebody. Drop the file they sent you, or paste their message.'}
       footer={letters.length > 0 && (
         <>
-          <span className={css.expect}>{!outcome ? 'You have all of this already.' : outcome.left ? `${plural(outcome.left, 'note')} would be left out. ${unknown ? 'Choose their timelines.' : ''}` : ''}</span>
+          <span className={css.expect}>{!outcome ? 'You have all of this already.' : outcome.left ? `${plural(outcome.left, 'note')} would be left out.${unknown ? ' Choose the timeline.' : ''}` : ''}</span>
           <Button onClick={closeArrivals}>Cancel</Button>
-          <Button variant="primary" disabled={!outcome || looking} title={outcome ? undefined : 'Nothing in it is new.'} onClick={() => takeNotes(letters, chosen) && closeArrivals()}>{fresh ? `Add ${plural(fresh, 'note')}` : 'Take it over'}</Button>
+          <Button variant="primary" disabled={!!why || looking} title={why} onClick={() => takeNotes(letters, chosen) && closeArrivals()}>{fresh ? `Add ${plural(fresh, 'note')}` : 'Take it over'}</Button>
         </>
       )}
     >
@@ -81,7 +82,7 @@ function Arrivals({ text }: { text: string }) {
               <b>Drop the file here, or choose it</b>
               <small>It is called something like "Notes from Ana.txt".</small>
             </button>
-            <TextArea aria-label="The message with the notes" rows={4} placeholder="Or paste the message here, all of it, down to the line that ends with end]" value={text} onChange={(e) => useNotes.setState({ incoming: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
+            <TextArea className={css.paste} aria-label="The message with the notes" rows={4} placeholder="Or paste the message here, all of it, down to the line that ends with end]" value={text} onChange={(e) => useNotes.setState({ incoming: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
           </>
         )}
         {(wrong ?? (reading && 'problem' in reading)) && <p className={css.warning} role="alert"><TriangleAlert size={14} /><span>{wrong ?? (reading && 'problem' in reading && `${reading.problem} ${reading.hint}`)}</span></p>}

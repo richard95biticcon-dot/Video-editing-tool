@@ -1,8 +1,7 @@
 /** Reads the table an ad account exports, and says which ad did best, how sure that is, and what to test next. */
-import type { AdHook, AdNumbers, AdResults, Project, Sequence } from '@cutroom/core';
+import { decimalMark, readCells, type AdHook, type AdNumbers, type AdResults, type Project, type Sequence } from '@cutroom/core';
 import { getAngle, type HookFamily } from '@cutroom/core/marketing';
 import { shortNames } from '../../../lib/names';
-import { readCells } from '../../../lib/table';
 import { FAMILY_NAMES } from './patterns';
 import { familyOf, LESSONS } from './plan';
 
@@ -27,18 +26,6 @@ const COLUMNS: Record<Metric | 'name', RegExp[]> = {
   sales: [/^(?:website |total |meta )?purchases(?: \(website\))?$|^(?:complete payment|käufe|orders|sales)$/, /^(?:conversions?|conv\.?|leads?|sign-?ups?|app installs|installs)$/, /^(?:results?|ergebnisse)$/],
 };
 const plainHeader = (cell: string): string => cell.toLowerCase().replace(/\s*\((?:[a-z]{3}|[$€£¥])\)$/, '').trim();
-
-/** The mark in front of the decimals. One that is followed by anything but three digits gives it away. Null when none does. */
-function decimalMark(cells: readonly string[]): '.' | ',' | null {
-  let votes = 0;
-  for (const cell of cells) {
-    const [, mark, after] = /([.,])(\d+)\D*$/.exec(cell) ?? [];
-    if (!mark || !after || cell.split(mark).length > 2) continue;
-    const both = cell.includes(mark === '.' ? ',' : '.');
-    if (both || after.length !== 3 || /^\D*0[.,]/.test(cell)) votes += mark === '.' ? 1 : -1;
-  }
-  return votes > 0 ? '.' : votes < 0 ? ',' : null;
-}
 
 /** "1,234.50", "1.234,50", "$1 234", "12.3K" and "12%" as numbers. Null when there is nothing to read. */
 export function readNumber(text: string, mark = decimalMark([text])): number | null {

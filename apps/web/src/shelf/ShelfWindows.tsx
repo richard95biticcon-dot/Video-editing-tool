@@ -1,10 +1,11 @@
 /** The windows that name, rename and delete what is on the shelf and the versions of a project. */
-import { mediaIn, sameName, type ProjectBackup, type ShelfItem, type ShelfKind } from '@cutroom/core';
+import { mediaIn, sameName, saysWho, type Client, type ProjectBackup, type ShelfItem, type ShelfKind } from '@cutroom/core';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { person } from '../editor/panels/samples';
 import { SavePack } from '../pack/SavePack';
 import { api } from '../lib/api';
 import { bytes, plural } from '../lib/format';
+import { firstKey, macrosHere, printedKey, Steps } from '../macros';
 import { showError, toast } from '../state/app';
 import { getProject } from '../state/project';
 import { Button, Dialog, Field, Input, Spinner, TextArea, Toggle } from '../ui';
@@ -90,18 +91,17 @@ function Naming({ title, about, name: first, placeholder, note: before = '', not
 // ---------------------------------------------------------------------------------------------------------------------
 // Putting something on the shelf
 
-const TITLE: Record<ShelfKind, string> = { caption: 'Save this caption style', title: 'Save this title style', look: 'Save this look', effects: 'Save these effects', piece: 'Save these clips as a piece', brand: 'Save this brand kit', product: 'Keep this product', template: 'Save this project as a template' };
+const TITLE: Record<ShelfKind, string> = { caption: 'Save this caption style', title: 'Save this title style', look: 'Save this look', effects: 'Save these effects', piece: 'Save these clips as a piece', brand: 'Save this brand kit', product: 'Keep this product', macro: 'Save this macro', template: 'Save this project as a template' };
 const ABOUT: Record<ShelfKind, string> = {
   caption: 'Letters, colours, place, and how the spoken word is marked.', title: 'Letters, place and movement. Its words are only kept as an example.', look: 'Every colour setting of this clip, together with its look.',
-  effects: 'All effects of this clip, with their settings and animation.', piece: 'The clips with their texts, movement and media, to add to another video in one go.', brand: 'Logo, colours, fonts, tone and voice, for your other projects.',
-  product: 'Its facts, offer, proof, people and pictures. The next project can start with them.',
+  effects: 'All effects of this clip, with their settings and animation.', piece: 'The clips with their texts, movement and media, to add to another video in one go.', brand: 'Logo, colours, fonts, tone and voice, for other projects.',
+  product: 'Its facts, offer, proof, people and pictures. The next project can start with them.', macro: 'These steps, to do them again on any clip.',
   template: 'New projects can start from it: its timelines, styles, brand kit and studio settings.',
 };
 /** Where it is found again. */
-const WHERE: Record<Exclude<ShelfKind, 'brand'>, string> = {
-  caption: 'It is under "Yours" in Captions, in every project.', title: 'It is under "Yours" in Text, in every project.', look: 'It is under "Yours" in Effects, in every project.', effects: 'It is under "Yours" in Effects, in every project.',
-  piece: 'It is under "Yours" in Elements, in every project.', product: 'It is under "Yours" in the first step of the Ads studio, in every project.', template: 'The home page offers it when you start something new.',
-};
+const WHERE: Record<Exclude<ShelfKind, 'brand' | 'template' | 'macro'>, string> = { caption: 'Captions', title: 'Text', look: 'Effects', effects: 'Effects', piece: 'Elements', product: 'the first step of the Ads studio' };
+const whereIs = ({ id, kind }: ShelfItem, client: Client | null): string =>
+  kind === 'brand' ? '' : kind === 'macro' ? `Run it from the menu of a clip${printedKey(id) ? `, with ${printedKey(id)}` : ''} or from the search.` : kind === 'template' ? `The home page offers it when you start something new${client ? ` for ${client.name}` : ''}.` : `It is under "Yours" in ${WHERE[kind]}, in every project${client ? ` for ${client.name}` : ''}.`;
 
 function Save({ draft }: { draft: Draft }) {
   const [busy, setBusy] = useState(false);
@@ -109,15 +109,19 @@ function Save({ draft }: { draft: Draft }) {
   const [drawing] = useState(() => drawDraft(draft));
   const [address, setAddress] = useState<string | null | undefined>(null);
   useEffect(() => void drawing.then(setAddress), [drawing]);
+  const [shared, setShared] = useState(false);
+  const client = shared ? null : draft.client;
   const others = useShelf(draft.kind);
-  const taken = (name: string) => others?.some((item) => sameName(item.name, name)) ?? false;
+  const old = (name: string) => others?.find((item) => item.clientId === client?.id && sameName(item.name, name));
+  const taken = (name: string) => old(name) !== undefined;
   const save = async (name: string, note: string, replace: boolean) => {
     setBusy(true);
     try {
-      const item = await putOnShelf(draft, { name, note, withMedia, replace, picture: await drawing });
+      const item = await putOnShelf(draft, { name, note, withMedia, replace, picture: await drawing, shared });
+      if (item.kind === 'macro') firstKey(item.id, replace ? old(name)?.id : undefined, macrosHere());
       closeWindow();
       // A brand kit shows up in the window under this one, whose buttons a message would cover.
-      if (draft.kind !== 'brand') toast(`"${item.name}" is saved.`, { tone: 'ok', detail: WHERE[draft.kind] });
+      if (draft.kind !== 'brand') toast(`"${item.name}" is saved.`, { tone: 'ok', detail: whereIs(item, client) });
     } catch (error) {
       showError(error);
       setBusy(false);
@@ -132,11 +136,18 @@ function Save({ draft }: { draft: Draft }) {
       {(name) => (
         <>
           {draft.kind === 'template' ? <Media draft={draft} on={withMedia} onChange={setWithMedia} /> : <Files draft={draft} />}
+          {draft.client && <For client={draft.client} kind={draft.kind} shared={shared} onChange={setShared} />}
           {taken(name) && <p className={css.taken}>You have one called "{name.trim()}" already.</p>}
         </>
       )}
     </Naming>
   );
+}
+
+/** A brand kit and a product say who somebody is, so those of a client stay with the client. Everything else can be of use to others. */
+function For({ client: { name }, kind, shared, onChange }: { client: Client; kind: ShelfKind; shared: boolean; onChange: (shared: boolean) => void }) {
+  if (saysWho(kind)) return <p className={css.fact}>It is kept for {name}. Projects for other clients never see it.</p>;
+  return <Toggle checked={!shared} onChange={(only) => onChange(!only)} label={`Only for ${name}`} about={shared ? 'Every project can use it, also those for other clients. The words and pictures in it come along.' : 'Projects for other clients never see it.'} />;
 }
 
 /** Width by height of its picture. */
@@ -153,6 +164,7 @@ function Preview({ draft, address }: { draft: Draft; address: string | null | un
     case 'effects': return <ShownEffects effects={draft.content} still={person()} active />;
     case 'brand': return <ShownBrand brand={draft.content} assets={Object.values(getProject().assets)} />;
     case 'product': return <ShownProduct product={draft.content} assets={Object.values(getProject().assets)} />;
+    case 'macro': return <Steps steps={draft.content.steps} assets={Object.values(getProject().assets)} />;
     default: return address === null ? <Spinner /> : <Stored kind={draft.kind} url={address} />;
   }
 }
@@ -187,7 +199,7 @@ function Edit({ item }: { item: ShelfItem }) {
 
 const KEEPS: Record<ShelfKind, string> = {
   caption: 'Captions that use it stay as they are.', title: 'Titles that use it stay as they are.', look: 'Clips that use it stay as they are.', effects: 'Clips that use them stay as they are.', piece: 'Videos that use it stay as they are.',
-  brand: 'Projects that use it keep their brand kit.', product: 'Projects that sell it keep everything they know about it.', template: 'Projects that began with it stay as they are.',
+  brand: 'Projects that use it keep their brand kit.', product: 'Projects that sell it keep everything they know about it.', macro: 'What was done with it stays as it is.', template: 'Projects that began with it stay as they are.',
 };
 function Delete({ item }: { item: ShelfItem }) {
   const remove = () => {
@@ -196,7 +208,7 @@ function Delete({ item }: { item: ShelfItem }) {
   };
   return (
     <Dialog open onClose={closeWindow} title={`Delete "${item.name}"?`} footer={<><Button onClick={closeWindow}>Keep it</Button><Button variant="danger" onClick={remove}>Delete</Button></>}>
-      <p>{KEEPS[item.kind]}{item.standard ? ' New projects will start without a brand kit again.' : ''}</p>
+      <p>{KEEPS[item.kind]}{item.standard && !item.clientId ? ' New projects will start without a brand kit again.' : ''}</p>
     </Dialog>
   );
 }

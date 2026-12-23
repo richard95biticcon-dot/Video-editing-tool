@@ -1,23 +1,28 @@
 /** What lies in the panels: their pages, the captions, the settings of a clip and of the timeline, and how the picture is shown. */
 import { findClip, type Clip } from '@cutroom/core';
-import { Camera, Captions, Eye, Gauge, MonitorCog, PanelLeft, SlidersHorizontal, SquareActivity } from 'lucide-react';
+import { Blend, Captions, Eye, Gauge, MonitorCog, PanelLeft, SlidersHorizontal, SquareActivity } from 'lucide-react';
 import { selectedIds, targets } from '../editor/actions';
 import { hasSound, hasSpeed, isMedia } from '../editor/inspector/clips';
 import { openSection } from '../editor/inspector/section';
+import { musicOf } from '../editor/musicFit';
 import { PANELS } from '../editor/panels';
 import { setAudio } from '../editor/panels/audio/store';
+import { openDub } from '../editor/dub/work';
 import { captionTrack } from '../editor/panels/captions/lines';
 import { save as saveCaptions } from '../editor/panels/CaptionsPanel';
 import { setEffects } from '../editor/panels/effects/store';
+import { setElements } from '../editor/panels/elements/store';
 import { setMedia } from '../editor/panels/media/store';
 import { setText } from '../editor/panels/text/store';
 import { reword } from '../editor/panels/transcript/Differently';
 import { SCOPES, SCOPE_KINDS } from '../editor/preview/plots';
 import { fullScreen } from '../editor/preview/Preview';
 import { toggleScope } from '../editor/preview/Scopes';
-import { saveStill } from '../editor/preview/still';
+import { matchable, matchToStill, whyNoMatch } from '../editor/stills/match';
+import { stillIn, useStills } from '../editor/stills/store';
 import { showError } from '../state/app';
 import { getProject, getSequence, run, select } from '../state/project';
+import { currentFrame } from '../state/transport';
 import { askCopilot, openLeft, setView, useView, type LeftTab } from '../state/view';
 import { on, under, type Entry, type Row } from './entries';
 
@@ -36,6 +41,8 @@ const PAGES: [id: string, label: string, words: string, tab: LeftTab, turn?: () 
   ['ideas', 'Ideas for titles', 'hooks offers call to action words lines suggestions', 'text', () => setText({ tab: 'ideas' })],
   ['title-styles', 'Title styles of this project', 'linked master style follow same look change all titles at once consistent', 'text', () => setText({ tab: 'styles', styling: null })],
   ['luts', 'Looks from .cube files', 'lut luts import own colour table', 'effects', () => setEffects({ tab: 'looks', query: '' })],
+  ['stickers', 'Stickers to choose from', 'emoji badge label button sale icon clipart decoration', 'elements', () => setElements({ tab: 'stickers', query: '' })],
+  ['drawn', 'Marks drawn by hand', 'arrow circle underline highlighter scribble annotate pen draw point', 'elements', () => setElements({ tab: 'drawn', query: '' })],
   ['speakers', 'Who speaks: names and colours', 'speakers colors people diarization', 'transcript'],
   ['bleep', 'Bleep words', 'swearing swear curse censor beep mute', 'transcript'],
   ['differently', 'Say it differently', 'change replace fix word words sentence respeak overdub retake rewrite new voice said wrong mistake', 'transcript', () => reword('waiting')],
@@ -63,7 +70,7 @@ export function captions(): Entry[] {
   return under('Captions', Captions, [
     { id: 'caption.emoji', label: 'Add emoji to the captions', words: 'emojis smiley icons', blocked: none, run: emoji(false) },
     { id: 'caption.no-emoji', label: 'Take the emoji off the captions', words: 'emojis remove smiley icons', blocked: none || (!pictured && 'No caption has an emoji.'), run: emoji(true) },
-    { id: 'caption.translate', label: 'Translate the captions', words: 'translation language dub subtitles localise localize foreign', ai: true, blocked: none, run: () => askCopilot('Make a copy of this sequence with the captions translated into Spanish. Keep the times.') },
+    { id: 'caption.translate', label: 'Translate the captions', words: 'translation language dub subtitles localise localize foreign', ai: true, blocked: none, run: () => openDub({ captionsOnly: true }) },
     { id: 'caption.srt', label: 'Save the captions as .srt', words: 'subtitles export file youtube download', blocked: none, run: () => saveCaptions('srt') },
     { id: 'caption.vtt', label: 'Save the captions as .vtt', words: 'subtitles export file web download', blocked: none, run: () => saveCaptions('vtt') },
     { id: 'caption.delete', label: 'Delete all captions', words: 'subtitles remove', blocked: none, run: () => void run('delete_clips', { clipIds: track!.clips.map((c) => c.id), ripple: 'none' }) },
@@ -89,12 +96,15 @@ const heard = (clip: Clip): boolean => hasSound(getProject(), clip);
 const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) => boolean][] = [
   ['frame', 'Position and size', 'transform place scale zoom rotate flip mirror opacity transparency blend mode multiply center centre fit fill frame pip picture in picture', seen], ['frame.crop', 'Crop', 'trim edges cut off', isMedia],
   ['frame.stretch', 'Stretch and anchor', 'anchor point pivot squeeze width height', seen], ['text', 'Text settings', 'font size letters weight bold capitals uppercase align center centre colour color gradient fill tracking spacing line height import own font', written],
-  ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['text.behind', 'Words behind the person', 'text depth layer 3d in front of subject product cut out sandwich', written], ['speed', 'Speed', 'slow motion fast time ramp duration', hasSpeed],
+  ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['text.behind', 'Words behind the person', 'text depth layer 3d in front of subject product cut out sandwich', written], ['speed', 'Speed', 'slow motion slowmo fast forward time ramp curve remapping velocity hero bullet impact time-lapse timelapse reverse backwards duration', hasSpeed],
   ['color', 'Colour', 'color grade lumetri correct exposure brightness contrast white balance temperature saturation', graded], ['color.wheels', 'Colour wheels', 'color lift gamma gain shadows midtones highlights', graded], ['color.curves', 'Curves', 'color rgb luma contrast', graded], ['color.hues', 'Hues', 'color hsl secondary single range', graded],
-  ['sound', 'Sound', 'volume audio gain louder quieter fade pan channels stereo mono left right compressor compress even out dynamics', heard], ['sound.repair', 'Repair a voice', 'noise reduction hum echo reverb de-esser sibilance clean denoise', heard], ['sound.tone', 'Equaliser', 'eq equalizer bass treble tone', heard],
+  ['sound', 'Sound', 'volume audio gain louder quieter fade pan channels stereo mono left right compressor compress even out dynamics', heard], ['sound.repair', 'Repair a voice', 'noise reduction hiss fan hum echo reverb de-esser sibilance clean denoise', heard], ['sound.tone', 'Equaliser', 'eq equalizer bass treble tone', heard],
+  ['sound.fit', 'Music that ends with the video', 'length shorter longer loop repeat fit ending outro marker', (clip) => !!musicOf(getProject().assets, getSequence(), [clip.id])],
   ['motion', 'Motion', 'animate entrance exit camera ken burns', seen], ['seeing.steady', 'Steady the shot', 'stabilise stabilize shake shaky warp handheld smooth', film],
-  ['seeing.follow', 'Follow something', 'track tracking object blur hide licence license number plate logo mask', filmed], ['seeing.pin', 'Stick it to something', 'track tracking pin attach follow object', seen], ['seeing.faces', 'Hide faces', 'blur anonymise anonymize privacy censor pixelate', filmed],
-  ['effects', 'Effects on this clip', 'filter settings', seen], ['cutout.key', 'Green screen', 'chroma key remove background colour color', filmed], ['cutout.mask', 'Mask', 'shape cut out window circle', isMedia], ['cutout.backdrop', 'Blur or colour behind the picture', 'background backdrop fill black bars', isMedia],
+  ['seeing.follow', 'Follow something', 'track tracking object blur hide licence license number plate logo mask correct brighten darken power window', filmed], ['seeing.pin', 'Stick it to something', 'track tracking pin attach follow object', seen], ['seeing.screen', 'Put something on a screen in it', 'screen replacement phone laptop tv mockup app insert corner pin poster sign', filmed],
+  ['seeing.surface', 'Lay it on a screen or wall', 'corner pin perspective tilt 3d phone laptop mockup poster sign screen replacement', seen], ['seeing.faces', 'Hide faces', 'blur anonymise anonymize privacy censor pixelate', filmed],
+  ['effects', 'Effects on this clip', 'filter settings', seen], ['cutout.key', 'Green screen', 'chroma key remove background colour color', filmed], ['cutout.mask', 'Mask', 'shape cut out window circle pen draw freehand path bezier outline roto rotoscope lasso', (clip) => seen(clip) && clip.kind !== 'caption'],
+  ['cutout.inside', 'Inside the layer above', 'track matte clipping mask luma alpha letters video in text knockout punch out window', (clip) => seen(clip) && clip.kind !== 'caption'], ['cutout.backdrop', 'Blur or colour behind the picture', 'background backdrop fill black bars', isMedia],
   ['animation', 'Keyframes', 'animation graph curve easing', () => true],
 ];
 const LINE_PARTS: [id: string, label: string, words: string][] = [
@@ -126,15 +136,16 @@ const SHAPES: [aspect: string, label: string, words: string][] = [['9:16', 'Vert
 const DETAIL = [[1, 'full'], [0.5, 'half'], [0.25, 'quarter']] as const;
 
 export function picture(): Entry[] {
-  const { width, height, tracks } = getSequence();
+  const { width, height } = getSequence();
   const { quality, scopes, bypass } = useView.getState();
+  const still = stillIn(getProject(), useStills.getState().assetId);
   return [
     ...under('Frame', MonitorCog, SHAPES.map(([aspect, label, words]): Row => {
       const [w, h] = aspect.split(':').map(Number) as [number, number];
       return { id: `shape.${aspect}`, label: `Make the frame ${label.toLowerCase()}`, words: `aspect ratio shape resize ${words}`, detail: w * height === h * width ? 'It is now' : undefined, run: () => void run('set_sequence', { aspect }) };
     })),
     ...under('Preview', Eye, [
-      { id: 'preview.still', label: 'Save this frame as a picture', words: 'still thumbnail screenshot snapshot cover poster png export grab', icon: Camera, blocked: !tracks.some((t) => t.clips.length) && 'The timeline is still empty.', run: () => void saveStill().catch(showError) },
+      { id: 'preview.match-still', label: 'Match the clip to the still', detail: 'Gives it the brightness, contrast and colours of the kept frame.', words: 'reference still colour color match shot grade gallery apply same look', icon: Blend, blocked: whyNoMatch(still !== undefined, matchable(getSequence(), currentFrame(), selectedIds()).length), run: () => void matchToStill().catch(showError) },
       { id: 'preview.full', label: 'Full screen', words: 'fullscreen watch cinema large presentation', run: fullScreen },
       { id: 'preview.bypass', label: 'Without colour and effects', words: 'bypass before after compare original disable grade look', detail: bypass ? 'On now' : 'Off now', run: () => setView({ bypass: !bypass }) },
       ...SCOPE_KINDS.map((kind): Row => ({ id: `scope.${kind}`, label: `Scope: ${SCOPES[kind].name}`, words: 'scopes monitor measure levels colour color', icon: SquareActivity, detail: scopes.includes(kind) ? 'On now' : 'Off now', run: () => toggleScope(kind) })),

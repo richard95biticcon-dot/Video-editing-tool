@@ -1,5 +1,5 @@
 import type { Asset, Job } from '@cutroom/core';
-import { FolderOpen, MoreHorizontal, Plus, RotateCcw, X } from 'lucide-react';
+import { Columns2, FolderOpen, MoreHorizontal, Plus, RotateCcw, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { CAPABILITY_NAMES } from '../../../ai/generate';
 import { Thumb } from '../../../kit';
@@ -9,6 +9,8 @@ import { showError, useApp } from '../../../state/app';
 import { getProject, run, useProject } from '../../../state/project';
 import { cancelJob, retryJob } from '../../../state/tasks';
 import { showInLibrary, type MakeDraft } from '../../../state/view';
+import { takesKnown } from '../../../takes/entries';
+import { openTakesOf } from '../../../takes/store';
 import { Button, IconButton, Menu, Progress, type MenuEntry } from '../../../ui';
 import { addToTimeline } from '../../actions';
 import { Section } from '../parts';
@@ -97,6 +99,7 @@ function Result({ asset }: { asset: Asset }) {
   const model = useApp((s) => s.models?.find((m) => m.id === ai?.model)?.name) ?? ai?.model;
   const ready = asset.status === 'ready';
   const draft = draftOf(asset);
+  const takes = takesKnown(asset);
   const facts = [model, asset.duration > 0 && clock(asset.duration), ai?.costUsd ? money(ai.costUsd) : null, ago(asset.createdAt)].filter(Boolean).join(' · ');
   return (
     <article className={css.result}>
@@ -118,6 +121,7 @@ function Result({ asset }: { asset: Asset }) {
         <span />
         {ready && <Menu align="end" trigger={<IconButton size="sm" label="What next" icon={<MoreHorizontal size={15} />} />} entries={() => nextSteps(asset)} />}
       </div>
+      {takes > 1 && <Button size="sm" block icon={<Columns2 size={13} />} title="Side by side, playing together. Keep the best one." onClick={() => openTakesOf(asset)}>Compare {takes} takes</Button>}
     </article>
   );
 }

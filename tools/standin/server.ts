@@ -12,7 +12,9 @@ import { WebSocketServer } from 'ws';
 import { findTools } from '../../apps/server/src/locate';
 import { tar, untar } from '../../apps/server/src/tar';
 import * as core from '../../packages/core/src/index';
+import { makeClients } from './clients';
 import { makePoster, posterLayer, posterLayers, takePosterLayer } from './layers';
+import { follow } from './links';
 import { makeShelf } from './shelf';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -116,7 +118,8 @@ const priceOf = (r: core.GenerateRequest) => {
 };
 const sockets = new Set<{ send(data: string): void }>();
 const publish = (event: core.ServerEvent) => { for (const x of sockets) x.send(JSON.stringify(event)); };
-const shelf = makeShelf(projects, publish);
+const clients = makeClients(projects, transcript, publish);
+const shelf = makeShelf(projects, clients, publish);
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 type Entry = { project: core.Project; rev: number; jobs: core.Job[]; assets: Map<string, core.Asset> };
 const assetOf = (entry: Entry, id: string) => entry.assets.get(id) ?? entry.project.assets[id]!;
@@ -270,8 +273,8 @@ const server = createServer((req, res) => {
       const next = { ...job, status: parts[3] === 'cancel' ? 'cancelled' : 'running', progress: 0, error: undefined, updatedAt: Date.now() } as core.Job;
       holder.jobs = holder.jobs.map((j) => (j === job ? next : j)); publish({ type: 'job', job: next }); return json({ job: next });
     }
-    if (route === 'projects' && req.method === 'GET') return json([...projects.values()].map(({ project: p }) => ({ id: p.id, name: p.name, kind: p.kind, createdAt: p.createdAt, updatedAt: p.updatedAt, assetCount: Object.keys(p.assets).length, sequenceCount: Object.keys(p.sequences).length, posterUrl: p.kind === 'edit' ? '/media/tall.poster.jpg' : p.kind === 'clip' ? '/media/wide.poster.jpg' : null })));
-    const kept = shelf(req.method!, parts.slice(1), body);
+    if (route === 'projects' && req.method === 'GET') return json([...projects.values()].map(({ project: p }) => ({ id: p.id, name: p.name, kind: p.kind, createdAt: p.createdAt, updatedAt: p.updatedAt, assetCount: Object.keys(p.assets).length, sequenceCount: Object.keys(p.sequences).length, posterUrl: p.kind === 'edit' ? '/media/tall.poster.jpg' : p.kind === 'clip' ? '/media/wide.poster.jpg' : null, ...clients.summaryOf(p.id) })));
+    const kept = clients.route(req.method!, parts.slice(1), body, url.searchParams) ?? shelf(req.method!, parts.slice(1), body, url.searchParams);
     if (kept) return json(kept.value, kept.status);
     // The real file is an archive with the media in it. Every project here uses the same media, so the project alone will do.
     if (route === 'projects/open') {
@@ -300,6 +303,12 @@ const server = createServer((req, res) => {
     }
     if (parts[3] === 'assets') {
       if (parts.length === 4 && req.method === 'POST') return json(receive(entry, url, raw));
+      if (parts[4] === 'url' && /^\w+:\/\//.test(JSON.parse(body).url)) {
+        const led = await follow(JSON.parse(body).url);
+        if ('refused' in led) { const { code, message, hint, status } = led.refused; return json({ error: { code, message, hint } }, status); }
+        if ('feed' in led) return json({ assets: [], bins: [], skipped: [{ name: led.feed.title, reason: 'This is a podcast.' }], feed: led.feed });
+        if (led.sound) { const asset = core.makeAsset({ id: core.makeId('ast'), name: JSON.parse(body).name ?? 'sound.mp3', kind: 'audio', ...stand('audio') }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
+      }
       if (parts[4] === 'url') { const { url: from, name, role } = JSON.parse(body); const asset = core.makeAsset({ id: core.makeId('ast'), name: name ?? 'picture from the page.png', kind: 'image', ...stand('image'), ...(role ? { role } : {}) }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: from.includes('bad') ? [{ name: from, reason: 'That address did not answer.' }] : [] }); }
       if (parts[4] === 'link') { const { path } = JSON.parse(body); const asset = core.makeAsset({ id: core.makeId('ast'), name: path.split('/').pop(), kind: 'video', ...stand('video'), linkedPath: path }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
       if (parts[4] === 'stock') { const { item } = JSON.parse(body) as { item: core.StockItem }; const asset = core.makeAsset({ id: core.makeId('ast'), name: item.title, kind: 'video', ...stand('video'), role: 'broll', rights: { source: 'Pexels', author: item.author, url: item.pageUrl, license: 'Pexels License' } }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
@@ -318,7 +327,7 @@ const server = createServer((req, res) => {
         return json({ ...taken, assets: [asset] });
       }
       if (parts[5] === 'cutout') { const asset = core.makeAsset({ ...assetOf(entry, parts[4]!), id: core.makeId('ast'), name: url.searchParams.get('name') ?? 'cutout', hasAlpha: true, role: 'cutout' }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
-      if (parts[5] === 'analyze') { const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'analyze', title: 'Looking at the footage', status: 'done', progress: 1, createdAt: Date.now(), updatedAt: Date.now(), assetId: parts[4]! }; entry.jobs.push(job); change(entry, parts[4]!, { silences: [[3.2, 4.1], [9, 9.8]], scenes: [6, 12, 18], loudness: -18, beats: Array.from({ length: 48 }, (_, i) => i * 0.5), bpm: 120 }); setTimeout(() => publish({ type: 'job', job }), 200); return json({ job: { ...job, status: 'running', progress: null } }); }
+      if (parts[5] === 'analyze') { const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'analyze', title: 'Looking at the footage', status: 'done', progress: 1, createdAt: Date.now(), updatedAt: Date.now(), assetId: parts[4]! }; entry.jobs.push(job); change(entry, parts[4]!, { silences: [[3.2, 4.1], [9, 9.8]], scenes: [6, 12, 18], loudness: -18, beats: Array.from({ length: 60 }, (_, i) => i * 0.5), bpm: 120, repeats: { end: 30, fades: 29.5, bar: 4, one: 0, places: [2, 4, 8].flatMap((by) => [2, 6, 10, 14, 18].map((a, i) => ({ a, b: a + by, likeness: 0.96 - i * 0.05 - by * 0.01, same: 0.5 }))) }, voice: { noise: core.NOISE_BANDS.map(() => -58), rumble: -25, hum: { hz: 50, level: -52 }, sharp: -2, room: -19, quiet: -9, loud: 1 } }); setTimeout(() => publish({ type: 'job', job }), 200); return json({ job: { ...job, status: 'running', progress: null } }); }
     }
     if (parts[3] === 'exports') {
       if (req.method === 'GET') return json(entry.jobs.filter((j) => j.kind === 'export'));
@@ -339,7 +348,7 @@ const server = createServer((req, res) => {
       return json({ job, page } satisfies core.PageMade);
     }
     if (parts.length === 3 && req.method === 'PUT') { const put = JSON.parse(body); if (put.rev !== entry.rev) return json({ error: { code: 'conflict', message: 'Changed elsewhere.' } }, 409); entry.project = put.project; return json({ rev: ++entry.rev }); }
-    if (parts.length === 3) return json({ project: { ...entry.project, assets: { ...entry.project.assets, ...Object.fromEntries(entry.assets) } }, rev: entry.rev, jobs: entry.jobs });
+    if (parts.length === 3) return json({ project: { ...entry.project, assets: { ...entry.project.assets, ...Object.fromEntries(entry.assets) } }, rev: entry.rev, jobs: entry.jobs, client: clients.of(entry.project.id) ?? undefined });
     json({ error: { code: 'not_found', message: `The stand-in server has no ${req.method} ${url.pathname}.` } }, 404);
   });
 });

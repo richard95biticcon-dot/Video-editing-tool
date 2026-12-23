@@ -125,6 +125,9 @@ describe('pictures that are filmed again', () => {
     expect([frame(closes.first), closes.last]).toEqual([30 + 69, null]);
     expect(closes.seconds).toBeCloseTo(31 * FRAME, 9);
     expect(closes.at + closes.duration).toBeCloseTo(150 * FRAME, 9);
+    // Nothing to arrive at: no hurry. Only what is too short has to last longer.
+    expect(playMend(closes, 5)).toEqual({ from: closes.lead, speed: 1 });
+    expect(playMend(closes, closes.seconds / 2).speed).toBeCloseTo(0.5, 9);
   });
 
   it('find the good pictures on the other side of a cut made with the razor', () => {

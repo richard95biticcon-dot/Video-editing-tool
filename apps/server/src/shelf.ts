@@ -3,8 +3,8 @@
  * with everything it needs, so that deleting the project it came from takes nothing away from it, and deleting it takes nothing from a project.
  */
 import {
-  EDITABLE_ASSET_FIELDS, emptyBrand, factsOf, isId, makeId, makeProject, mediaIn, ownName, templateOf, type Asset, type BrandKit, type CreateProjectBody, type Project, type SavedPiece, type SaveToShelfBody, type ShelfChange, type ShelfItem,
-  type ShelfUse,
+  beginFor, dressed, EDITABLE_ASSET_FIELDS, factsOf, firstKit, fits, isId, makeId, mediaIn, onlyProduct, ownName, templateOf, type Asset, type BrandKit, type CreateProjectBody, type Product, type Project, type SavedPiece, type SaveToShelfBody,
+  type ShelfChange, type ShelfItem, type ShelfUse,
 } from '@cutroom/core';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -39,8 +39,10 @@ export class Shelf {
     projects.beginWith = (body) => this.beginning(body);
   }
 
-  async list(): Promise<ShelfItem[]> {
-    const all = [...(await this.all()).values()].map((stored) => this.shown(stored, !stored.content));
+  /** With a project: only what may be seen there, which is nothing of another client. */
+  async list(projectId?: string): Promise<ShelfItem[]> {
+    const of = projectId ? await this.whose(projectId) : undefined;
+    const all = [...(await this.all()).values()].filter(({ item }) => of === undefined || fits(item, of)).map((stored) => this.shown(stored, !stored.content));
     return all.sort((a, b) => b.createdAt - a.createdAt || b.id.localeCompare(a.id));
   }
 
@@ -53,7 +55,8 @@ export class Shelf {
   async save(body: SaveToShelfBody): Promise<ShelfItem> {
     const { kind, name, note, projectId, picture } = body;
     const before = body.replaces ? await this.find(body.replaces) : null;
-    if (before && before.item.kind !== kind) throw new ServerError('invalid', `"${before.item.name}" is something else, so it cannot be replaced by this.`, 'Save it under a new name.', 422);
+    const clientId = await this.owner(body.clientId, projectId);
+    if (before && (before.item.kind !== kind || (before.item.clientId ?? null) !== clientId)) throw new ServerError('invalid', `"${before.item.name}" is something else, so it cannot be replaced by this.`, 'Save it under a new name.', 422);
     await this.all();
     const project = await this.projects.current(projectId);
     const content = body.kind === 'template' ? templateOf(project, (asset) => body.withMedia && asset.status === 'ready') : body.content;
@@ -67,7 +70,7 @@ export class Shelf {
       const media: AssetRecord[] = [];
       for (const assetId of needed) media.push(await this.take(project, assetId, join(folder, 'media', assetId)));
       const stored: Stored = {
-        item: { id, kind, name, ...(note ? { note } : {}), createdAt: before?.item.createdAt ?? now, updatedAt: now, ...(facts ? { facts } : {}) } as Stored['item'],
+        item: { id, kind, name, ...(note ? { note } : {}), ...(clientId ? { clientId } : {}), createdAt: before?.item.createdAt ?? now, updatedAt: now, ...(facts ? { facts } : {}) } as Stored['item'],
         media, ...(picture ? { picture: await keepPicture(folder, picture) } : {}), ...(LARGE.has(kind) ? {} : { content }),
       };
       if (LARGE.has(kind)) await writeAtomic(join(folder, CONTENT), JSON.stringify(content));
@@ -75,7 +78,7 @@ export class Shelf {
         const items = await this.all();
         const old = before && items.get(before.item.id);
         if (old?.item.standard) stored.item.standard = true;
-        stored.item.name = ownName(name, [...items.values()].filter((s) => s !== old && s.item.kind === kind).map((s) => s.item));
+        stored.item.name = ownName(name, [...items.values()].filter((s) => s !== old && besides(stored.item, s.item)).map((s) => s.item));
         await writeAtomic(join(folder, ITEM), JSON.stringify(stored));
         await rename(folder, this.paths.saved(id));
         items.set(id, stored);
@@ -89,15 +92,19 @@ export class Shelf {
     }
   }
 
-  async change(id: string, { name, note, standard }: ShelfChange): Promise<ShelfItem> {
+  async change(id: string, { name, note, standard, clientId }: ShelfChange): Promise<ShelfItem> {
+    const owner = clientId === undefined ? undefined : await this.owner(clientId);
     const changed = await this.lock.run(EVERYTHING, async () => {
       const items = await this.all();
-      const { item, ...rest } = await this.find(id);
+      const { item: { clientId: before, ...item }, ...rest } = await this.find(id);
       if (standard !== undefined && item.kind !== 'brand') throw new ServerError('invalid', 'Only a brand kit can be the one new projects start with.', undefined, 422);
-      const others = [...items.values()].filter((s) => s.item.id !== id && s.item.kind === item.kind);
+      const of = owner === undefined ? before : owner ?? undefined;
+      // What was the first choice of one client is not that of the next.
+      const first = standard ?? (item.standard && of === before);
+      const next = { ...item, ...(of ? { clientId: of } : {}), ...(note === undefined ? {} : { note }), ...(first === undefined ? {} : { standard: first }), updatedAt: Date.now() };
+      const others = [...items.values()].filter((s) => s.item.id !== id && besides(next, s.item));
       if (standard) for (const other of others) if (other.item.standard) await this.store({ ...other, item: { ...other.item, standard: false } });
-      const next = { ...item, ...(name === undefined ? {} : { name: ownName(name, others.map((s) => s.item)) }), ...(note === undefined ? {} : { note }), ...(standard === undefined ? {} : { standard }), updatedAt: Date.now() };
-      return this.store({ ...rest, item: next });
+      return this.store({ ...rest, item: { ...next, name: ownName(name ?? item.name, others.map((s) => s.item)) } });
     });
     this.events.publish({ type: 'shelf' });
     return this.shown(changed);
@@ -113,9 +120,16 @@ export class Shelf {
 
   /** The item with its content. Its media is in the project afterwards, once, however often it is used. */
   async use(id: string, projectId: string): Promise<ShelfUse> {
-    const stored = await this.find(id);
-    const assets = await this.lock.run(projectId, () => this.bring(stored, projectId, Date.now()));
+    const stored = await this.offered(id, await this.whose(projectId));
+    const assets = await this.lock.run(projectId, () => this.bring(stored, projectId, { arrived: Date.now() }));
     return { item: await this.get(id), assets };
+  }
+
+  /** Puts what a client has in the place of the brand kit and the product of a project that is theirs from now on. */
+  async dress(projectId: string, clientId: string): Promise<void> {
+    const { kit, product } = await this.having(clientId);
+    for (const stored of [kit, product]) if (stored) await this.lock.run(projectId, () => this.bring(stored, projectId, { arrived: Date.now() }));
+    await this.projects.rewrite(projectId, (project) => dressed(project, { brand: kitOf(kit), product: productIn(product) }));
   }
 
   async picture(id: string): Promise<{ path: string; mime: string }> {
@@ -133,29 +147,59 @@ export class Shelf {
 
   // -------------------------------------------------------------------------------------------------------------------
 
-  /** A template, or else the brand kit that every new project starts with. */
-  private async beginning({ kind, template }: CreateProjectBody): Promise<Beginning | null> {
-    if (template) {
-      const stored = await this.find(template);
-      if (stored.item.kind !== 'template') throw new ServerError('invalid', `"${stored.item.name}" is not a template.`, 'Choose a template.', 422);
-      return { project: (await this.contentOf(stored)) as Project, bring: async (projectId) => void (await this.bring(stored, projectId)) };
-    }
-    const standard = [...(await this.all()).values()].find((s) => s.item.standard);
-    if (!standard) return null;
-    const brand = { ...emptyBrand(), ...(standard.content as BrandKit) };
-    const fresh = makeProject('', kind);
-    const { captionPreset } = brand;
+  /** A template, or an empty project, with the brand kit and the product of the client it is for. Without a client: the standard brand kit. */
+  private async beginning({ kind, template, client, product }: CreateProjectBody): Promise<Beginning | null> {
+    const from = template ? await this.find(template) : null;
+    if (from && from.item.kind !== 'template') throw new ServerError('invalid', `"${from.item.name}" is not a template.`, 'Choose a template.', 422);
+    const owner = from?.item.clientId;
+    if (owner && client && owner !== client) throw notFound('That template', 'It is kept for another client.');
+    const clientId = client ?? owner;
+    const { kit, product: only } = await this.having(clientId ?? null);
+    const goods = product ? await this.offered(product, clientId ?? null) : product === null ? null : only;
+    if (goods && goods.item.kind !== 'product') throw new ServerError('invalid', `"${goods.item.name}" is not a product.`, 'Choose a product.', 422);
+    if (!from && !kit && !goods && !clientId) return null;
+    const project = beginFor({ kind, clientId: clientId ?? null, brand: kitOf(kit), product: productIn(goods), template: from && { project: (await this.contentOf(from)) as Project, shared: !owner } });
     return {
-      project: { ...fresh, brand, ad: { ...fresh.ad, captionPreset }, clip: { ...fresh.clip, recipe: { ...fresh.clip.recipe, captionPreset } } },
-      bring: async (projectId) => void (await this.bring(standard, projectId)),
+      project, ...(clientId ? { clientId } : {}),
+      bring: async (projectId) => {
+        for (const stored of [from, kit, goods]) if (stored) await this.bring(stored, projectId, { within: project });
+      },
     };
   }
 
-  private async bring({ item, media }: Stored, projectId: string, arrived?: number): Promise<Asset[]> {
+  /** The brand kit and the product that a new project starts with. */
+  private async having(clientId: string | null): Promise<{ kit: Stored | null; product: Stored | null }> {
+    const all = await this.all();
+    const items = [...all.values()].map((s) => s.item);
+    const [kit, product] = [firstKit(items, clientId), clientId ? onlyProduct(items, clientId) : null];
+    return { kit: kit && all.get(kit.id)!, product: product && all.get(product.id)! };
+  }
+
+  private async whose(projectId: string): Promise<string | null> {
+    return (await this.projects.belonging.of(projectId))?.id ?? null;
+  }
+
+  /** Whose something is that is saved or given to somebody. Without a word about it, it belongs to the client of the project it comes from. */
+  private async owner(clientId: string | null | undefined, projectId?: string): Promise<string | null> {
+    if (clientId) return (await this.projects.belonging.find(clientId)).id;
+    return clientId === undefined && projectId ? this.whose(projectId) : null;
+  }
+
+  /** Something of another client is not there, as far as this project is concerned. */
+  private async offered(id: string, of: string | null): Promise<Stored> {
+    const stored = await this.find(id);
+    if (!fits(stored.item, of)) throw notFound('That saved item', 'It is not kept for this project.');
+    return stored;
+  }
+
+  /** With `within`, only the files that are used there. */
+  private async bring({ item, media }: Stored, projectId: string, { arrived, within }: { arrived?: number; within?: Project }): Promise<Asset[]> {
     const known = await this.library.all(projectId);
+    const wanted = within && new Set(mediaIn(within, Object.fromEntries(media.map(({ asset }) => [asset.id, asset]))));
     const assets: Asset[] = [];
     for (const record of media) {
       const { id } = record.asset;
+      if (wanted && !wanted.has(id)) continue;
       const there = known.get(id);
       if (there && (there.asset.status === 'ready' || (!there.trashedAt && there.asset.status === 'processing'))) {
         assets.push(there.trashedAt ? await this.library.change(projectId, id, (r) => void delete r.trashedAt) : this.library.asset(projectId, there));
@@ -247,6 +291,10 @@ export class Shelf {
 }
 
 const activeOf = (project: Project) => project.sequences[project.activeSequenceId]!;
+const kitOf = (stored: Stored | null): BrandKit | null => stored && (stored.content as BrandKit);
+const productIn = (stored: Stored | null): Product | null => stored && (stored.content as Product);
+/** Two things stand side by side in a list when they are of one kind and belong to the same client, or to none. */
+const besides = (one: Stored['item'], other: Stored['item']): boolean => one.kind === other.kind && one.clientId === other.clientId;
 
 async function keepPicture(folder: string, address: string): Promise<string> {
   const [, type, data] = PICTURE.exec(address) ?? [];

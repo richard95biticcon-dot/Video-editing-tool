@@ -3,7 +3,7 @@
  * page and the search all read this table. Combinations are written "mod+shift+z"; `mod` is Command on a Mac and Control
  * elsewhere. Ids are stored in people's own key sets, so an id never changes its meaning.
  */
-export type Place = 'app' | 'timeline' | 'viewer' | 'library' | 'transcript' | 'copilot' | 'moments' | 'review' | 'style' | 'hooks';
+export type Place = 'app' | 'timeline' | 'trim' | 'viewer' | 'library' | 'transcript' | 'copilot' | 'moments' | 'review' | 'style' | 'hooks';
 
 export interface KeyAction {
   id: string;
@@ -53,10 +53,25 @@ export const ACTIONS: readonly KeyAction[] = [
     ['trim-start', '[', 'Cut away everything before the playhead', 'trim top head start ripple previous edit'],
     ['trim-end', ']', 'Cut away everything after the playhead', 'trim tail end ripple next edit'],
     ['extend', 'e', 'Bring the nearest edge to the playhead', 'extend edit roll trim to playhead edge'],
+    ['trim', 'w shift+t', 'Trim a cut with both of its pictures', 'trim mode two-up precision editor dynamic trimming edit point fine cut'],
     ['delete', 'del', 'Delete', 'remove clear lift gap'],
     ['ripple-delete', 'shift+del', 'Delete and close the gap', 'ripple remove extract'],
     ['transition', 't mod+t', 'Add a dissolve at the nearest cut', 'transition crossfade cross fade blend'],
     ['freeze', 'shift+f', 'Freeze this frame', 'hold still frame pause'],
+  ]),
+  ...table('trim', 'While a cut is trimmed', ['trim'], [
+    ['back', 'left ,', 'One frame earlier', 'trim minus'],
+    ['on', 'right .', 'One frame later', 'trim plus'],
+    ['back-five', 'shift+left <', 'Five frames earlier', 'trim minus many'],
+    ['on-five', 'shift+right >', 'Five frames later', 'trim plus many'],
+    ['run-back', 'j', 'Let the clip run backwards; again for faster', 'jkl shuttle dynamic reverse'],
+    ['here', 'k', 'Put the cut where the clip is now', 'jkl stop dynamic'],
+    ['run-on', 'l', 'Let the clip run on; again for faster', 'jkl shuttle dynamic forward'],
+    ['around', 'space', 'Play around the cut', 'preview loop watch'],
+    ['side', 'u', 'Trim both clips, only the one before, only the one after', 'edit point type roll ripple in out'],
+    ['cut-back', 'up', 'Previous cut on this track', 'edit point go to'],
+    ['cut-on', 'down', 'Next cut on this track', 'edit point go to'],
+    ['done', 'esc', 'Back to the whole picture', 'close leave finish'],
   ]),
   ...table('edit', 'Clips', ['timeline'], [
     ['copy', 'mod+c', 'Copy', 'clipboard'],
@@ -80,6 +95,18 @@ export const ACTIONS: readonly KeyAction[] = [
     ['enable', 'shift+e', 'Turn clips on or off', 'enable disable hide show visibility'],
     ['mute', 'shift+m', 'Mute or unmute', 'silence sound off volume'],
     ['detach', '', 'Put the sound on its own track', 'detach extract unlink audio separate'],
+  ]),
+  ...table('edit', 'Again', ['timeline'], [
+    ['again', 'shift+d f4', 'Do the last edit again', 'repeat same edit other clips copy step action batch'],
+    ['macro-1', 'alt+1', 'Macro 1', 'automate batch action steps'],
+    ['macro-2', 'alt+2', 'Macro 2', 'automate batch action steps'],
+    ['macro-3', 'alt+3', 'Macro 3', 'automate batch action steps'],
+    ['macro-4', 'alt+4', 'Macro 4', 'automate batch action steps'],
+    ['macro-5', 'alt+5', 'Macro 5', 'automate batch action steps'],
+    ['macro-6', 'alt+6', 'Macro 6', 'automate batch action steps'],
+    ['macro-7', 'alt+7', 'Macro 7', 'automate batch action steps'],
+    ['macro-8', 'alt+8', 'Macro 8', 'automate batch action steps'],
+    ['macro-9', 'alt+9', 'Macro 9', 'automate batch action steps'],
   ]),
   ...table('edit', 'Tools', ['timeline'], [
     ['tool-select', 'v', 'Select: move and trim clips', 'pointer arrow selection tool normal'],
@@ -109,6 +136,19 @@ export const ACTIONS: readonly KeyAction[] = [
     ['zoom-fit', 'shift+z', 'Fit everything', 'zoom to whole timeline sequence window'],
     ['safe-zones', 'g', 'Safe zones on or off', 'title safe margins app buttons overlay'],
     ['guides', "'", 'Centre guides on or off', 'center grid cross lines'],
+    ['still', 'shift+h', 'Save this frame as a picture', 'still grab frame keep reference gallery thumbnail screenshot snapshot cover poster png export'],
+    ['compare', 'h', 'Lay a still over the picture, or take it away', 'compare reference still gallery wipe split screen line before after comparison view'],
+  ]),
+  ...table('edit', 'Layouts', ['timeline'], [
+    ['layout-cut', 'alt+shift+1', 'Layout for cutting', 'workspace arrange panels windows editing assembly page'],
+    ['layout-words', 'alt+shift+2', 'Layout for words and captions', 'workspace arrange panels transcript subtitles text page'],
+    ['layout-colour', 'alt+shift+3', 'Layout for colour', 'workspace arrange panels color grading scopes page'],
+    ['layout-sound', 'alt+shift+4', 'Layout for sound', 'workspace arrange panels audio mixer mixing fairlight page'],
+    ['layout-review', 'alt+shift+5', 'Layout for review', 'workspace arrange panels notes comments large picture watch page'],
+    ['layout-own-1', 'alt+shift+6', 'Your own layout 1', 'workspace arrange panels custom saved'],
+    ['layout-own-2', 'alt+shift+7', 'Your own layout 2', 'workspace arrange panels custom saved'],
+    ['layout-own-3', 'alt+shift+8', 'Your own layout 3', 'workspace arrange panels custom saved'],
+    ['layout-own-4', 'alt+shift+9', 'Your own layout 4', 'workspace arrange panels custom saved'],
   ]),
   ...table('viewer', 'Source viewer', ['viewer'], [
     ['insert', ',', 'Insert at the playhead', 'ripple push'],

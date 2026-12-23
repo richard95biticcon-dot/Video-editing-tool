@@ -241,11 +241,11 @@ function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): { o
   assertOpen(ctx, target, 0);
   if (holds(ctx.project, source.tracks.flatMap((t) => t.clips), target.id)) throw new CommandError(`"${target.name}" is used inside "${source.name}", so it cannot be made from it.`, 'Leave it out.');
   const replaced = sequenceDuration(target) / exactFps(target.fps);
-  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts } = clone(target);
+  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts, cover } = clone(target);
   const { madeFrom: _made, variant: _tag, placement: _place, posts: _posts, row: _row, ...copy } = copySequence(source, ctx.newId, ctx.now);
   const next: Sequence = {
     ...copy, id, name, width, height, createdAt, inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
-    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}),
+    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}), ...(cover ? { cover } : {}),
   };
   ctx.project.sequences[id] = next;
   if (row && source.row) next.row = row;

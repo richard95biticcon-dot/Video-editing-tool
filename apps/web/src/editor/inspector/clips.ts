@@ -1,5 +1,5 @@
 /** Facts about clips that several sections need. */
-import { STILL, cardSize, clipAtFrame, clipSize, croppedBox, layerBox, refScale, type Asset, type Box, type Clip, type Project, type Sequence, type Size } from '@cutroom/core';
+import { STILL, clipAtFrame, croppedBox, layerBox, roughBox, type Asset, type Box, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { useTransport } from '../../state/transport';
 import { localFrame } from '../properties';
 
@@ -17,31 +17,19 @@ export const hasSound = (project: Project, clip: Clip): boolean => clip.kind ===
 /** Can play faster and slower. */
 export const hasSpeed = (clip: Clip): boolean => clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence';
 
-/** About how much room a title takes, for when nothing has measured it. */
-function titleSize(clip: Clip, seq: Sequence): Size {
-  const { text, style, width } = clip.text!;
-  const letter = style.size * (style.uppercase ? 0.66 : 0.54) * refScale(seq);
-  const wrap = width * seq.width;
-  const lines = text.replace(/\*/g, '').split('\n').map((line) => line.length * letter);
-  const count = lines.reduce((n, length) => n + Math.max(1, Math.ceil(length / wrap)), 0);
-  const [padX, padY] = style.box.mode === 'none' ? [0, 0] : [style.box.padX, style.box.padY];
-  return { width: Math.min(wrap, Math.max(...lines)) + padX * 2 * refScale(seq), height: (count * style.size * style.lineHeight + padY * 2) * refScale(seq) };
-}
+/** What a clip is laid out in: the frame, or the surface it lies on, as if that were a frame of its own. */
+export const groundFor = (seq: Sequence, { surface }: Clip): Sequence => (surface ? { ...seq, width: Math.round(1080 * surface.aspect), height: 1080 } : seq);
 
-/** Where a clip rests in the frame at the playhead, in pixels of the sequence, without the motion it comes and goes with. */
+/** Where a clip rests at the playhead, in pixels of what it is laid out in, without the motion it comes and goes with. */
 export function restingBox(project: Project, seq: Sequence, clip: Clip): Box | null {
   const now = clipAtFrame(clip, localFrame(clip));
-  const { transform: t, crop } = now;
-  let size: Size;
-  if (clip.kind === 'text' || clip.kind === 'card') {
-    const canvas = document.querySelector<HTMLCanvasElement>('[data-stage] canvas');
-    const drawn = useTransport.getState().layers.find((layer) => layer.clipId === clip.id)?.box;
-    const k = canvas && drawn ? seq.width / canvas.width : 0;
-    const [sx, sy] = [Math.abs(t.scale * t.scaleX), Math.abs(t.scale * t.scaleY)];
-    size = k && sx && sy ? { width: (drawn!.width * k) / sx, height: (drawn!.height * k) / sy } : clip.card ? cardSize(clip.card, seq) : titleSize(clip, seq);
-  } else {
-    const source = clip.kind === 'sequence' ? project.sequences[clip.sequenceId ?? ''] : assetOf(project, clip);
-    size = clipSize(now, source ? { width: source.width, height: source.height } : null, seq);
-  }
-  return size.width && size.height ? croppedBox(layerBox({ clip: now, motion: STILL }, size, seq), crop) : null;
+  if (clip.surface) return roughBox(project, groundFor(seq, clip), now);
+  const { scale, scaleX, scaleY } = now.transform;
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-stage] canvas');
+  // What letters really take is only known where they have been drawn.
+  const drawn = clip.text || clip.card ? useTransport.getState().layers.find((layer) => layer.clipId === clip.id)?.box : undefined;
+  const [sx, sy] = [Math.abs(scale * scaleX), Math.abs(scale * scaleY)];
+  if (!canvas || !drawn || !sx || !sy) return roughBox(project, seq, now);
+  const k = seq.width / canvas.width;
+  return drawn.width && drawn.height ? croppedBox(layerBox({ clip: now, motion: STILL }, { width: (drawn.width * k) / sx, height: (drawn.height * k) / sy }, seq), now.crop) : null;
 }

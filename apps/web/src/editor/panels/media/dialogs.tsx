@@ -1,4 +1,4 @@
-import { exactFps, timecode, type Asset, type AssetRole, type MediaRights } from '@cutroom/core';
+import { exactFps, timecode, type Asset, type AssetRole, type Feed, type MediaRights } from '@cutroom/core';
 import { ArrowUpRight, Sparkles, TriangleAlert } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { CAPABILITY_NAMES } from '../../../ai/generate';
@@ -8,7 +8,8 @@ import { showError } from '../../../state/app';
 import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { openGenerate, type MakeDraft } from '../../../state/view';
 import { Button, Chips, Dialog, Field, Input, Select, TextArea, Toggle } from '../../../ui';
-import { addLines, allFiles, currentFolder, goToUse, isLink, moveTo, removeNow, setRole } from './actions';
+import { addLines, allFiles, currentFolder, goToUse, isLink, moveTo, removeNow, setRole, tellFailed } from './actions';
+import { Episodes, useOpen } from './Episodes';
 import { LayersDialog } from './layers/LayersDialog';
 import { KINDS, ROLES, binPath, byName, rightsState, summariseUses, usesOf } from './listing';
 import css from './media.module.css';
@@ -20,7 +21,7 @@ const close = (): void => void setMedia({ dialog: null });
 
 export function MediaDialogs() {
   const dialog = useMedia((s) => s.dialog);
-  if (dialog?.type === 'link') return <LinkDialog />;
+  if (dialog?.type === 'link') return <LinkDialog found={dialog.feeds} />;
   if (dialog?.type === 'delete') return <DeleteDialog ids={dialog.ids} />;
   if (dialog?.type === 'details') return <DetailsDialog ids={dialog.ids} />;
   if (dialog?.type === 'doubles') return <Doubles ids={dialog.ids} />;
@@ -31,18 +32,22 @@ export function MediaDialogs() {
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-function LinkDialog() {
+function LinkDialog({ found = [] }: { found?: Feed[] | undefined }) {
   const [text, setText] = useState('');
   const [failed, setFailed] = useState<{ line: string; reason: string }[]>([]);
+  const [podcasts, setPodcasts] = useState(found);
   const [busy, setBusy] = useState(false);
+  const open = useOpen();
   const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
   const links = lines.filter(isLink).length;
   const add = async () => {
     setBusy(true);
     try {
-      const bad = await addLines(lines, currentFolder());
-      if (!bad.length) return close();
+      const { failed: bad, feeds } = await addLines(lines, currentFolder());
+      if (!open.current) return tellFailed(bad);
+      if (!bad.length && !feeds.length) return close();
       setFailed(bad);
+      setPodcasts(feeds);
       setText(lines.filter((line) => bad.some((b) => b.line === line)).join('\n'));
     } catch (error) {
       showError(error);
@@ -50,6 +55,8 @@ function LinkDialog() {
       setBusy(false);
     }
   };
+  const [podcast, ...others] = podcasts;
+  if (podcast) return <Episodes key={others.length} feed={podcast} binId={currentFolder()} onClose={() => (others.length || failed.length ? setPodcasts(others) : close())} />;
   return (
     <Dialog
       open
@@ -58,12 +65,12 @@ function LinkDialog() {
       about="Links are downloaded into the project. Files and folders on this computer stay where they are and are only read."
       footer={
         <>
-          <Button variant="ghost" onClick={close}>Cancel</Button>
+          <Button variant="ghost" onClick={close}>{busy || failed.length ? 'Close' : 'Cancel'}</Button>
           <Button variant="primary" busy={busy} disabled={!lines.length} onClick={() => void add()}>{links === lines.length && links ? (links === 1 ? 'Download it' : `Download ${links} files`) : links ? `Add ${lines.length}` : 'Link it'}</Button>
         </>
       }
     >
-      <Field label="Links or paths, one per line" hint="The address of the video or picture itself, not of the page it is on.">
+      <Field label="Links or paths, one per line" hint="The address of a file, a sharing link of Google Drive or Dropbox, or the web page or feed of a podcast to choose episodes from.">
         {(id) => (
           <TextArea
             id={id}

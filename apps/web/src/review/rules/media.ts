@@ -42,7 +42,7 @@ const isEmptySlot = ({ clip }: Placed): boolean => (clip.kind === 'video' || cli
 const unmade: Rule = (c) => inUse(c).filter(isEmptySlot).map((use) => {
   const { clip, track, outer } = use;
   const base = { severity: 'problem' as const, area: 'media' as const, at: c.seconds(use.at), clipIds: [outer.id] };
-  if (clip.pendingJobId) return { ...base, id: `making:${clip.id}`, title: 'Media is still being made', detail: `${quote(clip.name)} is not ready. Exported now, it would be an empty card. Wait for it, or remove the clip.` };
+  if (clip.pendingJobId) return { ...base, id: `making:${clip.id}`, title: 'Media is still being made', detail: `${quote(clip.name)} is not ready. ${clip.timed ? 'Exported now, what lies under it would be seen instead.' : 'Exported now, it would be an empty card.'} Wait for it, or remove the clip.` };
   return {
     ...base, id: `unmade:${clip.id}`, title: 'Media was never made', detail: `${quote(clip.name.replace(/^Failed: /, ''))} has nothing to show. Make it again, or put another clip in its place.`,
     ...(outer === clip ? c.fix('Remove the empty clip', [{ name: 'delete_clips', input: { clipIds: [clip.id] } }], [track]) : {}),
@@ -74,4 +74,12 @@ const notes: Rule = (c) => {
   return [{ id: 'todo', severity: 'tip', area: 'media', title: open.length === 1 ? 'A note is still open' : `${plural(open.length, 'note')} are still open`, at: c.seconds(open[0]!.at), detail: `${listed(open.map((m) => quote(m.name || 'To do')))}. Delete the markers once they are done.` }];
 };
 
-export const mediaRules: Rule[] = [unusable, nested, unmade, shots, solo, notes];
+/** The export says nothing when it writes a video without the cover somebody has chosen for it. */
+export const LOST_COVER = 'lost-cover';
+
+const cover: Rule = ({ seq, seconds }) => (seq.cover?.gone ? [{
+  id: LOST_COVER, severity: 'problem', area: 'media', title: 'The cover has lost its moment', at: seconds(seq.cover.at),
+  detail: `What it showed was cut out of the video, so the export leaves the cover out.${seq.cover.title ? ' Its words are kept for the next one.' : ''}`,
+}] : []);
+
+export const mediaRules: Rule[] = [unusable, nested, unmade, shots, solo, notes, cover];

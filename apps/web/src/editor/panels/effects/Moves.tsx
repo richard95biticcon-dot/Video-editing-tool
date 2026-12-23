@@ -7,9 +7,9 @@ import { Card, Cards, Section } from '../parts';
 import type { Still } from '../stage';
 import { applyMotion, hasMotion, moves } from './apply';
 import css from './effects.module.css';
-import { SLOTS, findMoves } from './find';
+import { SLOTS, findMoves, missing } from './find';
 import type { ShownProps } from './Looks';
-import { TEXT_ONLY, motionScene, type Slot } from './scenes';
+import { motionScene, type Slot } from './scenes';
 import { setEffects, useEffects } from './store';
 
 export function Moves({ clips, still, query }: ShownProps) {
@@ -28,7 +28,6 @@ export function Moves({ clips, still, query }: ShownProps) {
 
 function Grid({ slot, clips, still, query }: ShownProps & { slot: (typeof SLOTS)[number] }) {
   const found = findMoves(query, slot.value);
-  const titles = clips.length > 0 && clips.every((c) => c.text);
   const title = clips.find((c) => c.text);
   if (!found.length) return null;
   return (
@@ -37,7 +36,7 @@ function Grid({ slot, clips, still, query }: ShownProps & { slot: (typeof SLOTS)
         {!query && <Card name="None" about={slot.none} on={clips.length > 0 && !moves(clips, slot.value)} onUse={() => applyMotion(clips, slot.value, null)}>{() => <Ban size={18} className={css.none} />}</Card>}
         {found.map((m) => (
           <Card
-            key={m.id} name={m.name} about={TEXT_ONLY.has(m.id) && !titles ? `${m.about} Select a title to use it.` : m.about} disabled={TEXT_ONLY.has(m.id) && !titles}
+            key={m.id} name={m.name} about={missing(m, clips) ? `${m.about} ${missing(m, clips)}` : m.about} disabled={!!missing(m, clips)}
             on={hasMotion(clips, slot.value, m.id)} onUse={() => applyMotion(clips, slot.value, m.id)} drag={() => ({ type: 'motion', id: m.id, ...(slot.value === 'out' ? { slot: 'out' } : {}) })}
           >
             {(active) => <Shown preset={m} slot={slot.value} still={still} title={title} active={active} />}

@@ -145,6 +145,28 @@ describe('a finished export', () => {
     expect(inFolder('exporting')).toEqual([]);
   });
 
+  it('has its cover beside it, under its own name, and is not finished without one that was promised', async () => {
+    const picture = readFileSync(make(join(dir, 'cover.jpg'), '-f', 'lavfi', '-i', 'color=red:s=64x64', '-frames:v', '1'));
+    const making = async () => {
+      const job = await start({ name: 'With cover', frames: 10, cover: true });
+      await Promise.all([stream(job.id, frames('nv12', 10)), call('PUT', `/exports/${job.id}/cover`, picture)]);
+      return finish(job.id);
+    };
+    const [first, second] = [await making(), await making()];
+    expect(inFolder('exports').filter((f) => f.startsWith('With cover')).sort()).toEqual(['With cover 2.jpg', 'With cover 2.mp4', 'With cover.jpg', 'With cover.mp4']);
+    const cover = await fetch(`${own}/api/exports/${second.id}/cover`);
+    expect(cover.headers.get('content-type')).toBe('image/jpeg');
+    expect(Buffer.from(await cover.arrayBuffer()).equals(picture)).toBe(true);
+    expect(first.fileName).toBe('With cover.mp4');
+
+    const alone = await start({ name: 'Promised', frames: 10, cover: true });
+    await stream(alone.id, frames('nv12', 10));
+    await expect(finish(alone.id)).rejects.toMatchObject({ error: { message: 'The cover of this export did not arrive.' } });
+    const without = await start({ name: 'Without', frames: 10 });
+    await expect(call('PUT', `/exports/${without.id}/cover`, picture)).rejects.toMatchObject({ error: { message: 'This export has no cover.' } });
+    await call('POST', `/jobs/${without.id}/cancel`, {});
+  });
+
   it.each<[what: string, request: Wish, stream: Record<string, string | number>]>([
     ['H.265', { codec: 'h265' }, { codec_name: 'hevc', codec_tag_string: 'hvc1', color_space: 'bt709', nb_read_packets: '20' }],
     ['ProRes 422', { format: 'mov', codec: 'prores' }, { codec_name: 'prores', pix_fmt: 'yuv422p10le', color_space: 'bt709', nb_read_packets: '20' }],

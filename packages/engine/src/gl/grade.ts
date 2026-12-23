@@ -4,12 +4,13 @@
  */
 import { toneCurve, type ColorGrade, type CurvePoint, type Wheel } from '@cutroom/core';
 import type { Lut } from '../contract';
+import { LUMA_GLSL } from './glsl';
 import type { Gpu, Texture, UniformValue } from './gpu';
 
 export const STEPS = 1024;
 const MAX_BANDS = 8;
 
-export const GRADE_GLSL = `
+export const GRADE_GLSL = `${LUMA_GLSL}
 uniform sampler2D uTone;
 uniform sampler3D uLut;
 uniform float uLutSize, uLutMix, uSaturation, uVibrance;
@@ -17,8 +18,6 @@ uniform mat3 uHue;
 uniform int uBands;
 uniform vec4 uBand[${MAX_BANDS}];
 uniform float uBandLevel[${MAX_BANDS}];
-
-const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 
 float hueOf(vec3 c) {
   float high = max(c.r, max(c.g, c.b));

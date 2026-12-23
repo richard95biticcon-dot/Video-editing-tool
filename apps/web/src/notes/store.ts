@@ -1,5 +1,5 @@
 /** Notes on moments of a video: the one that is being written, those that came back in a file, and what can be done with them. */
-import { exactFps, holdsNotes, NOTES_LIMIT, openRemarks, type Letter, type Marker } from '@cutroom/core';
+import { exactFps, holdsNotes, NOTES_LIMIT, openRemarks, readNotes, type Letter, type Marker } from '@cutroom/core';
 import { create } from 'zustand';
 import { scrollToFrame } from '../editor/timeline/view';
 import { currentRoute, go, projectPath } from '../lib/router';
@@ -46,22 +46,23 @@ const draftHere = (): Draft | null => {
 export const changeDraft = (fields: Partial<Draft>): void => set(({ draft }) => ({ draft: draft && { ...draft, ...fields } }));
 export const dropDraft = (): void => set({ draft: null });
 
-/** Keeps the note that is being written. One without words was never begun. */
+/** Keeps the note that is being written, on the timeline it was begun on. One without words was never begun. */
 export function keepDraft(): void {
-  const draft = draftHere();
+  const { draft } = get();
   const text = draft?.text.trim();
-  if (!draft || !text) return dropDraft();
-  const fps = exactFps(getSequence().fps);
+  const seq = draft && getProject().sequences[draft.sequenceId];
+  if (!text || !seq) return dropDraft();
+  const fps = exactFps(seq.fps);
   const at = draft.at / fps;
   const until = draft.duration ? (draft.at + draft.duration) / fps : null;
   const { noteId, x, y } = draft;
   const spot = x === undefined || y === undefined ? null : { x, y };
   const made = noteId
     ? run('set_note', { noteIds: [noteId], text, at, until, ...(spot ?? { x: null, y: null }) })
-    : run('add_note', { at, text, ...(until === null ? {} : { until }), ...spot });
+    : run('add_note', { sequenceId: seq.id, at, text, ...(until === null ? {} : { until }), ...spot });
   if (!made) return;
   dropDraft();
-  setFocus({ type: 'marker', id: noteId ?? (made.output as { noteId: string }).noteId });
+  if (seq.id === getSequence().id) setFocus({ type: 'marker', id: noteId ?? (made.output as { noteId: string }).noteId });
 }
 
 /** Begins a note at the playhead. Words of another one that was not finished yet are kept. */
@@ -119,7 +120,8 @@ export const askAboutNotes = (note?: Marker): void => askCopilot(note ? `Take ca
 // ---------------------------------------------------------------------------------------------------------------------
 // What came back
 
-export const openArrivals = (text = ''): void => set(({ incoming }) => ({ incoming: [incoming, text].filter(Boolean).join('\n\n') }));
+/** Several files add up. What could not be read makes way for the next one. */
+export const openArrivals = (text = ''): void => set(({ incoming }) => ({ incoming: incoming && 'letters' in readNotes(incoming) ? `${incoming}\n\n${text}` : text }));
 export const closeArrivals = (): void => set({ incoming: null });
 
 const TEXT = /\.(txt|text|eml|md)$/i;

@@ -51,8 +51,8 @@ export interface Sound {
 }
 
 /** One second-order filter, twice in a row for each ear: the weighting of ITU-R BS.1770 at 48 kHz. */
-const SHELF = [1.53512485958697, -2.69169618940638, 1.19839281085285, -1.69065929318241, 0.73248077421585] as const;
-const HIGH_PASS = [1, -2, 1, -1.99004745483398, 0.99007225036621] as const;
+export const SHELF = [1.53512485958697, -2.69169618940638, 1.19839281085285, -1.69065929318241, 0.73248077421585] as const;
+export const HIGH_PASS = [1, -2, 1, -1.99004745483398, 0.99007225036621] as const;
 /** Butterworth high-pass at 200 Hz. Mains hum, wind and traffic sit below it, and every voice has plenty above it. */
 const VOICE = [0.98165826, -1.96331652, 0.98165826, -1.96298, 0.96365304] as const;
 

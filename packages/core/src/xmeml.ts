@@ -50,6 +50,8 @@ export function toXmeml(project: Project, seq: Sequence, pathOf: (asset: Asset) 
       filters.push(filter('basic', 'Basic Motion', 'motion', 'motion', param('scale', 'Scale', n(scale)) + param('rotation', 'Rotation', n(t.rotation)) + `<parameter><parameterid>center</parameterid><name>Center</name><value><horiz>${n(asset.width ? (t.x * seq.width) / asset.width : t.x)}</horiz><vert>${n(asset.height ? (t.y * seq.height) / asset.height : t.y)}</vert></value></parameter>`));
       if (clip.opacity !== 1) filters.push(filter('opacity', 'Opacity', 'motion', 'motion', param('opacity', 'Opacity', n(clip.opacity * 100))));
       if (clip.effects.length || clip.color.lut) lost.add('effects and looks');
+      if (clip.mask.shape !== 'none' || clip.inside || clip.key.enabled || Object.values(clip.crop).some(Boolean)) lost.add('masks, crops and green screens');
+      if (clip.surface) lost.add('clips that lie on something in the picture (they fill the frame there)');
       if (Object.keys(clip.keyframes).length || clip.motionIn || clip.motionOut || clip.motionLoop) lost.add('animation');
     } else if (clip.audio.volume) filters.push(filter('audiolevels', 'Audio Levels', 'audiolevels', 'audiolevels', param('level', 'Level', n(10 ** (clip.audio.volume / 20)))));
     if (clip.ramp) lost.add('speed ramps (exported at their average speed)');

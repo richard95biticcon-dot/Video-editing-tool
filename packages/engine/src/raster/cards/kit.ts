@@ -16,6 +16,8 @@ export type Hear = (what: 'voice' | 'all', offsets: readonly number[], span: num
 export interface Plan<M = unknown> extends Size {
   /** Drawn this much smaller than it measures. */
   shrink?: number;
+  /** How far it draws outside its box. */
+  reach?: number;
   at(t: number, hear: Hear): M;
   draw(pen: Pen, moment: M): void;
 }
@@ -256,9 +258,9 @@ export class Pen {
 const EDGE = 16;
 
 export function paintPlan(plan: Plan, moment: unknown, wanted: number, images: Images): Painted {
-  const { width, height, shrink = 1 } = plan;
-  const scale = limitScale(wanted * shrink, width + EDGE * 2, height + EDGE * 2);
-  const edge = Math.ceil(EDGE * scale);
+  const { width, height, shrink = 1, reach = EDGE } = plan;
+  const scale = limitScale(wanted * shrink, width + reach * 2, height + reach * 2);
+  const edge = Math.ceil(reach * scale);
   const ctx = sheet(width * scale + edge * 2, height * scale + edge * 2);
   plan.draw(new Pen(ctx, scale, edge, images), moment);
   return { canvas: ctx.canvas, info: { left: edge, top: edge, width: width * shrink, height: height * shrink, scale: scale / shrink } };

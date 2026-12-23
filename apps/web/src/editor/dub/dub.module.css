@@ -1,0 +1,221 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.head > input {
+  flex: 1 1 180px;
+  width: auto;
+  min-width: 0;
+}
+.head p {
+  color: var(--text-3);
+}
+.language {
+  width: 170px;
+}
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+.notice > button {
+  flex: none;
+}
+
+/* Each side scrolls on its own, so that the choices stay in view beside a long video. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 16px;
+  height: min(56vh, 620px);
+}
+.alone {
+  grid-template-columns: minmax(0, 1fr);
+}
+.alone > .lines > li {
+  grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1.1fr) 86px;
+}
+.lines,
+.options {
+  min-height: 0;
+  overflow: hidden auto;
+}
+.lines {
+  padding: 4px;
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.none {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-l);
+  background: var(--bg-1);
+}
+.lines > li {
+  display: grid;
+  /* The last one is as wide as its widest tag, so that the fields stand below each other. */
+  grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1.1fr) 56px;
+  gap: 10px;
+  align-items: start;
+  padding: 5px 6px;
+  border-radius: var(--radius);
+}
+.lines > li:focus-within {
+  background: var(--bg-2);
+}
+.lines > li[data-changed] {
+  box-shadow: inset 2px 0 0 var(--ai);
+}
+.lines > .heading {
+  display: block;
+  margin-top: 10px;
+  padding-bottom: 2px;
+  color: var(--text-3);
+  font-weight: 600;
+}
+.lines p {
+  padding-top: 5px;
+  color: var(--text-2);
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.lines p b {
+  display: block;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 600;
+}
+.lines textarea {
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  line-height: 1.4;
+  resize: none;
+  field-sizing: content;
+}
+.lines[aria-busy='true'] textarea {
+  opacity: 0.6;
+}
+.time {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 28px;
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.time svg {
+  opacity: 0.5;
+}
+.time:hover {
+  color: var(--text);
+}
+.time:hover svg {
+  opacity: 1;
+}
+.fit {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-end;
+  height: 28px;
+}
+.failed {
+  color: var(--danger);
+}
+
+.options {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 2px 2px 8px;
+}
+.options section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.options h3 {
+  font-size: inherit;
+  font-weight: 600;
+}
+.options p {
+  color: var(--text-3);
+  line-height: 1.4;
+}
+.wide {
+  display: flex;
+}
+
+.paste {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.paste textarea {
+  resize: none;
+}
+.paste footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.paste footer p {
+  flex: 1;
+  color: var(--text-3);
+}
+.paste footer p[data-bad] {
+  color: var(--warn);
+}
+
+.state {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-2);
+}
+.hurry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--warn);
+}
+.price {
+  margin-left: 2px;
+  opacity: 0.72;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.working {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  color: var(--ai);
+  font-variant-numeric: tabular-nums;
+}
+.working span {
+  margin-left: 8px;
+  color: var(--text-3);
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .lines {
+    max-height: 50vh;
+  }
+}

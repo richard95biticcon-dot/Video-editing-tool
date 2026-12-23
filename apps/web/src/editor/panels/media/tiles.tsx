@@ -87,7 +87,7 @@ export function NameField({ id, name }: { id: string; name: string }) {
 export const FileTile = memo(function FileTile({ asset, used, list, folder, domId, box, picked, lead, renaming, onPick }: TileProps & { asset: Asset; used: boolean; list: boolean; /** Named when the list shows files from several folders. */ folder: string | undefined }) {
   const rights = rightsState(asset);
   const viewable = asset.status === 'ready' && asset.kind !== 'lut' && asset.kind !== 'font';
-  const about = [folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
+  const about = [folder, asset.role ? ROLES[asset.role] : KINDS[asset.kind], asset.loops && 'loops', used && 'used', asset.subclips?.length && plural(asset.subclips.length, 'subclip')].filter(Boolean).join(' · ');
   return (
     <div
       id={domId}

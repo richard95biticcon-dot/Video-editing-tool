@@ -1,10 +1,11 @@
 /** How fast clips play: one speed, or a ramp. */
-import { RAMPS, clipEnd, exactFps, findClip, sourceSpan, withPartners, type Clip, type CommandInput, type SpeedPoint } from '@cutroom/core';
-import { ArrowRightToLine, Snowflake } from 'lucide-react';
+import { RAMPS, clipEnd, exactFps, findClip, namedRamp, positionOfSourceTime, rampMoment, sourceSpan, sourceTimeAt, withPartners, type Clip, type CommandInput, type SpeedPoint } from '@cutroom/core';
+import { ArrowRightToLine, Crosshair, Snowflake } from 'lucide-react';
 import { useState } from 'react';
 import { endLive, getSequence, liveEdit, run, runEdits, useSequence, type Edit } from '../../state/project';
-import { useTransport } from '../../state/transport';
+import { currentFrame, seek, useTransport } from '../../state/transport';
 import { Button, IconButton, NumberField, Segmented, Slider } from '../../ui';
+import { Playhead } from './Animation';
 import { hasSpeed } from './clips';
 import { Actions, Amount, Line, SelectRow, plain } from './fields';
 import css from './graphs.module.css';
@@ -18,9 +19,9 @@ const LEVELS = [8, 4, 2, 1, 0.5, 0.25];
 const GAP = 0.02;
 
 /** The edits for these clips and for the sound or picture they are linked to, which would drift apart otherwise. */
-function speedEdits(clips: Clip[], change: Change): Edit[] {
+function speedEdits(clips: Clip[], change: Change | ((clip: Clip) => Change)): Edit[] {
   const seq = getSequence();
-  return [...withPartners(seq, clips.map((c) => c.id), false)].map((id) => findClip(seq, id)!.clip).filter(hasSpeed).map((clip) => ({ name: 'set_speed', input: { clipId: clip.id, ...change } }));
+  return [...withPartners(seq, clips.map((c) => c.id), false)].map((id) => findClip(seq, id)!.clip).filter(hasSpeed).map((clip) => ({ name: 'set_speed', input: { clipId: clip.id, ...(typeof change === 'function' ? change(clip) : change) } }));
 }
 
 const percent = (speed: number): string => `${Math.round(speed * 100)}%`;
@@ -85,14 +86,17 @@ function Length({ clip, ripple }: { clip: Clip; ripple: 'track' | 'none' }) {
   );
 }
 
+const LEVEL: SpeedPoint[] = [{ t: 0, speed: 1 }, { t: 1, speed: 1 }];
+const drawing = (points: readonly SpeedPoint[]) => <svg className={css.mini} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d={curvePath((x) => speedToY(rampAt(points, x)))} /></svg>;
+
 function Ramp({ clips, ripple }: { clips: Clip[]; ripple: 'track' | 'none' }) {
   const [keep, setKeep] = useState<'content' | 'duration'>('duration');
   const { ramp, duration } = clips[0]!;
   const fps = useSequence((s) => exactFps(s.fps));
   const change = (points: Change['ramp']) => speedEdits(clips, { ramp: points, keep, ripple });
-  const known = ramp && RAMPS.find((r) => JSON.stringify(r.points) === JSON.stringify(ramp))?.id;
-  const options = [{ value: 'none', label: 'No ramp' }, ...RAMPS.map((r) => ({ value: r.id, label: r.name, about: r.about })), ...(ramp && !known ? [{ value: 'own', label: 'Your own' }] : [])];
-  const property = plain<string>(ramp ? (known ?? 'own') : 'none', (id) => id !== 'own' && runEdits('Speed ramp', change(id === 'none' ? null : (id as Change['ramp']))), () => {});
+  const known = ramp && namedRamp(ramp);
+  const options = [{ value: 'none', label: 'No ramp', icon: drawing(LEVEL) }, ...RAMPS.map((r) => ({ value: r.id, label: r.name, about: r.about, icon: drawing(r.points) })), ...(ramp && !known ? [{ value: 'own', label: 'Your own', icon: drawing(ramp) }] : [])];
+  const property = plain<string>(ramp ? (known?.id ?? 'own') : 'none', (id) => id !== 'own' && runEdits('Speed ramp', change(id === 'none' ? null : (id as Change['ramp']))), () => {});
   const points = ramp ?? [];
 
   const place = (before: SpeedPoint | undefined, after: SpeedPoint | undefined, { x, y }: Point): SpeedPoint => ({ t: clamp(x, before ? before.t + GAP : 0, after ? after.t - GAP : 1), speed: snapped(yToSpeed(y)) });
@@ -113,16 +117,37 @@ function Ramp({ clips, ripple }: { clips: Clip[]; ripple: 'track' | 'none' }) {
         <Part words="speed ramp curve" className={css.graph}>
           <Plot
             label="Speed over the clip. Click to add a point, drag it out to remove it" points={points.map((p) => ({ x: p.t, y: speedToY(p.speed) }))} fixed={(i) => i === 0 || i === points.length - 1} move={move} add={add}
-            name={(i) => `${percent(points[i]!.speed)} at ${((points[i]!.t * duration) / fps).toFixed(2)} s`} className={css.gutter} over={LEVELS.map((s) => <span key={s} style={{ top: `${(1 - speedToY(s)) * 100}%` }}>{s}×</span>)}
+            name={(i) => `${percent(points[i]!.speed)} at ${((points[i]!.t * duration) / fps).toFixed(2)} s`} className={css.gutter} over={<>{LEVELS.map((s) => <span key={s} style={{ top: `${(1 - speedToY(s)) * 100}%` }}>{s}×</span>)}<Playhead clip={clips[0]!} /></>}
           >
             <path className={css.grid} d={LEVELS.map((s) => `M0 ${(1 - speedToY(s)) * 100}H100`).join('')} />
             <path className={css.axis} d="M0 50H100" />
             <path d={curvePath((x) => speedToY(rampAt(points, x)), 160)} />
           </Plot>
           <Segmented label="What the ramp keeps" value={keep} options={[{ value: 'duration', label: 'Keep the length', title: 'The clip stays as long as it is and plays more or less of the footage' }, { value: 'content', label: 'Keep the footage', title: 'The clip gets longer or shorter so that all of it plays' }]} onChange={setKeep} />
+          {clips.length === 1 && <LayMoment clip={clips[0]!} title={known?.here ?? 'Slowest part here'} change={{ keep, ripple }} />}
         </Part>
       )}
     </>
+  );
+}
+
+const isOn = (clip: Clip, frame: number): boolean => frame >= clip.start && frame < clipEnd(clip);
+
+/** Lays the moment of the ramp on the picture under the playhead, which stays on screen. */
+function LayMoment({ clip, title, change }: { clip: Clip; title: string; change: Change }) {
+  const inside = useTransport((s) => isOn(clip, s.frame));
+  const straight = rampMoment(clip.ramp!) === null;
+  const lay = () => {
+    const { fps } = getSequence();
+    const frame = currentFrame();
+    const picture = sourceTimeAt(clip, frame - clip.start, fps);
+    if (!runEdits('Move the ramp', speedEdits([clip], (c) => ({ ...change, ramp: clip.ramp!, ...(isOn(c, frame) && { moment: frame / exactFps(fps) }) })))) return;
+    seek(Math.round(positionOfSourceTime(findClip(getSequence(), clip.id)!.clip, picture, fps)));
+  };
+  return (
+    <Actions>
+      <Button size="sm" icon={<Crosshair size={13} />} disabled={!inside || straight} title={straight ? 'Click on the curve to add a point first. Its two ends stay where they are' : inside ? 'Moves the curve so that this happens on the picture under the playhead' : 'Put the playhead on this clip first'} onClick={lay}>{title}</Button>
+    </Actions>
   );
 }
 
@@ -130,7 +155,7 @@ function Ramp({ clips, ripple }: { clips: Clip[]; ripple: 'track' | 'none' }) {
 const snapped = (speed: number): number => (Math.abs(Math.log2(speed)) < 0.08 ? 1 : speed);
 
 function Freeze({ clip }: { clip: Clip }) {
-  const inside = useTransport((s) => s.frame >= clip.start && s.frame < clipEnd(clip));
+  const inside = useTransport((s) => isOn(clip, s.frame));
   if (clip.kind !== 'video') return null;
   return (
     <Part words="freeze frame hold still">

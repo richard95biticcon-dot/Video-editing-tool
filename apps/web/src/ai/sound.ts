@@ -37,7 +37,7 @@ function alike(project: Project, seq: Sequence, transcripts: Transcripts): Clip[
     for (const clip of track.clips) {
       const asset = project.assets[clip.assetId ?? ''];
       if (!clip.enabled || clip.audio.muted || !(clip.kind === 'sequence' || asset?.hasAudio)) continue;
-      const { volume: _volume, pan: _pan, fadeIn: _in, fadeOut: _out, muted: _muted, ...tone } = clip.audio;
+      const { volume: _volume, pan: _pan, fadeIn: _in, fadeOut: _out, muted: _muted, studio: _studio, ...tone } = clip.audio;
       const part = soundGroup(track, asset) === 'effects' ? [clip.sourceIn, clip.duration, clip.speed] : [speakerIn(clip.id)];
       const key = JSON.stringify([clip.assetId ?? clip.id, tone, ...part]);
       groups.set(key, [...(groups.get(key) ?? []), clip]);

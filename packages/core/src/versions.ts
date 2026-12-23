@@ -33,6 +33,8 @@ export function inShape(name: string, from: string, to: string): string {
 
 const sameRow = (a: Sequence, b: Sequence): boolean => JSON.stringify(a.row) === JSON.stringify(b.row);
 const sameTag = ({ variant: a }: Sequence, { variant: b }: Sequence): boolean => a?.scriptId === b?.scriptId && a?.hookId === b?.hookId;
+/** What goes from one into the other would be said in the wrong language. */
+const otherLanguage = (a: Sequence, b: Sequence): string | null => (a.language === b.language ? null : `"${a.name}" and "${b.name}" are in different languages.`);
 
 /** This one, the one it was copied from, and so on back to the first, for as long as `on` says. Copies of something deleted still share its id. */
 function lineOf({ sequences }: Timelines, seq: Sequence, on: (copy: Sequence, parent: Sequence) => boolean = () => true): string[] {
@@ -62,6 +64,7 @@ const opening = (seq: Sequence): string =>
 
 /** Why the body of `from` cannot go into `to`, or null when it can. */
 export function whyNoBody(from: Sequence, to: Sequence): string | null {
+  if (otherLanguage(from, to)) return otherLanguage(from, to);
   const end = openingEnd(from);
   if (!end) return `"${from.name}" has no opening: the first clip on its main track is not marked as a hook.`;
   if (sequenceDuration(from) <= end) return `"${from.name}" has nothing after its opening.`;
@@ -71,6 +74,7 @@ export function whyNoBody(from: Sequence, to: Sequence): string | null {
 
 /** Why `to` cannot be made again from `from`, or null when it can. */
 export function whyNotAgain(project: Timelines, from: Sequence, to: Sequence): string | null {
+  if (otherLanguage(from, to)) return otherLanguage(from, to);
   // It is filled in again with its own row, so the shape does not matter.
   if (to.row && !from.row) return lineOf(project, to).includes(from.id) ? null : `"${to.name}" was not filled from "${from.name}".`;
   if (!sameRow(from, to)) return `"${from.name}" and "${to.name}" hold different rows of a table.`;

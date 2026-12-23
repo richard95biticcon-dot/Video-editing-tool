@@ -160,6 +160,23 @@ describe('a file in the library', () => {
     expect(at(10, 6)).toEqual([255, 0, 0, 255]);
   });
 
+  it('in the format for very large files is drawn from its layers, because ffmpeg does not know it', async () => {
+    const { asset, at } = await shown({ ...design, large: true, whole: solid(0, 0, 1) }, 'huge.psb');
+    expect(asset).toMatchObject({ status: 'ready', mime: 'image/psd', width: 24, height: 12, hasAlpha: true });
+    expect([at(10, 6), at(1, 1)[3]]).toEqual([[255, 0, 0, 255], 0]);
+    const flattened = write({ width: 8, height: 8, large: true, layers: [], whole: solid(0, 0, 1) }, 'flat.psb');
+    const { assets, skipped } = await services.intake.upload(projectId, createReadStream(flattened), { name: 'flat.psb' });
+    expect([assets, skipped]).toEqual([[], [{ name: 'flat.psb', reason: expect.stringMatching(/\(PSB\).+no layers.+save it as PSD, TIFF or PNG/) }]]);
+  });
+
+  it('in the format for very large files says so when its layers are damaged, because nothing else can show it', async () => {
+    const broken = write({ ...design, large: true, layers: [{ ...design.layers[0]!, raw: Buffer.from([0, 9]) }] }, 'broken.psb');
+    const { assets: [file] } = await services.intake.upload(projectId, createReadStream(broken), { name: 'broken.psb' });
+    const asset = () => services.media.asset(projectId, file!.id);
+    await until(async () => (await asset()).status === 'error', 'the failure to show');
+    expect((await asset()).error).toBe('This Photoshop file is damaged. Open it in Photoshop, save it again, and import the new one.');
+  });
+
   it('shows the picture of the whole when there is one, because only Photoshop can draw everything', async () => {
     const { asset, at } = await shown({ ...design, whole: solid(0, 0, 1) }, 'with everything.psd');
     expect(asset).toMatchObject({ status: 'ready', width: 24, height: 12, hasAlpha: false });

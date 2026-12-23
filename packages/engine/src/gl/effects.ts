@@ -3,16 +3,18 @@
  * same size. Sizes arrive in reference pixels and are turned into picture pixels here, so an effect looks the same in a
  * small preview and in a 4K export. All randomness comes from the frame number.
  */
-import { applyMap, defaultParams, sanitizeParams, type Effect, type PlaneMap, type Size } from '@cutroom/core';
+import { PLACED, SOFT_EDGE, applyMap, defaultParams, neutralGrade, sanitizeParams, type ColorGrade, type Effect, type PlaneMap, type Size } from '@cutroom/core';
 import { blur, blurSmall, halvings, SMOOTH_GLSL, streak } from './blur';
 import { parseColor } from './color';
 import { NOISE_GLSL, SURFACE_GLSL } from './glsl';
 import type { Gpu, Layer2D, Rect, Shader, Texture, Uniforms } from './gpu';
+import { GRADE_GLSL, type Grades } from './grade';
 import type { Sides } from './space';
 
 /** Where and when an effect runs. */
 export interface Fx {
   gpu: Gpu;
+  grades: Grades;
   /** The clip's frame in the picture, in picture pixels. */
   frame: Rect;
   /** From fractions of the picture as it was filmed to picture pixels, for effects that belong to something in it. */
@@ -267,14 +269,32 @@ void main() {
   outColor = dithered(vec4(mix(bare(c), paper, uAmount) * c.a, c.a));
 }`);
 
+/** One place of the picture that an effect works on. It has sides of its own, turned with whatever is there, measured in pixels. */
+const PLACE_GLSL = `
+uniform vec2 uMiddle, uAcross, uDown, uHalf;
+uniform float uFade;
+uniform bool uOval;
+vec2 inPlace(vec2 at) { vec2 d = at - uMiddle; return vec2(dot(d, uAcross), dot(d, uDown)); }
+// All of the place counts; the soft edge lies outside of it.
+float hold(vec2 p) {
+  vec2 q = abs(p), past = q - uHalf;
+  float box = length(max(past, 0.0)) + min(max(past.x, past.y), 0.0);
+  // The gradient of the ellipse turns "how many times too far out" into pixels.
+  float r = length(q / uHalf), slope = length(q / (uHalf * uHalf));
+  float oval = r > 1e-4 ? (r - 1.0) * r / slope : -min(uHalf.x, uHalf.y);
+  return 1.0 - smoothstep(0.0, uFade, uOval ? oval : box);
+}
+`;
+
 const CELLS = shader('cells', `
 uniform vec2 uMiddle, uAcross, uDown, uCount;
+uniform float uCell;
 // Each pixel here is the average of one cell of the place that is hidden.
 void main() {
   vec4 sum = vec4(0.0);
   for (int y = 0; y < 12; y++) {
     for (int x = 0; x < 12; x++) {
-      vec2 p = (floor(vPos) + (vec2(x, y) + 0.5) / 12.0) / uCount - 0.5;
+      vec2 p = (floor(vPos) + (vec2(x, y) + 0.5) / 12.0 - uCount * 0.5) * uCell;
       sum += at(uMiddle + p.x * uAcross + p.y * uDown);
     }
   }
@@ -283,28 +303,31 @@ void main() {
 
 const SPOT = shader('spot', `
 uniform sampler2D uCells;
-uniform vec2 uMiddle, uAcross, uDown, uCount, uHalf;
-uniform float uFade;
-uniform bool uOval, uBlocks, uSolid;
+uniform vec2 uCount;
+uniform float uCell;
+uniform bool uBlocks, uSolid;
 uniform vec3 uColor;
-${SMOOTH_GLSL}
+${PLACE_GLSL}${SMOOTH_GLSL}
 void main() {
   vec4 c = at(vPos);
-  vec2 d = vPos - uMiddle;
-  vec2 p = vec2(dot(d, uAcross) / dot(uAcross, uAcross), dot(d, uDown) / dot(uDown, uDown));
-  vec2 q = abs(p) * vec2(length(uAcross), length(uDown));
-  vec2 past = q - uHalf;
-  float box = length(max(past, 0.0)) + min(max(past.x, past.y), 0.0);
-  // The gradient of the ellipse turns "how many times too far out" into pixels.
-  float r = length(q / uHalf), slope = length(q / (uHalf * uHalf));
-  float oval = r > 1e-4 ? (r - 1.0) * r / slope : -min(uHalf.x, uHalf.y);
-  // All of the place is hidden; the soft edge lies outside of it.
-  float hide = 1.0 - smoothstep(0.0, uFade, uOval ? oval : box);
+  vec2 p = inPlace(vPos);
+  float hide = hold(p);
   if (hide > 0.0) {
-    vec2 cell = clamp((p + 0.5) * uCount, vec2(0.0), uCount - 0.01);
+    vec2 cell = clamp(p / uCell + uCount * 0.5, vec2(0.0), uCount - 0.01);
     vec3 instead = uSolid ? uColor : bare(uBlocks ? texelFetch(uCells, ivec2(cell), 0) : smoothRead(uCells, cell, uCount));
     c.rgb = mix(c.rgb, instead * c.a, hide);
   }
+  outColor = dithered(c);
+}`);
+
+const LOCAL_COLOR = shader('local colour', `
+uniform bool uOutside;
+${PLACE_GLSL}${GRADE_GLSL}
+void main() {
+  vec4 c = at(vPos);
+  float there = hold(inPlace(vPos));
+  if (uOutside) there = 1.0 - there;
+  if (there > 0.0) c.rgb = mix(c.rgb, grade(bare(c)) * c.a, there);
   outColor = dithered(c);
 }`);
 
@@ -581,6 +604,27 @@ void main() {
   outColor = dithered(c + card * (1.0 - c.a));
 }`);
 
+/** The place an effect works on, in pixels, and what its shader wants to know about it. */
+function placeOf({ picture }: Fx, p: Values, softest: number) {
+  const { x: [a, b], y: [d, e] } = picture;
+  const [perWidth, perHeight] = [Math.hypot(a, d), Math.hypot(b, e)];
+  const [cos, sin] = turn(p('turn'));
+  const half = [(p('width') * perWidth) / 2, (p('height') * perHeight) / 2] as const;
+  const short = Math.min(...half) * 2;
+  const fade = Math.max(1.5, p('softness') * softest * short);
+  return {
+    half, short, fade,
+    uniforms: {
+      uFade: fade,
+      uMiddle: applyMap(picture, p('x'), p('y')), uHalf: half, uOval: p.text('shape') !== 'box',
+      uAcross: [(cos * a) / perWidth + (sin * b) / perHeight, (cos * d) / perWidth + (sin * e) / perHeight],
+      uDown: [(cos * b) / perHeight - (sin * a) / perWidth, (cos * e) / perHeight - (sin * d) / perWidth],
+    },
+  };
+}
+
+const CORRECTED = ['exposure', 'contrast', 'highlights', 'shadows', 'temperature', 'tint', 'saturation'] as const;
+
 /** Spreads of the three layers of a glow, as shares of its radius. */
 const GLOW_LAYERS = { Near: 0.16, Mid: 0.5, Wide: 1.3 };
 
@@ -613,25 +657,15 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
   sharpen: simple(SHARPEN),
   spot: {
     run: (fx, source, p) => {
-      const { gpu, picture } = fx;
-      const { x: [a, b], y: [d, e] } = picture;
-      const [perWidth, perHeight] = [Math.hypot(a, d), Math.hypot(b, e)];
-      const [cos, sin] = turn(p('turn'));
-      const across = [(cos * a) / perWidth + (sin * b) / perHeight, (cos * d) / perWidth + (sin * e) / perHeight] as const;
-      const down = [(cos * b) / perHeight - (sin * a) / perWidth, (cos * e) / perHeight - (sin * d) / perWidth] as const;
-      const half = [(p('width') * perWidth) / 2, (p('height') * perHeight) / 2] as const;
-      const short = Math.min(...half) * 2;
-      const fade = Math.max(1.5, p('softness') * 0.35 * short);
+      const { gpu } = fx;
+      const { half, short, fade, uniforms: place } = placeOf(fx, p, SOFT_EDGE.spot!);
       // Measured by the thing itself: a face far away needs as few blocks as one close by to be nobody's.
       const block = short / (11 * (3 / 11) ** p('strength'));
       const blocks = p.text('style') === 'pixels';
       const spread = block * 0.8;
       const cell = Math.max(blocks ? block : spread / 2.5, (Math.max(...half) + fade) / 48);
       const count = half.map((h) => 2 * Math.ceil((h + fade) / cell));
-      const uniforms = {
-        uMiddle: applyMap(picture, p('x'), p('y')), uAcross: across.map((v) => v * count[0]! * cell), uDown: down.map((v) => v * count[1]! * cell), uCount: count,
-        uHalf: half, uFade: fade, uOval: p.text('shape') !== 'box', uBlocks: blocks, uSolid: p.text('style') === 'solid', uColor: rgb(p.text('color')),
-      };
+      const uniforms = { ...place, uCount: count, uCell: cell, uBlocks: blocks, uSolid: p.text('style') === 'solid', uColor: rgb(p.text('color')) };
       let cells = gpu.acquire(count[0]!, count[1]!);
       gpu.draw(CELLS, cells, { ...uniforms, uTex: source, uSize: [source.width, source.height], uEnds: fx.ends });
       if (!blocks) {
@@ -642,6 +676,16 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
       const out = pass(fx, SPOT, source, { ...uniforms, uCells: cells.texture });
       gpu.release(cells);
       return out;
+    },
+  },
+
+  'local-color': {
+    run: (fx, source, p) => {
+      const { short, uniforms } = placeOf(fx, p, SOFT_EDGE['local-color']!);
+      // While the thing cannot be seen there is no place to leave out.
+      const nowhere = short > 0 ? {} : { uMiddle: [-1e6, -1e6], uHalf: [1, 1] };
+      const grade: ColorGrade = { ...neutralGrade(), ...Object.fromEntries(CORRECTED.map((key) => [key, p(key)])) };
+      return pass(fx, LOCAL_COLOR, source, { ...uniforms, ...nowhere, ...fx.grades.uniforms(grade, null), uOutside: p('outside') > 0 });
     },
   },
 
@@ -738,7 +782,8 @@ export function stepsOf(effects: readonly Effect[]): Step[] {
   return effects.flatMap(({ type, enabled, params }) => {
     const program = EFFECT_PROGRAMS[type];
     const all = { ...defaultParams(type), ...sanitizeParams(type, params) };
-    const gone = all.amount === 0 || (type === 'spot' && !(Number(all.width) > 0 && Number(all.height) > 0));
+    const nowhere = PLACED.has(type) && !all.outside && !(Number(all.width) > 0 && Number(all.height) > 0);
+    const gone = all.amount === 0 || nowhere || (type === 'local-color' && CORRECTED.every((key) => !all[key]));
     if (!enabled || !program || gone) return [];
     return [{ program, values: Object.assign((key: string) => Number(all[key]) || 0, { text: (key: string) => String(all[key] ?? '') }) }];
   });

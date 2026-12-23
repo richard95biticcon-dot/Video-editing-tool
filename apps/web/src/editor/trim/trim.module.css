@@ -1,0 +1,187 @@
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--bg-0);
+}
+.view[hidden] {
+  display: none;
+}
+.view[data-stacked='true'] {
+  flex-direction: column;
+}
+.pair {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+.pair figure {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+.pair figure > button {
+  position: relative;
+  display: block;
+  padding: 0;
+  background: #000;
+}
+.pair figure > button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.pair canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* A border of the button itself would lie under its picture. */
+.pair figure > button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  pointer-events: none;
+}
+.pair figure[data-moves='true'] > button::after {
+  border: 2px solid var(--accent);
+}
+.pair output {
+  position: absolute;
+  top: 8px;
+  padding: 1px 7px;
+  border-radius: var(--radius-s);
+  background: rgb(0 0 0 / 0.75);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pair figure:first-of-type output {
+  right: 8px;
+}
+.pair figure:last-of-type output {
+  left: 8px;
+}
+.pair figcaption {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  height: 42px;
+  padding: 5px 2px 0;
+}
+.pair figcaption b,
+.pair small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pair figcaption b {
+  font-weight: 500;
+}
+.pair small {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.pair small span:first-child:not(:only-child) {
+  font-family: var(--mono);
+}
+/* Between the pictures, and a little wider than the gap so that it can be hit. */
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 42px;
+  left: 50%;
+  width: 20px;
+  margin-left: -10px;
+}
+.seam::before {
+  content: '';
+  position: absolute;
+  inset: 0 9px;
+  border-radius: 1px;
+}
+.seam:hover::before {
+  background: var(--accent);
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.bar > div {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.bar p {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--text-3);
+}
+/* The tooltips say it too. */
+@container (max-width: 860px) {
+  .bar p {
+    visibility: hidden;
+  }
+}
+/* Pictures need the height more than the bar does, so everything stays on one line. The keys still go from cut to cut. */
+@container (max-width: 660px) {
+  .bar {
+    gap: 4px 6px;
+  }
+  .bar .cuts {
+    display: none;
+  }
+  .steps button {
+    padding: 0 6px;
+  }
+}
+
+.mark {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  z-index: 3;
+  width: 0;
+  pointer-events: none;
+}
+.mark::before,
+.mark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  border: 3px solid var(--accent);
+}
+.mark::before {
+  right: 0;
+  border-left: 0;
+  background: linear-gradient(to left, rgb(215 246 74 / 0.5), transparent);
+}
+.mark::after {
+  left: 0;
+  border-right: 0;
+  background: linear-gradient(to right, rgb(215 246 74 / 0.5), transparent);
+}
+.mark[data-side='before']::after,
+.mark[data-side='after']::before {
+  display: none;
+}

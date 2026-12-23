@@ -9,6 +9,7 @@ import { toast } from '../../state/app';
 import { endLive, getProject, getSequence, liveEdit, run, runTogether, undo, useProject, useSequence, type RunOptions } from '../../state/project';
 import { askCopilot } from '../../state/view';
 import { Button, ColorField, IconButton, Menu, Row, SliderNumber } from '../../ui';
+import { openDub } from '../dub/work';
 import css from './captions/captions.module.css';
 import { restyle, wordsPerCaption } from './captions/edits';
 import { CaptionList } from './captions/CaptionList';
@@ -91,7 +92,7 @@ export function CaptionsPanel() {
             { label: 'Ask the copilot to choose emoji', tone: 'ai', run: () => askCopilot('Choose emoji for the captions where a picture adds something, at most one in every four captions, and none on serious lines.') },
             'line',
             { label: 'Ask the copilot to pick out the strong words', tone: 'ai', run: () => askCopilot('Pick out the one or two strongest words in each caption, at most in every second caption, so that they show in the accent colour.') },
-            { label: 'Ask the copilot for a translation', tone: 'ai', run: () => askCopilot('Make a copy of this sequence with the captions translated into Spanish. Keep the times.') },
+            { label: 'Translate them', tone: 'ai', run: () => openDub({ captionsOnly: true }) },
             'line',
             { label: 'Delete all captions', tone: 'danger', run: () => void run('delete_clips', { clipIds: track.clips.map((c) => c.id), ripple: 'none' }) },
           ]}

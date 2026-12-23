@@ -26,6 +26,8 @@ export interface Made {
   height?: number;
   seconds?: number;
   loudness?: { integrated: number; truePeak: number };
+  /** Its cover lies beside it. */
+  cover?: boolean;
   /** Seconds from the first frame to the last. */
   took?: number;
   /** What another program will not see. */
@@ -68,6 +70,7 @@ async function onServer(order: Order, { signal, progress }: Work): Promise<Made>
     loudness = engine.measureLoudness(mix);
     wav = engine.encodeWav(mix, settings.quality === 'high' ? 24 : 16);
   }
+  const cover = request.cover ? await coverOf(order, signal) : null;
 
   const { job } = await api.startExport(project.id, request);
   // Otherwise the server would go on waiting for frames, or finish a file nobody wants any more. What went wrong stays in the list of this window.
@@ -77,6 +80,7 @@ async function onServer(order: Order, { signal, progress }: Work): Promise<Made>
     signal.throwIfAborted();
     if (wav) await api.exportAudio(job.id, wav);
     wav = null;
+    if (cover) await api.exportCover(job.id, cover);
     const started = performance.now();
     if (hasPicture) {
       progress(0, 'Drawing the first frame');
@@ -98,7 +102,7 @@ async function onServer(order: Order, { signal, progress }: Work): Promise<Made>
     const took = (performance.now() - started) / 1000;
     const { job: done } = await api.finishExport(job.id);
     const seconds = (request.frames * request.fps[1]) / request.fps[0];
-    return { jobId: job.id, fileName: done.fileName ?? order.name, sizeBytes: done.sizeBytes ?? 0, url: done.downloadUrl ?? '', seconds, ...(hasPicture ? { width: request.width, height: request.height, took } : {}), ...(loudness ? { loudness } : {}) };
+    return { jobId: job.id, fileName: done.fileName ?? order.name, sizeBytes: done.sizeBytes ?? 0, url: done.downloadUrl ?? '', seconds, ...(hasPicture ? { width: request.width, height: request.height, took } : {}), ...(loudness ? { loudness } : {}), ...(cover ? { cover: true } : {}) };
   } catch (error) {
     if (!signal.aborted) cancel();
     throw error;
@@ -106,6 +110,10 @@ async function onServer(order: Order, { signal, progress }: Work): Promise<Made>
     signal.removeEventListener('abort', cancel);
   }
 }
+
+/** The same whatever stretch, size or frame rate the video gets. */
+const coverOf = async ({ project, sequenceId, settings: { aiNote } }: Order, signal: AbortSignal): Promise<Blob> =>
+  (await import('../editor/cover/picture')).coverPicture(project, sequenceId, project.sequences[sequenceId]!.cover!, { aiNote, signal });
 
 /** "About 2 min left. " once that can be told. */
 function left(started: number, done: number, total: number): string {

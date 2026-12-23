@@ -1,16 +1,17 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { describeAsset, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
+import { describeAsset, STUDIO_PARTS, studioFindings, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { jobDone, useApp } from '../../state/app';
 import { getProject, getSequence, importAssets, settleJob, useProjectStore } from '../../state/project';
-import { importFromWeb, whenUsable } from '../../state/uploads';
+import { importFromWeb, PodcastFound, whenUsable } from '../../state/uploads';
 import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, spokenAssets } from '../actions';
 import { material } from '../claude';
 import { expectedSeconds, fittingSettings } from '../fitting';
 import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, type MakeRequest } from '../generate';
 import { resultKind, ROLES } from '../outcome';
+import { episodeList } from './podcast';
 import { id, short, tool, type Hands } from './tool';
 
 const CAPABILITIES = Object.keys(CAPABILITY_NAMES) as [Capability, ...Capability[]];
@@ -25,6 +26,13 @@ export const failure = (error: unknown): string => {
 };
 
 export const REFUSED = 'The person said no to this price. Do not ask for the same again. Say what could be done without it, or for less, and let them choose.';
+
+/** How a voice was recorded. */
+function heardIn({ voice, loudness = 0 }: Asset): string {
+  if (!voice) return 'It is silent from start to end, so there is no voice to improve.';
+  const found = studioFindings(voice, loudness);
+  return `${STUDIO_PARTS.map(({ key, name }) => `${name}: ${found[key]}`).join('; ')}.${voice.noise.length ? '' : ' Nobody pauses in it, so its noise cannot be told from the voice.'} studio_voice can set all of it now.`;
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Models
@@ -212,7 +220,7 @@ export const makingTools = [
     title: ({ query }) => (query ? `Looking for a voice: ${short(query)}` : 'Going through the voices'),
     async run({ query = '', provider }) {
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-      const voices = (await api.voices(provider)).filter((v) => words.every((w) => `${v.name} ${v.about} ${Object.values(v.labels).join(' ')} ${v.languages?.join(' ') ?? ''}`.toLowerCase().includes(w)));
+      const voices = (await api.voices(provider, getProject().id)).filter((v) => words.every((w) => `${v.name} ${v.about} ${Object.values(v.labels).join(' ')} ${v.languages?.join(' ') ?? ''}`.toLowerCase().includes(w)));
       return voices.length ? voices.slice(0, 60).map((v) => `${v.id} (${v.provider}) ${v.name}: ${v.about}`).join('\n') : 'No voice matches. Try fewer words.';
     },
   }),
@@ -274,8 +282,8 @@ export const makingTools = [
 
   tool({
     name: 'analyze_media',
-    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), loudness, beats (musical beats and tempo), people (where faces are, needed for auto_reframe; in a long recording only the parts used on the open sequence or in clip candidates, so choose those first).',
-    input: z.object({ assetId: id, what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'people'])).min(1) }),
+    description: 'Measures a file, free of charge: silence (pauses), scenes (where shots change), loudness, beats (musical beats and tempo), repeats (places in music that sound alike, needed for fit_music), voice (noise, hum, rumble, echo, S sounds and evenness of a recording in which somebody speaks, needed for studio_voice), people (where faces are, needed for auto_reframe; in a long recording only the parts used on the open sequence or in clip candidates, so choose those first).',
+    input: z.object({ assetId: id, what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'repeats', 'voice', 'people'])).min(1) }),
     title: ({ assetId, what }) => `Measuring ${what.join(', ')} in "${short(getProject().assets[assetId]?.name ?? 'a file', 28)}"`,
     async run({ assetId, what }, { signal }) {
       if (!getProject().assets[assetId]) throw new ApiFailure('not_found', `There is no media "${assetId}".`, undefined, 404);
@@ -288,6 +296,8 @@ export const makingTools = [
       if (what.includes('scenes')) out.push(`Shots change at: ${asset.scenes?.length ? times(asset.scenes) : 'nowhere, it is one shot'}`);
       if (what.includes('loudness')) out.push(`Loudness: ${asset.loudness === undefined ? 'no sound' : `${asset.loudness.toFixed(1)} LUFS`}`);
       if (what.includes('beats')) out.push(asset.beats?.length ? `${Math.round(asset.bpm ?? 0)} beats a minute, at ${times(asset.beats)}` : 'No steady beat found.');
+      if (what.includes('repeats')) out.push(asset.repeats?.places.length ? `${asset.repeats.places.length} pairs of places sound alike, ${asset.repeats.places.filter((p) => p.likeness >= 0.9).length} of them so much that nobody hears a change. fit_music can use them now.` : 'No two places sound alike. fit_music can only let the music begin later.');
+      if (what.includes('voice')) out.push(heardIn(asset));
       if (what.includes('people')) {
         const { samples = [], ranges, interval = 1 } = asset.faces ?? {};
         const seen = samples.filter((s) => s.length);
@@ -352,13 +362,13 @@ export const makingTools = [
   tool({
     name: 'import_from_web',
     changes: true,
-    description: 'Downloads files from the web into the library, such as the product pictures found with read_web_page. Only for material the person owns or may use.',
-    input: z.object({ files: z.array(z.object({ url: z.string().url().max(4000), name: z.string().max(200).optional() })).min(1).max(20), role: role.optional() }),
+    description: 'Downloads files from the web into the library: by the address of the file, such as the product pictures found with read_web_page, or by a sharing link of Google Drive or Dropbox. The web page or feed (RSS) of a podcast, or its page on Apple Podcasts, gives the list of its episodes instead, each with the address to call this with next. Folders and sites that allow no downloads, such as YouTube, are refused: tell the person what the answer says to do instead, and look for no way around it. Only for material the person owns or may use.',
+    input: z.object({ files: z.array(z.object({ url: z.string().url().max(4000), name: z.string().max(200).optional() })).min(1).max(20), role: role.optional(), find: z.string().max(100).optional().describe('Words from the title of an episode, for a podcast with many') }),
     title: ({ files }) => `Downloading ${plural(files.length, 'file')}`,
-    async run({ files, role }, { signal }) {
+    async run({ files, role, find }, { signal }) {
       const results = await Promise.allSettled(files.map((f) => importFromWeb(f as { url: string; name?: string }, { signal, ...(role ? { role } : {}) })));
       signal.throwIfAborted();
-      return results.map((r, i) => (r.status === 'fulfilled' ? describeAsset(getProject().assets[r.value.id]!) : `${files[i]!.url}: ${failure(r.reason)}`)).join('\n');
+      return results.map((r, i) => (r.status === 'fulfilled' ? describeAsset(getProject().assets[r.value.id]!) : r.reason instanceof PodcastFound ? episodeList(r.reason.feed, find) : `${files[i]!.url}: ${failure(r.reason)}`)).join('\n');
     },
   }),
 ];

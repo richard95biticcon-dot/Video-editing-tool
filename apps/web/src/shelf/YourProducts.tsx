@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { matches } from '../editor/panels/match';
 import { SearchBox } from '../editor/panels/parts';
 import { cx } from '../lib/format';
-import { useProject } from '../state/project';
+import { useProject, useProjectStore } from '../state/project';
 import { Button, Menu } from '../ui';
 import { applyProduct } from './actions';
 import { itemEntries } from './menus';
@@ -23,6 +23,7 @@ export function YourProducts({ keep = false }: { keep?: boolean }) {
   const items = useShelf('product');
   const problem = useShelfStore((s) => (s.items ? null : s.error));
   const product = useProject((p) => p.ad.product);
+  const client = useProjectStore((s) => s.client);
   const [all, setAll] = useState(false);
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
@@ -42,7 +43,7 @@ export function YourProducts({ keep = false }: { keep?: boolean }) {
         {keep && <SaveThis kind="product" variant="secondary" />}
       </header>
       {problem && <p className={css.problem}>{problem}<Button size="sm" onClick={loadShelf}>Try again</Button></p>}
-      {keep && items && !count && <p>Keep it once, and the next project can start with its facts, offer, proof, people and pictures.</p>}
+      {keep && items && !count && <p>Keep it once, and {client ? `new projects for ${client.name}` : 'the next project'} can start with its facts, offer, proof, people and pictures.</p>}
       {all && count > 2 * AT_FIRST && <SearchBox value={query} onChange={setQuery} label="Find a product of yours" placeholder="Name or kind of product" />}
       {shown.length > 0 && (
         <ul>
@@ -56,7 +57,7 @@ export function YourProducts({ keep = false }: { keep?: boolean }) {
                   <b>{item.name}</b>
                   <small>{[price, offer].filter(Boolean).join(', ') || item.note || 'No price yet'}</small>
                 </button>
-                <Menu align="end" trigger={<button type="button" className={css.dots} aria-label={`More for ${item.name}`}><MoreHorizontal size={13} /></button>} entries={itemEntries(item)} />
+                <Menu align="end" trigger={<button type="button" className={css.dots} aria-label={`More for ${item.name}`}><MoreHorizontal size={13} /></button>} entries={() => itemEntries(item)} />
               </li>
             );
           })}

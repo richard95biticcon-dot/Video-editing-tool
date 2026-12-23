@@ -23,11 +23,11 @@ function rankOf({ role, kind }: Track, clip: Clip): number {
 }
 
 /** What it shows, for clips in which every moment is another one. A still or a frozen frame is the same all the way through. */
-const shows = (clip: Clip): string | undefined => ((clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence') && (clip.speed || clip.ramp?.length) ? (clip.assetId ?? clip.sequenceId) : undefined);
+export const filmOf = (clip: Clip): string | undefined => ((clip.kind === 'video' || clip.kind === 'audio' || clip.kind === 'sequence') && (clip.speed || clip.ramp?.length) ? (clip.assetId ?? clip.sequenceId) : undefined);
 
 function trace(track: Track, clip: Clip): Trace {
   const { id, start, duration, sourceIn, speed, reversed, ramp } = clip;
-  const of = shows(clip);
+  const of = filmOf(clip);
   const rank = rankOf(track, clip);
   return { id, start, duration, ...(rank ? { rank } : {}), ...(of ? { of, ...(sourceIn ? { sourceIn } : {}), ...(speed === 1 ? {} : { speed }), ...(reversed ? { reversed } : {}), ...(ramp ? { ramp } : {}) } : {}) };
 }
@@ -38,6 +38,12 @@ export function footprintOf(seq: Pick<Sequence, 'tracks' | 'fps'>, from = 0, to 
   const clips = seq.tracks.flatMap((track) => track.clips.filter((c) => c.enabled && c.kind !== 'caption' && c.start < to && clipEnd(c) > from).map((clip) => trace(track, clip)));
   return { fps: seq.fps, from, to, clips };
 }
+
+/** Only its main track: what lies over it cannot tell where it belongs itself. */
+export const storyOf = (seq: Pick<Sequence, 'tracks' | 'fps'>): Footprint => {
+  const whole = footprintOf(seq);
+  return { ...whole, clips: whole.clips.filter((t) => !t.rank) };
+};
 
 export interface Place {
   /** Frame. */
@@ -53,42 +59,70 @@ function frameShowing(clip: Clip, second: number, fps: number): number | null {
   return Math.min(clipEnd(clip) - 1, Math.floor(positionOfSourceTime(clip, second, fps) + 1e-6));
 }
 
-/** Looks up frames of an earlier cut in the one of today: by the clip that was there, then by the same second of the same file. */
-export function placesIn(then: Footprint, now: Pick<Sequence, 'tracks' | 'fps'>): (frame: number) => Place {
+/**
+ * Looks up frames of an earlier cut in the one of today: by the clip that was there, then by the same second of the same file. In a copy the clips
+ * have ids of their own: `became` says which is which.
+ */
+export function placesIn(then: Footprint, now: Pick<Sequence, 'tracks' | 'fps'>, became?: ReadonlyMap<string, readonly string[]>): (frame: number) => Place {
   const clips = now.tracks.flatMap((t) => t.clips.filter((c) => c.enabled));
-  const byId = new Map(clips.map((c) => [c.id, c]));
+  const known = new Map(clips.map((c) => [c.id, c]));
+  const clipOf = ({ id }: Trace): Clip | undefined => known.get(became?.get(id)?.[0] ?? id);
   const showing = new Map<string, Clip[]>();
   for (const clip of clips) {
-    const of = shows(clip);
+    const of = filmOf(clip);
     if (of) showing.set(of, [...(showing.get(of) ?? []), clip]);
   }
   const pace = exactFps(now.fps) / exactFps(then.fps);
   const last = Math.max(0, sequenceDuration(now) - 1);
   const scaled = (frames: number): number => Math.round(frames * pace);
-  const second = (t: Trace, frame: number): number => sourceTimeAt({ duration: t.duration, sourceIn: t.sourceIn ?? 0, speed: t.speed ?? 1, reversed: t.reversed ?? false, ...(t.ramp ? { ramp: t.ramp } : {}) }, frame - t.start, then.fps);
+  const paced = (t: Trace) => ({ duration: t.duration, sourceIn: t.sourceIn ?? 0, speed: t.speed ?? 1, reversed: t.reversed ?? false, ...(t.ramp ? { ramp: t.ramp } : {}) });
+  const second = (t: Trace, frame: number): number => sourceTimeAt(paced(t), frame - t.start, then.fps);
+  const origin = new Map(then.clips.flatMap((t) => (became?.get(t.id) ?? [t.id]).map((id): [string, Trace] => [id, t])));
+  /** The same seconds of a file can be in a video twice. Each stays its own moment. */
+  const isAnother = (clip: Clip, t: Trace, wanted: number): boolean => {
+    const other = origin.get(clip.id);
+    if (!other || other === t || other.of !== t.of) return false;
+    const { sourceIn } = paced(other);
+    return wanted >= sourceIn && wanted < sourceIn + sourceSpan(paced(other), then.fps);
+  };
 
   const find = (t: Trace, frame: number): number | null => {
-    const same = byId.get(t.id);
+    const same = clipOf(t);
     // Another picture in the same clip has the same moments: counted from its start.
-    if (same && (!t.of || shows(same) !== t.of)) return same.start + Math.min(scaled(frame - t.start), same.duration - 1);
+    if (same && (!t.of || filmOf(same) !== t.of)) return same.start + Math.min(scaled(frame - t.start), same.duration - 1);
     if (!t.of) return null;
     const wanted = second(t, frame);
     const own = same ? frameShowing(same, wanted, now.fps) : null;
     if (own !== null) return own;
-    const others = (showing.get(t.of) ?? []).flatMap((c) => frameShowing(c, wanted, now.fps) ?? []);
+    const others = (showing.get(t.of) ?? []).filter((c) => !isAnother(c, t, wanted)).flatMap((c) => frameShowing(c, wanted, now.fps) ?? []);
     return others.length ? others.reduce((a, b) => (Math.abs(b - frame * pace) < Math.abs(a - frame * pace) ? b : a)) : null;
+  };
+
+  /** Behind the last moment before a frame that some other clip still shows. */
+  const behind = (t: Trace, frame: number): number | null => {
+    const first = t.start < frame ? second(t, t.start) : null;
+    if (!t.of || first === null) return null;
+    const limit = second(t, frame);
+    const ends = (showing.get(t.of) ?? []).filter((c) => c.reversed === (t.reversed ?? false) && !isAnother(c, t, limit)).flatMap((c) => {
+      const [from, to] = [c.sourceIn, c.sourceIn + sourceSpan(c, now.fps)];
+      const edge = c.reversed ? Math.max(from, limit) : Math.min(to, limit);
+      return (c.reversed ? edge < Math.min(to, first) : edge > Math.max(from, first)) ? [{ edge, at: Math.round(positionOfSourceTime(c, edge, now.fps)) }] : [];
+    });
+    return ends.length ? ends.reduce((a, b) => (Math.abs(b.edge - limit) < Math.abs(a.edge - limit) ? b : a)).at : null;
   };
 
   const story = then.clips.filter((c) => !c.rank).sort((a, b) => a.start - b.start);
   /** The cut that is left where a moment was taken out. */
   const seam = (frame: number): number => {
     for (const t of story.filter((c) => c.start <= frame).reverse()) {
-      const same = byId.get(t.id);
+      const same = clipOf(t);
       if (same && frame < end(t)) return (second(t, frame) < same.sourceIn) !== same.reversed ? same.start : clipEnd(same);
       const before = Math.min(frame, end(t)) - 1;
       const at = before < t.start ? null : find(t, before);
       if (at !== null) return at + 1;
       if (same) return clipEnd(same);
+      const left = behind(t, before);
+      if (left !== null) return left;
     }
     for (const t of story.filter((c) => c.start > frame)) {
       const at = find(t, t.start);

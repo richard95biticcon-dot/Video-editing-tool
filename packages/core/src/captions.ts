@@ -140,6 +140,21 @@ export function displayWord(text: string, uppercase: boolean): string {
   return uppercase ? cleaned.toUpperCase() : cleaned;
 }
 
+/** Scripts written without spaces between words: Chinese, Japanese, Thai, Lao, Khmer, Burmese. */
+export const UNSPACED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
+
+/** Splits a stretch of such a script into words; everything else stays whole, with its punctuation. */
+export function withoutSpaces(chunk: string): string[] {
+  if (!UNSPACED.test(chunk)) return [chunk];
+  const out: string[] = [];
+  for (const { segment, isWordLike } of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(chunk)) {
+    // Punctuation belongs to the word before it, as in every other language.
+    if (isWordLike || !out.length) out.push(segment);
+    else out[out.length - 1] += segment;
+  }
+  return out;
+}
+
 export function wordsText(words: readonly Pick<CaptionWord, 'text'>[]): string {
   return words.map((w) => w.text.trim()).join(' ');
 }

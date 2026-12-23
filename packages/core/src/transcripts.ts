@@ -81,7 +81,7 @@ export function audibleClips(project: Pick<Project, 'assets'>, seq: Sequence, tr
   return tracks.flatMap((track) => {
     return track.clips.flatMap((clip) => {
       const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
-      if (!asset?.hasAudio || !clip.enabled || clip.audio.muted || clip.audio.volume <= -40 || clip.speed === 0 || clip.reversed) return [];
+      if (!asset?.hasAudio || !clip.enabled || clip.audio.muted || clip.audio.volume <= Math.max(-40, clip.audio.under ?? -40) || clip.speed === 0 || clip.reversed) return [];
       return [{ clip, track, asset }];
     });
   });

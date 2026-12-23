@@ -2,7 +2,7 @@
  * Colour by numbers: evens out a shot, gives it the colours of another one, and says what a frame measures. Worked out in
  * this browser, free and without a key. What comes of it are ordinary colour settings. Buttons and the copilot both use this.
  */
-import { clipSource, look, neutralGrade, resolveGrade, type Asset, type Clip, type ColorGrade } from '@cutroom/core';
+import { clipSource, look, neutralGrade, overFootage, resolveGrade, type Asset, type Clip, type ColorGrade, type Still } from '@cutroom/core';
 import { balanced, matched, measureColors, renderPixels, type Colors } from '@cutroom/engine';
 import { tableOf } from '../editor/panels/effects/tables';
 import { ApiFailure, mediaUrl } from '../lib/api';
@@ -26,12 +26,14 @@ export interface Recolored {
 /** Moments that are enough to know a shot. */
 const MOMENTS = 5;
 const WIDTH = 160;
+/** Fewer numbers than this, three for each colour, say nothing about a picture. */
+const LEAST = 300;
 
 const spread = ({ start, end }: { start: number; end: number }): number[] => Array.from({ length: MOMENTS }, (_, i) => start + ((end - start) * (i + 0.5)) / MOMENTS);
 
 async function colorsOf(asset: Asset, times: readonly number[], shown: Partial<Clip>, signal?: AbortSignal): Promise<Colors> {
   const colors = colorsIn(await pixelsOf(asset, times, { width: WIDTH, shown, signal }));
-  if (colors.length < 300) throw new ApiFailure('nothing_there', `Hardly anything shows of "${asset.name}", so its colours cannot be measured.`, 'Undo its crop or its key, or choose something else.', 422);
+  if (colors.length < LEAST) throw new ApiFailure('nothing_there', `Hardly anything shows of "${asset.name}", so its colours cannot be measured.`, 'Undo its crop or its key, or choose something else.', 422);
   return colors;
 }
 
@@ -62,7 +64,7 @@ export async function balance(clipIds: string[], { run: how, signal }: Extra = {
 /** Gives clips the brightness, contrast and colour of a reference. Their looks, curves and wheels stay and are counted in. */
 export async function match(clipIds: string[], to: Reference, { run: how, signal }: Extra = {}): Promise<Recolored[] | null> {
   const group: RunOptions = how ?? { group: `match ${Date.now()}`, groupTitle: 'Match the colours' };
-  const wanted = measureColors(await referenceColors(to, signal));
+  const wanted = keptColors(to) ?? measureColors(await referenceColors(to, signal));
   const done: Recolored[] = [];
   for (const id of clipIds) {
     const { clip, asset } = footage(id);
@@ -74,6 +76,17 @@ export async function match(clipIds: string[], to: Reference, { run: how, signal
     done.push(result);
   }
   return done;
+}
+
+/** A still knows what its footage measured. In its picture the titles would count too. */
+const keptColors = (to: Reference): Still['colors'] => ('assetId' in to ? getProject().assets[to.assetId]?.still?.colors : undefined);
+
+/** What the footage at a frame of the open sequence measures, without the titles over it. Nothing when hardly any of it shows. */
+export async function footageColors(frame: number): Promise<Still['colors']> {
+  const project = getProject();
+  const [image] = await renderPixels({ project, sequenceId: getSequence().id, mediaUrl, width: WIDTH, frames: [frame], transparent: true, without: overFootage(project) });
+  const colors = colorsIn([image!]);
+  return colors.length < LEAST ? undefined : measureColors(colors);
 }
 
 async function referenceColors(to: Reference, signal?: AbortSignal): Promise<Colors> {

@@ -60,6 +60,18 @@ describe('media', () => {
     expect(film.fix('solo')).toEqual([]);
   });
 
+  it('says that a cover stays behind when its moment was cut out', () => {
+    const film = Film.finished();
+    film.run('set_cover', { at: 5, title: 'Look' });
+    expect(film.check()).toEqual([]);
+    film.run('delete_ranges', { ranges: [{ start: 1, end: 2 }] });
+    expect(film.found('lost-cover')).toEqual([]);
+    film.run('delete_ranges', { ranges: [{ start: 3, end: 5 }] });
+    expect(film.found('lost-cover')).toMatchObject([{ severity: 'problem', at: 3 }]);
+    film.run('set_cover', { at: 6 });
+    expect(film.found('lost-cover')).toEqual([]);
+  });
+
   it('mentions open notes, but not the ones that repeat a missing shot', () => {
     const film = Film.finished();
     film.run('add_marker', { at: 2, name: 'Check the price', kind: 'todo' });

@@ -62,7 +62,7 @@ export const neutralGrade = (): ColorGrade => ({
 
 export const defaultClipAudio = (): ClipAudio => ({
   volume: 0, pan: 0, channels: 'stereo', muted: false, fadeIn: 0, fadeOut: 0, eqLow: 0, eqMid: 0, eqHigh: 0, highpass: 0, compress: 0,
-  deEss: 0, deHum: 0, humHz: 50, deReverb: 0,
+  deEss: 0, deHum: 0, humHz: 50, deReverb: 0, deNoise: 0,
 });
 
 export function makeClip(kind: ClipKind, fields: Partial<Clip> & Pick<Clip, 'id' | 'start' | 'duration'>): Clip {

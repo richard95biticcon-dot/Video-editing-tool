@@ -1,6 +1,6 @@
 /** What saved things look like, on their cards and in the window that names them. */
 import { makeClip, makeTrack, type Asset, type BrandKit, type CaptionStyle, type Clip, type ColorGrade, type Product, type SavedEffect, type SavedTitle, type ShelfKind } from '@cutroom/core';
-import { Blend, Captions, Contrast, Layers, LayoutTemplate, Package, Palette, Type, type LucideIcon } from 'lucide-react';
+import { Blend, Captions, Contrast, Layers, LayoutTemplate, ListRestart, Package, Palette, Type, type LucideIcon } from 'lucide-react';
 import { useMemo } from 'react';
 import { fitCaption } from '../editor/panels/captions/PresetGrid';
 import { useTable } from '../editor/panels/effects/tables';
@@ -80,7 +80,7 @@ export function ShownProduct({ product, assets }: Omit<ShownProps, 'active'> & {
   return <Stored kind="product" url={main && (mediaUrl(main, 'poster') ?? mediaUrl(main, 'original'))} />;
 }
 
-const SIGNS: Record<ShelfKind, LucideIcon> = { caption: Captions, title: Type, look: Contrast, effects: Blend, piece: Layers, brand: Palette, product: Package, template: LayoutTemplate };
+const SIGNS: Record<ShelfKind, LucideIcon> = { caption: Captions, title: Type, look: Contrast, effects: Blend, piece: Layers, brand: Palette, product: Package, macro: ListRestart, template: LayoutTemplate };
 const Sign = ({ kind }: { kind: ShelfKind }) => {
   const Icon = SIGNS[kind];
   return <Icon size={20} className={css.sign} />;

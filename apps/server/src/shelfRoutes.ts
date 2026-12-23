@@ -12,7 +12,7 @@ const name = z.string().trim().min(1, 'Give it a name').max(120);
 const note = z.string().trim().max(2000);
 const font = z.string().min(1);
 const timeline = z.looseObject({ tracks: z.array(z.looseObject({ clips: z.array(z.looseObject({})) })) });
-const common = { projectId: z.string(), name, note: note.optional(), picture: z.string().max(6 << 20).optional(), replaces: z.string().optional() };
+const common = { projectId: z.string(), name, note: note.optional(), picture: z.string().max(6 << 20).optional(), replaces: z.string().optional(), clientId: z.string().nullable().optional() };
 
 /** Only as much as the shelf itself relies on. The edits check the rest when something is used. */
 const saving = z.discriminatedUnion('kind', [
@@ -23,13 +23,14 @@ const saving = z.discriminatedUnion('kind', [
   z.object({ ...common, kind: z.literal('piece'), content: z.object({ from: timeline, sequences: z.record(z.string(), timeline) }) }),
   z.object({ ...common, kind: z.literal('brand'), content: z.looseObject({ name: z.string(), colors: z.array(z.string()), headingFont: font, bodyFont: font, captionPreset: z.string() }) }),
   z.object({ ...common, kind: z.literal('product'), content: z.looseObject({ name: z.string().trim().min(1, 'Give the product a name'), price: z.string(), offer: z.string(), proof: z.array(z.looseObject({})), audiences: z.array(z.looseObject({})), imageAssetIds: z.array(z.string()) }) }),
+  z.object({ ...common, kind: z.literal('macro'), content: z.object({ steps: z.array(z.object({ name: z.string(), input: z.looseObject({}), half: z.enum(['picture', 'sound']).optional() })).min(1).max(200) }) }),
   z.object({ ...common, kind: z.literal('template'), withMedia: z.boolean() }),
 ]);
-const change = z.object({ name: name.optional(), note: note.optional(), standard: z.boolean().optional() });
+const change = z.object({ name: name.optional(), note: note.optional(), standard: z.boolean().optional(), clientId: z.string().nullable().optional() });
 
 export function shelfRoutes({ shelf }: MediaServices): Hono {
   const app = new Hono();
-  app.get('/shelf', async (c) => c.json(await shelf.list()));
+  app.get('/shelf', async (c) => c.json(await shelf.list(c.req.query('project'))));
   app.post('/shelf', async (c) => c.json(await shelf.save((await read(c, saving)) as SaveToShelfBody)));
   app.get('/shelf/:id', async (c) => c.json(await shelf.get(c.req.param('id'))));
   app.put('/shelf/:id', async (c) => c.json(await shelf.change(c.req.param('id'), await read(c, change))));

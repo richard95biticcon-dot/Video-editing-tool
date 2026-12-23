@@ -18,6 +18,13 @@ export interface Plan {
   cost?: string;
 }
 
+/** Something the brand could remember, with the words of the person it comes from, and the rule whose place it takes. */
+export interface Suggestion {
+  rule: string;
+  said: string;
+  instead?: string;
+}
+
 /** What a tool may use while a reply is being worked on. */
 export interface Hands {
   signal: AbortSignal;
@@ -29,6 +36,8 @@ export interface Hands {
   approve: (title: string, lines: PriceLine[]) => Promise<boolean>;
   /** Shows a plan inside the chat and waits. `wish` is what the person wrote instead of agreeing. */
   propose: (plan: Plan) => Promise<{ yes: boolean; wish?: string }>;
+  /** Only in the chat: what the person typed in it, and a way to ask whether the brand should remember something. */
+  memory?: { typed: () => string[]; asked: () => (Suggestion & { answer: 'open' | 'yes' | 'no' })[]; ask: (suggestion: Suggestion) => void };
   /** Only when an assistant outside of the app calls: its name, and a way to tell it what the person has to do now. Whoever chats here sees that on the screen. */
   outside?: { client: string; waitsFor: (what: string) => void };
   /** True while the person wants to see a plan first and has not agreed to one. */

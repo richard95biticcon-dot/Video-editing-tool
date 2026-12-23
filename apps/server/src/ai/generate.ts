@@ -33,7 +33,7 @@ export const Request = z.object({
 }) satisfies z.ZodType<GenerateRequest>;
 
 export const Question = Request.extend({
-  later: z.strictObject({ inputs: z.array(z.enum(['image', 'endImage'])).max(2), width: z.number().positive(), height: z.number().positive() }).optional(),
+  later: z.union([z.strictObject({ inputs: z.array(z.enum(['image', 'endImage'])).max(2), width: z.number().positive(), height: z.number().positive() }), z.strictObject({ audio: z.number().positive() })]).optional(),
 }) satisfies z.ZodType<EstimateRequest>;
 
 // ---------------------------------------------------------------------------------------------------------------------

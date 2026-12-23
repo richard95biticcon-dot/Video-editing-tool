@@ -1,4 +1,4 @@
-/** Looks and listens through media on request: pauses, loudness, beats and cuts. */
+/** Looks and listens through media on request: pauses, loudness, beats, what repeats in music, how a voice was recorded, and cuts. */
 import type { AnalysisKind, Asset, Job } from '@cutroom/core';
 import { setTimeout as wait } from 'node:timers/promises';
 import { findBeats } from './beats';
@@ -7,10 +7,12 @@ import type { Ffmpeg } from './ffmpeg';
 import { isFinished, type JobQueue } from './jobs';
 import type { Library } from './library';
 import { PRIORITY, type Pool } from './pool';
+import { measureVoice } from './recording';
+import { findRepeats, LONGEST } from './repeats';
 import { findScenes } from './scenes';
 import { measureSound, type Sound } from './sound';
 
-const DOING: Record<AnalysisKind, string> = { silence: 'Finding pauses', loudness: 'Measuring loudness', beats: 'Finding the beat', scenes: 'Finding cuts' };
+const DOING: Record<AnalysisKind, string> = { silence: 'Finding pauses', loudness: 'Measuring loudness', beats: 'Finding the beat', repeats: 'Finding what sounds alike', voice: 'Listening to the voice', scenes: 'Finding cuts' };
 
 export class Analyzer {
   constructor(private readonly library: Library, private readonly queue: JobQueue, private readonly ffmpeg: Ffmpeg, private readonly pool: Pool) {
@@ -24,6 +26,7 @@ export class Analyzer {
   async start(projectId: string, assetId: string, what: AnalysisKind[]): Promise<Job> {
     const { asset } = await this.library.find(projectId, assetId);
     if (what.some((kind) => kind !== 'scenes') && !asset.hasAudio) throw new ServerError('invalid', `"${asset.name}" has no sound to listen to.`, undefined, 422);
+    if (what.includes('repeats') && asset.duration > LONGEST) throw new ServerError('invalid', `"${asset.name}" is longer than ${LONGEST / 60} minutes, too long for a piece of music.`, 'Cut out the song first, and import that.', 422);
     if (what.includes('scenes') && !asset.hasVideo) throw new ServerError('invalid', `"${asset.name}" is not a video, so there are no cuts to find.`, undefined, 422);
     return this.queue.start({ projectId, kind: 'analyze', title: `${what.map((kind) => DOING[kind]).join(', ')} in "${asset.name}"`, assetId }, { what });
   }
@@ -45,6 +48,18 @@ export class Analyzer {
           const music = await findBeats(await this.need(projectId, assetId, 'audio', signal), signal);
           if (!music) notes.push('No steady beat was found.');
           Object.assign(found, music ?? { beats: [], bpm: undefined });
+        } else if (kind === 'repeats') {
+          const path = await this.need(projectId, assetId, 'audio', signal);
+          const known = found.beats ?? (await this.library.find(projectId, assetId)).asset.beats;
+          if (!known?.length) Object.assign(found, (await findBeats(path, signal)) ?? { beats: [], bpm: undefined });
+          const repeats = await findRepeats(path, known?.length ? known : found.beats!, signal);
+          if (repeats) found.repeats = repeats;
+          if (!repeats?.places.length) notes.push(repeats ? 'No two places in it sound alike.' : 'It is silent from start to end.');
+        } else if (kind === 'voice') {
+          const heard = await listen();
+          const voice = await measureVoice(await this.need(projectId, assetId, 'audio', signal), heard, signal);
+          if (voice) Object.assign(found, { voice, loudness: heard.loudness });
+          else notes.push('It is silent from start to end.');
         } else found.scenes = await findScenes(this.ffmpeg, await this.need(projectId, assetId, 'proxy', signal), { signal });
       }, { priority: PRIORITY.analysis, signal });
     }

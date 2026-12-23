@@ -12,7 +12,7 @@ import { onServerEvent, tellServer } from '../../lib/events';
 import { go, projectPath, type Mode } from '../../lib/router';
 import { getProject, runByName, undoGroup, useProjectStore } from '../../state/project';
 import type { PriceLine } from '../generate';
-import { editorBlock, outsideGuide, readsAll, seeNow, timelineNews, type Seen } from './prompt';
+import { clientBlock, editorBlock, outsideGuide, readsAll, rulesNews, seeNow, timelineNews, type Seen } from './prompt';
 import { inSentences, planFirst, type Answer, type Hands } from './tool';
 import { call, outsideTools, titleOf } from './toolbox';
 
@@ -144,7 +144,7 @@ function lookAround(input: unknown): string {
   set({ group: `out${Date.now()}` });
   const { seen: now, text: timeline } = timelineNews(null);
   seen = now;
-  return [guide ? outsideGuide(getProject().kind) : '', editorBlock({ timeline, stopped: false, planFirst: false })].filter(Boolean).join('\n\n');
+  return [guide ? outsideGuide(getProject().kind) : '', clientBlock(), rulesNews('').text, editorBlock({ timeline, stopped: false, planFirst: false })].filter(Boolean).join('\n\n');
 }
 
 const opening = z.object({ projectId: z.string(), screen: z.enum(['edit', 'ads', 'clips']) });
@@ -173,7 +173,7 @@ async function perform(callId: string, client: string, name: string, input: unkn
   if (name === LOOK_AROUND.name) return { text: lookAround(input) };
   if (!get().group || Date.now() - lastAt > PAUSE_MS) set({ group: `out${Date.now()}` });
   const { group } = get();
-  const how = { actor: 'ai' as const, group, groupTitle: `${client}: ${titleOf(name, input).replace(/^./, (c) => c.toLowerCase())}`, strict: true };
+  const how = { actor: 'ai' as const, by: client, group, groupTitle: `${client}: ${titleOf(name, input).replace(/^./, (c) => c.toLowerCase())}`, strict: true };
   const hands: Hands = {
     signal, how,
     edit: (command, data) => runByName(command, data, how),

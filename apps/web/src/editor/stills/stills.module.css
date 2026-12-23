@@ -1,0 +1,154 @@
+.still {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* As a clip fills the frame: a picture of another shape loses its edges. */
+.still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.still p {
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+
+/* Wider than what is seen of it, so that it can be taken hold of. */
+.line {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  margin-left: -9px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.line::before,
+.line::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+.line::before {
+  inset: 0 8px;
+}
+.line::after {
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+}
+.line[data-across] {
+  inset: auto 0;
+  width: auto;
+  height: 18px;
+  margin: -9px 0 0;
+  cursor: ns-resize;
+}
+.line[data-across]::before {
+  inset: 8px 0;
+}
+.line[data-across]::after {
+  width: 28px;
+  height: 10px;
+}
+.line span {
+  position: absolute;
+  top: 8px;
+  padding: 1px 7px;
+  border-radius: var(--radius-s);
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-size: 11px;
+  pointer-events: none;
+}
+.line span[data-side='still'] {
+  right: 16px;
+}
+.line span[data-side='now'] {
+  left: 16px;
+}
+.line[data-across] span {
+  inset: auto auto auto 8px;
+}
+.line[data-across] span[data-side='still'] {
+  bottom: 16px;
+}
+.line[data-across] span[data-side='now'] {
+  top: 16px;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-1);
+}
+.bar > div {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.bar > .row {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 5px;
+  padding: 2px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.row > span {
+  flex: none;
+  display: flex;
+}
+.row button {
+  padding: 0;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+}
+.thumb {
+  width: 100%;
+  height: 100%;
+}
+.row button[data-chosen] {
+  box-shadow: 0 0 0 2px var(--line-strong);
+}
+.row button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.row p {
+  margin: 0;
+  color: var(--text-3);
+}
+.bar > b {
+  flex: 0 1 auto;
+  max-width: 220px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text-2);
+}
+/* The tooltips say it too. */
+@container (max-width: 760px) {
+  .bar > b {
+    display: none;
+  }
+}

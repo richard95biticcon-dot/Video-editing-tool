@@ -1,5 +1,5 @@
 /** The brand kits a person keeps, on top of the one of the open project. */
-import type { ShelfItemOf } from '@cutroom/core';
+import { firstKit, type ShelfItemOf } from '@cutroom/core';
 import { MoreHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { api } from '../lib/api';
@@ -25,7 +25,9 @@ export function YourBrands() {
   /** The step the last click made. It is offered for undo until something else is done. */
   const [made, setMade] = useState<{ step: object; name: string } | null>(null);
   const last = useProjectStore(lastStep);
-  const standard = kits?.find((item) => item.standard);
+  const client = useProjectStore((s) => s.client);
+  const first = firstKit(kits ?? [], client?.id ?? null);
+  const whose = client ? ` for ${client.name}` : '';
   const load = async (item: ShelfItemOf<'brand'>) => {
     setBusy(item.id);
     const before = lastStep(useProjectStore.getState());
@@ -38,8 +40,8 @@ export function YourBrands() {
     <section className={css.kits}>
       <header>
         <div>
-          <h3>Your brand kits</h3>
-          <p role="status">{made && made.step === last ? <>This project uses "{made.name}" now. <button type="button" className={css.undo} onClick={undo}>Undo</button></> : kits?.length ? `Click one to use it in this project.${standard ? ` New projects start with "${standard.name}".` : ''}` : 'Save this one, and every other project can use it. One can be the standard for new projects.'}</p>
+          <h3>{client ? `Brand kits of ${client.name}` : 'Your brand kits'}</h3>
+          <p role="status">{made && made.step === last ? <>This project uses "{made.name}" now. <button type="button" className={css.undo} onClick={undo}>Undo</button></> : kits?.length ? `Click one to use it in this project.${first ? ` New projects${whose} start with "${first.name}".` : ''}` : client ? `Save this one, and new projects${whose} start with it. A kit that you saved for nobody in particular can be given to ${client.name} on the home page.` : 'Save this one, and every other project can use it. One can be the standard for new projects.'}</p>
         </div>
         <SaveThis kind="brand" variant="secondary" />
       </header>
@@ -50,11 +52,11 @@ export function YourBrands() {
             <li key={item.id}>
               <button type="button" className={cx(css.kit, alike(brand, item.content) && css.worn)} disabled={busy !== null} aria-busy={busy === item.id} title={item.note ?? `Use "${item.name}" in this project`} onClick={() => void load(item)}>
                 <span><ShownBrand brand={item.content!} assets={item.assets} /></span>
-                <b>{item.name}{item.standard && <small>Standard</small>}</b>
+                <b>{item.name}{item === first && <small>Standard</small>}</b>
               </button>
               <Menu
                 align="end" trigger={<button type="button" className={css.dots} aria-label={`More for ${item.name}`}><MoreHorizontal size={13} /></button>}
-                entries={[{ label: item.standard ? 'No longer start new projects with it' : 'Start new projects with it', run: () => void api.changeOnShelf(item.id, { standard: !item.standard }).catch(showError) }, ...itemEntries(item)]}
+                entries={() => [item === first && !item.standard ? null : { label: `${item.standard ? 'No longer start' : 'Start'} new projects${whose} with it`, run: () => void api.changeOnShelf(item.id, { standard: !item.standard }).catch(showError) }, ...itemEntries(item)]}
               />
             </li>
           ))}

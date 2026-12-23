@@ -7,7 +7,7 @@ import { captionPreset } from '../captions';
 import { apart, givenBy, readable } from '../cards';
 import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges } from '../faces';
-import { spokenSeconds, spokenShot } from '../filmed';
+import { spokenSeconds, spokenShot, voicePart } from '../filmed';
 import { CAMERA_SCREEN, largestPiece, seamOf, showPiece, turned } from '../pieces';
 import { captionHeight, keepSafe, safeArea, targetPlatforms } from '../safe';
 import { exactFps } from '../time';
@@ -178,10 +178,11 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   script.beats.forEach((original, index) => {
     const swap = hook && index === 0;
     const beat: ScriptBeat = swap
-      ? { ...original, vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual || original.visual, assetId: hook.assetId ?? original.assetId, sourceIn: hook.assetId ? hook.sourceIn : original.sourceIn, sourceOut: (hook.assetId ? hook : original).sourceOut ?? null, voAssetId: hook.voAssetId }
+      ? { ...original, vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual || original.visual, assetId: hook.assetId ?? original.assetId, sourceIn: hook.assetId ? hook.sourceIn : original.sourceIn, sourceOut: (hook.assetId ? hook : original).sourceOut ?? null, sourceNext: (hook.assetId ? hook : original).sourceNext ?? null, voAssetId: hook.voAssetId, voPart: hook.voPart ?? null }
       : original;
     const voice = beat.voAssetId ? assets[beat.voAssetId] : undefined;
     const hasVoice = usable(voice) && voice.kind !== 'image';
+    const heard = hasVoice ? voicePart(beat, voice) : null;
     const shot = spokenShot(beat, assets);
     // A hook without a shot of its own borrows the first one of the script, but not the line that is spoken in it.
     const otherLine = Boolean(swap && !hook.assetId && spokenShot(original, assets));
@@ -189,7 +190,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
     // The script gave its first beat the time its own opening needs. Another hook may take longer to say.
     const planned = swap ? Math.max(beat.seconds, speakingSeconds(beat.vo, ctx.project.ad.voice.speed) + 0.3) : beat.seconds;
     const [tail, least] = [last ? 0.6 : 0.1, beat.role === 'cta' ? 1.8 : 0.5];
-    const seconds = shot ? spokenSeconds(beat, shot, tail, least) : Math.max(hasVoice ? voice.duration + tail : planned, least);
+    const seconds = shot ? spokenSeconds(beat, shot, tail, least) : Math.max(heard ? heard.end - heard.start + tail : planned, least);
     // Work from whole frames so beats meet exactly and rounding never adds up.
     const start = Math.round(at * exactFps(seq.fps)) / exactFps(seq.fps);
     const length = Math.round(seconds * exactFps(seq.fps)) / exactFps(seq.fps);
@@ -206,7 +207,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
 
     if (shot) spoken.add(shot.id);
     else if (hasVoice) {
-      const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: voice.id, at: start, role: 'voice', mode: 'overwrite', beat: beat.role }));
+      const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: voice.id, at: start, from: heard!.start, to: heard!.end, part: voice.kind === 'video' ? 'sound' : 'both', role: 'voice', mode: 'overwrite', beat: beat.role }));
       clip.audio.compress = 0.3;
       spoken.add(voice.id);
     } else if (beat.vo.trim()) unspoken.push({ text: beat.vo, start, end: start + Math.min(length, speakingSeconds(beat.vo, ad.voice.speed)) });

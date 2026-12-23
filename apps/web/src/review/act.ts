@@ -1,6 +1,7 @@
 /** What the buttons beside a finding do. */
 import { audibleClips } from '@cutroom/core';
 import { ensureTranscripts } from '../ai/actions';
+import { openCover } from '../editor/cover/CoverDialog';
 import { go, projectPath } from '../lib/router';
 import { getProject, run, runTogether, select, useProjectStore } from '../state/project';
 import { seekSeconds } from '../state/transport';
@@ -38,6 +39,11 @@ export async function writeCaptions(sequenceId: string): Promise<boolean> {
   if (!(await ensureTranscripts(spoken))) return false;
   const missing = findings(sequenceId).find((f) => ruleOf(f) === NO_CAPTIONS && f.fix);
   return !!missing && applyFix(sequenceId, missing);
+}
+
+export function chooseCover(sequenceId: string): void {
+  if (getProject().activeSequenceId !== sequenceId) run('activate_sequence', { sequenceId });
+  openCover();
 }
 
 export function showFinding(sequenceId: string, { at = 0, clipIds = [] }: Finding): void {

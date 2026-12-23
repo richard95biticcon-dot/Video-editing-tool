@@ -6,7 +6,7 @@ import { openPack, useOpening } from './open';
 import css from './pack.module.css';
 
 /** The button on the start page, and how far it is while a file comes in. */
-export function OpenButton() {
+export function OpenButton({ clientId }: { clientId?: string | undefined }) {
   const input = useRef<HTMLInputElement>(null);
   const now = useOpening((s) => s.now);
   return (
@@ -15,7 +15,7 @@ export function OpenButton() {
       <input ref={input} type="file" accept={PACK_ENDING} hidden aria-label="Project file" onChange={(e) => {
         const [file] = e.target.files ?? [];
         e.target.value = '';
-        if (file) void openPack(file);
+        if (file) void openPack(file, clientId);
       }} />
       {now && (
         <Dialog open onClose={now.cancel} title={`Opening "${now.name}"`} width={420} footer={<Button onClick={now.cancel}>Cancel</Button>}>

@@ -1,5 +1,5 @@
 /** The shader that puts one picture on a target: sampling, crop, corners, stroke, mask, wipe and opacity in one draw. */
-import type { Box, Mask } from '@cutroom/core';
+import { outlineOf, type Box, type Mask } from '@cutroom/core';
 import { GRADE_GLSL } from './grade';
 import type { Gpu, Rect, Shader, Target, Uniforms } from './gpu';
 import { KEY_GLSL } from './key';
@@ -85,9 +85,33 @@ float roundBox(vec2 p, vec2 size, float r) {
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
+#ifdef DRAWN
+// Corners of the outline, two in each, in pixels from the middle of the mask.
+uniform vec4 uOutline[64];
+uniform int uCorners;
+vec2 corner(int i) { vec4 two = uOutline[i >> 1]; return (i & 1) == 0 ? two.xy : two.zw; }
+// The nearest of its lines says how far away the outline is, and how often it is crossed on the way out whether that is inside.
+float drawnDistance(vec2 p) {
+  float nearest = 1e12, side = 1.0;
+  vec2 b = corner(uCorners - 1);
+  for (int i = 0; i < uCorners; i++) {
+    vec2 a = corner(i), line = b - a, w = p - a;
+    vec2 d = w - line * clamp(dot(w, line) / max(dot(line, line), 1e-6), 0.0, 1.0);
+    nearest = min(nearest, dot(d, d));
+    bvec3 k = bvec3(p.y >= a.y, p.y < b.y, line.x * w.y > line.y * w.x);
+    if (all(k) || all(not(k))) side = -side;
+    b = a;
+  }
+  return side * sqrt(nearest);
+}
+#endif
+
 float maskDistance(vec2 p) {
   p -= uMaskBox.xy;
   p = vec2(p.x * uMaskTurn.x + p.y * uMaskTurn.y, p.y * uMaskTurn.x - p.x * uMaskTurn.y);
+#ifdef DRAWN
+  return drawnDistance(p);
+#endif
   if (uMask < 1.5) return roundBox(p, uMaskBox.zw, uMaskRadius);
   if (uMask > 2.5) return p.y;
   vec2 q = p / uMaskBox.zw;
@@ -137,10 +161,12 @@ void main() {
 }`;
 
 const VARIANTS = [false, true].map((key) =>
-  [false, true].map((grade): Shader => ({
-    name: `layer${key ? ' with key' : ''}${grade ? ' with grade' : ''}`,
-    source: `${key ? '#define KEY\n' : ''}${grade ? '#define GRADE\n' : ''}${PICTURE}${key ? KEY_GLSL : ''}${grade ? GRADE_GLSL : ''}${MAIN}`,
-  })),
+  [false, true].map((grade) =>
+    [false, true].map((drawn): Shader => ({
+      name: `layer${key ? ' with key' : ''}${grade ? ' with grade' : ''}${drawn ? ' with a drawn mask' : ''}`,
+      source: `${key ? '#define KEY\n' : ''}${grade ? '#define GRADE\n' : ''}${drawn ? '#define DRAWN\n' : ''}${PICTURE}${key ? KEY_GLSL : ''}${grade ? GRADE_GLSL : ''}${MAIN}`,
+    })),
+  ),
 );
 
 /** Colour work done while the picture is read. Null parts cost nothing. */
@@ -167,7 +193,7 @@ export interface Frame {
 
 export const NO_FRAME: Omit<Frame, 'box'> = { radius: 0, strokeWidth: 0, stroke: [0, 0, 0, 0], mask: null, wipe: 1, cut: [0, 0, 0, 0] };
 
-const SHAPES: Record<Mask['shape'], number> = { none: 0, rect: 1, ellipse: 2, linear: 3 };
+const SHAPES: Record<Mask['shape'], number> = { none: 0, rect: 1, ellipse: 2, linear: 3, path: 4 };
 
 function frameUniforms({ box, content, filledTo }: Subject, frame: Frame, pixel: number): Uniforms {
   const { mask } = frame;
@@ -198,6 +224,11 @@ function frameUniforms({ box, content, filledTo }: Subject, frame: Frame, pixel:
       uInvert: mask.invert,
       uOutlineMask: !mask.invert && mask.shape !== 'linear',
     });
+    if (mask.shape === 'path') {
+      // In pixels, as it was drawn: how a curve bends depends on how far its points are apart.
+      const outline = outlineOf((mask.path ?? []).map((p) => ({ ...p, x: p.x * 2 * size[0], y: p.y * 2 * size[1] })));
+      Object.assign(out, { uCorners: outline.length, uOutline: outline.flat() });
+    }
   }
   return out;
 }
@@ -242,7 +273,7 @@ export function drawLayer(gpu: Gpu, target: Target, subject: Subject, frame: Fra
   const angle = ((box?.rotation ?? 0) * Math.PI) / 180;
   const first = !box ? ([rect.x + pixel / 2, rect.y + pixel / 2] as const) : box.rotation === 0 ? ([0.5 - box.cx, 0.5 - box.cy] as const) : null;
   gpu.draw(
-    VARIANTS[look.key ? 1 : 0]![look.grade ? 1 : 0]!,
+    VARIANTS[look.key ? 1 : 0]![look.grade ? 1 : 0]![frame.mask?.shape === 'path' ? 1 : 0]!,
     target,
     {
       uTex: subject.texture, uU: subject.u, uV: subject.v, uTexSize: [subject.texture.width, subject.texture.height],

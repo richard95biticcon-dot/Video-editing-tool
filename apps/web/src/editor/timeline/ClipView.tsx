@@ -1,8 +1,9 @@
 import { SILENCE_DB, sampleKeyframes, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
-import { Diamond, Gauge, Link2, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
+import { CornerRightUp, Diamond, Gauge, Link2, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
 import { memo, type CSSProperties } from 'react';
 import { useApp } from '../../state/app';
 import { nameOfClip } from '../clipRows';
+import { openTrim } from '../trim/store';
 import { ClipPicture, levelToY } from './ClipPicture';
 import { clipLook } from './geometry';
 import { dragFade, dragLevel, dragVolumeKey, pressClip, pressEdge } from './gestures';
@@ -67,6 +68,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
           {waiting ? <PendingLabel jobId={waiting} name={clip.name} /> : <span>{missing ? `Needs media: ${clip.name}` : offline ? `Missing: ${clip.name}` : nameOfClip(clip, nested)}</span>}
           {clip.speed === 0 && <Snowflake size={11} aria-label="Frozen" />}
           {(clip.behind ?? clip.front) && <PersonStanding size={11} aria-label={clip.behind ? 'Behind the person' : 'In front of a title'} />}
+          {clip.inside && <CornerRightUp size={11} aria-label="Only seen through the layer above" />}
           {speed && (
             <b>
               {clip.ramp ? <Gauge size={9} /> : null}
@@ -81,8 +83,8 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       )}
       {showLevel && <Level clip={clip} width={width} height={inner} ppf={ppf} />}
       {selected && keys.flatMap(([path, list]) => (path === 'audio.volume' && showLevel ? [] : list.map((k) => <i key={`${path}${k.t}`} className={css.keys} style={{ left: k.t * ppf }} />)))}
-      {!narrow && <div className={css.edge} data-part="start" onPointerDown={(e) => pressEdge(e, clip, track, 'start')} />}
-      {!narrow && <div className={css.edge} data-part="end" onPointerDown={(e) => pressEdge(e, clip, track, 'end')} />}
+      {!narrow && <div className={css.edge} data-part="start" onPointerDown={(e) => pressEdge(e, clip, track, 'start')} onDoubleClick={() => openTrim({ clipId: clip.id, where: 'start' })} />}
+      {!narrow && <div className={css.edge} data-part="end" onPointerDown={(e) => pressEdge(e, clip, track, 'end')} onDoubleClick={() => openTrim({ clipId: clip.id, where: 'end' })} />}
     </div>
   );
 });

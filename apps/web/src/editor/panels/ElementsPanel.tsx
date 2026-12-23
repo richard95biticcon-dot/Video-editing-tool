@@ -1,71 +1,143 @@
-import { emptyBrand, type Asset } from '@cutroom/core';
-import { loadFonts } from '@cutroom/engine';
+import { emptyBrand } from '@cutroom/core';
 import { Film, Layers, Plus, Stamp } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { BrandButton } from '../../brandkit';
-import { mediaUrl } from '../../lib/api';
+import { lookOf } from '../../brandkit/ground';
 import { endDrag, startDrag } from '../../lib/drag';
 import { clock } from '../../lib/format';
 import { useFindsYours, YourPieces } from '../../shelf';
-import { useProject, useSequence } from '../../state/project';
-import { Button, ColorField, IconButton } from '../../ui';
-import type { Shown } from './effects/scenes';
+import { useProject } from '../../state/project';
+import { Button, ColorField, IconButton, Input, Row, Segmented, Toggle } from '../../ui';
 import { add, addAdjustment, addColor, addSequence, drag } from './elements/apply';
 import { COMBINATIONS, LOGO, SHAPES, type Element } from './elements/build';
+import { ElementCards, useLook } from './elements/ElementCards';
 import css from './elements/elements.module.css';
 import { GRAPHICS } from './elements/graphics';
+import { MARKS } from './elements/marks';
 import { nestable } from './elements/nested';
-import { elementScene, lengthOf, type Look } from './elements/scene';
-import { LivePicture } from './LivePicture';
+import { lengthOf, type Look } from './elements/scene';
+import { signOffs } from './elements/signoffs';
+import { stickerGroups } from './elements/stickers';
+import { setElements, useElements } from './elements/store';
 import { matches } from './match';
-import { Card, Cards, Hint, Panel, PanelBody, SearchBox, Section } from './parts';
-import type { Still } from './stage';
+import { Hint, Panel, PanelBody, PanelTabs, SearchBox, Section } from './parts';
+
+const TABS = [{ value: 'graphics', label: 'Graphics' }, { value: 'stickers', label: 'Stickers' }, { value: 'drawn', label: 'Drawn' }, { value: 'basics', label: 'Basics' }] as const;
+
+/** `look` has the shape of the video, `square` is for what would only have empty room around it there. */
+interface ShownProps {
+  look: Look;
+  square: Look;
+  query: string;
+}
 
 export function ElementsPanel() {
-  const [query, setQuery] = useState('');
+  const tab = useElements((s) => s.tab);
+  const typed = useElements((s) => s.query);
+  const query = useDeferredValue(typed.trim());
   const look = useLook();
-  const found = (all: Element[]) => all.filter((e) => matches(query, e.name, e.about));
-  const [graphics, ready, shapes] = [found(GRAPHICS), found(COMBINATIONS), found(SHAPES)];
-  const yours = useFindsYours(query, 'piece');
-  const hasLogo = useProject((p) => !!p.brand.logoAssetId && !!p.assets[p.brand.logoAssetId]);
-  // Shapes and graphics are shown on a square, because most of a tall frame around them would be empty.
   const square = useMemo(() => ({ ...look, width: 1080, height: 1080 }), [look]);
-  const cards = (all: Element[], over: 'picture' | 'nothing', frame = over === 'picture' ? look : square) => {
-    const { width, height } = frame;
-    return (
-      <Cards least={width > height || all === graphics ? 128 : width === height ? 68 : 82} ratio={`${width} / ${height}`}>
-        {all.map((element) => (
-          <Card key={element.id} name={element.name} about={element.about} onUse={() => void add(element)} drag={() => drag(element)}>
-            {(active) => <Preview element={element} look={frame} over={over} active={active} />}
-          </Card>
-        ))}
-      </Cards>
-    );
-  };
+  const shown = { look, square, query };
   return (
     <Panel>
-      <div className={css.top}><SearchBox value={query} onChange={setQuery} label="Search elements" /></div>
-      <PanelBody>
-        <YourPieces query={query} />
-        {graphics.length > 0 && <Section title="Graphics" fold="elements graphics" about="Fill in the words on the right.">{cards(graphics, 'picture', square)}</Section>}
-        {ready.length > 0 && <Section title="Combinations" fold="elements ready">{cards(ready, 'picture')}</Section>}
-        {shapes.length > 0 && <Section title="Shapes" fold="elements shapes">{cards(shapes, 'nothing')}</Section>}
-        {!query && (
-          <>
-            <Section title="Logo" action={<BrandButton />}>
-              {look.logo ? cards([LOGO], 'picture') : hasLogo ? <Line icon={<Stamp size={14} />} element={LOGO} label="Add it for the whole video" /> : <p className={css.none}>Add your logo in the brand kit, and it is one click away here.</p>}
-            </Section>
-            <Colors />
-            <Section title="Adjustment layer" about="An empty clip. A look or an effect on it changes everything below.">
-              <button type="button" className={css.line} draggable onClick={addAdjustment} onDragStart={(e) => startDrag(e, { type: 'adjustment' }, 'Adjustment layer')} onDragEnd={endDrag}><Layers size={14} /><span>Add from the playhead to the end</span><Plus size={14} /></button>
-            </Section>
-            <OtherTimelines />
-          </>
-        )}
-        {query && !graphics.length && !ready.length && !shapes.length && !yours && <p className={css.nothing}>Nothing here is called "{query}".</p>}
+      <PanelTabs label="Elements" value={tab} options={TABS} onChange={(value) => setElements({ tab: value, query: '' })} />
+      <div className={css.top}><SearchBox value={typed} onChange={(value) => setElements({ query: value })} label="Search elements" /></div>
+      <PanelBody key={query ? 'search' : tab}>
+        {query ? <Found {...shown} /> : tab === 'graphics' ? <Graphics {...shown} /> : tab === 'stickers' ? <Stickers {...shown} /> : tab === 'drawn' ? <Drawn {...shown} /> : <><Shapes {...shown} /><Basics {...shown} /></>}
       </PanelBody>
       <Hint>Click to add one at the playhead, or drag it to where it belongs.</Hint>
     </Panel>
+  );
+}
+
+const find = (query: string, all: Element[]): Element[] => all.filter((e) => matches(query, e.name, e.about, e.words));
+
+function Found(shown: ShownProps) {
+  const { query } = shown;
+  const yours = useFindsYours(query, 'piece');
+  const dress = useElements();
+  const found = [...GRAPHICS, ...COMBINATIONS, ...MARKS, ...SHAPES, ...signOffs(dress), ...stickerGroups(dress).flatMap((g) => g.all)];
+  if (!yours && !find(query, found).length) return <p className={css.nothing}>Nothing here is called "{query}".</p>;
+  return <><Graphics {...shown} /><Stickers {...shown} /><Drawn {...shown} /><Shapes {...shown} /></>;
+}
+
+function Graphics({ look, square, query }: ShownProps) {
+  const [graphics, ready] = [find(query, GRAPHICS), find(query, COMBINATIONS)];
+  return (
+    <>
+      <YourPieces query={query} />
+      {graphics.length > 0 && <Section title="Graphics" fold="elements graphics" about="Fill in the words on the right."><ElementCards all={graphics} look={square} over="picture" least={128} /></Section>}
+      {ready.length > 0 && <Section title="Combinations" fold="elements ready"><ElementCards all={ready} look={look} over="picture" /></Section>}
+      <Closings look={look} query={query} />
+    </>
+  );
+}
+
+/** Ways for the logo to arrive at the end. */
+function Closings({ look, query }: Omit<ShownProps, 'square'>) {
+  const line = useElements((s) => s.line);
+  const sound = useElements((s) => s.sound);
+  const shown = useDeferredValue(line);
+  const logo = useMemo(() => {
+    const { width = 0, height = 0 } = look.logo ?? {};
+    return look.logo && lookOf({ data: look.logo.getContext('2d')!.getImageData(0, 0, width, height).data, width, height });
+  }, [look.logo]);
+  const all = useMemo(() => find(query, signOffs({ line: shown, sound }, logo)), [query, shown, sound, logo]);
+  return all.length > 0 && (
+    <Section title="Sign-offs" fold="elements sign-offs" about="Your logo arrives, with your website. A click puts it at the end of the video." action={<BrandButton />}>
+      {!query && (
+        <div className={css.closing}>
+          <Input value={line} maxLength={70} aria-label="Line under the logo" placeholder="A line under the logo, if you like" onChange={(e) => setElements({ line: e.target.value })} />
+          <Toggle checked={sound} onChange={(on) => setElements({ sound: on })} label="With a sound that suits it" />
+        </div>
+      )}
+      <ElementCards all={all} look={look} over="picture" />
+    </Section>
+  );
+}
+
+function Stickers({ square, query }: ShownProps) {
+  const style = useElements((s) => s.style);
+  const colors = useElements((s) => s.colors);
+  const groups = useMemo(() => stickerGroups({ style, colors }), [style, colors]);
+  if (query) {
+    const found = find(query, groups.flatMap((g) => g.all));
+    return found.length > 0 && <Section title="Stickers"><ElementCards all={found} look={square} over="nothing" /></Section>;
+  }
+  return (
+    <>
+      <div className={css.dress}>
+        <Row label="Style"><Segmented label="Style of new stickers" value={style} options={[{ value: 'clean', label: 'Clean' }, { value: 'inked', label: 'Inked' }]} onChange={(value) => setElements({ style: value })} /></Row>
+        <Row label="Colours"><Segmented label="Colours of new stickers" value={colors} options={[{ value: 'own', label: 'Own' }, { value: 'brand', label: 'Brand' }]} onChange={(value) => setElements({ colors: value })} /></Row>
+      </div>
+      {groups.map((g) => <Section key={g.id} title={g.title} fold={`elements ${g.id}`}><ElementCards all={g.all} look={square} over="nothing" /></Section>)}
+    </>
+  );
+}
+
+function Drawn({ square, query }: ShownProps) {
+  const marks = find(query, MARKS);
+  return marks.length > 0 && <Section title="Drawn by hand" {...(query ? {} : { about: 'Select something on the picture first, and the mark goes around it.' })}><ElementCards all={marks} look={square} over="nothing" /></Section>;
+}
+
+function Shapes({ look, query }: ShownProps) {
+  const shapes = find(query, SHAPES);
+  return shapes.length > 0 && <Section title="Shapes"><ElementCards all={shapes} look={look} over="nothing" /></Section>;
+}
+
+function Basics({ look }: ShownProps) {
+  const hasLogo = useProject((p) => !!p.brand.logoAssetId && !!p.assets[p.brand.logoAssetId]);
+  return (
+    <>
+      <Section title="Logo" action={<BrandButton />}>
+        {look.logo ? <ElementCards all={[LOGO]} look={look} over="picture" /> : hasLogo ? <Line icon={<Stamp size={14} />} element={LOGO} label="Add it for the whole video" /> : <p className={css.none}>Add your logo in the brand kit, and it is one click away here.</p>}
+      </Section>
+      <Colors />
+      <Section title="Adjustment layer" about="An empty clip. A look or an effect on it changes everything below.">
+        <button type="button" className={css.line} draggable onClick={addAdjustment} onDragStart={(e) => startDrag(e, { type: 'adjustment' }, 'Adjustment layer')} onDragEnd={endDrag}><Layers size={14} /><span>Add from the playhead to the end</span><Plus size={14} /></button>
+      </Section>
+      <OtherTimelines />
+    </>
   );
 }
 
@@ -73,64 +145,6 @@ export function ElementsPanel() {
 const Line = ({ icon, label, element }: { icon: ReactNode; label: string; element: Element }) => (
   <button type="button" className={css.line} draggable onClick={() => void add(element)} onDragStart={(e) => startDrag(e, drag(element), element.name)} onDragEnd={endDrag}>{icon}<span>{label}</span><Plus size={14} /></button>
 );
-
-/** Null when it cannot be put together, for example because the brand's font was deleted. A click then says what is wrong. */
-function sceneFor(element: Element, look: Look, over: 'picture' | 'nothing'): Shown | null {
-  try {
-    return elementScene(element, look, over);
-  } catch {
-    return null;
-  }
-}
-
-function Preview({ element, look, over, active }: { element: Element; look: Look; over: 'picture' | 'nothing'; active: boolean }) {
-  const shown = useMemo(() => sceneFor(element, look, over), [element, look, over]);
-  const [ready, setReady] = useState<Shown | null>(null);
-  useEffect(() => {
-    if (!shown) return setReady(null);
-    let live = true;
-    // Without its fonts a text would be drawn in another one. If they cannot be had, that is better than nothing.
-    void loadFonts(shown.scene.project, 'card').catch(() => {}).then(() => live && setReady(shown));
-    return () => { live = false; };
-  }, [shown]);
-  return <LivePicture scene={ready && ready.scene} rest={ready?.rest ?? 0} length={ready?.length ?? 0} active={active} />;
-}
-
-function useLook(): Look {
-  const brand = useProject((p) => p.brand);
-  const product = useProject((p) => p.ad.product);
-  const width = useSequence((s) => s.width);
-  const height = useSequence((s) => s.height);
-  const logo = usePicture(useProject((p) => (p.brand.logoAssetId ? p.assets[p.brand.logoAssetId] : undefined)));
-  const assets = useProject((p) => p.assets);
-  // Media comes and goes all the time; only a change of the fonts is a reason to draw everything again.
-  const key = Object.values(assets).filter((a) => a.kind === 'font').map((a) => a.id).join();
-  const fonts = useMemo(() => Object.fromEntries(key.split(',').filter(Boolean).map((id) => [id, assets[id]!])), [key]);
-  return useMemo(() => ({ brand, product, width, height, logo, fonts }), [brand, product, width, height, logo, fonts]);
-}
-
-const SIDE = 640;
-/** A picture of the library, small. Null until it is there. */
-function usePicture(asset: Asset | undefined): Still | null {
-  const [still, setStill] = useState<Still | null>(null);
-  const url = asset && mediaUrl(asset, 'original');
-  useEffect(() => {
-    setStill(null);
-    if (!url) return;
-    let live = true;
-    const image = new Image();
-    image.src = url;
-    image.decode().then(() => {
-      if (!live) return;
-      const size = SIDE / Math.max(image.naturalWidth, image.naturalHeight, 1);
-      const canvas = new OffscreenCanvas(Math.max(1, Math.round(image.naturalWidth * size)), Math.max(1, Math.round(image.naturalHeight * size)));
-      canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height);
-      setStill(canvas);
-    }, () => {});
-    return () => { live = false; };
-  }, [url]);
-  return still;
-}
 
 const BASICS = ['#000000', '#ffffff', '#808080'];
 function Colors() {

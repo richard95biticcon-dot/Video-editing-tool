@@ -202,18 +202,25 @@
   max-height: 340px;
   overflow: auto;
 }
-.history li button {
+.history h3 > button {
+  margin: -3px -2px -3px auto;
+}
+.history li > button,
+.history li > div {
   width: 100%;
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-columns: 14px minmax(0, 1fr);
   align-items: center;
-  gap: 6px;
+  gap: 1px 6px;
   text-align: left;
-  padding: 5px 6px;
+  padding: 4px 6px;
   border-radius: 5px;
 }
 .history li button:hover {
   background: var(--bg-3);
+}
+.history li > button:focus-visible {
+  outline-offset: -2px;
 }
 .history li button[aria-current='true'] {
   background: var(--accent-soft);
@@ -234,12 +241,27 @@
   white-space: nowrap;
 }
 .history small {
+  grid-column: 2;
+  color: var(--text-3);
+}
+.history .older {
+  margin-top: 6px;
+  padding: 8px 6px 4px;
+  border-top: 1px solid var(--line);
   color: var(--text-3);
 }
 .history > p,
 .jobs > p {
   padding: 8px 6px 4px;
   color: var(--text-3);
+}
+.again {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 10px 4px 0;
+  border-top: 1px solid var(--line);
 }
 
 .jobs {

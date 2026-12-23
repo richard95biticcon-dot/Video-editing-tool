@@ -7,6 +7,7 @@ import { useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { useView } from '../../state/view';
 import { RightClick, type MenuEntry } from '../../ui';
+import { TrimMark } from '../trim/TrimMark';
 import { ClipView } from './ClipView';
 import { dropFiles, dropPayload, ghostFor } from './drop';
 import { HEADER, displayTracks, pxPerFrame } from './geometry';
@@ -231,6 +232,7 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
             />
           );
         })}
+        <TrimMark track={track} ppf={ppf} />
         {ghost && <div className={css.ghost} style={{ left: ghost.start * ppf, width: Math.max(4, ghost.duration * ppf) }} />}
       </div>
     </div>

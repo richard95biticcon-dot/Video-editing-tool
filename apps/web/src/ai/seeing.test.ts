@@ -131,6 +131,15 @@ describe('following something', () => {
     expect(looked.mark).toBeUndefined();
   });
 
+  it('goes on with a correction as a correction', async () => {
+    looked.answer = seen([film(0, 3)]);
+    const { effectId } = (await follow({ clipId: shot, frame: 90, box: boxAt(1) }, { for: 'correct', exposure: 0.4, outside: true }))!;
+    run('trim_clip', { clipId: shot, end: 6 }, { strict: true });
+    looked.answer = seen([film(3, 4)]);
+    expect(await followRest(shot, effectId!)).toMatchObject({ from: 5, to: 6 });
+    expect(clip(shot).effects).toMatchObject([{ id: effectId, type: 'local-color', params: { exposure: 0.4, outside: true } }]);
+  });
+
   it('does not look at sound or at what is gone', async () => {
     await expect(follow({ clipId: 'clp_gone', frame: 0, box: boxAt(0) }, { for: 'hide' })).rejects.toThrow(/no longer on the timeline/);
   });

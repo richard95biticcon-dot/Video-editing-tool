@@ -6,6 +6,8 @@ import { isFinished } from './jobs';
 import { pickCuts } from './scenes';
 import { createServices, type MediaServices } from './services';
 import { beep, make, numbered, tempDir, testConfig, until } from './testing';
+import { song, writeSong } from './testingSong';
+import { speech } from './testingVoice';
 
 const dir = tempDir('analysis');
 let services: MediaServices;
@@ -44,6 +46,25 @@ describe('on request', () => {
     expect(asset.beats!.length).toBeGreaterThanOrEqual(23);
     expect(asset.loudness).toBeLessThan(-10);
     expect(asset.silences).toBeInstanceOf(Array);
+  });
+
+  it('finds what sounds alike in music, and its beats on the way', async () => {
+    const { job, asset } = await analyze(await upload(writeSong(join(dir, 'song.wav'), song('AAB'))), 'repeats');
+    expect(job).toMatchObject({ status: 'done', title: 'Finding what sounds alike in "song.wav"' });
+    expect(asset.bpm).toBeCloseTo(112, 0);
+    expect(asset.repeats).toMatchObject({ bar: 4 });
+    expect(asset.repeats!.places.some((p) => p.likeness > 0.95)).toBe(true);
+    const long = await services.media.asset(projectId, asset.id);
+    expect(JSON.stringify(long.repeats).length).toBeLessThan(30_000);
+  });
+
+  it('listens to how a voice was recorded', async () => {
+    const { job, asset } = await analyze(await upload(writeSong(join(dir, 'phone.wav'), speech({ hiss: -50, hum: { hz: 60, level: -45 } }))), 'voice');
+    expect(job).toMatchObject({ status: 'done', title: 'Listening to the voice in "phone.wav"' });
+    expect(asset.voice).toMatchObject({ hum: { hz: expect.closeTo(60, 1) }, rumble: -99, room: -99 });
+    expect(asset.voice!.noise.at(-1)).toBeCloseTo(-50, -0.5);
+    expect(asset.loudness).toBeLessThan(-10);
+    expect(JSON.stringify(asset.voice).length).toBeLessThan(400);
   });
 
   it('says when there is nothing to find', async () => {

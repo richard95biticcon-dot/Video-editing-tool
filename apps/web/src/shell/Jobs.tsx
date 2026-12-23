@@ -5,7 +5,7 @@ import { ago, bytes, money } from '../lib/format';
 import { useSystemNews } from '../notify';
 import { alreadyTold, showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
-import { cancelJob, dismissJob, quietJobs, retryJob } from '../state/tasks';
+import { cancelJob, dismissJob, numbered, ownFailures, quietJobs, retryJob } from '../state/tasks';
 import { dismissUpload, useUploads } from '../state/uploads';
 import { openLeft } from '../state/view';
 import { IconButton, Popover, Progress, Tag } from '../ui';
@@ -83,6 +83,12 @@ function JobLine({ job }: { job: Job }) {
   );
 }
 
+function tell(job: Job): void {
+  if (job.status === 'failed' || job.status === 'unknown') {
+    if (!ownFailures.has(job.id) && !alreadyTold(job.error?.message)) toast(`${job.title} did not finish.`, { tone: 'error', detail: [job.error?.message, job.error?.hint].filter(Boolean).join(' ') });
+  } else if (job.status === 'done' && job.kind === 'generate' && !quietJobs.has(job.id)) toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
+}
+
 /** Tells the user when something they were waiting for is ready or has failed. */
 function useNews(jobs: Job[]): void {
   const seen = useRef(new Map<string, Job['status']>());
@@ -90,10 +96,7 @@ function useNews(jobs: Job[]): void {
     for (const job of jobs) {
       const before = seen.current.get(job.id);
       seen.current.set(job.id, job.status);
-      if (!before || before === job.status) continue;
-      if (job.status === 'failed' || job.status === 'unknown') {
-        if (!alreadyTold(job.error?.message)) toast(`${job.title} did not finish.`, { tone: 'error', detail: [job.error?.message, job.error?.hint].filter(Boolean).join(' ') });
-      } else if (job.status === 'done' && job.kind === 'generate' && !quietJobs.has(job.id)) toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
+      if (before && before !== job.status) void numbered().then(() => tell(job));
     }
   }, [jobs]);
 }

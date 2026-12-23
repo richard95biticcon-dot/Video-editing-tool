@@ -1,34 +1,47 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
-import { clipEnd, findClip, mainTrack, openRemarks } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Command, Copy, FolderInput, Gauge, Home, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Palette, PanelLeft, PenLine, Scissors, Settings2, Sparkles, Tags, Video, type LucideIcon } from 'lucide-react';
+import { clipEnd, findClip, mainTrack, openRemarks, sequenceDuration } from '@cutroom/core';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, Columns2, Command, Copy, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
 import { openBrandKit } from '../brandkit';
+import { belongsEntry, openClientWindow } from '../clients';
 import { selectedIds, targets } from '../editor/actions';
 import { openCameras } from '../editor/cameras/CamerasDialog';
+import { openCover } from '../editor/cover/CoverDialog';
+import { nameLayout } from '../editor/layouts/LayoutMenu';
+import { chooseLayout, goBack, OWN_KEYS, useLayouts } from '../editor/layouts/store';
+import { openDub } from '../editor/dub/work';
+import { cutToFit, lastMusic } from '../editor/musicFit';
 import { balanceNow } from '../editor/panels/audio/Mixer';
 import { GROUPS } from '../editor/panels/generate/jobs';
 import { controls } from '../editor/panels/media/SourceViewer';
 import { tidyUp } from '../editor/panels/media/actions';
 import { hasLayers } from '../editor/panels/media/layers/work';
-import { setMedia } from '../editor/panels/media/store';
+import { setMedia, useMedia } from '../editor/panels/media/store';
 import { openPaper } from '../editor/paper/PaperDialog';
 import { EDITOR_SHORTCUTS, APP_SHORTCUTS } from '../editor/shortcuts';
 import { openShorter } from '../editor/shorter/ShorterDialog';
+import { useStills } from '../editor/stills/store';
 import { clipEntries } from '../editor/timeline/menus';
 import { sequenceEntries } from '../editor/timeline/Toolbar';
 import { trackMenu } from '../editor/timeline/TrackHeader';
 import { openPage } from '../export/showing';
+import { show } from '../home/shown';
 import { ACTIONS } from '../keys/catalog';
 import { go, type Mode } from '../lib/router';
+import { openMacroWindow } from '../macros';
 import { askAboutNotes, openArrivals, showNotes } from '../notes/store';
 import { record } from '../record';
+import { showSteps, stepsSoFar } from '../shell/who';
 import { versionEntries } from '../shelf';
 import { lacks } from '../shelf/take';
 import { openWindow, saveThis } from '../shelf/windows';
 import { openSettings, type SettingsPage } from '../state/app';
-import { getProject, getSequence, run, select } from '../state/project';
+import { getProject, getSequence, run, select, useProjectStore } from '../state/project';
 import { useTransport } from '../state/transport';
 import { pickAndImport, reportImport } from '../state/uploads';
-import { askCopilot, openExport, openGenerate, openLeft, useView } from '../state/view';
+import { askCopilot, openExport, openGenerate, openLeft, setView, useView } from '../state/view';
+import { lacksTakes, putTakes } from '../studios/ads/media/recorded';
+import { goTo, useOpen } from '../studios/ads/state';
+import { openTakesOfSelection } from '../takes/store';
 import type { MenuEntry } from '../ui';
 import { CLIP_MENU, TRACK_MENU, type Known } from './clipMenu';
 import { inEditor, on, under, type Entry, type Row } from './entries';
@@ -36,22 +49,39 @@ import { captions, inspector, panels, picture, showSetting } from './panels';
 import { whyNot } from './why';
 
 const DOES = new Map([...EDITOR_SHORTCUTS, ...APP_SHORTCUTS].map((s) => [s.id, s.run]));
-const ICONS: Partial<Record<string, LucideIcon>> = { Play: Video, Cut: Scissors, Clips: MousePointerClick, Tools: MousePointerClick, Marks: ArrowRight, View: PanelLeft, 'Source viewer': Import };
+const ICONS: Partial<Record<string, LucideIcon>> = { Play: Video, Cut: Scissors, Clips: MousePointerClick, Tools: MousePointerClick, Again: ListRestart, Marks: ArrowRight, View: PanelLeft, Layouts: PanelsTopLeft, 'Source viewer': Import };
 
 /** How a switch stands, so that nobody turns off what they wanted on. */
 function stateOf(id: string): string | undefined {
   const { snapping, rippleTrim, safeZones, guides, clipList, tool } = useView.getState();
   if (id.startsWith('edit.tool-')) return id === `edit.tool-${tool}` ? 'In use' : undefined;
-  const on = ({ 'edit.snapping': snapping, 'edit.ripple': rippleTrim, 'edit.closed-up': Boolean(getSequence().closedUp), 'edit.safe-zones': safeZones, 'edit.guides': guides, 'edit.clips': clipList, 'edit.loop': useTransport.getState().loop } as Partial<Record<string, boolean>>)[id];
+  const on = ({ 'edit.snapping': snapping, 'edit.ripple': rippleTrim, 'edit.closed-up': Boolean(getSequence().closedUp), 'edit.safe-zones': safeZones, 'edit.guides': guides, 'edit.compare': useStills.getState().open && useStills.getState().on, 'edit.clips': clipList, 'edit.loop': useTransport.getState().loop } as Partial<Record<string, boolean>>)[id];
   return on === undefined ? undefined : on ? 'On now' : 'Off now';
 }
 
 function actions(mode: Mode): Entry[] {
-  const rows = ACTIONS.filter((a) => a.id !== 'app.search' && (DOES.has(a.id) || a.id.startsWith('viewer.'))).flatMap(({ id, group, label, words }) =>
+  // Own layouts and macros are found by their names, see layouts() and yours(). What works on an open cut has its buttons beside it.
+  const rows = ACTIONS.filter((a) => a.id !== 'app.search' && !/^edit\.(layout-own|macro)-|^trim\./.test(a.id) && (DOES.has(a.id) || a.id.startsWith('viewer.'))).flatMap(({ id, group, label, words }) =>
     under(group, ICONS[group] ?? Command, [{ id, label, words, detail: stateOf(id), shortcut: id, blocked: whyNot(id), run: DOES.get(id) ?? (() => controls.act(id)) }]));
   const app = rows.filter((e) => e.id.startsWith('app.'));
   return [...inEditor(mode, rows.filter((e) => !app.includes(e))), ...app];
 }
+
+function layouts(): Entry[] {
+  const { own, before } = useLayouts.getState();
+  const { rightOpen } = useView.getState();
+  return under('Layouts', PanelsTopLeft, [
+    ...own.map(({ id, name, slot }): Row => ({ id: `layout.${id}`, label: `Layout: ${name}`, words: 'workspace arrange panels own custom', ...(slot > OWN_KEYS ? {} : { shortcut: `edit.layout-own-${slot}` }), run: () => on('edit', () => chooseLayout(id)) })),
+    { id: 'layout.save', label: 'Save this layout', detail: 'Which panels are open and how wide they are, under a name.', words: 'workspace arrange panels own custom keep new', run: () => on('edit', () => nameLayout()) },
+    { id: 'layout.back', label: 'Panels back to how you had them', words: 'workspace layout reset undo arrange before', blocked: !before && 'You have not changed to another layout yet.', run: () => on('edit', goBack) },
+    { id: 'layout.right', label: rightOpen ? 'Close the right panel' : 'Open the right panel', words: 'inspector copilot hide show larger picture sidebar', run: () => on('edit', () => setView({ rightOpen: !rightOpen })) },
+  ]);
+}
+
+const macros = (): Entry[] => under('Again', ListRestart, [
+  { id: 'macro.make', label: 'Make a macro from your last steps', detail: 'Several edits under one name, to do them again on any clip.', words: 'automate batch action record repeat new', run: () => openMacroWindow({ type: 'make' }) },
+  { id: 'macro.all', label: 'Macros and their keys', words: 'automate batch actions list manage rename delete shortcut', run: () => openMacroWindow({ type: 'all' }) },
+]);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Menus
@@ -81,9 +111,9 @@ function rowsOf(kind: 'clip' | 'track', offered: Choice[], known: Known, more: (
 function clipMenu(): Entry[] {
   const ids = targets();
   const found = ids[0] ? findClip(getSequence(), ids[0]) : null;
-  const offered = found ? flat(clipEntries(found.clip, found.track, ids)).filter((e) => !e.shortcut && !/^(Transition from|Fade or wipe)/.test(e.label)) : [];
+  const offered = found ? flat(clipEntries(found.clip, found.track, ids)).filter((e) => !e.shortcut && !/^(Transition from|Fade or wipe|Macros: |Compare )/.test(e.label)) : [];
   const detail = found && !selectedIds().length ? `On "${found.clip.name}"` : undefined;
-  return under('Clip', MousePointerClick, rowsOf('clip', offered, CLIP_MENU, ({ run }) => ({ detail, run: () => {
+  return under('Clip', MousePointerClick, rowsOf('clip', offered, CLIP_MENU, ({ run, checked }) => ({ detail: checked ? (detail ? `${detail}, on now` : 'On now') : detail, run: () => {
     if (!selectedIds().length) select(ids);
     run();
   } })));
@@ -107,7 +137,7 @@ function trackEntries(): Entry[] {
 
 const TIMELINE_WORDS: [RegExp, string][] = [
   [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version'], [/^Duplicate/, 'copy sequence version'],
-  [/^Shorter/, 'cutdown cut down 30 15 6 seconds make it shorter'], [/^Fill from a table/, 'csv spreadsheet batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^Delete/, 'remove sequence'],
+  [/^Shorter/, 'cutdown cut down 30 15 6 seconds make it shorter'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'csv spreadsheet batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
 ];
 
 function timelineMenu(): Entry[] {
@@ -122,6 +152,8 @@ function timelineMenu(): Entry[] {
     { id: 'track.video', label: 'Add a video track', words: 'layer new', icon: Layers, run: () => void run('add_track', { kind: 'video' }) },
     { id: 'track.audio', label: 'Add an audio track', words: 'layer new sound', icon: Layers, run: () => void run('add_track', { kind: 'audio' }) },
     { id: 'timeline.balance', label: 'Balance everything', detail: 'Voices equally loud, music under speech, effects below the voice.', words: 'sound audio mix mixer loudness volume levels normalise normalize lufs ducking', icon: Gauge, run: balanceNow },
+    { id: 'timeline.music', label: 'End the music with the video', detail: 'Cuts it where two places sound alike, so that its own ending comes last.', words: 'song length shorter longer fit loop repeat remix ending outro', icon: Music, blocked: !lastMusic(getProject().assets, getSequence()) && 'Put music on the timeline first.', run: () => void cutToFit() },
+    { id: 'timeline.cover', label: 'Choose a cover', detail: 'Moments that would work, with words on top. The export writes it beside the video.', words: 'thumbnail poster preview picture still title frame youtube reels shorts tiktok profile grid', icon: ImageUp, blocked: !sequenceDuration(getSequence()) && 'The timeline is still empty.', run: openCover },
   ]);
 }
 
@@ -146,12 +178,14 @@ const ai = (mode: Mode): Entry[] => [
     showSetting('seq.jobs', id);
   } })))),
   ...inEditor(mode, under('With AI', Sparkles, [{ id: 'jobs.shorter', label: 'Make it shorter', words: 'cutdown version length seconds', ai: true, run: openShorter }])),
+  ...under('With AI', Sparkles, [{ id: 'jobs.language', label: 'Translate it and have it spoken', detail: 'A copy in another language, with new voices, captions and titles.', words: 'another language dub dubbing translation foreign localise localize spanish german french voice lip sync', ai: true, run: () => openDub() }]),
   ...under('With AI', Sparkles, GROUPS.flatMap((group) => group.jobs.map((job) => ({
     id: `make.${job.id}`, label: making(group.label.toLowerCase(), job.label), words: `generate generator create new ai ${group.label} ${MADE[job.id] ?? ''} ${job.slots?.references ? 'product photo' : ''}`, ai: true, run: () => on('edit', () => openGenerate({ capability: job.does[0]! })),
   })))),
   ...under('Cut', Scissors, [
     { id: 'cut.paper', label: 'Cut on paper', detail: 'Choose what was said, line by line, and get a timeline from it.', words: 'edit first rough cut transcript interview takes assembly order', run: () => on('edit', () => openPaper()) },
     { id: 'cut.cameras', label: 'One cut from several cameras', detail: 'Lined up by their sound. The picture goes to whoever speaks.', words: 'multicam multi camera sync angle switch podcast', run: () => on('edit', () => openCameras()) },
+    { id: 'cut.takes', label: 'Find the takes of a script', detail: 'Every line of the ad gets the recording in which it is said best.', words: 'match lines recordings footage filmed best take select selects voice storyboard', icon: ListChecks, blocked: lacksTakes(getProject(), useProjectStore.getState().transcripts, useOpen.getState().scriptId) ?? false, run: () => on('ads', () => { goTo('storyboard'); putTakes(); }) },
   ]),
   ...under('With AI', Sparkles, [
     { id: 'ai.ask', label: 'Write to the copilot', words: 'chat assistant claude help question', ai: true, run: () => askCopilot('') },
@@ -180,6 +214,10 @@ function places(mode: Mode): Entry[] {
     openLeft('media');
     tidyUp(what);
   });
+  const byLink = () => on('edit', () => {
+    openLeft('media');
+    setMedia({ dialog: { type: 'link' } });
+  });
   const designs = Object.values(getProject().assets).filter(hasLayers);
   const apart = 'photoshop psd layers layered design designer separate split extract product cut out';
   return [
@@ -193,11 +231,10 @@ function places(mode: Mode): Entry[] {
     ...under('Project', FolderInput, [
       { id: 'project.import', label: 'Import files', words: 'upload add media footage open', icon: Import, run: bring(false) },
       { id: 'project.folder', label: 'Import a folder', words: 'upload add media footage directory', icon: FolderInput, run: bring(true) },
-      { id: 'project.link', label: 'Import from a link or a path', words: 'url web address download add media', icon: Link, run: () => on('edit', () => {
-        openLeft('media');
-        setMedia({ dialog: { type: 'link' } });
-      }) },
+      { id: 'project.link', label: 'Import from a link or a path', detail: 'Also a sharing link of Google Drive or Dropbox.', words: 'url web address download add media onedrive cloud shared', icon: Link, run: byLink },
+      { id: 'project.podcast', label: 'Bring in an episode of a podcast', detail: 'From its web page, its page on Apple Podcasts, or its feed.', words: 'rss feed itunes import link show recording download', icon: Podcast, run: byLink },
       { id: 'project.doubles', label: 'Find doubles in the library', detail: 'Files that show or play the same.', words: 'duplicate copy twice same similar takes clean tidy up space media', icon: Copy, run: tidy('doubles') },
+      { id: 'project.takes', label: 'Compare takes', detail: 'Two to four pictures or videos side by side, playing together. Keep the best one.', words: 'versions variants alternatives generations next to each other pick choose best better favourite favorite shot which one is ab test split screen', icon: Columns2, run: () => openTakesOfSelection(useMedia.getState().picked) },
       { id: 'project.roles', label: 'Say what each file is', detail: 'B-roll, talking to camera, product and so on.', words: 'sort tag label role describe classify organise organize tidy up media library', icon: Tags, run: tidy('roles') },
       ...designs.slice(0, 8).map((file): Row => ({ id: `project.layers.${file.id}`, label: `Take the layers of "${file.name}" apart`, detail: 'Each layer or group as a picture, and back together on the timeline.', words: apart, icon: Layers, run: () => on('edit', () => {
         openLeft('media');
@@ -205,20 +242,35 @@ function places(mode: Mode): Entry[] {
       }) })),
       ...(designs.length ? [] : [{ id: 'project.layers', label: 'Take the layers of a Photoshop file apart', words: apart, icon: Layers, blocked: 'Import a Photoshop file first.', run: () => {} }]),
       { id: 'project.record', label: 'Record the camera, the screen or a voice', words: 'recording webcam microphone voiceover capture teleprompter', icon: Video, run: record },
-      { id: 'project.brand', label: 'Brand kit', detail: 'Logo, colours, fonts and voice, used by titles, captions and the AI.', words: 'branding colors tone spelling words style guide', icon: Palette, run: openBrandKit },
+      { id: 'project.brand', label: 'Brand kit', detail: 'Logo, colours, fonts and voice, used by titles, captions and the AI.', words: 'branding colors tone spelling words style guide', icon: Palette, run: () => openBrandKit() },
+      { id: 'project.learned', label: 'What the brand has learned', detail: 'Rules from what you corrected, which the AI keeps to.', words: 'memory remember rules house style guide never always preferences teach learn corrections brand kit', icon: GraduationCap, run: () => openBrandKit('learned') },
       { id: 'project.product', label: 'Keep this product for the next project', detail: 'Its facts, offer, proof, people and pictures.', words: 'save product library catalogue catalog reuse again other projects ads shelf yours brief', icon: BookmarkPlus, blocked: lacks('product', getProject(), getSequence(), []) ?? false, run: () => saveThis('product') },
       { id: 'project.check', label: 'Check for problems before it goes out', detail: 'The export window lists them.', words: 'review platform rules policy compliance safe zones claims loudness mistakes warnings', icon: ListChecks, run: () => openExport() },
       { id: 'project.show', label: 'Show it to someone', detail: 'One file with finished videos in it. Notes and approvals come back.', words: 'client customer feedback review link approve approval sign off comments send share page html proof', icon: MessageSquareShare, run: () => openPage() },
       { id: 'project.notes', label: 'Notes on this timeline', detail: 'What should change, each at its moment, beside the picture.', words: 'feedback comments client review approval annotations remarks list', icon: MessageSquareText, run: () => on('edit', showNotes) },
       { id: 'project.arrivals', label: 'Add notes that came back', detail: 'A file or a text from somebody you sent a page to.', words: 'client customer feedback comments review approval import read answer paste', icon: Inbox, run: () => openArrivals() },
       { id: 'project.name', label: 'Rename this project', words: 'name title', icon: PenLine, run: () => document.querySelector<HTMLElement>('input[aria-label="Project name"]')?.focus() },
+      { id: 'project.steps', label: 'Who did what', detail: 'Every step with who did it and when, also from earlier days. It can be saved as a text.', words: 'history log record list steps changes undo person copilot assistant when audit protocol trail', icon: History, blocked: !stepsSoFar().length && 'Nothing was done in this project yet.', run: () => showSteps() },
       { id: 'project.version', label: 'Save a version', words: 'snapshot backup history', icon: Copy, run: () => openWindow({ type: 'version', project }) },
       ...flat(versionEntries(project)).map((e): Row => ({ id: `project.${e.label}`, label: e.label === 'Versions' ? 'Versions of this project' : e.label, words: 'project backup snapshot restore history template package archive', icon: Copy, run: e.run })),
     ]),
   ];
 }
 
+function whose(): Entry[] {
+  const { id, name, kind, brand } = getProject();
+  const { client } = useProjectStore.getState();
+  const words = 'client customer company workspace assign move give project for whom';
+  return under('Client', Users, [
+    ...(client ? [
+      { id: 'client.all', label: `Client: everything for ${client.name}`, detail: 'Their projects, and what is kept for them.', words: `${words} other projects switch`, icon: Home, run: () => { show(client.id); go('/'); } },
+      { id: 'client.edit', label: `Client: name, colour and note of ${client.name}`, words: `${words} rename color`, icon: PenLine, run: () => openClientWindow({ type: 'client', client }) },
+    ] : []),
+    ...flat([belongsEntry({ id, name, kind, ...(client ? { clientId: client.id } : {}) }, brand.name)]).map((e): Row => ({ id: `client.${e.label}`, label: e.label.replace('Belongs to:', 'Client:'), words, detail: e.checked ? 'This project is here.' : 'Moves this project there.', run: e.run })),
+  ]);
+}
+
 /** Everything but what is in the project itself. What people do most comes first, because it wins where two fit equally well. */
 export const functions = (mode: Mode): Entry[] => [
-  ...actions(mode), ...inEditor(mode, [...clipMenu(), ...timelineMenu(), ...trackEntries()]), ...panels(), ...ai(mode), ...inEditor(mode, [...inspector(), ...picture(), ...captions()]), ...places(mode),
+  ...actions(mode), ...inEditor(mode, [...clipMenu(), ...timelineMenu(), ...trackEntries()]), ...panels(), ...macros(), ...layouts(), ...ai(mode), ...inEditor(mode, [...inspector(), ...picture(), ...captions()]), ...places(mode), ...whose(),
 ];

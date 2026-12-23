@@ -183,7 +183,7 @@ export interface Mend {
   /** In the file: the last good picture before the stretch, and the first good one after it. Null when the shot is over by then, so the new one may end as it likes. */
   first: number;
   last: number | null;
-  /** From the first picture to the last, both included. All of the new footage plays in this time. */
+  /** From the first picture to the last, both included. */
   seconds: number;
   /** How much of that is over when the stretch begins. */
   lead: number;
@@ -208,8 +208,14 @@ export function mendFor(seq: Sequence, clipId: string, from: number, to: number)
   return { at: start / rate, duration: (end - start) / rate, first: shows(first), last: closes ? null : shows(end), seconds: ((closes ? end : end + 1) - first) / rate, lead: (start - first) / rate };
 }
 
-/** Where to begin in new footage of this length, and how fast to play it, so that its first and its last picture fall on the good ones. */
-export const playMend = ({ seconds, lead }: Mend, length: number): { from: number; speed: number } => ({ from: (lead * length) / seconds, speed: length / seconds });
+/**
+ * Where to begin in new footage of this length, and how fast to play it, so that its first and its last picture fall on the good
+ * ones. Without a picture to arrive at, it plays as it was made, unless it is too short for that.
+ */
+export function playMend({ seconds, lead, last }: Pick<Mend, 'seconds' | 'lead' | 'last'>, length: number): { from: number; speed: number } {
+  const speed = last === null ? Math.min(1, length / seconds) : length / seconds;
+  return { from: lead * speed, speed };
+}
 
 /** Settles a clip that was cut to its media before that existed. What came out longer or shorter than it was ordered plays faster or slower. */
 export function settleTimed(clip: Clip, { duration }: Pick<Asset, 'duration'>, fps: number): void {

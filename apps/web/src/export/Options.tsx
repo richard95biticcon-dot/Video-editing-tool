@@ -5,6 +5,7 @@ import { useRef } from 'react';
 import { withKeys } from '../lib/shortcuts';
 import { useApp } from '../state/app';
 import { Button, IconButton, Input, Menu, Row, Segmented, Select, Toggle, type SelectOption } from '../ui';
+import { Cover } from './Cover';
 import css from './export.module.css';
 import type { Form, OutFile } from './form';
 import { AD_PARTS, FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, sizeOf, unavailable, type ExportSettings, type FormatId } from './settings';
@@ -59,6 +60,7 @@ export function Options({ form }: { form: Form }) {
         )}
         {picture && <Captions form={form} />}
         {part !== 'still' && part !== 'edit' && <Range form={form} />}
+        {part === 'video' && format.id !== 'gif' && files.length > 0 && <Cover form={form} />}
         {format.clear && picture && <Row label="Background"><Toggle label="See-through" about={settings.clear ? 'Only what lies on the timeline is in the file.' : 'Filled with the colour of the sequence.'} checked={settings.clear} onChange={(clear) => change({ clear })} /></Row>}
         {files.some((f) => f.ai) && <Row label="AI note"><Toggle label="Written into the file" about={settings.aiNote ? AI_NOTE : 'The file does not say that AI was used.'} checked={settings.aiNote} onChange={(aiNote) => change({ aiNote })} /></Row>}
       </div>

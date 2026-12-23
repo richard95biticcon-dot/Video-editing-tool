@@ -2,7 +2,7 @@
  * The project documents. The browser owns the document and sends all of it with every save; the server owns the facts
  * about the media files, and puts the two together again whenever a project is opened.
  */
-import { EDITABLE_ASSET_FIELDS, SCHEMA_VERSION, checkSequence, isId, makeId, makeProject, type Asset, type CreateProjectBody, type Job, type OpenProject, type Project, type ProjectBackup, type ProjectSummary, type SaveProjectBody } from '@cutroom/core';
+import { EDITABLE_ASSET_FIELDS, SCHEMA_VERSION, checkSequence, isId, makeId, makeProject, type Asset, type Client, type CreateProjectBody, type Job, type OpenProject, type Project, type ProjectBackup, type ProjectSummary, type SaveProjectBody } from '@cutroom/core';
 import { copyFile, link, mkdir, readdir, readFile, rename, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -28,9 +28,18 @@ export interface MediaCare {
   dropJobs(projectId: string): Promise<void>;
 }
 
+/** For whom projects are made. Set by the clients; without them every project is for nobody in particular. */
+export interface Belonging {
+  of(projectId: string): Promise<Client | null>;
+  /** Throws when there is no such client. */
+  find(clientId: string): Promise<Client>;
+  settle(projectId: string, clientId: string | null): Promise<void>;
+}
+
 /** What a new project starts with instead of nothing. */
 export interface Beginning {
   project: Project;
+  clientId?: string;
   /** Puts the media into its folder. */
   bring(projectId: string): Promise<void>;
 }
@@ -45,7 +54,7 @@ export interface NamedVersion extends Label {
   project: Project;
 }
 
-const DOCUMENT = 'project.json';
+export const DOCUMENT = 'project.json';
 /** Versions the app keeps by itself and thins out, and the ones a person gave a name. Two folders, so that no mistake in the thinning can reach the second. */
 const HISTORY = 'history';
 const VERSIONS = 'versions';
@@ -68,8 +77,9 @@ export class Projects {
   private readonly lock = new Lock();
   private readonly summaries = new Map<string, { stamp: string; summary: ProjectSummary }>();
   private lastWarning = '';
-  /** Set by the shelf: a template, or the standard brand kit. */
+  /** Set by the shelf: a template, or the brand kit and the product of a client, or the standard brand kit. */
   beginWith: (body: CreateProjectBody) => Promise<Beginning | null> = async () => null;
+  belonging: Belonging = { of: async () => null, find: async () => { throw notFound('That client'); }, settle: async () => {} };
 
   constructor(private readonly paths: Paths, private readonly library: Library, private readonly care: MediaCare) {}
 
@@ -83,7 +93,10 @@ export class Projects {
     const start = await this.beginWith(body);
     const now = Date.now();
     const project: Project = { ...(start?.project ?? makeProject('', body.kind)), id: makeId('prj'), name: body.name.trim() || 'Untitled', createdAt: now, updatedAt: now };
-    return this.begin(project, async () => start?.bring(project.id));
+    return this.begin(project, async () => {
+      if (start?.clientId) await this.belonging.settle(project.id, start.clientId);
+      await start?.bring(project.id);
+    });
   }
 
   /** Takes in a project from somewhere else, with the versions that were saved of it. */
@@ -127,7 +140,8 @@ export class Projects {
     await this.care.wake(projectId);
     const project = await this.merge(saved.project, true);
     this.shown.set(projectId, new Set(Object.keys(project.assets)));
-    return { project, rev: saved.rev, jobs: this.care.jobs(projectId) };
+    const client = await this.belonging.of(projectId);
+    return { project, rev: saved.rev, jobs: this.care.jobs(projectId), ...(client ? { client } : {}) };
   }
 
   /** The document as it was last saved, with the newest facts about its media. */
@@ -156,6 +170,19 @@ export class Projects {
       const next = { rev: rev + 1, savedAt: Date.now(), project };
       await this.write(next);
       return { rev: next.rev };
+    });
+  }
+
+  /** Changes a document from here and keeps the state before it. A window in which it is open hears of it when it saves the next time. */
+  async rewrite(projectId: string, change: (project: Project) => Project): Promise<void> {
+    await this.lock.run(projectId, async () => {
+      const before = await this.read(projectId);
+      const project = change(before.project);
+      checkShape(project, projectId);
+      await this.syncMedia(before.project, project);
+      await this.backUp(before, true);
+      // Nobody has worked on it, so it keeps its place among the others.
+      await this.write({ rev: before.rev + 1, savedAt: before.savedAt, project });
     });
   }
 
@@ -219,6 +246,7 @@ export class Projects {
         await copyMedia(record, from, to);
         await writeAtomic(join(to, 'asset.json'), JSON.stringify(record));
       }
+      await this.belonging.settle(project.id, (await this.belonging.of(projectId))?.id ?? null);
     });
   }
 
@@ -235,6 +263,7 @@ export class Projects {
       this.summaries.delete(projectId);
       this.library.forget(projectId);
     });
+    await this.belonging.settle(projectId, null);
     await this.emptyTrash();
   }
 

@@ -1,5 +1,5 @@
 /** Ready-made movement: how clips come in, go out, and what they do in between. */
-import { MOTIONS, clipEnd, exactFps, motionPreset, type Clip, type CommandInput, type MotionRef } from '@cutroom/core';
+import { MOTIONS, clipEnd, exactFps, motionPreset, moveFits, type Clip, type CommandInput, type MotionRef } from '@cutroom/core';
 import { Play } from 'lucide-react';
 import { liveEdit, run, useSequence, type Edit } from '../../state/project';
 import { play, seek } from '../../state/transport';
@@ -10,7 +10,6 @@ import { Section } from './section';
 
 type Slot = 'in' | 'out' | 'loop';
 const FIELDS = { in: 'motionIn', out: 'motionOut', loop: 'motionLoop' } as const;
-const LETTERS_ONLY = ['write', 'words'];
 
 /** Presets whose movement has no strength, such as a fade, leave the parameter out. */
 const hasStrength = (id: string): boolean => (motionPreset(id)?.at.length ?? 0) > 1;
@@ -36,8 +35,7 @@ function Move({ clips, slot, label, words }: { clips: Clip[]; slot: Slot; label:
   const same = <T,>(values: T[]): T | null => (values.every((v) => v === values[0]) ? values[0]! : null);
   const id = same(refs.map((r) => r?.id ?? 'none'));
   const preset = id ? motionPreset(id) : undefined;
-  const letters = clips.every((c) => c.kind === 'text' || c.kind === 'caption');
-  const fitting = MOTIONS.filter((m) => (slot === 'loop' ? m.kind !== 'inout' : m.kind === 'inout' && (letters || !LETTERS_ONLY.includes(m.id))));
+  const fitting = MOTIONS.filter((m) => (m.kind === 'inout') === (slot !== 'loop') && clips.every((c) => moveFits(m, c)));
   const options = [{ value: 'none', label: 'Nothing' }, ...fitting.map((m) => ({ value: m.id, label: m.name, about: m.kind === 'camera' ? `Camera move. ${m.about}` : m.about }))];
 
   const choose = (next: string) => run('set_motion', { clipIds: clips.map((c) => c.id), [slot]: next === 'none' ? null : { id: next } } as CommandInput<'set_motion'>);

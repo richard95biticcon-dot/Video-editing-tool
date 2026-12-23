@@ -18,6 +18,9 @@ async function head(path: string, length = HEAD): Promise<Buffer> {
   }
 }
 
+/** Photoshop has a second format for very large files (PSB). It begins like the usual one, and ffmpeg does not know it. */
+export const isLargeDesign = async (path: string): Promise<boolean> => (await head(path, 6)).toString('latin1') === '8BPS\0\x02';
+
 /** The EXIF number for how a picture has to be turned: 1 = as it is, 2..8 = mirrored or rotated, 5 and up swap width and height. */
 export async function readOrientation(path: string, { format }: Pick<Still, 'format'>): Promise<number> {
   const bytes = await head(path);

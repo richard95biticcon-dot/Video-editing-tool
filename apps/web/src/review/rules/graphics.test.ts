@@ -1,4 +1,4 @@
-import { CARDS, type CardValue } from '@cutroom/core';
+import { CARDS, STICKERS, type CardValue } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { ruleOf } from '../finding';
 import { aiShare } from '../made';
@@ -22,6 +22,14 @@ describe('graphics', () => {
     expect(found.filter((rule) => RULES.includes(rule))).toEqual([]);
     expect(found.includes('unfilled')).toBe(fields.some((f) => f.type === 'text' && !f.when && (typeof f.start === 'function' ? true : f.start.includes('['))));
     expect(found).not.toContain('unsourced');
+  });
+
+  it.each(STICKERS.map((sticker) => [sticker.id, sticker]))('a new sticker "%s" passes, apart from its blanks', (id, { says, small }) => {
+    const film = over();
+    film.run('add_sticker', { sticker: id, at: 0, duration: 2.5 });
+    const found = film.check().map(ruleOf);
+    expect(found.filter((rule) => RULES.includes(rule))).toEqual([]);
+    expect(found.includes('unfilled')).toBe([says, small].some((words) => typeof words === 'function' || words?.includes('[')) && id !== 'coin');
   });
 
   it('are read like titles', () => {

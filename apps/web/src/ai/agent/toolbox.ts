@@ -4,12 +4,18 @@ import { closest, commandDef, commandTools, type CommandGroup, type OfferedTool,
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { getProject } from '../../state/project';
+import { material } from '../claude';
 import { aroundTools } from './around';
 import { checkingTools } from './checking';
+import { comparingTools } from './comparing';
+import { dubTools } from './dub';
 import { fileTools } from './files';
 import { finishingTools } from './finishing';
+import { graphicTools } from './graphics';
 import { layerTools } from './layers';
+import { learningTools } from './learning';
 import { lookingTools } from './looking';
+import { macroTools } from './macros';
 import { makingTools } from './making';
 import { readingTools } from './reading';
 import { recordingTools } from './recording';
@@ -19,10 +25,11 @@ import { seeingTools } from './seeing';
 import { shelfTools } from './shelf';
 import { showingTools, staysInside } from './showing';
 import { soundTools } from './sound';
+import { stillTools } from './stills';
 import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...finishingTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...lookingTools, ...checkingTools, ...makingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 /**
@@ -53,10 +60,10 @@ export function toolbox(kind: ProjectKind): BetaToolUnion[] {
   return [{ type: 'tool_search_tool_bm25_20251119', name: 'tool_search_tool_bm25' }, ...ready(true), ...ready(false)];
 }
 
-/** They have their own way of showing plans, and write files themselves. */
-const NOT_OUTSIDE = ['propose_plan', 'open_export'];
+/** They have their own way of showing plans, and write files themselves. What the person typed to them is not known here, so they cannot ask whether to remember it. */
+const NOT_OUTSIDE = ['propose_plan', 'open_export', 'remember_for_brand'];
 /** Of the tools in this folder, those that leave no trace. */
-const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'make_page', 'save_to_shelf', 'save_version', 'read_ad_results', 'start_over'].includes(name);
+const reads = ({ name, changes }: CopilotTool): boolean => !changes && !['check_video', 'transcribe', 'analyze_media', 'export_video', 'make_page', 'save_to_shelf', 'save_macro', 'save_version', 'read_ad_results', 'start_over'].includes(name);
 
 /** The same tools for assistants outside of the app. */
 export function outsideTools(): OfferedTool[] {
@@ -111,9 +118,11 @@ export async function call(name: string, input: unknown, hands: Hands): Promise<
     const answer = await own.run(checked.data, hands);
     return typeof answer === 'string' ? { text: answer } : answer;
   }
-  if (!commandDef(name)?.ai) throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for the one you need.`, 404);
+  const def = commandDef(name);
+  if (!def?.ai) throw new ApiFailure('not_found', `There is no tool "${name}".`, `Closest: ${closest(name, [...OWN.keys(), ...EDITS.map((t) => t.name)]).join(', ')}. Search for the one you need.`, 404);
   const { output, notes } = hands.edit(name, input);
-  const result = output === undefined ? 'Done.' : JSON.stringify(output);
+  const answer = output === undefined ? 'Done.' : JSON.stringify(output);
+  const result = def.quotes ? material(def.quotes, answer) : answer;
   const touched = [...new Set(`${result} ${JSON.stringify(input)}`.match(CLIP_ID) ?? [])];
   return { text: [result, ...notes.map((note) => `Note: ${note}`)].join('\n'), clipIds: touched };
 }

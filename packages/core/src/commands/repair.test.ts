@@ -355,6 +355,18 @@ describe('footage that is still being made', () => {
     expect(e.clip(clipId)).toMatchObject({ sourceIn: 0.8, speed: 1.1, duration: 90 });
   });
 
+  it('can be tried again, with the timing it had', () => {
+    const e = talk('x', 1);
+    const { clipId } = ordered(e);
+    e.run('resolve_job', { jobId: 'job_1', assetId: null });
+    e.run('wait_again', { clipId, jobId: 'job_2' });
+    expect(e.clip(clipId)).toMatchObject({ name: 'Mended', pendingJobId: 'job_2' });
+    arrive(e, 5.4, 'job_2');
+    expect(shown(e, e.clip(clipId), 119 / 30)).toBeLessThan(0.1);
+    expect(shown(e, e.clip(clipId), 150 / 30)).toBeGreaterThan(5.3);
+    expect(() => e.run('wait_again', { clipId, jobId: 'job_3' })).toThrow('has its media already');
+  });
+
   it('takes other footage at its own speed when nothing came', () => {
     const e = talk('x', 1);
     const { clipId } = ordered(e);

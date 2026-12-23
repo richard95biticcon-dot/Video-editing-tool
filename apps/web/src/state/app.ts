@@ -77,7 +77,8 @@ export function hasKey(provider: ProviderId): boolean {
   return provider === 'local' || (useApp.getState().settings?.providers.find((p) => p.id === provider)?.hasKey ?? false);
 }
 
-export const setJobs = (jobs: Job[]): void => set((s) => ({ jobs: { ...s.jobs, ...Object.fromEntries(jobs.map((j) => [j.id, j])) } }));
+/** The answer to an order can be slower than the news of what has happened since, so whatever was said last counts. */
+export const setJobs = (jobs: Job[]): void => set((s) => ({ jobs: { ...s.jobs, ...Object.fromEntries(jobs.filter((j) => (s.jobs[j.id]?.updatedAt ?? 0) <= j.updatedAt).map((j) => [j.id, j])) } }));
 
 onServerEvent((event) => {
   if (event.type === 'job') set((s) => ({ jobs: { ...s.jobs, [event.job.id]: event.job } }));

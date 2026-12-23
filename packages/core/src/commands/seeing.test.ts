@@ -183,6 +183,19 @@ describe('hiding something that moves', () => {
     expect(Math.abs(spotAt(clip, effectId, 90)[0]! - truth(5).x)).toBeLessThan(0.003);
   });
 
+  it('corrects a place in the same way, starting from nothing but what was asked for', () => {
+    const { ed, id } = start();
+    const { effectId } = ed.run<{ effectId: string }>('correct_spot', { clipId: id, runs: [film(0, 12)], grow: 1, exposure: 0.5, outside: true });
+    expect(ed.clip(id).effects[0]).toMatchObject({ id: effectId, type: 'local-color', params: { exposure: 0.5, contrast: 0, outside: true, shape: 'oval' } });
+    ed.run('set_speed', { clipId: id, speed: 2 });
+    expect(worst(ed.clip(id), effectId), 'faster').toBeLessThan(0.004);
+    ed.run('trim_clip', { clipId: id, end: 1 });
+    ed.run('correct_spot', { clipId: id, runs: [film(3, 3.5)], effectId, grow: 1 });
+    expect(ed.clip(id).effects).toHaveLength(1);
+    expect(ed.clip(id).effects[0]!.params.exposure).toBe(0.5);
+    expect(() => ed.run('hide_spot', { clipId: id, runs: [film(3, 3.5)], effectId })).toThrow(/no longer there/);
+  });
+
   it('is one step to undo, and says so when the clip does not show it', () => {
     const { ed, id } = start();
     const before = JSON.stringify(ed.project);

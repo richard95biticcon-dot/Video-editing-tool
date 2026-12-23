@@ -1,13 +1,16 @@
 /** Putting elements on the timeline. Each is one undo step. */
-import { exactFps, type CommandInput, type CommandName } from '@cutroom/core';
+import { clipEnd, drawnMark, exactFps, findClip, stickerOf, type Clip, type CommandInput, type CommandName } from '@cutroom/core';
 import { pickAssets } from '../../../kit';
 import type { DragPayload } from '../../../lib/drag';
-import { toast } from '../../../state/app';
+import { showError, toast } from '../../../state/app';
 import { getProject, getSequence, run, runTogether, select, useProjectStore } from '../../../state/project';
-import { currentFrame, currentSeconds } from '../../../state/transport';
+import { currentFrame, currentSeconds, seek } from '../../../state/transport';
+import { restingBox } from '../../inspector/clips';
 import { showGraphic } from '../../inspector/Graphic';
+import { scrollToFrame } from '../../timeline/view';
 import { spot } from '../subject';
 import type { Act, Element, Spot } from './build';
+import { MARKS } from './marks';
 import { asClip } from './nested';
 import { lengthOf } from './scene';
 
@@ -30,10 +33,55 @@ async function choosePictures(wanted: string[]): Promise<string[] | null> {
 }
 
 function whereFor(element: Element, place: Place | undefined): Spot {
+  if (element.last && !place) return { at: 0, seconds: element.seconds, last: true };
   if (element.whole) return { at: 0, seconds: lengthOf(getSequence()) || element.seconds, ...(place?.trackId ? { trackId: place.trackId } : {}) };
   if (place) return { at: place.at, seconds: element.seconds, ...(place.trackId ? { trackId: place.trackId } : {}) };
   const { at, duration } = spot(element.seconds);
-  return { at, seconds: duration };
+  const picked = selected(MARKS.includes(element));
+  if (!picked) return { at, seconds: duration };
+  // It goes when the thing it is about goes.
+  const left = picked.end / exactFps(getSequence().fps) - at;
+  return { at, seconds: left > 0.5 ? Math.min(duration, left) : duration, thing: picked.thing };
+}
+
+/** What points at something is not itself a thing to point at: the next sticker would go on the one before. A mark can go around a sticker. */
+const points = (clip: Clip, mark: boolean): boolean => !!drawnMark(clip.shape?.shape) || (!mark && !!stickerOf(clip.card?.template));
+
+/** The one thing that is selected and in the picture right now. What fills the frame has no edge that a mark could go around. */
+function selected(mark: boolean): { thing: Spot['thing'] & object; end: number } | null {
+  const { selection } = useProjectStore.getState();
+  const seq = getSequence();
+  const clip = selection.length === 1 ? findClip(seq, selection[0]!)?.clip : undefined;
+  const here = currentFrame();
+  if (!clip || here < clip.start || here >= clipEnd(clip) || ['audio', 'caption', 'adjustment', 'solid'].includes(clip.kind) || points(clip, mark)) return null;
+  const box = restingBox(getProject(), seq, clip);
+  if (!box) return null;
+  const [cos, sin] = [Math.cos, Math.sin].map((f) => Math.abs(f((box.rotation * Math.PI) / 180))) as [number, number];
+  const [width, height] = [(Math.abs(box.width) * cos + Math.abs(box.height) * sin) / seq.width, (Math.abs(box.width) * sin + Math.abs(box.height) * cos) / seq.height];
+  if (!(width > 0.01 && height > 0.01) || (width > 0.9 && height > 0.9)) return null;
+  const within = (v: number) => Math.min(1, Math.max(-1, v));
+  return { thing: { clipId: clip.id, words: !!clip.text, box: { x: within(box.cx / seq.width - 0.5), y: within(box.cy / seq.height - 0.5), width: Math.min(2, width), height: Math.min(2, height) } }, end: clipEnd(clip) };
+}
+
+/** How it is built, once everything for that is there. Null when it cannot be, which has been said then. */
+async function prepared({ name, build, prepare }: Element): Promise<Element['build'] | null> {
+  if (!prepare) return build;
+  try {
+    return await prepare();
+  } catch (error) {
+    showError(error, `"${name}" could not be added.`);
+    return null;
+  }
+}
+
+/** Puts the playhead where all of it has arrived, which can be far from where the timeline is scrolled to. */
+function showEnd(ids: string[]): void {
+  const clips = getSequence().tracks.flatMap((t) => t.clips).filter((c) => ids.includes(c.id) && c.kind !== 'audio');
+  const from = Math.min(...clips.map((c) => c.start));
+  const frame = Math.round(from + (Math.max(...clips.map(clipEnd)) - from) * 0.8);
+  seek(frame);
+  // The timeline has become longer, and is that only once it has been drawn again.
+  requestAnimationFrame(() => scrollToFrame(frame));
 }
 
 export async function add(element: Element, place?: Place): Promise<void> {
@@ -41,15 +89,18 @@ export async function add(element: Element, place?: Place): Promise<void> {
   const where = whereFor(element, place);
   const projectId = getProject().id;
   const pictures = element.pictures ? await choosePictures(element.pictures) : [];
-  if (!pictures || getProject().id !== projectId) return;
+  if (!pictures) return;
+  const build = await prepared(element);
+  if (!build || getProject().id !== projectId) return;
   let ids: string[] = [];
   const done = runTogether(element.name, (options) => {
     const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => run(name, input, options).output;
-    ids = element.build(act, where, getProject(), pictures);
+    ids = build(act, where, getProject(), pictures);
     if (ids.length > 1) act('link_clips', { clipIds: ids, action: 'group' });
   });
   if (!done) return;
   select(ids);
+  if (where.last) return showEnd(ids);
   // Most of what there is to fill in now cannot be seen on the first frame of an entrance.
   if (!place) showGraphic(ids[0]!);
 }

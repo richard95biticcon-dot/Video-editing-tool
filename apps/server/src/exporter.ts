@@ -29,6 +29,8 @@ const MAX_SIDE = 8192;
 const FRAMES_SHARE = 0.95;
 
 export const EXPORT_TYPES: Record<ExportFormat, string> = { mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', gif: 'image/gif', png: 'image/png', wav: 'audio/wav', mp3: 'audio/mpeg' };
+/** What can lie beside a video, under the same name. */
+export const BESIDE = { subtitles: { ending: '.srt', mime: 'application/x-subrip' }, cover: { ending: '.jpg', mime: 'image/jpeg' } } as const;
 const CODECS: Partial<Record<ExportFormat, string[]>> = { mp4: ['h264', 'h265'], mov: ['prores'], webm: ['vp9'] };
 
 const whole = (min: number, max: number) => z.number().int().min(min).max(max);
@@ -45,6 +47,7 @@ const requestShape = z.object({
   hasAudio: z.boolean(),
   transport: z.enum(['nv12', 'rgba', 'h264']),
   subtitles: z.string().max(20_000_000).optional(),
+  cover: z.boolean().optional(),
   madeWithAi: z.enum(['all', 'part']).optional(),
   footprint: footprintShape.optional(),
 });
@@ -69,12 +72,20 @@ function check(body: unknown): ExportRequest {
   return request;
 }
 
+/** What the finished files are called. The captions and the cover lie beside the video. */
+interface Names {
+  file: string;
+  subtitles: string | null;
+  cover: string | null;
+}
+
 /** One export on its way from the browser to the disk. */
 class Session {
   readonly stop = new AbortController();
   /** Frames, or bytes for a stream that was encoded in the browser. */
   received = 0;
   sound: string | null = null;
+  cover: string | null = null;
   readonly folder: string;
   /** Messages with picture that are written. */
   arrived = 0;
@@ -91,7 +102,7 @@ class Session {
   private timer: NodeJS.Timeout | undefined;
   private changed: () => void = () => {};
 
-  constructor(readonly request: ExportRequest, readonly plan: Recipe, readonly names: { file: string; subtitles: string | null }, folder: string, private readonly ffmpeg: Ffmpeg) {
+  constructor(readonly request: ExportRequest, readonly plan: Recipe, readonly names: Names, folder: string, private readonly ffmpeg: Ffmpeg) {
     this.folder = folder;
     this.picture = plan.picture ? join(folder, plan.picture.file) : hasPicture(request) ? join(folder, 'picture.h264') : null;
     this.complete = !this.picture;
@@ -104,7 +115,7 @@ class Session {
   }
 
   /** Resolves when the browser has sent everything and has asked for the file. */
-  async everything(): Promise<{ picture: string | null; sound: string | null }> {
+  async everything(): Promise<{ picture: string | null; sound: string | null; cover: string | null }> {
     const { signal } = this.stop;
     const aborted = new Promise<never>((_, reject) => {
       if (signal.aborted) reject(signal.reason);
@@ -114,7 +125,8 @@ class Session {
     while (!(this.asked && this.complete && !this.uploads)) await Promise.race([new Promise<void>((next) => (this.changed = next)), aborted]);
     await Promise.race([this.target?.ended, aborted]);
     if (this.request.hasAudio && !this.sound) throw new ServerError('incomplete', 'The sound of this export did not arrive.', 'Start the export again.', 422);
-    return { picture: this.picture, sound: this.sound };
+    if (this.request.cover && !this.cover) throw new ServerError('incomplete', 'The cover of this export did not arrive.', 'Start the export again.', 422);
+    return { picture: this.picture, sound: this.sound, cover: this.cover };
   }
 
   connect(socket: WebSocket): void {
@@ -140,14 +152,24 @@ class Session {
   /** Stores the sound. Sending it again replaces it. */
   async listen(body: Readable): Promise<void> {
     if (!this.request.hasAudio) throw invalid('This export has no sound.');
-    const path = join(this.folder, 'sound.wav');
+    await this.keep(body, 'sound.wav', (path) => (this.sound = path));
+  }
+
+  /** Stores the cover, which is a finished picture. */
+  async show(body: Readable): Promise<void> {
+    if (!this.request.cover) throw invalid('This export has no cover.');
+    await this.keep(body, 'cover.jpg', (path) => (this.cover = path));
+  }
+
+  private async keep(body: Readable, name: string, arrived: (path: string) => void): Promise<void> {
+    const path = join(this.folder, name);
     const temp = tempPath(path);
     this.uploads++;
     this.watch();
     try {
       await receive(body, temp, this.stop.signal);
       await moveInto(temp, path);
-      this.sound = path;
+      arrived(path);
     } finally {
       this.uploads--;
       this.watch();
@@ -314,6 +336,10 @@ export class Exporter {
     await this.session(jobId).listen(body);
   }
 
+  async cover(jobId: string, body: Readable): Promise<void> {
+    await this.session(jobId).show(body);
+  }
+
   /** Answers when the file is there. Throws the reason when it could not be made. */
   async finish(jobId: string): Promise<Job> {
     const known = this.queue.get(jobId);
@@ -338,15 +364,15 @@ export class Exporter {
     return jobs.filter((_, i) => there[i]);
   }
 
-  /** The finished file, or the captions that were written beside it. */
-  async file(jobId: string, part: 'file' | 'subtitles' = 'file'): Promise<{ path: string; name: string; mime: string }> {
+  /** The finished file, or the captions or the cover that were written beside it. */
+  async file(jobId: string, part: 'file' | keyof typeof BESIDE = 'file'): Promise<{ path: string; name: string; mime: string }> {
     const job = this.queue.get(jobId);
     if (!job || job.kind !== 'export') throw notFound('That export');
     if (job.status !== 'done') throw new ServerError('conflict', 'That export is not finished.', undefined, 409);
-    const name = part === 'file' ? job.fileName! : job.fileName!.replace(/\.\w+$/, '.srt');
+    const name = part === 'file' ? job.fileName! : job.fileName!.replace(/\.\w+$/, BESIDE[part].ending);
     const path = this.paths.project(job.projectId, 'exports', name);
     if (!(await exists(path))) throw notFound(`"${name}"`, 'It may have been moved or deleted. Export it again.');
-    return { path, name, mime: part === 'file' ? EXPORT_TYPES[name.split('.').at(-1) as ExportFormat] : 'application/x-subrip' };
+    return { path, name, mime: part === 'file' ? EXPORT_TYPES[name.split('.').at(-1) as ExportFormat] : BESIDE[part].mime };
   }
 
   // -------------------------------------------------------------------------------------------------------------------
@@ -376,6 +402,7 @@ export class Exporter {
       signal.throwIfAborted();
       await mkdir(exports, { recursive: true });
       if (names.subtitles) await writeAtomic(join(exports, names.subtitles), request.subtitles!);
+      if (names.cover) await moveInto(parts.cover!, join(exports, names.cover));
       const { size } = await stat(out);
       await moveInto(out, join(exports, names.file));
       return { fileName: names.file, sizeBytes: size, downloadUrl: `/api/exports/${job.id}/file`, title: names.file };
@@ -428,14 +455,14 @@ export class Exporter {
     throw new ServerError('conflict', job.status === 'cancelled' ? 'This export was cancelled.' : 'This export is already finished.', undefined, 409);
   }
 
-  /** "Ad.mp4", then "Ad 2.mp4"… The captions get the same name, so both must be free. */
-  private async promise(projectId: string, { name, format, subtitles }: ExportRequest): Promise<{ file: string; subtitles: string | null }> {
+  /** "Ad.mp4", then "Ad 2.mp4"… The captions and the cover get the same name, so all of them must be free. */
+  private async promise(projectId: string, { name, format, subtitles, cover }: ExportRequest): Promise<Names> {
     const stem = safeName(name.replace(new RegExp(`\\.${format}$`, 'i'), ''));
     const folder = this.paths.project(projectId, 'exports');
     for (let n = 1; ; n++) {
       const title = n > 1 ? `${stem} ${n}` : stem;
-      const names = { file: `${title}.${format}`, subtitles: subtitles?.trim() ? `${title}.srt` : null };
-      const wanted = [names.file, ...(names.subtitles ? [names.subtitles] : [])];
+      const names = { file: `${title}.${format}`, subtitles: subtitles?.trim() ? `${title}.srt` : null, cover: cover ? `${title}.jpg` : null };
+      const wanted = [names.file, names.subtitles, names.cover].filter((file) => file !== null);
       const keys = wanted.map((file) => `${projectId}/${file.toLowerCase()}`);
       if (keys.some((key) => this.promised.has(key))) continue;
       keys.forEach((key) => this.promised.add(key));
@@ -444,8 +471,8 @@ export class Exporter {
     }
   }
 
-  private release(projectId: string, names: { file: string; subtitles: string | null }): void {
-    for (const file of [names.file, names.subtitles]) if (file) this.promised.delete(`${projectId}/${file.toLowerCase()}`);
+  private release(projectId: string, names: Names): void {
+    for (const file of [names.file, names.subtitles, names.cover]) if (file) this.promised.delete(`${projectId}/${file.toLowerCase()}`);
   }
 }
 

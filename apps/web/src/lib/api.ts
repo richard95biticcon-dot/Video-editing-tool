@@ -4,6 +4,8 @@ import {
   type ApiError,
   type Asset,
   type AssetRole,
+  type Client,
+  type ClientBody,
   type CloneVoiceBody,
   type CreateProjectBody,
   type Estimate,
@@ -22,10 +24,12 @@ import {
   type PackFacts,
   type PageMade,
   type PageOrder,
+  type PlaceBody,
   type Presenter,
   type ProductPage,
   type Project,
   type ProjectBackup,
+  type ProjectFound,
   type ProjectPages,
   type ProjectSummary,
   type ProviderId,
@@ -144,7 +148,18 @@ export const api = {
   nameVersion: (id: string, backup: string, label: VersionLabel) => call<ProjectBackup>('PUT', `${p(id)}/backups/${backup}`, label),
   deleteVersion: (id: string, backup: string) => call<unknown>('DELETE', `${p(id)}/backups/${backup}`),
 
-  shelf: () => call<ShelfItem[]>('GET', '/api/shelf'),
+  /** Its name, for whom it is, and whether it is put away. */
+  placeProject: (id: string, place: PlaceBody) => call<ProjectSummary>('PUT', `${p(id)}/place`, place),
+  /** By everything that is written or said in them. */
+  findProjects: (q: string, signal: AbortSignal) => call<ProjectFound[]>('GET', `/api/search${query({ q })}`, undefined, { signal }),
+
+  clients: () => call<Client[]>('GET', '/api/clients'),
+  addClient: (body: ClientBody) => call<Client>('POST', '/api/clients', body),
+  changeClient: (id: string, change: Partial<ClientBody>) => call<Client>('PUT', `/api/clients/${id}`, change),
+  deleteClient: (id: string) => call<unknown>('DELETE', `/api/clients/${id}`),
+
+  /** With a project only what may be used there, which is nothing that is kept for another client. */
+  shelf: (projectId?: string) => call<ShelfItem[]>('GET', `/api/shelf${query({ project: projectId })}`),
   saveToShelf: (body: SaveToShelfBody) => call<ShelfItem>('POST', '/api/shelf', body),
   changeOnShelf: (id: string, change: ShelfChange) => call<ShelfItem>('PUT', `/api/shelf/${id}`, change),
   deleteFromShelf: (id: string) => call<unknown>('DELETE', `/api/shelf/${id}`),
@@ -174,7 +189,8 @@ export const api = {
   models: () => call<ModelInfo[]>('GET', '/api/ai/models'),
   estimate: (body: EstimateRequest) => call<Estimate>('POST', '/api/ai/estimate', body),
   generate: (body: GenerateRequest) => call<GenerateResponse>('POST', '/api/ai/generate', body),
-  voices: (provider?: ProviderId) => call<Voice[]>('GET', `/api/ai/voices${query({ provider })}`),
+  /** With a project, without the voices that were copied for another client. */
+  voices: (provider?: ProviderId, projectId?: string) => call<Voice[]>('GET', `/api/ai/voices${query({ provider, project: projectId })}`),
   cloneVoice: (body: CloneVoiceBody) => call<Voice>('POST', '/api/ai/voices', body),
   presenters: () => call<Presenter[]>('GET', '/api/ai/avatars'),
   productPage: (url: string) => call<ProductPage>('POST', '/api/ai/product-page', { url }),
@@ -190,6 +206,7 @@ export const api = {
   exports: (projectId: string) => call<Job[]>('GET', `${p(projectId)}/exports`),
   startExport: (projectId: string, body: ExportRequest) => call<{ job: Job }>('POST', `${p(projectId)}/exports`, body),
   exportAudio: (jobId: string, wav: Uint8Array) => call<unknown>('PUT', `/api/exports/${jobId}/audio`, wav),
+  exportCover: (jobId: string, jpg: Blob) => call<unknown>('PUT', `/api/exports/${jobId}/cover`, jpg),
   finishExport: (jobId: string) => call<{ job: Job }>('POST', `/api/exports/${jobId}/finish`, {}),
   pages: (projectId: string) => call<ProjectPages>('GET', `${p(projectId)}/pages`),
   makePage: (projectId: string, body: PageOrder) => call<PageMade>('POST', `${p(projectId)}/pages`, body),

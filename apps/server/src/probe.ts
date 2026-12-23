@@ -3,7 +3,9 @@ import type { AssetKind } from '@cutroom/core';
 import { ServerError } from './contracts';
 import { fromUs, fromUser, type Ffmpeg } from './ffmpeg';
 import { P3, readPhoto, withTiles, type Photo } from './heif';
-import { readOrientation, type Still } from './still';
+import { openLayers } from './layers';
+import { isLargeDesign, readOrientation, type Still } from './still';
+import { movingFacts } from './webp';
 
 /** P3 only for stills: browsers know what to do with it in a video. */
 export type Hdr = 'hlg' | 'pq' | 'wide' | 'p3';
@@ -59,6 +61,8 @@ export interface Facts {
   cover?: number;
   /** Written while it was recorded, the way browsers do: without a length, without an index, and timed by the clock of the computer. */
   live?: boolean;
+  /** A moving picture without sound, which begins again when it is over. */
+  loops?: boolean;
   /** Browsers can show the file itself. */
   playable: boolean;
 }
@@ -114,6 +118,9 @@ const clock = (text: string | undefined): number | null => {
 
 export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promise<Facts> {
   if (still?.format === 'heic') return photo(ffmpeg, path);
+  if (still?.format === 'psd' && (await isLargeDesign(path))) return largeDesign(ffmpeg, path, still);
+  const moving = still ? null : await movingFacts(path);
+  if (moving) return moving;
   const info = await ffmpeg.probe<Probed>(['-show_format', '-show_streams', ...fromUser(path, still?.demuxer)]);
   const streams = info.streams ?? [];
   const pictures = streams.filter((s) => s.codec_type === 'video' && !s.disposition?.attached_pic);
@@ -144,6 +151,7 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
     ...(audio[0] ? { audioCodec: audio[0].codec } : {}),
     ...(cover === undefined ? {} : { cover }),
     ...(live ? { live } : {}),
+    ...(video && ['gif', 'apng'].includes(container) ? { loops: true } : {}),
     // Without an index, showing a late moment means reading everything before it.
     playable: !video || (ownClock && !live && browserCanPlay(video)),
   };
@@ -163,6 +171,14 @@ async function photo(ffmpeg: Ffmpeg, path: string): Promise<Facts> {
     return describe(ffmpeg, stream, { color_space: 'smpte170m', ...(Object.fromEntries(told) as Stream), ...colour }, heic);
   });
   return image({ ...video, width, height, turn, tiles, hdr: video.hdr ?? (video.colour?.primaries === P3 ? 'p3' : null) }, heic);
+}
+
+/** Only its size is read here. At the import its picture is drawn from its layers. */
+async function largeDesign(ffmpeg: Ffmpeg, path: string, still: Still): Promise<Facts> {
+  const { width, height, layers, close } = await openLayers(path);
+  await close();
+  if (!layers.length) throw unsupported('This is Photoshop\'s format for very large files (PSB), and it has no layers to draw the picture from.', 'In Photoshop save it as PSD, TIFF or PNG.');
+  return image(await describe(ffmpeg, path, { index: 0, codec_type: 'video', codec_name: 'psd', pix_fmt: 'rgba', width, height }, still), still);
 }
 
 function image(video: VideoFacts, still: Pick<Still, 'format' | 'demuxer'>): Facts {

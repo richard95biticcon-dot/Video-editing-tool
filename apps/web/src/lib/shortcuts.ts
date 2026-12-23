@@ -8,6 +8,8 @@ export interface Shortcut {
   run: () => void;
   /** Also inside a window or a text field, where the action does not work otherwise. */
   always?: boolean;
+  /** Only then. At other times its key belongs to whatever comes after it in the list. */
+  when?: () => boolean;
 }
 
 const NAMES: Record<string, string> = { ' ': 'space', arrowleft: 'left', arrowright: 'right', arrowup: 'up', arrowdown: 'down', escape: 'esc', backspace: 'del', delete: 'del' };
@@ -57,7 +59,7 @@ export function listen(shortcuts: readonly Shortcut[]): () => void {
   const on = (always: boolean) => (event: KeyboardEvent) => {
     if (event.defaultPrevented || event.isComposing || recording.on) return;
     const combo = comboOf(event);
-    const shortcut = shortcuts.find((s) => (s.always ?? actionOf(s.id)?.always ?? false) === always && keysOf(s.id).includes(combo));
+    const shortcut = shortcuts.find((s) => (s.always ?? actionOf(s.id)?.always ?? false) === always && keysOf(s.id).includes(combo) && (s.when?.() ?? true));
     if (!shortcut || (!always && (typing(event.target) || somethingOpen()))) return;
     event.preventDefault();
     shortcut.run();

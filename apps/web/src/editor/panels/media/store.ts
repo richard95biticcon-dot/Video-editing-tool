@@ -1,12 +1,12 @@
 /** What the media panel is showing. Kept outside the component, so that it is still there after a visit to another panel. */
-import type { SavedSearch } from '@cutroom/core';
+import type { Feed, SavedSearch } from '@cutroom/core';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { getProject } from '../../../state/project';
 import { filtered, NO_FILTERS, questionOf, type Filters, type SortKey } from './listing';
 import type { Marks } from './source';
 
-export type MediaDialog = { type: 'details'; ids: string[] } | { type: 'delete'; ids: string[] } | { type: 'link' } | { type: 'doubles'; ids: string[] } | { type: 'roles'; ids: string[] } | { type: 'layers'; id: string };
+export type MediaDialog = { type: 'details'; ids: string[] } | { type: 'delete'; ids: string[] } | { type: 'link'; feeds?: Feed[] } | { type: 'doubles'; ids: string[] } | { type: 'roles'; ids: string[] } | { type: 'layers'; id: string };
 
 interface MediaState {
   tab: 'library' | 'stock';

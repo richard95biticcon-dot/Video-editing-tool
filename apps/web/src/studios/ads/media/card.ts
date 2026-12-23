@@ -1,5 +1,5 @@
 /** A place in an ad that needs a picture and a voice: a beat of the script, or a hook that goes in front of it. */
-import type { AdHook, AdScript, AdWorkspace, BeatSource, Job, Project, ScriptBeat } from '@cutroom/core';
+import type { AdHook, AdScript, AdWorkspace, BeatSource, Job, Project, ScriptBeat, VoicePart } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import type { Made } from '../../../ai/generate';
@@ -26,14 +26,16 @@ export interface Card {
   /** Where the line ends, when it is spoken in the shot. */
   sourceOut: number | null;
   voAssetId: string | null;
+  /** The part of the voice recording that says the line, when the recording holds more. */
+  voPart: VoicePart | null;
   jobId: string | null;
 }
 
 export const cardOfHook = (ad: AdWorkspace, h: AdHook): Card => ({
-  id: h.id, scriptId: null, role: 'hook', name: hookNumber(ad, h.id), vo: h.verbal, overlay: h.onScreen, visual: h.visual, shotId: h.shotId, seconds: 3, source: null, assetId: h.assetId, sourceIn: h.sourceIn, sourceOut: h.sourceOut ?? null, voAssetId: h.voAssetId, jobId: h.jobId,
+  id: h.id, scriptId: null, role: 'hook', name: hookNumber(ad, h.id), vo: h.verbal, overlay: h.onScreen, visual: h.visual, shotId: h.shotId, seconds: 3, source: null, assetId: h.assetId, sourceIn: h.sourceIn, sourceOut: h.sourceOut ?? null, voAssetId: h.voAssetId, voPart: h.voPart ?? null, jobId: h.jobId,
 });
 export const cardOfBeat = (script: AdScript, b: ScriptBeat): Card => ({
-  id: b.id, scriptId: script.id, role: b.role, name: b.name || ROLE_NAMES[b.role], vo: b.vo, overlay: b.overlay, visual: b.visual, shotId: b.shotId, seconds: b.seconds, source: b.source, assetId: b.assetId, sourceIn: b.sourceIn, sourceOut: b.sourceOut ?? null, voAssetId: b.voAssetId, jobId: b.jobId,
+  id: b.id, scriptId: script.id, role: b.role, name: b.name || ROLE_NAMES[b.role], vo: b.vo, overlay: b.overlay, visual: b.visual, shotId: b.shotId, seconds: b.seconds, source: b.source, assetId: b.assetId, sourceIn: b.sourceIn, sourceOut: b.sourceOut ?? null, voAssetId: b.voAssetId, voPart: b.voPart ?? null, jobId: b.jobId,
 });
 
 /** The card as it is now. Null once it has been deleted. */
@@ -48,7 +50,7 @@ export function findCard(id: string): Card | null {
   return null;
 }
 
-export type CardPatch = Partial<Pick<Card, 'visual' | 'shotId' | 'source' | 'assetId' | 'sourceIn' | 'sourceOut' | 'voAssetId' | 'jobId'>>;
+export type CardPatch = Partial<Pick<Card, 'visual' | 'shotId' | 'source' | 'assetId' | 'sourceIn' | 'sourceOut' | 'voAssetId' | 'voPart' | 'jobId'>> & { sourceNext?: number | null };
 
 export function setCard({ id, scriptId }: Pick<Card, 'id' | 'scriptId'>, { source, ...patch }: CardPatch, options?: RunOptions): void {
   if (scriptId) run('set_beat', { scriptId, beatId: id, ...patch, ...(source ? { source } : {}) }, options);

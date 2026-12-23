@@ -22,11 +22,11 @@ const binId = z.string().max(40).nullable();
 const seconds = z.number().min(0);
 const share = z.number().min(-10).max(10);
 
-const newProject = z.object({ name: z.string().max(300), kind: z.enum(['ad', 'clip', 'edit']), template: z.string().max(40).optional() });
+const newProject = z.object({ name: z.string().max(300), kind: z.enum(['ad', 'clip', 'edit']), template: z.string().max(40).optional(), client: z.string().max(40).optional(), product: z.string().max(40).nullable().optional() });
 const label = z.object({ name: z.string().trim().min(1).max(120), note: z.string().trim().max(2000).optional() });
 const savedProject = z.object({ rev: z.number().int(), project: z.looseObject({}) });
 const download = z.object({ url: z.string().max(8000), name: z.string().max(1000).optional(), role: role.optional(), binId: binId.optional() });
-const analysis = z.object({ what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats'] satisfies AnalysisKind[])).min(1) });
+const analysis = z.object({ what: z.array(z.enum(['silence', 'scenes', 'loudness', 'beats', 'repeats', 'voice'] satisfies AnalysisKind[])).min(1) });
 const faces = z.object({ interval: z.number().positive(), ranges: z.array(z.object({ start: seconds, end: seconds })).max(1000).optional(), samples: z.array(z.array(z.object({ x: share, y: share, w: share, h: share, talk: z.number().optional() }))) });
 
 const TYPES: Record<string, string> = { mp4: 'video/mp4', wav: 'audio/wav', jpg: 'image/jpeg', png: 'image/png', bin: 'application/octet-stream' };
@@ -51,14 +51,14 @@ async function heard<T>(body: Readable, work: Promise<T>): Promise<T> {
   }
 }
 
-export function apiRoutes({ projects, packer, media, intake, layers, importer, analyzer, exporter, pages, jobs, library, config }: MediaServices): Hono<Env> {
+export function apiRoutes({ projects, clients, packer, media, intake, layers, importer, analyzer, exporter, pages, jobs, library, config }: MediaServices): Hono<Env> {
   const app = new Hono<Env>();
   const one = '/projects/:id/assets/:assetId';
   const ids = (c: Context): [projectId: string, assetId: string] => [c.req.param('id')!, c.req.param('assetId')!];
 
   app.get('/health', (c) => c.json({ app: 'cutroom', version: config.version, pid: process.pid }));
 
-  app.get('/projects', async (c) => c.json(await projects.list()));
+  app.get('/projects', async (c) => c.json(await clients.summaries()));
   app.post('/projects', async (c) => c.json(await projects.create(await read(c, newProject))));
   app.post('/projects/open', async (c) => c.json(await heard(c.env.incoming, packer.open(c.env.incoming))));
   app.get('/projects/:id', async (c) => c.json(await projects.open(c.req.param('id'))));
@@ -125,8 +125,12 @@ export function apiRoutes({ projects, packer, media, intake, layers, importer, a
     await heard(c.env.incoming, exporter.audio(c.req.param('jobId'), c.env.incoming));
     return c.json({ ok: true });
   });
+  app.put('/exports/:jobId/cover', async (c) => {
+    await heard(c.env.incoming, exporter.cover(c.req.param('jobId'), c.env.incoming));
+    return c.json({ ok: true });
+  });
   app.post('/exports/:jobId/finish', async (c) => c.json({ job: await exporter.finish(c.req.param('jobId')) }));
-  for (const part of ['file', 'subtitles'] as const) {
+  for (const part of ['file', 'subtitles', 'cover'] as const) {
     app.get(`/exports/:jobId/${part}`, async (c) => {
       const { path, mime, name } = await exporter.file(c.req.param('jobId')!, part);
       return sendFile(c, { path, mime, cache: 'no-store', saveAs: name });

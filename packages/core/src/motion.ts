@@ -1,5 +1,6 @@
+import { drawnMark } from './drawn';
 import { ease } from './ease';
-import type { MotionRef } from './types';
+import type { Clip, MotionRef } from './types';
 
 /** Offsets a motion adds on top of the clip's own transform. Neutral values change nothing. */
 export interface MotionState {
@@ -16,9 +17,11 @@ export interface MotionState {
   /** 0..1 of the text shown, by character or by word. */
   chars: number;
   words: number;
+  /** 0..1 of a mark drawn by hand that is on the paper. */
+  drawn: number;
 }
 
-export const STILL: Readonly<MotionState> = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, blur: 0, wipe: 1, chars: 1, words: 1 };
+export const STILL: Readonly<MotionState> = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, blur: 0, wipe: 1, chars: 1, words: 1, drawn: 1 };
 
 export interface MotionPreset {
   id: string;
@@ -27,6 +30,8 @@ export interface MotionPreset {
   about: string;
   /** Seconds. For loops the period; camera moves always span the whole clip. */
   seconds: number;
+  /** What a clip must have for this to be seen on it: letters, or a line drawn by hand. */
+  needs?: 'letters' | 'mark';
   /**
    * inout: p runs 0 (absent) to 1 (settled); exits play it backwards.
    * loop: p is the phase 0..1 within one period. camera: p is progress through the clip.
@@ -51,8 +56,9 @@ export const MOTIONS: MotionPreset[] = [
   { id: 'spin', name: 'Spin in', kind: 'inout', about: 'Quarter turn while scaling.', seconds: 0.45, at: (p, s) => ({ rotation: (1 - ease('out', p)) * -90 * s, scale: Math.max(0.001, ease('out', p)), opacity: fadeQuick(p) }) },
   { id: 'blur', name: 'Focus in', kind: 'inout', about: 'Resolves from blur; premium and calm.', seconds: 0.45, at: (p, s) => ({ blur: (1 - ease('out', p)) * 40 * s, opacity: fadeQuick(p) }) },
   { id: 'wipe', name: 'Wipe on', kind: 'inout', about: 'Uncovers left to right; underlines and bars.', seconds: 0.4, at: (p) => ({ wipe: ease('inOut', p) }) },
-  { id: 'write', name: 'Typewriter', kind: 'inout', about: 'Text only: letter by letter.', seconds: 0.9, at: (p) => ({ chars: p }) },
-  { id: 'words', name: 'Word by word', kind: 'inout', about: 'Text only: one word at a time.', seconds: 0.8, at: (p) => ({ words: p }) },
+  { id: 'write', name: 'Typewriter', kind: 'inout', about: 'Text only: letter by letter.', seconds: 0.9, needs: 'letters', at: (p) => ({ chars: p }) },
+  { id: 'words', name: 'Word by word', kind: 'inout', about: 'Text only: one word at a time.', seconds: 0.8, needs: 'letters', at: (p) => ({ words: p }) },
+  { id: 'draw', name: 'Draws itself', kind: 'inout', about: 'Marks drawn by hand only: the line appears as a pen would draw it.', seconds: 0.6, needs: 'mark', at: (p) => ({ drawn: p }) },
 
   { id: 'pulse', name: 'Pulse', kind: 'loop', about: 'Gentle breathing; buttons and prices.', seconds: 1.2, at: (p, s) => ({ scale: 1 + (0.5 - 0.5 * Math.cos(p * Math.PI * 2)) * 0.06 * s }) },
   { id: 'float', name: 'Float', kind: 'loop', about: 'Hovers up and down; cut-out products.', seconds: 3, at: (p, s) => ({ y: wave(p) * 0.012 * s, rotation: Math.cos(p * Math.PI * 2) * 1.2 * s }) },
@@ -70,6 +76,10 @@ export const MOTIONS: MotionPreset[] = [
 
 export const motionPreset = (id: string): MotionPreset | undefined => MOTIONS.find((m) => m.id === id);
 
+export const moveFits = ({ needs }: MotionPreset, clip: Pick<Clip, 'text' | 'caption' | 'shape'>): boolean => !needs || (needs === 'letters' ? !!(clip.text ?? clip.caption) : !!drawnMark(clip.shape?.shape));
+/** What to say about a move that cannot be seen on a clip. */
+export const misfit = (preset: MotionPreset, clip: Clip): string | null => (moveFits(preset, clip) ? null : `"${preset.name}" cannot be seen on ${clip.id}, because it only works on ${preset.needs === 'letters' ? 'text' : 'marks drawn by hand (add_mark)'}. Use another one there, such as fade or pop.`);
+
 export function combineMotion(a: MotionState, b: Partial<MotionState>): MotionState {
   return {
     x: a.x + (b.x ?? 0),
@@ -81,6 +91,7 @@ export function combineMotion(a: MotionState, b: Partial<MotionState>): MotionSt
     wipe: Math.min(a.wipe, b.wipe ?? 1),
     chars: Math.min(a.chars, b.chars ?? 1),
     words: Math.min(a.words, b.words ?? 1),
+    drawn: Math.min(a.drawn, b.drawn ?? 1),
   };
 }
 

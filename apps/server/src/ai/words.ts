@@ -1,5 +1,5 @@
 /** Word timings for captions, from whatever a vendor returns, or worked out from the text when it returns nothing. */
-import type { TranscriptWord } from '@cutroom/core';
+import { UNSPACED, withoutSpaces, type TranscriptWord } from '@cutroom/core';
 
 /** Characters with their times, the way ElevenLabs reports them. */
 export interface Alignment {
@@ -8,8 +8,6 @@ export interface Alignment {
   character_end_times_seconds: number[];
 }
 
-/** Scripts written without spaces between words: Chinese, Japanese, Thai, Lao, Khmer, Burmese. */
-const UNSPACED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
 /** Directions such as [whispers], <laugh>, <#0.4#> and <short pause> steer the voice and are not spoken. */
 const TAG = /\[[^\]]*\]|<[^<>]{1,40}>/g;
 
@@ -27,20 +25,8 @@ export function nameSpeakers(words: TranscriptWord[]): TranscriptWord[] {
 /** A dash or dots between two spaces. Nobody says it, so it stays with the word before it. */
 const MUTE = /^[-–—…·•|/"'“”‘’.,;:!?()]+$/;
 
-/** Splits a stretch without spaces into words; everything else stays whole, with its punctuation. */
-function pieces(chunk: string): string[] {
-  if (!UNSPACED.test(chunk)) return [chunk];
-  const out: string[] = [];
-  for (const { segment, isWordLike } of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(chunk)) {
-    // Punctuation belongs to the word before it, as in every other language.
-    if (isWordLike || !out.length) out.push(segment);
-    else out[out.length - 1] += segment;
-  }
-  return out;
-}
-
 export const splitWords = (text: string): string[] =>
-  spokenText(text).split(' ').filter(Boolean).flatMap(pieces).reduce<string[]>((out, word) => {
+  spokenText(text).split(' ').filter(Boolean).flatMap(withoutSpaces).reduce<string[]>((out, word) => {
     if (out.length && MUTE.test(word)) out[out.length - 1] += ` ${word}`;
     else out.push(word);
     return out;
@@ -51,7 +37,7 @@ export function wordsFromAlignment({ characters, character_start_times_seconds: 
   let current: { text: string; from: number }[] = [];
   const flush = () => {
     let index = 0;
-    for (const piece of current.length ? pieces(current.map((c) => c.text).join('')) : []) {
+    for (const piece of current.length ? withoutSpaces(current.map((c) => c.text).join('')) : []) {
       const count = [...piece].length;
       const first = current[index]!;
       const last = current[Math.min(index + count, current.length) - 1]!;

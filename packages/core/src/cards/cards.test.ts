@@ -16,7 +16,7 @@ describe('the table of cards', () => {
         if (field.type !== 'text') continue;
         const start = String(startValues([field])[field.key]);
         expect(start.length, `${id}.${field.key}`).toBeLessThanOrEqual(field.max);
-        for (const line of start.split('\n')) expect(plain.test(line) || /^(> )?\[[^\]]{2,40}\]$/.test(line), `${id}.${field.key}: ${line}`).toBe(true);
+        for (const line of start.split('\n')) expect(plain.test(line) || /^([>*] )?\[[^\]]{2,40}\]( \d+%?)?$/.test(line), `${id}.${field.key}: ${line}`).toBe(true);
       }
     }
   });

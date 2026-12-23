@@ -1,0 +1,274 @@
+.window {
+  display: grid;
+  grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+  gap: 20px;
+  /* The rest of the window, so that the pictures can be as large as there is room. */
+  height: min(640px, calc(100vh - 150px));
+}
+.side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice {
+  display: grid;
+  gap: 6px;
+}
+.choice > span,
+.note {
+  color: var(--text-3);
+}
+.choice > span {
+  font-size: 11px;
+}
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+.sum {
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.sum b {
+  color: var(--text);
+  font-weight: 650;
+}
+.kinds {
+  flex: none;
+}
+.kinds button {
+  padding: 0 5px;
+}
+
+.side ul {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+}
+.side li {
+  border-radius: var(--radius);
+}
+.side li:hover {
+  background: var(--bg-2);
+}
+.side li[data-on] {
+  background: var(--bg-3);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 7px 9px;
+  text-align: left;
+}
+.side li svg {
+  color: var(--text-3);
+  margin-top: 1px;
+}
+.side li span {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.side li:not([data-on]) span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.side li b {
+  color: var(--text);
+  font-weight: 600;
+}
+.side time {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.more {
+  display: grid;
+  gap: 7px;
+  padding: 0 9px 9px 31px;
+}
+.more p {
+  color: var(--text-2);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.more > div,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.actions {
+  flex: none;
+  justify-content: space-between;
+}
+.waits {
+  display: grid;
+  place-items: center;
+}
+
+.pictures {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  overflow: hidden;
+}
+.area[data-wipe] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cut {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* One over the other. Each has a half of the line with the names. */
+.area[data-wipe] .cut {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+.area[data-wipe] .cut > * > * {
+  pointer-events: auto;
+}
+.name {
+  flex: none;
+  height: 34px;
+  padding-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+.name span {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.area[data-wipe] .name span {
+  max-width: calc(50% - 6px);
+}
+.area[data-wipe] [data-side='now'] .name {
+  justify-content: flex-end;
+}
+.name b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name time {
+  flex: none;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.frame {
+  position: relative;
+  flex: none;
+}
+.picture {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.picture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 120ms;
+}
+.picture[data-gone] canvas {
+  opacity: 0.35;
+}
+.gone {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.area[data-wipe] [data-side='then'] .gone {
+  left: 25%;
+}
+.area[data-wipe] [data-side='now'] .gone {
+  left: 75%;
+}
+.surface,
+.line {
+  position: absolute;
+  inset: 0;
+}
+.line {
+  cursor: ew-resize;
+  touch-action: none;
+}
+.line i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+.line i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+.waiting,
+.problem {
+  position: absolute;
+  inset: 34px 0 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.problem {
+  background: var(--bg-1);
+}
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar > time {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.bar > time:first-of-type {
+  color: var(--text-2);
+}

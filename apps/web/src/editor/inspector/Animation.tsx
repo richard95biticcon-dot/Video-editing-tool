@@ -112,7 +112,7 @@ function Track({ clip, property, fps }: { clip: Clip; property: AnimatableProper
 }
 
 /** Kept apart, so that playing moves a line instead of drawing every graph again. */
-function Playhead({ clip }: { clip: Clip }) {
+export function Playhead({ clip }: { clip: Clip }) {
   const at = useTransport((s) => (s.frame - clip.start) / Math.max(1, clip.duration));
   return at >= 0 && at <= 1 ? <i className={css.playhead} style={{ left: `${at * 100}%` }} /> : null;
 }

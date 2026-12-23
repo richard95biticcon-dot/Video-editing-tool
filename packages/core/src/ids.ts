@@ -2,7 +2,7 @@ const ALPHABET = '0123456789abcdefghijkmnpqrstuvwxyz'; // no l/o: ids are read a
 
 export type IdPrefix =
   | 'prj' | 'ast' | 'bin' | 'seq' | 'trk' | 'clp' | 'fx' | 'mrk' | 'lnk' | 'grp' | 'job'
-  | 'ang' | 'hok' | 'scr' | 'bea' | 'var' | 'cnd' | 'aud' | 'prf' | 'bnd' | 'txn' | 'msg' | 'exp' | 'sub' | 'shf' | 'per' | 'lin' | 'evt' | 'fnd' | 'sty' | 'pag' | 'vid';
+  | 'ang' | 'hok' | 'scr' | 'bea' | 'var' | 'cnd' | 'aud' | 'prf' | 'bnd' | 'txn' | 'msg' | 'exp' | 'sub' | 'shf' | 'per' | 'lin' | 'evt' | 'fnd' | 'sty' | 'pag' | 'vid' | 'cli' | 'lay' | 'les';
 
 /** Short on purpose: ids appear in every timeline description the AI reads, so length costs tokens on each turn. */
 export function makeId(prefix: IdPrefix, random: () => number = Math.random): string {

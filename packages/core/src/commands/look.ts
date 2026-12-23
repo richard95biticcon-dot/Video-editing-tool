@@ -4,7 +4,7 @@ import { neutralGrade } from '../defaults';
 import { sampleKeyframes } from '../ease';
 import { EFFECTS, defaultParams, effectDef, sanitizeParams } from '../effects';
 import { LOOKS } from '../looks';
-import { motionPreset } from '../motion';
+import { misfit, motionPreset } from '../motion';
 import { ANIMATABLE, animatable, readProperty, writeProperty } from '../properties';
 import { clipEnd, handles } from '../timeline';
 import { makeTransition, TRANSITIONS, transitionDef } from '../transitions';
@@ -39,6 +39,8 @@ const lookList = LOOKS.map((l) => `${l.id} (${l.use})`).join(', ');
 
 function motionRef(ctx: CommandContext, clip: Clip, input: { id: string; seconds?: number | undefined; strength?: number | undefined }): MotionRef {
   const preset = motionPreset(input.id)!;
+  const wrong = misfit(preset, clip);
+  if (wrong) ctx.note(wrong);
   const frames = Math.max(1, ctx.frames(input.seconds ?? preset.seconds));
   return { id: input.id, duration: preset.kind === 'inout' ? Math.min(frames, clip.duration) : preset.kind === 'camera' ? clip.duration : frames, strength: input.strength ?? 1 };
 }
@@ -125,7 +127,7 @@ export const lookCommands = [
 
   command({
     name: 'set_audio', title: 'Clip sound', group: 'clip',
-    description: 'Sets the sound of clips: level in dB (0 = as recorded, -60 = silent), fades in seconds, pan, which channel to use, a three-band EQ, high-pass, a voice compressor, and repair of a voice (S sounds, hum, room). For background music under speech, prefer ducking on the track (set_track) over turning the clip down.',
+    description: 'Sets the sound of clips: level in dB (0 = as recorded, -60 = silent), fades in seconds, pan, which channel to use, a three-band EQ, high-pass, a voice compressor, and repair of a voice (S sounds, hum, room, noise). studio_voice sets all of the repair from what was measured. For background music under speech, prefer ducking on the track (set_track) over turning the clip down.',
     input: z.object({
       clipIds,
       volume: z.number().min(-60).max(12).optional(),
@@ -143,6 +145,7 @@ export const lookCommands = [
       deHum: fraction.optional().describe('Takes out mains hum; 0.5 to 1.'),
       humHz: z.number().min(45).max(65).optional().describe('Pitch of the hum: 50 in most of the world, 60 in the Americas.'),
       deReverb: fraction.optional().describe('Less echo of the room: turns down what rings on after words, 0.3 to 0.7. The echo within words stays; only clean-voice (generate) takes that away.'),
+      deNoise: fraction.optional().describe('Less of a steady noise such as hiss, a fan or air conditioning: 24 dB at 1, 0.3 to 0.7 sounds natural. Works once the recording was listened to (analyze_media with "voice").'),
     }),
     run(ctx, { clipIds: ids, fadeIn, fadeOut, ...v }) {
       for (const id of ids) {
@@ -150,6 +153,7 @@ export const lookCommands = [
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!(clip.kind === 'sequence' || asset?.hasAudio)) throw new CommandError(`${id} (${clip.name}) has no sound.`);
         patch(clip.audio, v);
+        if (v.deNoise && asset && !asset.voice) ctx.note(`Nobody has listened to "${asset.name}" yet, so its noise stays until analyze_media has measured it ("voice").`);
         if (fadeIn !== undefined) clip.audio.fadeIn = Math.min(clip.duration, ctx.frames(fadeIn));
         if (fadeOut !== undefined) clip.audio.fadeOut = Math.min(clip.duration - clip.audio.fadeIn, ctx.frames(fadeOut));
         dropAnimation(ctx, clip, [...(v.volume !== undefined ? ['audio.volume'] : []), ...(v.pan !== undefined ? ['audio.pan'] : [])]);
@@ -235,7 +239,7 @@ export const lookCommands = [
 
   command({
     name: 'set_transition', title: 'Transition', group: 'clip',
-    description: `Sets the transition at the start of clips, where they meet the clip before. Give clipIds, or trackId to treat every cut on a track. type null makes a plain cut again. Most cuts in short ads should stay plain; use transitions where the idea changes. Types:\n${transitionList}`,
+    description: `Sets the transition at the start of clips, where they meet the clip before. Give clipIds, or trackId to treat every cut on a track. type null makes a plain cut again. Most cuts in short ads should stay plain; use transitions where the idea changes. Between two sounds that touch, dissolve blends one into the other. Types:\n${transitionList}`,
     input: z.object({
       clipIds: z.array(z.string()).optional(),
       trackId: z.string().optional(),
@@ -260,7 +264,9 @@ export const lookCommands = [
       const key = input.where === 'end' ? 'transitionOut' : 'transitionIn';
       let held = 0;
       for (const { clip, track, index } of targets) {
-        if (clip.kind === 'audio') throw new CommandError('Transitions are for picture.', 'Use fades (set_audio) for sound.');
+        const sound = clip.kind === 'audio';
+        const touching = index > 0 && clipEnd(track.clips[index - 1]!) === clip.start;
+        if (sound && input.type !== null && (input.type !== 'dissolve' || input.where === 'end' || !touching)) throw new CommandError('A sound can only blend into the sound it touches.', 'Use "dissolve" where two clips meet, and fades (set_audio) everywhere else.');
         if (input.type === null) {
           delete clip[key];
           continue;
@@ -270,9 +276,9 @@ export const lookCommands = [
         const before = clip[key];
         const same = before?.type === input.type ? before : undefined;
         const length = input.seconds !== undefined ? ctx.frames(input.seconds) : (same?.duration ?? ctx.frames(def.seconds));
-        clip[key] = makeTransition(input.type, Math.max(2, length), { align: input.align ?? before?.align ?? 'center', ...(input.ease ?? before?.ease ? { ease: (input.ease ?? before?.ease) as Ease } : {}), params: { ...same?.params, ...clean } });
+        clip[key] = makeTransition(input.type, Math.max(2, length), { align: input.align ?? before?.align ?? 'center', ...(input.ease ?? before?.ease ? { ease: (input.ease ?? before?.ease) as Ease } : {}), ...(same?.same && { same: same.same }), params: { ...same?.params, ...clean } });
         const previous = track.clips[index - 1];
-        if (key === 'transitionIn' && previous && clipEnd(previous) === clip.start) {
+        if (key === 'transitionIn' && !sound && previous && touching) {
           const half = Math.ceil(clip[key]!.duration / 2);
           const room = (c: Clip) => handles(c, c.assetId ? ctx.project.assets[c.assetId] : undefined, ctx.fps);
           if (room(previous).tail < half || room(clip).head < half) held++;
@@ -285,7 +291,7 @@ export const lookCommands = [
 
   command({
     name: 'set_keyframes', title: 'Keyframes', group: 'clip',
-    description: `Animates a property over time. Times are seconds from the start of the clip. Properties: ${ANIMATABLE.map((a) => a.path).join(', ')}, or effects.<effectId>.<param>.`,
+    description: `Animates a property over time. Times are seconds from the start of the clip. Properties: ${ANIMATABLE.flatMap(({ path }) => (path.startsWith('surface.') ? [] : path)).join(', ')}, surface.corners.<0 to 3>.<x or y>, or effects.<effectId>.<param>.`,
     input: z.object({
       clipId: z.string(),
       path: z.string(),
@@ -294,6 +300,7 @@ export const lookCommands = [
     }),
     run(ctx, input) {
       const { clip } = ctx.clip(input.clipId);
+      if (clip.kind === 'audio' && !input.path.startsWith('audio.')) throw new CommandError('A sound has no picture to animate.', 'What can move are audio.volume and audio.pan.');
       const property = animatable(clip, input.path);
       if (!property) {
         const options = [...ANIMATABLE.map((a) => a.path), ...clip.effects.flatMap((e) => effectDef(e.type)!.params.filter((p) => p.type === 'number').map((p) => `effects.${e.id}.${p.key}`))];

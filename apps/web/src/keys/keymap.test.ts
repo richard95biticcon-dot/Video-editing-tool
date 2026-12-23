@@ -80,7 +80,7 @@ describe('changing a key', () => {
   });
 
   it('sees that a key of the whole app is taken in every place', () => {
-    expect(clashes(keymap(STANDARD, false), 'app.search', 'k').map((a) => a.id).sort()).toEqual(['edit.pause', 'moments.keep']);
+    expect(clashes(keymap(STANDARD, false), 'app.search', 'k').map((a) => a.id).sort()).toEqual(['edit.pause', 'moments.keep', 'trim.here']);
   });
 
   it('remembers one change as one, so another set underneath keeps everything the person left alone', () => {
@@ -164,7 +164,7 @@ describe('the whole app', () => {
   const text = files(join(import.meta.dirname, '..')).map((file) => readFileSync(file, 'utf8')).join('\n');
 
   it('only names actions that exist', () => {
-    const named = [...text.matchAll(/['"]((?:edit|viewer|library|transcript|copilot|moments|review|hooks|app)\.[a-z][a-z-]*[a-z])['"]/g)].map((m) => m[1]!);
+    const named = [...text.matchAll(/['"]((?:edit|trim|viewer|library|transcript|copilot|moments|review|hooks|app)\.[a-z][a-z-]*[a-z])['"]/g)].map((m) => m[1]!);
     expect(named.length).toBeGreaterThan(50);
     expect([...new Set(named)].filter((id) => !actionOf(id))).toEqual([]);
   });

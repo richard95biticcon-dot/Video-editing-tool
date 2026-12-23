@@ -1,14 +1,16 @@
 import { CAPTION_PRESETS, captionPreset, type BrandKit, type Spelling } from '@cutroom/core';
 import { ArrowRight, Pipette, Plus, TriangleAlert, X } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AssetSlot, CaptionSample, FontSelect, TextSample, VoicePicker } from '../kit';
 import { cx } from '../lib/format';
 import { YourBrands } from '../shelf';
 import { showError, toast } from '../state/app';
 import { endLive, getProject, liveEdit, run, useProject } from '../state/project';
 import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, TextArea } from '../ui';
+import { useBrandKit } from './BrandButton';
 import css from './brandkit.module.css';
 import { brandPalette, contrast, readLogoColors, readableOn } from './colors';
+import { Learned } from './Learned';
 import { brandedTitle } from './titles';
 
 const COLOUR_NAMES = ['Text', 'Background', 'Accent'];
@@ -78,6 +80,9 @@ function Kit() {
             )}
           </Field>
         </Part>
+        <Part id="learned" title="What it has learned" about="What you corrected or decided once. The AI keeps to it in everything it writes, cuts and designs.">
+          <Learned />
+        </Part>
         <Part title="Names that get misheard" about="When a transcript writes a name wrong, captions and scripts use your spelling.">
           <Spellings value={brand.spellings} />
         </Part>
@@ -87,9 +92,14 @@ function Kit() {
   );
 }
 
-function Part({ title, about, action, children }: { title: string; about?: string; action?: ReactNode; children: ReactNode }) {
+function Part({ id, title, about, action, children }: { id?: string; title: string; about?: string; action?: ReactNode; children: ReactNode }) {
+  const wanted = useBrandKit((s) => id !== undefined && s.at === id);
+  const part = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (wanted) part.current!.scrollIntoView({ block: 'start' });
+  }, [wanted]);
   return (
-    <section className={css.part}>
+    <section ref={part} className={css.part}>
       <div className={css.partHead}>
         <div>
           <h3>{title}</h3>

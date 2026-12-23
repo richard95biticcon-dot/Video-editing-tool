@@ -1,9 +1,10 @@
 /** Models that run in this browser: free, private, no key. Each one downloads its model the first time it is used. */
-import type { Appearance, Asset, FaceBox, FaceTrack, Range, ShakeTrack, Sighting, Transcript } from '@cutroom/core';
+import type { Appearance, Asset, FaceBox, FaceTrack, FlatSighting, Range, ShakeTrack, Sighting, Transcript } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import type { Work } from '../state/tasks';
 import { faces, filmOf, matte, once, pictures, seeing, speech, stillOf } from './run';
 import type { Followed } from './seeing.worker';
+import type { Snapped } from './snap';
 
 export type WhisperSize = 'tiny' | 'base' | 'small';
 
@@ -68,6 +69,14 @@ const cutsOf = ({ scenes }: Asset): readonly number[] => scenes ?? [];
 /** Where something is in every frame of a stretch, from the moment it was marked back to the start and on to the end. */
 export const followThing = (asset: Asset, mark: Sighting, stretch: Range, ways: { back: boolean; on: boolean }, work: Work): Promise<Followed> =>
   once(seeing(), work, ({ call }) => call('follow', [filmOf(asset), mark, stretch, cutsOf(asset), ways], work.progress));
+
+/** The same for something flat, by its four corners. */
+export const followFlatThing = (asset: Asset, mark: FlatSighting, stretch: Range, ways: { back: boolean; on: boolean }, work: Work): Promise<Followed<FlatSighting>> =>
+  once(seeing(), work, ({ call }) => call('surface', [filmOf(asset), mark, stretch, cutsOf(asset), ways], work.progress));
+
+/** Pulls four corners onto the edges next to them. `t` is in seconds of the file and does not matter for a still. */
+export const snapToEdges = (asset: Asset, { t, at }: FlatSighting, work: Work): Promise<{ at: number[]; sides: Snapped['sides'] }> =>
+  once(seeing(), work, ({ call }) => (asset.kind === 'image' ? call('snap', [{ full: stillOf(asset), proxy: undefined }, { t: null, at }]) : call('snap', [filmOf(asset), { t, at }])));
 
 /** Where these people's faces are in every frame, from the looks at them that are there already. */
 export const followFaces = (asset: Asset, people: Appearance[], work: Work): Promise<Sighting[][]> =>

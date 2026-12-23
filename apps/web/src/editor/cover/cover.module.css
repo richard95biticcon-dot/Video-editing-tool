@@ -1,0 +1,182 @@
+.window {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.side {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+/* The large picture */
+.preview {
+  position: relative;
+  height: min(560px, calc(100vh - 236px));
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  outline-offset: 2px;
+}
+.preview[data-wide] {
+  width: 460px;
+  height: auto;
+}
+.preview[data-title] {
+  cursor: grab;
+}
+.preview[data-held] {
+  cursor: grabbing;
+}
+.middle {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: var(--accent);
+}
+.page {
+  position: absolute;
+  border-block: 1px dashed rgb(255 255 255 / 0.5);
+  pointer-events: none;
+}
+
+/* What can be chosen beside it */
+.settings {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.settings section {
+  display: grid;
+  gap: 8px;
+}
+.settings header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+.settings h3 {
+  font-size: 12px;
+  font-weight: 600;
+}
+.offers {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  transition: opacity 160ms var(--ease);
+}
+.offers[data-wide] {
+  grid-template-columns: repeat(3, 1fr);
+}
+.offers[aria-busy='true'] {
+  opacity: 0.5;
+}
+.offer {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  overflow: hidden;
+}
+.offer canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.offer small {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 1px 4px;
+  border-radius: var(--radius-s);
+  background: rgb(0 0 0 / 0.7);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.offer:hover {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.offer[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.working {
+  display: grid;
+  gap: 8px;
+  padding: 24px 0;
+  color: var(--text-2);
+}
+.why {
+  color: var(--text-2);
+}
+.why em {
+  color: var(--warn);
+  font-style: normal;
+}
+.note {
+  color: var(--text-3);
+  font-size: 11px;
+  text-wrap: pretty;
+}
+.warn {
+  color: var(--warn);
+  text-wrap: pretty;
+}
+.time {
+  flex: none;
+  color: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.looks {
+  --ratio: 16 / 10;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 104px;
+  gap: 6px;
+  padding: 2px 2px 8px;
+  overflow-x: auto;
+}
+.forget {
+  margin-right: auto;
+}
+
+/* In the inspector */
+.now {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.now > button {
+  flex: none;
+  max-width: 128px;
+  max-height: 128px;
+  border-radius: var(--radius);
+  background: var(--bg-0);
+  overflow: hidden;
+}
+.now > button:hover {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.now canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.now > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.now > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

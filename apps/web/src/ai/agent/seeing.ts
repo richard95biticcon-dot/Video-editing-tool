@@ -1,5 +1,5 @@
 /** Tools for what is in the picture: things to follow, faces to hide, shaky shots, and colours by numbers. All of it is free and stays on this computer. */
-import { bestLook, clipEnd, exactFps, findClip, hiddenBetween, secondsToFrames, type Clip } from '@cutroom/core';
+import { PLACED, bestLook, clipEnd, correction, exactFps, findClip, hiddenBetween, secondsToFrames, type Clip } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
@@ -9,6 +9,7 @@ import { runTask } from '../../state/tasks';
 import { balance, match } from '../colors';
 import { findCamera } from '../inset';
 import { follow, followRest, footage, hideFaces, lostWords, peopleIn, steady, type Use } from '../seeing';
+import { followSurface, groundOf, snapCorners } from '../surfaces';
 import { id, short, tool } from './tool';
 
 const clipIds = z.array(id).min(1).max(40);
@@ -22,6 +23,10 @@ const spanOf = (clip: Clip): [number, number] => {
   return [clip.start / fps, clipEnd(clip) / fps];
 };
 
+const corner = z.object({ x: z.number().min(-1.5).max(1.5), y: z.number().min(-1.5).max(1.5) });
+const SIDES = ['top', 'right', 'bottom', 'left'];
+const KEEP = { nothing: 'normal', shine: 'screen', shade: 'multiply' } as const;
+
 const THEN = { blur: 'blur', pixelate: 'pixels', cover: 'solid' } as const;
 const refused = (): ApiFailure => new ApiFailure('refused', 'The path could not be written down.', 'Look at the clip again: it may have been changed or deleted meanwhile.', 409);
 const NOBODY = 'No face was found. Faces that are small, turned away or half covered are missed. follow_thing hides them too.';
@@ -31,7 +36,7 @@ export const seeingTools = [
     name: 'follow_thing',
     changes: true,
     description:
-      'Follows one thing in a video through every frame, forwards and backwards from the moment you point it out, and lets something go along with it: blur, pixelate or cover it (number plates, screens, logos, names), a mask that shows nothing else, clips from a track above that stick to it (texts, stickers, pictures), or a new title that is a label for it. Point at it with a box: look at the frame first, at a moment when all of it can be seen well. It finds the thing again after it was covered for a while, and says where it was lost, why, and from when on it may be something else. For faces use hide_faces. The path becomes ordinary keyframes.',
+      'Follows one thing in a video through every frame, forwards and backwards from the moment you point it out, and lets something go along with it: blur, pixelate or cover it (number plates, screens, logos, names), a correction of light and colour for it alone or for everything but it (a face in the shade, a product that should stand out, an eye led by darkening the rest), a mask that shows nothing else, clips from a track above that stick to it (texts, stickers, pictures), or a new title that is a label for it. Point at it with a box: look at the frame first, at a moment when all of it can be seen well. It finds the thing again after it was covered for a while, and says where it was lost, why, and from when on it may be something else. For faces use hide_faces. The path becomes ordinary keyframes.',
     input: z.object({
       clipId: id.describe('The video or picture clip that shows the thing.'),
       at: z.number().min(0).describe('Seconds on the timeline: the moment the box belongs to.'),
@@ -39,8 +44,9 @@ export const seeingTools = [
       y: z.number().min(-0.5).max(0.5).describe('Downwards.'),
       width: z.number().min(0.01).max(1).describe('Of the box, as a fraction of the frame. Close around the thing.'),
       height: z.number().min(0.01).max(1),
-      then: z.enum(['blur', 'pixelate', 'cover', 'mask', 'stick', 'title']),
-      shape: z.enum(['oval', 'box']).default('box').describe('Of a blur or a mask. A box also covers the corners of plates and screens. An oval suits heads and round things.'),
+      then: z.enum(['blur', 'pixelate', 'cover', 'correct', 'mask', 'stick', 'title']),
+      shape: z.enum(['oval', 'box']).default('box').describe('Of a blur, a correction or a mask. A box also covers the corners of plates and screens. An oval suits heads and round things.'),
+      correct: correction.extend({ outside: z.boolean().optional().describe('Everywhere but there.'), softness: z.number().min(0).max(1).optional().describe('0.5 unless you say otherwise. A face or a sky needs a soft edge.') }).optional().describe('For "correct". Small values: half a stop is easily seen. Change it later with set_effect.'),
       clipIds: clipIds.optional().describe('For "stick": the clips that go along. Put them in place first.'),
       grow: z.boolean().default(true).describe('For "stick": they get larger when the thing comes closer.'),
       turn: z.boolean().default(false).describe('For "stick": they turn with it.'),
@@ -49,17 +55,19 @@ export const seeingTools = [
       direction: z.enum(['both', 'before', 'after']).default('both').describe('Where to follow it from that moment.'),
     }),
     title: ({ clipId }) => `Following something in "${nameOf(clipId)}"`,
-    async run({ clipId, at, x, y, width, height, then, shape, clipIds: along = [], grow, turn, text, goOn, direction }, { how, signal }) {
+    async run({ clipId, at, x, y, width, height, then, shape, correct, clipIds: along = [], grow, turn, text, goOn, direction }, { how, signal }) {
       const seq = getSequence();
       const { clip } = footage(clipId);
       const [from, to] = spanOf(clip);
       const frame = secondsToFrames(at, seq.fps);
       if (frame < clip.start || frame >= clipEnd(clip)) throw new ApiFailure('invalid', `That clip is on screen from ${inSeconds(from)} to ${inSeconds(to)}, not at ${inSeconds(at)}.`, 'Give a moment in between.', 422);
       if (then === 'stick' && !along.length) throw new ApiFailure('invalid', 'Nothing was named that should go along.', 'Put a text, sticker or picture on a track above and give its id in clipIds.', 422);
+      if (then === 'correct' && !goOn && !Object.values(correct ?? {}).some((v) => typeof v === 'number' && v !== 0)) throw new ApiFailure('invalid', 'Nothing was given that should change.', 'Give exposure, contrast, temperature or others in correct.', 422);
       if (then === 'title' && !text) throw new ApiFailure('invalid', 'The title has no words.', 'Give them in text.', 422);
       const use: Use = then === 'mask' ? { for: 'mask', shape: shape === 'oval' ? 'ellipse' : 'rect', goOn: goOn !== undefined }
         : then === 'stick' ? { for: 'pin', clipIds: along, size: grow, turn, goOn: goOn !== undefined }
         : then === 'title' ? { for: 'title', text: text! }
+        : then === 'correct' ? { for: 'correct', shape, ...correct, ...(goOn ? { effectId: goOn } : {}) }
         : { for: 'hide', style: THEN[then], shape, ...(goOn ? { effectId: goOn } : {}) };
       const box = { cx: (x + 0.5) * seq.width, cy: (y + 0.5) * seq.height, width: width * seq.width, height: height * seq.height, rotation: 0 };
       const done = await follow({ clipId, frame, box }, use, { back: direction !== 'after', on: direction !== 'before' }, { run: how, signal });
@@ -80,18 +88,69 @@ export const seeingTools = [
   }),
 
   tool({
+    name: 'lay_on_thing',
+    changes: true,
+    description:
+      'Lays a clip on something flat in the footage under it and keeps it there while that moves, turns and comes closer: an app or a video on the screen of a phone, a laptop or a TV, a poster on a wall, a label on a box. Put the clip on a track above the footage first (add_clip). Then look at the frame at a moment when the whole thing is large and sharp, and give its four corners. Being off by a few percent of its size is fine: the edges are found from there and followed through every frame, forwards and backwards. For a screen give the corners of the glass, not of the phone. It says which sides had no clear edge, where the thing was lost, and from when on it may be wrong. Fingers in front of it are covered by the clip. The corners become ordinary keyframes.',
+    input: z.object({
+      clipId: id.describe('The clip that is to lie on it.'),
+      at: z.number().min(0).describe('Seconds on the timeline: the moment the corners belong to.'),
+      topLeft: corner.describe('Fractions of the frame from its centre, y downwards. Named as somebody would who holds the thing upright, also when it lies on its side or upside down in the picture.'),
+      topRight: corner, bottomRight: corner, bottomLeft: corner,
+      aspect: z.number().min(0.1).max(10).optional().describe('Width for one unit of height of the thing itself, when you know it: 0.46 for most phones, 1.6 for a laptop. Else it is worked out from how it is seen.'),
+      radius: z.number().min(0).max(540).optional().describe('How round its corners are, when its shorter side is 1080. About 130 for phones, 0 for paper and TVs.'),
+      keep: z.enum(['nothing', 'shine', 'shade']).optional().describe('What stays visible of the thing itself. "shine": reflections on a dark screen. "shade": folds, texture and shadows on something light.'),
+      snap: z.boolean().default(true).describe('Pulls the corners onto the edges next to them. Off for something without edges of its own, such as a part of a wall.'),
+      follow: z.boolean().default(true).describe('Off when the clip is only to lie there.'),
+      direction: z.enum(['both', 'before', 'after']).default('both').describe('Where to follow it from that moment.'),
+      goOn: z.boolean().default(false).describe('After it was lost or slid off: the corners at a moment when it can be seen well again. What was found before stays; with direction "after" only until that moment.'),
+    }),
+    title: ({ clipId }) => `Laying "${nameOf(clipId)}" on something`,
+    async run({ clipId, at, topLeft, topRight, bottomRight, bottomLeft, aspect, radius, keep, snap, follow: along, direction, goOn }, { how, signal }) {
+      const seq = getSequence();
+      const clip = findClip(seq, clipId)?.clip;
+      if (!clip) throw new ApiFailure('not_found', `There is no clip ${clipId}.`, 'Read the timeline again.', 404);
+      const [from, to] = spanOf(clip);
+      const frame = secondsToFrames(at, seq.fps);
+      if (frame < clip.start || frame >= clipEnd(clip)) throw new ApiFailure('invalid', `That clip is on screen from ${inSeconds(from)} to ${inSeconds(to)}, not at ${inSeconds(at)}.`, 'Give a moment in between.', 422);
+      const corners = { topLeft, topRight, bottomRight, bottomLeft };
+      const again = goOn && !!clip.surface;
+      const placed = again ? run('move_corners', { clipId, at, corners, onwards: direction === 'after' }, how) : run('put_on_surface', { clipId, corners, ...(aspect ? { aspect } : {}) }, how);
+      if (!placed) throw refused();
+      if (again && aspect) run('put_on_surface', { clipId, aspect }, how);
+      if (radius !== undefined || keep) run('set_clip', { clipIds: [clipId], ...(radius !== undefined ? { radius } : {}), ...(keep ? { blend: KEEP[keep] } : {}) }, how);
+      const under = groundOf(clipId, frame);
+      if (!under) return { text: 'It lies there. There is no video or picture under it at that moment, so there is nothing to follow.', clipIds: [clipId], at };
+      const sides = snap ? await snapCorners(clipId, frame, { run: how, signal }) : null;
+      const missing = SIDES.filter((_, i) => sides && !sides[i]);
+      const edges = !sides ? '' : missing.length === 4 ? 'No edge was found near the corners, so they are where you put them. If the thing has edges, look at that frame again, closer.'
+        : missing.length ? `No clear edge on the ${missing.join(' and the ')}: that part is where you put it.` : 'All four edges were found.';
+      const done = along ? await followSurface(clipId, frame, { ways: { back: direction !== 'after', on: direction !== 'before' }, goOn: again }, { run: how, signal }) : null;
+      if (along && !done) throw refused();
+      const [odd] = done?.unsure ?? [];
+      return {
+        text: [
+          edges, done ? `It stays on it from ${inSeconds(done.from)} to ${inSeconds(done.to)}. ${lostWords(done, inSeconds)}` : 'It lies there, and does not follow.',
+          odd === undefined ? 'Look at two or three moments to be sure, with the edges of the thing in mind.' : `Look at ${inSeconds(odd)} and a few moments after it. Where it slides off, call this again from there with goOn, the right corners and direction "after".`,
+        ].filter(Boolean).join(' '),
+        clipIds: [clipId], at,
+      };
+    },
+  }),
+
+  tool({
     name: 'follow_rest',
     changes: true,
-    description: 'Goes on hiding what is hidden in a clip already where that clip was made longer afterwards. It knows where those things were last, so there is nothing to point at. Use it after you made such a clip longer, and when a check says that something hidden may show again. New faces in the longer part need hide_faces.',
+    description: 'Goes on hiding or correcting what is hidden or corrected in a clip already where that clip was made longer afterwards. It knows where those things were last, so there is nothing to point at. Use it after you made such a clip longer, and when a check says that something hidden may show again. New faces in the longer part need hide_faces.',
     input: z.object({ clipId: id }),
     title: ({ clipId }) => `Following the rest of "${nameOf(clipId)}"`,
     async run({ clipId }, { how, signal }) {
       const { clip } = footage(clipId);
       const open = clip.effects.filter((e) => {
         const { before, after } = hiddenBetween(clip, e.id);
-        return e.type === 'spot' && (before || after);
+        return PLACED.has(e.type) && (before || after);
       });
-      if (!open.length) return { text: 'What is hidden in it was followed to both ends already.', clipIds: [clipId] };
+      if (!open.length) return { text: 'What follows something in it does so to both ends already.', clipIds: [clipId] };
       const lines: string[] = [];
       for (const { id: effectId } of open) {
         const done = await followRest(clipId, effectId, { run: how, signal });

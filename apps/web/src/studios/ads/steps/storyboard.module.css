@@ -16,11 +16,16 @@
 .head {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   min-height: 43px;
-  padding: 0 12px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--line);
+}
+/* The titles of the scripts can always be read. The buttons take a line of their own when it gets narrow. */
+.head > nav {
+  flex: 1 1 150px;
 }
 .finding {
   display: flex;

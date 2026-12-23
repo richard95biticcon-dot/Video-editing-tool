@@ -1,7 +1,7 @@
 import { aspectOf, parseTimecode, placementsFor, safeArea, sequenceDuration, targetPlatforms, timecode } from '@cutroom/core';
 import type { Player } from '@cutroom/engine';
 import {
-  Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, StepBack, StepForward, Volume2, VolumeX,
+  Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, SquareSplitHorizontal, StepBack, StepForward, Volume2, VolumeX,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
@@ -15,9 +15,15 @@ import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek
 import { filesFromDrop } from '../../state/uploads';
 import { finishPick, setView, useView } from '../../state/view';
 import { addToTimeline } from '../actions';
+import { StillBar } from '../stills/StillBar';
+import { closeStills, openStills, useStills } from '../stills/store';
+import { StillView } from '../stills/StillView';
 import { dropFiles } from '../timeline/drop';
+import { TrimBar } from '../trim/TrimBar';
+import { TrimView } from '../trim/TrimView';
 import { Handles } from './handles';
 import { Marker } from './Marker';
+import { OutlinePen } from './Outline';
 import { makePlayer } from './player';
 import { SCOPES, SCOPE_KINDS } from './plots';
 import css from './preview.module.css';
@@ -92,15 +98,18 @@ export function Preview() {
       >
         <div className={css.stage} style={shown} data-stage>
           <canvas ref={canvas} aria-label="Video preview" />
+          <StillView />
           {guides && <div className={css.guides} />}
           {safeZones && <SafeZones />}
-          {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={setEditing} />}
+          {shown.width > 0 && overlay !== 'pick' && overlay !== 'mark' && overlay !== 'draw' && <Handles width={shown.width} height={shown.height} k={shown.width / pixels.width} onEditText={setEditing} />}
           {overlay === 'pick' && <Picker canvas={canvas} />}
           {shown.width > 0 && overlay === 'mark' && <Marker width={shown.width} height={shown.height} />}
+          {shown.width > 0 && overlay === 'draw' && <OutlinePen width={shown.width} height={shown.height} k={shown.width / pixels.width} />}
           {notes && overlay === 'transform' && <Pins />}
           {editing && <TextEditor clipId={editing} onClose={() => setEditing(null)} />}
           {empty && <div className={css.empty}>Your video appears here</div>}
         </div>
+        <TrimView room={room} stage={canvas} />
         {waiting && (
           <div className={css.waiting}>
             <Spinner size={12} /> Loading media
@@ -109,6 +118,8 @@ export function Preview() {
       </div>
       {/* There is room for one of them beside the picture. */}
       {notes ? <NotesColumn /> : player && scopes && <Scopes player={player} />}
+      <TrimBar />
+      <StillBar />
       <TransportBar player={player} />
     </section>
   );
@@ -221,6 +232,7 @@ function TransportBar({ player }: { player: Player | null }) {
   const seq = useSequence((s) => s);
   const selection = useProjectStore((s) => s.selection);
   const bypass = useView((s) => s.bypass);
+  const stills = useStills((s) => s.open);
   const length = sequenceDuration(seq);
   const placements = () => placementsFor(getSequence(), targetPlatforms(getProject()));
   const placement = seq.placement ? placements().find((p) => p.id === seq.placement) : undefined;
@@ -262,7 +274,7 @@ function TransportBar({ player }: { player: Player | null }) {
           side="top"
         />
         <Menu
-          trigger={<IconButton label="View" icon={<Eye size={15} />} on={safeZones || guides || bypass || scopes.length > 0} side="top" />}
+          trigger={<IconButton label="View" icon={<Eye size={15} />} on={safeZones || guides || bypass || stills || scopes.length > 0} side="top" />}
           align="end"
           side="top"
           entries={() => [
@@ -279,13 +291,15 @@ function TransportBar({ player }: { player: Player | null }) {
             ] },
             { label: 'Guides', shortcut: 'edit.guides', checked: guides, run: () => setView({ guides: !guides }) },
             { label: 'Without colour and effects', checked: bypass, run: () => setView({ bypass: !bypass }) },
+            { label: 'Compare with a still', shortcut: 'edit.compare', checked: stills, run: () => (stills ? closeStills() : openStills()) },
             { label: 'Scopes', items: SCOPE_KINDS.map((kind) => ({ label: SCOPES[kind].name, checked: scopes.includes(kind), run: () => toggleScope(kind) })) },
             'line',
             { heading: 'Preview detail (exports are always full)' },
             ...([1, 0.5, 0.25] as const).map((q) => ({ label: { 1: 'Full', 0.5: 'Half', 0.25: 'Quarter' }[q], checked: quality === q, run: () => setView({ quality: q }) })),
           ]}
         />
-        <IconButton label="Save this frame as a picture" icon={<Camera size={15} />} disabled={!player || !length} onClick={() => void saveStill().catch(showError)} side="top" />
+        <IconButton label="Save this frame as a picture" shortcut="edit.still" icon={<Camera size={15} />} disabled={!player || !length} onClick={() => void saveStill().catch(showError)} side="top" />
+        <span className={css.roomy}><IconButton label="Compare with a still" shortcut="edit.compare" icon={<SquareSplitHorizontal size={15} />} on={stills} onClick={() => (stills ? closeStills() : openStills())} side="top" /></span>
         <IconButton label="Full screen" icon={<Maximize size={15} />} side="top" onClick={fullScreen} />
       </div>
     </div>

@@ -2,8 +2,8 @@
 import { CAPTION_PRESETS, captionPreset, clone, effectDef, effectsOf, isGraded, look, pieceOf, productOf, titleOf, type Clip, type Project, type Sequence, type ShelfContents, type ShelfKind } from '@cutroom/core';
 import { captionTrack } from '../editor/panels/captions/lines';
 
-/** Everything that is made in the editor. A template is made by the server, out of the saved project. */
-export type Takeable = Exclude<ShelfKind, 'template'>;
+/** Everything that is made in the editor. A template is made by the server, out of the saved project, and a macro of the steps in the history. */
+export type Takeable = Exclude<ShelfKind, 'template' | 'macro'>;
 export type Taken = { [K in Takeable]: { kind: K; content: ShelfContents[K]; /** What it could be called. */ name: string } }[Takeable];
 
 const hasLook = (clip: Clip): boolean => clip.kind !== 'audio' && isGraded(clip.color);

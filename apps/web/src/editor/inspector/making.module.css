@@ -63,6 +63,25 @@
   color: var(--text-3);
   text-wrap: pretty;
 }
+.places {
+  display: grid;
+  gap: 1px;
+  margin: 6px 0 2px;
+}
+.places > li {
+  display: grid;
+  grid-template-columns: 24px 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+.places b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.places > li[data-warn] > span {
+  color: var(--warn);
+}
 .price {
   margin-left: 2px;
   opacity: 0.72;

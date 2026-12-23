@@ -1,6 +1,6 @@
 /** Colour correction and grading. */
 import { LOOKS, allClips, findClip, look, neutralGrade, type Clip, type ColorGrade } from '@cutroom/core';
-import { Contrast, FolderOpen, SquareStack } from 'lucide-react';
+import { Contrast, FolderOpen, SquareDashedMousePointer, SquareStack } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { pickAsset } from '../../kit';
 import { plural } from '../../lib/format';
@@ -9,6 +9,7 @@ import { toast } from '../../state/app';
 import { getProject, getSequence, run, runEdits, useProject, type Edit } from '../../state/project';
 import { getPlayer } from '../../state/transport';
 import { Button, IconButton, Menu, Tip, Toggle, type MenuEntry } from '../../ui';
+import { addEffect } from '../preview/place';
 import { useProperty } from '../properties';
 import { Curves, isStraight } from './Curves';
 import { Actions, SelectRow, SliderRow } from './fields';
@@ -53,6 +54,9 @@ export function ColorSection({ clips, open }: { clips: Clip[]; open?: boolean })
       {BASICS.map(({ key, label, words, title, track, min = -1, max = 1, digits, unit, scale = key === 'exposure' ? 1 : 100, step = 0.01 }) => (
         <SliderRow key={key} clips={clips} path={`color.${key}`} label={label} words={words} title={title} track={track} min={min} max={max} step={step} digits={digits} unit={unit} scale={scale} />
       ))}
+      <Part words="power window secondary local only one place face sky vignette">
+        <Button size="sm" variant="ghost" icon={<SquareDashedMousePointer size={13} />} onClick={() => addEffect(ids, 'local-color', true)}>Change only one place</Button>
+      </Part>
       <Group id="color.wheels" title="Colour wheels" words="lift gamma gain shadows midtones highlights" changed={wheels} onReset={() => set('Reset colour wheels', { lift: neutral.lift, gamma: neutral.gamma, gain: neutral.gain })}>
         <Wheels clips={clips} />
       </Group>

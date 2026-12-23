@@ -15,6 +15,7 @@ import { COMMON_HEADERS, DEV_PORT, checkProgram, checkSender, pagePolicy } from 
 import { Desk } from './outside/desk';
 import { callOutside } from './outside/tools';
 import { apiRoutes, fileRoutes } from './routes';
+import { clientRoutes } from './clientRoutes';
 import { sendFile } from './serve';
 import { createServices, type MediaServices } from './services';
 import { shelfRoutes } from './shelfRoutes';
@@ -81,7 +82,7 @@ export async function startServer(config: Config, options: Replaceable & { findP
 
 function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: typeof openBrowser, port: () => number): Hono<{ Bindings: HttpBindings }> {
   const app = new Hono<{ Bindings: HttpBindings }>();
-  const room = { desk, projects: services.projects, openBrowser: openPage, url: () => addressOf(services.config.webDir ? port() : DEV_PORT) };
+  const room = { desk, projects: services.projects, clients: services.clients, openBrowser: openPage, url: () => addressOf(services.config.webDir ? port() : DEV_PORT) };
   // Before the rules for the page: programs have their own.
   app.post('/outside/call', bodyLimit({ maxSize: MAX_CALL }), async (c) => {
     checkProgram(c.env.incoming, port());
@@ -103,6 +104,7 @@ function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: type
   app.use('/api/*', (c, next) => (c.req.header('content-type')?.includes('json') ? limit(c, next) : next()));
   app.route('/api', apiRoutes(services));
   app.route('/api', shelfRoutes(services));
+  app.route('/api', clientRoutes(services));
   app.route('/api', ai);
   app.get('/api/outside', (c) => c.json(desk.status()));
   app.put('/api/outside', async (c) => c.json(await desk.turnOn(z.object({ on: z.boolean() }).parse(await c.req.json()).on)));

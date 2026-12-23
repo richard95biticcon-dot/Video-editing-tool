@@ -2,16 +2,17 @@
 import { clipEnd, exactFps, findClip, secondsToFrames, sequenceDuration, timecode, type Asset, type Project } from '@cutroom/core';
 import { assetSheet, contactSheet } from '@cutroom/engine';
 import { z } from 'zod';
+import { bare, pairsOf } from '../../editor/trim/cut';
 import { ApiFailure, mediaUrl } from '../../lib/api';
 import { getProject, getSequence } from '../../state/project';
 import { fileNumbers, frameNumbers } from '../colors';
-import { id, short, tool } from './tool';
+import { id, short, tool, type Answer } from './tool';
 
 /** Big enough to read a caption, small enough that a sheet of twelve stays one ordinary picture. */
 const SHEET = 1500;
 
 /** As many columns as make the sheet roughly square, and cells that fill it. */
-function grid(count: number, aspect: number): { columns: number; cellWidth: number } {
+export function grid(count: number, aspect: number): { columns: number; cellWidth: number } {
   const columns = Math.min(count, Math.max(1, Math.round(Math.sqrt(count / aspect))));
   const rows = Math.ceil(count / columns);
   return { columns, cellWidth: Math.round(Math.min(SHEET / columns, (SHEET / rows) * aspect, 1000)) };
@@ -20,6 +21,21 @@ function grid(count: number, aspect: number): { columns: number; cellWidth: numb
 const spread = (from: number, to: number, count: number): number[] => Array.from({ length: count }, (_, i) => from + ((to - from) * (i + 0.5)) / count);
 
 const listed = (times: readonly number[], numbers: readonly string[]): string => `\n${numbers.map((line, i) => `${times[i]!.toFixed(2)} s: ${line}.`).join('\n')}`;
+
+/** The last picture before each of these clips and its first one, beside each other. */
+async function cutsSheet(clipIds: readonly string[], signal: AbortSignal): Promise<Answer> {
+  const seq = getSequence();
+  const pairs = clipIds.flatMap((clipId) => {
+    const [pair] = pairsOf(seq, { kind: 'cut', clipId, where: 'start', side: 'both' });
+    if (!pair) throw new ApiFailure('not_found', `There is no clip "${clipId}" on the open sequence.`, undefined, 404);
+    return pair[0].frame < 0 ? [] : [pair];
+  });
+  if (!pairs.length) throw new ApiFailure('invalid', 'The video begins with this clip, so there is no cut before it.', 'Give clips that follow another one.', 422);
+  const { columns, cellWidth } = grid(pairs.length, (2 * seq.width) / seq.height);
+  const picture = await contactSheet({ project: bare(getProject(), pairs), sequenceId: seq.id, mediaUrl, frames: pairs.flat().map((shot) => shot.frame), columns: columns * 2, cellWidth: Math.round(cellWidth / 2), signal });
+  const names = pairs.map(([, { frame, clip }]) => `into "${short(clip!.name, 32)}" at ${(frame / exactFps(seq.fps)).toFixed(2)} s`);
+  return { text: `Two pictures for each cut, the last before it and the first after it, without its transition: ${names.join(', ')}. Left to right, top to bottom.`, pictures: [picture], clipIds: [...clipIds] };
+}
 
 export const lookingTools = [
   tool({
@@ -33,14 +49,17 @@ export const lookingTools = [
       from: z.number().min(0).optional(),
       to: z.number().min(0).optional(),
       count: z.number().int().min(1).max(24).optional().describe('How many frames between from and to. Left out: 9, or 3 for a clip.'),
+      cuts: z.array(id).min(1).max(12).optional().describe('Clip ids instead of times: shows the last picture before and the first picture of each of these clips side by side, to judge where a cut sits before and after trimming.'),
       numbers: z.boolean().default(false).describe('Also what every frame measures. On the timeline titles and captions count too, so give moments without them.'),
     }),
-    title({ assetId, clipId, at }) {
+    title({ assetId, clipId, at, cuts }) {
+      if (cuts) return cuts.length === 1 ? 'Looking at a cut' : `Looking at ${cuts.length} cuts`;
       if (assetId) return `Looking at "${short(getProject().assets[assetId]?.name ?? 'a file', 32)}"`;
       if (clipId) return 'Looking at a clip';
       return at?.length === 1 ? `Looking at ${at[0]!.toFixed(1)} s` : 'Looking at the video';
     },
-    async run({ assetId, clipId, at, from, to, count = clipId ? 3 : 9, numbers }, { signal }) {
+    async run({ assetId, clipId, at, from, to, count = clipId ? 3 : 9, cuts, numbers }, { signal }) {
+      if (cuts) return cutsSheet(cuts, signal);
       const project = getProject();
       if (assetId) {
         const asset = project.assets[assetId];

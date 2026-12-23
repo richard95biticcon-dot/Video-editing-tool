@@ -1,6 +1,7 @@
 /** The two studios' working documents: what is being sold, the angles, hooks and scripts, and the clip candidates. */
 import { z } from 'zod';
 import { CAPTION_PRESETS } from '../captions';
+import { isSpokenInShot } from '../filmed';
 import { snapToSentences } from '../transcripts';
 import type { AdHook, AdScript, ScriptBeat } from '../types';
 import { command, CommandError, type CommandContext } from './define';
@@ -77,15 +78,22 @@ const total = (s: AdScript) => Math.round(s.beats.reduce((n, b) => n + b.seconds
  * What was recorded for a hook or beat before a change. New words need a new voice, unless the line was filmed: then the shot
  * says the old words either way. A new shot takes the voice of the old one with it.
  */
-const keepRecording = (idea: AdHook | ScriptBeat, v: { assetId?: string | null | undefined; sourceOut?: number | null | undefined; voAssetId?: string | null | undefined }, newWords: boolean) => {
-  const filmed = idea.voAssetId !== null && idea.voAssetId === idea.assetId;
+const keepRecording = (idea: AdHook | ScriptBeat, v: { assetId?: string | null | undefined; sourceOut?: number | null | undefined; sourceNext?: number | null | undefined; voAssetId?: string | null | undefined; voPart?: object | null | undefined }, newWords: boolean) => {
+  const filmed = isSpokenInShot(idea);
   const newShot = v.assetId !== undefined && v.assetId !== idea.assetId;
   if (v.voAssetId === undefined && (filmed ? newShot : newWords)) idea.voAssetId = null;
   if (newShot && v.sourceOut === undefined) delete idea.sourceOut;
+  if ((newShot || v.sourceOut !== undefined) && v.sourceNext === undefined) delete idea.sourceNext;
+  if (v.voAssetId !== undefined && v.voPart === undefined) delete idea.voPart;
 };
 
 const FILMED = 'When the line is spoken in the shot itself, give the same file as assetId and voAssetId: the shot then keeps its sound, gets captions, and is shown from sourceIn until sourceOut.';
-const sourceOut = z.number().min(0).nullable().optional().describe('Where the line ends in a shot in which it is spoken, in seconds of the file.');
+const recorded = {
+  sourceOut: z.number().min(0).nullable().optional().describe('Where the line ends in a shot in which it is spoken, in seconds of the file.'),
+  sourceNext: z.number().min(0).nullable().optional().describe('Where the next words begin in that shot, when they follow soon. The shot ends before them.'),
+  voAssetId: z.string().nullable().optional(),
+  voPart: z.object({ assetId: z.string(), start: z.number().min(0), end: z.number().min(0) }).refine((p) => p.end > p.start, 'the end must be after the start').nullable().optional().describe('The part of the voice recording that says this line, in seconds, when the recording holds more. Its assetId is that of voAssetId.'),
+};
 
 /** Assigns only the given fields. */
 const merge = (target: object, fields: Record<string, unknown>) => {
@@ -157,7 +165,7 @@ export const studioCommands = [
   command({
     name: 'set_hook', title: 'Edit hook', group: 'ads',
     description: `Changes a hook, picks it for the variants, or gives it its own opening shot and voice take. ${FILMED}`,
-    input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), sourceOut, voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional(), angleId: z.string().nullable().optional(), patternId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
+    input: z.object({ hookId: z.string(), assetId: z.string().nullable().optional(), sourceIn: z.number().min(0).optional(), ...recorded, jobId: z.string().nullable().optional(), angleId: z.string().nullable().optional(), patternId: z.string().nullable().optional(), verbal: text(600).optional(), onScreen: text(200).optional(), visual: text(1000).optional(), shotId: z.string().nullable().optional(), score: z.number().min(0).max(100).nullable().optional(), scoreNote: text(600).optional(), picked: z.boolean().optional() }),
     run(ctx, { hookId, ...v }) {
       const hook = ctx.project.ad.hooks.find((h) => h.id === hookId);
       if (!hook) throw new CommandError(`No hook "${hookId}".`, `Hooks: ${ctx.project.ad.hooks.map((h) => h.id).join(', ') || 'none yet; use add_hooks'}.`);
@@ -213,7 +221,7 @@ export const studioCommands = [
   command({
     name: 'set_beat', title: 'Edit beat', group: 'ads',
     description: `Changes one beat of a script: its line, on-screen text, picture, length, or the media chosen for it. ${FILMED}`,
-    input: z.object(beatFields).partial().extend({ scriptId: z.string(), beatId: z.string(), sourceOut, voAssetId: z.string().nullable().optional(), jobId: z.string().nullable().optional() }),
+    input: z.object(beatFields).partial().extend({ scriptId: z.string(), beatId: z.string(), ...recorded, jobId: z.string().nullable().optional() }),
     run(ctx, { scriptId, beatId, ...v }) {
       const s = script(ctx, scriptId);
       const b = scriptBeat(s, beatId);

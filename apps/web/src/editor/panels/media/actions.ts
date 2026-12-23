@@ -1,5 +1,5 @@
 /** What the menus, buttons and keys of the library do. Ids can be files and folders mixed. */
-import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole, type ImportResult, type LabelColor, type SavedSearch } from '@cutroom/core';
+import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole, type Episode, type Feed, type ImportResult, type LabelColor, type MediaRights, type SavedSearch } from '@cutroom/core';
 import { create } from 'zustand';
 import { ensureTranscripts, measure, removeBackground } from '../../../ai/actions';
 import { makeAndWait } from '../../../ai/generate';
@@ -11,6 +11,7 @@ import { currentFrame, seek } from '../../../state/transport';
 import { importFiles, pickFiles, whenUsable } from '../../../state/uploads';
 import { openGenerate, openLeft, showInLibrary } from '../../../state/view';
 import { addToTimeline, targets } from '../../actions';
+import { linkOf } from './links';
 import { askedFor, filesInside, searchName, usesOf, type Use } from './listing';
 import { setMedia, useMedia } from './store';
 
@@ -206,7 +207,7 @@ function swapEverywhere(lost: Asset, freshId: string): void {
 // ---------------------------------------------------------------------------------------------------------------------
 // Links and paths
 
-export const isLink = (line: string): boolean => /^https?:\/\/\S+$/i.test(line);
+export const isLink = (line: string): boolean => linkOf(line) !== null;
 
 /** Media the server has just made, put into the open folder. */
 export function takeIn({ assets, bins }: Pick<ImportResult, 'assets' | 'bins'>, binId: string | null): void {
@@ -216,28 +217,58 @@ export function takeIn({ assets, bins }: Pick<ImportResult, 'assets' | 'bins'>, 
   if (outside.length) run('set_asset', { assetIds: outside, binId });
 }
 
-/** Adds files from web addresses and from places on this computer, one per line. Returns the lines that did not work, with the reason. */
-export async function addLines(lines: readonly string[], binId: string | null): Promise<{ line: string; reason: string }[]> {
+export interface Added {
+  assetIds: string[];
+  /** What did not work, with the reason. Episodes also have their address here, because two of them can have the same name. */
+  failed: { line: string; reason: string; url?: string | undefined }[];
+  /** Podcasts among them. Somebody has to choose from their episodes first. */
+  feeds: Feed[];
+}
+
+/** Says what could not be added when there is no window, or none any more, that would say it. */
+export function tellFailed([first, ...more]: Added['failed']): void {
+  if (!first) return;
+  const name = first.line.length > 60 ? `${first.line.slice(0, 59)}…` : first.line;
+  toast(more.length ? `${more.length + 1} files could not be added.` : 'One file could not be added.', { tone: 'error', detail: `${name}: ${first.reason}` });
+}
+
+async function addAll(wanted: { line: string; load: (projectId: string) => Promise<ImportResult>; rights?: MediaRights }[], binId: string | null): Promise<Added> {
   const projectId = getProject().id;
-  const failed: { line: string; reason: string }[] = [];
-  for (const line of lines) {
+  const done: Added = { assetIds: [], failed: [], feeds: [] };
+  for (const { line, load, rights } of wanted) {
     try {
-      const { assets, bins, skipped } = await (isLink(line) ? api.importUrl(projectId, { url: line, binId }) : api.linkPath(projectId, line));
-      if (getProject().id !== projectId) return failed;
-      takeIn({ assets, bins }, binId);
-      if (!assets.length || skipped.length) failed.push(...(skipped.length ? skipped.map((s) => ({ line: s.name, reason: s.reason })) : [{ line, reason: 'Nothing usable was found there.' }]));
+      const { assets, bins, skipped, feed } = await load(projectId);
+      if (getProject().id !== projectId) return done;
+      if (feed) {
+        done.feeds.push(feed);
+        continue;
+      }
+      takeIn({ assets: rights ? assets.map((a) => ({ ...a, rights })) : assets, bins }, binId);
+      done.assetIds.push(...assets.map((a) => a.id));
+      if (!assets.length || skipped.length) done.failed.push(...(skipped.length ? skipped.map((s) => ({ line: s.name, reason: s.reason, url: rights?.url })) : [{ line, reason: 'Nothing usable was found there.', url: rights?.url }]));
     } catch (error) {
       if (!(error instanceof ApiFailure)) throw error;
-      failed.push({ line, reason: [error.message, error.hint].filter(Boolean).join(' ') });
+      done.failed.push({ line, reason: [error.message, error.hint].filter(Boolean).join(' '), url: rights?.url });
     }
   }
-  return failed;
+  return done;
 }
+
+/** Adds files from web addresses and from places on this computer, one per line. */
+export const addLines = (lines: readonly string[], binId: string | null): Promise<Added> =>
+  addAll(lines.map((line) => {
+    const url = linkOf(line);
+    return { line, load: (projectId) => (url ? api.importUrl(projectId, { url, binId }) : api.linkPath(projectId, line)) };
+  }), binId);
+
+/** Downloads episodes of a podcast, with a note of where they are from. */
+export const addEpisodes = ({ title: source }: Feed, episodes: readonly Episode[], binId: string | null): Promise<Added> =>
+  addAll(episodes.map(({ title, url }) => ({ line: title, rights: { source, url }, load: (projectId) => api.importUrl(projectId, { url, binId, name: title.replace(/[\\/]+/g, ' ') }) })), binId);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Measuring and AI
 
-const FOUND: Record<Exclude<AnalysisKind, 'loudness'>, { title: (a: Asset) => string; detail: string }> = {
+const FOUND: Record<Exclude<AnalysisKind, 'loudness' | 'repeats' | 'voice'>, { title: (a: Asset) => string; detail: string }> = {
   silence: { title: (a) => `${plural(a.silences?.length ?? 0, 'pause')} found in "${a.name}".`, detail: 'They are marked in the source viewer. "Tighten speech" cuts them out of the timeline.' },
   scenes: { title: (a) => `${plural((a.scenes?.length ?? 0) + 1, 'shot')} found in "${a.name}".`, detail: 'The cuts are marked in the source viewer, and the file can be added shot by shot.' },
   beats: { title: (a) => (a.beats?.length ? `${a.bpm ? `${Math.round(a.bpm)} beats a minute` : plural(a.beats.length, 'beat')} in "${a.name}".` : `No steady beat found in "${a.name}".`), detail: 'Cuts can snap to these beats in the Cuts panel.' },

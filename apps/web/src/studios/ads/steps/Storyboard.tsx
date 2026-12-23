@@ -12,8 +12,10 @@ import { beatTimes, totalSeconds } from '../craft/timing';
 import { findPictures, makePictures, makeVoices, openCards, silentCards, writeNewScript } from '../flow';
 import { cardOfBeat, cardOfHook, useWaiting, type Card } from '../media/card';
 import { filmCards } from '../media/film';
+import { useRecorded } from '../media/recorded';
 import { MOODS, musicRequest, type Mood } from '../media/requests';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
+import { FindTakes } from '../media/TakeList';
 import { AdVoice, PlayAsset, VoiceTake } from '../media/VoiceTake';
 import { TONES } from '../parts/BeatBar';
 import { goTo, openScript, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen } from '../state';
@@ -55,6 +57,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const [tab, setTab] = useState<'picture' | 'voice'>('picture');
   useApp((s) => s.jobs);
   const missing = openCards(ad, script).length;
+  const takes = useRecorded();
   const painter = useModel('text-to-image', null);
   const show = (c: Card) => {
     setOpen({ cardId: c.id });
@@ -68,14 +71,15 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
           <ScriptTabs script={script} />
           {finding && <span className={css.finding}><Spinner size={12} />{finding.label}<button type="button" onClick={finding.stop}><Square size={9} fill="currentColor" />Stop</button></span>}
           <Tip label="Shows you the lines one by one and records you, or your screen. Every take you keep goes onto its card"><Button size="sm" disabled={!toFilm.length} icon={<Video size={13} />} onClick={() => void filmCards(toFilm)}>Film the script</Button></Tip>
+          <FindTakes />
           <Tip label={missing ? 'Gives every open card the shot or product picture that suits it' : 'Every card has a picture, or one is on its way'}><Button size="sm" disabled={!missing || !!finding} icon={<Film size={13} />} onClick={() => look('library')}>From my footage</Button></Tip>
           {claude && <Tip label="Claude reads the names, tags and words of your footage and chooses"><Button size="sm" variant="aiSoft" disabled={!missing || !!finding} icon={<Sparkles size={13} />} onClick={() => look('claude')}>Let Claude choose</Button></Tip>}
           {painter && <Tip label="One picture for every open card, for one price"><Button size="sm" variant="aiSoft" disabled={!missing} icon={<ImagePlus size={13} />} onClick={() => void makePictures()}>{missing ? `Make ${plural(missing, 'picture')}` : 'Make pictures'}</Button></Tip>}
         </header>
         <Sound ad={ad} script={script} seconds={totalSeconds(times)} />
         <div className={css.board}>
-          {hookCards.length > 0 && <Shelf title="Hooks in the test" about="Each opens one of the ads." cards={hookCards} open={card} playing={front && playing === script.beats[0]?.id ? front.id : null} onOpen={show} />}
-          <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'} cards={inEvery} open={card} playing={playing} onOpen={show} />
+          {hookCards.length > 0 && <Shelf title="Hooks in the test" about="Each opens one of the ads." cards={hookCards} open={card} playing={front && playing === script.beats[0]?.id ? front.id : null} takes={takes} onOpen={show} />}
+          <Shelf title={hookCards.length ? 'Then, in every ad' : 'The ad'} about={hookCards.length ? 'Made once, used behind every hook.' : 'Pick hooks for a test, and they take the first place in turn.'} cards={inEvery} open={card} playing={playing} takes={takes} onOpen={show} />
         </div>
       </section>
       <aside className={css.panel}>
@@ -89,18 +93,23 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   );
 }
 
-function Shelf({ title, about, cards, open, playing, onOpen }: { title: string; about: string; cards: Card[]; open: Card; playing: string | null; onOpen: (card: Card) => void }) {
+type Takes = ReturnType<typeof useRecorded>;
+
+function Shelf({ title, about, cards, open, playing, takes, onOpen }: { title: string; about: string; cards: Card[]; open: Card; playing: string | null; takes: Takes; onOpen: (card: Card) => void }) {
   return (
     <section className={css.shelf}>
       <h2>{title}<small>{about}</small></h2>
-      <ul>{cards.map((c) => <StoryCard key={c.id} card={c} open={c.id === open.id} playing={c.id === playing} onOpen={() => onOpen(c)} />)}</ul>
+      <ul>{cards.map((c) => <StoryCard key={c.id} card={c} open={c.id === open.id} playing={c.id === playing} takes={takes.get(c.id)?.length ?? 0} onOpen={() => onOpen(c)} />)}</ul>
     </section>
   );
 }
 
-function StoryCard({ card, open, playing, onOpen }: { card: Card; open: boolean; playing: boolean; onOpen: () => void }) {
+function StoryCard({ card, open, playing, takes, onOpen }: { card: Card; open: boolean; playing: boolean; takes: number; onOpen: () => void }) {
   const asset = useProject((p) => (card.assetId ? p.assets[card.assetId] : undefined));
   const waiting = useWaiting(card);
+  const filmed = (card.source ?? 'footage') === 'footage';
+  const state = asset ? (takes > 1 && filmed ? plural(takes, 'take') : card.source ? SOURCE_NAMES[card.source] : '')
+    : card.source === 'text' ? 'Text card' : takes && !card.voAssetId ? `${plural(takes, 'take')} found` : 'Shot needed';
   return (
     <li className={css.card} data-open={open || undefined} data-playing={playing || undefined} data-tone={TONES[card.role]}>
       <button type="button" onClick={onOpen} aria-label={`${card.name}: ${card.vo || card.visual}`}>
@@ -109,7 +118,7 @@ function StoryCard({ card, open, playing, onOpen }: { card: Card; open: boolean;
           {card.overlay && asset && <em>{card.overlay}</em>}
           {card.voAssetId && <i aria-label="Has a voice"><Mic size={11} /></i>}
         </span>
-        <span className={css.name}><b>{card.name}</b><small>{asset && card.source ? SOURCE_NAMES[card.source] : asset ? '' : card.source === 'text' ? 'Text card' : 'Shot needed'}</small></span>
+        <span className={css.name}><b>{card.name}</b><small>{state}</small></span>
         <span className={css.words}>{card.vo || 'No spoken line'}</span>
       </button>
       {waiting && <Trouble card={card} small />}

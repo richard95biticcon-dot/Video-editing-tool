@@ -6,6 +6,7 @@ import { awaitTranscripts, ensureFaces } from '../../ai/actions';
 import { makeMany, type MakeRequest } from '../../ai/generate';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
+import { perProject } from '../../state/perProject';
 import { fetchTranscript, getProject, run, useProjectStore, type RunOptions } from '../../state/project';
 import { fitAngles, premiseFor, proofFor, type AngleFit } from './craft/angles';
 import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraft } from './craft/hooks';
@@ -165,6 +166,7 @@ export interface Proposals {
 }
 /** Variations wait here until somebody takes them. They are not part of the project. */
 export const useProposals = create<Record<string, Proposals>>(() => ({}));
+perProject(useProposals);
 const propose = (hookId: string, change: (now: Proposals) => Proposals) => useProposals.setState((s) => ({ [hookId]: change(s[hookId] ?? { title: '', drafts: [] }) }));
 
 /** Takes one hook further, in one of five directions or the way the person asks. */
@@ -255,6 +257,7 @@ export interface Versions {
 }
 /** Other versions of a beat wait here until one is taken. */
 export const useVersions = create<Record<string, Versions>>(() => ({}));
+perProject(useVersions);
 
 export async function rewriteBeat(script: AdScript, beat: ScriptBeat, title: string, wish: string, by: By = bestWriter()): Promise<void> {
   const ad = getAd();

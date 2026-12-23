@@ -430,7 +430,11 @@ export async function withWhole<T>(path: string, signal: AbortSignal, readable: 
   const folder = psd?.layers.length && !(psd.whole && (await readable())) ? await mkdtemp(join(tmpdir(), 'cutroom-design-')) : null;
   try {
     const drawing = folder && join(folder, 'whole.png');
-    const drawn = drawing && (await writeWhole(psd!, drawing, signal).then(() => true, () => signal.throwIfAborted()));
+    const drawn = drawing && (await writeWhole(psd!, drawing, signal).then(() => true, (error: unknown) => {
+      signal.throwIfAborted();
+      // There is no other way to a picture of the large kind.
+      if (psd!.large) throw error;
+    }));
     return await work(drawn ? drawing : path);
   } finally {
     await psd?.close();

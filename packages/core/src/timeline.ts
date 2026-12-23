@@ -160,9 +160,15 @@ export function sliceRamp(ramp: SpeedPoint[], from: number, to: number): SpeedPo
 
 export const clampSpeed = (speed: number): number => (speed === 0 ? 0 : Math.min(20, Math.max(MIN_SPEED, speed)));
 
-/** How far a clip can be extended at each end before it runs out of media, in frames. Stills and titles are unlimited. */
+/** Seconds a clip can take from a file. One that goes round never runs out. */
+export const secondsIn = (asset: Pick<Asset, 'duration' | 'loops'>): number => (asset.loops ? Infinity : asset.duration);
+
+/** Where in the file itself that is. One that goes round is back at its beginning after each round. */
+export const momentIn = (asset: Pick<Asset, 'duration' | 'loops'>, seconds: number): number => (asset.loops && asset.duration > 0 ? seconds % asset.duration : seconds);
+
+/** How far a clip can be extended at each end before it runs out of media, in frames. Stills, titles and what goes round are unlimited. */
 export function handles(clip: Clip, asset: Asset | undefined, fps: number): { head: number; tail: number } {
-  if (!asset || asset.kind === 'image' || !asset.duration || (clip.kind !== 'video' && clip.kind !== 'audio')) return { head: Infinity, tail: Infinity };
+  if (!asset || asset.kind === 'image' || asset.loops || !asset.duration || (clip.kind !== 'video' && clip.kind !== 'audio')) return { head: Infinity, tail: Infinity };
   const rate = exactFps(fps);
   const startSpeed = clip.ramp?.length ? speedAt(clip.ramp, 0) : clip.speed;
   const endSpeed = clip.ramp?.length ? speedAt(clip.ramp, 1) : clip.speed;
