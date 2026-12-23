@@ -192,7 +192,7 @@ function WebCard({ os, standalone }: { os: OperatingSystem; standalone: boolean 
         {worker.supported ? (
           <ul className="grid gap-2.5">
             {worker.offlineReady ? (
-              <Fact icon={WifiOff}>Offline reading is on: lessons you open stay available on this device without a connection.</Fact>
+              <Fact icon={CircleCheck}>Offline reading is on: lessons you open stay available on this device without a connection.</Fact>
             ) : (
               <Fact icon={WifiOff}>Offline reading is being set up. It is ready the next time you open {BRAND.name}.</Fact>
             )}

@@ -26,6 +26,7 @@ const field = (name) => {
 };
 const productName = field('name');
 const legalName = field('legalName');
+const supportEmail = field('supportEmail');
 const slug = productName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // The same overrides the unpackaged app understands (src/main/paths.ts), for packaging builds made elsewhere.
@@ -41,6 +42,8 @@ export default {
   appId,
   productName,
   copyright: `Copyright © ${new Date().getFullYear()} ${legalName}`,
+  // Publisher details for the installers (the .deb needs a maintainer with an address).
+  extraMetadata: { author: { name: legalName, email: supportEmail } },
   artifactName: `${slug}-\${version}-\${os}-\${arch}.\${ext}`,
   directories: { output: 'release', buildResources: 'resources' },
   // Only the compiled shell goes into app.asar. No dependencies are needed at run time: everything is bundled.
@@ -81,7 +84,7 @@ export default {
     category: 'Education',
     executableName: slug,
     synopsis: 'Membership community and learning platform for marketers',
-    maintainer: legalName,
+    maintainer: `${legalName} <${supportEmail}>`,
   },
   // Fuses: switch off the ways a packaged Electron app can be made to run other code.
   electronFuses: {

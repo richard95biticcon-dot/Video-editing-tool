@@ -33,7 +33,9 @@ export function Composer({ onSend, draftKey, placeholder = 'Write a message' }: 
     element.style.height = `${Math.min(element.scrollHeight, MAX_HEIGHT_PX)}px`;
   }, [text]);
 
+  const latest = useRef(text);
   const update = (value: string) => {
+    latest.current = value;
     setText(value);
     if (value === '') drafts.delete(draftKey);
     else drafts.set(draftKey, value);
@@ -45,12 +47,15 @@ export function Composer({ onSend, draftKey, placeholder = 'Write a message' }: 
 
   const submit = async () => {
     if (!canSend) return;
+    const sent = body;
     setSending(true);
+    // The box empties at once, so the member can keep typing while the message is on its way.
+    update('');
     try {
-      await onSend(body);
-      update('');
+      await onSend(sent);
     } catch {
-      // The caller has already told the member what went wrong; the draft stays for another try.
+      // The caller has already said what went wrong. Put the text back for another try, unless something new was typed.
+      if (latest.current === '') update(sent);
     } finally {
       setSending(false);
       area.current?.focus();

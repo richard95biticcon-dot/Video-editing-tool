@@ -198,8 +198,6 @@ export const NOTIFICATION_TYPE_INFO: Record<NotificationType, NotificationTypeIn
   announcement: { label: 'Announcements', description: 'News from the team. Always on.', mutable: false },
 };
 
-export const MUTABLE_NOTIFICATION_TYPES: NotificationType[] = NOTIFICATION_TYPES.filter((type) => NOTIFICATION_TYPE_INFO[type].mutable);
-
 export interface Notification {
   id: string;
   type: NotificationType;

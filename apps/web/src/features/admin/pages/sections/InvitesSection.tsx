@@ -254,7 +254,8 @@ export default function InvitesSection() {
       header: 'Code',
       cell: (code) => (
         <span className="flex min-h-11 items-center">
-          <span className="min-w-0 font-mono text-[0.8125rem] font-semibold break-all text-fg">{code.code}</span>
+          {/* Wide enough for a generated code on one line; longer ones wrap at their dashes. */}
+          <span className="min-w-[8.5rem] font-mono text-[0.8125rem] font-semibold [overflow-wrap:anywhere] text-fg">{code.code}</span>
         </span>
       ),
     },

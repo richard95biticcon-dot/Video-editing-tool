@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { type InfiniteData, type QueryClient, type UseQueryResult, useQuery, useQueryClient } from '@tanstack/react-query';
+import { type InfiniteData, type QueryClient, type UseQueryResult, useQuery } from '@tanstack/react-query';
 import type { Page } from '@guild/shared';
 import type {
   BlockedMember,
@@ -112,13 +112,4 @@ export function useDebounced<T>(value: T, delayMs: number): T {
     return () => clearTimeout(timer);
   }, [value, delayMs]);
   return debounced;
-}
-
-/** Invalidate every list that shows conversations (the inbox and the badge). */
-export function useInvalidateConversations(): () => void {
-  const client = useQueryClient();
-  return () => {
-    void client.invalidateQueries({ queryKey: messagingKeys.conversations });
-    void client.invalidateQueries({ queryKey: messagingKeys.unread });
-  };
 }

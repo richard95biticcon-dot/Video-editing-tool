@@ -32,7 +32,9 @@ export function DataTable<T>({ label, columns, rows, rowKey, minWidth = 44, clas
       role="region"
       aria-label={label}
       tabIndex={0}
-      className={cn('overflow-x-auto rounded-xl border border-line bg-surface shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
+      // `relative` makes this the containing block of visually hidden text inside the table (sr-only is
+      // absolutely positioned); without it such text in a far column would widen the page itself.
+      className={cn('relative overflow-x-auto rounded-xl border border-line bg-surface shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', className)}
     >
       <table className="w-full border-separate border-spacing-0 text-sm" style={{ minWidth: `${minWidth}rem` }}>
         <caption className="sr-only">{label}</caption>

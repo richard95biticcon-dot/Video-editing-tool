@@ -103,7 +103,8 @@ try {
   const heading = page.getByRole('heading', { level: 1 });
   await heading.waitFor();
   const title = (await heading.innerText()).trim();
-  await page.waitForLoadState('networkidle');
+  // (Not "network idle": the realtime stream keeps a connection open for as long as the member is signed in.)
+  await page.waitForFunction(async () => (await (await caches.open('guild-api-v1')).keys()).some((request) => request.url.includes('/api/learning/')));
   await shot('1-lesson-online');
 
   await context.setOffline(true);
