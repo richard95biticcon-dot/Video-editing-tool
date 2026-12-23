@@ -296,7 +296,8 @@ describe('checkout and the customer portal', () => {
 
     const confirmed = await ada.post<Membership>('/api/billing/checkout/confirm', { sessionId: 'cs_test_ada12345' });
     expect(confirmed.data).toMatchObject({ tier: 'elite', source: 'subscription', subscription: { tier: 'elite', interval: 'month', status: 'active' } });
-    expect(ada.fresh()).toMatchObject({ tier: 'elite', aiCredits: 3000 });
+    // Billing moves the plan and leaves the AI credits to the AI module (it hears `tier.changed`).
+    expect(ada.fresh()).toMatchObject({ tier: 'elite', aiCredits: 5 });
   });
 });
 
@@ -365,7 +366,7 @@ describe('subscription lifecycle', () => {
     });
     const first = await deliver(completed);
     expect(first.data).toEqual({ received: true, duplicate: false });
-    expect(ada.fresh()).toMatchObject({ tier: 'pro', aiCredits: 600 });
+    expect(ada.fresh()).toMatchObject({ tier: 'pro', aiCredits: 10 });
     expect(changes).toEqual([{ userId: ada.id, from: 'free', to: 'pro', source: 'billing' }]);
     expect((await inbox.next('billing.updated')).type).toBe('billing.updated');
 
@@ -827,7 +828,7 @@ describe('codes', () => {
     const endsAt = Date.parse(redeemed.data.granted.endsAt ?? '');
     expect(Math.round((endsAt - Date.now()) / (DAY * 1000))).toBe(30);
     expect(redeemed.data.membership).toMatchObject({ tier: 'pro', source: 'code', tierAfterEnd: 'free', endsAt: redeemed.data.granted.endsAt });
-    expect(ada.fresh()).toMatchObject({ tier: 'pro', aiCredits: 600 });
+    expect(ada.fresh()).toMatchObject({ tier: 'pro', aiCredits: 3 });
     expect(changes).toEqual([{ userId: ada.id, from: 'free', to: 'pro', source: 'billing' }]);
 
     const again = await ada.post('/api/billing/redeem', { code: 'PRO-30' });
@@ -921,7 +922,7 @@ describe('codes', () => {
     const vip = await join('c@example.com', 'VIP-ELITE');
     expect(vip.status).toBe(201);
     const member = t.ctx.users.getByEmail('c@example.com');
-    expect(member).toMatchObject({ tier: 'elite', aiCredits: 3000 });
+    expect(member).toMatchObject({ tier: 'elite' });
     const membership = (await t.client({ Authorization: `Bearer ${vip.data.token}` }).get<Membership>('/api/billing/membership')).data;
     expect(membership).toMatchObject({ tier: 'elite', source: 'code', tierAfterEnd: 'free' });
 
@@ -948,7 +949,7 @@ describe('codes', () => {
     }
     // One invitation, one new member, and they are told about the plan the code gave them straight away.
     expect(t.ctx.users.count()).toBe(2);
-    expect(joined[0]?.data.user).toMatchObject({ tier: 'pro', aiCredits: 600 });
+    expect(joined[0]?.data.user).toMatchObject({ tier: 'pro' });
     expect((await admin.get<Page<InviteCode>>('/api/billing/codes')).data.items).toMatchObject([{ id: code.id, uses: 1, status: 'used_up' }]);
     expect(t.ctx.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM billing_code_holds')?.n).toBe(0);
   });

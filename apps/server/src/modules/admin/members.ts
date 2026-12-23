@@ -1,4 +1,4 @@
-import { type Page, ROLES, TIERS, planFor, tierRank } from '@guild/shared';
+import { type Page, ROLES, TIERS, planFor } from '@guild/shared';
 import {
   type AdminMember,
   type AdminMemberDetail,
@@ -184,20 +184,12 @@ export function registerMemberRoutes(app: App, ctx: Ctx, tools: AdminTools): voi
     const { tier } = await parseBody(c, ChangeTierSchema);
     if (member.tier === tier) return ok(c, toAdminMember(member));
 
-    // Moving up tops the AI credits up to the new plan's allowance; moving down leaves the balance alone.
-    const aiCredits = tierRank(tier) > tierRank(member.tier) ? Math.max(member.aiCredits, planFor(tier).monthlyAiCredits) : undefined;
-    const updated = users.setTier(member.id, tier, { source: 'admin', aiCredits });
-    if (updated.aiCredits !== member.aiCredits) {
-      ctx.bus.emit('credits.adjusted', {
-        userId: member.id,
-        delta: updated.aiCredits - member.aiCredits,
-        balance: updated.aiCredits,
-        reason: 'plan_change',
-        note: `Plan changed to ${planFor(tier).name}: topped up to ${planFor(tier).monthlyAiCredits.toLocaleString('en-US')}`,
-      });
-    }
+    // AI credits are not written here: the AI module decides what a plan change is worth when it hears
+    // `tier.changed`, and records it in the member's ledger.
+    users.setTier(member.id, tier, { source: 'admin' });
     tools.audit(me, 'member_tier_changed', 'user', member.id, `Changed the plan of ${tools.label(member)} from ${planFor(member.tier).name} to ${planFor(tier).name}`);
-    return ok(c, toAdminMember(updated));
+    // Read again: subscribers of `tier.changed` (billing's grant, the AI credits) have run by now.
+    return ok(c, toAdminMember(requireMember(member.id)));
   });
 
   app.patch('/api/admin/members/:id/credits', adminOnly, async (c) => {

@@ -162,11 +162,34 @@ describe('the modules working together', () => {
     expect((await notificationsOf(ada)).find((item) => item.type === 'tier')).toMatchObject({ link: '/settings/billing' });
 
     // An admin moving the plan and correcting the balance is recorded the same way, and billing keeps the plan.
-    expect((await admin.patch(`/api/admin/members/${ada.id}/tier`, { tier: 'elite' })).status).toBe(200);
+    const moved = await admin.patch<{ tier: string; aiCredits: number }>(`/api/admin/members/${ada.id}/tier`, { tier: 'elite' });
+    // The answer carries the balance the AI module settled on, not one the admin module guessed.
+    expect(moved.data).toMatchObject({ tier: 'elite', aiCredits: 3000 });
     expect((await admin.patch(`/api/admin/members/${ada.id}/credits`, { aiCredits: 100 })).status).toBe(200);
     await t.settled();
     expect(ada.fresh()).toMatchObject({ tier: 'elite', aiCredits: 100 });
     expect((await ada.get<{ tier: string; source: string }>('/api/billing/membership')).data).toMatchObject({ tier: 'elite', source: 'grant' });
+
+    // A plan adds the part of its allowance the month has not given yet, whoever changes it: a member who
+    // spent most of the free credits and is moved to Pro is told the true balance in the same answer.
+    const cy = await t.signUp({ aiCredits: 3 });
+    const cyMoved = await admin.patch<{ tier: string; aiCredits: number }>(`/api/admin/members/${cy.id}/tier`, { tier: 'pro' });
+    expect(cyMoved.data).toMatchObject({ tier: 'pro', aiCredits: 578 });
+    expect(cy.fresh().aiCredits).toBe(578);
+    // Down and up again adds nothing.
+    await admin.patch(`/api/admin/members/${cy.id}/tier`, { tier: 'free' });
+    await admin.patch(`/api/admin/members/${cy.id}/tier`, { tier: 'pro' });
+    expect(cy.fresh().aiCredits).toBe(578);
+
+    // Signing up with a Pro code: the very first answer shows the plan and the credits that came with it.
+    const proCode = (await admin.post<{ code: string }>('/api/billing/codes', { tier: 'pro', maxUses: 1 })).data.code;
+    const joined = await t.anon.post<{ user: { tier: string; aiCredits: number } }>('/api/auth/register', {
+      email: 'dee@example.com',
+      password: 'correct-horse-battery-staple',
+      name: 'Dee Code',
+      inviteCode: proCode,
+    });
+    expect(joined.data.user).toMatchObject({ tier: 'pro', aiCredits: 600 });
     const later = (await ada.get<Page<CreditLedgerEntry>>('/api/ai/credits/ledger')).data.items;
     expect(later.map((entry) => [entry.kind, entry.delta, entry.balanceAfter])).toEqual([
       ['admin_grant', -2900, 100],

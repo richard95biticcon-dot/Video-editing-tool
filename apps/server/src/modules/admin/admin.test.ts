@@ -344,12 +344,13 @@ describe('members', () => {
     expect((await boss.patch('/api/admin/members/missing/role', { role: 'member' })).status).toBe(404);
 
     const upgraded = await boss.patch<AdminMember>(`/api/admin/members/${ada.id}/tier`, { tier: 'elite' });
-    expect(upgraded.data).toMatchObject({ tier: 'elite', aiCredits: 3000 });
+    // The plan moves here; what it adds to the AI credits is the AI module's decision (it hears `tier.changed`).
+    expect(upgraded.data).toMatchObject({ tier: 'elite', aiCredits: 7 });
     expect(tierChanges).toEqual([{ userId: ada.id, from: 'free', to: 'elite', source: 'admin' }]);
     // Asking for the plan the member already has changes nothing and is not logged again.
     await boss.patch(`/api/admin/members/${ada.id}/tier`, { tier: 'elite' });
     const downgraded = await boss.patch<AdminMember>(`/api/admin/members/${ada.id}/tier`, { tier: 'pro' });
-    expect(downgraded.data).toMatchObject({ tier: 'pro', aiCredits: 3000 });
+    expect(downgraded.data).toMatchObject({ tier: 'pro', aiCredits: 7 });
     expect(tierChanges).toHaveLength(2);
 
     expect((await boss.patch<AdminMember>(`/api/admin/members/${ada.id}/credits`, { aiCredits: 42 })).data.aiCredits).toBe(42);

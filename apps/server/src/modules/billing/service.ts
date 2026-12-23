@@ -241,23 +241,14 @@ export function createBillingService(ctx: Ctx, log: Logger, stripe: StripeClient
     if (!user) return null;
     const entitled = entitledTier(userId);
     if (entitled === user.tier) return user;
-    // Moving up tops the balance up to the new plan's monthly allowance; moving down leaves unspent credits alone.
-    const aiCredits = tierRank(entitled) > tierRank(user.tier) ? Math.max(user.aiCredits, planFor(entitled).monthlyAiCredits) : undefined;
+    // AI credits are not written here: the AI module decides what a plan change is worth when it hears
+    // `tier.changed` (it remembers what the month already gave the member), and records it in their ledger.
     applying = true;
     try {
-      const updated = users.setTier(userId, entitled, { source: 'billing', aiCredits });
+      const updated = users.setTier(userId, entitled, { source: 'billing' });
       log.info('membership changed', { userId, from: user.tier, to: entitled, reason });
-      if (updated.aiCredits !== user.aiCredits) {
-        const plan = planFor(entitled);
-        bus.emit('credits.adjusted', {
-          userId,
-          delta: updated.aiCredits - user.aiCredits,
-          balance: updated.aiCredits,
-          reason: 'plan_change',
-          note: `Plan changed to ${plan.name}: topped up to ${plan.monthlyAiCredits.toLocaleString('en-US')}`,
-        });
-      }
-      return updated;
+      // Read again: subscribers of `tier.changed` (the AI credits) have run by now.
+      return users.getById(userId) ?? updated;
     } finally {
       applying = false;
     }
