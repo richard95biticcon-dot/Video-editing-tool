@@ -1,8 +1,8 @@
 import { createContext, use, useId, useMemo, useRef, type KeyboardEvent, type ReactNode } from 'react';
-import { NavLink, type To } from 'react-router-dom';
+import { NavLink, useLocation, type To } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn.ts';
-import { useControllableState } from './internal/hooks.ts';
+import { useControllableState, useScrollReveal } from './internal/hooks.ts';
 
 interface TabsContextValue {
   value: string;
@@ -170,9 +170,12 @@ export interface NavTabItem {
 
 /** Tabs where every tab is its own route (settings sections, profile sub-pages). Rendered as links with aria-current. */
 export function NavTabs({ label, items, className }: { label: string; items: ReadonlyArray<NavTabItem>; className?: string }) {
+  // On a phone the row scrolls sideways: keep the tab of the current page in view and fade the edge that hides more.
+  const { pathname } = useLocation();
+  const { ref, style } = useScrollReveal<HTMLDivElement>(pathname);
   return (
     <nav aria-label={label} className={cn('border-b border-line', className)}>
-      <div className={TAB_LIST}>
+      <div ref={ref} style={style} className={TAB_LIST}>
         {items.map((item, index) => {
           const Icon = item.icon;
           return (

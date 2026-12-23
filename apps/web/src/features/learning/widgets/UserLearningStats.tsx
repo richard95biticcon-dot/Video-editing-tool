@@ -5,12 +5,10 @@ import { useLearningSync, useUserLearningStats } from '../api.ts';
 
 function Stat({ icon: Icon, value, label }: { icon: LucideIcon; value: string; label: string }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-lg bg-sunken px-3 py-3 sm:px-4">
-      <dt className="order-2 text-caption leading-tight text-muted">{label}</dt>
-      <dd className="order-1 flex items-center gap-2 font-display text-[1.375rem] leading-none font-semibold tracking-[-0.02em] text-fg tabular-nums">
-        <Icon className="size-4 shrink-0 text-accent-text" aria-hidden="true" />
-        <span className="truncate">{value}</span>
-      </dd>
+    <div className="flex min-w-0 flex-col gap-1.5 rounded-lg bg-sunken px-3 py-3 sm:px-4">
+      <Icon className="order-1 size-4 shrink-0 text-accent-text" aria-hidden="true" />
+      <dt className="order-3 text-caption leading-tight text-muted">{label}</dt>
+      <dd className="order-2 font-display text-[1.25rem] leading-tight font-semibold tracking-[-0.02em] text-balance text-fg tabular-nums">{value}</dd>
     </div>
   );
 }

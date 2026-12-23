@@ -82,7 +82,7 @@ export function AuthLayout({ eyebrow, title, description, children, footer }: Au
       <aside className="relative hidden overflow-hidden bg-[#141236] text-white [--mark-color:rgb(255_106_61/0.78)] lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <BrandBackdrop />
 
-        <Link to="/" className="relative inline-flex items-center gap-2.5 self-start rounded-lg" aria-label={`${BRAND.name} home`}>
+        <Link to="/" className="touch-target inline-flex items-center gap-2.5 self-start rounded-lg" aria-label={`${BRAND.name} home`}>
           <LogoMark size={36} />
           <span className="font-display text-xl font-semibold tracking-tight">{BRAND.name}</span>
         </Link>
@@ -103,7 +103,7 @@ export function AuthLayout({ eyebrow, title, description, children, footer }: Au
       <div className="flex min-h-dvh flex-col pb-(--safe-bottom) lg:pt-(--safe-top)">
         <header className="relative overflow-hidden bg-[#141236] px-5 pt-[calc(var(--safe-top)+1.125rem)] pb-6 text-white [--mark-color:rgb(255_106_61/0.78)] sm:px-8 lg:hidden">
           <BrandBackdrop compact />
-          <Link to="/" className="relative inline-flex items-center gap-2.5 rounded-lg" aria-label={`${BRAND.name} home`}>
+          <Link to="/" className="touch-target inline-flex items-center gap-2.5 rounded-lg" aria-label={`${BRAND.name} home`}>
             <LogoMark size={30} />
             <span className="font-display text-[1.0625rem] font-semibold tracking-tight">{BRAND.name}</span>
           </Link>

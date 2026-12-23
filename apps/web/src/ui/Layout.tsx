@@ -24,7 +24,7 @@ export function PageHeader({ title, eyebrow, description, actions, back, childre
       {back ? (
         <Link
           to={back.to}
-          className="-ml-1 mb-3 inline-flex min-h-9 items-center gap-1.5 rounded-full px-1 text-sm font-medium text-muted hover:text-fg"
+          className="touch-target -ml-1 mb-3 inline-flex min-h-9 items-center gap-1.5 rounded-full px-1 text-sm font-medium text-muted hover:text-fg"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           {back.label}

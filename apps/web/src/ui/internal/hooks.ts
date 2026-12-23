@@ -162,3 +162,56 @@ export function useOutsidePointer(
     return () => document.removeEventListener('pointerdown', onPointerDown, true);
   }, [active, latest, latestRefs]);
 }
+
+/**
+ * For a row that scrolls sideways (tabs, section links): keeps its current item in view and fades the edge
+ * that hides more, so a row that does not fit never looks as if it simply ends.
+ *
+ *   const { ref, style } = useScrollReveal<HTMLDivElement>(pathname);
+ *   <div ref={ref} style={style} className="flex overflow-x-auto">…</div>
+ *
+ * The current item is the descendant with aria-current="page" or aria-selected="true"; pass a `trigger` that
+ * changes whenever a different item becomes current.
+ */
+export function useScrollReveal<T extends HTMLElement>(trigger: unknown): { ref: RefObject<T | null>; style: CSSProperties | undefined } {
+  const ref = useRef<T>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const measure = () => {
+      const start = node.scrollLeft > 1;
+      const end = node.scrollLeft + node.clientWidth < node.scrollWidth - 1;
+      setEdges((previous) => (previous.start === start && previous.end === end ? previous : { start, end }));
+    };
+    measure();
+    node.addEventListener('scroll', measure, { passive: true });
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(node);
+    return () => {
+      node.removeEventListener('scroll', measure);
+      observer?.disconnect();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const node = ref.current;
+    const current = node?.querySelector<HTMLElement>('[aria-current="page"], [aria-selected="true"]');
+    if (!node || !current || node.scrollWidth <= node.clientWidth) return;
+    const outer = node.getBoundingClientRect();
+    const inner = current.getBoundingClientRect();
+    const margin = 24;
+    if (inner.left >= outer.left + margin && inner.right <= outer.right - margin) return;
+    node.scrollLeft = Math.max(0, node.scrollLeft + (inner.left - outer.left) - (node.clientWidth - inner.width) / 2);
+  }, [trigger]);
+
+  const fade = '1.75rem';
+  const style: CSSProperties | undefined =
+    edges.start || edges.end
+      ? {
+          maskImage: `linear-gradient(to right, ${edges.start ? 'transparent' : '#000'}, #000 ${fade}, #000 calc(100% - ${fade}), ${edges.end ? 'transparent' : '#000'})`,
+        }
+      : undefined;
+  return { ref, style };
+}

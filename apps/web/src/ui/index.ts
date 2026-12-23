@@ -43,6 +43,7 @@ export { RelativeTime } from './RelativeTime.tsx';
 
 // Navigation
 export { NavTabs, Tab, TabList, TabPanel, Tabs } from './Tabs.tsx';
+export { useScrollReveal } from './internal/hooks.ts';
 export type { NavTabItem, TabsProps } from './Tabs.tsx';
 export { LoadMore, Pagination, pageRange } from './Pagination.tsx';
 export type { LoadMoreProps, PaginationProps } from './Pagination.tsx';

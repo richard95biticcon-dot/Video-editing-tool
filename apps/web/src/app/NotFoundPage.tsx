@@ -11,7 +11,7 @@ export default function NotFoundPage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="page-container flex h-(--shell-topbar-h) items-center pt-(--safe-top)">
-        <Link to={user ? '/home' : '/'} className="rounded-lg" aria-label="Home">
+        <Link to={user ? '/home' : '/'} className="touch-target rounded-lg" aria-label="Home">
           <Logo />
         </Link>
       </header>

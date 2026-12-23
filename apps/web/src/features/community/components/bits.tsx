@@ -112,7 +112,7 @@ export function KindBadge({ kind }: { kind: PostKind }) {
 /** A member's avatar that links to their profile. The link is named after the member. */
 export function AuthorAvatar({ author, size = 'md', className }: { author: PublicUser; size?: AvatarSize; className?: string }) {
   return (
-    <Link to={`/u/${author.handle}`} aria-label={`${author.name}'s profile`} className={cn('shrink-0 rounded-full', className)}>
+    <Link to={`/u/${author.handle}`} aria-label={`${author.name}'s profile`} className={cn('touch-target shrink-0 rounded-full', className)}>
       <Avatar name={author.name} src={author.avatarUrl} seed={author.id} size={size} decorative />
     </Link>
   );

@@ -80,7 +80,12 @@ export function Field({ label, hint, error, required = false, optional = false, 
               *
             </span>
           ) : null}
-          {optional ? <span className="ml-1.5 text-xs font-normal text-faint">Optional</span> : null}
+          {optional ? (
+            <span className="ml-1.5 text-xs font-normal text-faint">
+              <span className="sr-only">, </span>
+              Optional
+            </span>
+          ) : null}
         </label>
         {labelAction ? <div className="text-caption text-muted">{labelAction}</div> : null}
       </div>

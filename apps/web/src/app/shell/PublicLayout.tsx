@@ -43,7 +43,7 @@ export function PublicLayout() {
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-20 border-b border-line bg-canvas/85 pt-(--safe-top) backdrop-blur-md">
         <div className="page-container flex h-(--shell-topbar-h) items-center justify-between gap-4">
-          <Link to="/" className="rounded-lg" aria-label={`${BRAND.name} home`}>
+          <Link to="/" className="touch-target rounded-lg" aria-label={`${BRAND.name} home`}>
             <Logo />
           </Link>
           <nav aria-label="Site" className="flex items-center gap-1 sm:gap-2">
@@ -84,7 +84,7 @@ export function PublicLayout() {
             <ul className="flex flex-wrap gap-x-6 gap-y-1 md:flex-col md:gap-y-0">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="inline-flex min-h-9 items-center text-sm font-medium text-muted hover:text-fg">
+                  <Link to={link.to} className="touch-target inline-flex min-h-9 items-center text-sm font-medium text-muted hover:text-fg">
                     {link.label}
                   </Link>
                 </li>

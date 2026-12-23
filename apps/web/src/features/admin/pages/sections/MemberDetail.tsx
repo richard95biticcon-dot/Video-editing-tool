@@ -296,7 +296,7 @@ export default function MemberDetail({ id }: { id: string }) {
   const [action, setAction] = useState<MemberAction | null>(null);
 
   const back = (
-    <Link to="/admin/members" className="-ml-1 mb-4 inline-flex min-h-9 items-center gap-1.5 rounded-full px-1 text-sm font-medium text-muted hover:text-fg">
+    <Link to="/admin/members" className="touch-target -ml-1 mb-4 inline-flex min-h-9 items-center gap-1.5 rounded-full px-1 text-sm font-medium text-muted hover:text-fg">
       <ArrowLeft className="size-4" aria-hidden="true" />
       All members
     </Link>

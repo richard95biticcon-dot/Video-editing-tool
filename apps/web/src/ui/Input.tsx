@@ -59,7 +59,7 @@ export function PasswordInput({ ...rest }: Omit<InputProps, 'type' | 'trailing'>
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
           aria-pressed={visible}
-          className="grid size-9 place-items-center rounded-md text-muted hover:bg-fg/7 hover:text-fg"
+          className="touch-target grid size-9 place-items-center rounded-md text-muted hover:bg-fg/7 hover:text-fg"
         >
           <Icon className="size-[1.125rem]" aria-hidden="true" />
         </button>

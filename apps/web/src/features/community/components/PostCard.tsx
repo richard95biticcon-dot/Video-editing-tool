@@ -66,7 +66,7 @@ export function PostCard({ post, hideSpace = false, className }: PostCardProps) 
         {post.lesson ? (
           <Link
             to={lessonPath(post.lesson)}
-            className="mt-3 inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full bg-fg/6 px-3 text-caption font-medium text-fg hover:bg-fg/10"
+            className="touch-target mt-3 inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full bg-fg/6 px-3 text-caption font-medium text-fg hover:bg-fg/10"
           >
             <GraduationCap className="size-3.5 shrink-0 text-brand-text" aria-hidden="true" />
             <span className="truncate">{post.lesson.title ?? 'A lesson from the library'}</span>

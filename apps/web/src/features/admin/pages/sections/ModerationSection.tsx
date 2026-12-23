@@ -91,7 +91,7 @@ function ReportedPostPreview({ postId }: { postId: string }) {
           <Markdown compact>{post.data.body}</Markdown>
         </div>
       ) : null}
-      <Link to={`/community/post/${postId}`} className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline">
+      <Link to={`/community/post/${postId}`} className="touch-target mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline">
         Open in the community <ExternalLink className="size-3.5" aria-hidden="true" />
       </Link>
     </>
@@ -146,7 +146,7 @@ function ReportedCommentPreview({ commentId }: { commentId: string }) {
       {comment.data.postId ? (
         <Link
           to={`/community/post/${comment.data.postId}`}
-          className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline"
+          className="touch-target mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline"
         >
           Open the discussion <ExternalLink className="size-3.5" aria-hidden="true" />
         </Link>
@@ -168,7 +168,7 @@ function ReportTarget({ report, isAdmin }: { report: Report; isAdmin: boolean })
         <p className="truncate text-caption text-muted">@{member.handle}</p>
       </div>
       {member.status === 'suspended' ? <Badge tone="danger">Suspended</Badge> : null}
-      <Link to={isAdmin ? `/admin/members/${member.id}` : `/u/${member.handle}`} className="inline-flex min-h-9 items-center text-sm font-semibold text-brand-text hover:underline">
+      <Link to={isAdmin ? `/admin/members/${member.id}` : `/u/${member.handle}`} className="touch-target inline-flex min-h-9 items-center text-sm font-semibold text-brand-text hover:underline">
         {isAdmin ? 'Open member' : 'View profile'}
       </Link>
     </div>

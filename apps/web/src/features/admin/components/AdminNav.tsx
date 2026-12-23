@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/cn.ts';
-import { CountBadge } from '@/ui';
+import { CountBadge, useScrollReveal } from '@/ui';
 
 export interface AdminNavItem {
   to: string;
@@ -19,9 +19,12 @@ export interface AdminNavItem {
  * next to the content on wide ones.
  */
 export function AdminNav({ items }: { items: ReadonlyArray<AdminNavItem> }) {
+  // Seven sections do not fit a phone: the row scrolls, the current section stays in view, and the edge fades.
+  const { pathname } = useLocation();
+  const { ref, style } = useScrollReveal<HTMLUListElement>(pathname);
   return (
     <nav aria-label="Admin sections" className="mb-6 2xl:mb-0">
-      <ul className="scrollbar-none -mx-1 flex gap-1 overflow-x-auto border-b border-line px-1 pb-2 2xl:sticky 2xl:top-[calc(var(--shell-topbar-h)+1.5rem)] 2xl:mx-0 2xl:flex-col 2xl:overflow-visible 2xl:border-b-0 2xl:px-0 2xl:pb-0">
+      <ul ref={ref} style={style} className="scrollbar-none -mx-1 flex gap-1 overflow-x-auto border-b border-line px-1 pb-2 2xl:sticky 2xl:top-[calc(var(--shell-topbar-h)+1.5rem)] 2xl:mx-0 2xl:flex-col 2xl:overflow-visible 2xl:border-b-0 2xl:px-0 2xl:pb-0">
         {items.map((item) => (
           <li key={item.to} className="shrink-0">
             <NavLink

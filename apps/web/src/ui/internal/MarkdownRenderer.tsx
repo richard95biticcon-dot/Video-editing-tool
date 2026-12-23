@@ -14,6 +14,27 @@ function textOf(node: ReactNode): string {
   return '';
 }
 
+/** Columns of a Markdown table, read from its first row. */
+function columnCount(table: { children: ReadonlyArray<unknown> } | undefined): number {
+  interface El {
+    type?: string;
+    tagName?: string;
+    children?: ReadonlyArray<unknown>;
+  }
+  const elements = (parent: El | undefined, tag?: string): El[] =>
+    ((parent?.children ?? []) as El[]).filter((child) => child.type === 'element' && (tag === undefined || child.tagName === tag));
+  const section = elements(table as El).find((child) => child.tagName === 'thead' || child.tagName === 'tbody');
+  return elements(elements(section, 'tr')[0]).length;
+}
+
+/**
+ * The narrowest a table may get before it scrolls sideways instead: about 7.5rem a column. A two-column table
+ * has no minimum, so on a phone its sentences wrap instead of running off the screen.
+ */
+function tableMinWidth(columns: number): string | undefined {
+  return columns <= 2 ? undefined : `${Math.min(columns, 8) * 7.5}rem`;
+}
+
 function CodeBlock({ children }: { children?: ReactNode }) {
   const code = isValidElement<{ className?: string; children?: ReactNode }>(children) ? children : null;
   const language = /language-([\w+-]+)/.exec(code?.props.className ?? '')?.[1];
@@ -55,9 +76,11 @@ export default function MarkdownRenderer({ children, compact = false, className 
       </MarkdownLink>
     ),
     pre: ({ children: preChildren }) => <CodeBlock>{preChildren}</CodeBlock>,
-    table: ({ children: tableChildren }) => (
+    table: ({ node, children: tableChildren }) => (
       <div className="not-prose my-6 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="group" aria-label="Table">
-        <table className="w-full min-w-[30rem] border-collapse text-left text-sm [&_td]:border-t [&_td]:border-line [&_td]:px-4 [&_td]:py-2.5 [&_td]:align-top [&_th]:bg-wash [&_th]:px-4 [&_th]:py-2.5 [&_th]:text-xs [&_th]:font-bold [&_th]:tracking-wider [&_th]:text-muted [&_th]:whitespace-nowrap [&_th]:uppercase [&_tbody_tr:hover]:bg-fg/3">
+        <table
+          style={{ minWidth: tableMinWidth(columnCount(node)) }}
+          className="w-full border-collapse text-left text-sm [&_td]:border-t [&_td]:border-line [&_td]:px-3 [&_td]:py-2.5 [&_td]:align-top sm:[&_td]:px-4 [&_th]:bg-wash [&_th]:px-3 [&_th]:py-2.5 sm:[&_th]:px-4 [&_th]:text-xs [&_th]:font-bold [&_th]:tracking-wider [&_th]:text-muted [&_th]:whitespace-nowrap [&_th]:uppercase [&_tbody_tr:hover]:bg-fg/3">
           {tableChildren}
         </table>
       </div>

@@ -198,7 +198,7 @@ export function DropdownMenu({ trigger, label, side = 'bottom', align = 'start',
 }
 
 const ITEM_CLASSES =
-  'flex min-h-10 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm font-medium text-fg outline-none select-none ' +
+  'flex min-h-11 w-full cursor-pointer items-center sm:min-h-10 gap-2.5 rounded-md px-2.5 py-2 text-left text-sm font-medium text-fg outline-none select-none ' +
   'hover:bg-fg/7 focus:bg-fg/7 aria-disabled:pointer-events-none aria-disabled:opacity-45';
 
 export interface DropdownMenuItemProps {

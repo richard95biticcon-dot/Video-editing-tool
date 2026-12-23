@@ -155,6 +155,11 @@ describe('admin console', () => {
     expect(humanize('activeSubscriptions')).toBe('Active subscriptions');
     expect(humanize('joinedLast7Days')).toBe('Joined last 7 days');
     expect(humanize('first-customers')).toBe('First customers');
+    // Abbreviations keep their capitals, and a "tier" is a plan everywhere a member or an admin reads it.
+    expect(humanize('xpAwarded')).toBe('XP awarded');
+    expect(humanize('rsvps')).toBe('RSVPs');
+    expect(humanize('activeLearners7d')).toBe('Active learners 7 days');
+    expect(humanize('member_tier_changed')).toBe('Member plan changed');
   });
 
   it('lists members in a table with a pinned name column, searches, and changes a plan after confirmation', async () => {

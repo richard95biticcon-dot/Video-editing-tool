@@ -163,10 +163,10 @@ export default function OverviewSection() {
             </li>
           </ul>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-            <Link to="/admin/settings" className="inline-flex min-h-9 items-center gap-1 text-brand-text hover:underline">
+            <Link to="/admin/settings" className="touch-target inline-flex min-h-9 items-center gap-1 text-brand-text hover:underline">
               Settings <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-            <Link to="/admin/content" className="inline-flex min-h-9 items-center gap-1 text-brand-text hover:underline">
+            <Link to="/admin/content" className="touch-target inline-flex min-h-9 items-center gap-1 text-brand-text hover:underline">
               Content health <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

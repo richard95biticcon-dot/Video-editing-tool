@@ -4,7 +4,7 @@ import { planFor } from '@guild/shared';
 import type { Space } from '@guild/shared/community';
 import type { ApiError } from '@/lib/api.ts';
 import { cn } from '@/lib/cn.ts';
-import { Button, Card, ErrorState, Skeleton, SkeletonGroup, formatCompactNumber } from '@/ui';
+import { Button, Card, ErrorState, Skeleton, SkeletonGroup, formatCompactNumber, pluralize } from '@/ui';
 import { SpaceGlyph, spaceIconOf } from './bits.tsx';
 
 export interface SpaceNavProps {
@@ -50,7 +50,7 @@ export function SpaceNav({ spaces, loading, error, onRetry, onCreate }: SpaceNav
     );
   }
 
-  const chip = 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--duration-fast)';
+  const chip = 'touch-target inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-(--duration-fast)';
   const chipState = ({ isActive }: { isActive: boolean }) =>
     cn(chip, isActive ? 'border-brand bg-brand text-on-brand' : 'border-line-strong bg-surface text-fg hover:border-fg/40 hover:bg-wash');
 
@@ -125,7 +125,7 @@ export function SpaceNav({ spaces, loading, error, onRetry, onCreate }: SpaceNav
                   {space.locked ? (
                     <Lock className="size-4 shrink-0 text-faint" role="img" aria-label={lockLabel(space)} />
                   ) : space.postCount > 0 ? (
-                    <span className="shrink-0 text-caption text-faint tabular-nums" aria-label={`${space.postCount} posts`}>
+                    <span className="shrink-0 text-caption text-faint tabular-nums" aria-label={pluralize(space.postCount, 'post')}>
                       {formatCompactNumber(space.postCount)}
                     </span>
                   ) : null}

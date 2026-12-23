@@ -21,13 +21,22 @@ export const CODE_STATUS_TONES: Record<CodeStatus, Tone> = { active: 'success', 
 
 export const REGISTRATION_LABELS = { open: 'Open to everyone', invite: 'Invite only', closed: 'Closed' } as const;
 
-/** "activeSubscriptions" -> "Active subscriptions"; "joinedLast7Days" -> "Joined last 7 days". */
+/** Words that a plain lower-casing gets wrong, and the product's own word for a "tier". */
+const WORDS: Record<string, string> = { xp: 'XP', ai: 'AI', api: 'API', rsvp: 'RSVP', rsvps: 'RSVPs', tier: 'plan', d: 'days' };
+
+/**
+ * "activeSubscriptions" -> "Active subscriptions"; "joinedLast7Days" -> "Joined last 7 days";
+ * "xpAwarded" -> "XP awarded"; "activeLearners7d" -> "Active learners 7 days"; "member_tier_changed" -> "Member plan changed".
+ */
 export function humanize(key: string): string {
   const words = key
     .replace(/[_.-]+/g, ' ')
     .replace(/([a-z])([A-Z0-9])/g, '$1 $2')
     .replace(/([0-9])([A-Za-z])/g, '$1 $2')
     .trim()
-    .toLowerCase();
+    .toLowerCase()
+    .split(' ')
+    .map((word) => WORDS[word] ?? word)
+    .join(' ');
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
